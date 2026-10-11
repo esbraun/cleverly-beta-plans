@@ -452,3 +452,52 @@ re-signal wrappers, contract stops, parallel calls) and the study-to-runner map 
 `Reference(` declaration. Two facts it found that change section 2: the `ltmle_regimen_adapter.R`
 warning promotion (:82-90) is a second promotion besides `ltmle_few_cluster`, and three runners
 patch `drtmle:::make_validRows` with `on.exit` restoration, which a fork confines to the child.
+
+## 14. Rev 2: the plan review (`RM39a2-plan-review.md`), folded
+
+Rev 1 is saved as `_rm39a2_plan_rev1.md`. Where this table and sections 0-13 disagree, this
+table holds. Every finding is adopted; the orchestrator decisions on Q1-Q3 follow it.
+
+| finding | fix | where |
+| --- | --- | --- |
+| B1 declared run drops the new files | `OPTIONAL_ARTIFACT_NAMES = ("failures.csv", "failure-accounting.csv")` in `regenerate.py`; `_regenerate` deletes both from `out` before writing; `declared_run.publish_run` copies each one that exists in `output` and deletes it from `here` when absent; the manifest test and `test_declared_run.py` use the tuple; cases: a run with a failure publishes both, a clean rerun over stale files removes them | 3, 9 |
+| B2 calibration-excess candidates too narrow (M1) | candidates = `{common failed SE in (survivor min, survivor max, root)} x {estimates at the survivor mean, estimates at each vertex split j = 0..k}`; the root solves for the common SE at the estimate configuration that brackets ratio 1, clipped to the SE range when 1 is not attainable; about `3(k + 2)` bootstraps; control (6) adds a reference whose survivor ratio is above 1, passing under rev 1 and red under rev 2 | 4.4, 9 |
+| B3 records without scenarios (`tmle_cde`) | R counts by group: `keys_per_group = expected / length(ids)` asserted integral, and `observed + keys_per_group * n_failed == expected`; a frame with no scenario column records `scenarios = "*"`; Python `expand` maps `"*"` to every declared scenario; fixture shape "no scenario column, two keys per group"; Python test | 2.2, 2.5, 4.2, 7.1 |
+| M1 calibration-group failure kills the run | decision Q3: calibration catches `study_fitting_failure` in the fork, logs it, and takes the next group of the same scenario, up to 20 tries; 20 failures stop with `systematic`; the stream's first-chunk calibration does the same; fixture case `calibration_failure` | 2.3, 7.1 |
+| M2 witness cannot see adapter edits | `determinism.py stage` freezes every `.R` file in `reference.files(here)` (runner and every `extra_files` `.R`) at `--base` and mounts each over `/fixture/<name>`; the `a2` row records the sha256 of every frozen and every head file | 7.2 |
+| M3 hooks | decision Q1: `account_failures` for the fit-diagnostics family (`canonical_drtmle`, `canonical_multi_arm_drtmle`, `canonical_composite_drtmle`: a missing reference row is a failing score-audit row); the three MAR studies filter their probe samples to surviving replicates before `reference.run` and check `survivors ∪ failed`; a hook that still cannot count keeps `failures not accountable`; hook accounting rows get the `RedKey` kind `accounting` (key `table/leg`) so `findings` requires an owner | 4.5, 4.7 |
+| M4 memory or stack exhaustion recorded | decision Q2: inside `study_stage`, a message matching `cannot allocate|vector memory exhausted|memory exhausted` is a kill: the child exits without a checkpoint and leaves `.started` (`quit(status = 137)` in the forked child), so the a1 loop halves the workers; `C stack usage` raises `study_fatal_error`; fixture cases | 2.1, 7.1 |
+| M5 existing verdict invariants | the fast tier recomputes the accounting from `replicates.csv.gz` and `failures.csv` (`failures.account`, same seeds; Student and Clopper-Pearson legs exact, bootstrap legs at `rtol = 1e-12`), compares it with `failure-accounting.csv`, and ANDs the recomputed gate into `test_method_evidence.py:338-344` (truth `passed`), `:354` (`dropped_replications` equals the recomputed union), `:355-366` (paired `passed` and the conclusion list with `unaccounted`), and `:249-251` (`validate_replicates` gets the committed failures) | 9 |
+| M6 bound-0 wording | docs: a red accounting cell follows the red-cell rule (diagnose; fix a genuine defect and re-run under a fresh declaration; or report it). A study whose run has shown failures may not raise its bound; a bound is declared only for a study that has not yet run under it | 8 |
+| M7 contract stops inside the stage scope | rule: a stage expression calls only comparator functions on already-evaluated locals; adapters `force()` every argument at entry, outside any stage; `tmle3_cvtmle`'s `fit_cv` splits into a task-and-fold check (outside) and the fit (inside); the same audit for every tmle3-family stage; a parity check that no runner-defined function except an allow-listed comparator wrapper appears inside a `study_stage(` argument | 2.6, 9 |
+| M8 smoke list | add: B3 shape; a stream failure (failures file from a stream, a failure checkpoint resumed across a chunk boundary, a systematic prefix spanning two chunks); calibration failure; the ltmle shape (a warning promoted outside the stage by a calling handler, raised inside an inner `try()`: fatal); every group failed with fewer than 20 groups; failures under `mclapply(preschedule = TRUE)`, a one-core `mclapply` and the solo second attempt (`attempt = 2`); the in-place `study_finish` path with and without a failure (fixture variant); `invalid_rows` with `NA` endpoints; a stale failures file deleted; memory exhaustion as a kill. One fact assertion per case in `test_harness_fixture.py` | 7.1, 9 |
+| M9 provenance counts and gate | section 6 takes the review's table: 34 new rows and 10 updated rows (`study_harness.R` 1 update; three in-place runners 3 updates; `lmtp_crossfit_adapter.R` 2 updates + 1 new; `lmtp_competing_adapter.R` 1 + 1; `ltmle_regimen_adapter.R` 1 + 1; `lmtp_policy`, `lmtp_held_survival`, `lmtp_point` adapters 3 new; `tmle_cde`, `tmle_learned_weighted` 2 updates; 28 other runners 28 new). Recount at step 5. New fast test: every ledger row whose judgement cites RM39a2 has a `determinism.csv` row with step `a2`, verdict `identical`, naming the source with head sha256 equal to the row's `current` | 6, 9 |
+| m1 RM19 wrapper | `CLEVERLY_R_NO_RECORD=1` makes `study_stage` re-raise unchanged; `count_rounds.R` sets it | 2.1 |
+| m2 lmtp smokes | each `lmtp_crossfit/smoke*.R` sources the harness first; `smoke_weighted.R` is an `extra_file` of `weighted_lmtp_ltmle`, so it gets a ledger row too (count it in M9's recount) | 2.6, 6 |
+| m3 `study_finish` contracts | signature `study_finish(dir, ids, output, count, expected, na = "NA")` with `count` a function of the assembled table (keys or rows); each tail keeps `"returned no result"`, its replication stop text and its `write.csv` `na` | 2.5 |
+| m4 stream systematic re-check | the parent checks `head(c(every, ids), 20)` at the start of each chunk | 2.3 |
+| m5 `study_invalid` | the claim is corrected to "the finite, positive and ordering rules, plus the coverage identity"; uses `which`/`isTRUE` so `NA` is a violation, not an error | 2.4 |
+| m6 truth varies | the SE-ratio candidates impute errors when the record's truth varies | 4.4 |
+| m7 descriptive paired columns | `rmse_ratio`, `coverage_difference`, `se_ratio_difference`, `subject_calibration_excess` and the screens are computed on the complete pairs when a cell has failures (unchanged with none); `how-to-read.md` says so | 4.3 |
+| m8 handler rationale | the exiting handler is kept; the reason given is "both forms treat an escaped or re-signalled error the same; an exiting handler returns control to one place, which the record needs". Docs also update `method-benchmarking.md:236-240` | 2.1, 8, 12 |
+| m9 point adapters | the 2.6 paragraph about the point-adapter pair is deleted; they take no stage | 2.6 |
+| m10 line references | corrected in the implementation notes; section 1 is informational | 1 |
+| m11 Q-i test | parity check: every `withCallingHandlers(..., warning = ...)` promotion in a comparator file calls `study_fatal_error`; plus M8's ltmle case | 9 |
+| m12 `failures.csv` content | `\r` and `\n` replaced; non-reproducible paths in messages are accepted and documented; `--skip-reference` asserts one replicate per record | 2.2, 3 |
+| m13 claims | `claims.py` adds `reference_failures` and `failure_rate` aggregates; `_score_audit_aggregates` reads the surviving pairs | 4.7 |
+| m14 stage-probe | two traces per runner (the comparator entry function, which must record, and `stats::glm.fit`, which records or is absorbed); three outcomes `recorded`, `fatal`, `absorbed`, and `not reached` from a printed hit count; `trace("glm.fit", where = asNamespace("stats"), print = FALSE, ...)`; the truth-cut case asserts the join message and adjusts the stream count | 7.3 |
+| m15 cell with no survivors | refused: `validate_replicates` refuses a cell with zero surviving rows ("every replicate of <cell> failed") | 4.2 |
+| m16 branch | stated in the PR body | — |
+| n1 | candidates share one stream seed per leg (common random numbers) | 4.4 |
+| n3 | PR body says `declaration_hash` moves for every record | — |
+| n4 | stated: the RMSE, coverage and calibration candidates keep the subject's real rows (full R) and impute only the reference; similarity imputes differences | 4.4 |
+| n5 | the docs' limit paragraph names the output contract stops that stay fatal | 8 |
+
+### Orchestrator decisions (rev 2, 2026-10-11)
+
+- Q1: yes. The MAR probes skip failed replicates, and the drtmle-family hooks count a missing
+  reference row as a failing audit row. No hook study loses its run to one fitting failure.
+- Q2: memory exhaustion is a kill (retried with half the workers); C stack exhaustion is fatal.
+  Neither is recorded.
+- Q3: yes. Calibration skips a failed group and takes the next group of that scenario, up to the
+  20-group prefix, then stops with `systematic`.
