@@ -16,6 +16,16 @@ authority. Before acting on a branch, run `git status -sb` and `git log origin/m
 
 ## 0. Transition prerequisites (do these once, before any cloud session starts)
 
+**Status as of 2026-10-11:**
+
+| step | state |
+| --- | --- |
+| P1 | Done. A private repo, https://github.com/esbraun/cleverly-beta-plans, is pushed from this folder. It has `.gitignore` (scratch `_*/` folders, caches, binaries and logs over 1 MB stay local) and `.gitattributes` (LF). Its local clone sets `core.autocrlf=false`. |
+| P2 | **Pending, user action:** give the cloud environment GitHub access to both repos, including admin-merge rights. |
+| P3 | Script written: `cloud-setup.sh` in this repo. **Pending, user action:** paste it into the cloud environment's setup script and set the network policy. |
+| P4 | Done. AGENT-BRIEF.md has a section "Durable rules carried over from local memory". |
+| P5 | RM40a is pushed (`agent/beta-rm40a`, 0c95386c). **X17 is held**: its red set differs from the declaration, as explained in section 3. |
+
 Cloud sessions clone only the GitHub repo. They cannot see the local plans folder, local caches,
 local worktrees or `~/.claude` memory. So the shared state has to live somewhere both executors
 can reach.
@@ -105,8 +115,8 @@ Orchestrator decisions, already recorded in the plan files; do not re-litigate:
 
 | row | local state | local thread action |
 | --- | --- | --- |
-| RM40a | `cleverly-tmle-beta-rm40a`, branch `agent/beta-rm40a`, 4 commits up to 0c95386c, **not pushed**, tree clean | Push with `git push -u origin agent/beta-rm40a`, then hand the branch to the cloud. The targeted evidence and documentation tests were still running when the agent stopped. The cloud session re-runs them. |
-| X17 | `cleverly-tmle-beta-x17`, branch `agent/beta-x17` at 5f5e5337 (pushed). The reporting re-run finished and its 8 artifacts and manifest are **untracked**. Also `_x17_cache` and `_x17_run_artifacts/` in the plans folder. | Compare the red set to `EXPECTED_RED`; any difference is a defect suspect, so stop and report. If it matches, check LF line endings, commit the artifacts, push, and hand the branch to the cloud. Keep the cache until the PR merges. |
+| RM40a | Pushed: `agent/beta-rm40a` at 0c95386c. It is 5 commits behind main, so merge origin/main first. | Done. Hand the branch to the cloud. The targeted evidence and documentation tests did not finish; the cloud session re-runs them. |
+| X17 | `cleverly-tmle-beta-x17`, branch `agent/beta-x17` at 5f5e5337 (pushed). The reporting re-run's 8 artifacts and manifest are **untracked** in that worktree. A check on 2026-10-11 found 43 published red rows against 41 in `EXPECTED_RED`. The extra two are `generated_design/{binary,three_arm}_active__oracle_design`: each passes its own rule but is red by the family's joint clause. The re-run matches the gated run exactly, verdicts included (`_x17_publish_check.py`), so no result moved. The declaration counted own-rule failures only, while `red_rows` also counts joint-clause failures. | **First study-queue item (local).** (1) Write a fresh declaration commit: `EXPECTED_RED_PROPERTIES` gains the two joint-clause rows, with their reason; the design test's oracle-exclusion assertion becomes an own-rule check; correct the '11' in the text. This is a correction of the reading, not of any result. (2) Re-run from `_x17_cache` (property phase, about 2.2 CPU-hours). Expect identical tables. (3) Compare the red set again. If it matches, commit the artifacts as LF and push. Then hand to the cloud for publication, with F19 claims for 13 property rows. |
 
 ### Assignment going forward
 
@@ -169,13 +179,17 @@ end: X29 Q10 and X21 Q14.
 #276 (X15). Main is at 60048e47 and its CI is green. PR #273 (`agent/release-0.1.2`) is not part
 of this workstream; leave it alone.
 
-## 6. Cleanup (ask the user before deleting worktrees)
+## 6. Cleanup
 
-- Local worktrees of merged rows: f1, f20, f4, rm36, rm37, x8, x12, x13, x15, x18, x20, x23, x24,
-  x25 and x27. Also the stale unstarted worktrees at d7727727: x4, x14, x16, x19, x21, x22, x26,
-  x29 and x30. New work branches from main.
+Done on 2026-10-11, with the user's approval:
+- Removed 24 local worktrees and their local branches: the merged rows f1, f20, f4, rm36, rm37, x8,
+  x12, x13, x15, x18, x20, x23, x24, x25 and x27, and the stale unstarted x4, x14, x16, x19, x21,
+  x22, x26, x29 and x30. Each was first checked clean, with nothing unpushed and its HEAD contained
+  in origin/main. Their remote branches are untouched.
+- Deleted `_drdr/wp356.html`, `_drdr/wp356.pdf` and `_drdr/eq/`.
+
+Still to do:
 - `_x17_cache` and `_x17_run_artifacts/` after X17 merges.
-- RM39a1 scratch: `%LOCALAPPDATA%/Temp/rm39a1det`, `rm39a1smoke`, and the empty
-  `/cache/harness-fixture-smoke` directory in the `cleverly-cache` volume.
-- The user still needs to delete `_drdr/wp356.html`, `_drdr/wp356.pdf` and `_drdr/eq/`. A
-  subagent's `rm` of them was denied.
+- RM39a1 scratch after RM39a1 merges: `%LOCALAPPDATA%/Temp/rm39a1det`, `rm39a1smoke`, and the
+  empty `/cache/harness-fixture-smoke` directory in the `cleverly-cache` volume.
+- The remaining local worktrees: `cleverly-tmle-beta-rrunner` (RM39a1), `-rm40a` and `-x17`.
