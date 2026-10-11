@@ -63,3 +63,9 @@ Remaining, all machine-heavy (need the go), in this order:
 ## Handback 2 (2026-10-08): steps 1-5 done; PR not opened (orchestrator opens it).
 - After handback-2 notes: main moved (#276 X15, #274 X13). Merged (5934d38b). X15 added known_mechanism, known_mechanism_drtmle, known_node_mechanisms (harness 63defdd8, now 48 manifests). Probe: 2 untouched, known_node_mechanisms consumed -> full check identical (old run uses current runner bytes + old harness, since the runner postdates 572501b8). Committed and pushed.
 - Fast suite on merged state: 17628 passed, 284 skipped. Final.
+
+## Status 2026-10-11 (orchestrator)
+
+- PR #277 is open at cdafe2e9 with CI green. The Opus implementation review died on the rate limit; re-run it, writing RM39a1-impl-review.md.
+- A remediation that touches R behaviour needs the Docker smoke tests and determinism checks re-run locally, through the Study queue.
+- Clean up the scratch after merge: `%LOCALAPPDATA%/Temp/rm39a1det`, `rm39a1smoke`, and the cleverly-cache volume path `/cache/harness-fixture-smoke`.

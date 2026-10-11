@@ -22,3 +22,8 @@ origin/main 60048e47 (X15 merged). Own venv (.venv, Python 3.13).
 | ruff, mypy, eol | done | clean |
 | targeted tests -n 2 | 2,607 passed (DR-TMLE/refusal/link set); evidence+documentation set running | |
 | push, PR body | PR body written (RM40a-pr-body.md); push pending | |
+
+## Status 2026-10-11 (orchestrator)
+
+- Branch `agent/beta-rm40a` pushed at 0c95386c. It is behind main; merge origin/main first.
+- Still owed: the targeted evidence and documentation tests at `-n 2`. Then open the PR from RM40a-pr-body.md (cloud: use the REST `gh api` route in HANDOFF section 4), run the Opus high implementation review, remediate and merge.
