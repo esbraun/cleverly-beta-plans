@@ -261,9 +261,7 @@ Done on 2026-10-11, with the user's approval:
   HTTP 500 bodies, and the binaries `_x12_lmtp_src.tgz`, `_x12_lmtp_ife.tgz`, `_x13_survtmle.tgz`,
   `_x8_prof`, `_x23_tmp.joblib`, `_x13_postrun_probe3.npy` and `_drdr_limits.npz`.
 
-**Pending the user's decision: git history.** The commits before 2026-10-11's cleanup
-(03e4e48 to 6dfa62f) still hold the 13 copyrighted extracts and the binaries. Removing them needs
-a history rewrite and a force-push, which this file forbids. The repo is private. The user decides.
+**Git history (done 2026-10-11, user-approved).** The 13 copyrighted paper extracts and the two HTTP-500 `.xml` bodies were purged from every commit with `git filter-branch` and force-pushed (main 7e878d2). Old objects were pruned locally. The final tree is unchanged. The small binaries (`.tgz` and the profiler and array files) remain in early history; they carry no copyright concern. Any other clone made before 7e878d2 must be re-cloned.
 
 Still to do:
 - `_x17_cache` and `_x17_run_artifacts/` after X17 merges.
