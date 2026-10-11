@@ -6,6 +6,39 @@ Then the relevant parts of `docs/roadmap.md` (the row's details section, Eligibi
 `docs/development/contributing.md`, `docs/development/testing-strategy.md`,
 `docs/development/method-benchmarking.md`, `docs/architecture-invariants.md`.
 
+## Cloud sessions (read first; overrides every line marked LOCAL ONLY)
+
+Lines marked **LOCAL ONLY** below apply to the local Windows thread. In a cloud session (Linux,
+claude.ai/code) these rules replace them:
+
+- **Plans.** Plan, review and progress files live in the plans repo clone
+  (`esbraun/cleverly-beta-plans`), attached to the project as a second repository. Run
+  `git -C <plans clone> pull --rebase` before you read or edit them, and commit and push after.
+  They never enter cleverly-tmle.
+- **Venv.** Build it in the cleverly-tmle clone at session start:
+  `uv venv --python 3.13 && uv pip install -e ".[dev,docs]"`. The interpreter is
+  `.venv/bin/python`.
+- **PRs.** Cloud sessions own PRs and merges for their rows. `gh pr ...`, `gh issue ...` and
+  `gh repo clone` use GraphQL, which the cloud GitHub proxy blocks (403). Use `gh api` (REST):
+
+  | task | command |
+  | --- | --- |
+  | open a PR | `gh api -X POST repos/esbraun/cleverly-tmle/pulls -f title='<title>' -f head=agent/beta-<id> -f base=main -F body=@<file>` |
+  | check mergeability | `gh api repos/esbraun/cleverly-tmle/pulls/N --jq '.mergeable, .mergeable_state'` |
+  | read CI | `gh api repos/esbraun/cleverly-tmle/commits/<sha>/check-runs --jq '.check_runs[] \| [.name, .conclusion]'` |
+  | merge | `gh api -X PUT repos/esbraun/cleverly-tmle/pulls/N/merge -f merge_method=merge` |
+  | edit a PR body | `gh api -X PATCH repos/esbraun/cleverly-tmle/pulls/N -F body=@<file>` |
+
+  The first cloud session verifies this path once on a trivial PR, including whether the admin
+  bypass of the `main` ruleset works through the proxy (HANDOFF.md P6). If the merge fails,
+  stop at a green PR; the local thread or the user merges.
+- **Limits.** 4 vCPU, 16 GB RAM, 30 GB disk; foreground commands stop at 10 minutes. Run the fast
+  suite, docs builds and any long command in the background.
+- **Studies.** Do not run a registered study; file it in TRACKER.md's study queue for the local
+  thread (HANDOFF.md section 1 gives the only exceptions).
+- **Permissions.** The Windows allow rules do not exist in the cloud. If a command is denied,
+  stop and report it.
+
 User policy (binding):
 - Be GENEROUS with natural theory extensions (roadmap "Eligibility"): when every step is a standard
   step (linearity, delta method, fixed-dimension stack, chain rule, indicator reduction, finite
@@ -18,7 +51,7 @@ User policy (binding):
 - Delivered rows LEAVE docs/roadmap.md (the file lists open work only); update cross-references.
 - Examples/notebooks show working workflows, not refusals.
 
-Environment traps (Windows, Git Bash + PowerShell):
+Environment traps (**LOCAL ONLY**: the local Windows thread, Git Bash + PowerShell):
 - Repo clone has autocrlf=true; hashed artifacts must be written/verified as LF.
 - Main checkout's `.venv` (Python 3.13) installs the MAIN checkout's src editable. If you use it from a
   worktree set `PYTHONPATH="<worktree-windows-path>/src;<worktree-windows-path>"` (from `pwd -W`, `C:/...` form)
@@ -34,21 +67,21 @@ Checks before handoff (per CLAUDE.md): `ruff format` + `ruff check` over the tre
 fast suite `pytest -q -n auto --dist loadgroup`, `python -m tests.prose` (+ `--update`, judge findings
 in tests/prose-report.md), `nox -s docs` when docs change.
 
-Plan/review files live in C:/Users/erics/Documents/Projects/cleverly-beta-plans/ and must NEVER be committed to the repo.
+Plan/review files live in the plans repo and must NEVER be committed to cleverly-tmle. **LOCAL ONLY:** its clone is at C:/Users/erics/Documents/Projects/cleverly-beta-plans/.
 Return to the orchestrator a SHORT summary (<= 25 lines); put detail in the files.
 
-Each beta worktree has its OWN venv: `<worktree>/.venv/Scripts/python.exe` (Python 3.13.7, `-e .[dev,docs]`).
-Use it (not the main checkout's venv). Created via `uv venv --python 3.13 && uv pip install -e ".[dev,docs]"`.
+**LOCAL ONLY:** each beta worktree has its OWN venv: `<worktree>/.venv/Scripts/python.exe` (Python 3.13.7, `-e .[dev,docs]`).
+Use it (not the main checkout's venv). Created via `uv venv --python 3.13 && uv pip install -e ".[dev,docs]"`. (Cloud: `.venv/bin/python`.)
 
-Run guard: declared study runs refuse unless HEAD equals a pushed upstream of its own name. Implementers may push their own agent/beta-* branch (never main, never open PRs) when a declared run needs it.
+Run guard: declared study runs refuse unless HEAD equals a pushed upstream of its own name. Implementers may push their own agent/beta-* branch (never main) when a declared run needs it. A subagent opens a PR only when its task says so; a cloud session that owns a row opens and merges that row's PR (Cloud sessions section above).
 
 CI trap (found X23, PR #261): CI runs on Linux; float.hex()/exact == pins against literal values computed on Windows differ by a few ULP. Pin with rtol=1e-12 in CI; keep bit-exact checks local-only.
 
 Memory trap (X12, 2026-10-03): the binned-density design costs ~n x bins^2 x 8 bytes; an n=100k/320-bin probe used ~81 GB and OOM'd the machine. While a study runs keep probes n <= 8k and < 4 GB RAM.
 
-Stacked-branch trap (X8 PR #263): a branch stacked on an older copy of a row's branch conflicts with main once that row merges with later commits. Before a PR, `git merge origin/main` and confirm `gh pr view <n> --json mergeable` is MERGEABLE.
+Stacked-branch trap (X8 PR #263): a branch stacked on an older copy of a row's branch conflicts with main once that row merges with later commits. Before a PR, `git merge origin/main` and confirm the PR is mergeable: **LOCAL ONLY** `gh pr view <n> --json mergeable` reads MERGEABLE; in the cloud, `gh api repos/esbraun/cleverly-tmle/pulls/<n> --jq .mergeable` reads `true`.
 
-Standing permission (user-approved 2026-10-03): pushing your OWN agent/beta-* branch is allowed (`git push -u origin agent/beta-<name>`; never main, never force). Run it as a standalone command from the worktree (not chained after `cd ... &&`) so the allow rule matches. Docs builds (nox -s docs, .venv/Scripts/sphinx-build) and `python -m tests.canonical.<study>.regenerate` are allowed too. If something is still denied, stop and report; do not work around it.
+**LOCAL ONLY** standing permission (user-approved 2026-10-03; Windows allow rules in `~/.claude/settings.json`): pushing your OWN agent/beta-* branch is allowed (`git push -u origin agent/beta-<name>`; never main, never force). Run it as a standalone command from the worktree (not chained after `cd ... &&`) so the allow rule matches. Docs builds (nox -s docs, .venv/Scripts/sphinx-build) and `python -m tests.canonical.<study>.regenerate` are allowed too. If something is still denied, stop and report; do not work around it.
 
 Provenance clarification (X27 review): Python module hashes in manifests are NOT gated; a post-run edit to a study's Python module needs no provenance-revisions row. Only container and R-runner hashes are gated and need a row.
 
@@ -66,7 +99,7 @@ RED-CELL RULE CHANGE (user, 2026-10-07; supersedes 'never change a study after a
   buying replications, weakening the law, dropping/relabelling cells, oracle substitution).
 - Finite-sample reds with no defect still go to `reporting` with an owner, declared before the repeat.
 
-CRLF trap (X12): files created on Windows can be CRLF in the worktree despite .gitattributes eol=lf; manifests then record CRLF hashes that fail Linux CI. Before any declared run: `git ls-files --eol` on every added file; normalize w/crlf to LF.
+CRLF trap (X12; **LOCAL ONLY** cause, but run the check everywhere): files created on Windows can be CRLF in the worktree despite .gitattributes eol=lf; manifests then record CRLF hashes that fail Linux CI. Before any declared run: `git ls-files --eol` on every added file; normalize w/crlf to LF.
 
 ## Calibration cells need R sized for pass probability (2026-10-07)
 
@@ -101,7 +134,7 @@ law with an estimated index, so the evidence can see the term.
 
 Cloud sessions do not load the local `~/.claude` memory, so these rules live here.
 
-- **Line endings.** The local clone uses `autocrlf=true`. The repo's `.gitattributes`
+- **Line endings.** (**LOCAL ONLY** for the CRLF risk; verify everywhere.) The local clone uses `autocrlf=true`. The repo's `.gitattributes`
   (`* text=auto eol=lf`) and `tests/studies/evidence/manifest.py`'s `write_csv` and `write_lines`
   keep hashed artifacts as LF. Verify `git ls-files --eol` before committing hashed artifacts. A
   CRLF hash passes on Windows and fails on Linux CI.
@@ -114,7 +147,7 @@ Cloud sessions do not load the local `~/.claude` memory, so these rules live her
   `tests/parallel.py:available_cores()`.
 - **Heredocs.** The Bash tool collapses `\` inside a heredoc, even with a quoted delimiter. Write
   generated sources containing doubled backslashes with the Write tool.
-- **Windows /tmp.** On the local machine, `/tmp` in Windows Python and `/tmp` in Git Bash are
+- **Windows /tmp (LOCAL ONLY).** On the local machine, `/tmp` in Windows Python and `/tmp` in Git Bash are
   different directories. Verify the destination after publishing a PR body from a temp file.
 - **Fix the pattern, not the instance.** When a review finds a defect, hunt for the same pattern
   across sibling modules. Copied scaffolding spreads blind tests.
@@ -130,7 +163,7 @@ Cloud sessions do not load the local `~/.claude` memory, so these rules live her
   yourself.
 - **Float parsing.** Compare against committed CSV artifacts with
   `pd.read_csv(path, float_precision="round_trip")`. The default parser is off by 1 ULP.
-- **Local venv trap.** Running `PYTHONPATH=.` under the main checkout's `.venv` imports the main
+- **Local venv trap (LOCAL ONLY).** Running `PYTHONPATH=.` under the main checkout's `.venv` imports the main
   checkout's `cleverly`. Use the worktree's own venv, and check `cleverly.__file__`.
 - **Regenerate once, last.** Run a long study regeneration once, after every row that could move
   its inputs has landed.
@@ -146,4 +179,34 @@ Cloud sessions do not load the local `~/.claude` memory, so these rules live her
 - **Stacked merges.**
   - Deleting a merged base branch closes the next PR, so retarget it to main first.
   - Retargeting does not run CI. Merge main into the head branch and push before merging.
-  - Main needs one approval; the user authorized `gh pr merge --merge --admin`.
+  - Main needs one approval; the user authorized the admin merge. **LOCAL ONLY:**
+    `gh pr merge --merge --admin`. Cloud: the REST merge in the Cloud sessions section.
+- **Never pipe a run into `tail` or `head`.** The pipeline's exit status is the last command's,
+  so a traceback reads as exit 0. Redirect the output to a file and check `$?`.
+- **Hashed reference files.** `manifest.json` hashes each study's `Dockerfile` and `run_*.R`
+  under `reference_sha256`. An edit to one of them must keep LF bytes (`newline="\n"` or write
+  bytes), then rewrite the manifest by re-running the study's `regenerate` (`--skip-r
+  --skip-properties` is enough). Verify the recorded digest against the staged blob
+  (`git cat-file -p :<path>`), which is what CI checks out, not against the working tree.
+  RM39a2 edits every comparator runner, so this applies to it.
+- **Check main before blaming a diff.** When a fixture-digest or other test fails, first check
+  whether main fails the same way (its latest CI run), then look at the diff.
+- **Coverage readings.** One 500-seed block can read 0.92 coverage by chance, even for an
+  oracle. Confirm an under-coverage reading on at least 3,000 disjoint draws before you narrate
+  it. A bare `HistGradientBoostingClassifier` propensity or density is miscalibrated below 10k
+  rows; use a shallow regularized booster or a degree-2 logistic `g`. Both matter for the RM40b
+  tutorial.
+- **Roadmap anchors.** A `####` heading in `docs/roadmap.md` gets no MyST anchor, because
+  `myst_heading_anchors = 3`. A link to it needs an explicit `(label)=` above the heading.
+- **Protocols on Python 3.11.** Before 3.12, a runtime-checkable Protocol `isinstance` check
+  calls `hasattr` on each member; from 3.12 it uses `inspect.getattr_static`. A member whose read
+  raises anything other than `AttributeError` breaks `isinstance` on 3.11 only. Make sure a
+  Protocol member read cannot raise.
+- **Preprint versus published, worked case.** Díaz, Williams, Hoffman and Schenck (2023), *JASA*
+  118(542): published section 5 is arXiv section 4; theorem numbers held but lemma numbers did
+  not (published Lemma 4 is arXiv Lemma 3); and the text differs (published section 5.2 Step 3
+  fluctuates "using all the data points in the sample", which the arXiv revision omits; published
+  section 5.3 Step 3 defines the SDR estimate as an influence-function average, the arXiv revision
+  as a plug-in). Read the DOI version before citing a locator. This matters for X19 and X31.
+- **Keep the tag `rm18-slopes-declaration`.** It marks the RM18 slopes pre-registration. Never
+  delete it.

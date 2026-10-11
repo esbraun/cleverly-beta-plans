@@ -117,7 +117,7 @@ designs.
 The arm-1 term is −0.0084, −0.0052 and −0.0033 at n = 1k, 4k and 16k. Arm 0 is similar and has
 the same sign, so the term nearly cancels in `ate`. The arm means `ey[a]` are the witnesses.
 
-**Results** (`_lra_runs/summary.log`). Bias/SD uses the empirical SD of `psi`. `term/SD` is the
+**Results** (`_lra_runs/summary.log`; committed copy with commands and seeds: `reviews/rm40/lra_summary.log` on `agent/beta-rm40a`, commit 4da8ce36). Bias/SD uses the empirical SD of `psi`. `term/SD` is the
 in-sample proxy of the eq. (21) term, built from the true law and the *initial* `Q̄_n`. SE
 ratio = mean SE / empirical SD. The status is `influence_curve` in every cell.
 
@@ -141,7 +141,7 @@ How to read the rows:
   from 1k to 16k. Coverage falls to 0.85 and 0.87. The SE ratio stays near 1, so the failure is
   bias, not variance. At 16k the bias matches the initial-`Q̄_n` proxy (−0.98 against −1.06). At
   smaller `n` the proxy overstates the bias. A refinement probe at n = 4k, R = 40
-  (`_lra_mar_probe_targeted.py`, `_lra_runs/sim2.log`) uses the targeted `Q̄*`, which is what the
+  (`_lra_mar_probe_targeted.py`, `_lra_runs/sim2.log`, tracked in the plans repo; RM40a does not commit it) uses the targeted `Q̄*`, which is what the
   drift reads. It gives −0.76 and −0.91 against a bias of −0.63 and −0.73, with an MC SE of about
   0.16. The `D_Y` equation's share of the term is about 0 on this law (`_lra_mar_predict2.py`).
 - **`ate`.** The slow error moves both arms' missingness the same way, so the arm terms cancel in

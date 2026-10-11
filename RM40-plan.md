@@ -468,7 +468,7 @@ Commit the investigation's simulation as `reviews/rm40/drdr_sim.py` and its summ
 
 **The audit's missing-outcome simulation (rev 2.1, decision Q8)** is committed beside it:
 `reviews/rm40/lra_mar_sim.py`, `reviews/rm40/lra_analyze.py`, `reviews/rm40/lra_summary.log`
-(the audit's `_lra_runs/summary.log`), with the same header ("a probe, not a registered study;
+(the audit's `_lra_runs/summary.log`; delivered on `agent/beta-rm40a` in commit 4da8ce36), with the same header ("a probe, not a registered study;
 `cleverly` at `572501b8`") and:
 
 | item | value |

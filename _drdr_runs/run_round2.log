@@ -1,0 +1,12 @@
+qwrong_ghgbcf n=1000 R=400 done in 299s -> _drdr_runs/qwrong_ghgbcf_n1000.csv
+qwrong_ghgbcf n=4000 R=400 done in 346s -> _drdr_runs/qwrong_ghgbcf_n4000.csv
+qwrong_ghgbcf n=16000 R=200 done in 338s -> _drdr_runs/qwrong_ghgbcf_n16000.csv
+qslow2_gwrong2 n=1000 R=400 done in 20s -> _drdr_runs/qslow2_gwrong2_n1000.csv
+qslow2_gwrong2 n=4000 R=400 done in 37s -> _drdr_runs/qslow2_gwrong2_n4000.csv
+qslow2_gwrong2 n=16000 R=300 done in 62s -> _drdr_runs/qslow2_gwrong2_n16000.csv
+qwrong_gglm n=16000 R=600 done in 172s -> _drdr_runs/qwrong_gglm_n16000_b.csv
+qwrong_gslow n=16000 R=300 done in 68s -> _drdr_runs/qwrong_gslow_n16000_b.csv
+qwrong_gknown n=4000 R=600 done in 60s -> _drdr_runs/qwrong_gknown_n4000_b.csv
+qwrong_gknown n=16000 R=400 done in 116s -> _drdr_runs/qwrong_gknown_n16000.csv
+qwrong_gglmcf n=4000 R=400 done in 115s -> _drdr_runs/qwrong_gglmcf_n4000.csv
+ALL_DONE

@@ -1,47 +1,49 @@
 # Beta roadmap tracker (orchestrator state)
 
 Goal: deliver every roadmap row required for beta, one PR each, in roadmap order.
-Per row: worktree from origin/main -> plan (opus) -> plan review (OPUS high; user stopped fable 2026-10-02) -> plan remediation (opus)
+Per row: branch from origin/main -> plan (opus) -> plan review (OPUS high; user stopped fable 2026-10-02) -> plan remediation (opus)
 -> implement (opus) -> implementation review (OPUS high) -> remediation (opus; any further follow-ups opus)
--> PR -> CI -> `gh pr merge --merge --admin` -> next row branches from the new main.
+-> PR -> CI -> merge -> next row branches from the new main.
+Merge: local thread `gh pr merge N --merge --admin`; cloud sessions use the REST merge in HANDOFF.md section 4 ("Cloud sessions"), because `gh pr` is blocked there.
 
-Plans live here (NOT in the repo): `<ID>-plan.md`, `<ID>-plan-review.md`, `<ID>-impl-review.md`, `<ID>-progress.md`.
-Shared agent brief: `AGENT-BRIEF.md`.
-Worktrees: `C:/Users/erics/Documents/Projects/cleverly-tmle-beta-<id>` on branch `agent/beta-<id>`.
+Plans live in this plans repo (esbraun/cleverly-beta-plans), NOT in cleverly-tmle: `<ID>-plan.md`, `<ID>-plan-review.md`, `<ID>-impl-review.md`, `<ID>-progress.md`.
+Shared agent brief: `AGENT-BRIEF.md`. HANDOFF.md section 4 "Cloud sessions" overrides every local-only line here.
+Branches: `agent/beta-<id>`. Local thread only: worktrees at `C:/Users/erics/Documents/Projects/cleverly-tmle-beta-<id>`; only `-rrunner`, `-rm40a` and `-x17` exist (2026-10-11); "removed" in the table means the worktree was deleted. Cloud sessions work in their own clone.
 
 | order | priority | row | status | owner | worktree/branch | PR |
 | ---: | --- | --- | --- | --- | --- | --- |
-| 1 | 0.1 | RM37 refusal texts | MERGED | - | cleverly-tmle-beta-rm37 / agent/beta-rm37 | #256 |
-| 2 | 0.2 | RM36 inference outputs without registered study | implemented+studies run (9 red cells routed finite-sample); MERGED | - | cleverly-tmle-beta-rm36 / agent/beta-rm36 | #257 |
-| 3 | 1.1 | X20 contrast and test conveniences | MERGED | - | cleverly-tmle-beta-x20 / agent/beta-x20 | #258 |
-| 4 | 1.2 | X18 natural-extension reviews | MERGED | - | cleverly-tmle-beta-x18 / agent/beta-x18 | #259 |
-| 4a | new | F4 multi-arm missing-outcome DR-TMLE (from X18 d) | MERGED | - | cleverly-tmle-beta-f4 / agent/beta-f4 | #260 |
-| 4b | new | X23 DR-TMLE observational missing outcome + missing treatment (X18 a,b) | MERGED | - | cleverly-tmle-beta-x23 / agent/beta-x23 | #261 |
-| 4c | new | F20 missing-outcome PAR/PAF (X18 e) | MERGED | - | cleverly-tmle-beta-f20 / agent/beta-f20 | #262 |
-| 4d | new | X8 stratified incremental + MSM targeting (X18 i, pulled into beta) | MERGED | - | cleverly-tmle-beta-x8 / agent/beta-x8 | #263 |
-| 4e | new | X24 clustered intervals unequal sizes/few clusters (X18 g) | MERGED | - | cleverly-tmle-beta-x24 / agent/beta-x24 | #264 |
-| 4f | new | X25 cross-fitted clustered longitudinal TMLE (X18 f) | MERGED | - | cleverly-tmle-beta-x25 / agent/beta-x25 | #265 |
-| 4f2 | new | X27 cross-fitted longitudinal MSM (added by X25 roadmap edit) | MERGED | - | cleverly-tmle-beta-x27 / agent/beta-x27 | #266 |
-| 4g | new | F1 stochastic categorical longitudinal policies (X18 c) | MERGED | - | cleverly-tmle-beta-f1 / agent/beta-f1 | #268 |
-| 5 | 1.8 | X12 MTPs beyond additive shift | MERGED #269; follow-up X12-s2 PR #275 MERGED 934fe866 (CI 9/9) | - | cleverly-tmle-beta-x12 / agent/beta-x12 | #269 |
-| 6 | 1.9 | X13 point-treatment survival | MERGED #270; follow-ups #271 (rootpin) and #274 (constant_node_plugin, per-parameter status, F31) MERGED 6996568a | - | cleverly-tmle-beta-x13 / agent/beta-x13 | #270 |
-| 0 | TOP | RM39 R-runner resilience (per-replicate isolation, resumable R phase, declared failure accounting; user request 10-07) | RM39a1 PR #277 open (cdafe2e9; step 0 no byte differences across 33 RNG runners; smoke 18/18; full suite 17628 passed); Opus impl review running; then RM39a2, RM39b | cloud (PR #277 review; R smoke/determinism checks: local) | cleverly-tmle-beta-rrunner / agent/beta-rrunner | #272, #277 |
-| 0b | TOP | RM40 DRTMLE doubly robust inference claim correction (claims wrong when one nuisance wrong; witness study) | plan rev1 written; decisions: no status change, RM39 stays 0.1, RM40 0.2, split RM40a claims / RM40b witness study + tutorial; both after X15 merges; PLAN FINAL rev2.1 (3 DR-TMLE routes, audit folded; RM40b ~2.95 CPU-h + 0.5 probes; pre-declaration arm-0 bias check); RM40a IMPLEMENTING on agent/beta-rm40a (claims, source defects, fast witnesses, probes, bootstrap harmonization) | cloud (RM40a branch pushed; RM40b study: local) | cleverly-tmle-beta-rm40a | |
-| 7 | 1.10 | X15 known treatment mechanism | MERGED #276 60048e47 (review fixes 27fe58d2; known-g bootstrap refusal on DRTMLE delta= restored; caches deleted) | - | cleverly-tmle-beta-x15 / agent/beta-x15 | #276 |
-| 8 | — | X17 OAT C-TMLE per-arm intervals (+weights, repeats) | revert + reporting declaration 2f340342; re-run PID 11928 running from 5f5e5337 (main merged; cache reused; property phase ~2.2 CPU-h); then red-set check vs EXPECTED_RED, publish, PR, post-run review | local (study queue #1) | cleverly-tmle-beta-x17 / agent/beta-x17 | |
-| 8b | new | X29 OAT C-TMLE strata + missing outcomes (added by X17 roadmap edit) | RE-SCOPE to points; rev3 replan in progress (incl. keep-or-defer recommendation) | cloud | cleverly-tmle-beta-x29 / agent/beta-x29 | |
-| 9 | — | X16 C-TMLE candidate sequences | plan remediated rev2; impl waits for X17/X29 | cloud | cleverly-tmle-beta-x16 / agent/beta-x16 | |
-| 9b | new | X30 C-TMLE0 (ctmleGlmnet type 3; added by X16 roadmap edit) | plan remediated rev2; impl waits for X16 | cloud | cleverly-tmle-beta-x30 / agent/beta-x30 | |
-| 10 | — | X4 sequential doubly robust longitudinal | plan remediated rev2; impl waits for X30 | cloud | cleverly-tmle-beta-x4 / agent/beta-x4 | |
-| 11 | — | X14 hazard-based/monotone survival | plan remediated rev2; impl waits for X4 | cloud | cleverly-tmle-beta-x14 / agent/beta-x14 | |
-| 12 | — | X19 incremental interventions over time (part a; b shipped in X12) | plan remediated rev2; impl waits for X14 | cloud | cleverly-tmle-beta-x19 / agent/beta-x19 | |
-| 12b | new | X32 repeated-outcome curves (Kim et al. 2021; added by X19 roadmap edit) | not started | | |
-| 13 | — | X22 targeting and fitting options (a-c, f-h) | plan remediated rev2; impl waits for X32 | cloud | cleverly-tmle-beta-x22 / agent/beta-x22 | |
-| 13b | new | X33 fitting options d,e,i,j + survival-node-bounds study (split from X22) | plan remediated rev2 (X22-plan.md part 2); impl after X22 | | |
-| 14 | — | X21 adaptive-propensity IPTW (+weights, clusters, strata, + X34 regimes/natural course) | N2 confirmed; USER DECISIONS 10-08: points everywhere, intervals only with known mechanism (H2), keep plug-in diagnostics with explicit wording; rev3.4 review: B1 per-fit status, B2 registry test, X3-X5; PLAN READY rev3.6 (final; budget 4-19 CPU-h); impl waits for X33 | cloud | cleverly-tmle-beta-x21 / agent/beta-x21 | |
-| 14b | new | X34 -> FOLDED INTO X21 (roadmap consolidation 10-07; plan-only; X21-plan rev3 written, Opus review running) | — | | |
-| 14c | new | X31 continuous vector components at a node (MTP; added by X12; moved into beta) | not started | | |
-| 15 | last | X26 plug-in OVB limits w/ declared parametric mechanism (X18 h) | plan remediated rev2; impl waits for X31 | cloud | cleverly-tmle-beta-x26 / agent/beta-x26 | |
+| 1 | 0.1 | RM37 refusal texts | MERGED | - | removed / agent/beta-rm37 | #256 |
+| 2 | 0.2 | RM36 inference outputs without registered study | implemented+studies run (9 red cells routed finite-sample); MERGED | - | removed / agent/beta-rm36 | #257 |
+| 3 | 1.1 | X20 contrast and test conveniences | MERGED | - | removed / agent/beta-x20 | #258 |
+| 4 | 1.2 | X18 natural-extension reviews | MERGED | - | removed / agent/beta-x18 | #259 |
+| 4a | new | F4 multi-arm missing-outcome DR-TMLE (from X18 d) | MERGED | - | removed / agent/beta-f4 | #260 |
+| 4b | new | X23 DR-TMLE observational missing outcome + missing treatment (X18 a,b) | MERGED | - | removed / agent/beta-x23 | #261 |
+| 4c | new | F20 missing-outcome PAR/PAF (X18 e) | MERGED | - | removed / agent/beta-f20 | #262 |
+| 4d | new | X8 stratified incremental + MSM targeting (X18 i, pulled into beta) | MERGED | - | removed / agent/beta-x8 | #263 |
+| 4e | new | X24 clustered intervals unequal sizes/few clusters (X18 g) | MERGED | - | removed / agent/beta-x24 | #264 |
+| 4f | new | X25 cross-fitted clustered longitudinal TMLE (X18 f) | MERGED | - | removed / agent/beta-x25 | #265 |
+| 4f2 | new | X27 cross-fitted longitudinal MSM (added by X25 roadmap edit) | MERGED | - | removed / agent/beta-x27 | #266 |
+| 4g | new | F1 stochastic categorical longitudinal policies (X18 c) | MERGED | - | removed / agent/beta-f1 | #268 |
+| 5 | 1.8 | X12 MTPs beyond additive shift | MERGED #269; follow-up X12-s2 PR #275 MERGED 934fe866 (CI 9/9) | - | removed / agent/beta-x12 | #269 |
+| 6 | 1.9 | X13 point-treatment survival | MERGED #270; follow-ups #271 (rootpin) and #274 (constant_node_plugin, per-parameter status, F31) MERGED 6996568a | - | removed / agent/beta-x13 | #270 |
+| 0 | TOP | RM39 R-runner resilience (per-replicate isolation, resumable R phase, declared failure accounting; user request 10-07) | RM39a1 PR #277 open (cdafe2e9; CI green 9/9; step 0 no byte differences across 33 RNG runners; smoke 18/18; full suite 17628 passed). Opus impl review DIED on the rate limit (2026-10-10): re-run it, remediate, merge. Then RM39a2, RM39b | cloud (PR #277 review; R smoke/determinism checks: local) | cleverly-tmle-beta-rrunner / agent/beta-rm39a1 | #272, #277 |
+| 0b | TOP | RM40 DRTMLE doubly robust inference claim correction (claims wrong when one nuisance wrong; witness study) | PLAN FINAL rev2.1 (3 DR-TMLE routes, audit folded; no status change; split RM40a claims / RM40b witness study + tutorial). RM40a PUSHED at 0c95386c (claims, source defects, fast witnesses, probes, bootstrap harmonization); targeted evidence + doc tests OWED; PR NOT OPENED. RM40b plan final (~2.95 CPU-h + 0.5 probes; pre-declaration arm-0 bias check); starts after RM40a merges | cloud (RM40a; RM40b study: local) | cleverly-tmle-beta-rm40a / agent/beta-rm40a | |
+| 7 | 1.10 | X15 known treatment mechanism | MERGED #276 60048e47 (review fixes 27fe58d2; known-g bootstrap refusal on DRTMLE delta= restored; caches deleted) | - | removed / agent/beta-x15 | #276 |
+| 8 | — | X17 OAT C-TMLE per-arm intervals (+weights, repeats) | revert + reporting declaration 2f340342; reporting re-run FINISHED (from 5f5e5337; artifacts untracked in the worktree). HELD: 43 red rows vs 41 in EXPECTED_RED (the two oracle-design joint-clause rows); hold and fix under way (X17-progress.md). Then publish, PR, post-run review | local (study queue #1) | cleverly-tmle-beta-x17 / agent/beta-x17 | |
+| 8b | new | X29 OAT C-TMLE strata + missing outcomes (added by X17 roadmap edit) | RE-SCOPE to points; rev3 replan was KILLED (rate limit 2026-10-10); X29-plan.md is still rev 2. Re-run the rev3 replan (incl. keep-or-defer recommendation), then a plan review | cloud | removed; branch: none yet | |
+| 8c | new | Plan screen: linear-remainder screen of X16, X30, X4, X14, X19, X22/X33, X26, X29 (writes PLAN-SCREEN-LINEAR-REMAINDER.md) | KILLED (rate limit 2026-10-10); re-run it before any screened row is implemented | cloud | plans repo only | |
+| 9 | — | X16 C-TMLE candidate sequences | plan remediated rev2; impl waits for X17/X29 | cloud | removed; branch: none yet | |
+| 9b | new | X30 C-TMLE0 (ctmleGlmnet type 3; added by X16 roadmap edit) | plan remediated rev2; impl waits for X16 | cloud | removed; branch: none yet | |
+| 10 | — | X4 sequential doubly robust longitudinal | plan remediated rev2; impl waits for X30 | cloud | removed; branch: none yet | |
+| 11 | — | X14 hazard-based/monotone survival | plan remediated rev2; impl waits for X4 | cloud | removed; branch: none yet | |
+| 12 | — | X19 incremental interventions over time (part a; b shipped in X12) | plan remediated rev2; impl waits for X14 | cloud | removed; branch: none yet | |
+| 12b | new | X32 repeated-outcome curves (Kim et al. 2021; added by X19 roadmap edit) | not started | cloud | branch: none yet | |
+| 13 | — | X22 targeting and fitting options (a-c, f-h) | plan remediated rev2; impl waits for X32 | cloud | removed; branch: none yet | |
+| 13b | new | X33 fitting options d,e,i,j + survival-node-bounds study (split from X22) | plan remediated rev2 (X22-plan.md part 2); impl after X22 | cloud | branch: none yet | |
+| 14 | — | X21 adaptive-propensity IPTW (+weights, clusters, strata, + X34 regimes/natural course) | N2 confirmed; USER DECISIONS 10-08: points everywhere, intervals only with known mechanism (H2), keep plug-in diagnostics with explicit wording; rev3.4 review: B1 per-fit status, B2 registry test, X3-X5; PLAN READY rev3.6 (final; budget 4-19 CPU-h); impl waits for X33 | cloud | removed; branch: none yet | |
+| 14b | new | X34 adaptive IPTW regimes + natural course | FOLDED INTO X21 (roadmap consolidation 10-07; plan-only; covered by X21-plan rev3.6) | - | - | |
+| 14c | new | X31 continuous vector components at a node (MTP; added by X12; moved into beta) | not started | cloud | branch: none yet | |
+| 15 | last | X26 plug-in OVB limits w/ declared parametric mechanism (X18 h) | plan remediated rev2; impl waits for X31 | cloud | removed; branch: none yet | |
 
 ## Log
 - 2026-10-02: tracker created; main at 8ec68865 (PR 255 merged).
@@ -104,8 +106,11 @@ Worktrees: `C:/Users/erics/Documents/Projects/cleverly-tmle-beta-<id>` on branch
 
 ## Study queue (cloud -> local thread; see HANDOFF.md section 1)
 
+The local thread runs these rows, so the `C:/Users/...` paths in the commands are local-only. It pulls the plans repo before each queue action.
+
 | # | row / study | branch @ commit | command | budget | reading | status |
 | ---: | --- | --- | --- | --- | --- | --- |
-| 1 | X17 / drtmle_oat_per_arm | agent/beta-x17 @ (fresh declaration commit, to be written) | `python -m tests.canonical.drtmle_oat_per_arm.regenerate --jobs 12 --reference-jobs 3 --cache C:/Users/erics/Documents/Projects/cleverly-beta-plans/_x17_cache` | about 2.2 CPU-h (property phase; primary and R phases from cache) | `EXPECTED_RED` corrected to 30 truth rows plus 13 property rows (HANDOFF section 3) | queued: needs the fresh declaration first |
+| 1 | X17 / drtmle_oat_per_arm | agent/beta-x17 @ (fresh declaration commit, to be written) | `python -m tests.canonical.drtmle_oat_per_arm.regenerate --jobs 12 --reference-jobs 3 --cache C:/Users/erics/Documents/Projects/cleverly-beta-plans/_x17_cache` | about 2.2 CPU-h (property phase; primary and R phases from cache) | `EXPECTED_RED` corrected to 30 truth rows plus 13 property rows (X17-progress.md) | queued: needs the fresh declaration first |
 
 - 2026-10-11: transition set up. Private plans repo esbraun/cleverly-beta-plans pushed. AGENT-BRIEF gained the durable memory rules. cloud-setup.sh written. RM40a pushed. 24 stale or merged worktrees removed. _drdr junk deleted. X17 held: 43 red rows against 41 declared (the oracle-design joint-clause rows), and results are identical to the gated run.
+- 2026-10-11: handoff validation fixes. Main is at 9e8bfefa (#273 release 0.1.2 merged 2026-10-10, tagged v0.1.2, CI green). Rows brought up to date: RM39a1 review must be re-run (died on the rate limit); RM40a pushed, tests owed, no PR; X17 re-run finished, held; X29 replan and the plan screen were killed and must be re-run. Merged local branches x12, x13, x13-rootpin and rrunner safe-deleted. Copyrighted paper texts and binaries untracked (history still holds them; user decision). Cited code, probes and small logs re-included. Cloud sessions use REST `gh api` only (HANDOFF.md section 4); the REST admin merge is unverified until P6.

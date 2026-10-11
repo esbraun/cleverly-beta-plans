@@ -1,0 +1,7 @@
+cleverly: c:\users\erics\appdata\local\temp\lra_audit\src\cleverly\__init__.py Qbar_lim: [0.0267, 0.2936, -0.6687] truth: {'ey[1]': 0.5422909862431271, 'ey[0]': 0.471775617142411, 'ate': 0.0705153691007161}
+piknown n=4000 R=150 done in 144s -> _lra_runs/sim2_piknown_4000.csv
+cleverly: c:\users\erics\appdata\local\temp\lra_audit\src\cleverly\__init__.py Qbar_lim: [0.0267, 0.2936, -0.6687] truth: {'ey[1]': 0.5422909862431271, 'ey[0]': 0.471775617142411, 'ate': 0.0705153691007161}
+piglm n=4000 R=150 done in 144s -> _lra_runs/sim2_piglm_4000.csv
+cleverly: c:\users\erics\appdata\local\temp\lra_audit\src\cleverly\__init__.py Qbar_lim: [0.0267, 0.2936, -0.6687] truth: {'ey[1]': 0.5422909862431271, 'ey[0]': 0.471775617142411, 'ate': 0.0705153691007161}
+ey[1] n 4000 R 40 bias/SD -0.625 targeted-term/SD -0.761
+ey[0] n 4000 R 40 bias/SD -0.728 targeted-term/SD -0.907
