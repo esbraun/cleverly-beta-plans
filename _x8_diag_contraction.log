@@ -1,0 +1,8 @@
+              replicates  standardized_bias  se_ratio  coverage
+estimand arm                                                   
+ate      C         200.0             0.4280    0.9500     0.910
+         M         200.0             0.2455    0.9611     0.935
+ate[V=0] C         200.0             0.3330    1.0437     0.940
+ate[V=1] C         200.0             0.1062    0.9273     0.940
+ate[V=2] C         200.0             0.3493    1.0068     0.930
+EXIT 0

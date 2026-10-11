@@ -1,0 +1,16 @@
+canonical-ltmle: 25 rows, max abs diff 0.0
+weighted-ltmle: 25 rows, max abs diff 1.1102230246251565e-16
+canonical-categorical-ltmle: 45 rows, max abs diff 8.881784197001252e-16
+longitudinal-msm: 10 rows, max abs diff 1.6653345369377348e-15
+cross-fitted-longitudinal-msm: 10 rows, max abs diff 0.0
+canonical-ltmle-crossfit: 25 rows, max abs diff 1.6653345369377348e-16
+weighted-ltmle-crossfit: 25 rows, max abs diff 1.1102230246251565e-16
+canonical-categorical-ltmle-crossfit: 45 rows, max abs diff 2.7755575615628914e-16
+canonical-ltmle-survival: 40 rows, max abs diff 0.0
+canonical-ltmle-survival-crossfit: 40 rows, max abs diff 1.1102230246251565e-16
+canonical-ltmle-competing: 80 rows, max abs diff 0.0
+canonical-ltmle-competing-crossfit: 80 rows, max abs diff 0.0
+clustered-cross-fitted-ltmle: 25 rows, max abs diff 0.0
+few-cluster-cross-fitted-ltmle: 25 rows, max abs diff 0.0
+shift-policies: 25 rows, max abs diff 4.440892098500626e-16
+max abs diff over every study: 1.6653345369377348e-15

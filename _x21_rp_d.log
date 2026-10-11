@@ -1,0 +1,2 @@
+correct c=0.0 n=3000 arm=0 bias/sd os=-0.003 t=-0.001 se/sd os=0.998 t=0.998 oracle_se/sd_t=0.997 cov os=0.954 t=0.954 L2(g_n-g0)=0.0146 L2(g*-g0)=0.0147 rounds=3.9 max=7
+correct c=0.0 n=3000 arm=1 bias/sd os=-0.000 t=-0.000 se/sd os=1.023 t=1.023 oracle_se/sd_t=1.024 cov os=0.956 t=0.956 L2(g_n-g0)=0.0146 L2(g*-g0)=0.0146 rounds=1.7 max=3

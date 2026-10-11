@@ -1,0 +1,3 @@
+R=1800: P(SE band) 0.90, P(coverage band) 0.99, P(both) 0.90
+R=2000: P(SE band) 0.93, P(coverage band) 1.00, P(both) 0.93
+R=2200: P(SE band) 0.96, P(coverage band) 1.00, P(both) 0.96

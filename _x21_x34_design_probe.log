@@ -1,0 +1,14 @@
+regime d(W)=1{W1>0} on law P: psi_d=0.519012 sd=0.8381 L2(Q-Qr)=0.2442
+  n= 1000 bias=-0.05800 disp=-2.189 P(detect)=1.000
+  n= 2000 bias=-0.04734 disp=-2.526 P(detect)=1.000
+  n= 3000 bias=-0.04193 disp=-2.740 P(detect)=1.000
+  n= 4000 bias=-0.03843 disp=-2.900 P(detect)=1.000
+  n= 6000 bias=-0.03394 disp=-3.137 P(detect)=1.000
+  n= 8000 bias=-0.03105 disp=-3.314 P(detect)=1.000
+natural course on law C l1: psi=0.494000 sd=0.7719 (Qr_0 = Q_0)
+  n= 1000 bias=-0.06957 disp=-2.850 P(detect)=1.000
+  n= 2000 bias=-0.05710 disp=-3.308 P(detect)=1.000
+  n= 3000 bias=-0.05070 disp=-3.598 P(detect)=1.000
+  n= 4000 bias=-0.04655 disp=-3.814 P(detect)=1.000
+  n= 6000 bias=-0.04121 disp=-4.135 P(detect)=1.000
+  n= 8000 bias=-0.03775 disp=-4.375 P(detect)=1.000

@@ -1,0 +1,38 @@
+== A. PD truths, curve SDs (cubic basis limit), separations
+  truths never=0.500000, always=0.536965, d=0.601005, s=0.562007
+  curve SDs never=0.7481, always=0.8033, d=0.8045, s=0.7925
+  n=2000: d-never 159 MCSE (5.61 per-replicate SD); d-always 101 MCSE (3.56 per-replicate SD); s-never 99 MCSE (3.50 per-replicate SD); s-always 39 MCSE (1.39 per-replicate SD); d-s 61 MCSE (2.17 per-replicate SD)
+  n=3000: d-never 194 MCSE (6.88 per-replicate SD); d-always 123 MCSE (4.36 per-replicate SD); s-never 121 MCSE (4.29 per-replicate SD); s-always 48 MCSE (1.71 per-replicate SD); d-s 75 MCSE (2.66 per-replicate SD)
+== B. sqrt(n) x targeted population remainder / curve SD (cubic basis)
+  scaled     n=     2,000: never -0.0009, d +0.0063, s +0.0012
+  scaled     n=     3,000: never -0.0007, d +0.0064, s +0.0011
+  scaled     n=    20,000: never -0.0003, d +0.0075, s +0.0007
+  scaled     n=   200,000: never -0.0001, d +0.0096, s +0.0003
+  scaled     n= 2,000,000: never -0.0001, d +0.0132, s -0.0001
+  scaled     n=20,000,000: never -0.0001, d +0.0188, s -0.0005
+  undirected n=     2,000: never -0.0403, d -0.2543, s -0.0503
+  undirected n=     3,000: never -0.0371, d -0.2825, s -0.0592
+  undirected n=    20,000: never -0.0261, d -0.4359, s -0.1186
+  undirected n=   200,000: never -0.0175, d -0.6659, s -0.2227
+  undirected n= 2,000,000: never -0.0118, d -0.9777, s -0.3654
+  undirected n=20,000,000: never -0.0080, d -1.4282, s -0.5640
+== C. reported (Theorem 1) curve SD / true first-order SD, correct GLM for g
+  law P (kappa=0), Qr basis degree 3: never 0.7481/0.7481=1.000, always 0.7624/0.7624=1.000, d 0.8381/0.7950=1.054, s 0.7241/0.6335=1.143
+  law P (kappa=0), Qr basis degree 9: never 0.7481/0.7481=1.000, always 0.7624/0.7624=1.000, d 0.8381/0.7950=1.054, s 0.7241/0.6335=1.143
+  law PD (kappa=1), Qr basis degree 3: never 0.7481/0.7481=1.000, always 0.8033/0.7579=1.060, d 0.8045/0.7897=1.019, s 0.7925/0.6401=1.238
+  law PD (kappa=1), Qr basis degree 9: never 0.7481/0.7481=1.000, always 0.8032/0.7579=1.060, d 0.8039/0.7891=1.019, s 0.7923/0.6399=1.238
+  PD contrasts, reported/true SD: ey_regime[d] 1.019, ey_regime[s] 1.238, ate_regime[d] = d - never 1.020, ate_regime[s] = s - never 1.262
+== D. Monte Carlo, PD, n = 2,000, in sample, R = 400 per learner
+  correct     d: bias/SD +0.022, mean SE / empirical SD 0.989, coverage 0.953
+  correct     s: bias/SD -0.004, mean SE / empirical SD 1.222, coverage 0.990
+  rate_scaled d: bias/SD +0.014, mean SE / empirical SD 1.076, coverage 0.960
+  rate_scaled s: bias/SD -0.003, mean SE / empirical SD 1.320, coverage 0.988
+== E. cross-fitted cluster gaps (10 folds, saturated factor fits, 200 draws)
+  MA n=2000 arm 0: smallest gap 0.439 (W=2 vs W=1), fold-to-fold SD of those cells 0.065/0.052, gap / (5 x larger SD) = 1.35
+  MA n=2000 arm 1: smallest gap 0.136 (W=2 vs W=1), fold-to-fold SD of those cells 0.047/0.044, gap / (5 x larger SD) = 0.58
+  CN n=2000 pi: gap 0.251 (W=0, A=0 vs A=1), fold-to-fold SD 0.033/0.037, gap / (5 x larger SD) = 1.34
+  CN n=2000 ey0 composite: smallest gap 0.348 (W=0 vs W=1), fold-to-fold SD 0.031/0.036, gap / (5 x larger SD) = 1.93
+  MA n=3000 arm 0: smallest gap 0.439 (W=2 vs W=1), fold-to-fold SD of those cells 0.052/0.043, gap / (5 x larger SD) = 1.69
+  MA n=3000 arm 1: smallest gap 0.136 (W=2 vs W=1), fold-to-fold SD of those cells 0.039/0.037, gap / (5 x larger SD) = 0.71
+  CN n=3000 pi: gap 0.251 (W=0, A=0 vs A=1), fold-to-fold SD 0.026/0.030, gap / (5 x larger SD) = 1.65
+  CN n=3000 ey0 composite: smallest gap 0.348 (W=0 vs W=1), fold-to-fold SD 0.025/0.028, gap / (5 x larger SD) = 2.48

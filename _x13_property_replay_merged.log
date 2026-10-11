@@ -1,0 +1,7 @@
+canonical-ltmle: 11 specs, 24 rows, unmatched 0, max abs diff estimate 0.0 se 0.0, triggers {'constant_target': 0, 'constant_fold': 0}
+longitudinal-msm: 12 specs, 22 rows, unmatched 0, max abs diff estimate 0.0 se 0.0, triggers {'constant_target': 0, 'constant_fold': 0}
+canonical-ltmle-crossfit: 13 specs, 24 rows, unmatched 0, max abs diff estimate 0.0 se 0.0, triggers {'constant_target': 0, 'constant_fold': 0}
+canonical-ltmle-survival: 11 specs, 38 rows, unmatched 0, max abs diff estimate 0.0 se 0.0, triggers {'constant_target': 0, 'constant_fold': 0}
+canonical-ltmle-survival-crossfit: 13 specs, 38 rows, unmatched 0, max abs diff estimate 0.0 se 0.0, triggers {'constant_target': 0, 'constant_fold': 0}
+canonical-ltmle-competing: 11 specs, 26 rows, unmatched 0, max abs diff estimate 0.0 se 0.0, triggers {'constant_target': 0, 'constant_fold': 0}
+worst over all: 0.0; triggers total {'constant_target': 0, 'constant_fold': 0}

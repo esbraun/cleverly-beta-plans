@@ -1,0 +1,351 @@
+--replicates 2 is not the declared 1600, so the property study is skipped
+regenerating policies at a held baseline treatment: 2 x n=2000
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.12kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN install2.r --error --skipinstalled       nnls cli R6 generics future progressr data.table checkmate SuperLearner isotone lifecycle       collapse S7     && Rscript -e "download.file('https://cran.r-project.org/src/contrib/Archive/ife/ife_0.2.3.tar.gz', '/tmp/ife.tar.gz', mode = 'wb')"     && echo "b6be1e9ba514db95118e425d2f78deabb2c9f745f44f35a301ff9b5f266d5ed2  /tmp/ife.tar.gz" | sha256sum -c -     && R CMD INSTALL /tmp/ife.tar.gz     && Rscript -e "download.file('https://github.com/nt-williams/lmtp/archive/f04a2b47f46debc515ce4ae778e05ebfde922c44.tar.gz', '/tmp/lmtp.tar.gz', mode = 'wb')"     && echo "fd49d9f291d4ddabb78c36d152b25aaa234a7204b645b9921f998c152e3d2ba5  /tmp/lmtp.tar.gz" | sha256sum -c -     && R CMD INSTALL /tmp/lmtp.tar.gz     && Rscript -e "stopifnot(as.character(packageVersion('ife')) == '0.2.3', as.character(packageVersion('lmtp')) == '1.5.4')"     && rm /tmp/ife.tar.gz /tmp/lmtp.tar.gz
+#5 CACHED
+
+#6 [3/3] WORKDIR /work
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:7003bcf60d82c44147072e16fb481ce72dfc23a3830d2534842bfc878f37f217 done
+#7 exporting config sha256:eae00985868ced4b35c62705eced7ee0440c92ef1aeda9d57521d13da2353eab done
+#7 exporting attestation manifest sha256:9a6236898b9a2e62bcd39be04cec3cdab202cc4d93a9288889817b6cf8ee6594 0.0s done
+#7 exporting manifest list sha256:8c3c9831e8d6902f5938d1ee48c9ed5d658d69c16c47a682c1c854e1040e441a 0.0s done
+#7 naming to docker.io/library/cleverly-lmtp-crossfit:1.5.4 done
+#7 unpacking to docker.io/library/cleverly-lmtp-crossfit:1.5.4 0.0s done
+#7 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/wzuyv447466wqkrtvt869ot4p
+fitting 2 samples on 2 cores
+Loading required package: nnls
+completed 1/2 samples
+completed 2/2 samples
+lmtp 1.5.4
+R R version 4.5.2 (2025-10-31)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:222: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:225: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:228: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:222: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:225: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:228: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:222: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:225: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:228: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:222: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:225: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:228: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:222: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:225: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:228: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:222: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:225: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:228: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:222: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:225: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:228: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:222: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:225: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:228: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:222: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:225: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:228: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:222: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:225: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:228: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:222: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:225: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:228: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:222: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:225: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:228: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:222: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:225: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:228: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:222: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:225: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:228: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:222: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:225: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:228: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:222: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:225: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:228: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:222: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:225: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:228: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:222: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:225: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\studies\evidence\comparison.py:228: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+            implementation scenario                                                estimand  replicates  confidence_level inference_scale      bias  bias_ci_lower  bias_ci_upper  bias_margin  standardized_bias  bias_equivalent  coverage  coverage_ci_lower  coverage_ci_upper  coverage_floor  coverage_valid  over_covered     se_ratio  se_ratio_ci_lower  se_ratio_ci_upper  se_ratio_resolution  se_ratio_margin_lower  se_ratio_margin_upper  se_calibrated  passed
+cleverly-held-policy-ltmle      mtp ate_regimen[baseline minus one vs natural course @ t=1]           2              0.99        identity -0.000382      -0.405306       0.404542 2.248972e-03      -4.244035e-02            False       1.0           0.070711                1.0             0.9           False         False 6.100064e-01       6.100064e-01                NaN         3.899936e-01                    0.8                    1.2          False   False
+cleverly-held-policy-ltmle      mtp ate_regimen[baseline minus one vs natural course @ t=3]           2              0.99        identity  0.003549      -0.169398       0.176497 9.605613e-04       9.237595e-01            False       1.0           0.070711                1.0             0.9           False         False 2.159934e+00       2.159934e+00                NaN         1.159934e+00                    0.8                    1.2          False   False
+cleverly-held-policy-ltmle      mtp ate_regimen[baseline minus one vs natural course @ t=5]           2              0.99        identity  0.001436      -0.072026       0.074897 4.080095e-04       8.797975e-01            False       1.0           0.070711                1.0             0.9           False         False 5.609246e+00       5.609246e+00                NaN         4.609246e+00                    0.8                    1.2          False   False
+cleverly-held-policy-ltmle      mtp                  risk_regimen[baseline minus one @ t=1]           2              0.99        identity  0.005719      -0.082697       0.094135 4.910672e-04       2.911554e+00            False       1.0           0.070711                1.0             0.9           False         False 4.707176e+00       4.707176e+00                NaN         3.707176e+00                    0.8                    1.2          False   False
+cleverly-held-policy-ltmle      mtp                  risk_regimen[baseline minus one @ t=3]           2              0.99        identity  0.010328      -0.419587       0.440242 2.387772e-03       1.081308e+00            False       1.0           0.070711                1.0             0.9           False         False 1.467488e+00       1.467488e+00                NaN         4.674881e-01                    0.8                    1.2          False   False
+cleverly-held-policy-ltmle      mtp                  risk_regimen[baseline minus one @ t=5]           2              0.99        identity  0.008778      -0.540419       0.557976 3.050277e-03       7.194611e-01            False       1.0           0.070711                1.0             0.9           False         False 1.253640e+00       1.253640e+00                NaN         2.536395e-01                    0.8                    1.2          False   False
+cleverly-held-policy-ltmle      mtp                      risk_regimen[natural course @ t=1]           2              0.99        identity  0.006101      -0.487239       0.499441 2.740039e-03       5.566402e-01            False       1.0           0.070711                1.0             0.9           False         False 6.309343e-01       6.309343e-01                NaN         3.690657e-01                    0.8                    1.2          False   False
+cleverly-held-policy-ltmle      mtp                      risk_regimen[natural course @ t=3]           2              0.99        identity  0.006778      -0.250189       0.263745 1.427210e-03       1.187343e+00            False       1.0           0.070711                1.0             0.9           False         False 1.865431e+00       1.865431e+00                NaN         8.654314e-01                    0.8                    1.2          False   False
+cleverly-held-policy-ltmle      mtp                      risk_regimen[natural course @ t=5]           2              0.99        identity  0.007342      -0.468394       0.483078 2.642267e-03       6.947025e-01            False       1.0           0.070711                1.0             0.9           False         False 1.145761e+00       1.145761e+00                NaN         1.457607e-01                    0.8                    1.2          False   False
+cleverly-held-policy-ltmle   policy    ate_regimen[baseline policy vs natural course @ t=1]           2              0.99        identity -0.002195      -0.081833       0.077442 4.423117e-04      -1.240812e+00            False       1.0           0.070711                1.0             0.9           False         False 2.395148e+00       2.395148e+00                NaN         1.395148e+00                    0.8                    1.2          False   False
+cleverly-held-policy-ltmle   policy    ate_regimen[baseline policy vs natural course @ t=3]           2              0.99        identity  0.003970      -0.099523       0.107464 5.748089e-04       1.726797e+00            False       1.0           0.070711                1.0             0.9           False         False 2.741457e+00       2.741457e+00                NaN         1.741457e+00                    0.8                    1.2          False   False
+cleverly-held-policy-ltmle   policy    ate_regimen[baseline policy vs natural course @ t=5]           2              0.99        identity -0.001774      -0.060327       0.056778 3.252032e-04      -1.364021e+00            False       1.0           0.070711                1.0             0.9           False         False 5.400117e+00       5.400117e+00                NaN         4.400117e+00                    0.8                    1.2          False   False
+cleverly-held-policy-ltmle   policy                     risk_regimen[baseline policy @ t=1]           2              0.99        identity  0.002396      -0.077241       0.082034 4.423117e-04       1.354402e+00            False       1.0           0.070711                1.0             0.9           False         False 4.307172e+00       4.307172e+00                NaN         3.307172e+00                    0.8                    1.2          False   False
+cleverly-held-policy-ltmle   policy                     risk_regimen[baseline policy @ t=3]           2              0.99        identity  0.004192      -0.013452       0.021835 9.799288e-05       1.069431e+01            False       1.0           0.070711                1.0             0.9           False         False 3.109441e+01       3.109441e+01                NaN         3.009441e+01                    0.8                    1.2          False   False
+cleverly-held-policy-ltmle   policy                     risk_regimen[baseline policy @ t=5]           2              0.99        identity -0.001001      -0.653583       0.651581 3.624480e-03      -6.906678e-02            False       1.0           0.070711                1.0             0.9           False         False 9.740543e-01       9.740543e-01                NaN         2.594567e-02                    0.8                    1.2          False   False
+cleverly-held-policy-ltmle   policy                      risk_regimen[natural course @ t=1]           2              0.99        identity  0.004592       0.004592       0.004592 1.643691e-16       6.983638e+12            False       1.0           0.070711                1.0             0.9           False         False 1.085140e+13       1.085140e+13                NaN         1.085140e+13                    0.8                    1.2          False   False
+cleverly-held-policy-ltmle   policy                      risk_regimen[natural course @ t=3]           2              0.99        identity  0.000222      -0.085628       0.086072 4.768160e-04       1.161633e-01            False       1.0           0.070711                1.0             0.9           False         False 5.671070e+00       5.671070e+00                NaN         4.671070e+00                    0.8                    1.2          False   False
+cleverly-held-policy-ltmle   policy                      risk_regimen[natural course @ t=5]           2              0.99        identity  0.000773      -0.593257       0.594803 3.299277e-03       5.857430e-02            False       1.0           0.070711                1.0             0.9           False         False 9.224985e-01       9.224985e-01                NaN         7.750149e-02                    0.8                    1.2          False   False
+                      lmtp      mtp ate_regimen[baseline minus one vs natural course @ t=1]           2              0.99        identity -0.000382      -0.405306       0.404542 2.248972e-03      -4.244036e-02            False       1.0           0.070711                1.0             0.9           False         False 6.100064e-01       6.100064e-01                NaN         3.899936e-01                    0.8                    1.2          False   False
+                      lmtp      mtp ate_regimen[baseline minus one vs natural course @ t=3]           2              0.99        identity  0.003641      -0.167085       0.174366 9.482192e-04       9.598829e-01            False       1.0           0.070711                1.0             0.9           False         False 2.188012e+00       2.188012e+00                NaN         1.188012e+00                    0.8                    1.2          False   False
+                      lmtp      mtp ate_regimen[baseline minus one vs natural course @ t=5]           2              0.99        identity  0.001432      -0.068974       0.071839 3.910423e-04       9.157228e-01            False       1.0           0.070711                1.0             0.9           False         False 5.852098e+00       5.852098e+00                NaN         4.852098e+00                    0.8                    1.2          False   False
+                      lmtp      mtp                  risk_regimen[baseline minus one @ t=1]           2              0.99        identity  0.005719      -0.082697       0.094135 4.910672e-04       2.911554e+00            False       1.0           0.070711                1.0             0.9           False         False 4.707177e+00       4.707177e+00                NaN         3.707177e+00                    0.8                    1.2          False   False
+                      lmtp      mtp                  risk_regimen[baseline minus one @ t=3]           2              0.99        identity  0.010425      -0.416856       0.437707 2.373147e-03       1.098275e+00            False       1.0           0.070711                1.0             0.9           False         False 1.476566e+00       1.476566e+00                NaN         4.765659e-01                    0.8                    1.2          False   False
+                      lmtp      mtp                  risk_regimen[baseline minus one @ t=5]           2              0.99        identity  0.008840      -0.537288       0.554968 3.033228e-03       7.286354e-01            False       1.0           0.070711                1.0             0.9           False         False 1.260633e+00       1.260633e+00                NaN         2.606327e-01                    0.8                    1.2          False   False
+                      lmtp      mtp                      risk_regimen[natural course @ t=1]           2              0.99        identity  0.006101      -0.487239       0.499441 2.740039e-03       5.566402e-01            False       1.0           0.070711                1.0             0.9           False         False 6.309343e-01       6.309343e-01                NaN         3.690657e-01                    0.8                    1.2          False   False
+                      lmtp      mtp                      risk_regimen[natural course @ t=3]           2              0.99        identity  0.006785      -0.249771       0.263341 1.424928e-03       1.190369e+00            False       1.0           0.070711                1.0             0.9           False         False 1.868425e+00       1.868425e+00                NaN         8.684255e-01                    0.8                    1.2          False   False
+                      lmtp      mtp                      risk_regimen[natural course @ t=5]           2              0.99        identity  0.007408      -0.468313       0.483130 2.642186e-03       7.009466e-01            False       1.0           0.070711                1.0             0.9           False         False 1.145836e+00       1.145836e+00                NaN         1.458363e-01                    0.8                    1.2          False   False
+                      lmtp   policy    ate_regimen[baseline policy vs natural course @ t=1]           2              0.99        identity -0.002222      -0.079282       0.074838 4.279955e-04      -1.297699e+00            False       1.0           0.070711                1.0             0.9           False         False 2.474458e+00       2.474458e+00                NaN         1.474458e+00                    0.8                    1.2          False   False
+                      lmtp   policy    ate_regimen[baseline policy vs natural course @ t=3]           2              0.99        identity  0.003936      -0.101820       0.109691 5.873720e-04       1.675147e+00            False       1.0           0.070711                1.0             0.9           False         False 2.681798e+00       2.681798e+00                NaN         1.681798e+00                    0.8                    1.2          False   False
+                      lmtp   policy    ate_regimen[baseline policy vs natural course @ t=5]           2              0.99        identity -0.001798      -0.054804       0.051208 2.943975e-04      -1.526848e+00            False       1.0           0.070711                1.0             0.9           False         False 5.970995e+00       5.970995e+00                NaN         4.970995e+00                    0.8                    1.2          False   False
+                      lmtp   policy                     risk_regimen[baseline policy @ t=1]           2              0.99        identity  0.002370      -0.074690       0.079430 4.279955e-04       1.384325e+00            False       1.0           0.070711                1.0             0.9           False         False 4.450957e+00       4.450957e+00                NaN         3.450957e+00                    0.8                    1.2          False   False
+                      lmtp   policy                     risk_regimen[baseline policy @ t=3]           2              0.99        identity  0.004153      -0.014438       0.022743 1.032540e-04       1.005419e+01            False       1.0           0.070711                1.0             0.9           False         False 2.951265e+01       2.951265e+01                NaN         2.851265e+01                    0.8                    1.2          False   False
+                      lmtp   policy                     risk_regimen[baseline policy @ t=5]           2              0.99        identity -0.001063      -0.651692       0.649566 3.613631e-03      -7.354703e-02            False       1.0           0.070711                1.0             0.9           False         False 9.770422e-01       9.770422e-01                NaN         2.295777e-02                    0.8                    1.2          False   False
+                      lmtp   policy                      risk_regimen[natural course @ t=1]           2              0.99        identity  0.004592       0.004592       0.004592 4.573037e-12       2.510135e+08            False       1.0           0.070711                1.0             0.9           False         False 3.900762e+08       3.900762e+08                NaN         3.900762e+08                    0.8                    1.2          False   False
+                      lmtp   policy                      risk_regimen[natural course @ t=3]           2              0.99        identity  0.000217      -0.086948       0.087381 4.841179e-04       1.119586e-01            False       1.0           0.070711                1.0             0.9           False         False 5.585544e+00       5.585544e+00                NaN         4.585544e+00                    0.8                    1.2          False   False
+                      lmtp   policy                      risk_regimen[natural course @ t=5]           2              0.99        identity  0.000735      -0.596888       0.598358 3.319234e-03       5.535266e-02            False       1.0           0.070711                1.0             0.9           False         False 9.169913e-01       9.169913e-01                NaN         8.300873e-02                    0.8                    1.2          False   False
+scenario                                                estimand                    subject reference  paired_replicates  dropped_replications  confidence_level  mean_difference    paired_se  paired_ci_lower  paired_ci_upper  mean_margin  margin_utilization  paired_similarity  rmse_ratio  rmse_ratio_upper  rmse_noninferiority_margin  coverage_difference  subject_coverage_shortfall  coverage_difference_lower  coverage_noninferiority_margin  se_comparable  se_ratio_difference  subject_calibration_excess  calibration_excess_upper  calibration_excess_resolution  calibration_resolved  calibration_noninferiority_margin  rmse_screen  coverage_shortfall_screen  subject_valid  reference_valid  coverage_superior  subject_not_inferior comparison_conclusion  passed
+     mtp ate_regimen[baseline minus one vs natural course @ t=1] cleverly-held-policy-ltmle      lmtp                  2                     0              0.99     4.565901e-11 7.495907e-11    -4.725991e-09     4.817309e-09 1.349383e-03        3.383696e-08               True    1.000000          1.000000                         1.1                  0.0                         0.0                        0.0                          -0.025           True         7.186955e-09                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+     mtp ate_regimen[baseline minus one vs natural course @ t=3] cleverly-held-policy-ltmle      lmtp                  2                     0              0.99    -9.140742e-05 3.490854e-05    -2.313571e-03     2.130757e-03 5.726461e-04        1.596229e-01              False    0.988471          0.991064                         1.1                  0.0                         0.0                        0.0                          -0.025           True         2.807720e-02                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+     mtp ate_regimen[baseline minus one vs natural course @ t=5] cleverly-held-policy-ltmle      lmtp                  2                     0              0.99     3.517274e-06 4.799028e-05    -3.051388e-03     3.058422e-03 2.397696e-04        1.466939e-02              False    1.017939          1.020292                         1.1                  0.0                         0.0                        0.0                          -0.025           True         2.428515e-01                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+     mtp                  risk_regimen[baseline minus one @ t=1] cleverly-held-policy-ltmle      lmtp                  2                     0              0.99    -1.479680e-11 1.450242e-11    -9.379736e-10     9.083800e-10 2.946403e-04        5.021986e-08               True    1.000000          1.000000                         1.1                  0.0                         0.0                        0.0                          -0.025           True         4.914647e-08                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+     mtp                  risk_regimen[baseline minus one @ t=3] cleverly-held-policy-ltmle      lmtp                  2                     0              0.99    -9.781174e-05 4.136443e-05    -2.730937e-03     2.535313e-03 1.428282e-03        6.848208e-02              False    0.995198          0.996706                         1.1                  0.0                         0.0                        0.0                          -0.025           True         9.077826e-03                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+     mtp                  risk_regimen[baseline minus one @ t=5] cleverly-held-policy-ltmle      lmtp                  2                     0              0.99    -6.224807e-05 4.822080e-05    -3.131827e-03     3.007331e-03 1.825059e-03        3.410744e-02              False    0.999120          0.999195                         1.1                  0.0                         0.0                        0.0                          -0.025           True         6.993143e-03                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+     mtp                      risk_regimen[natural course @ t=1] cleverly-held-policy-ltmle      lmtp                  2                     0              0.99    -6.045556e-11 6.045670e-11    -3.908932e-09     3.788021e-09 1.644023e-03        3.677294e-08               True    1.000000          1.000000                         1.1                  0.0                         0.0                        0.0                          -0.025           True         4.921836e-09                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+     mtp                      risk_regimen[natural course @ t=3] cleverly-held-policy-ltmle      lmtp                  2                     0              0.99    -6.404322e-06 6.455889e-06    -4.173652e-04     4.045566e-04 8.556417e-04        7.484818e-03               True    0.999721          1.000005                         1.1                  0.0                         0.0                        0.0                          -0.025           True         2.994007e-03                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+     mtp                      risk_regimen[natural course @ t=5] cleverly-held-policy-ltmle      lmtp                  2                     0              0.99    -6.576534e-05 2.305195e-07    -8.043946e-05    -5.109122e-05 1.585336e-03        4.148354e-02               True    0.995626          2.013676                         1.1                  0.0                         0.0                        0.0                          -0.025           True         7.559032e-05                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+  policy    ate_regimen[baseline policy vs natural course @ t=1] cleverly-held-policy-ltmle      lmtp                  2                     0              0.99     2.633373e-05 4.049241e-05    -2.551281e-03     2.603949e-03 2.611275e-04        1.008463e-01              False    0.998700          1.004125                         1.1                  0.0                         0.0                        0.0                          -0.025           True         7.931029e-02                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+  policy    ate_regimen[baseline policy vs natural course @ t=3] cleverly-held-policy-ltmle      lmtp                  2                     0              0.99     3.457469e-05 3.553382e-05    -2.227393e-03     2.296542e-03 3.486746e-04        9.916033e-02              False    1.004280          1.030825                         1.1                  0.0                         0.0                        0.0                          -0.025           True         5.965897e-02                5.965897e-02                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+  policy    ate_regimen[baseline policy vs natural course @ t=5] cleverly-held-policy-ltmle      lmtp                  2                     0              0.99     2.366512e-05 8.713165e-05    -5.522852e-03     5.570182e-03 1.861098e-04        1.271568e-01              False    1.008643          1.024125                         1.1                  0.0                         0.0                        0.0                          -0.025           True         5.708771e-01                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+  policy                     risk_regimen[baseline policy @ t=1] cleverly-held-policy-ltmle      lmtp                  2                     0              0.99     2.633351e-05 4.049243e-05    -2.551282e-03     2.603949e-03 2.611275e-04        1.008454e-01              False    1.015774          1.018664                         1.1                  0.0                         0.0                        0.0                          -0.025           True         1.437850e-01                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+  policy                     risk_regimen[baseline policy @ t=3] cleverly-held-policy-ltmle      lmtp                  2                     0              0.99     3.932418e-05 1.488083e-05    -9.079408e-04     9.865892e-04 6.039471e-05        6.511196e-01              False    1.009181          1.014041                         1.1                  0.0                         0.0                        0.0                          -0.025           True         1.581763e+00                1.581763e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+  policy                     risk_regimen[baseline policy @ t=5] cleverly-held-policy-ltmle      lmtp                  2                     0              0.99     6.176275e-05 3.068436e-05    -1.891504e-03     2.015029e-03 2.171436e-03        2.844328e-02               True    1.002368          1.010095                         1.1                  0.0                         0.0                        0.0                          -0.025           True         2.987902e-03                2.987902e-03                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+  policy                      risk_regimen[natural course @ t=1] cleverly-held-policy-ltmle      lmtp                  2                     0              0.99    -2.231358e-10 1.293404e-11    -1.046474e-09     6.002028e-10 1.940175e-12        1.150081e+02              False    1.000000          1.000000                         1.1                  0.0                         0.0                        0.0                          -0.025           True         1.085101e+13                1.085101e+13                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+  policy                      risk_regimen[natural course @ t=3] cleverly-held-policy-ltmle      lmtp                  2                     0              0.99     4.749484e-06 2.065299e-05    -1.309953e-03     1.319452e-03 2.882885e-04        1.647476e-02              False    0.985838          0.989973                         1.1                  0.0                         0.0                        0.0                          -0.025           True         8.552625e-02                8.552625e-02                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+  policy                      risk_regimen[natural course @ t=5] cleverly-held-policy-ltmle      lmtp                  2                     0              0.99     3.809763e-05 5.644729e-05    -3.555153e-03     3.631348e-03 1.985562e-03        1.918733e-02              False    0.994350          0.998187                         1.1                  0.0                         0.0                        0.0                          -0.025           True         5.507243e-03                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+primary-only probe: no property artefacts or publishable manifest were written

@@ -1,0 +1,2 @@
+A equal40 J100 rademacher ate_regimen[always vs never]: kept 300/300 fails 0 cluster/SD 1.021 iid/SD 0.553 (73s)
+A equal40 J100 rademacher ate_regimen[treat then continue if l2 positive vs never]: kept 300/300 fails 0 cluster/SD 1.019 iid/SD 0.566 (73s)

@@ -1,0 +1,4 @@
+canonical_mar_tmle: 24 values compared, largest |difference| 0.000e+00
+canonical_mar_drtmle: 24 values compared, largest |difference| 0.000e+00
+canonical_drtmle: 72 values compared, largest |difference| 9.714e-17
+canonical_multi_arm_drtmle: 72 values compared, largest |difference| 0.000e+00

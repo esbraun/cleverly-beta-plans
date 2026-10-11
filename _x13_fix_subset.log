@@ -1,0 +1,53 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  5%]
+........................................................................ [ 10%]
+........................................................................ [ 16%]
+........................................................................ [ 21%]
+........................................................................ [ 26%]
+........................................................................ [ 32%]
+........................................................................ [ 37%]
+........................................................................ [ 42%]
+........................................................................ [ 48%]
+........................................................................ [ 53%]
+........................................................................ [ 58%]
+........................................................................ [ 64%]
+........................................................................ [ 69%]
+........................................................................ [ 74%]
+........................................................................ [ 80%]
+........................................................................ [ 85%]
+........................................................................ [ 91%]
+........................................................................ [ 96%]
+.................................................                        [100%]
+============================== warnings summary ===============================
+tests/unit/test_cross_fitted_longitudinal_msm.py::test_m2_in_sample_nuisances_in_the_fold_recursion_leak
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\src\cleverly\longitudinal\msm.py:670: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 20 iteration(s) (relative score = 5.05e-10): the targeted predictions are pinned against their [1 - alpha, alpha] bounds, so further fluctuation cannot move the score; check positivity. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+    fluctuation = solve_fluctuation(
+
+tests/unit/test_cross_fitted_longitudinal_msm.py::test_m2_in_sample_nuisances_in_the_fold_recursion_leak
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\src\cleverly\longitudinal\msm.py:670: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 20 iteration(s) (relative score = 2.59e-09): the targeted predictions are pinned against their [1 - alpha, alpha] bounds, so further fluctuation cannot move the score; check positivity. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+    fluctuation = solve_fluctuation(
+
+tests/unit/test_cross_fitted_longitudinal_msm.py::test_m2_in_sample_nuisances_in_the_fold_recursion_leak
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\src\cleverly\longitudinal\msm.py:670: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 20 iteration(s) (relative score = 4.91e-10): the targeted predictions are pinned against their [1 - alpha, alpha] bounds, so further fluctuation cannot move the score; check positivity. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+    fluctuation = solve_fluctuation(
+
+tests/unit/test_cross_fitted_longitudinal_msm.py::test_m2_in_sample_nuisances_in_the_fold_recursion_leak
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\src\cleverly\longitudinal\msm.py:670: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 20 iteration(s) (relative score = 2.62e-09): the targeted predictions are pinned against their [1 - alpha, alpha] bounds, so further fluctuation cannot move the score; check positivity. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+    fluctuation = solve_fluctuation(
+
+tests/unit/test_longitudinal_data.py::TestTheContainerRefusesByName::test_drops_a_constant_time_varying_covariate
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\src\cleverly\longitudinal\data.py:410: UserWarning: dropped 1 constant or duplicated covariate(s): ['const']
+    return cls._build(
+
+tests/unit/test_longitudinal_truncation_refit.py::test_active_replay_exactly_matches_an_independent_top_level_fit
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\tests\unit\test_longitudinal_truncation_refit.py:489: PositivityWarning: Cumulative mechanism truncation exceeded 5% of scored rows: always at t=1: 7.7%; always at t=2: 21.3%; never at t=1: 15.1%; never at t=2: 77.8%. The fit solves the score built from the truncated weights; material truncation can trade reduced weight extremes for truncation bias and can make plug-in influence-curve inference unreliable. Inspect res.diagnostics.support().to_frame(), report the configured bounds, and refit the full backward recursion under substantively justified alternatives.
+    fresh = LTMLE({"always": 1, "never": 0}, **SETTINGS, g_bounds=active).fit(frame, **COLUMNS)
+
+tests/unit/test_refusals_before_the_nuisance_fit.py::TestSupportedNeighboursStillFit::test_shifts
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\src\cleverly\estimators\_nuisance.py:1207: PositivityWarning: policy '+0.5' has cap=None, and 3.0% of rows are assigned a dose above the largest one observed (3). The outcome regression is extrapolating there. Identification requires the policy to preserve conditional treatment support; a cap alone does not establish this.
+    shift_set = PolicySet.evaluate(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1345 passed, 7 warnings in 220.17s (0:03:40)

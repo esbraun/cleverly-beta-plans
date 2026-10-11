@@ -1,0 +1,51 @@
+{
+ "draws": 400,
+ "cells": {
+  "x1_25__both_correct": {
+   "std_bias_empirical": -0.0133,
+   "se_ratio": 0.9673,
+   "std_bias_bound": -0.0136,
+   "empirical_over_bound": 1.0228,
+   "reported_over_bound": 0.9894
+  },
+  "x1_25__outcome_correct": {
+   "std_bias_empirical": 0.0057,
+   "se_ratio": 1.2238,
+   "std_bias_bound": 0.0055
+  },
+  "x1_25__density_correct": {
+   "std_bias_empirical": -0.0188,
+   "se_ratio": 0.9657,
+   "std_bias_bound": -0.0204
+  },
+  "x1_25__both_wrong": {
+   "std_bias_empirical": 3.2042,
+   "se_ratio": 1.3581,
+   "std_bias_bound": 2.9793
+  },
+  "piecewise": {
+   "std_bias_empirical": -0.0058,
+   "se_ratio": 0.9573,
+   "std_bias_bound": -0.0034,
+   "empirical_over_bound": 1.048,
+   "reported_over_bound": 1.0032
+  },
+  "halve": {
+   "std_bias_empirical": -0.0202,
+   "se_ratio": 1.0186,
+   "std_bias_bound": -0.0106,
+   "empirical_over_bound": 0.9842,
+   "reported_over_bound": 1.0025
+  },
+  "halve__density": {
+   "std_bias_empirical": 0.0057,
+   "se_ratio": 1.0136,
+   "std_bias_bound": 0.0033
+  },
+  "halve__dropped": {
+   "std_bias_empirical": null,
+   "se_ratio": null,
+   "std_bias_bound": -1.501
+  }
+ }
+}

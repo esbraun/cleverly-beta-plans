@@ -1,0 +1,361 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  1%]
+........................................................................ [  3%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+..................................F..................................... [  9%]
+........................................................................ [ 11%]
+........................................................................ [ 13%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 21%]
+........................................................................ [ 23%]
+........................................................................ [ 24%]
+........................................................................ [ 26%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+.....................................F.................................. [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 36%]
+.....................................................................F.. [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 42%]
+.......F................................................................ [ 44%]
+........................................................F............... [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 72%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 82%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 96%]
+........................................................................ [ 97%]
+........................................................................ [ 99%]
+....                                                                     [100%]
+================================== FAILURES ===================================
+_______ test_every_field_of_the_functional_is_classified_for_provenance _______
+[gw1] win32 -- Python 3.13.7 C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\.venv\Scripts\python.exe
+
+    def test_every_field_of_the_functional_is_classified_for_provenance() -> None:
+        """A new field on the record forces a decision rather than shipping unchecked.
+    
+        ``DESIGN_BOUND_FIELDS`` is written by hand, and ``_tamperings`` refuses a matrix that
+        does not cover it.  Neither notices a field the tuple never names, so a field added to
+        the record and to neither tuple would keep every refusal suite green while nothing
+        forges it.
+        """
+        declared = {field.name for field in dataclasses.fields(BackdoorMeanContrast)}
+        classified = set(DESIGN_BOUND_FIELDS) | set(DESIGN_FREE_FIELDS)
+        assert not set(DESIGN_BOUND_FIELDS) & set(DESIGN_FREE_FIELDS)
+>       assert declared == classified, (
+            f"unclassified fields {sorted(declared - classified)}; stale names "
+            f"{sorted(classified - declared)}. Decide for each new field: if a design writes "
+            "it, add it to tests.unit._functional_tampering.DESIGN_BOUND_FIELDS and a forged "
+            "value to _FORGED_FUNCTIONAL_VALUES, so every tampering surface gets a row for it; "
+            "otherwise add it to DESIGN_FREE_FIELDS. A renamed field needs renaming in "
+            "whichever tuple names it."
+        )
+E       AssertionError: unclassified fields ['treatment_missingness']; stale names []. Decide for each new field: if a design writes it, add it to tests.unit._functional_tampering.DESIGN_BOUND_FIELDS and a forged value to _FORGED_FUNCTIONAL_VALUES, so every tampering surface gets a row for it; otherwise add it to DESIGN_FREE_FIELDS. A renamed field needs renaming in whichever tuple names it.
+E       assert {'adjustment'...te_name', ...} == {'adjustment'...te_name', ...}
+E         
+E         Extra items in the left set:
+E         [0m[33m'[39;49;00m[33mtreatment_missingness[39;49;00m[33m'[39;49;00m[90m[39;49;00m
+E         Use -v to get more diff
+
+tests\unit\test_causal_study.py:1589: AssertionError
+___________________ TestTheRefusals.test_a_missing_outcome ____________________
+[gw0] win32 -- Python 3.13.7 C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\.venv\Scripts\python.exe
+
+self = <tests.unit.test_drtmle_fit.TestTheRefusals object at 0x00000281A2AE9F50>
+
+    def test_a_missing_outcome(self) -> None:
+        sample = frame().copy()
+        sample["D"] = 1
+        sample.loc[sample.index[:50], "D"] = 0
+        sample.loc[sample.index[:50], "Y"] = np.nan
+>       with pytest.raises(CapabilityError, match="delta="):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'delta='
+E         Actual message: 'the published missing-outcome DR-TMLE theorem uses Donsker conditions and does not establish its cross-validated extension; pass cross_fit=False (CrossFitting(enabled=False) on DRTMLEMethod)'
+
+tests\unit\test_drtmle_fit.py:1046: AssertionError
+_ TestTheRuleTableIsOrderedAndEveryRuleIsReachable.test_the_declared_order_is_the_one_the_rules_assume _
+[gw1] win32 -- Python 3.13.7 C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\.venv\Scripts\python.exe
+
+self = <tests.unit.test_omitted_variable_refusals.TestTheRuleTableIsOrderedAndEveryRuleIsReachable object at 0x00000262B85A1BD0>
+
+    def test_the_declared_order_is_the_one_the_rules_assume(self) -> None:
+>       assert [name for name, _ in _FIT_WIDE_BOUND_RULES] == [
+            "longitudinal",
+            "drtmle",
+            "collaborative_tmle",
+            "response_mechanism",
+            "intermediate",
+            "parameter_axis",
+            "bound_parameters",
+            "repeats",
+        ]
+E       AssertionError: assert ['longitudina...mediate', ...] == ['longitudina...er_axis', ...]
+E         
+E         At index 4 diff: [0m[33m'[39;49;00m[33mmissing_treatment[39;49;00m[33m'[39;49;00m[90m[39;49;00m != [0m[33m'[39;49;00m[33mintermediate[39;49;00m[33m'[39;49;00m[90m[39;49;00m
+E         Left contains one more item: [0m[33m'[39;49;00m[33mrepeats[39;49;00m[33m'[39;49;00m[90m[39;49;00m
+E         Use -v to get more diff
+
+tests\unit\test_omitted_variable_refusals.py:461: AssertionError
+_ TestEachMovedRefusalIsACapabilityError.test_the_refusal_is_a_capability_error[DRTMLE missing outcomes, three arms, observational] _
+[gw1] win32 -- Python 3.13.7 C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\.venv\Scripts\python.exe
+
+self = <tests.unit.test_refusals_before_the_nuisance_fit.TestEachMovedRefusalIsACapabilityError object at 0x00000262B80C47D0>
+name = 'DRTMLE missing outcomes, three arms, observational'
+
+    @pytest.mark.parametrize("name", list(MOVED))
+    def test_the_refusal_is_a_capability_error(self, name: str) -> None:
+        build, fragment = MOVED[name]
+        NeverFit.calls = 0
+>       assert_refused_before_any_call(build, None, "", fragment)
+
+tests\unit\test_refusals_before_the_nuisance_fit.py:577: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\_declaration_support.py:81: in assert_refused_before_any_call
+    raised = assert_refused(build, error, *fragments)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\unit\_declaration_support.py:56: in assert_refused
+    build()
+tests\unit\test_refusals_before_the_nuisance_fit.py:522: in <lambda>
+    lambda: DRTMLE(estimands=("ate",), **drtmle_spies()).fit(
+src\cleverly\estimators\drtmle.py:559: in fit
+    return TMLE.fit(fitted, data, **roles)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:1087: in fit
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:1475: in _fit_single
+    nuisance, draw_extra = self._nuisances(
+src\cleverly\estimators\drtmle.py:786: in _nuisances
+    base = self._fit_nuisances(
+src\cleverly\estimators\tmle.py:2773: in _fit_nuisances
+    estimates = fit_nuisances(
+src\cleverly\estimators\_nuisance.py:1149: in fit_nuisances
+    propensity_out, propensity_companion, propensity_diagnostics = cross_fit_companion(
+src\cleverly\estimators\_nuisance.py:840: in cross_fit_companion
+    model = fit_on_rows(learner, design, target, weights, rows, task, groups)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\_nuisance.py:922: in fit_on_rows
+    return fit_learner(
+src\cleverly\learners\_fitting.py:187: in fit_learner
+    model.fit(x, y, **params)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = NeverFit()
+X = array([[ 1.82675656e+00, -1.03740077e+00],
+       [-3.07833191e+00, -4.19073400e-01],
+       [ 9.58063975e-01,  2.4996....11660605e+00,  1.41557476e-01],
+       [ 1.33454641e+00, -1.50051370e+00],
+       [-2.93566379e-01,  1.26512418e-01]])
+y = array([2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+       2, 2, 2, 2, 2, 2, 2, 2, 1, 0, 0, 1, 1,...0, 0, 0,
+       0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0,
+       0, 0, 0, 0, 1, 1, 1, 0, 0, 0])
+sample_weight = array([1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,
+       1., 1., 1., 1., 1., 1., 1., 1., 1., ... 1., 1., 1., 1., 1., 1., 1., 1.,
+       1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,
+       1.])
+
+    def fit(self, X: Any, y: Any, sample_weight: Any = None) -> NeverFit:
+        type(self).calls += 1
+>       raise AssertionError("a refusal or preflight must run before any learner is fitted")
+E       AssertionError: a refusal or preflight must run before any learner is fitted
+
+tests\unit\_natural_course_support.py:27: AssertionError
+_________ test_the_fit_wide_rule_table_declares_one_documented_order __________
+[gw1] win32 -- Python 3.13.7 C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\.venv\Scripts\python.exe
+
+    def test_the_fit_wide_rule_table_declares_one_documented_order() -> None:
+        """Pin every rule name and its position, not the four this file layers by hand.
+    
+        ``test_fit_wide_refusals_have_one_order_and_match_assessment`` witnesses real behavior
+        for the four boundaries one fitted result can carry at once. It cannot reach the
+        longitudinal or multi-arm rules, whose fits are a different shape, and it cannot reach
+        the twelve rules that assume their predecessors passed. The table is the introspection
+        contract those rules share, and ``docs/technical-reference/validation-methods.md``
+        quotes the six missing-science names in this relative order, so a silent reordering
+        must fail here.
+    
+        ``result_type`` is second because every later rule reads the result's fields directly.
+        Ordered any later, a :class:`cleverly.CausalResult` that declares ``assessment_family``
+        and no ``data`` raised ``AttributeError`` out of the public free function rather than
+        refusing. ``test_a_shapeless_point_object_refuses_rather_than_raises`` witnesses that.
+        """
+>       assert [name for name, _ in _FIT_WIDE_RULES] == [
+            "longitudinal",
+            "result_type",
+            "learned_rule",
+            "multi_arm",
+            "missing_outcome",
+            "intermediate",
+            "estimated_weights",
+            "clustered",
+            "missing_estimator",
+            "repeat_provenance",
+            "binary_estimator",
+            "continuous_estimator",
+            "outcome_family",
+            "weight_kind",
+            "weight_provenance",
+            "undeclared_weights",
+            "identification",
+            "functional",
+            "provider",
+        ]
+E       AssertionError: assert ['longitudina...eatment', ...] == ['longitudina...mediate', ...]
+E         
+E         At index 5 diff: [0m[33m'[39;49;00m[33mmissing_treatment[39;49;00m[33m'[39;49;00m[90m[39;49;00m != [0m[33m'[39;49;00m[33mintermediate[39;49;00m[33m'[39;49;00m[90m[39;49;00m
+E         Left contains one more item: [0m[33m'[39;49;00m[33mprovider[39;49;00m[33m'[39;49;00m[90m[39;49;00m
+E         Use -v to get more diff
+
+tests\unit\test_simulated_confounding.py:2245: AssertionError
+============================== warnings summary ===============================
+tests/unit/test_causal_study.py::TestAPreparedContainerIsReconciledWithTheDesign::test_an_adjustment_set_survives_encoding_and_dropping
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\src\cleverly\data\causal_data.py:324: UserWarning: dropped 1 constant or duplicated covariate(s): ['C']
+    return cls._build(
+
+tests/unit/test_causal_study.py::test_multi_arm_identification_names_every_level_and_fitted_mechanism
+tests/unit/test_causal_study.py::test_an_unavailable_treatment_is_refused_when_the_narrowing_runs
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\src\cleverly\estimators\tmle.py:1087: PositivityWarning: 28.9% of units have an estimated treatment probability outside the truncation bounds [0.07177, 0.9282] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_assessment_contract.py::test_multi_arm_simulated_confounding_capability_matches_direct_refusal
+tests/unit/test_assessment_contract.py::test_the_public_default_spelled_out_defers_exactly_as_the_bare_request_does[sensitivity-elements]
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\src\cleverly\estimators\tmle.py:1087: PositivityWarning: 18.9% of units have an estimated treatment probability outside the truncation bounds [0.07177, 0.9282] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_assessment_contract.py::test_an_ambiguous_default_estimand_defers_and_runs_once_it_is_named[diagnostics-refute]
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\src\cleverly\estimators\tmle.py:1220: PositivityWarning: 17.8% of units have an estimated treatment probability outside the truncation bounds [0.07177, 0.9282] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return estimator._fit_single(data, intermediate_value=intermediate_value)
+
+tests/unit/test_assessment_contract.py::test_an_ambiguous_default_estimand_defers_and_runs_once_it_is_named[diagnostics-refute]
+tests/unit/test_assessment_contract.py::test_an_ambiguous_default_estimand_defers_and_runs_once_it_is_named[diagnostics-refute]
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\src\cleverly\estimators\tmle.py:1220: PositivityWarning: 20.6% of units have an estimated treatment probability outside the truncation bounds [0.07177, 0.9282] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return estimator._fit_single(data, intermediate_value=intermediate_value)
+
+tests/unit/test_assessment_contract.py::test_an_ambiguous_default_estimand_defers_and_runs_once_it_is_named[diagnostics-refute]
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\src\cleverly\estimators\tmle.py:1220: PositivityWarning: 20.0% of units have an estimated treatment probability outside the truncation bounds [0.07177, 0.9282] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return estimator._fit_single(data, intermediate_value=intermediate_value)
+
+tests/unit/test_assessment_contract.py::test_an_ambiguous_default_estimand_defers_and_runs_once_it_is_named[diagnostics-refute]
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\src\cleverly\estimators\tmle.py:1220: PositivityWarning: 22.8% of units have an estimated treatment probability outside the truncation bounds [0.07177, 0.9282] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return estimator._fit_single(data, intermediate_value=intermediate_value)
+
+tests/unit/test_assessment_contract.py::test_an_ambiguous_default_estimand_defers_and_runs_once_it_is_named[diagnostics-refute]
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\src\cleverly\estimators\tmle.py:1220: PositivityWarning: 30.4% of units have an estimated treatment probability outside the truncation bounds [0.09262, 0.9074] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return estimator._fit_single(data, intermediate_value=intermediate_value)
+
+tests/unit/test_assessment_contract.py::test_an_ambiguous_default_estimand_defers_and_runs_once_it_is_named[diagnostics-refute]
+tests/unit/test_assessment_contract.py::test_an_ambiguous_default_estimand_defers_and_runs_once_it_is_named[diagnostics-refute]
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\src\cleverly\estimators\tmle.py:1220: PositivityWarning: 32.0% of units have an estimated treatment probability outside the truncation bounds [0.09262, 0.9074] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return estimator._fit_single(data, intermediate_value=intermediate_value)
+
+tests/unit/test_assessment_contract.py::test_an_ambiguous_default_estimand_defers_and_runs_once_it_is_named[diagnostics-refute]
+tests/unit/test_assessment_contract.py::test_an_ambiguous_default_estimand_defers_and_runs_once_it_is_named[diagnostics-refute]
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\src\cleverly\estimators\tmle.py:1220: PositivityWarning: 26.4% of units have an estimated treatment probability outside the truncation bounds [0.09262, 0.9074] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return estimator._fit_single(data, intermediate_value=intermediate_value)
+
+tests/unit/test_capability_row_predicates.py: 2 warnings
+tests/unit/test_capability_row_sweep.py: 10 warnings
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\src\cleverly\estimators\tmle.py:2773: PositivityWarning: shift '+0.5' has cap=None, and 0.2% of rows are assigned a dose above the largest one observed (4.07). The outcome regression is extrapolating there. Identification requires the policy to preserve conditional treatment support; a cap alone does not establish this.
+    estimates = fit_nuisances(
+
+tests/unit/test_capability_row_predicates.py::TestReportedScaleNoEffectNull::test_direct_multi_arm_alias_uses_its_stem
+tests/unit/test_capability_row_predicates.py::TestThePublicRowIsTheBareRequestsRow::test_the_bare_refute_row_defers_on_the_estimand[natural_course]
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\src\cleverly\estimators\tmle.py:1087: PositivityWarning: 8.2% of units have an estimated treatment probability outside the truncation bounds [0.03191, 0.9681] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_capability_row_predicates.py::TestThePublicRowIsTheBareRequestsRow::test_a_call_that_names_an_estimand_is_not_refused
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\src\cleverly\estimators\tmle.py:1220: PositivityWarning: 8.0% of units have an estimated treatment probability outside the truncation bounds [0.03191, 0.9681] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return estimator._fit_single(data, intermediate_value=intermediate_value)
+
+tests/unit/test_capability_row_sweep.py: 14 warnings
+tests/unit/test_omitted_variable_refusals.py: 1 warning
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\src\cleverly\estimators\tmle.py:2773: PositivityWarning: shift '+0.5' has cap=5, which lies above the largest dose observed (4.91), and 0.3% of rows are assigned a dose above it. The outcome regression is extrapolating there. Identification requires the policy to preserve conditional treatment support; a cap alone does not establish this.
+    estimates = fit_nuisances(
+
+tests/unit/test_capability_row_sweep.py: 11 warnings
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\src\cleverly\estimators\tmle.py:1220: PositivityWarning: 8.2% of units have an estimated treatment probability outside the truncation bounds [0.03191, 0.9681] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return estimator._fit_single(data, intermediate_value=intermediate_value)
+
+tests/unit/test_capability_row_sweep.py: 11 warnings
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\src\cleverly\estimators\tmle.py:1220: PositivityWarning: 10.7% of units have an estimated treatment probability outside the truncation bounds [0.04039, 0.9596] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return estimator._fit_single(data, intermediate_value=intermediate_value)
+
+tests/unit/test_drtmle_missing_multi_arm.py::TestABindingTreatmentBound::test_the_bound_binds_and_every_check_passes
+tests/unit/test_drtmle_missing_multi_arm.py::TestABindingTreatmentBound::test_a_curve_that_ignores_the_bound_is_caught
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\src\cleverly\estimators\tmle.py:1087: PositivityWarning: 56.4% of units have an estimated treatment probability outside the truncation bounds [0.3, 0.99] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_refusals_before_the_nuisance_fit.py::TestSupportedNeighboursStillFit::test_shifts
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\src\cleverly\estimators\tmle.py:2773: PositivityWarning: shift '+0.5' has cap=None, and 3.0% of rows are assigned a dose above the largest one observed (3). The outcome regression is extrapolating there. Identification requires the policy to preserve conditional treatment support; a cap alone does not establish this.
+    estimates = fit_nuisances(
+
+tests/unit/test_serialization.py::test_continuous_simulated_confounding_cache_survives_round_trip
+tests/unit/test_serialization.py::test_continuous_simulated_confounding_cache_survives_round_trip
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\src\cleverly\estimators\tmle.py:2773: PositivityWarning: shift 'up half' has cap=10, which lies above the largest dose observed (4.5), and 1.7% of rows are assigned a dose above it. The outcome regression is extrapolating there. Identification requires the policy to preserve conditional treatment support; a cap alone does not establish this.
+    estimates = fit_nuisances(
+
+tests/unit/test_serialization.py::test_continuous_simulated_confounding_cache_survives_round_trip
+tests/unit/test_serialization.py::test_continuous_simulated_confounding_cache_survives_round_trip
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\src\cleverly\estimators\tmle.py:2773: PositivityWarning: shift 'up half' has cap=10, which lies above the largest dose observed (4.59), and 4.2% of rows are assigned a dose above it. The outcome regression is extrapolating there. Identification requires the policy to preserve conditional treatment support; a cap alone does not establish this.
+    estimates = fit_nuisances(
+
+tests/unit/test_summary_and_message_accuracy.py::TestTheSelectionSplitRefusalOffersAnInSampleFitNothing::test_each_named_remedy_fits_the_refused_frame_as_written
+tests/unit/test_summary_and_message_accuracy.py::TestTheSelectionSplitRefusalOffersAnInSampleFitNothing::test_each_named_remedy_fits_the_refused_frame_as_written
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\src\cleverly\estimators\tmle.py:1087: PositivityWarning: 9.2% of estimated P(Delta = 1 | A, W) values fall below the nuisance bound 0.01. That probability divides the clever covariate just as g(W) does, so those rows carry outsized leverage and the bound is trading bias for variance. Inspect res.diagnostics.support() and re-run with a different nuisance_bound.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_summary_and_message_accuracy.py::TestTheIdentificationSummaryPrintsEachNodesHistory::test_each_node_lists_the_history_its_mechanism_reads
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\src\cleverly\longitudinal\data.py:332: UserWarning: dropped 1 constant or duplicated covariate(s): ['K']
+    return cls._build(
+
+tests/unit/test_summary_and_message_accuracy.py::TestTheSupportTableStatesEachColumnsBasis::test_a_binding_bound_separates_the_two_bases
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\src\cleverly\estimators\tmle.py:1087: PositivityWarning: 31.5% of units have an estimated treatment probability outside the truncation bounds [0.4, 0.6] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_post_fit_assessment_battery.py::test_multi_arm_evalue_defers_an_ambiguous_default
+tests/unit/test_post_fit_assessment_battery.py::test_explicit_multi_arm_evalue_uses_its_request_for_availability_and_cost
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\src\cleverly\estimators\tmle.py:1087: PositivityWarning: 14.0% of units have an estimated treatment probability outside the truncation bounds [0.05061, 0.9494] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_post_fit_assessment_battery.py::test_raw_multi_arm_labels_with_delimiters_route_forward
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\src\cleverly\estimators\tmle.py:1087: PositivityWarning: 18.6% of units have an estimated treatment probability outside the truncation bounds [0.0625, 0.9375] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/unit/test_causal_study.py::test_every_field_of_the_functional_is_classified_for_provenance
+FAILED tests/unit/test_drtmle_fit.py::TestTheRefusals::test_a_missing_outcome
+FAILED tests/unit/test_omitted_variable_refusals.py::TestTheRuleTableIsOrderedAndEveryRuleIsReachable::test_the_declared_order_is_the_one_the_rules_assume
+FAILED tests/unit/test_refusals_before_the_nuisance_fit.py::TestEachMovedRefusalIsACapabilityError::test_the_refusal_is_a_capability_error[DRTMLE missing outcomes, three arms, observational]
+FAILED tests/unit/test_simulated_confounding.py::test_the_fit_wide_rule_table_declares_one_documented_order
+5 failed, 3743 passed, 81 warnings in 432.83s (0:07:12)

@@ -1,0 +1,9 @@
+baseline (no mutation): witness PASSES (mutation survives)
+M1 no parameter status: witness FAILS (Failed: DID NOT WARN. No warnings of type (<class 'cleverly.exceptions.DataWarning'>,) were emitted.
+ Emitted warnings: [].)
+M2 contrast reads only its own arm (drops base): witness PASSES (mutation survives)
+M3 contrast reads only base: witness FAILS (AssertionError: )
+M4 no warning: witness FAILS (Failed: DID NOT WARN. No warnings of type (<class 'cleverly.exceptions.DataWarning'>,) were emitted.
+ Emitted warnings: [].)
+M5 derived estimates do not inherit: witness FAILS (AssertionError: )
+M6 band not filtered: witness FAILS (CapabilityError: simultaneous_bands() is not defined here. A longitudinal parameter reports no confidence interval, no p-value and no standard error when a node regression of it)

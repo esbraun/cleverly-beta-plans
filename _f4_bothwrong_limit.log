@@ -1,0 +1,2 @@
+n=100000 seed=901 both_wrong (63 s)  ate_low: bias -0.00465 se 0.00523  ate_mid: bias -0.00124 se 0.00505
+n=100000 seed=901 outcome_drift (51 s)  ate_low: bias -0.00452 se 0.00533  ate_mid: bias +0.00196 se 0.00512

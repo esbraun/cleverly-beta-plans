@@ -1,0 +1,24 @@
+{
+ "timing": {
+  "ratio_end_of_study": 0.038185530004557225,
+  "derived_survival": 0.06838088499498554,
+  "derived_crossfit": 0.16634684000746347,
+  "boot_end_of_study": 13.967881645011948,
+  "boot_crossfit": 38.3955835349916,
+  "boot_survival": 17.389279044989962,
+  "boot_clustered": 10.21758907000185,
+  "boot_point_tmle": 1.1586038450011984
+ },
+ "budget": {
+  "ratio_end_of_study": 91.64527201093733,
+  "derived_survival": 164.11412398796529,
+  "derived_crossfit": 199.61620800895616,
+  "boot_end_of_study": 13967.881645011948,
+  "boot_crossfit": 38395.5835349916,
+  "boot_survival": 17389.279044989962,
+  "boot_clustered": 10217.58907000185,
+  "boot_point_tmle": 1158.6038450011984
+ },
+ "total": 81584.31274400442,
+ "reps": 20
+}

@@ -1,0 +1,36 @@
+        scikit-learn received instead of what this module passed.  The mechanism goes through
+        scikit-learn received instead of what this module passed.  The mechanism goes through
+        scikit-learn received instead of what this module passed.  The mechanism goes through
+E        +  where 2 = len((LongitudinalScoreRow(regimen=None, cause=None, horizon=None, time=1, component='(intercept)', kind='solver', score=0....', score=0.5249999999999999, relative_score=0.14999999999999997, converge
+E        +    where (LongitudinalScoreRow(regimen=None, cause=None, horizon=None, time=1, component='(intercept)', kind='solver', score=0....', score=0.5249999999999999, relative_score=0.14999999999999997, converged=True
+ERROR tests/e2e/test_ltmle.py - ImportError while importing test module 'C:\U...
+ERROR tests/unit/test_sequential_design.py::test_the_outcome_regression_is_handed_the_covariate_history
+ERROR tests/unit/test_sequential_design.py::test_the_mechanism_is_handed_the_treatment_columns
+ERROR tests/unit/test_sequential_design.py::TestAThreeLevelArmEntersAsIndicators::test_the_mechanism_design_carries_k_minus_one_columns
+FAILED tests/unit/test_pooled_longitudinal_targeting.py::test_clever_is_the_reciprocal_of_the_out_of_fold_cumulative[categorical_dynamic]
+FAILED tests/unit/test_longitudinal_msm_submodel.py::TestEachOuterFoldGetsItsOwnPass::test_one_complete_pass_per_fold_each_fitted_on_its_own_training_rows
+FAILED tests/unit/test_pooled_longitudinal_targeting.py::test_clever_is_the_reciprocal_of_the_out_of_fold_cumulative[competing]
+FAILED tests/unit/test_longitudinal_msm_submodel.py::TestEachOuterFoldGetsItsOwnPass::test_the_folds_between_them_cover_every_follower
+FAILED tests/unit/test_pooled_longitudinal_targeting.py::test_clever_is_the_reciprocal_of_the_out_of_fold_cumulative[end_of_study]
+FAILED tests/unit/test_pooled_longitudinal_targeting.py::test_clever_is_the_reciprocal_of_the_out_of_fold_cumulative[survival]
+FAILED tests/unit/test_pooled_longitudinal_targeting.py::test_clever_is_the_reciprocal_of_the_out_of_fold_cumulative[weighted]
+FAILED tests/unit/test_pooled_longitudinal_targeting.py::test_m2_a_fold_slab_read_as_the_out_of_fold_pair_fails_t2
+FAILED tests/unit/test_pooled_longitudinal_targeting.py::test_stitched_initial_is_the_untargeted_fold_recursion[K=3]
+FAILED tests/unit/test_pooled_longitudinal_targeting.py::test_m3_the_previous_fold_targeted_carry_is_a_different_initial_fit[K=3]
+FAILED tests/unit/test_pooled_longitudinal_targeting.py::test_stitched_initial_is_the_untargeted_fold_recursion[K=5]
+FAILED tests/unit/test_pooled_longitudinal_targeting.py::test_m3_the_previous_fold_targeted_carry_is_a_different_initial_fit[K=5]
+FAILED tests/e2e/test_ltmle_msm.py::TestTheSurroundingMachineryStillWorks::test_cross_fitted_diagnostic_pools_cells_and_uses_the_stitched_design
+FAILED tests/e2e/test_ltmle_msm.py::TestItRefusesByName::test_cross_fitted_working_model_inference_is_refused_pending_evidence
+FAILED tests/unit/test_pooled_longitudinal_targeting.py::test_stitched_initial_is_the_untargeted_fold_recursion_on_every_outcome_kind[categorical_dynamic]
+FAILED tests/unit/test_pooled_longitudinal_targeting.py::test_stitched_initial_is_the_untargeted_fold_recursion_on_every_outcome_kind[competing]
+FAILED tests/unit/test_pooled_longitudinal_targeting.py::test_stitched_initial_is_the_untargeted_fold_recursion_on_every_outcome_kind[survival]
+FAILED tests/unit/test_sequential_design.py::test_fold_artifacts_cover_each_row_and_match_the_stitched_mechanism
+FAILED tests/unit/test_pooled_longitudinal_targeting.py::test_a_misplaced_fold_fails_the_longhand_but_not_the_solver_row
+FAILED tests/unit/test_pooled_longitudinal_targeting.py::test_fold_convergence_is_silent_when_every_fold_converged
+FAILED tests/unit/test_pooled_longitudinal_targeting.py::test_fold_convergence_failures_are_reported_once_with_count_nodes_and_modes
+FAILED tests/unit/test_pooled_longitudinal_targeting.py::test_a_pooled_fit_hands_the_fold_warning_nothing
+FAILED tests/unit/test_longitudinal_truncation_refit.py::test_crossfit_active_replay_rejects_a_fold_slab_mutation
+FAILED tests/unit/test_longitudinal_truncation_refit.py::test_crossfit_score_cell_counts_census_the_out_of_fold_mechanism
+FAILED tests/unit/test_longitudinal_nuisance_diagnostics.py::test_observed_law_predictions_are_additive_to_fitted_outputs
+FAILED tests/unit/test_clustered_cross_fitted_ltmle.py::TestTheWorkingModelStaysRefused::test_msm_above_one_fold_is_refused_at_construction
+26 failed, 312 passed, 12 warnings, 4 errors in 36.25s

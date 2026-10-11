@@ -1,0 +1,1133 @@
+regenerating ordinary known stochastic categorical longitudinal TMLE: 2000 x n=2000
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.12kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN install2.r --error --skipinstalled       nnls cli R6 generics future progressr data.table checkmate SuperLearner isotone lifecycle       collapse S7     && Rscript -e "download.file('https://cran.r-project.org/src/contrib/Archive/ife/ife_0.2.3.tar.gz', '/tmp/ife.tar.gz', mode = 'wb')"     && echo "b6be1e9ba514db95118e425d2f78deabb2c9f745f44f35a301ff9b5f266d5ed2  /tmp/ife.tar.gz" | sha256sum -c -     && R CMD INSTALL /tmp/ife.tar.gz     && Rscript -e "download.file('https://github.com/nt-williams/lmtp/archive/f04a2b47f46debc515ce4ae778e05ebfde922c44.tar.gz', '/tmp/lmtp.tar.gz', mode = 'wb')"     && echo "fd49d9f291d4ddabb78c36d152b25aaa234a7204b645b9921f998c152e3d2ba5  /tmp/lmtp.tar.gz" | sha256sum -c -     && R CMD INSTALL /tmp/lmtp.tar.gz     && Rscript -e "stopifnot(as.character(packageVersion('ife')) == '0.2.3', as.character(packageVersion('lmtp')) == '1.5.4')"     && rm /tmp/ife.tar.gz /tmp/lmtp.tar.gz
+#5 CACHED
+
+#6 [3/3] WORKDIR /work
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers 0.0s done
+#7 exporting manifest sha256:7003bcf60d82c44147072e16fb481ce72dfc23a3830d2534842bfc878f37f217 done
+#7 exporting config sha256:eae00985868ced4b35c62705eced7ee0440c92ef1aeda9d57521d13da2353eab done
+#7 exporting attestation manifest sha256:dd249840fa79bc7aac928d0460344b9061e42af31393123da4bd5594484d3a46 0.0s done
+#7 exporting manifest list sha256:b2cc65607f6765714396b23ee1814ce05763f2bfe6d2ac36493dcb37ad7458ad 0.0s done
+#7 naming to docker.io/library/cleverly-lmtp-crossfit:1.5.4
+#7 naming to docker.io/library/cleverly-lmtp-crossfit:1.5.4 done
+#7 unpacking to docker.io/library/cleverly-lmtp-crossfit:1.5.4 0.0s done
+#7 DONE 0.2s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/4fc825a7ky3jzhkudx0yapfvn
+fitting 2000 samples on 16 cores
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 31/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 63/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 95/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 127/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 159/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 191/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 223/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 255/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 287/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 319/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 351/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 383/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 415/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 447/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 479/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 511/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 543/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 575/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 607/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 639/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 671/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 703/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 735/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 767/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 799/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 831/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 863/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 895/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 927/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 959/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 991/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1023/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1055/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1087/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1119/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1151/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1183/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1215/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1247/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1279/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1311/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1343/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1375/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1407/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1439/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1471/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1503/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1535/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1567/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1599/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1631/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1663/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1695/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1727/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1759/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1791/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1823/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1855/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1887/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1919/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1951/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1983/2000 samples
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+Loading required package: nnls
+completed 1999/2000 samples
+Loading required package: nnls
+completed 2000/2000 samples
+lmtp 1.5.4
+R R version 4.5.2 (2025-10-31)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle-beta-f1\tests\canonical\stochastic_categorical_ltmle\regenerate.py", line 22, in <module>
+    main(
+    ~~~~^
+        canonical_stochastic_categorical_ltmle,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        reference=REFERENCE,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle-beta-f1\tests\canonical\regenerate.py", line 472, in main
+    raise RuntimeError(
+    ...<4 lines>...
+    )
+RuntimeError: statistical property gates failed:
+property             cell     role    n  replicates  failed_replicates     truth  mean_estimate     bias  bias_se  bias_ci_lower  bias_ci_upper  bias_margin  standardized_bias bias_equivalent bias_discriminated  root_n_bias  empirical_se  mean_std_error  se_ratio  coverage  coverage_ci_lower  coverage_ci_upper  rejection_rate  rejection_ci_lower  rejection_ci_upper  nominal_size rate_sizes  slope  slope_ci_lower  slope_ci_upper  se_ratio_ci_lower  se_ratio_ci_upper  efficiency_empirical_ratio  efficiency_empirical_ci_lower  efficiency_empirical_ci_upper  efficiency_reported_ratio  efficiency_reported_ci_lower  efficiency_reported_ci_upper  targeting_displacement  policy_displacement  projection_sd_ratio  projection_sd_ratio_ci_upper  coverage_gain_ci_lower  coverage_gain_ci_upper  passed  property_passed
+   power mix__alternative positive 4000         800                  0 -0.048828      -0.048727 0.000101 0.000863      -0.002126       0.002329       0.0061           0.004149            True              False     0.006402      0.024399        0.023656  0.969545    0.9475           0.923757           0.965721          0.5575            0.511406            0.602899          0.05        NaN    NaN             NaN             NaN                NaN                NaN                         NaN                            NaN                            NaN                        NaN                           NaN                           NaN                     NaN                  NaN                  NaN                           NaN                     NaN                     NaN   False            False
+exit 1

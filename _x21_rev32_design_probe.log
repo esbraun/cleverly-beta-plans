@@ -1,0 +1,14 @@
+== s rule smooth; truths never=0.500000, always=0.536965, d=0.601005, s=0.562006; curve SDs never=0.7481, always=0.8033, d=0.8045, s=0.7925
+  n=2000: separation in MC SE: d-never 159, d-always 101, s-never 99, s-always 39, d-s 61
+    directed never: disp +1.65 (P 1.000), rem -0.280 SD | d: disp -3.09 (P 1.000), rem -0.021 SD | s: disp -1.12 (P 1.000), rem -1.841 SD
+    scaled   never: disp +3.05 (P 1.000), rem -0.001 SD | d: disp +2.08 (P 1.000), rem +0.006 SD | s: disp +1.98 (P 1.000), rem +0.001 SD
+  n=3000: separation in MC SE: d-never 194, d-always 123, s-never 121, s-always 48, d-s 75
+    directed never: disp +1.67 (P 1.000), rem -0.269 SD | d: disp -3.35 (P 1.000), rem -0.023 SD | s: disp -1.25 (P 1.000), rem -2.034 SD
+    scaled   never: disp +3.21 (P 1.000), rem -0.001 SD | d: disp +2.18 (P 1.000), rem +0.006 SD | s: disp +2.07 (P 1.000), rem +0.001 SD
+== s rule step; truths never=0.500000, always=0.536965, d=0.601005, s=0.562811; curve SDs never=0.7481, always=0.8033, d=0.8045, s=0.7915
+  n=2000: separation in MC SE: d-never 159, d-always 101, s-never 100, s-always 41, d-s 60
+    directed never: disp +1.65 (P 1.000), rem -0.280 SD | d: disp -3.09 (P 1.000), rem -0.021 SD | s: disp -1.92 (P 1.000), rem -2.313 SD
+    scaled   never: disp +3.05 (P 1.000), rem -0.001 SD | d: disp +2.08 (P 1.000), rem +0.006 SD | s: disp +1.45 (P 1.000), rem -0.001 SD
+  n=3000: separation in MC SE: d-never 194, d-always 123, s-never 123, s-always 50, d-s 74
+    directed never: disp +1.67 (P 1.000), rem -0.269 SD | d: disp -3.35 (P 1.000), rem -0.023 SD | s: disp -2.10 (P 1.000), rem -2.547 SD
+    scaled   never: disp +3.21 (P 1.000), rem -0.001 SD | d: disp +2.18 (P 1.000), rem +0.006 SD | s: disp +1.51 (P 1.000), rem -0.001 SD

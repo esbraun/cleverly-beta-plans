@@ -1,0 +1,194 @@
+cleverly C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\src\cleverly\__init__.py
+flagged ['risk_regimen[control @ t=1]', 'risk_regimen[control @ t=2]', 'ate_regimen[control vs treated @ t=1]', 'ate_regimen[control vs treated @ t=2]']
+fit status influence_curve
+
+===== to_frame
+                                 estimand       psi   std_err  ci_lower  ci_upper        p_value       scale             inference  plugin_std_err  plugin_interval_lower  plugin_interval_upper  time
+0             risk_regimen[treated @ t=1]  0.180398  0.022395  0.136506  0.224291   7.919720e-16       level       influence_curve             NaN                    NaN                    NaN   1.0
+1             risk_regimen[treated @ t=2]  0.368994  0.028926  0.312301  0.425688   2.866189e-37       level       influence_curve             NaN                    NaN                    NaN   2.0
+2             risk_regimen[treated @ t=3]  0.578281  0.031684  0.516182  0.640381   2.012572e-74       level       influence_curve             NaN                    NaN                    NaN   3.0
+3             risk_regimen[treated @ t=4]  0.883554  0.025322  0.833924  0.933184  9.525117e-267       level       influence_curve             NaN                    NaN                    NaN   4.0
+4             risk_regimen[control @ t=1]  0.000000       NaN       NaN       NaN            NaN       level  constant_node_plugin        0.000000               0.000000               0.000000   1.0
+5             risk_regimen[control @ t=2]  0.000000       NaN       NaN       NaN            NaN       level  constant_node_plugin        0.000000               0.000000               0.000000   2.0
+6             risk_regimen[control @ t=3]  0.254130  0.033200  0.189060  0.319200   1.939125e-14       level       influence_curve             NaN                    NaN                    NaN   3.0
+7             risk_regimen[control @ t=4]  0.721613  0.039331  0.644526  0.798700   3.472998e-75       level       influence_curve             NaN                    NaN                    NaN   4.0
+8   ate_regimen[control vs treated @ t=1] -0.180398       NaN       NaN       NaN            NaN  difference  constant_node_plugin        0.022395              -0.224291              -0.136506   1.0
+9   ate_regimen[control vs treated @ t=2] -0.368994       NaN       NaN       NaN            NaN  difference  constant_node_plugin        0.028926              -0.425688              -0.312301   2.0
+10  ate_regimen[control vs treated @ t=3] -0.324152  0.045985 -0.414280 -0.234023   1.800515e-12  difference       influence_curve             NaN                    NaN                    NaN   3.0
+11  ate_regimen[control vs treated @ t=4] -0.161941  0.046783 -0.253633 -0.070249   5.370307e-04  difference       influence_curve             NaN                    NaN                    NaN   4.0
+
+===== curve risk/survival
+                                 estimand                              parameter             regimen  time       psi             inference   std_err  ci_lower  ci_upper       scale  view
+0             risk_regimen[treated @ t=1]            risk_regimen[treated @ t=1]             treated   1.0  0.180398       influence_curve  0.022395  0.136506  0.224291       level  risk
+1             risk_regimen[treated @ t=2]            risk_regimen[treated @ t=2]             treated   2.0  0.368994       influence_curve  0.028926  0.312301  0.425688       level  risk
+2             risk_regimen[treated @ t=3]            risk_regimen[treated @ t=3]             treated   3.0  0.578281       influence_curve  0.031684  0.516182  0.640381       level  risk
+3             risk_regimen[treated @ t=4]            risk_regimen[treated @ t=4]             treated   4.0  0.883554       influence_curve  0.025322  0.833924  0.933184       level  risk
+4             risk_regimen[control @ t=1]            risk_regimen[control @ t=1]             control   1.0  0.000000  constant_node_plugin       NaN       NaN       NaN       level  risk
+5             risk_regimen[control @ t=2]            risk_regimen[control @ t=2]             control   2.0  0.000000  constant_node_plugin       NaN       NaN       NaN       level  risk
+6             risk_regimen[control @ t=3]            risk_regimen[control @ t=3]             control   3.0  0.254130       influence_curve  0.033200  0.189060  0.319200       level  risk
+7             risk_regimen[control @ t=4]            risk_regimen[control @ t=4]             control   4.0  0.721613       influence_curve  0.039331  0.644526  0.798700       level  risk
+8   ate_regimen[control vs treated @ t=1]  ate_regimen[control vs treated @ t=1]  control vs treated   1.0 -0.180398  constant_node_plugin       NaN       NaN       NaN  difference  risk
+9   ate_regimen[control vs treated @ t=2]  ate_regimen[control vs treated @ t=2]  control vs treated   2.0 -0.368994  constant_node_plugin       NaN       NaN       NaN  difference  risk
+10  ate_regimen[control vs treated @ t=3]  ate_regimen[control vs treated @ t=3]  control vs treated   3.0 -0.324152       influence_curve  0.045985 -0.414280 -0.234023  difference  risk
+11  ate_regimen[control vs treated @ t=4]  ate_regimen[control vs treated @ t=4]  control vs treated   4.0 -0.161941       influence_curve  0.046783 -0.253633 -0.070249  difference  risk
+                                 estimand                              parameter             regimen  time       psi             inference   std_err  ci_lower  ci_upper       scale      view
+0         survival_regimen[treated @ t=1]            risk_regimen[treated @ t=1]             treated   1.0  0.819602       influence_curve  0.022395  0.775709  0.863494       level  survival
+1         survival_regimen[treated @ t=2]            risk_regimen[treated @ t=2]             treated   2.0  0.631006       influence_curve  0.028926  0.574312  0.687699       level  survival
+2         survival_regimen[treated @ t=3]            risk_regimen[treated @ t=3]             treated   3.0  0.421719       influence_curve  0.031684  0.359619  0.483818       level  survival
+3         survival_regimen[treated @ t=4]            risk_regimen[treated @ t=4]             treated   4.0  0.116446       influence_curve  0.025322  0.066816  0.166076       level  survival
+4         survival_regimen[control @ t=1]            risk_regimen[control @ t=1]             control   1.0  1.000000  constant_node_plugin       NaN       NaN       NaN       level  survival
+5         survival_regimen[control @ t=2]            risk_regimen[control @ t=2]             control   2.0  1.000000  constant_node_plugin       NaN       NaN       NaN       level  survival
+6         survival_regimen[control @ t=3]            risk_regimen[control @ t=3]             control   3.0  0.745870       influence_curve  0.033200  0.680800  0.810940       level  survival
+7         survival_regimen[control @ t=4]            risk_regimen[control @ t=4]             control   4.0  0.278387       influence_curve  0.039331  0.201300  0.355474       level  survival
+8   ate_regimen[control vs treated @ t=1]  ate_regimen[control vs treated @ t=1]  control vs treated   1.0  0.180398  constant_node_plugin       NaN       NaN       NaN  difference  survival
+9   ate_regimen[control vs treated @ t=2]  ate_regimen[control vs treated @ t=2]  control vs treated   2.0  0.368994  constant_node_plugin       NaN       NaN       NaN  difference  survival
+10  ate_regimen[control vs treated @ t=3]  ate_regimen[control vs treated @ t=3]  control vs treated   3.0  0.324152       influence_curve  0.045985  0.234023  0.414280  difference  survival
+11  ate_regimen[control vs treated @ t=4]  ate_regimen[control vs treated @ t=4]  control vs treated   4.0  0.161941       influence_curve  0.046783  0.070249  0.253633  difference  survival
+
+===== save/load
+loaded status ['constant_node_plugin', 'constant_node_plugin', 'constant_node_plugin', 'constant_node_plugin']
+loaded summary has not reported: 8
+
+===== ratio
+rr t=3 influence_curve 2.2755373407646173
+survival rr t=2 constant_node_plugin 0.6310058171990893
+
+===== rmtl/rmst
+rmtl control 3 constant_node_plugin
+rmst treated 2 influence_curve
+
+===== CausalStudy TimeToEvent RegimeContrast
+RAISED ValueError Unknown label type: continuous. Maybe you are trying to fit a classifier, which expects discrete classes on a regression target with continuous values.
+Traceback (most recent call last):
+  File "C:\Users\erics\Documents\Projects\cleverly-beta-plans\_x13fr_review_probe.py", line 66, in attempt
+    fn()
+    ~~^^
+  File "C:\Users\erics\Documents\Projects\cleverly-beta-plans\_x13fr_review_probe.py", line 129, in p_study_contrast
+    out = CausalStudy(frame, design=design).estimate(
+        RegimeContrast(regimens={"treated": 1, "control": 0}, reference="control"),
+    ...<3 lines>...
+        censoring_learner=LogisticRegression(max_iter=1000),
+    )
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\src\cleverly\study.py", line 2883, in estimate
+    return self.identify(estimand).estimate(method=method, **overrides)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\src\cleverly\study.py", line 3132, in estimate
+    return self._estimate_longitudinal(normalized)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+ValueError: Unknown label type: continuous. Maybe you are trying to fit a classifier, which expects discrete classes on a regression target with continuous values.
+
+===== CausalStudy TimeToEvent RegimeMean
+RAISED ValueError Unknown label type: continuous. Maybe you are trying to fit a classifier, which expects discrete classes on a regression target with continuous values.
+Traceback (most recent call last):
+  File "C:\Users\erics\Documents\Projects\cleverly-beta-plans\_x13fr_review_probe.py", line 66, in attempt
+    fn()
+    ~~^^
+  File "C:\Users\erics\Documents\Projects\cleverly-beta-plans\_x13fr_review_probe.py", line 146, in p_study_mean
+    out = CausalStudy(frame, design=design).estimate(
+        RegimeMean(regimens={"treated": 1, "control": 0}),
+    ...<3 lines>...
+        censoring_learner=LogisticRegression(max_iter=1000),
+    )
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\src\cleverly\study.py", line 2883, in estimate
+    return self.identify(estimand).estimate(method=method, **overrides)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\src\cleverly\study.py", line 3132, in estimate
+    return self._estimate_longitudinal(normalized)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+ValueError: Unknown label type: continuous. Maybe you are trying to fit a classifier, which expects discrete classes on a regression target with continuous values.
+
+===== incidence_total competing
+competing flagged ['cif_regimen[control, relapse @ t=1]', 'cif_regimen[control, relapse @ t=2]', 'cif_regimen[control, death @ t=1]', 'cif_regimen[control, death @ t=2]', 'ate_regimen[control vs treated, relapse @ t=1]', 'ate_regimen[control vs treated, relapse @ t=2]', 'ate_regimen[control vs treated, death @ t=1]', 'ate_regimen[control vs treated, death @ t=2]']
+fit status influence_curve
+   regimen  time     total   std_err  excess
+0  treated   1.0  0.180397  0.022395     0.0
+1  treated   2.0  0.368957  0.028928     0.0
+2  treated   3.0  0.578276  0.031686     0.0
+3  treated   4.0  0.883554  0.025322     0.0
+4  control   1.0  0.000000  0.000000     0.0
+5  control   2.0  0.000000  0.000000     0.0
+6  control   3.0  0.254119  0.033201     0.0
+7  control   4.0  0.721588  0.039331     0.0
+
+===== bootstrap
+full-refit bootstrap (iid resampling, 20 usable replicates, 0 failed):
+    risk_regimen[treated @ t=1]  bootstrap sd 0.01565  percentile range [0.15033, 0.20295] (a diagnostic: no registered study measures the coverage of this percentile interval for this kind of fit)
+    risk_regimen[treated @ t=2]  bootstrap sd 0.03187  percentile range [0.32491, 0.41461] (a diagnostic: no registered study measures the coverage of this percentile interval for this kind of fit)
+    risk_regimen[treated @ t=3]  bootstrap sd 0.03754  percentile range [0.50614, 0.63175] (a diagnostic: no registered study measures the coverage of this percentile interval for this kind of fit)
+    risk_regimen[treated @ t=4]  bootstrap sd 0.02279  percentile range [0.8557, 0.93876] (a diagnostic: no registered study measures the coverage of this percentile interval for this kind of fit)
+    risk_regimen[control @ t=1]  bootstrap sd 0  percentile range [0, 0] (a diagnostic; a resample can hold an event at the node that the sample lacks, and no result validates the bootstrap coverage at a boundary node)
+    risk_regimen[control @ t=2]  bootstrap sd 0  percentile range [0, 0] (a diagnostic; a resample can hold an event at the node that the sample lacks, and no result validates the bootstrap coverage at a boundary node)
+    risk_regimen[control @ t=3]  bootstrap sd 0.03931  percentile range [0.2044, 0.34746] (a diagnostic: no registered study measures the coverage of this percentile interval for this kind of fit)
+   
+['estimand', 'psi', 'std_err', 'ci_lower', 'ci_upper', 'p_value', 'scale', 'bootstrap_sd', 'bootstrap_range_lower', 'bootstrap_range_upper', 'inference', 'plugin_std_err', 'plugin_interval_lower', 'plugin_interval_upper', 'time']
+
+===== cross-fitted flagged
+crossfit flagged ['risk_regimen[control @ t=1]', 'risk_regimen[control @ t=2]', 'ate_regimen[control vs treated @ t=1]', 'ate_regimen[control vs treated @ t=2]']
+
+===== few clusters + constant node
+cluster statuses ['few_cluster_plugin']
+fit status few_cluster_plugin
+
+===== assess
+AssessmentReport
+Returned results
+----------------
+surface     operation        result                                                                               
+----------  ---------------  -------------------------------------------------------------------------------------
+validation  support          maximum truncated fraction 0.0%; minimum effective-sample-size ratio 97.6%           
+validation  nuisance_models  21 longitudinal nuisance loss value(s) are available; 7 role omission(s) are recorded
+
+Checks
+------
+status  count  operations                
+------  -----  --------------------------
+passed  1      validation.score_equations
+
+Not run
+-------
+status          count  operations                       
+--------------  -----  ---------------------------------
+unavailable     11     diagnostics.truncation_curve     
+                       diagnostics.refute               
+                       sensitivity.omitted_confounding  
+                       sensitivity.robustness_value     
+                       sensitivity.elements             
+                       sensitivity.benchmark            
+                       sensitivity.simulated_confounding
+                       sensitivity.contour              
+                       sensitivity.evalue               
+                       sensitivity.missingness          
+                       sensitivity.tipping_gamma        
+not_applicable  1      diagnostics.corrections          
+
+Full ledger: call to_frame(). Next steps: call next_steps().
+Retained payloads: call report(...).
+
+===== end-of-study all-zero arm
+RAISED DataError 'Y' is recorded for 8 unit(s) that had already left the study -- censored, or, on a survival fit, having had the event. The estimator conditions on the observed history and would ignore those values, so they are refused rather than silently dropped: set the nodes after a unit leaves to missing.
+Traceback (most recent call last):
+  File "C:\Users\erics\Documents\Projects\cleverly-beta-plans\_x13fr_review_probe.py", line 66, in attempt
+    fn()
+    ~~^^
+  File "C:\Users\erics\Documents\Projects\cleverly-beta-plans\_x13fr_review_probe.py", line 229, in p_end_of_study
+    eres = est.fit(
+        eframe, outcome="Y", treatment=["A1", "A2"], baseline=["W1", "W2"],
+        time_varying=[[], ["L2"]], censoring=["C1", "C2"],
+    )
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\src\cleverly\longitudinal\estimator.py", line 2916, in fit
+    prepared = self._prepare(
+        data,
+    ...<10 lines>...
+        continuous_treatment=continuous_treatment,
+    )
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x13\src\cleverly\longitudinal\estimator.py", line 3224, in _prepare
+    return LongitudinalData.from_frame(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        data,
+        ^^^^^
+    ...<10 lines>...
+        continuous_treatment=continuous_treatment,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+cleverly.exceptions.DataError: 'Y' is recorded for 8 unit(s) that had already left the study -- censored, or, on a survival fit, having had the event. The estimator conditions on the observed history and would ignore those values, so they are refused rather than silently dropped: set the nodes after a unit leaves to missing.

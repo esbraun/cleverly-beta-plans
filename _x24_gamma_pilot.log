@@ -1,0 +1,5 @@
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\src\cleverly\__init__.py
+delta=0.5 gamma=0.5 ATE_I=0.07211 ATE_C=0.10051 gap=0.02841 sd=0.03541 gap/sd=0.80 mean=0.07110 time=12s
+delta=0.5 gamma=1.0 ATE_I=0.08285 ATE_C=0.10037 gap=0.01752 sd=0.03347 gap/sd=0.52 mean=0.08225 time=11s
+delta=0.5 gamma=1.5 ATE_I=0.09335 ATE_C=0.10017 gap=0.00682 sd=0.03479 gap/sd=0.20 mean=0.09377 time=10s
+delta=0.5 gamma=2.0 ATE_I=0.10356 ATE_C=0.09993 gap=0.00364 sd=0.03341 gap/sd=0.11 mean=0.10046 time=10s

@@ -1,0 +1,44 @@
+  draws = {"se_ratio": reported / spread}
+  diff_b_a = b - a
+  draws = {"se_ratio": reported / spread}
+  diff_b_a = b - a
+  draws = {"se_ratio": reported / spread}
+  diff_b_a = b - a
+  draws = {"se_ratio": reported / spread}
+  diff_b_a = b - a
+  draws = {"se_ratio": reported / spread}
+  diff_b_a = b - a
+  draws = {"se_ratio": reported / spread}
+  diff_b_a = b - a
+  draws = {"se_ratio": reported / spread}
+  diff_b_a = b - a
+  draws = {"se_ratio": reported / spread}
+  diff_b_a = b - a
+  draws = {"se_ratio": reported / spread}
+  diff_b_a = b - a
+  draws[filled:stop, index] = np.log(resampled.std(axis=1, ddof=1))
+  return umr_sum(a, axis, dtype, out, keepdims, initial, where)
+  diff_b_a = b - a
+  draws = {"se_ratio": reported / spread}
+  diff_b_a = b - a
+  draws = {"se_ratio": reported / spread}
+  diff_b_a = b - a
+seconds per draw double_robustness/both_correct: 0.89
+seconds per draw double_robustness/outcome_correct: 0.20
+seconds per draw double_robustness/mechanism_correct: 0.12
+seconds per draw double_robustness/both_wrong: 0.13
+seconds per draw root_n_and_efficiency/n_500: 0.08
+seconds per draw root_n_and_efficiency/n_2000: 0.12
+seconds per draw root_n_and_efficiency/n_8000: 0.50
+seconds per draw interval_calibration/correctly_specified: 0.13
+seconds per draw interval_calibration/duration_logit: 0.21
+seconds per draw type_i_error/sharp_null: 0.19
+seconds per draw power/alternative: 0.24
+seconds per draw targeting_necessity/targeted: 0.14
+seconds per draw projection_necessity/declared_weights: 0.25
+seconds per draw crossfit_overfitting/paired: 0.36
+seconds per draw band: 0.21
+declared == published: True
+missing set() extra set()
+summary == property_cells: True set()
+total 10.3s

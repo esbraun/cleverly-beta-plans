@@ -1,0 +1,20 @@
+interval_calibration binary_active__correctly_specified failed 0 of 2000 270 s
+interval_calibration three_arm_active__correctly_specified failed 0 of 2000 270 s
+interval_calibration binary_weighted__correctly_specified failed 0 of 2000 442 s
+interval_calibration binary_repeats__correctly_specified failed 0 of 2000 779 s
+generated_design binary_active__oracle_design failed 0 of 2000 179 s
+generated_design binary_active__estimated failed 0 of 2000 296 s
+generated_design three_arm_active__oracle_design failed 0 of 2000 274 s
+generated_design three_arm_active__estimated failed 0 of 2000 332 s
+type_i_error sharp_null failed 0 of 2000 358 s
+power alternative failed 0 of 2000 212 s
+root_n_and_efficiency n_500 failed 0 of 2000 167 s
+root_n_and_efficiency n_2000 failed 0 of 2000 248 s
+root_n_and_efficiency n_8000 failed 0 of 2000 453 s
+robustness_contract outcome_correct failed 0 of 2000 294 s
+robustness_contract outcome_wrong failed 0 of 2000 274 s
+crossfit_overfitting cross_fitted_oat failed 0 of 2000 259 s
+crossfit_overfitting in_sample_control failed 0 of 2000 134 s
+simultaneous_coverage joint failed 0 of 2000 502 s
+primary binary_active failed 0 of 2000
+primary three_arm_active failed 0 of 2000

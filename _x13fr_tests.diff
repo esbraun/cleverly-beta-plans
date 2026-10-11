@@ -1,0 +1,349 @@
+diff --git a/tests/diagnostics/x13_crossfit_three_arm/__init__.py b/tests/diagnostics/x13_crossfit_three_arm/__init__.py
+new file mode 100644
+index 00000000..e69de29b
+diff --git a/tests/diagnostics/x13_crossfit_three_arm/reading.csv b/tests/diagnostics/x13_crossfit_three_arm/reading.csv
+new file mode 100644
+index 00000000..3bb252ed
+--- /dev/null
++++ b/tests/diagnostics/x13_crossfit_three_arm/reading.csv
+@@ -0,0 +1,6 @@
++n,folds,replicates,reported_over_bound,reported_over_bound_se
++2000,1,60,1.00028,0.00177456
++2000,5,60,1.08218,0.0220299
++2000,10,60,1.05539,0.0150834
++8000,5,40,1.00846,0.00116243
++8000,1,20,1.00087,0.00168813
+diff --git a/tests/diagnostics/x13_crossfit_three_arm/run.py b/tests/diagnostics/x13_crossfit_three_arm/run.py
+new file mode 100644
+index 00000000..7d825200
+--- /dev/null
++++ b/tests/diagnostics/x13_crossfit_three_arm/run.py
+@@ -0,0 +1,115 @@
++"""The red three-arm calibration cell of ``point-treatment-survival-crossfit``, by size and folds.
++
++The registered cell ``interval_calibration/three_arm_t3__correctly_specified`` read an empirical
++efficiency ratio of 1.058, with a 99% interval of 1.010 to 1.108 against the band's upper end of
++1.10, and a reported efficiency ratio of 1.067.  This diagnostic asks whether the excess belongs
++to the construction or to the sample size.  It refits the cell's own configuration
++(``point_survival_properties.fit_label`` on ``three_arm_t3``, saturated cell means) on fresh
++draws in five designs, and reads the mean reported standard error over the exact bound.
++
++=================  =====  ============
++design             folds  replications
++=================  =====  ============
++n = 2,000          1      60
++n = 2,000          5      60
++n = 2,000          10     60
++n = 8,000          5      40
++n = 8,000          1      20
++=================  =====  ============
++
++Replication ``r`` of design ``i`` (in the order above) draws the seed ``9_100_000 + 1_000 i + r``.
++Those seeds sit outside every declared stream of the study.  They are the seeds of the pre-page
++probe, so the rows reproduce the numbers the page and the owner row quote.  The diagnostic cannot
++change the cell's verdict.
++
++The rows go to ``rows.csv.gz`` and the reading to ``reading.csv``.
++``tests/unit/test_point_survival_crossfit_method_study.py`` rebuilds the reading from the rows.
++
++    python -m tests.diagnostics.x13_crossfit_three_arm.run --jobs 2
++"""
++
++from __future__ import annotations
++
++import argparse
++import warnings
++from pathlib import Path
++
++import numpy as np
++import pandas as pd
++
++from cleverly.utils.parallel import map_parallel
++from tests.studies import point_survival_properties as base
++
++HERE = Path(__file__).resolve().parent
++LABEL = "three_arm_t3"
++#: ``(n, folds, replications)``, in seed order.
++DESIGNS: tuple[tuple[int, int, int], ...] = (
++    (2_000, 1, 60),
++    (2_000, 5, 60),
++    (2_000, 10, 60),
++    (8_000, 5, 40),
++    (8_000, 1, 20),
++)
++SEED_BASE = 9_100_000
++
++
++def seed(design: int, replicate: int) -> int:
++    """The seed of one replication of one design."""
++    return SEED_BASE + 1_000 * design + replicate
++
++
++def _fit(payload: tuple[int, int, int, int]) -> dict[str, float | int]:
++    design, n, folds, replicate = payload
++    with warnings.catch_warnings():
++        warnings.simplefilter("ignore")
++        frame = base.draw(LABEL, n, seed(design, replicate))
++        estimate = base.estimate_of(base.fit_label(LABEL, frame, n_folds=folds), LABEL)
++    return {
++        "n": n,
++        "folds": folds,
++        "replicate": replicate,
++        "estimate": float(estimate.psi),
++        "std_error": float(estimate.std_error),
++    }
++
++
++def reading(rows: pd.DataFrame) -> pd.DataFrame:
++    """The mean reported standard error over the exact bound, by design."""
++    bound = base.EFFICIENCY_SD[LABEL]
++    out = []
++    for (n, folds), group in rows.groupby(["n", "folds"], sort=False):
++        ratio = group["std_error"].to_numpy() * np.sqrt(n) / bound
++        out.append(
++            {
++                "n": int(n),
++                "folds": int(folds),
++                "replicates": len(group),
++                "reported_over_bound": float(ratio.mean()),
++                "reported_over_bound_se": float(ratio.std(ddof=1) / np.sqrt(len(group))),
++            }
++        )
++    return pd.DataFrame(out)
++
++
++def main(argv: list[str] | None = None) -> None:
++    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
++    parser.add_argument("--jobs", type=int, default=1)
++    parser.add_argument("--output", type=Path, default=HERE)
++    arguments = parser.parse_args(argv)
++    payloads = [
++        ((design, n, folds, replicate),)
++        for design, (n, folds, replications) in enumerate(DESIGNS)
++        for replicate in range(replications)
++    ]
++    rows = pd.DataFrame(map_parallel(_fit, payloads, n_jobs=arguments.jobs))
++    arguments.output.mkdir(parents=True, exist_ok=True)
++    rows.to_csv(
++        arguments.output / "rows.csv.gz", index=False, float_format="%.17g", lineterminator="\n"
++    )
++    reading(rows).to_csv(
++        arguments.output / "reading.csv", index=False, float_format="%.6g", lineterminator="\n"
++    )
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/tests/e2e/test_ltmle.py b/tests/e2e/test_ltmle.py
+index 8a8f487d..aef7b5ef 100644
+--- a/tests/e2e/test_ltmle.py
++++ b/tests/e2e/test_ltmle.py
+@@ -20,6 +20,7 @@ from cleverly.datasets import (
+ from cleverly.exceptions import DataError, PositivityWarning
+ from cleverly.longitudinal import LTMLE, DynamicRegimen, LongitudinalResult
+ from cleverly.longitudinal.estimator import _level_head
++from cleverly.validation.longitudinal import LONGITUDINAL_CONSTANT_TARGET_IN_FOLD
+ 
+ #: Fast-tier settings: parametric nuisances, few folds, seeded.  The mechanism of
+ #: ``make_longitudinal`` is logistic-linear in the recorded history, so ``glm`` estimates
+@@ -1750,6 +1751,35 @@ class TestCompetingRisks:
+         assert crossed.folds.n_folds == 2
+         assert len(single.estimates) == len(crossed.estimates) == 4
+         assert all(np.isfinite(crossed.psi(name)) for name in crossed)
++        # The witness: the nuisance report names every fold that read a constant, so a seed
++        # that stopped exercising the path would fail here rather than pass unnoticed.
++        assert self._in_fold_reads(crossed), "no training fold read a constant regression"
++        assert not self._in_fold_reads(single)
++
++    @staticmethod
++    def _in_fold_reads(result: LongitudinalResult) -> list[tuple[str, int, tuple[int, ...]]]:
++        return [
++            (str(row.cause), int(row.time), row.folds)
++            for row in result.diagnostics.nuisance_models().omissions
++            if row.reason == LONGITUDINAL_CONSTANT_TARGET_IN_FOLD
++        ]
++
++    def test_removing_the_in_fold_reading_leaves_no_omission(
++        self, monkeypatch: pytest.MonkeyPatch
++    ) -> None:
++        """Mutation control: the omission rows come from the in-fold reading and nothing else."""
++        from cleverly.longitudinal import sequential
++
++        monkeypatch.setattr(sequential, "constant_target", lambda target, fitted_on: None)
++        frame, _ = make_longitudinal_competing(n=220, seed=41)
++        settings = {**FAST, "random_state": 17, "n_folds": 2}
++        crossed = LTMLE({"always": 1}, reference="always", **settings).fit(
++            frame,
++            outcome={"relapse": ["R1", "R2"], "death": ["D1", "D2"]},
++            **self.COMPETING_COLUMNS,
++        )
++        assert crossed.folds.n_folds == 2
++        assert not self._in_fold_reads(crossed)
+ 
+     def test_recovers_the_truth_on_average(self) -> None:
+         """Averaged over independent samples, every incidence lands on its quadrature truth.
+diff --git a/tests/studies/fractional_glm.py b/tests/studies/fractional_glm.py
+index a0af9e57..b2a4e132 100644
+--- a/tests/studies/fractional_glm.py
++++ b/tests/studies/fractional_glm.py
+@@ -19,6 +19,12 @@ quasi-complete separation case: a covariate cell with no event, whose coefficien
+ while the fitted values and the deviance settle.  Every fit that converged before takes the
+ same iterates and stops at the same step, because only the branch that raised changed.  A fit
+ whose deviance has not settled still raises.
++
++No registered study that ran before the change moves, for two structural reasons.  No
++committed ``properties.csv`` has a failed replication, and no committed summary records a
++failure, so no committed run reached the branch that raised.  And no registered study puts this
++learner inside a ``SuperLearner`` library or a bootstrap refit, the two places where a raise
++would have been swallowed rather than failing the run.
+ """
+ 
+ from __future__ import annotations
+diff --git a/tests/unit/test_cross_fitted_longitudinal_msm.py b/tests/unit/test_cross_fitted_longitudinal_msm.py
+index 970d03c7..d8196ee9 100644
+--- a/tests/unit/test_cross_fitted_longitudinal_msm.py
++++ b/tests/unit/test_cross_fitted_longitudinal_msm.py
+@@ -467,6 +467,7 @@ def test_m3_a_fold_targeted_carry_moves_the_stitched_initial_fit(
+                 node.pseudo_outcome[test],
+                 node.learner_diagnostics,
+                 None,
++                False,
+             )
+             counterfactual, _ = sequential._clever_covariate(
+                 node.at_risk, node.trained_on, cumulative, time
+diff --git a/tests/unit/test_event_free_node.py b/tests/unit/test_event_free_node.py
+index bc2018cd..56dbc429 100644
+--- a/tests/unit/test_event_free_node.py
++++ b/tests/unit/test_event_free_node.py
+@@ -22,9 +22,10 @@ from sklearn.linear_model import LinearRegression, LogisticRegression
+ 
+ from cleverly.datasets import make_longitudinal
+ from cleverly.estimators import _nuisance
+-from cleverly.exceptions import CapabilityError
++from cleverly.exceptions import CapabilityError, DataWarning
+ from cleverly.longitudinal import LTMLE, LongitudinalData
+ from cleverly.longitudinal import sequential as sequential_module
++from cleverly.longitudinal.estimator import constant_node_parameters
+ from cleverly.msm import MSM
+ from cleverly.validation.longitudinal import LONGITUDINAL_CONSTANT_TARGET
+ 
+@@ -158,3 +159,69 @@ def test_a_constant_inside_the_unit_interval_is_not_read(monkeypatch: pytest.Mon
+     for name in reading.estimates:
+         assert reading.psi(name) == learner.psi(name)
+         assert reading[name].std_error == learner[name].std_error
++
++
++#: The control arm's parameters whose recursion reads a constant node, at horizons 1 and 2.
++CONSTANT_NODE = (
++    "risk_regimen[control @ t=1]",
++    "risk_regimen[control @ t=2]",
++    "ate_regimen[control vs treated @ t=1]",
++    "ate_regimen[control vs treated @ t=2]",
++)
++
++
++def _reported(**kwargs: Any) -> Any:
++    with pytest.warns(DataWarning, match="constant 0 or 1"):
++        return _estimator(n_folds=1, **kwargs).fit(_data())
++
++
++def test_a_constant_node_parameter_reports_no_interval() -> None:
++    """The witness: a risk of zero has a zero curve, so it reports a diagnostic and no CI.
++
++    The control arm's risk at horizons 1 and 2, and its contrasts there, take
++    ``constant_node_plugin``.  Every other parameter keeps the fit's status, the band covers
++    those others only, and a derived estimate that reads a flagged parameter is flagged too.
++    """
++    result = _reported()
++    flagged = {
++        name for name, estimate in result.estimates.items() if not estimate.supplies_inference
++    }
++    assert flagged == set(CONSTANT_NODE)
++    assert constant_node_parameters(result) == tuple(
++        name for name in result.estimates if name in CONSTANT_NODE
++    )
++    for name in CONSTANT_NODE:
++        assert result[name].inference == "constant_node_plugin"
++        with pytest.raises(CapabilityError, match="constant target"):
++            _ = result[name].ci
++    assert result.inference_status == "influence_curve"
++    assert result["risk_regimen[control @ t=3]"].supplies_inference
++    assert result.simultaneous is not None
++    assert set(result.simultaneous.bands).isdisjoint(CONSTANT_NODE)
++    assert result.rmst("control", 3, versus="treated").inference == "constant_node_plugin"
++    difference = result.contrast(
++        lambda values: float(values[1] - values[0]),
++        ["risk_regimen[control @ t=1]", "risk_regimen[treated @ t=1]"],
++        name="difference",
++        gradient=lambda values: np.array([-1.0, 1.0]),
++    )
++    assert difference.inference == "constant_node_plugin"
++    summary = result.summary()
++    assert summary.count("not reported") == 2 * len(CONSTANT_NODE)
++    assert "constant-node se, a diagnostic and not a standard error" in summary
++    curve = result.curve()
++    rows = curve[curve["inference"] == "constant_node_plugin"]
++    assert set(rows["parameter"]) == set(CONSTANT_NODE)
++    assert rows["std_err"].isna().all()
++
++
++def test_removing_the_stamp_reports_a_zero_width_interval(monkeypatch: pytest.MonkeyPatch) -> None:
++    """Mutation control: without the status the risk of zero reports the interval [0, 0]."""
++    from cleverly.longitudinal import estimator as estimator_module
++
++    monkeypatch.setattr(estimator_module, "constant_nodes", lambda fit: ())
++    result = _estimator(n_folds=1).fit(_data())
++    estimate = result["risk_regimen[control @ t=1]"]
++    assert estimate.supplies_inference
++    assert estimate.std_error == 0.0
++    assert estimate.ci == (0.0, 0.0)
+diff --git a/tests/unit/test_inference_status_registry.py b/tests/unit/test_inference_status_registry.py
+index 01fa77df..a5965e8e 100644
+--- a/tests/unit/test_inference_status_registry.py
++++ b/tests/unit/test_inference_status_registry.py
+@@ -41,6 +41,7 @@ PRECEDENCE = (
+     "generated_design_plugin",
+     "estimated_weight_plugin",
+     "few_cluster_plugin",
++    "constant_node_plugin",
+ )
+ 
+ 
+diff --git a/tests/unit/test_point_survival_crossfit_method_study.py b/tests/unit/test_point_survival_crossfit_method_study.py
+index dc245af7..0583b3d5 100644
+--- a/tests/unit/test_point_survival_crossfit_method_study.py
++++ b/tests/unit/test_point_survival_crossfit_method_study.py
+@@ -94,3 +94,33 @@ def test_the_primary_rows_are_cross_fitted() -> None:
+     assert result.folds.n_folds == 5
+     for scenario, names in study.ESTIMANDS.items():
+         assert set(rows.loc[rows["scenario"] == scenario, "estimand"]) == set(names)
++
++
++#: The page's and the owner row's reading of the three-arm red cell, by ``(n, folds)``.
++THREE_ARM_READING = {
++    (2_000, 1): 1.0003,
++    (2_000, 5): 1.082,
++    (2_000, 10): 1.055,
++    (8_000, 5): 1.0085,
++}
++
++
++def test_the_three_arm_diagnostic_reproduces_the_quoted_reading() -> None:
++    """The red three-arm calibration cell is a finite-sample cost of cross-fitting.
++
++    ``tests/diagnostics/x13_crossfit_three_arm/`` refits the cell's configuration on fresh
++    draws.  The mean reported standard error reaches the exact bound in sample, exceeds it at
++    five folds, falls at ten folds, and nearly reaches it at n = 8,000.  The rows rebuild the
++    numbers the page quotes, at the precision it prints them.
++    """
++    import pandas as pd
++
++    from tests.diagnostics.x13_crossfit_three_arm import run as diagnostic
++
++    rows = pd.read_csv(diagnostic.HERE / "rows.csv.gz", float_precision="round_trip")
++    assert len(rows) == sum(replications for _, _, replications in diagnostic.DESIGNS)
++    reading = diagnostic.reading(rows).set_index(["n", "folds"])["reported_over_bound"]
++    for design, quoted in THREE_ARM_READING.items():
++        digits = len(str(quoted).split(".")[1])
++        assert round(float(reading[design]), digits) == quoted, design
++    assert reading[(2_000, 5)] > reading[(2_000, 10)] > reading[(8_000, 5)] > reading[(2_000, 1)]

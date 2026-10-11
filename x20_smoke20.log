@@ -1,0 +1,36 @@
+                                                  est     truth        se   cov  failed
+cell                                                                                   
+boot_ate_clustered__correctly_specified      0.151230  0.156250  0.072343  0.95    0.00
+boot_ate_crossfit__correctly_specified       0.135930  0.156250  0.158318  0.95    0.05
+boot_ate_end_of_study__correctly_specified   0.159463  0.156250  0.085381  0.85    0.00
+boot_ate_end_of_study__shrunken_se_control   0.159463  0.156250  0.059766  0.75    0.00
+boot_ate_point_tmle__correctly_specified     0.285011  0.280000  0.029916  0.85    0.00
+boot_ey_clustered__correctly_specified       0.613999  0.625000  0.058225  0.95    0.00
+boot_ey_crossfit__correctly_specified        0.608367  0.625000  0.138036  0.95    0.05
+boot_ey_end_of_study__correctly_specified    0.635709  0.625000  0.071322  0.90    0.00
+boot_ey_end_of_study__shrunken_se_control    0.635709  0.625000  0.049925  0.60    0.00
+boot_risk2_survival__correctly_specified     0.203093  0.210320  0.030773  0.90    0.90
+boot_risk4_survival__correctly_specified     0.423919  0.419660  0.048546  1.00    0.90
+boot_rmst_survival__correctly_specified      3.964363  3.958269  0.112468  0.90    0.90
+or_end_of_study__correctly_specified         0.620558  0.635989  0.239036  0.95    0.00
+or_end_of_study__shrunken_se_control         0.620558  0.635989  0.167325  0.80    0.00
+rmst_contrast_crossfit__correctly_specified  0.189865  0.172660  0.094311  1.00    0.00
+rmst_contrast_survival__correctly_specified  0.158490  0.172660  0.092818  1.00    0.00
+rmst_crossfit__correctly_specified           3.958754  3.958269  0.082566  0.95    0.00
+rmst_survival__correctly_specified           3.952105  3.958269  0.081078  1.00    0.00
+rr_end_of_study__correctly_specified         0.281559  0.287682  0.103564  0.95    0.00
+rr_end_of_study__shrunken_se_control         0.281559  0.287682  0.072495  0.85    0.00
+rr_survival__correctly_specified            -0.110500 -0.100748  0.090054  0.95    0.00
+rr_survival__shrunken_se_control            -0.110500 -0.100748  0.063038  0.80    0.00
+survival_rr_survival__correctly_specified    0.081328  0.079747  0.066620  0.95    0.00
+{
+ "ratio_end_of_study": 0.038185530004557225,
+ "derived_survival": 0.06838088499498554,
+ "derived_crossfit": 0.16634684000746347,
+ "boot_end_of_study": 13.967881645011948,
+ "boot_crossfit": 38.3955835349916,
+ "boot_survival": 17.389279044989962,
+ "boot_clustered": 10.21758907000185,
+ "boot_point_tmle": 1.1586038450011984
+}
+core-seconds 81584 wall hours on 16 cores 1.42 smoke wall 1628

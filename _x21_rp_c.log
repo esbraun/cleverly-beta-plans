@@ -1,0 +1,2 @@
+rate c=2.0 n=8000 arm=0 bias/sd os=-0.026 t=-0.068 se/sd os=1.094 t=1.024 oracle_se/sd_t=1.022 cov os=0.970 t=0.957 L2(g_n-g0)=0.0321 L2(g*-g0)=0.0244 rounds=5.8 max=7
+rate c=2.0 n=8000 arm=1 bias/sd os=+0.020 t=+0.019 se/sd os=0.928 t=1.002 oracle_se/sd_t=0.999 cov os=0.925 t=0.946 L2(g_n-g0)=0.0321 L2(g*-g0)=0.0131 rounds=2.7 max=4

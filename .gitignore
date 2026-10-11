@@ -1,0 +1,26 @@
+# Scratch, caches, backups, run artifacts and downloaded sources stay local.
+_*/
+__pycache__/
+*.pyc
+# Binary or bulky outputs
+*.csv.gz
+*.gz
+*.pkl
+*.parquet
+*.pdf
+*.html
+*.png
+*.err
+*.rds
+
+# Logs over 1 MB (run transcripts); summaries live in the progress files
+_x12_run_s1.log
+_x12_run_s1b.log
+_x12_run_s1f.log
+_x12_run_s2d.log
+_x13_targeted.log
+_x15_unit2.log
+_x15_unit3.log
+_x24_framework.log
+_x8_subset2.log
+_x8_subset3.log

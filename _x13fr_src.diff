@@ -1,0 +1,629 @@
+diff --git a/src/cleverly/_inference_status.py b/src/cleverly/_inference_status.py
+index a3b620c2..f6aa9db2 100644
+--- a/src/cleverly/_inference_status.py
++++ b/src/cleverly/_inference_status.py
+@@ -26,6 +26,7 @@ __all__ = [
+     "NON_INFERENTIAL",
+     "NO_SIMULTANEOUS_BANDS",
+     "NO_T_REFERENCE_BANDS",
++    "PARAMETER_STATUSES",
+     "T_REFERENCE_BOOTSTRAP_NOTE",
+     "T_REFERENCE_NOTE",
+     "InferenceStatus",
+@@ -45,6 +46,7 @@ InferenceStatus = Literal[
+     "generated_design_plugin",
+     "estimated_weight_plugin",
+     "few_cluster_plugin",
++    "constant_node_plugin",
+ ]
+ 
+ # Below this many clusters with positive weight mass, in the fit or in the stratum an
+@@ -277,10 +279,45 @@ NON_INFERENTIAL: Mapping[str, StatusRecord] = MappingProxyType(
+             diagnostic_noun="few-cluster plug-in diagnostic",
+             reopened_by="F28",
+         ),
++        "constant_node_plugin": StatusRecord(
++            reason=(
++                "A longitudinal parameter reports no confidence interval, no p-value and no "
++                "standard error when a node regression of its recursion read a constant "
++                "target, such as a grid node at which no follower of the regimen had the "
++                "event. That regression is its maximum-likelihood value, 0 or 1, so the "
++                "point estimate stands. The node's term of the influence curve is then "
++                "identically zero, although the true hazard there can be positive, so the "
++                "plug-in standard error leaves that node's variance out. A contrast or a "
++                "restricted mean that reads such a parameter takes this status too, and the "
++                "simultaneous band leaves it out. The plug-in standard error remains as a "
++                "diagnostic under "
++                "plugin_std_error and plugin_interval. F31 in docs/roadmap.md reopens this "
++                "when a result supplies an interval at a boundary node estimate."
++            ),
++            assessment_note=(
++                "the reported curve is a constant-node diagnostic: no confidence interval or "
++                "p-value is available for a parameter whose recursion read a constant node "
++                "regression, and F31 in the roadmap is the condition that reopens it"
++            ),
++            summary_label="constant-node se",
++            bootstrap_note=(
++                "a diagnostic; a resample can hold an event at the node that the sample "
++                "lacks, and no result validates the bootstrap coverage at a boundary node"
++            ),
++            diagnostic_noun="constant-node plug-in diagnostic",
++            reopened_by="F31",
++        ),
+     }
+ )
+ 
+ 
++#: The statuses one parameter takes beside the status of its fit. Every other status holds
++#: for the whole fit. ``"constant_node_plugin"`` marks a longitudinal parameter whose recursion
++#: read a constant node regression, and the other parameters of that fit keep their status.
++#: A derived estimate that reads such a parameter takes it too.
++PARAMETER_STATUSES: Final[frozenset[str]] = frozenset({"constant_node_plugin"})
++
++
+ def supplies_inference(status: str) -> bool:
+     """Whether the package supplies inference at an inference status.
+ 
+diff --git a/src/cleverly/assessment.py b/src/cleverly/assessment.py
+index 6e0efa20..c60fb32f 100644
+--- a/src/cleverly/assessment.py
++++ b/src/cleverly/assessment.py
+@@ -47,6 +47,7 @@ from .validation.drtmle import IDENTITY_TOLERANCE
+ from .validation.longitudinal import (
+     LONGITUDINAL_CENSORING_NOT_FITTED,
+     LONGITUDINAL_CONSTANT_TARGET,
++    LONGITUDINAL_CONSTANT_TARGET_IN_FOLD,
+     LONGITUDINAL_HELD_DECISION,
+     LONGITUDINAL_NO_CENSORING,
+     LONGITUDINAL_NO_CENSORING_IN_FOLD,
+@@ -67,6 +68,7 @@ __all__ = [
+     "ASSESSMENT_CAPABILITIES",
+     "LONGITUDINAL_CENSORING_NOT_FITTED",
+     "LONGITUDINAL_CONSTANT_TARGET",
++    "LONGITUDINAL_CONSTANT_TARGET_IN_FOLD",
+     "LONGITUDINAL_HELD_DECISION",
+     "LONGITUDINAL_NO_CENSORING",
+     "LONGITUDINAL_NO_CENSORING_IN_FOLD",
+diff --git a/src/cleverly/inference/results.py b/src/cleverly/inference/results.py
+index 7d546484..e74d4e4c 100644
+--- a/src/cleverly/inference/results.py
++++ b/src/cleverly/inference/results.py
+@@ -14,7 +14,7 @@ from typing import Any, Literal, Protocol, TypeVar
+ 
+ import numpy as np
+ 
+-from .._inference_status import InferenceStatus
++from .._inference_status import PARAMETER_STATUSES, InferenceStatus, precedent_status
+ from .._typing import FloatArray
+ from ..exceptions import CapabilityError
+ from .bootstrap import BootstrapResult
+@@ -106,24 +106,35 @@ def inference_status(
+ ) -> InferenceStatus:
+     """The one inference status every selected estimate declares.
+ 
+-    A selection that mixes statuses is refused. A contrast of one inferential estimate
++    A selection that mixes fit statuses is refused. A contrast of one inferential estimate
+     and one working-mechanism plug-in estimate is not inference, and inheriting the
+     inferential status would launder the refused half into an interval.
++
++    A status of :data:`~cleverly._inference_status.PARAMETER_STATUSES` belongs to one
++    parameter and sits beside its fit's status. A selection that reads such a parameter
++    takes it, through :func:`~cleverly._inference_status.precedent_status`, so a contrast of
++    a constant-node risk and an ordinary one is a constant-node diagnostic.
+     """
+     statuses = {estimates[name].inference for name in names}
+-    if len(statuses) != 1:
++    fit_level = {status for status in statuses if status not in PARAMETER_STATUSES}
++    if len(fit_level) > 1:
+         raise ValueError(
+             f"the selected estimates {list(names)} declare different inference statuses "
+             f"{sorted(statuses)}; a contrast is inferential output or it is not"
+         )
++    if len(fit_level) < len(statuses):
++        return precedent_status(statuses)
+     return statuses.pop()
+ 
+ 
+ def reported_status(estimates: Mapping[str, ParameterEstimate]) -> InferenceStatus:
+-    """The one inference status of every estimate a report holds.
++    """The one inference status of the fit a report holds.
+ 
+     A report with no estimate refuses nothing, so its status is ``"influence_curve"``.
+-    Otherwise this is :func:`inference_status` over every estimate, which refuses a mix.
++    Otherwise this is :func:`inference_status` over every estimate, which refuses a mix of
++    fit statuses. A parameter status
++    (:data:`~cleverly._inference_status.PARAMETER_STATUSES`) is not the fit's, so it is left
++    out unless every estimate declares one.
+ 
+     Parameters
+     ----------
+@@ -142,7 +153,10 @@ def reported_status(estimates: Mapping[str, ParameterEstimate]) -> InferenceStat
+     """
+     if not estimates:
+         return "influence_curve"
+-    return inference_status(estimates, tuple(estimates))
++    fitted = tuple(
++        name for name, estimate in estimates.items() if estimate.inference not in PARAMETER_STATUSES
++    )
++    return inference_status(estimates, fitted or tuple(estimates))
+ 
+ 
+ def estimate_covariance(
+diff --git a/src/cleverly/longitudinal/data.py b/src/cleverly/longitudinal/data.py
+index f3bc13f2..253e1ebf 100644
+--- a/src/cleverly/longitudinal/data.py
++++ b/src/cleverly/longitudinal/data.py
+@@ -532,8 +532,10 @@ class LongitudinalData:
+ 
+         A grid time before which no follower of a regimen had the event is not refused.
+         The regression of such a node is zero, its maximum-likelihood hazard, so the risk
+-        there is zero with an interval of width zero.  Declare ``horizons=`` at grid times
+-        where each arm has events, or a coarser grid, to report only informative times.
++        there is zero.  That risk, and every contrast that reads it, takes the
++        ``"constant_node_plugin"`` status: it reports no interval or p-value, the fit warns,
++        and ``summary()`` marks the row.  Declare ``horizons=`` at grid times where each
++        arm has events, or a coarser grid, for intervals at every reported time.
+ 
+         Parameters
+         ----------
+diff --git a/src/cleverly/longitudinal/estimator.py b/src/cleverly/longitudinal/estimator.py
+index b2843e18..c54877d9 100644
+--- a/src/cleverly/longitudinal/estimator.py
++++ b/src/cleverly/longitudinal/estimator.py
+@@ -76,11 +76,12 @@ from .._inference_status import (
+     NO_T_REFERENCE_BANDS,
+     T_REFERENCE_NOTE,
+     InferenceStatus,
++    precedent_status,
+     status_record,
+     supplies_inference,
+ )
+ from .._typing import BoolArray, CumulativeGBounds, FloatArray, Learner
+-from ..exceptions import CapabilityError, LongitudinalError, PositivityWarning
++from ..exceptions import CapabilityError, DataWarning, LongitudinalError, PositivityWarning
+ from ..inference.bootstrap import BootstrapResult, Resampling, run_bootstrap
+ from ..inference.cluster import (
+     cluster_inference_status,
+@@ -156,6 +157,7 @@ from .regimen import (
+ from .sequential import (
+     Mechanism,
+     RegimenFit,
++    constant_nodes,
+     fit_mechanism,
+     fit_regimen,
+     node_ratios,
+@@ -163,7 +165,13 @@ from .sequential import (
+     preflight_terminal_outcomes,
+ )
+ 
+-__all__ = ["LTMLE", "LongitudinalConfig", "LongitudinalResult", "ltmle"]
++__all__ = [
++    "LTMLE",
++    "LongitudinalConfig",
++    "LongitudinalResult",
++    "constant_node_parameters",
++    "ltmle",
++]
+ 
+ 
+ #: Stable replayability omission codes.  These values are persisted and exposed through
+@@ -1774,7 +1782,11 @@ class LongitudinalResult(Mapping[str, ParameterEstimate]):
+         competing = self.data.is_competing
+         # The names ``to_frame`` publishes for the same numbers, through the same table.
+         status = self.inference_status
+-        diagnostic = not supplies_inference(status)
++        # A parameter status, such as a constant-node risk, adds the ``inference`` column too,
++        # and that row's interval columns hold NaN under the fit's inferential names.
++        diagnostic = not supplies_inference(status) or any(
++            not estimate.supplies_inference for estimate in self.estimates.values()
++        )
+         std_name, low_name, high_name = (
+             spread_name(name, status) for name in ("std_err", "ci_lower", "ci_upper")
+         )
+@@ -1826,10 +1838,11 @@ class LongitudinalResult(Mapping[str, ParameterEstimate]):
+             rows["time"].append(self._time_of(int(horizon)))
+             rows["psi"].append(float(psi))
+             if diagnostic:
+-                rows["inference"].append(status)
+-            rows[std_name].append(estimate.plugin_std_error)
+-            rows[low_name].append(float(low))
+-            rows[high_name].append(float(high))
++                rows["inference"].append(estimate.inference)
++            withheld = supplies_inference(status) and not estimate.supplies_inference
++            rows[std_name].append(np.nan if withheld else estimate.plugin_std_error)
++            rows[low_name].append(np.nan if withheld else float(low))
++            rows[high_name].append(np.nan if withheld else float(high))
+             rows["scale"].append(estimate.scale)
+             rows["view"].append(scale)
+         return self.data.frame_like(rows)
+@@ -1914,7 +1927,16 @@ class LongitudinalResult(Mapping[str, ParameterEstimate]):
+             a time grid adds a ``time`` column, the grid time of each parameter's horizon.
+         """
+         rows = [estimate.to_dict() for estimate in self.estimates.values()]
+-        payload: dict[str, list[Any]] = {key: [row[key] for row in rows] for key in rows[0]}
++        # A parameter status, such as a constant-node risk, gives its row the plug-in column
++        # names and an ``inference`` column, so the frame holds the union of the columns and
++        # every row names its status.
++        keys = list(dict.fromkeys(key for row in rows for key in row))
++        for row, estimate in zip(rows, self.estimates.values(), strict=True):
++            if "inference" in keys:
++                row.setdefault("inference", estimate.inference)
++        payload: dict[str, list[Any]] = {
++            key: [row.get(key, np.nan) for row in rows] for key in keys
++        }
+         if self.data.time_grid is not None and self.parameter_index:
+             # A fit with a time grid reports each horizon's grid time beside its name, which
+             # carries the node index.
+@@ -1947,6 +1969,7 @@ class LongitudinalResult(Mapping[str, ParameterEstimate]):
+         record = None if supplies_inference(status) else status_record(status)
+         t_reference = has_t_reference(self.estimates)
+         rows = []
++        marked: dict[str, Any] = {}
+         if record is not None:
+             # The whole interval column is refused, so it is not printed with a dash under
+             # it: a heading would still tell a reader an interval belongs there.
+@@ -1955,6 +1978,21 @@ class LongitudinalResult(Mapping[str, ParameterEstimate]):
+             table = format_table(["parameter", "estimate", record.summary_label], rows)
+         else:
+             for name, estimate in self.estimates.items():
++                if not estimate.supplies_inference:
++                    # A parameter with its own status, such as a constant-node risk: the
++                    # plug-in spread is marked, and no interval or p-value is printed.
++                    marked[estimate.inference] = status_record(estimate.inference)
++                    rows.append(
++                        [
++                            name,
++                            f"{estimate.psi:.4f}",
++                            f"{estimate.plugin_std_error:.4f}*",
++                            "not reported",
++                            "not reported",
++                            *([""] if t_reference else []),
++                        ]
++                    )
++                    continue
+                 low, high = estimate.ci
+                 rows.append(
+                     [
+@@ -2010,6 +2048,17 @@ class LongitudinalResult(Mapping[str, ParameterEstimate]):
+             table,
+             # The refusal's own reason, as ``TMLEResult.summary`` prints it.
+             *(["", record.summary_note()] if record is not None else []),
++            *(
++                line
++                for marked_record in marked.values()
++                for line in (
++                    "",
++                    "* "
++                    + marked_record.reason
++                    + f" A starred spread above is the {marked_record.summary_label}, a "
++                    "diagnostic and not a standard error.",
++                )
++            ),
+             *(
+                 [
+                     "",
+@@ -2363,7 +2412,7 @@ def _estimates(
+             cluster=data.cluster,
+             scale="level",
+             alpha=alpha_sig,
+-            inference=inference,
++            inference=_parameter_status(inference, fit),
+             reference_df=reference_df,
+         )
+     for fit in fits.values():
+@@ -2385,12 +2434,65 @@ def _estimates(
+             cluster=data.cluster,
+             scale="difference",
+             alpha=alpha_sig,
+-            inference=inference,
++            inference=_parameter_status(inference, fit, base),
+             reference_df=reference_df,
+         )
+     return _Reported(estimates=estimates, index=index, contributors=contributors)
+ 
+ 
++def _parameter_status(inference: InferenceStatus, *read: RegimenFit) -> InferenceStatus:
++    """The status of a parameter that reads ``read``: the fit's, or the constant-node one.
++
++    A fit with a node regression read as a constant 0 or 1 (:func:`constant_nodes`) has an
++    identically zero curve term at that node, so its plug-in standard error leaves that
++    node's variance out.  The parameter, and a contrast that reads it, take
++    ``"constant_node_plugin"``.  A fit status that withholds inference already, such as
++    ``"few_cluster_plugin"``, comes first in the table and so stays.
++    """
++    if any(constant_nodes(fit) for fit in read):
++        return precedent_status((inference, "constant_node_plugin"))
++    return inference
++
++
++def _warn_constant_nodes(estimates: Mapping[str, ParameterEstimate]) -> None:
++    """Warn once per fit, naming every parameter that takes the constant-node status."""
++    names = [
++        name for name, estimate in estimates.items() if estimate.inference == "constant_node_plugin"
++    ]
++    if not names:
++        return
++    warnings.warn(
++        f"{len(names)} reported parameter(s) read a node regression as a constant 0 or 1, "
++        f"such as a grid node with no event among a regimen's followers: {names}. Their "
++        "point estimates stand, but each node's term of the influence curve is zero, so "
++        "they report no interval or p-value (status 'constant_node_plugin'), and the "
++        "band leaves them out. Report horizons at which every regimen's followers have an "
++        "event, or declare a coarser grid, for intervals there",
++        DataWarning,
++        stacklevel=3,
++    )
++
++
++def constant_node_parameters(result: LongitudinalResult) -> tuple[str, ...]:
++    """The reported parameters that take the ``"constant_node_plugin"`` status.
++
++    Parameters
++    ----------
++    result : LongitudinalResult
++        A fitted longitudinal result.
++
++    Returns
++    -------
++    tuple of str
++        The parameter names, in report order.
++    """
++    return tuple(
++        name
++        for name, estimate in result.estimates.items()
++        if estimate.inference == "constant_node_plugin"
++    )
++
++
+ def _msm_estimates(
+     data: LongitudinalData,
+     msm_fits: Sequence[MSMRegimenFit],
+@@ -2998,6 +3100,7 @@ class LTMLE:
+                 else _msm_estimates(prepared, msm_fits, alpha_sig=self.alpha_sig, inference=status)
+             )
+         estimates = reported.estimates
++        _warn_constant_nodes(estimates)
+         with phase("inference"):
+             bands = self._bands(estimates, prepared, status)
+         result = LongitudinalResult(
+@@ -3253,10 +3356,15 @@ class LTMLE:
+         with few clusters.  :meth:`LongitudinalResult.summary` states the omission.
+         ``status`` is the one the fit stamped on ``estimates``.
+         """
+-        if not self.simultaneous or len(estimates) < 2:
+-            return None
+         if not supplies_inference(status):
+             return None
++        # A parameter with its own non-inferential status, such as a constant-node risk,
++        # stays out of the band, which is then a joint statement over the others.
++        estimates = {
++            name: estimate for name, estimate in estimates.items() if estimate.supplies_inference
++        }
++        if not self.simultaneous or len(estimates) < 2:
++            return None
+         # No source gives a t-calibrated joint band, so a fit whose estimates carry a
+         # Student t reference builds none either, and the summary says so.
+         if has_t_reference(estimates):
+diff --git a/src/cleverly/longitudinal/sequential.py b/src/cleverly/longitudinal/sequential.py
+index 4dc13a70..6ee4b2b4 100644
+--- a/src/cleverly/longitudinal/sequential.py
++++ b/src/cleverly/longitudinal/sequential.py
+@@ -508,6 +508,10 @@ class SequentialStep:
+     fluctuation: Fluctuation
+     #: Super Learner diagnostics retained from the regression that produced ``initial``.
+     learner_diagnostics: tuple[SuperLearnerDiagnostics, ...] = ()
++    #: On a cross-fitted fit, the one-based outer folds whose training rows held one target
++    #: value, 0 or 1, at this node.  Each such fold's regression is
++    #: that value (:func:`constant_target`), and the nuisance report records the folds.
++    constant_folds: tuple[int, ...] = ()
+     #: What the node regression was fitted to, where that is not ``pseudo_outcome``.  On a
+     #: cross-fitted fit each fold regresses its own *untargeted* recursion, so row ``i``
+     #: holds the target that row ``i``'s held-out fold composed from that fold's untargeted
+@@ -1648,6 +1652,35 @@ def _pseudo_outcome(
+     return carried
+ 
+ 
++def constant_nodes(fit: RegimenFit) -> tuple[int, ...]:
++    """The nodes of ``fit`` whose regression read a constant 0 or 1 over the whole sample.
++
++    The target is the one the regression was fitted to: the untargeted recursion's on a
++    cross-fitted fit, else the pseudo-outcome.  A non-empty answer gives every parameter
++    that reads ``fit`` the ``"constant_node_plugin"`` status, because each such node's term
++    of the influence curve is identically zero.
++
++    Parameters
++    ----------
++    fit : RegimenFit
++        One regimen's fit at one cause and horizon.
++
++    Returns
++    -------
++    tuple of int
++        The one-based nodes, in time order.
++    """
++    return tuple(
++        step.time
++        for step in fit.steps
++        if constant_target(
++            step.pseudo_outcome if step.regression_target is None else step.regression_target,
++            step.trained_on,
++        )
++        is not None
++    )
++
++
+ def constant_target(target: FloatArray, fitted_on: BoolArray) -> float | None:
+     """``0.0`` or ``1.0`` when ``target`` holds that one value on ``fitted_on``, else ``None``.
+ 
+@@ -1857,7 +1890,11 @@ def fit_regimen(
+ 
+ 
+ def _targeted_step(
+-    node: NodeInputs, fluctuation: Fluctuation, *, regression_target: FloatArray | None
++    node: NodeInputs,
++    fluctuation: Fluctuation,
++    *,
++    regression_target: FloatArray | None,
++    constant_folds: tuple[int, ...] = (),
+ ) -> SequentialStep:
+     """One retained step from a node's inputs and its solved fluctuation.
+ 
+@@ -1884,6 +1921,7 @@ def _targeted_step(
+         marginal=marginal,
+         targeted_by_arm=by_arm,
+         initial_by_arm=node.initial_by_arm,
++        constant_folds=constant_folds,
+     )
+ 
+ 
+@@ -1924,17 +1962,21 @@ class StitchedInitial:
+         At each policy node, row ``i``'s ``(K_t,)`` per-arm predictions from the fold that
+         held row ``i`` out.  ``initial`` at that node is the observed-arm column of it.
+         Empty on a plan without a policy node.
++    constant_folds : dict of int to tuple of int
++        By node, the one-based outer folds whose training rows held one target value, 0 or
++        1, so that the fold's regression is that value.  A node with no such fold is absent.
+     """
+ 
+     initial: dict[int, FloatArray]
+     regression_target: dict[int, FloatArray]
+     diagnostics: dict[int, tuple[SuperLearnerDiagnostics, ...]]
+     initial_by_arm: dict[int, FloatArray] = field(default_factory=dict)
++    constant_folds: dict[int, tuple[int, ...]] = field(default_factory=dict)
+ 
+ 
+ _FoldOutputs = dict[
+     int,
+-    tuple[FloatArray, FloatArray, tuple[SuperLearnerDiagnostics, ...], FloatArray | None],
++    tuple[FloatArray, FloatArray, tuple[SuperLearnerDiagnostics, ...], FloatArray | None, bool],
+ ]
+ 
+ 
+@@ -1980,6 +2022,7 @@ def _untargeted_recursion_in_fold(
+             node.pseudo_outcome[test],
+             node.learner_diagnostics,
+             None if node.initial_by_arm is None else node.initial_by_arm[test],
++            constant_target(node.pseudo_outcome, node.fitted_on) is not None,
+         )
+         # The fold's *untargeted* prediction is what the earlier node regresses.  Steps 1-4
+         # of the Section 5.2 construction carry the untargeted prediction and target only in
+@@ -2081,19 +2124,25 @@ def untargeted_fold_recursions(
+             for time in nodes
+             if cell.plan.is_policy_node(time)
+         }
+-        for test, outputs, _ in outcomes:
+-            for time, (held_out, target, fold_diagnostics, arms) in outputs[position].items():
++        constant_folds: dict[int, list[int]] = {}
++        for fold, (test, outputs, _) in enumerate(outcomes):
++            for time, (held_out, target, fold_diagnostics, arms, constant) in outputs[
++                position
++            ].items():
+                 initial[time][test] = held_out
+                 regression_target[time][test] = target
+                 diagnostics[time].extend(fold_diagnostics)
+                 if arms is not None:
+                     by_arm[time][test] = arms
++                if constant:
++                    constant_folds.setdefault(time, []).append(fold + 1)
+         stitched.append(
+             StitchedInitial(
+                 initial=initial,
+                 regression_target=regression_target,
+                 diagnostics={time: tuple(values) for time, values in diagnostics.items()},
+                 initial_by_arm=by_arm,
++                constant_folds={time: tuple(folds) for time, folds in constant_folds.items()},
+             )
+         )
+     return stitched
+@@ -2290,7 +2339,12 @@ def _pooled_targeting(
+                 tol=tol,
+                 arms=node.initial_by_arm,
+             )
+-        step = _targeted_step(node, fluctuation, regression_target=stitched.regression_target[time])
++        step = _targeted_step(
++            node,
++            fluctuation,
++            regression_target=stitched.regression_target[time],
++            constant_folds=stitched.constant_folds.get(time, ()),
++        )
+         steps.append(step)
+         carried = np.where(node.at_risk, step.value, _FILLER)
+     steps.reverse()
+diff --git a/src/cleverly/study.py b/src/cleverly/study.py
+index ff515718..217eb0bf 100644
+--- a/src/cleverly/study.py
++++ b/src/cleverly/study.py
+@@ -769,7 +769,8 @@ class TimeToEvent:
+     :meth:`cleverly.longitudinal.LongitudinalData.from_time_to_event` states the binning
+     rules and the refusals.  The estimand is a risk or a cumulative incidence at the grid
+     times, as for a survival :class:`LongitudinalTreatment`.  At a grid time before which
+-    no follower of a regimen had the event, the risk is zero with an interval of width zero.
++    no follower of a regimen had the event, the risk is zero and reports no interval
++    (status ``"constant_node_plugin"``).
+ 
+     Parameters
+     ----------
+diff --git a/src/cleverly/validation/longitudinal.py b/src/cleverly/validation/longitudinal.py
+index 8aa53e19..f84ca60f 100644
+--- a/src/cleverly/validation/longitudinal.py
++++ b/src/cleverly/validation/longitudinal.py
+@@ -46,6 +46,7 @@ __all__ = [
+     "LONGITUDINAL_CENSORING_NOT_FITTED",
+     "LONGITUDINAL_CLASSIFIER_RATIO",
+     "LONGITUDINAL_CONSTANT_TARGET",
++    "LONGITUDINAL_CONSTANT_TARGET_IN_FOLD",
+     "LONGITUDINAL_HELD_DECISION",
+     "LONGITUDINAL_NO_CENSORING",
+     "LONGITUDINAL_NO_CENSORING_IN_FOLD",
+@@ -72,6 +73,14 @@ LONGITUDINAL_CONSTANT_TARGET = (
+     "every follower holds the same 0 or 1 target, regression is that value"
+ )
+ 
++#: A training fold of a cross-fitted fit held one target value, 0 or 1, at the node while the
++#: sample did not.  That fold's regression is the value, so the fold fitted no learner and
++#: its held-out rows start the pooled fluctuation there.  The node's model row stays, from the
++#: folds that did fit, and the omission names the folds.
++LONGITUDINAL_CONSTANT_TARGET_IN_FOLD = (
++    "a training fold held one 0 or 1 target, its regression is that"
++)
++
+ #: The node is an identity node of a held design: it repeats the baseline decision, its
+ #: factor is exactly one, and the estimator fitted no treatment model there.
+ LONGITUDINAL_HELD_DECISION = "baseline decision held at this node, factor one, no model"
+@@ -325,6 +334,9 @@ class LongitudinalNuisanceOmission:
+         The cause of a competing-risk outcome role, else ``None``.
+     horizon : int or None
+         The horizon of a survival outcome role, else ``None``.
++    folds : tuple of int
++        The one-based outer folds the omission applies to, for a fold-level reason. Empty
++        otherwise.
+     """
+ 
+     role: str
+@@ -333,6 +345,7 @@ class LongitudinalNuisanceOmission:
+     regimen: str | None = None
+     cause: str | None = None
+     horizon: int | None = None
++    folds: tuple[int, ...] = ()
+ 
+ 
+ @dataclass(frozen=True)
+@@ -838,6 +851,18 @@ def _longitudinal_nuisances(result: Any) -> LongitudinalNuisanceDiagnostics:
+                     )
+                 )
+                 continue
++            if step.constant_folds:
++                omissions.append(
++                    LongitudinalNuisanceOmission(
++                        role,
++                        step.time,
++                        LONGITUDINAL_CONSTANT_TARGET_IN_FOLD,
++                        regimen=fit.regimen.label,
++                        cause=fit.cause,
++                        horizon=fit.horizon if result.data.is_survival else None,
++                        folds=step.constant_folds,
++                    )
++                )
+             report = (
+                 _binary_report(
+                     name,

@@ -1,0 +1,17 @@
+{
+ "double_robustness/both_correct": 0,
+ "double_robustness/outcome_correct": 0,
+ "double_robustness/mechanism_correct": 0,
+ "double_robustness/both_wrong": 0,
+ "root_n_and_efficiency/n_500": 5,
+ "root_n_and_efficiency/n_2000": 0,
+ "root_n_and_efficiency/n_8000": 0,
+ "interval_calibration/correctly_specified": 0,
+ "interval_calibration/duration_logit": 0,
+ "type_i_error/sharp_null": 0,
+ "power/alternative": 0,
+ "targeting_necessity/targeted": 0,
+ "projection_necessity/declared_weights": 0,
+ "crossfit_overfitting/paired": 0
+}
+2000 draws per fit set, 318s

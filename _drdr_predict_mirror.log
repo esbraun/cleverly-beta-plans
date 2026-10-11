@@ -1,0 +1,6 @@
+arm 1.0: E[h Q(1-Q) W1] = +0.00968;  L2(h) = 0.0951
+arm 0.0: E[h Q(1-Q) W1] = -0.00952;  L2(h) = 0.0951
+ate slope: 0.01920103445178962
+1000 predicted |ate term| x sqrt(n) = 0.06071900229901773
+4000 predicted |ate term| x sqrt(n) = 0.07650114912514763
+16000 predicted |ate term| x sqrt(n) = 0.09638540812392025

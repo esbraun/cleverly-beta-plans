@@ -1,0 +1,119 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  3%]
+...........................s............................................ [  5%]
+........................................................................ [  6%]
+........................................................................ [  7%]
+........................................................................ [  8%]
+...............................s.s.s.................ss...............ss [ 10%]
+ss..........s.s.s................ss..............ssss................... [ 11%]
+........................................................................ [ 12%]
+.....ssss............................................................... [ 13%]
+........................................................................ [ 15%]
+........................................................................ [ 16%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 20%]
+.......................................................s.....s.....s.... [ 21%]
+.............................................s...ss..................... [ 22%]
+........................s..s...s...s..................................s. [ 24%]
+...................ssssssssss.s.s.sssssssssssssss..ssssssssssssss....sss [ 25%]
+ssssssssssssssssssssssssssss.ssssssssssssssssss......................... [ 26%]
+.......s.....s.....s.................................................... [ 27%]
+...............s..ss.................................................... [ 29%]
+........................................................................ [ 30%]
+.............................................s.........s......s..s...... [ 31%]
+........................................................................ [ 33%]
+........................................................................ [ 34%]
+........................................................................ [ 35%]
+........................................................................ [ 36%]
+........................................................................ [ 38%]
+........................................................................ [ 39%]
+........................................................................ [ 40%]
+........................................................................ [ 41%]
+........................................................................ [ 43%]
+........................................................................ [ 44%]
+........................................................................ [ 45%]
+........................................................................ [ 47%]
+........................................................................ [ 48%]
+........................................................................ [ 49%]
+........................................................................ [ 50%]
+........................................................................ [ 52%]
+........................................................................ [ 53%]
+........................................................................ [ 54%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 58%]
+........................................................................ [ 59%]
+........................................................................ [ 60%]
+........................................................................ [ 62%]
+........................................................................ [ 63%]
+........................................................................ [ 64%]
+........................................................................ [ 66%]
+........................................................................ [ 67%]
+........................................................................ [ 68%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 72%]
+........................................................................ [ 73%]
+........................................................................ [ 74%]
+.ss...........s......................................................... [ 76%]
+........................................................................ [ 77%]
+........................................................................ [ 78%]
+.............................ssssssss.s..sss.sssss..s.sssss.ssssssssss.s [ 80%]
+.s..s.sss..s............................................................ [ 81%]
+........................................................................ [ 82%]
+.............................................sss........................ [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 86%]
+........................................................................ [ 87%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 91%]
+........................................................................ [ 92%]
+....................................ssss..........s.s.s...............ss [ 94%]
+..............ssss..........s.s.s...............ss..............ssss.... [ 95%]
+........................................................................ [ 96%]
+........................................................................ [ 97%]
+............................s....s.s.s...............ss..s.............. [ 99%]
+.....................s...............ss...s...s..s.                      [100%]
+============================== warnings summary ===============================
+tests/unit/test_drtmle_missing_multi_arm.py::TestABindingTreatmentBound::test_the_bound_binds_and_every_check_passes
+tests/unit/test_drtmle_missing_multi_arm.py::TestABindingTreatmentBound::test_a_curve_that_ignores_the_bound_is_caught
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x8\src\cleverly\estimators\tmle.py:1063: PositivityWarning: 56.4% of units have an estimated treatment probability outside the truncation bounds [0.3, 0.99] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_stratified_drtmle_exact.py: 36 warnings
+tests/unit/test_stratified_incremental_exact.py: 6 warnings
+tests/unit/test_stratified_natural_course_exact.py: 10 warnings
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x8\src\cleverly\data\causal_data.py:329: UserWarning: dropped 1 constant or duplicated covariate(s): ['V']
+    return cls._build(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [11] tests\unit\test_method_evidence.py:1095: the study declares no union-model cells
+SKIPPED [9] tests\unit\test_method_evidence.py:347: study declares no comparison implementation
+SKIPPED [9] tests\unit\test_method_evidence.py:388: study declares no comparison implementation
+SKIPPED [9] tests\unit\test_method_evidence.py:1368: study declares no comparison implementation
+SKIPPED [9] tests\unit\test_method_evidence.py:1908: study declares no comparator
+SKIPPED [1] tests\unit\test_method_evidence.py:1910: study declares no property cell
+SKIPPED [1] tests\unit\test_method_evidence.py:1922: study declares no property cell
+SKIPPED [41] tests\unit\test_method_evidence.py:1939: study declares a comparator
+SKIPPED [49] tests\unit\test_method_evidence.py:1961: study declares property cells
+SKIPPED [9] tests\unit\test_method_evidence.py:2004: study declares no comparator
+SKIPPED [1] tests\unit\test_method_evidence.py:2006: study declares no property cell
+SKIPPED [40] tests\unit\test_method_evidence.py:878: study declares no cross-fit overfitting cells
+SKIPPED [3] tests\unit\test_method_evidence.py:1006: study publishes no subject-valid primary cell for this mutation
+SKIPPED [8] tests\unit\test_method_evidence.py:1127: study declares no comparison implementation
+SKIPPED [1] tests\unit\test_method_evidence.py:1123: study publishes no subject-valid primary cell for this mutation
+SKIPPED [8] tests\unit\test_method_evidence.py:1146: study declares no comparison implementation
+SKIPPED [1] tests\unit\test_method_evidence.py:1141: study publishes no subject-valid primary cell for this mutation
+SKIPPED [1] tests\unit\test_method_evidence.py:1375: npcausal-stratified publishes no untargeted plug-in
+SKIPPED [1] tests\unit\test_method_evidence.py:1375: npcausal publishes no untargeted plug-in
+SKIPPED [1] tests\unit\test_method_evidence.py:1053: learned-rule-cvtmle-boundary declares no interval-calibration cell
+SKIPPED [1] tests\unit\test_method_evidence.py:1053: calibration-slope-warning declares no interval-calibration cell
+SKIPPED [1] tests\unit\test_method_evidence.py:1053: default-simultaneous-bands declares no interval-calibration cell
+5452 passed, 215 skipped, 54 warnings in 2475.01s (0:41:15)

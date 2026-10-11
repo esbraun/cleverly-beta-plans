@@ -1,0 +1,103 @@
+# Beta roadmap tracker (orchestrator state)
+
+Goal: deliver every roadmap row required for beta, one PR each, in roadmap order.
+Per row: worktree from origin/main -> plan (opus) -> plan review (OPUS high; user stopped fable 2026-10-02) -> plan remediation (opus)
+-> implement (opus) -> implementation review (OPUS high) -> remediation (opus; any further follow-ups opus)
+-> PR -> CI -> `gh pr merge --merge --admin` -> next row branches from the new main.
+
+Plans live here (NOT in the repo): `<ID>-plan.md`, `<ID>-plan-review.md`, `<ID>-impl-review.md`, `<ID>-progress.md`.
+Shared agent brief: `AGENT-BRIEF.md`.
+Worktrees: `C:/Users/erics/Documents/Projects/cleverly-tmle-beta-<id>` on branch `agent/beta-<id>`.
+
+| order | priority | row | status | worktree/branch | PR |
+| ---: | --- | --- | --- | --- | --- |
+| 1 | 0.1 | RM37 refusal texts | MERGED | cleverly-tmle-beta-rm37 / agent/beta-rm37 | #256 |
+| 2 | 0.2 | RM36 inference outputs without registered study | implemented+studies run (9 red cells routed finite-sample); MERGED | cleverly-tmle-beta-rm36 / agent/beta-rm36 | #257 |
+| 3 | 1.1 | X20 contrast and test conveniences | MERGED | cleverly-tmle-beta-x20 / agent/beta-x20 | #258 |
+| 4 | 1.2 | X18 natural-extension reviews | MERGED | cleverly-tmle-beta-x18 / agent/beta-x18 | #259 |
+| 4a | new | F4 multi-arm missing-outcome DR-TMLE (from X18 d) | MERGED | cleverly-tmle-beta-f4 / agent/beta-f4 | #260 |
+| 4b | new | X23 DR-TMLE observational missing outcome + missing treatment (X18 a,b) | MERGED | cleverly-tmle-beta-x23 / agent/beta-x23 | #261 |
+| 4c | new | F20 missing-outcome PAR/PAF (X18 e) | MERGED | cleverly-tmle-beta-f20 / agent/beta-f20 | #262 |
+| 4d | new | X8 stratified incremental + MSM targeting (X18 i, pulled into beta) | MERGED | cleverly-tmle-beta-x8 / agent/beta-x8 | #263 |
+| 4e | new | X24 clustered intervals unequal sizes/few clusters (X18 g) | MERGED | cleverly-tmle-beta-x24 / agent/beta-x24 | #264 |
+| 4f | new | X25 cross-fitted clustered longitudinal TMLE (X18 f) | MERGED | cleverly-tmle-beta-x25 / agent/beta-x25 | #265 |
+| 4f2 | new | X27 cross-fitted longitudinal MSM (added by X25 roadmap edit) | MERGED | cleverly-tmle-beta-x27 / agent/beta-x27 | #266 |
+| 4g | new | F1 stochastic categorical longitudinal policies (X18 c) | MERGED | cleverly-tmle-beta-f1 / agent/beta-f1 | #268 |
+| 5 | 1.8 | X12 MTPs beyond additive shift | MERGED #269; follow-up X12-s2 PR #275 MERGED 934fe866 (CI 9/9) | cleverly-tmle-beta-x12 / agent/beta-x12 | #269 |
+| 6 | 1.9 | X13 point-treatment survival | MERGED #270; follow-ups #271 (rootpin) and #274 (constant_node_plugin, per-parameter status, F31) MERGED 6996568a | cleverly-tmle-beta-x13 / agent/beta-x13 | #270 |
+| 0 | TOP | RM39 R-runner resilience (per-replicate isolation, resumable R phase, declared failure accounting; user request 10-07) | RM39a1 PR #277 open (cdafe2e9; step 0 no byte differences across 33 RNG runners; smoke 18/18; full suite 17628 passed); Opus impl review running; then RM39a2, RM39b | cleverly-tmle-beta-rrunner / agent/beta-rrunner | #272, #277 |
+| 0b | TOP | RM40 DRTMLE doubly robust inference claim correction (claims wrong when one nuisance wrong; witness study) | plan rev1 written; decisions: no status change, RM39 stays 0.1, RM40 0.2, split RM40a claims / RM40b witness study + tutorial; both after X15 merges; PLAN FINAL rev2.1 (3 DR-TMLE routes, audit folded; RM40b ~2.95 CPU-h + 0.5 probes; pre-declaration arm-0 bias check); RM40a IMPLEMENTING on agent/beta-rm40a (claims, source defects, fast witnesses, probes, bootstrap harmonization) | cleverly-tmle-beta-rm40a | |
+| 7 | 1.10 | X15 known treatment mechanism | MERGED #276 60048e47 (review fixes 27fe58d2; known-g bootstrap refusal on DRTMLE delta= restored; caches deleted) | cleverly-tmle-beta-x15 / agent/beta-x15 | #276 |
+| 8 | — | X17 OAT C-TMLE per-arm intervals (+weights, repeats) | revert + reporting declaration 2f340342; re-run PID 11928 running from 5f5e5337 (main merged; cache reused; property phase ~2.2 CPU-h); then red-set check vs EXPECTED_RED, publish, PR, post-run review | cleverly-tmle-beta-x17 / agent/beta-x17 | |
+| 8b | new | X29 OAT C-TMLE strata + missing outcomes (added by X17 roadmap edit) | RE-SCOPE to points; rev3 replan in progress (incl. keep-or-defer recommendation) | cleverly-tmle-beta-x29 / agent/beta-x29 | |
+| 9 | — | X16 C-TMLE candidate sequences | plan remediated rev2; impl waits for X17/X29 | cleverly-tmle-beta-x16 / agent/beta-x16 | |
+| 9b | new | X30 C-TMLE0 (ctmleGlmnet type 3; added by X16 roadmap edit) | plan remediated rev2; impl waits for X16 | cleverly-tmle-beta-x30 / agent/beta-x30 | |
+| 10 | — | X4 sequential doubly robust longitudinal | plan remediated rev2; impl waits for X30 | cleverly-tmle-beta-x4 / agent/beta-x4 | |
+| 11 | — | X14 hazard-based/monotone survival | plan remediated rev2; impl waits for X4 | cleverly-tmle-beta-x14 / agent/beta-x14 | |
+| 12 | — | X19 incremental interventions over time (part a; b shipped in X12) | plan remediated rev2; impl waits for X14 | cleverly-tmle-beta-x19 / agent/beta-x19 | |
+| 12b | new | X32 repeated-outcome curves (Kim et al. 2021; added by X19 roadmap edit) | not started | | |
+| 13 | — | X22 targeting and fitting options (a-c, f-h) | plan remediated rev2; impl waits for X32 | cleverly-tmle-beta-x22 / agent/beta-x22 | |
+| 13b | new | X33 fitting options d,e,i,j + survival-node-bounds study (split from X22) | plan remediated rev2 (X22-plan.md part 2); impl after X22 | | |
+| 14 | — | X21 adaptive-propensity IPTW (+weights, clusters, strata, + X34 regimes/natural course) | N2 confirmed; USER DECISIONS 10-08: points everywhere, intervals only with known mechanism (H2), keep plug-in diagnostics with explicit wording; rev3.4 review: B1 per-fit status, B2 registry test, X3-X5; PLAN READY rev3.6 (final; budget 4-19 CPU-h); impl waits for X33 | cleverly-tmle-beta-x21 / agent/beta-x21 | |
+| 14b | new | X34 -> FOLDED INTO X21 (roadmap consolidation 10-07; plan-only; X21-plan rev3 written, Opus review running) | — | | |
+| 14c | new | X31 continuous vector components at a node (MTP; added by X12; moved into beta) | not started | | |
+| 15 | last | X26 plug-in OVB limits w/ declared parametric mechanism (X18 h) | plan remediated rev2; impl waits for X31 | cleverly-tmle-beta-x26 / agent/beta-x26 | |
+
+## Log
+- 2026-10-02: tracker created; main at 8ec68865 (PR 255 merged).
+- RM37 plan reviewed by fable (12 findings, all adopted); implementation started. RM36 planning in parallel.
+- RM37 merged as PR #256 (CI green).
+- Rule: only one heavy CPU run at a time across worktrees; RM36 study run has priority, X20 study after RM36 merges.
+- 2026-10-02 ~13:20: session rate limit hit; user: stop using fable, reviews = opus (high), plan/impl = opus (medium). Relaunched X20 impl review + F20 plan review on opus; resumed RM36.
+- Planning paused after F1 (plans ready through F1); resume planning X12 once the merge queue advances.
+- RM36 merged as PR #257. X20 study run is next on the machine.
+- X20 merged as PR #258. Next: X18 finish (merge main, scripts with RM36 strata link), then F4 study run.
+- X18 merged as PR #259. Next: F4 finish + study run (machine free).
+- F4 merged as PR #260. Next: X23 merge main + study (~25 CPU-h).
+- X23 merged as PR #261 (hex pins fixed for Linux CI). F20 merging main + post-run fixes; X8 studies running; X24 harness.
+- F20 merged as PR #262.
+- Plans ready through X15. Pause planning until the merge queue reaches X27.
+- X12 probes hit ~81 GB (n=100k, 320 bins) and caused OOM; rule: probes n<=8k, <4 GB while a study runs. S2 (X8) survived; verify no worker loss.
+- X8 merged as PR #263.
+- User approved pushing agent/beta-x25 after a subagent push was denied by the classifier (2026-10-03). Future denied pushes: ask the user.
+- 2026-10-03: user-level allow rules added (~/.claude/settings.json; backup settings.json.bak-20261003) for agent/beta-* pushes, docs builds, study regenerates.
+- X24 merged as PR #264.
+- X25 merged as PR #265.
+- X27 merged as PR #266.
+- 2026-10-06: session restarted after an OAuth expiry killed agents; main now 58bdf635 incl. external PR #267 (contrast scales, diagnostics, fold support). Resumed F1 finish and X17 planning.
+- 2026-10-07: main 58bdf635 fails CI on 3.11/3.12 (near-zero truth vs atol=0 in test_method_evidence, X27 study, surfaced after external PR #267); fix delivered via F1 PR #268.
+- F1 merged as PR #268 (also fixes main's 3.11/3.12 CI failure).
+- Candidate follow-up to triage at the end (from X29 Q10): lift ordinary-TMLE missing-outcome refusals that the per-arm composite reduction also covers. Decide whether it is a beta row.
+- ID reservations: X29 (OAT strata/missing), X30 (C-TMLE0), F29 (ctmleGlmnet type 2) reserved by plans; X31 for X12's vector-node owner.
+- ID reservations: X32 (repeated-outcome curves, added by X19).
+- ID reservations: X33 (X22 split), F30 (inference after ratio trimming). X36 (post-beta projected SE, X21). F31 used by #274 (boundary-node inference).
+- ID reservations: X34 (adaptive IPTW regimes + natural course, added by X21).
+- Candidate follow-up to triage at the end (X21 Q14): lift DRTMLE's refusal of missing data with cross-fitting by the same argument.
+- ID reservations: X35 (post-beta: efficient known-score ATT/ATC, added by X15).
+- 2026-10-07: user changed the red-cell rule: fix genuine algorithm/test problems and re-run (fresh declaration); never game. X12 binned-density fix approved.
+- X12 merged as PR #269 (CI green at 9c11bade). Follow-up: S2 overfit-control redesign + S2 re-run on agent/beta-x12-s2 off main.
+- 2026-10-07 19:28: X13 study A run 2 finished; one reporting-policy red (interval_calibration weighted_t5 correctly_specified) under diagnosis; B, C next. X12-s2 declaration pushed (64076439), waits for the machine after X13 C; its cross-fitted arm probe 1.204 vs 1.2 cap, declared to route to reporting under mtp-longitudinal-limits.
+- 2026-10-07 ~20:40: X13 C artifact commit+push denied by auto-mode classifier; surfaced to user, agent holding. X12-s2 S2 re-run launched (machine free).
+- 2026-10-07: user approved the X13 push; agent committing C + local work, merging main, pushing; full suite after X12-s2 S2 (PID 37480).
+- 2026-10-07: user asked to consolidate beta roadmap rows (beta only, not post-beta); agent on agent/beta-roadmap-merge (worktree cleverly-tmle-beta-roadmap-merge) writes ROADMAP-MERGE-map.md, opens PR, waits for Opus review, then merges. After merge: combine affected plan files + re-sequence TRACKER.
+- 2026-10-07: roadmap consolidation (beta only): no main-row merges qualify; X34 folds into X21 (plan-only, ROADMAP-MERGE-map.md); X21-plan rev3 amendment running, then Opus review. Rejected: X30/X16, X33/X22, X32/X19 (reasons in map). No PR; worktree removed.
+- 2026-10-08 04:34Z: #270 (X13) merged by user before CI/review finished; main red on test_the_beginner_facing_root_is_pinned. X13 agent making rootpin PR + follow-up PR. X15 can now merge origin/main.
+- 2026-10-07 ~22:30: X12-s2 S2 run 3 finished; red categorical_mtp correctly_specified efficiency (emp 1.12, rep 1.098) under diagnosis. X15 studies launched. X21 rev3.1 done (18 findings), rev3.2 in progress for Q18-21 + law P regime blind spot.
+- 2026-10-07: user asked for a top-priority roadmap row: fix R phase/runners so one R error no longer aborts the phase or invalidates a cell. Agent adding row (PR) + plan. Implement next after the in-flight X15/X17 runs.
+- 2026-10-07: X21 rev3.3 re-review found SE-ratio gate pass prob ~0.16 at R=800, 0.80 at R=1600 (explains X13 A red). Added brief rule: size R for >=0.90 pass prob. X17 asked to check its R before its run. N2 audit may affect shipped arm design.
+- 2026-10-07: Docker VM has no .wslconfig (default memory limit); R harness worker cap ignores per-worker growth — RM39 plan should size R workers by measured per-worker memory. Mention to RM39 planner.
+- 2026-10-08: X21 N2 confirmed (WP302 remainder linear in g_n-g_0); user chose points + known-g intervals. DRTMLE shipped contract may share the issue (R_{3,n}); investigation running (DRTMLE-dr-validity.md). X13 follow-up PR #274 open (constant_node_plugin; F29 collision -> renaming). Reserved IDs now: F29 ctmleGlmnet type 2, F30 ratio trimming.
+- 2026-10-08: #274 introduces per-parameter inference status (architecture invariant change). X21 keeps per-fit status (rev3.5 B1); revisit if #274's per-parameter machinery makes per-key status cheap.
+
+- 2026-10-08: DRTMLE investigation: DR interval claim invalid in one-wrong case (R_3 linear; conservative w/ parametric g, first-order bias w/ slow g; existing studies cannot detect). RM40 planned after RM39 (doc/claim correction + witness study; status change is an open question). Leftover junk _drdr/wp356.html, _drdr/wp356.pdf, _drdr/eq/ (subagent rm denied; surfaced to user, not deleted).
+- 2026-10-08: third linear-remainder finding (X17 condition v). Cross-cutting audit of all shipped estimators running (LINEAR-REMAINDER-AUDIT.md).
+- 2026-10-08: #275 (X12-s2) merged 934fe866. Remaining main-moving PRs in flight: #274 (X13 follow-up), X15, X17, RM39a1, RM40a.
+- 2026-10-08: linear-remainder audit done: only DRTMLE (complete, randomized missing-outcome [Diaz-vdL 2017 eq 21], composite) publishes exposed intervals; all folded into RM40. C-TMLE oat already withheld (condition v -> F19); selector paths unclear; everything else not exposed.
+
+- 2026-10-08: #274 merged 6996568a. X13 row fully closed.
+- 2026-10-08 10:44Z: #276 (X15) merged 60048e47 (merged without CI on the post-#274 combination; main CI watching). RM40a can start. Note for RM40a: harmonize DRTMLE bootstrap vs analytic interval on delta= routes (X15 refused bootstrap on known-g delta route; randomized=True delta n_bootstrap still admitted).
+- 2026-10-08: main CI on 60048e47 (X15 merge) green (ci + pages).
+- scratch to clean after RM39a1 merges: %LOCALAPPDATA%/Temp/rm39a1det, rm39a1smoke, cleverly-cache volume /cache/harness-fixture-smoke (empty).
+- 2026-10-08: brief gained the linear-remainder check rule; orchestrator notes added to X16, X30, X4, X14, X19, X22, X26 plans; proactive screen of all remaining plans running (PLAN-SCREEN-LINEAR-REMAINDER.md).
+- 2026-10-10: rate limit killed the RM39a1 impl review, RM40a (unpushed, impl done), X29 replan, plan screen. X17 reporting re-run completed (artifacts untracked). HANDOFF.md written for a successor agent.
+- 2026-10-11: HANDOFF.md revised for local-thread (heavy studies) + cloud-session (everything else; studies as fallback) operation. Prerequisites P1-P5 pending (private plans repo needs user approval).

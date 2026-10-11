@@ -1,0 +1,177 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  1%]
+........................................................................ [  3%]
+........................................................................ [  5%]
+........................................................................ [  6%]
+........................................................................ [  8%]
+........................................................................ [ 10%]
+........................................................................ [ 11%]
+........................................................................ [ 13%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 23%]
+........................................................................ [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 29%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 39%]
+........................................................................ [ 40%]
+........................................................................ [ 42%]
+........................................................................ [ 44%]
+........................................................................ [ 46%]
+........................................................................ [ 47%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 64%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+........................................................................ [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 87%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 93%]
+........................................................................ [ 95%]
+........................................................................ [ 97%]
+........................................................................ [ 98%]
+...........................................                              [100%]
+============================== warnings summary ===============================
+tests/unit/test_outcome_adaptive_status.py::TestTheOrdinaryTMLEKeepsItsInterval::test_the_same_frame_keeps_its_interval[multi_arm]@outcome_adaptive_status
+tests/unit/test_outcome_adaptive_status.py::TestAnAdmittedPerArmFitReportsItsInterval::test_the_status_is_the_ordinary_fits[multi_arm]@outcome_adaptive_status
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\src\cleverly\estimators\tmle.py:1179: PositivityWarning: 10.2% of units have an estimated treatment probability outside the truncation bounds [0.03191, 0.9681] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_outcome_adaptive_per_arm.py::test_the_cross_fitted_fit_is_the_longhand_construction[three_arm_active]@outcome_adaptive_per_arm
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\src\cleverly\estimators\tmle.py:1179: PositivityWarning: 6.0% of units have an estimated treatment probability outside the truncation bounds [0.0368, 0.9632] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_outcome_adaptive_per_arm.py::test_each_arm_coefficient_is_a_scalar_fluctuation[linear]@outcome_adaptive_per_arm
+tests/e2e/test_ctmle.py::TestCombinedWithOtherOptions::test_the_selection_composes_with_the_targeting_options[weighted_form]
+tests/e2e/test_ctmle.py::TestCombinedWithOtherOptions::test_the_selection_composes_with_the_targeting_options[weighted_form]
+tests/e2e/test_ctmle.py::TestCombinedWithOtherOptions::test_the_selection_composes_with_the_targeting_options[weighted_form]
+tests/e2e/test_ctmle.py::TestCombinedWithOtherOptions::test_the_selection_composes_with_the_targeting_options[one_step]
+tests/e2e/test_ctmle.py::TestCombinedWithOtherOptions::test_the_selection_composes_with_the_targeting_options[one_step]
+tests/e2e/test_ctmle.py::TestCombinedWithOtherOptions::test_the_selection_composes_with_the_targeting_options[one_step]
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\src\cleverly\estimators\targeting.py:454: UserWarning: the linear fluctuation produced targeted predictions outside the outcome's range. fluctuation='logistic' (the default) is bounded by construction and is preferred unless you specifically need the linear submodel.
+    return solve_fluctuation(
+
+tests/unit/test_outcome_adaptive_per_arm.py::test_each_arm_coefficient_is_a_scalar_fluctuation[linear]@outcome_adaptive_per_arm
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\tests\unit\test_outcome_adaptive_per_arm.py:391: UserWarning: the linear fluctuation produced targeted predictions outside the outcome's range. fluctuation='logistic' (the default) is bounded by construction and is preferred unless you specifically need the linear submodel.
+    scalar = solve_fluctuation(
+
+tests/unit/test_outcome_adaptive_per_arm.py::test_integer_weights_equal_duplicated_rows@outcome_adaptive_per_arm
+tests/unit/test_outcome_adaptive_per_arm.py::TestEachMutationFailsItsCheck::test_the_mutation_fails_the_check[unweighted_in_sample_mechanism]@outcome_adaptive_per_arm
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\src\cleverly\data\causal_data.py:366: WeightingWarning: wt are whole numbers averaging 2, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(2) = 1.41. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+    return cls._build(
+
+tests/unit/test_outcome_adaptive_per_arm.py::TestEachMutationFailsItsCheck::test_the_mutation_fails_the_check[the_observed_arm_prediction_as_design]@outcome_adaptive_per_arm
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\src\cleverly\estimators\tmle.py:1179: PositivityWarning: 6.5% of units have an estimated treatment probability outside the truncation bounds [0.03191, 0.9681] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_outcome_adaptive_per_arm.py::TestEachMutationFailsItsCheck::test_the_mutation_fails_the_check[the_first_column_predicted_in_each_fold]@outcome_adaptive_per_arm
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\src\cleverly\estimators\tmle.py:1179: PositivityWarning: 33.8% of units have an estimated treatment probability outside the truncation bounds [0.0368, 0.9632] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_cluster_status.py::TestZeroWeightClusters::test_only_positive_mass_clusters_count@cluster_status
+tests/unit/test_cluster_status.py::TestZeroWeightClusters::test_counting_zero_mass_clusters_fails@cluster_status
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\src\cleverly\data\causal_data.py:366: WeightingWarning: w are concentrated: the effective sample size is 30 of 400 rows (design effect 13.3). The estimate rests on that much of the sample, sample-size-dependent settings such as g_bounds='auto' are resolved from it, and the asymptotics behind the interval have that many terms. Inspect data.weight_report() before trusting the interval.
+    return cls._build(
+
+tests/unit/test_cluster_status.py::TestZeroWeightClusters::test_only_positive_mass_clusters_count@cluster_status
+tests/unit/test_cluster_status.py::TestZeroWeightClusters::test_counting_zero_mass_clusters_fails@cluster_status
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\src\cleverly\estimators\tmle.py:1179: PositivityWarning: 39.8% of units have an estimated treatment probability outside the truncation bounds [0.2684, 0.7316] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/e2e/test_ctmle.py::TestTheSelectorPathsPublishNoInference::test_an_ordinary_tmle_still_answers[ci]
+tests/e2e/test_ctmle.py::TestTheSelectorPathsPublishNoInference::test_the_evalue_capability_goes_unavailable_rather_than_raising
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\src\cleverly\estimators\tmle.py:1179: PositivityWarning: 5.2% of units have an estimated treatment probability outside the truncation bounds [0.04173, 0.9583] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_ctmle.py::TestEquivalenceWithPlainTmle::test_a_single_full_candidate_reproduces_tmle_exactly[multi_arm_cross_fit]
+tests/unit/test_ctmle.py::TestEquivalenceWithPlainTmle::test_a_single_full_candidate_reproduces_tmle_exactly[multi_arm_cross_fit]
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\src\cleverly\estimators\tmle.py:1179: PositivityWarning: 17.8% of units have an estimated treatment probability outside the truncation bounds [0.03858, 0.9614] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_ctmle.py::TestEquivalenceWithPlainTmle::test_a_single_full_candidate_reproduces_tmle_exactly[multi_arm_means]
+tests/unit/test_ctmle.py::TestEquivalenceWithPlainTmle::test_a_single_full_candidate_reproduces_tmle_exactly[multi_arm_means]
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\src\cleverly\estimators\tmle.py:1179: PositivityWarning: 13.8% of units have an estimated treatment probability outside the truncation bounds [0.03858, 0.9614] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_post_fit_assessment_battery.py::test_explicit_multi_arm_evalue_uses_its_request_for_availability_and_cost
+tests/unit/test_post_fit_assessment_battery.py::test_multi_arm_evalue_defers_an_ambiguous_default
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\src\cleverly\estimators\tmle.py:1179: PositivityWarning: 14.0% of units have an estimated treatment probability outside the truncation bounds [0.05061, 0.9494] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_post_fit_assessment_battery.py::test_raw_multi_arm_labels_with_delimiters_route_forward
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\src\cleverly\estimators\tmle.py:1179: PositivityWarning: 18.6% of units have an estimated treatment probability outside the truncation bounds [0.0625, 0.9375] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_selector_path_inference_reach.py::TestVariableImportanceRefusesBeforeItFits::test_an_ordinary_estimator_is_untouched
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\src\cleverly\estimators\tmle.py:1179: PositivityWarning: 6.7% of units have an estimated treatment probability outside the truncation bounds [0.05061, 0.9494] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_capability_row_sweep.py: 13 warnings
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\src\cleverly\estimators\_nuisance.py:1248: PositivityWarning: policy '+0.5' has cap=5, which lies above the largest dose observed (4.91), and 0.3% of rows are assigned a dose above it. The outcome regression is extrapolating there. Identification requires the policy to preserve conditional treatment support; a cap alone does not establish this.
+    policy_set = PolicySet.evaluate(
+
+tests/unit/test_capability_row_sweep.py::test_every_row_a_request_resolves_available_answers_it[multi_arm]
+tests/unit/test_capability_row_sweep.py::TestEachMutationRestoresAMismatch::test_the_sweep_fails_on_exactly_the_named_kinds[M10-multi_arm]
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\src\cleverly\estimators\tmle.py:1179: PositivityWarning: 8.2% of units have an estimated treatment probability outside the truncation bounds [0.03191, 0.9681] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_capability_row_sweep.py: 11 warnings
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\src\cleverly\estimators\tmle.py:1313: PositivityWarning: 8.2% of units have an estimated treatment probability outside the truncation bounds [0.03191, 0.9681] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return estimator._fit_single(data, intermediate_value=intermediate_value)
+
+tests/unit/test_capability_row_sweep.py: 11 warnings
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\src\cleverly\estimators\tmle.py:1313: PositivityWarning: 10.7% of units have an estimated treatment probability outside the truncation bounds [0.04039, 0.9596] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return estimator._fit_single(data, intermediate_value=intermediate_value)
+
+tests/unit/test_capability_row_sweep.py: 12 warnings
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\src\cleverly\estimators\_nuisance.py:1248: PositivityWarning: policy '+0.5' has cap=None, and 0.2% of rows are assigned a dose above the largest one observed (4.07). The outcome regression is extrapolating there. Identification requires the policy to preserve conditional treatment support; a cap alone does not establish this.
+    policy_set = PolicySet.evaluate(
+
+tests/unit/test_capability_row_predicates.py::TestThePublicRowIsTheBareRequestsRow::test_a_call_that_names_an_estimand_is_not_refused
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\src\cleverly\estimators\tmle.py:1313: PositivityWarning: 8.0% of units have an estimated treatment probability outside the truncation bounds [0.03191, 0.9681] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return estimator._fit_single(data, intermediate_value=intermediate_value)
+
+tests/unit/test_summary_and_message_accuracy.py::TestTheSelectionSplitRefusalOffersAnInSampleFitNothing::test_each_named_remedy_fits_the_refused_frame_as_written
+tests/unit/test_summary_and_message_accuracy.py::TestTheSelectionSplitRefusalOffersAnInSampleFitNothing::test_each_named_remedy_fits_the_refused_frame_as_written
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\src\cleverly\estimators\tmle.py:1179: PositivityWarning: 9.2% of estimated P(Delta = 1 | A, W) values fall below the nuisance bound 0.01. That probability divides the clever covariate just as g(W) does, so those rows carry outsized leverage and the bound is trading bias for variance. Inspect res.diagnostics.support() and re-run with a different nuisance_bound.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_summary_and_message_accuracy.py::TestTheIdentificationSummaryPrintsEachNodesHistory::test_each_node_lists_the_history_its_mechanism_reads
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\src\cleverly\longitudinal\data.py:480: UserWarning: dropped 1 constant or duplicated covariate(s): ['K']
+    built = cls._build(
+
+tests/unit/test_summary_and_message_accuracy.py::TestTheSupportTableStatesEachColumnsBasis::test_a_binding_bound_separates_the_two_bases
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\src\cleverly\estimators\tmle.py:1179: PositivityWarning: 31.5% of units have an estimated treatment probability outside the truncation bounds [0.4, 0.6] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4219 passed, 83 warnings in 409.79s (0:06:49)

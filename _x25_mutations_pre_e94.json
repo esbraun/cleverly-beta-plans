@@ -1,0 +1,74 @@
+[
+ {
+  "mutation": "grouping dropped",
+  "killed": true,
+  "tail": "1 failed in 2.05s",
+  "failed": [
+   "FAILED tests/unit/test_clustered_cross_fitted_ltmle.py::TestTheFoldsKeepEveryClusterWhole::test_the_split_is_the_grouped_draw"
+  ]
+ },
+ {
+  "mutation": "post-condition and grouping dropped",
+  "killed": true,
+  "tail": "1 failed in 3.07s",
+  "failed": [
+   "FAILED tests/unit/test_clustered_cross_fitted_ltmle.py::TestAHeldOutClusterIsUnseen::test_the_flip_of_a_cluster_mate_does_not_reach_the_prediction"
+  ]
+ },
+ {
+  "mutation": "inner groups None",
+  "killed": true,
+  "tail": "1 failed in 0.55s",
+  "failed": [
+   "FAILED tests/unit/test_clustered_cross_fitted_ltmle.py::TestTheInnerFoldsAreGrouped::test_every_fit_receives_the_codes_of_its_rows"
+  ]
+ },
+ {
+  "mutation": "row aggregation",
+  "killed": true,
+  "tail": "1 failed in 1.75s",
+  "failed": [
+   "FAILED tests/unit/test_clustered_cross_fitted_ltmle.py::TestTheCurveIsClusterSummed::test_every_estimate_reads_the_cluster_sums"
+  ]
+ },
+ {
+  "mutation": "mean aggregation",
+  "killed": true,
+  "tail": "1 failed in 1.62s",
+  "failed": [
+   "FAILED tests/unit/test_clustered_cross_fitted_ltmle.py::TestTheCurveIsClusterSummed::test_every_estimate_reads_the_cluster_sums"
+  ]
+ },
+ {
+  "mutation": "size term dropped",
+  "killed": true,
+  "tail": "1 failed in 0.50s",
+  "failed": [
+   "FAILED tests/unit/test_clustered_cross_fitted_ltmle.py::TestTheSizeTermIsCarried::test_the_variance_reads_the_centred_sums"
+  ]
+ },
+ {
+  "mutation": "df J - 1",
+  "killed": true,
+  "tail": "1 failed, 1 passed in 0.55s",
+  "failed": [
+   "FAILED tests/unit/test_clustered_cross_fitted_ltmle.py::TestEveryTargetKind::test_every_reported_estimate[end of study, static and dynamic-12]"
+  ]
+ },
+ {
+  "mutation": "label count",
+  "killed": true,
+  "tail": "1 failed, 8 passed in 1.36s",
+  "failed": [
+   "FAILED tests/unit/test_clustered_cross_fitted_ltmle.py::TestEveryTargetKind::test_every_reported_estimate[weighted-40]"
+  ]
+ },
+ {
+  "mutation": "one bootstrap kind",
+  "killed": true,
+  "tail": "1 failed in 0.53s",
+  "failed": [
+   "FAILED tests/unit/test_clustered_cross_fitted_ltmle.py::TestTheClusteredCrossFitBootstrapIsADiagnostic::test_the_kinds_are_split"
+  ]
+ }
+]

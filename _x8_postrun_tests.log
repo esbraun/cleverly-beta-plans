@@ -1,0 +1,68 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  2%]
+........................................................................ [  4%]
+........................................................................ [  7%]
+........................................................................ [  9%]
+........................................................................ [ 12%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+.............................................s..s.s.................ss.. [ 22%]
+..........sss..s..........ss...s...........s...s...........s...sss...... [ 24%]
+........................................................................ [ 27%]
+................ssssssss.s..sss.sssss....ssssssssssssssss.s.s.s.ssss.... [ 29%]
+........................................................................ [ 32%]
+................ss.s.................................................... [ 34%]
+................................s..................ss..ss..s.....s...... [ 37%]
+.........s....s........sssss..........s.s.s...............ss............ [ 39%]
+..ssss..........s.s.s...............ss..............ssss................ [ 42%]
+........................................................................ [ 44%]
+........................................................................ [ 47%]
+................s....s.s.s...............ss..s...........ssss........... [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 57%]
+........................................................................ [ 59%]
+........................................................................ [ 62%]
+........................................................................ [ 64%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+..................................................................s..... [ 74%]
+.s....s................................................sss.............. [ 77%]
+...............................ss....ss................................. [ 79%]
+....s...............ssssssss.s.s.sssssssssssssss..sssssssssssss.ss....s. [ 82%]
+sssssssssssssssssssssssssssssssssss.ssssssssssssss...................... [ 84%]
+......s.......s....s................................................ss.. [ 87%]
+......s.....................................s...s..s..s................. [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+...............                                                          [100%]
+=========================== short test summary info ===========================
+SKIPPED [9] tests\unit\test_method_evidence.py:347: study declares no comparison implementation
+SKIPPED [9] tests\unit\test_method_evidence.py:388: study declares no comparison implementation
+SKIPPED [40] tests\unit\test_method_evidence.py:878: study declares no cross-fit overfitting cells
+SKIPPED [3] tests\unit\test_method_evidence.py:1006: study publishes no subject-valid primary cell for this mutation
+SKIPPED [1] tests\unit\test_method_evidence.py:1053: learned-rule-cvtmle-boundary declares no interval-calibration cell
+SKIPPED [1] tests\unit\test_method_evidence.py:1053: default-simultaneous-bands declares no interval-calibration cell
+SKIPPED [11] tests\unit\test_method_evidence.py:1095: the study declares no union-model cells
+SKIPPED [1] tests\unit\test_method_evidence.py:1053: calibration-slope-warning declares no interval-calibration cell
+SKIPPED [8] tests\unit\test_method_evidence.py:1127: study declares no comparison implementation
+SKIPPED [1] tests\unit\test_method_evidence.py:1123: study publishes no subject-valid primary cell for this mutation
+SKIPPED [8] tests\unit\test_method_evidence.py:1146: study declares no comparison implementation
+SKIPPED [1] tests\unit\test_method_evidence.py:1141: study publishes no subject-valid primary cell for this mutation
+SKIPPED [1] tests\unit\test_method_evidence.py:1375: npcausal-stratified publishes no untargeted plug-in
+SKIPPED [9] tests\unit\test_method_evidence.py:1368: study declares no comparison implementation
+SKIPPED [1] tests\unit\test_method_evidence.py:1375: npcausal publishes no untargeted plug-in
+SKIPPED [9] tests\unit\test_method_evidence.py:1908: study declares no comparator
+SKIPPED [1] tests\unit\test_method_evidence.py:1910: study declares no property cell
+SKIPPED [1] tests\unit\test_method_evidence.py:1922: study declares no property cell
+SKIPPED [41] tests\unit\test_method_evidence.py:1939: study declares a comparator
+SKIPPED [49] tests\unit\test_method_evidence.py:1961: study declares property cells
+SKIPPED [9] tests\unit\test_method_evidence.py:2004: study declares no comparator
+SKIPPED [1] tests\unit\test_method_evidence.py:2006: study declares no property cell
+2680 passed, 215 skipped in 1690.81s (0:28:10)

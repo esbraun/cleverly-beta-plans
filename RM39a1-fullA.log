@@ -1,0 +1,492 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.26kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 39B done
+#5 DONE 0.0s
+
+#6 [2/4] RUN apt-get update     && apt-get install -y --no-install-recommends libglpk40 libcurl4-openssl-dev libssl-dev libxml2-dev     && rm -rf /var/lib/apt/lists/*     && install2.r --error --skipinstalled remotes     && Rscript -e "remotes::install_github('tlverse/sl3@821ca890cb8701fdb59f823e28c6356e50d092bc', upgrade='never')"     && Rscript -e "remotes::install_github('tlverse/tmle3@3a610058cd89c17bb417c15fc891254388787f33', upgrade='never')"     && Rscript -e "remotes::install_github('tlverse/ctmle3@a4ea77b07747dfee9b2eecb9cbca88262e0559ea', upgrade='never')"     && Rscript -e "stopifnot(as.character(packageVersion('ctmle3')) == '0.1.0')"     && Rscript -e "stopifnot(as.character(packageVersion('tmle3')) == '0.1.5')"     && Rscript -e "stopifnot(as.character(packageVersion('sl3')) == '1.1.0')"
+#6 CACHED
+
+#7 [3/4] COPY run_ctmle3_oat.R /opt/run_ctmle3_oat.R
+#7 CACHED
+
+#8 [4/4] WORKDIR /work
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers done
+#9 exporting manifest sha256:245394778cbaa672c0b15d815fffd5f400ee2b5eeb05535b482aa6220b07d173 done
+#9 exporting config sha256:637ebe5913c6e2f10486f33854ffd0f7307ad94a4aa05490aa434ae96c25cb72 done
+#9 exporting attestation manifest sha256:b5adde06707e3a9115c9645a27b5d22176bc520e925c2daca00a2ec01cf85c80 0.0s done
+#9 exporting manifest list sha256:c41cfb31c50548b9790d418769e29a40a0934461b2c9c180a5d8cdb6d76b24dd 0.0s done
+#9 naming to docker.io/library/cleverly-ctmle3-oat-reference:a4ea77b done
+#9 unpacking to docker.io/library/cleverly-ctmle3-oat-reference:a4ea77b 0.0s done
+#9 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/dlq1x8igc2lx1oy8m89cje6vu
+{'runner': 'ctmle3_oat/run_ctmle3_oat.R', 'study': 'canonical-ctmle-oat', 'step': '0.3', 'groups': 'replicates 0-2', 'probe': '', 'nested_fork': False, 'sha_old_1core': '6c9add2cd98a50bb554bfd836ff77d8c76ad6f96875c806a75cb937acf674ccb', 'sha_old_2core': '6c9add2cd98a50bb554bfd836ff77d8c76ad6f96875c806a75cb937acf674ccb', 'sha_new_seeds_a': '6c9add2cd98a50bb554bfd836ff77d8c76ad6f96875c806a75cb937acf674ccb', 'sha_new_seeds_b': '6c9add2cd98a50bb554bfd836ff77d8c76ad6f96875c806a75cb937acf674ccb', 'verdict': 'identical', 'date': '2026-10-08', 'image': 'sha256:c41cfb31c50548b9790d418769e29a40a0934461b2c9c180a5d8cdb6d76b24dd'}
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 716B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 34B done
+#5 DONE 0.0s
+
+#6 [2/4] RUN apt-get update     && apt-get install -y --no-install-recommends libglpk40 libcurl4-openssl-dev libssl-dev libxml2-dev     && rm -rf /var/lib/apt/lists/*     && install2.r --error --skipinstalled remotes     && Rscript -e "remotes::install_github('jucheng1992/ctmle@18de559f47dc1286617350a0668391e80e1dbf7c', upgrade='never')"     && Rscript -e "stopifnot(as.character(packageVersion('ctmle')) == '0.1.2')"
+#6 CACHED
+
+#7 [3/4] COPY run_ctmle.R /opt/run_ctmle.R
+#7 CACHED
+
+#8 [4/4] WORKDIR /work
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers done
+#9 exporting manifest sha256:3d69e3f1fabb53f5237ba1e7d74b8dea09ad802b3fc29b3f2462bdc3d0f715a3 done
+#9 exporting config sha256:ee97d7ff4f8fb2a6717670ea0626ab9c40f3fad7b9d3804884b506912e744255 done
+#9 exporting attestation manifest sha256:48f4da932d7b3470166c2c57ffe34a7587c1a367229515d8cc4d9c9b8705be40 0.0s done
+#9 exporting manifest list sha256:f0efc4bad9116b502257021b66ed31ae5e871b23142fcd984fe1c88cb927cbb1 0.0s done
+#9 naming to docker.io/library/cleverly-ctmle-reference:18de559 done
+#9 unpacking to docker.io/library/cleverly-ctmle-reference:18de559 0.0s done
+#9 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/v1ix2wf9kahoqsvvz29483cxo
+{'runner': 'ctmle_selector/run_ctmle.R', 'study': 'canonical-ctmle-selector', 'step': '0.3', 'groups': 'replicates 0-2', 'probe': '', 'nested_fork': False, 'sha_old_1core': '7993594d13003e9459137b066b7c5380d75b31ac501adb736adc339dfd8d5aee', 'sha_old_2core': '7993594d13003e9459137b066b7c5380d75b31ac501adb736adc339dfd8d5aee', 'sha_new_seeds_a': '7993594d13003e9459137b066b7c5380d75b31ac501adb736adc339dfd8d5aee', 'sha_new_seeds_b': '7993594d13003e9459137b066b7c5380d75b31ac501adb736adc339dfd8d5aee', 'verdict': 'identical', 'date': '2026-10-08', 'image': 'sha256:f0efc4bad9116b502257021b66ed31ae5e871b23142fcd984fe1c88cb927cbb1'}
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.0s
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 519B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN install2.r --error --skipinstalled remotes     && Rscript -e "remotes::install_github('benkeser/drtmle@538a3a264c1ca984b6d88978ca7f96165f43152c', upgrade = 'never', dependencies = NA)"     && Rscript -e "stopifnot(as.character(packageVersion('drtmle')) == '1.1.2')"
+#5 CACHED
+
+#6 [3/3] WORKDIR /work
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:a6cff1d124e5cf1d5d08b1ca8442878e88da1723681bd691023b0531f9e84ae9 done
+#7 exporting config sha256:f0a21e5a076c383ff77504ca1ddf6bb6822b9345e37b83d8f6c1720de55f1a03 done
+#7 exporting attestation manifest sha256:b3b48a4eec4c8bfd220715cc6e6214b8dd24dc4a706157c92fd3734f765962d6 0.0s done
+#7 exporting manifest list sha256:d21ab3bc3381fda09ea3874d19a57aceaa52b773c19a40d835d4ffed68bfd812 0.0s done
+#7 naming to docker.io/library/cleverly-drtmle-reference:538a3a2 done
+#7 unpacking to docker.io/library/cleverly-drtmle-reference:538a3a2 0.0s done
+#7 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/37rubtyyb22shy79uocpsb2ty
+{'runner': 'drtmle/run_drtmle.R', 'study': 'canonical-drtmle', 'step': '0.3', 'groups': 'replicates 0-2', 'probe': '', 'nested_fork': False, 'sha_old_1core': '4925664d8f548de1ad868914b496e531775174c9da13611fd366a097e7f27bed', 'sha_old_2core': '4925664d8f548de1ad868914b496e531775174c9da13611fd366a097e7f27bed', 'sha_new_seeds_a': '4925664d8f548de1ad868914b496e531775174c9da13611fd366a097e7f27bed', 'sha_new_seeds_b': '4925664d8f548de1ad868914b496e531775174c9da13611fd366a097e7f27bed', 'verdict': 'identical', 'date': '2026-10-08', 'image': 'sha256:d21ab3bc3381fda09ea3874d19a57aceaa52b773c19a40d835d4ffed68bfd812'}
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 640B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN install2.r --error --skipinstalled SuperLearner matrixStats     && Rscript -e "download.file('https://cloud.r-project.org/src/contrib/ltmle_1.3-0.tar.gz', '/tmp/ltmle.tar.gz', mode = 'wb')"     && echo "fb31d0dd6ab81687b81f3279b414c21e91c655e10aac12f73fc6723efd848aad  /tmp/ltmle.tar.gz" | sha256sum -c -     && R CMD INSTALL /tmp/ltmle.tar.gz     && Rscript -e "stopifnot(as.character(packageVersion('ltmle')) == '1.3.0')"     && rm /tmp/ltmle.tar.gz
+#5 CACHED
+
+#6 [3/3] WORKDIR /work
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers
+#7 exporting layers done
+#7 exporting manifest sha256:622fe41fc23cbf1d3a380f5384a44df88233b5303e51e88dd7cc74a75bb68aa6 done
+#7 exporting config sha256:358f40e0dd6337447b24b8ee99ccfc7d28362ce49767624c4b1e98d25a2e31bf done
+#7 exporting attestation manifest sha256:4e82d93d44ab38ef99c719ca063c3da34ad5e22757ad0ded1c4b67a0d1ad964a 0.0s done
+#7 exporting manifest list sha256:889b029c5f80e7d6e0f1c327824a098fbf07cc2f726bb2b8f909313d6d5c706b 0.0s done
+#7 naming to docker.io/library/cleverly-ltmle-reference:1.3-0 done
+#7 unpacking to docker.io/library/cleverly-ltmle-reference:1.3-0 0.0s done
+#7 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/fldlfl7k2wm8l2cdc1v84kgxk
+{'runner': 'ltmle/run_study.R', 'study': 'canonical-ltmle', 'step': '0.3', 'groups': 'replicates 0-2', 'probe': '', 'nested_fork': False, 'sha_old_1core': '5a6c252c15823f8fabe07a9906e4218b37f06a1f182e18f9fc89938ef303d7b9', 'sha_old_2core': '5a6c252c15823f8fabe07a9906e4218b37f06a1f182e18f9fc89938ef303d7b9', 'sha_new_seeds_a': '5a6c252c15823f8fabe07a9906e4218b37f06a1f182e18f9fc89938ef303d7b9', 'sha_new_seeds_b': '5a6c252c15823f8fabe07a9906e4218b37f06a1f182e18f9fc89938ef303d7b9', 'verdict': 'identical', 'date': '2026-10-08', 'image': 'sha256:889b029c5f80e7d6e0f1c327824a098fbf07cc2f726bb2b8f909313d6d5c706b'}
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 640B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN install2.r --error --skipinstalled SuperLearner matrixStats     && Rscript -e "download.file('https://cloud.r-project.org/src/contrib/ltmle_1.3-0.tar.gz', '/tmp/ltmle.tar.gz', mode = 'wb')"     && echo "fb31d0dd6ab81687b81f3279b414c21e91c655e10aac12f73fc6723efd848aad  /tmp/ltmle.tar.gz" | sha256sum -c -     && R CMD INSTALL /tmp/ltmle.tar.gz     && Rscript -e "stopifnot(as.character(packageVersion('ltmle')) == '1.3.0')"     && rm /tmp/ltmle.tar.gz
+#5 CACHED
+
+#6 [3/3] WORKDIR /work
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:622fe41fc23cbf1d3a380f5384a44df88233b5303e51e88dd7cc74a75bb68aa6 done
+#7 exporting config sha256:358f40e0dd6337447b24b8ee99ccfc7d28362ce49767624c4b1e98d25a2e31bf done
+#7 exporting attestation manifest sha256:3d2c8dfd3f9e515f7d16663fd5f4988a6c64ef670d221b68e3f91fb817804b31
+#7 exporting attestation manifest sha256:3d2c8dfd3f9e515f7d16663fd5f4988a6c64ef670d221b68e3f91fb817804b31 0.0s done
+#7 exporting manifest list sha256:66ebbdd4f02ee7b7de35070823df913fb3c4938aafa41369b2c9efb6148449af done
+#7 naming to docker.io/library/cleverly-ltmle-reference:1.3-0 done
+#7 unpacking to docker.io/library/cleverly-ltmle-reference:1.3-0 0.0s done
+#7 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/hz1csq4en6ihy7bixuli4sbhj
+{'runner': 'ltmle_msm/run_study.R', 'study': 'longitudinal-msm', 'step': '0.3', 'groups': 'replicates 0-2', 'probe': '', 'nested_fork': False, 'sha_old_1core': '7cba18a2ed59dfed98778340d2a26317d4121a4de8010007365dbea48bc07dc9', 'sha_old_2core': '7cba18a2ed59dfed98778340d2a26317d4121a4de8010007365dbea48bc07dc9', 'sha_new_seeds_a': '7cba18a2ed59dfed98778340d2a26317d4121a4de8010007365dbea48bc07dc9', 'sha_new_seeds_b': '7cba18a2ed59dfed98778340d2a26317d4121a4de8010007365dbea48bc07dc9', 'verdict': 'identical', 'date': '2026-10-08', 'image': 'sha256:66ebbdd4f02ee7b7de35070823df913fb3c4938aafa41369b2c9efb6148449af'}
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 640B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN install2.r --error --skipinstalled SuperLearner matrixStats     && Rscript -e "download.file('https://cloud.r-project.org/src/contrib/ltmle_1.3-0.tar.gz', '/tmp/ltmle.tar.gz', mode = 'wb')"     && echo "fb31d0dd6ab81687b81f3279b414c21e91c655e10aac12f73fc6723efd848aad  /tmp/ltmle.tar.gz" | sha256sum -c -     && R CMD INSTALL /tmp/ltmle.tar.gz     && Rscript -e "stopifnot(as.character(packageVersion('ltmle')) == '1.3.0')"     && rm /tmp/ltmle.tar.gz
+#5 CACHED
+
+#6 [3/3] WORKDIR /work
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:622fe41fc23cbf1d3a380f5384a44df88233b5303e51e88dd7cc74a75bb68aa6 done
+#7 exporting config sha256:358f40e0dd6337447b24b8ee99ccfc7d28362ce49767624c4b1e98d25a2e31bf done
+#7 exporting attestation manifest sha256:13579b8c415250bf88220c735bf7825d47c20a0bc7bc7d591620d7bcb73994af
+#7 exporting attestation manifest sha256:13579b8c415250bf88220c735bf7825d47c20a0bc7bc7d591620d7bcb73994af 0.0s done
+#7 exporting manifest list sha256:e465206b97215998d746b621cc336aeff1ef1eecd941f77ff2b9c72a2678e122 0.0s done
+#7 naming to docker.io/library/cleverly-ltmle-reference:1.3-0 done
+#7 unpacking to docker.io/library/cleverly-ltmle-reference:1.3-0 0.0s done
+#7 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/qijat2m2g4p2vcmjzo0swt43v
+{'runner': 'ltmle_survival/run_study.R', 'study': 'canonical-ltmle-survival', 'step': '0.3', 'groups': 'replicates 0-2', 'probe': '', 'nested_fork': False, 'sha_old_1core': 'ef049e0b125ecc407ccb301984b0b65704034e646b46be23fcf4249071b4b5ce', 'sha_old_2core': 'ef049e0b125ecc407ccb301984b0b65704034e646b46be23fcf4249071b4b5ce', 'sha_new_seeds_a': 'ef049e0b125ecc407ccb301984b0b65704034e646b46be23fcf4249071b4b5ce', 'sha_new_seeds_b': 'ef049e0b125ecc407ccb301984b0b65704034e646b46be23fcf4249071b4b5ce', 'verdict': 'identical', 'date': '2026-10-08', 'image': 'sha256:e465206b97215998d746b621cc336aeff1ef1eecd941f77ff2b9c72a2678e122'}
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.26kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 39B done
+#5 DONE 0.0s
+
+#6 [2/4] RUN apt-get update     && apt-get install -y --no-install-recommends libglpk40 libcurl4-openssl-dev libssl-dev libxml2-dev     && rm -rf /var/lib/apt/lists/*     && install2.r --error --skipinstalled remotes     && Rscript -e "remotes::install_github('tlverse/sl3@821ca890cb8701fdb59f823e28c6356e50d092bc', upgrade='never')"     && Rscript -e "remotes::install_github('tlverse/tmle3@3a610058cd89c17bb417c15fc891254388787f33', upgrade='never')"     && Rscript -e "remotes::install_github('tlverse/ctmle3@a4ea77b07747dfee9b2eecb9cbca88262e0559ea', upgrade='never')"     && Rscript -e "stopifnot(as.character(packageVersion('ctmle3')) == '0.1.0')"     && Rscript -e "stopifnot(as.character(packageVersion('tmle3')) == '0.1.5')"     && Rscript -e "stopifnot(as.character(packageVersion('sl3')) == '1.1.0')"
+#6 CACHED
+
+#7 [3/4] COPY run_ctmle3_oat.R /opt/run_ctmle3_oat.R
+#7 CACHED
+
+#8 [4/4] WORKDIR /work
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers done
+#9 exporting manifest sha256:245394778cbaa672c0b15d815fffd5f400ee2b5eeb05535b482aa6220b07d173
+#9 exporting manifest sha256:245394778cbaa672c0b15d815fffd5f400ee2b5eeb05535b482aa6220b07d173 done
+#9 exporting config sha256:637ebe5913c6e2f10486f33854ffd0f7307ad94a4aa05490aa434ae96c25cb72 done
+#9 exporting attestation manifest sha256:6067f14866f915cb32a877640faac9e399553998766adab186e6c9a07931fb26 0.0s done
+#9 exporting manifest list sha256:c8f9eb4c28ed4d7e7c887b27a5700378607fc84f1c229acfaa66d0d266dacaf9 0.0s done
+#9 naming to docker.io/library/cleverly-ctmle3-oat-reference:a4ea77b done
+#9 unpacking to docker.io/library/cleverly-ctmle3-oat-reference:a4ea77b 0.0s done
+#9 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/75rkbsfgakyv9ux25izvivq26
+{'runner': 'multi_arm_ctmle3_oat/run_multi_arm_ctmle3_oat.R', 'study': 'canonical-multi-arm-ctmle-oat', 'step': '0.3', 'groups': 'replicates 0-2', 'probe': '', 'nested_fork': False, 'sha_old_1core': '0c7137e75b16e141e499be11704e567eb3c52ece3c18c61e14217dd565d3d84a', 'sha_old_2core': '0c7137e75b16e141e499be11704e567eb3c52ece3c18c61e14217dd565d3d84a', 'sha_new_seeds_a': '0c7137e75b16e141e499be11704e567eb3c52ece3c18c61e14217dd565d3d84a', 'sha_new_seeds_b': '0c7137e75b16e141e499be11704e567eb3c52ece3c18c61e14217dd565d3d84a', 'verdict': 'identical', 'date': '2026-10-08', 'image': 'sha256:c8f9eb4c28ed4d7e7c887b27a5700378607fc84f1c229acfaa66d0d266dacaf9'}
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 796B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN apt-get update     && apt-get install -y --no-install-recommends libglpk40     && rm -rf /var/lib/apt/lists/*     && install2.r --error --skipinstalled remotes     && Rscript -e "remotes::install_github('tlverse/sl3@0e8f2365bcbe54010b8120c04a7a2dcfc8119227', upgrade = 'never')"     && Rscript -e "remotes::install_github('tlverse/tmle3@ed72f8a20e64c914ab25ffe015d865f7a9963d27', upgrade = 'never')"     && Rscript -e "stopifnot(as.character(packageVersion('tmle3')) == '0.2.0')"
+#5 CACHED
+
+#6 [3/3] WORKDIR /work
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:2f06f829094c8856ef5656f5107edfca3fe37385f799bb12d87234b57869aa36 done
+#7 exporting config sha256:89a0edaeec1de2d3a15d54a0cc274485ef939dbc94a750a9e14e71204846c75a done
+#7 exporting attestation manifest sha256:80c2b968a6853c3bcd0ca3a8a7fedb53b348e0a6934fce0ea4ca285c33a30120 0.0s done
+#7 exporting manifest list sha256:84cf38fca7d16cfba6f6119ef856ee644d6e0ce91757747b5a6ea4217e95af76 0.0s done
+#7 naming to docker.io/library/cleverly-tmle3-reference:ed72f8a done
+#7 unpacking to docker.io/library/cleverly-tmle3-reference:ed72f8a 0.0s done
+#7 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/x9a4tenhugznbequvcyc5yvfc
+{'runner': 'multi_arm_tmle3/run_multi_arm_tmle3.R', 'study': 'canonical-multi-arm-tmle', 'step': '0.3', 'groups': 'replicates 0-2', 'probe': '', 'nested_fork': False, 'sha_old_1core': '7acabbfb3486c602b8812984e7b2446ceb8731e8d77038971d258632420702a2', 'sha_old_2core': '7acabbfb3486c602b8812984e7b2446ceb8731e8d77038971d258632420702a2', 'sha_new_seeds_a': '7acabbfb3486c602b8812984e7b2446ceb8731e8d77038971d258632420702a2', 'sha_new_seeds_b': '7acabbfb3486c602b8812984e7b2446ceb8731e8d77038971d258632420702a2', 'verdict': 'identical', 'date': '2026-10-08', 'image': 'sha256:84cf38fca7d16cfba6f6119ef856ee644d6e0ce91757747b5a6ea4217e95af76'}
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.0s
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 796B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN apt-get update     && apt-get install -y --no-install-recommends libglpk40     && rm -rf /var/lib/apt/lists/*     && install2.r --error --skipinstalled remotes     && Rscript -e "remotes::install_github('tlverse/sl3@0e8f2365bcbe54010b8120c04a7a2dcfc8119227', upgrade = 'never')"     && Rscript -e "remotes::install_github('tlverse/tmle3@ed72f8a20e64c914ab25ffe015d865f7a9963d27', upgrade = 'never')"     && Rscript -e "stopifnot(as.character(packageVersion('tmle3')) == '0.2.0')"
+#5 CACHED
+
+#6 [3/3] WORKDIR /work
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:2f06f829094c8856ef5656f5107edfca3fe37385f799bb12d87234b57869aa36 done
+#7 exporting config sha256:89a0edaeec1de2d3a15d54a0cc274485ef939dbc94a750a9e14e71204846c75a done
+#7 exporting attestation manifest sha256:81530ec8337edcb1eab2341c94afadd7c055ac3c61703191b5d692247c3d216b 0.0s done
+#7 exporting manifest list sha256:2697f5f2711a77177681c806a5599ef988950ea766906d8b737a8052786b1511
+#7 exporting manifest list sha256:2697f5f2711a77177681c806a5599ef988950ea766906d8b737a8052786b1511 0.0s done
+#7 naming to docker.io/library/cleverly-tmle3-reference:ed72f8a done
+#7 unpacking to docker.io/library/cleverly-tmle3-reference:ed72f8a 0.0s done
+#7 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/u7hjifze2h2s8fvhzy319ge6g
+{'runner': 'tmle3/run_tmle3.R', 'study': 'canonical-tmle', 'step': '0.3', 'groups': 'replicates 0-2', 'probe': '', 'nested_fork': False, 'sha_old_1core': '360db98db4b9f2d6091e358e97c8a72a634cdaef607a2e36b7522deb2627bb4a', 'sha_old_2core': '360db98db4b9f2d6091e358e97c8a72a634cdaef607a2e36b7522deb2627bb4a', 'sha_new_seeds_a': '360db98db4b9f2d6091e358e97c8a72a634cdaef607a2e36b7522deb2627bb4a', 'sha_new_seeds_b': '360db98db4b9f2d6091e358e97c8a72a634cdaef607a2e36b7522deb2627bb4a', 'verdict': 'identical', 'date': '2026-10-08', 'image': 'sha256:2697f5f2711a77177681c806a5599ef988950ea766906d8b737a8052786b1511'}
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 796B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN apt-get update     && apt-get install -y --no-install-recommends libglpk40     && rm -rf /var/lib/apt/lists/*     && install2.r --error --skipinstalled remotes     && Rscript -e "remotes::install_github('tlverse/sl3@0e8f2365bcbe54010b8120c04a7a2dcfc8119227', upgrade = 'never')"     && Rscript -e "remotes::install_github('tlverse/tmle3@ed72f8a20e64c914ab25ffe015d865f7a9963d27', upgrade = 'never')"     && Rscript -e "stopifnot(as.character(packageVersion('tmle3')) == '0.2.0')"
+#5 CACHED
+
+#6 [3/3] WORKDIR /work
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:2f06f829094c8856ef5656f5107edfca3fe37385f799bb12d87234b57869aa36 done
+#7 exporting config sha256:89a0edaeec1de2d3a15d54a0cc274485ef939dbc94a750a9e14e71204846c75a done
+#7 exporting attestation manifest sha256:50bffafa0103a351c121dc788ef222f0b8b58de11a7348c55e297551b07a2dcf
+#7 exporting attestation manifest sha256:50bffafa0103a351c121dc788ef222f0b8b58de11a7348c55e297551b07a2dcf 0.0s done
+#7 exporting manifest list sha256:177d2631d3bcbee837cbb64c30f79d372f159be9b401ae04c40b2532541534d3 done
+#7 naming to docker.io/library/cleverly-tmle3-reference:ed72f8a done
+#7 unpacking to docker.io/library/cleverly-tmle3-reference:ed72f8a 0.0s done
+#7 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/n18vrnju3ti9miqdd8tpxcrb3
+{'runner': 'tmle3_msm/run_study.R', 'study': 'point-msm', 'step': '0.3', 'groups': 'replicates 0-2', 'probe': '', 'nested_fork': False, 'sha_old_1core': 'a2da39c693daea52aef172303b5920e2acb9818a9754bf31ddf3f05a677161fe', 'sha_old_2core': 'a2da39c693daea52aef172303b5920e2acb9818a9754bf31ddf3f05a677161fe', 'sha_new_seeds_a': 'a2da39c693daea52aef172303b5920e2acb9818a9754bf31ddf3f05a677161fe', 'sha_new_seeds_b': 'a2da39c693daea52aef172303b5920e2acb9818a9754bf31ddf3f05a677161fe', 'verdict': 'identical', 'date': '2026-10-08', 'image': 'sha256:177d2631d3bcbee837cbb64c30f79d372f159be9b401ae04c40b2532541534d3'}
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 796B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN apt-get update     && apt-get install -y --no-install-recommends libglpk40     && rm -rf /var/lib/apt/lists/*     && install2.r --error --skipinstalled remotes     && Rscript -e "remotes::install_github('tlverse/sl3@0e8f2365bcbe54010b8120c04a7a2dcfc8119227', upgrade = 'never')"     && Rscript -e "remotes::install_github('tlverse/tmle3@ed72f8a20e64c914ab25ffe015d865f7a9963d27', upgrade = 'never')"     && Rscript -e "stopifnot(as.character(packageVersion('tmle3')) == '0.2.0')"
+#5 CACHED
+
+#6 [3/3] WORKDIR /work
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:2f06f829094c8856ef5656f5107edfca3fe37385f799bb12d87234b57869aa36 done
+#7 exporting config sha256:89a0edaeec1de2d3a15d54a0cc274485ef939dbc94a750a9e14e71204846c75a done
+#7 exporting attestation manifest sha256:a378ffc728c5dcd5fc1c35ec1cce89fe2c091e397fbf7f1f7853c38e35125860
+#7 exporting attestation manifest sha256:a378ffc728c5dcd5fc1c35ec1cce89fe2c091e397fbf7f1f7853c38e35125860 0.0s done
+#7 exporting manifest list sha256:575fdcda3dcca1ad41e02bb5530d74e2fe7fcf3da175f274c23288ce6e12fd7e 0.0s done
+#7 naming to docker.io/library/cleverly-tmle3-reference:ed72f8a done
+#7 unpacking to docker.io/library/cleverly-tmle3-reference:ed72f8a 0.0s done
+#7 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/cjux9pch6cyht8fghwhcsu246
+{'runner': 'tmle3_stratified/run_tmle3_stratified.R', 'study': 'canonical-stratified-tmle', 'step': '0.3', 'groups': 'replicates 0-2', 'probe': '', 'nested_fork': False, 'sha_old_1core': 'b2e978c86257f14ed3a4c380f14742e952b3ae203dfa1ae267c0c969bff963e6', 'sha_old_2core': 'b2e978c86257f14ed3a4c380f14742e952b3ae203dfa1ae267c0c969bff963e6', 'sha_new_seeds_a': 'b2e978c86257f14ed3a4c380f14742e952b3ae203dfa1ae267c0c969bff963e6', 'sha_new_seeds_b': 'b2e978c86257f14ed3a4c380f14742e952b3ae203dfa1ae267c0c969bff963e6', 'verdict': 'identical', 'date': '2026-10-08', 'image': 'sha256:575fdcda3dcca1ad41e02bb5530d74e2fe7fcf3da175f274c23288ce6e12fd7e'}
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 796B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN apt-get update     && apt-get install -y --no-install-recommends libglpk40     && rm -rf /var/lib/apt/lists/*     && install2.r --error --skipinstalled remotes     && Rscript -e "remotes::install_github('tlverse/sl3@0e8f2365bcbe54010b8120c04a7a2dcfc8119227', upgrade = 'never')"     && Rscript -e "remotes::install_github('tlverse/tmle3@ed72f8a20e64c914ab25ffe015d865f7a9963d27', upgrade = 'never')"     && Rscript -e "stopifnot(as.character(packageVersion('tmle3')) == '0.2.0')"
+#5 CACHED
+
+#6 [3/3] WORKDIR /work
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:2f06f829094c8856ef5656f5107edfca3fe37385f799bb12d87234b57869aa36 done
+#7 exporting config sha256:89a0edaeec1de2d3a15d54a0cc274485ef939dbc94a750a9e14e71204846c75a done
+#7 exporting attestation manifest sha256:8f68c061fb500df0ed959446525c09f4504000e372f374180018b11677477628
+#7 exporting attestation manifest sha256:8f68c061fb500df0ed959446525c09f4504000e372f374180018b11677477628 0.0s done
+#7 exporting manifest list sha256:d0389efd9f0c30dfbd82923b023fb1a36f567c0a83607461320bcf7e547bc1aa 0.0s done
+#7 naming to docker.io/library/cleverly-tmle3-reference:ed72f8a done
+#7 unpacking to docker.io/library/cleverly-tmle3-reference:ed72f8a 0.0s done
+#7 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/h6y2b2g9w9agmwapk890rcf98
+{'runner': 'tmle3_stratified_msm/run_study.R', 'study': 'canonical-stratified-msm-identity', 'step': '0.3', 'groups': 'replicates 0-2', 'probe': '', 'nested_fork': False, 'sha_old_1core': '951032cb11af6889cb4305ec477fd1c4e4c61ae32ee4c62f817f9e73debcc00c', 'sha_old_2core': '951032cb11af6889cb4305ec477fd1c4e4c61ae32ee4c62f817f9e73debcc00c', 'sha_new_seeds_a': '951032cb11af6889cb4305ec477fd1c4e4c61ae32ee4c62f817f9e73debcc00c', 'sha_new_seeds_b': '951032cb11af6889cb4305ec477fd1c4e4c61ae32ee4c62f817f9e73debcc00c', 'verdict': 'identical', 'date': '2026-10-08', 'image': 'sha256:d0389efd9f0c30dfbd82923b023fb1a36f567c0a83607461320bcf7e547bc1aa'}
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 640B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN install2.r --error --skipinstalled SuperLearner matrixStats     && Rscript -e "download.file('https://cloud.r-project.org/src/contrib/ltmle_1.3-0.tar.gz', '/tmp/ltmle.tar.gz', mode = 'wb')"     && echo "fb31d0dd6ab81687b81f3279b414c21e91c655e10aac12f73fc6723efd848aad  /tmp/ltmle.tar.gz" | sha256sum -c -     && R CMD INSTALL /tmp/ltmle.tar.gz     && Rscript -e "stopifnot(as.character(packageVersion('ltmle')) == '1.3.0')"     && rm /tmp/ltmle.tar.gz
+#5 CACHED
+
+#6 [3/3] WORKDIR /work
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:622fe41fc23cbf1d3a380f5384a44df88233b5303e51e88dd7cc74a75bb68aa6 done
+#7 exporting config sha256:358f40e0dd6337447b24b8ee99ccfc7d28362ce49767624c4b1e98d25a2e31bf done
+#7 exporting attestation manifest sha256:ffeefd4d7663b1637e80df0eb17e978af98f315a691492c819a0e545c3ef4f0b 0.0s done
+#7 exporting manifest list sha256:9a414909730e3584d5fa6484bfe21d4e6212180078f80effb81d7e851932a5c8 done
+#7 naming to docker.io/library/cleverly-ltmle-reference:1.3-0 done
+#7 unpacking to docker.io/library/cleverly-ltmle-reference:1.3-0 0.0s done
+#7 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/uphf89i2gdqi95l3blxgajz7a
+{'runner': 'weighted_ltmle/run_study.R', 'study': 'weighted-ltmle', 'step': '0.3', 'groups': 'replicates 0-2', 'probe': '', 'nested_fork': False, 'sha_old_1core': 'ac4551e443f8c52757b6e1583d5bf9d62196ff6844d001755aa1837c8676afb3', 'sha_old_2core': 'ac4551e443f8c52757b6e1583d5bf9d62196ff6844d001755aa1837c8676afb3', 'sha_new_seeds_a': 'ac4551e443f8c52757b6e1583d5bf9d62196ff6844d001755aa1837c8676afb3', 'sha_new_seeds_b': 'ac4551e443f8c52757b6e1583d5bf9d62196ff6844d001755aa1837c8676afb3', 'verdict': 'identical', 'date': '2026-10-08', 'image': 'sha256:9a414909730e3584d5fa6484bfe21d4e6212180078f80effb81d7e851932a5c8'}
+exit 0

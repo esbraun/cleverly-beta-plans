@@ -1,0 +1,32 @@
+Fit strata in the stacked natural-course mean and close review gaps
+
+The cross-fitted natural-course mean refused baseline strata, saying its
+second-moment variance term had no stratum form. That theory gap did not
+exist. The raw second moment of the embedded curve I(S=s) D_s / P_n(S=s)
+is the subset fit's raw second moment over n_s, so the refusal is gone.
+
+What changed:
+- tmle.py: the stacked natural-course strata refusal is removed. The
+  stacked PAR, PAF and joint fits still meet the arm-indexed contract's
+  strata refusal. _stratum_estimates reads stratum_probabilities instead
+  of recomputing the weighted share inline, so one helper owns the
+  share. The result is unchanged: the golden fits differ by 0.0.
+- reduced.py: a nested inner fold that fails inside a stratum names the
+  stratum. drtmle.py documents the stratum order of the diagnostics.
+- Two docs held control characters, where a shell had collapsed \beta
+  and \varphi. They are restored, and test_documentation_prose.py now
+  rejects any C0 control character in docs, src or tests.
+- Witnesses: the stacked stratified natural course (zero blocks, the
+  analytic curve, the raw-second-moment SE, the subset fits, and two
+  mutation controls); a DR-TMLE companion whose rows meet the strata in
+  another order and hold two strata, which kills the raw-codes mutant;
+  and weighted subset identities for the incremental, DR-TMLE and
+  natural-course fits. The DR-TMLE one also has an unweighted-share
+  mutation control at both call sites.
+- Docs and roadmap: F21 now holds the stacked arm-indexed strata case.
+  X28 uses the roadmap readiness vocabulary, gains an objection-search
+  row, and says why it follows the beta. Verdict part (i) marks X28 as
+  qualifying. Kennedy (2019) locators are marked arXiv v3, because the
+  published text was not reachable.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

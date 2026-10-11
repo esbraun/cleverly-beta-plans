@@ -1,0 +1,108 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.12kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN install2.r --error --skipinstalled       nnls cli R6 generics future progressr data.table checkmate SuperLearner isotone lifecycle       collapse S7     && Rscript -e "download.file('https://cran.r-project.org/src/contrib/Archive/ife/ife_0.2.3.tar.gz', '/tmp/ife.tar.gz', mode = 'wb')"     && echo "b6be1e9ba514db95118e425d2f78deabb2c9f745f44f35a301ff9b5f266d5ed2  /tmp/ife.tar.gz" | sha256sum -c -     && R CMD INSTALL /tmp/ife.tar.gz     && Rscript -e "download.file('https://github.com/nt-williams/lmtp/archive/f04a2b47f46debc515ce4ae778e05ebfde922c44.tar.gz', '/tmp/lmtp.tar.gz', mode = 'wb')"     && echo "fd49d9f291d4ddabb78c36d152b25aaa234a7204b645b9921f998c152e3d2ba5  /tmp/lmtp.tar.gz" | sha256sum -c -     && R CMD INSTALL /tmp/lmtp.tar.gz     && Rscript -e "stopifnot(as.character(packageVersion('ife')) == '0.2.3', as.character(packageVersion('lmtp')) == '1.5.4')"     && rm /tmp/ife.tar.gz /tmp/lmtp.tar.gz
+#5 CACHED
+
+#6 [3/3] WORKDIR /work
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:7003bcf60d82c44147072e16fb481ce72dfc23a3830d2534842bfc878f37f217 done
+#7 exporting config sha256:eae00985868ced4b35c62705eced7ee0440c92ef1aeda9d57521d13da2353eab done
+#7 exporting attestation manifest sha256:8e3a15ae0c18345c364b82ed7860cff5fb6f8ede0b06bf7a77abfeaa06ac9139 0.0s done
+#7 exporting manifest list sha256:b66febbc4a9daae098149f09bffc9655557fac1fd5a0028dd24caa38db3082a9
+#7 exporting manifest list sha256:b66febbc4a9daae098149f09bffc9655557fac1fd5a0028dd24caa38db3082a9 0.0s done
+#7 naming to docker.io/library/cleverly-lmtp-crossfit:1.5.4 done
+#7 unpacking to docker.io/library/cleverly-lmtp-crossfit:1.5.4 0.0s done
+#7 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/ye7s3k9juzblpir4udlju5658
+{'runner': 'categorical_ltmle_runner.R', 'study': 'canonical-categorical-ltmle', 'step': '0.3', 'groups': 'replicates 0-2', 'probe': '', 'nested_fork': False, 'sha_old_1core': 'f27be33e41578f139f0d8f1e2d79c153459179575337847b0a025773efde339e', 'sha_old_2core': 'f27be33e41578f139f0d8f1e2d79c153459179575337847b0a025773efde339e', 'sha_new_seeds_a': 'f27be33e41578f139f0d8f1e2d79c153459179575337847b0a025773efde339e', 'sha_new_seeds_b': 'f27be33e41578f139f0d8f1e2d79c153459179575337847b0a025773efde339e', 'verdict': 'identical', 'date': '2026-10-08', 'image': 'sha256:b66febbc4a9daae098149f09bffc9655557fac1fd5a0028dd24caa38db3082a9'}
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.12kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN install2.r --error --skipinstalled       nnls cli R6 generics future progressr data.table checkmate SuperLearner isotone lifecycle       collapse S7     && Rscript -e "download.file('https://cran.r-project.org/src/contrib/Archive/ife/ife_0.2.3.tar.gz', '/tmp/ife.tar.gz', mode = 'wb')"     && echo "b6be1e9ba514db95118e425d2f78deabb2c9f745f44f35a301ff9b5f266d5ed2  /tmp/ife.tar.gz" | sha256sum -c -     && R CMD INSTALL /tmp/ife.tar.gz     && Rscript -e "download.file('https://github.com/nt-williams/lmtp/archive/f04a2b47f46debc515ce4ae778e05ebfde922c44.tar.gz', '/tmp/lmtp.tar.gz', mode = 'wb')"     && echo "fd49d9f291d4ddabb78c36d152b25aaa234a7204b645b9921f998c152e3d2ba5  /tmp/lmtp.tar.gz" | sha256sum -c -     && R CMD INSTALL /tmp/lmtp.tar.gz     && Rscript -e "stopifnot(as.character(packageVersion('ife')) == '0.2.3', as.character(packageVersion('lmtp')) == '1.5.4')"     && rm /tmp/ife.tar.gz /tmp/lmtp.tar.gz
+#5 CACHED
+
+#6 [3/3] WORKDIR /work
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:7003bcf60d82c44147072e16fb481ce72dfc23a3830d2534842bfc878f37f217 done
+#7 exporting config sha256:eae00985868ced4b35c62705eced7ee0440c92ef1aeda9d57521d13da2353eab done
+#7 exporting attestation manifest sha256:ced5a02b611f3df29b227626784ddb518d05707479924352438e2d004d38c71d 0.0s done
+#7 exporting manifest list sha256:4f460e8d9321318748b4277d58af56490d671f0385a25ac628ab964534291728
+#7 exporting manifest list sha256:4f460e8d9321318748b4277d58af56490d671f0385a25ac628ab964534291728 0.0s done
+#7 naming to docker.io/library/cleverly-lmtp-crossfit:1.5.4 done
+#7 unpacking to docker.io/library/cleverly-lmtp-crossfit:1.5.4 0.0s done
+#7 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/wogcpo27trlwn2v7m7xqawn1e
+{'runner': 'categorical_ltmle_runner.R', 'study': 'canonical-categorical-ltmle-crossfit', 'step': '0.3', 'groups': 'replicates 0-2', 'probe': '', 'nested_fork': False, 'sha_old_1core': '0d4a4f292757c0d4ecb2a9df62e571eee96dd3afd28037505de2cb9cf48be42d', 'sha_old_2core': '0d4a4f292757c0d4ecb2a9df62e571eee96dd3afd28037505de2cb9cf48be42d', 'sha_new_seeds_a': '0d4a4f292757c0d4ecb2a9df62e571eee96dd3afd28037505de2cb9cf48be42d', 'sha_new_seeds_b': '0d4a4f292757c0d4ecb2a9df62e571eee96dd3afd28037505de2cb9cf48be42d', 'verdict': 'identical', 'date': '2026-10-08', 'image': 'sha256:4f460e8d9321318748b4277d58af56490d671f0385a25ac628ab964534291728'}
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.12kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN install2.r --error --skipinstalled       nnls cli R6 generics future progressr data.table checkmate SuperLearner isotone lifecycle       collapse S7     && Rscript -e "download.file('https://cran.r-project.org/src/contrib/Archive/ife/ife_0.2.3.tar.gz', '/tmp/ife.tar.gz', mode = 'wb')"     && echo "b6be1e9ba514db95118e425d2f78deabb2c9f745f44f35a301ff9b5f266d5ed2  /tmp/ife.tar.gz" | sha256sum -c -     && R CMD INSTALL /tmp/ife.tar.gz     && Rscript -e "download.file('https://github.com/nt-williams/lmtp/archive/f04a2b47f46debc515ce4ae778e05ebfde922c44.tar.gz', '/tmp/lmtp.tar.gz', mode = 'wb')"     && echo "fd49d9f291d4ddabb78c36d152b25aaa234a7204b645b9921f998c152e3d2ba5  /tmp/lmtp.tar.gz" | sha256sum -c -     && R CMD INSTALL /tmp/lmtp.tar.gz     && Rscript -e "stopifnot(as.character(packageVersion('ife')) == '0.2.3', as.character(packageVersion('lmtp')) == '1.5.4')"     && rm /tmp/ife.tar.gz /tmp/lmtp.tar.gz
+#5 CACHED
+
+#6 [3/3] WORKDIR /work
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:7003bcf60d82c44147072e16fb481ce72dfc23a3830d2534842bfc878f37f217 done
+#7 exporting config sha256:eae00985868ced4b35c62705eced7ee0440c92ef1aeda9d57521d13da2353eab done
+#7 exporting attestation manifest sha256:fa2343f9cc675906832967da7a0555a5f1678a8bcdc51b4d811ee65120ef0861
+#7 exporting attestation manifest sha256:fa2343f9cc675906832967da7a0555a5f1678a8bcdc51b4d811ee65120ef0861 done
+#7 exporting manifest list sha256:495104e3b8a6a675fd4ee0c22e497ae8dc3d2942d66dc8568eb4d26938b4d23f done
+#7 naming to docker.io/library/cleverly-lmtp-crossfit:1.5.4 done
+#7 unpacking to docker.io/library/cleverly-lmtp-crossfit:1.5.4 0.0s done
+#7 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/qtaqng7hkgswtjpzt5um7xxl4
+{'runner': 'lmtp_clustered_ltmle/run_study.R', 'study': 'clustered-cross-fitted-ltmle', 'step': '0.3', 'groups': 'replicates 0-2', 'probe': '', 'nested_fork': False, 'sha_old_1core': 'd2fd2145cc592d353a832acd6ce190699c5648f002bec7ae55d5094b1e82f700', 'sha_old_2core': 'd2fd2145cc592d353a832acd6ce190699c5648f002bec7ae55d5094b1e82f700', 'sha_new_seeds_a': 'exit 143', 'sha_new_seeds_b': 'exit 3221225794', 'verdict': 'DIFFERS: stop', 'date': '2026-10-08', 'image': ''}

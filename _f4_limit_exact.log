@@ -1,0 +1,3 @@
+rows 100000
+l3_wrong_tables (52 s)  ate_low: bias +0.00261  ate_mid: bias -0.00487
+coarse_mu05_pi06 (48 s)  ate_low: bias +0.01662  ate_mid: bias -0.02602

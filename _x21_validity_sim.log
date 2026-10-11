@@ -1,0 +1,81 @@
+X21 validity simulation (verifier). R = 2000 per (law, n) for n <= 16,000 and R/4 at 64,000; 4 processes; tolg 0.01; tolIC 1/n; maxIter 25; delta_n = 1.0 n^(-1/3)
+== population (Gauss-Hermite 160 x 160)
+  L1: psi0 0.471776, L2(Q - Qr) 0.3291, SD Theorem 1 curve 0.7492, SD true curve under glm 0.6722, predicted SE ratio 1.1145, efficient SD 0.6524, b_h +0.14088
+    n=  1000: delta_n 0.1000, predicted lsb bias / SD (first order) -0.663
+    n=  4000: delta_n 0.0630, predicted lsb bias / SD (first order) -0.835
+    n= 16000: delta_n 0.0397, predicted lsb bias / SD (first order) -1.052
+    n= 64000: delta_n 0.0250, predicted lsb bias / SD (first order) -1.325
+  L0: psi0 0.520613, L2(Q - Qr) 0.0000, SD Theorem 1 curve 0.7038, SD true curve under glm 0.7038, predicted SE ratio 1.0000, efficient SD 0.7038, b_h +0.00000
+    n=  1000: delta_n 0.1000, predicted lsb bias / SD (first order) -0.000
+    n=  4000: delta_n 0.0630, predicted lsb bias / SD (first order) -0.000
+    n= 16000: delta_n 0.0397, predicted lsb bias / SD (first order) -0.000
+    n= 64000: delta_n 0.0250, predicted lsb bias / SD (first order) -0.000
+replicates per (law, n): {1000: 2000, 4000: 2000, 16000: 2000, 64000: 500}
+== Monte Carlo (463 s)
+  columns: bias/SD = (mean - psi0)/empirical SD; ratio = mean SE / empirical SD; cover = 95% Wald coverage (MC SE about 0.005); conv = share with |score| <= 1/n
+  L1 n=  1000 known tmle: bias/SD -0.014, sqrt(n) SD 0.7629, ratio 0.975, cover 0.944, conv 1.000
+  L1 n=  1000 known os  : bias/SD -0.013, sqrt(n) SD 0.7634, ratio 0.974, cover 0.942
+  L1 n=  1000 glm   tmle: bias/SD -0.015, sqrt(n) SD 0.6862, ratio 1.084, cover 0.963, conv 1.000 | projected SE ratio 0.973, cover 0.942
+  L1 n=  1000 glm   os  : bias/SD -0.012, sqrt(n) SD 0.6868, ratio 1.084, cover 0.962 | projected SE ratio 0.972, cover 0.942
+  L1 n=  1000 lsb   tmle: bias/SD -0.608, sqrt(n) SD 0.6827, ratio 1.094, cover 0.934, conv 1.000
+  L1 n=  1000 lsb   os  : bias/SD -0.604, sqrt(n) SD 0.6833, ratio 1.103, cover 0.938
+  L1 n=  1000 lsp   tmle: bias/SD -0.016, sqrt(n) SD 0.6870, ratio 1.095, cover 0.967, conv 1.000
+  L1 n=  1000 lsp   os  : bias/SD -0.012, sqrt(n) SD 0.6874, ratio 1.112, cover 0.969
+  L1 n=  4000 known tmle: bias/SD -0.039, sqrt(n) SD 0.7647, ratio 0.978, cover 0.942, conv 1.000
+  L1 n=  4000 known os  : bias/SD -0.038, sqrt(n) SD 0.7648, ratio 0.978, cover 0.943
+  L1 n=  4000 glm   tmle: bias/SD -0.049, sqrt(n) SD 0.6842, ratio 1.093, cover 0.968, conv 1.000 | projected SE ratio 0.981, cover 0.949
+  L1 n=  4000 glm   os  : bias/SD -0.047, sqrt(n) SD 0.6844, ratio 1.093, cover 0.968 | projected SE ratio 0.980, cover 0.949
+  L1 n=  4000 lsb   tmle: bias/SD -0.829, sqrt(n) SD 0.6818, ratio 1.099, cover 0.909, conv 1.000
+  L1 n=  4000 lsb   os  : bias/SD -0.827, sqrt(n) SD 0.6819, ratio 1.106, cover 0.911
+  L1 n=  4000 lsp   tmle: bias/SD -0.050, sqrt(n) SD 0.6845, ratio 1.100, cover 0.968, conv 1.000
+  L1 n=  4000 lsp   os  : bias/SD -0.047, sqrt(n) SD 0.6846, ratio 1.111, cover 0.970
+  L1 n= 16000 known tmle: bias/SD -0.021, sqrt(n) SD 0.7420, ratio 1.009, cover 0.950, conv 1.000
+  L1 n= 16000 known os  : bias/SD -0.021, sqrt(n) SD 0.7419, ratio 1.009, cover 0.950
+  L1 n= 16000 glm   tmle: bias/SD -0.021, sqrt(n) SD 0.6733, ratio 1.112, cover 0.969, conv 1.000 | projected SE ratio 0.998, cover 0.948
+  L1 n= 16000 glm   os  : bias/SD -0.020, sqrt(n) SD 0.6733, ratio 1.112, cover 0.969 | projected SE ratio 0.998, cover 0.948
+  L1 n= 16000 lsb   tmle: bias/SD -1.043, sqrt(n) SD 0.6713, ratio 1.117, cover 0.876, conv 1.000
+  L1 n= 16000 lsb   os  : bias/SD -1.042, sqrt(n) SD 0.6713, ratio 1.121, cover 0.880
+  L1 n= 16000 lsp   tmle: bias/SD -0.022, sqrt(n) SD 0.6732, ratio 1.118, cover 0.969, conv 1.000
+  L1 n= 16000 lsp   os  : bias/SD -0.020, sqrt(n) SD 0.6733, ratio 1.124, cover 0.971
+  L1 n= 64000 known tmle: bias/SD +0.058, sqrt(n) SD 0.7668, ratio 0.977, cover 0.960, conv 1.000
+  L1 n= 64000 known os  : bias/SD +0.058, sqrt(n) SD 0.7668, ratio 0.977, cover 0.960
+  L1 n= 64000 glm   tmle: bias/SD +0.039, sqrt(n) SD 0.6802, ratio 1.102, cover 0.972, conv 1.000 | projected SE ratio 0.988, cover 0.948
+  L1 n= 64000 glm   os  : bias/SD +0.039, sqrt(n) SD 0.6802, ratio 1.102, cover 0.972 | projected SE ratio 0.988, cover 0.948
+  L1 n= 64000 lsb   tmle: bias/SD -1.249, sqrt(n) SD 0.6795, ratio 1.104, cover 0.822, conv 1.000
+  L1 n= 64000 lsb   os  : bias/SD -1.248, sqrt(n) SD 0.6795, ratio 1.106, cover 0.824
+  L1 n= 64000 lsp   tmle: bias/SD +0.037, sqrt(n) SD 0.6801, ratio 1.105, cover 0.972, conv 1.000
+  L1 n= 64000 lsp   os  : bias/SD +0.039, sqrt(n) SD 0.6802, ratio 1.109, cover 0.974
+  L0 n=  1000 known tmle: bias/SD +0.020, sqrt(n) SD 0.7080, ratio 0.991, cover 0.943, conv 1.000
+  L0 n=  1000 known os  : bias/SD +0.020, sqrt(n) SD 0.7082, ratio 0.990, cover 0.942
+  L0 n=  1000 glm   tmle: bias/SD +0.019, sqrt(n) SD 0.7079, ratio 0.994, cover 0.944, conv 1.000 | projected SE ratio 0.993, cover 0.943
+  L0 n=  1000 glm   os  : bias/SD +0.019, sqrt(n) SD 0.7080, ratio 0.994, cover 0.944 | projected SE ratio 0.993, cover 0.943
+  L0 n=  1000 lsb   tmle: bias/SD +0.063, sqrt(n) SD 0.7074, ratio 1.012, cover 0.946, conv 1.000
+  L0 n=  1000 lsb   os  : bias/SD +0.063, sqrt(n) SD 0.7076, ratio 1.009, cover 0.947
+  L0 n=  1000 lsp   tmle: bias/SD +0.019, sqrt(n) SD 0.7080, ratio 1.015, cover 0.949, conv 1.000
+  L0 n=  1000 lsp   os  : bias/SD +0.019, sqrt(n) SD 0.7082, ratio 1.012, cover 0.948
+  L0 n=  4000 known tmle: bias/SD -0.024, sqrt(n) SD 0.7211, ratio 0.976, cover 0.946, conv 1.000
+  L0 n=  4000 known os  : bias/SD -0.024, sqrt(n) SD 0.7211, ratio 0.976, cover 0.945
+  L0 n=  4000 glm   tmle: bias/SD -0.024, sqrt(n) SD 0.7219, ratio 0.975, cover 0.945, conv 1.000 | projected SE ratio 0.975, cover 0.945
+  L0 n=  4000 glm   os  : bias/SD -0.024, sqrt(n) SD 0.7219, ratio 0.975, cover 0.945 | projected SE ratio 0.975, cover 0.945
+  L0 n=  4000 lsb   tmle: bias/SD +0.015, sqrt(n) SD 0.7232, ratio 0.983, cover 0.949, conv 1.000
+  L0 n=  4000 lsb   os  : bias/SD +0.015, sqrt(n) SD 0.7232, ratio 0.982, cover 0.948
+  L0 n=  4000 lsp   tmle: bias/SD -0.024, sqrt(n) SD 0.7219, ratio 0.988, cover 0.950, conv 1.000
+  L0 n=  4000 lsp   os  : bias/SD -0.024, sqrt(n) SD 0.7219, ratio 0.986, cover 0.950
+  L0 n= 16000 known tmle: bias/SD +0.015, sqrt(n) SD 0.6932, ratio 1.015, cover 0.958, conv 1.000
+  L0 n= 16000 known os  : bias/SD +0.015, sqrt(n) SD 0.6932, ratio 1.015, cover 0.959
+  L0 n= 16000 glm   tmle: bias/SD +0.015, sqrt(n) SD 0.6932, ratio 1.015, cover 0.958, conv 1.000 | projected SE ratio 1.015, cover 0.958
+  L0 n= 16000 glm   os  : bias/SD +0.015, sqrt(n) SD 0.6932, ratio 1.015, cover 0.958 | projected SE ratio 1.015, cover 0.958
+  L0 n= 16000 lsb   tmle: bias/SD +0.049, sqrt(n) SD 0.6933, ratio 1.021, cover 0.958, conv 1.000
+  L0 n= 16000 lsb   os  : bias/SD +0.048, sqrt(n) SD 0.6933, ratio 1.020, cover 0.958
+  L0 n= 16000 lsp   tmle: bias/SD +0.015, sqrt(n) SD 0.6932, ratio 1.024, cover 0.960, conv 1.000
+  L0 n= 16000 lsp   os  : bias/SD +0.015, sqrt(n) SD 0.6932, ratio 1.022, cover 0.960
+  L0 n= 64000 known tmle: bias/SD +0.047, sqrt(n) SD 0.7218, ratio 0.975, cover 0.932, conv 1.000
+  L0 n= 64000 known os  : bias/SD +0.047, sqrt(n) SD 0.7218, ratio 0.975, cover 0.932
+  L0 n= 64000 glm   tmle: bias/SD +0.046, sqrt(n) SD 0.7216, ratio 0.975, cover 0.932, conv 1.000 | projected SE ratio 0.975, cover 0.932
+  L0 n= 64000 glm   os  : bias/SD +0.046, sqrt(n) SD 0.7216, ratio 0.975, cover 0.932 | projected SE ratio 0.975, cover 0.932
+  L0 n= 64000 lsb   tmle: bias/SD +0.073, sqrt(n) SD 0.7216, ratio 0.979, cover 0.930, conv 1.000
+  L0 n= 64000 lsb   os  : bias/SD +0.073, sqrt(n) SD 0.7216, ratio 0.978, cover 0.930
+  L0 n= 64000 lsp   tmle: bias/SD +0.047, sqrt(n) SD 0.7216, ratio 0.980, cover 0.936, conv 1.000
+  L0 n= 64000 lsp   os  : bias/SD +0.046, sqrt(n) SD 0.7216, ratio 0.979, cover 0.936
+total 463 s
+exit 0

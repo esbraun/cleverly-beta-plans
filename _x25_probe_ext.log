@@ -1,0 +1,10 @@
+equal40 20 0 219s
+equal40 30 0 484s
+unequal40 20 0 742s
+unequal40 30 0 1008s
+primary 0 1128s
+equal40 20 {'cluster_se_over_sd': 1.0252, 'iid_se_over_sd': 0.6769}
+equal40 30 {'cluster_se_over_sd': 1.0222, 'iid_se_over_sd': 0.6733}
+unequal40 20 {'cluster_se_over_sd': 0.9429, 'iid_se_over_sd': 0.5953}
+unequal40 30 {'cluster_se_over_sd': 0.9597, 'iid_se_over_sd': 0.5945}
+{"property_failures_2000_3999": {"equal40/J20": 0, "equal40/J30": 0, "unequal40/J20": 0, "unequal40/J30": 0}, "primary_failures": 0, "design": {"equal40/J20": {"cluster_se_over_sd": 1.0252, "iid_se_over_sd": 0.6769}, "equal40/J30": {"cluster_se_over_sd": 1.0222, "iid_se_over_sd": 0.6733}, "unequal40/J20": {"cluster_se_over_sd": 0.9429, "iid_se_over_sd": 0.5953}, "unequal40/J30": {"cluster_se_over_sd": 0.9597, "iid_se_over_sd": 0.5945}}} 1280s

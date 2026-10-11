@@ -1,0 +1,59 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+........................................................................ [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 60%]
+........................................................................ [ 63%]
+........................................................................ [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+........................................................................ [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+...............................                                          [100%]
+============================== warnings summary ===============================
+tests/unit/test_serialization.py::test_continuous_simulated_confounding_cache_survives_round_trip
+tests/unit/test_serialization.py::test_continuous_simulated_confounding_cache_survives_round_trip
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x20\src\cleverly\estimators\tmle.py:2743: PositivityWarning: shift 'up half' has cap=10, which lies above the largest dose observed (4.5), and 1.7% of rows are assigned a dose above it. The outcome regression is extrapolating there. Identification requires the policy to preserve conditional treatment support; a cap alone does not establish this.
+    estimates = fit_nuisances(
+
+tests/unit/test_serialization.py::test_continuous_simulated_confounding_cache_survives_round_trip
+tests/unit/test_serialization.py::test_continuous_simulated_confounding_cache_survives_round_trip
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x20\src\cleverly\estimators\tmle.py:2743: PositivityWarning: shift 'up half' has cap=10, which lies above the largest dose observed (4.59), and 4.2% of rows are assigned a dose above it. The outcome regression is extrapolating there. Identification requires the policy to preserve conditional treatment support; a cap alone does not establish this.
+    estimates = fit_nuisances(
+
+tests/unit/test_contrast_conveniences.py::TestRmst::test_rmst_and_rmtl_are_the_enumeration_truth[2-never]
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x20\src\cleverly\longitudinal\data.py:364: WeightingWarning: w are concentrated: the effective sample size is 88 of 1872 rows (design effect 21.3). The estimate rests on that much of the sample, sample-size-dependent settings such as g_bounds='auto' are resolved from it, and the asymptotics behind the interval have that many terms. Inspect data.weight_report() before trusting the interval.
+    return cls._build(
+
+tests/e2e/test_ltmle.py::test_each_cumulative_mechanism_is_truncated_after_the_product
+  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x20\tests\e2e\test_ltmle.py:59: PositivityWarning: Cumulative mechanism truncation exceeded 5% of scored rows: always at t=1: 15.0%; always at t=2: 37.4%; never at t=1: 7.8%; never at t=2: 68.2%. The fit solves the score built from the truncated weights; material truncation can trade reduced weight extremes for truncation bias and can make plug-in influence-curve inference unreliable. Inspect res.diagnostics.support().to_frame(), report the configured bounds, and refit the full backward recursion under substantively justified alternatives.
+    return LTMLE(regimens, **settings).fit(frame, **columns)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2479 passed, 6 warnings in 79.42s (0:01:19)

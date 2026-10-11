@@ -1,0 +1,39 @@
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x17\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+== binary ==
+arm means psi_a: [0.4406 0.5593]
+g0 range per arm: [(np.float64(0.0002), np.float64(0.9997)), (np.float64(0.0003), np.float64(0.9998))]
+g0 share of rows outside G_BOUNDS: [0.0288 0.0288]
+projection range per arm: [(np.float64(0.2127), np.float64(0.7496)), (np.float64(0.2387), np.float64(0.7569))]
+projection share outside G_BOUNDS: [0. 0.]
+L2 gap per-arm vs shared limit: [0.0591 0.0591]
+efficiency ratio ey0: 0.4277
+efficiency ratio ey1: 0.4281
+efficiency ratio ate 1 vs 0: 0.4279; sd_proj/sqrt(n=1000) = 0.0300
+learner limit L2 distance to projection, arm 0: 0.00000
+learner limit L2 distance to projection, arm 1: 0.00002
+
+== three_arm ==
+arm means psi_a: [0.4178 0.5002 0.5842]
+g0 range per arm: [(np.float64(0.001), np.float64(0.3333)), (np.float64(0.0), np.float64(0.999)), (np.float64(0.0), np.float64(0.999))]
+g0 share of rows outside G_BOUNDS: [0.0119 0.1207 0.1201]
+projection range per arm: [(np.float64(0.1842), np.float64(0.2278)), (np.float64(0.1532), np.float64(0.6857)), (np.float64(0.0955), np.float64(0.7502))]
+projection share outside G_BOUNDS: [0. 0. 0.]
+L2 gap per-arm vs shared limit: [0.0052 0.0572 0.    ]
+efficiency ratio ey0: 0.6689
+efficiency ratio ey1: 0.0392
+efficiency ratio ey2: 0.0407
+efficiency ratio ate 1 vs 0: 0.0929; sd_proj/sqrt(n=1000) = 0.0390
+efficiency ratio ate 2 vs 0: 0.0976; sd_proj/sqrt(n=1000) = 0.0399
+learner limit L2 distance to projection, arm 0: 0.00002
+learner limit L2 distance to projection, arm 1: 0.00002
+learner limit L2 distance to projection, arm 2: 0.00004
+

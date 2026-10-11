@@ -1,0 +1,206 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 725B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 CACHED
+
+#5 [2/3] RUN install2.r --error --skipinstalled       Matrix speedglm SuperLearner plyr dplyr tidyr stringr ggplot2 ggsci     && Rscript -e "download.file('https://cran.r-project.org/src/contrib/Archive/survtmle/survtmle_1.1.1.tar.gz', '/tmp/survtmle.tar.gz', mode = 'wb')"     && echo "d286799265f35f2ae7631f2f1714936ff2b1866cdd95a2848c252482f9ce23d0  /tmp/survtmle.tar.gz" | sha256sum -c -     && R CMD INSTALL /tmp/survtmle.tar.gz     && Rscript -e "stopifnot(as.character(packageVersion('survtmle')) == '1.1.1')"     && rm /tmp/survtmle.tar.gz
+#5 3.211 also installing the dependencies ‘bitops’, ‘gtools’, ‘caTools’, ‘iterators’, ‘gplots’, ‘DBI’, ‘foreach’, ‘ROCR’, ‘data.table’, ‘utf8’, ‘pkgconfig’, ‘farver’, ‘labeling’, ‘RColorBrewer’, ‘viridisLite’, ‘biglm’, ‘nnls’, ‘gam’, ‘cvAUC’, ‘Rcpp’, ‘cli’, ‘generics’, ‘glue’, ‘lifecycle’, ‘magrittr’, ‘pillar’, ‘R6’, ‘rlang’, ‘tibble’, ‘tidyselect’, ‘vctrs’, ‘purrr’, ‘cpp11’, ‘stringi’, ‘gtable’, ‘isoband’, ‘S7’, ‘scales’, ‘withr’
+#5 3.211 
+#5 3.264 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/bitops_1.0-9.tar.gz'
+#5 3.264 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/gtools_3.9.5.tar.gz'
+#5 3.264 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/caTools_1.18.3.tar.gz'
+#5 3.264 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/iterators_1.0.14.tar.gz'
+#5 3.264 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/gplots_3.3.0.tar.gz'
+#5 3.264 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/DBI_1.3.0.tar.gz'
+#5 3.264 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/foreach_1.5.2.tar.gz'
+#5 3.264 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/ROCR_1.0-12.tar.gz'
+#5 3.264 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/data.table_1.18.2.1.tar.gz'
+#5 3.264 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/utf8_1.2.6.tar.gz'
+#5 3.264 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/pkgconfig_2.0.3.tar.gz'
+#5 3.264 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/farver_2.1.2.tar.gz'
+#5 3.265 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/labeling_0.4.3.tar.gz'
+#5 3.265 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/RColorBrewer_1.1-3.tar.gz'
+#5 3.265 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/viridisLite_0.4.3.tar.gz'
+#5 3.861 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/biglm_0.9-3.tar.gz'
+#5 3.862 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/nnls_1.6.tar.gz'
+#5 3.877 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/gam_1.22-7.tar.gz'
+#5 3.885 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/cvAUC_1.1.4.tar.gz'
+#5 3.926 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/Rcpp_1.1.1.tar.gz'
+#5 3.931 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/cli_3.6.5.tar.gz'
+#5 3.962 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/generics_0.1.4.tar.gz'
+#5 3.981 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/glue_1.8.0.tar.gz'
+#5 3.985 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/lifecycle_1.0.5.tar.gz'
+#5 4.047 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/magrittr_2.0.4.tar.gz'
+#5 4.059 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/pillar_1.11.1.tar.gz'
+#5 4.196 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/R6_2.6.1.tar.gz'
+#5 4.196 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/rlang_1.1.7.tar.gz'
+#5 4.200 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/tibble_3.3.1.tar.gz'
+#5 4.243 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/tidyselect_1.2.1.tar.gz'
+#5 4.345 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/vctrs_0.7.1.tar.gz'
+#5 4.472 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/purrr_1.2.1.tar.gz'
+#5 4.472 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/cpp11_0.5.3.tar.gz'
+#5 4.472 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/stringi_1.8.7.tar.gz'
+#5 4.472 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/gtable_0.3.6.tar.gz'
+#5 4.472 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/isoband_0.3.0.tar.gz'
+#5 4.472 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/S7_0.2.1.tar.gz'
+#5 4.473 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/scales_1.4.0.tar.gz'
+#5 4.475 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/withr_3.0.2.tar.gz'
+#5 4.545 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/speedglm_0.3-5.tar.gz'
+#5 4.549 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/SuperLearner_2.0-40.tar.gz'
+#5 4.576 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/plyr_1.8.9.tar.gz'
+#5 4.618 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/dplyr_1.2.0.tar.gz'
+#5 4.623 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/tidyr_1.3.2.tar.gz'
+#5 4.634 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/stringr_1.6.0.tar.gz'
+#5 4.681 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/ggplot2_4.0.2.tar.gz'
+#5 4.687 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/ggsci_4.2.0.tar.gz'
+#5 5.856 * installing *binary* package ‘bitops’ ...
+#5 5.863 * DONE (bitops)
+#5 6.108 * installing *binary* package ‘gtools’ ...
+#5 6.114 * DONE (gtools)
+#5 6.396 * installing *binary* package ‘iterators’ ...
+#5 6.401 * DONE (iterators)
+#5 6.647 * installing *binary* package ‘DBI’ ...
+#5 6.653 * DONE (DBI)
+#5 7.052 * installing *binary* package ‘data.table’ ...
+#5 7.065 * DONE (data.table)
+#5 7.336 * installing *binary* package ‘utf8’ ...
+#5 7.341 * DONE (utf8)
+#5 7.579 * installing *binary* package ‘pkgconfig’ ...
+#5 7.584 * DONE (pkgconfig)
+#5 7.855 * installing *binary* package ‘farver’ ...
+#5 7.862 * DONE (farver)
+#5 8.079 * installing *binary* package ‘labeling’ ...
+#5 8.083 * DONE (labeling)
+#5 8.328 * installing *binary* package ‘RColorBrewer’ ...
+#5 8.332 * DONE (RColorBrewer)
+#5 8.598 * installing *binary* package ‘viridisLite’ ...
+#5 8.603 * DONE (viridisLite)
+#5 8.815 * installing *binary* package ‘nnls’ ...
+#5 8.820 * DONE (nnls)
+#5 9.366 * installing *binary* package ‘Rcpp’ ...
+#5 9.398 * DONE (Rcpp)
+#5 9.672 * installing *binary* package ‘cli’ ...
+#5 9.678 * DONE (cli)
+#5 9.912 * installing *binary* package ‘generics’ ...
+#5 9.916 * DONE (generics)
+#5 10.14 * installing *binary* package ‘glue’ ...
+#5 10.16 * DONE (glue)
+#5 10.45 * installing *binary* package ‘magrittr’ ...
+#5 10.46 * DONE (magrittr)
+#5 10.71 * installing *binary* package ‘R6’ ...
+#5 10.71 * DONE (R6)
+#5 11.00 * installing *binary* package ‘rlang’ ...
+#5 11.00 * DONE (rlang)
+#5 11.26 * installing *binary* package ‘cpp11’ ...
+#5 11.27 * DONE (cpp11)
+#5 11.72 * installing *binary* package ‘stringi’ ...
+#5 11.73 * DONE (stringi)
+#5 12.00 * installing *binary* package ‘S7’ ...
+#5 12.01 * DONE (S7)
+#5 12.27 * installing *binary* package ‘withr’ ...
+#5 12.28 * DONE (withr)
+#5 12.68 * installing *binary* package ‘caTools’ ...
+#5 12.68 * DONE (caTools)
+#5 12.96 * installing *binary* package ‘foreach’ ...
+#5 12.96 * DONE (foreach)
+#5 13.19 * installing *binary* package ‘biglm’ ...
+#5 13.20 * DONE (biglm)
+#5 13.45 * installing *binary* package ‘lifecycle’ ...
+#5 13.46 * DONE (lifecycle)
+#5 13.80 * installing *binary* package ‘isoband’ ...
+#5 13.81 * DONE (isoband)
+#5 14.09 * installing *binary* package ‘plyr’ ...
+#5 14.09 * DONE (plyr)
+#5 14.51 * installing *binary* package ‘gplots’ ...
+#5 14.52 * DONE (gplots)
+#5 14.77 * installing *binary* package ‘gam’ ...
+#5 14.77 * DONE (gam)
+#5 15.12 * installing *binary* package ‘vctrs’ ...
+#5 15.12 * DONE (vctrs)
+#5 15.38 * installing *binary* package ‘gtable’ ...
+#5 15.38 * DONE (gtable)
+#5 15.63 * installing *binary* package ‘scales’ ...
+#5 15.64 * DONE (scales)
+#5 15.87 * installing *binary* package ‘speedglm’ ...
+#5 15.88 * DONE (speedglm)
+#5 16.16 * installing *binary* package ‘ROCR’ ...
+#5 16.16 * DONE (ROCR)
+#5 16.48 * installing *binary* package ‘pillar’ ...
+#5 16.48 * DONE (pillar)
+#5 16.74 * installing *binary* package ‘tidyselect’ ...
+#5 16.75 * DONE (tidyselect)
+#5 17.03 * installing *binary* package ‘purrr’ ...
+#5 17.03 * DONE (purrr)
+#5 17.27 * installing *binary* package ‘stringr’ ...
+#5 17.28 * DONE (stringr)
+#5 17.84 * installing *binary* package ‘ggplot2’ ...
+#5 17.85 * DONE (ggplot2)
+#5 18.08 * installing *binary* package ‘cvAUC’ ...
+#5 18.09 * DONE (cvAUC)
+#5 18.36 * installing *binary* package ‘tibble’ ...
+#5 18.36 * DONE (tibble)
+#5 18.70 * installing *binary* package ‘ggsci’ ...
+#5 18.71 * DONE (ggsci)
+#5 18.99 * installing *binary* package ‘SuperLearner’ ...
+#5 19.00 * DONE (SuperLearner)
+#5 19.31 * installing *binary* package ‘dplyr’ ...
+#5 19.31 * DONE (dplyr)
+#5 19.58 * installing *binary* package ‘tidyr’ ...
+#5 19.59 * DONE (tidyr)
+#5 19.60 
+#5 19.60 The downloaded source packages are in
+#5 19.60 	‘/tmp/downloaded_packages’
+#5 19.80 trying URL 'https://cran.r-project.org/src/contrib/Archive/survtmle/survtmle_1.1.1.tar.gz'
+#5 20.90 Content type 'application/x-gzip' length 431635 bytes (421 KB)
+#5 20.90 ==================================================
+#5 21.55 downloaded 421 KB
+#5 21.55 
+#5 21.58 /tmp/survtmle.tar.gz: OK
+#5 21.83 * installing to library ‘/usr/local/lib/R/site-library’
+#5 21.84 * installing *source* package ‘survtmle’ ...
+#5 21.84 ** this is package ‘survtmle’ version ‘1.1.1’
+#5 21.85 ** package ‘survtmle’ successfully unpacked and MD5 sums checked
+#5 21.85 ** using staged installation
+#5 21.86 ** R
+#5 21.87 ** data
+#5 21.87 *** moving datasets to lazyload DB
+#5 22.10 ** inst
+#5 22.10 ** byte-compile and prepare package for lazy loading
+#5 24.47 ** help
+#5 24.54 *** installing help indices
+#5 24.58 ** building package indices
+#5 24.85 ** installing vignettes
+#5 24.85 ** testing if installed package can be loaded from temporary location
+#5 26.33 ** testing if installed package can be loaded from final location
+#5 27.71 ** testing if installed package keeps a record of temporary installation path
+#5 27.71 * DONE (survtmle)
+#5 DONE 28.3s
+
+#6 [3/3] WORKDIR /work
+#6 DONE 0.0s
+
+#7 exporting to image
+#7 exporting layers
+#7 exporting layers 3.2s done
+#7 exporting manifest sha256:b6b955425c0f8cd92bda250d7355a6f36f97ae8dbcbf4c3b20e3b286784801a3 0.0s done
+#7 exporting config sha256:55f76b909263f1de8c80b02e3a924fb4659489ac2de2057bcd3efd66dca3e65d 0.0s done
+#7 exporting attestation manifest sha256:46dd84391f7ca038157b20560321d1eaccb7c7fc23c635b3fe272b1e00a5ed92 0.0s done
+#7 exporting manifest list sha256:8818824733a53caec8d2c9df820e80a2ee67cd602948ba0f478d56d1d93c291f done
+#7 naming to docker.io/library/cleverly-survtmle:1.1.1 done
+#7 unpacking to docker.io/library/cleverly-survtmle:1.1.1
+#7 unpacking to docker.io/library/cleverly-survtmle:1.1.1 0.7s done
+#7 DONE 4.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/yyrf7b92qhb349dcpv0fhdb9s

@@ -1,0 +1,42 @@
+regenerating ordinary point modified treatment policies: 1000 x n=2000
+fitting 1000 samples on 16 cores
+completed 31/1000 samples
+completed 63/1000 samples
+completed 95/1000 samples
+completed 127/1000 samples
+completed 159/1000 samples
+completed 191/1000 samples
+completed 223/1000 samples
+completed 255/1000 samples
+completed 287/1000 samples
+completed 319/1000 samples
+completed 351/1000 samples
+completed 383/1000 samples
+completed 415/1000 samples
+completed 447/1000 samples
+completed 479/1000 samples
+completed 511/1000 samples
+completed 543/1000 samples
+completed 575/1000 samples
+completed 607/1000 samples
+completed 639/1000 samples
+completed 671/1000 samples
+completed 703/1000 samples
+completed 735/1000 samples
+completed 767/1000 samples
+completed 799/1000 samples
+completed 831/1000 samples
+completed 863/1000 samples
+completed 895/1000 samples
+completed 927/1000 samples
+completed 959/1000 samples
+completed 991/1000 samples
+completed 999/1000 samples
+completed 1000/1000 samples
+lmtp 1.5.4
+R R version 4.5.2 (2025-10-31)
+reporting policy: published scientific failures:
+statistical property:
+            property                       cell     role    n  replicates  failed_replicates    truth  mean_estimate     bias  bias_se  bias_ci_lower  bias_ci_upper  bias_margin  standardized_bias bias_equivalent bias_discriminated  root_n_bias  empirical_se  mean_std_error  se_ratio  coverage  coverage_ci_lower  coverage_ci_upper  rejection_rate  rejection_ci_lower  rejection_ci_upper  nominal_size rate_sizes  slope  slope_ci_lower  slope_ci_upper  se_ratio_ci_lower  se_ratio_ci_upper  efficiency_empirical_ratio  efficiency_empirical_ci_lower  efficiency_empirical_ci_upper  efficiency_reported_ratio  efficiency_reported_ci_lower  efficiency_reported_ci_upper  targeting_displacement  inverse_displacement  coverage_gain_ci_lower  coverage_gain_ci_upper  passed  property_passed
+interval_calibration halve__correctly_specified positive 2000        2000                  0 0.014862       0.014939 0.000078 0.000114      -0.000216       0.000371     0.001271           0.015249            True              False     0.003467      0.005084        0.005303  1.042963    0.9615           0.949019           0.971722           0.815             0.79164             0.83684          0.05        NaN    NaN             NaN             NaN           1.001548           1.088058                    0.960534                       0.920877                       0.999928                   1.001801                      1.000281                      1.003309                     NaN                   NaN                     NaN                     NaN   False            False
+wrote 6 artefacts and a manifest to C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x12\tests\canonical\policy_point_mtp

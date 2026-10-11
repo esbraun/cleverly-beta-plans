@@ -1,0 +1,79 @@
+Traceback (most recent call last):
+  File "C:\Users\erics\Documents\Projects\cleverly-beta-plans\_x23_prop_smoke.py", line 45, in <module>
+    summary = p.summarize_properties(pd.concat([frame, controls], ignore_index=True))
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\tests\studies\composite_drtmle_properties.py", line 476, in summarize_properties
+    summary, rates = apply_shared_verdicts(rows, STUDY, efficiency_bounds={"ate": EFFICIENCY_SD})
+                     ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\tests\studies\evidence\property_verdicts.py", line 237, in apply_shared_verdicts
+    summary = summarize_cells(
+        rows,
+    ...<3 lines>...
+        truth_varies=varies,
+    )
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\tests\studies\evidence\properties.py", line 572, in summarize_cells
+    require_complete(rows)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x23\tests\studies\evidence\properties.py", line 506, in require_complete
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: corrected_mar_inference/composite_binary_ate__both_correct has 2 of 800 replications (0 fits failed); a study that lost replications cannot be summarised as though it had not
+property                 cell                                            
+corrected_mar_inference  composite_binary_ate__both_correct                  2
+                         composite_binary_ate__both_wrong                    2
+                         composite_binary_ate__mechanism_drift               2
+                         composite_binary_ate__outcome_drift                 2
+                         composite_observational_ate__both_correct           2
+                         composite_observational_ate__both_wrong             2
+                         composite_observational_ate__mechanism_drift        2
+                         composite_observational_ate__outcome_drift          2
+                         composite_three_arm_ate_low__both_correct           2
+                         composite_three_arm_ate_low__mechanism_drift        2
+                         composite_three_arm_ate_low__outcome_drift          2
+                         composite_three_arm_ate_mid__both_correct           2
+                         composite_three_arm_ate_mid__both_wrong             2
+                         composite_three_arm_ate_mid__mechanism_drift        2
+                         composite_three_arm_ate_mid__outcome_drift          2
+correction_necessity     composite_cycle__closed_score                       2
+                         composite_cycle__initial_score_control              2
+interval_calibration     ate__correctly_specified                            2
+ordinary_targeting       binary                                              2
+                         three_arm                                           2
+power                    ate                                                 2
+root_n_and_efficiency    n_2000                                              2
+                         n_500                                               2
+                         n_8000                                              2
+simultaneous_coverage    composite_binary__pointwise_joint_control           2
+                         composite_binary__simultaneous_band                 2
+                         composite_observational__pointwise_joint_control    2
+                         composite_observational__simultaneous_band          2
+                         composite_three_arm__pointwise_joint_control        2
+                         composite_three_arm__simultaneous_band              2
+treatment_complete_case  drop_unrecorded__control                            2
+type_i_error             sharp_null                                          2
+corrected_mar_inference/binary_mar_outcome_and_treatment/both_correct/n=2000 s/fit 0.85 reps 800 CPU-h 0.19
+corrected_mar_inference/binary_mar_outcome_and_treatment/both_wrong/n=2000 s/fit 0.44 reps 800 CPU-h 0.1
+corrected_mar_inference/binary_mar_outcome_and_treatment/mechanism_drift/n=2000 s/fit 1.84 reps 800 CPU-h 0.41
+corrected_mar_inference/binary_mar_outcome_and_treatment/outcome_drift/n=2000 s/fit 3.77 reps 800 CPU-h 0.84
+corrected_mar_inference/binary_observational_mar/both_correct/n=2000 s/fit 0.8 reps 800 CPU-h 0.18
+corrected_mar_inference/binary_observational_mar/both_wrong/n=2000 s/fit 4.32 reps 800 CPU-h 0.96
+corrected_mar_inference/binary_observational_mar/mechanism_drift/n=2000 s/fit 0.48 reps 800 CPU-h 0.11
+corrected_mar_inference/binary_observational_mar/outcome_drift/n=2000 s/fit 0.67 reps 800 CPU-h 0.15
+corrected_mar_inference/three_arm_mar_outcome_and_treatment/both_correct/n=2000 s/fit 1.96 reps 800 CPU-h 0.43
+corrected_mar_inference/three_arm_mar_outcome_and_treatment/both_wrong/n=2000 s/fit 3.92 reps 800 CPU-h 0.87
+corrected_mar_inference/three_arm_mar_outcome_and_treatment/mechanism_drift/n=2000 s/fit 0.51 reps 800 CPU-h 0.11
+corrected_mar_inference/three_arm_mar_outcome_and_treatment/outcome_drift/n=2000 s/fit 2.33 reps 800 CPU-h 0.52
+correction_necessity/composite_cycle/outcome_drift/n=2000 s/fit 2.01 reps 1200 CPU-h 0.67
+interval_calibration/ate__correctly_specified/both_correct/n=2000 s/fit 0.33 reps 2400 CPU-h 0.22
+ordinary_targeting/binary/both_correct/n=2000 s/fit 0.01 reps 800 CPU-h 0.0
+ordinary_targeting/three_arm/both_correct/n=2000 s/fit 0.02 reps 800 CPU-h 0.0
+power/ate/both_correct/n=1000 s/fit 0.42 reps 1200 CPU-h 0.14
+root_n_and_efficiency/n_2000/both_correct/n=2000 s/fit 0.21 reps 1200 CPU-h 0.07
+root_n_and_efficiency/n_500/both_correct/n=500 s/fit 0.2 reps 1200 CPU-h 0.07
+root_n_and_efficiency/n_8000/both_correct/n=8000 s/fit 0.39 reps 1200 CPU-h 0.13
+simultaneous_coverage/composite_observational/both_correct/n=2000 s/fit 0.35 reps 2400 CPU-h 0.23
+simultaneous_coverage/composite_three_arm/both_correct/n=2000 s/fit 1.97 reps 2400 CPU-h 1.31
+treatment_complete_case/drop_unrecorded__control/both_correct/n=2000 s/fit 1.15 reps 800 CPU-h 0.26
+type_i_error/sharp_null/both_correct/n=2000 s/fit 0.32 reps 1200 CPU-h 0.11
+property CPU-h total 8.1
+summarize failed: ValueError corrected_mar_inference/composite_binary_ate__both_correct has 2 of 800 replications (0 fits failed); a study that lost replications cannot be summarised as though it had not

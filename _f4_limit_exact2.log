@@ -1,0 +1,3 @@
+rows 100000
+coarse_mu_only (47 s)  l3_ate_low: bias +0.00000  l3_ate_mid: bias -0.00002
+coarse_pi_only (42 s)  l3_ate_low: bias +0.00000  l3_ate_mid: bias -0.00001

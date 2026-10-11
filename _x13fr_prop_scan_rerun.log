@@ -1,0 +1,4 @@
+tests.studies.point_survival_properties: 27200 payloads, 0 with a constant node, 0 not checked
+tests.studies.point_survival_crossfit_properties: 16000 payloads, 0 with a constant node, 0 not checked
+tests.studies.point_survival_policies_properties: 3200 payloads, 0 with a constant node, 0 not checked
+exit 0

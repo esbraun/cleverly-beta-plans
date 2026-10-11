@@ -1,0 +1,16 @@
+canonical-ltmle: 11 specs, 24 rows, unmatched 0, max abs diff estimate 0.0 se 0.0, triggers {'constant_target': 0, 'constant_fold': 0}
+weighted-ltmle: no _payloads/_fit_replication, skipped
+canonical-categorical-ltmle: no _payloads/_fit_replication, skipped
+stochastic-categorical-ltmle: no _payloads/_fit_replication, skipped
+longitudinal-msm: 12 specs, 22 rows, unmatched 0, max abs diff estimate 0.0 se 0.0, triggers {'constant_target': 0, 'constant_fold': 0}
+cross-fitted-longitudinal-msm: no _payloads/_fit_replication, skipped
+canonical-ltmle-crossfit: 13 specs, 24 rows, unmatched 0, max abs diff estimate 0.0 se 0.0, triggers {'constant_target': 0, 'constant_fold': 0}
+weighted-ltmle-crossfit: no _payloads/_fit_replication, skipped
+canonical-categorical-ltmle-crossfit: no _payloads/_fit_replication, skipped
+canonical-ltmle-survival: 11 specs, 38 rows, unmatched 0, max abs diff estimate 0.0 se 0.0, triggers {'constant_target': 0, 'constant_fold': 0}
+canonical-ltmle-survival-crossfit: 13 specs, 38 rows, unmatched 0, max abs diff estimate 0.0 se 0.0, triggers {'constant_target': 0, 'constant_fold': 0}
+Traceback (most recent call last):
+  File "C:\Users\erics\Documents\Projects\cleverly-beta-plans\_x13_property_replay.py", line 65, in <module>
+    for payload in module._payloads():
+                   ~~~~~~~~~~~~~~~~^^
+TypeError: _payloads() missing 1 required positional argument: 'study'

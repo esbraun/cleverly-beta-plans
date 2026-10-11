@@ -1,0 +1,681 @@
+regenerating clustered TMLE intervals on a t reference at few clusters: 1000 x n=200
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 640B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN install2.r --error --skipinstalled SuperLearner matrixStats     && Rscript -e "download.file('https://cloud.r-project.org/src/contrib/ltmle_1.3-0.tar.gz', '/tmp/ltmle.tar.gz', mode = 'wb')"     && echo "fb31d0dd6ab81687b81f3279b414c21e91c655e10aac12f73fc6723efd848aad  /tmp/ltmle.tar.gz" | sha256sum -c -     && R CMD INSTALL /tmp/ltmle.tar.gz     && Rscript -e "stopifnot(as.character(packageVersion('ltmle')) == '1.3.0')"     && rm /tmp/ltmle.tar.gz
+#5 CACHED
+
+#6 [3/3] WORKDIR /work
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:622fe41fc23cbf1d3a380f5384a44df88233b5303e51e88dd7cc74a75bb68aa6 done
+#7 exporting config sha256:358f40e0dd6337447b24b8ee99ccfc7d28362ce49767624c4b1e98d25a2e31bf
+#7 exporting config sha256:358f40e0dd6337447b24b8ee99ccfc7d28362ce49767624c4b1e98d25a2e31bf done
+#7 exporting attestation manifest sha256:5b550cd14c440060acc4ba9e32c5532a454e999f46d84a84142a9e4f3bcd7aa0 0.0s done
+#7 exporting manifest list sha256:475445aab29c19b098cd0f99a20a9053687821dc4b7ffc338e52f80b7fc6df72 0.0s done
+#7 naming to docker.io/library/cleverly-ltmle-reference:1.3-0 done
+#7 unpacking to docker.io/library/cleverly-ltmle-reference:1.3-0 0.0s done
+#7 DONE 0.2s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/ovvwzq0moj4lpgr4ug5jdd4dy
+fitting 1000 samples on 16 cores
+completed 10/1000 samples
+completed 20/1000 samples
+completed 30/1000 samples
+completed 40/1000 samples
+completed 50/1000 samples
+completed 60/1000 samples
+completed 70/1000 samples
+completed 80/1000 samples
+completed 90/1000 samples
+completed 110/1000 samples
+completed 100/1000 samples
+completed 120/1000 samples
+completed 130/1000 samples
+completed 140/1000 samples
+completed 150/1000 samples
+completed 160/1000 samples
+completed 170/1000 samples
+completed 180/1000 samples
+completed 190/1000 samples
+completed 200/1000 samples
+completed 210/1000 samples
+completed 220/1000 samples
+completed 230/1000 samples
+completed 240/1000 samples
+completed 250/1000 samples
+completed 260/1000 samples
+completed 270/1000 samples
+completed 280/1000 samples
+completed 290/1000 samples
+completed 300/1000 samples
+completed 310/1000 samples
+completed 320/1000 samples
+completed 330/1000 samples
+completed 340/1000 samples
+completed 350/1000 samples
+completed 360/1000 samples
+completed 370/1000 samples
+completed 380/1000 samples
+completed 390/1000 samples
+completed 400/1000 samples
+completed 420/1000 samples
+completed 410/1000 samples
+completed 430/1000 samples
+completed 440/1000 samples
+completed 450/1000 samples
+completed 460/1000 samples
+completed 470/1000 samples
+completed 480/1000 samples
+completed 490/1000 samples
+completed 500/1000 samples
+completed 510/1000 samples
+completed 520/1000 samples
+completed 530/1000 samples
+completed 540/1000 samples
+completed 550/1000 samples
+completed 560/1000 samples
+completed 570/1000 samples
+completed 580/1000 samples
+completed 590/1000 samples
+completed 600/1000 samples
+completed 610/1000 samples
+completed 620/1000 samples
+completed 630/1000 samples
+completed 640/1000 samples
+completed 650/1000 samples
+completed 660/1000 samples
+completed 670/1000 samples
+completed 680/1000 samples
+completed 690/1000 samples
+completed 700/1000 samples
+completed 710/1000 samples
+completed 720/1000 samples
+completed 730/1000 samples
+completed 740/1000 samples
+completed 750/1000 samples
+completed 760/1000 samples
+completed 770/1000 samples
+completed 780/1000 samples
+completed 790/1000 samples
+completed 810/1000 samples
+completed 800/1000 samples
+completed 820/1000 samples
+completed 830/1000 samples
+completed 840/1000 samples
+completed 860/1000 samples
+completed 850/1000 samples
+completed 870/1000 samples
+completed 880/1000 samples
+completed 890/1000 samples
+completed 900/1000 samples
+completed 910/1000 samples
+completed 920/1000 samples
+completed 930/1000 samples
+completed 940/1000 samples
+completed 950/1000 samples
+completed 960/1000 samples
+completed 970/1000 samples
+completed 980/1000 samples
+completed 990/1000 samples
+completed 1000/1000 samples
+ltmle 1.3.0
+R R version 4.5.2 (2025-10-31)
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 18. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 6.190095837801216e-17.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 15. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 1.8345332621522745e-16.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 15. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 1.4625497286135108e-16.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 13. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 1.737442750485559e-16.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 15. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+A singular matrix detected: slice(s) [0] are singular.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 14. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 1.4338478120120296e-16.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 13. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 2.0073868201085854e-16.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 14. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.73539121065601e-17.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 13. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 1.720617270256172e-16.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 14. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.735391215822311e-17.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 13. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 1.7206172745987714e-16.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 14. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 2.0073869324180323e-16.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 13. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 1.1470781953299542e-16.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 13. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 1.1470781893014858e-16.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 13. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 1.7206172705172561e-16.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 13. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 1.1470781928899066e-16.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\src\cleverly\estimators\targeting.py:454: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 0.0005): epsilon ran away, the signature of separation: the logistic MLE within the submodel is at infinity, so no finite fluctuation solves the score equation. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\src\cleverly\estimators\targeting.py:454: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 0.0005): epsilon ran away, the signature of separation: the logistic MLE within the submodel is at infinity, so no finite fluctuation solves the score equation. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\src\cleverly\estimators\targeting.py:454: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 0.0005): epsilon ran away, the signature of separation: the logistic MLE within the submodel is at infinity, so no finite fluctuation solves the score equation. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\src\cleverly\estimators\targeting.py:454: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 0.0005): epsilon ran away, the signature of separation: the logistic MLE within the submodel is at infinity, so no finite fluctuation solves the score equation. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.288665932240655e-23.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 17. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 1.4726227903152906e-16.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 17. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.89049117820005e-17.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 17. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 1.1780982305750343e-16.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 17. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 2.0616718965258728e-16.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 17. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.890491175579942e-17.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 17. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 1.7671473499387775e-16.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 17. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 1.1780982298160345e-16.
+  warnings.warn(
+C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 17. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 8.835736761508842e-17.
+  warnings.warn(
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\tests\canonical\ltmle_few_cluster\regenerate.py", line 11, in <module>
+    main(
+    ~~~~^
+        clustered_few_cluster_tmle,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        ),
+        ^^
+    )
+    ^
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\tests\canonical\regenerate.py", line 424, in main
+    property_summary = _property_artifacts(properties, arguments, here, paths)
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\tests\canonical\regenerate.py", line 298, in _property_artifacts
+    summary = properties.summarize_properties(rows)
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\tests\studies\clustered_few_cluster_properties.py", line 344, in summarize_properties
+    summary, rates = apply_shared_verdicts(rows, STUDY, rate_labels=())
+                     ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\tests\studies\evidence\property_verdicts.py", line 237, in apply_shared_verdicts
+    summary = summarize_cells(
+        rows,
+    ...<3 lines>...
+        truth_varies=varies,
+    )
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\tests\studies\evidence\properties.py", line 572, in summarize_cells
+    require_complete(rows)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x24\tests\studies\evidence\properties.py", line 506, in require_complete
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: few_cluster_reference/ltmle_in_sample__equal10__j10__iid_t_control has 3999 of 4000 replications (1 fits failed); a study that lost replications cannot be summarised as though it had not
+
+real	54m22.283s
+user	0m0.000s
+sys	0m0.000s
+EXIT 1
