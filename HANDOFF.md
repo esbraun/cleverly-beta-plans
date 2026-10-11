@@ -142,7 +142,7 @@ Orchestrator decisions, already recorded in the plan files; do not re-litigate:
 | row | local state | local thread action |
 | --- | --- | --- |
 | RM40a | Pushed: `agent/beta-rm40a` at 0c95386c. It is 5 commits behind main, so merge origin/main first. | Done. Hand the branch to the cloud. The targeted evidence and documentation tests did not finish; the cloud session re-runs them. |
-| X17 | `cleverly-tmle-beta-x17`, branch `agent/beta-x17` at 5f5e5337 (pushed). The reporting re-run finished. Its artifacts are **untracked** in that worktree. A check on 2026-10-11 found 43 published red rows against 41 in `EXPECTED_RED`. The extra two are `generated_design/{binary,three_arm}_active__oracle_design`: each passes its own rule but is red by the family's joint clause. | Held; the hold and its fix are under way, owned by another agent. Follow `X17-progress.md` for the current procedure. |
+| X17 | Resolved 2026-10-11. `EXPECTED_RED` was a transcription error: the two oracle-design rows are red only by the joint clause, and `REVERT_CELLS` listed them before the first run. Corrected declaration acfaceb2. The re-run's artifacts are committed at 2b5627f9 and pushed. Its red set equals `EXPECTED_RED` (30 truth plus 13 property rows; `_x17_rerun2_check.log`). The property tables match the gated run byte for byte. Other tables differ by at most 1.7e-14 absolute, with every verdict equal. | Done. Hand the branch to the cloud. Delete `_x17_cache`, `_x17_run_artifacts/` and `_x17_rerun1_artifacts/` after the merge. |
 
 ### Assignment going forward
 
@@ -153,7 +153,7 @@ Orchestrator decisions, already recorded in the plan files; do not re-litigate:
 | RM39b | new, after a2 | Implement from plan section 5, the Python phase. | Cloud. Local only if a check needs the machine. |
 | RM40a | `agent/beta-rm40a` at 0c95386c (pushed; no PR yet) | Merge origin/main, finish the targeted tests, open the PR from `RM40a-pr-body.md`, run the Opus implementation review, remediate, merge. | Cloud |
 | RM40b | new, after RM40a merges. Plan final. | Run the pre-declaration arm-0 bias check (a light probe), write the declaration, then the witness study (about 2.95 CPU-hours) and the drift probe. Then the tutorial redesign and re-execution. | Cloud for code, declaration and tutorial. Local for the study, through the queue. |
-| X17 | `agent/beta-x17` after the hold is resolved | Publish under `reporting`: F19 claims in red_cells.py, the grid row and the evidence page. Run the checks, open the PR from `X17-pr-body.md`, run the post-run review, merge. | Cloud |
+| X17 | `agent/beta-x17` at 2b5627f9 (merge origin/main first) | Publish under `reporting`: F19 claims for the 13 property red rows in red_cells.py, the grid row and the evidence page. Run the checks, open the PR from `X17-pr-body.md`, run the post-run review, merge. | Cloud |
 | X29 | branch: none yet | Re-run the points-only replan (rev 3, with a keep-or-defer recommendation); the earlier run was killed and `X29-plan.md` is still rev 2. Then a plan review. | Cloud |
 | Plan screen | — | Re-run the linear-remainder screen of X16, X30, X4, X14, X19, X22/X33, X26 and X29, writing `PLAN-SCREEN-LINEAR-REMAINDER.md`. The earlier run was killed. | Cloud, before any of those rows is implemented |
 | X21 | branch: none yet | Plan final at rev 3.6. Implement when it reaches the front of the queue. | Cloud for code; local for its study |
