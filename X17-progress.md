@@ -267,3 +267,38 @@ m7), ff550d12 re-declaration (B1, m3, m6). Pushed; HEAD == origin/agent/beta-x17
 - Launched PID 11928 at 5f5e5337: regenerate --jobs 12 --reference-jobs 3 --cache _x17_cache.
   Logs _x17_rerun.log / _x17_rerun.err. Python and R phases reused from cache; property phase
   running (~2.2 CPU-h).
+
+## Corrected declaration and second re-run (2026-10-11)
+- The first re-run (PID 11928 at 5f5e5337) published 43 red rows against 41 in EXPECTED_RED. The
+  extra two, `generated_design/{binary,three_arm}_active__oracle_design`, pass their own rule and are
+  red by the family's joint clause (estimated twin fails). REVERT_CELLS, declared before the first
+  run, lists both, so EXPECTED_RED was a transcription error (HANDOFF-VALIDATION M6).
+- Its 9 untracked artifacts moved, sha256-verified, to `_x17_rerun1_artifacts/` (SHA256SUMS.txt
+  there); tree clean before the declaration.
+- Declaration **acfaceb2** (pushed): EXPECTED_RED_PROPERTIES gains the two oracle rows with the
+  reason; new EXPECTED_JOINT_CLAUSE_RED names them; module docstring paragraph "The corrected red
+  set". Design test: the oracle-exclusion assertion became (a) each expected oracle row is a
+  joint-clause row in REVERT_CELLS whose estimated twin is expected red, and (b) a post-run test
+  (skips until the run is committed): each oracle cell passes its own rule, red_rows reads it red
+  by the joint clause only, every other expected property row by its own rule, and the red set ==
+  EXPECTED_RED. (b) was exercised against the rerun1 tables before commit: pass. No "11" text
+  existed in code or docs (only here and in 2f340342's message). No seed, budget, law, margin or
+  cell changed. Design tests -n 2: 26 passed, 1 skipped; ruff format/check clean; LF verified.
+- Re-run PID 47612 at acfaceb2 (`regenerate --jobs 12 --reference-jobs 3 --cache _x17_cache`),
+  ~12:03-12:12; Python and reference phases from cache, property phase recomputed; stderr empty.
+  Logs `_x17_rerun2.log` / `_x17_rerun2.err`.
+- Check `_x17_rerun2_check.py` -> `_x17_rerun2_check.log`: OVERALL MATCH True.
+  - red_rows: 43 = EXPECTED_RED (30 truth + 13 property), none missing or extra, independent of
+    float parsing; joint-clause rows == EXPECTED_JOINT_CLAUSE_RED; 0 paired reds.
+  - manifest: subject commit acfaceb2, policy reporting, module/reference/artifact hashes all match,
+    manifest expected_red == EXPECTED_RED.
+  - vs rerun1: every table identical in content.
+  - vs gated run (`_x17_run_artifacts`): properties.csv, fit-diagnostics.csv and
+    property-replicates identical; the other tables differ only in float columns, max 1.7e-14
+    absolute; every string/bool column (all verdict columns) equal; same red set.
+  - With artifacts present, the design test file: 27 passed.
+- Artifacts commit **2b5627f9** (9 files: 8 artifacts + manifest, LF, 0 CR bytes), pushed;
+  HEAD == origin/agent/beta-x17.
+- NEXT (cloud): publication under `reporting` -- F19 CLAIMS for the 13 property red rows in
+  tests/studies/evidence/red_cells.py, the grid row, the evidence page (state option (A) and the
+  corrected red set), the remaining checks, and the PR from X17-pr-body.md.
