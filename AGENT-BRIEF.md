@@ -14,7 +14,8 @@ claude.ai/code) these rules replace them:
 - **Plans.** Plan, review and progress files live in the plans repo clone
   (`esbraun/cleverly-beta-plans`), attached to the project as a second repository. Run
   `git -C <plans clone> pull --rebase` before you read or edit them, and commit and push after.
-  They never enter cleverly-tmle.
+  They never enter cleverly-tmle. Push your own branch and merge it through a PR; never push
+  plans changes directly to `main` (user, 2026-10-12).
 - **Venv.** Build it in the cleverly-tmle clone at session start:
   `uv venv --python 3.13 && uv pip install -e ".[dev,docs]"`. The interpreter is
   `.venv/bin/python`.
