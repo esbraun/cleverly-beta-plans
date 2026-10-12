@@ -103,6 +103,7 @@ Branches: `agent/beta-<id>`. Local thread only: worktrees at `C:/Users/erics/Doc
 - 2026-10-08: brief gained the linear-remainder check rule; orchestrator notes added to X16, X30, X4, X14, X19, X22, X26 plans; proactive screen of all remaining plans running (PLAN-SCREEN-LINEAR-REMAINDER.md).
 - 2026-10-10: rate limit killed the RM39a1 impl review, RM40a (unpushed, impl done), X29 replan, plan screen. X17 reporting re-run completed (artifacts untracked). HANDOFF.md written for a successor agent.
 - 2026-10-11: HANDOFF.md revised for local-thread (heavy studies) + cloud-session (everything else; studies as fallback) operation. Prerequisites P1-P5 pending (private plans repo needs user approval).
+- 2026-10-12: user rule: merge via PRs. Plans-repo changes also land through a PR from the session's branch, merged by that session; no direct pushes to main (HANDOFF.md sections 1-2, AGENT-BRIEF.md).
 
 ## Study queue (cloud -> local thread; see HANDOFF.md section 1)
 

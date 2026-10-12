@@ -71,6 +71,9 @@ local worktrees or `~/.claude` memory. So the shared state lives in the plans re
   committing and pushing the plans repo.
 - The plans repo has many writers. Pull before editing, keep commits small, and never force-push.
   `TRACKER.md` log lines are append-only.
+- **Merge via PRs (user, 2026-10-12).** Changes reach `main` of either repo only through a pull
+  request. Push your own branch, open a PR, and merge it yourself (plans repo: right away; the
+  plans repo has no CI). Never push directly to `main`.
 
 ### The study queue (cloud to local)
 
@@ -119,6 +122,7 @@ From the user:
 - One PR per beta row: plan, review the plan, remediate, implement, review the implementation,
   remediate, then merge once CI is green. The local thread merges with
   `gh pr merge N --merge --admin`; a cloud session uses the REST merge in section 4.
+- Merge via PRs, in both repos (2026-10-12). No direct pushes to `main` (section 1, Ownership).
 - Planning and implementation use Opus at medium effort, and reviews use Opus at high effort.
   Fable is not used.
 - Plans never enter a PR.
