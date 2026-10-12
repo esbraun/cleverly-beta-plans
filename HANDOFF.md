@@ -130,6 +130,8 @@ From the user:
 - Red cells: fix genuine defects and re-run under a fresh declaration. Never game a test.
 - Beta rows only. RM39 is top priority.
 - No loose ends.
+- Cleanup is permitted (2026-10-12). A thread deletes its finished scratch and removes merged
+  worktrees without asking. Check first that a worktree is clean and its HEAD is pushed.
 - X21 decisions: points everywhere; intervals only with a fully known mechanism (H2);
   `estimated_mechanism_plugin` keeps the plug-in diagnostics with plain wording; X36 is post-beta.
 
@@ -266,8 +268,10 @@ Done on 2026-10-11, with the user's approval:
 
 **Git history (done 2026-10-11, user-approved).** The 13 copyrighted paper extracts and the two HTTP-500 `.xml` bodies were purged from every commit with `git filter-branch` and force-pushed (main 7e878d2). Old objects were pruned locally. The final tree is unchanged. The small binaries (`.tgz` and the profiler and array files) remain in early history; they carry no copyright concern. Any other clone made before 7e878d2 must be re-cloned.
 
+Done on 2026-10-12: `_x17_cache`, `_x17_run_artifacts/`, `_x17_rerun1_artifacts/` and the
+`cleverly-tmle-beta-x17` worktree are deleted.
+
 Still to do:
-- `_x17_cache` and `_x17_run_artifacts/` after X17 merges.
 - RM39a1 scratch after RM39a1 merges: `%LOCALAPPDATA%/Temp/rm39a1det`, `rm39a1smoke`, and the
   empty `/cache/harness-fixture-smoke` directory in the `cleverly-cache` volume.
 - The remaining local worktrees after their rows merge: `cleverly-tmle-beta-rrunner` (RM39a1),
