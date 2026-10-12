@@ -37,7 +37,7 @@ Branches: `agent/beta-<id>`. Local thread only: worktrees at `C:/Users/erics/Doc
 | 9b | new | X30 C-TMLE0 (ctmleGlmnet type 3; added by X16 roadmap edit) | plan remediated rev2; screen: no exposure. CLAIMED 2026-10-12 by cloud session c0f706. X16-independent core (derivative columns, update seam, partner storage, seam witnesses, R witness fixture) first; strategy plumbing after X16 merges | cloud:c0f706 | cleverly-tmle claude/project-thread-c0f706 | |
 | 10 | — | X4 sequential doubly robust longitudinal | plan remediated rev2; linear-remainder screen: not exposed. IMPLEMENTING (cloud, 2026-10-12; coordinator started it before X30, so X4 merges origin/main before its PR). Registered study `longitudinal-sdr` goes to the local thread via the study queue | cloud:mn6xf7 | cleverly-tmle claude/project-thread-mn6xf7 | |
 | 11 | — | X14 hazard-based/monotone survival | plan remediated rev2; screen: not exposed (should-fix S-mono steps 5-6 adopted). IMPLEMENTING (cloud:njvfas, 2026-10-12; coordinator started it before X4 merges, so X14 builds LTMLE parts (a)-(c) first and merges origin/main for the SDR isotonic hook and the S-sdr cell before declaring). R smoke, A2 R probes and studies H, C, X go to the local thread via the study queue | cloud:njvfas | cleverly-tmle claude/project-thread-njvfas | |
-| 12 | — | X19 incremental interventions over time (part a; b shipped in X12) | plan remediated rev2; impl waits for X14 | cloud | removed; branch: none yet | |
+| 12 | — | X19 incremental interventions over time (part a; b shipped in X12) | plan remediated rev2; screen: no exposure. IMPLEMENTING (cloud:790g2z, 2026-10-12; coordinator started it before X4 and X14 merge, so X19 builds its X4-independent parts first and merges origin/main for X4's training-fold helpers before declaring). Registered studies S1 and S2 and the npcausal smoke go to the local thread via the study queue | cloud:790g2z | cleverly-tmle claude/project-thread-790g2z | |
 | 12b | new | X32 repeated-outcome curves (Kim et al. 2021; added by X19 roadmap edit) | not started | cloud | branch: none yet | |
 | 13 | — | X22 targeting and fitting options (a-c, f-h) | plan remediated rev2; impl waits for X32 | cloud | removed; branch: none yet | |
 | 13b | new | X33 fitting options d,e,i,j + survival-node-bounds study (split from X22) | plan remediated rev2 (X22-plan.md part 2); impl after X22 | cloud | branch: none yet | |
@@ -106,6 +106,7 @@ Branches: `agent/beta-<id>`. Local thread only: worktrees at `C:/Users/erics/Doc
 - 2026-10-11: HANDOFF.md revised for local-thread (heavy studies) + cloud-session (everything else; studies as fallback) operation. Prerequisites P1-P5 pending (private plans repo needs user approval).
 - 2026-10-12: user rule: merge via PRs. Plans-repo changes also land through a PR from the session's branch, merged by that session; no direct pushes to main (HANDOFF.md sections 1-2, AGENT-BRIEF.md).
 - 2026-10-12: cloud session c0f706 claimed X30 (coordinator assigned). Work branch claude/project-thread-c0f706 in both repos. X16 is not merged, so the X16-independent core goes first.
+- 2026-10-12: cloud session 790g2z claimed X19 (coordinator assigned; X4 and X14 owned by other threads and not merged). Work branch claude/project-thread-790g2z in both repos.
 
 ## Study queue (cloud -> local thread; see HANDOFF.md section 1)
 
