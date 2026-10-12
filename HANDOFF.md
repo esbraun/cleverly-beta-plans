@@ -155,8 +155,8 @@ Orchestrator decisions, already recorded in the plan files; do not re-litigate:
 | row | branch | next work | executor |
 | --- | --- | --- | --- |
 | RM39a1 | `agent/beta-rm39a1`, PR #277 (open at cdafe2e9; CI green, 9 of 9 checks) | Re-run the Opus high implementation review (the earlier review died on the rate limit), remediate, merge. | Cloud. A remediation that touches R behaviour needs its Docker smoke tests re-run locally, through the queue. |
-| RM39a2 | new, from main after a1 merges | Implement from plan section 4: stage classification, failure accounting, and the shared adapters plus every comparator runner (Q-f, Q-i). | Cloud for code. Local for its Docker smoke and determinism checks. |
-| RM39b | new, after a2 | Implement from plan section 5, the Python phase. | Cloud. Local only if a check needs the machine. |
+| RM39a2 | merged #281 (227cf50b, 2026-10-12) | Done. | - |
+| RM39b | new, from main (a2 merged) | Implement from plan section 5, the Python phase. | Cloud. Local only if a check needs the machine. |
 | RM40a | `agent/beta-rm40a` at 0c95386c (pushed; no PR yet) | Merge origin/main, finish the targeted tests, open the PR from `RM40a-pr-body.md`, run the Opus implementation review, remediate, merge. | Cloud |
 | RM40b | new, after RM40a merges. Plan final. | Run the pre-declaration arm-0 bias check (a light probe), write the declaration, then the witness study (about 2.95 CPU-hours) and the drift probe. Then the tutorial redesign and re-execution. | Cloud for code, declaration and tutorial. Local for the study, through the queue. |
 | X17 | `agent/beta-x17` at 2b5627f9 (merge origin/main first) | Publish under `reporting`: F19 claims for the 13 property red rows in red_cells.py, the grid row and the evidence page. Run the checks, open the PR from `X17-pr-body.md`, run the post-run review, merge. | Cloud |

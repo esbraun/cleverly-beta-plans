@@ -1,0 +1,86 @@
+--replicates 20 is not the declared 1600, so the property study is skipped
+run scratch: C:\Users\erics\AppData\Local\cleverly\runs\point-survival-hazard\96b9cd0fe7ac
+regenerating point-treatment survival, per-horizon hazard targeting: 20 x n=2000
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 725B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN install2.r --error --skipinstalled       Matrix speedglm SuperLearner plyr dplyr tidyr stringr ggplot2 ggsci     && Rscript -e "download.file('https://cran.r-project.org/src/contrib/Archive/survtmle/survtmle_1.1.1.tar.gz', '/tmp/survtmle.tar.gz', mode = 'wb')"     && echo "d286799265f35f2ae7631f2f1714936ff2b1866cdd95a2848c252482f9ce23d0  /tmp/survtmle.tar.gz" | sha256sum -c -     && R CMD INSTALL /tmp/survtmle.tar.gz     && Rscript -e "stopifnot(as.character(packageVersion('survtmle')) == '1.1.1')"     && rm /tmp/survtmle.tar.gz
+#5 CACHED
+
+#6 [3/3] WORKDIR /work
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:b6b955425c0f8cd92bda250d7355a6f36f97ae8dbcbf4c3b20e3b286784801a3 done
+#7 exporting config sha256:55f76b909263f1de8c80b02e3a924fb4659489ac2de2057bcd3efd66dca3e65d done
+#7 exporting attestation manifest sha256:93d999d80ed73684db3a4dee6292c0a5c31403bc50f5c6ac6b3b9fa00ad824e4 done
+#7 exporting manifest list sha256:bf4ce51ec93fa72358bf501b04ee7ac57cfe9910333971d68bbd7a73429b6ca2 done
+#7 naming to docker.io/library/cleverly-survtmle:1.1.1 done
+#7 unpacking to docker.io/library/cleverly-survtmle:1.1.1 done
+#7 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/hzbpnlsypb6hcdmhedk0rsvd8
+survtmle-hazard scenario=competing replicate=0 t0=2 failures=0 other_warnings=0 initial_failures=0 max_abs_meanIC=0.001375180613795069 tol=0.022360679774997897 converged=TRUE
+Error in ic_column(fitted, code, arms[[arm]]) : 
+  no influence column IC1star.Z0; survtmle returned D.j1.z0, D.j2.z0, D.j1.z1, D.j2.z1
+Calls: study_stream ... lapply -> FUN -> study_calibrate_group -> study_fork
+Execution halted
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\tests\canonical\point_survival_hazard\regenerate.py", line 19, in <module>
+    main(
+    ~~~~^
+        canonical_point_survival_hazard,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        reference=REFERENCE,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\tests\canonical\regenerate.py", line 967, in main
+    _regenerate(study, properties, arguments, here, reference, context)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\tests\canonical\regenerate.py", line 1011, in _regenerate
+    [phase.rows, _reference_rows(study, reference, arguments, here, phase)],
+                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\tests\canonical\regenerate.py", line 880, in _reference_rows
+    reference.run(
+    ~~~~~~~~~~~~~^
+        here,
+        ^^^^^
+    ...<3 lines>...
+        cores=(getattr(arguments, "reference_jobs", None) or arguments.jobs),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\tests\canonical\regenerate.py", line 169, in run
+    _run_resumable(
+    ~~~~~~~~~~~~~~^
+        self, active, here, samples, truths, output, cores, selected_runner, env or {}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\tests\canonical\regenerate.py", line 619, in _run_resumable
+    memory = _calibrate(reference, run, work, leaf, key12) if _CALIBRATES.search(source) else {}
+             ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\tests\canonical\regenerate.py", line 527, in _calibrate
+    raise RuntimeError(
+        f"the calibration run of {leaf} exited {code} and wrote no calibration file"
+    )
+RuntimeError: the calibration run of point_survival_hazard_runner__reference-results exited 1 and wrote no calibration file
