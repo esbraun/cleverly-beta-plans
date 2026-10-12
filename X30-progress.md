@@ -21,7 +21,7 @@ X16's `_l1_logistic.py`, default grid, `lambdas=`/`treatment_candidates=` valida
 | `_derivative_update` seam (`estimators/_ctmle_derivative.py`) | no | done |
 | seam witnesses W1 (a-e), W2, W3, W4, W5, seam refusals | no | done, 20 tests |
 | mutations at the seam | no | done (below) |
-| R witness fixture `tests/canonical/ctmle_derivative_witness` | no (block A uses R's glmnet) | scripts done; run queued (TRACKER queue item 3) |
+| R witness fixture `tests/canonical/ctmle_derivative_witness` | no (block A uses R's glmnet) | scripts done; run queued (TRACKER queue item 5) |
 | `cv_penalty`, partner rule, `treatment_partner`, `_derivative_nuisances`, strategy plumbing, status, refusals 2.4, `CTMLEDerivativeFit`, retarget, OVB/VI, methods.py, W6-W11, M4/M5/M9-M11/M13 in production code | yes | after X16 merges |
 | study laws `tests/studies/ctmle_derivative_laws.py` and the law-only design checks | no | done, a8ae0808 (15 tests) |
 | study modules, penalty pair, seeds, cells, budget, docs, roadmap | yes | after X16 merges |
