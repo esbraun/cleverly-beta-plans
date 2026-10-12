@@ -1,4 +1,7 @@
-# X16 plan: C-TMLE candidate sequences (rev 2)
+# X16 plan: C-TMLE candidate sequences (rev 2.1)
+
+Rev 2.1 (2026-10-12) folds in the linear-remainder plan screen: checklist 9 gains the F18
+reopening condition, and the orchestrator note at the end records the screen's verdict.
 
 Rev 2 adopts `X16-plan-review.md` (19 findings) and the orchestrator decisions of 2026-10-06. Rev 1
 is saved as `_x16_plan_rev1.md`. The review disposition and the decisions are at the end.
@@ -561,6 +564,12 @@ If a fact fails, the plan's affected rule is revised and re-reviewed before the 
      extra term Lemma 2 makes zero under a consistent outcome regression and product rate. The
      paper gives no estimator of it otherwise. The shipped lasso path lies outside its conditions."
    - F18 acceptance names this study's `selector_necessity` cells.
+   - F18 reopening condition (linear-remainder plan screen, `PLAN-SCREEN-LINEAR-REMAINDER.md`
+     section X16; `LINEAR-REMAINDER-AUDIT.md`, C-TMLE selector row). Add this sentence to F18:
+     "A result that reopens a selector path, including `lasso` and `learners`, must bound the
+     adaptive-mechanism term, or Ju et al. (2018)'s `Delta(P1)`, without conditioning on the pair
+     `(Q̄_n, Q̄_0)`, or must show that the term is a product. A term that is linear in
+     `g_n − g_0` when `Q̄` is wrong does not qualify." 
    - Add **X30** (main grid, right after X16) and **F29** (future investigations), as in 5 Q1.
    - Add X22 (h) (Q2).
    - Fix every cross-reference to `#x16-...`.
@@ -668,3 +677,10 @@ Before implementation, check every interval this plan ships against the linear-r
 in AGENT-BRIEF.md ("Check every interval against the linear-remainder pattern") and
 LINEAR-REMAINDER-AUDIT.md. Record the result in the progress file. If an interval is exposed, stop
 and report before implementing it.
+
+**Result (2026-10-12, from `PLAN-SCREEN-LINEAR-REMAINDER.md` section X16).** No interval this plan
+ships is exposed. The admitted empty-`learners` fit is the ordinary TMLE, with the product
+remainder `R2`. The `lasso` and `learners` curves are withheld (`working_mechanism_plugin`), and
+the screen rates them "unclear", like the audit's selector row. No detecting cell is needed,
+because no interval ships on those paths. The only action is the F18 reopening sentence in
+checklist 9.
