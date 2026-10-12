@@ -40,7 +40,7 @@ Branches: `agent/beta-<id>`. Local thread only: worktrees at `C:/Users/erics/Doc
 | 12 | — | X19 incremental interventions over time (part a; b shipped in X12) | plan remediated rev2; impl waits for X14 | cloud | removed; branch: none yet | |
 | 12b | new | X32 repeated-outcome curves (Kim et al. 2021; added by X19 roadmap edit) | not started | cloud | branch: none yet | |
 | 13 | — | X22 targeting and fitting options (a-c, f-h) | plan remediated rev2; impl waits for X32 | cloud | removed; branch: none yet | |
-| 13b | new | X33 fitting options d,e,i,j + survival-node-bounds study (split from X22) | plan remediated rev2 (X22-plan.md part 2); impl after X22 | cloud | branch: none yet | |
+| 13b | new | X33 fitting options d,e,i,j + survival-node-bounds study (split from X22) | plan remediated rev2 (X22-plan.md part 2); screen: no exposure. CLAIMED 2026-10-12 by cloud session 7ib1e3 (coordinator assigned). X22, X14 and X4 are not merged, so the independent core goes first: (d) on LTMLE, (e), (j) for censoring, and (i) on iterated means. X22's stopping hooks and `model_restrictions`, X14's hazard parts, X4's SDR trim, the pins, the A/B replay and the study follow their merges | cloud:7ib1e3 | cleverly-tmle claude/project-thread-7ib1e3 | |
 | 14 | — | X21 adaptive-propensity IPTW (+weights, clusters, strata, + X34 regimes/natural course) | N2 confirmed; USER DECISIONS 10-08: points everywhere, intervals only with known mechanism (H2), keep plug-in diagnostics with explicit wording; rev3.4 review: B1 per-fit status, B2 registry test, X3-X5; PLAN READY rev3.6 (final; budget 4-19 CPU-h); impl waits for X33 | cloud | removed; branch: none yet | |
 | 14b | new | X34 adaptive IPTW regimes + natural course | FOLDED INTO X21 (roadmap consolidation 10-07; plan-only; covered by X21-plan rev3.6) | - | - | |
 | 14c | new | X31 continuous vector components at a node (MTP; added by X12; moved into beta) | not started | cloud | branch: none yet | |
@@ -106,6 +106,7 @@ Branches: `agent/beta-<id>`. Local thread only: worktrees at `C:/Users/erics/Doc
 - 2026-10-11: HANDOFF.md revised for local-thread (heavy studies) + cloud-session (everything else; studies as fallback) operation. Prerequisites P1-P5 pending (private plans repo needs user approval).
 - 2026-10-12: user rule: merge via PRs. Plans-repo changes also land through a PR from the session's branch, merged by that session; no direct pushes to main (HANDOFF.md sections 1-2, AGENT-BRIEF.md).
 - 2026-10-12: cloud session c0f706 claimed X30 (coordinator assigned). Work branch claude/project-thread-c0f706 in both repos. X16 is not merged, so the X16-independent core goes first.
+- 2026-10-12: cloud session 7ib1e3 claimed X33 (coordinator assigned). Work branch claude/project-thread-7ib1e3 in both repos. Its plan (X22-plan.md part II) starts on the main that holds X22, and X22 waits on X32, so the X22-independent core goes first, as X30 and X14 did.
 
 ## Study queue (cloud -> local thread; see HANDOFF.md section 1)
 
