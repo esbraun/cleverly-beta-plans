@@ -109,6 +109,16 @@ X16.
   informational only: `binary_pipeline` declares each side's own pipeline, and both chosen
   penalties land in `chosen-penalties.csv`.
 
+## R witness result (queue item 5, b82adebc; read at 5117362b)
+
+The first read failed 5 of 9 tests. Cause: the test passed R's `Qinitial` (logit scale, after
+`qlogis`) to `InitialFit`, which reads the [0, 1] scale. The simulated outputs used for the
+dry run had written the probability scale. With `expit` applied, every block matches R. The
+second failure was the plan's fact 3.5.1: `bound` is ctmle's own function (R/bound.R lines
+10-14), which masks `tmle::bound` and clips the same way. witness.R's comment says tmle::bound;
+its bytes stay, because they ran. M4 and M5 on the real fixture: block B fails with an
+unbounded partner, block C with an unbounded mechanism.
+
 ## Cloud environment notes
 
 `dockerd` starts in the cloud container, but image builds cannot reach p3m.dev or CRAN (proxy
