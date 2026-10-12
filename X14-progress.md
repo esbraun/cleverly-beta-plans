@@ -1,0 +1,97 @@
+# X14 progress (cloud session njvfas)
+
+Work branch `claude/project-thread-njvfas` in both repos. Plan: `X14-plan.md` rev 2 with the
+screen's S-mono steps 5-6. X4 is not merged, so the SDR isotonic hook and the S-sdr cell wait
+for it (the plan's own ordering).
+
+## Implementation (cleverly-tmle)
+
+| commit | content |
+| --- | --- |
+| earlier commits | parts (a), (b), (c): `longitudinal/hazard.py`, the API, refusals H1-H11, replay, nuisance rows, statuses, exact-law tests and mutation controls |
+| 87d4a574 | empty hazard cells held at exactly zero; isotonic tests |
+| 61686e52 | W1 witnesses (`tests/unit/test_survival_monotone.py`) |
+| (e2e) | `tests/e2e/test_hazard_survival.py`: the study path with three arms, two causes, a policy, weights, clusters, two folds |
+| (RMST) | `TestHazardRmst` in `tests/unit/test_contrast_conveniences.py` |
+| 95c27a16 | study H `point-survival-hazard` declared (survtmle `method="hazard"`) |
+| fdc7df70 | study C `point-survival-curve` declared (tmle3 `tmle_survival`, new image) |
+| 3470ce38 | study X `point-survival-curve-crossfit` declared (no comparator) |
+
+No study is registered in `tests/studies/evidence/registry.py` yet. Registration lands with the
+committed artifacts, because the method-evidence gate reads them.
+
+## New rule found during implementation: empty hazard cells
+
+A cell (node k, arm a, cause j) is *empty* when it has followers at risk with positive weight
+and none of them has a cause-j event.  Its maximum-likelihood hazard is 0, a logit of minus
+infinity, and every finite logistic fluctuation leaves it there.  Clipping it to the logit
+bounds instead made the one-step walk stall on seed 36 (n = 400): the walk could not move a
+cell it was also holding at the clip.  The fit now holds an empty cell at exactly 0, and any
+target that reads one gets `constant_node_plugin` (the X13 rule, one sentence added to its
+reason).  Witness and mutation control: `tests/unit/test_hazard_empty_cells.py`.
+
+## Deviations from the plan
+
+1. **S-mono cells are not declared.** The deterministic rule (plan 3.5, steps 2-4) has no
+   feasible kappa.  `_x14_smono_rule.py` and `_x14_smono_kappa.py` compute the limit ICs:
+   p(kappa) = 0.275 at kappa = 0.00518, where arm 1 has 0.37 expected observed events at node 3.
+   The 15-event floor needs kappa >= 0.209, where p is about 1e-4.  Step 4 says report before
+   the declaration and never redesign the law, so the S-mono calibration, isotonic and band
+   cells are dropped.  A decision card in the thread asks the user (recommended: drop; the
+   alternatives keep the event floor or drop it).  Empirically, an iterated-mean curve with the
+   declared GLM learners never decreases when node 3 has events; a decrease needs an empty node
+   and penalized logistic learners.
+2. **W1's per-horizon decrease is floating point only.** With empty cells held, the
+   per-horizon hazard curve of the W1 witness decreases by a rounding error, not by more than
+   1e-6.  The test asserts `< 0.0` and its docstring says so.
+3. **Study X has a primary.** The plan says "properties only"; the module mirrors
+   `point-treatment-survival-crossfit`, whose harness needs a primary: one-step five-fold fits of
+   the survival scenario at visits 1, 3 and 5, 1,600 replicates, no comparator.
+4. **Study C's comparator image pins glmnet 5.0.** The cloud cannot reach CRAN.  The sha256
+   `f0b23da6...d2a0` is the one conda-forge's `r-glmnet` recipe records for the CRAN tarball.
+   The Dockerfile checks it.
+5. **Study C's runner is unexercised.** The cloud has no R and no Docker.  The A2 smoke (queue
+   item 8) is the first run.  Points the smoke must confirm: `Lrnr_stratified` on `t` fits one
+   glm per visit; `fitted$initial_psi` is the five initial survivals; `updater$steps` and
+   `updater$epsilons` exist; the per-unit IC matches `fit$summary`'s SE; `maxit = 100` times
+   `delta_epsilon = 0.01` covers the epsilon travel (plan 3.4).  A failed point is fixed in the
+   runner before the declared run.
+6. **S3 regimens.** The rule is `DynamicRegimen("rule", (d,), rule_kind="known")` with
+   `d(W) = 1{W1 = 1}`, and the policy is `(1/4, 1/4 + W1/4, 1/2 - W1/4)` over the three arms.
+   Exact bounds: 0.85084 (rule vs arm 0 at visit 3) and 0.76628 (policy).
+7. **The M-node isotonic cell** is `risk_regimen[always @ t=2]` on `tests/discrete_law_survival.py`
+   with cell-mean learners (truth 0.7578, bound 1.7352).  Its binding share is a diagnostic
+   family, `isotonic_projection`, which states no verdict.
+
+## Red-cell policy (declared before any run; in the module docstrings)
+
+| red cell | owner |
+| --- | --- |
+| a band cell | `band-finite-sample` only if the shortfall-reading diagnostic reproduces; else `X14-finite-sample` |
+| a clustered cell | `F28` |
+| a paired row whose reading names a declared comparator convention | `X14-comparator-conventions` |
+| any other red cell | `X14-finite-sample` |
+
+No re-run uses more replicates, wider margins or a new law.
+
+## Budget (replacement rule: measured time x declared replicates x 1.25)
+
+Python, measured in the cloud on one core (`_x14_budget.log`):
+
+| study | measured CPU-h | x 1.25 | plan estimate | within 1.5x |
+| --- | ---: | ---: | ---: | --- |
+| H | 1.85 | 2.32 | about 4 | yes |
+| C | 4.57 | 5.71 | about 11 | yes |
+| X | 6.89 | 8.61 | about 8 | yes |
+
+Six fits per fit set at unpublished streams (replicates 10,000 to 10,005), `process_time` with
+one BLAS thread, plus six primary replicates per study.  Study C's figure leaves out the
+dropped S-mono cells.
+
+R: measured by the queue item 8 smoke.
+
+## Controls
+
+`_x14_h_limits.py` and `.log`: both-wrong standardized bias 1.377 (iterative) and 1.379 (one
+step), Monte Carlo SE 0.146; mechanism-correct targeted 0.068; plug-in 5.774.  Both clear the
+margin at their replicate counts (design tests).
