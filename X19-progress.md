@@ -20,13 +20,32 @@ Bring main in with a merge commit once X4 and X14 merge. Never rebase.
   otherwise), SDR R2 refusal, methods.py refusal texts R1/R2/R5/R8, msm.py ipsi R7 text.
   Smoke on make_longitudinal n=400 in sample and 3 folds works.
 
+- [x] C/T tests (ff3e8bc1, 7949c777, d25e7022): exact laws T1-T18, construction T7-T9,
+  e2e refusals R1-R8, CausalStudy wiring (`IPSIMethod`, `_sequential_methods`), diagnostics,
+  capability sweep entry. Described tilt nodes ('o:'), R8 texts point to IPSI.
+- [x] Mutations M1-M18 all caught (X19-mutations.md, run on a scratch clone at d25e7022).
+  Finding: the plan's M14 lower-bound witness does not bind; M14 is caught by the upper
+  bound 1.0 instead. Finding: M3 moves the curve only (saturated learners).
+- [x] 2026-10-12: merged origin/main 227cf50b (RM39a2 harness: `study_stage`, failure
+  accounting) into the X19 branch.
+- [x] Oracle `tests/discrete_law_longitudinal_incremental.py` (laws A, A0, Aw, Ax, C, D, Dc,
+  Ck). Truths and EIF SDs match the plan probe. Large-n fits of A, C, D, Dc, Ax agree with
+  the truths, and SE x sqrt(n) / EIF SD is within 0.993-1.007.
+
+## Deviations (to state on the PR and the evidence page)
+
+- Cross-fitted continuous-outcome fits need `q_bounds` (shipped scale rule); the studies
+  declare `Q_BOUNDS = (-8, 17)` (mu in [1, 8], N(0,1) noise).
+- Fallback bound (6.2) computed per cell with a refined read mass (reads at arms with
+  q-hat = 0 carry no weight). Cells that fail 0.1 SE at the plan's n get a larger n, per 6.2:
+  S1 primary n 2,000 -> 5,000 (K=2 bound 0.053); S1 properties n 4,000-5,000; S2 n 8,000.
+  The smallest root_n rung (1,000) is a control, as the shared convention files it.
+- K = 1 moves from an unpaired primary scenario to an `interval_calibration` label.
+- `known_mechanism` and `no_positivity` are `interval_calibration` labels (shared verdicts).
+
 ## Open follow-ups
 
-- describe() line for tilt plans ('o' = odds tilt), not 'd'/"followed it throughout".
-- truncation_curve `_consumed_prefixes` counts the tilt-node g; replay only bounded factors.
-- preflight_known_mechanisms / _refuse_unidentified_regimens: skip tilt nodes for IPSI.
-- Plan 2.7 diagnostics.
-- R8 texts in interventions/base.py `_ESTIMATED_DENSITY`, policy.py:172, and
-  test_longitudinal_policy_plumbing.py::test_r8_an_estimated_policy_names_x19: point to IPSI.
-- scope-and-refusals.md and longitudinal-tmle.md X19 links.
-- C (exact laws, T1-T18, M1-M18), D (npcausal adapter, studies S1/S2, queue), F (docs), H (checks, PR).
+- D: S1/S2 study modules, npcausal adapter + runner + gates, design test, queue item.
+- F (docs), H (checks, PR). Study registration waits for the artefacts (X14 precedent):
+  a registered study without artefacts fails the fast suite (as X4's `longitudinal-sdr` does
+  on this branch today).
