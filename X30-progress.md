@@ -22,9 +22,9 @@ X16's `_l1_logistic.py`, default grid, `lambdas=`/`treatment_candidates=` valida
 | seam witnesses W1 (a-e), W2, W3, W4, W5, seam refusals | no | done, 20 tests |
 | mutations at the seam | no | done (below) |
 | R witness fixture `tests/canonical/ctmle_derivative_witness` | no (block A uses R's glmnet) | scripts done; run queued (TRACKER queue item 5) |
-| `cv_penalty`, partner rule, `treatment_partner`, `_derivative_nuisances`, strategy plumbing, status, refusals 2.4, `CTMLEDerivativeFit`, retarget, OVB/VI, methods.py, W6-W11, M4/M5/M9-M11/M13 in production code | yes | after X16 merges |
+| `cv_penalty`, partner rule, `treatment_partner`, `_derivative_nuisances`, strategy plumbing, status, refusals 2.4, `CTMLEDerivativeFit`, retarget, OVB/VI, methods.py, W6-W11, M4/M5/M9-M11/M13 in production code | yes | done on top of X16's branch (merged in at 3178233d): 1c9ea1f7, bdfcaac5, 754d8c77 |
 | study laws `tests/studies/ctmle_derivative_laws.py` and the law-only design checks | no | done, a8ae0808 (15 tests) |
-| study modules, penalty pair, seeds, cells, budget, docs, roadmap | yes | after X16 merges |
+| study modules, penalty pair, seeds, cells, budget, docs, roadmap | yes | declared (see "Study declaration"); run queued (TRACKER queue item 6) |
 
 The X16 thread was told (cross-session message) which X16 names X30 reuses and which messages
 X30 widens.
@@ -68,6 +68,46 @@ X16.
    factor is 3.0 (87 crossing rows in the simulation against a floor of 20). The fixture also
    writes `versions.csv` (package versions, `bound`'s namespace, `glmnet.control` settings, the
    glmnet self-gap) and keeps the verbatim-pass arrays beside the tight-pass ones.
+
+5. **`screen_treatment=True` is refused under `derivative`** (review finding 4). The lasso
+   pair, the declared learners and the arrays each fit both mechanisms on every covariate, so a
+   screen would apply to neither. New refusal; the scope-and-refusals table gained the row.
+6. **The derivative fit does not store `targeting_outcome`** (review finding 6).
+   `_derivative_nuisances` returns the nuisance and `{"ctmle": fit}`; retarget rebuilds the
+   update through `fitted_update` at the requested bounds.
+7. **Three-arm cells use `reference=0.0`** (A is float), so the property estimand names are
+   `ate[1.0 vs 0.0]`; the laws' truth keys follow the package names.
+
+## Implementation review (Opus high) and remediation
+
+| finding | change | check |
+| --- | --- | --- |
+| 1 | `test_inference` partition includes `derivative` | test passes |
+| 2 | collaborative-tmle.md marks the R witness outputs pending | the witness run (queue item 5) must land before the merge |
+| 3 | lasso pair fitted on each training set alone; clustered penalty CV keeps clusters whole | two new tests; an M9-lasso mutation (full-data pair) and an ungrouped-folds mutation each fail them |
+| 4 | `screen_treatment=True` refused | construction test |
+| 5 | refit, known-mechanism and composite messages reworded | message tests |
+| 6 | `targeting_outcome` no longer stored | bounded-ratio test via `fitted_update` |
+
+## Study declaration (cleverly-tmle, claude/project-thread-c0f706)
+
+- Modules: `tests/studies/canonical_ctmle_derivative.py`, `tests/studies/ctmle_derivative_properties.py`,
+  `tests/canonical/ctmle_derivative/` (R runner, regenerate.py, README, `penalties.csv`,
+  `penalty-design.csv`). Publication policy `reporting`; red-cell owner `X30-derivative-reading`.
+- Declared pair: the lower median of 50 design draws (seeds 20263100+), draw 21:
+  mechanism 0.0010079945435523558, partner 0.00091844708645253954. The design test refits
+  draw 21 and gets the pair bit for bit (2.4 s, no stall).
+- The X16 `_l1_logistic._mle` stall: some design draws end in a non-converged unpenalized
+  binary fit at the zero-penalty end of the grid. The design ran with a scratch patch (one
+  least-squares Newton step accepted only if KKT and bounds pass); draw 21 does not need it.
+  Reported to the X16 thread. The study run waits for X16's fix, because 800 x 2 primary
+  fits and about 20,000 property fits will reach the stalled case.
+- Budget: about 3.8 s per property fit, so roughly 20+ CPU-h, inside the plan's 10-25 range.
+  A two-replicate smoke of every cell ran in 114 s.
+- Plan 3.5 facts: 1-4 are checked by the witness fixture (queue item 5). Fact 6 comes from the
+  R smoke (queue item 6a). Fact 5 (the `cv.glmnet` grid against the package grid) is
+  informational only: `binary_pipeline` declares each side's own pipeline, and both chosen
+  penalties land in `chosen-penalties.csv`.
 
 ## Cloud environment notes
 
