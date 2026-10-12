@@ -27,3 +27,11 @@ origin/main 60048e47 (X15 merged). Own venv (.venv, Python 3.13).
 
 - Branch `agent/beta-rm40a` pushed at 0c95386c. It is behind main; merge origin/main first.
 - Still owed: the targeted evidence and documentation tests at `-n 2`. Then open the PR from RM40a-pr-body.md (cloud: use the REST `gh api` route in HANDOFF section 4), run the Opus high implementation review, remediate and merge.
+
+## Status 2026-10-12 (cloud session)
+
+- Branch `claude/project-thread-b90xjy` = agent/beta-rm40a + origin/main (f1840ad). PR #278 opened from it.
+- Opus high implementation review: RM40a-impl-review.md. 0 blocking, 9 should-fix, 19 nits. All fixed in `Fix review findings on the DR-TMLE claims` except N19 (optional replicate-count assertion). S7: the bootstrap lift is now a deviations row in the PR body.
+- Main merged again after #279 and #280 (validation-grid conflicts). #280's seed-repair count ported while main was red.
+- Targeted tests on the merged tree (-n 4): 6,021 passed, 291 skipped. CI 9/9 at bab9e69.
+- MERGED #278 at 287a1fb5 (REST merge).
