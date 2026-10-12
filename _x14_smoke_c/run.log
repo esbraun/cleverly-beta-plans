@@ -1,0 +1,52 @@
+[local thread note: the 2,531 Docker image build lines before this point are omitted; the image cleverly-tmle3-survival:ed72f8a-glmnet5.0 built without error]
+#7 DONE 6.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/u5v5vvxhietxempgcda6i0vc8
+Error in `[.data.table`(data, T_tilde_name) : 
+  When i is a data.table (or character vector), the columns to join by must be specified using the 'on=' argument (see ?data.table); by keying x (i.e., x is sorted and marked as such, see ?setkey); or by using 'on = .NATURAL' to indicate using the shared column names between x and i (i.e., a natural join). Keyed joins might have further speed benefits on very large data due to x being sorted in RAM.
+Calls: study_stream ... lapply -> FUN -> study_calibrate_group -> study_fork
+Execution halted
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\tests\canonical\point_survival_curve\regenerate.py", line 19, in <module>
+    main(
+    ~~~~^
+        canonical_point_survival_curve,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        reference=REFERENCE,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\tests\canonical\regenerate.py", line 967, in main
+    _regenerate(study, properties, arguments, here, reference, context)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\tests\canonical\regenerate.py", line 1011, in _regenerate
+    [phase.rows, _reference_rows(study, reference, arguments, here, phase)],
+                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\tests\canonical\regenerate.py", line 880, in _reference_rows
+    reference.run(
+    ~~~~~~~~~~~~~^
+        here,
+        ^^^^^
+    ...<3 lines>...
+        cores=(getattr(arguments, "reference_jobs", None) or arguments.jobs),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\tests\canonical\regenerate.py", line 169, in run
+    _run_resumable(
+    ~~~~~~~~~~~~~~^
+        self, active, here, samples, truths, output, cores, selected_runner, env or {}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\tests\canonical\regenerate.py", line 619, in _run_resumable
+    memory = _calibrate(reference, run, work, leaf, key12) if _CALIBRATES.search(source) else {}
+             ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\tests\canonical\regenerate.py", line 527, in _calibrate
+    raise RuntimeError(
+        f"the calibration run of {leaf} exited {code} and wrote no calibration file"
+    )
+RuntimeError: the calibration run of run_study__reference-results exited 1 and wrote no calibration file
