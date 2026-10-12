@@ -23,7 +23,8 @@ X16's `_l1_logistic.py`, default grid, `lambdas=`/`treatment_candidates=` valida
 | mutations at the seam | no | done (below) |
 | R witness fixture `tests/canonical/ctmle_derivative_witness` | no (block A uses R's glmnet) | scripts done; run queued (TRACKER queue item 3) |
 | `cv_penalty`, partner rule, `treatment_partner`, `_derivative_nuisances`, strategy plumbing, status, refusals 2.4, `CTMLEDerivativeFit`, retarget, OVB/VI, methods.py, W6-W11, M4/M5/M9-M11/M13 in production code | yes | after X16 merges |
-| study `ctmle-derivative`, docs, roadmap | yes | after X16 merges |
+| study laws `tests/studies/ctmle_derivative_laws.py` and the law-only design checks | no | done, a8ae0808 (15 tests) |
+| study modules, penalty pair, seeds, cells, budget, docs, roadmap | yes | after X16 merges |
 
 The X16 thread was told (cross-session message) which X16 names X30 reuses and which messages
 X30 widens.
@@ -72,3 +73,27 @@ X16.
 
 `dockerd` starts in the cloud container, but image builds cannot reach p3m.dev or CRAN (proxy
 403), so the R image cannot be built here. The fixture run is queued for the local thread.
+
+## Study laws (a8ae0808)
+
+`W = (W1..W4)` iid normal; `W1` instrument, `W2`, `W3` confounders, `W4` outcome only.
+`logit Qbar = c_a + 0.6 W2 + 0.5 W3 + 0.7 W4`; treatment score `0.6 W1 + 0.5 W2 - 0.4 W3`.
+
+| law | truth | design number |
+| --- | --- | --- |
+| primary | ate 0.1014 | EIF SD 0.9999 (1e6 draws); truncation share 3.5e-5; main-terms KL gap 3.3e-5 |
+| alternative (power) | ate 0.0751 | EIF SD 1.0005 (error 0.0002); power 0.918 at n = 2,000; pass probability 1.0 at 1,200 reps |
+| sharp_null | ate 0 | `Qbar` reads `W` |
+| outcome_correct | ate 0.1014 | `0.8 W1 W2` logit term; main-terms KL gap 0.046 (floor 0.01) |
+| three_arm | ate[1-0] 0.1014, ate[2-0] 0.1614 | truncation share 4.1e-4 |
+| missing_outcome | as primary | observed share 0.733 |
+| clustered | as primary | 100 x 20, copula rho = 0.3; marginals recovered at 1e5 rows |
+
+Calibration cells at 2,400 replicates pass with probability 0.977 under perfect calibration.
+
+## Blocked here
+
+- Step 7 (check locators against the published versions): arXiv, Europe PMC, eScholarship and
+  the Wayback Machine all return proxy 403 in this cloud environment. Do it locally or in a
+  session whose network policy allows the paper domains.
+
