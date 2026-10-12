@@ -33,7 +33,7 @@ Branches: `agent/beta-<id>`. Local thread only: worktrees at `C:/Users/erics/Doc
 | 8b | new | X29 OAT C-TMLE strata + missing outcomes (added by X17 roadmap edit) | RE-SCOPE to points; rev3 replan was KILLED (rate limit 2026-10-10); X29-plan.md is still rev 2. Re-run the rev3 replan (incl. keep-or-defer recommendation), then a plan review. CLAIMED 2026-10-12 by cloud session (work branch claude/project-thread-wgkluv in both repos) | cloud:wgkluv | removed; branch: none yet | |
 | 8c | new | Plan screen: linear-remainder screen of X16, X30, X4, X14, X19, X22/X33, X26, X29 (writes PLAN-SCREEN-LINEAR-REMAINDER.md) | KILLED (rate limit 2026-10-10); re-run it before any screened row is implemented. CLAIMED 2026-10-12 by the X29 cloud session | cloud:wgkluv | plans repo only | |
 | 9 | — | X16 C-TMLE candidate sequences | plan remediated rev2; impl waits for X17/X29 | cloud | removed; branch: none yet | |
-| 9b | new | X30 C-TMLE0 (ctmleGlmnet type 3; added by X16 roadmap edit) | plan remediated rev2; impl waits for X16 | cloud | removed; branch: none yet | |
+| 9b | new | X30 C-TMLE0 (ctmleGlmnet type 3; added by X16 roadmap edit) | plan remediated rev2; screen: no exposure. CLAIMED 2026-10-12 by cloud session c0f706. X16-independent core (derivative columns, update seam, partner storage, seam witnesses, R witness fixture) first; strategy plumbing after X16 merges | cloud:c0f706 | cleverly-tmle claude/project-thread-c0f706 | |
 | 10 | — | X4 sequential doubly robust longitudinal | plan remediated rev2; impl waits for X30 | cloud | removed; branch: none yet | |
 | 11 | — | X14 hazard-based/monotone survival | plan remediated rev2; impl waits for X4 | cloud | removed; branch: none yet | |
 | 12 | — | X19 incremental interventions over time (part a; b shipped in X12) | plan remediated rev2; impl waits for X14 | cloud | removed; branch: none yet | |
@@ -104,6 +104,7 @@ Branches: `agent/beta-<id>`. Local thread only: worktrees at `C:/Users/erics/Doc
 - 2026-10-10: rate limit killed the RM39a1 impl review, RM40a (unpushed, impl done), X29 replan, plan screen. X17 reporting re-run completed (artifacts untracked). HANDOFF.md written for a successor agent.
 - 2026-10-11: HANDOFF.md revised for local-thread (heavy studies) + cloud-session (everything else; studies as fallback) operation. Prerequisites P1-P5 pending (private plans repo needs user approval).
 - 2026-10-12: user rule: merge via PRs. Plans-repo changes also land through a PR from the session's branch, merged by that session; no direct pushes to main (HANDOFF.md sections 1-2, AGENT-BRIEF.md).
+- 2026-10-12: cloud session c0f706 claimed X30 (coordinator assigned). Work branch claude/project-thread-c0f706 in both repos. X16 is not merged, so the X16-independent core goes first.
 
 ## Study queue (cloud -> local thread; see HANDOFF.md section 1)
 
