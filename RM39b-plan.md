@@ -1,4 +1,4 @@
-# RM39b plan: the Python phase records a fitting failure (rev 1)
+# RM39b plan: the Python phase records a fitting failure (rev 2)
 
 Row: `docs/roadmap.md#rm39-keep-a-study-run-alive-through-a-failed-replicate`, part b. Parent
 plan: `RM39-plan.md` (rev 3.2) section 5 and its orchestrator decisions (Q1-Q9, B3, Q-d). The a2
@@ -317,3 +317,48 @@ is `None` outside `main`.
 
 E3's `except Exception` counting is replaced in b2 by the classifier; its committed rows record
 `failed_replicates = 0`, so nothing moves.
+
+## 14. Rev 2: the plan review (`RM39b-plan-review.md`), folded
+
+Every finding is adopted. Where this table and sections 0-13 disagree, this table holds.
+
+| finding | fix | where |
+| --- | --- | --- |
+| B1 reference input from the subject fit | the worker split keeps today's body: `draw(key)` returns only the raw draw `fit_one` needs (frame and truth); `fit_one(key, drawn)` returns today's triple (reference sample, truth row, rows) unchanged. A module declares `REFERENCE_INPUT_FROM_FIT` (the 23+ studies of the review's table, recounted by an AST scan committed as `RM39b-inventory.md`). Independent module: a failed key's reference sample and truth row come from `reference_input(key, drawn)`, a function factored out of today's body, and the identity script shows its bytes equal the triple's. Dependent module: a failed key leaves `samples.csv.gz` and `truth.csv`, and the driver writes one induced reference record per failed key (class `paired_input_missing`, stage `subject fit`, message names the subject's group id). `canonical_cde_tmle`'s fit-before-sample body is reordered and witnessed. `tmle_mar_arm_indexed_cvtmle`'s probe (replicate 0): `probe_audits` records the probe gap as a failing audit row when replicate 0 failed (no R edit). Two toy end-to-end tests: independent and dependent | 6, 7 |
+| M1 hooks, claims and probes | `hook_accounting` splits rows by implementation with that side's bound, and refuses a `None` label; `account_failures` of `canonical_drtmle`, `canonical_multi_arm_drtmle`, `canonical_composite_drtmle` and `canonical_mar_arm_indexed_cvtmle` count the fits each audit's side lost; `learned_rule_cvtmle*` keep `failures not accountable` (stated); `claims.py` splits `subject_failures` and `reference_failures`, and the score-audit pairing accepts subject-failure keys; `probe_audits` reads reference records only. Pattern hunt over `failures.py`, `claims.py`, `red_cells.py` for `record.reference` and `missing_fits`. One synthetic subject-failure test per hook study and one claims recompute test | 7 |
+| M2 both sides fail | paired gate red when `subject_failed > allowed(subject)` or `reference_failed > allowed(reference)`; aligned construction over the index sets S-only, R-only, both (each side real where it survived, filled where it failed); calibration excess takes the product of the subject's `k_s + 2` and the reference's `3(k_r + 2)` candidates, cost stated (1,452 bootstraps per cell at 20 + 20); RMSE takes one candidate (all subject fills at the survivor farthest from truth). Controls s5 (misalignment), s6 (product), s7 (bound attribution). Docs name the subject-side fills and the range assumption | 7 |
+| M3 kill retry | with a checkpoint directory every fit runs in a joblib worker: `Parallel(n_jobs=max(2, jobs))`, never the parent (results are invariant to `n_jobs`, `test_parallel_invariance.py`). Retry through joblib (cloudpickle), not `ProcessPoolExecutor`. Per-key `.kills` counts beside the marker: at start, each stale marker adds one kill and is cleared, with `.tmp` files; a key with a kill runs alone; a kill while alone stops the run. Tests at `n_jobs=1` and 2, with a closure `fit_one` and a lambda `cell_of`, comparing the retried value with an uninterrupted run | 5 |
+| M4 checkpoint example | `DirectoryCheckpoint(path)` ships in `cleverly.validation` (one file per replicate, atomic `os.replace`); the protocol docstring says `save` runs in a worker; the example uses a temporary directory; `run_replication` has no checkpoint I/O (a private wrapper saves); test at `n_jobs=2` | 4 |
+| M5 witness | one row per (table, cell, leg); `ACCOUNTING_COLUMNS` gains `subject_failed`, `reference_failed`, `witness_reference_error_on_subject_failed`, `witness_reference_error_on_shared`; `failed` stays the union; `how-to-read.md`, `method-benchmarking.md` | 7 |
+| M6 zEpid | `determinism.py` gains a Python branch of `stage` that mounts the frozen and head runner and compares bytes; the RM39a2 witness test accepts the step a ledger row names; the runner gets the 20-group systematic prefix and the every-group-failed stop; `group_id` is `g%09d` over the sorted groups, `seed` is `NA`; a stub-`zepid` behavior test. Checkpoints and kill retry: decision OQ3 | 8 |
+| M7 identity | `fit_replicates(..., _prefix=...)` private; the script sets it to 1 so the two-call split runs at 2 replicates, for every study; five studies of different shapes also run at 21 replicates with the real prefix; the full caller list (review M7) migrates, and `replay_committed` joins on surviving keys | 6, 9 |
+| m1 | classifier tests: library `ValueError` subclass fatal, `NotFittedError` fatal, a numpy C error under a `cleverly` frame fatal, a joblib-re-raised error fatal, a Cython frame's module read; limits documented | 3 |
+| m2 | decision OQ4 | 3 |
+| m3 | decision OQ5 | 5 |
+| m4 | `cell_of` returns the `;`-joined scenarios of a multi-scenario key (`canonical_cde_tmle`, `canonical_point_survival_policies`); the systematic cell is that set | 5, 6 |
+| m5 | `--refresh-python` and `--fresh` delete `checkpoints/` (`shutil.rmtree`); P2 caches its rows under its own predicate; the run prints reused checkpoints per label | 7 |
+| m6 | checkpoints are gzip-compressed (level 1) pickles of the fit output; `drawn` is not stored (the draw is a pure function of the key and is redrawn on resume) | 5 |
+| m7 | `key_id` hashes `(implementation, label, cell_of(key), replicate_of(key))` with a local digest; no import of `tests.canonical` | 5 |
+| m8 | doc targets: `docs/api/sensitivity-validation.md`, `docs/api/object-index.rst`, `docs/technical-reference/validation-methods.md`, `docs/architecture-invariants.md:478-482`, `method-benchmarking.md`, `testing-strategy.md`, the roadmap; no changelog file exists (the PR body carries the behavior change for the release notes) | 10 |
+| m9 | b1 docs say only the primary phase records; E3's non-finite rule is a b2 decision, taken under OQ5's rule | 1 |
+| m10 | the root is resolved in the parent from the driver's `_ACTIVE` context and passed to the workers as a `Path`; no second context variable | 5 |
+| m11 | `seed` writes `NA` when unknown; `stage = "cleverly fit"`, and the label goes in `group_id` as `<label>/r%09d` | 5 |
+
+### Orchestrator decisions (rev 2, 2026-10-12, taken by the row's cloud session under the progression rule)
+
+- OQ1: an induced reference loss counts against the subject's bound in the paired gate. The
+  reference's truth cells apply the worst-case legs to it but not the bound (the loss is not the
+  reference's failure). The reference's bound covers its own failures only.
+- OQ2: a Python `MemoryError` in a worker is a kill: no checkpoint, the marker stays, the key
+  retries alone at half the workers, and a second one stops the run. Parity with a2 Q2. It is
+  never recorded.
+- OQ3: zEpid keeps the one-container path (a1 n21, already binding): records, the systematic
+  prefix and the every-group-failed stop, with the driver's stamped `reference-results.csv` as
+  its resume. The roadmap's part b acceptance row is corrected to say so.
+- OQ4: yes. `super_learner.py:257` ("every learner in the library failed to fit") and
+  `tmle.py:1687` (the realised split collapsed to one fold) raise `DataError`: both are caused by
+  the data. Each gets a test. Other `RuntimeError` sites stay as they are.
+- OQ5: a subject row with a non-finite `estimate`, `inference_estimate` or `std_error`, a
+  non-positive `std_error`, or `ci_lower > ci_upper` is recorded as `invalid_result` (a2 2.4
+  rules, shared code), and the systematic stop catches a constant cause.
+- Q-b1, Q-b2, Q-b3: adopted as defaulted.
