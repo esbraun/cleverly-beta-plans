@@ -35,7 +35,7 @@ Branches: `agent/beta-<id>`. Local thread only: worktrees at `C:/Users/erics/Doc
 | 8c | new | Plan screen: linear-remainder screen of X16, X30, X4, X14, X19, X22/X33, X26, X29 (writes PLAN-SCREEN-LINEAR-REMAINDER.md) | KILLED (rate limit 2026-10-10); re-run it before any screened row is implemented. CLAIMED 2026-10-12 by the X29 cloud session | cloud:wgkluv | plans repo only | |
 | 9 | — | X16 C-TMLE candidate sequences | plan rev 2.1 (F18 reopening condition from the screen); IMPLEMENTING (cloud, 2026-10-12; coordinator started it before X29 merges, so X16 merges origin/main before its PR). R witness fixture, R smoke facts and the registered study go to the local thread via the study queue | cloud:lw2yu2 | cleverly-tmle claude/project-thread-lw2yu2 | |
 | 9b | new | X30 C-TMLE0 (ctmleGlmnet type 3; added by X16 roadmap edit) | plan remediated rev2; impl waits for X16 | cloud | removed; branch: none yet | |
-| 10 | — | X4 sequential doubly robust longitudinal | plan remediated rev2; impl waits for X30 | cloud | removed; branch: none yet | |
+| 10 | — | X4 sequential doubly robust longitudinal | plan remediated rev2; linear-remainder screen: not exposed. IMPLEMENTING (cloud, 2026-10-12; coordinator started it before X30, so X4 merges origin/main before its PR). Registered study `longitudinal-sdr` goes to the local thread via the study queue | cloud:mn6xf7 | cleverly-tmle claude/project-thread-mn6xf7 | |
 | 11 | — | X14 hazard-based/monotone survival | plan remediated rev2; impl waits for X4 | cloud | removed; branch: none yet | |
 | 12 | — | X19 incremental interventions over time (part a; b shipped in X12) | plan remediated rev2; impl waits for X14 | cloud | removed; branch: none yet | |
 | 12b | new | X32 repeated-outcome curves (Kim et al. 2021; added by X19 roadmap edit) | not started | cloud | branch: none yet | |
@@ -134,3 +134,4 @@ The local thread runs these rows, so the `C:/Users/...` paths in the commands ar
 - 2026-10-12: queue item 3 added (X16 witness fixture; runs now, independent of the X16 study declaration).
 - 2026-10-12: cloud session lw2yu2 claimed X16 (coordinator assigned). Plan rev 2.1 adds the F18 reopening condition (screen). Work branch claude/project-thread-lw2yu2 in both repos. X29 is not merged yet; X16 proceeds in parallel and merges origin/main before its PR (plan R3).
 - 2026-10-12: RM40b declared at cleverly-tmle d2cedb3a (u5pipl). Law-M re-check outcome A; HGB diagnosis outcome B, filed as row 0c. Study queue item 4 added for the local thread.
+- 2026-10-12: cloud session mn6xf7 claimed X4 (coordinator assigned). Plan rev 2 reviewed; the screen found no linear-remainder exposure. Work branch claude/project-thread-mn6xf7 in both repos.
