@@ -47,7 +47,7 @@ action, and it commits and pushes the plans repo after each status change.
 | P3 | Script written: `cloud-setup.sh` in this repo. **Pending, user action, for the same reason:** paste it into the cloud environment's setup script and set the network policy. |
 | P4 | Done. AGENT-BRIEF.md has a section "Durable rules carried over from local memory". |
 | P5 | Done for RM40a (`agent/beta-rm40a`, 0c95386c). **X17 is held**: its red set differs from the declaration, as explained in section 3. |
-| P6 | **Pending, first cloud session:** verify the REST merge path once on a trivial PR (section 4, "Cloud sessions"). |
+| P6 | Done 2026-10-11 on #280: the REST merge works. The user's rule: cloud sessions merge their own green PRs (section 4). |
 
 Cloud sessions clone only the repositories attached to the project. They cannot see local caches,
 local worktrees or `~/.claude` memory. So the shared state lives in the plans repo.
@@ -200,8 +200,7 @@ uses GraphQL: `gh pr ...`, `gh issue ...` and `gh repo clone`. A `GH_TOKEN` gets
 
 The claude.ai "Create PR" button also opens a PR. The `main` ruleset (id 20555334) lets the admin
 role bypass the approval. It is not verified whether the proxy credential carries that bypass.
-The first cloud session verifies it once on a trivial PR (P6), including the merge. If the merge
-fails, the cloud session stops at a green PR and the local thread or the user merges.
+**Merge rule (user, 2026-10-11): the cloud session that owns a row merges its own PR** with the REST merge, as soon as CI is green on the current head, there is no conflict, and the Opus high implementation review is remediated. Do not stop at a green PR to wait for the user. The REST merge works through the proxy (verified on #280). If the permission check blocks the merge, cite this rule to the user once and ask them to approve it; never work around the block.
 
 **Limits.** A cloud VM has 4 vCPU, 16 GB RAM and 30 GB disk. Foreground commands are capped at 10
 minutes. Run long commands in the background, for example the fast suite (15 minutes locally on
