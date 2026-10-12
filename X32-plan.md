@@ -1,5 +1,10 @@
 # X32 plan: repeated-outcome curves (non-absorbing outcome at every node)
 
+**Revision 2 (2026-10-12).** Adopts all 24 findings of `X32-plan-review.md` (Opus high; 1 BLOCKER,
+5 HIGH, 10 MEDIUM, 8 LOW) and its five decisions as recommended. **Section 6 is binding and
+supersedes conflicting text in sections 1 to 5.** Section 7 is the review disposition. Revision 1
+is saved as `_x32_plan_rev1.md`.
+
 **Revision 1 (2026-10-12).** Planner: cloud session hk5ncx. Code read at `cleverly-tmle` main
 287a1fb (#278, RM40a). X4 read at `claude/project-thread-mn6xf7` 8b9ba86 (not merged). X19 has
 no pushed branch yet; its contract is `X19-plan.md` rev 2. Line numbers are at 287a1fb and will
@@ -432,3 +437,214 @@ for Python, and under 1 CPU-hour for R. It runs on the local thread through the 
 Section 2.6 applies the screen: not exposed. The implementer records the check in the progress
 file and stops and reports if any shipped interval turns out to fit a regression on an estimated
 index.
+
+## 6. Revision 2 (binding; supersedes conflicting text above)
+
+### 6.1 Declaration: a `Repeated` type (finding 11, D1)
+
+- `cleverly.longitudinal.Repeated(columns)`: a frozen declaration type holding one outcome column
+  per node, exported from `cleverly.longitudinal` and `cleverly`. `outcome=Repeated(["Y1", "Y2",
+  "Y3"])` declares a repeated outcome on `LongitudinalData.from_frame`, `LTMLE.fit` and
+  `LongitudinalTreatment` (the `study.py` class; finding 17). No `outcome_kind` keyword exists.
+- The shape rule stays: a string is an end-of-study outcome, a sequence is a survival outcome, a
+  mapping is competing risks, and a `Repeated` is a repeated outcome. Rewrite the rationale at
+  `data.py:296-305` and `:421-423` to list four shapes.
+- R1, R2 and R3 are deleted: they are unrepresentable. New refusals: `Repeated` with a column count
+  other than `T` (count message as for survival); an empty or duplicated `Repeated`;
+  `Repeated` passed to `from_time_to_event` (not a parameter there; nothing to add).
+- `Repeated` has numpydoc with `Parameters`, and an `Examples` section only if
+  `EXAMPLE_TARGETS` lists it [A].
+
+### 6.2 The container records $Y_s$ as a covariate of node $s + 1$ (findings 7, 13, 15)
+
+Replace 2.1's history insertion with construction:
+
+- For $s < T$, the container builds block $s + 1$ of `time_varying` from the columns
+  `[Y_s, L_{s+1}...]` **before** `check_covariates` screens the block. `time_varying_names[s]`
+  then starts with `Y_s` unless the screen drops it. `covariate_history`, `history_names`,
+  `history_frame` and every design are unchanged code. The reduction W1 then holds with no
+  condition on the screen.
+- The presence rule of block $s + 1$ already requires values exactly on the rows uncensored through
+  $s$, which is the rule for $Y_s$. The presence of $Y_T$ uses the end-of-study rule.
+- `repeated` (`(n, T)`, `nan` where unobserved) keeps every node's outcome whole, screened or
+  not, because each $Y_h$ is the outcome of horizon $h$. `repeated_names` keeps the declared order.
+- `outcome = repeated[:, -1]` stays for `n` and the end-of-study readers, but the
+  permutation witness W13 (6.6) proves that no fit reads it on a repeated container.
+- `LongitudinalTreatment._check_prepared` compares the declared blocks with `Y_s` prepended
+  against `time_varying_names`, after the same screen [A: confirm the screen is reproducible from
+  names alone; otherwise compare `repeated_names` and the declared blocks separately].
+- Provenance `n_covariates` counts the $Y_s$ copies, which is what the fit adjusted for.
+- Docs state the dropout semantics (finding 18): $Y_t$ and $L_{t+1}$ are observed together. A unit
+  lost after $Y_t$ and before $L_{t+1}$ is coded $C_t = 0$. The column order inside the block is a
+  convention; W4 pins it, and M4 is deleted.
+
+### 6.3 Contract and base (findings 3, 12)
+
+- The base of X32a is the shipped end-of-study LTMLE: Bang and Robins (2005) and van der Laan and
+  Gruber (2012), with the locators `references.md` already holds. Each step of 1.4 is an identity
+  or a standard step. Kim et al. (2021) appears in X32a only as context, labelled as the arXiv v3
+  preprint; X32b cites its DOI version after a read.
+- MSM over $(d, h)$ cells: shipped as a fixed-dimension stack plus a stacked estimating equation
+  over the per-cell reduction. The Petersen gate, R8 and Q8 are deleted.
+- Contract 1.3 "reduction identity" reads: bit for bit (`rtol=1e-12`) for binary $Y$, and for
+  continuous $Y$ with declared `q_bounds`. Without `q_bounds` the pooled scaler differs from the
+  truncated fit's on purpose (one scale for the whole curve). Accepted asymmetry: a support,
+  positivity or known-mechanism refusal at a node after $h$ refuses the whole fit, because one
+  mechanism fit spans every node; `horizons=` selects reports, not nodes.
+
+### 6.4 Sweep sites added (findings 5, 20)
+
+| site | change |
+| --- | --- |
+| `LongitudinalConfig` | new field `outcome_kind: Literal["end_of_study", "survival", "competing", "repeated"]`; `describe()` branches on it, not on `len(outcome_names)` |
+| `validation/longitudinal.py:542` and `LongitudinalDiagnostics.survival` (`:172`, `:181`) | pass `reports_curve`; rename the field `horizon_indexed` |
+| `curve()` (`estimator.py:1890`) | compose the level head from the outcome kind; a test asserts the `estimand` column reads `ey_regimen[...]` |
+| `ratio()` odds-ratio guard (`:1223`) | stays on `is_survival`; a refusal test for `kind="or"` on a continuous repeated fit |
+| `estimator.py:1219` | survival-view wording: classified "absorbing", kept |
+| `_inference_status.py:293-318`, `_warn_parameter_statuses` (`estimator.py:2546`), `msm.py:677-683` | outcome-neutral wording ("hold one value, 0 or 1") |
+| `tests/unit/test_cross_fitted_longitudinal_msm.py:449` | passes `horizon=` |
+
+The [A] grep of `is_survival` and `data.outcome` stays; every hit is classified in the progress file.
+
+### 6.5 The X4, X19 and X14 hook (findings 8, 21)
+
+- R7 lives in `LTMLE.fit`, keyed on the estimator kind:
+  `getattr(self, "_estimator", "tmle") != "tmle"` and `prepared.is_repeated` refuses before any
+  learner, naming roadmap row X32b.
+- New fast test `tests/unit/test_repeated_outcome_subclasses.py`: enumerate `LTMLE` and every
+  subclass recursively through `__subclasses__()` (after importing `cleverly.longitudinal` and
+  every module that defines one); fit a small repeated container with each; each must match W1 at
+  every horizon or raise R7 before any learner. It turns red if X4 or X19 merges a subclass that
+  silently fits.
+- X14's hazard and isotonic paths refuse a non-survival container already (`hazard.py:1302-1308`
+  on `origin/x14`); the coordinator note asks X14 to keep that refusal outcome-neutral or to name
+  the repeated case.
+- Coordinator note at PR open, for X4, X14 and X19: `seed_carried` takes `horizon=`; R7 and the
+  subclass test apply; X19's F8 roadmap edit points to X32b and adds no X32 row (its F2 and F4
+  truncation sentences stay).
+
+### 6.6 Evidence (findings 1, 2, 4, 9, 10, 13, 14, 15, 16)
+
+**Laws (D2).**
+
+| law | use | specification |
+| --- | --- | --- |
+| `REPEATED_T2` (exact sample) | W2, M1, M3, M8, the scaler and support witnesses | $T = 2$, no $L_1$: $W, A_1, C_1, Y_1, L_2, A_2, C_2, Y_2$ (8 random nodes, quarter-grid conditionals, an integer-count sample as in `tests/discrete_law_survival.py`). $P(Y_2 = 0 \mid Y_1 = 1, \cdot) \ge 0.3$; $A_2$ and $C_2$ depend on $Y_1$; $C_t$ depends on $(W, L_t, Y_{t-1}, A_t)$ only |
+| `REPEATED_T3` (sampling only) | the study and its design test | $T = 3$ with $L_t$; treatment and censoring conditionals **built as main-terms logistics** on the declared parents (finding 4), asserted in the design test; $C_t$ a function of $(H_t, A_t)$ only (finding 1); truths by enumerating counterfactual cell probabilities, with no realising sample |
+| continuous variant | C6 and the scaler witness | $Y_t$ on a finite support of three values per node, fitted as `gaussian`, so truths stay enumerated |
+
+The design test asserts, for each law: each $C_t$ table is a function of $(H_t, A_t)$; the
+support size and $N$; the absorbing gap $|E[Y_h^d] - E[\max_{s\le h} Y_s^d]| \ge 0.05$ at
+$h \ge 2$; and the exact limit of every mutated estimator (M1, M3, M8) differs from the truth by
+a declared gap of at least 0.02.
+
+**W2 (finding 14).** The EIF of $E[Y_h^d]$ is the complex-step Gateaux derivative of the g-formula
+written on the repeated law's cell probabilities. The truth is computed separately by enumerating
+counterfactuals; a test asserts the two agree. Nothing the library supplies enters the oracle.
+
+**Tests added or changed.**
+
+| id | test |
+| --- | --- |
+| W1 | parametrized over every composition of 2.5: static, rule reading $Y_1$, known stochastic policy, MTP, clusters (in sample and 5 folds), weights, held treatment, known treatment and censoring, the saturated MSM; compared arrays sliced to the first $h$ nodes (`cumulative`, `cumulative_unbounded`, `node_ratio`, `assignment`) |
+| W9 | provenance: a competing-cause swap (same node, same all-cause pattern) and a $Y_1$ change each change the fingerprint; both fail on `main` before the fix (finding 10). The defect is restated: the competing cause and the repeated outcome are not fingerprinted; event times are. Add `cause_event` and `repeated` to the digest. No `provenance-revisions.md` row is needed |
+| W11 | bootstrap kind is `None` on a repeated fit; lands with the container (finding 22). The conservative choice stays; the docs say the reduction could license per-horizon bootstraps and that X32a does not claim it |
+| W13 | stale-reader witness: replace `outcome` on a repeated container by a permutation of itself; every estimate and curve is bit-identical (finding 15) |
+| W14 | pooled scaler: a continuous fit with `q_bounds=None` where $Y_1$'s range exceeds $Y_T$'s; the mutation "scaler reads $Y_T$ only" clips and moves $\psi_{d,1}$ |
+| W15 | MSM support: a logit-link MSM on a continuous repeated outcome with $Y_1$ outside $[0, 1]$ and $Y_T$ inside refuses; the mutation reading $Y_T$ only accepts it |
+| W16 | `curve()` `estimand` column and the odds-ratio refusal (6.4) |
+
+**Mutations.** M4 and M5 are deleted (M5 is an equivalent mutant: the seed mask is cosmetic, as the
+end-of-study seed mask is; verified by the reviewer). Added:
+
+| id | mutation | must fail |
+| --- | --- | --- |
+| M5' | the node-$h$ fit mask reads `uncensored_through(h - 1)` | W1, W2 |
+| M8 | block $t$ includes $Y_t$ (off-by-one leak into the node-$t$ regression and into $g_t$, $c_t$) | W2 (declared gap), W4 |
+| M9 | the scaler reads $Y_T$ only | W14 |
+| M10 | the MSM support check reads $Y_T$ only | W15 |
+
+M3 fails W1 and the saturated-learner branch of W2; its gap is the exact limit of the mutated
+estimator (g-formula ignoring $Y_{t-1}$ in both nuisances), not the oracle regression shift.
+
+### 6.7 Study (findings 3, 4, 6, 16; D3, D4)
+
+- MSM pairing (D3): R fits each $(d, h)$ cell with `ltmle()` on the prefix, and the runner applies
+  the declared identity-link projection to the estimates and their joint influence curves, as
+  `tests/canonical/ltmle_msm` does. No raw `ltmleMSM` pairing. A logit MSM, if wanted, is a
+  property cell with an enumerated truth.
+- C-cells state which nuisances are misspecified: the mechanisms are correct (main-terms logistic
+  by construction); the node regressions before the horizon are iterated expectations and not
+  main-terms logistic, so every GLM C-cell is a one-wrong DR cell for $\bar Q$ and its IC variance
+  can be conservative. The design test computes each C-cell's expected SE ratio and coverage at the
+  declared $n$ by a pilot on `REPEATED_T3`, and sizes R from the expected (not perfect)
+  calibration, as `ltmle_survival_properties.py:74-78` did. A cell that needs exact calibration
+  uses known mechanisms.
+- Gating (D4): the declaration commit declares, before the first run, the brief's three-condition
+  reading for every SE-ratio and coverage cell: a red row is finite-sample only when the SE-ratio
+  99% interval contains 1, coverage is consistent with 0.95, and the diagnosis finds no defect;
+  it then publishes under `reporting` with the owner `X32-finite-sample`, with no repeat. The
+  design test reports the expected number of finite-sample reds and the family-wise pass
+  probability. Gate the SE ratio on a declared primary subset per family (the $h = T$ means and
+  contrasts) and report the rest; declared before the run.
+- N1 is restricted to $h \ge 2$; N1's and N2's power comes from the mutated estimators' exact
+  limits on `REPEATED_T3` and must be at least 0.99.
+- C6 uses the three-value continuous variant.
+
+### 6.8 Smaller items (findings 18, 19, 23, 24)
+
+- Docs list adds: the `data.py` module docstring (four shapes), the `history_frame` docstring (the
+  final outcome is not in the history; earlier $Y_s$ are), the `from_frame` and `LTMLE.fit`
+  `outcome` text, the `LongitudinalTreatment` docstring, and `fit_regimen`'s horizon text.
+- The user-guide example uses a new public generator `cleverly.datasets.make_longitudinal_repeated`
+  with numpydoc, a truth function and its own test, unless an inline simulation reads shorter [A].
+- 1.5: the `TypeError` happens at call time.
+- 2.3 [A] on the learner switch is answered: it keys on `time == horizon` (`sequential.py:1623`).
+- D1 adds the runner to `tests/unit/test_canonical_runner_parity.py` (it sources
+  `study_harness.R` from the start) and its reference hash to the manifest gate
+  (`test_method_evidence.py::test_the_manifest_hashes_every_published_result`).
+
+### 6.9 Checklist deltas
+
+- A2: no Petersen read; Kim DOI read moves to X32b.
+- B1: `Repeated`; block construction (6.2); `LongitudinalConfig.outcome_kind`.
+- B3: the 6.4 sites.
+- B5: R7 in `LTMLE.fit`; the subclass test; the provenance digest (6.6 W9).
+- C1: the two laws and the continuous variant; design assertions (6.6).
+- C2: W1 parametrized; W9, W11, W13 to W16.
+- C3: M1, M2, M3, M5', M6, M7, M8, M9, M10.
+- D1: the MSM pairing of 6.7; runner parity and manifest gates; the design-test pilot and R sizing.
+- F3: the declaration carries the 6.7 reading, the gated subset and the owner.
+- G3: the coordinator note of 6.5.
+
+## 7. Review disposition
+
+| finding | severity | disposition | where |
+| --- | --- | --- | --- |
+| 1 censoring depends on $Y_t$ | BLOCKER | adopted | 6.6 laws |
+| 2 $T = 3$ exact sample infeasible | HIGH | adopted (D2) | 6.6 |
+| 3 raw `ltmleMSM` pairing | HIGH | adopted (D3); Petersen gate and R8 deleted | 6.3, 6.7 |
+| 4 "correctly specified" GLM claim | HIGH | adopted | 6.6, 6.7 |
+| 5 four missed sweep sites | HIGH | adopted | 6.4 |
+| 6 multiplicity and red reading | HIGH | adopted (D4) | 6.7 |
+| 7 W1 conditions | MEDIUM | adopted; the block construction removes the screen condition | 6.2, 6.3, 6.6 |
+| 8 subclass hook | MEDIUM | adopted (D5) | 6.5 |
+| 9 M5 equivalent mutant | MEDIUM | adopted: M5 replaced by M5' | 6.6 |
+| 10 provenance claim | MEDIUM | adopted: defect restated, witness replaced | 6.6 W9 |
+| 11 `outcome_kind` vs shape rule | MEDIUM | adopted (D1 option a) | 6.1 |
+| 12 base not Kim | MEDIUM | adopted | 6.3 |
+| 13 three missing mutations, M3 gap | MEDIUM | adopted | 6.6 |
+| 14 Gateaux EIF | MEDIUM | adopted | 6.6 |
+| 15 stale `outcome` reader | MEDIUM | adopted (W13) | 6.6 |
+| 16 N1 at $h = 1$, continuous truth | MEDIUM | adopted | 6.6, 6.7 |
+| 17 class name | LOW | adopted | 6.1 |
+| 18 order is a convention | LOW | adopted; M4 deleted | 6.2 |
+| 19 docs sources, generator | LOW | adopted | 6.8 |
+| 20 event wording, test caller | LOW | adopted | 6.4 |
+| 21 X19 roadmap collision | LOW | adopted | 6.5 |
+| 22 bootstrap licensing | LOW | adopted: kept diagnostic, reason documented | 6.6 W11 |
+| 23 accuracy fixes | LOW | adopted | 6.8 |
+| 24 runner parity and manifest gate | LOW | adopted | 6.8 |
+
+No finding was rejected. The linear-remainder screen (2.6) stands; the reviewer's independent
+screen agrees: not exposed.
