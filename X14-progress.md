@@ -71,6 +71,13 @@ Remediated at cleverly-tmle df4aec8d:
 
 Budget re-measured (`_x14_budget_r2.log`, CPU-h with the 1.25 factor): H 3.33, C 19.06, X 12.82.
 
+## Queue item 8 (R smokes)
+
+C at df4aec8d passes: solved in all 42 fits, `maxit_bound` never reached, no printed errors,
+3 to 29 nonzero steps, epsilon travel 0.003 to 0.049, IC-to-summary SE gap at most 4.4e-6.
+H stopped: survtmle's `method = "hazard"` names its influence columns `D.j<j>.z<z>`.  Fixed at
+cleverly-tmle 7c25b9ae, with a sign check; (a) is requeued.
+
 ## Process items (F12)
 
 - Linear-remainder check: `PLAN-SCREEN-LINEAR-REMAINDER.md` found no exposure for X14, and the
