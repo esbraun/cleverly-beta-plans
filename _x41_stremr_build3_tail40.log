@@ -1,0 +1,40 @@
+#10 84.63 ** using staged installation
+#10 84.86 ** R
+#10 85.06 ** data
+#10 85.07 *** moving datasets to lazyload DB
+#10 85.45 ** inst
+#10 85.46 ** byte-compile and prepare package for lazy loading
+#10 87.62 Error in dyn.load(file, DLLpath = DLLpath, ...) : 
+#10 87.62   unable to load shared object '/usr/local/lib/R/site-library/igraph/libs/igraph.so':
+#10 87.62   libglpk.so.40: cannot open shared object file: No such file or directory
+#10 87.62 Calls: <Anonymous> ... asNamespace -> loadNamespace -> library.dynam -> dyn.load
+#10 87.62 Execution halted
+#10 87.62 ERROR: lazy loading failed for package ‘sl3’
+#10 87.62 * removing ‘/usr/local/lib/R/site-library/sl3’
+#10 87.64 Error: system2("R", c("CMD", "INSTALL", "--no-test-load", target)) ==  .... is not TRUE
+#10 87.64 Execution halted
+#10 ERROR: process "/bin/sh -c Rscript /tmp/install_pinned.R && rm /tmp/install_pinned.R" did not complete successfully: exit code: 1
+------
+ > [6/7] RUN Rscript /tmp/install_pinned.R && rm /tmp/install_pinned.R:
+85.46 ** byte-compile and prepare package for lazy loading
+87.62 Error in dyn.load(file, DLLpath = DLLpath, ...) : 
+87.62   unable to load shared object '/usr/local/lib/R/site-library/igraph/libs/igraph.so':
+87.62   libglpk.so.40: cannot open shared object file: No such file or directory
+87.62 Calls: <Anonymous> ... asNamespace -> loadNamespace -> library.dynam -> dyn.load
+87.62 Execution halted
+87.62 ERROR: lazy loading failed for package ‘sl3’
+87.62 * removing ‘/usr/local/lib/R/site-library/sl3’
+87.64 Error: system2("R", c("CMD", "INSTALL", "--no-test-load", target)) ==  .... is not TRUE
+87.64 Execution halted
+------
+Dockerfile:19
+--------------------
+  17 |     
+  18 |     COPY install_pinned.R /tmp/install_pinned.R
+  19 | >>> RUN Rscript /tmp/install_pinned.R && rm /tmp/install_pinned.R
+  20 |     
+  21 |     WORKDIR /work
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c Rscript /tmp/install_pinned.R && rm /tmp/install_pinned.R" did not complete successfully: exit code: 1
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/qvb9otsin1blvda0yf6a48vy0
