@@ -43,6 +43,27 @@ Bring main in with a merge commit once X4 and X14 merge. Never rebase.
 - K = 1 moves from an unpaired primary scenario to an `interval_calibration` label.
 - `known_mechanism` and `no_positivity` are `interval_calibration` labels (shared verdicts).
 
+- 2026-10-13: S1 and S2 declared (fd352f6d, 7f6e3468), design test
+  `tests/unit/test_longitudinal_incremental_design.py`. Further deviations:
+  - No SE factor between cleverly and npcausal: both report sd(IC)/sqrt(n) (plan 6.8 assumed
+    one). The paired rows read the default `Margins()`.
+  - Five-fold second-order bias. Probes of 400 draws measured standardized bias 0.48 (A,
+    2,000), 0.28 (A, 6,000), 0.44 / 0.22 / 0.05 (C, 2,000 / 8,000 / 32,000) on the contrasts.
+    The primary rows gate 0.25, so both primaries run at n = 24,000 (user decision
+    2026-10-13, "accept" on the sizing card; commit 63d589d8). S1 root-n ladder 6,000 /
+    24,000 / 48,000 (6,000 is the control rung); `single_robustness` pair 6,000 / 24,000.
+  - One fold is the reported family `in_sample_fit` (bias about 0.2 SD at 4,000 to 8,000),
+    not a primary scenario.
+  - The plan's `mechanism_requirement` family is `single_robustness` (the BIAS_GATED name
+    conflicted with its two-size absolute-bias rule).
+  - `POWER_SCALE` 0.033 (exact power 0.882 at 4,000); law Aw also scales the L-on-A effects.
+  - Cluster outcome loading 1.0 (iid SE ratio 0.60, below the 0.80 ceiling).
+  - Complete-case witness on `mean_x2` (2.5 SE gap); the contrast's gap was too small.
+- 2026-10-14: merged X4 (mn6xf7 a3979015) and main 8e90718c. The RM39a2 stage rule needed the
+  npcausal adapter split so `study_stage` holds `do.call(ipsi_copy, arguments)` alone.
+  Implementation review running (Opus medium, reviews/x19/). Study queue item 9 HELD until the
+  review is remediated. The PR also carries X4 until X4 merges.
+
 ## Open follow-ups
 
 - D: S1/S2 study modules, npcausal adapter + runner + gates, design test, queue item.
