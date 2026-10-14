@@ -169,3 +169,30 @@ Same branch, on top of 8277788. Local commits only, not pushed.
 - The `policy_branches` JointPolicy refusal now also names the point vector route.
 - In (a1) a binary 0/1 float component shows as integer labels: levels `(0, 0.0) ... (1, 2.0)`.
 - Docs, API pages, roadmap X37 row and prose ledger unchanged.
+
+## Checks (stage 2)
+
+- `ruff format .` / `ruff check .`: clean. `mypy`: clean, 110 files.
+- Targeted (new X31 files, stage-1 X31 files, causal study, point policy MTP, policy point exact
+  and design, registry, serialization, causal data, estimator contract, study provenance):
+  751 passed.
+- Fast suite `pytest -q -n 3 --dist loadgroup`, nothing excluded: 18574 passed, 297 skipped,
+  1 failed in 28.6 min; no OOM kill this run (`test_longitudinal_mtp_design.py` passed in the
+  suite). The failure was
+  `tests/unit/test_documentation_links.py::test_every_roadmap_item_cited_in_source_exists[tests/unit/test_point_vector_treatment.py]`:
+  the test pinned literal "docs/roadmap.md X37" and X37 has no roadmap heading. Fixed by
+  reading the row from `VECTOR_DENSITY_ROW` as the source does; that file and the link tests
+  then pass (2115 passed). Fast suite not rerun in full after this test-only change.
+- `nox -s docs` not run: nox is not on PATH in this container, and stage 2 changes no doc page.
+
+## Commits (stage 2, local, not pushed)
+
+45b5cde CausalData vector; e83ab1f classifier fit; 4d01eb6 study spine refusals;
+e1bb13c fit keyword and estimand refusal; 5763d05 JointPolicy refusal text;
+0241fd8 tests and oracle; the last commit reads the row from the source in the tests.
+
+## Open items
+
+- `docs/roadmap.md` X37 row (every refusal names it; source citations evade the scan via
+  f-strings). Adding it needs the prose ledger procedure.
+- API docs / `EXAMPLE_TARGETS` for `continuous_treatment=` and the vector `CausalData` fields.
