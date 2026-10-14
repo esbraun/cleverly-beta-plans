@@ -51,7 +51,7 @@ Branches: `agent/beta-<id>`. Local thread only: worktrees at `C:/Users/erics/Doc
 | 19 | B1 | X38 long-panel adapter and policy history | CLAIMED 2026-10-14 by cloud session osmtic (coordinator assigned). Plan rev 2 (review: 2 blockers, 4 majors, all adopted). No registered study (no estimator change; wide-path refusal checked study-neutral). IMPLEMENTED: implementation review (1 blocker, 1 major) and re-review fixed; PR and CI next | cloud:osmtic | cleverly-tmle claude/project-thread-osmtic | |
 | 20 | B1 | X39 longitudinal evidence over three to five decisions (LTMLE and SDR; censoring, support loss; lmtp 9996b04 audit) | NOT STARTED; dependency: none | - | branch: none yet | |
 | 21 | B2 | X40 continuous-policy validation: declared-support pre-fit check, mixed-law contract, classifier controls, erratum assumptions, data-tuned maps | CLAIMED 2026-10-14; planning | cloud:r322db | claude/project-thread-r322db | |
-| 22 | B3 | X41 sequential g-computation and IPW baselines (stremr after X38) | NOT STARTED; dependency: X38 for the stremr comparison only | - | branch: none yet | |
+| 22 | B3 | X41 sequential g-computation and IPW baselines (stremr after X38) | CLAIMED 2026-10-14 by cloud session 8n6r2e (coordinator assigned). PLANNING; the stremr comparison is built on X38 once #297 merges | cloud:8n6r2e | claude/x41-sequential-baselines-8n6r2e (both repos) | |
 | 23 | B3 | X42 applied tutorials: sequential offers and sequential pricing | NOT STARTED; dependency: X38, X40, X41 | - | branch: none yet | |
 | 24 | B4 | X43 categorical incremental policies (natural-extension candidate) | NOT STARTED; dependency: X19 | - | branch: none yet | |
 | 25 | B4 | X46 repeated cross-fitting for longitudinal fits | CLAIMED 2026-10-14 by cloud session hmaaex (coordinator assigned). PLANNING | cloud:hmaaex | cleverly-tmle claude/project-thread-hmaaex | |
@@ -126,6 +126,7 @@ Branches: `agent/beta-<id>`. Local thread only: worktrees at `C:/Users/erics/Doc
 - 2026-10-14: X46 claimed by cloud session hmaaex (branch claude/project-thread-hmaaex). Planning.
 - 2026-10-14: cloud session r322db claimed X40 (coordinator assigned). Work branch claude/project-thread-r322db in both repos.
 
+- 2026-10-14: cloud session 8n6r2e claimed X41 (coordinator assigned). Work branch claude/x41-sequential-baselines-8n6r2e in both repos. Everything but the stremr comparison is planned and built now; the stremr part waits on X38 (#297).
 ## Study queue (cloud -> local thread; see HANDOFF.md section 1)
 
 The local thread runs these rows, so the `C:/Users/...` paths in the commands are local-only. It pulls the plans repo before each queue action.
