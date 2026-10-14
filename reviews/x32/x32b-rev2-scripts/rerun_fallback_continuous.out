@@ -30,7 +30,3 @@ t=3 delta=2.0 n=16000 in-sample: fallback-read mass 7.53e-03  (cells 432, min ob
 t=3 delta=2.0 n=16000 5-fold: fallback-read mass 1.02e-02  (cells 432, min obs cell mass 3.89e-07)
 t=3 delta=2.0 n=32000 in-sample: fallback-read mass 2.76e-03  (cells 432, min obs cell mass 3.89e-07)
 t=3 delta=2.0 n=32000 5-fold: fallback-read mass 3.85e-03  (cells 432, min obs cell mass 3.89e-07)
-
-real	0m2.118s
-user	0m2.527s
-sys	0m0.139s

@@ -1,8 +1,9 @@
 """Shared machinery of the X32b rev 2 probes: the family-wise allocation and the n rule.
 
-Run every script with /home/claude/cleverly-tmle/.venv/bin/python and
-PYTHONPATH=/home/claude/cleverly-tmle.  Imports the X32a sizing functions unchanged and the
-Kim influence functions of reviews/x32/x32b-scripts/ipsi_law_check.py (copied to lib/).
+Run every script from any directory as ``python <script>.py`` with the cleverly checkout at
+bc22d20c on PYTHONPATH.  Imports the X32a sizing functions unchanged and the Kim influence
+functions of ipsi_law_check.py (a copy of reviews/x32/x32b-scripts/ipsi_law_check.py that
+sits in this directory).
 """
 from __future__ import annotations
 
@@ -12,7 +13,6 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE / "lib"))
 
 import numpy as np
 from scipy.stats import norm

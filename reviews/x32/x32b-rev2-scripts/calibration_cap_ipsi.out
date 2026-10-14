@@ -1,0 +1,26 @@
+IPSI: budget 0.016333 over arms; cap 50000; 12.80 s per draw over the arms
+  one cell at true ratio 0.94: P(fails its gate) at the cap 2.15e-01
+  one cell at true ratio 0.95: P(fails its gate) at the cap 2.24e-05
+  one cell at true ratio 0.96: P(fails its gate) at the cap 1.37e-13
+IPSI pilot 4000 | every ratio 1 | P(cap) 0.005 | median R 6800 | mean R 8371 | P(red) 0.0001 | pilot + E[R] 44.0 CPU-h
+IPSI pilot 4000 | C6 at 0.94, others 1 | P(cap) 1.000 | median R 50000 | mean R 50000 | P(red) 1.0000 | pilot + E[R] 192.0 CPU-h
+IPSI pilot 4000 | C6 at 0.95, others 1 | P(cap) 0.965 | median R 50000 | mean R 49323 | P(red) 0.0049 | pilot + E[R] 189.6 CPU-h
+IPSI pilot 4000 | C6 at 0.96, others 1 | P(cap) 0.748 | median R 50000 | mean R 44610 | P(red) 0.0043 | pilot + E[R] 172.8 CPU-h
+IPSI pilot 4000 | C6 at 0.97, others 1 | P(cap) 0.352 | median R 28000 | mean R 30810 | P(red) 0.0027 | pilot + E[R] 123.8 CPU-h
+IPSI pilot 4000 | C6 at 0.98, others 1 | P(cap) 0.105 | median R 11600 | mean R 17244 | P(red) 0.0011 | pilot + E[R] 75.5 CPU-h
+IPSI pilot 4000 | C6 at 1.03, others 1 | P(cap) 0.383 | median R 29000 | mean R 31926 | P(red) 0.0055 | pilot + E[R] 127.7 CPU-h
+IPSI pilot 4000 | C6 at 1.05, others 1 | P(cap) 0.960 | median R 50000 | mean R 49269 | P(red) 0.0083 | pilot + E[R] 189.4 CPU-h
+IPSI pilot 4000 | C6 at 1.06, others 1 | P(cap) 0.998 | median R 50000 | mean R 49940 | P(red) 1.0000 | pilot + E[R] 191.8 CPU-h
+IPSI pilot 4000 | every ratio 0.96 | P(cap) 0.890 | median R 50000 | mean R 48753 | P(red) 0.0003 | pilot + E[R] 187.6 CPU-h
+IPSI pilot 4000 | every ratio 1.04 | P(cap) 0.963 | median R 50000 | mean R 49518 | P(red) 0.0000 | pilot + E[R] 190.3 CPU-h
+IPSI pilot 8000 | every ratio 1 | P(cap) 0.000 | median R 4800 | mean R 5186 | P(red) 0.0006 | pilot + E[R] 46.9 CPU-h
+IPSI pilot 8000 | C6 at 0.94, others 1 | P(cap) 1.000 | median R 50000 | mean R 50000 | P(red) 1.0000 | pilot + E[R] 206.2 CPU-h
+IPSI pilot 8000 | C6 at 0.95, others 1 | P(cap) 0.940 | median R 50000 | mean R 48982 | P(red) 0.0047 | pilot + E[R] 202.6 CPU-h
+IPSI pilot 8000 | C6 at 0.96, others 1 | P(cap) 0.410 | median R 40600 | mean R 37056 | P(red) 0.0043 | pilot + E[R] 160.2 CPU-h
+IPSI pilot 8000 | C6 at 0.97, others 1 | P(cap) 0.060 | median R 14000 | mean R 18306 | P(red) 0.0044 | pilot + E[R] 93.5 CPU-h
+IPSI pilot 8000 | C6 at 0.98, others 1 | P(cap) 0.000 | median R 7600 | mean R 8771 | P(red) 0.0035 | pilot + E[R] 59.6 CPU-h
+IPSI pilot 8000 | C6 at 1.03, others 1 | P(cap) 0.083 | median R 15600 | mean R 20486 | P(red) 0.0072 | pilot + E[R] 101.3 CPU-h
+IPSI pilot 8000 | C6 at 1.05, others 1 | P(cap) 0.920 | median R 50000 | mean R 48936 | P(red) 0.0092 | pilot + E[R] 202.4 CPU-h
+IPSI pilot 8000 | C6 at 1.06, others 1 | P(cap) 0.998 | median R 50000 | mean R 49963 | P(red) 1.0000 | pilot + E[R] 206.1 CPU-h
+IPSI pilot 8000 | every ratio 0.96 | P(cap) 0.630 | median R 50000 | mean R 43894 | P(red) 0.0004 | pilot + E[R] 184.5 CPU-h
+IPSI pilot 8000 | every ratio 1.04 | P(cap) 0.770 | median R 50000 | mean R 47269 | P(red) 0.0001 | pilot + E[R] 196.5 CPU-h

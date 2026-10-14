@@ -1,17 +1,37 @@
-# X32b plan: repeated-outcome curves for `SDR` and `IPSI` (rev 2)
+# X32b plan: repeated-outcome curves for `SDR` and `IPSI` (rev 2.1)
 
 Base: `origin/main` plus the X32a branch `claude/project-thread-hk5ncx` at `bc22d20c` (not merged
 when this plan was written). Every line number below is a line on that commit. Rev 1 numbers come
-from the scripts in `reviews/x32/x32b-scripts/`. Rev 2 numbers come from the probes in
-`x32b-rev2/`, the directory that holds this file. Section 12 lists both sets, and each rev 2
-number names its probe where it appears.
+from the scripts in `reviews/x32/x32b-scripts/`. Rev 2 and rev 2.1 numbers come from the probes
+in `reviews/x32/x32b-rev2-scripts/`. That directory is flat and self-contained: it holds a copy of
+each rev 1 module that a probe imports. Run any probe there as `python <probe>.py`, with the
+cleverly checkout at `bc22d20c` on `PYTHONPATH`. Section 12 lists both sets, and each number
+names its probe where it appears.
+
+## Revision 2.1
+
+Rev 2.1 fixes the seven defects that the confirmation review of rev 2 found
+(`x32b-confirm/confirm-review.md`, with its probes). That review found every rev 2 finding
+closed. "Review C1" to "review C7" name its findings. Plain C1 to C7 still name property
+families.
+
+| finding | sections changed | change |
+| --- | --- | --- |
+| review C1 (MEDIUM) | 0, 4.1 (WA), 5.2, 5.3, 5.4, 5.6, 5.7, 5.8, 11, 12 | The calibration rule has a declared cap. If no `R` up to 50,000 meets the budget, the run uses 50,000 and the gate decides. The cap is not a diagnosis. For every simulated truth with SE ratios in [0.95, 1.05], a correct implementation goes red with P ≤ 0.0092. P2 and P5 draw 8,000 per arm. The wrong sentence about ratios of 0.93 to 0.96 is corrected (`calibration_cap.py`). |
+| review C2 (MEDIUM) | 0, 3 (K8), 4.1 (WN), 5.2 | Clause (d) and every `n` rule use a robust reading: X32a's pooled reading after a declared outlier test, which reads an outlying cell alone. One `IPSI` primary cell at 0.18 now fires the rule with P = 0.994, against 0.048 in rev 2 (review `single_cell.py`). In every simulated pattern, a quiet rule is followed by a red bias gate with P ≤ 0.0021. WN adds the one-cell case. A per-cell clause without the outlier test is rejected: it fired with P = 1.00 at a safe common bias of 0.10 (`n_rule.py`, `n_rule_unpooled_rejected.py`). |
+| review C3 (LOW) | 0, 5.2, 5.4 | C6's `n` rule reads the gate that C6 has: the coverage half at the cap, at SE ratio 1. On 8,000-draw pilots it fires with P = 0 at zero bias and at 0.30, 0.002 at 0.40, and 0.975 at 0.45. The coverage band fails at 0.481. Rev 2's rule fired with P = 0.481 at 0.12 (`c6_coverage_rule.py`, `c6_rule_pilot4000.py`). |
+| review C4 (LOW) | 0, 4.1 (WA), 5.2 | The allocation uses the union bound, which holds under any dependence: failure 0.001 for discrimination and `d = 0.016333` for each sized instrument, split `d/2`, `d/F`, and over the calibration terms. The planning sizes do not move (`allocation.py`). |
+| review C5 (LOW) | header, 12 | The probe directory is flat and self-contained. Copies of the rev 1 modules that the probes import sit beside them, and no probe edits `sys.path`. The header and section 12 name `reviews/x32/x32b-rev2-scripts/`. |
+| review C6 (LOW) | 3 (K11), 4.1 (WP), 8, 10, 11 | PR B has a declared fallback. If `--defer-reference` is not on `main`, PR B uses the driver's existing no-reference shape and labels the evidence as text. PR C re-runs the Python phase on the same seeds and checks its rows against PR B's to 1e-10. |
+| review C7 (LOW) | 5.2, 5.3, 5.6, 12 | `allocation.py` uses the `SDR` N1 gap of 11.9 and the rev 2.1 planning sizes. The two-sided C5 figure is 11,600 with the C4 term. Section 5.2 restates from the tables which biases move `n`. |
 
 ## Revision 2
 
 Rev 2 adopts every finding of the pre-queue design review
 (`reviews/x32/x32b-design-review.md`) and the new project merge rule: a method merges once its
 Python studies pass. R comparator studies block nothing and are registered when their results
-arrive.
+arrive. The rows below record rev 2. Where rev 2.1 changes a rule or a size, the Revision 2.1
+table says so, and the body of the plan holds the rev 2.1 text.
 
 | finding | sections changed | change |
 | --- | --- | --- |
@@ -43,8 +63,9 @@ arrive.
 | SDR study | `longitudinal-repeated-sdr`. The Python primary keeps the pairing design: `n = 12,000`, `ratio__<plan>__<node>` columns, injected folds, and cell means keyed on `Y_{<t}` among followers. lmtp 1.5.4 `cf_sdr` pairs on the same draws at registration. Truth-calibrated property families run on the X32a law. Fast-tier witnesses E2, E3 and mutation N8' carry the correction's exactness to the merge without R. |
 | IPSI study | `longitudinal-repeated-ipsi`. Truth-calibrated and unpaired. `δ ∈ {0.5, 1, 2}`, horizons 1 to 3, dropout informative given history. `npcausal` is not a comparator (section 5.5). |
 | law | Reuse the X32a law (`tests/studies/ltmle_repeated_law.py`), extended with tilt functionals, Kim's influence function, and one-step limit functionals. Section 5.1 gives the reasons. |
-| family-wise pass | Each study passes with probability at least 0.95 for a correct implementation. Discrimination checks hold 0.999 in all. The primary, the calibration families and the property bias checks hold 0.98338 each (`allocation.py`). The calibration pilots draw 4,000 per arm, so that the calibration rule stays feasible for an exactly calibrated study (`calibration_pilot.py`). |
-| declared `n` rules | One predictive rule for the primaries, N1, `IPSI` N2 and `IPSI` C6. At zero bias it fires with P at most 7.2e-4 on its declared pilots (`escalation_rule.py`, `escalation_property.py`, `c6_rule.py`, `c6_rule_pilot4000.py`, `bounds.py`). |
+| family-wise pass | Each study passes with probability at least 0.95 for a correct implementation, by the union bound, which holds under any dependence. Discrimination checks may fail with probability 0.001 in all. The primary, the calibration terms and the property bias checks may fail with 0.016333 each (`allocation.py`). |
+| calibration cap | If no `R` up to 50,000 meets the calibration budget, the run uses 50,000 and the gate decides. For every simulated truth with SE ratios in [0.95, 1.05], a correct implementation goes red with P ≤ 0.0092. P2 and P5 draw 8,000 per arm (`calibration_cap.py`). |
+| declared `n` rules | One predictive rule for the primaries, N1 and `IPSI` N2, on a robust reading: X32a's pooled reading after a declared outlier test, so that a bias in one cell is seen. At zero bias it fires with P ≤ 0.0006 (bound 9.7e-4). In every simulated pattern, a quiet rule is followed by a red bias gate with P ≤ 0.0021 (`n_rule.py`, `bounds.py`). `IPSI` C6 has its own rule, keyed to its coverage band (`c6_coverage_rule.py`). |
 | PRs | PR 0: shared code, no study. PR A: `IPSI` and its study. PR B: `SDR` and its Python study. PR C: the lmtp registration. A and B run in parallel after PR 0. Section 10 gives the reasons. |
 | open decisions | None. Section 11 lists the open checks and one dependency. |
 
@@ -179,10 +200,10 @@ families.
 | K5 | A | `src/cleverly/study.py` (`IncrementalMean` :1573, `IncrementalEffect` :1593) | Add `horizons: Sequence[int] \| None = None` with a `Parameters` entry. The longitudinal route (:2892) sets `horizons = estimand.horizons` for both. The point-treatment check reads `getattr(actual, "horizons")` and already refuses. The `IncrementalEffect` example stays valid. |
 | K6 | 0 | `src/cleverly/study.py` (`_sequential_methods`, :3266) | Replace the `is_repeated` branch (:3279 to :3281) with the allowlist: on a repeated design, each of `tmle`, `sdr` and `ipsi` is available only when its kind is in `REPEATED_OUTCOME_KINDS`, and the reason string is the K2 message. PR A and PR B need no edit here. |
 | K7 | A, B | `src/cleverly/longitudinal/ipsi.py`, `sdr.py` (module docstrings) | One paragraph each: on a repeated outcome the recursion of horizon `h` is the end-of-study recursion of the prefix (Kim Theorem 3.1 at `t = h` for `IPSI`). No code change. |
-| K8 | 0 | `tests/studies/repeated_sizing.py` (new) | Move the sizing machinery out of `ltmle_repeated_properties.py`: `PILOT_LEVEL`, `BUDGET_STEP`, `PRIMARY_*` constants, `PilotGroup`, `heterogeneity_bound`, `pooled_pass_probability`, `effective_cells` (taking a correlation function), `bias_equivalent_probability`, `bias_discriminated_probability`, `coverage_floor_pass_probability`, `calibration_pass_probability`, `primary_replicates`, `calibration_replicates`, `property_bias_replicates`. Parameterize each by the study's `Margins`, its label-correlation function and its pass targets. X32a passes its declared 0.95 targets, so its sizes reproduce exactly. Add the rev 2 rules of section 5.2: the allocation constants, clause (d) of the primary rule, `n_rule_fires`, the one-sided C5 cell probability, the bias-aware coverage half and the C4 joint-band cell. This is a refactor for X32a and needs no regeneration (CLAUDE.md). Add the new module to X32a's `StudyRecord` module list (`test_study_provenance.py` checks completeness). |
+| K8 | 0 | `tests/studies/repeated_sizing.py` (new) | Move the sizing machinery out of `ltmle_repeated_properties.py`: `PILOT_LEVEL`, `BUDGET_STEP`, `PRIMARY_*` constants, `PilotGroup`, `heterogeneity_bound`, `pooled_pass_probability`, `effective_cells` (taking a correlation function), `bias_equivalent_probability`, `bias_discriminated_probability`, `coverage_floor_pass_probability`, `calibration_pass_probability`, `primary_replicates`, `calibration_replicates`, `property_bias_replicates`. Parameterize each by the study's `Margins`, its label-correlation function and its pass targets. X32a passes its declared 0.95 targets, so its sizes reproduce exactly. Add the rev 2.1 rules of section 5.2: the union-bound allocation constants, the robust reading (`robust_probability`, with its outlier test), clause (d) of the primary rule, `n_rule_fires`, the C6 coverage rule, the calibration rule's union over terms and its cap, the one-sided C5 cell probability, the bias-aware coverage half and the C4 joint-band term. Port them from `rev21_rules.py`. This is a refactor for X32a and needs no regeneration (CLAUDE.md). Add the new module to X32a's `StudyRecord` module list (`test_study_provenance.py` checks completeness). |
 | K9 | 0 | `tests/studies/ltmle_repeated_law.py` | Add: `tilt_functional(delta, horizon, *, history, absorbing, mechanisms)` (Theorem 3.1 by iterated conditional means over the paths); `tilt_counterfactual(delta, horizon)` (forward composition); `ipsi_eif(delta, horizon, *, reference)` (telescoped form) and `ipsi_eif_sd`; `ipsi_limit(delta, horizon, *, m_kind, pi_kind, omega_one)` (population limit of the one-step estimator); `ipsi_plug_in_limit`; `sdr_limit(plan, horizon, q, g)` and `sdr_plug_in_limit(plan, horizon, key)`. Port them from `ipsi_law_check.py`, `ipsi_limits.py`, `sdr_limits.py` and the rev 2 probes. Fast tests pin every value used below. |
 | K10 | 0 | `tests/discrete_law_repeated.py` | Add `RepeatedLaw.tilt_functional(delta, horizon)` on the cell probabilities (so the complex-step Gateaux derivative applies), `tilt_counterfactual_value` by forward composition, the known-mechanism tables the witnesses declare, and the E2, E2b, E6 and N9 law-side values of `exact_witnesses.py`. |
-| K11 | A, B | study modules (section 5) | PR A: `tests/studies/canonical_ipsi_repeated.py`, `tests/studies/ipsi_repeated_properties.py`, `tests/canonical/ipsi_repeated/`. PR B: `tests/studies/canonical_sdr_repeated.py`, `tests/studies/sdr_repeated_properties.py`, `tests/canonical/sdr_repeated/` with `regenerate.py` run under `--defer-reference`. Register both in the study registry and add their rows to the implementation validation grid. |
+| K11 | A, B | study modules (section 5) | PR A: `tests/studies/canonical_ipsi_repeated.py`, `tests/studies/ipsi_repeated_properties.py`, `tests/canonical/ipsi_repeated/`. PR B: `tests/studies/canonical_sdr_repeated.py`, `tests/studies/sdr_repeated_properties.py`, `tests/canonical/sdr_repeated/` with `regenerate.py` run under `--defer-reference`, or under the declared fallback of section 10 if that flag is not on `main`. Register both in the study registry and add their rows to the implementation validation grid. |
 | K12 | C | R | `tests/canonical/lmtp_sdr_repeated_adapter.R` (new) sources `lmtp_sdr_adapter.R` unchanged, so the gated hash of `longitudinal-sdr` does not move. It adds `SL.cellmeans.outcomes`, which keys on the design columns named `^Y[0-9]+$` and `^A[0-9]+$` and returns `NA` on an unseen cell, through the same `run_ensemble` dispatch. `tests/canonical/longitudinal_repeated_sdr_runner.R` (new) calls `lmtp_sdr_with_folds` once per `(plan, horizon)` on the truncated frame. The container is `tests/canonical/lmtp_crossfit/Dockerfile`, unchanged. |
 
 ## 4. Witnesses and mutation controls (fast tier)
@@ -219,9 +240,9 @@ saturated at node 1, and a correction at `h = 1` is zero in sample. The sampled 
 | W16 | 0 | same (new) | On `T2_CONTINUOUS`, a level of `E[Y_2^d]` outside `[0, 1]` but inside `[-0.5, 2.0]` warns, and names the range `[0, 1]` (padded when derived). Built directly on `_warn_parameter_space` with constructed estimates and the exact panel. With declared `q_bounds`, the declared range is used. | F4. Fails under the pooled range. |
 | WR | A, B | `test_repeated_outcome_refusals.py` | Parametrize the `result` fixture over the three kinds: every survival functional, `view="survival"`, `incidence_total`, and an odds ratio on a continuous repeated outcome refuse with the X32a messages. | |
 | WC | 0, A | `test_repeated_outcome_study_route.py` (new) | `CausalStudy` on a repeated design. PR 0: `_sequential_methods` follows `REPEATED_OUTCOME_KINDS`, with the K2 reason. PR A: `IncrementalMean(horizons=[1, 3])` reports exactly those horizons and equals the direct `IPSI` fit. PR B: `RegimeMean(..., method="sdr")` equals the direct `SDR` fit. | F3, F5. |
-| WN | 0 | `test_repeated_sizing.py` (new) | Each declared `n` rule (section 5.2) fires, at zero bias, with a one-sided 95% Clopper-Pearson upper bound of at most 0.05. The test draws 2,000 seeded pilots under the study's influence-curve correlations, at the declared pilot size, and applies the rule. 0 fires bound the rate at 1.5e-3, and 2 fires at 3.1e-3 (`bounds.py`). A second case puts every cell at a common bias of 0.15 and requires the rule to fire with probability at least 0.95 (observed 0.98 to 1.00). | H1 item 4. Rev 1's rule fails the first case (0.986). |
-| WA | 0, A, B | same | The allocation: the product of the shares is at least 0.95. Each declared size meets its share at its pinned pilot, and P2 and P5 pin 4,000 draws per arm. Each discrimination check passes with probability at least `1 − 0.001/k` at its size (`k` = 74 for `SDR`, 55 for `IPSI`). | M4. Extends X32a's `test_every_control_is_powered`. |
-| WP | B | `test_sdr_repeated_method_study.py` | The parity test of `repeated-outcome-sdr` skips while the registry holds the study as "comparator pending", and its skip reason names that state. The Python truth gates run in full. | H2. PR C removes the pending state, and the parity test then runs. |
+| WN | 0 | `test_repeated_sizing.py` (new) | Each declared `n` rule (section 5.2), the C6 coverage rule included, fires at zero bias with a one-sided 95% Clopper-Pearson upper bound of at most 0.05. The test draws 2,000 seeded pilots under the study's influence-curve correlations, at the declared pilot size, and applies the rule. 0 fires bound the rate at 1.5e-3, and 2 fires at 3.1e-3 (`bounds.py`). Power cases, each required to fire with probability at least 0.95: every cell at a common bias of 0.15 (observed 0.991 to 1.000); one cell at 0.20 with the rest unbiased (review C2; observed 0.999 to 1.000); for C6, a common bias of 0.50 (observed 1.000). | H1 item 4 and review C2. Rev 1's rule fails the first case (0.986). Rev 2's pooled rule fails the one-cell case (0.151 `IPSI`, 0.329 `SDR`, `escalation_rule.py`). |
+| WA | 0, A, B | same | The allocation: the failure shares sum to at most 0.05. Each declared size meets its share at its pinned pilot, and P2 and P5 pin 8,000 draws per arm. With every C6 pilot ratio pinned at 0.95 (8,000 draws, the other arms at 1), the calibration rule returns 50,000 and marks the cap, and the study module then runs at 50,000 and reads the gate. At 0.96 it returns 23,200 with the budget met (`calibration_cap_pinned.py`). Each discrimination check passes with probability at least `1 − 0.001/k` at its size (`k` = 74 for `SDR`, 55 for `IPSI`). | M4. Extends X32a's `test_every_control_is_powered`. |
+| WP | B | `test_sdr_repeated_method_study.py` | The parity test of `repeated-outcome-sdr` skips while the registry holds the study as "comparator pending", and its skip reason names that state. The Python truth gates run in full. Under the section 10 fallback, PR B declares no parity test, and PR C adds it. | H2. PR C removes the pending state, and the parity test then runs. |
 
 ### 4.2 Mutation controls
 
@@ -291,86 +312,75 @@ The IPSI truths at `h = 1, 2, 3`:
 calibration SE ratio band [0.93, 1.07], calibration coverage band [0.92, 0.98], confidence
 level 0.99.
 
-**Allocation (M4).** One study passes when every gated verdict passes. The instruments draw
-disjoint seed streams, so the study's pass probability is at least the product of the
-instrument probabilities. Rev 1 sized three instruments to 0.95 each. On X32a's pinned numbers
-that product is 0.95 × 0.9523 × 0.961 = 0.869 (`allocation.py`). Rev 2 declares the shares
-before any pilot.
+**Allocation (M4, rev 2.1).** One study passes when every gated verdict passes. Some verdicts
+share rows: a control's discrimination check and its limit check, the primary's coverage clause
+and bias clause, and C4 and C1. So rev 2.1 allocates failure probability by the union bound,
+which holds under any dependence. Rev 1 sized three instruments to 0.95 each, and on X32a's
+pinned numbers the product of those is 0.869 (`allocation.py`). The shares are declared before
+any pilot.
 
-| instrument | verdicts | share | rule |
+| instrument | verdicts | failure share | rule |
 | --- | --- | --- | --- |
-| discrimination | every control that must miss its truth, every paired displacement, the derived calibration controls, the C4 pointwise control | 0.999 in all. Each of `k` checks must pass with probability at least `1 − 0.001/k` (Bonferroni, valid under any dependence). `k` = 74 for `SDR` and 55 for `IPSI`. | WA checks each at its size. The smallest gap is 0.73 EIF-SE (`SDR` N2 `always_t3`, `n = 2,000`), and every check passes with probability 1 to double precision at the planning sizes (`allocation.py`). |
-| primary | bias gate and coverage floor of every Python primary cell | `s = (0.95 / 0.999)^{1/3} = 0.98338`, split equally: coverage clause 0.99165, bias clause 0.99165 | `primary_replicates` rev 2 and the `n` rule below |
-| calibration | C1, C3, C6, `SDR` C5 (one-sided), C4 joint band | 0.98338 | `calibration_replicates` rev 2 |
-| property bias checks | every positive cell around its truth and every control around its own limit | 0.98338; each of `F` families `0.98338^{1/F}` (`F` = 6 for `SDR`, 3 for `IPSI`) | `property_bias_replicates` |
-| study | all of the above | 0.999 × 0.98338³ = 0.95000 | WA |
+| discrimination | every control that must miss its truth, every paired displacement, the derived calibration controls, the C4 pointwise control | 0.001 in all. Each of `k` checks fails with probability at most `0.001/k`. `k` = 74 for `SDR` and 55 for `IPSI`. | WA checks each at its size. The smallest gap is 0.73 EIF-SE (`SDR` N2 `always_t3`, `n = 2,000`). Every check passes with probability 1 to double precision at the rev 2.1 planning sizes, with the `SDR` N1 gap at 11.9 EIF-SE (`allocation.py`). |
+| primary | bias gate and coverage floor of every Python primary cell | `d = 0.049/3 = 0.016333`: the coverage clause `d/2` and the bias clause `d/2` (share 0.991833 each) | `primary_replicates` rev 2.1 and the `n` rule below |
+| calibration | C1, C3, C6, `SDR` C5 (one-sided), C4 joint band | `d`, as the sum of the failure probabilities of the terms | `calibration_replicates` rev 2.1 and its cap below |
+| property bias checks | every positive cell around its truth and every control around its own limit | `d`; each of `F` families `d/F` (share 0.997278 for `SDR`, `F` = 6; 0.994556 for `IPSI`, `F` = 3) | `property_bias_replicates` |
+| study | all of the above | `0.001 + 3d = 0.05` | WA |
 
-The split is equal because no pilot exists when it is declared, and every instrument then holds
-a larger share than in rev 1. The lmtp rows of PR C are outside the merge gate. They pair with the
-cleverly rows to 1e-10, and the primary rule keeps `implementations=2`, so the same `R` sizes them.
+The split is equal because no pilot exists when it is declared. Inside one arm or group, X32a's
+pooled reading stays: its docstring treats the product over cells that share a fit as a lower
+bound. The union bound replaces only the products across parts. The planning sizes do not move
+(`allocation.py`). The lmtp rows of PR C are outside the merge gate. They pair with the cleverly
+rows to 1e-10, and the primary rule keeps `implementations=2`, so the same `R` sizes them.
 
 **Sizes.** The rules of `tests/studies/repeated_sizing.py` (K8) apply to pilots on the stream
 `stream_seed(STUDY, "pilot", ...)`. No published cell reads that stream.
 
-- Primary (`primary_replicates` rev 2): the smallest multiple of 400 such that
+- Primary (`primary_replicates` rev 2.1): the smallest multiple of 400 such that
   (a) a cell at standardized bias 0.15 passes the bias gate with probability ≥ 0.90;
   (b) each cell passes its coverage floor with probability ≥ 0.99 at coverage 0.93;
   (c) the product of the coverage-floor pass probabilities over every cell and implementation,
-  each cell at the one-sided 80% lower bound of its pilot coverage, is ≥ 0.99165; and
-  (d) the pooled predictive probability that every bias gate passes is ≥ 0.99165. Clause (d)
-  reads the pilot biases with X32a's pooled reading: one group per scenario, pilot-noise
-  covariance equal to the influence-curve correlation divided by the pilot size, and `τ` at its
-  80% upper bound (`heterogeneity_bound`).
+  each cell at the one-sided 80% lower bound of its pilot coverage, is ≥ 0.991833; and
+  (d) the robust reading below gives a probability ≥ 0.991833 that every bias gate passes.
   Clauses (a) and (b) need no pilot, and together they set a floor of 2,400 (`rerun_sizing.out`:
   coverage floor 0.9964 at 2,400 against 0.9857 at 2,000).
-- Calibration (`calibration_replicates` rev 2): the smallest multiple of 400 whose pooled
-  predictive family-wise pass probability is ≥ 0.98338. Each arm is a group, and `τ` sits at its
-  80% upper bound. Two changes to X32a's reading: the coverage half reads the Wald coverage at
-  the cell's pilot SE ratio `r` and pilot standardized bias `b`,
-  `c(r, b) = Φ(1.96 r − b) − Φ(−1.96 r − b)`, and the C4 joint band enters as one more cell
-  (exact interval inside [0.92, 0.98] at the band's pilot joint coverage).
-  The calibration pilots P2 and P5 draw 4,000 per arm. The reason is the feasibility table below.
+- Calibration (`calibration_replicates` rev 2.1): the smallest multiple of 400 at which the sum
+  over the terms of the predictive failure probability is ≤ `d`. Each arm is a term, read with
+  X32a's pooled reading and `τ` at its 80% upper bound from every arm. The C4 joint band is one
+  more term (exact interval inside [0.92, 0.98] at the band's pilot joint coverage). The coverage
+  half reads the Wald coverage at the cell's pilot SE ratio `r` and pilot standardized bias `b`,
+  `c(r, b) = Φ(1.96 r − b) − Φ(−1.96 r − b)`. The cap is declared below.
 - Properties (`property_bias_replicates`): X32a's rule, with `τ` read from every family of the
-  study together, at the family share `0.98338^{1/F}`.
+  study together, at the family share `1 − d/F`.
 
-**Calibration feasibility (M4).** The calibration rule stops at 50,000 replicates. Past that cap,
-no `R` meets the share, and a diagnosis follows. The pilot's own noise limits the predictive
-probability, so a small pilot can stop the rule even when every SE ratio is exactly 1. The
-declared criterion matches the `n` rule's: an exactly calibrated study reaches the cap with
-probability at most 0.05. The table reads X32a's calibration rule on the X32a law, with every SE
-ratio exactly 1, `τ` at its 80% bound from every arm, and 1,000 seeded pilots per row.
-`IPSI` reads C1, C3 and C6 with Kim's influence-curve correlations. `SDR` reads the two-sided
-arms C1, C3 and C6 with X32a's correlations. The one-sided C5 arm is easier and is left out.
-The rev 2 C4 cell and the bias-aware coverage half are also left out. At zero bias the coverage
-half is X32a's.
-
-| study | pilot per arm | P(`R` > 50,000) | P(`R` ≤ 12,000) | median `R` | pilot CPU-h | source |
-| --- | --- | --- | --- | --- | --- | --- |
-| `IPSI` | 2,000 | 0.243 | 0.396 | 16,000 | 7.1 | `calibration_pilot.py` |
-| `IPSI` | 4,000 | 0.008 (bound 0.014) | 0.892 | 8,000 | 14.2 | same, `bounds.py` |
-| `IPSI` | 6,000 | 0.001 | 0.987 | 8,000 | 21.3 | same |
-| `SDR` | 2,000 | 0.182 | 0.521 | 12,000 | 3.6 | same |
-| `SDR` | 4,000 | 0.012 (bound 0.019) | 0.916 | 8,000 | 7.2 | same, `bounds.py` |
-| `SDR` | 6,000 | 0.000 | 0.988 | 8,000 | 10.7 | same |
-
-The grid steps by 4,000 replicates, so the medians are coarse. The 2,000-draw rows fail the
-criterion. X32a's own share of 0.95 does not rescue them: P = 0.115 on the `IPSI` arms
-(`calibration_h0.py`).
-The 4,000-draw pilot meets it. It also lowers the median `R` from 16,000 to 8,000 (`IPSI`) and
-from 12,000 to 8,000 (`SDR`), and one calibration replicate costs as much as one pilot draw
-(`budget.py`). The 6,000-draw pilot adds 7.1 (`IPSI`) and 3.5 (`SDR`) CPU-h for a further
-reduction of about 0.01. X32b declares 4,000 draws per calibration arm. WA pins the
-pilot size.
-
-**The `n` rule (H1, declared before any pilot).** One rule serves every declared `n` escalation.
+**The robust reading (review C2, declared before any pilot).** Clause (d) and every `n` rule read the
+pilot biases this way.
 
 | item | declaration |
 | --- | --- |
-| statistic | The pooled predictive probability that every bias check of the group passes at `R_ref = 2,400` replicates: X32a's `pooled_pass_probability` with the cell probability `bias_equivalent_probability(·, 2,400)`. The primary reads clause (d). A property family reads its own group with the study-wide `τ`. `IPSI` C6 reads its arm with `τ` from every calibration arm. |
-| fires | when the statistic is below the group's share: 0.99165 for a primary, `0.98338^{1/F}` for a property family, `0.98338^{1/4}` for C6 |
+| pooled reading | X32a's: one group per scenario (primary) or per family (property). Pilot-noise covariance is the influence-curve correlation divided by the pilot size. `τ` is the 80% upper bound (`heterogeneity_bound`), read from the primary's two scenarios together, or from every property family of the study together. |
+| outlier test | In each judged group, the candidate is the cell with the largest \|`b_i` − mean of the other cells\| in pilot-noise units. Its standardized residual uses the residual's pilot-noise variance plus `τ_{−i}²(1 + 1/(m − 1))`, with `τ_{−i}` re-read without the candidate. The candidate is an outlier when the residual exceeds `Φ^{-1}(1 − 0.01/(2m))` for a group of `m` cells (two-sided, Bonferroni, level 0.01 per group). |
+| outlier reading | An outlier leaves the pooled reading and is read alone: its true bias is `N(b_i, σ_i²)`, with `σ_i²` its own pilot-noise variance and no pooling. |
+| probability | 1 minus the pooled failure probability of the remaining cells (`τ` re-read without the outliers) minus each outlier's own failure probability (union bound). With no outlier it is X32a's pooled reading. |
+| code | `rev21_rules.robust_probability`, ported to K8 |
+
+The pooled reading assumes exchangeable cells. One outlying cell moves the group mean and `τ`
+only a little, so rev 2's rule fired with P = 0.163 on one `IPSI` primary cell at 0.20, and the
+gate then failed at 2,400 with P = 0.55 (confirmation review, `single_cell.py`). A per-cell
+clause without the outlier test was tried and rejected. It reads the maximum of 30 noisy cells as
+a bias. It fired with P = 0.81 at a common bias of 0.08 and 1.00 at 0.10 (`IPSI` primary,
+`n_rule_unpooled_rejected.py`), where every cell passes at 2,400 with P > 0.9999.
+
+**The `n` rule (H1 and review C2, declared before any pilot).** One rule serves every declared `n`
+escalation of a bias check: the primaries, N1 and `IPSI` N2. C6 has its own rule (below).
+
+| item | declaration |
+| --- | --- |
+| statistic | The robust reading's probability that every bias check of the group passes at `R_ref = 2,400` replicates, with the cell probability `bias_equivalent_probability(·, 2,400)`. The primary reads clause (d). A property family is the judged group, and every family of the study feeds `τ`. |
+| fires | when the statistic is below the group's share: 0.991833 for a primary, `1 − d/F` for a property family |
 | action | `n` doubles, and the pilot repeats on fresh pilot seeds. Two doublings at most. If the rule still fires, the cause is a defect or a wrong `n` argument: a diagnosis follows, and nothing is declared. |
 | why `R_ref = 2,400` | It is the pilot-free floor of clauses (a) and (b). A bias check passes more often as `R` grows when the true bias is below 0.25, so a rule that holds at 2,400 holds at every larger `R`. |
-| pilot size | 2,000 draws per scenario or family. C6 reads the calibration pilot P5, which draws 4,000 per arm (calibration feasibility, above). |
+| pilot size | 2,000 draws per scenario or family |
 | fast test | WN (section 4.1) |
 
 Firing probability, every cell exactly unbiased, two independent scenarios for a primary:
@@ -378,42 +388,131 @@ Firing probability, every cell exactly unbiased, two independent scenarios for a
 | rule | pilot | P(fire), 0 bias | source |
 | --- | --- | --- | --- |
 | rev 1: 80% bound of any \|bias\| > 0.10 | 400 | 0.986 | `rerun_escalation.out` |
-| `IPSI` primary, rev 2 | 2,000 | 0 of 20,000 (bound 1.5e-4) | `escalation_rule.py`, `bounds.py` |
-| `IPSI` primary, rev 2 | 400 | 0.2006 | `escalation_rule.py` |
-| `SDR` primary, rev 2 | 2,000 | 0 of 20,000 (bound 1.5e-4) | `escalation_rule.py` |
-| `SDR` primary, rev 2 | 400 | 0.1666 | `escalation_rule.py` |
-| `IPSI` N1, rev 2, `τ` joint | 2,000 | 0.0004 (bound 7.2e-4) | `escalation_property.py`, `bounds.py` |
-| `IPSI` N2, rev 2, `τ` joint | 2,000 | 0.0003 (bound 5.9e-4) | same |
-| `SDR` N1, rev 2, `τ` joint | 2,000 | 0 of 20,000 (bound 1.5e-4) | same |
-| `IPSI` C6, rev 2, `τ` joint | 2,000 | 0 of 10,000 | `c6_rule.py` |
-| `IPSI` C6, rev 2, `τ` joint, declared P5 | 4,000 | 0 of 10,000 | `c6_rule_pilot4000.py` |
-| property families at 400 draws, `τ` joint | 400 | 0.16 to 0.63 | `escalation_property.py` |
-| property families, `τ` per family | 2,000 | 0.0022 to 0.1090 | `escalation_rule.py` |
+| `IPSI` primary, rev 2.1 | 2,000 | 0 of 20,000 (bound 1.5e-4) | `n_rule.py`, `bounds.py` |
+| `SDR` primary, rev 2.1 | 2,000 | 0 of 20,000 (bound 1.5e-4) | same |
+| `IPSI` N1, rev 2.1 | 2,000 | 0.0006 (bound 9.7e-4) | same |
+| `IPSI` N2, rev 2.1 | 2,000 | 0.0006 (bound 9.7e-4) | same |
+| `SDR` N1, rev 2.1 | 2,000 | 0 of 20,000 (bound 1.5e-4) | same |
+| primaries, rev 2 pooled rule | 400 | 0.2006 (`IPSI`), 0.1666 (`SDR`) | `escalation_rule.py` |
+| property families at 400 draws, rev 2, `τ` joint | 400 | 0.16 to 0.63 | `escalation_property.py` |
+| property families, rev 2, `τ` per family | 2,000 | 0.0022 to 0.1090 | `escalation_rule.py` |
 
-The last two rows are the options the plan rejects. A small family read alone gives a noisy `τ`
+The last three rows are options the plan rejects. A small family read alone gives a noisy `τ`
 bound, and a 400-draw pilot gives noisy means, and both fire the rule on noise. So every property
 family pilots 2,000 draws, and `τ` is read from the whole study, as X32a's property rule reads it.
+The outlier test flags a cell in at most 0.0015 of the zero-bias and common-bias pilots
+(`n_rule.py`).
 
-Firing probability when every cell of the group shares a true bias. The pilots draw 2,000, and C6
-reads its declared 4,000-draw pilot P5 (`c6_rule_pilot4000.py`):
+Firing probability when every cell of the group shares a true bias, 2,000-draw pilots
+(`n_rule.py`):
 
-| common bias | `IPSI` primary | `SDR` primary | `IPSI` N1 | `IPSI` N2 | `SDR` N1 | `IPSI` C6 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 0.05 | 0.002 | 0.003 | 0.014 | 0.019 | 0.000 | 0.000 |
-| 0.08 | 0.056 | 0.041 | 0.158 | 0.156 | 0.042 | 0.002 |
-| 0.10 | 0.311 | 0.264 | 0.471 | 0.461 | 0.295 | 0.052 |
-| 0.12 | 0.822 | 0.753 | 0.814 | 0.770 | 0.793 | 0.481 |
-| 0.15 | 1.000 | 1.000 | 0.998 | 0.982 | 1.000 | 1.000 |
+| common bias | `IPSI` primary | `SDR` primary | `IPSI` N1 | `IPSI` N2 | `SDR` N1 |
+| --- | --- | --- | --- | --- | --- |
+| 0.05 | 0.002 | 0.002 | 0.023 | 0.021 | 0.002 |
+| 0.08 | 0.061 | 0.056 | 0.165 | 0.177 | 0.044 |
+| 0.10 | 0.341 | 0.286 | 0.490 | 0.474 | 0.311 |
+| 0.12 | 0.857 | 0.778 | 0.851 | 0.776 | 0.816 |
+| 0.15 | 1.000 | 1.000 | 0.998 | 0.991 | 1.000 |
 
-One primary cell alone at bias 0.20 fires the rule with P = 0.151 (`IPSI`) and 0.329 (`SDR`), and
-at 0.25 with P = 0.854 and 0.944 (`escalation_rule.py`). The rule therefore moves `n` for a bias
-that threatens the gate at 2,400 replicates, and not for pilot noise. The C6 column fires less at
-0.08 to 0.12 than at 2,000 draws (0.064, 0.294, 0.726, `c6_rule.py`). The larger pilot narrows
-the predictive spread, so a bias of 0.10 then reads as a bias that passes at 2,400 replicates.
+Firing probability when one cell carries the bias and the rest are unbiased, and the probability
+that the rule stays quiet and the bias gate then fails at 2,400 (union bound over cells,
+`n_rule.py`):
 
-The C6 rule reads biases only. A common C6 SE ratio of 0.93 to 0.96 fires it with P = 0.000
-(`c6_rule.py`). Such a shortfall is a calibration failure: the calibration gate reads it, and the
-red-cell route applies, as for any arm.
+| one cell at | `IPSI` primary: fire, quiet and red | `SDR` primary: fire, quiet and red | `IPSI` N1 | `IPSI` N2 | `SDR` N1 |
+| --- | --- | --- | --- | --- | --- |
+| 0.10 | 0.134, 0.0000 | 0.136, 0.0000 | not run | not run | not run |
+| 0.12 | 0.392, 0.0000 | 0.406, 0.0000 | not run | not run | not run |
+| 0.13 | 0.571, 0.0002 | 0.575, 0.0002 | not run | not run | not run |
+| 0.15 | 0.864, 0.0014 | 0.848, 0.0015 | 0.896, 0.0010 | 0.893, 0.0011 | 0.948, 0.0005 |
+| 0.18 | 0.994, 0.0013 | 0.990, 0.0021 | not run | not run | not run |
+| 0.20 | 1.000, 0.0000 | 0.999, 0.0006 | 1.000, 0.0000 | 1.000, 0.0000 | 1.000, 0.0000 |
+| 0.25 | 1.000, 0.0000 | 1.000, 0.0000 | not run | not run | not run |
+| two correlated cells at 0.20 | 0.9995, 0.0005 | 0.9985, 0.0015 | not run | not run | not run |
+
+What the tables show (review C7):
+
+- In every simulated pattern, the probability that the rule stays quiet and a bias gate then
+  fails at 2,400 is at most 0.0021. That is below the bias clause's share of failure, 0.0082.
+- The rule fires on biases that pass at 2,400. At a common bias of 0.10 it fires with P = 0.34
+  (`IPSI` primary), 0.29 (`SDR` primary) and 0.49 (`IPSI` N1), although every cell then passes
+  with P > 0.99999 (`n_rule.out`). One primary cell at 0.10 or 0.12 fires it with P = 0.13 to 0.41. The
+  predictive reading prices the pilot's noise. That costs one doubling of `n` and no gate risk.
+- One cell at 0.15 fires it with P = 0.85 to 0.95. That is the share at work: a cell at 0.15 fails
+  the gate at 2,400 with P = 0.0101 by itself (`bias_pass` in `n_rule.out`), more than 0.0082.
+
+**Calibration cap (review C1, declared before P2 and P5).** The calibration rule searches `R` up to
+50,000. If no `R` meets the budget, the run uses `R = 50,000`, and the gate gives the verdict.
+Reaching the cap is not a diagnosis. Only a red verdict leads to a diagnosis, by the red-cell
+route below.
+
+The gate accepts any SE ratio inside [0.93, 1.07]. The predictive rule cannot exclude the band's
+edge when the true ratio sits a few hundredths from 1, so it reaches the cap even when the gate
+would pass. At the cap, one cell at a true ratio of 0.96 fails its gate with P = 1.4e-13, and one
+at 0.95 with P = 2.2e-5 (`calibration_cap.py`). Rev 2 said that a C6 ratio of 0.93 to 0.96 is a
+calibration failure. That was wrong: the gate passes a ratio of 0.96, and the rule alone sent it
+to diagnosis (confirmation review, `calibration_offset.py`).
+
+The table reads the rev 2.1 rule with the cap, on the X32a law, at bias 0, for 400 seeded pilots
+per row (`calibration_cap.py IPSI`, `calibration_cap.py SDR`). `IPSI` reads C1, C3 and C6 with Kim's
+influence-curve correlations, and `SDR` reads C1, C3 and C6 with X32a's. The C4 term and `SDR`'s
+one-sided C5 are left out, because they pass more easily than a two-sided arm. P(red) is the mean
+over pilots of the union bound, over the gated cells, of the probability that a cell fails its
+gate at the chosen `R`. The cost is the pilot plus the expected run, in CPU-h.
+
+| true SE ratios | `IPSI` P(cap), P(red), cost: pilot 8,000 | pilot 4,000 | `SDR` P(cap), P(red), cost: pilot 8,000 | pilot 4,000 |
+| --- | --- | --- | --- | --- |
+| every ratio 1 | 0.000, 0.0006, 46.9 | 0.005, 0.0001, 44.0 | 0.000, 0.0009, 23.1 | 0.003, 0.0001, 20.2 |
+| C6 at 0.95, others 1 | 0.940, 0.0047, 202.6 | 0.965, 0.0049, 189.6 | 0.877, 0.0038, 100.6 | 0.943, 0.0031, 95.0 |
+| C6 at 0.96 | 0.410, 0.0043, 160.2 | 0.748, 0.0043, 172.8 | 0.333, 0.0048, 75.3 | 0.637, 0.0036, 82.4 |
+| C6 at 0.97 | 0.060, 0.0044, 93.5 | 0.352, 0.0027, 123.8 | 0.048, 0.0055, 42.4 | 0.268, 0.0035, 56.1 |
+| C6 at 0.98 | 0.000, 0.0035, 59.6 | 0.105, 0.0011, 75.5 | 0.003, 0.0049, 28.8 | 0.060, 0.0022, 31.8 |
+| C6 at 1.03 | 0.083, 0.0072, 101.3 | 0.383, 0.0055, 127.7 | 0.040, 0.0057, 48.3 | 0.338, 0.0040, 62.8 |
+| C6 at 1.05 | 0.920, 0.0092, 202.4 | 0.960, 0.0083, 189.4 | 0.910, 0.0053, 101.9 | 0.955, 0.0043, 95.5 |
+| every ratio 0.96 | 0.630, 0.0004, 184.5 | 0.890, 0.0003, 187.6 | 0.525, 0.0002, 89.0 | 0.855, 0.0000, 93.3 |
+| every ratio 1.04 | 0.770, 0.0001, 196.5 | 0.963, 0.0000, 190.3 | 0.765, 0.0002, 97.5 | 0.930, 0.0000, 94.9 |
+| X32a's pilot ratios, half their spread around 1 | | | 0.000, 0.0015, 28.0 | 0.045, 0.0006, 31.4 |
+| X32a's pilot ratios (0.974 to 1.028) | | | 0.600, 0.0000, 86.7 | 0.672, 0.0003, 82.6 |
+| C6 at 0.94 or 1.06 | 1.000, 1.0000 (bound) | same | 1.000, 1.0000 (bound) | same |
+
+Declared claim: for every simulated truth with every SE ratio in [0.95, 1.05], a correct
+implementation goes red with P ≤ 0.0092, inside the calibration budget `d` = 0.016333. A ratio
+within 0.02 of the band's edge is outside the claim. At `R = 50,000` the 99% interval of the SE
+ratio has a half-width of 0.0081 times the ratio. So a cell at 0.94 fails with P = 0.215, and
+five such cells give a union bound above 1. That is the gate's resolution at the cap, and no
+`R` up to the cap changes it.
+
+Pilot size. Both pilot sizes meet the claim. The 8,000-draw pilot reaches the cap less often in
+every row. It costs less where the truth lies 0.02 to 0.04 from 1 (C6 at 0.96 to 0.98 and 1.03,
+and half of X32a's spread). It costs at most 13.0 CPU-h more where both pilots mostly reach the
+cap, and 2.9 more at ratio 1. Finite-sample Wald ratios lie off 1: X32a's pilot ratios span 0.974
+to 1.028. The larger pilot reads such a truth well enough to size `R` below the cap, so P2 and P5
+draw 8,000 per arm. If the rule reaches the cap, the calibration run costs 177.8 CPU-h for
+`IPSI` and 89.4 for `SDR` (`budget.py`).
+
+**The C6 `n` rule (review C3, declared before P5).** C6 has no bias gate. Its gates are the SE-ratio
+band and the coverage band. Rev 2 keyed C6's rule to the 0.25 bias margin at 2,400 replicates, so
+it fired on biases that no C6 gate fails: P = 0.481 at 0.12 and 1.000 at 0.15
+(`c6_rule_pilot4000.py`). Rev 2.1 keys the rule to the coverage band. A standardized bias `b`
+lowers the Wald coverage to `Φ(1.96 − b) − Φ(−1.96 − b)`. More replicates cure every bias at
+which that coverage lies inside the band, and the calibration rule prices it. Only a larger `n`
+cures a bias that fails the band at the cap.
+
+| item | declaration |
+| --- | --- |
+| statistic | The robust reading's probability that every C6 cell passes the coverage half of the gate at `R = 50,000`, at SE ratio 1 and the cell's own bias. C6 is the judged group, and the bias pilots of C1, C3 and C6 feed `τ`. |
+| fires | when the statistic is below `1 − d/4 = 0.995917` (`IPSI` has four calibration terms) |
+| action | as the `n` rule |
+| pilot | P5, 8,000 draws per arm |
+
+On this law, the coverage half at the cap passes with P = 0.5 at a bias of 0.481, and with
+P = 1.000 at 0.40 (`c6_coverage_rule.py`). Firing probability on 8,000-draw pilots:
+
+| C6 bias | 0 (10,000 pilots) | common 0.12 | common 0.30 | common 0.40 | common 0.45 | common 0.50 to 0.60 | one cell at 0.45 | one cell at 0.50 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| P(fire) | 0 | 0.000 | 0.000 | 0.002 | 0.975 | 1.000 | 0.808 | 1.000 |
+
+The C6 rule reads biases only. An SE ratio inside the band is not a failure. The calibration rule
+sizes `R` for it, up to the cap, and the gate reads it.
 
 **Coverage route.** If clause (c) needs more than 50,000 replicates, `n` doubles, as in X32a's P1
 route. A coverage shortfall of a fit falls with `n`, and replicates do not cure it.
@@ -454,7 +553,7 @@ evidence page and blocks nothing.
 | truth-gate necessity (L3) | The pairing learner's plug-in at `n = 12,000`, declared key `Y_{<t}`, misses the truth in 11 of 13 cells by more than 0.25 EIF-SE (`sdr_primary_necessity.py`): `never` −0.57, −1.24, −1.61 (`h = 1, 2, 3`); `always` +0.52, +1.00, +1.21; `always_vs_never` +0.76, +1.60, +2.02; `rule_vs_never` +0.87, +1.02 (`h = 2, 3`). The rule's means miss by −0.15 and −0.24, too small to count, and the pin test says so. A fit that skipped the correction would fail the bias gate in the 11 cells. A fast test pins all 13 values. Rev 1 cited the `(W, Y_{<t})` key, whose `h = 3` gaps are −0.45 and +0.29. |
 
 **Property families** (cleverly only, Python, cloud). `n = 8,000` for calibration, as X32a
-measured on this law. Every family pilots 2,000 draws (P2, P3).
+measured on this law. Every property family pilots 2,000 draws (P3). The calibration arms pilot 8,000 draws per arm (P2).
 
 | family | cells | fitted | role |
 | --- | --- | --- | --- |
@@ -478,10 +577,10 @@ horizon exactly.
 
 Planning sizes, X32a's pilots as proxies (`allocation.py`); the X32b pilots set the final counts:
 
-| instrument | rev 1 | rev 2 |
+| instrument | rev 1 | rev 2.1 (the same as rev 2) |
 | --- | --- | --- |
 | primary `R` | 2,400 | 2,400 when every cell's pilot coverage is ≥ 0.94; 3,600 at 0.935; 5,200 at 0.93 (26 cells, 2 implementations, 2,000-draw pilot) |
-| calibration `R` | 8,000 | 7,200 (C5 one-sided, C4 added). With C5 two-sided at the rev 2 share it would be 11,200. |
+| calibration `R` | 8,000 | 7,200 (C5 one-sided, C4 added, union over terms). With C5 two-sided it would be 11,600. These read X32a's 2,000-draw ratios; P2 draws 8,000. |
 | property sizes (X32a families) | 1,400, 1,600, 2,000, 2,800, 1,200, 1,200 | 1,800, 2,200, 3,200, 4,000, 1,600, 1,600 (double robustness, targeting, rule, repeated outcome, outcome history, full history) |
 
 ### 5.4 `longitudinal-repeated-ipsi` (PR A)
@@ -494,18 +593,18 @@ Planning sizes, X32a's pilots as proxies (`allocation.py`); the X32b pilots set 
 | plans and estimands | `Incremental(0.5)`, `Incremental(1.0)` (the natural course, reference), `Incremental(2.0)`; horizons 1 to 3. 15 estimands: 9 means and 6 contrasts against the natural course. |
 | learners | outcome `CellMeansBackoff`; treatment and censoring: X32a's GLM, correctly specified |
 | why `n = 8,000` and not X19's 24,000 | X19 S2 needed 24,000 because its `π` was saturated cell means. That gives a second-order bias of order (cells)/n, from the tilt's nonlinearity in `π̂`, and a large fallback-read mass. Here `π̂` and `ω̂` are parametric and correct, so the `(π̂ − π)^2` term is of order p/n with p ≈ 6. The `(π̂ − π)(m̂ − m)` term is the product of an `n^{-1/2}` error and a small one. On `BINARY` the saturated outcome fit reads its GLM backoff on 0.5% to 0.9% of node-3 rows at `n = 8,000` (`fallback_mass.py`). By single robustness, that backoff error enters only through the product term. The argument covers `BINARY`. On `CONTINUOUS` (C6) the mass is about three times larger (below). |
-| `n` rule (H1) | section 5.2, at the primary share, read on pilot P4 (2,000 draws per scenario). `n`: 8,000, then 16,000, then 32,000. At zero bias it fired 0 times in 20,000 pilots (`escalation_rule.py`). Rev 1's rule fired with P = 0.986 and would have driven `n` to 32,000. |
+| `n` rule (H1) | section 5.2, at the primary share, read on pilot P4 (2,000 draws per scenario). `n`: 8,000, then 16,000, then 32,000. At zero bias it fired 0 times in 20,000 pilots (`n_rule.py`). Rev 1's rule fired with P = 0.986 and would have driven `n` to 32,000. |
 | replicates | `primary_replicates` rev 2 with `implementations=1` from P4. Planning: 2,400 when every cell's pilot coverage is ≥ 0.94; 3,200 at 0.935; 4,800 at 0.93 (30 cells, `allocation.py`). |
 | gates | bias and coverage floor on every cell |
 | one-step necessity | Carried by the `single_robustness` family below. With a consistent `m`, the plug-in is consistent too, so the primary rows cannot show it. |
 
-**Property families.** Every family pilots 2,000 draws (P5, P6).
+**Property families.** Every property family pilots 2,000 draws (P6). The calibration arms pilot 8,000 draws per arm (P5).
 
 | family | cells | fitted | role |
 | --- | --- | --- | --- |
 | C1 `interval_calibration` | every label, `__in_sample`, `n = 8,000` | one fold, primary learners. Derived shrunken-SE and noise controls. | gated |
 | C3 | `*_t3__crossfit` (5 labels: 3 means, 2 contrasts) | five folds | gated |
-| C6 | `*_t3__continuous` | X32a `CONTINUOUS`, `q_bounds = (0, 1)`. On this law the node-3 key has 432 history-arm cells, and the fallback-read mass at `n = 8,000` is 2.1% (`δ = 0.5`) and 1.9% (`δ = 2`) in sample, against 0.5% to 0.9% on `BINARY` (`rerun_fallback_continuous.out`). P5 reports the realized mass. The `n` rule applies to the arm's biases, with `τ` from every calibration arm. | gated |
+| C6 | `*_t3__continuous` | X32a `CONTINUOUS`, `q_bounds = (0, 1)`. On this law the node-3 key has 432 history-arm cells, and the fallback-read mass at `n = 8,000` is 2.1% (`δ = 0.5`) and 1.9% (`δ = 2`) in sample, against 0.5% to 0.9% on `BINARY` (`rerun_fallback_continuous.out`). P5 reports the realized mass. C6 carries the coverage-keyed `n` rule of section 5.2. | gated |
 | C5 | `*_t3__crossfit_boosted` | booster outcome | reported (section 5.6) |
 | C4 `simultaneous_coverage` | `all_reported` (15) | C1 band and the pointwise joint control | gated |
 | `small_sample_calibration` | C1 and C6 at `n = 2,000` | | reported |
@@ -543,7 +642,7 @@ C5 in the module table and the 28 gated calibration cells). Its pilot SE ratios 
 1.0279, slightly conservative, as the projection argument predicts. X32b applies the reading that
 the theory licenses to its new arms. A conservative arm can fail the two-sided band's upper end
 at a larger `R` with a correct implementation. On X32a's pilot ratios, the two-sided C5 arm at the
-rev 2 share would raise the calibration `R` from 7,200 to 11,200 (`allocation.py`). X32b does not
+rev 2.1 shares would raise the calibration `R` from 7,200 to 11,600, with the C4 term included (`allocation.py`). X32b does not
 change X32a's study. Section 11 records the point for X32a.
 
 ### 5.7 Pilots
@@ -551,10 +650,10 @@ change X32a's study. Section 11 records the point for X32a.
 | pilot | study | PR | what | size | sets |
 | --- | --- | --- | --- | --- | --- |
 | P1 | SDR | B | primary, cleverly side, cloud | 2,000 per scenario | the `n` rule; `PRIMARY_REPLICATES` |
-| P2 | SDR | B | C1, C3, C5, C6, with C4 read from C1 | 4,000 per arm | `CALIBRATION_REPLICATES` |
+| P2 | SDR | B | C1, C3, C5, C6, with C4 read from C1 | 8,000 per arm | `CALIBRATION_REPLICATES`, or the cap |
 | P3 | SDR | B | every property family | 2,000 per family | each family's size; the N1 `n` rule |
 | P4 | IPSI | A | primary, both scenarios | 2,000 per scenario | the `n` rule; `PRIMARY_REPLICATES` |
-| P5 | IPSI | A | C1, C3, C6, with C4 read from C1; the C6 fallback mass | 4,000 per arm | `CALIBRATION_REPLICATES`; the C6 `n` rule |
+| P5 | IPSI | A | C1, C3, C6, with C4 read from C1; the C6 fallback mass | 8,000 per arm | `CALIBRATION_REPLICATES`, or the cap; the C6 `n` rule |
 | P6 | IPSI | A | every property family | 2,000 per family | each family's size; the N1 and N2 `n` rules |
 | P0 | SDR | C | lmtp timing on the owner's machine | 5 replicates at `n = 12,000` | the parallel plan of the R phase |
 
@@ -572,21 +671,23 @@ of sections 5.3 and 5.4. The rules set the final counts (`budget.py`).
 
 | phase | where | CPU-h |
 | --- | --- | --- |
-| SDR pilots P1, P2, P3 | cloud | 1.7 + 7.2 + 2.3 |
+| SDR pilots P1, P2, P3 | cloud | 1.7 + 14.3 + 2.3 |
 | SDR primary, cleverly side (`R` = 2,400, `n` = 12,000) | cloud | 2.0 |
 | SDR C1, C3, C5, C6 (`R` = 7,200) and small-sample arms | cloud | 12.9 + 0.2 |
 | SDR property families | cloud | 3.2 |
-| SDR total, Python | cloud | 29.3 |
-| IPSI pilots P4, P5, P6 | cloud | 6.1 + 14.2 + 5.5 |
+| SDR total, Python | cloud | 36.5 |
+| IPSI pilots P4, P5, P6 | cloud | 6.1 + 28.4 + 5.5 |
 | IPSI primary (`R` = 2,400, `n` = 8,000) | cloud | 7.3 |
 | IPSI C1, C3, C6 (`R` = 8,800) | cloud | 31.3 |
 | IPSI C5 and small-sample arms (reported, 2,000 each) | cloud | 3.9 |
 | IPSI property families | cloud | 8.2 |
-| IPSI total, Python | cloud | 76.4 |
+| IPSI total, Python | cloud | 90.6 |
 | PR C: P0, G1r and the lmtp phase (`R` = 2,400 × 18 calls at 1 to 3 s) | owner's machine | 12 to 36 |
 
-Rev 1 planned about 69 CPU-h of Python for both studies. Rev 2 plans 105.7. The 2,000-draw pilots,
-the 4,000-draw calibration pilots, the larger property sizes and N1 at 8,000 add the difference.
+Rev 1 planned about 69 CPU-h of Python for both studies. Rev 2.1 plans 127.1. The 2,000-draw pilots,
+the 8,000-draw calibration pilots, the larger property sizes and N1 at 8,000 add the difference.
+If the calibration rule reaches its cap, the calibration run costs 177.8 CPU-h (`IPSI`) or 89.4
+(`SDR`) in place of 31.3 or 12.9.
 If the `IPSI` primary `n` rule fires once, P4 and the primary at `n = 16,000` cost 30.7 CPU-h in
 place of 13.4 at `n = 8,000`. If the `SDR` rule fires once, they cost 7.3 CPU-h in place of 3.7. The R phase is
 off the merge path. The optional `CellMeans.predict` vectorization (F9) lands first, if at all, and
@@ -632,8 +733,8 @@ judged ledger rows in `tests/prose-report.md`, and `nox -s docs` before each han
 | step | where | PR | content | exit |
 | --- | --- | --- | --- | --- |
 | 0 | | | X32a merged, or PR 0 rebased onto its branch | |
-| 1 | cloud | | Pre-queue design review (done: `reviews/x32/x32b-design-review.md`) and this revision. A reviewer confirms that rev 2 closes each finding. | every finding closed |
-| 2 | cloud | 0 | K8 (X32a's tests stay green and its pilot-derived sizes reproduce exactly) with the rev 2 rules; K9, K10 and their pin tests, including the L2 and L3 values; WN, WA | fast suite green |
+| 1 | cloud | | Pre-queue design review (done: `reviews/x32/x32b-design-review.md`) and this revision. A confirmation review found every rev 2 finding closed and seven new defects; rev 2.1 fixes them. A reviewer confirms rev 2.1. | every finding closed |
+| 2 | cloud | 0 | K8 (X32a's tests stay green and its pilot-derived sizes reproduce exactly) with the rev 2.1 rules; K9, K10 and their pin tests, including the L2 and L3 values; WN, WA | fast suite green |
 | 3 | cloud | 0 | K1, K2 (`{"tmle"}`), K3, K6; witnesses WS, WK, W16, E4, WC (allowlist); mutations N1, N2, N6, X32a M9; docs row | PR 0 ready: fast suite, `nox -s docs` |
 | 4a | cloud | A | K2 adds `"ipsi"`; K4, K5, K7 for `IPSI`; witnesses W1, W8, W13, E5 to E8, W7i, W11, W12, WR, WC for `IPSI`; mutations X32a M1 to M8, N3, N5, N7, N9 (IPSI half) | every mutation fails its witnesses |
 | 4b | cloud | B | In parallel with 4a. K2 adds `"sdr"`; K4, K7 for `SDR`; witnesses W1, W8, W13, E1 to E3, E2b, E8, W7s, W11, W12, WR, WC, WP for `SDR`; mutations X32a M1 to M8, N4, N8', N9 (SDR half) | every mutation fails its witnesses |
@@ -641,7 +742,7 @@ judged ledger rows in `tests/prose-report.md`, and `nox -s docs` before each han
 | 5b | cloud | B | SDR study modules (Python phase, pairing columns written); smoke run; pilots P1, P2, P3; rules applied; declared | |
 | 6 | cloud | A, B | Second design review of each declared study | |
 | 7a | cloud | A | IPSI full run, verdicts, evidence page, docs, prose ledger, `nox -s docs`, fast suite | PR A ready |
-| 7b | cloud | B | SDR Python phase through `regenerate.py --defer-reference`; verdicts; evidence page labelled "Python property evidence, comparator run pending"; docs, prose ledger, `nox -s docs`, fast suite | PR B ready |
+| 7b | cloud | B | SDR Python phase through `regenerate.py --defer-reference`, or through the section 10 fallback; verdicts; evidence page labelled "Python property evidence, comparator run pending"; docs, prose ledger, `nox -s docs`, fast suite | PR B ready |
 | 8 | owner | C | When the owner's machine is free: P0, G1r on 20 replicates per scenario, then the lmtp phase on the draws PR B committed | |
 | 9 | cloud | C | Registration: K12, the lmtp rows, the parity-ratio gate, N8, the pending state cleared, evidence page and grid updated. A red lmtp row gets a diagnosis and blocks nothing. | PR C ready |
 
@@ -651,13 +752,13 @@ conflict.
 ## 9. Sizing of the change
 
 Rev 1 sized PR A at about 3,700 lines plus artifacts and PR B at about 2,700 plus 150 lines of R.
-Rev 2 moves rows between PRs and adds the rev 2 rules and witnesses.
+Rev 2 moves rows between PRs and adds the rev 2 rules and witnesses. Rev 2.1 changes the rules, not the PR split.
 
 | part | PR 0 | PR A (`IPSI`) | PR B (`SDR`) | PR C (registration) |
 | --- | --- | --- | --- | --- |
 | `src/` | K1, K2 (`{"tmle"}`), K3, K6 | K2 line, K4, K5, K7 | K2 line, K4, K7 | none |
 | witnesses and mutations | WS, WK, W16, E4, WC (allowlist), WN, WA, N1, N2, N6, M9 | the IPSI rows of section 4 | the SDR rows of section 4, with E2b, N8', N9, WP | N8, the parity test |
-| law and sizing support | K8 with the rev 2 rules, K9, K10, pin tests | | | |
+| law and sizing support | K8 with the rev 2.1 rules, K9, K10, pin tests | | | |
 | study modules and method tests | | K11 (IPSI) | K11 (SDR, Python phase) | the lmtp phase reader, K12 (R) |
 | artifacts | none | CSVs and a manifest | CSVs and a manifest, with the pairing columns | the lmtp CSVs; manifest update |
 | docs | scope-and-refusals row | IPSI rows of section 7 | SDR rows of section 7 | the SDR page and grid row |
@@ -669,9 +770,23 @@ considered one PR and rejected it.
 
 | option | effect |
 | --- | --- |
-| one PR | Couples the two merges. A red row in one study (diagnosis, re-declaration, a full re-run on fresh seeds) holds the other method. The `SDR` Python study costs 29.3 CPU-h and the `IPSI` study 76.4 (`budget.py`), so `SDR` would wait for `IPSI` with no gain in what either study measures. The review covers both studies and the shared code at once. |
+| one PR | Couples the two merges. A red row in one study (diagnosis, re-declaration, a full re-run on fresh seeds) holds the other method. The `SDR` Python study costs 36.5 CPU-h and the `IPSI` study 90.6 (`budget.py`), so `SDR` would wait for `IPSI` with no gain in what either study measures. The review covers both studies and the shared code at once. |
 | rev 1's two PRs, `SDR` on top of `IPSI` | `SDR` still waits for `IPSI`'s merge, because PR B sits on PR A's shared code. |
 | PR 0, then PR A and PR B in parallel, then PR C (chosen) | Each method merges as soon as its own Python studies pass, which is the merge rule. PR 0 holds the shared code, with fast-tier witnesses only. It changes no fitted value: the allowlist is `{"tmle"}`, K1 changes keys only where a refusal now stops the fit, K3 and K6 keep the current behaviour for every shipped kind, and only the refusal text changes. PR C registers the lmtp rows whenever they arrive. |
+
+**PR B fallback (review C6).** PR B does not wait for `--defer-reference`.
+If that flag and the registry's pending state are not on `main` when PR B's Python studies pass,
+PR B uses the driver's existing no-reference shape. `tests/canonical/regenerate.py` already runs a
+study with `reference=None` (its docstring, and `cvtmle_fold/regenerate.py`).
+
+| item | under the fallback |
+| --- | --- |
+| `regenerate.py` of `sdr_repeated` | calls `main(...)` without `reference=`. The Python phase is unchanged: it draws, fits, and writes the pairing columns (`ratio__<plan>__<node>`, folds) into the replicate rows. The driver writes the empty equivalence artefact, as for `cvtmle_fold`. |
+| merge gates | unchanged: the truth gates on the 26 cleverly cells, E2, E3 and N8'. |
+| WP | not declared in PR B. PR C adds the parity test with the lmtp rows. |
+| label | the evidence page and the grid row say "Python property evidence, comparator run pending" as text. |
+| PR C | adds `REFERENCE` to `regenerate.py` and runs both phases on the same seeds. A fast test requires PR C's cleverly rows to equal PR B's committed rows to 1e-10, so the merged verdicts and the paired rows describe the same draws. If they differ, PR C diagnoses the difference before it pairs anything. The Python re-run costs 2.0 CPU-h (`budget.py`). |
+| when the shared mechanism lands | PR C, or the shared mechanism's own PR, moves the study onto it. No compatibility code is kept (CLAUDE.md). |
 
 K1 sits in PR 0 because it is a defect in shared dispatch. WK reaches it with a test-local
 allowlist. `SDR` and `IPSI` stay refused through the allowlist until their own PRs, and K6 keeps
@@ -683,12 +798,12 @@ Open decisions: none.
 
 | item | kind | status |
 | --- | --- | --- |
-| `--defer-reference` and the "comparator pending" registry state | dependency | Another thread builds the shared mechanism: `regenerate.py --defer-reference` runs the Python phase only, and the registry holds the pending state. PR B needs it on `main` before it merges. If it is late, PR B waits. Its study runs regardless. |
+| `--defer-reference` and the "comparator pending" registry state | dependency with a declared fallback | Another thread builds the shared mechanism: `regenerate.py --defer-reference` runs the Python phase only, and the registry holds the pending state. If it is not on `main` when PR B's Python studies pass, PR B merges under the fallback of section 10 and does not wait. |
 | published Kim, Kennedy and Naimi (2021), *J Causal Inference* 9(1):302–344 | open check | Not read. The degruyter page returned client errors and doi.org a proxy 429, on two attempts (2026-10-14), and the design review's fetch failed too. arXiv v3 (posted 2021-11-25, text dated 2020-11-18) carries the journal DOI but no journal reference. Every locator in this plan and in the docs is arXiv v3. A reader with access confirms that Theorems 3.1, 4.1 and 5.1, condition 4, and Algorithm 1 keep their numbers and statements, and whether the publisher fixed the errors of section 2.3. |
 | Kim appendix Lemmas F.2, F.7 and F.8 | open check | Not read (section 2.2). The not-DR claim rests on E7. |
 | lmtp 1.5.4 internals (`cf_sdr` fit rows, NA masking) | open check | No R in the container. The pairing design rests on the adapter comment at `tests/canonical/lmtp_sdr_adapter.R:143-148` and on `pairing_n.py`. G1r checks it at registration. If G1r fails, PR C re-declares the pairing, and the merged Python evidence stands. |
 | X32a C5 | note for X32a | X32a gates its booster arm two-sided. The projection argument licenses a one-sided claim only (section 5.6). X32b does not change X32a's study. |
-| X32a calibration pilot | note for X32a | On a 2,000-draw pilot, X32a's calibration rule at its 0.95 share reaches the 50,000 cap with P = 0.115 when every SE ratio is exactly 1 (`calibration_h0.py`, `IPSI` arms as the proxy). X32a's realized pilot gave 8,000, so its study stands. A future study that reuses the rule declares a pilot size that meets the section 5.2 criterion. |
+| X32a calibration pilot | note for X32a | On a 2,000-draw pilot, X32a's calibration rule at its 0.95 share reaches the 50,000 cap with P = 0.115 when every SE ratio is exactly 1 (`calibration_h0.py`, `IPSI` arms as the proxy). X32a's realized pilot gave 8,000, so its study stands. A future study that reuses the rule declares the cap of section 5.2. |
 
 ## 12. Scripts behind the numbers
 
@@ -706,29 +821,38 @@ Rev 1 scripts (`reviews/x32/x32b-scripts/`):
 | `fallback_mass.py` | fallback-read mass of saturated cell means under a tilt (`BINARY`) |
 | `timing.py` | rev 1 single-thread fit times |
 
-Rev 2 probes (`reviews/x32/x32b-rev2-scripts/`, run with `/home/claude/cleverly-tmle/.venv/bin/python` and
-`PYTHONPATH=/home/claude/cleverly-tmle`; each `.py` writes the `.out` of the same name). `lib/`
-holds copies of the rev 1 scripts and of the design review's probes, with import paths fixed.
+Rev 2 and rev 2.1 probes (`reviews/x32/x32b-rev2-scripts/`, flat). Run each as `python <probe>.py`
+from any directory, with the cleverly checkout at `bc22d20c` on `PYTHONPATH`. Each `.py` writes the
+`.out` of the same name unless the table names another file. The directory also holds copies of
+the rev 1 modules that the probes import: `ipsi_law_check.py`, `ipsi_limits.py`, `sdr_limits.py`,
+and the design review's `escalation.py`, `familywise.py`, `sizing.py`, `limits_extra.py` and
+`fallback_continuous.py`. Each copy imports its siblings by name, with no path edits.
 
 | script | result |
 | --- | --- |
 | `rev2_rules.py` | shared code: the allocation constants, the vectorized bias check, the label correlations (Kim influence curves for `IPSI`, X32a's for `SDR`), and the `n` rule simulator |
-| `allocation.py` | M4 shares; primary `R` under rev 1 and rev 2 shares; calibration `R` with C5 one-sided and C4; property sizes at the rev 2 share; discrimination checks, C7 and `SDR` N2 gaps |
-| `escalation_rule.py` | H1: firing probability of the primary `n` rule at zero bias and under bias, 400 and 2,000-draw pilots; the per-family `τ` reading that the plan rejects |
-| `escalation_property.py` | M3: the `n` rule for N1 and `IPSI` N2 with `τ` read jointly, at 400, mixed and 2,000-draw pilots, and its power |
-| `c6_rule.py` | L6: the C6 `n` rule (rule B, adopted) and a calibration-cap rule (rule C, rejected: P = 0.2764 at zero bias), on 2,000-draw pilots, under bias and under an SE-ratio shortfall. `c6_rule_v1_rejected.py` is a first version that read rule C at 8,000 (P = 0.8284). |
+| `rev21_rules.py` | shared code of rev 2.1: the union-bound allocation, the robust reading with its outlier test, the C6 coverage half, and the calibration rule with its cap |
+| `allocation.py` | M4 and review C4: rev 2 and rev 2.1 shares; primary `R` under rev 1 and rev 2.1 shares; calibration `R` with the union over terms, C5 one-sided and C4, and C5 two-sided (11,600); property sizes; discrimination checks at the rev 2.1 planning sizes with the `SDR` N1 gap of 11.9; C7 and `SDR` N2 gaps |
+| `n_rule.py` | review C2: the rev 2.1 `n` rule at zero bias, under a common bias and under a bias in one or two cells, with P(quiet and red) |
+| `n_rule_unpooled_rejected.py` | review C2: the per-cell clause without an outlier test, rejected (stopped after the `IPSI` primary rows) |
+| `c6_coverage_rule.py` | review C3: the coverage-keyed C6 rule on 4,000 and 8,000-draw pilots |
+| `calibration_cap.py` → `calibration_cap_ipsi.out`, `calibration_cap_sdr.out` | review C1: the calibration rule with its cap, across true SE ratios, at pilots of 4,000 and 8,000 |
+| `calibration_cap_pinned.py` | review C1, WA: the rule on pinned C6 pilot ratios of 0.94 to 0.97 |
+| `escalation_rule.py` | H1, rev 2: firing probability of the pooled primary `n` rule at zero bias and under bias, 400 and 2,000-draw pilots; the per-family `τ` reading that the plan rejects |
+| `escalation_property.py` | M3, rev 2: the pooled `n` rule for N1 and `IPSI` N2 with `τ` read jointly, at 400, mixed and 2,000-draw pilots, and its power |
+| `c6_rule.py` | L6, rev 2: the C6 `n` rule (rule B, adopted in rev 2 and replaced in rev 2.1) and a calibration-cap rule (rule C, rejected: P = 0.2764 at zero bias), on 2,000-draw pilots, under bias and under an SE-ratio shortfall. `c6_rule_v1_rejected.py` is a first version that read rule C at 8,000 (P = 0.8284). |
 | `calibration_h0.py` | `IPSI` calibration rule under exact calibration on 2,000-draw pilots: P(`R` > 50,000) = 0.115 at 0.95 and 0.243 at 0.98338 |
-| `calibration_pilot.py` | M4: the same for `IPSI` and `SDR` at pilots of 2,000 to 8,000 draws per arm; sets P2 and P5 at 4,000 |
-| `c6_rule_pilot4000.py` | L6: the adopted C6 rule on the 4,000-draw pilot P5, at zero bias and under bias |
+| `calibration_pilot.py` | rev 2: the same for `IPSI` and `SDR` at pilots of 2,000 to 8,000 draws per arm, at ratio 1 only. Rev 2 set P2 and P5 at 4,000 from it; rev 2.1 reads `calibration_cap.py` instead. |
+| `c6_rule_pilot4000.py` | rev 2's C6 rule on a 4,000-draw pilot, at zero bias and under bias; rev 2.1 replaces it (review C3) |
 | `exact_witnesses.py` | E1, E2, E2b, E3, E5, E6 on `T2_BINARY` and `T2_CONTINUOUS`, and what N8' and N9 move |
 | `sdr_primary_necessity.py` | L3: the primary plug-in gap with the declared key, all 13 cells; `PRIMARY_N` at `R` = 2,400 to 5,200 |
 | `sdr_n1_gaps.py` | M3: `SDR` N1 control gaps at 2,000 and 8,000 |
 | `law_facts.py` | L5, M2: censoring probabilities of the X32a law |
 | `bounds.py` | one-sided 95% Clopper-Pearson bounds of the simulated firing rates |
 | `timing_rev2.py` | single-thread fit times, with `n = 12,000` (`SDR`) and `n = 16,000` (`IPSI`) |
-| `budget.py` | section 5.8 |
-| `lib/escalation.py` → `rerun_escalation.out` | rev 1's rule: P(fire) 0.883 (one scenario) and 0.986 (two) at zero bias |
-| `lib/familywise.py` → `rerun_familywise.out` | rev 1's study-wide pass probability 0.869 |
-| `lib/sizing.py` → `rerun_sizing.out` | primary `R` by pilot size; per-cell probabilities at 2,000 to 3,200 |
-| `lib/limits_extra.py` → `rerun_limits_extra.out` | the L2 limits, the `ω := 1` limits, the primary plug-in gaps by key |
-| `lib/fallback_continuous.py` → `rerun_fallback_continuous.out` | fallback-read mass on X32a `CONTINUOUS` |
+| `budget.py` | section 5.8, rev 2.1 (8,000-draw calibration pilots, the cap contingency, the fallback re-run) |
+| `escalation.py` → `rerun_escalation.out` | rev 1's rule: P(fire) 0.883 (one scenario) and 0.986 (two) at zero bias |
+| `familywise.py` → `rerun_familywise.out` | rev 1's study-wide pass probability 0.869 |
+| `sizing.py` → `rerun_sizing.out` | primary `R` by pilot size; per-cell probabilities at 2,000 to 3,200 |
+| `limits_extra.py` → `rerun_limits_extra.out` | the L2 limits, the `ω := 1` limits, the primary plug-in gaps by key |
+| `fallback_continuous.py` → `rerun_fallback_continuous.out` | fallback-read mass on X32a `CONTINUOUS` |
