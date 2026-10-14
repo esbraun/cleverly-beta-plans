@@ -1,385 +1,369 @@
-# RM42 plan: acceptance status and refusal reasons (rev 1)
+# RM42 plan: acceptance status and refusal reasons (rev 2.1)
 
 Row: TRACKER row 17, milestone B0. Roadmap contract: `docs/roadmap.md` "RM42. Acceptance status and
 refusal reasons" (line 566) and "Classify the analysis and its inference" (line 434), at
-cleverly-tmle `bb7a0ce` (main after #296). Branch `claude/project-thread-3qebl2` in both repos.
-Owner: cloud session 3qebl2.
+cleverly-tmle `bb7a0ce`. Branch `claude/project-thread-3qebl2` in both repos. Owner: cloud
+session 3qebl2. Rev 1 is kept as `_rm42_plan_rev1.md`; its review is `RM42-plan-review.md`.
 
-Inputs this plan rests on (plans repo scratch, gitignored):
-- `_rm42/support-inventory.md`: the configuration inventory, 68 studies mapped onto configuration
-  axes, and a probe of about 2,650 small fits (`_rm42/probe/`).
-- Three code maps written by readers this session (summarized in sections 3.1 to 3.5 below).
+## Rev 2: what changed
+
+The review found 4 blockers, 11 majors and 11 minors. Rev 2 adopts all of them. The main change
+is a split, which the review proposed (M11):
+
+| part | ships in | why |
+| --- | --- | --- |
+| (b) reason codes, (d) refusal persistence and round trips, (e) comparator-backed label | **RM42a**, this plan in full | no open decision; no output changes except error texts and documentation labels |
+| (a) experimental status, (c) support rows and the gate, (d) for the new fields | **RM42b**, section 9 | needs three decisions from Eric (Q1 opt-in scope, the red-cell disposition table of B4, the withholding rule of M1) and a measurement first (M2). Its design must absorb B1 to B3 |
+
+| finding | resolution | section |
+| --- | --- | --- |
+| B1 predicate drops the label | adopted in RM42b: a second predicate, `precedent_status` reads every record, the `to_dict` contract changes | 9.2 |
+| B2 key misses estimator options | adopted in RM42b: rows pin option values | 9.3 |
+| B3 hand-transcribed rows | adopted in RM42b: explicit tuples, runner and property-cell mapping to a row citing the same study | 9.3 |
+| B4 red-cell rule not computable | adopted in RM42b: a declared disposition table for Eric, positive-role cells only | 9.4 |
+| M1 withholding and below-floor fits | RM42b decision for Eric | 9.4 |
+| M2 blast radius | RM42b step 1: a classify-only switch, count recorded before the gate raises | 9.1 |
+| M3 property modules meet the gate | RM42b: the measurement runs the property modules and studies #67, #68 too | 9.1 |
+| M4 retarget and refit paths | RM42b: classification at every fit and refit entry | 9.3 |
+| M5 class moves break predicates | adopted: the code is decoupled from the class; classes move only where every `except` on the path is listed | 3.1 |
+| M6 class moves change failure accounting | adopted: `targeting.py:342` stays `DataError`; no move that changes `validation/_failures.py` classification | 3.1 |
+| M7 `_EValueRefusal` | adopted | 3.1 step 2 |
+| M8 wrong codes | adopted: per-site table in `RM42-refusal-codes.md` (plan appendix) | 3.1 step 3 |
+| M9 per-kind label carrier | RM42b | 9.2 |
+| M10 parity wording | adopted, with a declared comparison kind | 3.3 |
+| M11 in-flight conflicts | adopted: the split, a merge checklist, and a construction rule that fails in tests rather than at a user's call | 7 |
+| m1 pages | adopted | 6 |
+| m2 Q4 fallback | adopted: each gap with no roadmap item goes to Eric before merge | 8 |
+| m3 Q5 scan | adopted | 3.1 step 5 |
+| m4, m5, m6, m9, m11 | RM42b | 9 |
+| m7 developer invariants | adopted: each keeps the class its callers catch, and its text names a package defect | 3.1 step 4 |
+| m8 stale text at `validate.py:117` | adopted | 3.1 step 4 |
+| m10 citation drift | adopted (`CVTargeting.summary` at `base.py:484`; `"repeated"` at `crossfit.py:1507`) | - |
+
+Rev 1 sections 3.2 and 3.3 are superseded by section 9. Rev 1 Q3 is superseded by 9.4.
+
+## Rev 2.1: the rev 2 review
+
+`RM42-plan-review-rev2.md`: 0 blockers, 5 majors, 4 minors, 1 nit. All adopted.
+
+| finding | resolution |
+| --- | --- |
+| Major 1 mis-codes and plan/table conflicts | fixed in the appendix `RM42-refusal-codes.md`; where this plan and the appendix differ on a site's code or class, the appendix governs, and 3.1 step 4 now defers to it |
+| Major 2 missing alternatives | the appendix gives an alternative for every non-default row before code starts, or the exact text "none in this package" with a reason. For `IMPLEMENTATION_GAP` and `DIFFERENT_ESTIMAND`, "none in this package" is allowed, and the condition text then names the outside route if one exists. `refuse_inference` and `inference_refusal` take the alternative from the status record (a new `StatusRecord.alternative` field) |
+| Major 3 Q4 | decision card to Eric (2026-10-14): open about 8 grouped roadmap items (recommended) or amend the rule. RM42a does not merge before his answer. `Refusal.message()` appends "docs/roadmap.md <id> tracks this." when the condition does not already name the id. A test requires every `IMPLEMENTATION_GAP` message to contain its id (or, under the amend option, the fixed sentence) |
+| Major 4 comparison kinds | `RM42-comparison-kinds.md` (appendix): the decision rule, and a study default plus per-estimand overrides keyed by the equivalence rows. `StudyRecord.comparison` is the default and `comparison_overrides: Mapping[str, str]` the overrides; the agreement block prints the kind per row |
+| Major 5 AST enforcement | the subclass set is built from the AST (closure over `ClassDef` bases in `src/cleverly`), not at import time; a helper whose body constructs a `CapabilityError` with `reason=<parameter>` must take that parameter keyword-only with no default (checked by the AST); the text parameter of `refuse_after_repeats` and `repeats_refusal` is renamed `text`; every module-level `*_REFUSAL` text constant raised at a site becomes a `Refusal` record raised with `from_refusal`; the roadmap test collects every `roadmap=` keyword in the AST, requires a string literal, and checks its heading |
+| m-a one word, two meanings | the error carries `error.refusal` (a `Refusal`), and the code is `error.refusal.reason`; `str(error)` is always `error.refusal.message()`. The text attributes of rows stay `reason` (a sentence), as in `StatusRecord` |
+| m-b base class | `CleverlyError` itself defaults to `INVALID_DECLARATION`; the direct raises at `study.py:3504-3717` keep it |
+| m-c scan | the vocabulary adds "are not combined", "does not support", "not pathwise", "has no", "only" and flags a built-in raise whose argument is a `Name` ending in `REFUSAL` |
+| m-d RM42b | 9.1, 9.3 and 9.4 gain the missing lines |
+| nit | fixed in the appendix |
 
 ## 0. Sources read
 
-No statistical source. RM42 adds no estimator, no influence curve, and no interval. Its readiness
-label is "no new theory" (roadmap line 213). The governing texts are the repository's own:
-`docs/roadmap.md` Eligibility (lines 328 to 445), `docs/architecture-invariants.md` "Theory and
-comparators", `docs/development/method-benchmarking.md` lines 404 to 448, and Eric's
-`BETA_ROADMAP_UPDATE_PLAN.md` (project upload, sections "Classify the analysis" and "B0").
+No statistical source. RM42 adds no estimator, influence curve, or interval. Readiness "no new
+theory" (roadmap line 213). Governing texts: roadmap Eligibility (lines 328 to 445),
+`docs/architecture-invariants.md` "Theory and comparators", method-benchmarking lines 404 to 448,
+Eric's `BETA_ROADMAP_UPDATE_PLAN.md` (project upload, "Classify the analysis" and "B0").
 
-## 1. Scope
-
-RM42 delivers five parts. Every part is infrastructure and documentation. No committed study result
-moves.
+## 1. Scope of RM42a
 
 | part | ships |
 | --- | --- |
-| (a) | the `experimental` inference status and the `experimental=` opt-in on every estimator |
-| (b) | a `RefusalReason` code on every `CleverlyError`, with the failed condition and an alternative in each message |
-| (c) | a declared table of support rows, a classifier that maps a fit onto a row before fitting, and a test that each row's status matches what a fit reports |
-| (d) | the configuration key, the support row, the opt-in, and the inference assumptions on the saved result, with round-trip tests that also cover status, policy definitions and folds |
-| (e) | the comparator-backed label in each generated agreement block and in the grid, and the grid rule for a comparator-backed study without property cells |
+| (b) | a `RefusalReason` on every `CleverlyError`, with the failed condition and, for every code but `invalid_declaration`, an alternative in the message; structured `Refusal` records in capability rows |
+| (d) | refusal records survive a save and load inside capability rows and assessment items; round-trip tests for the status, policy definitions, folds and assumptions that already persist |
+| (e) | the comparator-backed label in every generated agreement block and in the grid, a declared comparison kind per study, and the grid rule for a comparator-backed study without property cells |
 
-Out of scope:
-- Running or registering a study. Unregistered study modules (the longitudinal IPSI modules
-  `canonical_longitudinal_incremental*.py`) stay with their owning row (X19).
-- Changing a red cell's disposition. RM18 owns dispositions. RM42 only reads the disposition that
-  exists (section 3.3, Q3).
-- Reviewing the hard stops of the future investigations grid. RM43 owns it.
-
-Decision pending with Eric (decision card in the thread, 2026-10-14): whether a shipped
-configuration with no covering study requires the opt-in. This plan follows the recommended answer,
-"opt-in required", and section 8 Q1 says what changes under the other two answers.
+RM42a changes no estimate and no interval. It changes error texts, adds attributes, and relabels
+documentation. No study result moves.
 
 ## 2. Theory
 
-None. RM42 changes no estimate, influence curve, remainder, or interval formula. The linear-remainder
-check does not apply: RM42 ships no new interval. An experimental interval is the interval the code
-computes today for that configuration. The opt-in never releases an interval that a `*_plugin`
-status withholds today, because those statuses record a known missing term or a measured failure
-(roadmap line 400: "No route accepts an influence function that omits a required term").
+None. No linear-remainder check applies, because RM42a ships no interval.
 
 ## 3. Code
 
-### 3.1 Part (b): refusal reason codes (do this first; (a) and (c) raise through it)
+### 3.1 Part (b): reason codes, decoupled from the class
 
-Facts (bb7a0ce): 228 `raise CapabilityError`, 434 `raise DataError`, 13
-`raise MethodConfigurationError`, 5 `raise LongitudinalError`, 1 `raise NotFittedError`; 451 plain
-`ValueError` and 34 plain `TypeError`. No exception class carries attributes
-(`src/cleverly/exceptions.py:33-60`). About 43 CapabilityError sites raise a helper result, about
-163 an inline literal, the rest a module constant. Existing taxonomy:
-`docs/technical-reference/scope-and-refusals.md:7-25` ("Not written yet", "A different question",
-"Wrong by construction", untyped data group) and `tests/unit/test_refusals.py` (ledger of the
-longitudinal `_REFUSED` keys only).
+1. New leaf module `src/cleverly/_refusal.py`, standard library only:
+   - `class RefusalReason(StrEnum)` with `INVALID_DECLARATION`, `DIFFERENT_ESTIMAND`,
+     `IMPLEMENTATION_GAP`, `INFERENCE_GAP`, `API_REDIRECTION`.
+   - `@dataclass(frozen=True) class Refusal(reason, condition, alternative=None, roadmap=None)`.
+     `__post_init__` requires `alternative` for every code except `INVALID_DECLARATION`.
+     `roadmap` is optional (Q4). `message()` returns `condition`, then `alternative` when
+     present. A `Refusal` is what a capability row stores and what a raise is built from.
+2. `src/cleverly/exceptions.py`:
+   - `CleverlyError.__init__(self, message, /, *, reason=None, alternative=None, roadmap=None)`.
+     A subclass declares a class default `default_reason`. `DataError`,
+     `MethodConfigurationError`, `LongitudinalError` and `NotFittedError` default to
+     `INVALID_DECLARATION`. `CapabilityError` declares none, and its constructor raises
+     `TypeError` when `reason` is missing. That failure appears in the fast suite at the first test
+     that reaches the site, and the AST test of step 6 finds it before any test runs.
+   - `CleverlyError.from_refusal(refusal)` builds the error from a record and stores the record.
+   - `__reduce__` rebuilds through the keyword state, so the code survives `pickle` and a joblib
+     worker's re-raise. Exceptions pickle only their `args` by default.
+   - `_EValueRefusal(CapabilityError)` (`sensitivity/evalue.py:263-278`, 20 raises): rename its
+     second parameter from `reason` to `text`, pass the code, and make it pickle (it does not
+     unpickle today, since `args` holds one value and `__init__` takes two).
+   - Every wrapper that re-raises one `CleverlyError` as another carries the inner `reason`,
+     `alternative` and `roadmap` (`_simulated_confounding_common.py:105-108`,
+     `_simulated_confounding_fixed.py:119,146,360-361`, and any other the code table lists).
+   - The helpers take the code as an argument rather than fixing one:
+     `refuse_inference` and `inference_refusal` fix `INFERENCE_GAP` (every status record is an
+     inference gap); `refuse_after_repeats` and `repeats_refusal` take `reason=`, because
+     `contrast()` and `ratio()` after repeats (`base.py:996-1001,1085-1090`) are
+     `API_REDIRECTION`; `_refuse_replay` (`longitudinal/estimator.py:521`) takes the code per
+     replay sub-code, because an unseeded or non-integer random state and an unclonable learner
+     are `INVALID_DECLARATION`.
+3. The per-site code table is the plan appendix `RM42-refusal-codes.md`: every `CapabilityError`
+   construction site, every non-default code on another class, every built-in raise that refuses a
+   capability, every `except` clause on a `CleverlyError` path, and every wrapper. The implementer
+   applies it as written, and changes a row only with a reason recorded in `RM42-progress.md`.
+   The "wrong by construction" rows of `scope-and-refusals.md:335-404` are mapped one by one
+   there, and each keeps its warning that the naive version returns a wrong number.
+4. Class changes. The appendix governs each site's code and class. The code is decoupled from the class (M5), so a site keeps its class unless it is
+   not a refusal at all or a caller-visible type is wrong and every `except` on its call path is
+   listed in the table and updated in the same change. Specifically:
+   - No `CapabilityError` moves to `DataError`. A misfiled invalid-data refusal keeps its class and
+     takes `INVALID_DECLARATION`. This keeps `validation/_failures.py` (`CapabilityError` stops a
+     study, `DataError` records a replicate failure) and the predicates at
+     `_simulated_confounding_request.py:984-987`, `validation/refute.py:1168,1209` and
+     `assessment.py:1970` unchanged.
+   - `estimators/targeting.py:342` stays `DataError` (it depends on each draw's estimated support).
+   - `data/validate.py:117` keeps `DataError` with `IMPLEMENTATION_GAP` only if its text is a gap;
+     its stale "Multi-valued treatments" wording is rewritten for the intermediate that reaches it
+     through `encode_binary` (`causal_data.py:548`).
+   - Developer-facing invariants (`study.py:1968,2180,2188,2216`, `sensitivity/_derived.py:47`)
+     are not refusals. They stay `CapabilityError` with `INVALID_DECLARATION` where an `except` on
+     the path relies on the class (`study.py:2611` catches `CapabilityError` from
+     `_point_identification`, `study.py:2354`), and their text says that this is a package defect
+     to report. The table records each decision.
+   - Capability refusals raised as `TypeError` or `ValueError` (`longitudinal/estimator.py`
+     `_REFUSED` via `refuse_unsupported` at `:503-512`, `:4243`, `:4462`; `crossfit.py:1507`;
+     `msm.py:292` non-link branch) become `CapabilityError` with their code, after the table lists
+     every `except (TypeError, ValueError)` that could catch them. `CapabilityError` subclasses
+     `ValueError`, so a `ValueError` handler still catches it; a `TypeError` handler does not, and
+     the table checks each.
+5. Built-in errors (Q5, m3). Malformed arguments (a wrong type, a value out of range) stay
+   built-in `ValueError` and `TypeError`. The scope page states that a built-in error means an
+   invalid declaration. A new test scans `src/cleverly` with the AST for built-in raises whose
+   text matches the refusal vocabulary (`is not supported`, `is refused`, `not implemented`,
+   `cannot be estimated`, `no derivation`, `use .* instead`) and requires each hit to be on a
+   reviewed allow list with a reason. `crossfit.py:1515` ("splitting a cluster across folds is
+   refused") and `targets/__init__.py:265` are classified in the table.
+6. Static enforcement. An AST test over `src/cleverly` finds every call that constructs a
+   `CleverlyError` subclass (resolved by class name through the subclass tree at import time, so
+   `_EValueRefusal` and any later subclass are covered) and requires: a `reason=` keyword on a
+   `CapabilityError` subclass, or a `from_refusal` call. A second test imports every
+   `IMPLEMENTATION_GAP` refusal reachable from the table's constants and capability rows and
+   checks that its `roadmap` id has a heading in `docs/roadmap.md` or a row in its future
+   investigations grid.
+7. Texts. Each refusal with a code other than `INVALID_DECLARATION` becomes condition plus
+   alternative. About 76 of 228 already carry one; the table gives the rest. A
+   `DIFFERENT_ESTIMAND` text names both questions. Texts that call a stochastic or continuous policy
+   an inappropriate question are rewritten (the table lists them). Every
+   `pytest.raises(..., match=...)` that pins a rewritten text is updated in the same change.
+8. Structured rows. The str-returning predicate helpers listed in the table return
+   `Refusal | None`. `AssessmentCapability.reason` (`assessment.py:278`) and
+   `MethodAvailability.reason` (`methods.py:89`) become `refusal: Refusal | None`, with a `reason`
+   property for the text, so a row and its raise share one record. `AssessmentItem`
+   (`assessment.py:660`) gains `refusal: Refusal | None`, filled from the error caught at
+   `assessment.py:1970`. `study.py:3406-3428`, which re-raises a `MethodAvailability`, uses
+   `from_refusal`.
+9. Public surface: export `RefusalReason` and `Refusal` from `cleverly.exceptions` and document
+   them in `docs/api/exceptions.md`.
 
-Design:
-1. New leaf module `src/cleverly/_refusal.py` (standard library only, like `_inference_status.py`):
-   ```python
-   class RefusalReason(StrEnum):
-       INVALID_DECLARATION = "invalid_declaration"
-       DIFFERENT_ESTIMAND = "different_estimand"
-       IMPLEMENTATION_GAP = "implementation_gap"
-       INFERENCE_GAP = "inference_gap"
-       API_REDIRECTION = "api_redirection"
-   ```
-   with a frozen `Refusal(reason, condition, alternative, roadmap)` record and
-   `Refusal.message()`. `alternative` is required for every code except `INVALID_DECLARATION`;
-   `roadmap` is required for `IMPLEMENTATION_GAP` (Q4). `message()` is
-   `f"{condition} {alternative}"`, so the alternative is in the text by construction.
-2. `CleverlyError.__init__(self, message, /, *, reason=None, alternative=None, roadmap=None)` stores
-   `reason`, `alternative` and `roadmap` as attributes, plus `CleverlyError.from_refusal(refusal)`.
-   Class defaults: `DataError`, `MethodConfigurationError`, `LongitudinalError` and
-   `NotFittedError` default to `INVALID_DECLARATION`. `CapabilityError` has no default: it raises
-   `TypeError` when `reason` is missing, so an unclassified capability refusal cannot ship. Pickle
-   support: implement `__reduce__` so the keyword attributes survive `pickle` (exceptions pickle
-   their `args` only), because joblib workers re-raise across processes.
-3. Classify every raise site. The reader's sample (section 3 of the refusal map, about 45 sites)
-   gives the pattern; the implementer classifies all 228 and records the table in
-   `RM42-progress.md`:
-   - every `refuse_inference`, `refuse_after_repeats`, `repeats_refusal`, `inference_refusal` and
-     the tipping-interval row at `assessment.py:4099` is `INFERENCE_GAP`; set it once in the helper.
-   - the longitudinal replay refusals (`_refuse_replay`, `longitudinal/estimator.py:521`) are
-     `IMPLEMENTATION_GAP` with their existing stable sub-codes kept.
-   - "each candidate g defines a different parameter", ATT/ATC on C-TMLE, natural course equals
-     E[Y], and similar are `DIFFERENT_ESTIMAND`.
-   - "Fit IPSI(...)", "use reduction='univariate'", "Use kind='rr'", "pass ATE()" and similar are
-     `API_REDIRECTION`.
-   - The rest of "Not written yet" is `IMPLEMENTATION_GAP` with its roadmap id.
-4. Fix misfiled types found by the map, so the code matches the class:
-   - `CapabilityError` that is really invalid data or declaration (`study.py:3406` unknown method,
-     `sensitivity/evalue.py:567,648`, `validation/refute.py:1710-1761`, `assessment.py:2702,2706`,
-     `longitudinal/estimator.py:254,260,4949-4966`, `sensitivity/positivity.py:1726,1740`,
-     `sensitivity/omitted_variable.py:691`, `longitudinal/msm.py:1175,1180`, `tmle.py:3031`)
-     becomes `DataError` or `MethodConfigurationError`.
-   - `CapabilityError` that reports corrupted saved metadata
-     (`sensitivity/_simulated_confounding_request.py:663-797`, `validation/refute.py:1538`,
-     `sensitivity/_derived.py:47`) becomes `DataError` (invalid declaration of a saved object).
-   - Developer-facing invariants (`study.py:1968,2180,2188,2216`, "add its row to
-     `_ARM_STATEMENTS`") become `RuntimeError`, because no caller can act on
-     them and they are not refusals.
-   - `DataError` that is really a capability gap (`data/validate.py:117`,
-     `data/causal_data.py:1453`, `sensitivity/positivity.py:844`, `estimators/targeting.py:342`)
-     becomes `CapabilityError` with its code.
-   - Capability refusals raised as `TypeError` or `ValueError` (`longitudinal/estimator.py:503-512`
-     via `_REFUSED`, `:4243`, `:4462`; `learners/crossfit.py:1505` for `"repeated"`;
-     `msm.py:292` for the non-link case) become `CapabilityError`. No compatibility alias (CLAUDE.md).
-   Plain `ValueError` and `TypeError` for a malformed argument (wrong type, value out of range) stay
-   built-in, and the scope page states that a built-in error always means an invalid declaration
-   (Q5).
-5. Text: rewrite each `IMPLEMENTATION_GAP`, `INFERENCE_GAP`, `API_REDIRECTION` and
-   `DIFFERENT_ESTIMAND` message into condition plus alternative. About 76 of 228 already carry an
-   alternative. The rest (most `validation/refute.py` and simulated-confounding texts) gain one: the
-   supported call, or the estimator that answers the request. A `DIFFERENT_ESTIMAND` text names both
-   questions. Sweep for wording that calls a stochastic or continuous policy an inappropriate
-   question (roadmap line 595) and rewrite it.
-6. Structured rows: the str-returning predicate helpers (list in the refusal map: about 25 in
-   `sensitivity/_simulated_confounding_request.py`, `omitted_variable.py:253-505`,
-   `missingness.py:110-245`, `positivity.py:1388-1469`, `validation/refute.py:1025-1273`,
-   `interventions/learned.py`, `learners/crossfit.py`, `ctmle.py:2799`, `tmle.py:1861,1894,1966`,
-   `targets/population_intervention.py:145`, `data/known_mechanism.py:109`) return
-   `Refusal | None`. A capability row stores the `Refusal`, and the call raises
-   `CapabilityError.from_refusal`. `AssessmentCapability` (`assessment.py:230-278`) and
-   `MethodAvailability` (`methods.py:89`) replace `reason: str | None` by `refusal: Refusal | None`
-   with a `reason` property for the text. `AssessmentItem` (`assessment.py:660`) records the code
-   of the `CapabilityError` caught at `assessment.py:1970`.
-7. Public surface: export `RefusalReason` and `Refusal` from `cleverly.exceptions`.
+### 3.2 Part (d): persistence in RM42a
 
-### 3.2 Part (a): the experimental status
-
-Facts: `_inference_status.py:46-53` (Literal of six), `StatusRecord` (`:119-166`),
-`NON_INFERENTIAL` (`:174-322`, order is precedence), `supplies_inference` (`:337`) is
-`status == "influence_curve"`. Consumers branch only on `supplies_inference` and the record
-(reader map, section 1). `tests/unit/test_inference_status_registry.py:101-104` requires every
-record's reason to withhold all three accessors.
-
-Design:
-1. `StatusRecord` gains `withholds_interval: bool`. The five `*_plugin` records set it `True`. The
-   table is renamed `STATUS_RECORDS` (every non-`influence_curve` status), and `NON_INFERENTIAL`
-   becomes the derived view of the records with `withholds_interval=True`, so every existing
-   consumer keeps its meaning.
-2. New record `"experimental"`, last in precedence, `withholds_interval=False`:
-   - `reason`: one paragraph that says the caller opted in with `experimental=True`, that no
-     registered study covers this configuration (the support row names the nearest covered one),
-     that the estimate and interval follow the shipped construction, and that RM42's support table
-     in the technical reference lists the evidence. `reopened_by="RM42"` is wrong once RM42 leaves
-     the roadmap, so the record carries `reopened_by=None` and the test of the roadmap anchor reads
-     only withholding records. The reopen route is the support row's evidence, not a roadmap item.
-   - `summary_label`: `"experimental se"`. `diagnostic_noun`: `"experimental estimate"`.
-3. `supplies_inference(status)` returns `True` for `influence_curve` and for a record with
-   `withholds_interval=False`. New `is_experimental(status)` and `status_label(status)` serve the
-   label. `std_error`, `ci`, `pvalue`, bands and the bootstrap answer at `experimental`.
-4. The label reaches every surface the roadmap lists:
-   - `ParameterEstimate.to_dict` (`inference/influence.py:934-976`) already adds an `inference`
-     column at a non-`influence_curve` status; it also does so at `experimental`, and keeps the
-     standard column names (`std_error`, `ci_lower`) because the interval is supplied.
-   - `ParameterEstimate.__repr__` (`:978`) appends `[experimental]`.
-   - `TMLEResult.summary` (`estimators/base.py:1477-1640`), `CVTargeting.summary` (`:526`),
-     `LongitudinalResult.summary` (`longitudinal/estimator.py:2175-2208`) print the record's reason
-     under the table and mark the spread column with the label.
-   - The bootstrap line and the band header carry the label.
-5. Composition with a withholding status (Q2): precedence puts every `*_plugin` record before
-   `experimental`, so a plugin status still withholds. The estimate shows the plugin status. The
-   result's support row (part c) reads `experimental` and `summary()` prints a first line "This fit
-   is experimental: ..." from the row. The frame gains a `support` column from the row on every fit,
-   so a plugin-status estimate of an experimental fit still carries the label in the table. This is
-   the support row, not a second status field.
-6. The opt-in: `experimental: bool = False` on `TMLE`, `DRTMLE`, `CTMLE`
-   (`estimators/tmle.py:805`, `drtmle.py:532`, `ctmle.py:1002,1902`) and
-   `_SequentialEstimator.__init__` (`longitudinal/estimator.py:2988`), and on the method records
-   through `Inference` (`methods.py:322`), so `CausalStudy` routes it. It is recorded in
-   `TMLEConfig` (`estimators/base.py:123`) and `LongitudinalConfig` (`longitudinal/estimator.py:775`).
-   `experimental=True` on a fit whose configuration is supported changes nothing: the status is the
-   supported one, and the row reads supported. It never turns a withheld interval into a reported
-   one.
-7. The status hooks (`TMLE._inference_status` at `tmle.py:732`, `DRTMLE` at `drtmle.py:563`,
-   `CTMLE` at `ctmle.py:865`, longitudinal `_inference_status` at `estimator.py:2691`) add
-   `"experimental"` to the statuses passed to `precedent_status` when the fit's row is experimental.
-   The row comes from the classifier of part (c), so the status and the row cannot disagree.
-
-### 3.3 Part (c): support rows
-
-Facts (inventory section 3): about 74 distinct covered configurations (34 point TMLE, 10 DR-TMLE,
-8 C-TMLE point-only, 26 longitudinal, after merges). The probe found 486 point and 404 longitudinal
-runnable configurations that report an interval; a registered study covers 15% and 11% of them.
-`LICENSED_BOOTSTRAP_DESIGNS` (`longitudinal/estimator.py:425`) and `bootstrap_design_kind()` already
-apply this pattern to one inference kind; `POINT_BOOTSTRAP_INFERENTIAL = True` (`tmle.py:469`) does
-not, and stamps every point bootstrap inferential although only `boot_ate_point_tmle` (TMLE, in
-sample, iid, binary ATE) measures one (inventory U1).
-
-Design:
-1. New public module `src/cleverly/support.py`:
-   - `Configuration`: frozen key with eight axes and three qualifiers (inventory section 1):
-     engine, target family, outcome class, treatment class, weighting, splitting, dependence,
-     inference kind; qualifiers strata, known mechanism, arm count. Each axis is a `StrEnum`.
-     The value set and the result attribute that reveals each value are in inventory section 2.
-     Learners, bounds, fluctuation, `n_folds` and `multiplier_kind` are not on the key (Q6).
-   - `SupportRow(configuration pattern, status, evidence, note)`: `status` in `supported`,
-     `point_only` (a withholding status applies by design, as for C-TMLE), `experimental`,
-     `unavailable`. `evidence` names the registered study slugs and the licensing cells.
-   - `SUPPORT_ROWS`: the declared rows, one per covered configuration in inventory section 3,
-     each a pattern over axis values (a row may cover a set of values on one axis, as "binary or
-     bounded continuous" does).
-   - `classify(estimator, data) -> Classification` runs before any learner, from the declared data
-     and the estimator settings (every axis is known before fitting: the cluster count decides the
-     dependence value as the existing floor rule does). It returns the matching row, or a
-     synthesized row with status `experimental` and the nearest covered row named. A refusal that
-     fires earlier keeps `unavailable` with its reason code.
-   - `support(result)` returns the stored classification.
-2. Inference kind is per estimate. The classifier classifies the fit's Wald kind. Bands and the
-   bootstrap get their own row lookup: a band or bootstrap without a covering row stays diagnostic
-   (bands skipped with the existing note, bootstrap `inferential=False`) unless the fit opted in, in
-   which case it is supplied with the label. This replaces `POINT_BOOTSTRAP_INFERENTIAL` and
-   `LICENSED_BOOTSTRAP_DESIGNS` by row lookups (the measured red cross-fit and cluster bootstrap
-   kinds stay diagnostic under any opt-in, because a measured failure is not unresolved evidence).
-3. The gate, at the shared preflight before the first learner: when the Wald row is
-   `experimental` and `experimental=False`, raise
-   `CapabilityError(reason=INFERENCE_GAP, ...)`. The condition names the configuration and the
-   axis that differs from the nearest supported row. The alternative names `experimental=True` and
-   the nearest supported configuration.
-4. Rows with a red licensing cell (inventory "S/r"): a configuration stays supported for the
-   inference kinds whose licensing cells are green. An inference kind whose only licensing cells are
-   red is not supported. It is `experimental` when its red cells carry a finite-sample disposition
-   with an owner in the red-cell ledger, and unavailable as an interval when the ledger records a
-   defect or a withholding status (Q3).
-5. Tests (new `tests/unit/test_support_rows.py`):
-   - every `evidence` slug is a registered study (`tests.studies.evidence.registry.registered()`),
-     and every registered study with property cells is named by at least one row (both directions);
-   - for each row, a small representative fit (builders in the style of
-     `tests/unit/_capability_sweep_support.py:KINDS`, parametric learners, n at most a few hundred)
-     reports the status the row declares, and the classifier maps it back onto that row;
-   - for each declared axis, a mutation that moves a fit off a row (for example weights added to a
-     row declared unweighted) moves its classification to `experimental` and, without the opt-in,
-     refuses before any learner. This is the nonzero witness that the axis is read;
-   - each registered study's runner configuration classifies as supported or point-only, so no study
-     driver meets the new gate (a study that measures an experimental configuration on purpose passes
-     `experimental=True` and says so in its runner).
-6. Docs: a generated support table in a new page `docs/technical-reference/support.md`, written
-   from `SUPPORT_ROWS` by a small renderer and gated byte for byte by a test, like the evidence
-   blocks.
-
-### 3.4 Part (d): persistence
-
-Facts: `serialize.py:52-68` pickles the whole result after a version header. Status per estimate,
-folds (`repeats[i].nuisance.folds`, `LongitudinalResult.folds`), policy definitions
+Facts: `serialize.py:52-68` pickles the whole result. Status per estimate, folds
+(`repeats[i].nuisance.folds`, `LongitudinalResult.folds`), policy definitions
 (`result.estimator`, `replay_recipe.plans`) and identification assumptions
-(`identified_effect.assumptions`, `study.py:2357-2425`) already survive, and
-`test_serialization.py:330,516` walks the whole graph. Missing: an engine key on `TMLEConfig`
-(inventory 2.1), any structured refusal, and an inference-assumptions record.
+(`identified_effect.assumptions`, `study.py:2357-2425`) already persist, and
+`test_serialization.py:330,516` walks the whole graph.
 
-Design:
-1. `TMLEConfig` and `LongitudinalConfig` gain `experimental` and `configuration` (the key of part c).
-2. `TMLEResult` and `LongitudinalResult` gain `support: Classification` and
-   `inference_assumptions: tuple[str, ...]`. The assumptions come from the row and the status: the
-   reference distribution (normal or t with its degrees of freedom), the conditioning on weights,
-   the cluster unit, the fold construction, and the row's stated limits.
-3. A `Refusal` stored in a capability row or an assessment item pickles as a dataclass.
-4. Tests, added to `tests/unit/test_serialization.py` and `tests/unit/_inference_status_support.py`:
-   a save and load of an experimental point fit, an experimental longitudinal fit, and a supported
-   fit keeps the status, label, support row, configuration, opt-in, inference assumptions, policy
-   definitions (a `ModifiedPolicy` and a `DynamicRegimen` with a rule) and fold assignment, and the
-   loaded summary and frame equal the saved ones. `assert_round_trips` checks the label instead of a
-   refusal at `experimental`.
+RM42a adds:
+1. A `Refusal` in a capability row or an assessment item pickles as a frozen dataclass. A test
+   saves a result whose assessment holds an unavailable item, loads it, and compares the record.
+2. Explicit round-trip tests that name what the roadmap lists, so a later refactor cannot drop one
+   silently: a point fit with a `ModifiedPolicy` and a stratified known regime, and a longitudinal
+   fit with a `DynamicRegimen` rule and cross-fitting, each saved and loaded; the test compares the
+   inference status of every estimate, the policy and regimen objects, the fold assignment, the
+   identification assumptions, and the summary text.
+3. The experimental status, the configuration key, the support row and the inference-assumptions
+   record are RM42b fields (section 9.5).
 
-### 3.5 Part (e): comparator-backed label and grid row
+### 3.3 Part (e): comparator-backed label
 
-Facts: today no registered study is comparator-backed without property cells; the one study
-without property cells (`learned-rule-cvtmle-boundary`) has no comparator
-(`tests/studies/evidence/registry.py:237-241` forbids one when the truth varies by replicate). The
-grid is hand-written and gated by `tests/unit/test_method_evidence.py:1723-2041`;
-`VALIDATION_STUDIES` (`:53`) keeps only studies with property cells. Agreement blocks are rendered
-by `agreement_table` (`tests/studies/evidence/document.py:183`) and gated byte for byte
-(`test_method_evidence.py:2211-2224`). 55 studies have a comparator.
-
-Design:
-1. `agreement_table` opens with one line: "Comparator-backed: these rows compare `cleverly` with
-   `<reference>` on the same samples. They support the numerical-parity and paired-sampling claims
-   in this table only." Regenerate the 55 pages with `python -m tests.studies.evidence.document`.
-   That rewrites generated blocks only; no artifact changes (check: `git diff --stat` touches only
-   `docs/`).
-2. The grid's "`cleverly` vs canonical" cell of each comparator-backed row starts with
-   "comparator-backed:". A new test requires that word exactly when `reference is not None`,
-   modelled on `_matrix_policy_findings` (`test_method_evidence.py:2470-2546`).
-3. `VALIDATION_STUDIES` becomes `study.property_cells or study.reference is not None`. Such a row
-   reads "0/0 cells; the row rests on the comparison and the truth tests" in its theory-properties
-   cell. `test_a_study_without_property_cells_is_a_reporting_study_off_the_grid` (`:2259`) narrows
-   to `reference is None`. A synthetic registry record in the test exercises the rule, since no
-   real study instance exists.
-4. Prose pages that state comparator claims outside the generated blocks (7 study pages with prose
+1. `StudyRecord` gains `comparison: Literal["matching implementation", "different estimator",
+   "related target"] | None`, from the roadmap's Comparisons table (`roadmap.md:409-421`).
+   `__post_init__` requires it exactly when `reference is not None`. The implementer sets it for
+   each of the 55 comparator-backed studies from the study page's "What was compared" table and
+   the roadmap's notes (for example, the cross-fitted `LTMLE` comparisons with `lmtp` are a
+   different estimator of a shared target, `roadmap.md:665`; `shift-policies` uses a different
+   density representation, red-cell owner `RM18-comparator-density`). The table of 55 values is
+   recorded in `RM42-progress.md` for the implementation review.
+2. `agreement_table` (`tests/studies/evidence/document.py:183`) opens with one line that names
+   what the block measures: "Comparator-backed, <comparison>: a paired comparison with
+   `<reference>` on the same samples. It reports estimate equivalence within the declared margin,
+   the RMSE ratio and the coverage difference." Regenerate with
+   `python -m tests.studies.evidence.document` (it rewrites generated blocks only); check that
+   `git diff --stat` touches only `docs/`.
+3. The grid's "`cleverly` vs canonical" cell of each comparator-backed row starts with
+   "comparator-backed". A new test requires the word exactly when `reference is not None`,
+   modelled on `_matrix_policy_findings` (`tests/unit/test_method_evidence.py:2470-2546`), with a
+   mutation control that drops it from one cell.
+4. `VALIDATION_STUDIES` (`test_method_evidence.py:53`) becomes
+   `study.property_cells or study.reference is not None`. Such a row reads "0/0 cells; the row
+   rests on the comparison and the truth tests". `test_a_study_without_property_cells_is_a_reporting_study_off_the_grid`
+   (`:2259`) narrows to `reference is None`. A synthetic record in the test exercises the new
+   branch, since no real study takes it today.
+5. Prose that states a comparison's result outside the generated blocks (7 study pages with text
    after the block; `point-treatment-tmle.md:1110-1115`, `cv-tmle.md:618-627`,
    `longitudinal-tmle.md:1297-1308`, `msm-projections.md:140`, `collaborative-tmle.md:343-374`,
-   `technical-reference/index.md:41-43`) gain the label where a sentence claims what a comparison
+   `technical-reference/index.md:41-43`) gains the label where a sentence claims what a comparison
    showed.
 
-## 4. Tests (witnesses and controls)
+## 4. Tests
 
 | component that can vanish | witness |
 | --- | --- |
-| the opt-in gate | a fit of an uncovered configuration refuses with `INFERENCE_GAP` before any learner (a counting learner records zero calls), and the same fit with `experimental=True` reports the label |
-| each support axis | the per-axis mutation of 3.3 step 5 |
-| the label on every surface | one experimental fit checked in `summary()`, `to_frame()`, `repr`, the band header and the bootstrap line, before and after a save and load |
-| withholding precedence | an experimental fit that also meets `few_cluster_plugin` withholds the interval and still shows `experimental` in its support column |
-| reason codes | per code, a pre-fit test that pins the code, the message and the alternative (roadmap acceptance); an AST test that every `CapabilityError(` call passes `reason=` or goes through `from_refusal`; a test that every `IMPLEMENTATION_GAP` roadmap id has a heading in `docs/roadmap.md` |
-| pickled exceptions | an exception with all three keywords survives `pickle` and a joblib worker re-raise |
-| comparator label | the byte-for-byte block gate plus the grid word test, with a mutation that drops the word from one cell |
-
-Every existing `pytest.raises(..., match=...)` that pins a rewritten text is updated in the same
-change.
+| a code on each refusal | per code, a pre-fit test that pins the code, the message and the alternative (roadmap acceptance), each with a counting learner that records zero calls |
+| construction rule | the AST test of 3.1 step 6, with a mutation control: a synthetic source string with a bare `CapabilityError("x")` fails it |
+| roadmap ids | the roadmap-heading test of 3.1 step 6 |
+| codes through wrappers | each wrapper in the table: the outer error keeps the inner code |
+| pickled exceptions | every `CleverlyError` subclass, `_EValueRefusal` included, survives `pickle` with its code, and a joblib worker re-raise keeps it |
+| row and call agree | for each capability row with a refusal, the predicate's `Refusal` and the raised error have the same class, code and text (extends `test_capability_row_predicates.py`) |
+| built-in refusals | the AST allow-list scan of 3.1 step 5 |
+| comparator label | the byte-for-byte block gate, the grid word test with its mutation, and the `comparison` requirement |
+| round trips | 3.2 |
 
 ## 5. Studies
 
-None. No registered study result moves:
-- the comparator label edits generated documentation blocks, not artifacts;
-- the opt-in and classification change no number. A study runner that measures an uncovered
-  configuration gains `experimental=True`; Python module hashes are not gated
-  (CLAUDE.md, "Tests and tooling"), so no provenance row is needed.
-The pre-queue design review therefore has nothing to review, and the PR can open when the code and
+None. No registered study result moves. The agreement label edits generated documentation blocks
+only. The `comparison` field is registry metadata; Python module hashes are not gated (CLAUDE.md,
+"Tests and tooling"). No pre-queue design review is needed. The PR opens when the code and the
 docs are done.
 
 ## 6. Docs
 
 | page | change |
 | --- | --- |
-| `docs/technical-reference/scope-and-refusals.md` | restructure "How to read a refusal" around the five codes; map "Not written yet", "A different question" and "Wrong by construction" entries onto codes one by one; state that a built-in `ValueError` or `TypeError` means an invalid declaration |
-| `docs/technical-reference/inference.md` | status table (`:95-108`) gains the `experimental` row; the bootstrap section states the row lookup |
-| new `docs/technical-reference/support.md` | the generated support table, the axes, the opt-in, and how to read a row |
-| `docs/technical-reference/index.md` | link the support page; label comparator-backed claims |
-| `docs/user-guide/` (methods-learners or estimands page) | the `experimental=True` opt-in, with a working example |
-| evidence pages (55 agreement blocks) and `method-evidence/validation-grid.md` | the label; the rule at `:93-98` |
-| `docs/development/method-benchmarking.md:13-15,438-448`, `docs/architecture-invariants.md:14`, `docs/technical-reference/method-evidence/index.md:17-19` | the label exists now; the RM42 links go |
-| `docs/roadmap.md` | RM42 leaves the roadmap; line 213 grid row, lines 413, 444-445 and the details section go; "The `experimental` status does not exist in the package yet" becomes a link to the support page |
-| notebooks and examples | any that fit an uncovered configuration either move to a covered one or pass `experimental=True` and say why; re-execute with `scripts/execute_notebook.py` |
+| `docs/technical-reference/scope-and-refusals.md` | "How to read a refusal" around the five codes, with `error.reason`; the three old sections mapped row by row (the replay section too); a built-in error means an invalid declaration |
+| `msm-projections.md#variations`, `longitudinal-tmle.md#variations`, `validation-methods.md` | their `kind` columns name the new codes (M8) |
+| `docs/user-guide/capabilities.md:24` | the error types and the code attribute |
+| `docs/api/exceptions.md` | `RefusalReason`, `Refusal` |
+| evidence pages (55 agreement blocks), `method-evidence/validation-grid.md:93-98`, `method-evidence/index.md:17-19` | the label and the grid rule |
+| `docs/development/method-benchmarking.md:13-15,438-448`, `docs/architecture-invariants.md:14` | the label exists; `comparison` is declared per study; RM42 links point at RM42b |
+| `docs/technical-reference/index.md:41-43` and the prose pages of 3.3 step 5 | the label |
+| `docs/roadmap.md` | the RM42 section keeps parts (a) and (c) and the experimental parts of (d) as RM42b; parts (b), (e) and the refusal round trip leave it. Grid row line 213 and lines 413 and 445 follow |
+| `README.md:126` | the roadmap bullet keeps only the experimental status |
+| `tests/unit/test_refusals.py` | the ledger's `kind` values become the codes |
 
 Then `python -m tests.prose`, `--update`, judge each finding, and `nox -s docs`.
 
-## 7. Order of work and dependencies
+## 7. Order of work, and the in-flight rows
 
-1. Part (b) types and codes, the misfiled-type fixes and the rewritten texts, with their tests.
-2. Part (a) records and consumers, then part (c) classifier and rows, then the gate.
-3. Part (d) fields and round-trip tests.
-4. Part (e) label, grid rule and regeneration.
-5. Docs, notebooks, roadmap removal, fast suite, docs build.
+1. `_refusal.py`, the exception changes, `__reduce__`, the AST tests (they fail on every site).
+2. Apply the code table file by file until the AST test passes. Rewrite texts and their tests.
+3. Structured rows and the row-and-call test.
+4. Round-trip tests.
+5. Part (e): `comparison`, the renderer, regeneration, the grid test.
+6. Docs, roadmap, prose ledger, fast suite, docs build.
 
-Dependencies: none on other open rows. Conflicts: every open row that adds a refusal or a status
-(X14, X16, X19, X21, X30, X31, X33 are in flight) will meet the `CapabilityError` `reason=` rule
-after RM42 merges. The coordinator should tell those threads when RM42 merges. Rows that add a study
-also add a support row from then on; method-benchmarking.md says so.
+In-flight rows X14, X16, X19, X21, X30, X31 and X33 add refusals. After RM42a merges, each must pass
+`reason=` on every new `CapabilityError` and declare `comparison` on every new study with a
+reference; the AST test and `StudyRecord.__post_init__` fail their CI until they do. When RM42a
+merges, this thread adds a two-line merge checklist to `TRACKER.md` and tells the coordinator, which
+asks each thread with an open branch to re-sync.
 
 ## 8. Open questions
 
-Q1. Opt-in for uncovered shipped configurations (decision card to Eric). Recommended: required, as
-the roadmap rule "bounded-extension intervals need a registered study" says. Under "label only", the
-gate of 3.3 step 3 is dropped and uncovered fits run labelled `experimental` without the keyword,
-which contradicts "explicit opt-in". Under "intervals only", the gate withholds the interval of an
-uncovered fit without the opt-in (a sixth withholding record, `unstudied_plugin`) instead of
-refusing the fit.
+Q1 (RM42b): Eric's decision card on the opt-in scope stays open.
 
-Q2. A withholding status in an experimental fit. Recommended: the withholding status wins at the
-estimate, and the support column carries the label (3.2 step 5). The alternative, two experimental
-records, duplicates every plugin reason.
+Q4: an `IMPLEMENTATION_GAP` with no roadmap item. The code table (`RM42-refusal-codes.md`) finds
+71 such rows after classification (refute catalog, simulated-confounding limits, E-value and derived
+ratios, some C-TMLE, DR-TMLE and TMLE options, missingness-tilt cases, and others listed at its
+top). Inventing 71 roadmap ids would misstate the plan of work. Decision: `roadmap` is optional on
+`IMPLEMENTATION_GAP`. When it is absent, `Refusal.message()` appends the fixed sentence "No roadmap
+item plans this." so the text states the fact instead of implying planned work. When present, the
+heading test of 3.1 step 6 checks it. Each of the 71 is first rechecked as an API redirection or a
+different estimand while the table is applied. The remaining list goes to Eric in the thread with
+the PR as information, not as a blocker; adding an item is his call.
 
-Q3. Rows with red licensing cells. Recommended: 3.3 step 4. It reads existing dispositions and
-changes none.
+Code-table findings adopted:
+- `estimators/reduced.py:941` catches a `ValueError` and re-raises a plain `ValueError`, which
+  drops the class and the code. It re-raises the caught error's class with its code.
+- `_ESTIMATED_DENSITY` (`_declarations.py:121`, via `interventions/base.py:614`) serves two
+  cases. Split it into two refusals: an estimated density (`INFERENCE_GAP`) and a `Stochastic` odds
+  tilt (`API_REDIRECTION` to `incremental=`).
+- The "fitted cap" wrong-by-construction row has no raise site (`cap=` is required,
+  `interventions/policy.py:189-198`). The scope page keeps it as a warning without a code.
+- The two multi-arm tilt refusals that raise `DataError` (`interventions/incremental.py:116`,
+  `longitudinal/regimen.py:1067`) keep their class under 3.1 step 4 and take
+  `IMPLEMENTATION_GAP` with roadmap `X43`.
+- The 8 candidate texts that frame a stochastic or continuous policy as the wrong question
+  (`study.py:2805` first) are rewritten.
 
-Q4. An `IMPLEMENTATION_GAP` with no roadmap item. Recommended: require the roadmap id. If a gap has
-no item, the implementer checks whether it is really an `API_REDIRECTION` or a
-`DIFFERENT_ESTIMAND`. A real unplanned gap is listed in `RM42-progress.md` and named to Eric in the
-thread, rather than given an invented id.
+Q5: answered by 3.1 step 5.
 
-Q5. Plain `ValueError` and `TypeError`. Recommended: leave malformed-argument errors built-in, move
-every capability refusal into `CapabilityError`, and document the reading. Converting all 485
-built-in raises gains no information a caller can act on.
+## 9. RM42b (next row; requirements carried from the review)
 
-Q6. Granularity. Recommended: the eight axes and three qualifiers of inventory section 1. Learners
-are off the key, although most studies use parametric learners and the default is a Super Learner.
-The support page states this limit.
+RM42b ships the experimental status, the support rows, the gate, and their persistence. It
+branches after RM42a merges. Its plan starts from this section and gets its own review.
+
+### 9.1 Measure first (M2, M3)
+
+Add a classify-only switch that records each fit's classification and raises nothing. Run the fast
+suite, every notebook, every study runner and property module (including the default-band study
+#67 and the bootstrap study #68) with it. Record the count of fits that the gate would refuse, by
+group, in `RM42b-progress.md`, and give Eric the count with the Q1 decision. Tests pass
+`experimental=True` only where they test an uncovered configuration's mechanics; no global
+default. Examples move onto covered configurations (AGENT-BRIEF: examples show working
+workflows). The measurement also covers withheld quantities (bands, bootstraps, plug-in spreads) and
+runs a classify-only smoke of each study's subject and control fits (M3).
+
+### 9.2 Status design (B1, M9)
+
+- `StatusRecord.withholds_interval`; `supplies_inference` keeps meaning "an interval is supplied";
+  a second predicate `is_labelled`; `precedent_status` reads every record, not only withholding
+  ones; the `to_dict` "exactly one of `std_err` and `inference`" contract changes for a labelled
+  supplying status. Every consumer listed in the review's B1 is updated.
+- A withholding status wins at the estimate. The fit stamps a support label string on each
+  `ParameterEstimate` (a label, not a status), so `to_dict`, `repr` and a saved estimate carry it.
+- `BootstrapSummary` and the band carry their own support label.
+
+### 9.3 Rows (B2, B3, M4, m5, m6, m9)
+
+- Rows are explicit tuples of axis values plus pinned estimator options (DR-TMLE guard, reduction,
+  reduced cross-fit, update order; `multiplier_kind`; C-TMLE strategy and design), not patterns.
+- A test maps each study runner's and property module's configuration onto a row whose evidence
+  names that same study.
+- Classification runs at every fit, refit and retarget entry: a retarget reclassifies and keeps
+  the opt-in, a refit inherits it, and a refit whose configuration changes refuses with
+  `INFERENCE_GAP` without the opt-in; witness: the `_derived.py` risk-ratio retarget (M4).
+- Studies outside the key (`omitted-variable-bound-se`, `calibration-slope-warning`) are an
+  explicit exemption list or a row kind of their own.
+- Known mechanisms are a per-factor qualifier on longitudinal fits.
+- The support page states how a mixed-family fit is classified.
+- A target family needs an exact-law or theory row in `evidence.md` before the classifier can call
+  a fit of it experimental; otherwise the fit is refused (m4).
+
+### 9.4 Decisions for Eric
+
+- Q1: the opt-in scope (decision card posted 2026-10-14).
+- B4: a declared disposition table, red key to (row, inference kind, disposition), with the
+  dispositions "supported with a stated limit", "experimental" and "withheld", over positive-role
+  cells only. The `X20-bootstrap` kinds are withheld. A test requires one entry per red positive
+  cell of each row's evidence study.
+- M1: whether an unstudied withholding configuration (C-TMLE paths outside the six studied rows,
+  DR-TMLE with estimated weights, clustered fits below the floor) is refused without the opt-in, or
+  keeps its point estimate as today. A `point_only` row exists only for a studied configuration.
+- If Q1 goes to "intervals only", the withholding record it needs has no roadmap anchor (m11), so
+  the anchor test reads only records with a `reopened_by`.
+
+### 9.5 Persistence for RM42b
+
+`TMLEConfig` gains an engine key (inventory 2.1), `experimental` and `configuration`; results gain
+the support classification and `inference_assumptions`; the round-trip tests of 3.2 extend to an
+experimental point and longitudinal fit, and `assert_round_trips` checks the label at
+`experimental`.

@@ -1,0 +1,7 @@
+c = 1.0692
+S2 arms=18 pilot=2000/arm m=1.000: noise SD 0.0169, tau_UB80 0.0102 -> R=6000 (per-cell 0.998, FW 0.962)
+S2 arms=18 pilot=2000/arm m=1.005: noise SD 0.0169, tau_UB80 0.0102 -> R=6400 (per-cell 0.997, FW 0.954)
+S2 arms=18 pilot=2000/arm m=1.010: noise SD 0.0169, tau_UB80 0.0102 -> R=8000 (per-cell 0.997, FW 0.952)
+S2 arms=18 pilot=3000/arm m=1.000: noise SD 0.0138, tau_UB80 0.0083 -> R=5200 (per-cell 0.998, FW 0.969)
+S2 arms=18 pilot=3000/arm m=1.005: noise SD 0.0138, tau_UB80 0.0083 -> R=5600 (per-cell 0.998, FW 0.964)
+S2 arms=18 pilot=3000/arm m=1.010: noise SD 0.0138, tau_UB80 0.0083 -> R=6800 (per-cell 0.998, FW 0.961)
