@@ -1,11 +1,16 @@
-# X39 plan: longitudinal evidence over three to five decisions (rev 4)
+# X39 plan: longitudinal evidence over three to five decisions (rev 4.1)
 
 Row: roadmap B1, X39 in `docs/roadmap.md` (`docs/roadmap.md:652-670` at cleverly-tmle `bb7a0ce`).
 Owner: cloud session qy2g99, branch `claude/project-thread-qy2g99` in both repos. Rev 1 to rev 3.1
 written 2026-10-14 (history in `_x39/X39-plan-rev3.1.md`); rev 4 written 2026-10-14 against
 `X39-plan-review-rev3.md`, under the user's decision of the same day to accept X39 on Python
-property evidence and defer the R comparators to X59. Every code anchor is at `bb7a0ce` unless a
-line says otherwise. Rev 3.1 is kept byte for byte at `_x39/X39-plan-rev3.1.md` (sha256
+property evidence and defer the R comparators to X59. Rev 4.1 written 2026-10-14 against
+`X39-plan-review-rev4.md` (four majors, eight minors, one nit), under the session's Q14 decision
+(raise $N_{\max}$ for the S2 `LTMLE` third-arm control only). Every code anchor is at `bb7a0ce`
+unless a line says otherwise; rev-4.1 anchors into `tests/studies/evidence/replication.py` and
+`tests/canonical/regenerate.py` are at `origin/main` `ca535ac9` (#302, the comparator-pending
+state; `replication.py` is unchanged from `65464964`). Rev 4 is kept byte for byte at
+`_x39/X39-plan-rev4.md` (sha256 `52ce1fda...`), rev 3.1 at `_x39/X39-plan-rev3.1.md` (sha256
 `bbbf69cc...`), rev 3 at `_x39/X39-plan-rev3.md`, rev 2 at `_x39/X39-plan-rev2.md`, rev 1 at
 `_x39/X39-plan-rev1.md`.
 
@@ -15,6 +20,30 @@ exact-law witnesses, property cells and primary truth rows, with no comparator. 
 only where a study or a witness exposes a defect (section 3.1 found none by probe). A defect found
 later is fixed in this row, and the affected study is regenerated in the same PR. It changes one
 piece of shared harness: a per-scenario n in the primary driver (Q10(a), section 5.4).
+
+## Review remediation (rev 4.1)
+
+Every rev-4.1 number comes from a script in `_x39/rev41/` or `_x39/review4/`, run with
+`/home/claude/cleverly-tmle/.venv/bin/python`, `OMP_NUM_THREADS=1`, at most two processes, every
+log ending `exit 0` (section 9). The best-option rule of rev 4 stands: no law is weakened, no
+margin moves, no floor is lowered, and no replicate count is bought.
+
+| finding | change | section |
+| --- | --- | --- |
+| **M1** the necessity positives ran at their control's n | every necessity positive runs at its own stage-A $n'$ (the least favourable n of section 5.1), on the law its family's stage picks, in its own replicate stream; only the control moves to the stage-B, C or D n, as `double_robustness` already did. Positive n against control n, where they differ: `targeting_necessity` `respond` m = 2 at K = 3, 4, 5 (positive 4,000; control 12,000, 16,000, 16,000), `respond` m = 3 at K = 3 (4,000; 80,000) and K = 4 (16,000; 56,000); `censoring_necessity` S1 (8,000; 36,000), S2 (60,000; 128,000), S3 m = 2 (4,000; 16,000), S3 m = 3 (96,000; 116,000); `policy_necessity` m = 2 in S1 and S3 (4,000; 16,000); `rule_necessity` S1 (4,000; 116,000) and S2 (4,000; 112,000); the S2 third arm (Q14). Every positive and every control is its own stream, also where the two n agree. The design test prints both n for every family. The bias pilots read the positives only | 5.2, 5.3, 5.6 |
+| **M2** the "rules changed after a reading" disclosure was incomplete | "No other rule changed after a reading" is replaced by a table of every design step taken after an exact-law reading (eleven steps), each with the original rule's outcome and the claim the moved cell supports. None reads a sampled estimate. Section 6 gains a "claims each page narrows" table: S2 rule necessity at K = 3 only; the S3 sample control breaks every odd node at once; the S1 and S2 censoring controls run with $\gamma_C = 2$, a law that is not a study law; the material targeting move is the node-K update of a weak outcome learner (O3 in 11 cells, O4 in one), and the declared GLM's move is 0.02 to 1.79 sampling SDs; the S2 third-arm control runs at the raised cap. The section 6 evidence-label row names the rung and "node K" | 5.3, 6, 8 |
+| **M3** Q14 not written as a computable rule | Q14 decided (session, 2026-10-14): raise the cap for this one control. $N'_{\max}$ is the smallest n at which any (law, candidate) of a full eight-candidate scan over the 36 grid laws reaches $d \ge 3$; stage C then runs at $N'_{\max}$ for this control's law scan only. Section 5.1, every law assignment and every other cell keep $N_{\max} = 128{,}000$. The full scan ran in this session (`rev41/third_full_*.log`, review4's scoring script unchanged): see section 5.3 for $N'_{\max}$ and the pick. The design test scores all eight candidates on every law it scans. The cell leaves the refused table; budget, sections 5.2 and 5.6 and Q14 updated | 5.3, 5.2, 5.6, 8 |
+| **M4** the step-3 pilots had no merged resume path | the pilots run through RM39b1's merged `replication.fit_replicates` with a checkpoint root (`tests/studies/evidence/replication.py:178-187` `checkpoints`, `:427-511` `fit_replicates`, its `checkpoint=` argument at `:440` and `:468-469`, the per-replicate checkpoint write in `_work` at `:348-363`, at `origin/main` `65464964`), in a new driver `tests/long_horizon_pilots.py`. A re-run reuses each finished replicate; a killed worker's replicate re-runs alone. Step 3 no longer waits for RM39b2. RM39b2 stays a hard dependency at step 4b, and so at steps 5 to 8; section 7 lists the dependencies in step order | 3.3, 5.6, 7 |
+| minor 1 the Monte Carlo check fitted the engine | the sentence now says the rev-4 check fitted the exact-frame engine. The design test adds a Monte Carlo through `cleverly` (and `untargeted_plugin`) for one control per family, `SDR` included, plus a large-n O3 and O4 cell and the Q14 control: 11 cells, 400 draws each, pass when the sampling SD and the bias each lie within 3 MC errors of the exact values | 5.3, 5.6 |
+| minor 2 the budget is low by about a third | re-costed by plan kind (static 0.6, rule 1.25, policy 8.6 µs at m = 3 and 2.1 at m = 2, on a 2.7 µs base, `review4/plancost_32000*.log`), with the M1 positive streams, the Q14 cell and the Monte Carlo check: about 554 cloud CPU-h at primary R = 1,200 (160 pilots, 331 property including 14.6 for Q14, 63 primary), about 648 at R = 3,000; about 138 h wall on 4 cores, about 69 two-hour resumes (`rev41/budget41.log`). The policy density in `tests/longitudinal_horizon_plans.py` is vectorized (no per-row `np.roll`) | 5.6, 3.3 |
+| minor 3 the per-node ladder is degenerate at node 1 | rung D3, `FixedOffsetLearner` (the declared GLM with the fixed offset $0.8\,z^2$, outside the design's span), runs before the one-tenth fallback at node 1 | 4.2, 3.3 |
+| minor 4 the pseudo-outcome mutation with O3 sees one link | per-node runs with `NodePattern` (D1 at node $t+1$, the declared GLM elsewhere), recorded, asserted at one tenth where short | 4.2 |
+| minor 5 primary resume wiring | `draw_and_fit` runs through `replication.fit_primary`; step 4a0 adds the per-scenario n to `run_key` (`regenerate.py:355-363` holds the single `record.n` today) | 5.6, 5.4 |
+| minor 6 the third-arm candidate order is not unique | one order: node K with O1 to O4, then every node with O1 to O4, as `necessity.py` and `s3.py`. `thirdscan_full.py` scores every node first; on the scanned laws no tie at a picked n exists, so no pick moves | 5.3 |
+| coordinator, 2026-10-14: #302 (`ca535ac9`) adds a comparator-pending state | the three records declare `pending_reference` (`ltmle`; `lmtp`; `lmtp`) and `pending_reason` (X59), keep `reference=None` as #302 requires, and pass a declared `Reference` to `regenerate.main` with a stub runner per study; the R phase does not run; tests that read reference rows branch on `comparator_state == "pending"`; pages and grid carry `PENDING_LABEL`; X59 starts from the pending state | 1.1, 3.4, 3.5, 5.4, 6, 7, 8, X59 |
+| minor 7 stale logs | `rev4/nec_censoring_5_2.log` and `rev4/wit_third_3_LR.log` are replaced by the review's regenerations from the same scripts (`review4/nec_censoring_5_2.log`, `review4/wit_third_3_LR.log`); the design test regenerates every number from its own code | 5.3, 9 |
+| minor 8 stage C "none needed" | `targeting_necessity` and `double_robustness` declare the stage-C law step, then a stop, if the design test's recomputation finds no stage-A or stage-B pick | 5.3 |
+| nit 1 "stage D" undefined | stage D is defined: a family's declared structural step (the rule K step; the S3 node-set step) | 5.3 |
 
 ## Review remediation (rev 4)
 
@@ -38,7 +67,7 @@ no margin moves, no floor is lowered, and no replicate count is bought.
 | minor 5 stale cloud numbers | replaced by the rev-4 budget | 5.6, 7 |
 | minor 6 gating scenario | a row is gated in the scenario of its configuration and law with the smallest n at least its $n_\kappa$; cross-fitted scenarios gate their own rows | 5.4 |
 | nit 1 | R quoted on the 400 ladder (6,000 and 5,600) | 5.3 |
-| **Python-only acceptance** | the three records keep `reference=None`; per-scenario n stays; no sample hand-off; G-P, G1, margins, comparator pins and the R runners go to X59; `binary_policy_k5` folds into S1 `binary_k5`; primary R by truth rows on {1,200, 2,000, 3,000}; pages labelled property evidence with the replacement table; the X59 roadmap text; a "Deferred to X59" section with review notes A to C | 1.1, 1.3, 3.4, 5.3 to 5.6, 6, 7, X59 |
+| **Python-only acceptance** | the three records keep `reference=None` (rev 4.1: the comparator-pending state of #302, section 1.1); per-scenario n stays; no sample hand-off; G-P, G1, margins, comparator pins and the R runners go to X59; `binary_policy_k5` folds into S1 `binary_k5`; primary R by truth rows on {1,200, 2,000, 3,000}; pages labelled property evidence with the replacement table; the X59 roadmap text; a "Deferred to X59" section with review notes A to C | 1.1, 1.3, 3.4, 5.3 to 5.6, 6, 7, X59 |
 | budget | bottom-up from measured rates: about 424 cloud CPU-h (130 pilots, 234 property, 60 primary at R = 1,200); 514 at primary R = 3,000. Primary resumes through the merged RM39b1 checkpoints, the property phase through RM39b2 | 5.6 |
 
 The rev-3 and rev-2 remediation tables are in `_x39/X39-plan-rev3.1.md` (sections "Review
@@ -71,6 +100,10 @@ remediation (rev 3)" and "Review remediation (rev 2), kept for the record").
 | rev-3 scripts (planner scratch) | `_x39/rev3/ctl*.py`, `mut.py`, `mutg.py`, `sizing4.py`, `store2.py`, `perplan.py` and their logs; `_x39/rev3/ec_5_2_R_dur.log` | every rev-3 number | run in this session |
 | `X39-plan-review-rev3.md` (plans); RM39b1 at cleverly-tmle `origin/main` (#285, `240274c1`); `tests/studies/evidence/inference.py:168`; `property_verdicts.py:318-321` | whole review; `regenerate.py:106-107, 858-861, 1106`, `replication.py:91-107, 178-192` | the rev-4 findings, the primary-phase checkpoints, the bias verdict's SD, the root-n rule, the `samples=None` contract | first-hand |
 | rev-4 scripts (planner scratch) | `_x39/rev4/*.py` and their logs | every rev-4 number | run in this session |
+| `X39-plan-review-rev4.md` (plans); scripts and logs in `_x39/review4/` | whole review | the rev-4.1 findings (M1 to M4, minors 1 to 8, nit), the plan-kind rates, the Q14 feasibility (`mem296_*.log`) and the regenerated logs of minor 7 | first-hand |
+| `tests/studies/evidence/replication.py` and `tests/canonical/regenerate.py` at cleverly-tmle `origin/main` `ca535ac9` (`replication.py` unchanged since `65464964`) | `replication.py:178-190` (`checkpoints`, `checkpoint_root`), `:348-363` (`_work`), `:389-424` (`_run`, kill handling), `:427-511` (`fit_replicates`; checkpoint identity `:462`), `:514-548` (`fit_primary`); `regenerate.py:355-363` (`run_key`), `:839-861` (`_claim_scratch`), `:1181` (`replication.checkpoints`) |
+| #302 at cleverly-tmle `ca535ac9` (comparator-pending state) | `tests/studies/evidence/registry.py:164-176` (`pending_reference`, `pending_reason`), `:256-277` (validation), `:320-324` (`comparator_state`); `tests/canonical/regenerate.py:795-803` (`--reuse-subject`), `:1145-1159` (pending run), `:1336-1340` (declared sources); `tests/studies/evidence/manifest.py:43-58`, `:143`, `:187-194`, `:198` (`comparator_findings`); `tests/studies/evidence/document.py:590` (`PENDING_LABEL`); `tests/unit/test_method_evidence.py:252-262`, `:2004-2013`, `:2279-2288`; `docs/development/method-benchmarking.md:309-330` | the registration, driver, manifest and document contract of a study whose comparator runs are pending (sections 1.1, 3.4, 5.4, 6) | first-hand | the merged checkpoint route of the step-3 pilots (M4) and the primary resume key (minor 5). `git grep fit_properties origin/main -- tests` finds no definition: RM39b2 is not merged | first-hand |
+| rev-4.1 scripts (planner scratch) | `_x39/rev41/runQ14.sh` (runs `review4/thirdscan_full.py` unchanged), `q14pos.py`, `budget41.py` and their logs | the full third-arm scan, the Q14 positive $n'$, the rev-4.1 budget | run in this session |
 
 ## 1. Scope
 
@@ -81,10 +114,10 @@ remediation (rev 3)" and "Review remediation (rev 2), kept for the record").
 | oracle | `tests/discrete_law_longitudinal_horizon.py`: one finite law family indexed by K in {3, 4, 5}, the arm count m in {2, 3}, and the law parameters $(B, s, c_0, \gamma_C)$ of section 5.1. It enumerates the g-formula, writes the efficient influence function longhand, and computes the section 5.1 diagnostics. It imports nothing from `cleverly` (`tests/unit/test_oracle_independence.py`) |
 | estimator side | `tests/longitudinal_horizon_plans.py`: the plans as `DynamicRegimen` and `Stochastic` nodes |
 | exact-law witnesses | section 4 |
-| study `long-horizon-ltmle` | ordinary `LTMLE`, binary nodes, K = 3, 4, 5, with an MSM scenario. `reference=None` |
-| study `long-horizon-categorical-ltmle` | `LTMLE`, three-level nodes and a binary known-stochastic scenario, ordinary and five-fold cross-fitted. `reference=None` |
-| study `long-horizon-sdr` | `SDR`, binary and three-level nodes at K = 3, 4, 5, ordinary and five-fold cross-fitted. `reference=None` |
-| shared harness | a per-scenario n in the primary driver (section 5.4, step 4a0). No sample hand-off: `draw_and_fit` returns `PhaseResult(samples=None, truths=None)`, the contract for a study with no reference (`tests/studies/evidence/replication.py:91-107`) |
+| study `long-horizon-ltmle` | ordinary `LTMLE`, binary nodes, K = 3, 4, 5, with an MSM scenario. Comparator pending: `pending_reference="ltmle"`, `pending_reason` naming X59 (rev 4.1, #302) |
+| study `long-horizon-categorical-ltmle` | `LTMLE`, three-level nodes and a binary known-stochastic scenario, ordinary and five-fold cross-fitted. Comparator pending: `pending_reference="lmtp"`, `pending_reason` naming X59 |
+| study `long-horizon-sdr` | `SDR`, binary and three-level nodes at K = 3, 4, 5, ordinary and five-fold cross-fitted. Comparator pending: `pending_reference="lmtp"`, `pending_reason` naming X59 |
+| shared harness | a per-scenario n in the primary driver (section 5.4, step 4a0). No sample hand-off: `draw_and_fit` returns `PhaseResult(samples=None, truths=None)`; for a pending record the driver runs no reference process, so it reads no samples (`regenerate.py:1145-1159` at `ca535ac9`). The contract for a study with no reference run (`tests/studies/evidence/replication.py:91-107`) |
 | docs | section 6. The evidence is labelled property evidence. The row leaves `docs/roadmap.md`, and the new row X59 carries comparator parity |
 
 **Rev 4: Python property evidence only (the user's decision, 2026-10-14).** X39 is accepted on its
@@ -92,9 +125,44 @@ Python evidence. The R comparator phases move to X59 ("X59 (after beta: X39 long
 comparator parity, R ltmle and lmtp)", TRACKER log 2026-10-14; X58 is the per-arm
 outcome-adaptive C-TMLE row, roadmap #299). The section
 "Deferred to X59" at the end of this plan records the R design. The three study records stay
-apart. Each declares `reference=None`, as `tests/studies/few_cluster_crossfit_ltmle.py:131` does.
-The split lets X59 attach one reference per record without a new registration
-(`method-benchmarking.md:205-208`).
+apart. **Rev 4.1 (coordinator, 2026-10-14, after #302 merged at `ca535ac9`):** each record
+declares the comparator-pending state of `tests/studies/evidence/registry.py:164-176` instead of a
+plain `reference=None`:
+
+| study | `pending_reference` | `pending_reason` | `Reference` passed to `regenerate.main` |
+| --- | --- | --- | --- |
+| S1 `long-horizon-ltmle` | `"ltmle"` | `"X59: R ltmle 1.3-0 comparator runs deferred by the owner on 2026-10-14; X39 accepted on Python property evidence"` | image `cleverly-ltmle-reference:1.3-0`, `build_context` `tests/canonical/ltmle`, `runner` `long_horizon_ltmle/run_study.R`, `runner_root` `tests/canonical`, `extra_files` `("study_harness.R",)` |
+| S2 `long-horizon-categorical-ltmle` | `"lmtp"` | the same text, naming R `lmtp` | image `cleverly-lmtp-crossfit:1.5.4`, `build_context` `tests/canonical/lmtp_crossfit`, `runner` `long_horizon_categorical_ltmle/run_study.R`, `runner_root` `tests/canonical`, `extra_files` `("study_harness.R",)` |
+| S3 `long-horizon-sdr` | `"lmtp"` | the same text, naming R `lmtp` | as S2, with `runner` `long_horizon_sdr/run_study.R` |
+
+The field `reference` stays `None`: #302 requires it, and the record validator refuses both set
+(`registry.py:256-277`); `comparator_state` then reads `"pending"` (`registry.py:320-324`). The
+driver still needs the `Reference`: `regenerate.main` refuses a pending record that passes none,
+because the manifest records the declared reference sources (`regenerate.py:1145-1151`). It sets
+the reference to `None` for the run and keeps the declared one for the manifest
+(`:1152-1159`, `:1336-1340`). So no reference process runs, `equivalence.csv` has no rows, and the
+manifest has `generated_with.reference = null`, an empty `reference_sha256`, and a `comparator`
+block with `status: pending`, the name, the reason and `declared_sources_sha256`
+(`tests/studies/evidence/manifest.py:143`, `:187-194`). No test gates those digests
+(`docs/development/method-benchmarking.md:309-330`).
+
+**The declared runner is a stub.** `reference_hashes` reads each declared file's bytes
+(`manifest.py:43-58`), and `comparator_findings` fails a pending manifest with no declared source
+(`manifest.py:198`), so each runner path must exist. X39 writes no comparator. Each
+`run_study.R` is a declared stub of a few lines: a header that names X59 and the rev-3.1 design
+(`_x39/X39-plan-rev3.1.md` section 3.4), and a `stop()` with that text, so it fails on any call.
+The Dockerfiles are the shipped ones, unchanged. X59 replaces the stubs, moves each name from
+`pending_reference` to `reference`, clears `pending_reason` and regenerates the study
+(`method-benchmarking.md:309-330`, row "add the comparator"). The split still lets X59 attach one
+reference per record without a new registration (`method-benchmarking.md:205-208`).
+
+**Tests that read reference rows branch on the state.** `tests/unit/test_method_evidence.py`
+asserts the pending state through `comparator_findings` (`:252-262`) and branches on
+`record.comparator_state == "pending"` for the grid cell (`:2004-2013`) and the study section
+(`:2279-2288`). X39's own tests do the same: `test_long_horizon_design.py` and every X39 test
+that would read a comparator row, a paired row or `reference` branch on
+`STUDY.comparator_state == "pending"` and assert the pending facts (no reference row, no paired
+row, the pending name and reason), never skip.
 
 ### 1.2 What is refused, and with which text
 
@@ -277,12 +345,13 @@ That law is neither $L_R$ nor a fallback law of section 5.1.
 | file | content |
 | --- | --- |
 | `tests/discrete_law_longitudinal_horizon.py` | `conditionals(K, m, law)`, `support(K, m)`, `masses(K, m, law, outcome=None)`, `truth(K, m, plan)`, `eif(K, m, plan, law)` (longhand), `curve(K, m, plan, law, regressions)` (the longhand curve at given node regressions, for section 4.2), `diagnostics(K, m, plan, law)` ($\sigma$, $\kappa$, $n_\kappa$, minimum cumulative follow probability, node-K effective sample fraction, binding share under a bound), `oracle_regression(K, m, plan, law, t)` ($\bar Q^A_{0,t}$ as a function of the node design row), `draw(K, m, n, seed, law)` with columns `g{t}_{a}` and `pc{t}`, `weighted_frame(K, m, law)`. A law is $(B, s, c_0, \gamma_C)$; $\gamma_C$ scales the censoring covariate terms, is 1 for every study law and 4 for the censoring-witness law of section 4.2. Plans are tables over cell indices, as `tests/discrete_law_longitudinal.py:85-122` does. The scripts `_x39/exactcrit.py`, `_x39/review2/wframe.py` and `_x39/rev3/ctl*.py` are its prototypes |
-| `tests/longitudinal_horizon_plans.py` | the estimator side of the plans |
-| `tests/studies/long_horizon_common.py` | shared fits, `untargeted_plugin`, `independent_se`, rows (reusing `regimen_rows`, `canonical_ltmle.py:323-368`), the overfitting learners, `OracleOffsetGLM`, `KnownHorizonMechanism`, `HorizonComplementMechanism`, `NodePattern`, the outcome-learner ladder of section 5.3 (`ColumnSubsetGLM` as the W-blind and L-blind GLMs, and the intercept-only learner), the declared wrong mechanisms of section 5.3 (constant, W-blind, W-blind with retention 1, confounder-blind), and `property_cells(study)` |
+| `tests/longitudinal_horizon_plans.py` | the estimator side of the plans. The policy density is vectorized over rows (one table lookup per node; no per-row `np.roll`, which made the probe's policy plan cost 8.6 µs per row and node at m = 3, review rev 4 minor 2) |
+| `tests/studies/long_horizon_common.py` | shared fits, `untargeted_plugin`, `independent_se`, rows (reusing `regimen_rows`, `canonical_ltmle.py:323-368`), the overfitting learners, `OracleOffsetGLM`, `KnownHorizonMechanism`, `HorizonComplementMechanism`, `NodePattern`, `FixedOffsetLearner` (rung D3 of the per-node witness ladder, section 4.2), the outcome-learner ladder of section 5.3 (`ColumnSubsetGLM` as the W-blind and L-blind GLMs, and the intercept-only learner), the declared wrong mechanisms of section 5.3 (constant, W-blind, W-blind with retention 1, confounder-blind), and `property_cells(study)` |
 | `tests/studies/canonical_long_horizon_{ltmle,categorical_ltmle,sdr}.py` and `long_horizon_*_properties.py` | the three studies |
 | `tests/unit/test_long_horizon_design.py` | the pre-declaration design test (sections 5.1 and 5.3): the law assignment, every cell n, the control picks by the declared candidate rules, the true sampling SD of each control, the witness readings, the sizing floors |
 | `tests/long_horizon_sampling_sd.py` | the exact sampling SD of an estimator on the weighted exact frame (section 5.3): the stacked estimating equations of every node regression, every fluctuation and the estimate, a numerical Jacobian $M$, and the influence function $-M^{-1}\phi_i$ per support point. Prototype `_x39/rev4/engine.py` and `engine2.py` (`influence()`) |
 | `tests/unit/test_long_horizon_exact.py`, `test_long_horizon_mutations.py`, `test_long_horizon_refusals.py` | section 4 |
+| `tests/long_horizon_pilots.py` (rev 4.1, review rev 4 major 4) | the step-3 pilot driver: the F2, bias, truth-row and overfitting pilots and the Monte Carlo check of section 5.3. Every pilot loop calls RM39b1's merged `replication.fit_replicates` (`tests/studies/evidence/replication.py:427-511` at `origin/main` `65464964`) with `checkpoint=<root>`, `label` the pilot family and `cell_of` a string that names the study, cell, law, $\gamma_C$, K, m, n, learner rung and stream (positive or control). The checkpoint identity is a digest of implementation, label, cell and replicate (`:462`), so a changed n, law or rung never reuses a stale replicate. The root is `<scratch>/x39-pilots/<key>`, with `<key>` a digest of the git head and the design test's declared inputs; the driver refuses a root stamped with another key, as `_claim_scratch` does for the primary phase (`regenerate.py:839-861` at `ca535ac9`). A re-run of the same command reuses every finished replicate (`_work`, `:348-363`), and a killed worker's replicates run again alone (`_run`, `:389-424`). It needs nothing from RM39b2 |
 
 `OracleOffsetGLM(plan, K, m, law)` is a scikit-style learner. `fit(X, y, sample_weight)` reads the
 node $t$ from the design width and the plan (a label or rule plan's design is $[W, L_2, \dots,
@@ -317,8 +386,11 @@ learner by the node read from the design width. A mechanism pattern is the match
 choice of probability columns, one column set per node. Section 4.2 and section 5.3 declare every
 pattern node by node.
 
-Each study module follows the shipped contracts: `draw_and_fit` returns `replication.PhaseResult`
-(`tests/unit/test_study_drivers.py`) with `samples=None` and `truths=None`. **The property modules are written against RM39b2's `fit_properties` and
+Each study module follows the shipped contracts: `draw_and_fit` runs its replicate loop through
+`replication.fit_primary` (`replication.py:514-548` at `origin/main`), so the RM39b1 checkpoints
+apply to the primary phase, and returns `replication.PhaseResult`
+(`tests/unit/test_study_drivers.py`) with `samples=None` and `truths=None` (rev 4.1, review rev 4
+minor 5). **The property modules are written against RM39b2's `fit_properties` and
 `run_cells` (`RM39b2-plan.md` sections 4.1-4.2) and its ambient checkpoint root, so a killed
 property phase resumes (`RM39b2-plan.md:403-404`).** Under RM39b2 rev 3 (`RM39b2-plan-rev3.md`)
 each module declares `FAILURE_BOUND = 0.01` (rev 3 section 6, confirmed by the owner on
@@ -329,18 +401,27 @@ tree of every verdict family it uses: the shared rules of rev 3 section 5.1 for
 displacement families, and a 5.2-form module rule for `sequential_double_robustness`. The
 reporting rows (`support_loss`, the realistic cells, `learned_mechanism`) have no verdict and no
 accounting row (rev 3 section 5.3). Each module declares `DERIVED_CELLS` for its controls. These
-modules are step 4b and wait for the RM39b2 merge (section 7).
+modules are step 4b and wait for the RM39b2 merge (section 7). The step-3 pilots do not: they
+run through `tests/long_horizon_pilots.py` on the merged `fit_replicates` (rev 4.1, review rev 4
+major 4).
 
 ### 3.4 R runners and containers (deferred to X59)
 
-X39 writes no R runner, adapter or Dockerfile. No file enters a manifest's `reference_sha256`.
+X39 writes no working R runner, adapter or Dockerfile. No file enters a manifest's
+`reference_sha256`, which a pending record leaves empty. Rev 4.1 (#302): each study's
+`regenerate.py` passes a declared `Reference` (section 1.1 table) whose runner is a stub that names
+X59 and stops; the manifest's `comparator.declared_sources_sha256` records the stub, the shipped
+Dockerfile and `study_harness.R`, ungated. The stub paths are
+`tests/canonical/long_horizon_{ltmle,categorical_ltmle,sdr}/run_study.R`, written LF.
 The rev-3.1 design (the K-node `ltmle` runner, the two `9996b04` adapters, the `cleverly-lmtp:9996b04`
 image, the inner-fold note) is recorded in the section "Deferred to X59" and kept byte for byte in
 `_x39/X39-plan-rev3.1.md` section 3.4.
 
 ### 3.5 Registration points
 
-Per study: the import and tuple entry in `tests/studies/evidence/registry.py:330-440`; a
+Per study: the import and tuple entry in `tests/studies/evidence/registry.py:330-440`; the
+`pending_reference` and `pending_reason` fields of section 1.1; the `regenerate.py` that passes the
+declared `Reference` with the stub runner (section 3.4); a
 description in `tests/studies/evidence/descriptions.py`; owner rows in
 `tests/studies/evidence/red_cells.py` only if a declared route needs one; the evidence page; the
 validation-grid row (`tests/unit/test_method_evidence.py`); the module list in the manifest
@@ -418,8 +499,13 @@ the exact value and asserts at one tenth of the record, never below $10^{-8}$ (t
 noise is $10^{-12}$). The row names each such case. A floor never moves to make a mutation pass.
 
 **The per-node learner ladder.** `NodePattern` fits the declared GLM at every node except the
-witness node $t$, where it fits D1, the W-blind GLM, then D2, the intercept-only learner. The
-first rung that meets every floor at node $t$ is used. The estimate equals the truth with every
+witness node $t$, where it fits D1, the W-blind GLM, then D2, the intercept-only learner, then D3,
+`FixedOffsetLearner` (rev 4.1, review rev 4 minor 3). The first rung that meets every floor at node
+$t$ is used. At node 1 the outcome design of a label or rule plan is $[W]$, so D1 and D2 coincide
+there. D3 fits the declared quasibinomial GLM on the node design with the fixed offset
+$0.8\,z^2$, which is not in the design's span, so its fluctuation does not vanish by construction.
+The design test records D3 at node 1 before any pair falls back to one tenth of its record. D3 is
+not yet computed. The estimate equals the truth with every
 rung, because the mechanism is known (the H2 case of section 2.3). Rev 3.1 used the declared GLM
 at every node. Its node-1 fluctuation is near zero by construction, because the GLM's $W$ column
 absorbs almost all of the $W$-dependent clever covariate (review rev 3, `wit.py`: $8.7\times10^{-7}$
@@ -429,15 +515,15 @@ for `low` at node 1, K = 5, m = 3).
 | --- | --- | --- | --- |
 | the K-node g-formula | a node dropped from the recursion still returns a number | saturated learners, K = 3, 4, 5, m = 2, 3, every plan | estimate equals `truth()` and the curve equals `eif()` row by row, `rtol=1e-10` |
 | the longhand EIF | the oracle could share an error with the estimator | complex-step derivative of `truth()` over the weighted masses at K = 3, m = 3 (1,380 cells) | `eif()` equals the derivative to `1e-10` |
-| targeting with a wrong outcome model, every node | a saturated first block makes targeting vacuous, and a GLM that absorbs the clever covariate leaves $\varepsilon_t$ near zero | per node $t$: `NodePattern` with the per-node ladder (D1, D2) at node $t$ and the declared GLM elsewhere, known mechanism, plans `low`/`never`, `high`/`always`, `respond`, `mix`/`coin`, K = 3, 4, 5, both arm counts, on $L_R$ and on every fallback law of section 5.1 | the estimate equals `truth()` to `1e-8`; at node $t$, $\lvert\varepsilon_t\rvert > 10^{-3}$, skipping node $t$'s update moves the estimate by more than $10^{-4}$, and the node-$t$ score equation then breaks by more than $10^{-6}$. Recorded (`_x39/rev4/wit2_*.log`, 13 law and (K, m) settings): every (plan, node) pair meets 5 times all three floors (smallest over the picks: $\lvert\varepsilon_t\rvert$ $5.5\times10^{-3}$, move $1.1\times10^{-3}$, score $1.1\times10^{-3}$), except the reference `low`/`never` at node 1 in 11 of the 13 settings. There $g_1(0 \mid W)$ is nearly flat in $W$, so $H_1$ is nearly constant, and D2 records $\lvert\varepsilon_1\rvert$ $1.8\times10^{-4}$ to $2.8\times10^{-3}$ and a move of $4.5\times10^{-5}$ to $6.9\times10^{-4}$. Those pairs assert at one tenth of their record. The static node-1 path is covered with margin by `high`/`always` (node-1 $\lvert\varepsilon_1\rvert$ $3.6\times10^{-2}$ to $0.25$ with D1) |
+| targeting with a wrong outcome model, every node | a saturated first block makes targeting vacuous, and a GLM that absorbs the clever covariate leaves $\varepsilon_t$ near zero | per node $t$: `NodePattern` with the per-node ladder (D1, D2, D3) at node $t$ and the declared GLM elsewhere, known mechanism, plans `low`/`never`, `high`/`always`, `respond`, `mix`/`coin`, K = 3, 4, 5, both arm counts, on $L_R$ and on every fallback law of section 5.1 | the estimate equals `truth()` to `1e-8`; at node $t$, $\lvert\varepsilon_t\rvert > 10^{-3}$, skipping node $t$'s update moves the estimate by more than $10^{-4}$, and the node-$t$ score equation then breaks by more than $10^{-6}$. Recorded (`_x39/rev4/wit2_*.log`, 13 law and (K, m) settings): every (plan, node) pair meets 5 times all three floors (smallest over the picks: $\lvert\varepsilon_t\rvert$ $5.5\times10^{-3}$, move $1.1\times10^{-3}$, score $1.1\times10^{-3}$), except the reference `low`/`never` at node 1 in 11 of the 13 settings. There $g_1(0 \mid W)$ is nearly flat in $W$, so $H_1$ is nearly constant, and D2 records $\lvert\varepsilon_1\rvert$ $1.8\times10^{-4}$ to $2.8\times10^{-3}$ and a move of $4.5\times10^{-5}$ to $6.9\times10^{-4}$. Those pairs try D3 first (rev 4.1) and assert at one tenth of their record only where D3 also falls short; one D2 move, $4.5\times10^{-5}$ (`wit2_4_2_LR.log`), lies below the $10^{-4}$ floor itself, so the one-tenth assertion there is the only sample-free check of that node. The static node-1 path is covered with margin by `high`/`always` (node-1 $\lvert\varepsilon_1\rvert$ $3.6\times10^{-2}$ to $0.25$ with D1) |
 | targeting, with the declared GLM | the per-node rows change the learner | the declared GLM at every node, known mechanism, the same plans, K and laws | the estimate equals `truth()` to `1e-8`; the curve equals the oracle's `curve()` at the fit's own node regressions to `1e-10` and differs from `eif()` by more than $10^{-3}$ in sup norm. No $\varepsilon$ floor: the per-node rows carry it |
 | the censoring factor at node $t$ | ignorable censoring at one node hides a dropped factor there | $L_C$, GLM, known mechanism, static top plan | for each $t$, setting $c_t \equiv 1$ in the cumulative product moves the estimate by more than $10^{-3}$ (recorded 8.4e-3 to 2.0e-2, table above), and the curve departs from `curve()` at the fit's regressions by more than $10^{-3}$ in sup norm |
 | the censoring mask | a unit censored at node $t$ must not enter node $t+1$ | keep censored units as followers; $L_C$, GLM | estimate moves by more than $10^{-3}$; `at_risk` equals the oracle path set |
 | the follower mask at a rule node | a rule equal to a static plan on most rows hides a wrong mask | the `respond` rule reads $L_t$ at nodes $t \ge 2$ and $W \ge 2$ at node 1. The lagged rule reads $L_{t-1}$ at nodes $t \ge 3$ and, at node 2, the node-1 input $W \ge 2$ ($L_1$ does not exist). GLM, known mechanism | saturated: exact. **Every node** (nodes 2 to K lagged at once): the estimate moves by more than $10^{-3}$. The shift is the truth difference $\psi(\text{lagged}) - \psi(\text{respond})$, law-free and equal for both arm counts: $+1.02\times10^{-2}$, $+8.66\times10^{-3}$, $+1.14\times10^{-2}$ at K = 3, 4, 5 (`_x39/rev4/polwit.log`). **Per node:** recorded $\lvert$shift$\rvert$ $1.10\times10^{-3}$ to $1.00\times10^{-2}$, asserted at one tenth of the record |
-| the third arm | a binary complement is right at m = 2 | `HorizonComplementMechanism(nodes)` (section 3.3), both arms on the learner route, known mechanism, plan `mix`, on $L_C$ and $L_R$, K = 3, 4, 5. Outcome ladder for the estimate move: GLM, W-blind GLM, intercept, L-blind GLM; the first rung that meets 5 times the floor at every K is used | **per node**: the curve departs from the oracle's `curve()` at the fit's own regressions by more than $10^{-3}$ in sup norm (recorded 31.6 to $3.4\times10^5$ over every node and rung on $L_C$, K = 3 and 5, `wit_third_{3,5}_LC.log`). **Every node**: the estimate moves by more than $10^{-3}$. Pick: the W-blind GLM, the first rung at 5 times the floor (declared GLM $5.4\times10^{-4}$ to $2.4\times10^{-3}$; W-blind $-5.58\times10^{-3}$ and $-8.52\times10^{-3}$ on $L_R$, $-6.98\times10^{-3}$ and $-1.10\times10^{-2}$ on $L_C$, K = 3 and 5). The design test computes K = 4. Per-node estimate shifts (largest $3.1\times10^{-3}$) assert at one tenth of the record |
+| the third arm | a binary complement is right at m = 2 | `HorizonComplementMechanism(nodes)` (section 3.3), both arms on the learner route, known mechanism, plan `mix`, on $L_C$ and $L_R$, K = 3, 4, 5. Outcome ladder for the estimate move: GLM, W-blind GLM, intercept, L-blind GLM; the first rung that meets 5 times the floor at every K is used | **per node**: the curve departs from the oracle's `curve()` at the fit's own regressions by more than $10^{-3}$ in sup norm (recorded 31.6 to $3.4\times10^5$ over every node and rung on $L_C$, K = 3 and 5, `wit_third_{3,5}_LC.log`). **Every node**: the estimate moves by more than $10^{-3}$. Pick: the W-blind GLM, the first rung at 5 times the floor (declared GLM $5.4\times10^{-4}$ to $2.4\times10^{-3}$; W-blind $-5.58\times10^{-3}$ and $-8.52\times10^{-3}$ on $L_R$, $-6.98\times10^{-3}$ and $-1.10\times10^{-2}$ on $L_C$, K = 3 and 5). K = 4, recorded by the review: $-7.16\times10^{-3}$ on $L_R$ and $-9.07\times10^{-3}$ on $L_C$ (`review4/wit_third_4_g{1.0,4.0}.log`). Per-node estimate shifts (largest $3.1\times10^{-3}$) assert at one tenth of the record. The rev-4 rule asked for a $5\times10^{-3}$ shift from each one-node mutation and picked nothing (`review4/wit_third_3_LR.log`); the every-node form answers review rev 3 finding 2(c) and is listed in the section 5.3 table of post-reading steps |
 | a stochastic node's earlier-arm input | a policy frame without $A_{t-1}$ reads a different policy | the m = 3 `mix` policy rotates its row by $L_t + A_{t-1}$ (the binary `coin` does not read $A_{t-1}$), GLM, known mechanism | **per node**: the node-$t$ policy density departs from the declared one by 0.25 in sup norm, and the estimate shift is recorded ($1.60\times10^{-3}$ to $4.65\times10^{-3}$) and asserted at one tenth. **Every node** (nodes 2 to K at once): the estimate moves by more than $10^{-3}$. The shift is a law-free truth difference: $-6.67\times10^{-3}$, $-1.00\times10^{-2}$, $-1.34\times10^{-2}$ at K = 3, 4, 5 (`polwit.log`) |
 | the regression path under a correct outcome (M7) | an oracle that ignores its rows passes any row defect | `OracleOffsetGLM` on $L_R$, with the known mechanism and with the constant mechanism | unmutated: every coefficient and every $\varepsilon_t$ is 0 to `1e-8`, and the estimate equals `truth()` to `1e-10`. Two mutations, each moving the estimate by more than $10^{-3}$: the node-$t$ fit on the at-risk rows instead of the followers; a follower mask that drops node $t$'s rule check. The rev-3.1 third mutation (untargeted pseudo-outcome) is blind here, because $\varepsilon = 0$ (review rev 3 finding 3), and it moves to the next row |
-| the targeted pseudo-outcome (rev 4) | with $\varepsilon_{t+1} = 0$ the targeted and untargeted next-node values agree, so the mix-up hides | node $t$ regresses the untargeted instead of the targeted node-$(t+1)$ value at every node. Known mechanism, every plan, K = 3, 4, 5, both arm counts, $L_R$. Ladder: GLM, W-blind GLM, intercept, L-blind GLM; the first rung that meets 5 times the floor for every plan at every (K, m) | the estimate moves by more than $10^{-3}$. Pick: the intercept learner, $\lvert$shift$\rvert$ $5.03\times10^{-3}$ to $5.76\times10^{-2}$ over 24 (plan, K, m) cases (`_x39/rev4/wit_pseudo_*.log`). The declared GLM falls short for `respond` and `mix` ($7.5\times10^{-4}$ to $4.7\times10^{-3}$). With the intercept learner $\varepsilon_t = 0$ for $t < K$, so the mutation reads node K's update through node K-1's pseudo-outcome |
+| the targeted pseudo-outcome (rev 4) | with $\varepsilon_{t+1} = 0$ the targeted and untargeted next-node values agree, so the mix-up hides | node $t$ regresses the untargeted instead of the targeted node-$(t+1)$ value at every node. Known mechanism, every plan, K = 3, 4, 5, both arm counts, $L_R$. Ladder: GLM, W-blind GLM, intercept, L-blind GLM; the first rung that meets 5 times the floor for every plan at every (K, m) | the estimate moves by more than $10^{-3}$. Pick: the intercept learner, $\lvert$shift$\rvert$ $5.03\times10^{-3}$ to $5.76\times10^{-2}$ over 24 (plan, K, m) cases (`_x39/rev4/wit_pseudo_*.log`). The declared GLM falls short for `respond` and `mix` ($7.5\times10^{-4}$ to $4.7\times10^{-3}$). With the intercept learner $\varepsilon_t = 0$ for $t < K$, so the mutation reads node K's update through node K-1's pseudo-outcome; its shift equals the `targeting_necessity` control bias (`wit_pseudo_5_2.log` `mix` $-4.48\times10^{-2}$, `tg_5_2_mix.log` $-0.0448$). **Per node (rev 4.1, review rev 4 minor 4):** for each $t < K$, `NodePattern` fits D1 (the W-blind GLM) at node $t+1$ and the declared GLM elsewhere, and node $t$ alone regresses the untargeted node-$(t+1)$ value. The design test records each shift and asserts at 5 times the floor where it reaches it, at one tenth of the record elsewhere (never below $10^{-8}$). Not yet computed |
 | paired-contrast covariance | disjoint followers make curves nearly uncorrelated, so a wrong covariance is invisible. The exact law shows the rev-1 pair `switch`/`always` is such a pair: corr 0.005 to 0.011, inflation 1.003 (`ec_*_decl.log`) | the pair `policy` and `policylast` (the policy through node K-1, then the reference label), which share every follower path | on $L_R$, where section 5.1 places every `policy_vs_policylast` cell, inflation $\sqrt{(v_a+v_b)/\mathrm{Var}(D_a-D_b)}$ at least 1.3 at every K and arm count. Measured: 1.361 to 1.400, with corr 0.480 to 0.537 (`ec_*_pilot.log`). The reported contrast variance equals $\mathrm{Var}(D_a - D_b)$ on the exact frame. **Why inflation, not corr (rev 3.1, Q13 decided).** The `inflated_se_control` replaces the paired variance by $v_a + v_b$, so its SE ratio is the inflation, and inflation fixes whether that control can fail. Corr is a proxy: inflation equals $(1-\rho\,\cdot 2\sigma_a\sigma_b/(\sigma_a^2+\sigma_b^2))^{-1/2}$, so the same corr gives a different inflation when the two SDs differ. Rev 2 required corr at least 0.5 as a design proxy for inflation near 1.4 with equal SDs. Both pairs at m = 3, K = 4 and 5 read corr below 0.5 (0.497, 0.480) with inflation 1.374 and 1.361. The requirement is fixed now, before any run, and the design test prints corr beside inflation |
 | the pooled cross-fitted update | a per-fold update gives the same estimate when every fold's fit agrees | the four mutations of `tests/unit/test_pooled_longitudinal_targeting.py`, rerun at K = 5 with the GLM | each moves the estimate by more than `1e-4` |
 | trajectory-level folds (leakage) | a per-node split leaks a unit's later pseudo-outcome into its held-out prediction | the rigged law of `tests/unit/test_crossfit_leakage.py`, extended to K = 5 | array equality under the shipped split at every node; inequality under per-node folds |
@@ -580,6 +666,10 @@ bootstrap matrix, about 19 GB, TRACKER row 9a, and says nothing about `lmtp`). R
 | Python fit set (about 10 KB per row, `mem.log`) | about 0.7 GB | about 1.3 GB | four workers about 6 GB, inside the 16 GB cloud host |
 | Python fit time, K = 5 four-plan fit set (linear in n, `_x39/rev4/timing4.log`) | see section 5.6 | see section 5.6 | |
 
+**One exception, for one control only (rev 4.1, Q14).** The stage-C law scan of the S2 `LTMLE`
+third-arm control runs at the raised cap $N'_{\max}$ of section 5.3. Every law assignment of this
+section, and every other cell, keeps $N_{\max} = 128{,}000$.
+
 No cell is infeasible by these measurements. The largest scenarios are the S2 and S3
 `*_k5_crossfit` scenarios at 116,000 (five folds) and the scenarios at 120,000 to 128,000. Step 6
 measures the Python peak of one replicate per scenario and sets the worker count so that workers
@@ -620,11 +710,11 @@ column names the assignment for the cells whose law is not obvious from the sect
 | `root_n_and_efficiency`, `root_n_rate` | m = 2: `static_contrast__k4__n_{4000, 12000, 48000}`; m = 3: `respond_vs_ref__k4__n_{4000, 12000, 48000}` | gated as shipped: 12,000 and 48,000 are positive rungs (coverage floor, SE sanity band (0.80, 1.20), bias); 4,000 is the control rung, which must resolve | known mechanism, GLM | $L_R$ ($n_\kappa$ 5,320 and 5,183, so 4,000 lies below the regime and 12,000 above it). The three-level K = 4 `static_contrast` needs (1, 0, 4.5) at 124,000, where every rung lies below the regime, so the ladder reads `respond_vs_ref` there | that the spread scales as $n^{-1/2}$ and the interval holds inside the regime | m = 2 | m = 3 | m = 3 |
 | `double_robustness` | `respond_vs_ref__k5__{both_correct, outcome_correct, mechanism_correct, both_wrong}` | three positives, one control | \"outcome correct\" is `OracleOffsetGLM` (one plan per call); \"outcome wrong\" the GLM; \"mechanism wrong\" in the positive `outcome_correct` is the constant mechanism. The `both_wrong` control is the section 5.3 pick on the sampling SD: S1 C1 (constant mechanism, GLM), S2 C5 (confounder-blind treatment, retention 1, intercept) | $L_R$; positives at 40,000 (m = 2) and 48,000 (m = 3); the control at 40,000 (m = 2) and 52,000 (m = 3) | the sequential-regression and mechanism paths over five nodes, through a fitted regression | yes | yes | no |
 | `sequential_double_robustness` | `P_odd`, `P_even` (gated bias) and the same at 4,000 (reporting), `odd_nodes_both_wrong_control`, `ltmle_P_odd_control` | positives report bias with a verdict and coverage without one; two controls | declared node by node in section 5.3: one right nuisance at each node, the (R, M) pair picked by the section 5.3 rule | `respond_vs_low` on $L_R$: positives at 56,000 and 4,000, `odd_nodes_both_wrong_control` at 56,000, `ltmle_P_odd_control` at 72,000 | the multiply robust property over five nodes | no | no | m = 3 |
-| `targeting_necessity` | `{policy,respond}__k{K}__{targeted,untargeted}` | positive and control | known mechanism; the outcome rung of the section 5.3 pick (O3 intercept in 11 cells, O4 L-blind GLM for `respond`, K = 3, m = 3); the untargeted arm is `untargeted_plugin` with the same rung | per cell, section 5.3 table: m = 2 at 4,000 to 16,000 on $L_R$; m = 3 at 4,000 to 116,000, `policy` K = 5 on (1, 0.05, 3.5) | an update that does nothing at some node; the material targeting move | yes | yes | no (S3 publishes `untargeted` beside `transform` as a reporting pair) |
-| `censoring_necessity` | `policy__k5__{declared, ignored}` | positive and control | the ignored arm sets retention to 1 in the cumulative ratio and keeps the regressions on uncensored rows; outcome rung O3 (S2: O4) (section 5.3) | section 5.3 picks: S1 $L_R$ with $\gamma_C = 2$ at 36,000; S2 (0.75, 0.05, 3.5) with $\gamma_C = 2$ at 128,000 (rung O4); S3 $L_R$ at 16,000 (m = 2) and (1, 0.05, 3.5) at 116,000 (m = 3) | a dropped censoring factor | yes | yes | yes |
-| `categorical_probability_necessity` | `third_arm__k5__{assigned_probability, binary_complement}` on `policy` | positive and control | both arms on `KnownHorizonMechanism`; the control is `HorizonComplementMechanism` at the nodes of the section 5.3 pick | S2 refused, no candidate at $n \le N_{\max}$ (section 5.3); S3 every node, O3, on (1, 0.05, 3.5) at 96,000 | a two-arm shortcut | no | refused; exact witness only | yes |
-| `rule_necessity` | `respond__k5__{declared_rule, reversed_rule}` (S2: `respond__k3__...`) | positive and control | the section 5.3 pick: `reversed` (top arm when $L_t = 0$) | S1 (0.5, 0, 3.5) at 116,000; S2 at K = 3 on (0.75, 0.1, 3.5) at 112,000 | a rule that reads the wrong history value | yes | yes (K = 3) | no |
-| `policy_necessity` | `policy__k5__{declared_policy, <pick>_control}` | positive and control | the section 5.3 pick: `mix_reversed` (m = 2), `mix_node1` (m = 3) | m = 2 $L_R$ at 16,000; m = 3 (1, 0.05, 3.5) at 96,000 | a policy table that is ignored or read on the wrong input | m = 2 | m = 3 | m = 2 and m = 3 |
+| `targeting_necessity` | `{policy,respond}__k{K}__{targeted,untargeted}` | positive and control | known mechanism; the outcome rung of the section 5.3 pick (O3 intercept in 11 cells, O4 L-blind GLM for `respond`, K = 3, m = 3); the untargeted arm is `untargeted_plugin` with the same rung | per cell, section 5.3 table, each arm in its own stream (rev 4.1): the positive at its own $n'$ (m = 2: 4,000; m = 3: 4,000 to 116,000), the control at its pick's n (m = 2: 4,000 to 16,000; m = 3: 4,000 to 116,000); $L_R$ except `policy` K = 5, m = 3 on (1, 0.05, 3.5) | an update that does nothing at some node; the material targeting move | yes | yes | no (S3 publishes `untargeted` beside `transform` as a reporting pair) |
+| `censoring_necessity` | `policy__k5__{declared, ignored}` | positive and control | the ignored arm sets retention to 1 in the cumulative ratio and keeps the regressions on uncensored rows; outcome rung O3 (S2: O4) (section 5.3) | section 5.3 picks, positive n / control n, each in its own stream: S1 $L_R$ with $\gamma_C = 2$, 8,000 / 36,000; S2 (0.75, 0.05, 3.5) with $\gamma_C = 2$, 60,000 / 128,000 (rung O4); S3 $L_R$, 4,000 / 16,000 (m = 2), and (1, 0.05, 3.5), 96,000 / 116,000 (m = 3). The S1 and S2 laws with $\gamma_C = 2$ are not study laws (section 6 states it) | a dropped censoring factor | yes | yes | yes |
+| `categorical_probability_necessity` | `third_arm__k5__{assigned_probability, binary_complement}` on `policy` | positive and control | both arms on `KnownHorizonMechanism`; the control is `HorizonComplementMechanism` at the nodes of the section 5.3 pick | S2 (rev 4.1, Q14): the section 5.3 pick at the raised cap $N'_{\max}$, every node, O3, on (0.25, 0.05, 5.5): positive 4,000, control 296,000 ($N'_{\max}$); S3 every node, O3, on (1, 0.05, 3.5), positive and control at 96,000 | a two-arm shortcut | no | yes, at the raised cap (Q14) | yes |
+| `rule_necessity` | `respond__k5__{declared_rule, reversed_rule}` (S2: `respond__k3__...`) | positive and control | the section 5.3 pick: `reversed` (top arm when $L_t = 0$) | positive n / control n: S1 (0.5, 0, 3.5), 4,000 / 116,000; S2 at K = 3 on (0.75, 0.1, 3.5), 4,000 / 112,000 | a rule that reads the wrong history value | yes | yes (K = 3) | no |
+| `policy_necessity` | `policy__k5__{declared_policy, <pick>_control}` | positive and control | the section 5.3 pick: `mix_reversed` (m = 2), `mix_node1` (m = 3) | positive n / control n: m = 2 $L_R$, 4,000 / 16,000; m = 3 (1, 0.05, 3.5), 96,000 / 96,000 | a policy table that is ignored or read on the wrong input | m = 2 | m = 3 | m = 2 and m = 3 |
 | `crossfit_overfitting` | `policy_vs_ref__k5__{cross_fitted, in_sample_control}` | positive (SE ratio low limit at least `OVERFIT_SE_FLOOR = 0.85` and high limit at most 1.20, `property_verdicts.py:1287`) and control | fully grown trees for the outcome regressions, known mechanism | $L_R$ at 16,000 | own-row reuse over five nodes, on the paired policy contrast the roadmap names | no | yes | yes |
 | `type_i_error`, `power` | `policy_vs_policylast__k5__{sharp_null, alternative}` | gated | the sharp-null law replaces only the $Y$ table so that no arm moves $Y$; the alternative uses the law | $L_R$ at 48,000, the n the power rule of section 5.3 sets | size and power of the paired contrast | yes | no | no |
 | `simultaneous_coverage` | `k5__simultaneous_band`, `k5__pointwise_joint_control` | positive and control | the band over every K = 5 plan mean | one law for every mean: m = 2 $L_R$ at 76,000; m = 3 (0.25, 0, 3.5) at 64,000, the most depleted of the eleven grid laws that admit the `high` mean (section 5.1) | a band built from the pointwise critical value | yes | yes | no |
@@ -735,7 +825,11 @@ outcome-fit terms when the mechanism is wrong or the fit is untargeted, so it is
 `tests/long_horizon_sampling_sd.py` computes $\sigma_c$ from the stacked estimating equations of
 every node regression, every fluctuation and the estimate: a numerical Jacobian $M$ and the
 per-point influence function $-M^{-1}\phi_i$ on the weighted frame. Monte Carlo check
-(`_x39/rev4/mc_*.log`, 400 draws each, one `cleverly` fit per draw):
+(`_x39/rev4/mc_*.log`, 400 draws each). Each draw was fitted with the rev-4 exact-frame engine
+(`mc.py:1-6`, `:51`), not with `cleverly` (corrected in rev 4.1, review rev 4 minor 1). So the check
+confirms the delta-method SD of the engine. The engine matches `cleverly` on the frame to about
+$10^{-13}$ (`validate.py`, `validate2.py`) and, for `LTMLE` and `SDR` under the retention-one
+mechanism, to $10^{-14}$ (`review4/sdrcheck_3_3.log`):
 
 | control | n | exact bias | MC bias | MC SD (MC error) | exact $\sigma_c/\sqrt n$ | reported curve |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -744,11 +838,22 @@ per-point influence function $-M^{-1}\phi_i$ on the weighted frame. Monte Carlo 
 | untargeted W-blind GLM, `respond`, K = 3, m = 2 | 8,000 | -0.0184 | -0.0182 | 0.0113 (0.0004) | 0.0109 | 0.0133 |
 
 Each exact SD lies within one MC error of the measured SD. The reported curve is off by a factor
-of 1.2 to 2.8. With $d \ge 3$ the standardized bias of the control is at least 3, so its 99 percent
+of 1.2 to 2.8. These three configurations cover no `SDR`, policy, rule or censoring control and no
+large-n O3 or O4 cell. **The design test's Monte Carlo (rev 4.1).** `tests/long_horizon_pilots.py`
+draws 400 samples from the law for each of 11 controls and fits each with `cleverly` (and
+`untargeted_plugin` for the untargeted arm): `targeting_necessity` `respond` K = 3, m = 3, O4 at
+80,000; both-wrong C5 at 52,000; censoring S1 at 36,000 and S3 `SDR` m = 2 at 16,000; policy S1
+and S3 `SDR` m = 2 at 16,000; rule S2 K = 3 at 112,000; third arm S3 `SDR` at 96,000 and S2
+`LTMLE` at its Q14 n; `odd_nodes_both_wrong_control` (`SDR`) at 56,000 and `ltmle_P_odd_control`
+at 72,000. A control passes the check when its MC SD and its MC bias each lie within 3 MC errors
+of the exact $\sigma_c/\sqrt n$ and $b_c$. With 11 cells, one MC error would fail a correct engine
+in most runs. A cell outside 3 MC errors stops the row for diagnosis before the declaration.
+
+With $d \ge 3$ the standardized bias of the control is at least 3, so its 99 percent
 interval leaves $\pm 0.25$ with probability above 0.999 at any R on the ladder. The floor is the
 rev-3.1 floor; only its SD changes.
 
-**The declared candidate rule (rev 4).** Every control family has an ordered candidate list,
+**The declared candidate rule (rev 4; stage D, minor 8 and the positive's n added in rev 4.1).** Every control family has an ordered candidate list,
 computed on the exact frame before any pilot. The pick reads no estimator output.
 
 1. **Stage A.** Each candidate at $n' = \max(n_{\mathrm{cell}}, n_{\kappa,+})$, where
@@ -762,51 +867,73 @@ computed on the exact frame before any pilot. The pick reads no estimator output
    crossed with $\gamma_C \in (1, 2, 4)$, smaller first. A law qualifies only when the positive's
    $D^*$ meets the tail criterion at $n \le N_{\max}$ and every followed path keeps cumulative
    probability at least $10^{-6}$. On the first law where a candidate reaches $d \ge 3$ at
-   $n \le N_{\max}$, stages A and B pick on that law.
-4. **Stop.** If no stage picks, the control is not declared. The plan names the cell, the claim it
+   $n \le N_{\max}$, stages A and B pick on that law. On a stage-C law, $n'$ is the positive's
+   $n_\kappa$ on that law, from $\max(\kappa_{D^*}, \kappa_{\mathrm{curve}})$, rounded up to a
+   multiple of 4,000 and at least 4,000.
+4. **Stage D (rev 4.1, review rev 4 nit 1).** Otherwise the family's declared structural step,
+   where the family table names one: the `rule_necessity` K step (K = 4, then K = 3, each over the
+   stage-C law scan) and the S3 node-set step. No other family has a stage D.
+5. **Stop.** If no stage picks, the control is not declared. The plan names the cell, the claim it
    would carry, and the exact witness that carries that claim on the frame (table below).
+
+**The positive keeps its own n (rev 4.1, review rev 4 major 1).** Every stage moves the control
+only. The family's gated positive runs at its stage-A $n'$ on the law of the stage that picks: the
+cell law for stages A and B, the picked law for stages C and D. That is the least favourable n
+section 5.1 admits for it; running it at the control's n would put it far inside its regime and
+weaken its test. The positive and the control are two independent replicate streams, with their
+own seeds, also where their n agree. The budget of section 5.6 counts both streams, and the design
+test prints both n for every family. `double_robustness` already ran this way (positives at
+48,000, control at 52,000), and the S3 patterns did too (positives at 56,000, controls at 56,000
+and 72,000).
 
 The outcome-learner ladder, shared by every family that varies the learner: O1 the declared GLM,
 O2 the W-blind GLM (the declared GLM without the $W$ column), O3 intercept only, O4 the L-blind GLM
 (baseline $W$ only). With the known mechanism the targeted positive is unbiased for every rung
-(H2). **Disclosure.** O4 and the stage-B "smallest n" order were added after the first pass of the
-`targeting_necessity` cell `respond`, K = 3, m = 3 found no pick among O1 to O3 and stage B read the
-list order. Every cell was then recomputed with the four-rung list and the smallest-n order. No
-other rule changed after a reading.
+(H2). The steps that were added after an exact-law reading are listed in the table "Design steps
+taken after an exact-law reading" below (rev 4.1, review rev 4 major 2).
 
-| family | quantity, cell law | candidates in order | stage C |
+| family | quantity, cell law | candidates in order | stages C and D |
 | --- | --- | --- | --- |
-| `targeting_necessity` | `policy` and `respond` mean, K = 3, 4, 5, each on its section 5.1 law | control: `untargeted_plugin` with O1, O2, O3, O4; positive: the targeted fit with the same rung | none needed |
-| `double_robustness` `both_wrong` | `respond_vs_ref`, K = 5, $L_R$ | C1 to C5 (table below) | none needed |
-| `censoring_necessity` | `policy` mean, K = 5 | retention set to 1 in the cumulative ratio, with O1 to O4 | law $\times \gamma_C$ |
-| `categorical_probability_necessity` | `mix` mean, K = 5, m = 3 | `HorizonComplementMechanism` at node K with O1 to O4, then at every node with O1 to O4 | law |
-| `policy_necessity` | `policy` mean, K = 5 | `uniform`; `mix_node1` (the node-1 density at every node); `mix_norot` (the base row without its rotation); `mix_reversed` (arm order reversed) | law |
-| `rule_necessity` | `respond` mean, K = 5 | `lagged` (section 4.2); `reversed` (top arm when $L_t = 0$, and when $W < 2$ at node 1) | law, then K = 4 and K = 3 on the same scan |
-| S3 pattern controls | `respond_vs_low`, K = 5, m = 3, $L_R$ | pairs (R, M), R in O1, O2, O3, O4 (outer), M in M1 constant, M2 W-blind, M3 W-blind with retention 1 (inner) | node set: `node3_both_wrong` then `odd_both_wrong` (section below) |
+| `targeting_necessity` | `policy` and `respond` mean, K = 3, 4, 5, each on its section 5.1 law | control: `untargeted_plugin` with O1, O2, O3, O4; positive: the targeted fit with the same rung | law, if the design test's recomputation finds no stage-A or stage-B pick (rev 4, every cell picks at A or B); no stage D |
+| `double_robustness` `both_wrong` | `respond_vs_ref`, K = 5, $L_R$ | C1 to C5 (table below) | law, if the recomputation finds no stage-A or stage-B pick (rev 4: both pick at A or B); no stage D |
+| `censoring_necessity` | `policy` mean, K = 5 | retention set to 1 in the cumulative ratio, with O1 to O4 | law $\times \gamma_C$; no stage D |
+| `categorical_probability_necessity` | `mix` mean, K = 5, m = 3 | `HorizonComplementMechanism` at node K with O1 to O4, then at every node with O1 to O4. This one order binds every script and the design test (rev 4.1, review rev 4 minor 6); ties at equal n go to it | law; for the S2 `LTMLE` control the law step runs at $N'_{\max}$ (Q14, below); no stage D |
+| `policy_necessity` | `policy` mean, K = 5 | `uniform`; `mix_node1` (the node-1 density at every node); `mix_norot` (the base row without its rotation); `mix_reversed` (arm order reversed) | law; no stage D |
+| `rule_necessity` | `respond` mean, K = 5 | `lagged` (section 4.2); `reversed` (top arm when $L_t = 0$, and when $W < 2$ at node 1) | law; stage D: K = 4, then K = 3, each over the same law scan |
+| S3 pattern controls | `respond_vs_low`, K = 5, m = 3, $L_R$ | pairs (R, M), R in O1, O2, O3, O4 (outer), M in M1 constant, M2 W-blind, M3 W-blind with retention 1 (inner) | no law step (the patterns are declared on $L_R$); stage D: node set, `node3_both_wrong` then `odd_both_wrong` (section below) |
 
 The m = 2 `policy_necessity` candidates `uniform`, `mix_node1` and `mix_norot` coincide, because
 the binary `coin` row does not rotate on $A_{t-1}$.
 
 **`targeting_necessity` picks** (`_x39/rev4/tg_{K}_{m}_{plan}.log`). The positive's exact bias is
 0. The **targeting move** is the targeted estimate minus the untargeted one; on the frame it equals
-$-b_c$. Every cell's move is at least 3 sampling SDs, which is the material, nonzero targeting
-update the roadmap row names. The declared GLM (O1) reads 0.02 to 0.33 SD in 10 cells, and 0.97 and 1.79
-SD for `mix` at m = 3, K = 4 and 5. No O1 cell reaches 3 SD, as the review found.
+$-b_c$. Every cell's move is at least 3 sampling SDs at the control's n. **What that shows, and
+what it does not (rev 4.1, review rev 4 major 2).** The move is material only with a weak outcome
+learner: O3, the intercept, in 11 cells, and O4, the L-blind GLM, in one. With O3 the fit is
+constant from node K, so the move is the node-K update alone. The declared GLM (O1) reads 0.02 to
+0.33 SD in 10 cells, and 0.97 and 1.79 SD for `mix` at m = 3, K = 4 and 5. No O1 cell reaches 3
+SD, as the review found. So the sample evidence shows a material node-K targeting update with a
+weak outcome learner. The update at nodes 1 to K-1 is shown exactly, on the frame, by the per-node
+witness of section 4.2, not by a sample cell.
 
-| m | quantity | K | law | rung | n | $b_c$ (= minus the move) | $\sigma_c$ per unit | $d$ |
-| ---: | --- | ---: | --- | --- | ---: | ---: | ---: | ---: |
-| 2 | `coin` | 3 | $L_R$ | O3 | 4,000 | -0.0316 | 0.534 | 3.74 |
-| 2 | `coin` | 4 | $L_R$ | O3 | 4,000 | -0.0382 | 0.561 | 4.30 |
-| 2 | `coin` | 5 | $L_R$ | O3 | 4,000 | -0.0448 | 0.605 | 4.68 |
-| 2 | `respond` | 3 | $L_R$ | O3 | 12,000 | -0.0295 | 1.007 | 3.21 |
-| 2 | `respond` | 4 | $L_R$ | O3 | 16,000 | -0.0324 | 1.255 | 3.27 |
-| 2 | `respond` | 5 | $L_R$ | O3 | 16,000 | -0.0399 | 1.600 | 3.16 |
-| 3 | `mix` | 3 | $L_R$ | O3 | 4,000 | -0.0286 | 0.533 | 3.39 |
-| 3 | `mix` | 4 | $L_R$ | O3 | 24,000 | -0.0239 | 0.559 | 6.63 |
-| 3 | `mix` | 5 | (1, 0.05, 3.5) | O3 | 96,000 | -0.0238 | 0.602 | 12.25 |
-| 3 | `respond` | 3 | $L_R$ | O4 | 80,000 | -0.0182 | 1.690 | 3.05 |
-| 3 | `respond` | 4 | $L_R$ | O3 | 56,000 | +0.0302 | 2.309 | 3.09 |
-| 3 | `respond` | 5 | $L_R$ | O3 | 116,000 | +0.0550 | 3.159 | 5.93 |
+| m | quantity | K | law | rung | stage | positive $n'$ | control n | $b_c$ (= minus the move) | $\sigma_c$ per unit | $d$ |
+| ---: | --- | ---: | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 2 | `coin` | 3 | $L_R$ | O3 | A | 4,000 | 4,000 | -0.0316 | 0.534 | 3.74 |
+| 2 | `coin` | 4 | $L_R$ | O3 | A | 4,000 | 4,000 | -0.0382 | 0.561 | 4.30 |
+| 2 | `coin` | 5 | $L_R$ | O3 | A | 4,000 | 4,000 | -0.0448 | 0.605 | 4.68 |
+| 2 | `respond` | 3 | $L_R$ | O3 | B | 4,000 | 12,000 | -0.0295 | 1.007 | 3.21 |
+| 2 | `respond` | 4 | $L_R$ | O3 | B | 4,000 | 16,000 | -0.0324 | 1.255 | 3.27 |
+| 2 | `respond` | 5 | $L_R$ | O3 | B | 4,000 | 16,000 | -0.0399 | 1.600 | 3.16 |
+| 3 | `mix` | 3 | $L_R$ | O3 | A | 4,000 | 4,000 | -0.0286 | 0.533 | 3.39 |
+| 3 | `mix` | 4 | $L_R$ | O3 | A | 24,000 | 24,000 | -0.0239 | 0.559 | 6.63 |
+| 3 | `mix` | 5 | (1, 0.05, 3.5) | O3 | A | 96,000 | 96,000 | -0.0238 | 0.602 | 12.25 |
+| 3 | `respond` | 3 | $L_R$ | O4 | B | 4,000 | 80,000 | -0.0182 | 1.690 | 3.05 |
+| 3 | `respond` | 4 | $L_R$ | O3 | B | 16,000 | 56,000 | +0.0302 | 2.309 | 3.09 |
+| 3 | `respond` | 5 | $L_R$ | O3 | A | 116,000 | 116,000 | +0.0550 | 3.159 | 5.93 |
+
+The positive's $n'$ is $\max(n_{\mathrm{cell}}, n_{\kappa,+})$ from the picked rung's line of each
+`tg_{K}_{m}_{plan}.log` (for example `tg_3_3_respond.log`: L-blind positive $n_\kappa$ 1,318, so
+$n'$ = 4,000).
 
 With O3 the fit is constant from node K, so $\varepsilon_t = 0$ for $t < K$ and the move is the
 node-K update. The per-node witness of section 4.2 carries a nonzero update at every node.
@@ -835,30 +962,57 @@ The rev-3.1 picks fail the floor on the sampling SD (C2 2.94, C4 2.21), as the r
 (2.93 and 2.27). The bias is $+0.0517$ (C1, m = 2) and $+0.0894$ (C5, m = 3). The m = 3 control
 cell runs at 52,000; its positives stay at 48,000.
 
-**The other necessity picks.** Positive exact bias 0 in every row.
+**The other necessity picks.** Positive exact bias 0 in every row. The positive runs at its own
+$n'$ on the picked law, in its own stream; the control runs at its n (rev 4.1, M1).
 
-| family, study | m | law, $\gamma_C$ | candidate | n | $b_c$ | $\sigma_c$ per unit | $d$ | log |
-| --- | ---: | --- | --- | ---: | ---: | ---: | ---: | --- |
-| `censoring_necessity`, S1 (`LTMLE`) | 2 | $L_R$, $\gamma_C = 2$ (stage C) | retention 1, O3 | 36,000 | -0.0173 | 1.048 | 3.14 | `censcan_2.log` |
-| `censoring_necessity`, S2 (`LTMLE`) | 3 | (0.75, 0.05, 3.5), $\gamma_C = 2$ (stage C) | retention 1, O4 | 128,000 | -0.0116 | 1.369 | 3.04 | `censcan_3.log`, `censcan_3_part2.log` |
-| `censoring_necessity`, S3 (`SDR`) | 2 | $L_R$, $\gamma_C = 1$ | retention 1, O3 | 16,000 | -0.0188 | 0.746 | 3.19 | `censcan_2_sdr.log` |
-| `censoring_necessity`, S3 (`SDR`) | 3 | (1, 0.05, 3.5), $\gamma_C = 1$ | retention 1, O3 | 116,000 | -0.0105 | 1.188 | 3.02 | `censcan_3_sdr.log` |
-| `categorical_probability_necessity`, S2 (`LTMLE`) | 3 | none of 35 qualifying laws | **no pick: refused** (below) | | | | | `nec_third_5_3.log`, `thirdscan*.log` |
-| `categorical_probability_necessity`, S3 (`SDR`) | 3 | (1, 0.05, 3.5) | every-node complement, O3 | 96,000 | -0.0140 | 1.415 | 3.06 | `s3_third_5_3.log` |
-| `policy_necessity`, S1 (`LTMLE`) | 2 | $L_R$ | `mix_reversed` (stage B) | 16,000 | -0.0511 | 1.970 | 3.28 | `nec_policy_5_2.log` |
-| `policy_necessity`, S2 (`LTMLE`) | 3 | (1, 0.05, 3.5) | `mix_node1` (stage A) | 96,000 | +0.0334 | 2.250 | 4.60 | `nec_policy_5_3.log` |
-| `policy_necessity`, S3 (`SDR`) | 2 | $L_R$ | `mix_reversed` (stage B) | 16,000 | -0.0511 | 1.973 | 3.28 | `s3_policy_5_2.log` |
-| `policy_necessity`, S3 (`SDR`) | 3 | (1, 0.05, 3.5) | `mix_node1` (stage A) | 96,000 | +0.0334 | 2.251 | 4.60 | `s3_policy_5_3.log` |
-| `rule_necessity`, S1 (`LTMLE`) | 2 | (0.5, 0, 3.5) (stage C) | `reversed` | 116,000 | +0.0437 | 4.950 | 3.01 | `rulescan_2.log` |
-| `rule_necessity`, S2 (`LTMLE`) | 3 | (0.75, 0.1, 3.5), **K = 3** (stage D) | `reversed` | 112,000 | +0.0418 | 4.637 | 3.02 | `rulescan_3_k3.log` |
+| family, study | m | law, $\gamma_C$ | candidate | positive $n'$ | control n | $b_c$ | $\sigma_c$ per unit | $d$ | log |
+| --- | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| `censoring_necessity`, S1 (`LTMLE`) | 2 | $L_R$, $\gamma_C = 2$ (stage C) | retention 1, O3 | 8,000 | 36,000 | -0.0173 | 1.048 | 3.14 | `censcan_2.log`; `review4/nec_censoring_5_2.log` |
+| `censoring_necessity`, S2 (`LTMLE`) | 3 | (0.75, 0.05, 3.5), $\gamma_C = 2$ (stage C) | retention 1, O4 | 60,000 | 128,000 | -0.0116 | 1.369 | 3.04 | `censcan_3.log`, `censcan_3_part2.log` |
+| `censoring_necessity`, S3 (`SDR`) | 2 | $L_R$, $\gamma_C = 1$ (stage B) | retention 1, O3 | 4,000 | 16,000 | -0.0188 | 0.746 | 3.19 | `censcan_2_sdr.log` |
+| `censoring_necessity`, S3 (`SDR`) | 3 | (1, 0.05, 3.5), $\gamma_C = 1$ (stage B) | retention 1, O3 | 96,000 | 116,000 | -0.0105 | 1.188 | 3.02 | `censcan_3_sdr.log` |
+| `categorical_probability_necessity`, S2 (`LTMLE`) | 3 | (0.25, 0.05, 5.5) (stage C at $N'_{\max}$ = 296,000, Q14) | every-node complement, O3 | 4,000 | 296,000 | -0.00503 | 0.912 | 3.00 | `rev41/third_full_*.log`, `review4/third296_law34.log`, `rev41/q14pos.log` |
+| `categorical_probability_necessity`, S3 (`SDR`) | 3 | (1, 0.05, 3.5) (stage A) | every-node complement, O3 | 96,000 | 96,000 | -0.0140 | 1.415 | 3.06 | `s3_third_5_3.log` |
+| `policy_necessity`, S1 (`LTMLE`) | 2 | $L_R$ | `mix_reversed` (stage B) | 4,000 | 16,000 | -0.0511 | 1.970 | 3.28 | `nec_policy_5_2.log` |
+| `policy_necessity`, S2 (`LTMLE`) | 3 | (1, 0.05, 3.5) | `mix_node1` (stage A) | 96,000 | 96,000 | +0.0334 | 2.250 | 4.60 | `nec_policy_5_3.log` |
+| `policy_necessity`, S3 (`SDR`) | 2 | $L_R$ | `mix_reversed` (stage B) | 4,000 | 16,000 | -0.0511 | 1.973 | 3.28 | `s3_policy_5_2.log` |
+| `policy_necessity`, S3 (`SDR`) | 3 | (1, 0.05, 3.5) | `mix_node1` (stage A) | 96,000 | 96,000 | +0.0334 | 2.251 | 4.60 | `s3_policy_5_3.log` |
+| `rule_necessity`, S1 (`LTMLE`) | 2 | (0.5, 0, 3.5) (stage C) | `reversed` | 4,000 | 116,000 | +0.0437 | 4.950 | 3.01 | `rulescan_2.log` |
+| `rule_necessity`, S2 (`LTMLE`) | 3 | (0.75, 0.1, 3.5), **K = 3** (stage D) | `reversed` | 4,000 | 112,000 | +0.0418 | 4.637 | 3.02 | `rulescan_3_k3.log` |
 
-Two steps were declared after an earlier stage stopped, and the plan says so: the
-`rule_necessity` K step (K = 4, then K = 3, each over the same law scan) after the m = 3 K = 5
-law scan found no law, and the S3 node-set step below. The censoring law $\times \gamma_C$ step and
-the third-arm law step follow the stage-C form above. The third-arm law scan scored all eight
-candidates on the first five qualifying laws, where the six candidates other than every-node O2
-and O3 need at least $2.8\times10^7$ rows. On the remaining laws it scored those two leading
-candidates only (`THIRD_FAST=1`). The design test scores all eight on every law.
+The S1 censoring positive's $n'$ is 8,000: `censcan_2.log` rounds $\max(\kappa_{D^*},
+\kappa_{\mathrm{curve}})$ on the $\gamma_C = 2$ law to 8,000, while the rev-4 `necessity.py`
+printed 3,795 from the positive's curve alone (`review4/nec_censoring_5_2.log`). The rule of
+stage C takes the maximum, so 8,000. The rev-4 logs `nec_censoring_5_2.log` (it reads "none ->
+stop") and `wit_third_3_LR.log` (it lacks the curve departures) are stale; the review regenerated
+both from the cited scripts, and this plan cites those copies (review rev 4 minor 7).
+
+**Design steps taken after an exact-law reading (rev 4.1, review rev 4 major 2).** Rev 4 said "No
+other rule changed after a reading". That was incomplete. Every step below came after an
+exact-law reading that showed the earlier rule could not pick, or picked a control that could not
+fail. None of them reads a sampled estimate, an SE ratio or a coverage. Each one adds a candidate,
+a law, a K, a node set or a cap, under the unchanged 3 SD floor, and its target is a control that
+fails. That is design, not a bought pass. A step weakens the evidence only through the n of the
+positive (fixed by M1: the positive keeps its own $n'$) and through what the page claims. So each
+row names the claim the moved cell supports, and section 6 puts that wording on the page.
+
+| # | step | evidence of order | the original rule's outcome | the step's outcome | claim the moved cell supports |
+| ---: | --- | --- | --- | --- | --- |
+| 1 | `targeting_necessity`: rung O4 added, and stage B picks the smallest n instead of list order (disclosed in rev 4) | `targeting.py` docstring; `tg_3_3_respond.log` | O1 to O3 in list order: `respond` K = 3, m = 3 has no pick at $n \le 128{,}000$ (O2 264,000, O3 1,008,000), so it would be refused; `respond` m = 2 at K = 3, 4, 5 picks O2 at 28,000, 60,000 and 128,000 | O4 at 80,000 for `respond` K = 3, m = 3; O3 at 12,000, 16,000 and 16,000 for `respond` m = 2. Lower n, and $d \ge 3$ either way | a material node-K targeting update with a weak outcome learner (O3 or O4), not a material update by the declared GLM (row 11 and section 6) |
+| 2 | `targeting_necessity` and the per-node targeting witness: per-node ladder D1, D2 at the witness node (rev 4, review rev 3 M2(a)); D3 added in rev 4.1 | review rev 3 `wit.py`: declared GLM at node 1, $\lvert\varepsilon_1\rvert = 8.7\times10^{-7}$ | the declared GLM at every node: node-1 fluctuation near zero, the witness inert at node 1 | every (plan, node) pair at 5 times all three floors except `low`/`never` at node 1, which tries D3 and then asserts at one tenth of its record | a nonzero update at every node except the reference plan's node 1, exactly on the frame |
+| 3 | `rule_necessity`: the stage-C law step (not disclosed in rev 4) | `rulescan.py:1` "(declared after stages A and B stopped on L_R)" | stages A and B on $L_R$, then stop: S1 refused (best `reversed` 668,000 on $L_R$); S2 refused | S1 picks (0.5, 0, 3.5) at 116,000 | rule necessity at K = 5 for binary nodes on (0.5, 0, 3.5), half the confounding of $L_R$ |
+| 4 | `rule_necessity`: stage D, the K step (disclosed in rev 4) | `rulescan_3.log` and `rulescan_3_k4.log`: no law qualifies; `rulescan_3_k3.log` picks | law step at K = 5 only: S2 refused (best `reversed` 348,000 on (0.25, 0, 5.5); K = 4 best 140,000) | S2 picks K = 3 on (0.75, 0.1, 3.5) at 112,000 | three-level rule reading over 3 decisions, not 5. The K = 5 claim rests on the S1 binary sample control and the exact every-node lagged-rule witness |
+| 5 | `categorical_probability_necessity`: the stage-C law step (not disclosed in rev 4) | `thirdscan.py:1` "(declared after stages A and B stopped)" | stages A and B on (1, 0.05, 3.5): S2 refused (every-node O2 880,000); S3 picks at stage A, unaffected | no law at $n \le 128{,}000$ for S2 (rev 4 refused it); S3 unchanged | S3: a two-arm shortcut at every node fails `SDR` on the cell law |
+| 6 | `categorical_probability_necessity` S2: the `THIRD_FAST` shortcut (disclosed in rev 4) | `thirdscan_fast.log` | all eight candidates on each law | rev 4 scored two of eight candidates on 31 laws; rev 4.1 scores all eight on all 36 (`rev41/third_full_*.log`) | none by itself; it fed row 9 |
+| 7 | `censoring_necessity`: the law $\times \gamma_C$ crossing (not disclosed in rev 4) | `necessity.py:5-12` declares stage C as $\gamma_C \in \{2, 4\}$ on the cell law; `nec_censoring_5_3.log` reads "none -> stop"; `censcan.py` then scanned 36 laws $\times \gamma_C$ | S1 picks $\gamma_C = 2$ on $L_R$ at 36,000 (the same pick); S2 refused; S3 picks at stage B with $\gamma_C = 1$, unaffected | S2 picks (0.75, 0.05, 3.5) with $\gamma_C = 2$ and O4 at 128,000 | the S1 and S2 controls show the censoring factor is needed on laws with $\gamma_C = 2$, which doubles the history dependence of retention. Neither law is a study law. S3 shows it on its study laws with $\gamma_C = 1$ |
+| 8 | S3 patterns: stage D, the node-set step (disclosed in rev 4) | `s3_patterns.log`: `node3_both_wrong` best 428,000 | stages A and B with the one-node break: no pair; refused | (O3, M1): `odd_nodes_both_wrong` at 56,000 ($d$ 5.56) | the sample control breaks every odd node at once. The one-node break is exact only (+0.0339 on the frame) |
+| 9 | `categorical_probability_necessity` S2: the raised cap $N'_{\max}$ (Q14, rev 4.1, session decision) | rows 5 and 6 | $N_{\max} = 128{,}000$: refused | $N'_{\max}$ = 296,000 from the full scan; pick (0.25, 0.05, 5.5), every-node complement with O3, control at 296,000 ($d$ 3.00), positive at 4,000 | a two-arm shortcut at every node fails `LTMLE` on (0.25, 0.05, 5.5), a quarter of $L_R$'s confounding, at a sample size above the study cap. On the cell law (1, 0.05, 3.5) the claim stays exact-only (every-node O2 needs 880,000) |
+| 10 | third arm, policy input and lagged rule witnesses: per node to every node (not disclosed as post-reading in rev 4) | `witnesses.py:8-9` asked for a $5\times10^{-3}$ shift from each one-node mutation; `review4/wit_third_3_LR.log` "pick: None" | no rung picked; the witnesses would fall back to one tenth at every node | the every-node mutation moves the estimate by 5 times the floor (third arm $5.6\times10^{-3}$ to $1.1\times10^{-2}$; policy input $6.7\times10^{-3}$ to $1.3\times10^{-2}$; lagged rule $8.7\times10^{-3}$ to $1.1\times10^{-2}$); per-node shifts are recorded and asserted at one tenth. This answers review rev 3 finding 2(c) | a wrong probability, policy input or rule input at every node at once moves the estimate materially; a one-node error is caught at one tenth of its exact record (third arm: plus the per-node curve departure of 31.6 or more) |
+| 11 | both-wrong controls rescored on the sampling SD (rev 4, review rev 3 minor 1) | `bw_5_2.log`, `bw_5_3.log` | the reported curve: rev-3.1 picks C2 (m = 2) and C4 (m = 3) | C2 reads 2.94 and C4 2.21 on the sampling SD, so both fail the floor; C1 at 40,000 and C5 at 52,000 (stage B) | `double_robustness`'s control fails with a constant mechanism and the declared GLM (m = 2), and with a confounder-blind mechanism, retention 1 and an intercept outcome (m = 3) |
+| 12 | the pseudo-outcome mutation moved off `OracleOffsetGLM` to the known mechanism with a ladder (rev 4, review rev 3 M3) | review rev 3 finding 3: blind, $\varepsilon = 0$ | blind | intercept rung moves every plan by $5.0\times10^{-3}$ to $5.8\times10^{-2}$; per-node runs added in rev 4.1 | the every-node mix-up, read through node K-1 with O3 (section 4.2); per-node runs record the other links |
+
+Rows 3, 4, 7, 8 and 9 move a control to another law, K, node set or cap. Each one moves only the
+control's n with it. The positive stays at its own $n'$ on the picked law (M1).
 
 **Refused controls (stop).** A control that cannot reach 3 sampling SDs at $n \le N_{\max}$ on any
 declared candidate is not declared. Declaring it would publish a control that passes, which
@@ -866,8 +1020,61 @@ section 5.6 calls a design defect. Each claim keeps its exact evidence:
 
 | refused cell | best reading | what carries the claim |
 | --- | --- | --- |
-| S2 `third_arm__k5__binary_complement` (`LTMLE`, m = 3) | every-node complement, O3: n 296,000 on (0.25, 0.05, 5.5); on the cell law (1, 0.05, 3.5) every-node O2 needs 880,000. On the cell law the control's sampling SD is 2.6 to 2.7 per unit for `LTMLE`, against 1.4 to 1.5 for `SDR` | the exact third-arm witness of section 4.2 for `LTMLE` (curve departure per node, estimate move at every node), and the S3 `SDR` sample control on the same mechanism code (`HorizonComplementMechanism`) |
 | S2 `rule_necessity` at K = 4 and K = 5 | K = 5: best `reversed` 348,000 on (0.25, 0, 5.5); K = 4: best `reversed` 140,000 on (0.25, 0, 5.5); both above $N_{\max}$ | the S2 K = 3 sample control above, the S1 K = 5 sample control, and the every-node lagged-rule witness at K = 3, 4, 5 for both arm counts (section 4.2) |
+
+Rev 4 also refused the S2 `LTMLE` third-arm control. Rev 4.1 declares it under the Q14 rule below.
+
+**The S2 `LTMLE` third-arm control under Q14 (rev 4.1, review rev 4 major 3).** Q14 is decided:
+the cap rises for this one control instead of refusing it. Raising the cap is not a one-number
+edit, because the cap also decides which laws qualify and which candidate n counts. The rule:
+
+1. **Scope.** The raised cap applies only to the stage-C law scan of the S2 `LTMLE`
+   `third_arm__k5__binary_complement` control. Section 5.1 keeps $N_{\max} = 128{,}000$ for every
+   law assignment and every cell n, including the `mix` mean's assignment to (1, 0.05, 3.5). Every
+   other family keeps $N_{\max} = 128{,}000$ in stages A to D.
+2. **The full scan.** On each of the 36 grid laws with $B \ge 0.25$, in the fallback order, the
+   design test scores all eight candidates in the declared order (node K with O1 to O4, then every
+   node with O1 to O4). For each (law, candidate) it computes $n_{\min}$, the smallest multiple of
+   4,000 that is at least the positive's $n'$ on that law and gives $d \ge 3$, with no cap. A law
+   enters only if every followed path keeps cumulative probability at least $10^{-6}$.
+3. **The raised cap.** $N'_{\max}$ is the smallest $n_{\min}$ over every (law, candidate) of the
+   full scan. Because $n_{\min} \ge n'$, the positive meets the tail criterion at $N'_{\max}$ on
+   the law that attains it.
+4. **The pick.** Stage C runs at $N'_{\max}$: the first law in the fallback order on which the
+   positive's $D^*$ meets the tail criterion at $n \le N'_{\max}$ and some candidate reaches
+   $d \ge 3$ at $n \le N'_{\max}$; on it, stages A and B pick (smallest n, ties in the declared
+   order). The positive runs at its own $n'$ on that law, in its own stream (M1).
+5. **Feasibility gate.** Step 6 measures one replicate of the control at its n. If it exceeds the
+   section 5.1 memory bound (14 GB for workers times peak), the worker count drops; the row stops
+   and reports to the user only if one replicate alone exceeds 14 GB. The review measured 0.93 to
+   1.27 GB peak and 18 s CPU per fit at n = 296,000 (`review4/mem296_*.log`). The fit needs a
+   vectorized `KnownHorizonMechanism.predict_proba`; a per-row lookup would dominate the CPU at this
+   n.
+
+**The full scan, run in this session (rev 4.1).** All eight candidates on all 36 laws: laws 1 to
+5 from `rev4/thirdscan_full_first3.log`, law 0 ($L_R$) from `review4/third296_law0_LR.log`, laws 6 to
+35 from `rev41/third_full_6_21.log` and `rev41/third_full_21_36.log` (review4's
+`thirdscan_full.py`, unchanged, `NMAX=296000`). The smallest $n_{\min}$ values:
+
+| law | candidate | $n_{\min}$ |
+| --- | --- | ---: |
+| (0.25, 0.05, 5.5) | every node, O3 | 296,000 |
+| (0.25, 0.1, 5.5) | every node, O3 | 296,000 |
+| (0.25, 0, 5.5) | every node, O3 | 300,000 |
+| (0.75, 0, 5.5) | every node, O2 | 320,000 |
+| (0.5, 0, 5.5) | every node, O3 | 324,000 |
+
+No node-K candidate and no O1 or O4 candidate comes near: the smallest $n_{\min}$ of the six on
+any law is 6,168,000 (every node, O4). So $N'_{\max}$ = 296,000. Stage C at $N'_{\max}$ walks the laws in the
+fallback order; $L_R$ now qualifies for the positive (`mix` $D^*$ $n_\kappa$ 173,126) but every
+candidate there needs 1,160,000 or more, and the first law with a candidate at $n \le 296{,}000$
+is (0.25, 0.05, 5.5) (law 34), where only every-node O3 qualifies: $b_c = -0.00503$,
+$\sigma_c = 0.912$ per unit (the reported curve reads 0.398), $d$ = 3.00 at 296,000. The positive's
+$n'$ there is 4,000 ($D^*$ $n_\kappa$ 398, the intercept curve's 320; `rev41/q14pos.log`). The
+review's rev-4 reading of (0.25, 0.1, 5.5) at the same n does not move the pick, because law 34 comes
+first in the fallback order. Declared cells: `third_arm__k5__assigned_probability` at 4,000 and
+`third_arm__k5__binary_complement` at 296,000, both on (0.25, 0.05, 5.5) with the intercept outcome
+learner, each in its own stream.
 
 **The S3 multiply robust patterns (rev 4, review rev 3 major 4).** Quantity `respond_vs_low`,
 K = 5, m = 3, $L_R$, `SDR` with `n_folds=1`. The patterns are declared node by node for a pair
@@ -878,7 +1085,7 @@ K = 5, m = 3, $L_R$, `SDR` with `n_folds=1`. The patterns are declared node by n
 | `P_odd` | true mechanism, outcome learner R | `OracleOffsetGLM`, mechanism M | positive (`SDR`) |
 | `P_even` | `OracleOffsetGLM`, mechanism M | true mechanism, outcome learner R | positive (`SDR`) |
 | `node3_both_wrong_control` | as `P_odd`, except node 3: mechanism M with R | as `P_odd` | control, stage A and B candidate |
-| `odd_nodes_both_wrong_control` | mechanism M with R at every odd node | as `P_odd` | control, stage C candidate |
+| `odd_nodes_both_wrong_control` | mechanism M with R at every odd node | as `P_odd` | control, stage D candidate |
 | `ltmle_P_odd_control` | as `P_odd` | as `P_odd` | control: `LTMLE` with the `P_odd` nuisances |
 
 Each positive has one right nuisance at each node, so `SDR` equals the truth on the frame (Díaz et
@@ -892,8 +1099,8 @@ with the smallest largest n wins.
 
 Stages A and B with `node3_both_wrong_control` found no pair: its best reading needs 428,000
 (R = O3, M = M1, `s3_patterns.log`). One wrong node is a single product term, too small against a
-K = 5 sampling SD of 5.5 to 7.6 per unit. **Stage C (node set, declared after stages A and B
-stopped)** replaces it by `odd_nodes_both_wrong_control`, which breaks the pattern at every node
+K = 5 sampling SD of 5.5 to 7.6 per unit. **Stage D (node set, declared after stages A and B
+stopped; called stage C in rev 4)** replaces it by `odd_nodes_both_wrong_control`, which breaks the pattern at every node
 where `P_odd` relies on its mechanism (`s3b.log`):
 
 | pair | positives' $n_\kappa$ | `odd_nodes_both_wrong` $b_c$, $\sigma_c$, n for $d \ge 3$ | `ltmle_P_odd` $b_c$, $\sigma_c$, n for $d \ge 3$ |
@@ -975,8 +1182,9 @@ cross-fitted estimator, with the same truth-row rule as every other scenario.
 
 Each scenario fits with its law's mechanism, passed as probability columns, and quasibinomial GLM
 outcome regressions (least squares on the transform for `SDR` before the horizon).
-`g_bounds=(1e-8, 1)`. No comparator runs. `draw_and_fit` returns
-`PhaseResult(samples=None, truths=None)`, so no sample is written, archived or handed off.
+`g_bounds=(1e-8, 1)`. No comparator runs: each record's comparator is pending (section 1.1), so
+`regenerate.main` runs no reference process (`regenerate.py:1145-1159` at `ca535ac9`). `draw_and_fit`
+returns `PhaseResult(samples=None, truths=None)`, so no sample is written, archived or handed off.
 
 | study | scenario | law, n | K, m | folds | plans (reference first) | gated rows that set n ($n_\kappa$) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1019,9 +1227,11 @@ reach of the per-replicate G-P and G1 gates over rare paths. That argument leave
 
 **No sample hand-off.** Rev 3.1 wrote the R input per chunk, archived one summary per replicate
 and kept a raw subsample (its section 5.4, M6). With no R phase none of that is needed, and none is
-built. `PhaseResult(samples=None)` is the contract for a study with no reference
-(`replication.py:91-107`). The primary phase writes `results.csv` and the manifest as every
-reference-less study does. The design for X59 is recorded in the section "Deferred to X59".
+built. `PhaseResult(samples=None)` is the contract for a study with no reference run
+(`replication.py:91-107`). The primary phase writes `results.csv`, an empty `equivalence.csv` and
+the pending manifest of section 1.1. To rerun the property families against the committed Python
+rows, the driver offers `--reuse-subject` for a pending record (`regenerate.py:795-803`); X39 uses it
+only under the red-cell route with a fresh declaration. The design for X59 is recorded in the section "Deferred to X59".
 
 ### 5.5 The `lmtp` 9996b04 audit (deferred to X59)
 
@@ -1060,48 +1270,68 @@ red-cell rule's diagnosed-defect route with a fresh declaration commit.
 | exact witnesses on the censoring-witness law $L_C$ | `(1e-12, 1)` | the exact frame needs it (section 4.2); no sample is drawn |
 | `censoring_necessity` S1 on $L_R$ with $\gamma_C = 2$ | `(1e-8, 1)` | support minimum $1.2\times10^{-4}$ (`censcan_2.log`), so the bound binds on no path |
 
-**Budgets (rev 4, Python only, bottom-up).** Each cell and scenario is one independent replicate
-stream. Its cost is $1.5 \times R \times n \times (K \times \text{plans} \times u + d)$, with $u$ the
-measured CPU time per row, node and plan of a K = 5 fit set and $d$ the draw time per row
-(`_x39/rev4/timing4.log`, K = 5, n = 16,000 and 32,000, the m = 3 rate used for both arm counts):
-$u$ = 3.4 µs (`LTMLE`, one fold), 5.0 µs (`LTMLE`, five folds), 3.3 µs (`SDR`, one fold), 5.9 µs
-(`SDR`, five folds), 6.0 µs (five folds with trees), $d$ = 2 µs. The factor 1.5 is a declared
-allowance for rows, influence curves, checkpoints and fixed per-fit cost; it is not measured. An
-untargeted plug-in or a control counts as one more plan; a learned mechanism counts 1.5 plans; a
-control that needs no new fit costs nothing. Script: `_x39/rev4/budget.py` (log `budget.log`).
-Step 6 replaces every rate with the cloud smoke's measured time per replicate.
+**Budgets (rev 4.1, Python only, by plan kind; review rev 4 minor 2).** Each cell, each necessity
+positive, each necessity control and each scenario is one independent replicate stream. Its cost
+is $1.5 \times R \times n \times K \times (\text{fits} \times (b + \sum_j u_j) \times f + d/5)$, in
+µs: $b$ = 2.7 µs per row and node for one fit's data, mechanism columns and reference plan; $u_j$
+per extra plan in the fit: static 0.6, rule 1.25, policy 8.6 (m = 3) or 2.1 (m = 2), policy-last
+0.8 times policy (`review4/plancost_32000*.log`, n = 32,000, K = 5); $f$ the fold factor (five-fold
+`LTMLE` 5.0/3.4, five-fold `SDR` 5.9/3.3, trees 6.0/3.4, from `rev4/timing4.log`); $d$ = 2 µs per
+row of a K = 5 draw. A learned mechanism costs 1.5 times. The factor 1.5 is a declared allowance
+for rows, influence curves, checkpoints and fixed per-fit cost; it is not measured. Rev 4 used one
+average rate per row, node and plan, which the review found low by about a third, because the
+probe's policy density rolls per row. Step 2 vectorizes it (section 3.3), so these rates are an
+upper bound for the policy plans. Script: `_x39/rev41/budget41.py` (log `budget41.log`). Step 6
+replaces every rate with the cloud smoke's measured time per replicate.
 
 | phase | S1 | S2 | S3 | total, CPU-h |
 | --- | ---: | ---: | ---: | ---: |
-| F2 calibration pilots, 3,200 replicates per arm (16, 17, 32 arms) | 12 | 30 | 39 | 81 |
-| bias pilots (1,000 per cell), truth-row pilots (400 per scenario), overfitting pilot (3,200) | 8 | 22 | 19 | 49 |
-| property: calibration at provisional R = 6,000 | 23 | 56 | 72 | 151 |
-| property: every other family | 24 | 36 | 24 | 83 |
-| primary Python phase, R = 1,200 | 7 | 26 | 27 | 60 |
-| **cloud total** | | | | **about 424** |
+| F2 calibration pilots, 3,200 replicates per arm | 6.8 | 47.3 | 56.6 | 110.6 |
+| bias pilots (1,000 per gated positive; rev 4 also piloted the controls) | 1.4 | 9.3 | 8.1 | 18.8 |
+| truth-row pilots (400 per scenario), overfitting pilot (3,200), Monte Carlo check (11 controls x 400) | 1.1 | 14.8 | 14.6 | 30.5 |
+| property: calibration at provisional R = 6,000 | 12.8 | 88.6 | 106.0 | 207.5 |
+| property: necessity families, positives and controls in separate streams (M1), without Q14 | 4.8 | 37.5 | 30.0 | 72.3 |
+| property: the S2 third-arm cell under Q14 (control at 296,000, positive at 4,000) | | 14.6 | | 14.6 |
+| property: every other family | 10.5 | 15.4 | 11.0 | 36.9 |
+| primary Python phase, R = 1,200 | 2.7 | 27.4 | 32.6 | 62.7 |
+| **cloud total** | | | | **about 554** |
 
-Ranges. With primary R = 3,000 (the top of its ladder) the primary phase is 150 CPU-h and the
-total about 514. If every study's calibration R reaches the 16,000 ceiling, calibration adds 252
-CPU-h. Rev 3.1 budgeted about 415 CPU-h in the cloud and 55 CPU-h of primary Python locally; the
-R phase and its 2,666 to 3,805 local CPU-h leave with X59. The rise in the property phase comes from
-the larger control n of section 5.3 (for example `rule_necessity` at 116,000 against 4,000) and
-from the measured rates, which are higher than rev 3.1's scaled ones.
+The Q14 cell costs about 17.5 CPU-h with its Monte Carlo (2.9) and its positive's pilot; the review
+estimated 46 with the positive in the control's stream at 296,000 and a control pilot. Ranges. With
+primary R = 3,000 the primary phase is 157 CPU-h and the total about 648. If every study's
+calibration R reaches the 16,000 ceiling, calibration adds about 346 CPU-h. Rev 4 budgeted about 424
+CPU-h with one average rate; the review's plan-kind re-cost of the same cells read about 570 plus 46
+for Q14 (`review4/budget_review.log`). Rev 4.1 is lower than the review's figure because the
+controls are no longer piloted and the necessity positives run at their own, mostly smaller, n.
 
-**Where the phases run, and how they resume.** Both phases run in the cloud on four cores. A
+**Where the phases run, and how they resume.** Every phase runs in the cloud on four cores. A
 background command there stops at two hours.
 
 | phase | CPU-h | wall time on 4 cores | resumes | resume mechanism |
 | --- | ---: | ---: | ---: | --- |
-| design-test pilots (step 3) | about 130 | about 33 h | about 17 | the RM39b2 property checkpoints, as the pilots run through `fit_properties` |
-| property phase (step 8) | about 234 | about 59 h | about 30 | RM39b2's per-replicate checkpoints and its ambient checkpoint root (`RM39b2-plan.md:403-404`) |
-| primary Python phase (step 9) | about 60 (150 at R = 3,000) | about 15 h (38 h) | about 8 (19) | RM39b1, merged (#285, `240274c1`): `regenerate` keeps one checkpoint per replicate under `<scratch>/checkpoints` (`tests/canonical/regenerate.py:106-107`, `:858-861`, `:1106`; `tests/studies/evidence/replication.py:178-192`). A re-run of `regenerate` with the same run key fits only the unfinished replicates; `--fresh` deletes the checkpoints |
+| design-test pilots and Monte Carlo (step 3) | about 160 | about 40 h | about 20 | RM39b1's merged `replication.fit_replicates` with an explicit checkpoint root, in `tests/long_horizon_pilots.py` (section 3.3); no RM39b2 |
+| property phase (step 8) | about 331 | about 83 h | about 41 | RM39b2's per-replicate checkpoints and its ambient checkpoint root (`RM39b2-plan.md:403-404`) |
+| primary Python phase (step 9) | about 63 (157 at R = 3,000) | about 16 h (39 h) | about 8 (20) | RM39b1, merged: `fit_primary` under `regenerate`'s checkpoints (below) |
+
+The step-3 pilot driver passes an explicit checkpoint root, so it needs no driver context and no
+property-loop code. Its replicate loop is the merged `fit_replicates`: with a root set, every fit
+runs in a worker process, writes `<root>/<implementation>/<label>/<ident>.pkl.gz` when it finishes
+(`replication.py:348-363`), and a re-run returns the stored outcome (`_load`, `:298-305`). The
+first 20 replicates of each cell run first, and a cell whose 20 all fail stops the run
+(`SYSTEMATIC_PREFIX`, `:56`; `SystematicFailure`, `:487-497`). A pilot cell's recorded fitting failures count against
+the same bound as the property phase, $10^{-2}$; a pilot cell above it stops the row for diagnosis.
 
 The primary phase runs with `--skip-properties` on the declared, pushed head, after the property
-artifacts exist (step 9). Each resume repeats the same command; the run key fixes the seeds, so a
-resumed run writes the same bytes as an uninterrupted one. The step-6 smoke checks this on one
-scenario: it stops a run after half its replicates, resumes it, and compares `results.csv` byte for
-byte with an uninterrupted run. Under the best-option rule none of these numbers lowers a replicate
-count, a sample size or a law.
+artifacts exist (step 9). Each study's `draw_and_fit` runs its loop through
+`replication.fit_primary` (`replication.py:514-548`), which `regenerate` places under
+`replication.checkpoints(scratch / CHECKPOINTS)` (`regenerate.py:1181` at `ca535ac9`). Step 4a0 adds the
+per-scenario n map to `run_key` (`regenerate.py:355-363` holds `"n": record.n` today), so a scratch
+written under another scenario n is refused (`_claim_scratch`, `:839-861` at `ca535ac9`) and never reused (review
+rev 4 minor 5). Each resume repeats the same command; the run key fixes the seeds, so a resumed run
+writes the same bytes as an uninterrupted one. The step-6 smoke checks this on one scenario: it
+stops a run after half its replicates, resumes it, and compares `results.csv` byte for byte with an
+uninterrupted run. It runs the same check on one pilot cell of `tests/long_horizon_pilots.py`. Under
+the best-option rule none of these numbers lowers a replicate count, a sample size or a law.
 
 ## 6. Docs
 
@@ -1110,9 +1340,14 @@ Every reader-facing edit follows the STE rules of `CLAUDE.md` and the documentat
 `python -m tests.prose --update`, record `accepted: <reason>` rows in `tests/prose-report.md`, and
 `nox -s docs`.
 
-**Evidence label (rev 4).** Every X39 page labels its evidence **property evidence**: exact-law
-witnesses, registered property cells and primary truth rows. No claim is labelled
-comparator-backed. Each page states that no comparator ran, links X59, and has this table, which
+**Evidence label (rev 4; rev 4.1 uses the #302 label).** Every X39 page labels its evidence with
+`PENDING_LABEL`, "Python property evidence, with comparator runs pending"
+(`tests/studies/evidence/document.py:590` at `ca535ac9`): exact-law witnesses, registered property
+cells and primary truth rows. No claim is labelled comparator-backed. The grid's
+canonical-implementation cell names the pending comparator (`ltmle` for S1, `lmtp` for S2 and S3)
+and carries the label; the paired cell reads 0/0 with the label; the study section carries the
+label (`method-benchmarking.md:309-330`; asserted by `test_method_evidence.py:2004-2013` and
+`:2279-2288`). Each page states that no comparator ran, links X59, and has this table, which
 says what replaces each comparator reading (review rev 3, "Changes needed for Python-only
 acceptance"):
 
@@ -1121,14 +1356,28 @@ acceptance"):
 | per-replicate agreement of `LTMLE` with R `ltmle` 1.3-0 (G-P) | the exact witnesses of section 4.2: the curve equals `eif()` and the estimate equals `truth()` for every plan at K = 3, 4, 5, against an oracle that imports nothing from `cleverly` | sample-only paths, such as a Q clip at `1e-4` or a weight near the bound, have truth rows but no independent per-replicate check |
 | equality of all-policy plans with R `lmtp` (G1) | the saturated-learner witness covers every plan at every K exactly | the same |
 | stratified against pooled, MSM projection and per-fold `9996b04` pairings (margins rows) | nothing; each was a label, not a gate | the margins readings |
-| a nonzero targeting move | `targeting_necessity` (a material move of at least 3 sampling SDs in every cell, section 5.3) and the per-node $\varepsilon_t$ witness (section 4.2) | none |
+| a nonzero targeting move | `targeting_necessity`: a move of at least 3 sampling SDs in every cell, with a weak outcome learner: the node-K update of the intercept learner (O3) in 11 cells and the L-blind GLM (O4) in `respond`, K = 3, m = 3 (section 5.3). With the declared GLM the move is 0.02 to 1.79 sampling SDs. The update at nodes 1 to K-1 is shown by the exact per-node $\varepsilon_t$ witness (section 4.2), except the reference plan's node 1, which asserts at one tenth of its record | a material targeting move of the declared GLM, and a sample check of the update before node K |
+
+**Claims each page narrows (rev 4.1, review rev 4 major 2).** Each moved control of the section
+5.3 table "Design steps taken after an exact-law reading" supports a narrower claim than its
+family name. The page states the narrower claim and its reason, in these words or closer ones:
+
+| page | family | the page states |
+| --- | --- | --- |
+| S1, S2 | `targeting_necessity` | the material move is the node-K update of a weak outcome learner (O3; O4 in one S2 cell); with the declared GLM it is 0.02 to 1.79 sampling SDs; the earlier nodes' update is exact-frame evidence only |
+| S1, S2 | `censoring_necessity` | the control runs on a law with $\gamma_C = 2$ (S1 $L_R$, S2 (0.75, 0.05, 3.5)), which is not a study law; S2 uses the L-blind GLM (O4) |
+| S1 | `rule_necessity` | the control runs on (0.5, 0, 3.5), half the confounding of $L_R$ |
+| S2 | `rule_necessity` | the sample control covers three-level rule reading over 3 decisions (K = 3, on (0.75, 0.1, 3.5)); K = 4 and K = 5 need 140,000 and 348,000 rows and are refused; the K = 5 claim rests on the S1 binary control and the exact lagged-rule witness |
+| S2 | `categorical_probability_necessity` | the control runs on (0.25, 0.05, 5.5), a quarter of $L_R$'s confounding, with the intercept outcome learner, at n = 296,000, above the 128,000 cap of every other cell (Q14); on the cell law the claim is exact-frame evidence only |
+| S3 | `sequential_double_robustness` | the sample control breaks every odd node at once (`odd_nodes_both_wrong_control`); the one-node break is exact-frame evidence only (+0.0339) |
+| S1, S2, S3 | every necessity family | the positive runs at its own least favourable n, apart from the control (section 5.3) |
 
 | page | change |
 | --- | --- |
 | new `docs/technical-reference/method-evidence/long-horizon-longitudinal-tmle.md` | the S1 page: what was tested, accuracy, properties, measured values, limits, the section 2.5 table, the section 5.1 criterion, the fallback rule and the law of each cell with its arm-probability range and exact diagnostics, the property-evidence label and the table above |
-| new `.../long-horizon-categorical-longitudinal-tmle.md` | the same for S2, with the per-cell law (which three-level cells rest on a fallback law; only the K = 5 `high` mean and the band rest on (0.25, 0, 3.5)), the `support_loss` reading with its two-sided tripwire, and the S2 cells that section 5.3 refuses with their reason |
+| new `.../long-horizon-categorical-longitudinal-tmle.md` | the same for S2, with the per-cell law (which three-level cells rest on a fallback law; only the K = 5 `high` mean and the band rest on (0.25, 0, 3.5)), the `support_loss` reading with its two-sided tripwire, the S2 rule cells that section 5.3 refuses (K = 4 and 5) with their reason, and the narrowed claims of the table above |
 | new `.../long-horizon-sequentially-doubly-robust-estimation.md` | the same for S3, including the node-by-node multiply robust patterns of section 5.3, the `OracleOffsetGLM` arms (a fitted regression with an oracle offset, one plan per call), and the declared controls |
-| `.../method-evidence/index.md`, `.../validation-grid.md` | three entries; grid counts derive from committed results. The grid row shows no reference |
+| `.../method-evidence/index.md`, `.../validation-grid.md` | three entries; grid counts derive from committed results. Each grid row names the pending comparator with the pending label, and its paired cell reads 0/0 (rev 4.1, #302) |
 | `.../method-evidence/red-cells.md` | only if a declared route produces an owner row |
 | `docs/technical-reference/longitudinal-tmle.md` | evidence table (1296-1312): three rows and the new count (1310). A "Several decisions" subsection under "Validation issues special to this method" (1245): the weighted exact realization, the tail criterion and why it fixes n, the default bound at K = 5 with three levels, the consistency-versus-interval table, and the property-evidence label. The SDR contract (979-991): one row to the K-node evidence. Known stochastic policies (212-348): the K-node link |
 | `docs/technical-reference/evidence.md` | the longitudinal table (362-383): a K-node row naming the oracle, the section 4 witnesses and the three studies, labelled property evidence; the end-of-study row at 378 and the SDR row at 380 point to the K-node evidence |
@@ -1165,8 +1414,10 @@ The X39 plan records the design: a K-node `ltmle` runner, two `9996b04` adapters
 gates G0, G-P and G1, a chunked sample hand-off, and an R budget. It also records three open
 points: the source of the parity tolerance, the memory gate, and the order of the two phases.
 
-Acceptance: each X39 study record gains its reference, with the parity gates and the margins rows
-declared before the run, and a pre-queue design review.
+Acceptance: each X39 study record moves its `pending_reference` to `reference` and clears
+`pending_reason`, the stub runners give way to the real runners, and each study is regenerated
+with its reference. The parity gates and the margins rows are declared before the run, after a
+pre-queue design review.
 ```
 
 ## 7. Order of work and dependencies
@@ -1175,10 +1426,10 @@ declared before the run, and a pre-queue design review.
 | --- | --- | --- | --- |
 | 1 | oracle module (with $\gamma_C$), estimator-side plans, the bridge witness | cloud | nothing |
 | 2 | section 4 witnesses and mutations, every one with `n_folds=1`, including `KnownHorizonMechanism`, `HorizonComplementMechanism` and `NodePattern` with their unit tests and the learner-plus-columns probe of section 3.3; the K = 5 refusal tests | cloud | 1 |
-| 3 | design test: the section 5.1 law assignment on $\max(\kappa_{D^*}, \kappa_{D_\infty})$, every cell and scenario n, every gating scenario, the section 5.3 candidate rules with the exact sampling SD (`tests/long_horizon_sampling_sd.py`), the witness readings of section 4.2, then the F2, bias, truth-row and overfitting pilots and the sizing floors. A pilot above n = 8,000 runs only when no study runs on the same machine, after a one-fit memory check | cloud, background, checkpointed | 2 (the curve-equals-`eif()` witness passes before any pilot is read) |
+| 3 | design test: the section 5.1 law assignment on $\max(\kappa_{D^*}, \kappa_{D_\infty})$, every cell and scenario n, every gating scenario, the section 5.3 candidate rules with the exact sampling SD (`tests/long_horizon_sampling_sd.py`), the positive's and the control's n for every necessity family, the full eight-candidate third-arm scan and $N'_{\max}$ (Q14), the witness readings of section 4.2, then, through `tests/long_horizon_pilots.py`, the Monte Carlo check, the F2, bias, truth-row and overfitting pilots and the sizing floors. A pilot above n = 8,000 runs only when no study runs on the same machine, after a one-fit memory check | cloud, background, checkpointed through RM39b1's merged `replication.fit_replicates` with an explicit checkpoint root (section 5.6) | 2 (the curve-equals-`eif()` witness passes before any pilot is read). Not RM39b2 |
 | 4a0 | per-scenario n in the primary driver (`StudyRecord`, schema validation, manifest, `draw_and_fit`); tests that a single-n record behaves as today | cloud | nothing; reviewed in step 5 |
-| 4a | study modules (primary) with `reference=None`, registration | cloud | 3, 4a0 |
-| 4b | property modules on RM39b2's `fit_properties`, with the rev-3 clause trees | cloud | 3 and **the RM39b2 merge** |
+| 4a | study modules (primary) with the comparator-pending fields of section 1.1, the stub runners and declared `Reference` of section 3.4, registration | cloud | 3, 4a0, #302 (merged, `ca535ac9`) |
+| 4b | property modules on RM39b2's `fit_properties`, with the rev-3 clause trees | cloud | 3 and **the RM39b2 merge** (the first step that needs it) |
 | 5 | Opus high pre-queue design review, including the 4a0 harness change | plans repo | 4a0, 4a, 4b |
 | 6 | cloud Python smoke: eight replicates of every primary scenario and one replicate of every property cell; CPU time per replicate, the peak memory per replicate (which sets the worker count of section 5.1), and determinism (the same seed gives the same bytes twice) | cloud | 4a, 4b, 5 |
 | 7 | declaration commit: laws per quantity, n per cell and scenario, gating scenarios, R, control picks with their sampling SDs, seeds, red-cell route, bounds, budget | branch | 6, RM39b2 merged, `origin/main` merged |
@@ -1186,13 +1437,26 @@ declared before the run, and a pre-queue design review.
 | 9 | primary Python phase with `--skip-properties` | cloud, RM39b1 checkpoints (section 5.6) | 8 |
 | 10 | post-run review, docs, prose ledger, `nox -s docs`, PR | cloud | 9 |
 
-**Dependencies on other rows** (TRACKER.md at plans `bf5be99`; RM39b1 state from cleverly-tmle
-`origin/main`):
+**Dependencies on other rows, in step order** (TRACKER.md at plans `bf5be99`; RM39b1 and RM39b2
+state from cleverly-tmle `origin/main` `65464964`; rev 4.1, review rev 4 major 4):
+
+| step | needs | state | if it is not there |
+| --- | --- | --- | --- |
+| 1, 2 | nothing from another row | | |
+| 3 | RM39b1 `replication.fit_replicates` and its checkpoint root | merged (#285, `240274c1`); `replication.py:178-187`, `:427-511` at `65464964` | not applicable |
+| 4a0, 4a | RM39b1 `fit_primary` and the RM39a1 resume key | merged | not applicable |
+| 4b | RM39b2 `fit_properties`, `run_cells`, the property checkpoints, the clause trees, `FAILURE_BOUND` | not merged: no `fit_properties` on `origin/main`; implementing on `claude/rm39b-2cuzj7` (head `8ed5e1f2`), no open pull request | steps 4b to 8 wait; steps 1 to 4a run |
+| 5, 6 | 4b, so RM39b2 | as above | wait |
+| 7 | RM39b2 merged, `origin/main` merged, the X32a smoke rule | as above; X32a implementing | wait |
+| 8 | 7, X32a merged | X32a implementing | wait |
+| 9 | 8; RM39b1 checkpoints | merged | not applicable |
+
+The table below gives each row's effect.
 
 | row | state | effect on X39 | X39 waits? |
 | --- | --- | --- | --- |
 | RM39b1 (primary-phase checkpoints) | merged (#285, `240274c1`) | per-replicate checkpoints of the primary Python phase under `<scratch>/checkpoints` (`tests/canonical/regenerate.py:106-107`, `:858-861`, `:1106`; `tests/studies/evidence/replication.py:178-192`). A re-run with the same run key fits only the unfinished replicates; `--fresh` deletes them | no |
-| RM39b2 (property-loop resilience) | IN PROGRESS (row 0; rev 2 merged #49, rev 3 delta `RM39b2-plan-rev3.md`; implementing on `claude/rm39b-2cuzj7`) | brings `fit_properties`, failure accounting, the property checkpoints (`RM39b2-plan.md:403-404`), the per-family clause trees and `FAILURE_BOUND = 0.01` (rev 3 sections 5 and 6) | **yes, hard**: steps 4b, 7 and 8. The property phase (section 5.6) does not start without resumable checkpoints |
+| RM39b2 (property-loop resilience) | IN PROGRESS (row 0; rev 2 merged #49, rev 3 delta `RM39b2-plan-rev3.md`; implementing on `claude/rm39b-2cuzj7`) | brings `fit_properties`, failure accounting, the property checkpoints (`RM39b2-plan.md:403-404`), the per-family clause trees and `FAILURE_BOUND = 0.01` (rev 3 sections 5 and 6) | **yes, hard**: step 4b, and so steps 5 to 8. The property phase (section 5.6) does not start without resumable checkpoints. Step 3 does not wait: its pilots run on the merged `fit_replicates` (rev 4.1) |
 | X32a | implementing, fourth declaration (row 12b) | changes `sequential.py`; promises end-of-study fits bit-identical (`X32-plan.md:131`) | steps 1 to 7 do not wait; 8 and 9 do. If X32a merges after step 6, re-run the eight-replicate Python smoke at the merged head and compare its estimates, standard errors and curves byte for byte with the step-6 bytes |
 | X22, X33 | X22 waits for X32; X33 not merged | defaults bit-identical (`roadmap.md:217`) | no; the X39 smoke artifacts become their determinism witness |
 | X19 | implementing | shared engine through `ipsi.py` | no; merge `origin/main` before step 7 |
@@ -1209,7 +1473,7 @@ declared before the run, and a pre-queue design review.
 | Q3 | Re-point the shipped two-node cross-fitted studies to `9996b04`? | No. No result-determining change touches them, and their pages label the training-fold construction. X59 may revisit it |
 | Q4 | Survival or competing-risk curves over 3 to 5 nodes? | No. The row names end-of-study studies (`roadmap.md:654`); X14 and X32 own curves |
 | Q5 | Gate static plans at K = 5 on the realistic law? | Binary: yes. With $N_{\max} = 128{,}000$ the `always` mean (75,504) and `always_vs_never` (34,500) are gated on $L_R$. Three levels: no; `high` needs 4.2 million rows on $L_R$. The K = 5 `high` mean is gated on (0.25, 0, 3.5), `high_vs_low` on (0.5, 0.05, 3.5), and the K = 4 ones on (0.75, 0.1, 3.5) and (1, 0, 4.5), each the most depleted grid law that admits it (section 5.1). The static top plan on $L_R$ is a `support_loss` reporting cell with an exact-law prediction and a two-sided tripwire |
-| Q6 | Three studies? | Yes, kept in rev 4 with `reference=None` each. The split lets X59 attach one reference per record (`method-benchmarking.md:205-208`) without a new registration |
+| Q6 | Three studies? | Yes, kept in rev 4; rev 4.1 registers each with the #302 pending state (`pending_reference` `ltmle`, `lmtp`, `lmtp`; `pending_reason` X59). The split lets X59 attach one reference per record (`method-benchmarking.md:205-208`) without a new registration |
 | Q7 | Which contrast carries the covariance control? | `policy_vs_policylast`, "stop the policy at the last decision". Rev 1's `switch_vs_always` carries no covariance: exact corr at most 0.011 at every K and arm count |
 | Q8 | How many independent pilot arms? | One stream of 3,200 replicates per gated arm, read through the study-level random-effects posterior (section 5.3) |
 | Q9 | May X39 declare before X32a merges? | Only with the byte-identity smoke at the merged head |
@@ -1217,9 +1481,9 @@ declared before the run, and a pre-queue design review.
 | Q11 | Where do the phases run? | **Decided by the user: the cloud** for the property phase, with RM39b2's per-replicate checkpoints (a hard dependency). Rev 4 also runs the primary Python phase in the cloud, resumed through the merged RM39b1 checkpoints (section 5.6). Budget and resume count in section 5.6 |
 | Q12 | Raise $N_{\max}$ to 128,000? | **Decided by the user (rev 3.1): yes.** Every quantity that $L_R$ admits at $n \le 128{,}000$ runs on $L_R$; the others run on their own fallback laws (section 5.1). Feasibility is in the section 5.1 table: Python fits at 128,000 in about 1.3 GB per fit set; the R peak is unmeasured here, and G0 sets the worker count or stops a scenario whose one replicate exceeds 15 GB, without lowering n |
 | Q13 | The rev-2 "corr at least 0.5" requirement of the covariance witness | **Decided by the user (rev 3.1): inflation at least 1.3** is the declared criterion, fixed before any run. Corr was a rev-2 design proxy; inflation is the SE ratio the `inflated_se_control` reads (section 4.2). On $L_R$: inflation 1.361 to 1.400, corr 0.480 to 0.537 |
-| Q14 | The S2 `LTMLE` third-arm control has no candidate at $n \le 128{,}000$ on any grid law (best 296,000). Refuse it, as rev 4 does, or raise $N_{\max}$ for this one cell? | **Rev 4 refuses it** and keeps the exact `LTMLE` witness and the S3 `SDR` sample control (section 5.3). Raising $N_{\max}$ to 296,000 for one cell is a cost decision for the user; it moves no floor |
-| Q15 | The S2 rule control reaches 3 SD only at K = 3 (112,000 on (0.75, 0.1, 3.5)), through a K step declared after the K = 5 scan stopped. Accept the K = 3 cell? | Rev 4 declares it and discloses the order. The K = 5 claim keeps the S1 sample control and the exact lagged-rule witness |
-| Q16 | `targeting_necessity` picks the intercept rung in 11 of 12 cells, so its move is the node-K update. Is that enough for "exercise a nonzero targeting update"? | Rev 4 says yes together with the per-node witness, which shows a nonzero update at every node except the reference node 1 (asserted at one tenth of its record there) |
+| Q14 | The S2 `LTMLE` third-arm control has no candidate at $n \le 128{,}000$ on any grid law. Refuse it, or raise $N_{\max}$ for this one cell? | **Decided (session, 2026-10-14): raise the cap for this one control.** Rule in section 5.3: $N'_{\max}$ is the smallest $n_{\min}$ of a full eight-candidate scan over the 36 laws, used only in this control's stage-C scan; section 5.1 and every other cell keep 128,000. The full scan (`rev41/third_full_*.log`) gives $N'_{\max}$ = 296,000 and the pick (0.25, 0.05, 5.5), every-node complement, O3, $d$ 3.00; positive at 4,000. Cost about 17.5 CPU-h; one replicate 0.93 to 1.27 GB (`review4/mem296_*.log`). The design test reruns the full scan |
+| Q15 | The S2 rule control reaches 3 SD only at K = 3 (112,000 on (0.75, 0.1, 3.5)), through a K step declared after the K = 5 scan stopped. Accept the K = 3 cell? | **Accepted by the review (rev 4) on the narrowed wording.** The K step is stage D (section 5.3). The S2 page says the sample control covers three-level rule reading over 3 decisions, gives the best K = 4 and K = 5 readings (140,000 and 348,000), and rests the K = 5 claim on the S1 sample control and the exact lagged-rule witness (section 6). The positive runs at 4,000, the control at 112,000 |
+| Q16 | `targeting_necessity` picks the intercept rung in 11 of 12 cells, so its move is the node-K update. Is that enough for "exercise a nonzero targeting update"? | Yes for "nonzero", with the claim narrowed (rev 4.1, review rev 4 major 2): the sample cells show a material node-K update with a weak outcome learner (O3; O4 in one cell); the declared GLM's move is 0.02 to 1.79 sampling SDs; the update at nodes 1 to K-1 is exact-frame evidence (section 4.2), with the reference node 1 at D3 or one tenth of its record. Section 6 carries this wording. "Material targeting move of the declared GLM" stays open (section 6 table) |
 
 ## 9. Commands behind the rev-2 to rev-4 numbers
 
@@ -1271,7 +1535,17 @@ wrong and policy mechanisms, and `OracleOffsetGLM` exact) and add the stacked-eq
 | `$P s3.py patterns 48000`; `$P s3b.py`; `$P s3.py necessity {policy,third} 5 m s c0 B celln` | `s3_patterns.log`, `s3b.log`, `s3_*.log` | the S3 pattern picks and the S3 necessity picks |
 | `$P wit_eps2.py K m s c0 B` on $L_R$ and every fallback law | `wit2_*.log` | the per-node targeting witness |
 | `$P witnesses.py {third,pseudo} K m s c0 B gamma`; `$P polwit.py` | `wit_third_*.log`, `wit_pseudo_*.log`, `polwit.log` | the third-arm, pseudo-outcome, policy-input and lagged-rule witnesses |
-| `$P timing4.py`; `$P budget.py ...` | `timing4.log`, `budget.log` | the CPU cost per unit and the cloud budget of section 5.6 |
+| `$P timing4.py`; `$P budget.py ...` | `timing4.log`, `budget.log` | the CPU cost per unit and the rev-4 cloud budget (replaced in rev 4.1) |
+
+Rev 4.1: from `_x39/rev41/`, the same interpreter, `OMP_NUM_THREADS=1`, at most two processes,
+every log ends with `exit 0`. The review's scripts and logs in `_x39/review4/` are cited as the
+review ran them.
+
+| command | log | gives |
+| --- | --- | --- |
+| `./runQ14.sh 6 21` and `./runQ14.sh 21 36` (each runs `NMAX=296000 THIRD_START=a THIRD_STOP=b $P ../review4/thirdscan_full.py`, unchanged) | `third_full_6_21.log`, `third_full_21_36.log`, `runQ14_status.log` | all eight third-arm candidates on laws 6 to 35; with `rev4/thirdscan_full_first3.log` (laws 1 to 5, all eight) and `review4/third296_law0_LR.log` (law 0), the full 36-law scan of Q14 |
+| `$P q14pos.py B s c0 learner nodes n` on the Q14 pick | `q14pos.log` | the positive's $n'$ and the control's $d$ on the picked law (M1, Q14) |
+| `$P budget41.py Q14_POS_N Q14_CTL_N` | `budget41.log` | the section 5.6 budget by plan kind |
 
 ## Deferred to X59: the comparator design
 
@@ -1279,6 +1553,17 @@ The user deferred the R comparator phases on 2026-10-14. X39 builds none of the 
 full rev-3.1 text stays byte for byte in `_x39/X39-plan-rev3.1.md` (sha256 `bbbf69cc...`), and the
 locators below point into that file. Where rev 4 changed a shared decision (the scenario list,
 `binary_policy_k5`, no sample hand-off), X59 re-derives the comparator part from rev 4.
+
+**Where X59 starts (rev 4.1).** The three records carry the #302 comparator-pending state
+(section 1.1): `pending_reference` `ltmle` (S1) and `lmtp` (S2, S3), `pending_reason` naming X59,
+and a declared `Reference` per study whose runner is a stub that stops. X59 writes the real
+runners and adapters in place of the stubs (the paths of section 3.4), builds or pins the images,
+moves each name to `reference`, clears `pending_reason`, and regenerates each study with its
+reference (`method-benchmarking.md:309-330` at `ca535ac9`, row "add the comparator"). The
+manifests' `declared_sources_sha256` record the stubs; that is expected, because no test gates
+those digests. The rev-3.1 sample hand-off (row "sample hand-off" below) must be rebuilt then,
+because a pending run writes no samples. The S2 `lmtp` image in the declared `Reference` is the
+shipped `cleverly-lmtp-crossfit:1.5.4` (`f04a2b4`); the `9996b04` pin stays X59's decision.
 
 | item | rev-3.1 design, in one line | rev-3.1 location |
 | --- | --- | --- |
