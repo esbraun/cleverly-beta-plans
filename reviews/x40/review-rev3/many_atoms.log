@@ -1,0 +1,10 @@
+100 list points, 0.4% each, unrounded      n=  2,000: rev 3 (A or C) 0.995; aggregate 1.000 of 200
+100 list points, 0.4% each, unrounded      n=100,000: rev 3 (A or C) 1.000; aggregate 1.000 of 20
+200 list points, 0.2% each, unrounded      n=  2,000: rev 3 (A or C) 0.020; aggregate 0.775 of 200
+200 list points, 0.2% each, unrounded      n=100,000: rev 3 (A or C) 1.000; aggregate 1.000 of 20
+200 list points, 0.2% each, cent-rounded   n=  2,000: rev 3 (A or C) 0.000; aggregate 1.000 of 200
+200 list points, 0.2% each, cent-rounded   n=100,000: rev 3 (A or C) 1.000; aggregate 1.000 of 20
+null: cent-rounded, no atom                n=  2,000: rev 3 (A or C) 0.000; aggregate 0.000 of 200
+null: cent-rounded, no atom                n=100,000: rev 3 (A or C) 0.000; aggregate 0.000 of 20
+null: 0.015 grid, no atom                  n=  2,000: rev 3 (A or C) 0.000; aggregate 0.000 of 200
+null: 0.015 grid, no atom                  n=100,000: rev 3 (A or C) 0.000; aggregate 0.000 of 20
