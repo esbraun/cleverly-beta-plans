@@ -1,4 +1,41 @@
-# X41 plan: sequential g-computation and IPW baselines (rev 1)
+# X41 plan: sequential g-computation and IPW baselines (rev 2)
+
+## Rev 2: plan review remediated (2026-10-14)
+
+`X41-plan-review.md` (Opus high): 3 blockers, 11 majors, 13 minors, 2 nits. All adopted. The
+reviewer's scripts are in `reviews/x41/` (`toy_curves.py` checks both corrected curves against
+central finite differences to 4e-10 and gives SE ratios 0.97 to 0.99 over 2,000 replicates).
+Rev 1 is kept as `_x41_plan_rev1.md`. Source answers C1-C5 are in `X41-sources.md`.
+
+| finding | remediation | section |
+| --- | --- | --- |
+| B1 law S has no MLE | replaced by low-dimensional laws D2 (discrete, T = 2) and its survival and competing variants, with a design test that checks exact specification on the population support and the MLE existence probability at each n | 5.1, 5.5 |
+| B2 law G | bounded (uniform) noise, `q_bounds` at the theoretical support, `GLM(family="gaussian")` declared, the rule reads a binary baseline covariate, the stochastic policy is history-free; the design test shows the clip never binds at the population fit | 5.1 |
+| B3 curve formulas | 2.3 uses `N_t = P_n[w R_t phi_t (dZ_t/d beta_{t+1})^T]`; 2.4 has `+ b^T I^-1 S`; the 2.3 table adds the policy first node, MTP branches and the all-cause factor | 2.3, 2.4 |
+| M1 W8 | the recursion reuses `_untargeted_recursion_in_fold` with every row; W8 compares to it, and W10 is an independent numpy ICE | 3, 4.1 |
+| M2 W3 | `GLM` aliases columns (done: `src/cleverly/learners/glm.py`); W3 runs on the non-collapsed policy path | 4.1 |
+| M3 saturation | `interactions=k` takes products of distinct columns; a zero product (two levels of one block) is aliased; each test and law states its node cell and parameter counts | 3, 4.1, 5.1 |
+| M4 mutation map | the 4.2 table names the witness and law for each mutation; M3 and M9 rewritten | 4.2 |
+| M5 K1 | law X misspecifies the mechanisms too; the design test computes the K1 power per estimator | 5.1, 5.2 |
+| M6 ltmle parity | a binary law, two ltmle calls (gcomp `stratify=TRUE` with a W-and-L `Qform`; IPTW `stratify=FALSE` with `gform` equal to `history_design`), `Yrange = q_bounds`, `GLM(family="binomial")`, tolerance 1e-6 (P) and 1e-7 (W9) | 4.1, 5.2 |
+| M7 `weights_estimated` | `estimated_weight_plugin`, with its reason extended to name the baselines | 1.2, 2.5 |
+| M8 IPW boundary nodes | `constant_node_plugin` on every IPW parameter that reads a node with no event among followers, or an end-of-study node whose followers hold one value | 1.2, 2.4 |
+| M9 scale | a binomial-family `GLM` on a continuous outcome with `q_bounds=None` refuses before fitting | 1.3, 2.2 |
+| M10 cells | calibration cells for survival (ICE, HT, Hajek), competing risks, three arms, HT, MTP g-computation, and weights | 5.2 |
+| M11 replay | the replay recipe stores the learner-dependent status inputs; IPW offers the truncation curve, g-computation refuses it; config literal, titles, capability sweep rows | 1.3, 3 |
+| m1 | one `summary_label`, `baseline diagnostic se`; the reason names both curves | 2.5 |
+| m2 | the GLM method is `score_contributions` (done) | 3 |
+| m3 | `auto` reads the target dtype (done; documented) | 3 |
+| m4 | both Methods default to `CrossFitting(enabled=False)` | 3 |
+| m5 | a mechanism failure on a g-computation fit degrades the diagnostics with a warning; `density_bins` and `ratio` are accepted there for the support diagnostics | 1.3, 3 |
+| m6, m12 | W6 uses central differences, `IF_i / (n w_i)`, and test GLMs at `tol=1e-14`; W5 is relative 1e-10 | 4.1 |
+| m7 | K2 is predicted per normalization; only a powered reading is gated as a direction | 5.2 |
+| m8 | clusters inherit LTMLE's few-cluster floor, stated; no clustered cell | 2.6, 6 |
+| m9 | docs and tests list completed | 6 |
+| m10 | the status reason names a data-adaptive learner and any non-`GLM` model | 2.5 |
+| m11 | a bootstrap draw that raises `DataError` is counted and reported, never dropped (the shipped bootstrap failure accounting) | 1.2 |
+| m13 | `g_bounds` on g-computation changes no estimate, only the diagnostic; the docs say so | 6 |
+| n1, n2 | line refs fixed; the refusal names the called estimator | 1.3 |
 
 Row 22 in TRACKER.md, milestone B3. Branch `claude/x41-sequential-baselines-8n6r2e` in both repos.
 cleverly-tmle base: main at `bb7a0ce5`. Every `file:line` below is at that commit unless it names
@@ -78,6 +115,8 @@ Supported targets, both estimators unless the row says otherwise:
 | --- | --- | --- |
 | every regression the estimator reads is a `GLM`, a declared known factor, a constant node, or a node with no censored unit | `influence_curve` (then the shipped `few_cluster_plugin` and `constant_node_plugin` rules) | the stacked estimating-equation curve of section 2.3 or 2.4 |
 | any regression the estimator reads is another learner | new status `adaptive_baseline_plugin` | point estimate; the diagnostic curve of section 2.5 under `plugin_std_error` |
+| `weights_estimated=True` (M7) | `estimated_weight_plugin`, by the shipped precedence | the stacked curve as a diagnostic |
+| a parameter whose ICE regression or IPW node reads a constant target (M8) | `constant_node_plugin` on that parameter and on every contrast and `rmst` that reads it | as now |
 
 "Reads" is estimator-specific. G-computation reads the outcome and pseudo-outcome regressions
 only. IPW reads the treatment and censoring mechanisms only. So an IPW fit with a `GLM`
@@ -85,7 +124,9 @@ mechanism and the default outcome learner never fits an outcome regression and i
 
 The full-refit bootstrap stays available. For an `influence_curve` fit it is a second valid
 interval (a regular parametric M-estimator). Under `adaptive_baseline_plugin` the record's
-`bootstrap_note` calls it a diagnostic.
+`bootstrap_note` calls it a diagnostic. A bootstrap draw whose `GLM` raises `DataError`
+(separation in a resample) is counted and reported by the shipped bootstrap failure accounting,
+never dropped silently (m11).
 
 ### 1.3 Refused, with text
 
@@ -93,14 +134,16 @@ Each refusal is a pre-fit `CapabilityError` (or `ValueError` for a bad value) wi
 
 | request | estimator | text (final wording in implementation; content fixed here) |
 | --- | --- | --- |
-| `n_folds > 1` or a `CrossFitting` | both | "`SequentialGComputation` fits in sample. Its interval is the stacked estimating equation of in-sample parametric fits. With a data-adaptive learner neither baseline has a root-n result, in sample or cross-fitted, and cross-fitting does not remove the first-order bias of a plug-in or IPW estimate. For a cross-fitted analysis fit LTMLE or SDR." |
+| `n_folds > 1` or an enabled `CrossFitting` | both | "`{estimator}` fits in sample. Its interval is the stacked estimating equation of in-sample parametric fits. With a data-adaptive learner neither baseline has a root-n result, in sample or cross-fitted, and cross-fitting does not remove the first-order bias of a plug-in or IPW estimate. For a cross-fitted analysis fit LTMLE or SDR." |
 | `msm=` | both | "a working model over regimens is fitted by LTMLE(msm=...) or SDR(msm=...). X41 ships levels and contrasts only." |
 | `alpha`, `max_iter`, `tol` | both | the SDR pattern (`methods.py:51`): "the g-computation and IPW estimators fit no fluctuation" |
 | an odds tilt with an estimated mechanism | both | "an incremental policy depends on the observed treatment law, so its estimator needs a mechanism term (Kennedy 2019). Fit IPSI(...)". Reuses `LTMLE_TILT_REFUSAL`'s content |
 | a modified treatment policy | IPW | "IPW of a modified treatment policy needs the density ratio of the shifted law at each node. Fit SequentialGComputation, LTMLE or SDR" |
-| `ratio=`, `density_bins=` | IPW | refused (no ratio is estimated); on g-computation they are refused too, because the recursion predicts at the dose and estimates no ratio |
+| `ratio=`, `density_bins=` | IPW | refused (no ratio is estimated). G-computation accepts them: they set the density that its support diagnostics read at a continuous MTP node (m5) |
+| a continuous outcome, a binomial-family `GLM` in a read regression, and `q_bounds=None` (M9) | g-computation | "the quasi-binomial GLM fits the outcome on a scale taken from the observed range, so its estimate moves with the sample extremes and has no fixed limit for an unbounded outcome. Declare q_bounds= at the outcome's known support, or pass GLM(family='gaussian')" |
+| `longitudinal_truncation_curve` on a g-computation result (M11) | g-computation | "a g-computation estimate reads no treatment mechanism, so g_bounds does not move it and no truncation curve exists. Fit SequentialIPW or LTMLE for a truncation curve" |
 | `outcome_learner`, `pseudo_learner` | IPW | refused: IPW fits no outcome regression |
-| `treatment_learner`, `censoring_learner` | g-computation | accepted and used for the diagnostics only (the shipped positivity and support reports read the mechanism). The docs say the estimate does not read them. **Open question Q4** |
+| `treatment_learner`, `censoring_learner` | g-computation | accepted and used for the diagnostics only (the shipped positivity and support reports read the mechanism). The docs say the estimate does not read them. A `DataError` from the diagnostic mechanism fit (such as `GLM` separation) degrades the diagnostics with a warning and never stops the fit (m5). The shipped `preflight_mechanism_support` still runs and refuses, because identification needs positivity whatever the estimator |
 
 ### 1.4 Out of scope
 
@@ -155,246 +198,309 @@ then maps back with the shipped scaler. With `q_bounds=None` the scale comes fro
 outcomes (`_inference_status.py` `HELD_OUT_SCALE`). For the Gaussian `GLM` the map cancels
 exactly. For the quasi-binomial `GLM` the estimate moves with the scale, but the sample minimum
 and maximum of a bounded outcome converge at rate `n^-1` when the density at the bounds is
-positive, so the scale adds no root-n term. The docs recommend a declared `q_bounds` and the
-studies declare it.
+positive, so the scale adds no root-n term. This holds only for an outcome with
+bounded support and a density bounded away from zero at both ends (M9). A continuous outcome
+under a binomial-family `GLM` with `q_bounds=None` therefore refuses (1.3). The studies declare
+`q_bounds`.
 
-### 2.3 G-computation curve (stacked)
+### 2.3 G-computation curve (stacked; rev 2 corrects the chain, B3)
 
 Each node `t` with a `GLM` solves
 `U_t(beta_t, beta_{t+1}) = P_n[w R_t phi_t (Z_t(beta_{t+1}) - m_t(phi_t^T beta_t))] = 0`, with
-`phi_t` the GLM design at the observed history, `m_t` the inverse canonical link (expit or
-identity), and `Z_t(beta_{t+1})` the pseudo-outcome built from the later node's prediction at
-the plan (for `t = T`, `Z_T = Y` or `Y_T`). The target equation is
+`phi_t` the GLM's active design at the observed history, `m_t` the inverse canonical link (expit or
+identity), and `Z_t(beta_{t+1})` the pseudo-outcome built from the later node's prediction at the
+plan (for `t = T`, `Z_T = Y`, or `Y_T` on a survival fit at horizon `T`). The target equation is
 `P_n[w (Qbar_1(beta_1) - psi)] = 0`. Stacking `(beta_1..beta_T, psi)` gives a block-triangular
-Jacobian, and the influence function is
+Jacobian. With
 
-`IF(O) = w (Qbar_1 - psi) + sum_{t=1}^T a_t^T M_t^{-1} w R_t phi_t (Z_t - m_t)`
+- `M_t = P_n[w R_t m_t' phi_t phi_t^T]` (`p_t x p_t`, the GLM's `information` over `n`),
+- `N_t = P_n[w R_t phi_t (dZ_t / d beta_{t+1})^T]` (`p_t x p_{t+1}`),
+- `a_1 = P_n[w dQbar_1 / d beta_1]` (the derivative of the plug-in mean),
+- `a_{t+1}^T = a_t^T M_t^{-1} N_t` (the backward chain),
 
-with `M_t = P_n[w R_t m_t' phi_t phi_t^T]`, `a_1 = P_n[w m'_1(phi*_1 beta_1) phi*_1]` (the
-derivative of the plug-in mean in `beta_1`, at the plan's design `phi*_1`), and the backward
-chain `a_{t+1}^T = a_t^T M_t^{-1} P_n[w R_t dZ_t/d beta_{t+1}]`. The derivative of the
-pseudo-outcome is
+the influence function is
 
-| node `t+1` kind | `dZ_t / d beta_{t+1}` |
+`IF(O) = w (Qbar_1 - psi) + sum_{t=1}^T a_t^T M_t^{-1} w R_t phi_t (Z_t - m_t)`.
+
+The derivative of what a node carries, `dQbar_t / d beta_t` at the plan, is
+
+| node kind | `dQbar_t / d beta_t` |
 | --- | --- |
-| label or rule node | `m'_{t+1}(phi*_{t+1} beta_{t+1}) phi*_{t+1}` at the plan's arm |
-| policy node | `sum_a q_{t+1}(a | H) m'(phi_{t+1}(a) beta) phi_{t+1}(a)` |
-| MTP node | `m'` and `phi` at the policy's dose |
-| survival | the above times `(1 - Y_t)` |
-| constant node (no learner) | 0, and the node adds no term; the parameter takes `constant_node_plugin` as now |
+| label or rule node | `m'_t(phi*_t beta_t) phi*_t` at the plan's arm (the GLM's `mean_jacobian`) |
+| policy node | `sum_a q_t(a | H) m'_t(phi_t(a) beta_t) phi_t(a)` |
+| MTP node | `m'_t` and `phi_t` at the policy's dose, summed over the branches with their known probabilities when the policy is stochastic |
+| constant node (no learner) | 0; the node adds no term, and the parameter takes `constant_node_plugin` as now |
 
-`P_n` and `M_t^{-1}` are the sample versions, so `P_n IF = 0` exactly (a witness). Clusters sum
-`IF` within a cluster, as the shipped curves do. A clipped prediction (`clip=(0, 1)` in
-`_fit_node_regression`, `sequential.py:1653`) has derivative zero, which is the derivative of the
-estimator as computed; the Gaussian `GLM` is the only family that can clip, and the docs say a
-binding clip makes the fit a different estimator.
+`dZ_t / d beta_{t+1}` is `dQbar_{t+1} / d beta_{t+1}` on an end-of-study fit, times `(1 - Y_t)` on
+a survival fit, and times the all-cause event-free factor `(1 - sum_j Y_{jt})` on a competing-risk
+fit. `a_1` uses the same table at node 1. `P_n` and `M_t^{-1}` are the sample versions, so
+`P_n IF = 0` (W5). Clusters sum `IF` within a cluster, as the shipped curves do. A clipped
+prediction (`clip=(0, 1)`, `sequential.py:1653`) has derivative zero, which is the estimator's
+derivative as computed; only the Gaussian family can clip, and the docs say a binding clip makes
+the fit a different estimator. The reviewer's `reviews/x41/toy_curves.py` checks this curve
+against central finite differences to 3.7e-10 and measures an SE ratio of 0.992 over 2,000
+replicates at n = 500.
 
-### 2.4 IPW curve (stacked)
+### 2.4 IPW curve (stacked; rev 2 corrects the sign, B3)
 
-Each estimated mechanism factor `g_s` (binomial or multinomial `GLM`) and `c_s` (binomial) has
-its MLE score `S_s(gamma_s)` on its own eligible rows (the rows `fit_mechanism` fits on,
-`sequential.py:800`). The HT curve is
+Each estimated mechanism factor `g_s` (binomial or multinomial `GLM`) and `c_s` (binomial) has its
+MLE score `S_s(gamma_s)` on its own eligible rows (the rows `fit_mechanism` fits on,
+`sequential.py:800`, `at_risk` at 871). Write `f = w lambda_T R_T Y` for the HT summand and
+`I` for the block-diagonal information of the mechanism fits over `n`. The HT curve is the
+projection
 
-`IF = w lambda_T R_T Y - psi - b^T I^{-1} S`, with `b = P_n[w R_T Y d lambda_T / d gamma]`,
+`IF = f - psi + b^T I^{-1} S`, with `b = P_n[w R_T Y d lambda_T / d gamma]`,
 `d lambda_T / d gamma_s = -lambda_T d log(g_s c_s)(A_s | H_s) / d gamma_s`,
 
-`I` the block-diagonal information of the mechanism fits and `S` their stacked scores. Hajek is
-the ratio of two HT means and takes the delta method:
-`IF_hajek = (IF_num - psi IF_den) / P_n[w lambda_T R_T]`, each with its own `b`. Survival HT is
-the sum of the node terms; Hajek survival takes the delta method through `h_t` and the product.
-A bounded cumulative prefix has derivative zero where the bound binds, which is the derivative
-of the estimator as computed. A declared known factor has no score and no term. A policy node's
-`pi_s` is fixed and has no term.
+which equals `f - psi - E[f S^T] I^{-1} S` because `E[f S^T] = -b` under the model. Hajek is the
+ratio of two HT means and takes the delta method:
+`IF_hajek = (IF_num - psi IF_den) / P_n[w lambda_T R_T]`, each with its own `b`. Survival HT is the
+sum of the node terms `w lambda_t R_t Y_t` (`R_t` already holds "event-free before `t`",
+`data.py:1398-1410`); Hajek survival takes the delta method through `h_t` and the product; the
+competing-risk form takes it through the cause hazards and the Aalen-Johansen sum. A bounded
+cumulative prefix has derivative zero where the bound binds, which is the estimator's derivative
+as computed; the interval covers the target only where the bound does not bind at the truth. A
+declared known factor has no score and no term. A policy node's `pi_s` is fixed and has no term.
 
-**Mechanism term sign witness.** With a correct parametric mechanism the stacked variance is at
-most the fixed-mechanism variance (C4). A study cell measures both (5.2, control K2).
+A node with no event among its followers (Hajek `h_t = 0`, or an identically zero HT term), and an
+end-of-study fit whose followers hold one outcome value, give an identically zero curve term where
+the true hazard can be positive. That is the F31 case, so the parameter and everything that reads
+it take `constant_node_plugin` (M8).
+
+Toy check (`reviews/x41/toy_curves.py`): HT 3.6e-10 and Hajek 4.3e-10 against central finite
+differences with the `+` sign (0.93 and 0.29 with rev 1's sign); SE ratios 0.974 and 0.972.
+Lunceford and Davidian (2004), section 3.1, eqs. (14)-(16) (`X41-sources.md`, C4): with a correct
+ML-fitted parametric mechanism the stacked variance is at most the fixed-mechanism variance.
 
 ### 2.5 Data-adaptive learners: the status and its diagnostic
 
 New member `adaptive_baseline_plugin` in `InferenceStatus` and `NON_INFERENTIAL`
-(`src/cleverly/_inference_status.py:44-51`, `183`). Reason content: a g-computation or IPW fit
-whose regressions include a data-adaptive learner reports no interval, p-value or standard
-error; the estimator solves no efficient influence-curve equation, so its first-order bias term
-is of the order of the learner's error, and no result read here makes it negligible; the point
+(`src/cleverly/_inference_status.py:44-51`; the table starts at 174). Reason content: a
+g-computation or IPW fit that reads a regression fitted by any learner other than
+`cleverly.learners.GLM` (a data-adaptive learner, or a parametric scikit-learn model whose score
+the package does not stack) reports no interval, p-value or standard error; the estimator solves
+no efficient influence-curve equation, so its first-order bias term is of the order of the
+learner's error, and no result read here makes it negligible over several time points; the point
 estimate stands; the diagnostic remains under `plugin_std_error` and `plugin_interval`; for an
-interval, pass `cleverly.learners.GLM` models or fit `LTMLE` or `SDR`; F32 in docs/roadmap.md
-reopens it. Precedence: after `estimated_weight_plugin`, before `few_cluster_plugin`.
+interval, pass `GLM` models or fit `LTMLE` or `SDR`; F32 in docs/roadmap.md reopens it.
+Precedence: after `estimated_weight_plugin`, before `few_cluster_plugin`. One
+`summary_label`, `baseline diagnostic se` (m1). The diagnostic curve is
 
-Diagnostics:
+| estimator | diagnostic curve |
+| --- | --- |
+| g-computation | the efficient influence curve at the untargeted fits, `sum_t clever_t (Qbar_{t+1} - Qbar_t) + Qbar_1 - psi`, which is what ltmle reports for `gcomp=TRUE` |
+| IPW | the fixed-mechanism curve (2.4 without the `b` term) |
 
-| estimator | diagnostic curve | label |
-| --- | --- | --- |
-| g-computation | the efficient influence curve at the untargeted fits, `sum_t clever_t (Qbar_{t+1} - Qbar_t) + Qbar_1 - psi`, which is what ltmle reports for `gcomp=TRUE` | `untargeted-curve se` |
-| IPW | the fixed-mechanism curve (the curve of 2.4 without the `b` term) | `fixed-mechanism se` |
+and the reason names both. `reopened_by="F32"`. E1 adds a future-investigation row "F32. Inference
+for sequential baselines with data-adaptive nuisances": the missing result is an
+asymptotic-linearity theorem for longitudinal ICE or IPW with data-adaptive nuisances. Ertefaie,
+Hejazi and van der Laan (2023), section 3, Theorem 1 (`X41-sources.md`, C5), covers IPW with an
+undersmoothed HAL propensity at a single time point only, so a natural extension would start
+there. This is new theory, not deferred work.
 
-`reopened_by="F32"`. The registry test requires a roadmap heading
-(`tests/unit/test_inference_status_registry.py:109-112`), so E1 adds a future-investigation row
-"F32. Inference for sequential baselines with data-adaptive nuisances": the missing result is an
-asymptotic-linearity theorem for longitudinal ICE or IPW with data-adaptive nuisances; C5 is the
-point-treatment IPW result that a natural extension would start from. This is new theory, not
-deferred work.
+`estimated_weight_plugin` (M7): its reason gains one sentence naming a g-computation or IPW fit
+with `weights_estimated=True`, whose stacked curve conditions on the weights.
 
 ### 2.6 Eligibility record
 
 | step | standard step | what it carries |
 | --- | --- | --- |
-| ICE identification | the shipped LTMLE identification | the target |
+| ICE identification | the shipped LTMLE identification; Bang and Robins (2005), section 4, p. 969 (C1) | the target |
 | IPW identification | the same assumptions; the end-of-study identity per node for survival (linearity) | the target |
-| stacked ICE curve | a stacked estimating equation (`docs/roadmap.md:383`) | the interval under correct GLMs |
+| stacked ICE curve | a stacked estimating equation (`docs/roadmap.md:381`); Stefanski and Boos (2002), section 2 (C3) | the interval under correct GLMs |
 | stacked IPW curve | a stacked estimating equation, plus the chain rule through `lambda` | the interval under correct GLMs |
 | Hajek forms | the delta method on a fixed number of means; for competing risks a fixed-dimension stack of hazards | the interval |
 | known policy weights `q_t`, `pi_t` | the chain rule for a known weight; a finite categorical sum | policy nodes |
 | contrasts, `rr`, `or`, `rmst` | linearity and the delta method, on the stacked curves | derived estimates |
-| clusters | a cluster as the unit | clustered intervals |
+| clusters | a cluster as the unit; the LTMLE few-cluster floor is inherited, not measured for the baselines (m8) | clustered intervals |
 
 No step reads a reduced regression on an estimated index, so the **linear-remainder pattern does
-not apply** (AGENT-BRIEF "Check every interval against the linear-remainder pattern"). The
-remainder is the M-estimation remainder `O_P(n^-1)` of smooth parametric equations. The interval
-is valid for the target only when every GLM the estimator reads is correctly specified; under
-misspecification it is a valid interval for the misspecified limit. The docs state this in the
-first paragraph of the contract, and a study control (K1) shows it.
+not apply** (the reviewer confirmed it: no regression takes `g_n` or `Qbar_n` as a covariate; the
+estimated pseudo-outcome is an outcome, carried by the `a_t` chain). The remainder is the
+M-estimation remainder of smooth parametric equations. The interval is valid for the target only
+when every GLM the estimator reads is correctly specified; under misspecification it is a valid
+interval for the misspecified limit. The docs state this in the first paragraph of the contract,
+and control K1 shows it.
 
 ## 3. Code
 
 | file | change |
 | --- | --- |
-| `src/cleverly/learners/glm.py` (new), `learners/__init__.py` | `GLM(family="auto"|"binomial"|"multinomial"|"gaussian", interactions=1, max_iter=100, tol=1e-10)`: Newton/IRLS, `sample_weight`, fractional binomial targets, `classes_`, `predict`, `predict_proba`, `coef_`, `design(x)`, `score(x, y, w)`, `information(x, w)`. `auto` reads the task the engine passes (classification with two classes: binomial; more: multinomial; regression: binomial when the target lies in `[0, 1]`, else Gaussian). A non-converged fit or a singular information raises `DataError` naming the node. Separation (a fitted probability within 1e-10 of 0 or 1) raises `DataError`: an MLE does not exist |
-| `src/cleverly/longitudinal/sequential.py` | `Mechanism` and `_NodeRegression` keep the fitted `GLM` objects and their fit masks when the learner is a `GLM` (one in-sample fold). `fit_regimen` takes `targeting=False`, which skips `_fluctuate_node` and carries `initial`. A test pins that predictions recomputed from the stored coefficients equal the stored predictions to 1e-12 |
-| `src/cleverly/longitudinal/baselines.py` (new) | `fit_ipw_cell` (HT and Hajek, end of study, survival, competing), `stacked_gcomp_curve`, `stacked_ipw_curve`, the diagnostic curves of 2.5 |
-| `src/cleverly/longitudinal/estimator.py` | `SequentialGComputation`, `SequentialIPW` (subclasses of `_SequentialEstimator` with `_estimator = "gcomp"`/`"ipw"`), `_run_gcomp`, `_run_ipw` beside `_run_sdr` (`estimator.py:2526`), the status decision beside `_inference_status` (`estimator.py:2691`), the refusals of 1.3, `gcomp()`, `ipw()`. Defaults: `n_folds=1`; every learner defaults to `GLM()` (Q1) |
-| `src/cleverly/_inference_status.py` | the new member and record (2.5) |
-| `src/cleverly/methods.py`, `src/cleverly/study.py` | `GComputationMethod`, `IPWMethod`, availability rows and reasons |
-| `src/cleverly/longitudinal/__init__.py`, `src/cleverly/__init__.py` | exports |
-| `LongitudinalResult.summary()` | names the estimator and, for IPW, the normalization; the diagnostics table shows `max_weight` and `effective_n` for IPW (shipped `RegimenFit.leverage`) |
+| `src/cleverly/learners/glm.py` (done, `5b3ec1b`..`a902918`) | `GLM(family, interactions, max_iter, tol)`: Newton with a step-size stop (separation raises `DataError`), R-style aliasing of dependent columns on the weighted fit rows, products of distinct columns, `design`, `full_design`, `mean_jacobian`, `score_contributions`, `information`. `auto` reads the target dtype: integer labels give binomial or multinomial, a float target in `[0, 1]` binomial, else Gaussian (m3). 12 tests |
+| `src/cleverly/longitudinal/sequential.py` | `cross_fit_predictions` (`_nuisance.py:907-915`) returns the fitted model on a single fold when asked (`keep_models=True`); `Mechanism` and the node regressions keep the `GLM` and its fit mask. The g-computation recursion is `_untargeted_recursion_in_fold` (2335-2386) with every row as `fit_rows` (M1). A test pins that predictions recomputed from the stored coefficients equal the stored predictions to 1e-12 |
+| `src/cleverly/longitudinal/baselines.py` (new) | `fit_ipw_cell` (HT and Hajek; end of study, survival, competing), `stacked_gcomp_curve`, `stacked_ipw_curve`, the diagnostic curves, the constant-node detection of M8 |
+| `src/cleverly/longitudinal/estimator.py` | `SequentialGComputation`, `SequentialIPW` (`_estimator = "gcomp"`/`"ipw"`), `_run_gcomp`, `_run_ipw` beside `_run_sdr` (2526), the learner-dependent status beside `_inference_status` (2691), the refusals of 1.3, `gcomp()`, `ipw()`; `LongitudinalConfig.estimator` literal (658, 824), `_ESTIMATOR_TITLE` (296); the replay recipe stores the status inputs so `_refit_bound` (4669, status at 4723) restamps the same status (M11); `longitudinal_truncation_curve` (4883) serves IPW and refuses g-computation. Defaults: `n_folds=1`; every learner defaults to `GLM()` (Q1) |
+| `src/cleverly/_inference_status.py` | the new member and record; the extended `estimated_weight_plugin` reason |
+| `src/cleverly/methods.py`, `src/cleverly/study.py` | `GComputationMethod`, `IPWMethod` with `CrossFitting(enabled=False)` defaults (m4), availability rows and reasons |
+| `src/cleverly/assessment.py`, `tests/.../_capability_sweep_support.py` (860-862) | the estimator names in the assessment branches (321, 552) and sweep rows |
+| exports | `cleverly.longitudinal`, `cleverly` |
+| `LongitudinalResult.summary()` | names the estimator and, for IPW, the normalization; the IPW diagnostics show `max_weight` and `effective_n`; every interval line states the parametric-model condition (Q1) |
 
 ## 4. Tests
 
-### 4.1 Exact-law witnesses (`tests/unit/test_sequential_baselines.py`)
+### 4.1 Witnesses (`tests/unit/test_sequential_baselines.py`)
+
+Every law states each node's design columns, its cell count and its parameter count. Exact-law
+tests use population weights over the finite support (each support point once, weighted by its
+probability), so the GLM fit is the population fit.
 
 | id | witness | can fail when |
 | --- | --- | --- |
-| W1 | a finite law with `T = 2`, binary `W` and `L_2`, binary `A_1`, three-arm `A_2` with nonzero mass on arm 2, censoring at both nodes. Population weights (each support point once, weighted by its probability). Saturated `GLM(interactions=3)` at each node. Both baselines equal the exact g-formula to 1e-10 for a static plan, a rule and a known stochastic policy that puts mass on arm 2 | a node predicts at the wrong arm, a policy weight is dropped, arm 2's column is mis-indexed |
-| W2 | W1's law: IPW HT and Hajek equal the g-formula to 1e-10 with oracle mechanisms passed as known; and to 1e-10 with saturated `GLM` mechanisms | a censoring factor is left out of `lambda`, the numerator `pi` is left out |
-| W3 | deterministic-policy reduction: a `Stochastic` policy that puts probability 1 on the arm a `Regimen` assigns gives bit-identical estimates and curves to that `Regimen`, for both baselines | the policy path and the label path disagree |
-| W4 | survival W1 variant with `T = 3`: g-computation and both IPW forms equal the exact risk curve, and a two-cause variant equals the exact cumulative incidences | `(1 - Y_t)` or the event-at-`t` indicator is wrong |
-| W5 | `P_n IF = 0` to 1e-12 for every curve of 2.3 and 2.4 on a random sample | a stacked block uses a different `P_n` from the fit |
-| W6 | the stacked curves equal a finite-difference Jacobian of the full estimator: perturb each observation weight by `h` and refit, `(psi(w + h e_i) - psi(w)) / h` against `IF_i / n`, to 1e-5 relative on n = 200 | any term of 2.3 or 2.4 |
-| W7 | a nonzero witness of each stacked term: on a law with a nonsaturated GLM, the `b` term of IPW and each `a_t` term of ICE has norm above 1e-3, and dropping it changes the SE by more than 1% | a term vanishes silently |
-| W8 | LTMLE agreement: the `SequentialGComputation` estimate equals `RegimenFit`'s untargeted first-node mean from `fit_regimen` with the same learners, bit for bit | the shared recursion forks |
-| W9 | ltmle fixture: committed R ltmle 1.3-0 outputs for two small data sets (gcomp with `stratify=TRUE`, IPTW, static and rule regimes, censoring, `gbounds=c(0.01, 1)`, main-terms `Qform`/`gform`, declared `Yrange`). Points agree to 1e-8 | the GLM or the weights differ from the reference |
+| W1 | law D2 (5.1) at population weights: ICE with `GLM(interactions=2)` equals the exact g-formula to 1e-10 for the static plans, the rule and a known stochastic policy with mass on arm 2 | a node predicts at the wrong arm, a policy weight is dropped, arm 2 is mis-indexed |
+| W2 | law D2: IPW HT and Hajek equal the g-formula to 1e-10 with oracle mechanisms declared known, and with main-terms `GLM` mechanisms | a factor is left out of `lambda`, the numerator `pi` is left out, the Hajek denominator is wrong |
+| W3 | the non-collapsed policy path (`_collapse_point_masses=False`): a policy with probability 1 on the arm a `Regimen` assigns gives the `Regimen`'s estimates and curves to 1e-12, for both baselines; the aliased arm columns leave the GLM (M2) | the policy path and the label path disagree |
+| W4 | the survival and competing-risk variants of D2: ICE, HT and Hajek equal the exact risk and incidence curves to 1e-10 | `(1 - Y_t)`, the all-cause factor, or the event-at-`t` term is wrong |
+| W5 | `P_n IF = 0` to 1e-10 relative for every curve of 2.3 and 2.4 on a random sample, with test GLMs at `tol=1e-14` (m12) | a stacked block uses a different `P_n` from the fit |
+| W6 | each stacked curve equals the central finite difference of the estimator in each observation weight, `IF_i / (n w_i)`, to 1e-6 relative at n = 200 with `h = 1e-5` and `tol=1e-14`, on law G (nonsaturated) and law D2 (m6) | any term of 2.3 or 2.4 |
+| W7 | on law G the `b` term of IPW and each `a_t` term of ICE have norm above a floor the design test sets, and dropping one changes the SE by more than a threshold the design test computes from the toy ratios (HT 1.37, Hajek 1.01, ICE 0.135) | a term vanishes silently |
+| W8 | the g-computation estimate equals the first-node mean of `_untargeted_recursion_in_fold` with every row, bit for bit (M1) | the shared recursion forks |
+| W9 | ltmle fixture on a binary law: committed R ltmle 1.3-0 outputs from two calls (gcomp `stratify=TRUE`, `Qform` of W and L only; IPTW `stratify=FALSE`, `gform` equal to `history_design`), `gbounds=c(0.01, 1)`, `Yrange = q_bounds`, `estimate.time=FALSE`, static and rule regimes, censoring. Points agree to 1e-7 (M6) | the GLM or the weights differ from the reference |
+| W10 | an independent numpy ICE and IPW (Newton GLMs written in the test, as `reviews/x41/toy_curves.py`) on law G: points to 1e-10 and curves to 1e-8 | the engine and an independent construction disagree |
 
-### 4.2 Mutation controls (each must turn a W test red)
+### 4.2 Mutation controls (M4)
 
-M1 drop the censoring factor from `lambda`; M2 Hajek denominator over all rows instead of
-followers; M3 carry the targeted prediction (any fluctuation) in g-computation; M4 policy average
-with uniform weights; M5 drop `(1 - Y_t)`; M6 drop the `b` term; M7 drop one `a_t` link of the
-chain; M8 arm-2 column off by one; M9 HT survival without the event-at-`t` indicator.
+Each mutation runs once against its witness; the progress file records the red test.
+
+| mutation | witness that fails | law |
+| --- | --- | --- |
+| M1 drop the censoring factor from `lambda` | W2, W10 | D2, G |
+| M2 Hajek denominator over all rows instead of followers | W2 | D2 |
+| M3 carry the targeted prediction (a fluctuation) in g-computation | W8, W10 | G (nonzero fluctuation) |
+| M4 policy average with uniform weights | W1 | D2 |
+| M5 drop `(1 - Y_t)` | W4 | D2 survival |
+| M6 drop the `b` term | W6, W7 | G |
+| M7 drop one `N_t` link of the chain | W6, W7 | G |
+| M8 arm-2 column off by one | W1, W2 | D2 |
+| M9 drop the event-free factor of `R_t` in HT survival | W4 | D2 survival |
+| M10 flip the sign of `b` | W6 | G |
 
 ### 4.3 Status, refusal and surface tests
 
-- the status table: GLM everywhere gives `influence_curve`; a SuperLearner in a read regression
-  gives `adaptive_baseline_plugin`; IPW with a SuperLearner outcome learner stays inferential
-  (it reads none); g-computation with a SuperLearner `treatment_learner` stays inferential.
-  `std_error`, `ci`, `pvalue` raise the record's reason under the new status; the plug-in fields
-  return values.
-- each refusal in 1.3 with its pinned text.
-- `save`/`load` round trip of both result types; `summary()` names the estimator and
-  normalization.
+- status: `GLM` everywhere gives `influence_curve`; a SuperLearner or a scikit-learn
+  `LogisticRegression` in a read regression gives `adaptive_baseline_plugin`; IPW with a
+  SuperLearner outcome learner stays inferential (it reads none); g-computation with a
+  SuperLearner `treatment_learner` stays inferential; `weights_estimated=True` gives
+  `estimated_weight_plugin`; an IPW node with no event gives `constant_node_plugin` on its
+  parameters. `std_error`, `ci`, `pvalue` raise the record's reason; the plug-in fields return
+  values.
+- the replay: `longitudinal_truncation_curve` on an adaptive IPW fit restamps
+  `adaptive_baseline_plugin`, and `_fitted_replay_matches` holds (M11).
+- each refusal in 1.3 with its pinned text, plus the upstream refusals that also reach the
+  baselines (learned rules, estimated-density `Stochastic`, continuous static assignments).
+- a diagnostic mechanism that separates warns and leaves the g-computation estimate (m5).
+- `save`/`load` round trips; `summary()` names the estimator and normalization.
 - the registry test gains the new status; `test_registry.py` gains the estimands, oracle and
-  evidence rows (Definition of done, `docs/roadmap.md:465-467`).
+  evidence rows; `test_documentation_api.py:EXAMPLE_TARGETS` gains the two Methods;
+  `test_estimator_contract.py` (130, 160) gains the classes; the capability sweep gains rows.
 - the study workflow: `CausalStudy -> identify -> estimate(method="gcomp" | "ipw") -> assess`.
 
 ## 5. Studies
 
-All laws are new modules under `tests/studies/`. `draw_and_fit` returns `replication.PhaseResult`
-(memory: required since #285/#290). The pre-queue Opus high design review runs before any queue
-entry. Sizes below are provisional; the design test computes them (5.5).
+One registered study, `sequential-baselines`, with laws as modules under `tests/studies/`.
+`draw_and_fit` returns `replication.PhaseResult`. The pre-queue Opus high design review runs
+before any queue entry. The numbers below are design targets; the design test computes and pins
+every one before the declaration commit.
 
-### 5.1 Laws
+### 5.1 Laws (rev 2, B1 and B2)
 
-| law | structure | why |
-| --- | --- | --- |
-| S (saturated) | `T = 3`, binary `W`, binary `L_t`, binary `A_1`, `A_3`, three-arm `A_2` (mass at least 0.15 on each arm at every history), censoring at each node, binary end-of-study `Y` with treatment-confounder feedback. A survival variant | every ICE regression and every mechanism is in the saturated GLM, so both baselines are correctly specified for static, rule and stochastic plans. Saturation leaves no room for an untargeted-vs-targeted gap, which is fine here: no TMLE claim is tested |
-| G (linear Gaussian) | `T = 3`, continuous `W`, `L_t` linear in the past plus Gaussian noise, binary `A_t` logistic in main terms, logistic censoring, `Y` linear in the history, `q_bounds` declared at the population 0.0005 and 0.9995 quantiles | main-terms Gaussian ICE is exactly specified for static plans (2.2 algebra: each conditional mean is linear), and main-terms logistic mechanisms are exact. Non-saturated, so W7's terms are nonzero |
-| X (misspecified) | G with an `L_2 x A_1` interaction and a quadratic `L_3` term in `Y` | the main-terms GLMs are wrong: control K1 |
+| law | structure | correct models | node counts (cells / params) |
+| --- | --- | --- | --- |
+| D2 | `T = 2`. Binary `W`; `L_1` on `W`; binary `A_1` on `L_1`; retention `c_1` on `(L_1, A_1)`; `L_2` on `(L_1, A_1)`; three-arm `A_2` on `(L_2, A_1)` (each arm at least 0.15); `c_2` on `(L_2, A_2)`; binary `Y` with `logit = b_0 + b_W W + b_L L_2 + b_A[A_2] + b_{LA} L_2 1{A_2 = 2}` | outcome regressions `GLM(interactions=2)`: `Q_2` is additive in `(W, L_2)` among static or rule followers, and needs `L_2 x arm` at a policy node; `Q_1` is a function of `(W, L_1)`, saturated by the pairwise term. Mechanisms main-terms `GLM` | node 1: 4 / 4; node 2 (static): 8 / 7; node 2 (policy): 24 cells / 15 params after aliasing. Mechanisms: `g_1` 4 / 3, `c_1` 8 / 4, `g_2` 16 / 2 x 5, `c_2` 48 / 7 |
+| D2S, D2C | D2 with an event `Y_1` after node 1 on `(L_1, A_1)` and `Y_2` on `(W, L_2, A_2)`; D2C has two causes at each node, multinomial on the same terms | as D2; at node 1 `Z_1 = Y_1 + (1 - Y_1) Qbar_2` is a function of `(W, L_1, A_1, Y_1)` among followers | as D2 |
+| D2B | D2 with a binary `A_2` | as D2 | ltmle parity law (M6) |
+| G | `T = 3`. `W ~ U(-1, 1)`, binary `V`; `L_t = 0.3 W + 0.5 L_{t-1} - 0.4 A_{t-1} + U(-1, 1)`; binary `A_t` logistic main terms in `(W, V, L_t, A_{t-1})`; retention logistic main terms; `Y = 1 + 0.5 W + 0.3 V + 0.6 L_3 - 0.8 A_3 + U(-1, 1)`; `q_bounds` at the theoretical support of `Y` | `GLM(family="gaussian")` main terms for ICE: every conditional mean is linear for a static plan and for the rule `A_t = V` (B2); main-terms logistic mechanisms. The design test shows the population fit never reaches the clip | node `t`: continuous; params `2 + t` plus history |
+| GM | `T = 2`, continuous `A_t = 0.5 L_t + U(-1, 1)`, `Y` linear in `(W, L_2, A_2)`, a modified policy that lowers `A_t` by 0.5 where the result stays in the conditional support and keeps it elsewhere | Gaussian ICE is exact for the policy (Q7) | as G |
+| X | G with `0.4 L_3^2` in `Y` and `0.5 L_t^2` in `logit g_t` and in `logit c_t` | main-terms GLMs are wrong for ICE and for the mechanisms (M5) | as G |
+
+The design test, before declaration: (a) exact specification: at population weights over D2's
+support, and at a 10^6-row draw of G, GM and X, each declared GLM's population fit reproduces the
+true regression (D2: to 1e-10; G, GM: residual mean zero against every design column to 1e-3); (b)
+MLE existence: the probability that every node's GLM converges without separation at each n,
+from 2,000 draws; the ladder starts where it is at least 0.999, and a `DataError` replicate
+counts as a failure under the declared failure bound, never dropped; (c) the K1 power; (d) the K2
+and K3 predicted ratios; (e) the replicate count.
 
 ### 5.2 Cells and controls
 
+Estimators: ICE, IPW-Hajek, IPW-HT.
+
 | family | cells | role | failure it shows |
 | --- | --- | --- | --- |
-| bias | each estimator x law S, G x plan (static `always`, `never`, the rule, the stochastic policy; contrasts) | gated | an estimator defect |
-| calibration and coverage | the stacked SE against the empirical SD (SE-ratio rule), coverage of the 95% interval | gated | a wrong curve |
-| K1 misspecification | law X, both baselines with main-terms GLMs | negative control, declared red | that the interval is model-reliant; it must fail, and the page says so |
-| K2 fixed-mechanism IPW | law G, the fixed-mechanism SE over the empirical SD | reporting | the `b` term's sign and size: the ratio must exceed 1 (predicted from the design test) |
-| K3 first-node-only ICE | law G, the SD of `Qbar_1 - psi` alone over the empirical SD | reporting | that the chain terms matter: the ratio must be below 1 |
-| A adaptive | law X with the default learner library on both baselines | reporting, points only | bias against `sqrt(n)` across the ladder; no interval cell. LTMLE beside it on the same draws |
-| P parity | R ltmle 1.3-0 paired on law S and G: gcomp (`stratify=TRUE`) and IPTW (Hajek), points per replicate | gated, tolerance 1e-6 | that `cleverly` computes the reference's estimator |
+| bias and calibration, end of study | D2: static `(1, 2)`, static `(0, 0)`, the rule, the stochastic policy, the contrast; G: static always and never, the rule, the contrast; each x 3 estimators | gated | an estimator defect or a wrong curve |
+| survival and competing (M10) | D2S risk at horizons 1 and 2 for static `(1, 2)` and its contrast; D2C cause-1 incidence at horizon 2; x 3 estimators | gated | the survival and Aalen-Johansen curves |
+| MTP (M10) | GM, ICE, the policy mean and the contrast with the observed law | gated | the MTP derivative row |
+| weights (M10) | D2 with known weights `w = 1 + 0.5 W`, static `(1, 2)`, ICE and Hajek | gated | the weighted equations |
+| K1 misspecification | X, all three estimators | negative control, declared red, power computed (M5) | that the interval is model-reliant |
+| K2 fixed-mechanism IPW | G, the fixed-mechanism SE over the empirical SD, per normalization | reporting; a direction gated only where the design test shows it powered (m7) | the `b` term's sign and size |
+| K3 first-node-only ICE | G, the SD of `Qbar_1 - psi` alone over the empirical SD | reporting, predicted below 1 | that the chain terms matter |
+| A adaptive | X with the default learner library on ICE and IPW, LTMLE beside it on the same draws | reporting, points only | bias against `sqrt(n)`; no interval |
+| P parity | R ltmle 1.3-0 on D2B and G (binomial `GLM`, `Yrange = q_bounds`): the two calls of W9, points per replicate | gated, 1e-6 | that `cleverly` computes the reference estimators |
 
-Ladder: n = 500, 1,000, 2,000 for bias and calibration, so the slope of the bias against n shows
-consistency. Replicates: the arm-pooled predictive rule of project memory, `R` the smallest
-multiple of 400 that gives family-wise pass probability at least 0.95 over the gated calibration
-cells, computed from a pilot (expected about 3,000 to 4,000 with the cell count above).
+Ladder: three sizes, chosen by the design test from (b); bias is read across them for consistency.
+Replicates: the arm-pooled predictive rule of project memory, `R` the smallest multiple of 400
+that gives family-wise pass probability at least 0.95 over the gated calibration cells (the
+reviewer estimates about 4,000 at about 50 gated cells).
 
 ### 5.3 Red-cell reading (declared before the run)
 
-AGENT-BRIEF "Reading a red calibration row" applies. K1's cells are declared red in
-`EXPECTED_RED` before the run. K2 and K3 are diagnostics with predicted directions.
+AGENT-BRIEF "Reading a red calibration row" applies. K1's cells are in `EXPECTED_RED` before the
+run. K2 and K3 carry predicted directions.
 
 ### 5.4 stremr (after X38 merges)
 
-Audit stremr `e075f71`: `fit_GCOMP` (ICE on long-form data, stratified by regime?), `directIPW`
-(HT or Hajek?), `survNPMSM` (IPW hazards, the Hajek survival form of 2.2), and category-valued
-exposure support (the roadmap's multi-arm audit). Pin it in a Docker image from the GitHub
-commit with a sha256 of the tarball. Then a paired study on the overlapping cases from a long
-panel through X38's `from_long_panel`: survival IPW hazards and ICE on law S's survival variant.
-A comparison whose algorithm differs (pooled versus stratified regressions) is labelled a
-different estimator of a shared target, per `docs/roadmap.md:409-418`. If stremr fails to build
-or the audit finds a defect, the page records it, and the claim rests on the R ltmle parity and
-the exact laws (a missing comparator never blocks, `docs/architecture-invariants.md`).
+Audit stremr `e075f71`: `fit_GCOMP` (ICE on long-form data; pooled or stratified regressions),
+`directIPW` (HT or Hajek), `survNPMSM` (IPW hazards, the Hajek survival form of 2.2), and
+category-valued exposure support. Pin it in a Docker image from the GitHub commit with the
+tarball's sha256. Then a paired comparison on the overlapping cases from a long panel through
+X38's `from_long_panel`: survival IPW hazards and ICE on D2S with binary nodes. A differing
+algorithm is labelled a different estimator of a shared target (`docs/roadmap.md:409-418`). If
+stremr fails to build or the audit finds a defect, the page records it, and the claim rests on the
+ltmle parity and the exact laws.
 
 ### 5.5 Budget
 
-GLM fits are cheap: a pilot timing goes in the design test. Estimate: about 25 GLM fits per
-replicate per estimator, under 0.2 s at n = 2,000, so the Python phase is a few CPU-hours and
-qualifies to run in the cloud (memory, 2026-10-14: cloud threads run Python-only parts). The R
-ltmle phase goes to the local queue.
+About 25 GLM fits per replicate per estimator, under 0.2 s at n = 2,000; the design test times a
+pilot. The Python phase is a few CPU-hours and runs in the cloud (memory, 2026-10-14). The R
+ltmle and stremr phases go to the local queue.
 
 ## 6. Docs
 
 | page | change |
 | --- | --- |
-| `docs/technical-reference/sequential-baselines.md` (new) | the contract: targets, the two estimators, the curves of 2.3-2.5 with the Eligibility record, the model-reliance statement, the status, the refusals |
-| `docs/technical-reference/index.md`, `evidence.md`, `inference.md` (the status), `scope-and-refusals.md` | rows for the new estimators and status |
-| `docs/technical-reference/method-evidence/<study>.md`, `validation-grid.md`, `red-cells.md` | the study page and grid rows |
-| `docs/user-guide/longitudinal.md`, `capabilities.md`, `methods-learners.md` (the `GLM` learner) | how and when to use the baselines; why answers differ |
-| `docs/api/` | the new classes |
-| `docs/roadmap.md` | delete the X41 section and its grid row; X42, X44, X45 dependency cells name the shipped estimators; the readiness bullet stays (it describes the release); add F32 (2.5) to the future investigations grid and its contract |
+| `docs/technical-reference/sequential-baselines.md` (new) | the contract: targets, the two estimators, the curves of 2.3-2.5 with the Eligibility record, the model-reliance statement, the status, the refusals, the inherited few-cluster floor (m8), `g_bounds` on g-computation changing only the diagnostic (m13) |
+| `docs/technical-reference/index.md`, `evidence.md`, `inference.md` (the status and its precedence row), `scope-and-refusals.md`, `natural-extension-verdicts.md` (the 2.6 record), `longitudinal-tmle.md` (the "Reach for" lines 23-26 and the refusal tables) | rows for the new estimators and status |
+| `docs/references.md` | Bang and Robins (2005), Stefanski and Boos (2002), Lunceford and Davidian (2004), Ertefaie et al. (2023), at the locators in `X41-sources.md` |
+| `docs/architecture-invariants.md` (the shared-machinery paragraph near 584) | the baselines on `_SequentialEstimator` |
+| `docs/technical-reference/method-evidence/sequential-baselines.md`, `validation-grid.md`, `red-cells.md` | the study page and grid rows |
+| `docs/user-guide/longitudinal.md`, `capabilities.md`, `methods-learners.md` (`GLM`) | how and when to use the baselines; why answers differ |
+| `docs/api/` (`methods.md`, `object-index.rst`, the longitudinal and learners pages) | the new classes |
+| `docs/roadmap.md` | delete the X41 section and its grid row; X42, X44 and X45 dependency cells name the shipped estimators; the readiness bullet stays; add F32 to the future investigations grid with its contract |
 | `README.md` | the estimator list, if it has one |
 
 Prose ledger and `nox -s docs` per CLAUDE.md.
 
 ## 7. Order of work
 
-1. `GLM` learner and its tests (independent).
-2. Engine capture of fitted GLMs; `targeting=False` recursion; W8.
-3. `SequentialGComputation` with stacked curve; W1, W3-W8.
+1. `GLM` learner (done).
+2. Model capture on single-fold fits; the untargeted recursion; W8, W10.
+3. `SequentialGComputation` with the stacked curve; W1, W3-W7.
 4. `SequentialIPW` with HT, Hajek, survival, competing; W2, W4-W7.
-5. Status, refusals, methods, study integration, persistence.
-6. R ltmle fixture W9 (queue item: a short R run, local).
-7. Implementation review (Opus medium, high only if a non-obvious blocker), remediation.
-8. Study module, design test, pre-queue Opus high design review, Python phase (cloud), R phase
+5. Status, refusals, replay, methods, study integration, persistence; 4.2 mutations.
+6. R ltmle fixture W9 (a short local queue item).
+7. Implementation review (Opus medium; high only for a non-obvious blocker), remediation.
+8. Study module and design test, pre-queue Opus high design review, Python phase (cloud), R phase
    (local queue).
 9. After #297 merges: merge main, stremr audit and runner, its queue item.
 10. Docs, post-run review, PR, merge.
 
-## 8. Open questions (with recommendations)
+## 8. Open questions, answered (rev 2)
 
-| # | question | recommendation |
+| # | question | decision |
 | --- | --- | --- |
-| Q1 | default learners | `GLM()` main terms for every regression, as ltmle's `SL.library="glm"` default. A baseline is a model-based comparison, and the default then carries an interval. The docs say the default model is main terms and show `interactions=` |
-| Q2 | also accept scikit-learn `LogisticRegression`/`LinearRegression` for the stacked curve | no in X41: the package `GLM` gives an exact score and the fractional quasi-binomial fit. X26's recognizer can widen it later without a contract change |
-| Q3 | class names | `SequentialGComputation` and `SequentialIPW`; functions `gcomp`, `ipw`; methods `"gcomp"`, `"ipw"` |
-| Q4 | g-computation and mechanism learners | fit them for the positivity and support diagnostics, since the beta objective asks for support reports beside every estimator; `treatment_learner=None` still fits the default `GLM` |
-| Q5 | Hajek or HT default | Hajek (bounded, ltmle's choice); HT on request |
-| Q6 | IPW `g_bounds` default | the LTMLE default `(0.01, 1)` on the cumulative product, as ltmle's `gbounds`, so the two report the same truncation; the docs call truncation a change of estimator and point to `longitudinal_truncation_curve` |
-| Q7 | g-computation for MTPs | ship it: the recursion already predicts at the policy dose, and X42's pricing tutorial needs a baseline there |
+| Q1 | default learners | `GLM()` main terms for every regression, as ltmle's `SL.library="glm"`; M9 refuses the binomial family on an unbounded continuous outcome; `summary()` states the parametric-model condition beside every interval |
+| Q2 | scikit-learn models in the stacked curve | no in X41; the status reason names them (m10) |
+| Q3 | names | `SequentialGComputation`, `SequentialIPW`; `gcomp`, `ipw`; methods `"gcomp"`, `"ipw"` |
+| Q4 | mechanism learners on g-computation | fitted for the diagnostics; a fit failure degrades the diagnostics only (m5) |
+| Q5 | normalization default | Hajek, as ltmle's `CalcIPTW` |
+| Q6 | IPW `g_bounds` default | `(0.01, 1)` on the cumulative product; the truncation curve serves IPW (M11) |
+| Q7 | g-computation for MTPs | ship it, with the branch derivative (2.3), the support diagnostics, and the GM cells |
