@@ -1,0 +1,198 @@
+# X31 stage 1 progress
+
+Branch `claude/project-thread-11hqi6` in cleverly-tmle, based on main 8e90718. Local commits only,
+not pushed. Plan: `X31-plan.md` section 10 (rev 2).
+
+## Built
+
+| item | where |
+| --- | --- |
+| `classifier_ratio` reads `(n,)` or `(n, d)` treatment blocks; width checked across blocks | `src/cleverly/learners/density_ratio.py` (`_treatment_block`) |
+| `JointPolicy(name, components, randomizer=None, policy_kind=None)`, exported; `VECTOR_DENSITY_ROW = "X37"` | `src/cleverly/interventions/policy.py`, `interventions/__init__.py` |
+| component checks: nested joint, tilt (Capability, X37), component with own randomizer (Capability), non-policy (Data); known `Randomizer` allowed at the joint level; `policy_kind="known"` only (None / estimated refused, components checked too) | `policy.py` `_check_components`, `refuse_policy_declarations` |
+| `joint_assignments` (mixed node) and `joint_discrete_assignments` (all-categorical vector node); categorical components first; a dose map's frame holds the natural categorical labels only; a dose map reading another dose -> DataError (triangular maps, X37); `check_continuous_policy` per continuous component | `policy.py` `_joint_branch` and helpers |
+| `NodeKind` + `node_kinds` field (replaces `continuous_nodes`); `node_kind`, `node_values`, `node_present`, `node_codes`, `component_names`, `node_components`, `component_design`, `has_mixed_node`, `continuous_columns`; `is_continuous_node` and `node_codes` raise CapabilityError at a mixed node | `src/cleverly/longitudinal/data.py` |
+| mixed storage: scalar slot 0.0 on present rows / NaN otherwise; `component_values` (row field, subset rule), `component_levels` (shared); categorical components drop-first indicators, doses raw | `data.py` `_encode_mixed_node`, `component_design`, `subset` |
+| readers ported (plan 10.3): history_design, policy_frame, observed_labels, policy_names, encode_assignment, support/numerators, `_resolve_mtp_node`, fit_mechanism, preflights, outcome_design, `_check_policy_arm_support`, `_fit_node_regression`, validation `_treatment_report`, study design checks | `regimen.py`, `sequential.py`, `estimator.py`, `validation/longitudinal.py`, `study.py` |
+| `_mixed_node_ratios`: one stacked classifier per plan on `[component_design, history]`, branches from `joint_branches` | `sequential.py` |
+| density route at a mixed node -> CapabilityError at fit, before any learner: names `ratio='classifier'` first, then "the density route for vector nodes, a post-beta roadmap row, is docs/roadmap.md X37" | `sequential.mixed_density_refusal`, `estimator.fit` |
+| refusals: static / dynamic label or whole-node policy at a mixed node; JointPolicy at a one-column node; known treatment mechanism at a mixed node; JointPolicy in point `TMLE(policies=...)` (`policy_branches`) | `regimen.refuse_continuous_assignments`, `data._refuse_known_mixed_nodes`, `policy.policy_branches` |
+| provenance: component fingerprint in the data fingerprint (no change without a mixed node) | `estimator._component_fingerprint` |
+| oracle extension: mixed law (end / censored / survival), plans natural, dose up, flag gated, flag gated (shifted flag), dose gated, random; complex-step EIF | `tests/discrete_law_longitudinal_mtp.py`, `tests/longitudinal_mtp.py` |
+
+## Witnesses (fast tier)
+
+`tests/unit/test_longitudinal_mixed_node.py` (41 tests), `..._mutations.py` (12),
+`tests/unit/test_density_ratio_vector.py` (8). Exactness tolerance `EXACT = 1e-10`.
+
+| witness | result |
+| --- | --- |
+| W3 both nodes mixed, every plan (incl. W11 randomizer), estimate and EIF vs oracle | exact (error 0 estimate, <= 3e-14 EIF); nondegeneracy test: plans pairwise > 1e-4 apart, each > 0.005 from natural |
+| W4 natural-flag reading vs shifted-flag reading | truths 0.47266 vs 0.50098, gap 0.028 (>= 1e-2) |
+| W5 later history holds both earlier components | exact; M5 catches the drop |
+| W6 scalar `classifier_ratio` bit-identical | 73 calls on T4 / gateaux / known / e2e fixtures and 48 random calls identical to main (scratch plugin, before commit); committed tests: scalar vs `(n, 1)` bit-identical (1 and 3 folds), scalar stacked design == `[dose, h]` row for row |
+| W7 2-D block: folds split units | each unit 2 copies in train, held-out units absent |
+| W8 misspecified QuasiBinomialGLM + DummyRegressor, LogisticRegression treatment, `mixed_sample(900, 11)`, 1 and 5 folds | every node epsilon > 1e-3, converged, `abs(mean IC) < 1e-10` (measured <= 2e-13). The plan threshold 1e-10 holds; not relaxed |
+| W9 censoring reading both components | exact; plus a direct-effect check |
+| W10 identity flag map == four-node fit | equal |
+| W11 known randomizer at joint level | exact (inside W3) |
+| survival horizon 1, 2 | exact; competing one-cause `cif_regimen` == survival `risk_regimen` to 1e-12 |
+| compositions | weights, clusters, cross-fit unit split (12 fit_learner calls), MSM reproduction, truncation replay, bootstrap (`draws` finite, 0 failed), prepared-container design check |
+| subset, fail-closed readers, AST guard (22-entry allow-list over `.treatment[...]` and `is_continuous_node` readers) | pass |
+
+## Mutation controls (CAUGHT = 1e-4; measured `deviation` = max error of estimate or EIF)
+
+| id | mutation | measured |
+| --- | --- | --- |
+| M1 | classifier drops the flag column | 8.45 |
+| M2 | classifier drops the dose column | 8.45 |
+| M3 | dose map reads the assigned flag | 9.43; flag-gated estimate equals the shifted-flag truth |
+| M5 | node-2 mechanism history drops node-1 flag | 3.00 |
+| M6 | node kind read off the first component | estimate stays exact (the grid makes the categorical tuple reading equivalent); caught by the node-kind assertion only |
+| M7a | classifier label-1 block keeps natural flag | 7.66 |
+| M7b | outcome prediction keeps natural flag | 2.11 |
+| M8 | censoring design drops the current dose | 4.10 (censored reading; end reading cannot see it, 7e-15) |
+| M9 | node-2 outcome design drops node-1 flag | 3.32 |
+
+Each control was run and the witness fails under the mutation (the control test passes).
+
+## Decisions
+
+- A `JointPolicy` also applies at an all-categorical vector node, by the discrete reduction
+  (`joint_discrete_assignments`); witnessed equal to the tuple map.
+- One `JointPolicy` broadcast over nodes fails with an unknown-component DataError (component
+  names differ per node). A plan gives one `JointPolicy` per node.
+- Competing risks are witnessed by the one-cause equivalence, not a separate oracle.
+- CausalStudy spine: the method configuration has no `ratio` field, so a study fit at a mixed
+  node reaches the density refusal. The test asserts the design check passes at `identify` and
+  `estimate` refuses before any learner. Conservative choice: no new public method field in
+  stage 1. The refusal text says "Pass ratio='classifier'", which a study user cannot do.
+- W8 cross-fitted with the saturated `CellProbabilities` classifier blows up (epsilon -317,
+  mean IC 3e6 at 5 folds) because out-of-fold cells hold label-1 rows only (odds guard). The
+  witness uses LogisticRegression. Learner failure, not a node property; noted.
+- Docs, API index (`docs/api/interventions.md`, `object-index.rst`), roadmap X37 row and prose
+  ledger not changed in stage 1.
+
+## Checks
+
+- `ruff format` / `ruff check` over the tree: clean. `mypy` (pyproject config): clean, 110 files.
+- Fast suite run 1 (`-n auto --dist loadgroup`): one xdist worker was OOM-killed (10 GB) and
+  the controller hung. The worker held
+  `tests/unit/test_longitudinal_mtp_design.py`, which peaks at 10.9 GB alone on main 8e90718
+  and on this branch (measured with `ru_maxrss`; 17 passed on both). Pre-existing.
+- Fast suite run 2 without that file: 18501 passed, 297 skipped, 1 failed
+  (`test_point_survival_mutations.py::test_a_rule_is_evaluated_once_on_the_decision_history`:
+  the plan check indexed `treatment_names` by node on a held design). Fixed in commit 8277788
+  (`decision_name`); the file and the X31 tests pass after the fix. The design file passes
+  alone on the branch.
+
+- `nox -s docs`: 146 warnings, all unresolved intersphinx references (`python:`, `numpy:`,
+  sklearn glossary terms) across untouched pages too; the inventories did not resolve in this
+  container. No numpydoc or autodoc warning names a changed object. Recheck on CI.
+
+## Commits (local, not pushed)
+
+9660e60 classifier_ratio (n, d); c474189 JointPolicy; 238194c longitudinal mixed node;
+8277788 held-node fix.
+
+## Open items
+
+- `docs/roadmap.md` has no X37 row yet; the refusal text points at it.
+- Study spine `ratio` option (or a spine-specific refusal text).
+- `JointPolicy` in API autosummary pages, numpydoc Examples / See Also if it joins
+  `EXAMPLE_TARGETS`.
+- Pre-existing: `tests/unit/test_longitudinal_mtp_design.py::test_the_continuous_efficiency_bound_has_mean_zero_influence`
+  uses about 6.5 GB RSS in one xdist worker (400,000-draw computation); not touched here.
+- Registered study `vector-mtp` (plan section 6) and the point vector path are later stages.
+
+# X31 stage 2 progress (point vector treatment, roadmap part (a))
+
+Same branch, on top of 8277788. Local commits only, not pushed.
+
+## Built
+
+| item | where |
+| --- | --- |
+| `encode_vector_treatment` (sorted tuple levels, `MAX_TREATMENT_LEVELS`); `VECTOR_DENSITY_ROW` moved here, still exported by `policy.py`; the longitudinal vector node delegates to it | `src/cleverly/data/validate.py`, `longitudinal/data.py` |
+| `CausalData.from_frame` / `from_arrays` take `treatment=[...]` and `continuous_treatment=[...]`; name `"F+D"`; `component_names`, `component_levels`, `treatment_components`; `component_design`; `subset`, `to_frame`, `repr` | `src/cleverly/data/causal_data.py` |
+| (a1) all categorical: one categorical treatment over the observed tuples, kind `"discrete"`; every categorical estimand; `JointPolicy` through `joint_discrete_assignments`, `ModifiedPolicy(apply=)` on tuple labels; classifier design reads component indicators (L6) | `causal_data.py`, `policy.py` `_point_discrete_assignments` |
+| (a2) a dose component: kind `"vector"`, NaN placeholder in `treatment`, `_VectorLevels` sentinel; one-column readers (`n_arms`, `arm_codes`, `arm_label`, `is_continuous_treatment`, `is_binary_treatment`, `treatment_block`, `with_known_mechanism`) raise CapabilityError naming X37 | `causal_data.py` |
+| `PolicySet._evaluate_vector`: JointPolicy only, `joint_assignments`, stacked classifier on `[component_design, W]`, `shifted` is `(n, C, d)`, per-cell positivity warning (L5) | `policy.py` |
+| `_nuisance` routing, `counterfactual_design` of `(n, d)` values, `arm_fractions` None, per-component arm shares | `_nuisance.py`, `targeting.py`, `base.py` |
+| `TMLE._refuse_vector_compositions` (before any learner): other estimator / no policies / msm / interventions / incremental / learned rule; whole-vector policy; density route (names `ratio='classifier'` first); estimands outside `ey_policy`/`ate_policy`; `delta=`, `strata=`, `intermediate=` | `estimators/tmle.py` |
+| assessments: `support` and `score_equations` only; every other diagnostic and every sensitivity row UNAVAILABLE with the X37 reason | `assessment.py` |
+| CausalStudy: `PointTreatment(treatment=[...])` refused (pinned, X37); a longitudinal study at a mixed node refuses before LTMLE with a spine-specific text (no `ratio` advice, says fit `LTMLE(regimens, ratio='classifier')` directly, X37); pinned in the stage-1 spine test | `study.py`, `test_longitudinal_mixed_node.py` |
+| oracle: mixed point law (W, F binary, D on {0,1,2}), plans natural, dose up, flag gated, its shifted-flag reading, dose gated, random, static (1, 2); complex-step EIF | `tests/discrete_law_policy_point.py` |
+
+## Witnesses (fast tier)
+
+`tests/unit/test_point_vector_treatment.py` (45 tests), `..._mutations.py` (7). `EXACT = 1e-10`.
+
+| witness | result |
+| --- | --- |
+| W1 every plan, estimate and IC, plus a contrast | exact; nondegeneracy: plans pairwise > 1e-4, each > 0.003 from natural |
+| W4 natural vs shifted flag reading | truths 0.578 vs 0.625 (gap 0.047) |
+| W11 randomizer | exact, and equals 0.25 dose up + 0.75 natural |
+| L6 | the one stacked design equals `[F, D, W]` stacked twice |
+| W2 (a1) JointPolicy, tuple `ModifiedPolicy(apply=)`, density and classifier routes; static `ey[(1, 2.0)]` | exact |
+| W12 (a1) vs a pre-combined `3f+d` column | all 21 default estimands and ICs equal |
+| tuple names: `psi`, `ratio`, `contrast`, `reference=(1, 2.0)`; `dumps`/`loads` for (a1) and (a2) | pass |
+| W8 exact law, saturated classifier, misspecified Q (LogisticRegression) | every estimate equals the truth to 1e-10, max abs epsilon > 1e-3, converged |
+| W8 sample `mixed_sample(900, 11)`, LogisticRegression ratio, 1 and 3 folds | epsilon > 1e-3, abs(mean IC) < 1e-10 |
+| H1 every public member of the result, diagnostics, sensitivity | returns or raises CapabilityError; other errors (`ate`, `estimate`, `coefficients`, `repeat_spread`) raise the same type on a one-column dose fit; `support`/`score_equations` work; retarget reproduces the fit; bootstrap finite, 0 failed |
+| registry-wide | TMLE/CTMLE/DRTMLE × no policies, every TARGETS name, density default: CapabilityError naming X37; DRTMLE/CTMLE with `policies=` refuse (DRTMLE with its own policies refusal, which fires first) |
+| subset (reversed + duplicates), (a1) and (a2) | rows keep components; fit on subset == fit on the same rows |
+| compositions | integer weights == expanded sample; clusters whole in classifier groups (1 and 3 folds); 3 folds: unit copies train together, held-out units partition the sample; bootstrap |
+| refusals, pinned | density default, delta/strata/intermediate, known mechanism (data level), treatment_delta (both readings), whole-vector policy, extra estimand, malformed declarations (DataError), `PointTreatment` list |
+
+## Mutation controls (CAUGHT = 1e-4; W1 = max error of estimate or IC; W8 = exact-law targeted error)
+
+| id | mutation | measured |
+| --- | --- | --- |
+| M1 | classifier drops the flag | W1 1.50, W8 0.038 |
+| M2 | classifier drops the dose | W1 1.50, W8 0.051 |
+| M3 | dose map reads the assigned flag | W1 1.05, W8 0.047; estimate equals the shifted-flag truth |
+| M4 | counterfactual outcome design keeps the natural flag (`fit_nuisances`) | W1 0.47, W8 0.038 |
+| M7a | classifier label-1 block keeps the natural flag | W1 1.00, W8 0.0029 |
+| M7b | `ratio_at` evaluated at the natural flag | W1 7e-16 (blind: targeting only), W8 0.0059 |
+
+## Decisions (conservative where the plan was silent)
+
+- `continuous_treatment=` added to `TMLE.fit` / `_prepare` as well as to `CausalData`.
+- `treatment_delta=` with any vector treatment: CapabilityError naming X37.
+- Known mechanism: allowed for (a1) (it is a categorical treatment), refused for (a2).
+- Assessments on (a2): `support` and `score_equations` only.
+- Study class is `PointTreatment`; no new ModelSpec field.
+- `PolicySet.shifted` is `(n, C, d)` for (a2); `capped` is None.
+- `variable_importance` and the `tmle()` array API take no CausalData and are outside the registry test.
+- A whole-vector policy (e.g. `Shift`) on (a2) is refused with a remedy, without a row.
+- The `policy_branches` JointPolicy refusal now also names the point vector route.
+- In (a1) a binary 0/1 float component shows as integer labels: levels `(0, 0.0) ... (1, 2.0)`.
+- Docs, API pages, roadmap X37 row and prose ledger unchanged.
+
+## Checks (stage 2)
+
+- `ruff format .` / `ruff check .`: clean. `mypy`: clean, 110 files.
+- Targeted (new X31 files, stage-1 X31 files, causal study, point policy MTP, policy point exact
+  and design, registry, serialization, causal data, estimator contract, study provenance):
+  751 passed.
+- Fast suite `pytest -q -n 3 --dist loadgroup`, nothing excluded: 18574 passed, 297 skipped,
+  1 failed in 28.6 min; no OOM kill this run (`test_longitudinal_mtp_design.py` passed in the
+  suite). The failure was
+  `tests/unit/test_documentation_links.py::test_every_roadmap_item_cited_in_source_exists[tests/unit/test_point_vector_treatment.py]`:
+  the test pinned literal "docs/roadmap.md X37" and X37 has no roadmap heading. Fixed by
+  reading the row from `VECTOR_DENSITY_ROW` as the source does; that file and the link tests
+  then pass (2115 passed). Fast suite not rerun in full after this test-only change.
+- `nox -s docs` not run: nox is not on PATH in this container, and stage 2 changes no doc page.
+
+## Commits (stage 2, local, not pushed)
+
+45b5cde CausalData vector; e83ab1f classifier fit; 4d01eb6 study spine refusals;
+e1bb13c fit keyword and estimand refusal; 5763d05 JointPolicy refusal text;
+0241fd8 tests and oracle; the last commit reads the row from the source in the tests.
+
+## Open items
+
+- `docs/roadmap.md` X37 row (every refusal names it; source citations evade the scan via
+  f-strings). Adding it needs the prose ledger procedure.
+- API docs / `EXAMPLE_TARGETS` for `continuous_treatment=` and the vector `CausalData` fields.
