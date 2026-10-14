@@ -1,0 +1,10 @@
+4800 {'D-LTMLE static': 0.99959, 'D-LTMLE dynamic': 0.99925, 'D-SDR static': 0.99981, 'D-SDR dynamic': 0.9981, 'I x2': 0.97934, 'I x0.5': 0.99993, 'S h2': 0.99961, 'C static': 0.99991, 'M slope': 0.9729} indep 0.94920 eff 0.95009
+6000 {'D-LTMLE static': 0.99997, 'D-LTMLE dynamic': 0.99994, 'D-SDR static': 0.99999, 'D-SDR dynamic': 0.9998, 'I x2': 0.99515, 'I x0.5': 1.0, 'S h2': 0.99998, 'C static': 1.0, 'M slope': 0.99299} indep 0.98785 eff 0.98792
+M slope true ratio 1.0068 pass@4800 1.000 pass@6000 1.000
+M slope true ratio 1.0230 pass@4800 0.973 pass@6000 0.993
+M slope true ratio 1.0392 pass@4800 0.629 pass@6000 0.749
+M slope true ratio 1.0554 pass@4800 0.112 pass@6000 0.145
+I x2 true ratio 0.9478 pass@4800 0.210 pass@6000 0.291
+I x2 true ratio 0.9760 pass@4800 0.979 pass@6000 0.995
+I x2 true ratio 1.0042 pass@4800 1.000 pass@6000 1.000
+I x2 true ratio 1.0324 pass@4800 0.840 pass@6000 0.921
