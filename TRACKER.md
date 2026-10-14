@@ -243,5 +243,4 @@ The local thread runs these rows, so the `C:/Users/...` paths in the commands ar
 - 2026-10-14: local thread re-ran item 8 (X14 smokes) at df4aec8d: C passes; H still stops on `no influence column IC1star.Z0` (survtmle returns D.j*.z* columns).
 - 2026-10-14: cloud session 3qebl2 claimed RM42 (row 17; coordinator assigned). Work branch claude/project-thread-3qebl2 in both repos.
 - 2026-10-14: RM42 split into RM42a (row 17: reason codes, comparator-backed label) and RM42b (row 17b: experimental status, support rows, gate) after the Opus high plan review (4 blockers, 11 majors; RM42b needs three decisions from Eric).
-
 - 2026-10-14: X38 merged as #297 (709e5d98). X41 can build its stremr comparison on it.
