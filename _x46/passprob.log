@@ -1,0 +1,5 @@
+R=2400: single-cell 0.980  family(4) 0.943
+R=2800: single-cell 0.983  family(4) 0.957
+R=3200: single-cell 1.000  family(4) 0.987
+R=3600: single-cell 0.997  family(4) 0.997
+R=4000: single-cell 1.000  family(4) 1.000

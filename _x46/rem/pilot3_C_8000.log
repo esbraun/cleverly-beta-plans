@@ -1,0 +1,4 @@
+law C n 8000 samples 600 (3 draws each) wall 242s cpu/draw median 0.34s
+  ey_regimen[always] (mcse 0.041): draw0: bias/sd -0.018 se_ratio 1.031 cov 0.955 | median: bias/sd -0.025 se_ratio 1.058 cov 0.958 | disp share 0.004 sd(med)/sd(draw0) 0.976
+  ey_regimen[never] (mcse 0.041): draw0: bias/sd -0.032 se_ratio 0.995 cov 0.945 | median: bias/sd -0.032 se_ratio 1.000 cov 0.945 | disp share 0.001 sd(med)/sd(draw0) 0.996
+  ate_regimen[always vs never] (mcse 0.041): draw0: bias/sd +0.009 se_ratio 0.980 cov 0.948 | median: bias/sd +0.003 se_ratio 0.993 cov 0.950 | disp share 0.005 sd(med)/sd(draw0) 0.989

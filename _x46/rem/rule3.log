@@ -1,0 +1,75 @@
+law DL n 2000 (1000 samples)
+    ey_regimen[never]                              bias +0.032 se_ratio 1.052 primary 1.000
+    ey_regimen[always]                             bias -0.040 se_ratio 1.071 primary 1.000
+    ey_regimen[treat_if_l2]                        bias +0.042 se_ratio 1.050 primary 1.000
+    ate_regimen[always vs never]                   bias -0.051 se_ratio 1.064 primary 1.000 calibration 0.018
+    ate_regimen[treat_if_l2 vs never]              bias +0.009 se_ratio 1.039 primary 1.000 calibration 0.481
+    worst primary pass 1.000; calibration family pass 0.009; band over 5 names: c 2.500 joint coverage 0.955 (mcse 0.007) band pass at 3600 1.000; pointwise joint 0.855 control fails with prob 1.000
+law DL n 8000 (3000 samples)
+    ey_regimen[never]                              bias +0.004 se_ratio 1.009 primary 1.000
+    ey_regimen[always]                             bias -0.015 se_ratio 1.031 primary 1.000
+    ey_regimen[treat_if_l2]                        bias -0.015 se_ratio 1.010 primary 1.000
+    ate_regimen[always vs never]                   bias -0.015 se_ratio 1.009 primary 1.000 calibration 0.994
+    ate_regimen[treat_if_l2 vs never]              bias -0.020 se_ratio 0.988 primary 1.000 calibration 0.992
+    worst primary pass 1.000; calibration family pass 0.986; band over 5 names: c 2.499 joint coverage 0.948 (mcse 0.004) band pass at 3600 1.000; pointwise joint 0.827 control fails with prob 1.000
+law DS n 2000 (1000 samples)
+    ey_regimen[never]                              bias +0.032 se_ratio 1.052 primary 1.000
+    ey_regimen[always]                             bias -0.039 se_ratio 1.072 primary 1.000
+    ey_regimen[treat_if_l2]                        bias +0.042 se_ratio 1.050 primary 1.000
+    ate_regimen[always vs never]                   bias -0.049 se_ratio 1.063 primary 1.000 calibration 0.020
+    ate_regimen[treat_if_l2 vs never]              bias +0.009 se_ratio 1.039 primary 1.000 calibration 0.469
+    worst primary pass 1.000; calibration family pass 0.009; band over 5 names: c 2.499 joint coverage 0.955 (mcse 0.007) band pass at 3600 1.000; pointwise joint 0.856 control fails with prob 1.000
+law DS n 8000 (2600 samples)
+    ey_regimen[never]                              bias -0.004 se_ratio 1.001 primary 1.000
+    ey_regimen[always]                             bias -0.022 se_ratio 1.034 primary 1.000
+    ey_regimen[treat_if_l2]                        bias -0.023 se_ratio 1.010 primary 1.000
+    ate_regimen[always vs never]                   bias -0.016 se_ratio 1.007 primary 1.000 calibration 0.997
+    ate_regimen[treat_if_l2 vs never]              bias -0.019 se_ratio 0.985 primary 1.000 calibration 0.983
+    worst primary pass 1.000; calibration family pass 0.981; band over 5 names: c 2.500 joint coverage 0.947 (mcse 0.004) band pass at 3600 1.000; pointwise joint 0.828 control fails with prob 1.000
+law M n 2000 (1000 samples)
+    msm_regimen[(intercept)]                       bias +0.060 se_ratio 1.068 primary 1.000
+    msm_regimen[duration]                          bias -0.056 se_ratio 1.072 primary 1.000 calibration 0.003
+    worst primary pass 1.000; calibration family pass 0.003; band over 2 names: c 2.073 joint coverage 0.958 (mcse 0.006) band pass at 3600 1.000; pointwise joint 0.948 control fails with prob 0.000
+law M n 8000 (2000 samples)
+    msm_regimen[(intercept)]                       bias +0.011 se_ratio 1.019 primary 1.000
+    msm_regimen[duration]                          bias -0.018 se_ratio 1.023 primary 1.000 calibration 0.909
+    worst primary pass 1.000; calibration family pass 0.909; band over 2 names: c 2.083 joint coverage 0.954 (mcse 0.005) band pass at 3600 1.000; pointwise joint 0.940 control fails with prob 0.018
+law S n 2000 (1000 samples)
+    risk_regimen[always @ t=1]                     bias +0.023 se_ratio 1.027 primary 1.000
+    risk_regimen[always @ t=2]                     bias -0.002 se_ratio 1.040 primary 1.000
+    risk_regimen[always @ t=3]                     bias +0.001 se_ratio 1.118 primary 1.000
+    risk_regimen[never @ t=1]                      bias +0.003 se_ratio 0.972 primary 1.000
+    risk_regimen[never @ t=2]                      bias -0.030 se_ratio 0.992 primary 1.000
+    risk_regimen[never @ t=3]                      bias +0.002 se_ratio 1.065 primary 1.000
+    ate_regimen[always vs never @ t=1]             bias +0.015 se_ratio 0.996 primary 1.000
+    ate_regimen[always vs never @ t=2]             bias +0.018 se_ratio 1.002 primary 1.000
+    ate_regimen[always vs never @ t=3]             bias -0.000 se_ratio 1.124 primary 1.000 calibration 0.000
+    worst primary pass 1.000; calibration family pass 0.000; band over 9 names: c 2.690 joint coverage 0.946 (mcse 0.007) band pass at 3600 1.000; pointwise joint 0.748 control fails with prob 1.000
+law S n 8000 (2000 samples)
+    risk_regimen[always @ t=1]                     bias +0.038 se_ratio 0.992 primary 1.000
+    risk_regimen[always @ t=2]                     bias -0.019 se_ratio 1.025 primary 1.000
+    risk_regimen[always @ t=3]                     bias -0.014 se_ratio 1.051 primary 1.000
+    risk_regimen[never @ t=1]                      bias -0.028 se_ratio 0.960 primary 1.000
+    risk_regimen[never @ t=2]                      bias -0.043 se_ratio 0.997 primary 1.000
+    risk_regimen[never @ t=3]                      bias -0.041 se_ratio 1.028 primary 1.000
+    ate_regimen[always vs never @ t=1]             bias +0.046 se_ratio 0.964 primary 1.000
+    ate_regimen[always vs never @ t=2]             bias +0.012 se_ratio 1.009 primary 1.000
+    ate_regimen[always vs never @ t=3]             bias +0.016 se_ratio 1.048 primary 1.000 calibration 0.211
+    worst primary pass 1.000; calibration family pass 0.211; band over 9 names: c 2.688 joint coverage 0.951 (mcse 0.005) band pass at 3600 1.000; pointwise joint 0.725 control fails with prob 1.000
+law C n 2000 (1000 samples)
+    ey_regimen[always]                             bias -0.117 se_ratio 1.079 primary 0.929
+    ey_regimen[never]                              bias -0.045 se_ratio 1.003 primary 1.000
+    ate_regimen[always vs never]                   bias -0.074 se_ratio 1.077 primary 0.999 calibration 0.001
+    worst primary pass 0.929; calibration family pass 0.001; band over 3 names: c 2.346 joint coverage 0.962 (mcse 0.006) band pass at 3600 1.000; pointwise joint 0.889 control fails with prob 1.000
+law C n 8000 (1600 samples)
+    ey_regimen[always]                             bias -0.033 se_ratio 1.031 primary 1.000
+    ey_regimen[never]                              bias -0.023 se_ratio 0.974 primary 1.000
+    ate_regimen[always vs never]                   bias -0.012 se_ratio 1.005 primary 1.000 calibration 0.998
+    worst primary pass 1.000; calibration family pass 0.998; band over 3 names: c 2.336 joint coverage 0.949 (mcse 0.006) band pass at 3600 1.000; pointwise joint 0.875 control fails with prob 1.000
+law I n 40000 (600 samples)
+    ey_regimen[odds x0.5]                          bias +0.004 se_ratio 0.981 primary 1.000
+    ey_regimen[natural course]                     bias +0.037 se_ratio 0.972 primary 1.000
+    ey_regimen[odds x2]                            bias +0.077 se_ratio 0.961 primary 0.997
+    ate_regimen[odds x0.5 vs natural course]       bias -0.091 se_ratio 0.995 primary 0.985 calibration 0.998
+    ate_regimen[odds x2 vs natural course]         bias +0.103 se_ratio 0.976 primary 0.954 calibration 0.917
+    worst primary pass 0.954; calibration family pass 0.915; band over 5 names: c 2.420 joint coverage 0.952 (mcse 0.009) band pass at 3600 1.000; pointwise joint 0.840 control fails with prob 1.000

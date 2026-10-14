@@ -1,0 +1,8 @@
+DL 2000 1000 exit 0
+DS 2000 1000 exit 0
+M 2000 1000 exit 0
+DL 8000 1000 exit 0
+DS 8000 600 exit 0
+M 8000 600 exit 0
+S 8000 600 exit 0
+done

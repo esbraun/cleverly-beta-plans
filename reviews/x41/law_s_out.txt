@@ -1,0 +1,9 @@
+n=500 reps=200 median static followers at node 3 = 37
+  share of replicates where the saturated node has no MLE or misses a cell:
+  g1 0.00, c1 0.04, g2 0.03, c2 1.00, g3 1.00, c3 1.00, Q3_static 1.00
+n=1000 reps=200 median static followers at node 3 = 76
+  share of replicates where the saturated node has no MLE or misses a cell:
+  g1 0.00, c1 0.00, g2 0.00, c2 1.00, g3 1.00, c3 1.00, Q3_static 1.00
+n=2000 reps=200 median static followers at node 3 = 151
+  share of replicates where the saturated node has no MLE or misses a cell:
+  g1 0.00, c1 0.00, g2 0.00, c2 0.89, g3 0.52, c3 1.00, Q3_static 0.64

@@ -1,0 +1,6 @@
+law I n 40000 samples 200 (3 draws each) wall 996s cpu/draw median 6.45s
+  ey_regimen[odds x0.5] (mcse 0.071): draw0: bias/sd +0.018 se_ratio 0.964 cov 0.955 | median: bias/sd +0.018 se_ratio 0.964 cov 0.950 | disp share 0.000 sd(med)/sd(draw0) 1.000
+  ey_regimen[natural course] (mcse 0.071): draw0: bias/sd +0.062 se_ratio 0.925 cov 0.935 | median: bias/sd +0.062 se_ratio 0.925 cov 0.935 | disp share 0.000 sd(med)/sd(draw0) 1.000
+  ey_regimen[odds x2] (mcse 0.071): draw0: bias/sd +0.105 se_ratio 0.897 cov 0.940 | median: bias/sd +0.105 se_ratio 0.897 cov 0.940 | disp share 0.000 sd(med)/sd(draw0) 1.000
+  ate_regimen[odds x0.5 vs natural course] (mcse 0.071): draw0: bias/sd -0.130 se_ratio 0.992 cov 0.950 | median: bias/sd -0.130 se_ratio 0.992 cov 0.950 | disp share 0.000 sd(med)/sd(draw0) 1.000
+  ate_regimen[odds x2 vs natural course] (mcse 0.071): draw0: bias/sd +0.121 se_ratio 0.973 cov 0.940 | median: bias/sd +0.121 se_ratio 0.975 cov 0.940 | disp share 0.000 sd(med)/sd(draw0) 0.998

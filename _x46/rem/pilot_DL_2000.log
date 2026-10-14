@@ -1,0 +1,6 @@
+law DL n 2000 reps 1000 wall 17s cpu/fit median 0.06s
+  ey_regimen[never]: truth 0.46875 bias/sd +0.019 (mcse 0.032) se_ratio 1.012 coverage 0.944
+  ey_regimen[always]: truth 0.62500 bias/sd +0.002 (mcse 0.032) se_ratio 1.046 coverage 0.956
+  ey_regimen[treat_if_l2]: truth 0.43750 bias/sd +0.027 (mcse 0.032) se_ratio 0.985 coverage 0.949
+  ate_regimen[always vs never]: truth 0.15625 bias/sd -0.009 (mcse 0.032) se_ratio 1.034 coverage 0.958
+  ate_regimen[treat_if_l2 vs never]: truth -0.03125 bias/sd +0.007 (mcse 0.032) se_ratio 1.044 coverage 0.954

@@ -1,0 +1,49 @@
+law DL n 2000 [draw]
+    ey_regimen[never]                                reps  1000 bias +0.019 (mcse 0.032) se_ratio 1.012 | at this n: primary pass 1.000 calibration pass 0.988
+    ey_regimen[always]                               reps  1000 bias +0.002 (mcse 0.032) se_ratio 1.046 | at this n: primary pass 1.000 calibration pass 0.259
+    ey_regimen[treat_if_l2]                          reps  1000 bias +0.027 (mcse 0.032) se_ratio 0.985 | at this n: primary pass 1.000 calibration pass 0.985
+    ate_regimen[always vs never]                     reps  1000 bias -0.009 (mcse 0.032) se_ratio 1.034 | at this n: primary pass 1.000 calibration pass 0.656
+    ate_regimen[treat_if_l2 vs never]                reps  1000 bias +0.007 (mcse 0.032) se_ratio 1.044 | at this n: primary pass 1.000 calibration pass 0.313
+law DS n 2000 [draw]
+    ey_regimen[never]                                reps  1000 bias +0.019 (mcse 0.032) se_ratio 1.011 | at this n: primary pass 1.000 calibration pass 0.992
+    ey_regimen[always]                               reps  1000 bias +0.005 (mcse 0.032) se_ratio 1.045 | at this n: primary pass 1.000 calibration pass 0.295
+    ey_regimen[treat_if_l2]                          reps  1000 bias +0.027 (mcse 0.032) se_ratio 0.985 | at this n: primary pass 1.000 calibration pass 0.984
+    ate_regimen[always vs never]                     reps  1000 bias -0.005 (mcse 0.032) se_ratio 1.033 | at this n: primary pass 1.000 calibration pass 0.687
+    ate_regimen[treat_if_l2 vs never]                reps  1000 bias +0.007 (mcse 0.032) se_ratio 1.042 | at this n: primary pass 1.000 calibration pass 0.377
+law M n 2000 [draw]
+    msm_regimen[(intercept)]                         reps  1000 bias +0.019 (mcse 0.032) se_ratio 1.008 | at this n: primary pass 1.000 calibration pass 0.996
+    msm_regimen[duration]                            reps  1000 bias -0.012 (mcse 0.032) se_ratio 1.028 | at this n: primary pass 1.000 calibration pass 0.813
+law S n 2000 [draw]
+    risk_regimen[always @ t=1]                       reps  1000 bias -0.053 (mcse 0.032) se_ratio 0.996 | at this n: primary pass 1.000 calibration pass 0.999
+    risk_regimen[always @ t=2]                       reps  1000 bias +0.014 (mcse 0.032) se_ratio 0.992 | at this n: primary pass 1.000 calibration pass 0.997
+    risk_regimen[always @ t=3]                       reps  1000 bias -0.012 (mcse 0.032) se_ratio 1.024 | at this n: primary pass 1.000 calibration pass 0.898
+    risk_regimen[never @ t=1]                        reps  1000 bias +0.055 (mcse 0.032) se_ratio 0.967 | at this n: primary pass 1.000 calibration pass 0.744
+    risk_regimen[never @ t=2]                        reps  1000 bias +0.031 (mcse 0.032) se_ratio 1.017 | at this n: primary pass 1.000 calibration pass 0.965
+    risk_regimen[never @ t=3]                        reps  1000 bias +0.043 (mcse 0.032) se_ratio 1.035 | at this n: primary pass 1.000 calibration pass 0.617
+    ate_regimen[always vs never @ t=1]               reps  1000 bias -0.076 (mcse 0.032) se_ratio 0.986 | at this n: primary pass 0.999 calibration pass 0.988
+    ate_regimen[always vs never @ t=2]               reps  1000 bias -0.007 (mcse 0.032) se_ratio 0.998 | at this n: primary pass 1.000 calibration pass 0.999
+    ate_regimen[always vs never @ t=3]               reps  1000 bias -0.036 (mcse 0.032) se_ratio 1.042 | at this n: primary pass 1.000 calibration pass 0.380
+law S n 8000 [draw]
+    risk_regimen[always @ t=1]                       reps   600 bias -0.026 (mcse 0.041) se_ratio 0.997 | at this n: primary pass 1.000 calibration pass 0.999
+    risk_regimen[always @ t=2]                       reps   600 bias -0.025 (mcse 0.041) se_ratio 0.975 | at this n: primary pass 1.000 calibration pass 0.908
+    risk_regimen[always @ t=3]                       reps   600 bias -0.042 (mcse 0.041) se_ratio 0.992 | at this n: primary pass 1.000 calibration pass 0.997
+    risk_regimen[never @ t=1]                        reps   600 bias +0.065 (mcse 0.041) se_ratio 0.960 | at this n: primary pass 0.999 calibration pass 0.512
+    risk_regimen[never @ t=2]                        reps   600 bias +0.045 (mcse 0.041) se_ratio 1.030 | at this n: primary pass 1.000 calibration pass 0.769
+    risk_regimen[never @ t=3]                        reps   600 bias +0.023 (mcse 0.041) se_ratio 1.061 | at this n: primary pass 1.000 calibration pass 0.033
+    ate_regimen[always vs never @ t=1]               reps   600 bias -0.063 (mcse 0.041) se_ratio 1.001 | at this n: primary pass 0.999 calibration pass 0.999
+    ate_regimen[always vs never @ t=2]               reps   600 bias -0.048 (mcse 0.041) se_ratio 1.022 | at this n: primary pass 1.000 calibration pass 0.917
+    ate_regimen[always vs never @ t=3]               reps   600 bias -0.049 (mcse 0.041) se_ratio 1.069 | at this n: primary pass 1.000 calibration pass 0.006
+law C n 2000 [draw]
+    ey_regimen[always]                               reps  1000 bias -0.151 (mcse 0.032) se_ratio 1.018 | at this n: primary pass 0.554 calibration pass 0.958
+    ey_regimen[never]                                reps  1000 bias +0.038 (mcse 0.032) se_ratio 1.058 | at this n: primary pass 1.000 calibration pass 0.050
+    ate_regimen[always vs never]                     reps  1000 bias -0.172 (mcse 0.032) se_ratio 1.033 | at this n: primary pass 0.238 calibration pass 0.686
+law C n 8000 [draw]
+    ey_regimen[always]                               reps   600 bias +0.011 (mcse 0.041) se_ratio 0.970 | at this n: primary pass 1.000 calibration pass 0.817
+    ey_regimen[never]                                reps   600 bias -0.048 (mcse 0.041) se_ratio 0.986 | at this n: primary pass 1.000 calibration pass 0.987
+    ate_regimen[always vs never]                     reps   600 bias +0.049 (mcse 0.041) se_ratio 0.988 | at this n: primary pass 1.000 calibration pass 0.991
+law I n 8000 [draw]
+    ey_regimen[odds x0.5]                            reps   600 bias -0.079 (mcse 0.041) se_ratio 1.028 | at this n: primary pass 0.996 calibration pass 0.824
+    ey_regimen[natural course]                       reps   600 bias -0.001 (mcse 0.041) se_ratio 1.015 | at this n: primary pass 1.000 calibration pass 0.977
+    ey_regimen[odds x2]                              reps   600 bias +0.068 (mcse 0.041) se_ratio 1.005 | at this n: primary pass 0.999 calibration pass 0.998
+    ate_regimen[odds x0.5 vs natural course]         reps   600 bias -0.194 (mcse 0.041) se_ratio 0.982 | at this n: primary pass 0.025 calibration pass 0.958
+    ate_regimen[odds x2 vs natural course]           reps   600 bias +0.168 (mcse 0.041) se_ratio 0.972 | at this n: primary pass 0.177 calibration pass 0.842

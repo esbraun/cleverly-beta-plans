@@ -101,9 +101,15 @@ The local thread then:
 Reading the gates, routing reds, diagnosis, publication, docs and the PR go back to a cloud
 session, unless the diagnosis needs heavy probes; those stay local.
 
+Queue order: Python phases that gate a merge run before R comparator phases. An R comparator
+item is `pending (not blocking)` until it runs; its results come back to the row's thread for a
+follow-up PR.
+
 ### Cloud as the fallback study runner
 
-A cloud session may run a study itself only when all of these hold:
+Python-only study phases are the exception (Eric, 2026-10-14). A cloud session runs them itself
+where they fit the VM, claims them in TRACKER first, and saves results in parts. For R and Docker
+phases, a cloud session may run a study itself only when all of these hold:
 1. The local thread has been unavailable for longer than the study's budget, or the user asks.
 2. A one-replicate trial run shows that Docker can run inside the cloud container and can build
    or pull the pinned R image. Python-only studies skip this check.
@@ -128,6 +134,11 @@ From the user:
   default, Sonnet 5.5 for straightforward implementation, Opus high only for the cases it lists
   (pre-queue design reviews and red-cell diagnosis among them). Never above high; Fable is not
   used. STEP-PROMPTS.md gives the table per step.
+- Python studies gate, R studies follow (2026-10-14). A row merges once its Python studies pass
+  with the expected properties and their results are committed. R comparator studies do not block
+  the merge or downstream rows. They stay in the Study queue as `pending (not blocking)`, and the
+  row's thread registers each result through a follow-up PR and fixes what it finds. Until then,
+  docs label the evidence as Python property evidence with the comparator runs pending.
 - Plans never enter a PR.
 - Be generous with natural extensions, but not with anything that needs new fundamental proofs.
 - Red cells: fix genuine defects and re-run under a fresh declaration. Never game a test.
@@ -230,7 +241,8 @@ allow:
 - The venv path is `.venv/bin/python`.
 - Run the fast suite with `pytest -q -n auto --dist loadgroup` in the background when a step
   needs it. CI runs it on every PR anyway.
-- Do not run a registered study unless section 1's fallback conditions hold.
+- Run Python-only study phases where they fit; run R or Docker phases only when section 1's
+  fallback conditions hold.
 - R is not installed and Docker may be unavailable. R-behaviour tests and the Docker smoke tests
   go to the local thread through the queue.
 - Paper access goes through open sources only. Never send the user's email to any service,
