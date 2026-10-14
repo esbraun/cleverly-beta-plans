@@ -261,10 +261,7 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 - 2026-10-14: cloud session tfriq0 claimed RM43 (coordinator assigned). Work branch claude/project-thread-tfriq0 in both repos.
 - 2026-10-14: ID reservations (RM43, cloud tfriq0): X47 (point-treatment simulated-confounding laws), X48 (longitudinal simulated confounding, time-fixed latent), X49 (CDE E-value), X50 (further DR-TMLE compositions), X51 (C-TMLE points for further targets), X52 (parametric C-TMLE intervals), X53 (missing-outcome CV-TMLE variants), X54 (small-sample cluster and boundary-node evidence), X55 (bootstrap extensions), X56 (competing-event targets), X57 (joint intervention axes and tilt compositions).
 - 2026-10-14: RM43 merged as cleverly-tmle #298 (300df99b). New after-beta rows X47-X57 are in the roadmap only; none is in this table yet.
-<<<<<<< HEAD
-- 2026-10-14: ID reservation (cloud 9ewqjr, roadmap update for Eric's per-arm OAT plan): X58 (per-arm outcome-adaptive C-TMLE intervals with a parametric outcome, BP). X52 part (b) narrows to the composite per-arm cells.
-=======
 - 2026-10-14: Rule change (Eric, 20:16): Python studies gate a merge; R comparator studies run afterwards, are registered by follow-up PRs, and don't block. AGENT-BRIEF.md, HANDOFF.md, the row pipeline and the queue header updated (thread dk7gct).
 - 2026-10-14: X19 under the new merge rule (Python studies gate the merge; R comparator rows register later). Item 9a's R phase is paused and 9b (S2) runs first. The cloud session 790g2z claims S1's property phase: `X19-s1props.py` runs the study's own payloads in saved 40-fit parts (rows identical to `generate_property_rows` at a small budget) since 20:22Z, about 30 h alone on 4 cores. After 9b the queue runs the same driver with `--down-to <index>` from the far end; the coordinator relays the index. S1's later local run uses X14's `--defer-reference` and `--skip-properties`.
->>>>>>> origin/main
+- 2026-10-14: ID reservation (cloud 9ewqjr, roadmap update for Eric's per-arm OAT plan): X58 (per-arm outcome-adaptive C-TMLE intervals with a parametric outcome, BP). X52 part (b) narrows to the composite per-arm cells.
 - 2026-10-14: roadmap X58 merged as cleverly-tmle #299 (507aa114). Eric chose "Move to X58": X58 owns the plain per-arm parametric cells; X52 (b) keeps the strata and missing-data per-arm cells.
