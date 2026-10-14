@@ -276,3 +276,72 @@ point mixed law and the longitudinal MTP law ("flag reads dose" plan). All exact
 
 - Stage 4: the remaining X37 dispositions.
 - Docs: `JointPolicy(order=)`, the density route at a mixed node, roadmap X37 row, prose ledger.
+
+# Stage 4-5 (base: merge dd8ef84e of origin/main dc2061de)
+
+## Dispositions (stage 4, H4 and H5)
+
+| refusal | disposition |
+| --- | --- |
+| tilt (RiskRatioTilt) on a 0/1 component | supported: a two-point component randomizer (keep with delta or 1/delta, else set 0 or 1); `_check_tilt_components` refuses a tilt on a non-binary component |
+| component randomizer (`_component_draws`, `_SetLabel`, `_DrawnApply`) | supported: reduces to the product joint randomizer; apply form only on the (a1) all-categorical reading, refused on a continuous dose |
+| `treatment_delta` on (a1) | supported (one categorical treatment over tuples) |
+| `treatment_delta` on (a2) | refused: no single-arm propensity exists for a vector with a dose |
+| MSM on a vector | refused (`vector_msm_refusal`): the MSM needs a scalar treatment-indexed working model |
+| DRTMLE, CTMLE on a vector | refused (`vector_route_refusal`), named in MethodAvailability |
+| assessment and sensitivity on (a2) | ported: capability table equals the scalar dose fit's, with and without delta |
+| simulated confounding on a vector | ported: one shared latent U; binary components flipped in the upper tail, doses take D + kU; grid takes one strength axis per component |
+| mixed longitudinal node through the study | supported (stage-2 study refusal removed) |
+
+## Stage 5 (spine)
+
+- `ModelSpec.ratio: "density" | "classifier"` (default density), shortcut `ratio`, routed to TMLE
+  and LTMLE. CTMLE, DRTMLE, IPSI refuse `ratio`; IPSI also refuses `density_bins`.
+  `density_bins` is no longer point-only.
+- `PointTreatment(treatment=str | tuple, continuous_treatment=...)`, properties
+  `treatment_columns`, `treatment_name`, `support`. `_design_has_arms` fails closed.
+- `_unused_ratio_refusal`: ratio="classifier" refused with no policy, with a known mechanism,
+  and on longitudinal designs whose nodes are all categorical.
+- `IPSI_POLICY_REFUSAL` when `declares_mtp(regimens)`. VECTOR_DENSITY_ROW retired;
+  `test_retired_vector_row.py` checks no file names it.
+
+## Witnesses and mutation controls (measured)
+
+| test | measurement |
+| --- | --- |
+| MC1 / MC2 / MC3 (`test_point_vector_coarsened.py`) | exact 3.0 / 14 / 7e-15; W8 0.027 / 0.024 / 0.050 |
+| MT1 / MT2 / MT3 (`test_vector_component_randomizer.py`) | 0.80 / 5.8 / 2.0, on both ratio routes |
+| MV1 / MV2 (`test_vector_simulated_confounding.py`) | 0.0059 / 0.020 |
+| w12 missing tuple (`test_point_vector_treatment.py`) | refused |
+| non-degeneracy | "random" vs natural 0.0039; tilt vs set 0.0078 |
+| spine routing (`test_vector_study_spine.py`) | (a1), (a2), mixed node equal direct fits on both routes; density_bins=2 reaches the engine (engine refusal) |
+| assessment (`test_point_vector_assessment.py`) | truncation_curve at 0.3 equals a refit; placebo permutes whole rows |
+
+## Decisions
+
+- MSM on a vector and `treatment_delta` on (a2) are refused explicitly (no well-posed scalar
+  working model or arm propensity).
+- IPSI is unavailable for policy plans.
+- W8 on the mixed node (`test_longitudinal_mixed_node_mutations.py`, `test_vector_density_route.py`)
+  had no `random_state` with five folds. Each process drew a new split; the smallest "random"
+  coefficient fell under 1e-3 on some draws. The merge base shows the same variation, so this
+  predates stage 4. Seeded with `random_state=0`; smallest coefficient now 0.0013 (classifier),
+  0.019 (density).
+
+## Commits (stage 4-5, local, not pushed)
+
+899951bd dispositions; 091ff322 assessment and sensitivity; 05665485 spine and ratio;
+50c9ff32 simulated confounding; 3e36b956 retired-row scan; 3743170e W8 seed.
+
+## Open items
+
+- Docs (plan §7): scope-and-refusals.md, longitudinal-tmle.md and the validation grid still say
+  "vector node refused"; ModelSpec.ratio, PointTreatment tuples and the prose ledger need pages.
+
+## Checks (stage 4-5)
+
+- ruff format / ruff check over the tree: clean. mypy src: clean.
+- Fast suite on 3743170e (`-n 3 --dist loadgroup`): 1 failed, 19422 passed, 300 skipped,
+  33.1 min. The one failure is the known npcausal_longitudinal_incremental/run_study.R parity test.
+- test_red_cell_ledger.py: passes on the merged tree and on a clean dc2061de worktree (46 passed).
+- Docs build: only unresolved intersphinx references (sandbox blocks the inventories).
