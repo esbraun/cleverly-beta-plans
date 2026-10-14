@@ -11,6 +11,8 @@ not merged. So the session builds the parts that need none of them first, as X30
 | 44576ebc | (d) | `Targeting(ratio_trim=)` and `LTMLE(ratio_trim=)`: `longitudinal/ratio_trim.py`, the implied-mechanism composition with `g_bounds`, the `trimmed_ratio_plugin` record (six fields pinned), the support column `share_trimmed`, R-d1, R-d2, `_POINT_LONGITUDINAL_ONLY`, F30 in the roadmap. `tests/unit/test_longitudinal_ratio_trim.py` (29 tests) |
 | 8a792e05 | (e) | `LongitudinalTreatment(markov_order=)`: windows in `LongitudinalData.history_design` and `sequential.outcome_design`, frames unchanged, R-e1, R-e2, R-e3 (held design without time-varying covariates), `markov_restriction(k)` text pinned. `tests/unit/test_longitudinal_markov_order.py` (48 tests) |
 | c11759da | (j) | `ModelSpec(hazard_pooling=)` and `LTMLE(hazard_pooling=)` for the censoring mechanism: `longitudinal/pooled_hazards.py`, R-j1, the point refusal. `tests/unit/test_longitudinal_pooled_censoring.py` (12 tests) |
+| bf503969 | merge | origin/main with X4 (SDR) and IPSI |
+| f8e22f3a | (d), (e), (j) on SDR | `SDR(ratio_trim=)`: each partial weight is the product of trimmed per-node ratios (`sdr.trimmed_factors`), every fold at the pooled threshold. `IPSI` refuses `ratio_trim=` (`IPSI_RATIO_TRIM_REFUSAL`). SDR Markov witnesses and the per-fold pooled censoring fit |
 
 Exact laws used:
 
@@ -27,7 +29,6 @@ Exact laws used:
 | --- | --- | --- |
 | (i) node bounds | X22 | the bounded fluctuation composes with X22's `stopping`, `iterate` and `step_bound`, and its root-check failure uses X22's failure reporting. Building it before X22 would rewrite the solver twice |
 | (e) restriction text in `Identification.model_restrictions` | X22 | X22 adds the field. The text exists as `markov_restriction(k)` and is pinned |
-| (e) SDR windows, (d) SDR trim | X4 | X4 adds the SDR call sites |
 | (e) R-e3 for `survival_model="hazard"`, (i) and (j) on hazards | X14 | X14 adds the hazard model |
 | fixtures `lmtp_trim.json`, `lmtp_history.json`, `survtmle_pooled.json` | the study queue | R runs. The cloud proxy denies CRAN, so the survtmle source cannot be read here. The fixtures are written with the study, after X22 |
 | hex pins, A/B replay, `survival-node-bounds` | X22 | II-3.1 pins on the post-X22 main |
@@ -53,3 +54,11 @@ Exact laws used:
 7. **(j) declared retention.** A node whose retention the design declares keeps the declared
    value, and its rows stay out of the pooled fit. The plan does not name this case.
 8. **(j) without censoring** the option changes nothing until X14 adds the hazards it also pools.
+9. **SDR trim threshold.** Every cross-fitted fold trims its own mechanism's ratios at the one
+   pooled out-of-fold threshold, as `lmtp` does. A fold's transform then reads its held-out rows
+   through that one number, as a continuous node's bin edges already do in X4. A threshold from
+   each fold's training rows would keep the transform fixed given the training rows. It was not
+   chosen: the trimmed fit reports no interval, the two thresholds converge to the same `Q_q`,
+   and only the pooled one matches `lmtp::cf_sdr` with fold-free ratios. That match is inferred from the source; the `lmtp_trim.json` fixture will check it.
+10. **`IPSI` refuses `ratio_trim=`.** The plan names LTMLE and SDR only. An IPSI tilt node has no
+    per-node density ratio in its weight.
