@@ -1,0 +1,4 @@
+treat_if_l2 arms (0, array([[0, 1],
+       [0, 1]]))
+min cumulative {'never': np.float64(0.0703125), 'always': np.float64(0.03515625), 'treat_if_l2': np.float64(0.10546875)}
+min node prob 0.25

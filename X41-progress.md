@@ -25,3 +25,30 @@ Deviations from the plan table:
   gives `P_n w = 1`, which makes Hajek equal HT and both exact, so it is no mutation.
 - M7 and M10 are caught by W6 and the Gateaux witness, not by W7. W7 checks term size, and
   these mutations keep the term's norm.
+
+## Implementation review remediation, 2026-10-14
+
+The review is `X41-impl-review.md`, with its probes in `reviews/x41/impl-probes/`.
+
+| finding | resolution |
+| --- | --- |
+| B1 binomial GLM on 3+ labels | `GLM(family="binomial")` raises `ValueError` on a target with more than two labels (`test_binomial_family_refuses_more_than_two_labels`) |
+| B2 HT moves with the scale | `_end_of_study` adds `a (P_n[w lambda R] - 1) / (b - a)` and its mass curve. `test_horvitz_thompson_reads_the_outcome_scale` fails with the offset removed |
+| B3 aliased extrapolation | `GLM.alias_` and `GLM.outside_span`; g-computation raises `DataError` when an at-risk prediction row leaves the alias relation. The mechanism warning and the docs no longer claim the interval stands or that preflight checks positivity. m5 now uses a separation that aliases no outcome column |
+| S1 | `test_w6_holds_where_g_bounds_bind` and `test_w6_holds_where_the_gaussian_clip_binds`; each fails under its mutation (`self.free` all true; no clip in `_clipped_jacobian`) |
+| S2 | `test_w5_w6_hold_on_multinomial_nodes`: static, known rule and known policy on three arms, for all three estimators |
+| S3 | `_factor` raises `RuntimeError` when the rebuilt score does not sum to zero (relative 1e-6); `test_a_mechanism_factor_off_its_fit_rows_is_refused` |
+| S4 | the replay test asserts the restamped status and the unchanged fixed-mechanism curve |
+| S5 | W9 reference registered at `04562fdc`; passes |
+| S6 | resolved by order: the Python study commit lands in the same PR as the roadmap deletion |
+| S7 | `fit_gcomp_cell(stacked=...)` takes the fit-wide flag, and raises if a fitted node model disagrees; `test_the_status_and_every_cell_curve_agree` |
+| N1 to N9 | done, except that N2 shares one solver in `baselines.py` and keeps the GLM's own Newton-step solver, whose message differs |
+| stored-coefficient prediction test | dropped: W10 recomputes every prediction independently |
+
+Further plan deviations:
+
+- The bootstrap reports `bootstrap sd` only, with no percentile inference.
+- The W9 R `Qform` omits the arm columns, as cleverly's outcome design does at label and rule
+  nodes.
+- Under Eric's 2026-10-14 20:16 rule, the R comparator rows (W9 ltmle parity is in; stremr is
+  queue row 28) do not gate the merge.

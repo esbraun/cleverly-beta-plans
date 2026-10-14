@@ -1,0 +1,21 @@
+pilot3_I_40000.csv.gz
+                                           rows  med_disp_over_se2  abs_psi0_minus_med_over_se  frac_disp_zero
+name                                                                                                          
+ate_regimen[odds x0.5 vs natural course]  200.0           0.000094                    0.008242           0.000
+ate_regimen[odds x2 vs natural course]    200.0           0.000078                    0.010725           0.000
+ey_regimen[natural course]                200.0           0.000000                    0.000000           0.995
+ey_regimen[odds x0.5]                     200.0           0.000014                    0.003129           0.000
+ey_regimen[odds x2]                       200.0           0.000012                    0.004253           0.000
+pilot3_g01b_DL_8000.csv.gz
+                                     rows  med_disp_over_se2  abs_psi0_minus_med_over_se  frac_disp_zero
+name                                                                                                    
+ate_regimen[always vs never]       2000.0           0.001356                    0.031829             0.0
+ate_regimen[treat_if_l2 vs never]  2000.0           0.000882                    0.025869             0.0
+ey_regimen[always]                 2000.0           0.001446                    0.033751             0.0
+ey_regimen[never]                  2000.0           0.000824                    0.027734             0.0
+ey_regimen[treat_if_l2]            2000.0           0.000399                    0.016202             0.0
+pilot3_g01b_M_8000.csv.gz
+                            rows  med_disp_over_se2  abs_psi0_minus_med_over_se  frac_disp_zero
+name                                                                                           
+msm_regimen[(intercept)]  1400.0           0.000941                    0.023731             0.0
+msm_regimen[duration]     1400.0           0.001231                    0.030655             0.0
