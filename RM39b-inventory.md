@@ -75,3 +75,10 @@ Identity: `tests/canonical/python_phase_identity.py` against base 227cf50b at 2 
 | canonical_policy_point_mtp | dependent | policy dose and ratio from `result.nuisance.policies` |
 
 Property loops stay on `map_parallel`; they move in RM39b2.
+
+## Added after the main merge (8b41dfd)
+
+| module (slug) | kind | reason |
+| --- | --- | --- |
+| drtmle_one_wrong (drtmle-one-wrong, RM40b) | rows only | no reference; identical to main 63c09c7 at 2 replicates, with and without a forced failure |
+| canonical_composite_drtmle | independent | omitted from the group tables above (review F11) |
