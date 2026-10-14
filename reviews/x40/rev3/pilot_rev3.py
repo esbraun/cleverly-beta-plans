@@ -1,4 +1,4 @@
-"""X40 rev 2 calibration sizing: the pilot size per arm and the R it implies (arm-pooled rule).
+"""X40 rev 3 calibration sizing (S2 with 18 arms): the pilot size per arm and the R it implies (arm-pooled rule).
 
 Reuses the reviewer's model (reviews/x40/pass_prob.py): rho_j = m + e + u_j, e shared through the
 pooled pilot mean, u_j ~ N(0, tau^2) with tau at its 80% upper bound from the chi-square of the

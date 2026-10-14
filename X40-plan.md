@@ -1,4 +1,4 @@
-# X40 plan: continuous-policy validation and support checks (rev 3)
+# X40 plan: continuous-policy validation and support checks (rev 3.1)
 
 Row: TRACKER 21, roadmap `docs/roadmap.md` "X40. Continuous-policy validation and support checks"
 (lines 672-711 at bb7a0ce), milestone B2, dependency of X42. Owner: cloud session r322db.
@@ -9,9 +9,10 @@ says what merges first and what X40 re-syncs.
 
 Rev 2 answered the rev 1 review (`X40-plan-review.md`: 1 blocker, 8 majors, 10 minors, 2 nits) and
 folded in the erratum read (`X40-erratum-notes.md`). Rev 3 answers the rev 2 re-review
-(`X40-plan-review-rev2.md`: 3 majors N1-N3, 7 minors, 1 nit). Rev 1 and rev 2 are kept at
-`_x40_plan_rev1.md` and `_x40_plan_rev2.md`. Section 9 gives the disposition of every finding. Every new design number comes from a probe in
-`reviews/x40/rev2/` (rev 2) or `reviews/x40/rev3/` (rev 3); section 5.0 lists each command and its output.
+(`X40-plan-review-rev2.md`: 3 majors N1-N3, 7 minors, 1 nit). Rev 3.1 folds in the closure check (`X40-plan-review-rev3.md`: implement; minors m-a
+to m-d, nits n-a to n-c), written in place; rev 3 is commit 8854476 of the plans repo. Rev 1 and
+rev 2 are kept at `_x40_plan_rev1.md` and `_x40_plan_rev2.md`. Section 9 gives the disposition of every finding. Every new design number comes from a probe in
+`reviews/x40/rev2/` (rev 2), `reviews/x40/rev3/` (rev 3) or `reviews/x40/rev3.1/` (rev 3.1); section 5.0 lists each command and its output.
 
 Decisions that bind this plan and are not reopened: Eric's "best theoretical option" rule (no
 option chosen for study cost; fix within the row; no new roadmap row to dodge cost); comparator
@@ -43,7 +44,7 @@ parity is acceptance evidence and is labelled comparator evidence; property-phas
 | part | ships | readiness of the claim |
 | --- | --- | --- |
 | (a) declared support | a per-node declared conditional support `Support(lower, upper)` (floats or functions of the policy frame). Longitudinal API: `continuous_treatment=` accepts a mapping `{name: Support \| None}` on `LTMLE.fit` and `SDR.fit`. Point API: `TMLE.fit(..., treatment_kind="continuous", treatment_support=Support(...))` (`tmle.py:1105` takes `treatment_kind=`; point fits have no `continuous_treatment=`). Pre-fit `DataError`s R-a1 (assigned doses outside the support) and R-a2 (observed doses outside it). The support report keeps the estimated unsupported mass on the density route and adds the declared-support count on both routes | published support: JASA Assumption 1 is a support statement; the erratum leaves positivity unchanged |
-| (b) mixed law at an atom | a declared atom set (`dose_atoms={node: (value, ...)}` longitudinal; `dose_atoms=(value, ...)` point) for a dose with a **recorded point mass**. The ratio is taken with respect to Lebesgue measure plus counting measure on the atoms, for **every branch kind** (`Shift`, `Scale`, `ModifiedPolicy` pieces, `Randomizer` mixtures), on both ratio routes, for `LTMLE`, `SDR` and point `TMLE`. A piece that sends an interval to an atom is declared `Piece(lower, upper, to_atom=value)`. Three pre-fit refusals guard the existence condition: R-b1 (collapse onto a value with no declared atom), R-b3 (a declared atom moved to a value with no declared atom), R-b4 (an undeclared recorded atom, found by its excess over the local count, or a dose recorded on a grid too coarse for a density) | natural extension (2.3): JASA Theorem 2 with the ratio as a Radon-Nikodym derivative under the full condition `P^d(· \| h) ≪ P(· \| h)` |
+| (b) mixed law at an atom | a declared atom set (`dose_atoms={node: (value, ...)}` longitudinal; `dose_atoms=(value, ...)` point) for a dose with a **recorded point mass**. The ratio is taken with respect to Lebesgue measure plus counting measure on the atoms, for **every branch kind** (`Shift`, `Scale`, `ModifiedPolicy` pieces, `Randomizer` mixtures), on both ratio routes, for `LTMLE`, `SDR` and point `TMLE`. A piece that sends an interval to an atom is declared `Piece(lower, upper, to_atom=value)`. Three pre-fit refusals guard the existence condition: R-b1 (collapse onto a value with no declared atom), R-b3 (a declared atom moved to a value with no declared atom), R-b4 (an undeclared recorded atom, found by its excess over the local count or by the dispersion of all counts, or a dose recorded on a grid too coarse for the fit) | natural extension (2.3): JASA Theorem 2 with the ratio as a Radon-Nikodym derivative under the full condition `P^d(· \| h) ≪ P(· \| h)` |
 | (c) classifier controls | fast-tier controls: folds over stacked rows, inner folds without the unit grouping, unequal copy weights, normalization. One registered pair (`classifier_split`), powered from a learner pilot (5.3) | no new claim; they check the shipped Section 5.4 construction |
 | (d) assumptions | the causal metadata gives the MTP effect and its stochastic-intervention (LMTP-SI) reading as two interpretations, each with its own exchangeability assumption, in place of the joined sentence at `study.py:2656-2682` and the point text at `targets/builtin.py:222-246`. The MTP-effect reading cites JASA Theorem 1 (ii) (strong sequential randomization) and the erratum's strong exchangeability; the LMTP-SI reading cites Theorem 1 (i) (standard sequential randomization). Consistency and positivity are shared | published: JASA Theorem 1 (p. 849) and the erratum (relayed read, section 0) |
 | (e) data-tuned maps | (e1) **fold-average target** for any map whose tuning reads only the treatment law (`DoseQuantile`, or a `SupportBoundary` with any declared learner), built on each fold's training rows, with fold-specific targeting on validation rows. (e2) **population target** for a **finite-dimensional** tuner: a fixed number of dose quantiles (`DoseQuantile`), or a `SupportBoundary` whose learner is a declared linear quantile regression (`LinearQuantileRegression`, a Z-estimator). The influence curve gains the tuner's derivative term. The analyst declares the target; nothing defaults | (e1): Hubbard et al. Theorem 1 with JASA Theorem 2 per fold; the longitudinal per-fold validation fluctuation is this plan's derivation (2.4). (e2): natural extension by the chain rule (2.5); the quantile-regression curve under misspecification is Angrist, Chernozhukov and Fernández-Val (2006) as read in the working paper (section 0) |
@@ -59,7 +60,7 @@ Every part applies to every node kind on `main` when X40 starts, including X31's
 | R-b1 | a map that sends an interval of positive natural mass to one value that is not a declared atom (replaces the texts at `policy.py:1208-1215` and `1280-1285`; the `Scale(factor=0)` text at `policy.py:274-280` gains its last sentence) | `CapabilityError` | `"policy {name!r} at {where} maps the interval [{l:g}, {u:g}) to the single dose {value:g} on a continuous treatment. The natural dose has no recorded mass at {value:g}, so the law of the assigned dose has an atom that the observed law lacks, and no density ratio exists. The mean then contains the mean under the static dose {value:g}, which is not pathwise differentiable (Díaz et al. 2023, Section 4, journal page 850), so no root-n interval exists. If the dose has a recorded point mass at {value:g}, declare it with dose_atoms and the piece with Piece({l:g}, {u:g}, to_atom={value:g}). Otherwise use a piecewise map that moves every dose, or collapse the dose into categories and declare the policy on a categorical node"` |
 | R-b2 | `dose_atoms` names a value with no observed at-risk row at that node, or with none in some outer training fold | `DataError` (pre-fit) | `"dose_atoms declares {value:g} at node {node!r}, but {where_none}. A declared atom needs recorded mass: the ratio at the atom divides by P(A = {value:g} \| H), which the data estimate only from rows that received it"` |
 | R-b3 (new, B1) | a branch that moves a declared atom to a value that is not a declared atom (for example `Shift(0.5)` or `Scale(0.9)` at a node with an atom at 3) | `CapabilityError` (pre-fit) | `"policy {name!r} at {where} moves the declared atom {atom:g} to {image:g} ({branch}). The natural dose has no recorded mass at {image:g}, so every row that holds the dose {atom:g} receives a dose where the observed law has no mass. The law of the assigned dose then has an atom that the observed law lacks, and no density ratio exists: this is the failure of a collapse (Díaz et al. 2023, Section 4, journal page 850) reached from the atom. Hold the atom in place (a cap or a piece that keeps it), send it to another declared atom, or, if the dose has recorded mass at {image:g}, declare it in dose_atoms"` |
-| R-b4 (M1, rewritten for N1) | at a continuous node where some branch moves a dose, an undeclared value found by any of three rules on the at-risk observed doses: (A) **local excess**: count `c(v) ≥ 5` and `P(Poisson(λ(v)) ≥ c(v)) < 10^-6 / k`, with `λ(v)` the mean count of the 10 distinct values on each side of v and k the number of distinct values; (B) **grid coarser than the density** (density route): fewer distinct values than the node's bin count; (C) **coarse record**: a value with more than `_TIE_EXCESS` (1%) of the rows and at least 20 rows | `DataError` (pre-fit, before plan resolution) | `"node {node!r} records the dose {value:g} on {count} of {total} rows at risk, {excess}. A continuous dose with a recorded point mass needs that mass declared: a density has no mass at a point, so a ratio that treats the atom as density is wrong at every row a policy moves to or from it. Declare dose_atoms={{{node!r}: ({values})}}, or code the node as categorical if every dose sits on a grid"`, where `{excess}` is "against about {lam:.1f} rows at each neighbouring value" (A), "one of only {k} distinct values against {bins} density bins" (B), or "{share:.1%} of them" (C); the message lists every flagged value |
+| R-b4 (M1, N1, m-a, m-d) | at a continuous node where some branch moves a dose, undeclared atoms found by any of four rules on the at-risk observed doses, with k the number of distinct values and `λ(v)` the mean count of the 10 distinct values on each side of v (at a support edge, the mean over the neighbours that exist, at least one): (A) **local excess**: `c(v) ≥ 5` and `P(Poisson(λ(v)) ≥ c(v)) < 10^-6 / k`; (D) **dispersion**, only when the record has ties (k below the at-risk count): `z = (Σ_v (c(v) − λ(v))²/λ(v) − k)/√(2k) > 6`; (B) **grid coarser than the density** (density route), only when the record has ties: k below the node's bin count; (C) **coarse record**: k ≤ 100 and a value with more than `_TIE_EXCESS` (1%) of the rows and at least 20 rows | `DataError` (pre-fit, before plan resolution) | `"node {node!r} records {finding}. A continuous dose with a recorded point mass needs that mass declared: a density has no mass at a point, so a ratio that treats the atom as density is wrong at every row a policy moves to or from it. Declare dose_atoms={{{node!r}: ({values})}}, or code the node as categorical if every dose sits on a grid"`. `{finding}`: (A) "the dose {value:g} on {count} of {total} rows at risk, against about {lam:.1f} rows at each neighbouring value"; (D) "counts that vary across neighbouring doses far more than a density allows (dispersion z = {z:.1f}), so many doses carry small point masses; the {m} doses with the largest excess are {values}"; (B) "only {k} distinct doses against {bins} density bins"; (C) "only {k} distinct doses, and the dose {value:g} on {share:.1%} of the rows". When rules flag the same node, the message uses the first in the order (A), (D), (B), (C), and lists every flagged value |
 | R-e1 | a tuned map with no declared target | `CapabilityError` (pre-fit) | the shared undeclared-function pattern (`_POLICY_DECLARATION`, `policy.py:160-175`) with field `target` and meaning "which parameter a data-tuned map estimates" |
 | R-e2 (rewritten, M4) | `target="population"` with a `SupportBoundary` whose learner is not a declared finite-dimensional Z-estimator | `CapabilityError` (pre-fit) | `"policy {name!r} tunes its map with {tuner}, whose learner {learner!r} has no declared finite-dimensional parameter. The population target needs the influence function of the tuned boundary, and only a boundary indexed by a finite vector that solves an estimating equation has one here (a dose quantile, or LinearQuantileRegression with its estimating equation). A learner of growing dimension has no such curve in any result this package uses. Declare target='fold_average', which estimates the average over folds of the means under each fold's own map, or tune the boundary with DoseQuantile or LinearQuantileRegression"` |
 | R-e3 | a tuner that reads the outcome or a fitted outcome regression | `CapabilityError` | `"policy {name!r} tunes its map with the outcome. A map chosen to optimize the outcome is a learned policy, whose value needs a limiting-policy condition and its own contract (docs/roadmap.md X11). A data-tuned map in this release reads the treatment law only: a dose quantile or a learned support boundary"` |
@@ -205,37 +206,64 @@ fixed and the interval shrinks. Rev 3 detects an atom by what makes it an atom: 
 what the density gives the neighbouring recorded values.
 
 - **(A) local excess.** For each distinct value v, `λ(v)` is the mean count of the 10 distinct
-  values on each side. Under a continuous record each count is at most a Poisson count of mean about
-  `λ(v)`. v is flagged when `c(v) ≥ 5` and the Poisson tail `P(Poisson(λ(v)) ≥ c(v))` is below
-  `10^-6 / k`, a Bonferroni bound over the k distinct values. A fixed-share atom holds `≈ n p` rows
-  against `O(1)` or `O(n h)` at its neighbours, so (A) flags it with probability tending to 1. Its
-  detection power is the property that makes the refusal consistent.
-- **(B) grid coarser than the density.** On the density route, fewer distinct values than bins
-  means some bins hold one recorded value and others none, so the binned density is not a density of
-  the record. Deterministic.
-- **(C) coarse record.** The rev 2 rule, kept: a value with more than 1% of the rows and at least
-  20. It catches a coarse grid on the classifier route, where (B) does not apply, for example a dose
-  recorded to the nearest 0.1 on a range of 6 (60 values of about 1.7% each). On such a grid a
-  `Shift(0.5)` lands on recorded values, and the declared-atom contract gives its correct ratio.
+  values on each side; at a support edge it is the mean over the neighbours that exist (n-c). Under a
+  continuous record each count is at most a Poisson count of mean about `λ(v)`. v is flagged when
+  `c(v) ≥ 5` and `P(Poisson(λ(v)) ≥ c(v)) < 10^-6 / k`, a Bonferroni bound over the k distinct values.
+- **(D) dispersion (m-a).** (A) tests each value alone, so many small atoms escape it whatever their
+  total mass: 200 list prices of 0.2% each (40% of the mass) are refused by (A) in 0.017 of draws at
+  n = 2,000 (`rev3.1/dispersion_null.log`). (D) pools the evidence: on a record with ties it refuses
+  when the Pearson dispersion of the counts against `λ(v)`, `z = (Σ_v (c(v) − λ(v))²/λ(v) − k)/√(2k)`,
+  exceeds 6. A record with no ties has no atom, so (D) does not run there. The aggregate rule is the
+  better option than stating the gap: it detects the many-atom law at the sizes where it matters, and
+  its false-refusal rate on the null laws below is 0.000.
+- **(B) grid coarser than the density.** On the density route, and only when the record has ties
+  (m-d), fewer distinct values than bins means some bins hold one recorded value and others none, so
+  the binned density is not a density of the record. A record with no ties and fewer rows than bins
+  (300 rows against 320 bins) is a small continuous sample, not a grid, and (B) does not fire.
+- **(C) coarse record.** A value with more than 1% of the rows and at least 20 rows, on a record of at
+  most 100 distinct values. It catches a coarse grid on the classifier route, where (B) does not
+  apply, for example a dose recorded to the nearest 0.1 on a range of 6 (60 values of about 1.7%
+  each). On such a grid a `Shift(0.5)` lands on recorded values, and the declared-atom contract gives
+  its correct ratio. Rev 3's (C) had no limit on k, and it refused a narrow bimodal dose rounded to
+  0.01 at n = 2,000 in 0.093 of draws and a 0.015 grid in 0.013, by chance counts above 20 at the
+  modes (`rev3.1/dispersion_null.log`). The limit k ≤ 100 removes both, and the atoms those laws
+  could hold are (A)'s and (D)'s to find.
 
 The check runs only at a node where some branch moves a dose. At a node where every plan is the
 natural course or an identity piece, the ratio is 1 whatever the atoms (N1 item 4). It reads observed
 doses before any plan resolves, for every branch kind, unlike `_check_ties` (`policy.py:1258`), which
 reads assigned doses of a `ModifiedPolicy` only.
 
-The probe `reviews/x40/rev3/atom_check.py` measured the rule (5.0):
+Refusal rates (`rev3.1/dispersion_null.py`, 300 draws at n = 1,000 and 2,000, 30 at n = 10^5; the
+rev 3 laws from `rev3/atom_check.py`):
 
-| law | n = 2,000 | n = 100,000 |
-| --- | ---: | ---: |
-| 50 list points of 0.8% each (40% on atoms) | refused 1.000 | refused 1.000 (by (A); (C) 0.000) |
-| a continuous dose rounded to 0.01 on a range of 6 | refused 0.000 | refused 0.000 |
-| one atom of 0.5% | refused 0.225 | refused 1.000 |
-| rounded to 0.01 plus one atom of 0.5% | refused 0.105 | refused 1.000 |
-| rounded to 0.1, no atom | refused 1.000 (by (C)) | refused 1.000 |
+| law | n = 1,000 | n = 2,000 | n = 100,000 |
+| --- | ---: | ---: | ---: |
+| null: unrounded truncated normal | 0.000 | 0.000 | 0.000 |
+| null: rounded to 0.01 | 0.000 | 0.000 | 0.000 |
+| null: on a 0.015 grid | 0.000 | 0.000 | 0.000 |
+| null: lognormal rounded to 0.01 | 0.000 | 0.000 | 0.000 |
+| null: narrow bimodal rounded to 0.01 | 0.000 | 0.000 | 0.000 |
+| null: narrow bimodal rounded to 0.001 | 0.000 | 0.000 | 0.000 |
+| coarse grid, rounded to 0.1 | 1.000 | 1.000 | 1.000 |
+| 50 list points of 0.8%, cent-rounded | 1.000 | 1.000 | 1.000 |
+| 200 list points of 0.2%, unrounded | 0.000 | 0.787 | 1.000 |
+| 200 list points of 0.2%, cent-rounded | 0.000 | 1.000 | 1.000 |
+| one atom of 0.5%, unrounded (rev 3 probe) | | 0.225 | 1.000 |
 
-The 0.5% atom at n = 2,000 holds about 10 rows, and (A) finds it in 0.225 of draws. An atom that
-small moves the ratio on 0.5% of the rows. The probability of a refusal tends to 1 as n grows, which
-is when the bias would matter against the interval. The docs state the power at n = 2,000.
+**Detection limits (m-b).** The limits are in rows per atom, not in shares.
+
+| record | smallest atom (A) detects | share at n | consequence |
+| --- | --- | --- | --- |
+| no ties (unrounded) | about 13 rows (13 at n = 2,000 and 10^4, 14 at 10^5, 15 at 10^6; re-review `detect_limit.log`) | about 13/n | an undetected atom moves the ratio on a share `o(n^-1/2)`, so its bias vanishes against the interval |
+| rounded (ties at every value) | about `λ + 6√λ` rows, with λ the neighbouring count | about `0.33/√n` at the mode (0.43, 0.37, 0.33, 0.32 × n^-1/2 at n = 2,000, 10^4, 10^5, 10^6) | an undetected atom moves the ratio on a share of order `n^-1/2`, so its bias can be of the order of the standard error at every n |
+
+So on a rounded record the guarantee holds per atom of fixed share, not uniformly: a single atom
+just under the limit can bias the estimate by a fraction of an SE. (D) narrows the gap only when
+several such atoms exist. The 0.225 at n = 2,000 is the power for one law at one n, kept as an
+example. When the atoms are undetected the fit stays doubly robust: the binned ratio converges to the
+ratio of some law, so a consistent outcome regression keeps the point estimate consistent (re-review
+m-a). The `evidence.md` row states this limit (section 6).
 
 **Estimation.** Density route: `p_k(h)` by the node's multinomial classifier over "which atom, or
 none" (the categorical-node fit), and the pooled-hazard density of the dose on the rows with no
@@ -379,8 +407,9 @@ two five-fold (e2) cells on law Q, one per route (5.3), so the construction has 
 `f_t(θ)` moves the SE by a comparable share. The design test computes the kernel expectations of
 `∂Φ_n`, `f_t(θ_t)` and `J_t` by quadrature at the declared bandwidth and n = 2,000, before the pilot.
 Rule, declared before the pilot: if any relative bias exceeds 1% at Silverman's bandwidth, the
-bandwidth is Silverman's times 0.5 (undersmoothed), re-checked; if it still exceeds 1%, the (e2)
-cells are declared `reporting` with an owner before the run.
+bandwidth of `∂Φ_n` and `f_t` is Silverman's times 0.5 (undersmoothed), and the bandwidth of `J_t` is
+`(C/2) n^{-1/3}`, which keeps `h_n → 0` and `n h_n² → ∞` (n-b); each is re-checked. If any bias still
+exceeds 1%, the (e2) cells are declared `reporting` with an owner before the run.
 
 The full-refit bootstrap of an (e2) fit re-resolves θ in each replicate (m6); T-e8 and M-e8 check it.
 
@@ -429,10 +458,10 @@ PMC13155344 by a local research session on 2026-10-14, not a first-hand read by 
 
 | file (bb7a0ce anchor) | change |
 | --- | --- |
-| `src/cleverly/interventions/policy.py` | new `Support(lower, upper)` (frozen dataclass, floats or callables of the policy frame, like `Piece` bounds at 311-372); new tuners `DoseQuantile(q)` and `SupportBoundary(learner, q)`, and `LinearQuantileRegression(features)` as the declared finite-dimensional boundary learner; `Shift`/`Scale` `cap` accepts a tuner (181-305); `Piece(lower, upper, to_atom=value)` for an interval sent to an atom (m3; `__post_init__` at 355-366 accepts `to_atom` without `inverse`/`derivative`, and refuses `to_atom` with `map`). Each branch kind gains `lowered(frame) -> LoweredMap` (smooth pieces, collapse intervals, atom map). `check_continuous_policy` (1102-1162) gains `support=` and `atoms=`: `_check_support` (beside `_check_partition` 1165), the atom-image check (R-b3) for every branch kind, the `to_atom` branch of `_check_monotone` (1180-1255) and `_check_ties` (1258-1288), which now names `to_atom` in R-b1. `PolicySet.evaluate` (1553-1629) and `_continuous_components` (1906-1949) evaluate the mixed ratio from `lowered` at a node with atoms and keep the closed forms at a node without; `PolicySupport` (2051-2169) gains `outside_declared_support: int \| None` and `atom_mass: dict[float, float] \| None` |
+| `src/cleverly/interventions/policy.py` | new `Support(lower, upper)` (frozen dataclass, floats or callables of the policy frame, like `Piece` bounds at 311-372); new tuners `DoseQuantile(q)` and `SupportBoundary(learner, q)`, and `LinearQuantileRegression(features)` as the declared finite-dimensional boundary learner; `Shift`/`Scale` `cap` accepts a tuner (181-305); `_ATOM_CHECK` and `_refuse_undeclared_atoms` (R-b4, beside `_TIE_EXCESS` 157 and `_check_ties` 1258, m-c); `Piece(lower, upper, to_atom=value)` for an interval sent to an atom (m3; `__post_init__` at 355-366 accepts `to_atom` without `inverse`/`derivative`, and refuses `to_atom` with `map`). Each branch kind gains `lowered(frame) -> LoweredMap` (smooth pieces, collapse intervals, atom map). `check_continuous_policy` (1102-1162) gains `support=` and `atoms=`: `_check_support` (beside `_check_partition` 1165), the atom-image check (R-b3) for every branch kind, the `to_atom` branch of `_check_monotone` (1180-1255) and `_check_ties` (1258-1288), which now names `to_atom` in R-b1. `PolicySet.evaluate` (1553-1629) and `_continuous_components` (1906-1949) evaluate the mixed ratio from `lowered` at a node with atoms and keep the closed forms at a node without; `PolicySupport` (2051-2169) gains `outside_declared_support: int \| None` and `atom_mass: dict[float, float] \| None` |
 | `src/cleverly/learners/density_ratio.py` | `classifier_ratio` (49-137) gains `atoms=` (indicator columns in the stacked design, 103-121). No change to the fold or weight logic: (c) is tests |
 | `src/cleverly/learners/density.py` | `MixedDensity(atom_probabilities, continuous: ConditionalDensity \| None)` with `density_at` (μ-density) and `mass_between(lower, upper)`; `continuous=None` for an all-atom node |
-| `src/cleverly/longitudinal/data.py` | `continuous_treatment=` (290, 338, 385-392) accepts a mapping `{name: Support \| None}`; `dose_atoms=`; the R-b4 check (rules A to C of 2.3), read through the private seam `_ATOM_CHECK` (4, N2); `history_design` and `policy_frame` add atom indicators for later nodes, computed from the **assigned** dose in counterfactual frames (M-b4) |
+| `src/cleverly/longitudinal/data.py` | `continuous_treatment=` (290, 338, 385-392) accepts a mapping `{name: Support \| None}`; `dose_atoms=`; calls `interventions.policy._refuse_undeclared_atoms` (R-b4, rules (A) to (D) of 2.3; the function and the seam `_ATOM_CHECK` live in `policy.py`, m-c); `history_design` and `policy_frame` add atom indicators for later nodes, computed from the **assigned** dose in counterfactual frames (M-b4) |
 | `src/cleverly/longitudinal/regimen.py` | `_resolve_mtp_node` (1071-1106) passes support and atoms to `check_continuous_policy` (1091) and resolves tuners on the at-risk doses (in sample, `θ_n`); cross-fitted (e2) plans also resolve `θ^{(−k)}` per fold; (e1) plans resolve one map per outer fold (`Plan.fold_maps`), and R-a1 runs each fold map over every row |
 | `src/cleverly/longitudinal/sequential.py` | a new `preflight_declared_support(data, plans)` beside `preflight_mechanism_support` (754), before any learner; `_continuous_node_ratios` (1313-1386) reads the mixed ratio on both routes; the fold-specific recursion for (e1) reuses the cross-fitted stitching with one fluctuation per fold and node; the (e2) training recursion reads `θ^{(−k)}` |
 | `src/cleverly/longitudinal/estimator.py` | `fit(..., dose_atoms=)`; (e1)/(e2) variance assembly (kernel `∂Φ_n`, `f_t`, `J_t`); R-f1 in `_refuse_undeclared_policy_scale` beside `_refuse_unbounded_cross_fitted_scale` (3850-3870), called at 3328, raising `LongitudinalError` |
@@ -485,11 +514,16 @@ fit runs on continuous data, and only a finite-support law gives an exact truth 
 continuous law gives a quadrature truth but not an exact estimate, because a sample of it is not the
 law. So the exact tests keep their grid, keep the continuous route, and turn the tie check off.
 
-- **The seam.** `cleverly.longitudinal.data._ATOM_CHECK: bool = True`, a module-private constant.
-  `_refuse_undeclared_atoms` reads it, and nothing else does. The point fit reads the same constant.
-  It gates the refusal only; no ratio, density or design code reads it.
+- **The seam (m-c).** `_ATOM_CHECK: bool = True` and `_refuse_undeclared_atoms(doses, *, atoms,
+  moved, bins, where)` live in `cleverly/interventions/policy.py`, beside `_TIE_EXCESS` (157) and
+  `_check_ties` (1258). Both fits already import that module (`regimen.py:77` for the longitudinal
+  layer; the point layer imports `interventions`), and no point-layer module imports `longitudinal`,
+  so the reverse import would risk a cycle. The longitudinal and point fits each call the function,
+  and the function reads the flag by module-global lookup at call time. No caller writes
+  `from ... import _ATOM_CHECK`, which would bind a copy that `monkeypatch.setattr` does not change.
+  So exactly one reader exists. It gates the refusal only; no ratio, density or design code reads it.
 - **How the tests use it.** A fixture `exact_grid_law` in `tests/conftest.py` sets it to `False` with
-  `monkeypatch.setattr`, for the six X12 files (`test_influence_gateaux_longitudinal_mtp.py`, `test_longitudinal_mtp_targeting.py`,
+  `monkeypatch.setattr(cleverly.interventions.policy, "_ATOM_CHECK", False)`, for the six X12 files (`test_influence_gateaux_longitudinal_mtp.py`, `test_longitudinal_mtp_targeting.py`,
   `test_longitudinal_mtp_compositions.py`, `test_longitudinal_mtp_design.py`, `test_policy_point_exact.py`,
   `test_sdr_exact_laws.py`) and T-b1. The fits then run
   `LTMLE.fit`, `SDR.fit` and `TMLE.fit` unchanged, through `PolicySet.evaluate` and
@@ -521,7 +555,7 @@ formula exactly, so the all-atom contract of 2.3 has its own exact test.
 | T-b5 (B1) | R-b3 pinned: `Shift(0.5)` and `Scale(0.9)` on the mixed law, which move the atom to a value with no mass, are refused before any learner, with the exact text; `Scale(0.9)` with an atom at 0 and a capped `Shift` that holds the atom pass | a mutation M-b5 (atom-image check removed) lets the `Shift(0.5)` fit run, and its estimate misses the oracle of the same law with the atom image declared by > `CAUGHT` |
 | T-b6 (B1) | the lowered form equals each closed form (`_shift_ratio`, `_ScaleBranch.ratio`, the `ModifiedPolicy` ratio) at a node with no atom, to 1e-12 on 10^4 random rows | |
 | T-b7 | the X12 grid-exactness checks also at the density and ratio layer directly (they stay at the fit level, seam off) | |
-| T-b8 (M1, N1) | R-b4 pinned with the seam on: the 50-point list-price law (0.8% each) is refused at n = 2,000 and 10^5 by rule (A); a dose rounded to 0.01 on a range of 6 passes at n = 2,000 and 10^5; a one-atom law of 2% is refused at n = 2,000; rule (B) refuses a 0.05 grid at 320 bins; rule (C) refuses a 0.1 grid on the classifier route; a node where every plan is the natural course is not checked. Fixed seeds; each law's refusal rate from the probe is above 0.99 or below 0.01 at its n | M-b6 (check skipped) on the list-price law lets the fit run, and its estimate misses the declared-atom oracle by > `CAUGHT` |
+| T-b8 (M1, N1, m-d) | R-b4 pinned with the seam on, one witness law per rule, on which only that rule fires (`rev3.1/rule_isolation31.log`, 300 draws): (A) one 1.5% atom, unrounded, n = 2,000 (A 1.000; B, C, D 0.000); (B) a 0.02 grid, density route at 320 bins, n = 1,000 (B 1.000; A, C, D 0.000); (C) a 0.1 grid, classifier route, n = 1,000 (C 1.000; A, D 0.000; B does not apply); (D) 200 list points of 0.2%, cent-rounded, n = 2,000 (D 1.000; A, B, C 0.000). Each asserts its rule's `{finding}` text. Also: the cent-rounded dose passes at n = 2,000 and 10^5; an unrounded node with 300 at-risk rows and 320 bins passes; a node where every plan is the natural course is not checked. Fixed seeds | M-b6a to M-b6d each remove one rule, and that rule's witness fit then runs and misses its declared-atom oracle by > `CAUGHT` (for (B) and (C), the all-atom oracle of the grid) |
 | T-b9 (N2) | an X12 grid declared as atoms: the all-atom node's estimate and curve equal the categorical discrete formula | |
 | T-s1 (N2) | the seam is private: no public object reaches `_ATOM_CHECK`; one reader in `src/`; with the default every exact grid law is refused | |
 | T-c1 | fold locality of the classifier: an instrumented `fit_learner` records the training units of each outer fold; every predicted row's unit has neither copy in its model's training rows, at 3 and 5 folds, with and without clusters | M-c1 (folds over stacked rows) fails it |
@@ -551,7 +585,7 @@ formula exactly, so the all-atom contract of 2.3 has its own exact test.
 | M-b3 | atom indicator dropped from the designs | T-b4 |
 | M-b4 | atom indicator computed from the observed dose in counterfactual frames | T-b4 |
 | M-b5 | atom-image check removed | T-b5 |
-| M-b6 | atom check skipped | T-b8 |
+| M-b6a to M-b6d | one rule of R-b4 removed: (A), (B), (C) or (D) | T-b8, that rule's witness |
 | M-c1 to M-c5 | as in T-c1 to T-c4 | T-c1 to T-c4 |
 | M-e1 to M-e5, M-e7 to M-e9 | as in T-e1 to T-e8 | T-e1 to T-e8 |
 | M-f1 | clip instead of raise | T-f1 |
@@ -585,6 +619,8 @@ rev 2 probe and got byte-identical logs (`reviews/x40/review-rev2/`). Commands, 
 | `lawP_wrong.py` (law P, 4·10^5 draws for the fits, 2·10^6 for the truth, 17 s) | `tau=3: truth 0.6298; wrong-GLM plug-in limit 0.7259; bias +0.0961; SD(D) 0.940; SE at n=2000 0.0210; \|bias\|/SE 4.6; cumulative ratio max 19.9, mean 1.004`; `tau=5: truth 0.5980; ... bias +0.1281; SD(D) 1.456; SE ... 0.0326; \|bias\|/SE 3.9; cumulative ratio max 84.4, mean 1.005` | the wrong outcome GLM is materially wrong on law P, so the double-robustness positive and the τ = 3, 5 unit-ratio controls are informative (M8.6) |
 | `lawQ.py` (law Q, τ = 2, 10^5 draws, quadrature inner integral, 2.5 min) | `[dose_quantile] ... SD(D_Phi) 0.3251; SD(term) 0.2457; corr(rest, term) 0.750; SD(D_Psi) 0.5312; control SE ratio ... = 0.612`; `[quantile_regression] ... SD(D_Phi) 0.3658; SD(term) 0.1182; corr(rest, term) 0.534; SD(D_Psi) 0.4396; control SE ratio ... = 0.832`; derived control power 1.000 at R = 2,000, 4,000 and 8,000 for both | the (e2) term-dropped and (e1) population-truth controls are powered (M5) |
 | `rev3/atom_check.py` (rules (A) and (C) of R-b4, 200 draws at n = 2,000 and 20 at n = 10^5 per law, 6 s) | `50 list points, 0.8% each (40% on atoms) n=2,000: ... by either in 1.000`; `n=100,000: refused by (A) in 1.000, by (C) in 0.000`; `rounded to 0.01, no atom`: 0.000 at both n; `one atom of 0.5%`: 0.225 and 1.000; `rounded to 0.01 plus one atom of 0.5%`: 0.105 and 1.000; `rounded to 0.1, no atom`: 1.000 by (C) at both n | R-b4 catches the list-price case and passes a cent-rounded dose (N1) |
+| `rev3.1/dispersion_null.py` (rules (A), rev 3 (C), (C) with k ≤ 100, (D); 300 draws at n = 1,000 and 2,000, 30 at 10^5; 17 s) | every null law 0.000 under (A), (C) with k ≤ 100 and (D); rev 3 (C) alone: `narrow bimodal rounded to 0.01 n=2,000 ... rev3 (C) 0.093`, `0.015 grid n=2,000 ... 0.013`; `200 list points, 0.2% each, unrounded n=2,000: (A) 0.017 ... (D) 0.787`; cent-rounded: `(D) 1.000` | (D) catches many small atoms with no false refusal; (C) needs the k ≤ 100 limit (m-a) |
+| `rev3.1/rule_isolation31.py` (the T-b8 witness laws, 300 draws, 3 s) | `(A): one 1.5% atom ... (A) 1.000 (B) 0.000 (C') 0.000 (D) 0.000`; `(B): 0.02 grid ... (B) 1.000`, others 0.000; `(C'): 0.1 grid ... (C') 1.000`, (A), (D) 0.000; `(D): 200 list points ... (D) 1.000`, others 0.000 | each rule has a witness on which it alone fires (m-d) |
 | `rev3/pilot_rev3.py` (the same model, S2 with 18 arms) | pilot 2,000/arm: `tau_UB80 0.0102 -> R=6000` (m = 1.000), `R=6400` (1.005), `R=8000` (1.010); pilot 3,000/arm: `R=5200`, `5600`, `6800` | S2's R with the two N3 cells |
 | `pilot_rev2.py` (the reviewer's pass-probability model, `pass_prob_lib.py`, c = 1.0692) | S1, 7 arms, pilot 3,000/arm: `tau_UB80 0.0119 -> R=6000` (m = 1.000), `R=6400` (1.005), `R=8000` (1.010); S2, 16 arms, pilot 2,000/arm: `tau_UB80 0.0106 -> R=6000` (1.000), `R=6800` (1.005), `R=8400` (1.010); S1 at 1,000/arm: `R=None` | the pilot sizes and the R range of 5.2 and 5.3 (M6) |
 
@@ -668,8 +704,8 @@ so. Five-fold rows read margins under `reporting` (lmtp 1.5.4 fits the training-
    bought to pass a biased cell, and no margin moves.
 3. **Per-arm screen before pooling (m4).** One arm far off 1 inflates τ's upper bound and makes R
    infeasible for the family. So before pooling, each arm's pilot SE ratio is read against a declared
-   band, `|ρ̂_j − 1| ≤ 2.576 σ_P + 0.01`, with `σ_P = 1.0692/√(2P)` (0.046 for S1 at P = 3,000; 0.054 for
-   S2 at P = 2,000). An arm outside it is diagnosed alone under item 2's rule (fix, n = 4,000, or
+   band, `|ρ̂_j − 1| ≤ 2.576 σ_P + 0.01`, with `σ_P = 1.0692/√(2P)` (0.0138 for S1 at P = 3,000 and 0.0169
+   for S2 at P = 2,000, so the band half-widths are 0.046 and 0.054, n-a). An arm outside it is diagnosed alone under item 2's rule (fix, n = 4,000, or
    `reporting`) before R is set from the remaining arms.
 4. The design test writes the family-wise rule with the shared-e term, not with independent cells.
 5. **Necessity pairs**: R = 1,000 per arm. Each control's exact-law standardized bias at n = 2,000
@@ -859,7 +895,7 @@ gains its `q_bounds`.
 | `docs/technical-reference/natural-extension-verdicts.md` | four rows: mixed atom law (2.3); fold-average MTP target with the per-fold validation fluctuation, recorded as this plan's derivation (2.4); population target by the chain rule for dose quantiles and linear quantile regression, with the training-tuner construction (2.5) |
 | `docs/technical-reference/cv-tmle.md` | the fold-targeted longitudinal (e1) variant beside the pooled cross-fitted one (m8) |
 | `docs/technical-reference/validation-methods.md` | `check_policy_support` gains the declared-support count and the atom mass (m8) |
-| `docs/technical-reference/evidence.md` | rows for the new instruments and what none sees (a declared support that is wrong but consistent with the data; an atom whose mass is near zero; an atom too small for rule (A) at the sample size, for example a 0.5% atom at n = 2,000, found in 0.225 of draws) |
+| `docs/technical-reference/evidence.md` | rows for the new instruments and what none sees (a declared support that is wrong but consistent with the data; an atom whose mass is near zero; the detection limit of R-b4 (m-b): on a record with no ties an atom needs about 13 rows; on a rounded record it needs about `λ + 6√λ` rows, about `0.33/√n` of the rows at the mode, so one undetected atom can bias the estimate by a fraction of a standard error at every n, while the fit stays doubly robust; the dispersion rule (D) finds many such atoms together; example: a 0.5% atom at n = 2,000 is found in 0.225 of draws) |
 | `docs/technical-reference/method-evidence/mtp-boundaries.md`, `mtp-pricing.md`; `validation-grid.md`; `technical-reference/index.md` | new; comparator rows labelled comparator evidence |
 | `docs/references.md` | the erratum entry at 1520-1524 rewritten as in 2.6 (only exchangeability changes); JASA locators (Assumptions 1-3 and Theorem 1 p. 849, Theorem 2 p. 851, Theorem 3 p. 853, Section 5.4 p. 855); the Hubbard et al. entry at 1174-1182 updated with the version read (an update, not a new entry, m8); Angrist, Chernozhukov and Fernández-Val (2006) as a new entry, citing the Dec 2004 working paper's Theorem 3, eq. 23, p. 11 and App. A.4, with the version caveat of section 0 |
 | `docs/user-guide/estimands.md` | "Declare the dose support", "Declare a recorded price point" and "Tune a cap from the data" with the smallest working examples |
@@ -962,7 +998,7 @@ on X40; its pricing tutorial uses S2's law P and the declared-support and atom A
 | Q1 answer (write (d) from JASA; delete the sentence if the erratum stays unread) | superseded: the erratum was read (relayed). (d) cites JASA Theorem 1 and the erratum; the sentence at 1520-1524 is rewritten, not deleted, because the erratum shows what it corrects | 0; 2.6; 8 Q1 |
 | Q2-Q9 answers | accepted as written | 8 |
 | **Rev 2 re-review** | | |
-| N1 R-b4's absolute share misses list prices | accepted: rules (A) local Poisson excess, (B) grid coarser than the density, (C) the rev 2 share; run only where a branch moves a dose; probe `rev3/atom_check.py` (list law refused 1.000 at both n, cent-rounded dose 0.000) | 1.2 R-b4; 2.3; 4.1 T-b8 |
+| N1 R-b4's absolute share misses list prices | accepted (extended in rev 3.1 by m-a and m-d): rules (A) local Poisson excess, (B) grid coarser than the density, (C) the rev 2 share; run only where a branch moves a dose; probe `rev3/atom_check.py` (list law refused 1.000 at both n, cent-rounded dose 0.000) | 1.2 R-b4; 2.3; 4.1 T-b8 |
 | N2 R-b4 blocks the exact fit-level witnesses | accepted the private seam on merits: only a finite-support law gives an exact fit-level truth, and the seam gates the refusal only, so the exact tests run the shipped ratio code. T-s1 proves the public API cannot reach it; T-b9 adds an all-atom exact test. Declaring the grid as atoms was rejected: it removes the exact witness of the mixed formula's continuous part | 4 preamble; 4.1 |
 | N3 the ratio half of the M3 argument | accepted: density route evaluates fold k's ratio at θ_n; classifier route fits at θ^{(−k)} under `‖m − m_0‖_2 = o_P(n^-1/4)` or sup-norm consistency near the boundary; two five-fold law-Q (e2) cells (one per route, rather than the one the re-review asked for, because the two routes rest on different arguments); R recomputed with 18 arms; M-e9 | 2.5; 4.1 T-e7; 5.3 |
 | m1 (d) wording; bounded ratio | accepted | 2.6 |
@@ -973,3 +1009,12 @@ on X40; its pricing tutorial uses S2's law P and the declared-support and atom A
 | m6 tilt the W law | accepted | 4.1 T-e4 |
 | m7 budget check | noted; budget recomputed for 18 arms | 5.3; 8 Q11 |
 | n1 closed moved piece | accepted | 2.3 |
+| **Rev 3 closure check** | | |
+| m-a no aggregate rule | accepted, the aggregate rule over stating the gap: (D) Pearson dispersion `z > 6` on tied records; null false-refusal 0.000 on six null laws at n = 1,000, 2,000 and 10^5; the 200-point law refused 0.787 (unrounded) and 1.000 (cent-rounded) at n = 2,000. The probe also found that rev 3's (C) refused two null laws by chance (0.093, 0.013); (C) now needs k ≤ 100, with null rate 0.000 | 1.2 R-b4; 2.3; 5.0 |
+| m-b detection limit shrinks as n^-1/2 on rounded records | accepted: limits in rows (about 13 unrounded; about `λ + 6√λ`, `0.33/√n` of rows, rounded); the per-atom claim replaces the uniform one; the `evidence.md` row states it | 2.3; 6 |
+| m-c seam location | accepted: `_ATOM_CHECK` and `_refuse_undeclared_atoms` in `interventions/policy.py`, read by module-global lookup | 3.1; 4 preamble |
+| m-d rule isolation; (B) on untied records | accepted: one witness law per rule with the others at 0.000 (including the 0.02 grid at n = 1,000 for (B)); M-b6a to M-b6d; (B) runs only on tied records | 1.2; 2.3; 4.1 T-b8; 4.2 |
+| n-a `σ_P` labels | accepted | 5.2 item 3 |
+| n-b J's bandwidth fallback | accepted: `(C/2) n^{-1/3}` | 2.5 |
+| n-c edges and message precedence | accepted: edge mean over existing neighbours; order (A), (D), (B), (C) | 1.2 R-b4; 2.3 |
+| probe nit: `pilot_rev3.py` docstring | fixed | `reviews/x40/rev3/pilot_rev3.py` |
