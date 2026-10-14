@@ -46,7 +46,7 @@ fails at node 2).  Both algorithms converge on it.
 | F1 full cell stalls | held at one; new rule above |
 | F2 runner `transform_data` | `as.data.frame(data)` |
 | F3 runner field names | reads `updater$step_number` and `updater$epsilons`; `stop()` listing `names(updater)` if either is NULL; the record line is checked to be one string |
-| F4 isotonic cell never binds | declared: the cell is a projection smoke, binding share 0 by construction (module docstring). A binding cell needs the dropped S-mono law (deviation 1, dropped by the user's choice) |
+| F4 isotonic cell never binds | declared on the merits, not for study time: the binding share is about Phi(-sqrt(m)), m the expected observed events at the later node, so a projection binds often only where a node has almost no events and Westling Theorem 2 does not apply (`_x14_iso_binding.py`/`.log`: arm-1 node-2 hazard 0.02 binds 13.6% at n = 2,000 with 1.3 expected events). The cell checks that the projection leaves a regular curve's inference unchanged |
 | F5 W1 degenerate | declared in the test docstring |
 | F6 secant Newton step | declared as deviation 8; `test_the_maximum_likelihood_fallback_alone_repairs_a_wrong_hazard` forces the fallback on both exact laws |
 | F7, F8 | documented in the isotonic section of the technical reference |
