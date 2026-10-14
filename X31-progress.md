@@ -480,3 +480,126 @@ Branch `x31-remed` (worktree /home/claude/x31-remed), from 3743170e. Local commi
 - Docs build (`sphinx-build -W --keep-going`, venv, not nox): the 152 warnings are all unresolved
   intersphinx references (python/numpy/scipy/sklearn inventories unreachable in the sandbox).
   No numpydoc findings.
+
+## Study design remediation (pre-queue design review of vector-mtp)
+
+Branch `claude/project-thread-11hqi6`, from d62c0181. One local commit, 8b0e5b9b (not pushed). The
+registered study was not run. All probes ran on fresh streams at n = 2,000.
+
+### Finding -> fix
+
+| finding | fix |
+| --- | --- |
+| B1 (comparator dropped moved rows: `mtp = FALSE`) | new vector classifier path in `tests/canonical/lmtp_vector_adapter.R`: `cf_density_ratios(task, learners, mtp = TRUE, ...)` -> `cf_tmle` (1e-5 screen) -> plug-in -> `theta_dr`; `lmtp_vector_density_ratios` refuses NA/negative ratios and any ratio at the 0.999 screen. Parity `compare` checks the positive-ratio fraction (nonzero witness: with `mtp = FALSE` it falls to the unmoved share). Design test parses every R source on the vector path and asserts each `cf_density_ratios` call passes `mtp = TRUE`. |
+| H1 (classifier feature + exception) | the log ratio is computed inside the learner from each row's own columns (`SL.logratio.<plan>` in new `tests/canonical/vector_mtp_logratio.R`; Python twin `OracleLogOdds` = quasi-binomial IRLS GLM on `log(max(r, 1e-13))`). One plan per fit: `(natural course, ordered)` and `(natural course, full)` (`CLASSIFIER_PLANS`, `PlanFits`, runner `classifier_plans`, gate test reads the R vector back). R `ordered_ratio` transcribed; parity checks it on a break-point grid (rtol 1e-12). Verified locally (apt base R 4.3.3, no lmtp): grid max rel gap 8.4e-16; R glm ratios vs package ratios max abs gap 3.9e-11. Screen: closed form max 35.0 over 2M draws; fitted max 49.4 over the 1,000-draw probe; screen 999. Declared exception withdrawn. |
+| H1 probe of new pair (1,000 package fits, 0.31 s/fit, 0 failures) | std. bias / SE ratio / coverage: ey natural -0.023/1.003/0.952; ey ordered -0.004/0.980/0.937; ey full -0.012/1.001/0.955; ate ordered +0.017/0.999/0.950; ate full +0.007/0.990/0.957. |
+| H2 | `publication_policy = "reporting"`; the docstring declares the red-cell reading (merge gate; owners vector-mtp-calibration, vector-mtp-pairing, vector-mtp-robustness). |
+| H3 | each density calibration positive probed (below); R sized in the design test; no margin changed. |
+| H4 | parity reading has three outcomes: `exact` (all abs gaps < 1e-6 -> exactness witness by amendment), `margin-read` (rel < 1e-4 only with a diagnosed, named cause recorded), `blocked` (otherwise). `compare` exits nonzero unless `exact`. |
+| M1 | `flag_scaled__declared_preimage` is in the DR/bias sizing (`PROBE_BIAS`). |
+| M2 | new `jacobian_necessity` (ordered law, `full`, Jacobian dropped) and `image_necessity` (new `crossed` plan: F -> 1 where natural D1 >= 3; D1 x 1.25 cap 5.5 where natural F = 0; the flag map's read of D1 is the defect). Exact-law shifts (2M draws, paired): full/jacobian +0.499 SD, full/image 0.000 (blind, hence `crossed`), crossed/jacobian -0.687, crossed/image +1.243. Hajek displacement (8,000): 0.500 and 1.232; package pairs (100 each): 0.538 and 1.359. Crossed truth contrast 0.02374. Drafted evidence row revised (below). |
+| M3 | DR has four legs per cell: both_correct, outcome_correct (marginal oracle density), outcome_wrong, both_wrong control. |
+| M4 | lmtp budget method recorded in the study docstring (below). |
+| L1 | `density_defect` context manager patches `_enumerate`/`_image` with `*args` wrappers and refuses a nested patch; process-worker assumption stated. **HEAD defect found:** the old preimage-cut wrapper took 6 args while `_enumerate` is now called with 7, so the HEAD `preimage_necessity` control raised `TypeError`. |
+| L2 | kurtosis recorded per probe; every cell 2.5-3.3 except the `jacobian_necessity` declared arm (4.6 over 100 package fits; sized by the Hajek reduction, pass prob > 0.999). |
+| L3 | `full` plan docstring: the full flag read is not observable at the truth (exact-law shift 0.000). |
+| L4 | 1e-5 prediction screen also on the classifier pair (`lmtp_vector_from_ratios`). |
+| L5 | no size-ladder page limit; D2-read defects witnessed by the fast tier (`tests/unit/test_vector_density_mutations.py`). |
+| `natural` label | renamed `natural course` everywhere (Python, R runner, parity, descriptions). |
+
+### Probes and sizes
+
+Density calibration positives (stream `design_remediation_probe_calibration`), with
+(SE ratio [99% boot CI], coverage, efficiency empirical / reported, kurtosis, s/fit):
+
+| positive | draws | SE ratio | coverage | eff. emp / rep | kurt | s/fit | declared R | pass prob at probe | at probe - 1 MC SE |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| point_vector_density | 1,200 | 1.028 [0.977, 1.085] | 0.955 | 0.972 / 0.999 | 2.95 | 3.08 | 24,000 | 1.000 | 0.960 |
+| longitudinal_vector_density | 1,200 | 0.983 [0.934, 1.037] | 0.948 | 1.012 / 0.994 | 3.00 | 5.87 | 9,600 | 1.000 | 0.984 |
+| longitudinal_vector_ordered_density | 2,400 | 0.968 [0.935, 1.005] | 0.940 | 1.032 / 0.998 | 2.97 | 6.01 | 19,200 | 1.000 | 0.989 |
+| three classifier positives | 2,400 (review) | 0.990-1.006 | 0.943-0.952 | ~1.0 | 2.9-3.1 | 0.09-0.16 | 10,000 each | 1.000 | >= 0.999 |
+
+Joint (six positives + controls): 0.99999 at the probes; 0.933 with every probed number one MC
+SE toward failing (new test `test_the_calibration_family_survives_its_probe_error`). Rule used:
+the stronger of the two (the brief's rule alone allowed 9,600 / 7,200 / 9,600).
+**Concern for diagnosis:** the ordered density positive under-reports its SE (ratio 0.968, CI
+upper 1.005; coverage 0.940; efficiency 1.03). It still passes the declared band with high
+probability at R = 19,200, but a real ~3% SE shortfall is plausible; worth a look before the
+run (it is the one-node ordered LTMLE with the oracle density).
+
+Double robustness (stream `design_remediation_probe`, 400 package fits each; std. bias / SE
+ratio / coverage): point ordered both_correct +0.047/1.05/0.958; point ordered outcome_correct
+-0.082/1.76/0.995; long outcome_correct +0.025/1.33/0.983; ordered outcome_correct -0.053
+(399 fits)/1.44/1.000. both_correct LTMLE legs = the calibration fits (-0.069, -0.025).
+`DOUBLE_ROBUST_REPLICATES` 1,000 -> **2,000**: at 1,000 the point outcome_correct leg passes
+with 0.873 one MC SE toward failing; at 2,000 it is 0.996 and the family product 0.996. Every
+necessity family product >= 0.9999 (1,000 pairs).
+
+### Budget (4 cores, 1 BLAS thread, 4 workers)
+
+| phase | CPU-hours |
+| --- | --- |
+| Python primary (7.7 s a replication) | 2.1 |
+| interval_calibration (24,000 x 3.1 s; 9,600 x 5.9 s; 19,200 x 6.0 s; classifiers 3 x 10,000 x 0.1-0.2 s) | 69.4 |
+| double_robustness (12 cells x 2,000; 78.1 s a set) | 43.4 |
+| three necessity families (1,000 pairs; 10.5 / 11.7 / 11.6 s a pair) | 9.4 |
+| Python total | about 124 (about 10.5 h wall at 12 workers) |
+| lmtp reference | measured by the R smoke (method below) |
+
+M4 lmtp budget method: 13 lmtp calls per replication (3 + 3 + 3 + 2x2). Run the R smoke
+(20 replications, `--reference-jobs J`), read its reference-phase wall time W seconds; the full
+reference phase needs about 1000 * W * J / 20 / 3600 CPU-hours, i.e. 1000 * W / 20 / 3600
+hours of wall at the same J.
+
+### Queue commands
+
+Local thread (has docker + the lmtp image):
+
+1. Parity (before anything else; `compare` exits 0 only on `exact`):
+   `python -m tests.canonical.vector_mtp_parity write <scratch>/parity`
+   `docker run --rm --entrypoint Rscript -v "$PWD/tests/canonical:/fixture:ro" -v "<scratch>/parity:/work" cleverly-lmtp-crossfit:1.5.4 /fixture/vector_mtp_parity.R /work`
+   `python -m tests.canonical.vector_mtp_parity compare <scratch>/parity`
+   (The image ENTRYPOINT is Rscript, so the old `... image Rscript /fixture/...` form was wrong.)
+   `exact` -> amend the declaration (pair becomes an exactness witness). Gaps < 1e-4 relative
+   -> blocked until a named numerical cause is diagnosed and recorded; else blocked.
+2. R smoke (exactness gate on longitudinal_vector_mixed; also gives W for the budget):
+   `python -m tests.canonical.vector_mtp.regenerate --replicates 20 --primary-only --jobs 4 --reference-jobs 2 --output <scratch>/vector_mtp_smoke`
+3. Declared run (full, everything local):
+   `python -m tests.canonical.vector_mtp.regenerate --jobs 12 --reference-jobs 3 --cache <cache>`
+
+Python-only property families (cloud, same commit; about 122 CPU-hours):
+
+    python -c "from pathlib import Path; from tests.studies import vector_mtp_properties as p; from tests.studies.evidence.manifest import write_csv; out = Path('<out>'); out.mkdir(parents=True, exist_ok=True); rows = p.generate_property_rows(n_jobs=<N>); write_csv(rows, out / 'property-replicates.csv.gz', compression={'method': 'gzip', 'mtime': 0}); write_csv(p.summarize_properties(rows), out / 'properties.csv')"
+
+Then, locally, copy both files into `tests/canonical/vector_mtp/` and run the declared run with
+`--skip-properties` (it reuses committed property artefacts when the replicate count is the
+declared 1,000): `python -m tests.canonical.vector_mtp.regenerate --skip-properties --jobs 12 --reference-jobs 3 --cache <cache>`.
+The cloud run must be at the same commit as the local run, since the manifest records one
+module set for both phases.
+
+### Drafted evidence.md row text (replaces the earlier draft; not applied)
+
+`ey_policy` / `ate_policy` on a vector treatment: registered study `vector-mtp`
+(`tests/canonical/vector_mtp/`) against lmtp 1.5.4 with vector `trt` nodes and `mtp = TRUE`.
+Point TMLE and LTMLE on the joint induced density route and the classifier route (a correctly
+specified classifier on each plan's log ratio, fitted per plan in both implementations).
+Exact laws with closed-form efficiency bounds. Instruments: interval calibration with
+shrunken-SE and noise controls on both routes; double robustness in four nuisance
+configurations; three necessity pairs, each of which must move the estimate: the preimage sum
+cut to the value's own cell (`preimage_necessity`), the Jacobian dropped (`jacobian_necessity`),
+and the flag map reading the shifted dose (`image_necessity`, plan `crossed`). Not seen by this
+study: the D2 density or map reading the shifted D1 (fast-tier mutation witnesses).
+
+### Checks
+
+- ruff format / check over the tree: clean. mypy on the changed Python modules: no findings in
+  them (the 62 reported errors are in other, untouched modules).
+- `tests/unit/test_vector_mtp_design.py`: 28 passed (4 min; includes the budget-2 run of every
+  fit set and the 400k-draw exact-law shift pins).
+- Python smoke `draw_and_fit(replicates=2, n=500)`: 40 rows, no failure.
+- Local-thread verifications still open: the parity run (needs lmtp), the R smoke, and the
+  R side of `SL.logratio.<plan>` inside lmtp's `cf_density_ratios` (base-R glm path verified here).
+- Study-module tests (test_study_provenance, test_method_evidence, test_evidence_framework,
+  test_registry): 42 failed + 12 errors, all `vector-mtp` artefact or docs-page absences
+  (no replicates/manifest/properties/page yet); the identical 54 ids fail at d62c0181. No
+  regression elsewhere (3,903 passed).
