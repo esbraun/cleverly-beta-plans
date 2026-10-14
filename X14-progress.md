@@ -46,7 +46,7 @@ fails at node 2).  Both algorithms converge on it.
 | F1 full cell stalls | held at one; new rule above |
 | F2 runner `transform_data` | `as.data.frame(data)` |
 | F3 runner field names | reads `updater$step_number` and `updater$epsilons`; `stop()` listing `names(updater)` if either is NULL; the record line is checked to be one string |
-| F4 isotonic cell never binds | declared: the cell is a projection smoke, binding share 0 by construction (module docstring). A binding cell needs the dropped S-mono law (deviation 1, decision card) |
+| F4 isotonic cell never binds | declared: the cell is a projection smoke, binding share 0 by construction (module docstring). A binding cell needs the dropped S-mono law (deviation 1, dropped by the user's choice) |
 | F5 W1 degenerate | declared in the test docstring |
 | F6 secant Newton step | declared as deviation 8; `test_the_maximum_likelihood_fallback_alone_repairs_a_wrong_hazard` forces the fallback on both exact laws |
 | F7, F8 | documented in the isotonic section of the technical reference |
@@ -74,8 +74,7 @@ fails at node 2).  Both algorithms converge on it.
    p(kappa) = 0.275 at kappa = 0.00518, where arm 1 has 0.37 expected observed events at node 3.
    The 15-event floor needs kappa >= 0.209, where p is about 1e-4.  Step 4 says report before
    the declaration and never redesign the law, so the S-mono calibration, isotonic and band
-   cells are dropped.  A decision card in the thread asks the user (recommended: drop; the
-   alternatives keep the event floor or drop it).  Empirically, an iterated-mean curve with the
+   cells are dropped.  The user chose to drop them on the decision card (2026-10-14).  Empirically, an iterated-mean curve with the
    declared GLM learners never decreases when node 3 has events; a decrease needs an empty node
    and penalized logistic learners.
 2. **W1's per-horizon decrease is floating point only.** With empty cells held, the
