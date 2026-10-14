@@ -1,0 +1,3 @@
+X32a pinned: primary>=0.95, calibration 0.9523, property 0.961 -> product 0.869
+target 0.9500: X32a primary R = 2400
+target 0.9830: X32a primary R = 2400
