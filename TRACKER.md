@@ -56,7 +56,7 @@ Branches: `agent/beta-<id>`. Local thread only: worktrees at `C:/Users/erics/Doc
 | 22 | B3 | X41 sequential g-computation and IPW baselines (stremr after X38) | CLAIMED 2026-10-14 by cloud session 8n6r2e (coordinator assigned). PLANNING; the stremr comparison is built on X38 now that #297 is merged | cloud:8n6r2e | claude/x41-sequential-baselines-8n6r2e (both repos) | |
 | 23 | B3 | X42 applied tutorials: sequential offers and sequential pricing | NOT STARTED; dependency: X38, X40, X41 | - | branch: none yet | |
 | 24 | B4 | X43 categorical incremental policies (natural-extension candidate) | NOT STARTED; dependency: X19 | - | branch: none yet | |
-| 25 | B4 | X46 repeated cross-fitting for longitudinal fits | CLAIMED 2026-10-14 by cloud session hmaaex (coordinator assigned). PLANNING | cloud:hmaaex | cleverly-tmle claude/project-thread-hmaaex | |
+| 25 | B4 | X46 repeated cross-fitting for longitudinal fits | CLAIMED 2026-10-14 by cloud session hmaaex (coordinator assigned). Plan rev 2 (Opus high review X46-plan-review.md: 1 BLOCKER, 4 MAJOR, all remediated; linear-remainder: not exposed). Python-only study longitudinal-repeated-crossfit (~60 CPU-h, cloud in saved parts). Merge-order rule with X32a: whichever of X46 and X32a merges second adds repeat handling or a named refusal for the other surface (X46-plan.md section 7) | cloud:hmaaex | cleverly-tmle claude/project-thread-hmaaex | |
 | 26 | B5 | X44 structural dynamic treatment effects (DynamicDML assessment) | NOT STARTED; dependency: X41 | - | branch: none yet | |
 | 27 | B5 | X45 parametric forward-simulation g-formula (NICE) | NOT STARTED; dependency: X41 | - | branch: none yet | |
 
@@ -131,6 +131,8 @@ Branches: `agent/beta-<id>`. Local thread only: worktrees at `C:/Users/erics/Doc
 - 2026-10-14: X39 claimed by cloud thread qy2g99 (branch claude/project-thread-qy2g99 in cleverly-tmle); planning starts.
 
 - 2026-10-14: cloud session 8n6r2e claimed X41 (coordinator assigned). Work branch claude/x41-sequential-baselines-8n6r2e in both repos. Everything but the stremr comparison is planned and built now; the stremr part waits on X38 (#297).
+- 2026-10-14: X46 plan rev 2. Merge-order rule for X32a (hk5ncx): whichever of X46 and X32a merges second handles repeats on the other surface or refuses explicitly. Single-draw findings for owners (X46-plan.md section 8): survival LTMLE horizon-3 SE ratio about 1.04 (conservative) at n = 2,000 and 8,000; law-D-style g_bounds 1e-8 gives a rare catastrophic SDR draw (1 in 3,000).
+
 ## Study queue (cloud -> local thread; see HANDOFF.md section 1)
 
 The local thread runs these rows, so the `C:/Users/...` paths in the commands are local-only. It pulls the plans repo before each queue action.
