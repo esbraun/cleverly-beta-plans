@@ -10,7 +10,8 @@ runs in two places:
 | **Cloud as fallback for studies** | A study runs in the cloud only when the local thread is busy or down **and** the cloud environment passes the study check below | Secondary option only |
 
 Read order: this file, then `TRACKER.md` (the canonical per-row table and log), then
-`AGENT-BRIEF.md` (the rules every subagent follows), then the row's own files:
+`AGENT-BRIEF.md` (the rules every subagent follows), then `STEP-PROMPTS.md` (the subagent
+prompt template for each step), then the row's own files:
 `<ID>-plan.md`, `<ID>-*-review*.md`, `<ID>-progress.md` and `<ID>-pr-body.md`. Git is the final
 authority. Before acting on a branch, run `git status -sb` and `git log origin/main..HEAD`.
 
@@ -123,8 +124,10 @@ From the user:
   remediate, then merge once CI is green. The local thread merges with
   `gh pr merge N --merge --admin`; a cloud session uses the REST merge in section 4.
 - Merge via PRs, in both repos (2026-10-12). No direct pushes to `main` (section 1, Ownership).
-- Planning and implementation use Opus at medium effort, and reviews use Opus at high effort.
-  Fable is not used.
+- Model and effort follow the usage control in Eric's project instructions: Opus at medium by
+  default, Sonnet 5.5 for straightforward implementation, Opus high only for the cases it lists
+  (pre-queue design reviews and red-cell diagnosis among them). Never above high; Fable is not
+  used. STEP-PROMPTS.md gives the table per step.
 - Plans never enter a PR.
 - Be generous with natural extensions, but not with anything that needs new fundamental proofs.
 - Red cells: fix genuine defects and re-run under a fresh declaration. Never game a test.

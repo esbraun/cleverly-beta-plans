@@ -1,0 +1,6 @@
+up 1.12, down 0.85, SD 1.5
+t=1: P(L=1) 0.569; up binding P(1.12 A > u) 0.195; down binding P(0.85 A < l) 0.176
+t=2: P(L=1) 0.659; up binding P(1.12 A > u) 0.202; down binding P(0.85 A < l) 0.187
+t=3: P(L=1) 0.674; up binding P(1.12 A > u) 0.203; down binding P(0.85 A < l) 0.188
+t=4: P(L=1) 0.677; up binding P(1.12 A > u) 0.203; down binding P(0.85 A < l) 0.189
+t=5: P(L=1) 0.678; up binding P(1.12 A > u) 0.204; down binding P(0.85 A < l) 0.188

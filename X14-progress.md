@@ -46,7 +46,7 @@ fails at node 2).  Both algorithms converge on it.
 | F1 full cell stalls | held at one; new rule above |
 | F2 runner `transform_data` | `as.data.frame(data)` |
 | F3 runner field names | reads `updater$step_number` and `updater$epsilons`; `stop()` listing `names(updater)` if either is NULL; the record line is checked to be one string |
-| F4 isotonic cell never binds | declared: the cell is a projection smoke, binding share 0 by construction (module docstring). A binding cell needs the dropped S-mono law (deviation 1, dropped by the user's choice) |
+| F4 isotonic cell never binds | declared on the merits, not for study time: the binding share is about Phi(-sqrt(m)), m the expected observed events at the later node, so a projection binds often only where a node has almost no events and Westling Theorem 2 does not apply (`_x14_iso_binding.py`/`.log`: arm-1 node-2 hazard 0.02 binds 13.6% at n = 2,000 with 1.3 expected events). The cell checks that the projection leaves a regular curve's inference unchanged |
 | F5 W1 degenerate | declared in the test docstring |
 | F6 secant Newton step | declared as deviation 8; `test_the_maximum_likelihood_fallback_alone_repairs_a_wrong_hazard` forces the fallback on both exact laws |
 | F7, F8 | documented in the isotonic section of the technical reference |
@@ -55,6 +55,28 @@ fails at node 2).  Both algorithms converge on it.
 | F11 | the hold's override and the stratum floor are documented |
 | F12 | recorded below |
 | F13 | `RegimenFit.hazard` typed; the fast-tier cost and recomputation left as they are |
+
+## Study design review (Opus high, before queueing; `X14-design-review.md`)
+
+Remediated at cleverly-tmle df4aec8d:
+
+| finding | resolution |
+| --- | --- |
+| B1 eleven 1,600-replicate calibration cells pass a correct estimator with probability about 0.8 | 4,800 replications each (pass about 1.00 in the review's simulation) |
+| B2 survtmle at tol = 1/sqrt(n) never fluctuates on these laws | the runner passes tol = 1/n and maxIter = 100 |
+| S1 saturated hazards fitted in sample have a zero initial score, so targeting does nothing | one-cause positive cells fit `AdditiveLogistic` (unpenalized, one indicator per level, correct and not saturated); two-cause cells keep the saturated hazard, the only correct choice there |
+| S2 clustered IID control power about 0.98 | 4,800 replications |
+| N1 control-limit units | relabelled in both design tests |
+| N2 the untargeted necessity control cannot fail | declared in the H module docstring |
+
+Budget re-measured (`_x14_budget_r2.log`, CPU-h with the 1.25 factor): H 3.33, C 19.06, X 12.82.
+
+## Queue item 8 (R smokes)
+
+C at df4aec8d passes: solved in all 42 fits, `maxit_bound` never reached, no printed errors,
+3 to 29 nonzero steps, epsilon travel 0.003 to 0.049, IC-to-summary SE gap at most 4.4e-6.
+H stopped: survtmle's `method = "hazard"` names its influence columns `D.j<j>.z<z>`.  Fixed at
+cleverly-tmle 7c25b9ae, with a sign check; (a) is requeued.
 
 ## Process items (F12)
 

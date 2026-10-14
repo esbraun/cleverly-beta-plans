@@ -1,4 +1,13 @@
-# X16 plan: C-TMLE candidate sequences (rev 2.1)
+# X16 plan: C-TMLE candidate sequences (rev 2.2)
+
+Rev 2.2 (2026-10-14) answers the pre-queue design review `reviews/x16/design-review.md` (verdict
+"needs replanning"; B1, B2, S1-S5, N1-N3). It replaces sections 3.4 and 3.5: two calibrated
+primary laws with a misspecified outcome GLM, an instrument and a late confounder; replay gates on
+what R and the package compute identically; a new outcome-correct law with a bias witness;
+both-wrong controls on the strategies under test; and a pass-probability and power table. Checklist
+steps 5, 6, 7 and 8 and risks R2, R4, R6 and R7 change with it. The disposition is at the end. The
+calibration scripts are disposable and outside both repositories. Their numbers are quoted in
+3.4.1 and 3.4.3, and the declaration step reproduces them on the record's own pilot stream.
 
 Rev 2.1 (2026-10-12) folds in the linear-remainder plan screen: checklist 9 gains the F18
 reopening condition, and the orchestrator note at the end records the screen's verdict.
@@ -267,6 +276,7 @@ README and `collaborative-tmle.md`:
 | `src/cleverly/variable_importance.py:172`, `sensitivity/omitted_variable.py:347` | strategy wording; the new key |
 | `tests/canonical/ctmle_sequence_witness/` (new) | R witness fixture (3.2) |
 | `tests/canonical/ctmle_sequences/`, `tests/studies/canonical_ctmle_sequences.py`, `tests/studies/ctmle_sequence_properties.py` (new) | the registered study (3.4) |
+| `tests/studies/ctmle_sequence_replay.py` (new), `tests/canonical/ctmle_sequence_witness/harness.py`, `tests/canonical/ctmle_sequences/power_probe.py` (new), `tests/studies/evidence/registry.py`, `comparison.py`, `red_cells.py`, `claims.py` | rev 2.2: the replay gates, the pilot probe, and the descriptive paired role (3.4.2, 3.4.3) |
 | `tests/unit/test_ctmle_candidate_sequences.py` (new), `tests/e2e/test_ctmle.py`, `tests/unit/test_ctmle.py`, `tests/unit/test_selector_path_inference_reach.py`, `tests/unit/test_capability_row_predicates.py`, and every strategy sweep (grep `"greedy", "ordered"`) | tests |
 
 ### 2.2 `_Selector` generalization and the pin set
@@ -446,62 +456,303 @@ covariate), and the public `lambda_CV` recipe.
 
 ### 3.4 Registered study `canonical-ctmle-sequences`
 
+Rev 2.2 replaces the primary law, the R comparison and the outcome-correct law (design review B1,
+B2; the disposition is at the end). The study has two gate kinds. **Truth gates** read each
+implementation against the known ATE. **Replay gates** compare per-replicate quantities that both
+sides compute from identical inputs (3.4.2). The selected-estimate pairing with R is descriptive.
+
 | item | declaration |
 | --- | --- |
-| record | name `C-TMLE candidate sequences`; slug `canonical-ctmle-sequences`; page `docs/technical-reference/method-evidence/c-tmle-candidate-sequences.md`; implementation `cleverly-ctmle-sequences`; reference `r-ctmle`; `Margins()` defaults; `publication_policy="reporting"`, declared before the run |
-| reference | `ctmle` 0.1.2 at `18de559`; image from the `tests/canonical/ctmle_selector` context (unchanged Dockerfile); `Reference(mount_runner=True, build_context=..., runner_root=tests/canonical/ctmle_sequences, runner="run_ctmle_sequences.R", extra_files=("lambdas.csv", "make_r_folds.R", "r_folds.csv.gz"))`. The runner calls `glmnet.control(fdev = 0, devmax = 1)`: a declared adapter setting that runs the full path to `lambda_max * 1e-4` (finding 3, option a). It also records `min(gbw$lambda)` for every full-sample and training-fold path |
-| law and truth | the selector study's binary law (`scenario_dgp("binary")`, W1-W3), with the exact ATE from `truth_for`. Own datasets through `draw_replicate` on this record. New `SEED` (20261601 unless the collision test objects) |
-| primary scenarios | `binary_lasso` and `binary_learners`, estimand `ate`, n = 2,000, 800 replicates each |
-| `binary_lasso` | Package: `strategy="lasso", lambdas=STUDY_LAMBDAS + (0,)`, `LogisticRegression(C=1e6)` outcome, in sample, `selection_folds=5`, `selection_inner_folds=2`, `penalty=False`, `g_bounds=(0.025, 0.975)`, unstratified (asserted). R: `ctmleGlmnet(lambdas=c(STUDY_LAMBDAS, 0), ctmletype=1, family="binomial", like_type="loglik", gbound=0.025, PEN=FALSE, V=5, folds=` the package's selection folds`)`, with the GLM `Q` of `run_ctmle.R` |
-| `binary_learners` (array path; orchestrator decision) | `make_r_folds.R` writes `folds_R` for every replicate: `set.seed(s_r); by(sample(1:n, n), rep(1:5, length = n), list)`. It runs once in the declaration step, and the result is committed as `r_folds.csv.gz`. **Package:** `strategy="learners"`, `selection_split=folds_R`, `treatment_candidates=[PropensityArrays(full, cv)]` for four penalties (`LEARNER_LAMBDAS`). The package's private `L1Logistic` computes the arrays: `full` on all rows, `cv` out of fold on `folds_R`. The terminal is `LogisticRegression(C=1e6)`. **R:** `set.seed(s_r)`, then the runner asserts that its draw equals `r_folds.csv.gz`, which checks the seed trick. It then runs `build_gn_seq` with the README's `SL.glmnet_new` wrappers at the same penalties, plus `SL.glm`, on `folds_R`, then `set.seed(s_r)` and `ctmleGeneral(..., folds=folds_R)`. `cv_general` redraws exactly `folds_R`, because only `glm` runs before line 287. Both sides then share one split and arrays equal to the solver tolerance. Declared differences: the package refits the outcome inside each fold; quirk 2; the package refits its terminal under the split, while R uses `SL.glm`'s `cv` column, which matches on validation rows and differs on training rows. The runner asserts the separation of quirk 5 per replicate, on the `full` and `cv` columns (finding 6). A violation fails the run |
-| grid | `lambdas.csv` is read by both sides. It holds 20 log-spaced penalties from `top` down to `top/100`, with `top = 0.8 x` the 1st percentile of `lambda_max` over 50 design draws, so every candidate is a distinct mechanism inside the region where the active set changes. `LEARNER_LAMBDAS` are grid entries 4, 8, 12 and 16. The pre-run design test computes them, and they are committed with the declaration |
-| primary rows | `REPLICATE_COLUMNS`. The package's `std_error`/`ci_*` are the plug-in diagnostic (`reported_inference`). R's are paired on the same quantity, R's own plain `D*` variance (finding 5): `var.psi` of the type-1 final step for `binary_lasso`, and `varDstar_origscale[best_k]/n` (a `detailed=TRUE` output) for `binary_learners`, never `var.psi` with its first-covariate `ICg` term. The adapter also uses `varDstar_origscale[best_k]/n`. The two variances agree up to `n/(n-1)`. R `initial_estimate` is the nonzero targeting witness |
-| type-1 adapter | `ctmleGlmnet` type 1 errors when `best_k` is the last penalty (quirk 7), and quirk 2 can make this common (finding 4). The runner catches that error only. It rebuilds R's own pieces with `ctmle:::stage2_glmnet` and `ctmle:::cv_glmnet` on the same `Qinit`, using the preamble of `R/ctmle_glmnet.R` copied verbatim and cited by line. It rethrows unless the rebuilt `cv.res$best_k == length(lambdas)`. It then reports `results.all$est[best_k]` with `varDstar_origscale[best_k]/n`, the package's own rule. Per replicate, the runner emits `best_k`, `n_candidates` and `adapter_used` to a side artifact, `r-selection.csv` |
-| primary verdicts | framework defaults: bias equivalence (0.25 SD), plug-in coverage floor 0.90 and SE-ratio sanity 0.8-1.2 per implementation; paired mean difference 0.15 SD, RMSE ratio 1.10, coverage difference -0.025, calibration excess 0.05. Verdicts are over all replicates. One descriptive paired comparison over the non-adapter replicates of `binary_lasso` goes to `r-selection-summary.csv` and is cited through `claims.py`. It is not a verdict row (finding 4) |
-| property cells | Cross-fitted, bounded twins via `bounded_twin`, `q_bounds`, unstratified, `n_folds=5`, `selection_folds=3`, inner 2, default grid replaced by a 12-penalty user grid ending at 0 (cost). The cells are listed in the next table (finding 10). Seed block 16_100-16_400 (confirm unused) |
-| no rejection cells | the study has no type-I or power cell, because no test is licensed on these paths. The power-cell sizing rule is therefore not triggered. A rejection cell added in review needs a power cell whose exact-law power, from the declared contrast, efficiency SD and n, is computed in the pre-run design test and reaches the floor before the declaration commit |
-| MC error | Primary: bias SE about 7.6e-4 against a margin of 0.0054; coverage 99% half-width about 0.020 against the 0.90 floor. The paired-difference SD is measured on the smoke and recorded in the declaration (finding 18). Properties: 99% bias half-width about 0.074 SD (1,200 reps) and 0.091 SD (800) against 0.25 SD |
-| failure rule | Any failed or dropped replication, non-finite estimate, R error outside the adapter, or quirk-5 separation violation fails the run (framework) |
-| red-cell policy (declared before the run) | `reporting`. `F18` owns the coverage, SE and `selector_necessity` red cells, and its acceptance text names this study, as it names the two selector studies. A red paired row or a red double-robustness positive cell goes to a standing-record owner, `X16-sequence-reading`. That owner reads the cell first against quirks 2, 4 and 8 and the adapter rate. Its diagnostic is declared in the declaration commit, before the run. Budgets, margins, laws and sizes never move after a verdict is seen |
-| budget | Measured on the disposable smoke (10 replicates per cell, n as declared), Python and R separately (finding 18: R refits the default path for every try, so about `K^2/2 x (V + 2)` path fits per replicate). Written into the declaration. Non-control package fits: 7,600 (4 x 1,200 + 2 x 800 + 1 x 1,200); controls: 3,200 (cheap). The expected total is about 15-30 CPU-hours. If the smoke projects more than 40, the grid shrinks before the declaration commit; replicates and margins never shrink. Python and R phases never run together, and no fast suite runs beside the study |
+| record | name `C-TMLE candidate sequences`; slug `canonical-ctmle-sequences`; page `docs/technical-reference/method-evidence/c-tmle-candidate-sequences.md`; implementation `cleverly-ctmle-sequences`; reference `r-ctmle`; `Margins()` defaults; `publication_policy="reporting"`, declared before the run. New field `StudyRecord.paired_role="descriptive"` (3.4.2) |
+| reference | `ctmle` 0.1.2 at `18de559`; image from the `tests/canonical/ctmle_selector` context (unchanged Dockerfile); `Reference(mount_runner=True, build_context=..., runner_root=tests/canonical/ctmle_sequences, runner="run_ctmle_sequences.R", extra_files=("lambdas.csv", "make_r_folds.R", "r_folds.csv.gz"))`. The runner calls `glmnet.control(fdev = 0, devmax = 1)`: a declared adapter setting that runs the full path to `lambda_max * 1e-4` (finding 3, option a). It records `min(gbw$lambda)` for every full-sample and training-fold path |
+| laws and truth | two laws of one binary family, one per scenario (3.4.1). Each is a `DGP` (`family="binomial"`) in `canonical_ctmle_sequences.py`, `x16_lasso_law()` and `x16_learners_law()`, with the exact ATE from `DGP.truth()`. Own datasets through `draw_replicate` on this record. `SEED` 20261601 is kept (no run used it), so `r_folds.csv.gz`, which reads only the seeds and `n`, stays valid |
+| primary scenarios | `binary_lasso` on `x16_lasso_law`, `binary_learners` on `x16_learners_law`, estimand `ate`, n = 2,000, 800 replicates each. Covariates `W1` to `W4` |
+| outcome regression (both sides) | the main-terms GLM `Y ~ A + W1 + W2 + W3 + W4`. Package: `LogisticRegression(C=1e6)`. R: `glm(..., family = binomial())`. It omits the `A W3` term of both laws, so it is misspecified (3.4.1) |
+| `binary_lasso` | Package: `strategy="lasso", lambdas=STUDY_LAMBDAS["binary_lasso"] + (0,)`, in sample, `selection_folds=5`, `selection_inner_folds=2`, `penalty=False`, `g_bounds=(0.025, 0.975)`, unstratified (asserted). R: `ctmleGlmnet(lambdas=c(STUDY_LAMBDAS, 0), ctmletype=1, family="binomial", like_type="loglik", gbound=0.025, PEN=FALSE, V=5, folds=` the package's selection folds`, detailed=TRUE)` |
+| `binary_learners` (array path; orchestrator decision) | `make_r_folds.R` and `r_folds.csv.gz` are unchanged. **Package:** `strategy="learners"`, `selection_split=folds_R`, `treatment_candidates=[PropensityArrays(full, cv)]` at the four `LEARNER_LAMBDAS`, which are entries **2, 4, 16 and 19** of the `binary_learners` grid (N2; 3.4.1). `L1Logistic` computes the arrays: `full` on all rows, `cv` out of fold on `folds_R`. The terminal is `LogisticRegression(C=1e6)`. **R:** as rev 2.1: the seed check against `r_folds.csv.gz`, `build_gn_seq` with the README's `SL.glmnet_new` wrappers at the same penalties plus `SL.glm`, then `set.seed(s_r)` and `ctmleGeneral(..., folds=folds_R)`. Declared differences as rev 2.1. The runner asserts the quirk-5 separation per replicate |
+| grid | `lambdas.csv` gains a `scenario` column: 20 penalties for each scenario, by the rev 2.1 rule on that scenario's law (`top = 0.8 x` the 1st percentile of `lambda_max` over 50 design draws, log-spaced to `top/100`). `penalty_design` takes the law. The design test recomputes both grids |
+| primary rows | `REPLICATE_COLUMNS`, as rev 2.1. The package's `std_error`/`ci_*` are the plug-in diagnostic. R's are R's own plain `D*` variance: `var.psi` of the type-1 final step for `binary_lasso`, and `varDstar_origscale[best_k]/n` for `binary_learners`. R `initial_estimate` is the nonzero targeting witness: in the probe the GLM plug-in lies 0.78 and 4.42 C-TMLE standard deviations from the truth (`binary_lasso`, `binary_learners`; 3.4.1) |
+| type-1 adapter (S1) | The runner catches a `ctmleGlmnet` error only when **both** hold: the condition message contains the quirk-7 text `length of 'dimnames' [1] not equal to array extent` (confirmed by fact 6 of 3.5 before the declaration), and the rebuilt `cv.res$best_k == length(lambdas)`. Otherwise it rethrows, and the failure is a comparator failure under bound 0. `rebuild_type1` also runs on **every** replicate where `ctmleGlmnet` completes. The runner then asserts `rebuilt$cv.res$best_k == fit$best_k` and `identical(rebuilt$candidates$results.all$est, fit$candidates$results.all$est)`, and stops on a mismatch. The witness fixture applies the same cross-check on each search seed where `ctmleGlmnet` completed (`manifest.json` `search`), and `test_ctmle_sequence_witness.py` asserts the recorded agreement |
+| truth verdicts | framework defaults per implementation: bias equivalence (0.25 SD, 99% interval), plug-in coverage floor 0.90, SE-ratio sanity 0.8-1.2. Only the package's bias rows are gates with a pass claim (3.4.3). The coverage and SE-ratio rows and the R truth rows are published without a pass claim |
+| replay verdicts | 3.4.2. Gates, one per scenario |
+| paired rows | the framework's paired comparison of the selected estimates (mean difference 0.15 SD, RMSE ratio 1.10, coverage difference, calibration) is published with `paired_role="descriptive"`: it carries no `passed` column, and the red-cell ledger reads none of its rows. The descriptive non-adapter comparison in `r-selection-summary.csv` stays |
+| side artefacts (S2) | `r-selection.csv`, one row per R fit: `scenario`, `replicate`, `best_k`, `n_candidates`, `adapter_used`, `adapter_error_matched`, `rebuild_best_k`, `rebuild_agrees`, `path_min_lambda`, `path_min_lambda_fold_1..5`, and the package's `package_selected`, `package_final`, `package_accepted` (`;`-joined, 1-based) beside R's `r_accepted`. `r-selection-summary.csv`: the counts by scenario, the adapter rate, and the descriptive non-adapter pairing. `replay.csv` and `replay-summary.csv` (3.4.2). `property-selection.csv`: `property`, `cell`, `replicate`, `selected`, `final`, `n_candidates` for every lasso and learners property fit (S5) |
+| zero compared (S2) | `selection_summary` already returns `compared_replicates = 0` with NaN statistics. The `claims.py` citation renders that case as "no replicate compared" and prints no interval. The page labels the interval "conditional on `ctmleGlmnet` completing without the adapter". The adapter rate is published and not gated |
+| expected adapter rate (S2) | **close to every `binary_lasso` replicate.** On the rev 2.1 law R chose the last penalty on 10/10 probe replicates (one-sided 95% Clopper-Pearson lower bound 0.74), because quirk 2 drives R's cross-validated loss toward the end. The expected count of compared replicates is about 0 of 800, with a 95% upper bound of about 207. The rev 2.1 figure of one third read the package's cross-validated `selected` index, which is not R's quantity. The smoke measures the rate on the new law, and the declaration records it. The grid is not changed for it: it ends at 0, and penalties below `5.8e-4` add near-duplicate candidates |
+| property cells | Cross-fitted, `n_folds=5`, `selection_folds=3`, inner 2, unstratified, a 12-penalty user grid ending at 0, `q_bounds` on every two-arm cell. The cells are in the table below. Seed block 16_100-16_400 |
+| no rejection cells | as rev 2.1 |
+| MC error | Primary bias: half-width `2.576/sqrt(800) = 0.091` SD, so a cell passes when the estimated `|b| <= 0.159` SD. Property bias at 1,200 replicates: half-width 0.074 SD, pass when `|b| <= 0.176` SD, discriminated when `|b| >= 0.324` SD. 3.4.3 gives every pass probability and power |
+| failure rule | Any failed or dropped replication, non-finite estimate, R error outside the adapter, quirk-5 separation violation, rebuild disagreement, or coefficient-reconstruction mismatch (3.4.2) fails the run (framework). Per-replicate structural invariants of every package fit also fail the run: `len(path) == 21` (lasso) or `5` (learners), `labels` equal to the declared grid or entries, `selected == argmin(cv_risk)` (first minimum), and `final is None` exactly when `selected` is the last index (lasso) |
+| red-cell policy (declared before the run) | `reporting`. `F18` owns every coverage and SE-ratio red cell, of the truth rows and the property cells, and every `selector_necessity` red cell (S3). A red package bias row, a red replay gate, or a red double-robustness positive bias cell goes to `X16-sequence-reading`, which reads it first against quirks 2, 4 and 8, the flags of 3.4.2 and `r-selection.csv`. Budgets, margins, laws and sizes never move after a verdict is seen |
+| budget | measured on the disposable smoke (10 replicates per cell), Python and R separately. Rev 2.1 counted one `ctmleGlmnet` per lasso replicate, but the expected adapter rate is close to 1, so the rebuild already doubled most R lasso fits. Rev 2.2 adds one `stage2_glmnet` and one final step per lasso replicate (the package start), the coefficient output, the Python replay (about `K(K+1)/2 + K(K-1)/2 = 441` fluctuations per lasso replicate), one property cell (1,200 cheap fits), and the declaration-step power probe (3.4.1, 2,400 in-sample fits). Expected total about 1.3 x rev 2.1, that is 20-40 CPU-hours. If the smoke projects more than 50, the grids shrink to 15 penalties by the same rule before the declaration commit; replicates and margins never shrink. Python and R phases never run together, and no fast suite runs beside the study |
 | run | after every input settles (step 8), once, from a pushed `agent/beta-x16` HEAD (run guard) |
 
-Property cells (finding 10):
+#### 3.4.1 The laws, and their calibration
+
+Both primary laws draw `W1, ..., W4` independent `N(0, 1)`, a binary `A` and a binary `Y`. `W1` is
+an instrument: it enters `g` and not `Qbar`. `W3` is a confounder and an effect modifier. The main-terms
+GLM omits the `A W3` term, so the outcome regression is misspecified and every candidate's TMLE
+limit depends on how much of `W3` the mechanism carries.
+
+| law | `g(W)` | `Qbar(a, W)` | ATE |
+| --- | --- | --- | --- |
+| `x16_lasso_law` | `expit(-1.0 + 1.8 W1 + 0.8 W2 + 0.5 W3)` | `expit(-0.5 + 0.4 a + 0.8 W2 - 0.5 W3 + 2.0 a W3 + 0.5 W4)` | 0.08373 |
+| `x16_learners_law` | `expit(-1.2 + 1.2 W1 + 0.8 W2 + 1.0 W3)` | `expit(-0.5 + 0.4 a + 0.8 W2 - 1.5 W3 + 3.5 a W3 + 0.5 W4)` | 0.06623 |
+
+The ATE values are Monte Carlo means over 4,000,000 draws. The module reads `DGP.truth()`.
+
+**Calibration (2026-10-14, package at `67155f2`, disposable scripts outside the repository).**
+Population quantities use one draw of 200,000 rows. "SD" is the standard deviation at n = 2,000.
+
+| quantity | `x16_lasso_law` | `x16_learners_law` |
+| --- | --- | --- |
+| share of `g` outside `[0.025, 0.975]`; 1% and 99% quantiles of `g` | 0.106; 0.0032, 0.976 | 0.083; 0.0051, 0.947 |
+| first grid index (0-based) with a nonzero coefficient, min / median / max over 20 design draws | `W1` 0/0/0, `W2` 2/3/3, `W3` 4/5/6, `W4` 10/16/20 | `W1`, `W3` 0; `W2` 0/1/1; `W4` 9/13/20 |
+| GLM plug-in limit bias | 0.89 SD | 4.45 SD |
+| single-fluctuation TMLE limit of each candidate | 0.95 to 1.25 SD on indices 0-5, 0.06 at index 14, -0.02 at the end (spread 1.27 SD) | declared entries 2, 4, 16, 19: 3.35, 1.99, -0.01, -0.03 SD; terminal -0.04 SD (spread 3.39 SD) |
+| plain TMLE with the main-terms `g` (truncation bias) | -0.02 SD | -0.04 SD |
+
+Positivity is stressed but the estimand is identified: `g` lies in `(0, 1)` on the whole support,
+and the bounds bind on 8 to 11 percent of units. The `0.025` bounds are the R default.
+
+**Monte Carlo probe.** 1,200 replicates per law at n = 2,000, through the study's own estimator
+settings. Each mutation was computed on the same fits from the captured analysis-sample selector:
+"no final step" reports the selected candidate; "stuck at index 0" sets `selected = 0` and runs
+the final step from there; "no targeting" reports the GLM plug-in; "no sequence" reports plain TMLE
+with `treatment_learner`, the terminal. Bias is in each estimator's own empirical SD. Brackets give
+the Monte Carlo SE of the correct estimator's bias.
+
+| quantity | `binary_lasso` | `binary_learners` |
+| --- | --- | --- |
+| package C-TMLE: bias; SD | -0.011 (0.029); 0.0371 | -0.028 (0.029); 0.0334 |
+| `selected` | the last index in 574 of 1,200; index 0 in 140 | entry 2: 0; entry 4: 1; entry 16: 61; entry 19: 254; terminal: 884 |
+| final step | the last index in 578 of the 626 fits that ran it | none |
+| plug-in diagnostic: SE ratio; coverage | 0.881; 0.899 | 0.980; 0.941 |
+| mutant "no final step" | +0.266 | n/a |
+| mutant "stuck at index 0" | +0.059 (the final step from index 0 ends at the last index in 1,015 of 1,200) | +4.05 |
+| mutant "no targeting" | +1.07 | +5.26 |
+| mutant "no sequence" | -0.007; difference SD 0.093 | -0.030; difference SD 0.043 |
+
+Two structural facts follow, and the plan states them rather than hiding them:
+
+- **"No sequence" cannot move a truth gate on any law where the correct estimator passes its own.**
+  The C-TMLE1 final step returns to the unpenalized end on most fits, and the CV selects the
+  terminal on most `learners` fits. Plain TMLE with the terminal is then the same estimator in
+  distribution. A law where the two means differ by 0.19 SD would make one of them biased, and the
+  correct C-TMLE would fail its gate. The replay gates and the structural invariants catch it
+  (3.4.3).
+- **"Stuck at index 0" on `lasso` is repaired by the final step** (+0.059 SD). It is the same code
+  line as on `learners` (`selected = int(np.argmin(cv_risk))` in the selector fit), where it moves
+  the estimate by 4.05 SD. The `binary_learners` bias gate and the structural invariant catch it.
+
+**Why two laws.** One law cannot serve both strategies. A weak `W3` signal (`x16_lasso_law`) makes
+the CV stop early on many fits, so the final step matters (+0.27 SD), and the final step keeps the
+lasso estimate unbiased. On that law a `learners` fit without a final step keeps the early
+candidates' bias: candidates at 1.0 SD are chosen too often. A strong signal with a gap in the
+declared candidates (`x16_learners_law`, entries 2 and 4 at 3.35 and 1.99 SD, entries 16 and 19
+near 0) lets the CV reject the biased candidates (1 of 1,200 fits chose one). On such a strong signal
+the lasso CV already selects the end: on a strong-signal probe law (120 fits) "no final step"
+moved the estimate by 0.06 SD only.
+
+**Pre-run design tests** (`tests/unit/test_ctmle_sequences_design.py`, the `BIAS_FACTOR` style,
+deterministic, seeds declared):
+
+- `x16_lasso_law` at `N = 200,000`: the single-fluctuation limits of the 21 grid candidates spread
+  at least 1.0 SD at n = 2,000, and the GLM plug-in bias is at least 0.75 SD. `W3` enters at index
+  3 or later on at least 18 of 20 design draws.
+- `x16_learners_law` at `N = 200,000`: the limits at entries 2 and 4 are at least 3.0 and 1.5 SD;
+  the limits at entries 16 and 19 and at the terminal lie within 0.1 SD of 0.
+- Both laws: the share of `g` outside `[0.025, 0.975]` lies in `[0.05, 0.15]`.
+- A committed probe, `tests/canonical/ctmle_sequences/power_probe.py`, reruns the Monte Carlo probe
+  above on this record's `pilot` stream (`stream_seed(STUDY, "pilot", ...)`, disjoint from every
+  replicate) and writes `power-probe.csv` in the declaration step. A fast test reads that file,
+  recomputes the table of 3.4.3, and asserts that each gate's pass probability is at least 0.99 and
+  each power at least 0.8. If the pilot misses a floor, the law is revised and re-reviewed before
+  the declaration. It is never revised after a run.
+
+#### 3.4.2 The replay gates (B1 fix b)
+
+Quirk 2 still drives R's CV to the end, so the selected estimates are not comparable. The replay
+compares what both sides compute identically: the full-sample construction and the final step, on
+R's own propensity columns and R's own initial `Q`.
+
+**What R emits.** New `REFERENCE_COLUMNS` after the rev 2.1 columns. A vector is one string, its
+values printed with `sprintf("%.17g")` and joined by `;`. `extra_artifacts` expands them into
+`replay.csv` and drops them from the replicate rows.
+
+| column | scenario | content |
+| --- | --- | --- |
+| `adapter_error_matched` | lasso | 1 when the caught message held the quirk-7 text |
+| `rebuild_best_k`, `rebuild_agrees` | lasso | the S1 cross-check |
+| `q_coef` | both | `coef(glm)`: intercept, `A`, `W1..W4` |
+| `g_coef` | both | lasso: `coef(gbw, s = lambdas)` of the full-sample default path that the construction reads (`functions_glmnet.R:132-135`), 21 x 5 values, candidate-major. Learners: `coef(fit$object)` of the four `SL.glmnet_new` full fits, then `coef` of the `SL.glm` full fit, 5 x 5 values |
+| `r_accepted` | both | the accepted candidates, 1-based. Lasso: the grid positions of `candidates$candidates$lambdas`, by exact equality. Learners: matched by column, as the fixture does |
+| `cand_est`, `cand_loss` | both | `candidates$results.all$est` and `$likelihood`, one per candidate |
+| `final_r_start`, `final_r_coef`, `final_r_loss`, `final_r_index`, `final_r_est` | lasso | R's own type-1 final step from `best_k`: the start, `coef(glmnet_remain)` (one row per remaining penalty), `tmle_loss`, `ind_final` as a 1-based grid index, and `res[[1]]`. NA when `best_k` is the last index |
+| `final_pkg_start`, `final_pkg_coef`, `final_pkg_loss`, `final_pkg_index`, `final_pkg_est` | lasso | the same from the package's own `selected` index. The sample frame sent to R gains a `package_selected` column, as it carries `selection_fold`. R runs `ctmle:::stage2_glmnet(..., best_k = package_selected)` and the `finalTMLE` block of `ctmle_glmnet.R:248-327`, copied verbatim and cited by line. NA when the package selected the last index |
+
+The runner asserts per replicate that `plogis(cbind(1, W) %*% coef)` reproduces the arrays R used
+to `1e-12`: `predict(gbw, s = lambdas)`, `gn_candidates`, `gn_remain` and the `glm` fitted values.
+A mismatch fails the run. The replay therefore feeds the package R's arrays, as the witness
+fixture does, without writing 21 columns of 2,000 rows per replicate.
+
+**What the package computes.** A new module, `tests/studies/ctmle_sequence_replay.py`, built on
+`tests/canonical/ctmle_sequence_witness/harness.py`:
+
+- `harness.FixedLogit(coef)` (new): a scikit-learn estimator whose `fit` stores nothing and whose
+  predictions are `expit(coef . [1, x])`. It serves as the outcome learner with `q_coef`, and as the
+  `binary_learners` terminal with the `SL.glm` coefficients.
+- `harness.selector(frame, outcome_learner=..., treatment_candidates=..., treatment_learner=...)`
+  (generalized from the fixture's `selector`): the analysis-sample `_Selector` of a fit with
+  `penalty=True`, `loss="loglik"`, `alpha=0.995`, `g_bounds=(0.025, 0.975)`, which matches R's
+  always-penalized construction criterion (1.3; the fixture's convention).
+- `binary_lasso`: `harness.indexed_path(chooser, columns)` on the 21 reconstructed columns gives
+  `Path.accepted`, `Path.estimates` and `Path.likelihoods(y)`. `harness.final_candidate(chooser, path,
+  columns, final_columns, start)` runs the final step from each emitted start. A spy on
+  `_fluctuate`, as in `indexed_path`, records the option losses.
+- `binary_learners`: the public fit, `CTMLE(strategy="learners", treatment_candidates=[PropensityArrays(full=g_k, cv=g_k) for the four R columns], treatment_learner=FixedLogit(SL.glm coefficients), outcome_learner=FixedLogit(q_coef), ...)`, captured with `harness._captured`. It runs `indexed_propensities`, the terminal append and `_indexed_path` as the study fit does. Accepted indices come from `CTMLESelection.n_steps`, losses from `train_loss`, and estimates from the captured path.
+- `harness.smallest_margin(path)` and `harness.interior(path)` give the two flags below.
+
+**Flags.** A replicate is flagged, and left out of the exact comparison, when either holds:
+
+| flag | rule | why |
+| --- | --- | --- |
+| `near_tie` | a deciding score gap below `MARGIN = 100 x 1e-8` of the round's best score, on the package path | R's `glm` tolerance can flip a decision there (the fixture's screen) |
+| `clip` | any targeted `Q` outside `(0.005, 0.995)`, on either side | R bounds only accepted updates, so a clip that binds is a declared seam (finding 7) |
+
+**Gate (per scenario).** On every unflagged replicate: accepted indices identical; every
+candidate estimate and loss within the fixture tolerance (`GLM_TOLERANCE = 1e-6`, applied as
+`test_ctmle_sequence_witness.py` applies it); for each emitted final-step start, the final index
+identical and the final estimate and every option loss within `1e-6`. The gate also needs at least
+400 unflagged replicates per scenario and, for `binary_lasso`, at least 100 final-step comparisons.
+The probe expects about 626 package starts below the last index per 1,200 fits, so about 417 of
+800. `replay-summary.csv` records the counts, the flag counts and the largest gap of each kind. A
+fast test recomputes the verdict from `replay.csv`.
+
+The witness fixture measured its largest estimate gap at 1.3e-8 against 1e-6, and its final-step
+gap at 4.3e-9. The smoke must show every unflagged gap below 1e-7 and record the flag rate; if
+either fails, the plan is revised and re-reviewed before the declaration.
+
+#### 3.4.3 Pass probability and power
+
+Pass probabilities use the probe's bias `b` (own SD) and the normal approximation to the bias
+interval: `P(pass) = Phi((t - b)/s) - Phi((-t - b)/s)`, with `s = 1/sqrt(R)` and `t = 0.25 - 2.576 s`.
+Power is `1 - P(pass)` for a mutant. Each probe bias carries a Monte Carlo SE of 0.029 (1,200
+replicates) or 0.050 (400); the column "at the 95% bound" moves `b` by 1.96 SE toward failure.
+
+| gate | role | input | P(pass) when correct | at the 95% bound |
+| --- | --- | --- | --- | --- |
+| `binary_lasso` package bias | gate | -0.011 | 0.99998 | 0.995 |
+| `binary_learners` package bias | gate | -0.028 | 0.99989 | 0.982 |
+| replay, each scenario | gate | deterministic; fixture gap 1.3e-8 against 1e-6 | about 1 | n/a |
+| structural invariants | failure rule | definitional | 1 | n/a |
+| `double_robustness/lasso_outcome_correct` | gate | -0.042 (1,200 probe fits) | 0.99999 | 0.996 |
+| `double_robustness/learners_outcome_correct` | gate | -0.043 (1,200) | 0.99999 | 0.996 |
+| `double_robustness/lasso_treatment_correct`, `learners_treatment_correct` | gate | TMLE stand-in -0.075 (design review) | 0.99976 each | 0.991 |
+| `double_robustness/both_wrong_lasso`, `both_wrong_learners` (discriminated) | control gate | 4.48, 4.27 (400 probe fits each) | 1.0000 | 1.0000 |
+| `selector_necessity/empty_control` (discriminated) | control gate | precedent 5.81 | 1.0000 | 1.0000 |
+| `selector_necessity` RMSE ratio, bootstrap 99% upper bound `<= 0.50` (S3, N3) | gate | precedent 0.241, bound about 0.26 | about 1 | about 1 |
+| `multi_arm/lasso_treatment_correct` | gate | stand-in: `multi_arm_tmle3` `double_robustness/treatment_correct`, 0.005 at n = 2,000 (the lasso cell reported the unpenalized end on 12 of 12 smoke seeds) | 1.0000 | 1.0000 |
+| `multi_arm/empty_control` (discriminated) | control gate | stand-in: `multi_arm_tmle3` `both_wrong`, 1.95 SD at n = 1,000, about 2.76 at 2,000 | 1.0000 | 1.0000 |
+| **family of gates** | | product | **0.9993** | 0.95 |
+
+The design-time pilot (3.4.1) replaces each probe input with the pilot's own estimate and must
+reproduce a family value of at least 0.99 at the point estimates.
+
+Rows published without a pass claim: every coverage and SE-ratio row (F18; probe on
+`binary_lasso`: coverage 0.899, SE ratio 0.881, so a red coverage row is expected there), the R
+truth rows, the descriptive paired rows, the adapter rate, and both `selector_necessity` positive
+cells. `selector_necessity/learners_collaborative` is a declared expected red: the binary selector
+precedent bias is 0.217 SD, so it passes with probability 0.05. `lasso_collaborative` has no
+precedent. Its final step ends at the unpenalized, correctly specified mechanism on most fits, so
+its bias can fall inside the margin. Either outcome is published, and F18 owns a red.
+
+| mutation (code edit) | gate that catches it | effect | power at the declared size |
+| --- | --- | --- | --- |
+| no targeting (`_fluctuate` returns its initial fit) | package bias, both scenarios; replay estimates | +1.07 and +5.26 SD | 1.0000 |
+| no final step (`final_step` returns `None`) | `binary_lasso` package bias; replay final step | +0.266 SD; any start below the last index | 0.9988 (0.92 at the 95% bound); replay about 1 |
+| stuck at index 0 (`selected = 0`) | `binary_learners` package bias; structural invariant `selected == argmin(cv_risk)` | +4.05 SD (lasso +0.059, repaired by the final step) | 1.0000 |
+| no sequence (`indexed_propensities` returns only the terminal) | replay path length and estimates (`binary_learners`); structural invariant `len(path)` (both) | path of 1 against 5 or 21 | about 1 (deterministic) |
+| selector ignores the outcome learner and ends at main terms (B2) | `double_robustness/*_outcome_correct` bias | 3.70 SD (witness below) | 1.0000 |
+
+Property cells (finding 10; B2, S3, S5):
 
 | family / cell | role | law | learners | n, reps |
 | --- | --- | --- | --- | --- |
-| `double_robustness/lasso_outcome_correct` | positive | a bounded twin whose outcome regression the declared outcome learner specifies correctly, and whose propensity is not main-terms logistic in the covariates (for example `nonlinear_dgp`'s `nonlinear_logit` propensity, or `linear_dgp` with a `W1*W2` logit term). The design test checks both: the outcome learner's limit at n = 1e5, and the main-terms logistic projection's KL gap above a declared floor. So the whole lasso path is misspecified | correct outcome learner | 700, 1,200 |
+| `double_robustness/lasso_outcome_correct` | positive | `outcome_correct_dgp()` (B2, below) | the correct outcome learner: a pipeline that appends `f = tanh(W1) tanh(W2)` and fits `QuasiBinomialGLM` | 700, 1,200 |
 | `double_robustness/lasso_treatment_correct` | positive | linear law (main-terms logistic `g`) | `DummyRegressor` outcome | 2,000, 1,200 |
-| `double_robustness/learners_outcome_correct` | positive | the `lasso_outcome_correct` law | correct outcome; misspecified declared learners (column-selecting pipelines on W1, then W1+W2) and a misspecified terminal (main-terms logistic) | 700, 1,200 |
+| `double_robustness/learners_outcome_correct` | positive | `outcome_correct_dgp()` | the correct outcome learner; declared learners on `W2`, then `W1`; terminal main-terms logistic (all misspecified) | 700, 1,200 |
 | `double_robustness/learners_treatment_correct` | positive | linear law | `DummyRegressor` outcome; declared learners as above; terminal main-terms logistic (correct) | 2,000, 1,200 |
-| `double_robustness/both_wrong` | control | the `lasso_outcome_correct` law | `discrete` `((),)`, `DummyRegressor` | 700, 1,200 |
+| `double_robustness/both_wrong_lasso` | control | `outcome_correct_dgp()` | `strategy="lasso"`, `DummyRegressor` outcome | 700, 1,200 |
+| `double_robustness/both_wrong_learners` | control | `outcome_correct_dgp()` | `strategy="learners"` with the declared learners, `DummyRegressor` outcome | 700, 1,200 |
 | `selector_necessity/lasso_collaborative`, `selector_necessity/learners_collaborative` | positive | instrument law | `DummyRegressor` | 1,500, 800 |
 | `selector_necessity/empty_control` | control | the same seed block | `discrete` `((),)` | 1,500, 800 |
-| `multi_arm/lasso_treatment_correct` | positive | `multi_arm_common.law()`, the robustness law. The design test reports its truncation share at `g_bounds` | `DummyRegressor`, multinomial lasso | 2,000, 1,200 |
+| `multi_arm/lasso_treatment_correct` | positive | `multi_arm_common.law()`. The design test reports its truncation share at `g_bounds` | `DummyRegressor`, multinomial lasso | 2,000, 1,200 |
 | `multi_arm/empty_control` | control | the same law | `discrete` `((),)` | 2,000, 1,200 |
 
-The necessity family uses the binary selector constant RMSE ratio `<= 0.50` for each collaborative
-cell against the control. The multi-arm family has no RMSE clause. Its control must be
-discriminated. The multi-arm selector's 0.80 constant does not apply, because there is no multi-arm
-necessity cell.
+**B2, the outcome-correct law.** `outcome_correct_dgp()` keeps the bounded linear law's outcome
+terms and the linear law's propensity coefficients, bounds `g` to `[0.05, 0.95]` as
+`nonlinear_dgp` does, and adds one bounded interaction, `f = tanh(W1) tanh(W2)`, to both:
 
-### 3.5 `glmnet` facts the R smoke must confirm before the declaration
+- `g(W) = 0.05 + 0.90 expit(0.3 W1 - 0.2 W2 + 0.1 W3 + 2.0 f)`, in `[0.069, 0.904]` on the sample;
+- `Qbar(a, W) = expit(-0.15 + 0.45 a + 0.30 (W1 + 0.5 W2 - 0.8 W3 + 0.4 W4) + 0.8 f)`;
+- `Y ~ Beta(20 m, 20 (1 - m))`, the concentration of the bounded null law. The mean lies in
+  `(0.088, 0.955)` on 200,000 sampled rows, so the smallest beta shape is 0.89. ATE 0.10521.
 
-The reviewer recalled these facts from the `glmnet` sources, and no R was run. The R smoke prints
-each one, and the declaration commit quotes the output.
+`QuasiBinomialGLM` on `(A, W1..W4, f)` specifies `Qbar` exactly. No candidate on either path reads
+`f`, so every candidate mechanism is misspecified. Calibration (n = 700 SDs, 400,000 rows):
+
+| quantity | value |
+| --- | --- |
+| TMLE, constant `Q`, main-terms logistic `g` (the lasso end; the review's failure mode) | 3.70 SD |
+| the same with intercept-only `g`; with `g` on `W1` | 4.09 SD; 2.90 SD |
+| TMLE, true `Q`, main-terms `g` | -0.046 SD |
+| control law, the same witness with the `2.0 f` term removed from `g` | 0.009 SD |
+| package cells (1,200 fits): `lasso_outcome_correct`; `learners_outcome_correct` | -0.042; -0.043 (MC SE 0.029). Lasso `selected = 0` in 928, final step at the end in 660 and at index 1 in 272 |
+| package cells (400 fits): `both_wrong_lasso`; `both_wrong_learners` | 4.48; 4.27 |
+
+The KL test and `MINIMUM_PROJECTION_KL` are removed. Their replacement, in the `BIAS_FACTOR` style:
+`test_the_main_terms_projection_is_biased_without_the_outcome_learner` fits TMLE with
+`DummyRegressor` and main-terms `LogisticRegression` at `N = 200,000` and asserts a standardized
+bias of at least 1.0 SD at n = 700. Its mutation control fits the same witness on the law without
+the `f` term in `g` and asserts less than 0.25 SD. The outcome-learner limit test stays, on the new
+pipeline. The both-wrong cells replace the rev 2.1 `discrete ((),)` control, so each control fits
+the strategy under test.
+
+The necessity family uses the binary selector constant RMSE ratio `<= 0.50` for each
+collaborative cell against the control. Rev 2.2 gates its **paired bootstrap 99% upper bound**
+(10,000 resamples of the replicate index, `Margins.bootstrap_replicates`, this record's resampling
+stream), not the point ratio (S3, N3). The control row's `rmse_ratio` is NaN, not the definitional
+1.0. The multi-arm family has no RMSE clause, and its control must be discriminated.
+
+**Multi-arm claim (S5).** `multi_arm/lasso_treatment_correct` reported the unpenalized end on 12 of
+12 smoke seeds (implementation review, NIT 15). The cell therefore shows that the multinomial lasso
+path reaches and reports its correctly specified end, and that the estimate is then unbiased. It
+does not test interior selection at three arms. The page says so, and `property-selection.csv`
+publishes the `selected` and `final` distribution of every lasso and learners property cell.
+
+### 3.5 `glmnet` and `ctmle` facts the R smoke must confirm before the declaration
+
+The reviewer recalled these facts from the sources, and no R was run. The R smoke prints each one,
+and the declaration commit quotes the output.
 
 1. Accuracy at `thresh=1e-14` against a tighter run (the measured self-gap of 3.2).
 2. `predict(s=)` clamps below the path minimum, so `s=0` returns the minimum's coefficients.
 3. The default path stops early under the default `glmnet.control`, and with
-   `glmnet.control(fdev = 0, devmax = 1)` it reaches 100 values. Record `min(lambda)` on the study
-   law, full sample and training folds.
+   `glmnet.control(fdev = 0, devmax = 1)` it reaches 100 values. Record `min(lambda)` on both
+   laws, full sample and training folds.
 4. `glmnet(x, A)$lambda[1]` equals the `lambda_max` formula (the `fix.lam` first value) to 1e-10.
 5. Multinomial `ungrouped` predictions match the symmetric objective, and recentring leaves
    predictions unchanged.
-6. `ctmleGlmnet` type 1 errors when `best_k` is the last penalty. Record the error text, for the
-   adapter's catch.
+6. `ctmleGlmnet` type 1 errors when `best_k` is the last penalty. Record the exact error text. The
+   adapter matches `length of 'dimnames' [1] not equal to array extent`; if the text differs, the
+   declaration uses the recorded text and the change is re-reviewed.
 7. No RNG call runs between `set.seed(s_r)` and `functions_general.R:287`. Check with `trace`.
-8. The adapter rate per scenario, and the paired-difference SD.
+8. The adapter rate per scenario, the paired-difference SD, and the replay flag rates.
+9. `coef(gbw, s = lambdas)` reproduces `predict(gbw, s = lambdas)` to 1e-12 under the clamp and the
+   interpolation; `coef(fit$object)` reproduces each `SL.glmnet_new` and `SL.glm` column.
+10. `rebuild_type1` agrees exactly with `ctmleGlmnet` on every smoke replicate that completes, and
+    on the witness seeds that completed.
 
 If a fact fails, the plan's affected rule is revised and re-reviewed before the declaration.
 
@@ -531,13 +782,38 @@ If a fact fails, the plan's affected rule is revised and re-reviewed before the 
    result.
 5. Write the study modules, the R runner, `make_r_folds.R`, the `lambdas.csv` design test, the
    registry entry and the `descriptions.py` keys, and leave the generated blocks of the new page
-   empty.
+   empty. Rev 2.2 rework of the modules at `67155f2`:
+   - `canonical_ctmle_sequences.py`: `x16_lasso_law()`, `x16_learners_law()`, per-scenario grids
+     (`lambdas.csv` with a `scenario` column), `LEARNER_ENTRIES = (2, 4, 16, 19)`, covariates
+     `W1..W4`, the `package_selected` sample column, the structural invariants, the new
+     `REFERENCE_COLUMNS`, `replay.csv`, `replay-summary.csv`, the wider `r-selection.csv`, and
+     `paired_role="descriptive"`.
+   - `tests/studies/evidence/`: the `StudyRecord.paired_role` field, read by `comparison.py` and
+     `red_cells.py`, with a unit test that a descriptive paired row has no `passed` column and no
+     ledger row. The `claims.py` citation of `r-selection-summary.csv` with 0 compared replicates.
+   - `tests/studies/ctmle_sequence_replay.py` and the `harness.py` generalization (`FixedLogit`,
+     `selector(...)` keywords, the option-loss spy) of 3.4.2, with a fast test that recomputes the
+     replay verdict from `replay.csv`.
+   - `run_ctmle_sequences.R`: the S1 adapter rule and cross-check, the coefficient columns, the
+     reconstruction assertion, and the final step from `package_selected` (3.4.2).
+   - `witness.R` and `regenerate.py`: the rebuild cross-check on each search seed where
+     `ctmleGlmnet` completed, recorded in `manifest.json`, and asserted in
+     `test_ctmle_sequence_witness.py`.
+   - `ctmle_sequence_properties.py`: `outcome_correct_dgp()` (B2), the correct-outcome pipeline,
+     `both_wrong_lasso` and `both_wrong_learners`, the bootstrap RMSE bound, NaN for the control's
+     `rmse_ratio`, and `property-selection.csv`.
+   - `test_ctmle_sequences_design.py`: the law tests of 3.4.1, the B2 bias witness and its control
+     in place of the KL tests, and the `power-probe.csv` test.
+   - Fix N1 in the README and on the page: the package's "selected" index is the CV-selected index.
+   Then:
+   - Run `power_probe.py` on the pilot stream. Stop and re-review if a floor of 3.4.3 fails.
    - Run the disposable smoke outside the artifact directory.
    - Confirm the facts of 3.5.
-   - Measure the Python and R budgets, the adapter rate and the paired-difference SD.
-6. Make the declaration commit: the grid, `r_folds.csv.gz`, the cells, sizes, seeds and budget, the
-   policy, the owners, the `X16-sequence-reading` diagnostic, and the 3.5 outputs. Push
-   `agent/beta-x16`.
+   - Measure the Python and R budgets, the adapter rate, the replay flag rates and gaps, and the
+     paired-difference SD.
+6. Make the declaration commit: both grids, `r_folds.csv.gz`, `power-probe.csv`, the laws, cells,
+   sizes, seeds and budget, the policy, the owners, the `X16-sequence-reading` diagnostic, the
+   declared expected reds of 3.4.3, and the 3.5 outputs. Push `agent/beta-x16`.
 7. Update the docs (all STE). Check every locator against the published versions: C-LASSO
    *SMMR* 28(4), Ju-Gruber *SMMR* 28(2), Ju-Schwab-van der Laan *SMMR* 28(6). Keep the arXiv
    locators only where no published version exists, which may be true of 1804.00102.
@@ -550,10 +826,22 @@ If a fact fails, the plan's affected rule is revised and re-reviewed before the 
    - `user-guide/methods-learners.md`, including the public `lambda_CV` recipe.
    - `technical-reference/index.md`.
    - `method-benchmarking.md`: the ctmle entry points in its survey.
+   - `method-evidence/c-tmle-candidate-sequences.md` (S4, S5): the "What was compared" table for
+     two laws and four covariates; the replay gates; the descriptive paired rows. Limitations gains
+     three rows. (1) "A green coverage or SE-ratio row says nothing about F18. Where the outcome
+     model is correct, Ju et al. (2018) Lemma 2 gives `Delta(P1) = 0`, so coverage holds
+     conditionally on the outcome fit and its limit, which F18's reopening condition excludes.
+     Where the outcome model is wrong, one law's coverage bounds no remainder term." (2) "The
+     multi-arm lasso cell tests the unpenalized end of the path, which it reported on every smoke
+     seed. It does not test interior selection at three arms." (3) "On these laws the lasso final
+     step returns to the unpenalized end on most fits, so the lasso estimate and plain TMLE are
+     close in distribution. The replay gates, not the truth gates, show that the sequence is
+     built as R builds it."
    - The docstrings, in numpydoc form. `CollaborativeTMLEMethod` is on the example spine.
 8. Run the study once: `python -m tests.canonical.ctmle_sequences.regenerate`. Then:
    - fill the evidence page's generated blocks (`python -m tests.studies.evidence.document`), with
-     measured values through `claims.py`, including the adapter count;
+     measured values through `claims.py`, including the adapter count, the replay counts and the
+     `property-selection.csv` distributions;
    - update `evidence.md` and add the `validation-grid.md` row;
    - regenerate the red-cell ledger (`python -m tests.studies.evidence.red_cells`) and update the
      owners table.
@@ -625,9 +913,11 @@ result: an algorithm that defines the type-2 sequence and its fluctuation.
 | Q5 | paired construction: `penalty=False` against `PEN=FALSE` with R's always-on construction penalty | the selector study's declared convention. The fixture checks the penalized construction exactly |
 | Q6 | SL-C-TMLE (Ju et al. 2019, Algorithm 4) | out. It is not a comparator feature, and no shipped refusal covers it. No row |
 | R1 | runtime: `O(K^2)` fluctuations per layer | warm-started paths, cache per tag, the fluctuation-count test, small grids in tests and cells, the smoke-measured budget |
-| R2 | R's CV leak (quirk 2) makes the type-1 adapter common | adapter rate measured on the smoke; verdicts over all replicates plus a descriptive non-adapter comparison; `X16-sequence-reading` declared before the run |
+| R2 | R's CV leak (quirk 2) makes the type-1 adapter close to universal, so the selected estimates are not comparable | rev 2.2: the selected-estimate pairing is descriptive; the replay gates compare the construction and the final step on identical inputs (3.4.2); the adapter rate is published and not gated; `X16-sequence-reading` declared before the run |
 | R3 | merge conflicts with X17 in `ctmle.py` and `_inference_status.py` | start after X17 and X29 merge; pins first |
-| R4 | the `selector_necessity` cells may be red, as in both selector studies (standardized bias 0.217 there, margin 0.25) | F18 ownership declared before the run |
+| R4 | the `selector_necessity` positive cells may be red, as in both selector studies (standardized bias 0.217 there, margin 0.25) | rev 2.2: `learners_collaborative` is a declared expected red (pass probability 0.05); `lasso_collaborative` has no pass claim; F18 owns both, because a point bias of this size is the selection term `Delta(P1)` that F18's acceptance asks a result to account for. The RMSE leg is gated on its bootstrap upper bound |
+| R6 | the replay flags (`near_tie`, `clip`) leave too few unflagged replicates, or a seam appears in unflagged ones | the smoke records the flag rates and the largest gaps; the gate needs 400 unflagged replicates per scenario; a smoke gap above 1e-7 stops the declaration for re-review |
+| R7 | the calibrated laws were tuned on disposable seeds | the pilot stream reruns the probe in the declaration step, and a fast test asserts every floor of 3.4.3 from `power-probe.csv` before the run. No law moves after the run |
 | R5 | a reviewer-recalled `glmnet` fact is wrong | 3.5 confirms each fact before the declaration, and any change is re-reviewed |
 
 ---
@@ -684,3 +974,31 @@ remainder `R2`. The `lasso` and `learners` curves are withheld (`working_mechani
 the screen rates them "unclear", like the audit's selector row. No detecting cell is needed,
 because no interval ships on those paths. The only action is the F18 reopening sentence in
 checklist 9.
+
+## Design review disposition (rev 2.2)
+
+`reviews/x16/design-review.md`, at `67155f2`. Every finding is adopted. Numbers are from the
+calibration of 3.4.1 unless the row says otherwise.
+
+| finding | resolution | where |
+| --- | --- | --- |
+| B1 (a) | Two primary laws with the misspecified main-terms GLM (it omits `A W3`), the instrument `W1` and the confounder `W3`, which enters the lasso path at index 4 to 6 on `x16_lasso_law`. Positivity: 8 to 11 percent of `g` outside the bounds; `g` stays in `(0, 1)`. Per-candidate limits spread 1.27 SD (`x16_lasso_law`) and 3.39 SD (`x16_learners_law`), asserted by design tests. Probe (1,200 fits per law): correct bias -0.011 and -0.028 SD; "no final step" +0.266 SD (power 0.9988), "stuck at index 0" +4.05 SD on `learners` (power 1), "no targeting" +1.07 and +5.26 SD (power 1). "No sequence" cannot move a truth gate when the correct estimator passes its own (3.4.1), so the replay and the structural invariants carry it (power about 1). A committed pilot probe reproduces the table before the run | 3.4, 3.4.1, 3.4.3 |
+| B1 (b) | Replay gates per replicate: accepted indices exact; candidate estimates and losses, the final step from R's `best_k` and from the package's `selected`, at the fixture's `1e-6`; construction criterion matched to R's always-penalized one. R emits `q_coef`, `g_coef`, `r_accepted`, `cand_est`, `cand_loss` and the `final_r_*`/`final_pkg_*` blocks; the package side is `ctmle_sequence_replay.py` over `harness.selector`, `indexed_path`, `final_candidate`, `FixedLogit`, `smallest_margin` and `interior`. The selected-estimate pairing is descriptive (`paired_role="descriptive"`) | 3.4, 3.4.2 |
+| B2 | New `outcome_correct_dgp()` with `f = tanh(W1) tanh(W2)` in both nuisances: constant `Q` with main-terms `g` leaves 3.70 SD at n = 700 (floor 1.0). The KL test becomes a bias witness with a no-`f` control (0.009 SD). Both-wrong controls are `both_wrong_lasso` and `both_wrong_learners` with `DummyRegressor` (4.48 and 4.27 SD, discriminated with power 1). Outcome-correct cells: -0.042 and -0.043 SD (pass 0.99999) | 3.4.3 |
+| S1 | The adapter needs the quirk-7 error text and the rebuilt last index. `rebuild_type1` runs on every completed replicate and on the completed witness seeds, and must agree exactly | 3.4, 3.5 facts 6 and 10, checklist 5 |
+| S2 | Expected adapter rate restated: close to every `binary_lasso` replicate (probe 10/10; about 0 of 800 compared, 95% upper bound about 207). `r-selection.csv` carries the package's `selected`, `final` and accepted indices beside R's `best_k`. `claims.py` renders 0 compared replicates; the interval is labelled conditional; the rate is published and not gated | 3.4 |
+| S3 | `learners_collaborative` is a declared expected red at the precedent 0.217 SD (pass probability 0.05); `lasso_collaborative` has no pass claim. The RMSE leg gates its paired bootstrap 99% upper bound (precedent 0.241). F18 keeps both, with the reason stated in R4 | 3.4.3, R4 |
+| S4 | Limitations text on the evidence page: green coverage and SE rows say nothing about F18 | checklist 7 |
+| S5 | `property-selection.csv` publishes `selected` and `final`; the multi-arm claim is limited to the unpenalized end | 3.4.3, checklist 7 |
+| N1 | "selects the penalty 0" becomes "CV-selected" in the README and on the page | checklist 5 |
+| N2 | `LEARNER_ENTRIES = (2, 4, 16, 19)` on the `x16_learners_law` grid: limits 3.35, 1.99, -0.01, -0.03 SD | 3.4, 3.4.1 |
+| N3 | The RMSE clause gets a Monte Carlo bound; the control's `rmse_ratio` is NaN | 3.4.3 |
+
+Two points stay open, and the plan states them rather than claiming more:
+
+- The family pass probability is 0.9993 at the probe's point estimates and about 0.95 if every
+  input sits at its 95% Monte Carlo bound. The pilot (3.4.1) re-estimates it on the record's own
+  stream before the declaration.
+- The multi-arm and treatment-correct inputs are stand-ins (a TMLE at the lasso end), not probes
+  of the cells themselves. The smoke reports each cell's bias before the declaration.
+
