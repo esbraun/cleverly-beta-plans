@@ -1,0 +1,59 @@
+union-bound shares: discrimination 0.999; each sized instrument 0.983667; primary clause 0.991833; IPSI family (F = 3) 0.994556; SDR family (F = 6) 0.997278; C6 0.995917; study failure bound 0.050000
+bias_pass at 2,400: {0.1: 1.0, 0.12: 0.99993, 0.13: 0.99952, 0.15: 0.98991, 0.18: 0.8033, 0.2: 0.44973, 0.25: 0.005}
+--- IPSI primary, 2 scenarios x 15 cells, pilot 2000, share 0.991833
+  every cell unbiased, 20,000 sims: P(fire) 0.0000; P(outlier flagged) 0.0003; P(quiet and red at 2,400) 0.0000
+  common bias 0.05: P(fire) 0.0015; P(outlier flagged) 0.0010; P(quiet and red at 2,400) 0.0000
+  common bias 0.08: P(fire) 0.0605; P(outlier flagged) 0.0010; P(quiet and red at 2,400) 0.0000
+  common bias 0.10: P(fire) 0.3405; P(outlier flagged) 0.0010; P(quiet and red at 2,400) 0.0000
+  common bias 0.12: P(fire) 0.8565; P(outlier flagged) 0.0010; P(quiet and red at 2,400) 0.0003
+  common bias 0.15: P(fire) 1.0000; P(outlier flagged) 0.0010; P(quiet and red at 2,400) 0.0000
+  one cell at 0.10: P(fire) 0.1340; P(outlier flagged) 0.7545; P(quiet and red at 2,400) 0.0000
+  one cell at 0.12: P(fire) 0.3915; P(outlier flagged) 0.9085; P(quiet and red at 2,400) 0.0000
+  one cell at 0.13: P(fire) 0.5710; P(outlier flagged) 0.9575; P(quiet and red at 2,400) 0.0002
+  one cell at 0.15: P(fire) 0.8635; P(outlier flagged) 0.9895; P(quiet and red at 2,400) 0.0014
+  one cell at 0.18: P(fire) 0.9935; P(outlier flagged) 1.0000; P(quiet and red at 2,400) 0.0013
+  one cell at 0.20: P(fire) 1.0000; P(outlier flagged) 1.0000; P(quiet and red at 2,400) 0.0000
+  one cell at 0.25: P(fire) 1.0000; P(outlier flagged) 1.0000; P(quiet and red at 2,400) 0.0000
+  two correlated cells at 0.20: P(fire) 0.9995; P(outlier flagged) 0.9840; P(quiet and red at 2,400) 0.0005
+--- SDR primary, 2 scenarios x 13 cells, pilot 2000, share 0.991833
+  every cell unbiased, 20,000 sims: P(fire) 0.0000; P(outlier flagged) 0.0009; P(quiet and red at 2,400) 0.0000
+  common bias 0.05: P(fire) 0.0015; P(outlier flagged) 0.0015; P(quiet and red at 2,400) 0.0000
+  common bias 0.08: P(fire) 0.0555; P(outlier flagged) 0.0015; P(quiet and red at 2,400) 0.0000
+  common bias 0.10: P(fire) 0.2860; P(outlier flagged) 0.0015; P(quiet and red at 2,400) 0.0000
+  common bias 0.12: P(fire) 0.7780; P(outlier flagged) 0.0015; P(quiet and red at 2,400) 0.0004
+  common bias 0.15: P(fire) 1.0000; P(outlier flagged) 0.0015; P(quiet and red at 2,400) 0.0000
+  one cell at 0.10: P(fire) 0.1360; P(outlier flagged) 0.5140; P(quiet and red at 2,400) 0.0000
+  one cell at 0.12: P(fire) 0.4060; P(outlier flagged) 0.7605; P(quiet and red at 2,400) 0.0000
+  one cell at 0.13: P(fire) 0.5745; P(outlier flagged) 0.8500; P(quiet and red at 2,400) 0.0002
+  one cell at 0.15: P(fire) 0.8480; P(outlier flagged) 0.9470; P(quiet and red at 2,400) 0.0015
+  one cell at 0.18: P(fire) 0.9895; P(outlier flagged) 0.9935; P(quiet and red at 2,400) 0.0021
+  one cell at 0.20: P(fire) 0.9990; P(outlier flagged) 0.9985; P(quiet and red at 2,400) 0.0006
+  one cell at 0.25: P(fire) 1.0000; P(outlier flagged) 1.0000; P(quiet and red at 2,400) 0.0000
+  two correlated cells at 0.20: P(fire) 0.9985; P(outlier flagged) 0.8170; P(quiet and red at 2,400) 0.0015
+--- IPSI N1, tau from every family, pilot 2000, share 0.994556
+  every cell unbiased, 20,000 sims: P(fire) 0.0006; P(outlier flagged) 0.0000; P(quiet and red at 2,400) 0.0000
+  common bias 0.05: P(fire) 0.0230; P(outlier flagged) 0.0000; P(quiet and red at 2,400) 0.0000
+  common bias 0.08: P(fire) 0.1650; P(outlier flagged) 0.0000; P(quiet and red at 2,400) 0.0000
+  common bias 0.10: P(fire) 0.4900; P(outlier flagged) 0.0000; P(quiet and red at 2,400) 0.0000
+  common bias 0.12: P(fire) 0.8510; P(outlier flagged) 0.0000; P(quiet and red at 2,400) 0.0001
+  common bias 0.15: P(fire) 0.9980; P(outlier flagged) 0.0000; P(quiet and red at 2,400) 0.0002
+  one cell at 0.15: P(fire) 0.8960; P(outlier flagged) 0.9760; P(quiet and red at 2,400) 0.0010
+  one cell at 0.20: P(fire) 1.0000; P(outlier flagged) 0.9990; P(quiet and red at 2,400) 0.0000
+--- IPSI N2, tau from every family, pilot 2000, share 0.994556
+  every cell unbiased, 20,000 sims: P(fire) 0.0006; P(outlier flagged) 0.0000; P(quiet and red at 2,400) 0.0000
+  common bias 0.05: P(fire) 0.0210; P(outlier flagged) 0.0000; P(quiet and red at 2,400) 0.0000
+  common bias 0.08: P(fire) 0.1770; P(outlier flagged) 0.0000; P(quiet and red at 2,400) 0.0000
+  common bias 0.10: P(fire) 0.4740; P(outlier flagged) 0.0000; P(quiet and red at 2,400) 0.0000
+  common bias 0.12: P(fire) 0.7760; P(outlier flagged) 0.0000; P(quiet and red at 2,400) 0.0001
+  common bias 0.15: P(fire) 0.9910; P(outlier flagged) 0.0000; P(quiet and red at 2,400) 0.0004
+  one cell at 0.15: P(fire) 0.8930; P(outlier flagged) 0.9900; P(quiet and red at 2,400) 0.0011
+  one cell at 0.20: P(fire) 1.0000; P(outlier flagged) 1.0000; P(quiet and red at 2,400) 0.0000
+--- SDR N1, tau from every family, pilot 2000, share 0.997278
+  every cell unbiased, 20,000 sims: P(fire) 0.0000; P(outlier flagged) 0.0003; P(quiet and red at 2,400) 0.0000
+  common bias 0.05: P(fire) 0.0020; P(outlier flagged) 0.0010; P(quiet and red at 2,400) 0.0000
+  common bias 0.08: P(fire) 0.0440; P(outlier flagged) 0.0010; P(quiet and red at 2,400) 0.0000
+  common bias 0.10: P(fire) 0.3110; P(outlier flagged) 0.0010; P(quiet and red at 2,400) 0.0000
+  common bias 0.12: P(fire) 0.8160; P(outlier flagged) 0.0010; P(quiet and red at 2,400) 0.0002
+  common bias 0.15: P(fire) 1.0000; P(outlier flagged) 0.0010; P(quiet and red at 2,400) 0.0000
+  one cell at 0.15: P(fire) 0.9480; P(outlier flagged) 0.9900; P(quiet and red at 2,400) 0.0005
+  one cell at 0.20: P(fire) 1.0000; P(outlier flagged) 1.0000; P(quiet and red at 2,400) 0.0000
