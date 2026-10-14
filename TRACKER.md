@@ -2,7 +2,8 @@
 
 Goal: deliver every roadmap row required for beta, one PR each, in roadmap order.
 Per row: branch from origin/main -> plan -> plan review -> plan remediation -> implement -> implementation review -> remediation
--> pre-queue study design review -> Study queue -> post-run review -> PR (only after every study's results are committed) -> CI -> merge -> next row branches from the new main.
+-> pre-queue study design review -> Study queue (Python phases) -> post-run review -> PR (once the Python studies' results are committed) -> CI -> merge -> next row branches from the new main.
+Python studies gate, R studies follow (Eric, 2026-10-14): a row merges and unblocks downstream rows once its Python studies pass with the expected properties. Its R comparator studies stay in the Study queue with status `pending (not blocking)`; the row's thread registers each result in a follow-up PR as it lands and fixes any issue it finds then. Until then the docs label the evidence as Python property evidence with the comparator runs pending.
 Each step's subagent prompt and its model and effort: `STEP-PROMPTS.md` (effort follows the usage control in the project instructions).
 Merge: local thread `gh pr merge N --merge --admin`; cloud sessions merge their own green PRs (user rule 2026-10-11) with the REST merge in HANDOFF.md section 4 ("Cloud sessions"), because `gh pr` is blocked there.
 
@@ -137,6 +138,8 @@ Branches: `agent/beta-<id>`. Local thread only: worktrees at `C:/Users/erics/Doc
 
 The local thread runs these rows, so the `C:/Users/...` paths in the commands are local-only. It pulls the plans repo before each queue action.
 
+Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparator phases. An R comparator item never blocks its row's merge; mark it `pending (not blocking)` until it runs.
+
 | # | row / study | branch @ commit | command | budget | reading | status |
 | ---: | --- | --- | --- | --- | --- | --- |
 | 1 | X17 / drtmle_oat_per_arm | agent/beta-x17 @ acfaceb2 (corrected declaration) | `python -m tests.canonical.drtmle_oat_per_arm.regenerate --jobs 12 --reference-jobs 3 --cache C:/Users/erics/Documents/Projects/cleverly-beta-plans/_x17_cache` | about 2.2 CPU-h (property phase; primary and R phases from cache) | `EXPECTED_RED` corrected to 30 truth rows plus 13 property rows (X17-progress.md) | done 2b5627f9 (red set = corrected EXPECTED_RED, 43 rows; _x17_rerun2_check.log) |
@@ -254,3 +257,4 @@ The local thread runs these rows, so the `C:/Users/...` paths in the commands ar
 - 2026-10-14: cloud session tfriq0 claimed RM43 (coordinator assigned). Work branch claude/project-thread-tfriq0 in both repos.
 - 2026-10-14: ID reservations (RM43, cloud tfriq0): X47 (point-treatment simulated-confounding laws), X48 (longitudinal simulated confounding, time-fixed latent), X49 (CDE E-value), X50 (further DR-TMLE compositions), X51 (C-TMLE points for further targets), X52 (parametric C-TMLE intervals), X53 (missing-outcome CV-TMLE variants), X54 (small-sample cluster and boundary-node evidence), X55 (bootstrap extensions), X56 (competing-event targets), X57 (joint intervention axes and tilt compositions).
 - 2026-10-14: RM43 merged as cleverly-tmle #298 (300df99b). New after-beta rows X47-X57 are in the roadmap only; none is in this table yet.
+- 2026-10-14: Rule change (Eric, 20:16): Python studies gate a merge; R comparator studies run afterwards, are registered by follow-up PRs, and don't block. AGENT-BRIEF.md, HANDOFF.md, the row pipeline and the queue header updated (thread dk7gct).
