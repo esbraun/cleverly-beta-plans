@@ -1,0 +1,32 @@
+shares: sized instrument 0.98338; primary bias clause 0.99165; IPSI family 0.99443; SDR family 0.99721
+--- primary, two independent scenarios, R_ref = 2,400
+IPSI primary (2 x 15 cells), pilot 400: P(fire | every cell unbiased) = 0.2006 (MC se 0.0028)
+IPSI primary (2 x 15 cells), pilot 2000: P(fire | every cell unbiased) = 0.0000 (MC se 0.0000)
+  pilot 2000, common bias 0.05: P(fire) = 0.002
+  pilot 2000, common bias 0.08: P(fire) = 0.056
+  pilot 2000, common bias 0.10: P(fire) = 0.311
+  pilot 2000, common bias 0.12: P(fire) = 0.822
+  pilot 2000, common bias 0.15: P(fire) = 1.000
+  pilot 2000, one cell at bias 0.15, rest 0: P(fire) = 0.006
+  pilot 2000, one cell at bias 0.20, rest 0: P(fire) = 0.151
+  pilot 2000, one cell at bias 0.25, rest 0: P(fire) = 0.854
+SDR primary (2 x 13 cells), pilot 400: P(fire | every cell unbiased) = 0.1666 (MC se 0.0026)
+SDR primary (2 x 13 cells), pilot 2000: P(fire | every cell unbiased) = 0.0000 (MC se 0.0000)
+  pilot 2000, common bias 0.05: P(fire) = 0.003
+  pilot 2000, common bias 0.08: P(fire) = 0.041
+  pilot 2000, common bias 0.10: P(fire) = 0.264
+  pilot 2000, common bias 0.12: P(fire) = 0.753
+  pilot 2000, common bias 0.15: P(fire) = 1.000
+  pilot 2000, one cell at bias 0.15, rest 0: P(fire) = 0.013
+  pilot 2000, one cell at bias 0.20, rest 0: P(fire) = 0.329
+  pilot 2000, one cell at bias 0.25, rest 0: P(fire) = 0.944
+--- property families, R_ref = 2,400, tau read from the family alone (not adopted; escalation_property.py reads tau jointly)
+IPSI single_robustness (8 cells): pilot 400: P(fire|0) = 0.4417 (se 0.0079); pilot 2000: P(fire|0) = 0.0315 (se 0.0028)
+IPSI N1 repeated_outcome_necessity (12 cells): pilot 400: P(fire|0) = 0.4763 (se 0.0079); pilot 2000: P(fire|0) = 0.0083 (se 0.0014)
+IPSI N2 outcome_history_necessity (4 cells): pilot 400: P(fire|0) = 0.5727 (se 0.0078); pilot 2000: P(fire|0) = 0.0105 (se 0.0016)
+SDR C2 double_robustness (15 cells): pilot 400: P(fire|0) = 0.4540 (se 0.0079); pilot 2000: P(fire|0) = 0.0152 (se 0.0019)
+SDR correction_necessity (10 cells): pilot 400: P(fire|0) = 0.4718 (se 0.0079); pilot 2000: P(fire|0) = 0.0232 (se 0.0024)
+SDR C7 rule_necessity (4 cells): pilot 400: P(fire|0) = 0.5807 (se 0.0078); pilot 2000: P(fire|0) = 0.1090 (se 0.0049)
+SDR N1 repeated_outcome_necessity (12 cells): pilot 400: P(fire|0) = 0.3937 (se 0.0077); pilot 2000: P(fire|0) = 0.0022 (se 0.0007)
+SDR N2 outcome_history_necessity (6 cells): pilot 400: P(fire|0) = 0.5252 (se 0.0079); pilot 2000: P(fire|0) = 0.0680 (se 0.0040)
+SDR N3 full_history_necessity (10 cells): pilot 400: P(fire|0) = 0.4718 (se 0.0079); pilot 2000: P(fire|0) = 0.0232 (se 0.0024)
