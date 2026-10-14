@@ -243,7 +243,7 @@ the stamp is the record. `known_mechanism._direction_report` stacks two cells wi
 | item | rule |
 | --- | --- |
 | declaration | every property module defines `FAILURE_BOUND: float`, as rev 2 |
-| value | `0.01` in every module, declared for each study's next run (OQ-3'). Working default; owner confirmation requested (M9) |
+| value | `0.01` in every module, declared for each study's next run (OQ-3'). Confirmed by the owner on 2026-10-14 (M9) |
 | range | `0 <= FAILURE_BOUND <= 0.05` (a2 Q3), as rev 2 |
 | allowance | per cell `floor(b R + 1e-9)`, as rev 2. The smallest committed cell (`R = 400`) gets 4. A 73,000-replicate contraction rung gets 730 |
 | manifest, property run | `regenerate.py:1284-1295` writes `configuration.property_failure_bound` on every property run, `0.0` included (M1) |
@@ -372,7 +372,7 @@ to rev 2's bound of 0. Commits 7a-7e stand either way.
 
 | id | question | status |
 | --- | --- | --- |
-| M9 | does a2 Q3 permit raising the property bound for the next run while no committed run of the study shows a property failure | owner confirmation requested. Working default 0.01. If not, 7f drops (section 10) |
+| M9 | does a2 Q3 permit raising the property bound for the next run while no committed run of the study shows a property failure | confirmed by the owner on 2026-10-14: 0.01 for each study's next run. 7f stays |
 
 R3-1 and R3-2 are decided in section 1.
 
@@ -391,7 +391,7 @@ R3-1 and R3-2 are decided in section 1.
 | M6 7b byte identity | MEDIUM | D3'c, section 8 byte identity, commit 7c | adopted |
 | M7 testability | MEDIUM | p30 brute force, p31-p35, p29 extended | adopted |
 | M8 fast-tier cost | MEDIUM | R3-2, section 8 reduced bootstrap and fallback | adopted |
-| M9 a2 Q3 scope | MEDIUM | OQ-3', section 6 "not post hoc", section 10 note, section 12 | adopted: owner confirmation requested, 0.01 working default |
+| M9 a2 Q3 scope | MEDIUM | OQ-3', section 6 "not post hoc", section 10 note, section 12 | adopted: owner confirmed 0.01 on 2026-10-14 |
 | L1 "why not smaller" wrong | LOW | section 6 | adopted |
 | L2 contraction slope text | LOW | OQ-6'a, 5.1 `double_robust_contraction`, `root_n_rate` row | adopted |
 | L3 rule F type | LOW | 5.1 `one_wrong_inference` F | adopted |
