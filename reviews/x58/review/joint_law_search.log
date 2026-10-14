@@ -1,0 +1,7 @@
+shared index, slope 1.5 on W1: corr +0.144  ATE ratio if cross term dropped 1.081  shipped/plug-in ATE ratio 0.832  no-beta ratio 0.832  sqrt(n) sd ate 0.988  psi=(0.450,0.550)
+shared index, slope 2.5 on W1: corr +0.246  ATE ratio if cross term dropped 1.151  shipped/plug-in ATE ratio 0.834  no-beta ratio 0.834  sqrt(n) sd ate 0.863  psi=(0.462,0.538)
+shared index, slope 3.5 on W1: corr +0.337  ATE ratio if cross term dropped 1.228  shipped/plug-in ATE ratio 0.834  no-beta ratio 0.834  sqrt(n) sd ate 0.765  psi=(0.470,0.530)
+shared index, slope 1.5 on W2 (prognostic only): corr +0.128  ATE ratio if cross term dropped 1.071  shipped/plug-in ATE ratio 0.828  no-beta ratio 0.828  sqrt(n) sd ate 1.006  psi=(0.448,0.552)
+shared index, slope 2.5 on W2 (prognostic only): corr +0.237  ATE ratio if cross term dropped 1.145  shipped/plug-in ATE ratio 0.828  no-beta ratio 0.828  sqrt(n) sd ate 0.871  psi=(0.461,0.539)
+g weak, shared W2 slope 2.5: corr +0.289  ATE ratio if cross term dropped 1.186  shipped/plug-in ATE ratio 0.925  no-beta ratio 0.925  sqrt(n) sd ate 0.771  psi=(0.462,0.538)
+g weak, shared W2 slope 3.5: corr +0.387  ATE ratio if cross term dropped 1.278  shipped/plug-in ATE ratio 0.925  no-beta ratio 0.925  sqrt(n) sd ate 0.685  psi=(0.470,0.530)
