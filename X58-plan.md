@@ -632,3 +632,59 @@ until the study's results are committed (project rule).
 | n4 regularity for `psi*` | adopted | 2.8 |
 | n5 default `alpha` | fixed: any `alpha` admitted | 1.2, 2.6 |
 | n6 `psi*` cross-check | adopted | 4.1 |
+
+## 11. Groundwork results and rev 2.1 changes (2026-10-14)
+
+Step 1 is on `cleverly-tmle` branch `claude/project-thread-qm2csl` (pushed, no PR):
+`src/cleverly/learners/parametric.py`, `src/cleverly/estimators/_oat_stack.py`,
+`tests/studies/oat_parametric_quadrature.py`, `tests/unit/test_parametric_learners.py` and
+`tests/unit/test_oat_stack.py` (W0 to W5 and W7 with their mutation controls; W6 and W8 need the
+curves on the result, step 3). Step 2's pilot is `reviews/x58/pilot/` (scripts and logs; the
+part files regenerate from the scripts' fixed pilot seeds in about 15 minutes on 4 cores).
+
+| item | measured | where |
+| --- | --- | --- |
+| W7 point parity with the study pipelines | `4e-14` over 5 draws | `test_parametric_learners.py` |
+| the stack against the probe and a central FD | rows equal to `6e-15`; FD `1.8e-11` relative | `test_oat_stack.py` |
+| quadrature against the 2.3 table | every SD and `kappa` reproduced to 4 digits | `oat_parametric_quadrature.py` |
+| W0 on the four admitted fits | every block mean below `6e-14`; recomputed `Q*` equals the fit's to `2e-16` | W0 |
+| W1 (Richardson-extrapolated FD) | `1.6e-9` on L3, `8e-8` on the clip grid; each dropped mask fails | W1 |
+| W2 at `n = 200,000` | arm SD ratios 0.996 and 1.003, ATE 0.999; shipped 0.844 | W2 |
+| W3 | correlation 0.99995; reversed term 0.437 | W3 |
+| W4 and W5 | `3e-13` to `6e-13`; the mutations move rows by 0.06 to 16 | W4, W5 |
+| pilot, 13 cells x 5,000 draws | no separation refusal, no stack failure, max recomputed-`Q*` gap `4.4e-16`; SE ratios 0.968 to 1.018 | `pilot/pilot_report5k.log` |
+
+Changes adopted in rev 2.1 (for the pre-queue design review):
+
+| change | reason |
+| --- | --- |
+| The outer re-shrink takes `stack_failure_plugin` only when `Q*_a` recomputed from `eps_a` differs from the fit's targeted predictions by more than `1e-10` (path dependence). A binding row whose recomputed value matches is a clip like the others: its indicator is in the Jacobian (W1 checks it on the clip grid) and C-clip covers it (the kink is at the pre-clip value, which has no atom) | on the shared-prognosis law the re-shrink binds on every draw (rows with `q` beyond the inner `alpha` clip) and the recomputed `Q*` matches to `4.4e-16`; the rev 2 rule would withhold every interval of a law the stack calibrates (ATE SE ratio 1.007, coverage 0.953) |
+| The numerical-failure record uses `RefusalReason.INVALID_DECLARATION` through RM42a's `StatusRecord.code` field | RM42 thread's answer (relayed 2026-10-14) |
+| Mutation controls patch the stack in memory (`monkeypatch`), not a copied source file | a source edit races other xdist workers; the in-memory patch tests the same seam |
+| The steep law uses the plain Gauss-Hermite rule at 50 nodes as its truth; no piecewise rule | 40 against 50 nodes differ by `2.5e-5` relative in the ATE SD and `5e-6` in `kappa`, far below every tolerance that reads it |
+| `"arm_interactions_no_intercept"` is `[I, W, I x W]`; on L3 only arm 0 has `eps* != 0` (arm 1's indicator acts as its intercept) | 4.2's "both arms" was wrong; W1 needs one arm with `eps* != 0`, and the clip grid adds a second with `eps*_0 = -0.35` |
+| The power cell runs at `n = 800` (exact-law power 0.848) | `n = 700` gives 0.798, below the 0.80 floor of 5.2 |
+
+Proposed budgets (arm-pooled predictive rule with `tau` pooled over the study's 33 gated rows,
+`tau_80 = 0.0080`; per cell, family-wise over its gated rows, pass probability at least 0.95;
+`pilot/pilot_budget_pooled.log`):
+
+| cell | budget | pilot ratios (ey0, ey1, ate) |
+| --- | --- | --- |
+| `binary_active__corrected` (`n = 1,500`) | 6,800 | 1.003, 0.980, 0.988 |
+| ladder `n = 500` | 14,400 | 0.994, 0.968, 0.980 |
+| ladder `n = 2,000`, `n = 8,000` | 4,400 each | 1.005, 0.991, 0.997; 0.995, 1.005, 0.992 |
+| `shared_prognosis__corrected` and `__ratios` | 4,800 | ate 1.007, logrr and logor in the log |
+| `kappa_law__corrected` (cubic, linear) | 8,400 | cubic 0.977, 1.014, 1.010 |
+| `bounds_active__corrected` | 5,200 | 1.002, 0.989, 0.987 |
+| `auto_bounds__corrected` | 4,400 | 1.005, 0.996, 1.006 |
+| `bounded_outcome__corrected` | 6,800 | 1.016, 1.003, 1.015 |
+| `pseudo_true__corrected` | 4,400 | 0.995, 0.998, 0.994 (coverage of `psi*` 0.950) |
+
+The rule's `tau` is pooled over the study, not over each cell's three estimands: a per-cell
+80% bound on three ratios has two degrees of freedom and inflates `tau` by a factor of about 2.1,
+which made the per-cell rule ask for more than 16,000 replicates in cells whose pilot ratios
+all lie within 0.023 of 1 (`pilot/pilot_report5k.log`). The design review decides between the
+two. The negative controls separate at any of these sizes: the shipped curve reads 0.83 to 0.85
+on `binary_active` and the dropped cross term 1.238 on the shared-prognosis law. The whole study
+costs about one CPU-hour at these sizes.
