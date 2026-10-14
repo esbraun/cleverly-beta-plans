@@ -1,0 +1,81 @@
+W-a: binary_active, Q drops W1 (confounder): psi*=(0.40409,0.59591) psi0=(0.44070,0.55930) eps*=(-1.00e-05,1.00e-05) clipped=(0.000,0.000)
+  sqrt(n) sd: ey0 0.7892 ey1 0.7892 ate 1.1369 corr -0.038
+  plugin ate sd 0.9788
+  zero beta      : ate sd 0.9788  ratio to full 0.8610
+  zero gamma     : ate sd 1.1367  ratio to full 0.9998
+  zero kappa     : ate sd 1.1369  ratio to full 1.0000
+  zero beta_via_G: ate sd 1.1366  ratio to full 0.9998
+  kappa[0.0] = 1.0000
+  kappa[1.0] = 1.0000
+W-b: U-shaped g, linear-logit G: psi*=(0.45857,0.53801) psi0=(0.45857,0.53801) eps*=(6.83e-17,1.08e-12) clipped=(0.000,0.000)
+  sqrt(n) sd: ey0 0.6356 ey1 0.7568 ate 0.9370 corr 0.103
+  plugin ate sd 0.8767
+  zero beta      : ate sd 0.9149  ratio to full 0.9764
+  zero gamma     : ate sd 0.9370  ratio to full 1.0000
+  zero kappa     : ate sd 0.9370  ratio to full 1.0000
+  zero beta_via_G: ate sd 0.9370  ratio to full 1.0000
+  kappa[0.0] = 0.9304
+  kappa[1.0] = 1.1584
+W-b: U-shaped g, cubic-logit G: psi*=(0.45857,0.53801) psi0=(0.45857,0.53801) eps*=(5.14e-17,3.35e-13) clipped=(0.008,0.014)
+  sqrt(n) sd: ey0 0.7521 ey1 0.7911 ate 1.0453 corr 0.083
+  plugin ate sd 1.0357
+  zero beta      : ate sd 1.0087  ratio to full 0.9650
+  zero gamma     : ate sd 1.0453  ratio to full 1.0000
+  zero kappa     : ate sd 1.0555  ratio to full 1.0097
+  zero beta_via_G: ate sd 1.0453  ratio to full 1.0000
+  kappa[0.0] = 0.9374
+  kappa[1.0] = 1.0097
+W-b: U-shaped g, linear raw-q G: psi*=(0.45857,0.53801) psi0=(0.45857,0.53801) eps*=(1.36e-16,1.14e-12) clipped=(0.000,0.000)
+  sqrt(n) sd: ey0 0.6356 ey1 0.7568 ate 0.9370 corr 0.103
+  plugin ate sd 0.8764
+  zero beta      : ate sd 0.9154  ratio to full 0.9769
+  zero gamma     : ate sd 0.9370  ratio to full 1.0000
+  zero kappa     : ate sd 0.9370  ratio to full 1.0000
+  zero beta_via_G: ate sd 0.9370  ratio to full 1.0000
+  kappa[0.0] = 0.9303
+  kappa[1.0] = 1.1607
+W-c: steep g, bounds (0.01,0.99): psi*=(0.46559,0.55153) psi0=(0.46559,0.55153) eps*=(-2.53e-10,3.11e-10) clipped=(0.026,0.026)
+  sqrt(n) sd: ey0 0.9352 ey1 0.9536 ate 1.2772 corr 0.086
+  plugin ate sd 1.1878
+  zero beta      : ate sd 1.2085  ratio to full 0.9462
+  zero gamma     : ate sd 1.2772  ratio to full 1.0000
+  zero kappa     : ate sd 1.2715  ratio to full 0.9955
+  zero beta_via_G: ate sd 1.2772  ratio to full 1.0000
+  kappa[0.0] = 1.0169
+  kappa[1.0] = 1.0179
+W-c: steep g, bounds (0.05,0.95): psi*=(0.46559,0.55153) psi0=(0.46559,0.55153) eps*=(-3.15e-10,3.90e-10) clipped=(0.124,0.124)
+  sqrt(n) sd: ey0 0.8879 ey1 0.9032 ate 1.2048 corr 0.095
+  plugin ate sd 1.0847
+  zero beta      : ate sd 1.1496  ratio to full 0.9542
+  zero gamma     : ate sd 1.2048  ratio to full 1.0000
+  zero kappa     : ate sd 1.1933  ratio to full 0.9904
+  zero beta_via_G: ate sd 1.2048  ratio to full 1.0000
+  kappa[0.0] = 1.0581
+  kappa[1.0] = 1.0616
+W-c: steep g, bounds (0.1,0.9): psi*=(0.46559,0.55153) psi0=(0.46559,0.55153) eps*=(-3.86e-10,4.82e-10) clipped=(0.241,0.241)
+  sqrt(n) sd: ey0 0.8595 ey1 0.8733 ate 1.1614 corr 0.102
+  plugin ate sd 1.0050
+  zero beta      : ate sd 1.1004  ratio to full 0.9475
+  zero gamma     : ate sd 1.1614  ratio to full 1.0000
+  zero kappa     : ate sd 1.1507  ratio to full 0.9908
+  zero beta_via_G: ate sd 1.1614  ratio to full 1.0000
+  kappa[0.0] = 1.0921
+  kappa[1.0] = 1.0979
+W-d: asymmetric arms: psi*=(0.43562,0.60248) psi0=(0.43562,0.60248) eps*=(0.00e+00,3.43e-16) clipped=(0.000,0.000)
+  sqrt(n) sd: ey0 0.8155 ey1 0.7950 ate 1.1166 corr 0.039
+  plugin ate sd 0.9314
+  zero beta      : ate sd 0.9314  ratio to full 0.8342
+  zero gamma     : ate sd 1.1166  ratio to full 1.0000
+  zero kappa     : ate sd 1.1166  ratio to full 1.0000
+  zero beta_via_G: ate sd 1.1166  ratio to full 1.0000
+  kappa[0.0] = 1.0000
+  kappa[1.0] = 1.0000
+W-d: asymmetric arms, Q drops W1: psi*=(0.39595,0.62114) psi0=(0.43562,0.60248) eps*=(-4.12e-05,9.30e-07) clipped=(0.000,0.000)
+  sqrt(n) sd: ey0 0.8085 ey1 0.7724 ate 1.1080 corr 0.018
+  plugin ate sd 0.9475
+  zero beta      : ate sd 0.9475  ratio to full 0.8551
+  zero gamma     : ate sd 1.1075  ratio to full 0.9996
+  zero kappa     : ate sd 1.1080  ratio to full 1.0000
+  zero beta_via_G: ate sd 1.1071  ratio to full 0.9992
+  kappa[0.0] = 1.0000
+  kappa[1.0] = 1.0000
