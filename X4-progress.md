@@ -58,5 +58,9 @@ stitched 1.001. Band pointwise joint control p0 0.685. Power 0.9698. Budget abou
 
 ## Open
 
-- Study queue item 6 (local thread): gates, then the declared run at cleverly-tmle a397901.
-- Evidence page, grid rows, `index.md` and `evidence.md` after the run; then CI green and merge.
+- Study queue item 6 done (9da84016, PR #292). 180/180 gates, 60/60 truth, 30/30 paired, 54/56 cells.
+- Red: `both_correct__n_2000` (coverage 0.911; LTMLE 0.903 on the same fresh draws; n = 8,000 covers
+  0.950) under the new owner `X4-finite-sample`; the six-regimen band (0.925; oracle 0.931 at
+  c* 2.693) under `band-finite-sample`.
+- Evidence page, grid, index and evidence rows in cleverly-tmle PR #293 (supersedes #292). Merge
+  when CI is green.
