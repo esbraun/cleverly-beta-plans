@@ -45,6 +45,7 @@ Branches: `agent/beta-<id>`. Local thread only: worktrees at `C:/Users/erics/Doc
 | 14b | new | X34 adaptive IPTW regimes + natural course | FOLDED INTO X21 (roadmap consolidation 10-07; plan-only; covered by X21-plan rev3.6) | - | - | |
 | 14c | new | X31 continuous vector components at a node (MTP; added by X12; moved into beta) | CLAIMED 2026-10-14 by cloud session 11hqi6 (coordinator assigned). PLAN READY rev 2 (Opus high review X31-plan-review.md: 0 BLOCKER, 4 HIGH, 10 MEDIUM, 7 LOW, all adopted; linear-remainder screen: not exposed). Classifier route only; density route refused and moved to a new post-beta row. IMPLEMENTING | cloud:11hqi6 | cleverly-tmle claude/project-thread-11hqi6 | |
 | 15 | last | X26 plug-in OVB limits w/ declared parametric mechanism (X18 h) | plan remediated rev2; impl waits for X31 | cloud | removed; branch: none yet | |
+| 16 | B0 | Beta roadmap update: sequential-decision beta, milestones B0-B5 and BP, acceptance routes, comparator standard (Eric's BETA_ROADMAP_UPDATE_PLAN.md, 2026-10-14) | IN PROGRESS: docs-only cleverly-tmle branch pushed at 97f60440; Opus high review running; questions 1-5 to Eric open (Q6 answered: comparator counts as acceptance evidence, labelled comparator-backed). New rows RM42, RM43, X38-X45 enter this table after the roadmap PR merges | cloud:e5sley | cleverly-tmle claude/project-thread-e5sley | |
 
 ## Log
 - 2026-10-02: tracker created; main at 8ec68865 (PR 255 merged).
@@ -109,6 +110,7 @@ Branches: `agent/beta-<id>`. Local thread only: worktrees at `C:/Users/erics/Doc
 - 2026-10-12: X14 studies H, C and X declared (cloud, njvfas); queue item 8 added for the A2 R smokes. S-mono cells dropped (X14-progress.md deviation 1).
 - 2026-10-12: cloud session 790g2z claimed X19 (coordinator assigned; X4 and X14 owned by other threads and not merged). Work branch claude/project-thread-790g2z in both repos.
 - 2026-10-12: cloud session 7ib1e3 claimed X33 (coordinator assigned). Work branch claude/project-thread-7ib1e3 in both repos. Its plan (X22-plan.md part II) starts on the main that holds X22, and X22 waits on X32, so the X22-independent core goes first, as X30 and X14 did.
+- 2026-10-14: ID reservations (beta roadmap update, cloud e5sley): RM42 (acceptance status and refusal reasons), RM43 (hard-stop review), X38 (long-panel adapter), X39 (3-5 decision longitudinal evidence), X40 (continuous-policy validation and support checks), X41 (sequential g-computation and IPW), X42 (offer and pricing tutorials), X43 (categorical incremental), X44 (DynamicDML assessment), X45 (NICE g-formula). X37 stays with X31.
 
 ## Study queue (cloud -> local thread; see HANDOFF.md section 1)
 
