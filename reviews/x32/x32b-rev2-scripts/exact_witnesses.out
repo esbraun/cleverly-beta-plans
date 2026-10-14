@@ -1,0 +1,22 @@
+===== T2_BINARY
+SDR never@1: truth 0.625000; E1 sat +0.0e+00; E2 W-only +0.0e+00; W-only plug-in gap +0.000000; N8' E2 move +0.000000, E3 max|dcurve| 0.1333; N9 E2 move +0.000000, E3 max|dcurve| 0.3333, E1 max|dcurve| 0.3333
+SDR never@2: truth 0.460938; E1 sat +0.0e+00; E2 W-only +0.0e+00; W-only plug-in gap +0.114063; N8' E2 move +0.011406, E3 max|dcurve| 5.6201; N9 E2 move +0.088281, E3 max|dcurve| 24.0341, E1 max|dcurve| 25.7708; E2b SDR at P_mix +5.6e-17, non-sequential DR at P_mix -0.001563
+SDR always@1: truth 0.375000; E1 sat +0.0e+00; E2 W-only +0.0e+00; W-only plug-in gap +0.000000; N8' E2 move +0.000000, E3 max|dcurve| 0.3000; N9 E2 move +0.000000, E3 max|dcurve| 1.5000, E1 max|dcurve| 1.5000
+SDR always@2: truth 0.492188; E1 sat +0.0e+00; E2 W-only -1.1e-16; W-only plug-in gap -0.105031; N8' E2 move -0.010503, E3 max|dcurve| 10.9108; N9 E2 move -0.084856, E3 max|dcurve| 46.6441, E1 max|dcurve| 51.5833; E2b SDR at P_mix +0.0e+00, non-sequential DR at P_mix -0.001815
+SDR treat_if_high@1: truth 0.375000; E1 sat +0.0e+00; E2 W-only +0.0e+00; W-only plug-in gap +0.000000; N8' E2 move +0.000000, E3 max|dcurve| 0.3000; N9 E2 move +0.000000, E3 max|dcurve| 1.5000, E1 max|dcurve| 1.5000
+SDR treat_if_high@2: truth 0.523438; E1 sat +0.0e+00; E2 W-only -1.1e-16; W-only plug-in gap -0.002363; N8' E2 move -0.000236, E3 max|dcurve| 1.6798; N9 E2 move +0.001071, E3 max|dcurve| 6.6355, E1 max|dcurve| 8.4062; E2b SDR at P_mix +0.0e+00, non-sequential DR at P_mix -0.001363
+IPSI delta=0.5@1: truth 0.565476; E5 sat +0.0e+00; E6 W-only +0.0e+00; N9 (omega:=1) E6 gap +0.000000, E5 estimate move +2.2e-16, E5 max|dcurve| 0.5000, E6 max|dcurve| 0.5000
+IPSI delta=0.5@2: truth 0.456813; E5 sat -1.1e-16; E6 W-only +0.0e+00; N9 (omega:=1) E6 gap +0.041320, E5 estimate move +1.1e-16, E5 max|dcurve| 6.8115, E6 max|dcurve| 5.8110
+IPSI delta=2.0@1: truth 0.491667; E5 sat -1.1e-16; E6 W-only -1.1e-16; N9 (omega:=1) E6 gap -0.000000, E5 estimate move +5.6e-17, E5 max|dcurve| 1.0000, E6 max|dcurve| 1.0000
+IPSI delta=2.0@2: truth 0.476235; E5 sat +0.0e+00; E6 W-only -5.6e-17; N9 (omega:=1) E6 gap -0.023484, E5 estimate move +0.0e+00, E5 max|dcurve| 10.8062, E6 max|dcurve| 9.4396
+===== T2_CONTINUOUS
+SDR never@1: truth 0.500000; E1 sat +0.0e+00; E2 W-only +0.0e+00; W-only plug-in gap +0.000000; N8' E2 move +0.000000, E3 max|dcurve| 0.4333; N9 E2 move +0.000000, E3 max|dcurve| 1.0833, E1 max|dcurve| 1.0833
+SDR never@2: truth 0.425781; E1 sat +0.0e+00; E2 W-only +0.0e+00; W-only plug-in gap -0.021510; N8' E2 move -0.002151, E3 max|dcurve| 4.9882; N9 E2 move -0.014978, E3 max|dcurve| 21.3353, E1 max|dcurve| 17.3958; E2b SDR at P_mix +5.6e-17, non-sequential DR at P_mix -0.000297
+SDR always@1: truth 0.812500; E1 sat +0.0e+00; E2 W-only +0.0e+00; W-only plug-in gap +0.000000; N8' E2 move +0.000000, E3 max|dcurve| 0.8000; N9 E2 move +0.000000, E3 max|dcurve| 2.7500, E1 max|dcurve| 2.7500
+SDR always@2: truth 0.507812; E1 sat +0.0e+00; E2 W-only +0.0e+00; W-only plug-in gap +0.028745; N8' E2 move +0.002874, E3 max|dcurve| 8.2515; N9 E2 move +0.022700, E3 max|dcurve| 35.2807, E1 max|dcurve| 43.1875; E2b SDR at P_mix +0.0e+00, non-sequential DR at P_mix -0.005093
+SDR treat_if_high@1: truth 0.812500; E1 sat +0.0e+00; E2 W-only +0.0e+00; W-only plug-in gap +0.000000; N8' E2 move +0.000000, E3 max|dcurve| 0.8000; N9 E2 move +0.000000, E3 max|dcurve| 2.7500, E1 max|dcurve| 2.7500
+SDR treat_if_high@2: truth 0.453125; E1 sat +0.0e+00; E2 W-only +0.0e+00; W-only plug-in gap -0.006857; N8' E2 move -0.000686, E3 max|dcurve| 1.7455; N9 E2 move -0.006666, E3 max|dcurve| 6.8865, E1 max|dcurve| 7.1250; E2b SDR at P_mix +0.0e+00, non-sequential DR at P_mix +0.001192
+IPSI delta=0.5@1: truth 0.568452; E5 sat -1.1e-16; E6 W-only -1.1e-16; N9 (omega:=1) E6 gap -0.000000, E5 estimate move +0.0e+00, E5 max|dcurve| 0.9167, E6 max|dcurve| 0.9167
+IPSI delta=0.5@2: truth 0.448767; E5 sat -5.6e-17; E6 W-only +0.0e+00; N9 (omega:=1) E6 gap -0.003991, E5 estimate move +5.6e-17, E5 max|dcurve| 4.8703, E6 max|dcurve| 5.6393
+IPSI delta=2.0@1: truth 0.658333; E5 sat -1.1e-16; E6 W-only -1.1e-16; N9 (omega:=1) E6 gap +0.000000, E5 estimate move +1.1e-16, E5 max|dcurve| 1.8333, E6 max|dcurve| 1.8333
+IPSI delta=2.0@2: truth 0.473832; E5 sat +5.6e-17; E6 W-only +1.1e-16; N9 (omega:=1) E6 gap +0.007983, E5 estimate move -5.6e-17, E5 max|dcurve| 9.2286, E6 max|dcurve| 8.3522
