@@ -1,9 +1,9 @@
 # Beta roadmap tracker (orchestrator state)
 
 Goal: deliver every roadmap row required for beta, one PR each, in roadmap order.
-Per row: branch from origin/main -> plan (opus) -> plan review (OPUS high; user stopped fable 2026-10-02) -> plan remediation (opus)
--> implement (opus) -> implementation review (OPUS high) -> remediation (opus; any further follow-ups opus)
--> PR -> CI -> merge -> next row branches from the new main.
+Per row: branch from origin/main -> plan -> plan review -> plan remediation -> implement -> implementation review -> remediation
+-> pre-queue study design review -> Study queue -> post-run review -> PR (only after every study's results are committed) -> CI -> merge -> next row branches from the new main.
+Each step's subagent prompt and its model and effort: `STEP-PROMPTS.md` (effort follows the usage control in the project instructions).
 Merge: local thread `gh pr merge N --merge --admin`; cloud sessions merge their own green PRs (user rule 2026-10-11) with the REST merge in HANDOFF.md section 4 ("Cloud sessions"), because `gh pr` is blocked there.
 
 Plans live in this plans repo (esbraun/cleverly-beta-plans), NOT in cleverly-tmle: `<ID>-plan.md`, `<ID>-plan-review.md`, `<ID>-impl-review.md`, `<ID>-progress.md`.
