@@ -1,0 +1,43 @@
+run scratch: C:\Users\erics\AppData\Local\cleverly\runs\longitudinal-repeated-outcome\11fbe97910f9
+regenerating repeated-outcome longitudinal TMLE: 12 x n=400
+C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\src\cleverly\learners\_fitting.py:187: QuasiBinomialSeparationWarning: quasibinomial IRLS coefficients did not converge in 100 steps, but the deviance did: quasi-complete separation, last iterate kept
+  model.fit(x, y, **params)
+C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\src\cleverly\learners\_fitting.py:187: QuasiBinomialSeparationWarning: quasibinomial IRLS coefficients did not converge in 100 steps, but the deviance did: quasi-complete separation, last iterate kept
+  model.fit(x, y, **params)
+C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\src\cleverly\learners\_fitting.py:187: QuasiBinomialSeparationWarning: quasibinomial IRLS coefficients did not converge in 100 steps, but the deviance did: quasi-complete separation, last iterate kept
+  model.fit(x, y, **params)
+C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\src\cleverly\learners\_fitting.py:187: QuasiBinomialSeparationWarning: quasibinomial IRLS coefficients did not converge in 100 steps, but the deviance did: quasi-complete separation, last iterate kept
+  model.fit(x, y, **params)
+C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\src\cleverly\learners\_fitting.py:187: QuasiBinomialSeparationWarning: quasibinomial IRLS coefficients did not converge in 100 steps, but the deviance did: quasi-complete separation, last iterate kept
+  model.fit(x, y, **params)
+C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\src\cleverly\learners\_fitting.py:187: QuasiBinomialSeparationWarning: quasibinomial IRLS coefficients did not converge in 100 steps, but the deviance did: quasi-complete separation, last iterate kept
+  model.fit(x, y, **params)
+C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\src\cleverly\learners\_fitting.py:187: QuasiBinomialSeparationWarning: quasibinomial IRLS coefficients did not converge in 100 steps, but the deviance did: quasi-complete separation, last iterate kept
+  model.fit(x, y, **params)
+C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\src\cleverly\learners\_fitting.py:187: QuasiBinomialSeparationWarning: quasibinomial IRLS coefficients did not converge in 100 steps, but the deviance did: quasi-complete separation, last iterate kept
+  model.fit(x, y, **params)
+C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\src\cleverly\learners\_fitting.py:187: QuasiBinomialSeparationWarning: quasibinomial IRLS coefficients did not converge in 100 steps, but the deviance did: quasi-complete separation, last iterate kept
+  model.fit(x, y, **params)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\tests\canonical\ltmle_repeated\regenerate.py", line 11, in <module>
+    main(
+    ~~~~^
+        canonical_ltmle_repeated,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        ),
+        ^^
+    )
+    ^
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\tests\canonical\regenerate.py", line 1107, in main
+    _regenerate(study, properties, arguments, here, reference, context)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\tests\canonical\regenerate.py", line 1146, in _regenerate
+    phase = _python_phase(study, arguments, scratch)
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\tests\canonical\regenerate.py", line 891, in _python_phase
+    raise TypeError(
+        f"{study.STUDY.slug}: draw_and_fit returned {type(result).__name__}, not a PhaseResult"
+    )
+TypeError: longitudinal-repeated-outcome: draw_and_fit returned tuple, not a PhaseResult
