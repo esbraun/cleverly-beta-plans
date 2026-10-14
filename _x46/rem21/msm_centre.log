@@ -1,0 +1,4 @@
+terms ('(intercept)', 'duration') DURATION {'never': 0.0, 'always': 2.0, 'early': 1.0, 'treat_if_l2': 1.0}
+exact EIF corr(b0,b1) -0.9409
+exact m* = -cov/var = 1.2304
+truth b0 0.262696 b1 0.180122; shifted intercept b0 + m b1 = 0.484322
