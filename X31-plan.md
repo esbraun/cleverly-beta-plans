@@ -1,4 +1,8 @@
-# X31 plan: continuous vector components at a node (rev 1)
+# X31 plan: continuous vector components at a node (rev 2)
+
+Rev 2 adopts every finding of `X31-plan-review.md` (0 BLOCKER, 4 HIGH, 10 MEDIUM, 7 LOW). Section 10
+states each change and **supersedes the earlier sections where they conflict**. Rev 1 is
+`_x31_plan_rev1.md`.
 
 Row: TRACKER 14c, roadmap `docs/roadmap.md` "X31. Continuous vector components at a node".
 Owner: cloud session 11hqi6. Branch: `claude/project-thread-11hqi6` in both repos.
@@ -273,3 +277,125 @@ ragged structure.
 Q4. Whether a continuous component's map may read another continuous component's natural value
 (triangular maps). The plan refuses it.
 Q5. New study versus new scenarios in the two existing studies.
+
+## 10. Rev 2 remediation (supersedes sections 0 to 9 where they conflict)
+
+### 10.1 Sources and eligibility (M1, L1, L2)
+
+- Locators come from the first-hand published read recorded in `docs/references.md:661-667` and
+  `:783-786`: Section 2 (page 849, vector `A_t`), Theorem 1, Equation (3), **Section 5.4** (the
+  classifier), **Theorem 3, page 853** (the TMLE limit and its product remainder). arXiv v3/v4
+  match the published numbering, so the rev 1 "gap" about Section 5.4 is closed. Hoffman et al.
+  (2024) is cited only for "multiple exposures are in scope", with the published locator read
+  before a doc cites it; otherwise the docs cite the arXiv v3 Introduction by name.
+- Framing: the classifier route on a vector node is **published support** (Section 2 + Theorem 1 +
+  Section 5.4 + Theorem 3). The per-component Assumption-4 rule is a **sufficient pre-fit guard**,
+  not a claimed natural extension, so no `natural-extension-verdicts.md` row is needed. The docs
+  state that triangular maps (a dose map reading another dose) are valid in theory and refused
+  here as a scope limit (Q4).
+- Positivity, stated in the contract and the support warning: when the categorical map moves
+  `c -> c'`, the support of `D | C = c, H` (after the dose map) must lie inside the support of
+  `D | C = c', H`. `_warn_outside_support` compares the shifted dose with the observed range
+  **inside the target categorical cell** (L5).
+
+### 10.2 Point storage and fail-closed dispatch (H1, Q2, M2, L6)
+
+- `CausalData.from_frame(treatment=["flag", "dose"], continuous_treatment=["dose"])`, the same
+  keyword as `LongitudinalData`. A list `treatment` with no continuous component is (a1); with one
+  it is (a2). `treatment_kind=` stays for a scalar treatment only; passing it with a list raises
+  `DataError`. `from_arrays` mirrors this.
+- (a2) storage: `treatment_components` `(n, d)` float in its own field, with `component_names`,
+  `component_kinds`, `component_levels`. `treatment` is a NaN `(n,)` placeholder.
+  `treatment_kind == "vector"`.
+- Fail closed: on kind `"vector"`, `is_continuous_treatment`, `is_binary_treatment`, `arm_codes`,
+  `n_arms`, `treatment_levels`, `treatment_block`, `arm_label` raise `CapabilityError` naming the
+  follow-up row. Only code that first asks `treatment_kind == "vector"` reads the components.
+- Test (enumerated from the class, not by hand): build the supported (a2) result, call every
+  public method and property of the result, its `diagnostics`, `sensitivity`, `retarget`,
+  `truncation_curve` and bootstrap paths. Each returns a value or raises `CapabilityError`. A
+  registry-wide test fits every public estimator and estimand on an (a2) `CausalData` and asserts
+  `CapabilityError` except `TMLE(policies=..., ratio="classifier")`. `dumps`/`loads` round trip of
+  the (a2) result.
+- Classifier design uses component indicators for categorical components and raw doses, for (a1)
+  under `ratio="classifier"` and (a2), never the joint level code (L6).
+- CausalStudy: `PointTreatmentDesign` refuses a list `treatment` with a pinned `CapabilityError`
+  naming the follow-up row. `LongitudinalDesign` supports mixed nodes: its declaration check
+  (`study.py:861-866`) compares `continuous_treatment` with **component** names. Spine witness on
+  the template `test_t11_a_study_identifies_and_estimates_a_contrast_of_policies`.
+
+### 10.3 Longitudinal fail-closed dispatch (H2, Q3, M5, L4)
+
+- Keep the scalar presence slot. `is_continuous_node(t)` and a new `node_codes(t)` **raise** at a
+  mixed node. New `node_kind(t)` and `node_values(t)` (`(n, d_t)` for every node, `d_t = 1` for a
+  scalar node).
+- Port each reader explicitly: `regimen.py:721,797,917-918,928,956-960`;
+  `sequential.py:749,755,830,849,1016,1028,1248,1284,1450,1552,1613`;
+  `validation/longitudinal.py:702-719`; `study.py:861-866`; `known_mechanism.py:423,542` (known
+  mechanism at a mixed node: refused pre-fit, pinned message).
+- Package-wide AST test over `src/cleverly/`: any `.treatment[` subscript or
+  `is_continuous_node` call outside an allow-list of dispatching functions fails.
+- `subset`: a non-identity subset test (reversed rows plus duplicates) on a mixed container that
+  compares `node_values(t)` with the parent rows; the same for `CausalData.subset` on (a1) and (a2).
+
+### 10.4 Point paired cells are margin-read (H3, L7)
+
+`point_vector_mixed` and `point_vector_categorical` are **margin-read pairs**, as
+`policy-point-mtp` reads its pairs (`canonical_policy_point_mtp.py:22-31`). Outcome designs match
+column for column (flag included; quadratic dose term as `SL.glm.quadratic`). The initial
+estimates are recorded as the nonzero targeting witness (`method-benchmarking.md:36-38`). Only
+`longitudinal_vector_mixed` is an exactness pair under `SMOKE_GATE`. The budget and the
+`evidence.md` row are written in the design test and the plan before declaration.
+
+### 10.5 Witnesses rebuilt (H4, M10, M7)
+
+| id | change |
+| --- | --- |
+| W4 | the policy **moves the flag** (sets it to 1) **and** gates the dose shift on the **natural** flag. The oracle computes both this estimand and the M3 (shifted-flag) estimand; the law makes them differ by at least `1e-2` |
+| W8 (new) | misspecified outcome regression on a sample: after targeting, `abs(mean(IC)) < 1e-10` at point and longitudinal mixed nodes; mutation M7: `ratio_at` / the fluctuation weight evaluated with one component at its natural value, caught above `CAUGHT` |
+| W9 (new) | censored coarse law whose retention depends on both components of the earlier mixed node, and a law where `A_1` enters `Qbar_2` directly; mutations M8 (censoring design drops a component) and M9 (earlier-node outcome block drops a component) |
+| W10 (new) | equivalence: with an identity flag map, a `JointPolicy` fit equals the two-node fit of the same columns (flag node then dose node) on the exact law. The docs state that `JointPolicy` reads the natural flag, as `lmtp`'s vector shift does, while two consecutive nodes read the intervened flag |
+| W11 (new) | a known `Randomizer` at the `JointPolicy` level (M7: no refusal), exact-law witness. `RiskRatioTilt` stays refused |
+| W12 (new, M3) | (a1) equivalence: every default estimand of `treatment=["A1", "A2"]` equals the same fit on a pre-combined column, label map aside; tuple-label name parsing and `dumps`/`loads` round trips |
+
+Coarse-law exactness conditions, stated in the oracle docstring: `Folds.single`, unit weights,
+integer-count frames; every policy stays on the grid (a `cap` at the grid maximum) so no stacked
+cell is label-1 only (`_ODDS_GUARD`, `density_ratio.py:46`); `CellMeans` over distinct design
+rows.
+
+### 10.6 Composition matrix (M4)
+
+To be pinned in the implementation, one test per row:
+
+| composition | point (a2) | longitudinal mixed node |
+| --- | --- | --- |
+| weights | witness | witness |
+| clusters / `id=` | witness (unit groups in the stack) | witness |
+| `n_folds > 1` | witness (folds split units) | witness |
+| censoring | n/a | W9 |
+| survival / competing risks | n/a | witness if the scalar classifier path carries it unchanged, else refusal test |
+| `msm=` | n/a | refusal test unless the scalar path carries it unchanged |
+| bootstrap | witness (subset rule) | witness (subset rule) |
+| `delta=` / `strata=` / `intermediate=` | refusal tests | n/a |
+| known mechanism | refusal test | refusal test |
+| truncation replay | witness or refusal (pick by what the scalar path supports) | same |
+| SDR (if X4 merged) / repeated container (X32) | n/a | refusal test |
+
+### 10.7 Study changes (M6, M8, L3, Q5)
+
+- Drop `component_necessity`; the fast-tier M1/M2 carry it.
+- New `tests/canonical/lmtp_vector_adapter.R` **redefines** the policy TMLE function for vector
+  nodes (it cannot reuse `lmtp_policy_tmle` by sourcing); the shared adapter stays byte-identical,
+  so no shipped manifest moves. Keep vector categorical components binary (`as_label`).
+- Its own `replicate_seed` record.
+- Replay check: `python -m tests.canonical.replay_committed replay` on `longitudinal-mtp`,
+  `policy-point-mtp`, `stochastic-categorical-ltmle`, `point-survival-policies` and the
+  categorical LTMLE studies, recorded in the PR; filed in the Study queue if it exceeds the cloud
+  limits.
+
+### 10.8 Density route and the new row (M9, Q1)
+
+The refusal on a mixed node under `ratio="density"` (the default) reads: pass
+`ratio="classifier"`; the density route is roadmap row <new ID>. The new post-beta row carries a
+readiness label, eligibility reading and details section: a restricted density route (categorical
+map reads categorical values only, product of per-component Jacobians, `fit_conditional_density`
+on `(c, h)`), triangular maps, and the point CausalStudy spine for vectors.
