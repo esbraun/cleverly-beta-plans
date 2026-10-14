@@ -56,6 +56,21 @@ fails at node 2).  Both algorithms converge on it.
 | F12 | recorded below |
 | F13 | `RegimenFit.hazard` typed; the fast-tier cost and recomputation left as they are |
 
+## Study design review (Opus high, before queueing; `X14-design-review.md`)
+
+Remediated at cleverly-tmle df4aec8d:
+
+| finding | resolution |
+| --- | --- |
+| B1 eleven 1,600-replicate calibration cells pass a correct estimator with probability about 0.8 | 4,800 replications each (pass about 1.00 in the review's simulation) |
+| B2 survtmle at tol = 1/sqrt(n) never fluctuates on these laws | the runner passes tol = 1/n and maxIter = 100 |
+| S1 saturated hazards fitted in sample have a zero initial score, so targeting does nothing | one-cause positive cells fit `AdditiveLogistic` (unpenalized, one indicator per level, correct and not saturated); two-cause cells keep the saturated hazard, the only correct choice there |
+| S2 clustered IID control power about 0.98 | 4,800 replications |
+| N1 control-limit units | relabelled in both design tests |
+| N2 the untargeted necessity control cannot fail | declared in the H module docstring |
+
+Budget re-measured (`_x14_budget_r2.log`, CPU-h with the 1.25 factor): H 3.33, C 19.06, X 12.82.
+
 ## Process items (F12)
 
 - Linear-remainder check: `PLAN-SCREEN-LINEAR-REMAINDER.md` found no exposure for X14, and the

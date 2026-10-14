@@ -1,0 +1,39 @@
+H interval_calibration survival_t5 0.36s/fit 0.95 h
+H interval_calibration competing_t4 0.45s/fit 0.60 h
+H double_robustness both_correct 0.31s/fit 0.10 h
+H double_robustness outcome_correct 0.19s/fit 0.06 h
+H double_robustness mechanism_correct 0.27s/fit 0.09 h
+H double_robustness both_wrong 0.20s/fit 0.07 h
+H targeting_necessity wrong_hazard 0.31s/fit 0.10 h
+H root_n_and_efficiency n_1000 0.19s/fit 0.04 h
+H root_n_and_efficiency n_2000 0.29s/fit 0.06 h
+H root_n_and_efficiency n_8000 0.96s/fit 0.21 h
+H power alternative 0.34s/fit 0.08 h
+C interval_calibration survival_t5 1.15s/fit 3.07 h
+C interval_calibration competing_t4 1.62s/fit 2.16 h
+C interval_calibration three_arm 1.76s/fit 2.35 h
+C interval_calibration weighted_t5 1.19s/fit 1.59 h
+C interval_calibration weighted_t5_per_horizon 0.30s/fit 0.39 h
+C interval_calibration isotonic_t2 0.05s/fit 0.07 h
+C clustered_inference clustered_t5 1.06s/fit 1.41 h
+C clustered_inference clustered_t5_per_horizon 0.28s/fit 0.38 h
+C double_robustness both_correct 0.98s/fit 0.33 h
+C double_robustness outcome_correct 0.88s/fit 0.29 h
+C double_robustness mechanism_correct 1.49s/fit 0.50 h
+C double_robustness both_wrong 1.35s/fit 0.45 h
+C targeting_necessity wrong_hazard 1.20s/fit 0.40 h
+C root_n_and_efficiency n_1000 0.54s/fit 0.12 h
+C root_n_and_efficiency n_2000 0.99s/fit 0.22 h
+C root_n_and_efficiency n_8000 4.13s/fit 0.92 h
+C power alternative 1.12s/fit 0.25 h
+X interval_calibration survival_t5 1.37s/fit 3.65 h
+X interval_calibration survival_t5_per_horizon 0.54s/fit 0.72 h
+X interval_calibration competing_t4 2.61s/fit 3.48 h
+X double_robustness both_correct 1.36s/fit 0.45 h
+X double_robustness outcome_correct 1.21s/fit 0.40 h
+X double_robustness mechanism_correct 1.69s/fit 0.56 h
+X double_robustness both_wrong 1.40s/fit 0.47 h
+H primary 0.6509131640000021
+C primary 0.8458813730000022
+X primary 1.1442158693333322
+{'H': (2.66, 3.33), 'C': (15.25, 19.06), 'X': (10.25, 12.82)}
