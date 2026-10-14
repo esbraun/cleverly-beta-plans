@@ -13,7 +13,6 @@ import contextlib
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 import numpy as np
 
 with contextlib.redirect_stdout(io.StringIO()):

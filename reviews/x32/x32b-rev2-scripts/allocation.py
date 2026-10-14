@@ -1,11 +1,14 @@
-"""M4, M1, L7: the study-wide allocation and the sizes it changes.
+"""M4, M1, L7, rev 2.1 C4 and C7: the study-wide allocation and the sizes it changes.
 
-Allocation (declared before any pilot), per study:
-  discrimination checks   0.999 in all; each of k checks must pass with >= 1 - 0.001 / k
-  primary                 s = (0.95 / 0.999)^(1/3); coverage clause sqrt(s), bias clause sqrt(s)
-  calibration             s (C1, C3, C6, SDR C5 one-sided, C4 joint band)
-  property bias checks    s; each of F families s^(1/F)
-The instruments draw disjoint streams, so the study passes with probability >= the product.
+Allocation rev 2.1 (declared before any pilot), per study, by the union bound, which holds
+under any dependence between verdicts (C4: a control's discrimination and limit checks, the
+primary's two clauses, and C4 and C1 share rows):
+  discrimination checks   failure 0.001 in all; each of k checks at most 0.001 / k
+  primary                 failure d = 0.049 / 3; coverage clause d / 2, bias clause d / 2
+  calibration             failure d, the sum over the terms C1, C3, C6, SDR C5 (one-sided)
+                          and the C4 joint band
+  property bias checks    failure d; each of F families d / F
+P(study fails) <= 0.001 + 3 d = 0.05.  Rev 2's product shares are printed for comparison.
 
 X32b has no pilot yet.  The sizes below apply the rules to X32a's pilots on the same law
 (the planning proxy the plan already uses) and to declared uniform pilots.
@@ -16,18 +19,20 @@ import numpy as np
 from scipy.stats import beta, binom, norm
 
 import rev2_rules as R
+import rev21_rules as R21
 from tests.studies import ltmle_repeated_law as L
 
 P = R.P
 s = R.SIZED_PASS
-print(f"shares: discrimination {R.DISCRIMINATION_PASS}; each sized instrument {s:.5f}; "
+print(f"rev 2 product shares: discrimination {R.DISCRIMINATION_PASS}; each sized instrument {s:.5f}; "
       f"primary coverage {R.PRIMARY_COVERAGE_PASS:.5f}, primary bias {R.PRIMARY_BIAS_PASS:.5f}; "
       f"product {R.DISCRIMINATION_PASS * s ** 3:.5f}")
+print("rev 2.1 " + R21.SHARES_TEXT)
 print(f"rev 1 per-instrument 0.95 on X32a's pins: 0.95 x 0.9523 x 0.961 = {0.95 * 0.9523 * 0.961:.3f}")
 
 # ------------------------------------------------------------------ primary
-print("--- primary_replicates, coverage clause at", round(R.PRIMARY_COVERAGE_PASS, 5))
-for target in (0.95, R.PRIMARY_COVERAGE_PASS):
+print("--- primary_replicates, coverage clause at", round(R21.PRIMARY_CLAUSE_SHARE, 6))
+for target in (0.95, R21.PRIMARY_CLAUSE_SHARE):
     P.FAMILY_WISE_PASS = target
     print(f"  target {target:.5f}: X32a P1 (13 cells, 2,000 draws, 2 implementations) R = "
           f"{P.primary_replicates(P.PRIMARY_PILOT_COVERED, P.PRIMARY_PILOT_REPLICATES)}")
@@ -70,7 +75,9 @@ def joint_band_pass(replicates: int, coverage: float) -> float:
     return float(binom.cdf(acc[1], replicates, coverage) - binom.cdf(acc[0] - 1, replicates, coverage))
 
 
-def calibration_rule(ratios, one_sided_arms=(), joint_coverage=None, target=s):
+def calibration_rule(ratios, one_sided_arms=(), joint_coverage=None, target=None):
+    """Rev 2.1 (target None): the union bound of the arm failures and the C4 term is at most
+    R21.SIZED_FAIL.  Rev 1 and rev 2 (a target): the product is at least the target."""
     groups = P.calibration_groups(ratios, P.CALIBRATION_PILOT_REPLICATES)
     tau = P.heterogeneity_bound(groups)
     arms = []
@@ -80,19 +87,20 @@ def calibration_rule(ratios, one_sided_arms=(), joint_coverage=None, target=s):
             arms.append(arm)
     replicates = P.BUDGET_STEP
     while True:
-        cells = []
-        for arm in arms:
-            size = sum(1 for n in ratios if n.endswith("__" + arm))
+        fails = []
+        for arm, group in zip(arms, groups):
             if arm in one_sided_arms:
                 fn = lambda r, R_=replicates: one_sided_pass(R_, r)
             else:
                 fn = lambda r, R_=replicates: P._calibration_pass(R_, r)
-            cells += [fn] * size
-        prob = P.pooled_pass_probability(groups, tau, cells)
+            fails.append(1.0 - P.pooled_pass_probability([group], tau, fn))
         if joint_coverage is not None:
-            prob *= joint_band_pass(replicates, joint_coverage)
-        if prob >= target:
-            return replicates, prob
+            fails.append(1.0 - joint_band_pass(replicates, joint_coverage))
+        if target is None:
+            if sum(fails) <= R21.SIZED_FAIL:
+                return replicates, 1.0 - sum(fails)
+        elif float(np.prod([1.0 - f for f in fails])) >= target:
+            return replicates, float(np.prod([1.0 - f for f in fails]))
         replicates += P.BUDGET_STEP
 
 
@@ -100,11 +108,14 @@ ratios = P.CALIBRATION_PILOT_RATIOS
 no_boost = {k: v for k, v in ratios.items() if not k.endswith("crossfit_boosted")}
 print("--- calibration rule on X32a's P2 ratios (2,000 draws per arm)")
 for label, rs, one, joint, target in (
-    ("rev 1 / X32a reading: 4 arms two-sided, no C4, 0.95", ratios, (), None, 0.95),
-    ("4 arms two-sided, no C4, at s", ratios, (), None, s),
-    ("SDR rev 2: C1, C3, C6 two-sided, C5 one-sided, C4 at 0.95, at s", ratios, ("crossfit_boosted",), 0.95, s),
-    ("SDR rev 2, C4 read at 0.945", ratios, ("crossfit_boosted",), 0.945, s),
-    ("IPSI rev 2: C1, C3, C6 two-sided, C5 reported, C4 at 0.95, at s", no_boost, (), 0.95, s),
+    ("rev 1 / X32a reading: 4 arms two-sided, no C4, product 0.95", ratios, (), None, 0.95),
+    ("rev 2: 4 arms two-sided, no C4, product s", ratios, (), None, s),
+    ("rev 2: SDR C5 one-sided, C4 at 0.95, product s", ratios, ("crossfit_boosted",), 0.95, s),
+    ("rev 2: IPSI C5 reported, C4 at 0.95, product s", no_boost, (), 0.95, s),
+    ("rev 2.1 SDR: C1, C3, C6 two-sided, C5 one-sided, C4 at 0.95, union", ratios, ("crossfit_boosted",), 0.95, None),
+    ("rev 2.1 SDR, C4 read at 0.945, union", ratios, ("crossfit_boosted",), 0.945, None),
+    ("rev 2.1 SDR if C5 were two-sided: C4 at 0.95, union (C7)", ratios, (), 0.95, None),
+    ("rev 2.1 IPSI: C1, C3, C6 two-sided, C5 reported, C4 at 0.95, union", no_boost, (), 0.95, None),
 ):
     r, prob = calibration_rule(rs, one, joint, target)
     print(f"  {label}: R = {r} (pass probability {prob:.4f})")
@@ -113,12 +124,15 @@ for R_ in (8000, 8400, 9600):
           f"two-sided: {float(P._calibration_pass(R_, np.asarray(1.0162))):.6f}")
 
 # ------------------------------------------------------------------ properties
-print("--- property_bias_replicates on X32a's P4 biases (300 draws), each family at s^(1/6)")
-for target in (0.95, s):
-    P.FAMILY_WISE_PASS = target
+print("--- property_bias_replicates on X32a's P4 biases (300 draws), 6 families")
+PLANNING = {}
+for label, target in (("rev 1, product 0.95", 0.95), ("rev 2, product s", s),
+                      ("rev 2.1, each family 1 - d / 6", R21.family_share(6) ** 6)):
+    P.FAMILY_WISE_PASS = target  # X32a's rule gives each family target ** (1 / 6)
     sizes = P.property_bias_replicates(P.PROPERTY_PILOT_BIASES, P.PROPERTY_PILOT_REPLICATES)
     prob = P.property_bias_pass_probability(P.PROPERTY_PILOT_BIASES, P.PROPERTY_PILOT_REPLICATES, sizes)
-    print(f"  target {target:.5f}: sizes {sizes}; product {prob:.4f}; total {sum(sizes.values())}")
+    print(f"  {label}: per family {target ** (1 / 6):.6f}; sizes {sizes}; product {prob:.4f}; total {sum(sizes.values())}")
+    PLANNING = sizes
 P.FAMILY_WISE_PASS = 0.95
 
 # ------------------------------------------------------------------ discrimination
@@ -135,18 +149,26 @@ rev = {lab: (P.REVERSED_TRUTH[lab] - B.counterfactual(L.RULE, int(lab[-1]))) / (
 hf = {lab: gap(P.HISTORY_FREE_LIMIT[lab], lab, 2000) for lab in P.HISTORY_LABELS}
 print("  SDR C7 reversed-rule gaps at n = 2,000:", {k: round(v, 2) for k, v in rev.items()})
 print("  SDR N2 history-free gaps at n = 2,000:", {k: round(v, 2) for k, v in hf.items()})
+# Planning R: the rev 2.1 property sizes above (X32a family names as proxies).  N1 gaps:
+# SDR 11.9 to 16.2 EIF-SE at n = 8,000 (sdr_n1_gaps.out), IPSI 22.8 to 36.1 (ipsi_law_check.log).
+Q = PLANNING
 checks = {
     # study: (family, smallest |gap| in EIF-SE at its n, number of checks, planning R)
     "SDR": [
-        ("C2 both_wrong", 0.76, 5, 1400), ("correction_necessity control + displacement", 0.79, 10, 1600),
-        ("C7 reversed rule + displacement", min(abs(v) for v in rev.values()), 4, 2000),
-        ("N1 absorbing + displacement", 22.8, 12, 2800), ("N2 history-free + displacement", min(abs(v) for v in hf.values()), 6, 1200),
-        ("N3 Markov + displacement", 0.91, 10, 1200), ("calibration controls (shrunken SE, noise)", None, 26, 8000),
+        ("C2 both_wrong", 0.76, 5, Q["double_robustness"]),
+        ("correction_necessity control + displacement", 0.79, 10, Q["targeting_necessity"]),
+        ("C7 reversed rule + displacement", min(abs(v) for v in rev.values()), 4, Q["rule_necessity"]),
+        ("N1 absorbing + displacement", 11.9, 12, Q["repeated_outcome_necessity"]),
+        ("N2 history-free + displacement", min(abs(v) for v in hf.values()), 6, Q["outcome_history_necessity"]),
+        ("N3 Markov + displacement", 0.91, 10, Q["full_history_necessity"]),
+        ("calibration controls (shrunken SE, noise)", None, 26, 8000),
         ("C4 pointwise control", None, 1, 8000),
     ],
     "IPSI": [
-        ("single_robustness control + displacement", 1.94, 8, 1400), ("N1 absorbing + displacement", 22.8, 12, 2800),
-        ("N2 history-free + displacement", 0.88, 4, 1200), ("calibration controls (shrunken SE, noise)", None, 30, 8000),
+        ("single_robustness control + displacement", 1.94, 8, Q["double_robustness"]),
+        ("N1 absorbing + displacement", 22.8, 12, Q["repeated_outcome_necessity"]),
+        ("N2 history-free + displacement", 0.88, 4, Q["outcome_history_necessity"]),
+        ("calibration controls (shrunken SE, noise)", None, 30, 8000),
         ("C4 pointwise control", None, 1, 8000),
     ],
 }
