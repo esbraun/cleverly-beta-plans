@@ -1,0 +1,10 @@
+law S n 2000 reps 1000 wall 32s cpu/fit median 0.12s
+  risk_regimen[always @ t=1]: truth 0.13000 bias/sd -0.053 (mcse 0.032) se_ratio 0.996 coverage 0.941
+  risk_regimen[always @ t=2]: truth 0.31692 bias/sd +0.014 (mcse 0.032) se_ratio 0.992 coverage 0.943
+  risk_regimen[always @ t=3]: truth 0.48671 bias/sd -0.012 (mcse 0.032) se_ratio 1.024 coverage 0.960
+  risk_regimen[never @ t=1]: truth 0.18000 bias/sd +0.055 (mcse 0.032) se_ratio 0.967 coverage 0.938
+  risk_regimen[never @ t=2]: truth 0.37481 bias/sd +0.031 (mcse 0.032) se_ratio 1.017 coverage 0.959
+  risk_regimen[never @ t=3]: truth 0.53914 bias/sd +0.043 (mcse 0.032) se_ratio 1.035 coverage 0.949
+  ate_regimen[always vs never @ t=1]: truth -0.05000 bias/sd -0.076 (mcse 0.032) se_ratio 0.986 coverage 0.948
+  ate_regimen[always vs never @ t=2]: truth -0.05789 bias/sd -0.007 (mcse 0.032) se_ratio 0.998 coverage 0.947
+  ate_regimen[always vs never @ t=3]: truth -0.05243 bias/sd -0.036 (mcse 0.032) se_ratio 1.042 coverage 0.960

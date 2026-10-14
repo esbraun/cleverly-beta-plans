@@ -1,0 +1,9 @@
+LTMLE n=2000: cpu s/fit median 0.074 max 0.574
+SDR n=2000: cpu s/fit median 0.126 max 0.146
+LTMLE n=2000: split sd 0.01048 se 0.05958 ratio 0.176
+SDR n=2000: split sd 0.01102 se 0.05964 ratio 0.185
+LTMLE n=8000: cpu s/fit median 0.178 max 0.199
+SDR n=8000: cpu s/fit median 0.380 max 0.437
+LTMLE n=8000: split sd 0.00248 se 0.02969 ratio 0.084
+SDR n=8000: split sd 0.00252 se 0.02969 ratio 0.085
+band fit 0.07339969299999893

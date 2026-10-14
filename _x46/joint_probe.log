@@ -1,0 +1,11 @@
+['ey_regimen[never]', 'ey_regimen[always]', 'ey_regimen[early]', 'ey_regimen[always_rule]', 'ey_regimen[treat_if_l2]', 'ey_regimen[respond]', 'ate_regimen[always vs never]', 'ate_regimen[early vs never]', 'ate_regimen[always_rule vs never]', 'ate_regimen[treat_if_l2 vs never]', 'ate_regimen[respond vs never]']
+eif sd [1.3872 2.1738 1.2516 2.5749 1.1061]
+corr
+ [[ 1.     0.003  0.653 -0.536 -0.515]
+ [ 0.003  1.     0.001  0.842 -0.002]
+ [ 0.653  0.001  1.    -0.351  0.313]
+ [-0.536  0.842 -0.351  1.     0.276]
+ [-0.515 -0.002  0.313  0.276  1.   ]]
+joint coverage of pointwise 95%: 0.822315
+max-t 95% critical: 2.5013247962130998
+static ate truth 0.15625 power at n 2000 0.7745144396223599
