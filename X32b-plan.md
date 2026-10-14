@@ -706,7 +706,7 @@ Rev 1 scripts (`reviews/x32/x32b-scripts/`):
 | `fallback_mass.py` | fallback-read mass of saturated cell means under a tilt (`BINARY`) |
 | `timing.py` | rev 1 single-thread fit times |
 
-Rev 2 probes (`x32b-rev2/`, run with `/home/claude/cleverly-tmle/.venv/bin/python` and
+Rev 2 probes (`reviews/x32/x32b-rev2-scripts/`, run with `/home/claude/cleverly-tmle/.venv/bin/python` and
 `PYTHONPATH=/home/claude/cleverly-tmle`; each `.py` writes the `.out` of the same name). `lib/`
 holds copies of the rev 1 scripts and of the design review's probes, with import paths fixed.
 
