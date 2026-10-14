@@ -1,4 +1,7 @@
-# X31 plan: continuous vector components at a node (rev 3)
+# X31 plan: continuous vector components at a node (rev 3.1)
+
+Rev 3.1 (section 12) adopts every finding of `X31-plan-review-rev3.md` (1 BLOCKER, 6 HIGH,
+7 MEDIUM, 8 LOW) and supersedes section 11 where they conflict.
 
 Rev 3 (section 11) follows the user's rule of 2026-10-14: choose the option that is best on
 theoretical and statistical merits, never one picked to save study time, and do not defer work to
@@ -517,3 +520,42 @@ Stage 3: the density route (11.3), ordered maps (11.2), W13 to W16, M10 to M13, 
 review, then the study (scaffold, design test, R smoke and declared run through the Study queue),
 then docs, the grid row, the evidence page and the roadmap (X31 leaves; no new row), then the PR
 once the study results are committed.
+
+## 12. Rev 3.1: remediation of the rev 3 review (supersedes section 11 where they conflict)
+
+The review verified the 11.3 formula (proof sketch and an 8M-draw numeric check). Every finding is
+adopted as the review states it, with these decisions:
+
+| finding | decision |
+| --- | --- |
+| B1 counterfactual designs | `fit_conditional_density(..., predict_designs={key: design})`, out-of-fold per design (the `cross_fit_predictions(predict_designs=...)` pattern); design enumeration as the review lists; per-row factor values stored, not `(n, B)` matrices; observed-design `ConditionalDensity` kept per dose for the support report; `Mechanism.densities` keyed by `(node, component)`; witness that each counterfactual prediction comes from the held-out fold, plus the all-rows mutation; `dumps`/`loads`, `subset` and `retarget` round trips |
+| H1 identity shortcut | every identity piece and cap-held set becomes an explicit piece (identity inverse, derivative 1) in the joint evaluator; W17 and M14 |
+| H2 counterfactual frames | partition, monotone, inverse, derivative checks of each dose, and the categorical map's level check, run on every frame the ratio evaluation reads (each candidate cell, each `beta_<k`, and the point shifted values); refusal test for pieces that partition at the observed `D1` and overlap at a `beta_1` |
+| H3 blind witnesses | W15 moves dose 1 with `g_2` depending on `d_1`; `Scale` maps on a geometric grid `{1, 2, 4, 8}` for M10 (per dose); M15 (ordered inverse at observed `b_1`); W4 plan on the density route in W13 plus M16; W18 + M17 (categorical map reading a natural dose); W8-density + M18 |
+| H4 X37 references | every X37 reference gets a disposition (table below); a test asserts `X37` and `VECTOR_DENSITY_ROW` occur nowhere under `src/` or `docs/` |
+| H5 `RiskRatioTilt` | ships on a binary categorical component by desugaring to the two-point joint randomizer (product with any joint randomizer); exact-law witness on both routes; still refused on a dose and on a non-binary component, with the scalar route's reasons |
+| H6 study | adds `double_robustness/{point,longitudinal}_vector_density__outcome_wrong` (plan with a flag move, many-to-one preimage, non-unit Jacobian and an ordered read), the ordered cell on the density route beside the classifier cell, and an `inverse_necessity`-style control (preimage sum cut to `c = c'`, outcome wrong); R and controls sized by the brief's rules |
+| M1 `g_bounds` | longitudinal: `g_C(C | H)` goes into the bounded cumulative denominator and the numerator is `g^d / prod_k g_k`; point: `g_C` bounded in numerator and denominator as `design_at` does; the classifier route cannot split, documented; W14 on a law where no bound binds; witness: a flag-only `JointPolicy` at a mixed node equals the categorical-node fit with the bound binding |
+| M2 spine | `ModelSpec.ratio` with shortcut `ratio`; route `ratio` and `density_bins` in both branches of `TMLEMethod.estimator_kwargs`; remove `density_bins` from `_LONGITUDINAL_POINT_ONLY`; refuse `ratio="classifier"` where it would be unused (no `policies=`), on CTMLE/DRTMLE methods unless routed, and with a known mechanism, all before any learner; class names `PointTreatment`, `LongitudinalTreatment`; fail-closed `treatment_kind` at the spine axis checks; spine witness for a categorical point policy with `ratio="classifier"` |
+| M3 eligibility | a `natural-extension-verdicts.md` row (base: Equation (3) and the Section 4 discrete formula; steps: chain rule, finite partition over categorical preimages, Equation (3) per conditional factor; objection search; inherited conditions); remainder statement: not exposed, `beta` is a known function of observed values; the Theorem 3 product condition applies to the combined ratio and the dose-`k` rate degrades with `k` |
+| M4 memory | `_refuse_unaffordable` sums a node's doses and `n_jobs` folds; the design test records peak RSS per worker and the worker count |
+| M5 pairing | `longitudinal_vector_mixed_classifier` becomes an **unsupplied** classifier pair (each side fits its own stacked ratio, one fold, matched unpenalized GLM, `trim = 1`), with an ordered-map plan; stacked-design parity checked against the pinned `R/density_ratios.R` before declaration; margin-read with a stated reason if exactness cannot hold |
+| M6 non-triangular maps | **option B on the merits**: local determinant checks on a grid cannot establish global injectivity of a multivariate map, so no checkable declaration exists. A later-dose read is a `DataError` that names the `order` resolving it (any acyclic read graph can be ordered); a cycle is refused with that reason. `order` governs reads only; the factorization is categorical first, then doses in `order` |
+| M7 frame rule | a frame proxy that raises `DataError` on any access (`get` included) outside the readable set; pinned test |
+| L1 to L8 | adopted as written (L4: `order` may list categorical components and their position has no effect; L7: a local-thread note confirms the published Assumption 4 and Equation (3) are scalar) |
+
+Disposition of each X37 refusal (H4):
+
+| refusal | disposition |
+| --- | --- |
+| `delta=`, `strata=`, `intermediate=` on (a2) | ship, with witnesses (vector adds component columns to the missingness, intermediate and stratum designs) |
+| assessments other than `support` and `score_equations`; sensitivity rows | port each the scalar continuous policy fit supports, with a witness; each remaining row refuses with the theoretical reason the scalar route already records in `scope-and-refusals.md` |
+| a randomizer on one component | ship by reduction to the product joint randomizer |
+| `RiskRatioTilt` in a component | H5 |
+| triangular map | replaced by `order` |
+| known mechanism, `treatment_delta=` | refuse with the general reason (`scope-and-refusals.md:52`, `:50`) |
+| other estimands / estimators / spine | estimands: "a policy fit reports `ey_policy` and `ate_policy`"; CTMLE and DRTMLE: the scalar policy route's reason; spine: M2 |
+
+Order of work (replaces 11.7): stage 3 = B1, density route, ordered maps, H1, H2, M1, M7, W13 to
+W18, M10 to M18; stage 4 = H4 dispositions and H5; stage 5 = spine (M2); then the implementation
+review, the study (H6, M5), docs (M3 verdict row), PR after the study results are committed.
