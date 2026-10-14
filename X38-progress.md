@@ -33,3 +33,10 @@ the same arithmetic. No study regenerates.
 
 `uv lock` (uv 0.11.32) added cloudpickle 3.1.2 and bumped the lock revision 2 -> 3 with
 marker simplifications from the newer resolver.
+
+## Status
+
+- Implementation review: blocker (node order from sorted string labels) and major (one-row
+  outcome copies) fixed; re-review R1-R5 fixed in 4e65bf0. See X38-impl-review.md.
+- Next: fast suite, cleverly-tmle PR, CI (docs job with -W cannot run here: the sandbox
+  blocks intersphinx inventories), merge.

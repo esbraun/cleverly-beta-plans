@@ -1,0 +1,2 @@
+tau=3: truth 0.6298; wrong-GLM plug-in limit 0.7259; bias +0.0961; SD(D) 0.940; SE at n=2000 0.0210; |bias|/SE 4.6; cumulative ratio max 19.9, mean 1.004
+tau=5: truth 0.5980; wrong-GLM plug-in limit 0.7261; bias +0.1281; SD(D) 1.456; SE at n=2000 0.0326; |bias|/SE 3.9; cumulative ratio max 84.4, mean 1.005
