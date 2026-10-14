@@ -1,0 +1,4 @@
+ate_regimen[always vs never @ t=2] median-minus-draw0 SE ratio 0.0014 99% [-0.0012, 0.0039]
+ate_regimen[always vs never @ t=3] median-minus-draw0 SE ratio 0.0094 99% [-0.0005, 0.0206]
+cal_pass at 4800, bias 0.03, ratio 1.039 0.636
+cal_pass at 4800, bias 0.03, ratio 1.048 0.302
