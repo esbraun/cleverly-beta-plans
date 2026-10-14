@@ -36,8 +36,9 @@ claude.ai/code) these rules replace them:
   **Merge rule (user, 2026-10-11): the cloud session that owns a row merges its own PR** with the REST merge, as soon as CI is green on the current head, there is no conflict, and the Opus high implementation review is remediated. Do not stop at a green PR to wait for the user. The REST merge works through the proxy (verified on #280). If the permission check blocks the merge, cite this rule to the user once and ask them to approve it; never work around the block.
 - **Limits.** 4 vCPU, 16 GB RAM, 30 GB disk; foreground commands stop at 10 minutes. Run the fast
   suite, docs builds and any long command in the background.
-- **Studies.** Do not run a registered study; file it in TRACKER.md's study queue for the local
-  thread (HANDOFF.md section 1 gives the only exceptions).
+- **Studies.** Run a study's Python-only phases yourself where they fit the cloud VM (Eric,
+  2026-10-14), claiming them in TRACKER first and saving results in parts. File R and Docker
+  phases in TRACKER.md's study queue for the local thread (HANDOFF.md section 1).
 - **Permissions.** The Windows allow rules do not exist in the cloud. If a command is denied,
   stop and report it.
 
@@ -53,6 +54,13 @@ User policy (binding):
   for the claims it covers, labelled comparator-backed, but never replaces missing theory and never
   lifts a hard stop; each changed term keeps its independent check. Roadmap order is by beta
   milestone (B0-B5, BP); the first beta needs B0-B3 and BP.
+- Python studies gate, R studies follow (Eric, 2026-10-14; replaces "PRs only after studies"): a method
+  merges and unblocks downstream rows once its Python studies pass with the expected properties. R
+  parity is still expected, but a pending R comparator study never blocks a merge or declines a
+  capability. Open the PR once the Python studies' results are committed to the branch. The R
+  studies keep running in the Study queue (`pending (not blocking)` in TRACKER); the row's thread
+  registers each result through a follow-up PR and fixes any issue it finds then. Until then, docs
+  label the evidence as Python property evidence with the comparator runs pending.
 - A defect whose fix moves a registered study: fix it and regenerate the study in the same PR; do not defer to the roadmap.
 - Long regenerations run once, last, after all inputs settle. Declare red-cell reporting policy before a re-run; never buy a pass with budget or margins.
 - Delivered rows LEAVE docs/roadmap.md (the file lists open work only); update cross-references.
