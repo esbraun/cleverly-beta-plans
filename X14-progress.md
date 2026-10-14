@@ -30,6 +30,43 @@ cell it was also holding at the clip.  The fit now holds an empty cell at exactl
 target that reads one gets `constant_node_plugin` (the X13 rule, one sentence added to its
 reason).  Witness and mutation control: `tests/unit/test_hazard_empty_cells.py`.
 
+## Full hazard cells (implementation review F1)
+
+A cell is *full* when its followers at risk all have an event.  Its maximum-likelihood all-cause
+hazard is 1, and clipping it stalled both algorithms (the review's probe).  The fit now holds the
+all-cause hazard at exactly 1 (`HazardState.full`), every ratio over the survival is zero where
+the survival is zero, and a target that reads the cell gets `constant_node_plugin`.  Witness and
+mutation control: `tests/unit/test_hazard_full_cells.py` (n = 400, seed 1, every arm-1 follower
+fails at node 2).  Both algorithms converge on it.
+
+## Implementation review remediation (`X14-impl-review.md`)
+
+| finding | resolution |
+| --- | --- |
+| F1 full cell stalls | held at one; new rule above |
+| F2 runner `transform_data` | `as.data.frame(data)` |
+| F3 runner field names | reads `updater$step_number` and `updater$epsilons`; `stop()` listing `names(updater)` if either is NULL; the record line is checked to be one string |
+| F4 isotonic cell never binds | declared: the cell is a projection smoke, binding share 0 by construction (module docstring). A binding cell needs the dropped S-mono law (deviation 1, decision card) |
+| F5 W1 degenerate | declared in the test docstring |
+| F6 secant Newton step | declared as deviation 8; `test_the_maximum_likelihood_fallback_alone_repairs_a_wrong_hazard` forces the fallback on both exact laws |
+| F7, F8 | documented in the isotonic section of the technical reference |
+| F9 | M14 now spies on the coefficients of each step (positive control on the shipped walk, failure on the moving metric); M15's test-written mutation dropped, its softmax test kept as a positive control |
+| F10 | the sufficient condition is now "one value-independent order shared by every horizon"; the unsupported claim is gone |
+| F11 | the hold's override and the stratum floor are documented |
+| F12 | recorded below |
+| F13 | `RegimenFit.hazard` typed; the fast-tier cost and recomputation left as they are |
+
+## Process items (F12)
+
+- Linear-remainder check: `PLAN-SCREEN-LINEAR-REMAINDER.md` found no exposure for X14, and the
+  review's verified table agrees.
+- Plan 2.3's inference-status kinds: replaced by the reading that IC intervals of a longitudinal
+  fit carry no runtime licence; only the bootstrap kind is `None` for hazard and isotonic fits.
+- Implementation started before X4 merged (against plan section 0), by the coordinator's
+  assignment.  The SDR isotonic hook and the S-sdr cell wait for X4.
+- Studies H, C and X must be registered, with committed artifacts, before the cleverly-tmle PR
+  merges.
+
 ## Deviations from the plan
 
 1. **S-mono cells are not declared.** The deterministic rule (plan 3.5, steps 2-4) has no
@@ -62,6 +99,12 @@ reason).  Witness and mutation control: `tests/unit/test_hazard_empty_cells.py`.
 7. **The M-node isotonic cell** is `risk_regimen[always @ t=2]` on `tests/discrete_law_survival.py`
    with cell-mean learners (truth 0.7578, bound 1.7352).  Its binding share is a diagnostic
    family, `isotonic_projection`, which states no verdict.
+8. **Part (a)'s update is a finite-difference Newton step on the scores**, not Moore and van der
+   Laan's (2009) eq. 13 maximum-likelihood step.  The MLE step is the fallback when the Newton
+   step does not reduce the scores, and a fallback-only test shows it alone solves the exact laws.
+9. **Full hazard cells are held at one** (section above), the mirror of the empty-cell rule.
+10. **The `tmle3` runner was fixed before its first run** (F2, F3), so queue item 8 runs at the new
+   head.
 
 ## Red-cell policy (declared before any run; in the module docstrings)
 
