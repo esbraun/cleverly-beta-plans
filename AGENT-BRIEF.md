@@ -45,9 +45,14 @@ User policy (binding):
 - Be GENEROUS with natural theory extensions (roadmap "Eligibility"): when every step is a standard
   step (linearity, delta method, fixed-dimension stack, chain rule, indicator reduction, finite
   partition, cluster as unit, stacked estimating equation) the extension qualifies unless a source
-  records the step as open/defective or a new kind of limit theorem is needed. Prioritize parity with
-  the pinned comparators and limiting refusals. Do NOT extend into things that need new fundamental
-  proofs (data-adaptive selection, fold-local update replacing pooled, growing target dimension).
+  records the step as open/defective or a new kind of limit theorem is needed. Do NOT extend into
+  things that need new fundamental proofs (data-adaptive selection, a training-fold fluctuation
+  replacing the pooled one, growing target dimension, arbitrary dependence).
+- Theory and comparators (Eric, 2026-10-14; docs/architecture-invariants.md#theory-and-comparators):
+  a missing comparator never blocks a method, study or release; a comparator is acceptance evidence
+  for the claims it covers, labelled comparator-backed, but never replaces missing theory and never
+  lifts a hard stop; each changed term keeps its independent check. Roadmap order is by beta
+  milestone (B0-B5, BP); the first beta needs B0-B3 and BP.
 - A defect whose fix moves a registered study: fix it and regenerate the study in the same PR; do not defer to the roadmap.
 - Long regenerations run once, last, after all inputs settle. Declare red-cell reporting policy before a re-run; never buy a pass with budget or margins.
 - Delivered rows LEAVE docs/roadmap.md (the file lists open work only); update cross-references.
