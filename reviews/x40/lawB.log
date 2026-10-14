@@ -1,0 +1,14 @@
+SD 1.2
+  P2 binding share (A >= u-1): node1 0.031, node2 0.038
+  P4 natural mass in overlap [1.5,4): node1 0.617, node2 0.612
+  P4 assigned mass in overlap: node1 0.943
+  P5 atom p(h) range [0.050, 0.546], mean 0.222; share of p outside [0.1,0.4] 0.006
+  P5 continuous mass of A2 in preimage [0, 1/0.95): 0.044
+  outcome probability range [0.060, 0.917]; share outside [0.05,0.95] 0.0000
+variance 1.2
+  P2 binding share (A >= u-1): node1 0.025, node2 0.032
+  P4 natural mass in overlap [1.5,4): node1 0.643, node2 0.642
+  P4 assigned mass in overlap: node1 0.955
+  P5 atom p(h) range [0.057, 0.549], mean 0.222; share of p outside [0.1,0.4] 0.006
+  P5 continuous mass of A2 in preimage [0, 1/0.95): 0.034
+  outcome probability range [0.051, 0.922]; share outside [0.05,0.95] 0.0000

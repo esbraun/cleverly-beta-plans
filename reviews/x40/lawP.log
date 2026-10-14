@@ -1,0 +1,5 @@
+t=1: P(L=1) 0.569; up-5% held share P(1.05 A > u) 0.011; floor-binding share P(A < 2/0.9) 0.0001
+t=2: P(L=1) 0.648; up-5% held share P(1.05 A > u) 0.015; floor-binding share P(A < 2/0.9) 0.0003
+t=3: P(L=1) 0.653; up-5% held share P(1.05 A > u) 0.017; floor-binding share P(A < 2/0.9) 0.0002
+t=4: P(L=1) 0.651; up-5% held share P(1.05 A > u) 0.017; floor-binding share P(A < 2/0.9) 0.0003
+t=5: P(L=1) 0.651; up-5% held share P(1.05 A > u) 0.017; floor-binding share P(A < 2/0.9) 0.0003
