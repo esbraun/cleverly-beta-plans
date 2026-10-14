@@ -19,3 +19,4 @@ intervals (`working_mechanism_plugin`). Action: the F18 reopening sentence (plan
 - 2026-10-12: study declared at 7f19a0d (lambdas.csv committed; r_folds.csv.gz via queue item 9).
 - 2026-10-14: Pre-queue Opus high design review: needs replanning (B1 primary law degenerate, B2 outcome-correct DR blind). reviews/x16/design-review.md. Item 9 stays held.
 - 2026-10-14: Plan rev 2.2 written (Opus high): new primary and DR laws calibrated (reviews/x16/replan-sims/), R replay gates, disposition of B1-N3. Next: implement, then pre-queue design review.
+- 2026-10-14: Implementation of rev 2.2 at d3c0ff0. Pre-queue design review 2: not ready (B1 learners clip flag, S1 replay gate unenforced). reviews/x16/design-review-2.md. Merging main and porting the driver contract in parallel.
