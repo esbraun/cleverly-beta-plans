@@ -100,8 +100,15 @@ Locators are arXiv v3. Section 11 records why the published version was not chec
 | Theorem 5.1 | Conditions 1 to 4. Condition 4 is `(sup ‖m̂ − m‖ + ‖π̂ − π‖)(‖π̂_r − π_r‖ + ‖ω̂_r − ω_r‖) = o_P(n^{-1/2})` for `r ≤ s ≤ t`. The conclusion is a Gaussian process `G(δ, t)` with covariance `E[φ̃(δ_1,t_1) φ̃(δ_2,t_2)]`, uniform over `δ ∈ D` and `1 ≤ t ≤ T`. | `_estimates` (per-cell Wald), `_bands` (multiplier band over the stacked curves of every reported estimate) | E8 and C4 |
 | Appendix A, Algorithm 1 | the cross-fitted estimator with dropout; it averages fold means | `fit_cells_ipsi`: training-fold recursion with a pooled mean; equal to the fold-mean average at equal fold sizes (ipsi.py docstring) | X19 S2 |
 
-The source has typographical errors that the docs already note or must note: `ω_s` printed for
-`ω_t` in one term, a missing minus sign in condition 3, and `/n` printed for `/√n`.
+arXiv v3 has four typographical errors that the docs already note or must note (re-read
+2026-10-14 against arXiv v3):
+
+| location in arXiv v3 | as printed | intended |
+| --- | --- | --- |
+| Appendix A, Algorithm 1, step 4b | `ω_s(H_t, A_t)` in a step indexed by `t` | `ω_t(H_t, A_t)` |
+| Theorem 5.1, condition 3 | `\|σ̂²/σ² 1\|` and `φ(Z; η, δ, t) φ(Z; η̂_{-S}, δ, t)` | two minus signs |
+| Theorem 5.1, conclusion | `σ̂(t, δ)/n` | `σ̂(t, δ)/√n` |
+| Section 5.2, pointwise interval | `z_{1-α/2} σ̂²(δ, t)/√n` | `σ̂(δ, t)`, not `σ̂²` |
 
 ### 2.4 What the joint band covers
 
@@ -452,8 +459,14 @@ Open check: the published version of Kim, Kennedy and Naimi (2021), *J Causal In
 9(1):302–344, was not read. The degruyter page fetch returned a client error, and the doi.org
 resolver returned a proxy 429. I did not retry. Every locator in this plan and in the docs is
 arXiv v3. Step 1's reviewer, or any session with access, confirms that Theorems 3.1, 4.1 and 5.1,
-condition 4, and Algorithm 1 keep their numbers and statements in the published version. The
-reviewer also confirms the three typographical errors listed in section 2.3.
+condition 4, and Algorithm 1 keep their numbers and statements in the published version, and
+whether the publisher fixed the typographical errors listed in section 2.3.
+
+A second attempt on 2026-10-14 confirmed every locator and all four errors in arXiv v3. It could
+not reach the published text: doi.org and Europe PMC returned 429, degruyter and Semantic Scholar
+returned client errors, and the proxy refused direct PDF downloads. arXiv v3 (posted 2021-11-25,
+text dated 2020-11-18) carries the journal DOI but no journal reference. The docs cite arXiv v3
+locators until a reader confirms the published numbering.
 
 ## 12. Scripts behind the numbers (`reviews/x32/x32b-scripts/`)
 
