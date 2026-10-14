@@ -62,5 +62,5 @@ stitched 1.001. Band pointwise joint control p0 0.685. Power 0.9698. Budget abou
 - Red: `both_correct__n_2000` (coverage 0.911; LTMLE 0.903 on the same fresh draws; n = 8,000 covers
   0.950) under the new owner `X4-finite-sample`; the six-regimen band (0.925; oracle 0.931 at
   c* 2.693) under `band-finite-sample`.
-- Evidence page, grid, index and evidence rows in cleverly-tmle PR #293 (supersedes #292). Merge
-  when CI is green.
+- Evidence page, grid, index and evidence rows merged in cleverly-tmle PR #293 (dc2061de), which
+  superseded #292. X4 is done.
