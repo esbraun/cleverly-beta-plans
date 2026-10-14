@@ -1,4 +1,7 @@
-# X38 plan: long-panel adapter and policy history (rev 1)
+# X38 plan: long-panel adapter and policy history (rev 2)
+
+Rev 2 adopts every finding of X38-plan-review.md (2 blockers, 4 majors, 9 minors, 1 nit).
+Changed sections are marked [rev 2].
 
 Row: docs/roadmap.md "X38. Long-panel adapter and policy history" (main at bb7a0ce5).
 Milestone B1. Readiness: no new theory. Dependency: none. Branch:
@@ -87,29 +90,54 @@ gives the same container as sorted input. IDs that do not sort (mixed types) are
 | a unit-level column (`baseline`, `cluster`, `weights`, `outcome`) with more than one distinct non-missing value within a unit | `DataError` naming the column and unit. For `baseline` the message says a varying column is time-varying, and reading a later value as `W` would let a rule read the future. For `outcome` it says an end-of-study outcome holds one value per unit, and a per-row outcome is `event=` (survival) or needs a declared summary |
 | one column declared in two roles (for example the outcome as a time-varying covariate) | `DataError` naming the column. This is what keeps a final outcome out of every history frame |
 | a column containing `@` that would collide with a generated name | `DataError` naming both |
+| [rev 2, B2] a non-missing event value on a row whose censoring value is 0 | `DataError` naming the unit, the time and the order `A_t, C_t, Y_t`. It states the two encodings: an event at `t` is `censoring = 1, event = 1`; a loss after an event-free interval is `censoring = 0` with the event missing. The same refusal is added to the wide path in `_read_followup` (any non-missing event value on a row with `C_t = 0`), because that path silently drops it today |
+| [rev 2, M1] a `baseline` or `time_varying` column whose per-unit values equal the end-of-study outcome on every unit with an observed outcome, or (survival) an `L` column equal to the same row's event indicator on every at-risk row | `DataError` naming both columns: the column is the outcome under another name, and a rule could read it |
+| [rev 2, M1] a `baseline`, `cluster` or `weights` value missing on the unit's first row but present later | `DataError` naming the unit and the first time with a value: a unit-level column is measured before the first decision |
+| [rev 2, m6] the unit or time column declared in another role; unsortable (mixed-type) unit IDs or times | `DataError` naming the column |
+| [rev 2, m8] a treatment that is constant within every unit over its rows, with `T > 1` | `DataError`: this is one baseline decision held over every node; build the wide frame and declare it with `treatment="A"` (held design) |
 
-A time-varying column that is missing on **every** row at a node (a lag that does not exist at the
-first decision) is left out of that node's block; `history_names(t)` shows it. A column that is
-missing on **some** at-risk rows at a node is refused by the existing presence check. This is the
-one place the adapter decides content, and the docs and a test name it.
+[rev 2, M4] A time-varying column that is missing on every row at each node of a **leading** run
+(a lag that does not exist before its first value) is left out of those nodes' blocks.
+`PanelLayout.omitted` records each `(column, node)` and the summary reports it beside
+`dropped_covariates`. A column that is missing on every row at a node **after** it was first
+observed (a recording outage) is refused, naming the column and the node, because dropping it
+would remove a confounder from that node's adjustment set. A column missing on **some** at-risk
+rows at a node is refused by the existing presence check.
+
+[rev 2, B2] The wide-path change to `_read_followup` could move a registered study only if a study
+generator writes an event on a censored row. The review's probe found none for
+`make_longitudinal`, `make_longitudinal_survival` and `make_longitudinal_weighted`; the
+implementer also checks the generators in `tests/studies/point_survival_common.py`,
+`canonical_known_node_mechanisms.py`, `canonical_ltmle.py`, `ltmle_crossfit_properties.py` and
+`categorical_longitudinal_common.py`, and records the result in X38-progress.md. If any writes
+one, that study is regenerated in this row.
 
 **Future values.** Code cannot tell from data whether a column labelled as time-varying was
 measured before the row's decision. The contract states it: `time_varying` columns are measured
 before that row's decision. A measurement taken after the decision (the response to the offer at
 `t`) belongs to row `t + 1`; the docs give the one-line `groupby(unit).shift()` that moves it. The
-refusals above close the leaks that data can show: a varying "baseline", an outcome declared in a
-second role, and a rule that reads a later node (the existing `_evaluate` refusal, tested on an
-adapted panel).
+refusals above close the leaks that data can show: a varying or late-recorded "baseline", an
+outcome declared in a second role or copied under another name, an event dropped on a censored
+row, and a rule that reads a later node (the existing `_evaluate` refusal, tested on an adapted
+panel).
+
+[rev 2, m7] A lagged-treatment column (`groupby(unit).shift()` of the treatment) declared as
+time-varying is not a leak. Among the followers of a deterministic plan it equals the arm the plan
+assigned, and non-followers are masked. Under a policy or an MTP the earlier observed arm is the
+history `policy_frame` already exposes (`regimen.py:35-44`). The guide says so.
 
 ### 1.3 The layout and the inverse
 
 New frozen dataclass `PanelLayout` (in `data.py`, exported from `cleverly.longitudinal`):
 `unit` (column name), `time` (column name), `decision_times` (tuple of the original labels, in node
 order), and the long column name of each role (`treatment` components, `time_varying`, `censoring`,
-`outcome` or `event` by cause, `baseline`, `cluster`, `weights`). New container fields:
+`outcome` or `event` by cause, `baseline`, `cluster`, `weights`), [rev 2] `cluster_labels` (the
+original cluster IDs in `np.unique` order, which `encode_clusters` codes index) and `omitted`
+(the leading-run omissions of M4). New container fields:
 `panel: PanelLayout | None = None` (shared) and `unit_ids: Any | None = None` (row field: one ID per
-row). Both go into `_ROW_FIELDS` / `_SHARED_FIELDS`, so `subset` indexes `unit_ids` and the field-cover
-test passes.
+row). Both go into `_ROW_FIELDS` / `_SHARED_FIELDS`. [rev 2, m1] `subset` lists row fields by
+hand (`data.py:1334-1344`), so add `unit_ids` there explicitly, and add a non-identity subset test
+on `unit_ids`.
 
 `LongitudinalData.to_long_panel()` returns one row per unit and node at which the unit is in the
 study (uncensored and event-free before the node), sorted by unit then time, in the backend the data
@@ -117,42 +145,60 @@ came from. Columns: the unit and time columns (original labels), baseline, time-
 the treatment labels (vector nodes split back into their component columns, continuous doses as
 numbers), censoring if declared, the outcome repeated on every row of the unit (missing when
 censored) or the per-row event indicators. It refuses a container that `from_long_panel` did not
-build. Two documented differences from the input: weights come back normalized to mean one, and a
-covariate dropped at a node (constant or duplicated there) comes back missing at that node.
+build. Documented differences from the input: weights come back normalized to mean one; a
+covariate dropped at a node (constant or duplicated there) comes back missing at that node; known
+probability columns are not returned. [rev 2, m2] Cluster IDs come back as the original labels,
+from `PanelLayout.cluster_labels`.
 
-### 1.4 Policy history
+### 1.4 Policy history [rev 2, B1 and m9]
 
 A rule at node `t` reads `history_frame(t)`, whose columns on an adapted panel are the baseline
 names and `"{column}@{s}"` for `s <= t`. A policy density reads `policy_frame(t)`, which adds
-`"{treatment}@{s}"` for `s < t`. New helper `cleverly.longitudinal.latest(frame, column)` returns
-the column `"{column}@{s}"` with the largest `s` in `frame`, so one rule can be written for every
-node: `lambda h: latest(h, "engagement") > 0`. In a policy frame `latest(q, "offer")` is the
-previous offer. It raises `KeyError` naming the column when no `@` column exists, and reads only
-the frame it is handed, so it cannot reach a later node.
+`"{treatment}@{s}"` for `s < t` (a vector node keeps its `"+"`-joined name,
+`"offer@1+channel@1"`). Nothing about what the frames hold changes. The `history_frame` docstring
+and the user guide gain the panel naming.
 
-Nothing about what the frames hold changes. The `history_frame` docstring and the user guide gain
-the panel naming.
+Rev 1's `latest(frame, column)` is dropped: when `_build` screens out a constant or duplicated
+`L_t`, it silently read `L_{t-1}` (review B1, `drop_probe.py`). Instead, a new helper
+`cleverly.longitudinal.each_node(rule, n_times)` returns a tuple of `n_times` callables. Node `t`
+calls `rule(frame, t)`. One function then serves every node and names its column explicitly:
 
-### 1.5 Policy definitions through persistence
+```python
+DynamicRegimen("engaged", each_node(lambda h, t: np.where(h[f"eng@{t}"] > 0, "offer", "none"), 3), rule_kind="known")
+```
 
-Give the policy objects that hold user callables a `__reduce__` that pickles their fields with
-`cloudpickle`: `DynamicRegimen`, `Rule`, `Stochastic`, and the `policy.py` classes with callable
-fields (`ModifiedPolicy`, `Piecewise`; the implementer lists them from `interventions/policy.py`).
-cloudpickle pickles an importable function by reference, as today, and a lambda, closure or
-`__main__` function by value. So a saved result keeps the code of each rule, density and map it was
-fitted with, and a restored result re-evaluates its regimens on new data. The restore path skips
-`__post_init__` (the object was validated when built) and sets the fields with `object.__setattr__`.
+A screened-out or absent `eng@t` raises `KeyError`, which `_evaluate` re-raises as `DataError`
+naming the node and its columns. The callables are instances of a small frozen dataclass
+`NodeRule(rule, time)` with `__call__` and a `__name__` property (`"{rule name}@{t}"`), so
+`describe_plan` prints them and they pickle. A policy density per node is written as a tuple
+comprehension of `Stochastic` nodes, each wrapping a `NodeRule`. Witnesses: a rule built with `each_node` and the hand-written per-node tuple give
+identical assignments; on a panel where `eng@2` is constant among at-risk rows, the `each_node`
+rule raises; a mutation that reads `eng@{t-1}` gives a different assignment.
 
-Add `cloudpickle>=3.0` to the core dependencies (joblib 1.6 already requires it) and refresh
-`uv.lock`. Learners and other components keep today's contract (importable and pickle-compatible),
-and `test_non_picklable_components_fail_at_save` keeps passing unchanged. `serialize.py`'s error
-text keeps naming "nuisance estimators and custom callables" but says that policy callables are
-saved by value. Trust model unchanged: the artifact was already arbitrary code (joblib), and the
-docs already say to load only trusted files.
+### 1.5 Policy definitions through persistence [rev 2, M2 and M3]
 
-Alternative considered: a code-free description record plus a clearer save refusal for lambdas. It
-keeps the documented lambda examples unsaveable and loses the ability to re-evaluate a restored
-policy, so it is the weaker option.
+Replace `joblib.dump(result, stream)` in `serialize._write` (`serialize.py:63`) with
+`cloudpickle.dump(result, stream, protocol=...)` (the protocol joblib uses). Keep the header write
+and the loader (`joblib.load`, which reads a plain pickle stream) unchanged. cloudpickle pickles
+importable functions and classes by reference, as today, and lambdas, closures and `__main__`
+objects by value, with one memo for the whole graph. So shared callables stay shared, dataclass
+equality and copy semantics of the policy objects do not change, and user-written intervention
+classes in a notebook are covered. Probe evidence: review M2 (`whole_probe.py`, `fresh_save.py`,
+`fresh_load.py`).
+
+Consequences:
+
+- Add `cloudpickle>=3.0` to the core dependencies and refresh `uv.lock` (the lock pins joblib
+  1.5.3, which does not require cloudpickle, so this adds a locked package; review m5).
+- The `TypeError` text says that importable objects are saved by reference and other callables
+  by value, and that a by-value callable loads only under the same Python minor version. The
+  persistence docs say the same.
+- `test_non_picklable_components_fail_at_save` and `test_a_failed_save_keeps_the_earlier_artifact`
+  switch to a genuinely unpicklable component (an attribute holding a `threading.Lock`). The
+  monkeypatch in `test_a_failed_destination_write_preserves_the_os_error_and_earlier_artifact`
+  targets the new dump call.
+- Learners defined in `__main__` become saveable as a side effect. Trust model unchanged: the
+  artifact was already arbitrary code.
 
 ### 1.6 Study design and estimation entry points
 
@@ -162,6 +208,11 @@ prepared container's `panel` layout with the declared roles. Add it to the two
 `isinstance(design, (LongitudinalTreatment, TimeToEvent))` sites (`study.py:2733`, `:2870`) and to
 the type unions and docstrings that list designs. `LTMLE.fit` / `SDR.fit` / `IPSI.fit` already accept
 a prepared `LongitudinalData`; nothing new there.
+
+[rev 2, m3] `LongPanel` has an `outcome` attribute, as `TimeToEvent` does (`study.py:1019-1022`),
+because `_identify_longitudinal` reads `design.outcome` (`study.py:2900`): the outcome column, or
+for `event=` the event column (cause mapping: the tuple of per-cause columns, as the wide design
+spells it).
 
 Summary: a fit on an adapted panel adds one settings line, `decision times: <labels> (column
 '<time>'), unit column '<unit>'`, from `config`. Add `decision_times` and `unit_name` to the result
@@ -173,12 +224,13 @@ config, set from `data.panel` (None otherwise).
 | --- | --- |
 | round trip | long -> container -> `to_long_panel()` equals the canonical input (pandas and polars), with irregular censoring (units leaving at different nodes), unsorted rows and shuffled units, string treatment labels, a vector node and a survival `event=` variant |
 | unsorted invariance | shuffled input gives a container equal field by field to sorted input |
-| refusals | one test per row of 1.2: duplicate rows, a gap, late entry, rows stopping without censoring, rows after censoring, varying baseline, varying outcome, a role used twice, a time outside `times=`, a name collision |
-| a rule that reads the future | on an adapted 3-node panel, a rule reading `"L@3"` at node 2 raises the `_evaluate` `DataError`; `latest` reads only the current node (nonzero witness: a rule built with `latest` and one written per node with explicit names give identical assignments, and a mutation that reads `"L@{t+1}"` differs) |
-| history names | `history_names(t)` and `policy_names(t)` on an adapted panel equal the documented names; an all-missing lag at node 1 is absent from block 1 and present later |
+| refusals | one test per row of 1.2, each failing if the check is removed: missing unit or time, unsortable IDs, duplicate rows, a time outside `times=`, late entry, a gap, rows stopping without censoring, rows after censoring, varying baseline / cluster / weights / outcome, late-recorded baseline, a role used twice (including the unit and time columns), an outcome copy under another name, an event copy in `L`, an event on a censored row (long and wide), a later all-missing node, a constant-within-unit treatment, a name collision |
+| a rule that reads the future | on an adapted 3-node panel, a rule reading `"L@3"` at node 2 raises the `_evaluate` `DataError`; the `each_node` witnesses of 1.4 |
+| history names | `history_names(t)` and `policy_names(t)` on an adapted panel equal the documented names, including a vector node; a leading all-missing lag is absent from block 1, present later, and recorded in `PanelLayout.omitted` and the summary |
 | wide equivalence | `LTMLE` on the adapted panel and on the hand-built equivalent wide frame: estimates, standard errors and influence curves equal (`rtol=1e-12`), with censoring, a dynamic rule using `latest`, and a nonzero targeting update asserted (witness that the comparison is not between two untargeted fits). Same for `SDR` with one static plan |
 | study path | `CausalStudy(frame, LongPanel(...)).identify(...).estimate(...)` matches the direct fit; a prepared container whose layout disagrees with the design is refused |
-| persistence | a fit with a lambda rule, a closure-based `Stochastic` node and a `latest` rule saves and loads; the restored regimens re-evaluate to the same `(n, T)` assignment on the restored data; a subprocess load (fresh interpreter) of an artifact whose rule was defined in `__main__` succeeds and re-evaluates; `to_long_panel()` on the restored data equals the original; the summary carries the decision-times line |
+| persistence | [rev 2, M3] subprocess A (a script, so the rules live in `__main__`) fits on an adapted panel with a lambda rule, a closure-based `Stochastic` node and an `each_node` rule, and saves; subprocess B loads it, re-evaluates every regimen's `(n, T)` assignment on the restored data and compares it with the assignment A wrote beside the artifact (behavioural comparison, not `==` on callables); `to_long_panel()` round-trips; the summary carries the decision-times line. Control: the same script with the dump monkeypatched back to `joblib.dump` fails to save. In-process: a callable shared by two regimens is one object after `loads(dumps(...))` |
+| subset | `subset` on a non-identity index carries `unit_ids` |
 | field cover | `_ROW_FIELDS`/`_SHARED_FIELDS` cover test updated for `unit_ids` and `panel` |
 
 ## 3. Documentation
@@ -186,8 +238,12 @@ config, set from `data.panel` (None otherwise).
 | file | change |
 | --- | --- |
 | `docs/user-guide/longitudinal.md` | new section "Read a long panel" after "Declare temporal roles": the role table, the naming, the convention for post-decision measurements, `latest`, `to_long_panel`, the refusals table. Rewrite the Persistence section: policy callables are saved by value. Example runs in the fast tier with explicit learners |
-| `docs/user-guide/results-assessment.md` persistence section | one sentence on policy callables |
-| `docs/api/study-design.md`, `docs/api/object-index.rst` | `LongPanel`, `from_long_panel`, `to_long_panel`, `PanelLayout`, `latest` |
+| `docs/user-guide/results-assessment.md` persistence section | callables saved by value; the same-Python-minor-version condition |
+| [rev 2, m4] `docs/technical-reference/scope-and-refusals.md` | the new refusals, beside the `from_time_to_event` rows (`:331`, `:362`); the wide-path event-on-censored-row refusal |
+| [rev 2, m4] `docs/technical-reference/longitudinal-tmle.md` | the long-panel input layout beside the wide and time-to-event layouts (`:428`, `:463`) |
+| [rev 2, m4] `tests/unit/test_estimator_contract.py:166` | add `LongPanel` to the pinned `cleverly.__all__` |
+| [rev 2, m8] guide | the evidence covers two nodes now and three to five after X39; every `L_t` block accumulates into the history design, so long horizons cost data; `times=` cannot coarsen a grid; the lagged-treatment note of m7 |
+| `docs/api/study-design.md`, `docs/api/object-index.rst` | `LongPanel`, `LongitudinalData.from_long_panel`, `LongitudinalData.to_long_panel`, `PanelLayout`, `each_node`. Publish the methods, not the whole class: `from_frame`'s docstring uses the loose `name:` form that numpydoc validation rejects (review m4) |
 | `docs/roadmap.md` | delete the X38 section and its milestone row; update references in X41 ("After X38") and X42 (dependency) |
 | docstrings | numpydoc; `Examples` only if the object is on the task spine (`EXAMPLE_TARGETS`); add `LongPanel` and `from_long_panel` there, since they are a primary entry point |
 | prose ledger | `python -m tests.prose --update`, judge findings |
@@ -200,11 +256,9 @@ config, set from `data.panel` (None otherwise).
 4. Docs, roadmap, prose ledger, `nox -s docs`, ruff, mypy, fast suite in the background.
 5. Implementation review (Opus, medium per the usage control), remediation, PR, CI, merge.
 
-## 5. Open questions for the plan review
+## 5. Open questions (answered in review, adopted in rev 2)
 
-- Q1. Node index or original time label in generated names (chosen: index, labels in the layout).
-- Q2. `latest` as a helper versus an alias column in the frame (chosen: helper; an alias would break
-  the `history_names` <-> matrix correspondence that `test_the_history_names_are_the_history_columns`
-  pins).
-- Q3. By-value persistence scope (chosen: policy objects only, not learners).
-- Q4. The all-missing-lag rule in 1.2.
+- Q1. Node index in generated names; labels in the layout and the summary.
+- Q2. No alias column. `latest` is replaced by `each_node` (B1).
+- Q3. Whole-result cloudpickle dump (M2).
+- Q4. Leading run only; later all-missing nodes refused; omissions reported (M4).
