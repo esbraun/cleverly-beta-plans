@@ -1,4 +1,4 @@
-# RM42 plan: acceptance status and refusal reasons (rev 2)
+# RM42 plan: acceptance status and refusal reasons (rev 2.1)
 
 Row: TRACKER row 17, milestone B0. Roadmap contract: `docs/roadmap.md` "RM42. Acceptance status and
 refusal reasons" (line 566) and "Classify the analysis and its inference" (line 434), at
@@ -41,6 +41,23 @@ is a split, which the review proposed (M11):
 | m10 citation drift | adopted (`CVTargeting.summary` at `base.py:484`; `"repeated"` at `crossfit.py:1507`) | - |
 
 Rev 1 sections 3.2 and 3.3 are superseded by section 9. Rev 1 Q3 is superseded by 9.4.
+
+## Rev 2.1: the rev 2 review
+
+`RM42-plan-review-rev2.md`: 0 blockers, 5 majors, 4 minors, 1 nit. All adopted.
+
+| finding | resolution |
+| --- | --- |
+| Major 1 mis-codes and plan/table conflicts | fixed in the appendix `RM42-refusal-codes.md`; where this plan and the appendix differ on a site's code or class, the appendix governs, and 3.1 step 4 now defers to it |
+| Major 2 missing alternatives | the appendix gives an alternative for every non-default row before code starts, or the exact text "none in this package" with a reason. For `IMPLEMENTATION_GAP` and `DIFFERENT_ESTIMAND`, "none in this package" is allowed, and the condition text then names the outside route if one exists. `refuse_inference` and `inference_refusal` take the alternative from the status record (a new `StatusRecord.alternative` field) |
+| Major 3 Q4 | decision card to Eric (2026-10-14): open about 8 grouped roadmap items (recommended) or amend the rule. RM42a does not merge before his answer. `Refusal.message()` appends "docs/roadmap.md <id> tracks this." when the condition does not already name the id. A test requires every `IMPLEMENTATION_GAP` message to contain its id (or, under the amend option, the fixed sentence) |
+| Major 4 comparison kinds | `RM42-comparison-kinds.md` (appendix): the decision rule, and a study default plus per-estimand overrides keyed by the equivalence rows. `StudyRecord.comparison` is the default and `comparison_overrides: Mapping[str, str]` the overrides; the agreement block prints the kind per row |
+| Major 5 AST enforcement | the subclass set is built from the AST (closure over `ClassDef` bases in `src/cleverly`), not at import time; a helper whose body constructs a `CapabilityError` with `reason=<parameter>` must take that parameter keyword-only with no default (checked by the AST); the text parameter of `refuse_after_repeats` and `repeats_refusal` is renamed `text`; every module-level `*_REFUSAL` text constant raised at a site becomes a `Refusal` record raised with `from_refusal`; the roadmap test collects every `roadmap=` keyword in the AST, requires a string literal, and checks its heading |
+| m-a one word, two meanings | the error carries `error.refusal` (a `Refusal`), and the code is `error.refusal.reason`; `str(error)` is always `error.refusal.message()`. The text attributes of rows stay `reason` (a sentence), as in `StatusRecord` |
+| m-b base class | `CleverlyError` itself defaults to `INVALID_DECLARATION`; the direct raises at `study.py:3504-3717` keep it |
+| m-c scan | the vocabulary adds "are not combined", "does not support", "not pathwise", "has no", "only" and flags a built-in raise whose argument is a `Name` ending in `REFUSAL` |
+| m-d RM42b | 9.1, 9.3 and 9.4 gain the missing lines |
+| nit | fixed in the appendix |
 
 ## 0. Sources read
 
@@ -104,7 +121,7 @@ None. No linear-remainder check applies, because RM42a ships no interval.
    applies it as written, and changes a row only with a reason recorded in `RM42-progress.md`.
    The "wrong by construction" rows of `scope-and-refusals.md:335-404` are mapped one by one
    there, and each keeps its warning that the naive version returns a wrong number.
-4. Class changes. The code is decoupled from the class (M5), so a site keeps its class unless it is
+4. Class changes. The appendix governs each site's code and class. The code is decoupled from the class (M5), so a site keeps its class unless it is
    not a refusal at all or a caller-visible type is wrong and every `except` on its call path is
    listed in the table and updated in the same change. Specifically:
    - No `CapabilityError` moves to `DataError`. A misfiled invalid-data refusal keeps its class and
@@ -302,7 +319,8 @@ suite, every notebook, every study runner and property module (including the def
 group, in `RM42b-progress.md`, and give Eric the count with the Q1 decision. Tests pass
 `experimental=True` only where they test an uncovered configuration's mechanics; no global
 default. Examples move onto covered configurations (AGENT-BRIEF: examples show working
-workflows).
+workflows). The measurement also covers withheld quantities (bands, bootstraps, plug-in spreads) and
+runs a classify-only smoke of each study's subject and control fits (M3).
 
 ### 9.2 Status design (B1, M9)
 
@@ -320,7 +338,9 @@ workflows).
   reduced cross-fit, update order; `multiplier_kind`; C-TMLE strategy and design), not patterns.
 - A test maps each study runner's and property module's configuration onto a row whose evidence
   names that same study.
-- Classification runs at every fit, refit and retarget entry.
+- Classification runs at every fit, refit and retarget entry: a retarget reclassifies and keeps
+  the opt-in, a refit inherits it, and a refit whose configuration changes refuses with
+  `INFERENCE_GAP` without the opt-in; witness: the `_derived.py` risk-ratio retarget (M4).
 - Studies outside the key (`omitted-variable-bound-se`, `calibration-slope-warning`) are an
   explicit exemption list or a row kind of their own.
 - Known mechanisms are a per-factor qualifier on longitudinal fits.
@@ -338,6 +358,8 @@ workflows).
 - M1: whether an unstudied withholding configuration (C-TMLE paths outside the six studied rows,
   DR-TMLE with estimated weights, clustered fits below the floor) is refused without the opt-in, or
   keeps its point estimate as today. A `point_only` row exists only for a studied configuration.
+- If Q1 goes to "intervals only", the withholding record it needs has no roadmap anchor (m11), so
+  the anchor test reads only records with a `reopened_by`.
 
 ### 9.5 Persistence for RM42b
 
