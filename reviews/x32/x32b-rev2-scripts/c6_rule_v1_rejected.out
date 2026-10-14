@@ -1,0 +1,10 @@
+C6 arm share 0.99582; R_ref 8000; accepted coverage counts (7423, 7806)
+cell pass at r = 1, b = 0: 1.000000; at b = 0.3: 0.999992; at b = 0.5: 0.010286
+P(fire | ratio 1, bias 0 in every cell) = 0.8284 (10,000 sims, MC se 0.0038)
+  C6 common bias 0.2: P(fire) = 0.837
+  C6 common bias 0.3: P(fire) = 0.997
+  C6 common bias 0.4: P(fire) = 1.000
+  C6 common bias 0.5: P(fire) = 1.000
+  C6 common SE ratio 0.96: P(fire) = 1.000
+  C6 common SE ratio 0.95: P(fire) = 1.000
+  C6 common SE ratio 0.94: P(fire) = 1.000

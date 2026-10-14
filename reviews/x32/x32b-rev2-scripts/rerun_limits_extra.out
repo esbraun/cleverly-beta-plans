@@ -1,0 +1,24 @@
+1. IPSI one_step_necessity contrast limits (h=3, EIF-SE units)
+  h=2 d=0.5: mean gap -0.47 SE@2000; contrast vs 1 gap -1.22 SE@2000; natural-course plug-in gap +0.02
+  h=2 d=2.0: mean gap +0.41 SE@2000; contrast vs 1 gap +0.88 SE@2000; natural-course plug-in gap +0.02
+  h=3 d=0.5: mean gap -2.23 SE@2000; contrast vs 1 gap -4.40 SE@2000; natural-course plug-in gap -0.23
+  h=3 d=2.0: mean gap +1.94 SE@2000; contrast vs 1 gap +4.29 SE@2000; natural-course plug-in gap -0.23
+2. IPSI one-step limit with omega := 1 (dropout weights dropped), EIF-SE@2000
+  d=0.5 h=2: W-only m, omega=1: -0.03; full m, omega=1: -0.00; W-only m, omega correct: -0.00
+  d=0.5 h=3: W-only m, omega=1: -0.48; full m, omega=1: +0.00; W-only m, omega correct: -0.00
+  d=1.0 h=2: W-only m, omega=1: +0.02; full m, omega=1: +0.00; W-only m, omega correct: +0.00
+  d=1.0 h=3: W-only m, omega=1: -0.23; full m, omega=1: +0.00; W-only m, omega correct: +0.00
+  d=2.0 h=2: W-only m, omega=1: +0.06; full m, omega=1: +0.00; W-only m, omega correct: +0.00
+  d=2.0 h=3: W-only m, omega=1: +0.08; full m, omega=1: +0.00; W-only m, omega correct: +0.00
+3. SDR rule_vs_never gaps (EIF-SE)
+  both_wrong (Q=W, g=int): rule_vs_never +0.82 SE@2000
+  N3 (Q=markov, g=int): rule_vs_never +0.91 SE@8000
+  correction_necessity (W-only plug-in): rule_vs_never +0.80 SE@2000
+  correction_necessity (W-only plug-in): always_vs_never +2.07 SE@2000
+4. SDR primary plug-in gap at n=12,000, every horizon (EIF-SE)
+  Y_<t (declared): never@1 -0.57, always@1 +0.52, never@2 -1.24, always@2 +1.00, rule@2 -0.15, never@3 -1.61, always@3 +1.21, rule@3 -0.24
+  W,Y_<t (sdr_limits 'pairing'): never@1 +0.00, always@1 +0.00, never@2 -0.32, always@2 +0.24, rule@2 -0.18, never@3 -0.45, always@3 +0.29, rule@3 -0.21
+
+real	0m10.309s
+user	0m10.543s
+sys	0m0.219s
