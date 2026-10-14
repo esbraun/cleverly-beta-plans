@@ -1,6 +1,7 @@
 # Brief for every subagent on the cleverly beta effort
 
-Repo: esbraun/cleverly-tmle (Python package `cleverly`, alpha). Read the worktree's `CLAUDE.md`
+Repo: esbraun/cleverly-tmle (Python package `cleverly`, alpha). The prompt that started you
+should follow a template in `STEP-PROMPTS.md`; read that template's step if your task is unclear. Read the worktree's `CLAUDE.md`
 first and obey it (no backward compat, STE docs rules, numpydoc, prose ledger, provenance rules).
 Then the relevant parts of `docs/roadmap.md` (the row's details section, Eligibility, Definition of done),
 `docs/development/contributing.md`, `docs/development/testing-strategy.md`,
