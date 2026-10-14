@@ -196,3 +196,83 @@ e1bb13c fit keyword and estimand refusal; 5763d05 JointPolicy refusal text;
 - `docs/roadmap.md` X37 row (every refusal names it; source citations evade the scan via
   f-strings). Adding it needs the prose ledger procedure.
 - API docs / `EXAMPLE_TARGETS` for `continuous_treatment=` and the vector `CausalData` fields.
+
+# Stage 3 (density route at a mixed node)
+
+## Built
+
+- B1: `fit_conditional_density(..., predict_designs=)` predicts counterfactual designs with
+  each fold's own model (`learners/density.py`, 1d95eff).
+- `interventions/joint_density.py`: the induced density at a mixed node, point and
+  longitudinal. Sum over candidate cells and piece paths, ordered inverse, Jacobian as the
+  product of declared inverse derivatives. Identity and cap-held sets are explicit pieces (H1).
+- `JointPolicy(order=...)`: a dose map that reads a later dose raises DataError naming a
+  resolving order; a read cycle is refused (`read_order_refusal`). `GuardedFrame` proxy (M7)
+  refuses reads by index, `get`, membership and attribute.
+- H2: support/inverse checks run on counterfactual frames (preimages inside the observed range).
+- M1: g_bounds split. Point: g_C bounded in numerator and denominator via
+  `design_at(propensity, bounds)` / `bound_cells`. Longitudinal: g_C(observed cell) enters the
+  bounded cumulative product; numerators = g^d / prod g_k.
+- M4: memory preflight before any learner (`preflight_conditional_densities`).
+- Density refusals at mixed nodes and at (a2) removed (`vector_density_refusal` deleted).
+  Other X37 dispositions untouched (stage 4).
+- L2, L3 (per-dose `warn_if_unresolved`, point route only), L5 (`warn_unsupported_values`, both
+  routes).
+
+## Witnesses
+
+New oracle `tests/discrete_law_vector_density.py` (F, D1, D2; g_2 reads d_1; N = 4096) plus the
+point mixed law and the longitudinal MTP law ("flag reads dose" plan). All exact witnesses
+(W13 point and longitudinal, W14-W18, W8-density) agree with the oracles to about 1e-11.
+`tests/unit/test_vector_density_route.py` (34 tests).
+
+## Mutation controls (`tests/unit/test_vector_density_mutations.py`, threshold 1e-4)
+
+| control | broken term | measured gap |
+| --- | --- | --- |
+| M10 | one dose's Jacobian set to 1 | dose 1 7.9, dose 2 3.9 |
+| M11 | preimage sum cut to the value cell | 1.0 |
+| M12 | dose 2 conditioned on b_1, not beta_1 | 5.25 (both readings) |
+| M13 | dose 2 map reads assigned dose 1 | 0.71 (lands on shifted truth) |
+| M14 | identity-piece shortcut (scalar route's) | 0.25 |
+| M15 | ordered inverse at b_1 | 3.9 (both readings) |
+| M16 | dose map reads value cell | 1.0 |
+| M17 | flag map reads b, not beta | 1.5 |
+| M18 | ratio_at at the observed value | W8 0.050; W13 0 (exact Q) |
+| B1 | counterfactual predictions from an all-rows model | 0.11 |
+
+## Decisions and deviations
+
+- The doses are factored in column order, not in policy order. One fitted law serves every
+  policy at the node; any chain-rule order gives the same joint density. `order` governs reads.
+- M4 preflight is max-based: retained (n, B) arrays plus the current table times concurrent folds.
+- H2 checks only where earlier preimages are inside the observed dose range.
+- L3 warns on the point route only, as the scalar longitudinal route never warns.
+- On the density route `design_at` recomputes from `joint`, so stored `ratio_at` is not read by
+  targeting; M18 mutates `design_at`.
+- A node with no categorical component has one cell and g_C = 1.
+
+## Checks (stage 3)
+
+- `ruff format .` / `ruff check .`: clean. `mypy`: clean, 111 files.
+- Targeted (24 files): 2816 passed.
+- Fast suite `pytest -q -n 3 --dist loadgroup`, nothing excluded: 18627 passed, 297 skipped,
+  0 failed in 28.4 min.
+- Scalar bit-identity against an origin/main worktree: point TMLE and LTMLE continuous
+  density-route fits, 74 of 74 arrays identical. W6 `random_check`: 48 identical calls. W6
+  plugin: 34 scalar calls identical over 256 passing tests (the plugin skips 2-D blocks that
+  main cannot evaluate).
+- `nox -s docs` (`.venv/bin/nox`): fails with 63 warnings under `-W`. Every one is an unresolved
+  intersphinx reference (`python:sequence`, `python:bltin-boolean-values`, `numpy:array_like`):
+  the proxy refuses docs.python.org and numpy.org (CONNECT 403), so the inventories are empty.
+  No warning is a numpydoc or autodoc finding; CI with network access is the real gate.
+
+## Commits (stage 3, local, not pushed)
+
+1d95eff B1 counterfactual predictions; 0ba7934 density route at a vector node;
+8365d2e oracles; dc214be witnesses and mutation controls.
+
+## Open items
+
+- Stage 4: the remaining X37 dispositions.
+- Docs: `JointPolicy(order=)`, the density route at a mixed node, roadmap X37 row, prose ledger.
