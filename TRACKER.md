@@ -49,7 +49,7 @@ Branches: `agent/beta-<id>`. Local thread only: worktrees at `C:/Users/erics/Doc
 | 17 | B0 | RM42 acceptance status (experimental opt-in) and refusal reason codes, support rows, comparator-backed label and grid row | NOT STARTED; dependency: none | - | branch: none yet | |
 | 18 | B0 | RM43 review of the inherited hard stops under the acceptance routes (incl. F13/F16) | NOT STARTED; dependency: none | - | branch: none yet | |
 | 19 | B1 | X38 long-panel adapter and policy history | NOT STARTED; dependency: none | - | branch: none yet | |
-| 20 | B1 | X39 longitudinal evidence over three to five decisions (LTMLE and SDR; censoring, support loss; lmtp 9996b04 audit) | NOT STARTED; dependency: none | - | branch: none yet | |
+| 20 | B1 | X39 longitudinal evidence over three to five decisions (LTMLE and SDR; censoring, support loss; lmtp 9996b04 audit) | CLAIMED 2026-10-14 (cloud qy2g99); planning | cloud:qy2g99 | branch: claude/project-thread-qy2g99 | |
 | 21 | B2 | X40 continuous-policy validation: declared-support pre-fit check, mixed-law contract, classifier controls, erratum assumptions, data-tuned maps | NOT STARTED; dependency: none | - | branch: none yet | |
 | 22 | B3 | X41 sequential g-computation and IPW baselines (stremr after X38) | NOT STARTED; dependency: X38 for the stremr comparison only | - | branch: none yet | |
 | 23 | B3 | X42 applied tutorials: sequential offers and sequential pricing | NOT STARTED; dependency: X38, X40, X41 | - | branch: none yet | |
@@ -123,6 +123,7 @@ Branches: `agent/beta-<id>`. Local thread only: worktrees at `C:/Users/erics/Doc
 - 2026-10-12: cloud session 7ib1e3 claimed X33 (coordinator assigned). Work branch claude/project-thread-7ib1e3 in both repos. Its plan (X22-plan.md part II) starts on the main that holds X22, and X22 waits on X32, so the X22-independent core goes first, as X30 and X14 did.
 - 2026-10-14: ID reservations (beta roadmap update, cloud e5sley): RM42 (acceptance status and refusal reasons), RM43 (hard-stop review), X38 (long-panel adapter), X39 (3-5 decision longitudinal evidence), X40 (continuous-policy validation and support checks), X41 (sequential g-computation and IPW), X42 (offer and pricing tutorials), X43 (categorical incremental), X44 (DynamicDML assessment), X45 (NICE g-formula). X37 stays with X31.
 - 2026-10-14: #296 merged (bb7a0ce5): roadmap reorganized by beta milestone (B0-B5, BP, after beta). New rows 17-27 added (RM42, RM43, X38-X46). The first beta needs B0-B3 and BP; B4/B5 are later beta releases. ID X46 used (longitudinal repeats).
+- 2026-10-14: X39 claimed by cloud thread qy2g99 (branch claude/project-thread-qy2g99 in cleverly-tmle); planning starts.
 
 ## Study queue (cloud -> local thread; see HANDOFF.md section 1)
 
