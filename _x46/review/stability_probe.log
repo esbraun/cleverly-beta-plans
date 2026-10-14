@@ -1,0 +1,1 @@
+trials 150: sd(single) 0.01676 sd(median of 3) 0.01205 ratio 0.718 99% paired bootstrap [0.603, 0.851] wall 29s
