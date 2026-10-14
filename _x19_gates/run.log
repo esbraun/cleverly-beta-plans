@@ -1,0 +1,46 @@
+Loading required package: SuperLearner
+Loading required package: nnls
+Loading required package: gam
+Loading required package: splines
+Loading required package: foreach
+Loaded gam 1.22-7
+
+Super Learner
+Version: 2.0-40
+Package created on 2025-12-14
+
+
+Attaching package: ‘SuperLearner’
+
+The following object is masked from ‘package:npcausal’:
+
+    SL.ranger
+
+Loading required package: earth
+Loading required package: Formula
+Loading required package: plotmo
+Loading required package: plotrix
+Loading required package: ranger
+Loading required package: rpart
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\tests\canonical\npcausal_longitudinal_incremental\gates.py", line 206, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\tests\canonical\npcausal_longitudinal_incremental\gates.py", line 182, in main
+    seconds = run_reference(work)
+  File "C:\Users\erics\Documents\Projects\cleverly-tmle\.claude\worktrees\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\tests\canonical\npcausal_longitudinal_incremental\gates.py", line 118, in run_reference
+    subprocess.run(
+    ~~~~~~~~~~~~~~^
+        [
+        ^
+    ...<7 lines>...
+        check=True,
+        ^^^^^^^^^^^
+    )  # fmt: skip
+    ^
+  File "C:\Python313\Lib\subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['docker', 'run', '--rm', '-v', 'C:\\Users\\erics\\AppData\\Local\\Temp\\tmpxoxexddb:/work', '-v', 'C:\\Users\\erics\\Documents\\Projects\\cleverly-tmle\\.claude\\worktrees\\bridge-cse_01MLi5QNfEmaCPU8jTDJoWRR\\tests\\canonical:/fixture:ro', '--entrypoint', 'Rscript', 'cleverly-npcausal:0.1.0-56a5ac1', '/fixture/npcausal_longitudinal_incremental/gates.R', '/work/samples.csv.gz', '0.5,1,2', '/work/estimates.csv', '/work/curves.csv.gz']' returned non-zero exit status 137.
