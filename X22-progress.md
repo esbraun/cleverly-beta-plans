@@ -958,3 +958,11 @@ Nothing was parsed by R; the four files were syntax-checked with a tree-sitter R
    Replay and the B side were not run (not needed for G11). Full fast suite did not finish in the 10 min foreground limit;
    the canonical, study-provenance, registry, documentation-prose and links test files plus the new file pass (3728 passed,
    1 skipped, 4 xfailed).
+
+## G12 (docs of plan I-4, roadmap edit excluded): f6d189df
+
+- Docs: point-treatment-tmle (stopping rules, step bound, G6 reachability table, best iterate, per-arm, treatment covariates with pinned (h) text), longitudinal-tmle, collaborative-tmle (patience, D7/D7b), dr-tmle targeting/theorem, scope-and-refusals (all R-rows, R-abc4/H13 with X33), evidence/index (four fixtures labelled "exact tests, with comparator runs pending"), architecture-invariants (3 sections), validation-methods, inference, sequential-baselines, methods-learners.
+- Docstring fixes (numpydoc): Fluctuation `best_iterate` (PR01), `ScoreCheck.rule_failure_line` Returns (RT01), ModelSpec `outcome_by_arm` example.
+- Gates: prose tool 0 undecided (5 pre-existing accepted, `--update` no change); doc/refusal/fixture tests 2851 passed, 4 xfailed; broader docs batch 3004 passed, 4 xfailed; ruff format/check clean; mypy clean on iterative.py, score.py, methods.py.
+- `nox -s docs` exits 1 only through 168 intersphinx warnings: docs.python.org, numpy.org, docs.scipy.org and scikit-learn.org return proxy 403 here. The same build with `-D suppress_warnings=ref.ref,ref.term` exits 0, so no other warning remains. CI (with network) should exit 0.
+- Deviations: plan's reviewer-only log (reviews/x22/bound.log, ratio 10.09) not cited; the doc cites the repo test (ratio 9.95, coverage 0.8277). R-abc4 documented as IMPLEMENTATION_GAP with NO_ALTERNATIVE, roadmap X33. Stale claim (TypeError for alpha=/max_iter=/tol= on sequential baselines) corrected to MethodConfigurationError. No pinned code text changed. `Identification` keeps its loose Attributes style (pre-existing, no build warning).
