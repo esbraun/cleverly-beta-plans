@@ -34,7 +34,7 @@ Source: `_x42/notes.md` items 1, 3 and 4. Library at origin/main 4e0f34ef.
   so `DataError`). `event` of `LongPanel` already round-trips.
 - Fix: make each normalizer idempotent. A private helper reads a stored tuple of pairs back as the
   mapping it came from, and every `__post_init__` applies it before the existing check. The
-  public input forms do not change.
+  the constructor now also accepts the tuple of pairs a design stores (the form `replace` hands back), so the public input forms widen. Pairs that repeat a key, or hold an unhashable key, raise `DataError`, because a mapping cannot say them. The docstrings list the pairs form.
 - Tests (`tests/unit/test_design_replace.py`): for each of the four designs, `replace(design)` with
   no change equals the design, and `replace` of each field that has a normalized storage form
   (`treatment_probabilities`, `censoring_probabilities`, `event`, `baseline`, `time_varying`,
@@ -70,3 +70,27 @@ ruff format and check, mypy, `python -m tests.prose` (then `--update` and `accep
 `nox -s docs`, targeted tests, the fast suite. No study should move: the edits touch the support
 frame, design normalization and a refusal message, none of which a registered study reads for a
 result.
+
+## Outcome (2026-10-15)
+
+- Library commit 77c9ac3b on claude/project-thread-eimhlw. All three defects fixed or named.
+- Defect 3 decision: kept as a refusal and named `implementation_gap` with roadmap X63 part (c). No
+  new X id was needed, because X63 (c) already holds "a fit with no covariates" and X65 (g) depends
+  on it. The brief's premise that the wide layout accepts `baseline=()` was wrong: `_build` refuses
+  it on every layout, and `check_covariates` refuses the point-treatment fit the same way.
+- Checks: ruff format and check clean, mypy clean (123 files), `tests.prose` clean after one
+  judged row (evidence.md paragraph-length, an unjudged finding already on main), sphinx `-W`
+  build (run as `sphinx-build` because `nox` is not installed and installs need a network) gave
+  183 warnings, all intersphinx labels and glossary terms from the offline sandbox. Fast suite:
+  23057 passed, 460 skipped, 1 failed. The failure is
+  `tests/e2e/test_ctmle.py::TestDownstreamMachineryStillWorks::test_but_oat_reports_the_table_from_its_own_fits[per_arm]`.
+  It fails identically on origin/main 4e0f34ef, so it is not an RM45 effect: the per-arm
+  outcome-adaptive `describe()` sentence now ends with "No stacked interval (X58) ..." after
+  commit 50f039e4, and the test compares the old sentence.
+- No registered study reads the changed paths: no module under `tests/studies` calls the
+  longitudinal `support().to_frame()`, `LongitudinalStageRow.converged`, or `replace` on a design,
+  and the new normalizer branch runs only on a tuple of pairs, which was refused before.
+
+## Review follow-up (2026-10-15)
+
+The review's SHOULD-FIX is done: `_stored_pairs` raises `DataError` for a repeated or unhashable key, and `tests/unit/test_design_replace.py` pins both on every affected design, including the nested and censoring forms. The `LongitudinalDiagnostics` docstring now names IPSI and the mixed-row fill. The merge of origin/main (db00dea1) removed the stale `evidence.md` ledger row, because main split that paragraph.
