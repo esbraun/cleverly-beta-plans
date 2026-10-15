@@ -1,6 +1,8 @@
 # X58 plan: per-arm outcome-adaptive C-TMLE intervals with a parametric outcome
 
-Rev 3.0, 2026-10-15: section 13 adds the X58b plan delta (parts (b) to (d)), with code read at
+Rev 3.1, 2026-10-15: section 13 remediates the X58b design review
+(`reviews/x58/x58b/X58b-plan-review.md`: 0 BLOCKER, 2 MAJOR, 14 MINOR, 6 NIT, all adopted; log in
+13.12). Rev 3.0, 2026-10-15: section 13 adds the X58b plan delta (parts (b) to (d)), with code read at
 `cleverly-tmle` `4e0f34ef`; sections 0 to 12 are unchanged. Rev 2, 2026-10-14. Cloud session qm2csl (thread "Plan per-arm OAT intervals"). Code read at
 `cleverly-tmle` `507aa11` (main after #299, which added the X58 row). Every `file:line` anchor
 below is at that commit. Inputs: Eric's `PER_ARM_OAT_BETA_ROADMAP_PLAN.md` (project upload,
@@ -718,12 +720,15 @@ The declared study ran in the cloud at `d1c7628` and is committed (`1355672`): e
 passes (SE ratios 0.964 to 1.015, coverage 0.943 to 0.954), the shipped-curve control reads 0.848
 and the dropped-cross-term control 1.217, both red on their declared sides; no failed replicate.
 
-## 13. X58b plan delta (rev 3.0, 2026-10-15)
+## 13. X58b plan delta (rev 3.1, 2026-10-15)
 
 Cloud session qm2csl. Code read at `cleverly-tmle` `4e0f34ef` (main after X58a #314 at `5bd51b1e`
 and #315; #315 touches none of the files below, so every anchor holds at both commits). This
 section supersedes 2.9 where they differ; 13.9 lists each difference. Probes and logs:
-`reviews/x58/x58b/` (each script runs from the `cleverly-tmle` clone in seconds).
+`reviews/x58/x58b/` (each script runs from the `cleverly-tmle` clone in seconds). Rev 3.1
+remediates the design review `reviews/x58/x58b/X58b-plan-review.md` (0 BLOCKER, 2 MAJOR, 14
+MINOR, 6 NIT, all adopted; review probes in `reviews/x58/x58b/review/`). 13.12 is the
+remediation log, one row per finding.
 
 ### 13.1 Scope, starting point and decisions
 
@@ -734,26 +739,37 @@ predicate refuses it. A cross-fitted, a repeated and a weighted per-arm parametr
 return today with `generated_design_plugin` (`reviews/x58/x58b/fit_timing.log`); a three-arm fit
 runs and meets the binary axis (`ctmle.py:707-712`).
 
-| part | predicate today | X58b admits |
+**Base: the m3/m4 hotfix.** Two defects of the shipped predicate are reachable on main at `K = 2`
+(review section 5). A separate hotfix PR from this thread fixes them now, and X58b builds on it:
+
+| finding | hotfix change | what stays in X58b |
 | --- | --- | --- |
-| (b) arms | binary only (`ctmle.py:707-712`) | any discrete treatment with `K >= 2` arms |
-| (b) targets | `STACKED_ESTIMANDS` = ate, rr, or, ey, ey0, ey1 (`ctmle.py:732`) | adds `ey_obs`, `par`, `paf` |
-| (b) band | `simultaneous=False` (`ctmle.py:678-681`) | `simultaneous=True` |
-| (c) folds | `cross_fit=False` (`ctmle.py:647`) | `cross_fit=True` with `targeting_scheme="pooled"`, `cv_evaluation=False`, `split_plan=None` |
-| (c) repeats | `repeats=1` (`ctmle.py:652`) | any `repeats` (the engine refuses `repeats > 1` without cross-fitting, `learners/crossfit.py:316`) |
-| (d) weights | no observation weights (`ctmle.py:713-717`) | fixed known weights: `weights_estimated=False`, `target_weights=False` |
+| m4 (F12): `ParametricOutcome.arm_columns` is unchecked, and binary data with `arm_columns=2` is admitted and publishes `influence_curve` intervals for an undeclared model (`review/probe_arm_columns.py`) | the predicate refuses an `arm_columns` that differs from the width of `data.treatment_block`; its detail names both numbers | the estimator-wide preflight refusal of Q8 (13.2), which also protects `TMLE` and a `ParametricOutcome` inside a library or a wrapper |
+| m3 (F7): the held set is built from names (`held = {f"ey{arm:g}"}`, `ctmle.py:1729`), so with `estimands=("ey", "ate")` one failed arm withholds both `ey[0]` and `ey[1]` (`review/probe_held_set_ey.py`) | the held set is built from the arms each estimate reads, recorded where the target computes the estimate (for example in `TargetContext.finish`), not parsed from names; a `K = 2` case with `estimands=("ey", "ate")` | the `K >= 3` generalisation: the contrasts against a reference, `ey_obs`, `par`, `paf`, and KW6 at `K = 3` |
+
+The X58b PRs rebase on the hotfix. If the hotfix changes shape in review, 13.2 follows it.
+
+| part | predicate today | X58b admits before RM42b (studied values, M1) | X58b admits with RM42b (D6) |
+| --- | --- | --- | --- |
+| (b) arms | binary only (`ctmle.py:707-712`) | a discrete treatment with `2 <= K <= 3` | any discrete treatment with `K >= 2` |
+| (b) targets | `STACKED_ESTIMANDS` = ate, rr, or, ey, ey0, ey1 (`ctmle.py:732`) | adds `ey_obs`, `par`, `paf` | the same |
+| (b) band | `simultaneous=False` (`ctmle.py:678-681`) | `simultaneous=True` | the same |
+| (c) folds | `cross_fit=False` (`ctmle.py:647`) | `cross_fit=True` with `n_folds=5`, a binary outcome, `targeting_scheme="pooled"`, `cv_evaluation=False`, `split_plan=None` | `2 <= n_folds <= 20` with every held-out fold of at least 30 rows (m13), any outcome family the in-sample predicate admits |
+| (c) repeats | `repeats=1` (`ctmle.py:652`) | `repeats` in `{1, 3}` (the engine refuses `repeats > 1` without cross-fitting, `learners/crossfit.py:316`) | any `repeats` |
+| (d) weights | no observation weights (`ctmle.py:713-717`) | weights with `target_weights=False` and `repeats=1`; fixed weights at the admitted status, estimated weights at `estimated_weight_plugin` (D8) | weights with any admitted `repeats` |
 
 Decisions taken in this delta (each with its evidence in 13.2 to 13.5):
 
 | # | decision | reason |
 | --- | --- | --- |
 | D1 | Part (c) uses the **exact V-fold stack**: one copy of `(beta, gamma_1..K)` per fold, the pooled `eps_a`, the whole-sample `psi_a`. Its curve is `-A_n^{-1} U_i` of that finite system | the cross-fitted fit is exactly this Z-estimator. 2.9's "in-sample form at fold-specific fits and averaged Jacobians" is first-order equivalent only, and leaves which `beta` evaluates row `i`'s score undefined (13.9). Best theoretical option |
-| D2 | Under `repeats=R`, each estimate takes the precedent of its draws' statuses before `median_estimates` | today a stack failure on one draw only makes `median_estimates` raise `ValueError` (`inference/influence.py:1196-1201`) and the whole fit fails |
+| D2 | Under `repeats=R`, each estimate whose draws share one fit status takes the precedent of its draws' **parameter** statuses before `median_estimates`. Differing fit statuses across draws still raise `ValueError` | today a stack failure on one draw makes `median_estimates` raise `ValueError` (`inference/influence.py:1196-1201`), and the whole fit fails. The fit-status guard catches a real defect and stays (m8) |
 | D3 | A band covers only the estimates that supply inference, and none below two; the summary names the omitted estimates | today one `stack_failure_plugin` estimate makes `simultaneous_bands` raise inside `_fit_single` (`multiplier.py:469`, `tmle.py:1777-1799`) |
-| D4 | A parameter status reaches only the estimates that read the failed arm, for any `K` | the shipped held set names `ey0`/`ey1` only (`ctmle.py:1729`), so at `K = 3` one failed arm withholds every estimate |
-| D5 | Estimated weights, `target_weights=True`, `cv_evaluation=True`, fold-specific targeting, a supplied split plan and clusters stay outside the predicate, each with a named reason | each is a different estimator or a missing theory (13.5) |
-| D6 | The predicate admits every composition of (b) to (d) that the stacked theory covers (for example `K = 4`, `V = 10`, weights with repeats). Under RM42b, a composition with no studied support row returns its interval with the `experimental` label | RM42b decision of 2026-10-15 14:07: no opt-in, no gate (`RM42b-plan.md` section 0) |
+| D4 | A parameter status reaches only the estimates that read the failed arm, for any `K` | the hotfix records the arms each estimate reads; X58b2 extends the record to `K >= 3` targets |
+| D5 | `target_weights=True`, `cv_evaluation=True`, fold-specific targeting, a supplied split plan and clusters stay outside the predicate, each with the missing piece named | 13.5 |
+| D6 | With RM42b merged, the predicate admits every composition of (b) to (d) that the stacked theory covers, inside the fold-count cap of m13 (for example `K = 4`, `V = 10`, weights with repeats). A composition with no studied support row returns its interval with the `experimental` label. Before RM42b merges, the predicate admits only the studied values (the table above) | RM42b decision of 2026-10-15 14:07: no opt-in, no gate (`RM42b-plan.md` section 0). RM42b is a hard dependency of the widening (M1, 13.10) |
 | D7 | Two PRs: X58b1 = part (c) on binary unweighted fits; X58b2 = parts (b) and (d), including their cross-fitted cells | 13.8 |
+| D8 | `weights_estimated=True` is admitted. An admitted fit with estimated weights stamps `estimated_weight_plugin`, because the stacked curve conditions on the weights | the package rule: `TMLE` reports its interval conditional on the weights (`weighting.py:120-128`), and the DRTMLE and sequential-baseline rows of `docs/technical-reference/inference.md:106` stamp this status for the same reason. RM42b shows the status with the `experimental` label (evidence X50) (M2) |
 
 ### 13.2 Part (b): `K` arms, `ey_obs`, `par`, `paf` and the band
 
@@ -784,9 +800,13 @@ estimates of the stack: the stacked vector is asymptotically normal with covaria
 stacked curves (2.2), each `rr`, `or`, `paf` is a smooth map of it, and the max-|t| statistic of
 a fixed-dimension Gaussian vector is consistently calibrated by the multiplier draws on consistent
 curves. A fixed-dimension stack and the delta method; no new limit theorem. On
-`three_arm_active` (five estimates `ey[0..2]`, `ate[1 vs 0]`, `ate[2 vs 0]`), the exact-law joint
-coverage is 0.9505 for the stacked band, 0.867 for a band built on the shipped curves, and 0.826
-for the pointwise intervals (`band_joint_coverage.log`; 10^6 Gaussian draws).
+`three_arm_active` (five estimates: the three arm means and the two ATEs against the reference),
+the exact-law joint coverage is (`band_joint_coverage.log`; 10^6 Gaussian draws):
+
+| reference | stacked band | band on the shipped curves | pointwise stacked intervals |
+| --- | --- | --- | --- |
+| `"0"` (`ate[1 vs 0]`, `ate[2 vs 0]`) | 0.9505 | 0.867 | 0.826 |
+| `"1"` (`ate[0 vs 1]`, `ate[2 vs 1]`) | 0.9497 | 0.861 | 0.826 |
 
 Three-arm exact-law numbers (`three_arm_weighted_quadrature.log`, 20 and 26 nodes agree to 4
 digits):
@@ -801,27 +821,28 @@ digits):
 | arm-curve correlations | -0.000, -0.009, -0.037 | |
 
 Two consequences. The reference arm `0` of this law carries almost no generated-design term, so
-the three-arm study fits with `reference="1"`. The arm curves are nearly uncorrelated, so this
-law cannot see the cross-arm covariance. A new law `three_arm_shared` (the mechanism of
-`three_arm_active`, `logit Qbar_0(a, W) = c_a + 3.5 W1 + 0.8 W2`, `c = (-0.4, 0, 0.4)`) has arm
-correlations 0.25 to 0.26, a dropped-cross-term ATE SE ratio of 1.163, and shipped ATE ratios of
-0.890 and 0.895 (`three_arm_shared_quadrature.log`).
+the in-sample `three_arm` group fits with `reference="1"` to see `par[1]`. The cross-fitted
+three-arm groups that re-measure old cells keep the old cells' `reference="0"` (13.6, m11). The
+arm curves are nearly uncorrelated, so this law cannot see the cross-arm covariance. A new law
+`three_arm_shared` (the mechanism of `three_arm_active`, `logit Qbar_0(a, W) = c_a + 3.5 W1 +
+0.8 W2`, `c = (-0.4, 0, 0.4)`) has arm correlations 0.25 to 0.26, a dropped-cross-term ATE SE
+ratio of 1.163, and shipped ATE ratios of 0.890 and 0.895 (`three_arm_shared_quadrature.log`).
 
-**Code changes.**
+**Code changes** (X58b2, on the hotfix).
 
 | place | change |
 | --- | --- |
-| `ctmle.py:707-712` (`treatment` data axis) | `d.is_discrete_treatment and d.n_arms >= 2` (names checked at implementation), text "a discrete treatment" |
-| `ctmle.py` data axes, new `arm_columns` | `outcome_learner.arm_columns == width of data.treatment_block`; detail names both numbers |
+| `ctmle.py:707-712` (`treatment` data axis) | `d.is_discrete_treatment and d.n_arms >= 2` (names checked at implementation), text "a discrete treatment"; before RM42b also `d.n_arms <= 3` (13.1) |
 | `ctmle.py:732` | `STACKED_ESTIMANDS` adds `ey_obs`, `par`, `paf` |
-| `ctmle.py:786-794` | the predicate reads the **resolved** estimand set (`_resolve_estimands_for_data`), so `estimands=None` and `"all"` are judged by what the fit reports. The detail drops "X58 part (b) holds ey_obs, par and paf" |
+| `ctmle.py:786-794` | the predicate reads `resolve_estimands(estimator.estimands, data.family, data.n_arms)` (pure, `targets/__init__.py:206`) inside a `try`. A raise reads "refused, axis `estimands`". It does not call `_resolve_estimands_for_data`, which runs refusals and can raise from `_inference_status`, `_stack_report`, `_estimates_for` or `summary()` (m5). The detail drops "X58 part (b) holds ey_obs, par and paf" |
 | `ctmle.py:673-674` (`ratio`, `reference`) | texts "any value; any arm" |
 | `ctmle.py:678-681` (`simultaneous`), `n_multiplier`, `multiplier_kind` | any value; text "the band reads the stacked curves" |
-| `ctmle.py:1729` (`held`) | a helper `_arms_read(name, data, reference)` maps each reported name to the arms its curve reads: `ey[a]`/`ey0`/`ey1` read `a`; `ate`, `rr`, `or` read `a` and the reference; `par`, `paf` read the reference; `ey_obs` reads none. An estimate takes `stack_failure_plugin` iff it reads a failed arm (D4) |
+| the hotfix's arms-read record | extended to `K >= 3`: `ey[a]` reads `a`; `ate`, `rr`, `or` read `a` and the reference; `par`, `paf` read the reference; `ey_obs` reads none. The record comes from the target definition, never from the name. An estimate takes `stack_failure_plugin` iff it reads a failed arm (D4) |
 | `tmle.py:1777-1799` | the band is built over `{name: e for name, e in estimates.items() if supplies_inference(e.inference)}`; with fewer than two, no band. `TMLEResult.summary` prints the omitted names and their status. This is the LTMLE rule (`docs/architecture-invariants.md`, row "a band") on the point path (D3) |
-| `_oat_stack.py:620-626` | the shipped curve is read from the fit's arrays (the bounded propensity and the targeted predictions), not recomputed from the coefficients, so it serves every `K`, every fold map and weights. The recomputation moves into W0 |
 | `ctmle.py:1178-1183` (`_STACKED_INTERVAL_NOTE`) | drops "No simultaneous band is built (X58 part (b))"; states that the band is joint over the reported estimates that supply inference |
-| `learners/parametric.py:300-326` docstring and the CTMLE preflight | `TMLE._preflight_fit_configuration` refuses `type(outcome_learner) is ParametricOutcome` with `arm_columns` different from the treatment block width, `MethodConfigurationError` with `RefusalReason.INVALID_DECLARATION`. Today a mismatch silently reads a covariate as an arm column (`parametric.py:352-367`) |
+| `learners/parametric.py:300-326` docstring and the `TMLE` preflight | `TMLE._preflight_fit_configuration` refuses a `ParametricOutcome` whose `arm_columns` differs from the treatment block width, with `MethodConfigurationError` and `RefusalReason.INVALID_DECLARATION`. The check runs where the outcome learner is resolved, so it also finds a `ParametricOutcome` inside a library or a wrapper, not only `type(outcome_learner) is ParametricOutcome` (m4). The hotfix's predicate refusal stays as the CTMLE interval's own guard |
+
+The shipped-curve change at `_oat_stack.py:620-626` moves to X58b1 (13.3, m2). X58b2 relies on it.
 
 **Status and persistence.** An admitted fit keeps `precedent_status(["influence_curve", TMLE
 status])` (`ctmle.py:1612-1616`). The band is a `SimultaneousBands` on the result, which `save()`
@@ -837,8 +858,8 @@ count.
 | KW1 | W1 at `K = 3`: analytic `A_n` against a Richardson FD, block by block; every cross-arm block of the list above is exactly 0 | a three-arm grid with `"arm_interactions_no_intercept"` (one arm with `eps* != 0`) and `g_bounds` binding on one arm | an arm index swap; a cross-arm coupling (`R_a` replaced by `R_a + R_b` in one fluctuation score) |
 | KW2 | arm and contrast SDs at one draw of `n = 200,000` within 3% of the three-arm quadrature | `three_arm_active` | the shipped curve (`ey[1]` ratio 0.780) |
 | KW4 | W4 row-wise closed form at `K = 3`, to 1e-10, where `eps* = 0` | a three-arm U-shaped law (`kappa_a != 1` on one arm, pinned by the design test) | `kappa = 1` |
-| KW6 | failure isolation: one arm's stack forced to fail at `K = 3`; the estimates that do not read it keep `influence_curve`, the others take `stack_failure_plugin` | `three_arm_active` | the shipped binary-only held set (it withholds `ey[0]`) |
-| PW1 | exact: the `ey_obs` curve equals `w (Y - P_n^w Y)`; the `par` curve equals the `ey_obs` curve minus the stacked reference curve; `covariance(["ey_obs", "ey0"])` equals the sample covariance of the two stacked rows | `binary_active` | `par` built from the shipped reference curve; an `ey_obs` row set independent of the arm rows (cross term 0) |
+| KW6 | failure isolation at `K = 3`: one arm's stack forced to fail; the estimates that do not read it keep `influence_curve`, the others take `stack_failure_plugin`. Run with `reference="0"` and `"1"` and with `estimands=("ey", "ate", "par")` | `three_arm_active` | an arms-read record that maps every contrast to the reference only (then `ate[2 vs 1]` keeps `influence_curve` when arm 2 fails) |
+| PW1 | exact: the `ey_obs` curve equals `w (Y - P_n^w Y)`; the `par` curve equals the `ey_obs` curve minus the stacked reference curve; `covariance(["ey_obs", "ey0"])` equals the sample covariance of the two stacked rows | `binary_active` | `par` built from the shipped reference curve; `_par` reads the reference arm mean's curve from before the stack correction (a seam mutation, n2) |
 | PW2 | `par` and `paf` SDs at `n = 200,000` within 3% of the quadrature (0.6605 and 1.3164) | `binary_active` | the shipped curve (0.766, 0.764) |
 | PW3 | `paf` gradient against a central FD of `1 - psi_ref / psi_obs` | `binary_active` | a dropped `psi_ref / psi_obs^2` term |
 | BW1 | exact: the band's critical value equals `multiplier_critical_value` on the reported (stacked) curve matrix with the same seed, and each half-width equals critical value times the stacked SE (`rtol = 1e-12`) | `three_arm_active`, `n = 1,500` | a band fed the shipped curves (the `ey[1]` half-width moves by about 22%) |
@@ -846,12 +867,16 @@ count.
 | BW3 | with one arm failed (KW6 setup) and `simultaneous=True`, the fit returns, the band covers the held estimates only, and the summary names the others | `three_arm_active` | the unfiltered band (raises `CapabilityError`) |
 
 **Unit tests.** The allow-list completeness test stays (`test_oat_per_arm_support.py:99`). New:
-admitted at `K = 3` and `K = 4`; refused `arm_columns` mismatch with its axis named; the preflight
-refusal of a mismatched `ParametricOutcome` on `TMLE` and `CTMLE`; `estimands=None` and `"all"`
-judged by the resolved set; `ey_obs`, `par`, `paf` admitted; `simultaneous=True` builds a band on
-an admitted fit; retarget of a `K = 3` fit to `att` keeps `generated_design_plugin`
-(`ctmle.py:1711-1722`); round trips of a `K = 3` fit with its band, its `par`, and a failed arm
-(`assert_round_trips`, 3.6); `summary()` golden text of a band with an omitted estimate.
+admitted at `K = 3`; at `K = 4`, refused on the `treatment` axis before RM42b and admitted with
+RM42b (the PR carries the state that matches its merge, 13.10); the `TMLE` and `CTMLE` preflight
+refusal of a mismatched `ParametricOutcome`, given bare, inside a library and inside a wrapper;
+`K = 3` with `estimands=None` admitted, judged by the resolved set `(ate, ey, rr, or)`; binary
+`estimands=None` still raises the CTMLE `att`/`atc` refusal (`ctmle.py:3157-3170`) before any
+predicate runs; `ey_obs`, `par`, `paf` admitted; `simultaneous=True` builds a band on an admitted
+fit; retarget of a `K = 3` fit to `att` keeps `generated_design_plugin` (`ctmle.py:1711-1722`);
+round trips of a `K = 3` fit with its band, its `par`, and a failed arm (`assert_round_trips`,
+3.6); `summary()` golden text of a band with an omitted estimate. No `"all"` test: `"all"` holds
+`att` and `atc` at every `K`, so no CTMLE fit with `"all"` exists (m5).
 
 ### 13.3 Part (c): cross-fitting and `repeats`
 
@@ -889,21 +914,36 @@ rows of fold `k`. The Jacobian is block lower triangular in the order above, so 
 forward substitution as in `_oat_stack.py:399-448`, with these structural zeros:
 `A_{gamma_{a,k}, beta_j} = 0` for `j != k`, and every cross-arm zero of 13.2.
 
-*The limit argument.* The fold labels come from the seed alone (`stratify_folds="none"` is the
-only value a cross-fitted fit accepts, `tmle.py:680-692`), so they are independent of the data.
-At `theta*`, every `beta_k = beta*` and `gamma_{a,k} = gamma_a*`, and each row function has mean
-zero given the row's label. Conditional on the partition, the rows are independent, the stacked
-row functions are mean-zero, and their sum satisfies the Lindeberg condition under C-Lipschitz.
-Theorem 5.21 then applies to the conditional law with `theta -> P U^{CF}` differentiable at
-`theta*` under C-clip, and its derivative is nonsingular when the in-sample one is and every
-`pi_k = n_k / n` is bounded away from 0 and 1. A finite partition and a fixed-dimension stack:
-both in the standard-step table (2.4). No held-out empirical-process lemma is needed, because
-the equations are exact.
+*The limit argument* (m1). The result holds for a fixed `V` as `n` grows. The fold labels come
+from the seed alone (`stratify_folds="none"` is the only value a cross-fitted fit accepts,
+`tmle.py:680-692`), so they are independent of the data. Condition on the partition. Each row
+function depends on its own label, so the rows are independent but not identically distributed,
+and Theorem 5.21 of van der Vaart (1998), which is stated for i.i.d. data, does not apply to the
+pooled rows directly. Write the system as
+
+`P_n U^{CF}(theta) = sum_k (n_k / n) P_{n,k} U^{(k)}(theta)`,
+
+with `P_{n,k}` the empirical measure of fold `k`'s rows and `U^{(k)}` the common row function of
+those rows. Given the partition, fold `k`'s rows are an i.i.d. sample of size `n_k` from `P`, and
+the `V` samples are independent. This is a `V`-sample Z-estimator. Its conditions are the
+Theorem 5.21 conditions checked fold by fold: each `U^{(k)}` is Lipschitz in `theta` with a
+square-integrable constant (C-Lipschitz), `theta -> P U^{(k)}` is differentiable at `theta*`
+under C-clip, and `n_k / n -> 1 / V` (the folds differ by at most one row). The general
+Z-estimator theorem of van der Vaart and Wellner (1996, Theorem 3.3.1) then gives
+`sqrt(n)(theta_n - theta*) = -A^{-1} sqrt(n) P_n U^{CF}(theta*) + o_P(1)`, with
+`A = sum_k (1 / V) P dU^{(k)} / dtheta'`. Its equicontinuity condition holds for each fold's
+empirical process by the Lipschitz condition, and so for the finite sum. The Lindeberg condition
+enters only the last step: the conditional CLT for the independent sum
+`sqrt(n) sum_k (n_k / n) P_{n,k} U^{(k)}(theta*)`. At `theta*`, every `beta_k = beta*` and
+`gamma_{a,k} = gamma_a*`, each row function has mean zero given its label, and `A` is nonsingular
+when the in-sample derivative is and every `pi_k` is bounded away from 0 and 1. The conditional
+limit does not depend on the partition, so it is also the unconditional limit. No held-out
+empirical-process lemma is needed, because the equations are exact.
 
 *The explicit map of the fold-specific coefficient contributions* (the roadmap requirement,
-`docs/roadmap.md:830` at `4e0f34ef`, `:989` at `507aa11`). Write `pi_k = P_n^w[1{v = k}]` (the weighted fold share; `n_k / n`
-unweighted). At `theta*`, `A_{beta_k, beta_k} = (1 - pi_k) A_{beta beta}`,
-`A_{gamma_{a,k}, beta_k} = (1 - pi_k) A_{gamma_a beta}`,
+`docs/roadmap.md:830` at `4e0f34ef`, `:989` at `507aa11`). Write `pi_k = P_n^w[1{v = k}]` (the
+weighted fold share; `n_k / n` unweighted). At `theta*`, `A_{beta_k, beta_k} = (1 - pi_k)
+A_{beta beta}`, `A_{gamma_{a,k}, beta_k} = (1 - pi_k) A_{gamma_a beta}`,
 `A_{gamma_{a,k}, gamma_{a,k}} = (1 - pi_k) A_{gamma_a gamma_a}`, and every block of `eps_a` or
 `psi_a` in `beta_k` or `gamma_{a,k}` is `pi_k` times its in-sample block. The forward substitution
 gives, for row `i` in fold `v`,
@@ -916,122 +956,180 @@ with `N_{a,i}` the in-sample contribution of row `i` through `(beta, gamma_a)`: 
 outcome model `N_{a,i} = (d_a - kappa_a e_a)' IF_{beta, i}` (2.3). Row `i`'s nuisance score enters
 through the `V - 1` fits it trained, each weighted by `pi_k / (1 - pi_k)`, and is evaluated at
 those fits, never at its own fold's fit. With equal folds, `m_v = (V - 1) (1/V) / (1 - 1/V) = 1`
-exactly. With fold sizes that differ by one row, `m_v - 1 = O(1/n)` for fixed `V`: at `n = 1,503`,
-`V = 5`, `m_v` is 0.999585 for the three folds of 301 rows and 1.000624 for the two of 300. So
-the cross-fitted estimator has the in-sample estimator's influence function, and the finite-sample
-curve keeps each fold's own fits and weights.
+exactly. Unweighted, with fold sizes that differ by one row, `m_v - 1 = O(1/n)` for fixed `V`: at
+`n = 1,503`, `V = 5`, `m_v` is 0.999585 for the three folds of 301 rows and 1.000624 for the two
+of 300. Under weights, `pi_k = P_n^w[1{v = k}]` is random, so `m_v - 1 = O_P(n^{-1/2})`; the
+limit is still 1, and the exact stack carries the realized `pi_k` (n1). So the cross-fitted
+estimator has the in-sample estimator's influence function, and the finite-sample curve keeps
+each fold's own fits and weights.
+
+*The fold-count cap* (m13). The argument needs `V` fixed as `n` grows. The dense build also
+scales with `V`: `StackProblem.blocks` allocates a `(dim, dim)` Jacobian and an `(n, dim)` row
+matrix, with `dim = V (p + K r) + 2K`. At `K = 3`, `p = 12`, `r = 4`, leave-one-out at
+`n = 1,500` gives `dim = 36,006` and a 10 GB Jacobian; `V = 20` gives `dim = 486`, and the row
+matrix at `n = 100,000` takes 389 MB. The predicate therefore withholds the interval (axis
+`n_folds`, status `generated_design_plugin`, point estimate kept) when `V > 20` or when the
+smallest held-out fold has fewer than 30 rows. The reason text: "the V-fold stack covers a fold
+count fixed as n grows; above 20 folds, or with a held-out fold below 30 rows, the fit is outside
+that regime and the dense stack does not scale". Before RM42b the predicate admits `V = 5` only
+(13.1), so the cap acts only after the widening.
 
 **Repeats.** Each draw `r` is a cross-fitted estimate with the expansion above, the same `IF` for
 every draw, and a remainder `o_P(n^{-1/2})`. The median of `R` such estimates has that expansion
 too, and the split-adjusted variance `median_r {sigma_r^2 + (psi_r - psi_med)^2}`
 (`inference/influence.py:1136-1246`; Chernozhukov et al. 2018, eq. 3.14, as the shipped
-point-treatment repeat rule cites) is consistent for it. The point-treatment refusals under
-repeats stay: no band (`tmle.py:1784-1790`, `_REPEATED_BANDS_TEXT` at `tmle.py:462`), and no
-post-fit `contrast()`, `ratio()` or `covariance()` (`base.py:937`, `:1004`, `:1093`). X46 keeps these for point
+point-treatment repeat rule cites) is consistent for it. The displacement term is `O_P(n^{-2})`
+for parametric nuisances. The point-treatment refusals under repeats stay: no band
+(`tmle.py:1784-1790`, `_REPEATED_BANDS_TEXT` at `tmle.py:462`), and no post-fit `contrast()`,
+`ratio()` or `covariance()` (`base.py:937`, `:1004`, `:1093`). X46 keeps these for point
 treatment (X46-plan Q2).
 
-**Code changes.**
+**Per-draw record** (m7). `RepeatFit` (`_nuisance.py:710-740`) holds `nuisance`, `fluctuations`,
+`psi` and `seed`, and no per-draw inference. X58b1 adds a field `inference: Mapping[str,
+DrawInference]`, one entry per reported name, with `status` (the draw's parameter status before
+the D2 restamp), `se` (the reported SE of the draw), `curve` (the draw's reported curve, length
+`n`) and `shipped_se` (the SE of the uncorrected curve; `None` for a fit without a stack). Every
+repeated point fit writes `status` and `se`; the per-arm stacked path also writes `curve` and
+`shipped_se`. `save()` carries the field. The `repeats` group's `shipped_curve` median control
+reads `shipped_se` from it, and RW1 and RW2 read it.
+
+**Code changes** (X58b1).
 
 | place | change |
 | --- | --- |
 | `_oat_stack.py` | `FoldStackProblem(features, outcome, arms, alpha, folds, weights)`: the blocks of the table above, built from per-fold `ArmDesign` copies, on the same analytic block formulas as `StackProblem.blocks` (`:287-355`), each multiplied by the training or test indicator. `StackProblem` becomes the `V = 1` case (training = test = all rows), so one code path serves both. `corrected_curves` walks the enlarged order and records each fold block's reciprocal condition (`"beta[k]"`, `"gamma[a,k]"`) |
 | `_oat_stack.py:551-556` (`stack_from_fit`) | reads a `FoldCoefficients` record (below) instead of unpacking one diagnostics entry. `_arm_failure` (`:641-658`) checks every fold block of the arm |
+| `_oat_stack.py:620-626` | moved here from rev 3.0's part (b) (m2). The shipped curve and its SE are read from the fit's arrays (the bounded propensity and the targeted predictions, with the data weights), not recomputed from one `beta` and one `gamma`. A cross-fitted fit has `V` of each, and the correction `shipped_recomputed - stacked` is exact only when the rebuilt curve equals the one `counterfactual_means` subtracts it from. The recomputation from coefficients moves into W0 |
 | `_oat_stack.py:690-691` (`fitted_stack`) | drops the in-sample-only guard; under repeats it reads the draw given (`result.repeats[r]`) |
-| `ctmle.py:2938-2952` | the fold loop writes `FoldCoefficients(outcome=tuple[beta_k], mechanism=tuple per arm of tuple[gamma_{a,k}], folds=V)` into `nuisance.diagnostics["stack"]`, keyed by the fold index of `folds` (today the lists are ordered only by `map_parallel`'s order). The in-sample path writes `V = 1` |
-| `ctmle.py:647`, `:652` | `cross_fit` any bool; `repeats` any value, text "the engine refuses repeats above 1 without cross-fitting" |
-| `tmle.py:1713-1738` | before `median_estimates`, each estimate of each draw is re-stamped with `precedent_status` over that name's draws (D2). The same helper as X46's longitudinal rule (X46-plan section 2.6); whichever row merges second reuses the first's helper |
+| `ctmle.py:2938-2952` | the fold loop writes `FoldCoefficients(outcome=tuple[beta_k], mechanism=tuple per arm of tuple[gamma_{a,k}], folds=V)` into `nuisance.diagnostics["stack"]`, keyed by fold index. The loop no longer filters `None` (`if q_diagnostic is not None`, `if entry is not None`); `FoldCoefficients` construction raises if any fold lacks its entry (m14). The in-sample path writes `V = 1` |
+| `ctmle.py:647`, `:652`, `n_folds` | `cross_fit` any bool; `repeats` in `{1, 3}` before RM42b and any value with RM42b, text "the engine refuses repeats above 1 without cross-fitting"; `n_folds == 5` before RM42b, the cap of m13 with RM42b; a cross-fitted fit needs a binary outcome before RM42b |
+| `tmle.py:1713-1738` | the D2 restamp, scoped by m8: for each name, if every draw has the same **fit** status, the name takes `precedent_status` over its draws' statuses in `PARAMETER_STATUSES` (today `stack_failure_plugin`), and the draws' estimates are restamped with it before `median_estimates`. Differing fit statuses are not restamped, so `median_estimates` still raises `ValueError` on them. The restamp runs **before** RM42b's support stamp (RM42b-plan 3.2 step 8), so `support` is computed from the final status; if RM42b merges first and stamps per draw, the helper recomputes `support` from the restamped status. The X46 helper that both rows share names this order in its docstring; whichever row merges second reuses the first's helper |
+| `RepeatFit` (`_nuisance.py:710-740`) | the `inference` field above |
 | `ctmle.py:1178-1183` | the note states the fold count, and under repeats the median and its split-adjusted variance |
 | `CTMLEOutcomeAdaptiveFit` | `stacked_interval` adds `folds=V` and `repeats=R`; the record survives `save()` |
 
 **Status.** Unchanged rule: the admitted fit status, and `stack_failure_plugin` per parameter.
-Under repeats, D2 gives the median the precedent status, so a draw whose arm failed withholds that
-arm's estimates in the median.
+Under repeats, D2 gives the median the precedent parameter status, so a draw whose arm failed
+withholds that arm's estimates in the median.
 
 **Witnesses.**
 
 | id | check | where the term is nonzero | mutation that must fail |
 | --- | --- | --- | --- |
-| CW0 | the fit solved the V-fold system: `P_n U^{CF}_i(theta_n) = 0` block by block (each fold's training outcome and mechanism scores, each pooled `eps_a`, each `psi_a`) to the solver tolerance; recomputed `Q*` per row equals the fit's | `binary_active`, `n = 1,503`, `V = 5` (unequal folds) | the whole-sample `beta` in every fold (the 2.9 mutation; each training score is then nonzero); the fold coefficients rotated by one fold |
+| CW0 | the fit solved the V-fold system: `P_n U^{CF}_i(theta_n) = 0` block by block (each fold's training outcome and mechanism scores, each pooled `eps_a`, each `psi_a`) to the solver tolerance; recomputed `Q*` per row equals the fit's. Exact, cross-fitted and in sample: the shipped curve that `stack_report` reads equals the fit's shipped curve from `counterfactual_means` without corrections, to `1e-14` (m2) | `binary_active`, `n = 1,503`, `V = 5` (unequal folds) | the whole-sample `beta` in every fold (the 2.9 mutation; each training score is then nonzero); the fold coefficients rotated by one fold; the shipped curve rebuilt from fold 0's `beta` and `gamma` (the shipped-curve check fails) |
 | CW1 | analytic `A^{CF}_n` against a Richardson FD of `P_n U^{CF}`, block by block, on one sample with `g_bounds` and the basis clip binding in some folds; every structural zero exact | the steep law, `n = 2,000`, `V = 5` | a dropped fold mask in `A_{eps, beta_k}` (all rows instead of fold `k`'s); a dropped training mask in `A_{beta_k, beta_k}` |
 | CW2 | **the fold map**, exact: on a fold-replicated grid (`V` copies of the quadrature grid as folds, masses `pi = (0.30, 0.25, 0.20, 0.15, 0.10)`), every fold fit equals the population fit, and each row's V-fold curve equals its in-sample `eps`/`psi` terms plus `m_v N_{a,i}` with `m_v = sum_{k != v} pi_k / (1 - pi_k)`, to 1e-12 | `binary_active` and L3 (`eps* != 0`) grids | 2.9's averaged form (`m_v = 1`; off by 13% for the fold with `pi = 0.30`) |
 | CW3 | `V = 1` reduction: `FoldStackProblem` with training = test = all rows reproduces `StackProblem`'s curves to 1e-12 | every X58a W0 fit | a `1 - pi_k` factor applied when `V = 1` |
 | CW4 | cross-fitted arm and ATE SDs at one draw of `n = 200,000` within 3% of the in-sample quadrature (1.1234 for the ATE) | `binary_active` | the shipped cross-fitted curve (0.845) |
-| RW1 | per-draw identity (X46's pattern): each draw of a `repeats=3` fit equals a `repeats=1` fit at that draw's fold seed in `psi`, curve and SE (`rtol = 1e-12`), and the reported median and variance equal `median_estimates` of those single fits | `binary_active`, `n = 1,500` | every draw reads draw 0's stack |
-| RW2 | status precedence: one draw's arm forced to fail; the fit returns; that arm's estimates take `stack_failure_plugin`; the stored `repeats[r].estimates` keep their own statuses | `binary_active` | no precedence (raises `ValueError`) |
+| CW5 | `FoldCoefficients` construction with one fold's entry set to `None` raises, and a fit whose fold loop drops one entry raises instead of shifting later folds (m14) | `binary_active`, `V = 5` | today's `None` filter (the record then holds four entries, and CW0's fold-3 score is nonzero) |
+| RW1 | per-draw identity (X46's pattern): each draw's stored `inference` record of a `repeats=3` fit equals a `repeats=1` fit at that draw's fold seed in `psi`, curve, SE and shipped SE (`rtol = 1e-12`), and the reported median and variance equal `median_estimates` of those single fits | `binary_active`, `n = 1,500` | every draw reads draw 0's stack |
+| RW2 | status precedence: one draw's arm forced to fail; the fit returns; that arm's estimates take `stack_failure_plugin`; each draw's stored `RepeatFit.inference[name].status` keeps its own pre-restamp status (the failed draw `stack_failure_plugin`, the others `influence_curve`), and the record round-trips through `save()` | `binary_active` | no precedence (raises `ValueError`); a restamp that also overwrites the stored per-draw status |
+| RW3 | fit-status guard (m8): two draws with different **fit** statuses, forced by a monkeypatched draw, still raise `ValueError` in `median_estimates` | `binary_active` | a restamp over every status (it then returns the more restrictive status) |
 
-**Unit tests.** Admitted: `cross_fit=True` at `V = 2, 5, 10`; `repeats=3`. Refused with the axis
-named: `cv_evaluation=True`, `targeting_scheme` other than `"pooled"`, a `split_plan`. The engine
-refusals stay first: `stratify_folds` other than `"none"` and `repeats > 1` without cross-fitting.
-A cross-fitted fit with one fold separated refuses with the learner's `DataError`, as in-sample
-(3.5). Round trips of a cross-fitted fit and a repeated fit with a failed draw. The
-`FoldCoefficients` record holds `V` entries keyed by fold index. Retarget of a cross-fitted fit
-re-reads its own fold record.
+**Unit tests.** Admitted: `cross_fit=True` at `V = 5`; `repeats=3`. Before RM42b, refused on the
+named axis: `V = 2` and `V = 10` (`n_folds`), `repeats=5` (`repeats`), a cross-fitted bounded
+outcome. With RM42b: `V = 2, 5, 10` and `repeats=5` admitted. Always refused, axis `n_folds`:
+`V = 21`, and `V = 10` at `n = 250` (held-out folds of 25 rows). Refused with the axis named:
+`cv_evaluation=True`, `targeting_scheme` other than `"pooled"`, a `split_plan`. The engine
+refusals stay first: `stratify_folds` other than `"none"` and `repeats > 1` without
+cross-fitting. A cross-fitted fit with one fold separated refuses with the learner's
+`DataError`, as in-sample (3.5). Round trips of a cross-fitted fit and a repeated fit with a
+failed draw, with the `RepeatFit.inference` record. The `FoldCoefficients` record holds `V`
+entries keyed by fold index. Retarget of a cross-fitted fit re-reads its own fold record.
 
-### 13.4 Part (d): fixed known weights
+### 13.4 Part (d): observation weights
 
-**Theory change.** The weights `w` are a known function of the observed row
-(`weights_estimated=False`; the target is `Psi(P_w)` on the tilted law
-`dP_w = w dP / E[w]`, `data/weighting.py:132-174`, `:230-249`). Every equation carries `w`: the
-outcome and mechanism GLMs (`fit_on_rows` passes `data.weights`, `ctmle.py:2873-2881`,
-`:4274-4276`), the fluctuation (`targeting.py:850`), and `psi_a` as the `w`-normalized mean
-(`inference/influence.py:1351`). The stack is `P_n[w U(theta)] = 0`, and its curve is
-`w_i (-A_w^{-1} U_i)` with `A_w = P_n[w dU / dtheta']`. Each equation is homogeneous in `w`, so
-the mean-one normalization (`weighting.py:135`) moves neither the solution nor the curve. That is
-the chain rule with a known weight (2.4). `g_bounds="auto"` resolves at Kish's effective `n`
-(`tmle.py:3418-3426`), a constant of the fit, as 2.6 treats it. On `binary_active_weighted`
+**Theory change.** The weights `w` are a function of the observed row, and the stack treats them
+as known (the target is `Psi(P_w)` on the tilted law `dP_w = w dP / E[w]`,
+`data/weighting.py:132-174`, `:230-249`). Every equation carries `w`: the outcome and mechanism
+GLMs (`fit_on_rows` passes `data.weights`, `ctmle.py:2873-2881`, `:4274-4276`), the fluctuation
+(`targeting.py:850`), and `psi_a` as the `w`-normalized mean (`inference/influence.py:1351`). The
+stack is `P_n[w U(theta)] = 0`, and its curve is `w_i (-A_w^{-1} U_i)` with
+`A_w = P_n[w dU / dtheta']`. Each equation is homogeneous in `w`, so the mean-one normalization
+(`weighting.py:135`) moves neither the solution nor the curve. That is the chain rule with a
+known weight (2.4). `g_bounds="auto"` resolves at Kish's effective `n` (`tmle.py:3418-3426`), a
+constant of the fit, as 2.6 treats it. On `binary_active_weighted`
 (`oat_per_arm_laws.py:423-429`, `w = 0.5 + 1{W1 > 0}`), the shipped curve reads SD ratios of
 0.819 (`ey0`), 0.870 (`ey1`), 0.843 (`ate`), 0.750 (`par`) and 0.748 (`paf`)
 (`three_arm_weighted_quadrature.log`, half-line grid, 60 and 80 Legendre nodes agree to 4 digits).
 
-**Code changes.**
+**Estimated weights** (D8, M2). The theory sentence: with `weights_estimated=True`, the stacked
+curve is the fixed-weight curve above evaluated at the estimated weights, so the interval is for
+`Psi(P_w)` conditional on the weight estimate, and it omits the term that the weight model's own
+estimating equation adds (`weighting.py:203-229`). This is the rule of `TMLE`
+(`weighting.py:120-128`: "the interval conditions on the weights, which `weights_estimated=`
+declares"), of `DRTMLE` with a guard, and of `SequentialGComputation` and `SequentialIPW`, whose
+stacked curve conditions on the weights (`docs/technical-reference/inference.md:106`,
+`longitudinal/estimator.py:3501-3534`). The status `estimated_weight_plugin` records it. Today
+that status withholds the interval; RM42b shows it with the `experimental` label, evidence X50.
+Constant weights fit the unweighted estimator (`causal_data.py:713-720`,
+`declares_estimated_weights` is `False`) and keep `influence_curve`.
+
+**Code changes** (X58b2).
 
 | place | change |
 | --- | --- |
-| `ctmle.py:713-717` (`weights` data axis) | `not d.declares_estimated_weights`, text "fixed known weights; estimated weights add a term the stack does not carry" |
+| `ctmle.py:713-717` (`weights` data axis) | admits observation weights with `target_weights=False`; before RM42b also `repeats == 1`. Text "observation weights with the default targeting; the interval conditions on the weights" |
+| `ctmle.py:1610-1616` (`_inference_status`) | an admitted fit with `data.declares_estimated_weights` returns `precedent_status(["estimated_weight_plugin", super()._inference_status(data)])`; otherwise `influence_curve` as today. The detail: "the stacked curve conditions on the estimated weights". A parameter's `stack_failure_plugin` still applies on top |
 | `_oat_stack.py:569-574` | `StackProblem(..., mass=data.weights)`; `StackProblem` already normalizes the mass (`:173-177`) and keeps the rows unweighted, so `counterfactual_means` multiplies the corrected unweighted curve by `w` (`influence.py:1355-1365`) and the correction stays "shipped minus stacked", with no division by `w` |
 | `_oat_stack.py:575` | `psi` packed as the `w`-weighted mean of the targeted predictions (today the unweighted mean) |
-| `_oat_stack.py:620-626` | the shipped curve and its SE read the fit's weighted arrays (13.2) |
-| `ctmle.py:662` (`target_weights`) | stays `False`. The text names the reason: `target_weights=True` moves `w` into the clever covariate, a different fluctuation submodel |
+| `_oat_stack.py:620-626` | no change: X58b1 already reads the fit's weighted arrays (13.3). DW3's control reads it |
+| `ctmle.py:662` (`target_weights`) | stays `False`, with the reason of 13.5 |
+| `docs/technical-reference/inference.md:106` | the `estimated_weight_plugin` row: "A per-arm `CTMLE` fit with `strategy="oat"` and estimated weights" moves from `generated_design_plugin` to this status, with the reason "its stacked curve conditions on the weights" |
 
-**Status.** An admitted weighted fit takes the admitted status. `weights_estimated=True` keeps
-`generated_design_plugin` with the detail of the predicate.
+**Status.** A fit with fixed weights takes the admitted status. A fit with estimated weights
+takes `estimated_weight_plugin` (D8).
 
 **Witnesses.**
 
 | id | check | where nonzero | mutation that must fail |
 | --- | --- | --- | --- |
-| DW0 | W0 weighted: `P_n[w U_i(theta_n)] = 0` block by block | `binary_active_weighted`, `n = 3,000` | the unweighted `psi` (today's `_oat_stack.py:575`); the unweighted mass in `A` |
-| DW1 | duplication identity, exact: integer weights `w in {1, 2}`; the weighted fit's `theta_n`, `A_n` and per-row `u_i = -A_n^{-1} U_i` equal those of the unweighted fit on the duplicated rows (`rtol = 1e-10`) | a law with `w` a function of `W1` | the unweighted mass in `A` |
-| DW2 | scale invariance: `w -> 7 w` leaves every curve and SE unchanged (`rtol = 1e-12`) | `binary_active_weighted` | an unnormalized mass with the `psi` Jacobian left at `-1` |
+| DW0 | W0 weighted: `P_n[w U_i(theta_n)] = 0` block by block | `binary_active_weighted`, `n = 3,000` | the unweighted `psi` (today's `_oat_stack.py:575`) |
+| DW1 | duplication identity, exact: integer weights `w in {1, 2}`; the weighted fit's `theta_n`, `A_n` and per-row `u_i = -A_n^{-1} U_i` equal those of the unweighted fit on the duplicated rows (`rtol = 1e-10`) | a law with `w` a function of `W1` | the unweighted mass in `A` (m6: DW1 carries this mutation, not DW0) |
+| DW2 | scale invariance, on `StackProblem` directly with no data layer: raw masses `w` and `7 w` give the same curves and SEs (`rtol = 1e-12`). At the fit level, the stored `data.weights` are identical for `w` and `7 w`, the real invariant (`weighting.py:134-141`) | `binary_active_weighted` | `StackProblem` with the mass normalization removed and the `psi` Jacobian left at `-1` (m6) |
 | DW3 | SDs at `n = 200,000` within 3% of the weighted quadrature (0.9500, 0.8134, 1.2598 for `ey0`, `ey1`, `ate`) | `binary_active_weighted` | the shipped curve; the curve without the factor `w_i` |
+| DW4 | estimated weights (M2): on the same data and weights, a fit with `weights_estimated=True` has the stacked curves and SEs of the fixed-weight fit exactly (`rtol = 1e-12`), and status `estimated_weight_plugin` with the detail above; with RM42b, the shown interval carries the `experimental` label, evidence X50. Constant weights with `weights_estimated=True` keep `influence_curve` | `binary_active_weighted`, `n = 1,500` | the status branch removed (the fit then reads `influence_curve`); an estimated-weight branch that drops `w_i` from the curve (the curve equality fails) |
 
-**Unit tests.** Admitted with fixed weights; refused with `weights_estimated=True` (axis
-`weights`) and with `target_weights=True`; the weighted summary note; round trip of a weighted
-fit. Constant weights fit the unweighted estimator (`causal_data.py:709-720`), and a test pins
-that the stack then equals the unweighted one exactly.
+**Unit tests.** Admitted with fixed weights; admitted with `weights_estimated=True` at
+`estimated_weight_plugin` (DW4); refused with `target_weights=True` (axis `target_weights`);
+before RM42b, refused with weights and `repeats=3` (axis `weights`); the weighted summary note;
+round trip of a fixed-weight and an estimated-weight fit. Constant weights fit the unweighted
+estimator (`causal_data.py:709-720`), and a test pins that the stack then equals the unweighted
+one exactly.
 
 ### 13.5 Compositions and what stays out
 
-The predicate admits the product of the admitted values of 13.2 to 13.4 (D6): one
-`FoldStackProblem` carries `K` arms, `V` folds and a mass. Each composition runs W0 and W1 in the
-unit tier on one sample: `K = 3` with `V = 5` and weights. The study measures one composition cell
-(13.7).
+Before RM42b the predicate admits the studied values of 13.1. With RM42b it admits the product of
+the admitted values of 13.2 to 13.4 inside the cap of m13 (D6): one `FoldStackProblem` carries `K`
+arms, `V` folds and a mass. Each composition runs W0 and W1 in the unit tier on one sample:
+`K = 3` with `V = 5` and weights. The study measures one composition cell (13.6).
 
-| configuration | where it stays | reason |
+Each row below withholds the interval at `generated_design_plugin` and keeps the point estimate.
+The reason names what is missing (m12):
+
+| configuration | reason text | missing piece |
 | --- | --- | --- |
-| `weights_estimated=True` | `generated_design_plugin` | the weight estimate adds a term to the curve that no equation here carries (`weighting.py:203-229`). Not a natural extension: its form depends on the weight model |
-| `target_weights=True` | `generated_design_plugin` | a different fluctuation submodel; not studied (Q4) |
-| `cv_evaluation=True`, fold-specific targeting | `generated_design_plugin` | a training-fold fluctuation replacing the pooled one needs a new argument (AGENT-BRIEF, "do not extend") |
-| `split_plan` | `generated_design_plugin` | X53 holds the audit of supplied plans (the shipped entry `ctmle.py:654`) |
-| clusters (`id=`), strata, missing data | `generated_design_plugin` | X52 (d) and X52 (b), as in 1.3 |
-| `simultaneous=True` with `repeats > 1` | the shipped refusal | `tmle.py:1784-1790` |
+| `target_weights=True` | "not implemented in the stack: the weighted clever covariate `w H` is one more fluctuation equation" | the `eps_a` row with `w H` in place of `H`; `Q*` reads `eps w H` |
+| fold-specific targeting (`targeting_scheme` other than `"pooled"`), `cv_evaluation=True` | "not implemented in the stack: a per-fold fluctuation is one `eps_{a,k}` (and `psi_{a,k}`) per fold" | for parametric nuisances, the same finite stack with fold masks on the `eps` and `psi` rows, the standard step of 2.4. Not carried in X58b; a follow-up row can add it to `FoldStackProblem` (masks only) and admit it as experimental under RM42b |
+| `split_plan` | "a supplied partition can depend on the data, and the conditional argument of 13.3 needs fold labels independent of the data" | a theory step for data-dependent partitions; X53 holds the audit of supplied plans (the shipped entry `ctmle.py:654`) |
+| `n_folds` above 20, or a held-out fold below 30 rows | the text of 13.3 (m13) | the fixed-`V` regime and a block-sparse build |
+| clusters (`id=`), strata, missing data | as in 1.3 | X52 (d) and X52 (b) |
+| `simultaneous=True` with `repeats > 1` | the shipped refusal (`tmle.py:1784-1790`) raises | the point-treatment rule (X46-plan Q2) |
 
-### 13.6 Study `ctmle-oat-per-arm-parametric-extensions`
+The last row is a behaviour change (n4). `simultaneous` defaults to `True`. Today the predicate
+refuses a repeated per-arm fit, so its band is skipped and the fit returns. After X58b1 admits
+`repeats=3`, a default-configured repeated fit meets `refuse_after_repeats` and raises, as a
+`TMLE` fit does. A unit test pins the raise, the CTMLE docs page states it, and the `repeats`
+study group passes `simultaneous=False`.
+
+### 13.6 Studies
 
 Python only, no comparator (5.5 applies unchanged: `drtmle`'s `adapt_g` reports the shipped
 curve). Under D7 the cells split into two registered studies along the PRs: the part (c) groups
-form `ctmle-oat-per-arm-parametric-crossfit` (X58b1), and the rest keep this slug (X58b2). The
-design below is one table; the PR column says where each group goes.
+form `ctmle-oat-per-arm-parametric-crossfit` (X58b1), and the rest form
+`ctmle-oat-per-arm-parametric-extensions` (X58b2). The design below is one table; the PR column
+says where each group goes. Estimated weights (D8) take no study cell: their stacked curve is the
+fixed-weight curve, which DW4 pins exactly.
 
 **Laws.**
 
@@ -1047,10 +1145,13 @@ design below is one table; the PR column says where each group goes.
 | `three_arm_null` (new: every arm with `c = -0.3`, `u = (0.8, -0.8)`) | | type I error at `K = 3` |
 | `binary_active` with `Qbar_0` pinned (`OracleOutcome`, `:443`) | X58a | the cross-fitted generated-design pair |
 
-**Groups and cells.** `n = 1,500` unless stated; `V = 5` where cross-fitted; three-arm fits use
-`reference="1"` (13.2). "Gated" rows enter the study-wise rule; each positive calibration row
-reads SE ratio and coverage with the harness's `shrunken_se_control` and `noise_control` derived
-from the group's `ate` row.
+**Groups and cells.** `n = 1,500` unless stated; `V = 5` where cross-fitted. The reference arm is
+per group (m11): `three_arm` fits `reference="1"` (in sample, to see `par[1]`); the groups that
+re-measure old cross-fitted three-arm cells fit `reference="0"`, the old cells' setting
+(`ctmle_oat_per_arm_properties.py:362-383`), so they read `ate[1 vs 0]` and `ate[2 vs 0]`.
+`three_arm_shared`, `composition` and `three_arm_null` fit `reference="1"`. "Gated" rows enter
+the study-wise rule; each positive calibration row reads SE ratio and coverage with the
+harness's `shrunken_se_control` and `noise_control` derived from the group's `ate` row.
 
 | PR | group | law, fit | gated rows | controls (must be red) | reported only |
 | --- | --- | --- | --- | --- | --- |
@@ -1059,31 +1160,32 @@ from the group's `ate` row.
 | b1 | `crossfit_8000` | same at `n = 8,000` | `ey0`, `ey1`, `ate` | | `sqrt(n)` SD |
 | b1 | `crossfit_pseudo_true` | `W1` dropped, cross-fitted | `ey0`, `ey1`, `ate` against `psi*` | | coverage of `psi_0` |
 | b1 | `crossfit_generated_design` | the oracle pair, cross-fitted, `ate` | oracle and estimated, joint verdict (re-measures the old binary pair) | | the paired deficit |
-| b1 | `repeats` | `binary_active`, cross-fitted, `repeats=3` | `ey0`, `ey1`, `ate` (re-measures `binary_repeats__correctly_specified`) | `shipped_curve` median on `ate` | per-draw spread |
+| b1 | `repeats` | `binary_active`, cross-fitted, `repeats=3`, `simultaneous=False` | `ey0`, `ey1`, `ate` (re-measures `binary_repeats__correctly_specified`) | `shipped_curve` median on `ate`, from the stored `shipped_se` per draw (13.3) | per-draw spread |
 | b1 | `crossfit_null` | `binary_sharp_null`, `n = 1,000` | `type_i_error` on `ate` | | |
-| b2 | `three_arm` | `three_arm_active`, in sample, `ey`, `ate`, `rr`, `or`, `ey_obs`, `par`, `paf`, band | `ey[0..2]`, `ate` x2, `log_rr` x2, `log_or` x2, `par[1]`, `paf[1]`; `simultaneous_coverage` band | `shipped_curve` on `ey[1]` (0.780); `pointwise_joint_control`; `shipped_curve_band_control` | `ey_obs` (its curve is the shipped empirical one) |
+| b2 | `three_arm` | `three_arm_active`, in sample, `reference="1"`, `ey`, `ate`, `rr`, `or`, `ey_obs`, `par`, `paf`, band | `ey[0..2]`, `ate` x2, `log_rr` x2, `log_or` x2, `par[1]`, `paf[1]`; `simultaneous_coverage` band | `shipped_curve` on `ey[1]` (0.780); `pointwise_joint_control` (0.826); `shipped_curve_band_control` (0.861) | `ey_obs` (its curve is the shipped empirical one) |
 | b2 | `three_arm_shared` | `three_arm_shared`, in sample, `ey`, `ate` | `ey[0..2]`, `ate` x2 | `cross_term_dropped` on `ate[0 vs 1]` (about 1.16, above the band) | Monte Carlo covariance against reported |
 | b2 | `binary_population` | `binary_active`, in sample, `ey0`, `ey1`, `ate`, `ey_obs`, `par`, `paf`, band | `par`, `paf`; band | `shipped_curve` on `par` (0.766); `pointwise_joint_control`; `shipped_curve_band_control` | `ey_obs` |
-| b2 | `three_arm_crossfit` | `three_arm_active`, cross-fitted, `ey`, `ate`, band | `ey[0..2]`, `ate` x2; band (re-measure the old three-arm cell and band) | `shipped_curve` on `ey[1]` | |
-| b2 | `three_arm_generated_design` | the three-arm oracle pair, cross-fitted, `ate` | joint verdict (re-measures the old three-arm pair) | | the paired deficit |
+| b2 | `three_arm_crossfit` | `three_arm_active`, cross-fitted, `reference="0"`, `ey`, `ate`, band | `ey[0..2]`, `ate[1 vs 0]`, `ate[2 vs 0]`; band (re-measure the old three-arm cell and band) | `shipped_curve` on `ey[1]` (0.780; the shipped ATE ratio there is 0.882) | |
+| b2 | `three_arm_generated_design` | the three-arm oracle pair, cross-fitted, `reference="0"`, `ate` | joint verdict on `ate[1 vs 0]` and `ate[2 vs 0]` (re-measures the old three-arm pair) | | the paired deficit |
 | b2 | `weighted` | `binary_active_weighted`, in sample, `ey0`, `ey1`, `ate`, `rr`, `or`, `ey_obs`, `par`, `paf` | `ey0`, `ey1`, `ate`, `log_rr`, `log_or`, `par`, `paf` | `shipped_curve` on `ey0` (0.819) | `ey_obs` |
 | b2 | `weighted_crossfit` | same, cross-fitted, `ey0`, `ey1`, `ate` | `ey0`, `ey1`, `ate` (re-measures `binary_weighted__correctly_specified`) | | |
 | b2 | `composition` | `three_arm_active_weighted`, cross-fitted, `ey`, `ate` | `ey[0..2]`, `ate` x2 | | |
 | b2 | `three_arm_null` | `three_arm_null`, in sample, `n = 1,000` | `type_i_error` on `ate[0 vs 1]`, `ate[2 vs 1]` | | |
 
-The primary phase (truth rows, 800 replicates, `n = 1,500`, in sample) re-measures the old
+The primary phase of X58b2 (truth rows, `n = 1,500`, in sample, gated) re-measures the old
 in-sample primary rows that X58a did not take: `three_arm_active` (every estimand of
-`canonical_ctmle_oat_per_arm.py:114-124`) and `binary_active` `par`, `paf`
-(`:113`). X58a's study already re-measured `ey0`, `ey1`, `ate`, `rr`, `or`.
+`canonical_ctmle_oat_per_arm.py:114-124`) and `binary_active` `par`, `paf` (`:113`). X58a's study
+already re-measured `ey0`, `ey1`, `ate`, `rr`, `or`.
 
 The old cells by part (`ctmle_oat_per_arm_properties.py:362-383`: every property cell except
-`in_sample_control` cross-fits at `V = 5`):
+`in_sample_control` cross-fits at `V = 5`; the three-arm cells fit `reference="0"` with
+`estimands=("ate",)`):
 
 | old cell | config | re-measured by |
 | --- | --- | --- |
 | `binary_active__correctly_specified`, binary `generated_design` pair | cross-fitted | `crossfit_1500`, `crossfit_generated_design` |
 | `binary_repeats__correctly_specified` | cross-fitted, `repeats=3` | `repeats` |
-| `three_arm_active__correctly_specified`, three-arm pair, `three_arm_active__simultaneous_band` | cross-fitted | `three_arm_crossfit`, `three_arm_generated_design` |
+| `three_arm_active__correctly_specified`, three-arm pair, `three_arm_active__simultaneous_band` | cross-fitted, `reference="0"` | `three_arm_crossfit`, `three_arm_generated_design`, both at `reference="0"` |
 | `binary_weighted__correctly_specified` | cross-fitted, weighted | `weighted_crossfit` |
 | primary truth rows | in sample | X58a (binary), this study's primary phase (three-arm, `par`, `paf`) |
 
@@ -1091,8 +1193,12 @@ The old cells by part (`ctmle_oat_per_arm_properties.py:362-383`: every property
 AGENT-BRIEF rule. Each control must be red on its declared side; a control that passes means its
 cell cannot see its term, and the study is redesigned before any reading. A `simultaneous_coverage`
 control passes when the upper end of its joint-coverage interval is below 0.95
-(`property_verdicts.py:806-824`); the exact-law values are 0.826 (pointwise) and 0.867 (shipped
-band) on five three-arm estimates, and the pilot recomputes them on each declared band set.
+(`property_verdicts.py:806-824`). The exact-law values on five three-arm estimates are 0.826
+(pointwise, either reference), 0.861 (shipped band, `reference="1"`, `three_arm`) and 0.867
+(shipped band, `reference="0"`, `three_arm_crossfit`); the pilot recomputes them on each declared
+band set. A band cell counts a replicate as lost when any estimate of its declared band set has a
+status other than `influence_curve` (then the band covers a subset or is not built, D3), as
+RM39b2 counts the pointwise cells (n5). Those losses count against `FAILURE_BOUND`.
 
 **RM39b2 contract.** Both study modules declare `FAILURE_BOUND = 0.01`, and the records carry
 `failure_bound={IMPLEMENTATION: 0.01}`. Every property loop runs through `fit_properties` with
@@ -1102,167 +1208,253 @@ property_verdicts.SAMPLE_WITNESS`. `PROPERTY_RULES` declares
 `property_verdicts.generated_design_rule(group="family", shared="_generated_design_verdicts")`, the
 only verdict a module writes outside a shared function; the bands read the shared
 `simultaneous_coverage_verdicts`. A raised fit and an admitted fit whose status is not
-`"influence_curve"` both count as lost replicates. New rows in `tests/canonical/clause-bindings.csv`,
-copied from X58a's (`clause-bindings.csv:509-518`) and the multi-arm band rows (`:316-317`):
+`"influence_curve"` both count as lost replicates. New rows in
+`tests/canonical/clause-bindings.csv` (m9). The X58a rows are copied exactly from
+`clause-bindings.csv:509-518`; X58a's `power` row is not copied, because neither study has a
+power cell:
 
-| subject | property | clause | perturbation |
-| --- | --- | --- | --- |
-| both slugs | `interval_calibration` | coverage in calibration band | `affine` |
-| both | `interval_calibration` | noise se ratio below band | `se_high` |
-| both | `interval_calibration` | se ratio above band | `se_low` |
-| both | `interval_calibration` | se ratio below band | `se_high` |
-| both | `interval_calibration` | se ratio in calibration band | `affine` |
-| both | `generated_design` | coverage in calibration band | `affine` |
-| both | `generated_design` | se ratio in calibration band | `se/0.05` |
-| both | `type_i_error` | coverage floor | `coverage/0.5` |
-| both | `type_i_error` | rejection ceiling | `rejection/0.1` |
-| `ctmle-oat-per-arm-parametric-extensions` | `simultaneous_coverage` | joint coverage below nominal | `se_low` |
-| `ctmle-oat-per-arm-parametric-extensions` | `simultaneous_coverage` | joint coverage in calibration band | `se_low` |
+| subject | property | clause | perturbation | source |
+| --- | --- | --- | --- | --- |
+| both slugs | `interval_calibration` | coverage in calibration band | `bias` | X58a `:511` |
+| both | `interval_calibration` | noise se ratio below band | `se_high` | X58a `:512` |
+| `ctmle-oat-per-arm-parametric-extensions` only | `interval_calibration` | se ratio above band | `se_low` | X58a `:513`; X58b2 has an inflated control (`cross_term_dropped`, 1.163). X58b1 has none, so its slug does not take this row unless the binding search shows a positive row decides it alone |
+| both | `interval_calibration` | se ratio below band | `se_high` | X58a `:514` |
+| both | `interval_calibration` | se ratio in calibration band | `affine` | X58a `:515` |
+| both | `generated_design` | coverage in calibration band | `affine` | X58a `:509` |
+| both | `generated_design` | se ratio in calibration band | `se/0.05` | X58a `:510` |
+| both | `type_i_error` | coverage floor | `coverage/0.5` | X58a `:517` |
+| both | `type_i_error` | rejection ceiling | `rejection/0.1` | X58a `:518` |
+| `ctmle-oat-per-arm-parametric-extensions` | `simultaneous_coverage` | joint coverage below nominal | from the binding search | precedents disagree: `canonical-multi-arm-tmle` `se_low` (`:316`), `ctmle-oat-per-arm` `se_high` (`:505`) |
+| `ctmle-oat-per-arm-parametric-extensions` | `simultaneous_coverage` | joint coverage in calibration band | from the binding search | `canonical-multi-arm-tmle` `se_low` (`:317`), `ctmle-oat-per-arm` `none` (`:506`) |
 
-The binding search (`method-benchmarking.md:249`) confirms each row before the declaration.
+The binding search (`method-benchmarking.md:249`) confirms each row before the declaration and
+fixes the two `simultaneous_coverage` perturbations.
 
-**Sizing.** Section 12's study-wise rule: each gated calibration group (the generated-design pairs
-and the bands among them) is sized so that its family-wise pass probability is at least
-`0.95 ** (1 / G)`, with `G` the gated groups of the study: `G = 6` for X58b1
-(`0.95 ** (1/6) = 0.9915`) and `G = 8` for X58b2 (`0.9936`); one combined study would use `G = 14`
-(`0.9963`). The predictive model centres each row on its pilot ratio with variance
+**Sizing** (m10). Section 12's study-wise rule, with `G` counting every gated unit of the study:
+each gated calibration group (the generated-design pairs and the bands among them), each type I
+group, the primary phase, and each declared negative control. The derived harness controls
+(`shrunken_se_control`, `noise_control`) read the group's own fits and enter that group's
+family-wise pass probability. Each unit is sized so that its pass probability (for a control, the
+probability that it is red on its declared side) is at least `0.95 ** (1 / G)`, so the study
+passes with probability at least 0.95.
+
+| study | calibration groups | type I groups | primary phase | negative controls | `G` | per-unit target |
+| --- | --- | --- | --- | --- | --- | --- |
+| X58b1 `-crossfit` | 6 | 1 | 0 | 2 (`crossfit_1500`, `repeats`) | 9 | `0.95 ** (1/9) = 0.99432` |
+| X58b2 `-extensions` | 8 | 1 | 1 | 9 (`three_arm` 3, `three_arm_shared` 1, `binary_population` 3, `three_arm_crossfit` 1, `weighted` 1) | 19 | `0.95 ** (1/19) = 0.99730` |
+| one combined study (Q1 alternative) | 14 | 2 | 1 | 11 | 28 | `0.95 ** (1/28) = 0.99817` |
+
+The predictive model centres each calibration row on its pilot ratio with variance
 `s^2 + tau_80^2`, `tau_80` pooled over the study's gated rows; a band row uses the exact
-Clopper-Pearson pass probability of its joint coverage. Type I cells take the registered null
-size, 800 at `n = 1,000`, with the exact rejection ceiling computed in the design test. No power
-cell: the extensions change the variance map, not the estimator, and X58a's power cell measures
-the estimator.
+Clopper-Pearson pass probability of its joint coverage. The design test computes, from the pilot:
+
+- each type I group's exact pass probability at the declared ceiling. The verdict passes when the
+  upper end of the 99% Clopper-Pearson interval of the rejection rate is at most
+  `alpha + type_i_margin = 0.10` (`property_verdicts.py:378`, `registry.py:62`). At 800
+  replicates that allows at most 58 rejections, and at a true rate of 0.05 the pass probability
+  is 0.99774 per row. Two rows (`three_arm_null`) give about 0.9955, below 0.99730, and a true
+  rate of 0.055 gives 0.9849 per row. Both type I groups therefore take 1,200 replicates: at most
+  93 rejections, pass probability 0.99998 per row at 0.05 and 0.99953 at 0.055. The design test
+  recomputes it at the pilot's rejection rate and with the worst case of `FAILURE_BOUND`;
+- each control's probability of being red on its declared side at its group's budget;
+- the primary phase's pass probability by the predictive model. The planning size is 1,600
+  replicates per law (two laws), and it rises in steps of 400 until it meets 0.99730.
+
+The design test reports the study-wise figure with every unit included. No power cell: the
+extensions change the variance map, not the estimator, and X58a's power cell measures the
+estimator.
 
 Expected budgets from X58a's realized sizes (three rows near 1 needed 7,600 to 9,200; a 0.98 row
 17,200; a 0.968 row at `n = 500` 63,600; `canonical_ctmle_oat_per_arm_parametric.py:126-140`),
-before the pilot fixes them:
+before the pilot fixes them. The stricter per-unit target raises the calibration budgets of rev
+3.0 by the ratio of the squared normal quantiles at a family of five rows, `z(1 - (1 - p) / 10)`:
+1.076 for X58b1 (`p` from 0.99149 to 0.99432) and 1.154 for X58b2 (0.99361 to 0.99730). Each
+budget is rounded up to a multiple of 400.
 
-| group | expected replicates | CPU-s per replicate (measured fit x 1.5 overhead) | CPU-h |
-| --- | --- | --- | --- |
-| `crossfit_1500` | 14,000 | 0.18 | 0.7 |
-| `crossfit_500` | 60,000 | 0.12 | 2.0 |
-| `crossfit_8000` | 9,000 | 0.50 | 1.3 |
-| `crossfit_pseudo_true` | 9,000 | 0.18 | 0.5 |
-| `crossfit_generated_design` (2 fits) | 10,000 | 0.30 | 0.8 |
-| `repeats` | 10,000 | 0.55 | 1.5 |
-| `crossfit_null` | 800 | 0.15 | 0.03 |
-| **X58b1 study** | | | **6.9** |
-| `three_arm` | 25,000 | 0.12 | 0.8 |
-| `three_arm_shared` | 12,000 | 0.10 | 0.3 |
-| `binary_population` | 8,000 | 0.10 | 0.2 |
-| `three_arm_crossfit` | 15,000 | 0.30 | 1.3 |
-| `three_arm_generated_design` (2 fits) | 10,000 | 0.50 | 1.4 |
-| `weighted` | 15,000 | 0.07 | 0.3 |
-| `weighted_crossfit` | 10,000 | 0.18 | 0.5 |
-| `composition` | 15,000 | 0.30 | 1.3 |
-| `three_arm_null`, primary phase | 800 + 1,600 | 0.10 | 0.07 |
-| **X58b2 study** | | | **6.1** |
+| group | rev 3.0 replicates | rev 3.1 replicates | CPU-s per replicate (measured fit x 1.5 overhead) | CPU-h |
+| --- | --- | --- | --- | --- |
+| `crossfit_1500` | 14,000 | 15,200 | 0.18 | 0.76 |
+| `crossfit_500` | 60,000 | 64,800 | 0.12 | 2.16 |
+| `crossfit_8000` | 9,000 | 10,000 | 0.62 | 1.72 |
+| `crossfit_pseudo_true` | 9,000 | 10,000 | 0.18 | 0.50 |
+| `crossfit_generated_design` (2 fits) | 10,000 | 10,800 | 0.30 | 0.90 |
+| `repeats` | 10,000 | 10,800 | 0.55 | 1.65 |
+| `crossfit_null` | 800 | 1,200 | 0.15 | 0.05 |
+| **X58b1 study** | 112,800 | **122,800** | | **7.7** |
+| `three_arm` | 25,000 | 29,200 | 0.12 | 0.97 |
+| `three_arm_shared` | 12,000 | 14,000 | 0.10 | 0.39 |
+| `binary_population` | 8,000 | 9,600 | 0.10 | 0.27 |
+| `three_arm_crossfit` | 15,000 | 17,600 | 0.30 | 1.47 |
+| `three_arm_generated_design` (2 fits) | 10,000 | 11,600 | 0.50 | 1.61 |
+| `weighted` | 15,000 | 17,600 | 0.07 | 0.34 |
+| `weighted_crossfit` | 10,000 | 11,600 | 0.18 | 0.58 |
+| `composition` | 15,000 | 17,600 | 0.30 | 1.47 |
+| `three_arm_null` | 800 | 1,200 | 0.10 | 0.03 |
+| primary phase (2 laws) | 1,600 | 3,200 | 0.10 | 0.09 |
+| **X58b2 study** | 112,400 | **133,200** | | **7.2** |
+| **both studies** | | **256,000** | | **15.0** |
 
-The per-fit times come from `fit_timing.log` on this VM (in sample 0.045 s at `n = 1,500` with the
-stack; cross-fitted 0.082 s without the V-fold stack, 0.106 s at `n = 4,000`; `repeats=3` 0.182
-s), plus an allowance for the V-fold stack and the band multiplier. The factor 1.5 is X58a's
-realized overhead: its run took 4,788 wall seconds at 3 jobs for about 213,600 fits, 0.067 CPU-s
-each (`tests/canonical/ctmle_oat_per_arm_parametric/run.log`), against 0.045 s measured for one
-fit.
+The per-fit times (n6). In sample, `fit_timing.log` gives 0.045 s at `n = 1,500` with the stack.
+The review's timings (`review/probe_stack_cost_and_estimands.log`) give the in-sample stack alone
+at 0.005, 0.011 and 0.049 s at `n = 500`, 1,500 and 8,000, and a cross-fitted fit without the
+stack at 0.047, 0.062 and 0.161 s. A V-fold stack costs about `V` times the in-sample stack, so
+`crossfit_1500` is about `(0.062 + 0.055) x 1.5 = 0.18` CPU-s, `crossfit_500` about
+`(0.047 + 0.027) x 1.5 = 0.11` (0.12 kept) and `crossfit_8000` about `(0.161 + 0.25) x 1.5 =
+0.62` (rev 3.0: 0.50). The factor 1.5 is X58a's realized overhead: its run took 4,788 wall
+seconds at 3 jobs for about 213,600 fits, 0.067 CPU-s each
+(`tests/canonical/ctmle_oat_per_arm_parametric/run.log`), against 0.045 s measured for one fit.
+The three-arm rows are provisional. The 0.026 s three-arm time of `fit_timing.log` was measured
+on a refused fit, which ran no stack. Pilot step 0 measures an admitted three-arm fit, in sample
+and cross-fitted, before the budget table is fixed.
 
 **The pilot**, before any declaration, on pilot-only seeds:
 
+0. The time of an admitted three-arm fit, in sample and cross-fitted, at `n = 1,500` (n6).
 1. Design numbers by quadrature for every law: the stacked SDs, each control's exact-law ratio or
-   joint coverage on the declared band set, `kappa` of the three-arm U-shaped witness law, and the
-   weighted truth. The design test pins each one, and asserts each control's exact separation
-   from the band (for example `cross_term_dropped` above 1.07, every `shipped_curve` control below
-   0.93).
+   joint coverage on the declared band set and its reference, `kappa` of the three-arm U-shaped
+   witness law, and the weighted truth. The design test pins each one, and asserts each control's
+   exact separation from the band (for example `cross_term_dropped` above 1.07, every
+   `shipped_curve` control below 0.93).
 2. 5,000 draws per group: SE ratios, coverage, joint coverage, separation refusals (fold fits at
    `n = 500` train on 400 rows, and three-arm mechanisms on about 500 rows per arm),
-   `stack_failure_plugin` rates, and the time per replicate.
-3. Budgets by the study-wise rule from step 2.
+   `stack_failure_plugin` rates, the type I rejection rates, and the time per replicate.
+3. Budgets by the study-wise rule from step 2, with every unit of `G`.
 4. Every group read at its declared budget on fresh pilot-only seeds (section 12 practice), with
    the predicted study-wise pass probability reported.
 
-Pilot cost: step 2 is 16 groups x 5,000 = 80,000 replicates, about 4 CPU-hours; step 4 repeats the
-study's size, about 13 CPU-hours. **Total for X58b: about 17 CPU-hours of pilot and 13 of
-declared runs, 30 CPU-hours, about 10 hours wall on the 4-core container at 3 jobs.** The range is
-25 to 45 CPU-hours: the `crossfit_500` budget is the main uncertainty (a 0.96 row there would ask
-for more than 100,000 replicates). Each run saves its parts and resumes, as X58a's did.
+Pilot cost (n6). Step 2 is 16 groups x 5,000 = 80,000 replicates. The per-replicate costs of the
+16 groups sum to 3.87 CPU-s, so step 2 takes `5,000 x 3.87 = 19,350` CPU-s, about 5.4 CPU-hours
+(rev 3.0 said 4). Step 4 repeats the study's size, about 15.0 CPU-hours. **Total for X58b: about
+20.3 CPU-hours of pilot and 15.0 of declared runs, 35.3 CPU-hours, about 12 hours wall on the
+4-core container at 3 jobs.** The range is 28 to 50 CPU-hours. The main uncertainties are the
+`crossfit_500` budget (a 0.96 row there would ask for more than 100,000 replicates) and the
+three-arm fit times of step 0. Each run saves its parts and resumes, as X58a's did.
 
 ### 13.7 Support rows (RM42b)
 
 RM42b has no opt-in and no gate: an unstudied configuration shows its interval with the
 `experimental` label, and refused per-arm configurations stay point-only at
-`generated_design_plugin` (Eric's Q1 answer, `RM42b-progress.md`). X58b adds one support row per
-studied configuration, each with `learners={"outcome": ParametricOutcome, "treatment":
-ParametricMechanism}` (RM42b-plan section 9) and a `RowCase` in `tests/studies/support_cases.py`:
+`generated_design_plugin` (Eric's Q1 answer, `RM42b-progress.md`). Each X58b PR adds, in the same
+PR as its study slug, one support row per studied configuration, each with
+`learners={"outcome": ParametricOutcome, "treatment": ParametricMechanism}` (RM42b-plan section
+9) and a `RowCase` in `tests/studies/support_cases.py` (M1):
 
-| row | key (splitting, treatment, weighting) | kinds | evidence cells |
-| --- | --- | --- | --- |
-| in sample, `K` arms | in sample, arm count 3, none | `point`, `wald`, `derived`, `band` | `three_arm`, `three_arm_shared`, `three_arm_null` |
-| in sample, binary, population targets | in sample, binary, none | adds `band` and `par`/`paf` to the X58a row | `binary_population` |
-| stacked, binary | stacked, binary, none | `point`, `wald`, `derived` | `crossfit_*` |
-| repeated, binary | repeated, binary, none | `point`, `wald` | `repeats` |
-| in sample, binary, fixed weights | in sample, binary, fixed | `point`, `wald`, `derived` | `weighted` |
-| stacked, binary, fixed weights | stacked, binary, fixed | `point`, `wald` | `weighted_crossfit` |
-| stacked, `K` arms | stacked, arm count 3, none | `point`, `wald`, `band` | `three_arm_crossfit` |
-| stacked, `K` arms, fixed weights | stacked, arm count 3, fixed | `point`, `wald` | `composition` |
+| PR | row | key (splitting, treatment, weighting) | kinds | evidence cells |
+| --- | --- | --- | --- | --- |
+| X58b1 | stacked, binary | stacked, binary, none | `point`, `wald`, `derived` | `crossfit_*` |
+| X58b1 | repeated, binary | repeated, binary, none | `point`, `wald` | `repeats` |
+| X58b2 | in sample, `K` arms | in sample, arm count 3, none | `point`, `wald`, `derived`, `band` | `three_arm`, `three_arm_shared`, `three_arm_null` |
+| X58b2 | in sample, binary, population targets | in sample, binary, none | adds `band` and `par`/`paf` to the X58a row | `binary_population` |
+| X58b2 | in sample, binary, fixed weights | in sample, binary, fixed | `point`, `wald`, `derived` | `weighted` |
+| X58b2 | stacked, binary, fixed weights | stacked, binary, fixed | `point`, `wald` | `weighted_crossfit` |
+| X58b2 | stacked, `K` arms | stacked, arm count 3, none | `point`, `wald`, `band` | `three_arm_crossfit` |
+| X58b2 | stacked, `K` arms, fixed weights | stacked, arm count 3, fixed | `point`, `wald` | `composition` |
 
-`n_folds` is on RM42b's option allow-list, so any `V` matches a stacked row. A fit at `K = 4`, or
-repeats with weights, matches no row and shows its interval labelled `experimental`, with the
-nearest row named. `stack_failure_plugin` declares `code=INVALID_DECLARATION` and
-`interval="withheld"` (RM42b-plan section 9).
+`n_folds` is on RM42b's option allow-list, so any `V` inside the cap matches a stacked row. A fit
+at `K = 4`, or repeats with weights, matches no row and shows its interval labelled
+`experimental`, with the nearest row named. An estimated-weight fit shows its interval at
+`estimated_weight_plugin` with the `experimental` label (evidence X50, D8).
+`stack_failure_plugin` declares `code=INVALID_DECLARATION` and `interval="withheld"`
+(RM42b-plan section 9).
 
 ### 13.8 PR split
 
-Two PRs, (c) first:
+Two PRs, (c) first, both on the m3/m4 hotfix and after RM42b (13.10):
 
 | PR | contents | study | why |
 | --- | --- | --- | --- |
-| X58b1 | part (c) on binary unweighted fits: `FoldStackProblem`, `FoldCoefficients`, the `V = 1` reduction of `StackProblem`, the repeats precedence (D2, a `tmle.py` change for every point fit), CW0 to CW4, RW1, RW2 | `ctmle-oat-per-arm-parametric-crossfit` | the only new stack structure and the most expensive cells. Its review concentrates on the fold map |
-| X58b2 | parts (b) and (d), with their cross-fitted cells on X58b1's stack: the K-arm predicate, the held-set map (D4), the band filter (D3, a `tmle.py` change), `ey_obs`/`par`/`paf`, weights, KW, PW, BW, DW witnesses | `ctmle-oat-per-arm-parametric-extensions` | the old three-arm and weighted cells cross-fit, so they need (c) |
+| X58b1 | part (c) on binary unweighted fits: `FoldStackProblem`, `FoldCoefficients` (keyed, no `None` filter), the `V = 1` reduction of `StackProblem`, the shipped-curve reading of `_oat_stack.py:620-626` (m2), the fold-count cap, the repeats precedence (D2 scoped by m8, a `tmle.py` change for every point fit), `RepeatFit.inference`, CW0 to CW5, RW1 to RW3, the support rows of its slug | `ctmle-oat-per-arm-parametric-crossfit` | the only new stack structure and the most expensive cells. Its review concentrates on the fold map |
+| X58b2 | parts (b) and (d), with their cross-fitted cells on X58b1's stack: the K-arm predicate, the `K >= 3` arms-read record (D4), the band filter (D3, a `tmle.py` change), `ey_obs`/`par`/`paf`, fixed and estimated weights (D8), the estimator-wide `arm_columns` preflight, KW, PW, BW, DW witnesses, the `inference.md` row, the support rows of its slug | `ctmle-oat-per-arm-parametric-extensions` | the old three-arm and weighted cells cross-fit, so they need (c) |
 
 One PR is the alternative (Q1). Each PR follows 7's loop: implementation review, pilot, pre-queue
-design review, declared run, post-run review, RM42b rows, docs, merge.
+design review, declared run, post-run review, support rows, docs, merge. Each PR is built and
+studied on the restricted predicate of 13.1. After it rebases on main with RM42b, it adds its
+rows and `RowCase`s and the widening of D6 in the same PR.
 
 ### 13.9 Findings against 2.9 and the shipped code
 
 | # | where | finding | handled in |
 | --- | --- | --- | --- |
 | F1 | 2.9 (c) | "The curve has the in-sample form, at fold-specific fits and averaged Jacobians" is first-order equivalent only. It does not say which `beta` evaluates a row's nuisance score: no whole-sample `beta` exists in a cross-fitted fit, and `beta_{v(i)}` never trained on row `i`. The exact V-fold stack evaluates row `i`'s score at the `V - 1` fits it trained, with weights `pi_k / (1 - pi_k)`, and has a zero sample mean | D1, 13.3 |
-| F2 | 2.9 (c) | the fold weight `sum_{v != v(i)} (n_v / n) / (n - n_v)` is correct; its error is `O(1/n)` for fixed `V` (at most `4/n`), tighter than the stated `O(V/n)`. Under weights the shares become `P_n^w[1{v = k}]` | 13.3 |
+| F2 | 2.9 (c) | the fold weight `sum_{v != v(i)} (n_v / n) / (n - n_v)` is correct; unweighted, its error is `O(1/n)` for fixed `V` (at most `4/n`), tighter than the stated `O(V/n)`. Under weights the shares become `P_n^w[1{v = k}]`, which are random, so `m_v - 1 = O_P(n^{-1/2})` with limit 1 (n1) | 13.3 |
 | F3 | 2.9 (c) | the anchor `ctmle.py:1605-1768` is stale; the fold path is `ctmle.py:2801-2964` and the plug-in `inference/influence.py:1313-1365` | 13.3 |
 | F4 | 2.9 (c) | the mutation "the in-sample `beta` in the held-out curve" fails exactly only against CW0's training equations; against the averaged form it moves the curve by `O_P(n^{-1/2})` and no tolerance separates it | CW0 |
-| F5 | 2.9 (c) repeats; `inference/influence.py:1196-1201` | a stack failure on one draw makes `median_estimates` raise, so the whole repeated fit fails | D2, RW2 |
-| F6 | 2.9 (b) band; `tmle.py:1777-1799`, `multiplier.py:469` | a band over a fit with one `stack_failure_plugin` estimate raises `CapabilityError` inside the fit | D3, BW3 |
-| F7 | `ctmle.py:1729` | the held set names `ey0`/`ey1`; at `K >= 3` one failed arm withholds every estimate | D4, KW6 |
+| F5 | 2.9 (c) repeats; `inference/influence.py:1196-1201` | a stack failure on one draw makes `median_estimates` raise, so the whole repeated fit fails. Not reachable on main: the predicate refuses `repeats != 1` | D2, RW2 |
+| F6 | 2.9 (b) band; `tmle.py:1777-1799`, `multiplier.py:469` | a band over a fit with one `stack_failure_plugin` estimate raises `CapabilityError` inside the fit. Not reachable on main: the predicate refuses `simultaneous=True` | D3, BW3 |
+| F7 | `ctmle.py:1729` | the held set names `ey0`/`ey1`. Reachable on main at `K = 2` with `estimands=("ey", "ate")` (m3); at `K >= 3` one failed arm would withhold every estimate | the m3/m4 hotfix (`K = 2`); D4, KW6 (`K >= 3`) |
 | F8 | 2.9 (b) `par`, `paf` witness | "the stacked `ey_obs` row equals `Y - P_n Y`" holds by construction and fails under no mutation of the new term. The material term is the stacked reference curve inside `par` (shipped ratio 0.766) | PW1, PW2 |
-| F9 | `_oat_stack.py:575`, `:620-626` | `psi`, the shipped curve and its SE use unweighted means; with weights, `U_psi` would not be solved | 13.4, DW0 |
-| F10 | `_oat_stack.py:551-556`, `ctmle.py:2938-2952` | a cross-fitted fit stores `V` outcome entries and `V` mechanism entries per arm, ordered only by `map_parallel`; `stack_from_fit` unpacks one entry | `FoldCoefficients` |
+| F9 | `_oat_stack.py:575`, `:620-626` | `psi`, the shipped curve and its SE use unweighted means; with weights, `U_psi` would not be solved | 13.3 (`:620-626`), 13.4 (`:575`), DW0 |
+| F10 | `_oat_stack.py:551-556`, `ctmle.py:2938-2952` | a cross-fitted fit stores `V` outcome entries and `V` mechanism entries per arm as positional lists, and `stack_from_fit` unpacks one entry. `map_parallel` returns in job order (`utils/parallel.py:46-52`), so the order itself is sound. The fragility is that the loop drops `None` diagnostics, so a missing entry shifts every later fold (m14) | `FoldCoefficients`, CW5 |
 | F11 | `docs/roadmap.md:833-838`, 2.9 | the old three-arm cells, the three-arm band and `binary_weighted__correctly_specified` cross-fit (`ctmle_oat_per_arm_properties.py:362-383`), so they need part (c) beside (b) or (d). The roadmap gives them to (b) and (d) alone | 13.6, D7; the roadmap text changes in X58b2 |
-| F12 | `learners/parametric.py:352-367` | an `arm_columns` that differs from the treatment block width reads a covariate as an arm, or an arm as a covariate, with no error | 13.2 preflight refusal |
-| F13 | `ctmle.py:786-794` | the predicate refuses `estimands=None` and `"all"`, because it reads the raw declaration | 13.2 |
+| F12 | `learners/parametric.py:352-367` | an `arm_columns` that differs from the treatment block width reads a covariate as an arm, or an arm as a covariate, with no error. Reachable on main: the fit is admitted (m4) | the m3/m4 hotfix (predicate); 13.2 estimator-wide preflight |
+| F13 | `ctmle.py:786-794` | the predicate reads the raw estimand declaration. On main this has no observable effect: binary `None` and `"all"` hold `att`/`atc`, which `CTMLE._check_estimands` refuses first (m5). After X58b2 admits `K >= 3`, `estimands=None` resolves to `(ate, ey, rr, or)`, and the raw reading would refuse it | 13.2 (`resolve_estimands`) |
 | F14 | `ctmle.py:2224-2232` | a cross-fitted per-arm fit also fits `V` base outcome models whose predictions it discards | noted; out of scope (a cost, no estimate moves) |
-| F15 | 13.2 | `three_arm_active`'s reference arm `0` carries almost no generated-design term (shipped ratio 0.988), and its arm curves are nearly uncorrelated, so a cell on it cannot see `par[0]` or the cross-arm covariance | `reference="1"`; `three_arm_shared` |
+| F15 | 13.2 | `three_arm_active`'s reference arm `0` carries almost no generated-design term (shipped ratio 0.988), and its arm curves are nearly uncorrelated, so a cell on it cannot see `par[0]` or the cross-arm covariance | `reference="1"` for `three_arm`; `three_arm_shared`. The re-measuring cross-fitted cells keep `reference="0"` (m11) |
 
-### 13.10 Dependencies
+### 13.10 Dependencies and merge order
 
 | dependency | state | effect |
 | --- | --- | --- |
 | X58a (#314) | merged | the base |
+| m3/m4 hotfix (this thread) | in flight | the predicate refuses a mismatched `arm_columns`; the held set reads the arms each estimate reads. Both X58b PRs rebase on it |
 | RM39b2 (#304) | merged | the property contract of 13.6 |
-| RM42b | in progress (G3) | the support rows and labels of 13.7. The predicate, the stack and the studies do not depend on it. If RM42b has not merged when a PR is ready, the rows follow in a small PR (Q6 of section 8) |
-| X46 | declared, local run queued | D2 shares X46's status-precedence helper; whichever merges second reuses the first's. X46 keeps the point-treatment refusals of bands and post-fit contrasts under repeats (X46-plan Q2) |
+| RM42b | in progress (G3) | **hard dependency of the widening (D6) and of the support rows** (M1). Until RM42b merges, the predicate admits only the studied values of 13.1, so no main commit shows an unstudied composition without its `experimental` label. The support rows and `RowCase`s land in the same PR as each study slug |
+| X46 | declared, local run queued | D2 shares X46's status-precedence helper, restricted to parameter statuses and ordered before RM42b's support stamp (m8); whichever merges second reuses the first's. X46 keeps the point-treatment refusals of bands and post-fit contrasts under repeats (X46-plan Q2) |
 | X52 (b), (d) | open | strata, missing data and clusters stay out (13.5) |
 | F19 | open | flexible learners, the shared design and the old red cells stay; the re-measured cells close only the parametric part |
+
+**Merge order:** the m3/m4 hotfix, then RM42b, then X58b1, then X58b2. RM42b's
+`test_support_rows.py` requires every registered study to be the evidence of a row (RM42b-plan
+3.6, item 3), and each X58b PR adds its rows with its slug, so an X58b PR does not merge before
+RM42b. If an X58b PR is ready first, it waits. It does not merge without its rows. The
+coordinator is told now that RM42b's G2a will meet the two new slugs
+(`ctmle-oat-per-arm-parametric-crossfit`, `ctmle-oat-per-arm-parametric-extensions`) only after
+RM42b merges. If the coordinator orders an X58b PR ahead of RM42b anyway, that PR merges with the
+restricted predicate, and RM42b's G2a must carry the slug's rows or an `EXEMPT_STUDIES` entry,
+whichever merges first.
 
 ### 13.11 Open questions, each with a recommended answer
 
 | # | question | recommendation |
 | --- | --- | --- |
-| Q1 | Split X58b into two PRs? | Yes, (c) first (13.8). One PR gives one review of about twice the size and one 13 CPU-hour run; two PRs give smaller reviews and let (c) merge first |
+| Q1 | Split X58b into two PRs? | Yes, (c) first (13.8). One PR gives one review of about twice the size and one 15 CPU-hour run at `G = 28`; two PRs give smaller reviews and let (c) merge first |
 | Q2 | The exact V-fold stack, or 2.9's averaged form? | The exact stack (D1). It is the cross-fitted estimator's own Z-system, costs `V` block solves, and has exact witnesses (CW0, CW2) |
-| Q3 | Admit `weights_estimated=True`, with an interval conditional on the weights, as `TMLE` reports one? | No. Keep it at `generated_design_plugin` with the reason. The conditional interval needs a separate argument and its own cell |
-| Q4 | Admit `target_weights=True`? | No in X58b. It is a different submodel: `Q*` reads `eps w H`. The stack could carry it, but no cell measures it |
-| Q5 | Build a band under `repeats > 1`? | No. The point-treatment refusal stays, as X46 decided for point treatment |
-| Q6 | Admit unstudied compositions (`K >= 4`, weights with repeats)? | Yes, under RM42b's experimental label (D6). The theory covers them, and RM42b's standard shows the label instead of an opt-in |
+| Q3 | Admit `weights_estimated=True`, with an interval conditional on the weights, as `TMLE` reports one? | Yes (D8, decided): status `estimated_weight_plugin`, the theory sentence and DW4 of 13.4, no study cell |
+| Q4 | Admit `target_weights=True`? | No in X58b. The reason is "not implemented in the stack" (13.5): `Q*` reads `eps w H`, one more fluctuation equation |
+| Q5 | Build a band under `repeats > 1`? | No. The point-treatment refusal stays, as X46 decided for point treatment. 13.5 records the behaviour change |
+| Q6 | Admit unstudied compositions (`K >= 4`, weights with repeats)? | Yes, under RM42b's experimental label (D6), and only after RM42b merges (13.10) |
 | Q7 | Gate `ey_obs`? | No, report it. Its curve is the shipped empirical curve, which no X58b change moves |
-| Q8 | Refuse a mismatched `ParametricOutcome.arm_columns` at fit time for every estimator? | Yes, `INVALID_DECLARATION` in the preflight (F12) |
+| Q8 | Refuse a mismatched `ParametricOutcome.arm_columns` at fit time for every estimator? | Yes, `INVALID_DECLARATION` in the preflight, at the learner's resolution site (13.2). The hotfix covers the CTMLE predicate |
 | Q9 | Cross-fitted ladder at `n = 500` and `8,000`? | Yes. `n = 500` is where fold fits separate first, and `8,000` checks the first-order equivalence of 13.3 |
 | Q10 | Power cells? | None. The estimator does not change, and X58a's power cell stands |
 | Q11 | Remove the `V` discarded base outcome fits of a cross-fitted per-arm fit (F14)? | Not in X58b. It moves no number; file it with the coordinator as a cost item |
+| Q12 | Carry fold-specific `eps_{a,k}` in `FoldStackProblem` (m12 option)? | Not in X58b. It is masks only, but no cell measures it; a follow-up row can admit it as experimental under RM42b |
+
+### 13.12 Remediation log (rev 3.0 to rev 3.1)
+
+Review: `reviews/x58/x58b/X58b-plan-review.md`. Every finding is adopted.
+
+| id | grade | change in rev 3.1 | where |
+| --- | --- | --- | --- |
+| M1 | MAJOR | RM42b is a hard dependency of the widening to unstudied compositions. Until RM42b merges, the predicate admits only the studied values (`2 <= K <= 3`, `repeats` in `{1, 3}`, `n_folds = 5`, weights without repeats, cross-fitting with a binary outcome). The support rows and `RowCase`s land in the same PR as each study slug; "follow in a small PR" is dropped. Merge order: hotfix, RM42b, X58b1, X58b2; the coordinator is told about RM42b's G2a | 13.1, D6, 13.7, 13.8, 13.10, Q6 |
+| M2 | MAJOR | `weights_estimated=True` is admitted at `estimated_weight_plugin`, as the DRTMLE and sequential-baseline rows of `inference.md:106` do: the curve conditions on the weights. Theory sentence, DW4 witness and mutations, `inference.md` row change; no study cell | D8, 13.4, 13.7, Q3 |
+| m1 | MINOR | the limit argument writes the system as `sum_k (n_k / n) P_{n,k} U^{(k)}`, checks the Theorem 5.21 conditions per fold, and cites van der Vaart and Wellner (1996, Theorem 3.3.1) for the `V`-sample Z-estimator; Lindeberg enters only the CLT step | 13.3 |
+| m2 | MINOR | the `_oat_stack.py:620-626` shipped-curve change moves into X58b1; CW0 adds the exact check (recomputed shipped curve equals the fit's to `1e-14`, cross-fitted and in sample) with a fold-0 mutation | 13.2, 13.3, 13.8 |
+| m3 | MINOR | the hotfix builds the held set from the arms each estimate reads (with a `K = 2` `("ey", "ate")` case); X58b keeps only the `K >= 3` generalisation and KW6 at `K = 3` | 13.1, 13.2, F7, 13.10 |
+| m4 | MINOR | the hotfix makes the predicate refuse a mismatched `arm_columns`; X58b keeps the estimator-wide preflight, checked where the learner is resolved (bare, library, wrapper) | 13.1, 13.2, F12, Q8 |
+| m5 | MINOR | the predicate reads the pure `resolve_estimands` inside a `try`; the `"all"` test is replaced by a `K = 3` `estimands=None` admission test and a binary `None` refusal test; F13 restated | 13.2, F13 |
+| m6 | MINOR | DW0 drops the `A`-mass mutation (DW1 carries it); DW2 runs on `StackProblem` with raw masses `w` and `7 w`, and the fit-level check asserts identical stored `data.weights` | 13.4 |
+| m7 | MINOR | `RepeatFit.inference` stores each draw's status, SE, curve and shipped SE, carried by `save()`; RW1 reads it, RW2 checks the stored per-draw status, and the `repeats` control reads the stored shipped SEs | 13.3, 13.6 |
+| m8 | MINOR | the D2 restamp covers parameter statuses beside one shared fit status; differing fit statuses still raise (RW3); the restamp runs before RM42b's support stamp, or `support` is recomputed; the X46 helper names the order | D2, 13.3, 13.10 |
+| m9 | MINOR | the clause bindings copy X58a's rows exactly (`coverage in calibration band` binds `bias`), `se ratio above band` is limited to the X58b2 slug, and the `simultaneous_coverage` perturbations come from the binding search | 13.6 |
+| m10 | MINOR | `G` counts every gated unit: calibration groups, type I groups, the primary phase and each negative control. `G = 9` (X58b1) and 19 (X58b2); type I groups at 1,200 replicates with their exact pass probabilities; budgets rescaled | 13.6 |
+| m11 | MINOR | `three_arm_crossfit` and `three_arm_generated_design` fit `reference="0"`, the old cells' setting, and read `ate[1 vs 0]`, `ate[2 vs 0]`; `three_arm` stays at `reference="1"` | 13.2, 13.6, F15 |
+| m12 | MINOR | each refusal names what is missing: `target_weights` and fold-specific targeting are "not implemented in the stack"; `split_plan` breaks the label-independence step. The optional fold-specific `eps_{a,k}` is deferred (Q12) | 13.5, Q4, Q12 |
+| m13 | MINOR | 13.3 states the result for fixed `V`; the predicate withholds the interval above 20 folds or with a held-out fold below 30 rows, with the memory figures as the reason | 13.1, 13.3, 13.5 |
+| m14 | MINOR | F10 restated (positional entries, a dropped `None` shifts them); `FoldCoefficients` raises on a missing fold and the loop stops filtering; CW5 | 13.3, F10 |
+| n1 | NIT | F2 and 13.3 add the weighted rate `m_v - 1 = O_P(n^{-1/2})` | 13.3, F2 |
+| n2 | NIT | PW1's second mutation is the seam mutation "`_par` reads the reference mean's curve from before the correction" | 13.2 |
+| n3 | NIT | the band numbers are quoted for both references (0.867 at `"0"`, 0.861 at `"1"`) and each cell names its reference | 13.2, 13.6 |
+| n4 | NIT | the `simultaneous=True` with `repeats > 1` behaviour change is recorded, with a unit test and a docs line; the `repeats` group passes `simultaneous=False` | 13.5, 13.6 |
+| n5 | NIT | a band cell counts a replicate as lost when any estimate of its band set is not at `influence_curve` | 13.6 |
+| n6 | NIT | pilot step 2 is 5.4 CPU-h; `crossfit_8000` is 0.62 CPU-s; pilot step 0 measures an admitted three-arm fit; the total is 35.3 CPU-h (range 28 to 50) | 13.6 |
