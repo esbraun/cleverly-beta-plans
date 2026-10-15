@@ -49,3 +49,18 @@ sensitivity benchmark; the registered-study citations.
 | docs/examples/index.md outcome table ("plan exit, readmission, or death") | quickstart/index thread | "readmission or death" |
 | docs/examples/survey-nonresponse.ipynb where-next ("where plan exit is the outcome") | survey-nonresponse thread | plan exit is no longer the outcome; point at death as a competing event instead |
 | reviews/notebook-review/probes/longitudinal-survival*/ | none (historical) | the page no longer cites these probes |
+| `result.summary()` of a competing-risk LTMLE fit | X14/X22/X33 surface owner | each follower line (`always: 938 of 4000 units followed it throughout ...`) prints once per cause, so it repeats. The page says so in one sentence; a library fix would remove that sentence |
+
+## Deliverable (cleverly-tmle #327)
+
+| item | content |
+| --- | --- |
+| teaching objective | estimate the effect of repeated navigation on 60-day readmission when death competes and disenrollment censors; read readmission together with death and event-free survival; see that coding death as censoring answers a different question |
+| problems found | A1-A7 above |
+| revisions | one law and one question; situation, text DAG with an arrow table (incl. absent arrows), estimand formulas, assumptions marked judgment vs checkable, then method; contrasts by `result.contrast`; event-free survival with its joint SE; interpretation section; probe claims removed; clustered fits removed |
+| why this TMLE | treatment at two times with L2 caused by A1 and confounding A2 (sequential regression); absorbing events (risk sets); death competes (cause-specific recursion); history-dependent disenrollment (censoring model in the clever covariate); compact GLMs with n = 4,000 (in-sample, Donsker) |
+| comparisons kept | naive follower shares: same estimand, differ by confounding and selective disenrollment (wrong sign at day 30 on this draw). Death as censoring: different estimand, named as the lesson; target functional computed exactly by quadrature in both within-period orders (-0.0403 vs -0.0093); shortcut not doubly robust here |
+| validation | truth on this draw (labelled), score check, support report, covariate benchmark, registered cells: competing accuracy rows (relapse and death t=2), competing double robustness, survival accuracy row on this page's composite law, survival calibration cell (fitted nuisances, another law), simultaneous-band rows (competing passes; survival band fails 0.9140-0.9283) |
+| open limitations | no registered cell fits the offer and enrollment models from data on a competing-risk law; no cell on this law with these learners; nothing validates death-as-censoring; the event-free construction is not measured directly |
+| independent review | Opus medium: 2 MAJOR (functional called a population value; shortcut consistency implied), 5 MINOR, 5 NIT; all fixed |
+| checks | execute + --check exit 0 (~11 s); documentation tests 2735 passed; prose clean, no ledger change; sphinx -W shows only intersphinx network warnings in the sandbox |
