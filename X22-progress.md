@@ -410,3 +410,93 @@ Deviations:
 6. C-TMLE refuses a clustered fit (X51/F22), so the candidate `n_u` test uses unclustered rows
    (`n_u` = training row count).
 7. The commit trailer is the Sonnet 5.5 line from the session attribution reminder, as for G3a.
+
+## G4 - stopping rule in LTMLE, SDR and IPSI refusals (5eab064, pushed)
+
+Branch `claude/project-thread-l5rmbi`, on top of 9dcc343 (G3b).
+
+Code: `_fluctuate_node` dispatches to `_fluctuate_node_ruled` when `stopping != "relative"`
+(`sequential.py`); `node_stop_context(data, scaler)` = `StopContext(data.cluster, scaler.range)`
+(`n_u` = clusters else rows of the whole panel; the solver gets all `n` rows and non-followers add
+zero, so the span and unit count are those of the panel). `fit_regimen`, `_fit_regimen_crossfit`
+and `_pooled_targeting` pass `stopping` and `stop`. `fit_regimens_msm` passes a stacked
+`StopContext(np.tile(subject, n_cells), span)`, so a subject counts once across its cell copies.
+`LTMLE(stopping=)` is validated by `check_stopping_rule(..., "logistic")`, goes into the recursion
+dict, `_targeting()` and `_LongitudinalReplayRecipe.stopping` (truncation replay repeats it).
+`("targeting", "stopping", "stopping")` is removed from `_LONGITUDINAL_POINT_ONLY`; `methods.py`
+passes it. R-abc2 (SDR) and R-abc3 (IPSI): `"stopping"` joins `SDR_REFUSED_SETTINGS` and
+`IPSI_REFUSED_SETTINGS`, with RefusalReason codes through the existing `**refused` paths.
+
+Tests: new `tests/unit/test_stopping_rule_longitudinal.py` (89): per-node hand thresholds and ratio
+(pandas) over single-fold, cross-fit, survival, competing risks, every repeated-outcome
+composition, repeated outcome at every horizon, long panel, clustered (`n_u` = clusters), MSM
+stacked nodes (n_folds 1 and 3, clustered); a crafted-node witness (shipped 3 iterations, ruled 1,
+estimates differ > 1e-4); the pinned warning; plumbing (default equals relative, replay recipe,
+truncation replay, bootstrap, study path, method kwargs); R-abc2 and R-abc3. Mutation controls via
+`_source_mutation.mutate`: cluster dropped, span dropped, MSM tile dropped. The old "longitudinal
+refuses until it applies one" test in `test_stopping_rule.py` is replaced.
+
+Gates: ruff format and check clean; mypy clean on the touched modules; 110 test files covering
+longitudinal, LTMLE, SDR, IPSI, MSM, repeated, serialization, refusals, documentation, study
+drivers: 4612 passed. Pins `compare base2 g4` **exit 0** (0 differing leaves, sha256 `d8965a45...`).
+Replay (20 replicates, `--jobs 4`, 402 s) exit 0, `compare A2 g4 --rtol 0` **exit 0**; the g4
+directory is deleted.
+
+Deviations:
+
+1. The pins write needs `OMP/OPENBLAS/MKL_NUM_THREADS=1`, as base2 was written; otherwise 7 leaves
+   (simultaneous bands) differ by 1 ULP.
+2. I ran the focused 110-file set above, not the whole fast suite: with three workers the whole
+   directory ran at about 8 percent in 15 minutes. G13 runs the full suite.
+3. The crafted-node witness uses confident-wrong offsets (seed 4). A well-fitted offset converges in
+   one iteration under either rule.
+4. A threshold test with a "no warning" claim needs span 1e4 to push the score above `1/n_u`.
+5. Commit trailer: the Sonnet 5.5 line from the session attribution reminder, as for G3a/G3b.
+
+## G5 - score check and summary under a declared rule (c73bc94, pushed)
+
+Code: `fluctuation/_score.py` holds the pinned texts (`RESIDUAL_LINE`, `RULE_FAILURE_LINE`) and
+`wald_coverage_bound`, `residual_se`, `residual_line`, `rule_failure_line` (there, not in
+`validation/score.py`, so `longitudinal/estimator.py` imports them without a cycle).
+`ScoreCheckRow` gains `stopping`, `residual_se`, `coverage_bound`, `rule_bound_se`; `ScoreCheck`
+gains `stopping`, `alpha_sig`, `declared`, `rule_failures`, `rule_line()`, `rule_failure_line()`.
+`score_check`: under a declared rule an outcome-fluctuation row reads `Fluctuation.thresholds`
+(column of the largest ratio, outcome units), passes when `rule_ratio <= 1`; mechanism, strata and
+DRTMLE reduction rows keep the default bar (the rule does not govern them). Estimand rows become
+kind `"diagnostic"` (cannot fail) with `residual_se = |mean IC| / se`, `coverage_bound` and, under
+`scaled_var`, `rule_bound_se = sum_j |g_j| thr_j / se` for arm parameters (`g` from
+`reported_arm_parameters`: mean, difference, ATT/ATC column), else nan. `to_frame` adds the four
+columns only under a declared rule. `TMLEResult.summary` prints the pinned residual line (and the
+pinned failure line through `one_line()` on a miss); `LongitudinalResult.summary` prints the line,
+and the pinned failure line (naming each node over its threshold, once per stacked solve) in place
+of the shipped warning when a declared rule was missed.
+
+Tests: new `tests/unit/test_stopping_rule_report.py` (86): pinned text equal to the plan strings;
+coverage bound against `scipy.stats.norm` and the plan's 0.9489 and 0.8277; verdict in both
+directions (met-rule fit passes above the default bar, witness `min score > default bar`; a
+rule-missed fit with score 0 fails; mutation `_judged_by_rule -> False` fails the first); hand
+`residual_se`; `rule_bound_se`: unit-weight arm rows equal `c` at 1e-12, ATT/ATC about `c`, the
+prognostic law (W~N, A~Bern(.5), Y=W+A+0.1 eps, n 2000) gives `(se1+se0)/se_ate` = 9.95 and the
+ATE row equals `c (se1+se0)/se_ate` by hand (1.308) above `sqrt(2) c` (0.186); weighted arm row by
+hand and not asserted `<= c`; `residual_se <= rule_bound_se` only on rule-met fits; mutations
+(`sqrt(2) c`, dropped second-arm weight) fail; every point group of the G3b table and DRTMLE
+check and print; LTMLE (single, MSM, failing-rule with `alpha=0.55`) summary lines; default fits
+print nothing new and keep their frame columns.
+
+Gates: ruff format and check clean; mypy clean on `_score.py`, `score.py`, `base.py`,
+`longitudinal/estimator.py` and the new test; 79 score/summary test files plus the documentation
+API and examples tests: all pass after the fix below; pins `compare base2 g5` **exit 0** (0
+differing leaves over 85 entries). No replay (G5 touches no default path, M7).
+
+Deviations:
+
+1. `wald_coverage_bound` takes z from `inference.delta.reference_quantile` and the normal CDF from
+   `math.erfc`, because `test_few_cluster_reference.py` forbids a second normal quantile (`ndtri`,
+   `ndtr`) outside its allowed modules. A Student t reference (few clusters) has a larger critical
+   value, so the printed bound is still a lower bound there; the docstring says so.
+2. Under a declared rule `ScoreCheck.one_line()` and the verdict text are rule-specific; a failing
+   mechanism or strata row of the same fit is named after the rule line as a default-bar failure.
+3. `rule_bound_se` is nan for DRTMLE and for any fit with several draws, where the corrected curve
+   carries terms the outcome columns do not (the plan gives no bound there).
+4. The `LongitudinalResult` has no `score_check`; its (b) report row is the summary line.
+5. Commit trailer: the Sonnet 5.5 line from the session attribution reminder.
