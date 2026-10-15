@@ -1,6 +1,6 @@
 # X46 plan: repeated cross-fitting for longitudinal fits
 
-Rev 2.1, 2026-10-14. Cloud session hmaaex. Code read at `cleverly-tmle` `300df99` (main after X38
+Rev 2.2, 2026-10-15 (section 5 sizes, budget, red-cell reading and run procedure; section 9 "Rev 2.1 to rev 2.2"). Rev 2.1, 2026-10-14. Cloud session hmaaex. Code read at `cleverly-tmle` `300df99` (main after X38
 #297 and RM43 #298). Every `file:line` anchor below is at that commit; rev 2 anchors at `bb7a0ce`
 were mapped through the diff and the moved symbols re-read (`_x46/rem21/reanchor.py`,
 `reanchor.log`). Rev 1 is kept as `_x46/X46-plan-rev1.md` and rev 2 as `_x46/X46-plan-rev2.md` for
@@ -481,7 +481,7 @@ rule of 5.4, never from a sibling study.
 | law | source | truth | fit | `n` (rule) |
 | --- | --- | --- | --- | --- |
 | D (discrete end-of-study, two decisions, censoring) | `tests/discrete_law_longitudinal.py` (`law.PROBS`, `law.TRUTH`, `law.eif`), sampled with `ltmle_crossfit_properties.sample` | closed form over the finite support | `LTMLE` and `SDR`, regimens `never`, `always`, `treat_if_l2`, reference `never` | 8,000 |
-| I (incremental, three nodes) | `tests/discrete_law_longitudinal_incremental.py` `LAW_A`, plans `constant_plans(law.DELTAS)`, fit by `longitudinal_incremental_common.fit` (five folds) | `common.truth` | `IPSI`, tilts 0.5, 1, 2, reference natural course | **40,000** (rev 1: 2,000) |
+| I (incremental, three nodes) | `tests/discrete_law_longitudinal_incremental.py` `LAW_A`, plans `constant_plans(law.DELTAS)`, fit by `longitudinal_incremental_common.fit` (five folds) | `common.truth` | `IPSI`, tilts 0.5, 1, 2, reference natural course | **80,000** (rev 2.2; rev 2.1: 40,000; rev 1: 2,000) |
 | S (survival, three horizons) | `LAW_D` of the same oracle (X19 S2's survival law), static plans `always = (arm(1),)*3`, `never = (arm(0),)*3` | `common.truth(LAW_D, ARMS, name)` at horizons 1-3 | `LTMLE`, `horizons=[1, 2, 3]`, reference `never` | 8,000 |
 | C (clustered) | `LAW_CK` of the same oracle, `sample_clustered(n, 10, seed)` with `id=` (clusters of 10, so `n / 10` clusters, far above `FEW_CLUSTER_THRESHOLD = 40`, `src/cleverly/_inference_status.py:65`, and the normal reference applies) | `common.truth(LAW_CK.marginal, ARMS, name)`, exact (an average of two exact halves) | `LTMLE`, static arms, reference `never` | 8,000 (800 clusters) |
 | M (MSM) | law D with the working model of `crossfit_longitudinal_msm_properties` (`REGIMENS`, `COLUMNS`, the declared projection weights), but with the duration term **centred**: `declared_msm({label: d - M_STAR for label, d in DURATION.items()}, PROJECTION_WEIGHT)`, `M_STAR = -cov(IC_b0, IC_b1) / var(IC_b1)` from the exact curves `longitudinal_msm_properties.influence_curves()` under `law.PROBS` (1.2304; `_x46/rem21/msm_centre.log`). Sampled with `longitudinal_msm_properties.sample` | slope: `TRUTH["msm_regimen[duration]"]` (0.180122), unchanged by a shift of the covariate; intercept: `b0 + M_STAR b1` (0.484322), the same exact projection evaluated with the shifted design. The study module computes both through its own projection operator on the shifted durations, and the design test asserts they match these closed forms to `1e-12` | `LTMLE`, `msm=` | 8,000 |
@@ -516,11 +516,11 @@ never binds at the truth; the design test asserts that. X46 has no comparator th
 
 | family | cells | role | gate |
 | --- | --- | --- | --- |
-| primary (1,600 replications) | D (n = 8,000): `LTMLE` and `SDR`, names `ey_regimen[never, always, treat_if_l2]`, `ate_regimen[always vs never]`, `ate_regimen[treat_if_l2 vs never]`, and the derived log `rr` (always over never); I (n = 40,000): `IPSI`, three plan values and two contrasts; S (n = 8,000): `LTMLE` risks and risk differences at horizons 1-3; C (n = 8,000): `LTMLE` levels and static contrast; M (n = 8,000): `LTMLE` MSM coefficients | positive | the shared bias, coverage-floor and SE-ratio-sanity verdicts |
+| primary (1,600 replications) | D (n = 8,000): `LTMLE` and `SDR`, names `ey_regimen[never, always, treat_if_l2]`, `ate_regimen[always vs never]`, `ate_regimen[treat_if_l2 vs never]`, and the derived log `rr` (always over never); I (n = **80,000**, rev 2.2; published as the `ipsi_primary` property family because a study row has one n): `IPSI`, three plan values and two contrasts; S (n = 8,000): `LTMLE` risks and risk differences at horizons 1-3; C (n = 8,000): `LTMLE` levels and static contrast; M (n = 8,000): `LTMLE` MSM coefficients | positive | the shared bias, coverage-floor and SE-ratio-sanity verdicts |
 | `interval_calibration` (**6,000** replications) | D-LTMLE static, D-LTMLE dynamic, D-SDR static, D-SDR dynamic, I `odds x2 vs natural course`, I `odds x0.5 vs natural course`, S risk difference at horizon **2**, C static contrast, M `duration` coefficient (9 cells) | positive | SE-ratio 99% bootstrap interval in [0.93, 1.07] and coverage 99% interval in [0.92, 0.98] |
 | `interval_calibration` controls | `shrunken_se_control` (reported SE times 0.70) per law, read off the same fits | control | must fail. At a true SE ratio near 0.70 the 99% interval sits about 20 half-widths below 0.93 at 6,000 rows; the design test computes the power |
-| `simultaneous_coverage` | `joint_cells(label)` (`tests/studies/evidence/simultaneous.py`) for D-LTMLE and D-SDR (5 names each), I-IPSI (5 names), S (all 9 names), C (3 names) and M (the 2 centred coefficients); read off the calibration fits with `simultaneous=True` | band positive; `pointwise_joint_control` control | band joint coverage interval in [0.92, 0.98]; the control must fall below 0.92. The design test declares only labels whose control power is at least 0.90 (5.4). The M band is declared in rev 2.1: with the centred duration term its pointwise pair covers jointly 0.9025, so the control fails with probability 1.000 at 6,000 rows (`_x46/rem21/band6000.log`; 1.000 also at 0.915, a residual correlation near 0.5), and the band passes with probability 1.000 at a joint coverage of 0.948 to 0.960 (review2 m6) |
-| `repeat_stability` | one fixed law-D sample (n = 8,000) for `LTMLE` and `SDR`, one fixed law-I sample (n = 40,000) for `IPSI`, read on the named contrast `ate_regimen[odds x2 vs natural course]` (law D reads `ate_regimen[always vs never]` and `ate_regimen[treat_if_l2 vs never]`); 400 paired fold-seed trials each: `three_repeats` vs `one_repeat_control` (the first seed the three-repeat plan derives, asserted to reproduce draw 0) | positive and control | paired spread-ratio 99% bootstrap upper endpoint below 1, as `repeated_crossfit_properties.py:199-232`. Expected ratio about 0.67 (median of three conditionally independent draws; the review probe read 0.718, interval 0.603-0.851, at 150 trials; law D at 8,000 read 0.648 [0.531, 0.781] and 0.618 [0.512, 0.757] at 120 trials, `_x46/review2/stability_D8000.log`). Law I's named contrast read 0.769, 99% [0.630, 0.927] at 120 trials, projected upper end 0.852 at 400, so the gate passes with probability 1.000 (`_x46/rem21/stability_I40000.log`). `ey_regimen[natural course]` is excluded: its split spread is 0 to rounding (99.5% of pilot samples have zero displacement, `_x46/review2/split.log`), so its ratio is 0/0; the design test asserts a nonzero split spread on every stability name (review2 m5). Under M1 the ratio is exactly 1 and the cell fails |
+| `simultaneous_coverage` | `joint_cells(label)` (`tests/studies/evidence/simultaneous.py`) for D-LTMLE and D-SDR (5 names each), I-IPSI (5 names), S (all 9 names), C (3 names) and M (the 2 centred coefficients); read off the calibration fits with `simultaneous=True` | band positive; `pointwise_joint_control` control | band joint coverage interval in [0.92, 0.98]; the control's joint-coverage 99% upper bound must fall below 0.95 (the shared rule, `property_verdicts.py`; rev 2.2, design review n1). The design test declares only labels whose control power is at least 0.90 (5.4). The M band is declared in rev 2.1: with the centred duration term its pointwise pair covers jointly 0.9025, so the control fails with probability 1.000 at 6,000 rows (`_x46/rem21/band6000.log`; 1.000 also at 0.915, a residual correlation near 0.5), and the band passes with probability 1.000 at a joint coverage of 0.948 to 0.960 (review2 m6) |
+| `repeat_stability` | one fixed law-D sample (n = 8,000) for `LTMLE` and `SDR`, one fixed law-I sample (n = **80,000**, rev 2.2) for `IPSI`, read on the named contrast `ate_regimen[odds x2 vs natural course]` (law D reads `ate_regimen[always vs never]` and `ate_regimen[treat_if_l2 vs never]`); 400 paired fold-seed trials each: `three_repeats` vs `one_repeat_control` (the first seed the three-repeat plan derives, asserted to reproduce draw 0) | positive and control | paired spread-ratio 99% bootstrap upper endpoint below 1, as `repeated_crossfit_properties.py:199-232`. Expected ratio about 0.67 (median of three conditionally independent draws; the review probe read 0.718, interval 0.603-0.851, at 150 trials; law D at 8,000 read 0.648 [0.531, 0.781] and 0.618 [0.512, 0.757] at 120 trials, `_x46/review2/stability_D8000.log`). Law I's named contrast read 0.769, 99% [0.630, 0.927] at 120 trials, projected upper end 0.852 at 400, so the gate passes with probability 1.000 (`_x46/rem21/stability_I40000.log`). `ey_regimen[natural course]` is excluded: its split spread is 0 to rounding (99.5% of pilot samples have zero displacement, `_x46/review2/split.log`), so its ratio is 0/0; the design test asserts a nonzero split spread on every stability name (review2 m5). Under M1 the ratio is exactly 1 and the cell fails |
 | `repeat_increment` (new in rev 2.1; review2 MA1) | S risk difference `ate_regimen[always vs never @ t=3]`, read off the S calibration fits (6,000 replications; horizon 3 is in every S fit, so no extra fit). Statistic: the paired difference `median SE ratio - draw-0 SE ratio` on the same replications, each SE ratio being mean reported SE over the SD of the estimate. Control `inflated_se_control`: the same statistic with the median SE times 1.05 | positive; control | positive: the paired 99% bootstrap upper endpoint lies below the declared ceiling **0.03**; control: must fail (upper endpoint at or above 0.03). Declared reading in 5.6. Pass and power in 5.4 |
 | `root_n_and_efficiency` and `root_n_rate` | D-LTMLE and D-SDR static contrast at n = 2,000, 8,000 and 32,000, 800 replications each. The 2,000 rung is a **control**, as the shared convention files the smallest rung (`cross-fitted-end-of-study-longitudinal-tmle.md:109,112`; review m12) | the 8,000 and 32,000 rungs positive; 2,000 control | the shared ladder verdicts, slope band [-0.625, -0.375] excluding -0.25 |
 
@@ -652,7 +652,9 @@ also carries a contrast bias of -0.17 SD in the single-draw pilot. The 6,000 col
 `_x46/review2/fam2.log`. Its I x2 entry uses the plan's 0.976 reading; `rule3.log` prints 0.917 at
 3,600 where `family.log` printed 0.921, a rounding difference in the bias input (review2 n3).
 
-**Law I (the review's M2).** Law I is sized at **n = 40,000**, five folds. The rule from X19's and
+**Rev 2.2: law I is sized at n = 80,000** (parent decision 2026-10-15; pilot `i@80000`, 1,200 samples: contrast bias +0.067 and -0.077 SD, SE ratios 0.979 and 0.976; primary 0.9998 and 0.9993; calibration 0.998 and 0.996 at 6,000; `X46-progress.md`). The rev 2.1 text below records why 40,000 was first chosen; the 40,000 reading later failed the rule on 1,200 samples (`test_law_i_at_40000_fails_the_rule`).
+
+**Law I (the review's M2, rev 2.1).** Law I was sized at **n = 40,000**, five folds. The rule from X19's and
 X46's single-draw readings at 8,000 (1,200 draws pooled, contrast bias about 0.22 SD, SE ratio
 0.96 to 0.98) projects a minimum of 28,000. The direct reading at 40,000 (600 samples: contrast
 bias -0.091 and +0.103 SD, SE ratios 0.995 and 0.976) meets the rule with the primary at 0.954
@@ -762,6 +764,23 @@ finite-sample by that diagnosis, and never parked on an owner row. A red control
 passes) is a design defect, fixed before any rerun. The horizon-3 single-draw conservativeness
 itself is not an X46 cell. It is reported, and the parent's owner row holds it (section 9).
 
+**Rev 2.2: the complete declared reading** is `RED_CELL_POLICY` in
+`tests/studies/longitudinal_repeated_crossfit_properties.py` (design review MA3), with owner
+**`X46-finite-sample`**. It adds four readings to the above. (a) A red calibration row whose SE-ratio
+interval excludes 1, the most probable red mode, stays a defect suspect until the diagnosis reads a
+draw-0 row off by the same amount, a displacement share below 0.01, agreement with the pilot within
+its Monte Carlo error, and the 4.2/4.3 witnesses passing at the run commit; it is then reported
+with the owner as a single-draw finite-sample shortfall. (b) A red `ipsi_primary` row is read
+against the `calibration_i` median and draw-0 rows and the pilot bias. (c) A red `root_n_rate` row
+is read against the per-rung rows and the pilot segment slope (-0.587); the 2,000 rung cannot fail
+at 800 replications (the shared control rule's two regions cover every count) and is not
+evidence. A red `repeat_stability` row is a repeat-layer defect suspect, as is a one-draw split
+variance at or below the 1e-8 floor. (d) A recorded fitting failure costs one replicate; a cell
+whose fit set lost more than floor(0.01 R) is red (MA2). `PASS_PROBABILITIES` declares each gated
+cell's predictive pass probability, read beside its verdict: the nine calibration cells pass
+jointly with probability **0.98 at the reading and 0.55 predictively** (correlated pilot errors,
+MA4); bands 0.99-1.00; increment 0.96; stability 1.00; spread slopes 0.87 and 0.86.
+
 ### 5.7 Phases and where they run
 
 | phase | R? | where |
@@ -775,9 +794,11 @@ itself is not an X46 cell. It is reported, and the parent's owner row holds it (
 asked the cloud threads on 2026-10-14 to run Python-only study parts themselves where feasible,
 claimed in TRACKER first. That request satisfies condition 1. Condition 2 does not apply (the
 study is Python only, no Docker image). Condition 3 holds: every part fits 4 vCPU and 16 GB (the
-largest worker, an `IPSI` fit at n = 40,000, measured well under 1 GB), runs in the background, and
-writes its own artifact before the next part starts, so a reclaimed container loses at most one
-part. Condition 4 holds: the manifest records Python module hashes, which no test gates, and no
+largest worker, an `IPSI` fit at n = 80,000, peaks at 825 MB, 3.3 GB at 4 workers), runs in the background, and
+writes its own artifact before the next part starts. Rev 2.2: a reclaimed container loses its disk, so "at most one
+part" holds only with the checkpoint push of `_x46/run/RUNBOOK.md` (design review MA1): the run uses a frozen pushed
+declaration commit, a venv built from `uv.lock`, and a push of every finished replicate to the plans branch
+`x46-checkpoints` every 15 minutes, so a reclaim costs at most 15 minutes of fits. Condition 4 holds: the manifest records Python module hashes, which no test gates, and no
 container or R-runner hash. The session claims the run in TRACKER's study queue, with itself named
 as the executor, before it starts. Nothing goes to the local queue unless the cloud run is
 interrupted for longer than a part's budget.
@@ -787,6 +808,24 @@ If `tests/canonical/regenerate.py` cannot run one family alone, the property mod
 file, and an assembly step merges the parts in declared order.
 
 ### 5.8 Budget (measured on this machine, 4 vCPU, single-threaded BLAS)
+
+**Rev 2.2 (current), law I at n = 80,000.** Probe medians (`X46-progress.md`; law I 39.9 s CPU per
+three-draw fit with band, peak 825 MB per worker):
+
+| part | CPU-h | wall at 4 workers |
+| --- | --- | --- |
+| primary (1,600) | 2.3 | 0.6 h |
+| calibration_d / _s / _c / _m (6,000 each) | 3.1 / 2.0 / 2.6 / 1.1 | 0.8 / 0.5 / 0.6 / 0.3 h |
+| calibration_i (6,000; five chunks of 1,200) | 66.5 | 16.6 h (3.3-5.3 h per chunk) |
+| ipsi_primary (1,600) | 17.7 | 4.4 h |
+| rate_2000 / 8000 / 32000 (800 each) | 2.3 total | 0.6 h |
+| stability_d / stability_i (400) | 0.3 / 5.9 | 0.1 / 1.5 h |
+| **total** | **about 104** | **26-40 h** (the 70,000 pilot ran 900-1,600 s per 100 fits, so law I can run 60% slower than its median) |
+
+104 CPU-h exceeds the 85 CPU-h report threshold; the parent ruled that threshold is not a cap
+(2026-10-15). The rev 2.1 budget below is kept for its derivation.
+
+**Rev 2.1 (superseded), law I at n = 40,000.**
 
 CPU seconds per draw-fit, medians from the rev 2 pilots (`_x46/rem/pilot3_*.log`, `pilot_I_40000.log`):
 `LTMLE` law D 0.06 (2,000) and 0.18 (8,000); `SDR` law D 0.12 and 0.39; M 0.22; S 0.38; C 0.34
@@ -968,6 +1007,18 @@ and nits fixed where cheap. Rev 2.1 computations: `_x46/rem21/`.
 **Budget after rev 2.1.** About 61 CPU-h (plan for 70; report above 85): primary 10.6, calibration
 with bands and the repeat increment 43.8, stability 3.1, ladder 2.1, law-C sampling 1.1, the law-M
 pilot 0.4. Law I is 46.9 CPU-h (77%). Rev 2 was about 51 (plan 60).
+
+### Rev 2.1 to rev 2.2 (2026-10-15, pre-queue design review `X46-design-review.md`)
+
+| finding | change | section |
+| --- | --- | --- |
+| law I size | n = 80,000 (parent decision); budget about 104 CPU-h, 26-40 h wall | 5.1, 5.2, 5.4, 5.8 |
+| MA1 resume across a reclaim | frozen pushed declaration commit, venv from `uv.lock`, checkpoints pushed to plans branch `x46-checkpoints`; `_x46/run/RUNBOOK.md` | 5.7 |
+| MA2 failure accounting | a recorded failure costs one replicate; over floor(0.01 R) is red | 5.6 |
+| MA3 red-cell reading | `RED_CELL_POLICY`, owner `X46-finite-sample` | 5.6 |
+| MA4 joint predictive family | 0.55 at 6,000, declared; 6,000 kept | 5.6 |
+| mi3 ladder | the 2,000 rung cannot fail; slopes carry the check (pass 0.98 at the reading, 0.87 predictive) | 5.6 |
+| n1 band control rule | upper bound below 0.95 (shared rule) | 5.2 |
 
 ### Open items for the parent session
 

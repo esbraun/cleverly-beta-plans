@@ -1,0 +1,138 @@
+# RM39b2 rev 3 commit 7c: property summary byte identity
+## before the extraction (tree of commit f5a76816 plus the script), dumped to scratchpad/work/before
+calibration-slope-warning	committed: differs (largest relative difference 3e-16)	reference: -	1.1s
+canonical-categorical-ltmle	committed: differs (largest relative difference 4.58e-16)	reference: -	8.1s
+canonical-categorical-ltmle-crossfit	committed: differs (largest relative difference 2.42e-15)	reference: -	31.2s
+canonical-ctmle-oat	committed: differs (largest relative difference 3.63e-16)	reference: -	6.9s
+canonical-ctmle-selector	committed: differs (largest relative difference 5.07e-16)	reference: -	1.5s
+canonical-cvtmle	committed: differs (largest relative difference 3.83e-16)	reference: -	2.0s
+canonical-drtmle	committed: differs (largest relative difference 4.62e-16)	reference: -	3.1s
+canonical-ltmle	committed: differs (largest relative difference 3.71e-16)	reference: -	5.4s
+canonical-ltmle-competing	committed: differs (largest relative difference 5.61e-15)	reference: -	16.7s
+canonical-ltmle-competing-crossfit	committed: differs (largest relative difference 1.98e-15)	reference: -	19.8s
+canonical-ltmle-crossfit	committed: differs (largest relative difference 3.23e-16)	reference: -	11.3s
+canonical-ltmle-survival	committed: differs (largest relative difference 1.17e-15)	reference: -	23.5s
+canonical-ltmle-survival-crossfit	committed: differs (largest relative difference 1.14e-15)	reference: -	27.8s
+canonical-multi-arm-ctmle-oat	committed: differs (largest relative difference 4.41e-16)	reference: -	1.6s
+canonical-multi-arm-ctmle-selector	committed: differs (largest relative difference 1.34e-16)	reference: -	1.7s
+canonical-multi-arm-drtmle	committed: differs (largest relative difference 1.19e-16)	reference: -	34.3s
+canonical-multi-arm-tmle	committed: differs (largest relative difference 3.15e-16)	reference: -	1.5s
+canonical-stratified-drtmle	committed: differs (largest relative difference 3.32e-16)	reference: -	6.6s
+canonical-stratified-incremental-msm	committed: differs (largest relative difference 1.67e-15)	reference: -	55.4s
+canonical-stratified-msm-identity	committed: differs (largest relative difference 2.93e-16)	reference: -	20.5s
+canonical-stratified-tmle	committed: differs (largest relative difference 3.16e-16)	reference: -	41.3s
+canonical-tmle	committed: differs (largest relative difference 4.07e-16)	reference: -	2.2s
+cde-tmle	committed: differs (largest relative difference 4.49e-15)	reference: -	22.9s
+clustered-cross-fitted-ltmle	committed: identical	reference: -	14.7s
+clustered-few-cluster-tmle	committed: differs (largest relative difference 5.59e-16)	reference: -	99.9s
+clustered-tmle	committed: identical	reference: -	1.7s
+clustered-unequal-cvtmle	committed: differs (largest relative difference 1.53e-16)	reference: -	6.4s
+composite-missing-drtmle	committed: differs (largest relative difference 2.35e-15)	reference: -	3.4s
+cross-fitted-longitudinal-msm	committed: differs (largest relative difference 4.2e-16)	reference: -	16.6s
+ctmle-oat-per-arm	committed: differs (largest relative difference 4.02e-16)	reference: -	13.1s
+default-simultaneous-bands	committed: differs (largest relative difference 2.95e-16)	reference: -	1.3s
+deterministic-regimes	committed: differs (largest relative difference 3.86e-16)	reference: -	4.1s
+drtmle-one-wrong	committed: differs (largest relative difference 2.44e-16)	reference: -	16.5s
+few-cluster-cross-fitted-ltmle	committed: identical	reference: -	13.1s
+fold-evaluated-cvtmle	committed: differs (largest relative difference 3.83e-16)	reference: -	1.8s
+fold-targeted-cvtmle	committed: differs (largest relative difference 3.83e-16)	reference: -	1.6s
+full-refit-bootstrap-and-derived-contrasts	committed: differs (largest relative difference 3.06e-16)	reference: -	21.4s
+incremental-interventions	committed: differs (largest relative difference 5.44e-16)	reference: -	4.7s
+known-node-mechanisms	committed: identical	reference: -	0.0s
+known-treatment-mechanism	committed: differs (largest relative difference 1.62e-16)	reference: -	3.3s
+known-treatment-mechanism-drtmle	committed: identical	reference: -	0.2s
+learned-rule-cvtmle	committed: identical	reference: -	17.9s
+learned-rule-cvtmle-boundary	committed: identical	reference: -	0.0s
+learned-weighted-tmle	committed: differs (largest relative difference 2.31e-16)	reference: -	3.2s
+longitudinal-msm	committed: differs (largest relative difference 1.91e-16)	reference: -	8.1s
+longitudinal-mtp	committed: differs (largest relative difference 4.61e-16)	reference: -	18.3s
+mar-attributable-tmle	committed: differs (largest relative difference 1.69e-15)	reference: -	7.8s
+mar-drtmle	committed: differs (largest relative difference 7.92e-16)	reference: -	2.9s
+mar-natural-course-tmle	committed: differs (largest relative difference 3.64e-16)	reference: -	4.4s
+mar-tmle	committed: differs (largest relative difference 3.19e-12)	reference: -	4.5s
+multi-arm-mar-drtmle	committed: differs (largest relative difference 1.89e-14)	reference: -	3.0s
+omitted-variable-bound-se	committed: differs (largest relative difference 1.74e-13)	reference: -	18.3s
+point-msm	committed: differs (largest relative difference 9.88e-16)	reference: -	5.9s
+point-treatment-survival	committed: differs (largest relative difference 3.49e-16)	reference: -	21.2s
+point-treatment-survival-crossfit	committed: differs (largest relative difference 1e-14)	reference: -	8.4s
+point-treatment-survival-policies	committed: differs (largest relative difference 1.36e-16)	reference: -	2.5s
+policy-point-mtp	committed: differs (largest relative difference 3.22e-16)	reference: -	7.0s
+repeated-crossfit-tmle	committed: differs (largest relative difference 3.68e-16)	reference: -	1.8s
+shift-policies	committed: differs (largest relative difference 2.03e-15)	reference: -	2.9s
+stacked-mar-arm-indexed-cvtmle	committed: differs (largest relative difference 2.59e-15)	reference: -	26.9s
+stacked-mar-natural-course-cvtmle	committed: differs (largest relative difference 3.64e-16)	reference: -	1.5s
+stochastic-categorical-ltmle	committed: differs (largest relative difference 3.86e-16)	reference: -	37.6s
+stochastic-regimes	committed: differs (largest relative difference 3.01e-16)	reference: -	3.9s
+weighted-ltmle	committed: differs (largest relative difference 4.1e-13)	reference: -	5.9s
+weighted-ltmle-crossfit	committed: differs (largest relative difference 3.52e-15)	reference: -	6.2s
+weighted-tmle	committed: differs (largest relative difference 8.23e-14)	reference: -	3.7s
+committed bytes: 7 of 66 identical
+## after the extraction, compared with the dump
+calibration-slope-warning	committed: differs (largest relative difference 3e-16)	reference: identical	1.1s
+canonical-categorical-ltmle	committed: differs (largest relative difference 4.58e-16)	reference: identical	8.7s
+canonical-categorical-ltmle-crossfit	committed: differs (largest relative difference 2.42e-15)	reference: identical	32.9s
+canonical-ctmle-oat	committed: differs (largest relative difference 3.63e-16)	reference: identical	6.2s
+canonical-ctmle-selector	committed: differs (largest relative difference 5.07e-16)	reference: identical	1.2s
+canonical-cvtmle	committed: differs (largest relative difference 3.83e-16)	reference: identical	1.7s
+canonical-drtmle	committed: differs (largest relative difference 4.62e-16)	reference: identical	3.3s
+canonical-ltmle	committed: differs (largest relative difference 3.71e-16)	reference: identical	5.5s
+canonical-ltmle-competing	committed: differs (largest relative difference 5.61e-15)	reference: identical	17.7s
+canonical-ltmle-competing-crossfit	committed: differs (largest relative difference 1.98e-15)	reference: identical	24.2s
+canonical-ltmle-crossfit	committed: differs (largest relative difference 3.23e-16)	reference: identical	9.6s
+canonical-ltmle-survival	committed: differs (largest relative difference 1.17e-15)	reference: identical	25.8s
+canonical-ltmle-survival-crossfit	committed: differs (largest relative difference 1.14e-15)	reference: identical	30.0s
+canonical-multi-arm-ctmle-oat	committed: differs (largest relative difference 4.41e-16)	reference: identical	1.6s
+canonical-multi-arm-ctmle-selector	committed: differs (largest relative difference 1.34e-16)	reference: identical	1.7s
+canonical-multi-arm-drtmle	committed: differs (largest relative difference 1.19e-16)	reference: identical	32.7s
+canonical-multi-arm-tmle	committed: differs (largest relative difference 3.15e-16)	reference: identical	1.5s
+canonical-stratified-drtmle	committed: differs (largest relative difference 3.32e-16)	reference: identical	6.0s
+canonical-stratified-incremental-msm	committed: differs (largest relative difference 1.67e-15)	reference: identical	49.9s
+canonical-stratified-msm-identity	committed: differs (largest relative difference 2.93e-16)	reference: identical	18.6s
+canonical-stratified-tmle	committed: differs (largest relative difference 3.16e-16)	reference: identical	40.0s
+canonical-tmle	committed: differs (largest relative difference 4.07e-16)	reference: identical	1.9s
+cde-tmle	committed: differs (largest relative difference 4.49e-15)	reference: identical	21.2s
+clustered-cross-fitted-ltmle	committed: identical	reference: identical	15.3s
+clustered-few-cluster-tmle	committed: differs (largest relative difference 5.59e-16)	reference: identical	96.3s
+clustered-tmle	committed: identical	reference: identical	1.4s
+clustered-unequal-cvtmle	committed: differs (largest relative difference 1.53e-16)	reference: identical	5.3s
+composite-missing-drtmle	committed: differs (largest relative difference 2.35e-15)	reference: identical	3.9s
+cross-fitted-longitudinal-msm	committed: differs (largest relative difference 4.2e-16)	reference: identical	14.7s
+ctmle-oat-per-arm	committed: differs (largest relative difference 4.02e-16)	reference: identical	14.2s
+default-simultaneous-bands	committed: differs (largest relative difference 2.95e-16)	reference: identical	1.2s
+deterministic-regimes	committed: differs (largest relative difference 3.86e-16)	reference: identical	4.0s
+drtmle-one-wrong	committed: differs (largest relative difference 2.44e-16)	reference: identical	17.3s
+few-cluster-cross-fitted-ltmle	committed: identical	reference: identical	11.5s
+fold-evaluated-cvtmle	committed: differs (largest relative difference 3.83e-16)	reference: identical	1.4s
+fold-targeted-cvtmle	committed: differs (largest relative difference 3.83e-16)	reference: identical	1.5s
+full-refit-bootstrap-and-derived-contrasts	committed: differs (largest relative difference 3.06e-16)	reference: identical	25.5s
+incremental-interventions	committed: differs (largest relative difference 5.44e-16)	reference: identical	4.6s
+known-node-mechanisms	committed: identical	reference: identical	0.1s
+known-treatment-mechanism	committed: differs (largest relative difference 1.62e-16)	reference: identical	3.6s
+known-treatment-mechanism-drtmle	committed: identical	reference: identical	0.2s
+learned-rule-cvtmle	committed: identical	reference: identical	18.1s
+learned-rule-cvtmle-boundary	committed: identical	reference: identical	0.0s
+learned-weighted-tmle	committed: differs (largest relative difference 2.31e-16)	reference: identical	2.9s
+longitudinal-msm	committed: differs (largest relative difference 1.91e-16)	reference: identical	8.0s
+longitudinal-mtp	committed: differs (largest relative difference 4.61e-16)	reference: identical	18.4s
+mar-attributable-tmle	committed: differs (largest relative difference 1.69e-15)	reference: identical	6.8s
+mar-drtmle	committed: differs (largest relative difference 7.92e-16)	reference: identical	3.3s
+mar-natural-course-tmle	committed: differs (largest relative difference 3.64e-16)	reference: identical	3.6s
+mar-tmle	committed: differs (largest relative difference 3.19e-12)	reference: identical	3.7s
+multi-arm-mar-drtmle	committed: differs (largest relative difference 1.89e-14)	reference: identical	3.0s
+omitted-variable-bound-se	committed: differs (largest relative difference 1.74e-13)	reference: identical	21.1s
+point-msm	committed: differs (largest relative difference 9.88e-16)	reference: identical	7.1s
+point-treatment-survival	committed: differs (largest relative difference 3.49e-16)	reference: identical	23.8s
+point-treatment-survival-crossfit	committed: differs (largest relative difference 1e-14)	reference: identical	9.4s
+point-treatment-survival-policies	committed: differs (largest relative difference 1.36e-16)	reference: identical	3.1s
+policy-point-mtp	committed: differs (largest relative difference 3.22e-16)	reference: identical	6.5s
+repeated-crossfit-tmle	committed: differs (largest relative difference 3.68e-16)	reference: identical	1.9s
+shift-policies	committed: differs (largest relative difference 2.03e-15)	reference: identical	2.7s
+stacked-mar-arm-indexed-cvtmle	committed: differs (largest relative difference 2.59e-15)	reference: identical	24.9s
+stacked-mar-natural-course-cvtmle	committed: differs (largest relative difference 3.64e-16)	reference: identical	1.5s
+stochastic-categorical-ltmle	committed: differs (largest relative difference 3.86e-16)	reference: identical	34.5s
+stochastic-regimes	committed: differs (largest relative difference 3.01e-16)	reference: identical	3.5s
+weighted-ltmle	committed: differs (largest relative difference 4.1e-13)	reference: identical	5.3s
+weighted-ltmle-crossfit	committed: differs (largest relative difference 3.52e-15)	reference: identical	5.2s
+weighted-tmle	committed: differs (largest relative difference 8.23e-14)	reference: identical	2.7s
+committed bytes: 7 of 66 identical
+reference bytes: 66 of 66 identical

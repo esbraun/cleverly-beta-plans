@@ -1,0 +1,2 @@
+jacobian_necessity {"truth": -0.145961826252981, "mean_decl_se": 0.056662380046646116, "mean_ctl_se": 0.044246016200682525, "decl_bias_over_se": 0.04097521260390542, "ctl_bias_over_se": 0.18620836440552524, "disp_over_se": 0.14523315180161983, "disp_sd_over_se": 0.5107543536416634, "ctl_emp_sd_over_se": 0.6486302393599638, "decl_emp_sd_over_se": 1.0342088845457866, "ctl_bias_over_own_sd": 0.2870793760544782, "sec": 196.7144753932953}
+exit 0

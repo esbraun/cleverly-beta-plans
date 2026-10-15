@@ -1,0 +1,3912 @@
+From 8807952a364975f18e7d4338068bee164f3dd0c3 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 15 Oct 2026 07:08:46 +0000
+Subject: [PATCH] Add the repeated-outcome SDR study modules and pilot driver
+
+Declare the longitudinal-repeated-sdr study (X32b, PR B first half). The
+record carries pending_reference="lmtp" with a reason that names the
+TRACKER Study queue work of PR C, so the regeneration driver runs no
+reference process and writes the ratio__, shift__ and fold pairing
+columns beside each replicate for the later pairing.
+
+The primary fits SDR with the pairing learner CellMeansOnOutcomes (cell
+means keyed on Y_<t) and the known mechanisms. The properties module
+declares C1, C3, C5 (gated one-sided, with a two_sided_passed column),
+C6, C4, the small-sample arms, double robustness, correction necessity,
+rule necessity and the N1, N2 and N3 families, with the SDR limits from
+the law. The sizes are the rules of repeated_sizing applied to declared
+placeholder pilot tables, so the declared run refuses until pilots P1,
+P2 and P3 are recorded. The resumable pilot driver writes atomic parts,
+records the resolved n per unit, and refuses stale n at assemble.
+
+The fast test pins the thirteen primary plug-in gaps, every control gap,
+the unseen-cell size rule, 74 discrimination checks against the
+union-bound floor, the one-sided C5 verdict, and the PhaseResult shape.
+
+pytest -q -n 2 on the new test and the driver, provenance, sizing, ltmle repeated, registry and protocol tests: 467 passed
+Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01YHPtp2VdAHMZDe7ADFjiHG
+---
+ tests/canonical/sdr_repeated/README.md       |  143 ++
+ tests/canonical/sdr_repeated/__init__.py     |    1 +
+ tests/canonical/sdr_repeated/pilot.py        |  438 ++++++
+ tests/canonical/sdr_repeated/regenerate.py   |   35 +
+ tests/studies/canonical_sdr_repeated.py      |  611 ++++++++
+ tests/studies/sdr_repeated_properties.py     | 1475 ++++++++++++++++++
+ tests/unit/test_sdr_repeated_method_study.py | 1119 +++++++++++++
+ 7 files changed, 3822 insertions(+)
+ create mode 100644 tests/canonical/sdr_repeated/README.md
+ create mode 100644 tests/canonical/sdr_repeated/__init__.py
+ create mode 100644 tests/canonical/sdr_repeated/pilot.py
+ create mode 100644 tests/canonical/sdr_repeated/regenerate.py
+ create mode 100644 tests/studies/canonical_sdr_repeated.py
+ create mode 100644 tests/studies/sdr_repeated_properties.py
+ create mode 100644 tests/unit/test_sdr_repeated_method_study.py
+
+diff --git a/tests/canonical/sdr_repeated/README.md b/tests/canonical/sdr_repeated/README.md
+new file mode 100644
+index 00000000..1dd90cf0
+--- /dev/null
++++ b/tests/canonical/sdr_repeated/README.md
+@@ -0,0 +1,143 @@
++# Canonical evidence for repeated-outcome longitudinal SDR
++
++This directory holds the study of the sequentially doubly robust estimator (`SDR`) on a repeated
++outcome. `cleverly` fits each panel once with `outcome=Repeated(["Y1", "Y2", "Y3"])`. Each
++horizon `h` is the end-of-study estimate for the panel cut after node `h` (Díaz, Williams,
++Hoffman and Schenck 2023, Equation (4), Lemmas 3 and 4 and Theorem 4).
++
++The truths come from the exact law in `tests/studies/ltmle_repeated_law.py`.
++
++## State: comparator pending, placeholder pilots
++
++The study declares `pending_reference="lmtp"`. No reference process runs in this change. The
++change that registers the R `lmtp` 1.5.4 rows adds them as the TRACKER Study queue item of
++plan X32b, PR C. This change writes the pairing columns beside each replicate, so that change
++can pair on the same draws:
++
++| column | content |
++| --- | --- |
++| `ratio__<plan>__<node>` | the per-node ratio at the observed arm, zero where the unit leaves the plan |
++| `shift__<plan>__<node>__1` | the arm each unit takes at the node under the plan |
++| `fold` | the fold assignment of the fit |
++
++The pilot tables in `tests/studies/sdr_repeated_properties.py` are placeholders. The marker
++`PILOT_STATE` in `tests/studies/canonical_sdr_repeated.py` reads `"placeholder"`. The declared
++sizes follow the rules in `tests/studies/repeated_sizing.py` applied to those placeholders, so
++they are not final. The declared run refuses to start until the pilots are recorded. The
++study stays unregistered until its artifacts and its row of the implementation validation grid
++exist.
++
++To record the pilots:
++
++1. Run P1, P2 and P3 with the commands below.
++2. Run `assemble` for each pilot. It prints the tables and the sizes the rules give.
++3. Paste the tables into `sdr_repeated_properties.py` and set the size constants to the printed
++   values. Set `PILOT_STATE` to `"recorded"`.
++4. Run the declared study (the last section).
++
++## Pilots
++
++The driver is `tests/canonical/sdr_repeated/pilot.py`. A pilot has units. A unit is one fit
++set that the driver can run, re-run or override alone. The driver splits the tasks of the
++chosen units into chunks. A chunk writes one part file to `--output`. A relaunch skips the
++parts that exist, and a part that exists is never replaced.
++
++| pilot | units | fit | fits per unit |
++| --- | --- | --- | --- |
++| P1 | scenarios `repeated_folds_1` and `repeated_folds_5` | `n = PRIMARY_N` | 2,000 |
++| P2 | arms `in_sample`, `crossfit`, `continuous`, `crossfit_boosted` | `CALIBRATION_N`, `CONTINUOUS_N` for `continuous` | 8,000 |
++| P3 | the six property families | family `n` | 2,000 |
++
++P2 also yields the C4 joint coverage. The pilots draw from streams that no declared run uses.
++The sample size is part of each stream, so a pilot at a new `n` draws fresh seeds.
++
++`plan.json` in each directory records the arguments, the resolved sample size of each unit,
++the git HEAD, and the hash of each study module. A relaunch with other arguments or other
++module bytes stops. Use a new `--output` then.
++
++Run the pilots from the repository root. Run P2 per arm if you want to split it.
++
++```powershell
++uv run python -m tests.canonical.sdr_repeated.pilot run P1 --output .tmp/sdr-p1 --jobs 8
++uv run python -m tests.canonical.sdr_repeated.pilot run P2 --output .tmp/sdr-p2 --jobs 8
++uv run python -m tests.canonical.sdr_repeated.pilot run P3 --output .tmp/sdr-p3 --jobs 8
++```
++
++Each command prints one progress line for each chunk. Use `--chunk` to change the chunk size.
++Use `--replicates` for a smaller run. Use `--units` to run some units only, for example
++`--units continuous`. Use `--n N` to set the size of every chosen unit and `--n-for UNIT=N`
++to set one unit. `--n-for` wins over `--n`. Both overrides appear in `plan.json`.
++
++To split a pilot between two launches, give one launch `--from 0 --to 4000` and the other
++`--from 4000`. `--down-to 4000` runs the chunks from the end down to task 4000, last chunk
++first. Two launches over the same output directory then meet in the middle. Task indices
++count from zero, unit by unit.
++
++### Assemble
++
++`assemble` reads one or more directories. It prints, for every cell, the draw count, the covered
++count, the SE ratio, the standardized bias and the spread of the estimate. It then prints the
++tables to paste into `sdr_repeated_properties.py`, and the sizes the rules give.
++
++```powershell
++uv run python -m tests.canonical.sdr_repeated.pilot assemble P1 --output .tmp/sdr-p1
++uv run python -m tests.canonical.sdr_repeated.pilot assemble P2 --output .tmp/sdr-p2
++uv run python -m tests.canonical.sdr_repeated.pilot assemble P3 --output .tmp/sdr-p3
++```
++
++`assemble` reads a unit only from a directory whose recorded size equals the size the study
++declares now. It checks the `n` column of the rows too. A unit with no such directory stops the
++assembly. When two directories supply a unit, the last `--output` wins. `assemble` stops when
++a part is missing. It refuses a table that no size up to 50,000 replications can satisfy.
++
++### After an `n` rule fires
++
++The `n` rules change one constant at a time: `PRIMARY_N`, `CONTINUOUS_N` or `ABSORBING_N`.
++Take N1 as the example. Its rule doubles `ABSORBING_N` to 16,000.
++
++1. Set `ABSORBING_N = 16_000` in `sdr_repeated_properties.py`.
++2. Run the family again. The default size is the new declared size.
++3. Assemble with both directories. The old P3 directory still supplies the other families
++   at their sizes, and the new directory supplies N1. The `tau` reading pools all six families.
++
++```powershell
++uv run python -m tests.canonical.sdr_repeated.pilot run P3 `
++  --units repeated_outcome_necessity --output .tmp/sdr-p3-n1 --jobs 8
++uv run python -m tests.canonical.sdr_repeated.pilot assemble P3 `
++  --output .tmp/sdr-p3 --output .tmp/sdr-p3-n1
++```
++
++The primary rule changes `PRIMARY_N`. The expected number of unseen-cell fits then still holds,
++because the count falls as `n` grows. The C6 rule doubles `CONTINUOUS_N` alone, and the C1, C3
++and C5 arms keep `CALIBRATION_N`. Run `--units continuous` in the same way.
++
++## What the in-sample arms do not test
++
++In sample, a saturated outcome learner reproduces every seen cell. The correction is then
++exactly zero on seen cells. The in-sample cells test the plug-in and the mechanism terms. The
++`double_robustness` and `correction_necessity` families use a regression on `W` alone, and their
++correction is nonzero. Tests E2, E3 and N8' cover the correction exactly.
++
++## Smoke study
++
++Run a disposable smoke study from the repository root. It uses explicit sizes and skips the
++property study, so the placeholder refusal does not apply. It checks the wiring only.
++
++```powershell
++uv run python -m tests.canonical.sdr_repeated.regenerate `
++  --replicates 20 --n 1000 --skip-properties --output .tmp/sdr-smoke
++uv run python -m tests.canonical.sdr_repeated.pilot run P2 `
++  --output .tmp/sdr-smoke-p2 --replicates 4 --n 1000 --chunk 4 --jobs 2
++```
++
++## Declared study
++
++After the pilots are recorded, run the declared study and refresh its documentation:
++
++```powershell
++uv run python -m tests.canonical.sdr_repeated.regenerate
++uv run python -m tests.studies.evidence.document --slug longitudinal-repeated-sdr
++```
++
++The manifest records every result-determining module. No grid row or evidence page exists for
++this study yet. A later change adds them with the artifacts.
+diff --git a/tests/canonical/sdr_repeated/__init__.py b/tests/canonical/sdr_repeated/__init__.py
+new file mode 100644
+index 00000000..49e6df74
+--- /dev/null
++++ b/tests/canonical/sdr_repeated/__init__.py
+@@ -0,0 +1 @@
++"""Committed evidence for repeated-outcome longitudinal SDR."""
+diff --git a/tests/canonical/sdr_repeated/pilot.py b/tests/canonical/sdr_repeated/pilot.py
+new file mode 100644
+index 00000000..9bade19f
+--- /dev/null
++++ b/tests/canonical/sdr_repeated/pilot.py
+@@ -0,0 +1,438 @@
++"""Resumable pilot driver for the repeated-outcome SDR study.
++
++The pilots P1, P2 and P3 fix the declared sizes (``docs/development/method-benchmarking.md``).
++Each pilot has units: the two scenarios of P1, the four arms of P2 and the six families of
++P3.  The driver splits the tasks of the chosen units into chunks.  A chunk writes one part file
++under ``--output``.  A relaunch skips every part that exists, so an interrupted run resumes
++where it stopped.
++
++``run`` fits the chunks.  ``assemble`` reads one or more output directories, prints the
++statistics of every cell and the tables to paste into
++``tests/studies/sdr_repeated_properties.py``, and prints the sizes the declared rules give.
++
++======  =====================================  ========================================
++pilot   units                                  fit
++======  =====================================  ========================================
++P1      scenario (2 x 2,000)                   primary fit at ``PRIMARY_N``
++P2      arm (4 x 8,000)                        calibration fit at the arm's declared n
++P3      family (6 x 2,000)                     control fit at the family's declared n
++======  =====================================  ========================================
++
++A directory records the resolved sample size of each unit, the git HEAD and the hashes of the
++study modules in ``plan.json``.  ``assemble`` reads a unit only from a directory whose recorded
++size equals the size the study declares now.  A directory at an older size is reported and
++skipped.  When several directories supply a unit at the declared size, the last one wins.
++
++Examples
++--------
++``python -m tests.canonical.sdr_repeated.pilot run P1 --output .tmp/p1 --jobs 8``
++``python -m tests.canonical.sdr_repeated.pilot run P3 --output .tmp/p3-n2 --units repeated_outcome_necessity --n-for repeated_outcome_necessity=16000``
++``python -m tests.canonical.sdr_repeated.pilot assemble P3 --output .tmp/p3 --output .tmp/p3-n2``
++"""
++
++from __future__ import annotations
++
++import argparse
++import functools
++import hashlib
++import json
++import os
++import subprocess
++import sys
++import time
++import warnings
++from collections.abc import Callable, Mapping, Sequence
++from pathlib import Path
++from typing import Any
++
++import pandas as pd
++
++from cleverly.utils.parallel import map_parallel
++from tests.parallel import STUDY_JOBS
++from tests.studies import sdr_repeated_properties as props
++from tests.studies.canonical_sdr_repeated import SCENARIOS
++
++ROOT = Path(__file__).resolve().parents[3]
++PLAN = "plan.json"
++DEFAULT_REPLICATES = {"P1": 2_000, "P2": 8_000, "P3": 2_000}
++DEFAULT_CHUNK = {"P1": 50, "P2": 100, "P3": 50}
++#: The modules whose bytes decide a pilot row.  The plan records their hashes.
++STUDY_FILES = (
++    "tests/studies/canonical_sdr_repeated.py",
++    "tests/studies/sdr_repeated_properties.py",
++    "tests/studies/ltmle_repeated_law.py",
++    "tests/studies/ltmle_repeated_properties.py",
++    "tests/studies/canonical_ltmle_repeated.py",
++)
++
++
++def module_hashes() -> dict[str, str]:
++    """The SHA-256 of each study module, by repository path."""
++    return {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in STUDY_FILES}
++
++
++def git_head() -> str:
++    """The commit hash of the working tree, or ``unknown`` outside a repository."""
++    try:
++        done = subprocess.run(
++            ["git", "-C", str(ROOT), "rev-parse", "HEAD"],
++            capture_output=True,
++            text=True,
++            check=True,
++        )
++    except (OSError, subprocess.CalledProcessError):
++        return "unknown"
++    return done.stdout.strip()
++
++
++def resolve_n(
++    pilot: str, units: Sequence[str], n: int | None, n_for: Mapping[str, int]
++) -> dict[str, int]:
++    """The sample size of each unit: ``--n-for`` first, then ``--n``, then the declared size."""
++    unknown = set(n_for) - set(props.PILOT_UNITS[pilot])
++    if unknown:
++        raise SystemExit(f"unknown units for {pilot}: {sorted(unknown)}")
++    return {
++        unit: n_for.get(unit, n if n is not None else props.pilot_declared_n(pilot, unit))
++        for unit in units
++    }
++
++
++def task_list(pilot: str, replicates: int, resolved: Mapping[str, int]) -> list[tuple[Any, ...]]:
++    """The ordered task payloads, unit by unit: ``(unit, replicate, n)``."""
++    return [(unit, r, n) for unit, n in resolved.items() for r in range(replicates)]
++
++
++def _task_function(pilot: str) -> Callable[[tuple[Any, ...]], Any]:
++    return {
++        "P1": props.primary_pilot_task,
++        "P2": props.calibration_pilot_task,
++        "P3": props.property_pilot_task,
++    }[pilot]
++
++
++def _call(function: Callable[[tuple[Any, ...]], Any], payload: tuple[Any, ...]) -> Any:
++    with warnings.catch_warnings():
++        warnings.simplefilter("ignore")
++        return function(payload)
++
++
++def _part_path(output: Path, start: int) -> Path:
++    return output / f"part-{start:08d}.json"
++
++
++def _write_once(path: Path, content: Any) -> bool:
++    """Write ``content`` to ``path`` through a per-process temporary file.
++
++    The temporary name holds the process id, so two launches never share it.  The file is
++    linked into place, which fails when ``path`` exists, so a part that exists is never
++    replaced.  Returns whether this call wrote the file.
++    """
++    temporary = path.with_name(f"{path.name}.{os.getpid()}.tmp")
++    temporary.write_text(json.dumps(content))
++    try:
++        os.link(temporary, path)
++    except FileExistsError:
++        return False
++    except OSError:  # a file system with no hard links
++        if path.exists():
++            return False
++        os.replace(temporary, path)
++        return True
++    finally:
++        temporary.unlink(missing_ok=True)
++    return True
++
++
++def _replace_plan(path: Path, content: Any) -> None:
++    temporary = path.with_name(f"{path.name}.{os.getpid()}.tmp")
++    temporary.write_text(json.dumps(content, indent=1))
++    os.replace(temporary, path)
++
++
++def _check_plan(output: Path, plan: dict[str, Any]) -> None:
++    output.mkdir(parents=True, exist_ok=True)
++    path = output / PLAN
++    if path.exists():
++        recorded = json.loads(path.read_text())
++        wanted = {key: value for key, value in plan.items() if key != "head"}
++        found = {key: value for key, value in recorded.items() if key != "head"}
++        if found != wanted:
++            raise SystemExit(
++                f"{path} records {found}, this run asks for {wanted}; use a new --output"
++            )
++    else:
++        _write_once(path, plan)
++
++
++def chunk_starts(total: int, chunk: int) -> list[int]:
++    """The first task index of every chunk."""
++    return list(range(0, total, chunk))
++
++
++def run(
++    pilot: str,
++    output: Path,
++    *,
++    jobs: int,
++    chunk: int,
++    replicates: int,
++    units: Sequence[str] | None = None,
++    n: int | None = None,
++    n_for: Mapping[str, int] | None = None,
++    start: int = 0,
++    stop: int | None = None,
++    descending: bool = False,
++) -> int:
++    """Fit the missing chunks in ``[start, stop)`` and return how many it wrote."""
++    chosen = tuple(props.PILOT_UNITS[pilot] if units is None else units)
++    bad = set(chosen) - set(props.PILOT_UNITS[pilot])
++    if bad:
++        raise SystemExit(f"unknown units for {pilot}: {sorted(bad)}")
++    resolved = resolve_n(pilot, chosen, n, n_for or {})
++    tasks = task_list(pilot, replicates, resolved)
++    plan = {
++        "pilot": pilot,
++        "replicates": replicates,
++        "chunk": chunk,
++        "units": list(chosen),
++        "resolved_n": resolved,
++        "tasks": len(tasks),
++        "modules": module_hashes(),
++        "head": git_head(),
++    }
++    _check_plan(output, plan)
++    stop = len(tasks) if stop is None else min(stop, len(tasks))
++    starts = [s for s in chunk_starts(len(tasks), chunk) if start <= s < stop]
++    if descending:
++        starts.reverse()
++    function = _task_function(pilot)
++    written = 0
++    began = time.perf_counter()
++    for position, first in enumerate(starts, start=1):
++        path = _part_path(output, first)
++        last = min(first + chunk, len(tasks)) - 1
++        label = f"[{pilot}] part {position}/{len(starts)} tasks {first}-{last}"
++        if path.exists():
++            print(f"{label} skipped (exists)", flush=True)
++            continue
++        began_chunk = time.perf_counter()
++        block = tasks[first : first + chunk]
++        results = map_parallel(
++            functools.partial(_call, function), [(p,) for p in block], n_jobs=jobs
++        )
++        if not _write_once(path, results):
++            print(f"{label} skipped (another launch wrote it)", flush=True)
++            continue
++        written += 1
++        spent = time.perf_counter() - began_chunk
++        elapsed = time.perf_counter() - began
++        remaining = (len(starts) - position) * elapsed / position
++        print(
++            f"{label} done in {spent:.1f}s, {spent / len(block):.2f}s per task, "
++            f"elapsed {elapsed / 60:.1f} min, eta {remaining / 60:.1f} min",
++            flush=True,
++        )
++    return written
++
++
++def load_parts(pilot: str, output: Path) -> tuple[dict[str, Any], dict[str, list[Any]]]:
++    """The plan and the task results of a directory, by unit.  Refuses a missing part."""
++    plan = json.loads((output / PLAN).read_text())
++    if plan["pilot"] != pilot:
++        raise SystemExit(f"{output} holds pilot {plan['pilot']}, not {pilot}")
++    if "resolved_n" not in plan:
++        raise SystemExit(f"{output} has no resolved sample sizes; run the pilot again")
++    starts = chunk_starts(plan["tasks"], plan["chunk"])
++    missing = [s for s in starts if not _part_path(output, s).exists()]
++    if missing:
++        raise SystemExit(f"{len(missing)} parts missing, first at task {missing[0]}; rerun `run`")
++    results: list[Any] = []
++    for first in starts:
++        results.extend(json.loads(_part_path(output, first).read_text()))
++    each = plan["replicates"]
++    by_unit = {
++        unit: results[index * each : (index + 1) * each] for index, unit in enumerate(plan["units"])
++    }
++    return plan, by_unit
++
++
++def _flatten(pilot: str, results: Sequence[Any]) -> pd.DataFrame:
++    return pd.DataFrame([row for result in results for row in result])
++
++
++def collect(pilot: str, outputs: Sequence[Path]) -> tuple[dict[str, list[Any]], dict[str, int]]:
++    """The results of each unit at its declared size, and the size each was drawn at.
++
++    A directory at a size other than the declared one is skipped for that unit and reported.
++    A unit with no directory at the declared size, or with rows whose ``n`` is not the declared
++    size, stops the assembly.
++    """
++    chosen: dict[str, list[Any]] = {}
++    sizes: dict[str, int] = {}
++    for output in outputs:
++        plan, by_unit = load_parts(pilot, output)
++        for unit, results in by_unit.items():
++            declared = props.pilot_declared_n(pilot, unit)
++            recorded = int(plan["resolved_n"][unit])
++            if recorded != declared:
++                print(
++                    f"skipped {unit} in {output}: drawn at n = {recorded}, "
++                    f"the study declares n = {declared}",
++                    flush=True,
++                )
++                continue
++            found = props.pilot_row_sizes(pilot, _flatten(pilot, results)).get(unit, {declared})
++            if found != {declared}:
++                raise SystemExit(
++                    f"{output}: the rows of {unit} hold n = {sorted(found)}, "
++                    f"the study declares n = {declared}"
++                )
++            chosen[unit] = results
++            sizes[unit] = declared
++    missing = [unit for unit in props.PILOT_UNITS[pilot] if unit not in chosen]
++    if missing:
++        raise SystemExit(
++            f"no directory supplies {missing} at the declared size; "
++            f"run them (`run {pilot} --units ...`) and list their directory too"
++        )
++    return chosen, sizes
++
++
++def _show(name: str, table: pd.DataFrame) -> None:
++    print(f"\n{name}: draws, covered, SE ratio, standardized bias, spread of the estimate")
++    print(table.round(4).to_string())
++
++
++def _pin(name: str, value: Any) -> None:
++    print(f"{name} = {value!r}")
++
++
++def _rounded(table: Mapping[str, float]) -> dict[str, float]:
++    return {key: round(float(value), 4) for key, value in table.items()}
++
++
++def assemble(pilot: str, outputs: Sequence[Path]) -> dict[str, Any]:
++    """Summarize finished pilot directories and apply the declared rules."""
++    chosen, sizes = collect(pilot, outputs)
++    ordered = [chosen[unit] for unit in props.PILOT_UNITS[pilot]]
++    results = [item for unit_results in ordered for item in unit_results]
++    rows = _flatten(pilot, results)
++    if pilot == "P1":
++        table = props.primary_cell_table(rows)
++        _show("P1", table)
++        summary = props.summarize_primary_pilot(rows)
++        _pin("PRIMARY_PILOT_N", sizes[SCENARIOS[0]])
++        _pin("PRIMARY_PILOT_REPLICATES", summary[2])
++        _pin("PRIMARY_PILOT_COVERED", summary[0])
++        _pin("PRIMARY_PILOT_RATIOS", _rounded(table["ratio"]))
++        _pin("PRIMARY_PILOT_BIASES", _rounded(summary[1]))
++        return props.apply_pilot_rules(primary=summary)
++    if pilot == "P2":
++        summary_p2 = props.summarize_calibration_pilot(rows)
++        _show("P2", props.calibration_cell_table(rows))
++        _pin("CALIBRATION_PILOT_N", sizes)
++        _pin("CALIBRATION_PILOT_REPLICATES", summary_p2["replicates"])
++        _pin("CALIBRATION_PILOT_COVERED", summary_p2["covered"])
++        _pin("CALIBRATION_PILOT_RATIOS", _rounded(summary_p2["ratios"]))
++        _pin("CALIBRATION_PILOT_BIASES", _rounded(summary_p2["biases"]))
++        _pin(
++            "CALIBRATION_PILOT_SPREADS",
++            {k: float(f"{v:.6g}") for k, v in summary_p2["spreads"].items()},
++        )
++        _pin("CALIBRATION_PILOT_JOINT_COVERAGE", round(summary_p2["joint_coverage"], 4))
++        return props.apply_pilot_rules(calibration=summary_p2)
++    table = props.property_cell_table(rows)
++    _show("P3", table)
++    summary_p3 = props.summarize_property_pilot(rows)
++    _pin("PROPERTY_PILOT_N", sizes)
++    _pin("PROPERTY_PILOT_REPLICATES", summary_p3[1])
++    _pin("PROPERTY_PILOT_COVERED", {k: int(v) for k, v in table["covered"].items()})
++    _pin("PROPERTY_PILOT_RATIOS", _rounded(table["ratio"]))
++    _pin("PROPERTY_PILOT_BIASES", _rounded(summary_p3[0]))
++    _pin("PROPERTY_PILOT_SPREADS", {k: float(f"{v:.6g}") for k, v in table["spread"].items()})
++    return props.apply_pilot_rules(properties=summary_p3)
++
++
++def _unit_size(text: str) -> tuple[str, int]:
++    unit, _, size = text.partition("=")
++    if not size.isdigit():
++        raise argparse.ArgumentTypeError(f"{text!r} is not UNIT=N")
++    return unit, int(size)
++
++
++def build_parser() -> argparse.ArgumentParser:
++    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
++    sub = parser.add_subparsers(dest="mode", required=True)
++    run_parser = sub.add_parser("run", help="fit the missing chunks")
++    assemble_parser = sub.add_parser("assemble", help="summarize finished pilot directories")
++    for item in (run_parser, assemble_parser):
++        item.add_argument("pilot", choices=sorted(DEFAULT_REPLICATES))
++    run_parser.add_argument("--output", type=Path, required=True)
++    assemble_parser.add_argument(
++        "--output",
++        type=Path,
++        action="append",
++        required=True,
++        help="a pilot directory; repeat it to combine directories, the last one wins per unit",
++    )
++    run_parser.add_argument("--jobs", type=int, default=STUDY_JOBS)
++    run_parser.add_argument("--chunk", type=int, default=None, help="tasks per part file")
++    run_parser.add_argument("--replicates", type=int, default=None, help="replicates per unit")
++    run_parser.add_argument(
++        "--units", nargs="+", default=None, help="run these units only (default: all)"
++    )
++    run_parser.add_argument("--n", type=int, default=None, help="sample size of every unit")
++    run_parser.add_argument(
++        "--n-for",
++        dest="n_for",
++        type=_unit_size,
++        action="append",
++        default=[],
++        metavar="UNIT=N",
++        help="sample size of one unit; wins over --n",
++    )
++    run_parser.add_argument("--from", dest="start", type=int, default=0, help="first task index")
++    run_parser.add_argument("--to", dest="stop", type=int, default=None, help="end task index")
++    run_parser.add_argument(
++        "--down-to",
++        dest="down_to",
++        type=int,
++        default=None,
++        help="run the chunks from the end down to this task index, last chunk first",
++    )
++    return parser
++
++
++def main(argv: Sequence[str] | None = None) -> int:
++    args = build_parser().parse_args(argv)
++    if args.mode == "assemble":
++        try:
++            verdicts = assemble(args.pilot, args.output)
++        except ValueError as error:
++            print(f"the declared rule refuses these tables: {error}")
++            return 1
++        for key, value in verdicts.items():
++            print(f"{key}: {value}")
++        return 0
++    start, descending = args.start, False
++    if args.down_to is not None:
++        start, descending = args.down_to, True
++    run(
++        args.pilot,
++        args.output,
++        jobs=args.jobs,
++        chunk=args.chunk or DEFAULT_CHUNK[args.pilot],
++        replicates=args.replicates or DEFAULT_REPLICATES[args.pilot],
++        units=args.units,
++        n=args.n,
++        n_for=dict(args.n_for),
++        start=start,
++        stop=args.stop,
++        descending=descending,
++    )
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/tests/canonical/sdr_repeated/regenerate.py b/tests/canonical/sdr_repeated/regenerate.py
+new file mode 100644
+index 00000000..e9b86882
+--- /dev/null
++++ b/tests/canonical/sdr_repeated/regenerate.py
+@@ -0,0 +1,35 @@
++"""Regenerate repeated-outcome longitudinal SDR evidence (``longitudinal-repeated-sdr``).
++
++The study declares the lmtp comparator as pending, so this driver runs no reference process.
++The ``Reference`` below names the runner that the manifest records as the later comparator
++change's source.  The files are the ``longitudinal-sdr`` runner files, which exist today.  The
++change that registers the lmtp rows replaces this value with the runner of the repeated-outcome
++pairing and moves the study's ``pending_reference`` to ``reference``.
++"""
++
++from pathlib import Path
++
++from tests.canonical.regenerate import Reference, main
++from tests.studies import canonical_sdr_repeated, sdr_repeated_properties
++from tests.studies.evidence.registry import ROOT
++
++REFERENCE = Reference(
++    image="cleverly-lmtp-crossfit:1.5.4",
++    runner="longitudinal_sdr_runner.R",
++    mount_runner=True,
++    extra_files=(
++        "lmtp_sdr_adapter.R",
++        "lmtp_crossfit_adapter.R",
++        "study_harness.R",
++    ),
++    build_context=ROOT / "tests" / "canonical" / "lmtp_crossfit",
++    runner_root=ROOT / "tests" / "canonical",
++)
++
++if __name__ == "__main__":
++    main(
++        canonical_sdr_repeated,
++        sdr_repeated_properties,
++        here=Path(__file__).resolve().parent,
++        reference=REFERENCE,
++    )
+diff --git a/tests/studies/canonical_sdr_repeated.py b/tests/studies/canonical_sdr_repeated.py
+new file mode 100644
+index 00000000..07c87d32
+--- /dev/null
++++ b/tests/studies/canonical_sdr_repeated.py
+@@ -0,0 +1,611 @@
++"""Canonical repeated-outcome ``SDR`` evidence study (X32b, PR B).
++
++``SDR`` fits the repeated outcome ``Y_1, ..., Y_T`` of
++:func:`cleverly.datasets.make_longitudinal_repeated` once, with
++``outcome=Repeated(["Y1", "Y2", "Y3"])``, and reports the mean of ``Y_h`` under three plans at
++``h = 1, 2, 3``.  Each horizon is the end-of-study fit of the panel truncated after node ``h``
++(Díaz, Williams, Hoffman and Schenck 2023, Equation (4), Lemmas 3 and 4 and Theorem 4 on the
++prefix).  The truth-calibrated property study lives in
++:mod:`tests.studies.sdr_repeated_properties`.
++
++The comparator is pending
++-------------------------
++
++R ``lmtp`` 1.5.4 (``cf_sdr``) pairs with this study on the same draws.  The lmtp runs are not part
++of this change.  The record declares ``pending_reference="lmtp"``, so the regeneration driver runs
++no reference process, the registry holds the study as "comparator pending", and the evidence is
++labelled "Python property evidence, comparator run pending".  The merge reads the Python rows
++only: the truth gates on the 26 cleverly cells, and the fast-tier witnesses E2, E3 and N8' that
++carry the correction's exactness without R.  This change writes the pairing columns so that the
++change which registers lmtp can pair on the draws committed here (plan X32b, sections 5.3 and 5.5):
++
++* ``ratio__<plan>__<node>``: the per-node ratio :math:`\\pi_t 1\\{C_t = 1\\} / (g_t c_t)` at the
++  observed arm, zero where the unit leaves the plan.  :func:`check_ratios` asserts that its
++  running products are the partial weights the engine reads.  The mechanisms are known
++  (:class:`~tests.studies.canonical_ltmle_repeated.KnownRepeatedMechanism`), so the ratios do not
++  depend on the fold, and the training-fold recursion equals ``lmtp::cf_sdr``;
++* ``shift__<plan>__<node>__1``: the arm each unit takes at the node under the plan;
++* ``fold``: the fold assignment of the fit, which the comparator receives as ``task$folds``.
++
++lmtp has no non-absorbing repeated-outcome mode.  Its pairing runs once per ``(plan, horizon)`` on
++the frame truncated after node ``h``.  That is the X32a reduction, applied by the study.
++
++Declared before any run
++-----------------------
++
++* Scenarios ``repeated_folds_1`` (in sample) and ``repeated_folds_5``.  Both draw independent
++  samples, so there is no seed owner and the bias clause reads one group per scenario.
++* Plans ``never``, ``always`` and the X32a rule (treat at node 1, then treat after
++  :math:`Y_{t-1} = 1`).  Horizons 1 to 3.  Thirteen estimands: eight means (the rule equals
++  ``always`` at ``t = 1``) and five contrasts against ``never``.  Twenty-six scenario cells.
++* The outcome regression and every earlier-node regression is the pairing learner
++  :class:`CellMeansOnOutcomes`: cell means keyed on :math:`Y_{<t}` among the plan's followers
++  through ``t``.  The key omits ``W`` and ``L``, so the regression is wrong, the correction is
++  nonzero in every replicate at both fold counts, and the pairing tests something.  Saturated
++  cell means would make the in-sample correction vanish.  The key must hold :math:`Y_{<t}`
++  because a rule follower is defined by :math:`Y_{<t}` and :math:`A_{\\le t}` together.
++* The mechanisms are the generating ones (``KnownRepeatedMechanism``) with
++  ``g_bounds = G_BOUNDS``.  With known ratios ``SDR`` is consistent and its curve is exact to
++  first order (:math:`E[\\varphi_1(\\bar m, r)] = \\psi` for any :math:`\\bar m`), so the truth and
++  coverage gates are valid.  The population limit is the truth in every plan for any key.
++* Truth-gate necessity (plan L3).  The pairing learner's plug-in at ``n = 12,000`` misses the
++  truth by more than 0.25 EIF-SE in 11 of 13 cells.  The rule's two means miss by 0.15 and 0.24,
++  too small to count.  A fit that skipped the correction would fail the bias gate in the 11 cells.
++  A fast test pins all 13 gaps.
++* ``PRIMARY_N = 12,000`` is the smallest multiple of 1,000 at which the expected number of
++  unseen-cell fits over the run is at most 0.01 (:func:`expected_unseen_cell_fits`).  An unseen
++  cell makes lmtp return ``NA``.  A fast test recomputes it at the final ``PRIMARY_REPLICATES``.
++  The ``n`` rule of :mod:`tests.studies.repeated_sizing` (``n_rule_fires``) may double it, twice
++  at most, and the unseen-cell count then still holds.
++* ``PRIMARY_REPLICATES`` is :func:`tests.studies.sdr_repeated_properties.primary_replicates`
++  applied to pilot P1: the smallest multiple of 400 that meets clauses (a) to (d) of
++  :func:`tests.studies.repeated_sizing.primary_replicates` at the share
++  :data:`~tests.studies.repeated_sizing.PRIMARY_CLAUSE_SHARE`, with two implementations (the
++  lmtp rows of the later change fit the same ``R``).
++* The cleverly rows publish the first-node plug-in as ``initial_estimate``: the mean of the first
++  node's regression of the corrected chain.  It is the quantity the lmtp adapter returns beside
++  its estimate, so the parity ratio of the later change can read the correction on both sides.
++* The registered :class:`Margins` defaults apply.  Publication policy ``gated``.  A red Python
++  cell is diagnosed and fixed before a fresh declaration on fresh seeds.  No red cell is deferred.
++
++Pilot state
++-----------
++
++:data:`PILOT_STATE` is ``"placeholder"`` until pilots P1, P2 and P3 are run
++(``tests/canonical/sdr_repeated/README.md`` gives the commands).  While it is a placeholder, the
++pilot tables in :mod:`tests.studies.sdr_repeated_properties` hold declared uniform planning
++values, the sizes in this module are the rules applied to them, and a declared run is refused
++(:func:`require_recorded_pilots`).  The disposable smoke run with explicit ``--replicates`` and
++``--n`` is not a declared run.  The study stays unregistered until its artifacts and its row of
++the implementation validation grid exist.
++"""
++
++from __future__ import annotations
++
++import re
++from collections.abc import Mapping
++from typing import Any, Literal
++
++import numpy as np
++import pandas as pd
++
++from cleverly.datasets import make_longitudinal_repeated
++from cleverly.longitudinal import SDR
++from cleverly.longitudinal.regimen import (
++    Plan,
++    attach_policy_numerators,
++    resolve_plans,
++    resolve_regimens,
++)
++from cleverly.longitudinal.sdr import node_factors, partial_weights
++from tests.discrete_law_longitudinal import CellMeans
++from tests.parallel import STUDY_JOBS
++from tests.studies import ltmle_repeated_law as law
++from tests.studies.canonical_categorical_ltmle import (
++    LMTP_SOURCE_COMMIT,
++    LMTP_TARBALL_SHA256,
++    LMTP_VERSION,
++    R_BASE_IMAGE,
++)
++from tests.studies.canonical_ltmle import G_BOUNDS, regimen_rows
++from tests.studies.canonical_ltmle_repeated import (
++    COLUMNS,
++    EARLIER_LABELS,
++    ESTIMANDS,
++    GATED_LABELS,
++    HORIZONS,
++    REGIMENS,
++    TRUTH,
++    KnownRepeatedMechanism,
++    label_estimand,
++)
++from tests.studies.evidence import replication
++from tests.studies.evidence.registry import ROOT, Margins, StudyRecord
++from tests.studies.evidence.schema import REPLICATE_COLUMNS
++from tests.studies.evidence.seeds import draw_replicate, replicate_seed
++from tests.studies.ltmle_repeated_properties import (
++    ABSORBING_LABELS,
++    HISTORY_LABELS,
++    RULE_LABELS,
++    CellMeansOn,
++)
++
++#: ``"placeholder"`` while the sizes below are the rules applied to declared uniform planning
++#: values, and ``"recorded"`` once pilots P1, P2 and P3 are pinned in the properties module.
++PILOT_STATE: Literal["placeholder", "recorded"] = "placeholder"
++
++#: The smallest multiple of 1,000 whose expected unseen-cell count is at most
++#: :data:`UNSEEN_CELL_BUDGET` at the declared replicates.  A fast test re-derives it.
++PRIMARY_N = 12_000
++#: From ``sdr_repeated_properties.primary_replicates`` on the primary pilot (see the module
++#: docstring, Pilot state).  A fast test re-derives it.
++PRIMARY_REPLICATES = 2_400
++SEED = 20263401
++RESAMPLING_SEED = 2026340101
++SCENARIOS = ("repeated_folds_1", "repeated_folds_5")
++#: The folds of each scenario's fit.
++SCENARIO_FOLDS = {"repeated_folds_1": 1, "repeated_folds_5": 5}
++#: The most unseen-cell fits the run may expect.  lmtp returns ``NA`` on an unseen cell.
++UNSEEN_CELL_BUDGET = 0.01
++REFERENCE = "never"
++
++#: The primary labels, in the order of :data:`ESTIMANDS`: the thirteen unique parameters.  The
++#: rule's ``t = 1`` mean and contrast duplicate ``always``'s and are not primary cells.
++_ESTIMAND_LABEL = {label_estimand(name): name for name in (*GATED_LABELS, *EARLIER_LABELS)}
++LABELS = tuple(_ESTIMAND_LABEL[name] for name in ESTIMANDS)
++
++# ---------------------------------------------------------------------------- the property cells
++
++#: The property families and their arms.  Each arm is a suffix of ``label__arm``.
++CALIBRATION_ARMS = ("in_sample", "crossfit", "continuous")
++BOOSTER_ARM = "crossfit_boosted"
++SMALL_SAMPLE_ARMS = ("in_sample", "continuous")
++DOUBLE_ROBUSTNESS_ARMS = ("mechanism_correct", "outcome_correct", "both_wrong")
++CORRECTION_ARMS = ("corrected", "uncorrected")
++RULE_ARMS = ("declared", "reversed_rule")
++ABSORBING_ARMS = ("repeated", "absorbing_reading")
++HISTORY_FREE_ARMS = ("repeated", "history_free")
++FULL_HISTORY_ARMS = ("full_history", "markov_history")
++JOINT_LABEL = "all_reported"
++
++
++def _property_cells() -> dict[str, tuple[str, ...]]:
++    """The property cells ``sdr_repeated_properties`` publishes, by family."""
++    return {
++        "interval_calibration": (
++            *(f"{name}__in_sample" for name in LABELS),
++            *(f"{name}__crossfit" for name in GATED_LABELS),
++            *(f"{name}__continuous" for name in GATED_LABELS),
++            *(f"{name}__{BOOSTER_ARM}" for name in GATED_LABELS),
++            *(
++                f"{name}__{control}"
++                for name in LABELS
++                for control in ("shrunken_se_control", "noise_control")
++            ),
++        ),
++        "small_sample_calibration": tuple(
++            f"{name}__{arm}" for name in GATED_LABELS for arm in SMALL_SAMPLE_ARMS
++        ),
++        "double_robustness": tuple(
++            f"{name}__{arm}" for name in GATED_LABELS for arm in DOUBLE_ROBUSTNESS_ARMS
++        ),
++        "correction_necessity": tuple(
++            f"{name}__{arm}" for name in GATED_LABELS for arm in CORRECTION_ARMS
++        ),
++        "simultaneous_coverage": tuple(
++            f"{JOINT_LABEL}__{kind}" for kind in ("simultaneous_band", "pointwise_joint_control")
++        ),
++        "rule_necessity": tuple(f"{name}__{arm}" for name in RULE_LABELS for arm in RULE_ARMS),
++        "repeated_outcome_necessity": tuple(
++            f"{name}__{arm}" for name in ABSORBING_LABELS for arm in ABSORBING_ARMS
++        ),
++        "outcome_history_necessity": tuple(
++            f"{name}__{arm}" for name in HISTORY_LABELS for arm in HISTORY_FREE_ARMS
++        ),
++        "full_history_necessity": tuple(
++            f"{name}__{arm}" for name in GATED_LABELS for arm in FULL_HISTORY_ARMS
++        ),
++    }
++
++
++# ---------------------------------------------------------------------------- the record
++
++STUDY = StudyRecord(
++    name="repeated-outcome longitudinal SDR",
++    slug="longitudinal-repeated-sdr",
++    outcome_kind="repeated",
++    artifacts=ROOT / "tests" / "canonical" / "sdr_repeated",
++    document="docs/technical-reference/method-evidence/repeated-outcome-sdr.md",
++    anchor="repeated-outcome-longitudinal-sdr",
++    scenarios=dict.fromkeys(SCENARIOS, ESTIMANDS),
++    replicates=PRIMARY_REPLICATES,
++    n=PRIMARY_N,
++    seed=SEED,
++    resampling_seed=RESAMPLING_SEED,
++    margins=Margins(),
++    implementation="cleverly",
++    # The R lmtp 1.5.4 pairing runs on the owner's machine as the TRACKER Study queue item that
++    # the change registering the lmtp rows (X32b PR C, TRACKER row 12c) adds.  It does not block
++    # the merge, and that change moves this name to ``reference``.
++    pending_reference="lmtp",
++    pending_reason=(
++        "the R lmtp 1.5.4 paired runs (cf_sdr, one call per plan and horizon on the truncated "
++        "prefix, on the draws and pairing columns committed here) run on the owner's machine as "
++        "the TRACKER Study queue item of X32b PR C; that change registers them"
++    ),
++    modules=(
++        "tests/studies/canonical_sdr_repeated.py",
++        "tests/studies/sdr_repeated_properties.py",
++        "tests/studies/repeated_sizing.py",
++        # The law, the learners and the helpers the two modules import.
++        "tests/studies/ltmle_repeated_law.py",
++        "tests/studies/ltmle_repeated_properties.py",
++        "tests/studies/canonical_ltmle_repeated.py",
++        "tests/studies/canonical_ltmle.py",
++        "tests/studies/canonical_categorical_ltmle.py",
++        "tests/studies/categorical_longitudinal_common.py",
++        "tests/discrete_law_longitudinal.py",
++        "tests/discrete_law_longitudinal_multivalue.py",
++        "tests/studies/fractional_glm.py",
++        "src/cleverly/datasets/longitudinal.py",
++        "tests/studies/evidence/comparison.py",
++        "tests/studies/evidence/inference.py",
++        "tests/studies/evidence/performance.py",
++        "tests/studies/evidence/properties.py",
++        "tests/studies/evidence/property_verdicts.py",
++        "tests/studies/evidence/schema.py",
++        "tests/studies/evidence/seeds.py",
++        "tests/studies/evidence/simultaneous.py",
++    ),
++    runner_module="tests.studies.canonical_sdr_repeated",
++    properties_module="tests.studies.sdr_repeated_properties",
++    property_cells=_property_cells(),
++    calibration_efficiency_ratio=False,
++    publication_policy="gated",
++)
++
++REFERENCE_METADATA = {
++    "lmtp_version": LMTP_VERSION,
++    "lmtp_source_commit": LMTP_SOURCE_COMMIT,
++    "lmtp_tarball_sha256": LMTP_TARBALL_SHA256,
++    "r_base_image": R_BASE_IMAGE,
++    "reference_construction": (
++        "lmtp cf_sdr and theta_dr(is_sdr = TRUE), one call per plan and horizon on the panel "
++        "truncated after node h (binomial outcome Y_h, the earlier Y_s as covariates), with the "
++        "per-node ratios, shifted values and fold assignment written beside each replicate; "
++        "the outcome learner is cell means keyed on (Y_<t, A_<=t); no lmtp density ratio is "
++        "fitted"
++    ),
++}
++
++
++class PlaceholderPilotsError(RuntimeError):
++    """A declared run was requested while the pilot tables are placeholders."""
++
++
++def require_recorded_pilots(what: str) -> None:
++    """Refuse ``what`` while :data:`PILOT_STATE` is ``"placeholder"``.
++
++    A declared run draws the sizes this module and the properties module state.  While the pilot
++    tables are declared uniform planning values, those sizes are not the rules applied to a
++    pilot, and a run under them would publish verdicts that no pilot sized.
++    """
++    if PILOT_STATE != "recorded":
++        raise PlaceholderPilotsError(
++            f"{what} is refused: pilots P1, P2 and P3 have not been run, so "
++            f"{STUDY.slug} holds placeholder pilot tables "
++            "(tests/canonical/sdr_repeated/README.md gives the pilot commands)"
++        )
++
++
++# ---------------------------------------------------------------------------- the pairing learner
++
++
++class CellMeansOnOutcomes(CellMeansOn):
++    r"""``learner`` fitted on the earlier outcomes :math:`Y_{<t}` of the outcome design alone.
++
++    The pairing learner of the primary.  A repeated-outcome fit hands the regression at node
++    ``t`` the design :math:`[W, Y_1, L_2, \ldots, Y_{t-1}, L_t]`, whose width is 1, 3 or 5.  The
++    key keeps the :math:`Y` columns (positions 1, 3, ...) and drops ``W`` and ``L``.  At node 1
++    the key is empty, and the regression is the mean among the followers.  The plan's
++    followers carry no arm column, so the key :math:`(Y_{<t}, A_{\le t})` of the lmtp side reads
++    the same cell at the prediction point.
++
++    Parameters
++    ----------
++    learner : estimator
++        The learner fitted on the selected columns.
++    """
++
++    def __init__(self, learner: Any) -> None:
++        super().__init__("outcomes", learner)
++
++    @staticmethod
++    def columns(kind: str, width: int) -> list[int]:
++        """The design columns kept at ``width``: the earlier outcomes for ``"outcomes"``."""
++        if kind == "outcomes":
++            return list(range(1, width, 2))
++        return CellMeansOn.columns(kind, width)
++
++    def _select(self, X: Any) -> np.ndarray:
++        matrix = np.asarray(X, dtype=float)
++        kept = self.columns(self.kind, matrix.shape[1])
++        # A constant column carries node 1, whose key is empty.
++        return np.column_stack([np.zeros(len(matrix)), matrix[:, kept]])
++
++    def get_params(self, deep: bool = True) -> dict[str, Any]:
++        return {"learner": self.learner}
++
++    def set_params(self, **params: Any) -> CellMeansOnOutcomes:
++        if "learner" in params:
++            self.learner = params.pop("learner")
++        if params:
++            raise ValueError(f"invalid parameters: {sorted(params)}")
++        return self
++
++
++# ---------------------------------------------------------------------------- the unseen-cell rule
++
++
++def cell_masses() -> np.ndarray:
++    """The mass of every :math:`Y_{<t}` cell among the followers of a plan through ``t``.
++
++    Plans ``never``, ``always`` and the rule, nodes ``t = 2`` and ``t = 3``, on the binary law.
++    Node 1 has an empty key, so it holds no cell that a fit can miss.
++    """
++    paths = law.BINARY.paths
++    weights = paths["p"].to_numpy()
++    masses: list[float] = []
++    for plan in ("never", "always", law.RULE):
++        for time in (2, 3):
++            followed = law.followed_mask(paths, plan, time)
++            grouped = (
++                paths[followed]
++                .assign(p=weights[followed])
++                .groupby([f"Y{s}" for s in range(1, time)])["p"]
++                .sum()
++            )
++            masses.extend(grouped.to_numpy())
++    return np.array(masses)
++
++
++def expected_unseen_cell_fits(replicates: int, n: int) -> float:
++    """The expected number of fits over the run in which a cell has no follower.
++
++    The one-fold scenario fits all ``n`` rows, so a cell of mass :math:`m` is unseen with
++    probability :math:`(1 - m)^n`.  The five-fold scenario fits five training folds of
++    :math:`0.8 n` rows.  Both scenarios draw ``replicates`` fits (plan X32b, section 5.3).
++    """
++    masses = cell_masses()
++    one_fold = float(np.sum((1.0 - masses) ** n))
++    five_fold = 5.0 * float(np.sum((1.0 - masses) ** (0.8 * n)))
++    return replicates * (one_fold + five_fold)
++
++
++def minimum_primary_n(replicates: int) -> int:
++    """The smallest multiple of 1,000 with at most :data:`UNSEEN_CELL_BUDGET` expected misses."""
++    n = 1_000
++    while expected_unseen_cell_fits(replicates, n) > UNSEEN_CELL_BUDGET:
++        n += 1_000
++    return n
++
++
++# ---------------------------------------------------------------------------- the fit
++
++
++def fit_cleverly(frame: pd.DataFrame, *, folds: int, simultaneous: bool = False) -> Any:
++    """The primary fit: ``SDR`` with the pairing learner and the known mechanisms."""
++    return SDR(
++        REGIMENS,
++        reference=REFERENCE,
++        outcome_learner=CellMeansOnOutcomes(CellMeans()),
++        pseudo_learner=CellMeansOnOutcomes(CellMeans()),
++        treatment_learner=KnownRepeatedMechanism("treatment"),
++        censoring_learner=KnownRepeatedMechanism("censoring"),
++        n_folds=folds,
++        g_bounds=G_BOUNDS,
++        simultaneous=simultaneous,
++        random_state=0,
++    ).fit(frame, **COLUMNS)
++
++
++#: The primary fit, recorded in the manifest.
++CONFIGURATION = {
++    "construction": "sdr",
++    "outcome_kind": "repeated",
++    "horizon_mode": "all_prefixes",
++    "estimator": "sequentially_doubly_robust",
++    "scenario_folds": dict(SCENARIO_FOLDS),
++    "outcome_learner": "CellMeansOnOutcomes(CellMeans): cell means keyed on Y_<t",
++    "pseudo_learner": "CellMeansOnOutcomes(CellMeans): cell means keyed on Y_<t",
++    "mechanism": "known, KnownRepeatedMechanism",
++    "reference": REFERENCE,
++    "g_bounds": list(G_BOUNDS),
++    "horizons": list(HORIZONS),
++    "regimens": list(REGIMENS),
++    "labels": list(LABELS),
++    "pairing_columns": ["fold", "ratio__<plan>__<node>", "shift__<plan>__<node>__1"],
++}
++
++
++# ---------------------------------------------------------------------------- pairing columns
++
++
++def slug(label: str) -> str:
++    """The column-name form of a plan label."""
++    return re.sub(r"[^a-z0-9]+", "_", label.lower()).strip("_")
++
++
++def plans_of(result: Any) -> tuple[Plan, ...]:
++    """The fit's plans, resolved again with the mechanism's policy numerators attached."""
++    data = result.data
++    specs = resolve_regimens(
++        dict(REGIMENS), data.n_decisions, held_nodes=data.n_times if data.treatment_held else None
++    )
++    return attach_policy_numerators(resolve_plans(specs, data), result.mechanism.policy_numerators)
++
++
++def supplied_ratios(result: Any, plan: Plan) -> np.ndarray:
++    r"""``(n, T)`` per-node ratio :math:`\pi_t 1\{C_t = 1\} / (g_t c_t)` at the observed arm.
++
++    Zero where the unit leaves the plan, or the observation, at node :math:`t`.  The mechanism is
++    the fit's own, which is fold-free because it is known.
++    """
++    data = result.data
++    numerator = plan.intervention_density(data)
++    factors = node_factors(data, plan, result.mechanism)
++    observed = np.asarray(data.uncensored, dtype=bool) & (numerator > 0.0)
++    safe = np.where(factors > 0.0, factors, 1.0)
++    return np.where(observed & (factors > 0.0), numerator / safe, 0.0)
++
++
++def check_ratios(result: Any, plan: Plan, ratios: np.ndarray) -> None:
++    """The running products of ``ratios`` are the unbounded weights :math:`W_{1,s}`."""
++    data = result.data
++    numerator = plan.intervention_density(data)
++    factors = node_factors(data, plan, result.mechanism)
++    masks = plan.masks(data)
++    weights, _, binding = partial_weights(
++        numerator, factors, masks, 1, data.n_times, (np.finfo(float).tiny, 1.0)
++    )
++    if binding.any():
++        raise AssertionError(f"plan {plan.label!r}: a partial path probability is zero")
++    running = np.ones(data.n)
++    for node, weight in enumerate(weights, start=1):
++        running = running * ratios[:, node - 1]
++        following = masks.following(node)
++        if not np.allclose(running[following], weight[following], rtol=1e-12, atol=0.0):
++            raise AssertionError(
++                f"plan {plan.label!r} at node {node}: the supplied ratios are not the weights"
++            )
++
++
++def shifted_values(result: Any, plan: Plan, node: int) -> np.ndarray:
++    """The arm each unit takes at ``node`` under ``plan``, for the comparator's shifted values."""
++    if plan.policy_targets or plan.mtp_assignments or plan.policy:
++        raise AssertionError(f"plan {plan.label!r}: only a label or a rule is paired")
++    levels = np.asarray(result.data.treatment_levels[node - 1], dtype=object)
++    codes = np.nan_to_num(np.asarray(plan.values[:, node - 1], dtype=float)).astype(int)
++    return levels[codes]
++
++
++def pairing_columns(result: Any) -> dict[str, np.ndarray]:
++    """The ``ratio__`` and ``shift__`` columns of every plan, for the comparator to read."""
++    out: dict[str, np.ndarray] = {}
++    for plan in plans_of(result):
++        ratios = supplied_ratios(result, plan)
++        check_ratios(result, plan, ratios)
++        name = slug(plan.label)
++        for node in range(1, result.data.n_times + 1):
++            out[f"ratio__{name}__{node}"] = ratios[:, node - 1]
++            out[f"shift__{name}__{node}__1"] = shifted_values(result, plan, node)
++    return out
++
++
++# ---------------------------------------------------------------------------- rows
++
++
++def _first_node_mean(result: Any, plan: str, horizon: str) -> float:
++    """The mean of the first node's regression of ``plan``'s fit at ``horizon``."""
++    return float(np.mean(result.fits[f"{plan} @ t={horizon}"].steps[0].initial))
++
++
++def initials(result: Any) -> dict[str, float]:
++    """The first-node plug-in of each estimand: the mean of step one's regression.
++
++    A contrast is the difference of its two means.
++    """
++    out: dict[str, float] = {}
++    for name in ESTIMANDS:
++        if name.startswith("ey_regimen["):
++            plan, horizon = name[len("ey_regimen[") : -1].rsplit(" @ t=", 1)
++            out[name] = _first_node_mean(result, plan, horizon)
++        else:
++            comparison, horizon = name[len("ate_regimen[") : -1].rsplit(" @ t=", 1)
++            left, right = comparison.split(" vs ")
++            out[name] = _first_node_mean(result, left, horizon) - _first_node_mean(
++                result, right, horizon
++            )
++    return out
++
++
++def draw_from_seed(scenario: str, n: int, seed: int) -> tuple[pd.DataFrame, dict[str, float]]:
++    if scenario not in SCENARIO_FOLDS:
++        raise KeyError(scenario)
++    frame, _ = make_longitudinal_repeated(n=n, seed=seed, censoring=True, backend="pandas")
++    return frame, dict(TRUTH)
++
++
++def draw_scenario(scenario: str, n: int, replicate: int) -> tuple[pd.DataFrame, dict[str, float]]:
++    return draw_replicate(STUDY, draw_from_seed, scenario, n, replicate)
++
++
++def cleverly_rows(
++    result: Any,
++    truth: Mapping[str, float],
++    scenario: str,
++    replicate: int,
++    *,
++    n: int,
++) -> list[dict[str, Any]]:
++    """One replication's rows of a fitted ``result``."""
++    if scenario not in SCENARIO_FOLDS:
++        raise KeyError(scenario)
++    return regimen_rows(STUDY, result, truth, initials(result), ESTIMANDS, scenario, replicate, n=n)
++
++
++def _draw(key: tuple[str, int, int]) -> tuple[pd.DataFrame, dict[str, float]]:
++    scenario, replicate, n = key
++    return draw_scenario(scenario, n, replicate)
++
++
++def _replicate(
++    key: tuple[str, int, int], drawn: tuple[pd.DataFrame, dict[str, float]]
++) -> tuple[pd.DataFrame, list[dict[str, Any]], list[dict[str, Any]]]:
++    scenario, replicate, _ = key
++    frame, truth = drawn
++    result = fit_cleverly(frame, folds=SCENARIO_FOLDS[scenario])
++    sample = frame.copy()
++    for name, values in pairing_columns(result).items():
++        sample[name] = values
++    sample.insert(0, "row", np.arange(len(sample)))
++    sample.insert(0, "fold", result.folds.assignment)
++    sample.insert(0, "replicate", replicate)
++    sample.insert(0, "scenario", scenario)
++    truths = [
++        {"scenario": scenario, "replicate": replicate, "estimand": name, "truth": value}
++        for name, value in truth.items()
++    ]
++    return sample, truths, cleverly_rows(result, truth, scenario, replicate, n=len(frame))
++
++
++def draw_and_fit(*, replicates: int, n: int, n_jobs: int = STUDY_JOBS) -> replication.PhaseResult:
++    """Draw and fit every declared primary replication, and write the pairing columns.
++
++    The declared ``(replicates, n)`` is refused while the pilot tables are placeholders.  An
++    explicit smaller run is a smoke run and is not refused.  The sample of each replicate carries
++    the fold assignment and the pairing columns of the fit, so a failed fit leaves its replicate
++    without a sample.
++    """
++    if (replicates, n) == (PRIMARY_REPLICATES, PRIMARY_N):
++        require_recorded_pilots("the declared primary run")
++    # Replicate-major, so every scenario of one replicate is contiguous in the sample archive and
++    # the comparator's runner reads them as one group.
++    outcomes = replication.fit_primary(
++        [
++            (scenario, replicate, n)
++            for replicate in range(replicates)
++            for scenario in STUDY.scenarios
++        ],
++        _replicate,
++        draw=_draw,
++        n_jobs=n_jobs,
++        implementation=STUDY.implementation,
++        seed_of=lambda key: replicate_seed(STUDY, key[0], key[1]),
++    )
++    samples = pd.concat([sample for sample, _, _ in outcomes.kept], ignore_index=True)
++    truths = pd.DataFrame([row for _, rows, _ in outcomes.kept for row in rows])
++    estimates = pd.DataFrame([row for _, _, rows in outcomes.kept for row in rows])
++    return replication.result(
++        outcomes, estimates.loc[:, list(REPLICATE_COLUMNS)], samples=samples, truths=truths
++    )
+diff --git a/tests/studies/sdr_repeated_properties.py b/tests/studies/sdr_repeated_properties.py
+new file mode 100644
+index 00000000..2be58b55
+--- /dev/null
++++ b/tests/studies/sdr_repeated_properties.py
+@@ -0,0 +1,1475 @@
++r"""Independent repeated-sampling properties of repeated-outcome ``SDR`` (X32b, PR B).
++
++Every binary family samples :func:`cleverly.datasets.make_longitudinal_repeated` on its own
++stream ``stream_seed(STUDY, "property_sample", family, configuration, replicate)``.  The
++continuous arm samples :data:`~tests.studies.ltmle_repeated_law.CONTINUOUS`.  Every truth and
++every control limit comes from :mod:`tests.studies.ltmle_repeated_law`.  The labels are the X32a
++labels: ``never_t3`` is the mean of ``Y_3`` under never treat, and ``rule_vs_never_t3`` is the
++rule's contrast with ``never``.  The five ``*_t3`` labels are the gated labels.
++
++The ``SDR`` limit
++-----------------
++
++With the mechanisms correct, ``SDR`` converges to the truth whatever the regression is (Díaz
++et al. 2023, Lemma 4).  With the regression correct, it converges to the truth whatever the
++mechanism is.  With both wrong, it converges to
++:meth:`~tests.studies.ltmle_repeated_law.RepeatedOutcomeLaw.sdr_limit`.  An in-sample fit with
++a saturated regression has a vanishing correction on seen cells, so the in-sample cells test
++the plug-in and the mechanism terms.  The ``double_robustness`` and ``correction_necessity``
++families use a regression on ``W`` alone, whose correction is nonzero.
++
++Declared before any run
++-----------------------
++
++==============================  =========================================================
++family and cells                what is fitted, replications and size
++==============================  =========================================================
++C1 ``interval_calibration``     ``*__in_sample`` for all thirteen labels: one fold,
++                                :class:`~tests.studies.ltmle_repeated_properties.
++                                CellMeansBackoff` for the outcome and pseudo-outcome
++                                regressions, GLM mechanisms, ``simultaneous=True``.
++                                ``n = 8,000``, :data:`CALIBRATION_REPLICATES`.  The
++                                derived ``shrunken_se_control`` and ``noise_control`` arms
++                                read these rows (twenty-six controls)
++C3 ``interval_calibration``     ``*_t3__crossfit``: C1 at five folds, five labels
++C6 ``interval_calibration``     ``*_t3__continuous``: the three-value law
++                                :data:`~tests.studies.ltmle_repeated_law.CONTINUOUS`,
++                                ``q_bounds = (0, 1)``, in sample, five labels, ``n =``
++                                :data:`CONTINUOUS_N`
++C5 ``interval_calibration``     ``*_t3__crossfit_boosted``: five folds, a shallow
++                                regularized booster for both regressions.  Gated one-sided
++                                (plan 5.6): the SE ratio's 99% lower bound is at least the
++                                lower band end, and so is the coverage interval's lower
++                                end.  The two-sided result is the ``two_sided_passed``
++                                column
++C4 ``simultaneous_coverage``    ``all_reported``: the default band of the C1 fits over all
++                                fifteen reported parameters, and its pointwise control
++``small_sample_calibration``    C1 and C6 refitted at ``n = 2,000``, five labels.  Role
++                                ``diagnostic``.  2,000 replications
++C2 ``double_robustness``        Five ``*_t3`` labels, ``n = 2,000``.  ``mechanism_correct``:
++                                a ``W``-only regression, GLM mechanisms.
++                                ``outcome_correct``: :class:`CellMeansBackoff` with
++                                ``W``-only mechanisms.  ``both_wrong``: the ``W``-only
++                                regression with intercept mechanisms, a control whose limit
++                                is :data:`BOTH_WRONG_LIMIT`
++``correction_necessity``        Five ``*_t3`` labels, ``n = 2,000``.  Positive: the
++                                ``mechanism_correct`` fit.  Control: the same sequential
++                                regression with no correction, written without cleverly
++                                (:func:`uncorrected`).  Its limit is :data:`PLUG_IN_LIMIT`
++C7 ``rule_necessity``           ``rule_t{2,3}``, ``n = 2,000``: the declared rule against
++                                the reversed rule
++N1 ``repeated_outcome_necessity``  ``{never,always,rule}_t{2,3}__repeated`` against
++                                ``__absorbing_reading``, an end-of-study ``SDR`` fit of
++                                :math:`\max_{s \le h} Y_s`.  ``n`` is :data:`ABSORBING_N`.
++                                The ``n`` rule applies
++N2 ``outcome_history_necessity``  ``{never,always,always_vs_never}_t3__repeated`` against
++                                ``__history_free``, an end-of-study fit with every
++                                ``Y_s`` left out of every history.  ``n`` is
++                                :data:`HISTORY_FREE_N`
++N3 ``full_history_necessity``   Five ``*_t3`` labels, ``n =`` :data:`FULL_HISTORY_N`.
++                                Intercept mechanisms.  Positive: full-history
++                                :class:`CellMeansBackoff`.  Control: the Markov history
++                                ``[W, Y_{t-1}, L_t]``, whose limit is :data:`MARKOV_LIMIT`
++==============================  =========================================================
++
++There is no mixed sequential-DR family.  ``SDR`` and ``LTMLE`` differ by at most 0.34 EIF-SE at
++``n = 2,000`` on this law in such patterns, so the family would measure nothing.  The exact
++witness E2b records Lemma 4 at a mixed pattern.
++
++Gating, declared before any run:
++
++* the SE-ratio band and the coverage band gate every C1 cell at every horizon.  The C3 and C6
++  arms gate the ``t = 3`` labels.  C5 gates one-sided;
++* every other positive cell answers to its family's bias rule, and each control to the opposite
++  direction of the same instrument.  A control also answers to its own limit;
++* a red row is diagnosed.  A defect is fixed, and a finite-sample shortfall gets the ``n`` that a
++  pilot shows removes it.  Either change is re-declared and re-run on fresh seeds.
++
++Sizes
++-----
++
++Every size is a rule of :mod:`tests.studies.repeated_sizing` applied to a pilot table of this
++module.  The pilots draw from ``stream_seed(STUDY, "pilot", ...)``, which no published cell
++reads.
++
++=========================  ===========  ====================================================
++pilot                      draws        sets
++=========================  ===========  ====================================================
++P1 primary, two scenarios  2,000 each   the primary ``n`` rule and ``PRIMARY_REPLICATES``
++P2 C1, C3, C5, C6 (and C4) 8,000 each   ``CALIBRATION_REPLICATES`` or the cap, the C6 rule
++P3 every property family   2,000 each   each family's size, and the N1 ``n`` rule
++=========================  ===========  ====================================================
++
++The union bound gives the discrimination checks 0.001 and each of the three sized instruments
++:math:`d = 0.049 / 3`.  The calibration instrument has five terms: C1, C3, C5, C6 and C4.  The
++property instrument has six families.  The study fails with probability at most 0.05.
++
++While :data:`~tests.studies.canonical_sdr_repeated.PILOT_STATE` is ``"placeholder"``, the
++tables below hold declared uniform planning values (SE ratio 1, standardized bias 0, coverage
++0.95), and the sizes are the rules applied to them.  They are planning sizes, not results.  A
++declared run is refused.  The pilot driver (``tests/canonical/sdr_repeated/pilot.py``) writes
++the pilot rows in resumable parts, and :func:`summarize_primary_pilot`,
++:func:`summarize_calibration_pilot` and :func:`summarize_property_pilot` turn them into these
++tables.
++"""
++
++from __future__ import annotations
++
++import functools
++import time
++import warnings
++from collections.abc import Mapping, Sequence
++from typing import Any
++
++import numpy as np
++import pandas as pd
++from scipy.stats import norm
++from sklearn.dummy import DummyClassifier
++
++from cleverly.datasets import make_longitudinal_repeated
++from cleverly.longitudinal import SDR, DynamicRegimen
++from cleverly.utils.parallel import map_parallel
++from tests.discrete_law_longitudinal import CellMeans
++from tests.parallel import STUDY_JOBS
++from tests.studies import ltmle_repeated_law as law
++from tests.studies import repeated_sizing as sizing
++from tests.studies.canonical_ltmle import G_BOUNDS
++from tests.studies.canonical_ltmle_repeated import (
++    COLUMNS,
++    GATED_LABELS,
++    RULE_LABEL,
++    label_estimand,
++    treat_after,
++)
++from tests.studies.canonical_sdr_repeated import (
++    ABSORBING_ARMS,
++    BOOSTER_ARM,
++    CORRECTION_ARMS,
++    DOUBLE_ROBUSTNESS_ARMS,
++    FULL_HISTORY_ARMS,
++    HISTORY_FREE_ARMS,
++    JOINT_LABEL,
++    LABELS,
++    PRIMARY_N,
++    RULE_ARMS,
++    SCENARIO_FOLDS,
++    SCENARIOS,
++    SMALL_SAMPLE_ARMS,
++    STUDY,
++    fit_cleverly,
++    require_recorded_pilots,
++)
++from tests.studies.evidence.properties import (
++    REPLICATE_COLUMNS,
++    control_row,
++    replicate_row,
++    se_ratio_interval,
++    summary_interval,
++)
++from tests.studies.evidence.property_verdicts import (
++    DIAGNOSTIC_ROLE,
++    alternative_target_necessity_verdicts,
++    alternative_target_verdicts,
++    apply_shared_verdicts,
++    calibration_controls,
++    calibration_verdicts,
++    finish,
++    simultaneous_coverage_verdicts,
++)
++from tests.studies.evidence.seeds import stream_seed
++from tests.studies.evidence.simultaneous import joint_coverage_rows
++from tests.studies.fractional_glm import QuasiBinomialGLM
++from tests.studies.ltmle_repeated_properties import (
++    ABSORBING_LABELS,
++    ABSORBING_LIMIT,
++    CONTINUOUS_TRUTH,
++    HISTORY_FREE_LIMIT,
++    HISTORY_LABELS,
++    REVERSED,
++    REVERSED_TRUTH,
++    RULE_LABELS,
++    TRUTH,
++    BaselineOnly,
++    CellMeansBackoff,
++    CellMeansOn,
++    booster,
++    label_parts,
++    plug_in,
++    regimens,
++)
++
++MARGINS = STUDY.margins
++N = 2_000
++#: The sample size of the in-sample, cross-fit and booster ``interval_calibration`` arms.
++CALIBRATION_N = 8_000
++#: The sample size of the C6 arm (``continuous``).  It is declared apart from
++#: :data:`CALIBRATION_N`, so the C6 ``n`` rule doubles this size alone.
++CONTINUOUS_N = 8_000
++#: The sample size of N1, which the ``n`` rule may double, twice at most.
++ABSORBING_N = 8_000
++#: The sample size of N2.
++HISTORY_FREE_N = 2_000
++#: The sample size of N3.
++FULL_HISTORY_N = 8_000
++#: The reported arm draws this many replications.
++SMALL_SAMPLE_REPLICATES = 2_000
++FOLDS = 5
++SHRUNKEN_SE_FACTOR = 0.70
++#: The least paired displacement of a necessity family, in the positive arm's empirical
++#: standard deviations: the standardized-bias margin.
++NECESSITY_DISPLACEMENT = 0.25
++#: The least move the correction must make, in the corrected arm's empirical standard
++#: deviations, before ``correction_necessity`` calls the correction load bearing.
++CORRECTION_DISPLACEMENT = 0.25
++CRITICAL = float(norm.ppf(1.0 - MARGINS.alpha / 2.0))
++#: The families that the property instrument sizes: its union-bound terms.
++PROPERTY_FAMILIES = (
++    "double_robustness",
++    "correction_necessity",
++    "rule_necessity",
++    "repeated_outcome_necessity",
++    "outcome_history_necessity",
++    "full_history_necessity",
++)
++#: The share of the C6 ``n`` rule: one of the five ``SDR`` calibration terms.
++C6_SHARE = 1.0 - sizing.SIZED_FAIL / sizing.SDR_CALIBRATION_TERMS
++#: The configurations whose outcome regression reads ``W`` alone.
++BASELINE_Q = frozenset({"mechanism_correct", "both_wrong"})
++#: The configurations whose mechanisms are intercept only.
++INTERCEPT_G = frozenset({"both_wrong", "full_history", "markov_history"})
++
++# ---------------------------------------------------------------------------- declared sizes
++#
++# Each size is the rule applied to the placeholder pilot tables of the section "pilot tables"
++# below, until the pilots are recorded.  A fast test re-derives every one of them.
++
++#: ``calibration_size`` on P2 (``CALIBRATION_BUDGET_MET`` is False when the rule reached the cap).
++CALIBRATION_REPLICATES = 4_000
++CALIBRATION_BUDGET_MET = True
++#: ``property_replicates`` on P3 at the share ``family_share(6)``.
++DOUBLE_ROBUST_REPLICATES = 800
++CORRECTION_REPLICATES = 800
++RULE_REPLICATES = 800
++ABSORBING_REPLICATES = 800
++HISTORY_FREE_REPLICATES = 800
++FULL_HISTORY_REPLICATES = 800
++BOOSTER_REPLICATES = CALIBRATION_REPLICATES
++
++# ---------------------------------------------------------------------------- label limits
++
++
++def _sdr_value(
++    name: str, q: str, g: str, *, plug: bool = False, model: law.RepeatedOutcomeLaw = law.BINARY
++) -> float:
++    """A label's ``SDR`` limit on ``model``: a mean, or the contrast of two means.
++
++    ``q`` is the history of every regression and ``g`` the mechanism, both at every node.  With
++    ``plug`` the limit is that of the sequential regression with no correction.
++    """
++    plan, reference, horizon = label_parts(name)
++
++    def mean(which: str) -> float:
++        if plug:
++            return float(model.sdr_plug_in_limit(which, horizon, q))
++        return float(model.sdr_limit(which, horizon, [q] * horizon, [g] * horizon))
++
++    value = mean(plan)
++    if reference is not None:
++        value -= mean(reference)
++    return value
++
++
++def efficiency_sd(model: law.RepeatedOutcomeLaw, name: str) -> float:
++    """The standard deviation of the efficient influence curve of a label."""
++    plan, reference, horizon = label_parts(name)
++    return float(model.eif_sd(plan, horizon, reference=reference))
++
++
++#: The limit of the single-fold fit with a ``W`` regression and intercept mechanisms: the
++#: ``both_wrong`` control.
++BOTH_WRONG_LIMIT = {name: _sdr_value(name, "baseline", "intercept") for name in GATED_LABELS}
++#: The limit of the sequential regression on ``W`` with no correction: the ``uncorrected``
++#: control of ``correction_necessity``.
++PLUG_IN_LIMIT = {name: _sdr_value(name, "baseline", "true", plug=True) for name in GATED_LABELS}
++#: The limit of the fit with a Markov regression and intercept mechanisms: the N3 control.
++MARKOV_LIMIT = {name: _sdr_value(name, "markov", "intercept") for name in GATED_LABELS}
++#: The efficient influence curve's standard deviation of each label.  It scales the noise
++#: control.  The study claims no efficiency, so no efficiency band reads it.
++EFFICIENCY_SD = {name: efficiency_sd(law.BINARY, name) for name in LABELS}
++
++# ---------------------------------------------------------------------------- learners
++
++
++def _learners(configuration: str) -> tuple[Any, Any, Any, Any]:
++    """``(outcome, pseudo, treatment, censoring)`` learners of a configuration."""
++    if configuration == BOOSTER_ARM:
++        q, pseudo = booster("classifier"), booster("regressor")
++    elif configuration in BASELINE_Q:
++        q, pseudo = CellMeansOn("baseline", CellMeans()), CellMeansOn("baseline", CellMeans())
++    elif configuration == "markov_history":
++        q = CellMeansOn("markov", CellMeansBackoff())
++        pseudo = CellMeansOn("markov", CellMeansBackoff())
++    else:
++        q, pseudo = CellMeansBackoff(), CellMeansBackoff()
++    if configuration in INTERCEPT_G:
++        g, c = DummyClassifier(strategy="prior"), DummyClassifier(strategy="prior")
++    elif configuration == "outcome_correct":
++        g, c = BaselineOnly(QuasiBinomialGLM()), BaselineOnly(QuasiBinomialGLM())
++    else:
++        g, c = QuasiBinomialGLM(), QuasiBinomialGLM()
++    return q, pseudo, g, c
++
++
++def fit(
++    frame: pd.DataFrame,
++    configuration: str = "in_sample",
++    *,
++    simultaneous: bool = False,
++    reversed_rule: bool = False,
++) -> Any:
++    """The repeated-outcome fit of one configuration."""
++    q, pseudo, g, c = _learners(configuration)
++    folds = FOLDS if configuration in {"crossfit", BOOSTER_ARM} else 1
++    return SDR(
++        regimens(reversed_rule=reversed_rule),
++        reference="never",
++        outcome_learner=q,
++        pseudo_learner=pseudo,
++        treatment_learner=g,
++        censoring_learner=c,
++        n_folds=folds,
++        g_bounds=G_BOUNDS,
++        q_bounds=(0.0, 1.0) if configuration == "continuous" else None,
++        simultaneous=simultaneous,
++        random_state=0,
++    ).fit(frame, **COLUMNS)
++
++
++def absorbing_fit(frame: pd.DataFrame, horizon: int) -> Any:
++    r"""The N1 control: an end-of-study fit of :math:`\max_{s \le h} Y_s` at ``horizon``.
++
++    The earlier outcomes stay in the history, so the mechanisms read what the repeated fit
++    reads.  Only the outcome is the absorbing reading.  The GLM mechanisms are correct, so by
++    Lemma 4 the limit is the absorbing g-formula whatever the regression is.
++    """
++    panel = frame.copy()
++    outcomes = panel[[f"Y{s}" for s in range(1, horizon + 1)]]
++    panel["M"] = outcomes.max(axis=1, skipna=False)
++    q, pseudo, g, c = _learners("in_sample")
++    plans = {
++        "never": 0,
++        "always": 1,
++        RULE_LABEL: DynamicRegimen(
++            RULE_LABEL,
++            (1, *(treat_after(f"Y{s}") for s in range(1, horizon))),
++            rule_kind="known",
++        ),
++    }
++    blocks: list[list[str]] = [[], *([f"Y{s - 1}", f"L{s}"] for s in range(2, horizon + 1))]
++    return SDR(
++        plans,
++        reference="never",
++        outcome_learner=q,
++        pseudo_learner=pseudo,
++        treatment_learner=g,
++        censoring_learner=c,
++        n_folds=1,
++        g_bounds=G_BOUNDS,
++        simultaneous=False,
++        random_state=0,
++    ).fit(
++        panel,
++        outcome="M",
++        treatment=[f"A{s}" for s in range(1, horizon + 1)],
++        baseline=["W"],
++        time_varying=blocks,
++        censoring=[f"C{s}" for s in range(1, horizon + 1)],
++    )
++
++
++def history_free_fit(frame: pd.DataFrame, horizon: int = 3) -> Any:
++    """The N2 control: an end-of-study fit of ``Y_h`` with no ``Y_s`` in any history.
++
++    Saturated cell-mean regressions on ``[W, L_2, ..., L_t]`` are correct for that coarser
++    history, so by Lemma 4 the fit converges to its coarse g-formula whatever the mechanisms.
++    """
++    _, _, g, c = _learners("in_sample")
++    return SDR(
++        {"never": 0, "always": 1},
++        reference="never",
++        outcome_learner=CellMeans(),
++        pseudo_learner=CellMeans(),
++        treatment_learner=g,
++        censoring_learner=c,
++        n_folds=1,
++        g_bounds=G_BOUNDS,
++        simultaneous=False,
++        random_state=0,
++    ).fit(
++        frame,
++        outcome=f"Y{horizon}",
++        treatment=[f"A{s}" for s in range(1, horizon + 1)],
++        baseline=["W"],
++        time_varying=[[], *([f"L{s}"] for s in range(2, horizon + 1))],
++        censoring=[f"C{s}" for s in range(1, horizon + 1)],
++    )
++
++
++def _end_of_study_name(label: str) -> str:
++    """The name an end-of-study fit reports for a label: the horizon leaves the bracket."""
++    return label_estimand(label).rsplit(" @ t=", 1)[0] + "]"
++
++
++# ---------------------------------------------------------------------------- plug-in
++
++
++def uncorrected(frame: pd.DataFrame, label: str) -> float:
++    """The ``correction_necessity`` control: the plug-in of a label, or of its contrast.
++
++    The sequential regression on ``W`` among the followers, carried back with no correction,
++    written with ``numpy`` and ``pandas`` alone and not by calling the estimator with the
++    correction disabled, so the control is not a statement about a branch of the code it
++    audits.
++    """
++    plan, reference, horizon = label_parts(label)
++    value = plug_in(frame, plan, horizon)
++    if reference is not None:
++        value -= plug_in(frame, reference, horizon)
++    return value
++
++
++# ---------------------------------------------------------------------------- rows
++
++
++def sample(configuration: str, seed: int, n: int = N) -> pd.DataFrame:
++    """One draw of size ``n`` of the law a configuration reads."""
++    if configuration == "continuous":
++        return law.CONTINUOUS.sample(n, seed)
++    frame, _ = make_longitudinal_repeated(n=n, seed=seed, censoring=True, backend="pandas")
++    return frame
++
++
++def family_n(family: str) -> int:
++    """The sample size a property family draws (the C6 arm: see :func:`fit_n`)."""
++    if family in {"interval_calibration"}:
++        return CALIBRATION_N
++    if family == "repeated_outcome_necessity":
++        return ABSORBING_N
++    if family == "outcome_history_necessity":
++        return HISTORY_FREE_N
++    if family == "full_history_necessity":
++        return FULL_HISTORY_N
++    return N
++
++
++def fit_n(family: str, configuration: str) -> int:
++    """The sample size of one fit set: the C6 arm has its own size."""
++    if family == "interval_calibration" and configuration == "continuous":
++        return CONTINUOUS_N
++    return family_n(family)
++
++
++def _row(
++    family: str,
++    cell: str,
++    role: str,
++    replicate: int,
++    requested: int,
++    truth: float,
++    estimate: Any,
++    n: int,
++) -> dict[str, Any]:
++    return replicate_row(
++        property_name=family,
++        cell=cell,
++        role=role,
++        replicate=replicate,
++        n=n,
++        requested=requested,
++        truth=truth,
++        estimate=estimate,
++        alpha=MARGINS.alpha,
++    )
++
++
++def _paired(
++    family: str,
++    labels: Sequence[str],
++    arms: tuple[str, str],
++    replicate: int,
++    requested: int,
++    n: int,
++    positive: Any,
++    control: Any,
++) -> list[dict[str, Any]]:
++    """The positive and control rows of a paired family, both read at the true value."""
++    rows: list[dict[str, Any]] = []
++    for label in labels:
++        name = label_estimand(label)
++        truth = TRUTH[name]
++        rows.append(
++            _row(
++                family,
++                f"{label}__{arms[0]}",
++                "positive",
++                replicate,
++                requested,
++                truth,
++                positive[name],
++                n,
++            )
++        )
++        rows.append(
++            _row(
++                family,
++                f"{label}__{arms[1]}",
++                "control",
++                replicate,
++                requested,
++                truth,
++                control[name],
++                n,
++            )
++        )
++    return rows
++
++
++def _replication(payload: tuple[str, str, int, int, int, int]) -> list[dict[str, Any]]:
++    family, configuration, replicate, requested, seed, n = payload
++    frame = sample(configuration, seed, n)
++    rows: list[dict[str, Any]] = []
++    if family in {"interval_calibration", "small_sample_calibration"}:
++        calibration = family == "interval_calibration"
++        joint = calibration and configuration == "in_sample"
++        result = fit(frame, configuration, simultaneous=joint)
++        continuous = configuration == "continuous"
++        labels = LABELS if joint else GATED_LABELS
++        role = "positive" if calibration else DIAGNOSTIC_ROLE
++        for name in labels:
++            truth = CONTINUOUS_TRUTH[name] if continuous else TRUTH[label_estimand(name)]
++            rows.append(
++                _row(
++                    family,
++                    f"{name}__{configuration}",
++                    role,
++                    replicate,
++                    requested,
++                    truth,
++                    result[label_estimand(name)],
++                    n,
++                )
++            )
++        if joint:
++            rows.extend(
++                joint_coverage_rows(
++                    result,
++                    {name: TRUTH[name] for name in result.estimates},
++                    tuple(result.estimates),
++                    label=JOINT_LABEL,
++                    replicate=replicate,
++                    n=n,
++                    requested=requested,
++                    pointwise_critical=CRITICAL,
++                )
++            )
++        return rows
++    if family == "double_robustness":
++        result = fit(frame, configuration)
++        role = "control" if configuration == "both_wrong" else "positive"
++        for name in GATED_LABELS:
++            estimand = label_estimand(name)
++            rows.append(
++                _row(
++                    family,
++                    f"{name}__{configuration}",
++                    role,
++                    replicate,
++                    requested,
++                    TRUTH[estimand],
++                    result[estimand],
++                    n,
++                )
++            )
++        return rows
++    if family == "correction_necessity":
++        result = fit(frame, "mechanism_correct")
++        corrected, control_arm = CORRECTION_ARMS
++        for name in GATED_LABELS:
++            estimand = label_estimand(name)
++            rows.append(
++                _row(
++                    family,
++                    f"{name}__{corrected}",
++                    "positive",
++                    replicate,
++                    requested,
++                    TRUTH[estimand],
++                    result[estimand],
++                    n,
++                )
++            )
++            # The plug-in has no influence curve of its own, so the row carries the corrected
++            # fit's standard error and the family gates on bias alone.
++            rows.append(
++                control_row(
++                    property_name=family,
++                    cell=f"{name}__{control_arm}",
++                    replicate=replicate,
++                    n=n,
++                    requested=requested,
++                    truth=TRUTH[estimand],
++                    estimate=uncorrected(frame, name),
++                    standard_error=float(result[estimand].std_error),
++                    critical=CRITICAL,
++                )
++            )
++        return rows
++    if family == "rule_necessity":
++        result = fit(frame, reversed_rule=True)
++        for name in RULE_LABELS:
++            estimand = label_estimand(name)
++            reversed_name = estimand.replace(RULE_LABEL, REVERSED)
++            for arm, source, role in (
++                (RULE_ARMS[0], result[estimand], "positive"),
++                (RULE_ARMS[1], result[reversed_name], "control"),
++            ):
++                rows.append(
++                    _row(
++                        family,
++                        f"{name}__{arm}",
++                        role,
++                        replicate,
++                        requested,
++                        TRUTH[estimand],
++                        source,
++                        n,
++                    )
++                )
++        return rows
++    if family == "repeated_outcome_necessity":
++        result = fit(frame)
++        controls = {horizon: absorbing_fit(frame, horizon) for horizon in (2, 3)}
++        for name in ABSORBING_LABELS:
++            estimand = label_estimand(name)
++            horizon = label_parts(name)[2]
++            for arm, source, role in (
++                (ABSORBING_ARMS[0], result[estimand], "positive"),
++                (ABSORBING_ARMS[1], controls[horizon][_end_of_study_name(name)], "control"),
++            ):
++                rows.append(
++                    _row(
++                        family,
++                        f"{name}__{arm}",
++                        role,
++                        replicate,
++                        requested,
++                        TRUTH[estimand],
++                        source,
++                        n,
++                    )
++                )
++        return rows
++    if family == "outcome_history_necessity":
++        result = fit(frame)
++        control = history_free_fit(frame)
++        for name in HISTORY_LABELS:
++            estimand = label_estimand(name)
++            for arm, source, role in (
++                (HISTORY_FREE_ARMS[0], result[estimand], "positive"),
++                (HISTORY_FREE_ARMS[1], control[_end_of_study_name(name)], "control"),
++            ):
++                rows.append(
++                    _row(
++                        family,
++                        f"{name}__{arm}",
++                        role,
++                        replicate,
++                        requested,
++                        TRUTH[estimand],
++                        source,
++                        n,
++                    )
++                )
++        return rows
++    if family == "full_history_necessity":
++        return _paired(
++            family,
++            GATED_LABELS,
++            FULL_HISTORY_ARMS,
++            replicate,
++            requested,
++            n,
++            fit(frame, "full_history"),
++            fit(frame, "markov_history"),
++        )
++    raise KeyError(family)
++
++
++#: Every fit set: ``(family, configuration, replications)``.
++FIT_SETS: tuple[tuple[str, str, int], ...] = (
++    ("interval_calibration", "in_sample", CALIBRATION_REPLICATES),
++    ("interval_calibration", "crossfit", CALIBRATION_REPLICATES),
++    ("interval_calibration", "continuous", CALIBRATION_REPLICATES),
++    ("interval_calibration", BOOSTER_ARM, BOOSTER_REPLICATES),
++    *(("small_sample_calibration", arm, SMALL_SAMPLE_REPLICATES) for arm in SMALL_SAMPLE_ARMS),
++    *(("double_robustness", arm, DOUBLE_ROBUST_REPLICATES) for arm in DOUBLE_ROBUSTNESS_ARMS),
++    ("correction_necessity", "paired", CORRECTION_REPLICATES),
++    ("rule_necessity", "paired", RULE_REPLICATES),
++    ("repeated_outcome_necessity", "paired", ABSORBING_REPLICATES),
++    ("outcome_history_necessity", "paired", HISTORY_FREE_REPLICATES),
++    ("full_history_necessity", "paired", FULL_HISTORY_REPLICATES),
++)
++
++
++def _payloads(
++    fit_sets: tuple[tuple[str, str, int], ...] = FIT_SETS,
++) -> list[tuple[tuple[str, str, int, int, int, int]]]:
++    payloads = []
++    for family, configuration, replicates in fit_sets:
++        for replicate in range(replicates):
++            seed = stream_seed(STUDY, "property_sample", family, configuration, replicate)
++            payloads.append(
++                (
++                    (
++                        family,
++                        configuration,
++                        replicate,
++                        replicates,
++                        seed,
++                        fit_n(family, configuration),
++                    ),
++                )
++            )
++    return payloads
++
++
++def assemble_property_rows(outcomes: Sequence[Sequence[Mapping[str, Any]]]) -> pd.DataFrame:
++    """The property rows of every fit set, with the derived calibration controls.
++
++    ``outcomes`` is the list of :func:`_replication` results, in the order of :func:`_payloads`.
++    A pure function of the rows, so the pilot and the smoke run assemble the same way.
++    """
++    rows = pd.DataFrame([row for result in outcomes for row in result])
++    rows = pd.concat(
++        [
++            rows,
++            calibration_controls(
++                rows,
++                STUDY,
++                labels=LABELS,
++                efficiency_bounds=EFFICIENCY_SD,
++                calibration_n=CALIBRATION_N,
++                shrunken_se_factor=SHRUNKEN_SE_FACTOR,
++                critical=CRITICAL,
++                positive_suffix="in_sample",
++            ),
++        ],
++        ignore_index=True,
++    )
++    return rows.loc[:, list(REPLICATE_COLUMNS)].sort_values(
++        ["property", "cell", "replicate"], ignore_index=True
++    )
++
++
++def generate_property_rows(*, n_jobs: int = STUDY_JOBS) -> pd.DataFrame:
++    """The declared property study.  Refused while the pilot tables are placeholders."""
++    require_recorded_pilots("the declared property run")
++    return assemble_property_rows(map_parallel(_replication, _payloads(), n_jobs=n_jobs))
++
++
++# ---------------------------------------------------------------------------- verdicts
++
++#: The calibration family reported beside its SE-ratio interval and gated by nothing.
++REPORTED_CALIBRATION = ("small_sample_calibration",)
++#: The arms whose cells keep the two-sided rule ``apply_shared_verdicts`` wrote, apart from the
++#: booster arm, which reads the one-sided rule.
++TWO_SIDED_ARMS = ("crossfit", "continuous")
++
++
++def _calibration_report(summary: pd.DataFrame, rows: pd.DataFrame, name: str) -> None:
++    """Publish a reported family's SE-ratio interval beside its coverage, gated by nothing."""
++    family = summary["property"] == name
++    for index in summary.index[family]:
++        cell = str(summary.loc[index, "cell"])
++        group = rows.loc[(rows["property"] == name) & (rows["cell"] == cell)]
++        interval = se_ratio_interval(
++            group,
++            replicates=MARGINS.bootstrap_replicates,
++            confidence_level=MARGINS.confidence_level,
++            seed=stream_seed(STUDY, name, cell),
++        )
++        summary.loc[index, "se_ratio_ci_lower"] = interval.low
++        summary.loc[index, "se_ratio_ci_upper"] = interval.high
++    summary.loc[family, "passed"] = True
++    summary.loc[family, "property_passed"] = True
++
++
++def one_sided_calibration_verdicts(summary: pd.DataFrame) -> None:
++    """The C5 rule (plan 5.6): the lower ends of both bands, and the two-sided result beside it.
++
++    With correct parametric mechanisms and a regression that converges to a wrong limit, the
++    Wald variance reads :math:`\\mathrm{Var}\\,\\varphi(\\bar m, r)`, which is at least the true
++    variance.  The interval is asymptotically conservative, so the study gates the lower half of
++    the band only.  ``two_sided_passed`` keeps the verdict that the two-sided band gives.
++    """
++    boosted = (summary["property"] == "interval_calibration") & summary["cell"].str.endswith(
++        f"__{BOOSTER_ARM}"
++    )
++    # An object column takes booleans beside the missing values of the other arms.
++    summary["two_sided_passed"] = summary["two_sided_passed"].astype(object)
++    for index in summary.index[boosted]:
++        ratio = summary_interval(summary, index, "se_ratio")
++        coverage = summary_interval(summary, index, "coverage")
++        summary.loc[index, "two_sided_passed"] = bool(summary.loc[index, "passed"])
++        summary.loc[index, "passed"] = bool(
++            ratio.low >= MARGINS.calibration_se_ratio[0]
++            and coverage.low >= MARGINS.calibration_coverage[0]
++        )
++
++
++def summarize_properties(rows: pd.DataFrame) -> pd.DataFrame:
++    summary, rates = apply_shared_verdicts(
++        rows,
++        STUDY,
++        extra_columns=("necessity_displacement", "correction_displacement", "two_sided_passed"),
++        rate_labels=(),
++    )
++    # The C1 arm and its two derived controls read the instrument's rule for each kind.  The
++    # C3 and C6 arms keep the two-sided rule ``apply_shared_verdicts`` wrote, which is the same
++    # rule.  The booster arm reads the one-sided rule below.
++    primary = (summary["property"] == "interval_calibration") & ~summary["cell"].str.endswith(
++        tuple(f"__{arm}" for arm in (*TWO_SIDED_ARMS, BOOSTER_ARM))
++    )
++    subset = summary.loc[primary].copy()
++    calibration_verdicts(subset, margins=MARGINS, positive_suffix="in_sample")
++    summary.loc[subset.index, "passed"] = subset["passed"]
++    one_sided_calibration_verdicts(summary)
++
++    for name in REPORTED_CALIBRATION:
++        _calibration_report(summary, rows, name)
++    simultaneous_coverage_verdicts(summary, margins=MARGINS)
++
++    # ``both_wrong`` reads its exact limit: the fit differs from the truth, and the limit says
++    # by how much.  ``apply_shared_verdicts`` wrote the family's own verdicts.
++    alternative_target_verdicts(
++        summary,
++        rows,
++        STUDY,
++        family="double_robustness",
++        alternative_truths={f"{name}__both_wrong": BOTH_WRONG_LIMIT[name] for name in GATED_LABELS},
++    )
++    for family, labels, arms, limits, column, threshold in (
++        (
++            "correction_necessity",
++            GATED_LABELS,
++            CORRECTION_ARMS,
++            PLUG_IN_LIMIT,
++            "correction_displacement",
++            CORRECTION_DISPLACEMENT,
++        ),
++        ("rule_necessity", RULE_LABELS, RULE_ARMS, REVERSED_TRUTH, None, NECESSITY_DISPLACEMENT),
++        (
++            "repeated_outcome_necessity",
++            ABSORBING_LABELS,
++            ABSORBING_ARMS,
++            ABSORBING_LIMIT,
++            None,
++            NECESSITY_DISPLACEMENT,
++        ),
++        (
++            "outcome_history_necessity",
++            HISTORY_LABELS,
++            HISTORY_FREE_ARMS,
++            HISTORY_FREE_LIMIT,
++            None,
++            NECESSITY_DISPLACEMENT,
++        ),
++        (
++            "full_history_necessity",
++            GATED_LABELS,
++            FULL_HISTORY_ARMS,
++            MARKOV_LIMIT,
++            None,
++            NECESSITY_DISPLACEMENT,
++        ),
++    ):
++        alternative_target_necessity_verdicts(
++            summary,
++            rows,
++            STUDY,
++            family=family,
++            labels=labels,
++            arms=arms,
++            alternative_truths=limits,
++            column=column or "necessity_displacement",
++            threshold=threshold,
++        )
++    return finish(summary, rates)
++
++
++# ---------------------------------------------------------------------------- label correlations
++
++
++@functools.cache
++def _curve(model: str, plan: str, horizon: int, reference: str | None) -> np.ndarray:
++    laws = {"binary": law.BINARY, "continuous": law.CONTINUOUS}
++    return laws[model].eif(plan, horizon, reference=reference)
++
++
++def _correlations(model: law.RepeatedOutcomeLaw) -> sizing.Correlations:
++    def correlations(labels: Sequence[str]) -> np.ndarray:
++        curves = []
++        for name in labels:
++            plan, reference, horizon = label_parts(name)
++            curves.append(_curve(model.name, plan, horizon, reference))
++        return sizing.influence_correlations(curves, model.paths["p"].to_numpy())
++
++    return correlations
++
++
++#: The correlation, under the binary law, of the efficient influence curves of labels.  Two
++#: estimates of the labels from one sample have this correlation to first order.
++label_correlations = _correlations(law.BINARY)
++#: The same under the continuous law, which C6 reads.
++continuous_label_correlations = _correlations(law.CONTINUOUS)
++#: The correlation function of each calibration arm.
++ARM_CORRELATIONS: dict[str, sizing.Correlations] = {
++    "in_sample": label_correlations,
++    "crossfit": label_correlations,
++    "continuous": continuous_label_correlations,
++    BOOSTER_ARM: label_correlations,
++}
++#: The arms whose cells read the lower end of the band only.
++ONE_SIDED_ARMS = (BOOSTER_ARM,)
++
++
++def effective_cells(labels: Sequence[str]) -> float:
++    r"""How many independent cells ``labels`` are worth when their estimates are averaged."""
++    return sizing.effective_cells(labels, label_correlations)
++
++
++# ---------------------------------------------------------------------------- pilot tables
++#
++# PLACEHOLDER while ``PILOT_STATE`` is "placeholder".  These are declared uniform planning
++# values, not pilot results: every SE ratio is 1, every standardized bias is 0 and every
++# coverage is 0.95.  They exist so that the sizing rules run end to end and the declared run is
++# refused until the pilots replace them.  ``summarize_*_pilot`` produces the real tables.
++
++#: Pilot P1 (primary): the covered count and the standardized bias of each ``scenario/label``
++#: cell over :data:`PRIMARY_PILOT_REPLICATES` draws at ``n = PRIMARY_N`` from the pilot stream.
++PRIMARY_PILOT_REPLICATES = 2_000
++#: The sample size P1 ran at.  A recorded table must equal :data:`PRIMARY_N`.
++PRIMARY_PILOT_N = 12_000
++PRIMARY_PILOT_COVERED = {f"{scenario}/{name}": 1_900 for scenario in SCENARIOS for name in LABELS}
++PRIMARY_PILOT_BIASES = {f"{scenario}/{name}": 0.0 for scenario in SCENARIOS for name in LABELS}
++#: Mean reported standard error over the empirical spread of the estimate, by cell (reported).
++PRIMARY_PILOT_RATIOS = {f"{scenario}/{name}": 1.0 for scenario in SCENARIOS for name in LABELS}
++
++#: Pilot P2 (calibration): the SE ratio and the standardized bias of each gated calibration
++#: cell over :data:`CALIBRATION_PILOT_REPLICATES` draws per arm, and the joint coverage of the
++#: C4 band over the C1 fits.
++CALIBRATION_PILOT_REPLICATES = 8_000
++#: The sample size each P2 arm ran at.  A recorded table must equal the arm's declared size.
++CALIBRATION_PILOT_N = {
++    "in_sample": 8_000,
++    "crossfit": 8_000,
++    "continuous": 8_000,
++    BOOSTER_ARM: 8_000,
++}
++CALIBRATION_CELLS = (
++    *(f"{name}__in_sample" for name in LABELS),
++    *(f"{name}__crossfit" for name in GATED_LABELS),
++    *(f"{name}__continuous" for name in GATED_LABELS),
++    *(f"{name}__{BOOSTER_ARM}" for name in GATED_LABELS),
++)
++CALIBRATION_PILOT_RATIOS = dict.fromkeys(CALIBRATION_CELLS, 1.0)
++CALIBRATION_PILOT_BIASES = dict.fromkeys(CALIBRATION_CELLS, 0.0)
++#: The covered count of each calibration cell over the pilot draws of its arm (reported).
++CALIBRATION_PILOT_COVERED = dict.fromkeys(CALIBRATION_CELLS, 7_600)
++#: The empirical spread of each calibration cell's estimate (reported).  The placeholder is the
++#: efficiency bound over the root of the arm's size, which is the law's own spread.
++CALIBRATION_PILOT_SPREADS = {
++    cell: EFFICIENCY_SD[cell.split("__", 1)[0]] / 8_000**0.5 for cell in CALIBRATION_CELLS
++}
++CALIBRATION_PILOT_JOINT_COVERAGE = 0.95
++
++
++def property_cells() -> dict[str, list[str]]:
++    """The bias-checked cells of each property family: positive arm and control, by label."""
++    pairs = (
++        ("double_robustness", GATED_LABELS, DOUBLE_ROBUSTNESS_ARMS),
++        ("correction_necessity", GATED_LABELS, CORRECTION_ARMS),
++        ("rule_necessity", RULE_LABELS, RULE_ARMS),
++        ("repeated_outcome_necessity", ABSORBING_LABELS, ABSORBING_ARMS),
++        ("outcome_history_necessity", HISTORY_LABELS, HISTORY_FREE_ARMS),
++        ("full_history_necessity", GATED_LABELS, FULL_HISTORY_ARMS),
++    )
++    return {
++        family: [f"{family}/{name}__{arm}" for name in labels for arm in arms]
++        for family, labels, arms in pairs
++    }
++
++
++#: Pilot P3 (property families): the standardized bias of each ``family/cell`` around its
++#: target (the truth for a positive arm, the control's own limit for a control) over
++#: :data:`PROPERTY_PILOT_REPLICATES` draws at the family's own size.
++PROPERTY_PILOT_REPLICATES = 2_000
++#: The sample size each P3 family ran at.  A recorded table must equal the family's declared size.
++PROPERTY_PILOT_N = {
++    "double_robustness": 2_000,
++    "correction_necessity": 2_000,
++    "rule_necessity": 2_000,
++    "repeated_outcome_necessity": 8_000,
++    "outcome_history_necessity": 2_000,
++    "full_history_necessity": 8_000,
++}
++PROPERTY_PILOT_BIASES = {name: 0.0 for names in property_cells().values() for name in names}
++PROPERTY_PILOT_RATIOS = {name: 1.0 for names in property_cells().values() for name in names}
++PROPERTY_PILOT_COVERED = {name: 1_900 for names in property_cells().values() for name in names}
++#: The empirical spread of each cell's estimate.  The discrimination test reads the gaps of the
++#: controls in these spreads once the pilots are recorded.
++PROPERTY_PILOT_SPREADS = {
++    key: EFFICIENCY_SD[key.split("/", 1)[1].split("__", 1)[0]]
++    / PROPERTY_PILOT_N[key.split("/", 1)[0]] ** 0.5
++    for names in property_cells().values()
++    for key in names
++}
++
++#: The control arm of each property family, with the limit it reads its bias around.
++CONTROL_LIMITS: dict[str, tuple[str, Mapping[str, float]]] = {
++    "double_robustness": (DOUBLE_ROBUSTNESS_ARMS[2], BOTH_WRONG_LIMIT),
++    "correction_necessity": (CORRECTION_ARMS[1], PLUG_IN_LIMIT),
++    "rule_necessity": (RULE_ARMS[1], REVERSED_TRUTH),
++    "repeated_outcome_necessity": (ABSORBING_ARMS[1], ABSORBING_LIMIT),
++    "outcome_history_necessity": (HISTORY_FREE_ARMS[1], HISTORY_FREE_LIMIT),
++    "full_history_necessity": (FULL_HISTORY_ARMS[1], MARKOV_LIMIT),
++}
++
++
++def bias_target(family: str, cell: str) -> float:
++    """The value a family's cell reads its bias around: the truth, or a control's limit."""
++    name, arm = cell.split("__", 1)
++    control, limits = CONTROL_LIMITS[family]
++    if arm == control:
++        return limits[name]
++    return TRUTH[label_estimand(name)]
++
++
++# ---------------------------------------------------------------------------- sizing rules
++
++
++def _bias_group(
++    biases: Mapping[str, float], pilot_replicates: int, correlations: sizing.Correlations
++) -> sizing.PilotGroup:
++    names = list(biases)
++    return sizing.PilotGroup(
++        np.array([biases[name] for name in names]),
++        correlations(sizing.cell_labels(names)) / pilot_replicates,
++    )
++
++
++def primary_groups(biases: Mapping[str, float], pilot_replicates: int) -> list[sizing.PilotGroup]:
++    """One bias group for each primary scenario, from the ``scenario/label`` biases."""
++    return list(sizing.property_bias_groups(biases, pilot_replicates, label_correlations).values())
++
++
++def primary_replicates(
++    covered: Mapping[str, int], biases: Mapping[str, float], pilot_replicates: int
++) -> int:
++    """The declared rule for ``PRIMARY_REPLICATES``: two implementations, clauses (a) to (d).
++
++    The shares are :data:`~tests.studies.repeated_sizing.PRIMARY_CLAUSE_SHARE` for the coverage
++    clause and for the bias clause, which reads the robust probability of the pilot biases.  The
++    lmtp rows of the later change fit the same replications, so the coverage clause counts two
++    implementations.
++    """
++    return sizing.primary_replicates(
++        MARGINS,
++        covered,
++        pilot_replicates,
++        implementations=2,
++        coverage_pass=sizing.PRIMARY_CLAUSE_SHARE,
++        bias_groups=primary_groups(biases, pilot_replicates),
++        bias_pass=sizing.PRIMARY_CLAUSE_SHARE,
++    )
++
++
++def primary_n_rule_fires(biases: Mapping[str, float], pilot_replicates: int) -> bool:
++    """Whether the primary ``n`` doubles: the robust bias statistic is below the clause share."""
++    return sizing.n_rule_fires(
++        MARGINS, primary_groups(biases, pilot_replicates), sizing.PRIMARY_CLAUSE_SHARE
++    )
++
++
++def calibration_size(
++    ratios: Mapping[str, float],
++    biases: Mapping[str, float],
++    pilot_replicates: int,
++    joint_coverage: float,
++) -> sizing.CalibrationSize:
++    """The declared rule for ``CALIBRATION_REPLICATES``, with its cap.
++
++    Each arm is a term of the union bound, read with the pooled reading: C1, C3, C6 and C5, the
++    last one-sided.  The C4 joint band is the fifth term.  The coverage half reads the pilot
++    bias.
++    """
++    return sizing.calibration_size(
++        MARGINS,
++        ratios,
++        pilot_replicates,
++        ARM_CORRELATIONS,
++        one_sided_arms=ONE_SIDED_ARMS,
++        biases=biases,
++        joint_coverage=joint_coverage,
++    )
++
++
++def calibration_bias_groups(
++    biases: Mapping[str, float], pilot_replicates: int
++) -> dict[str, sizing.PilotGroup]:
++    """One bias group for each calibration arm, from the ``label__arm`` biases."""
++    groups = {}
++    for arm, correlations in ARM_CORRELATIONS.items():
++        selected = {name: value for name, value in biases.items() if name.endswith(f"__{arm}")}
++        groups[arm] = _bias_group(selected, pilot_replicates, correlations)
++    return groups
++
++
++def c6_rule_fires(biases: Mapping[str, float], pilot_replicates: int) -> bool:
++    """Whether the C6 ``n`` doubles: the coverage half at the cap, read on the C6 biases.
++
++    The other calibration arms feed the spread.  The share is :data:`C6_SHARE`, one of the five
++    ``SDR`` calibration terms.
++    """
++    groups = calibration_bias_groups(biases, pilot_replicates)
++    return sizing.c6_rule_fires(
++        MARGINS,
++        groups["continuous"],
++        extra=[group for arm, group in groups.items() if arm != "continuous"],
++        share=C6_SHARE,
++    )
++
++
++def property_groups(
++    biases: Mapping[str, float], pilot_replicates: int
++) -> dict[str, sizing.PilotGroup]:
++    """One bias group for each property family."""
++    return sizing.property_bias_groups(biases, pilot_replicates, label_correlations)
++
++
++def property_replicates(biases: Mapping[str, float], pilot_replicates: int) -> dict[str, int]:
++    """The declared rule for the replications of each property family.
++
++    Each family takes the smallest multiple of 200 at which its pass probability, with
++    :math:`\\tau` at its 80% bound read from every family together, reaches
++    :func:`~tests.studies.repeated_sizing.family_share` for the six families.
++    """
++    return sizing.property_bias_replicates(
++        MARGINS,
++        biases,
++        pilot_replicates,
++        label_correlations,
++        per_family=sizing.family_share(len(PROPERTY_FAMILIES)),
++    )
++
++
++def property_n_rule_fires(biases: Mapping[str, float], pilot_replicates: int, family: str) -> bool:
++    """Whether the ``n`` of ``family`` doubles (N1).
++
++    The family is the judged group.  The other families of the study feed the spread.
++    """
++    groups = property_groups(biases, pilot_replicates)
++    return sizing.n_rule_fires(
++        MARGINS,
++        [groups[family]],
++        sizing.family_share(len(groups)),
++        extra=[group for name, group in groups.items() if name != family],
++    )
++
++
++def declared_sizes() -> dict[str, Any]:
++    """Every size and rule verdict that the pilot tables give, for the fast test to compare."""
++    sizes = property_replicates(PROPERTY_PILOT_BIASES, PROPERTY_PILOT_REPLICATES)
++    calibration = calibration_size(
++        CALIBRATION_PILOT_RATIOS,
++        CALIBRATION_PILOT_BIASES,
++        CALIBRATION_PILOT_REPLICATES,
++        CALIBRATION_PILOT_JOINT_COVERAGE,
++    )
++    return {
++        "primary_replicates": primary_replicates(
++            PRIMARY_PILOT_COVERED, PRIMARY_PILOT_BIASES, PRIMARY_PILOT_REPLICATES
++        ),
++        "calibration_replicates": calibration.replicates,
++        "calibration_budget_met": calibration.budget_met,
++        **sizes,
++        "primary_n_rule": primary_n_rule_fires(PRIMARY_PILOT_BIASES, PRIMARY_PILOT_REPLICATES),
++        "c6_n_rule": c6_rule_fires(CALIBRATION_PILOT_BIASES, CALIBRATION_PILOT_REPLICATES),
++        "n1_n_rule": property_n_rule_fires(
++            PROPERTY_PILOT_BIASES, PROPERTY_PILOT_REPLICATES, "repeated_outcome_necessity"
++        ),
++    }
++
++
++# ---------------------------------------------------------------------------- pilots
++#
++# Every pilot draws from ``stream_seed(STUDY, "pilot", ...)``, which no published cell reads.
++# The sample size is part of the stream label, so a pilot repeated at a doubled ``n`` draws
++# fresh seeds.  ``tests/canonical/sdr_repeated/pilot.py`` runs these tasks in resumable parts.
++
++
++def primary_pilot_task(payload: tuple[str, int, int]) -> list[dict[str, Any]]:
++    """P1: one primary fit on the pilot stream, one row for each label."""
++    scenario, replicate, n = payload
++    frame, _ = make_longitudinal_repeated(
++        n=n,
++        seed=stream_seed(STUDY, "pilot", "primary", scenario, n, replicate),
++        censoring=True,
++        backend="pandas",
++    )
++    result = fit_cleverly(frame, folds=SCENARIO_FOLDS[scenario])
++    rows = []
++    for name in LABELS:
++        estimand = label_estimand(name)
++        estimate = result[estimand]
++        low, high = estimate.ci
++        rows.append(
++            {
++                "scenario": scenario,
++                "replicate": replicate,
++                "label": name,
++                "n": n,
++                "estimate": float(estimate.psi),
++                "std_error": float(estimate.std_error),
++                "covered": int(low <= TRUTH[estimand] <= high),
++            }
++        )
++    return rows
++
++
++def calibration_pilot_task(payload: tuple[str, int, int]) -> list[dict[str, Any]]:
++    """P2: one calibration fit on the pilot stream: the property rows of the arm."""
++    arm, replicate, n = payload
++    seed = stream_seed(STUDY, "pilot", "interval_calibration", arm, n, replicate)
++    return _replication(("interval_calibration", arm, replicate, 0, seed, n))
++
++
++def family_configurations(family: str) -> tuple[str, ...]:
++    """The configurations a P3 task of ``family`` runs.
++
++    The double-robustness family draws each of its three arms from its own stream.  The other
++    families are one paired fit.
++    """
++    return DOUBLE_ROBUSTNESS_ARMS if family == "double_robustness" else ("paired",)
++
++
++def property_pilot_task(payload: tuple[str, int, int]) -> list[dict[str, Any]]:
++    """P3: one replication of a property family on the pilot stream."""
++    family, replicate, n = payload
++    rows: list[dict[str, Any]] = []
++    for configuration in family_configurations(family):
++        seed = stream_seed(STUDY, "pilot", family, configuration, n, replicate)
++        rows.extend(_replication((family, configuration, replicate, 0, seed, n)))
++    return rows
++
++
++#: The units of each pilot.  A unit is one fit set the driver can run, re-run or override alone.
++PILOT_UNITS: dict[str, tuple[str, ...]] = {
++    "P1": SCENARIOS,
++    "P2": ("in_sample", "crossfit", "continuous", BOOSTER_ARM),
++    "P3": PROPERTY_FAMILIES,
++}
++
++
++def pilot_declared_n(pilot: str, unit: str) -> int:
++    """The sample size the study declares now for a pilot unit.
++
++    A pilot row is current only when it was drawn at this size.  The ``n`` rules change the
++    constants this reads, and a re-pilot then draws fresh seeds because ``n`` is in the stream.
++    """
++    if pilot == "P1":
++        return PRIMARY_N
++    if pilot == "P2":
++        return fit_n("interval_calibration", unit)
++    return family_n(unit)
++
++
++def pilot_recorded_n(pilot: str, unit: str) -> int:
++    """The sample size the pinned pilot table of a unit was drawn at."""
++    if pilot == "P1":
++        return PRIMARY_PILOT_N
++    if pilot == "P2":
++        return CALIBRATION_PILOT_N[unit]
++    return PROPERTY_PILOT_N[unit]
++
++
++def _cell_stats(group: pd.DataFrame, target: float) -> dict[str, float]:
++    """Everything plan 5.7 reads of one pilot cell: count, covered, SE ratio, bias, spread."""
++    estimates = group["estimate"].to_numpy(dtype=float)
++    spread = float(estimates.std(ddof=1))
++    return {
++        "draws": float(len(group)),
++        "covered": float(group["covered"].sum()),
++        "ratio": float(group["std_error"].mean() / spread),
++        "bias": float((estimates.mean() - target) / spread),
++        "spread": spread,
++    }
++
++
++def primary_cell_table(rows: pd.DataFrame) -> pd.DataFrame:
++    """P1: the statistics of each ``scenario/label`` cell."""
++    table = {}
++    for scenario in SCENARIOS:
++        for name in LABELS:
++            group = rows.loc[(rows["scenario"] == scenario) & (rows["label"] == name)]
++            table[f"{scenario}/{name}"] = _cell_stats(group, TRUTH[label_estimand(name)])
++    return pd.DataFrame.from_dict(table, orient="index")
++
++
++def calibration_cell_table(rows: pd.DataFrame) -> pd.DataFrame:
++    """P2: the statistics of each calibration cell."""
++    calibration = rows.loc[rows["property"] == "interval_calibration"]
++    table = {}
++    for cell in CALIBRATION_CELLS:
++        group = calibration.loc[calibration["cell"] == cell]
++        if group.empty:
++            raise ValueError(f"the calibration pilot has no rows for {cell}")
++        table[cell] = _cell_stats(group, float(group["truth"].iloc[0]))
++    return pd.DataFrame.from_dict(table, orient="index")
++
++
++def property_cell_table(rows: pd.DataFrame) -> pd.DataFrame:
++    """P3: the statistics of each ``family/cell`` around its target."""
++    table = {}
++    for family, names in property_cells().items():
++        for key in names:
++            cell = key.split("/", 1)[1]
++            group = rows.loc[(rows["property"] == family) & (rows["cell"] == cell)]
++            if group.empty:
++                raise ValueError(f"the property pilot has no rows for {key}")
++            table[key] = _cell_stats(group, bias_target(family, cell))
++    return pd.DataFrame.from_dict(table, orient="index")
++
++
++def pilot_row_sizes(pilot: str, rows: pd.DataFrame) -> dict[str, set[int]]:
++    """The sample sizes found in pilot rows, by unit.  Rows with no ``n`` column give none."""
++    if "n" not in rows.columns:
++        return {}
++    if pilot == "P1":
++        return {str(u): {int(v) for v in g["n"]} for u, g in rows.groupby("scenario")}
++    if pilot == "P3":
++        return {str(u): {int(v) for v in g["n"]} for u, g in rows.groupby("property")}
++    unit = rows["cell"].astype(str).str.rsplit("__", n=1).str[-1]
++    unit = unit.where(unit.isin(PILOT_UNITS["P2"]), "in_sample")
++    return {str(u): {int(v) for v in g["n"]} for u, g in rows.groupby(unit)}
++
++
++def summarize_primary_pilot(rows: pd.DataFrame) -> tuple[dict[str, int], dict[str, float], int]:
++    """P1: the covered count and standardized bias of each ``scenario/label`` cell.
++
++    Returns ``(covered, biases, replicates)``.  The bias is the mean error in empirical
++    standard deviations of the estimate.
++    """
++    table = primary_cell_table(rows)
++    counts = set(table["draws"].astype(int))
++    if len(counts) != 1:
++        raise ValueError(f"the primary pilot cells hold different counts: {sorted(counts)}")
++    return (
++        {key: int(value) for key, value in table["covered"].items()},
++        {key: float(value) for key, value in table["bias"].items()},
++        counts.pop(),
++    )
++
++
++def summarize_calibration_pilot(rows: pd.DataFrame) -> dict[str, Any]:
++    """P2: the SE ratio and standardized bias of each calibration cell, and the C4 coverage.
++
++    Returns a mapping with ``ratios``, ``biases``, ``covered``, ``spreads``,
++    ``joint_coverage`` and ``replicates`` (the smallest count over the arms).
++    """
++    table = calibration_cell_table(rows)
++    band = rows.loc[
++        (rows["property"] == "simultaneous_coverage")
++        & (rows["cell"] == f"{JOINT_LABEL}__simultaneous_band")
++    ]
++    return {
++        "ratios": {key: float(v) for key, v in table["ratio"].items()},
++        "biases": {key: float(v) for key, v in table["bias"].items()},
++        "covered": {key: int(v) for key, v in table["covered"].items()},
++        "spreads": {key: float(v) for key, v in table["spread"].items()},
++        "joint_coverage": float(band["covered"].mean()),
++        "replicates": int(table["draws"].min()),
++    }
++
++
++def summarize_property_pilot(rows: pd.DataFrame) -> tuple[dict[str, float], int]:
++    """P3: the standardized bias of each ``family/cell`` around its target.
++
++    Returns ``(biases, replicates)`` with the smallest count over the cells.
++    """
++    table = property_cell_table(rows)
++    return (
++        {key: float(value) for key, value in table["bias"].items()},
++        int(table["draws"].min()),
++    )
++
++
++def apply_pilot_rules(
++    *,
++    primary: tuple[dict[str, int], dict[str, float], int] | None = None,
++    calibration: Mapping[str, Any] | None = None,
++    properties: tuple[dict[str, float], int] | None = None,
++) -> dict[str, Any]:
++    """The declared rules applied to summarized pilots: the sizes and the ``n`` rule verdicts."""
++    out: dict[str, Any] = {}
++    if primary is not None:
++        covered, biases, replicates = primary
++        out["primary_n_rule_fires"] = primary_n_rule_fires(biases, replicates)
++        out["primary_replicates"] = primary_replicates(covered, biases, replicates)
++    if calibration is not None:
++        size = calibration_size(
++            calibration["ratios"],
++            calibration["biases"],
++            calibration["replicates"],
++            calibration["joint_coverage"],
++        )
++        out["calibration_replicates"] = size.replicates
++        out["calibration_budget_met"] = size.budget_met
++        out["c6_n_rule_fires"] = c6_rule_fires(calibration["biases"], calibration["replicates"])
++    if properties is not None:
++        biases, replicates = properties
++        out["property_replicates"] = property_replicates(biases, replicates)
++        out["n1_n_rule_fires"] = property_n_rule_fires(
++            biases, replicates, "repeated_outcome_necessity"
++        )
++    return out
++
++
++def time_fit_sets(seed: int = 0, n: int | None = None) -> dict[tuple[str, str], float]:
++    """Seconds for one replication of each fit set, single process, for the budget table.
++
++    ``n`` overrides the family size, for a smoke run.
++    """
++    seconds: dict[tuple[str, str], float] = {}
++    for family, configuration, _ in FIT_SETS:
++        size = fit_n(family, configuration) if n is None else n
++        start = time.perf_counter()
++        with warnings.catch_warnings():
++            warnings.simplefilter("ignore")
++            _replication((family, configuration, 0, 1, seed, size))
++        seconds[family, configuration] = time.perf_counter() - start
++    return seconds
++
++
++def declared_truths() -> Mapping[str, Mapping[str, float]]:
++    """Every truth and control limit a cell reads, by kind."""
++    return {
++        "binary": {name: TRUTH[label_estimand(name)] for name in LABELS},
++        "continuous": CONTINUOUS_TRUTH,
++        "both_wrong": BOTH_WRONG_LIMIT,
++        "plug_in": PLUG_IN_LIMIT,
++        "reversed": REVERSED_TRUTH,
++        "absorbing": ABSORBING_LIMIT,
++        "history_free": HISTORY_FREE_LIMIT,
++        "markov": MARKOV_LIMIT,
++    }
+diff --git a/tests/unit/test_sdr_repeated_method_study.py b/tests/unit/test_sdr_repeated_method_study.py
+new file mode 100644
+index 00000000..5e651523
+--- /dev/null
++++ b/tests/unit/test_sdr_repeated_method_study.py
+@@ -0,0 +1,1119 @@
++"""The design of the repeated-outcome SDR study, checked before any run.
++
++The pilots P1, P2 and P3 have not run.  The pilot tables in
++:mod:`tests.studies.sdr_repeated_properties` are placeholders, and these tests state that.
++They assert that each declared size equals the declared rule applied to the placeholder tables,
++that the declared run refuses to start, and that every control the study declares separates from
++the truth by a nonzero amount.  They also check the pending lmtp comparator declaration and the
++pairing columns that the later change reads.  The framework tests in
++``tests/unit/test_method_evidence.py`` recompute committed verdicts when artifacts exist.
++"""
++
++from __future__ import annotations
++
++import inspect
++import json
++from pathlib import Path
++
++import numpy as np
++import pandas as pd
++import pytest
++from scipy.stats import norm
++from sklearn.base import clone
++
++from tests.canonical.sdr_repeated import pilot, regenerate
++from tests.studies import canonical_longitudinal_sdr as sdr_pairing
++from tests.studies import canonical_sdr_repeated as study
++from tests.studies import ltmle_repeated_law as law
++from tests.studies import repeated_sizing as sizing
++from tests.studies import sdr_repeated_properties as properties
++from tests.studies.canonical_ltmle_repeated import DUPLICATES, RULE_LABEL
++from tests.studies.evidence import replication
++from tests.studies.evidence.registry import registered
++from tests.unit.test_study_provenance import _required_from
++
++pytestmark = pytest.mark.filterwarnings("ignore")
++
++#: The fast sample size of a wiring check.
++SMALL_N = 1_000
++
++
++def _gap_in_se(limit: float, truth: float, name: str, n: int) -> float:
++    """The distance of a limit from the truth in standard errors of the efficient curve."""
++    return (limit - truth) / (properties.EFFICIENCY_SD[name] / np.sqrt(n))
++
++
++def _truth(name: str) -> float:
++    return properties.TRUTH[properties.label_estimand(name)]
++
++
++# ---------------------------------------------------------------------------- the record
++
++
++def test_the_record_declares_a_pending_lmtp_comparator() -> None:
++    """The record is not in ``registered()`` yet: registration needs the committed artifacts."""
++    record = study.STUDY
++    assert record.slug == "longitudinal-repeated-sdr"
++    assert record.reference is None
++    assert record.pending_reference == "lmtp"
++    assert record.comparator_state == "pending"
++    assert record not in registered()
++    # The reason names the change and the queue row that own the runs.
++    assert "X32b PR C" in record.pending_reason
++    assert "TRACKER Study queue" in record.pending_reason
++
++
++def test_the_study_seeds_are_unique() -> None:
++    seeds = [record.seed for record in registered()]
++    assert study.STUDY.seed not in seeds
++    resampling = [record.resampling_seed for record in registered()]
++    assert study.STUDY.resampling_seed not in resampling
++
++
++def test_the_study_declares_thirteen_estimands_in_both_scenarios() -> None:
++    assert len(study.LABELS) == len(study.ESTIMANDS) == 13
++    assert set(study.SCENARIOS) == {"repeated_folds_1", "repeated_folds_5"}
++    assert study.SCENARIO_FOLDS == {"repeated_folds_1": 1, "repeated_folds_5": 5}
++    assert set(study.STUDY.scenarios) == set(study.SCENARIOS)
++    assert all(tuple(cells) == study.ESTIMANDS for cells in study.STUDY.scenarios.values())
++    # The rule equals ``always`` at the first node: the two duplicates are not primary cells.
++    assert not set(DUPLICATES) & set(study.ESTIMANDS)
++    assert set(DUPLICATES) <= set(properties.TRUTH)
++    for duplicate, original in zip(
++        DUPLICATES,
++        ("ey_regimen[always @ t=1]", "ate_regimen[always vs never @ t=1]"),
++        strict=True,
++    ):
++        assert properties.TRUTH[duplicate] == pytest.approx(properties.TRUTH[original], abs=1e-12)
++
++
++def test_the_study_record_declares_the_cells_each_family_emits() -> None:
++    sizes = {family: len(names) for family, names in study.STUDY.property_cells.items()}
++    assert sizes == {
++        "interval_calibration": 54,
++        "small_sample_calibration": 10,
++        "double_robustness": 15,
++        "correction_necessity": 10,
++        "simultaneous_coverage": 2,
++        "rule_necessity": 4,
++        "repeated_outcome_necessity": 12,
++        "outcome_history_necessity": 6,
++        "full_history_necessity": 10,
++    }
++    assert sum(sizes.values()) == 123
++
++
++def test_the_module_list_holds_every_study_specific_import() -> None:
++    required = _required_from(study.STUDY.runner_module, study.STUDY.properties_module)
++    assert required <= set(study.STUDY.modules), sorted(required - set(study.STUDY.modules))
++    assert "tests/studies/repeated_sizing.py" in study.STUDY.modules
++
++
++def test_the_driver_declares_the_pending_reference_and_its_files_exist() -> None:
++    """The manifest of a pending study records the declared runner bytes."""
++    reference = regenerate.REFERENCE
++    for path in reference.files(Path(regenerate.__file__).resolve().parent):
++        assert path.exists(), path
++
++
++def test_the_regeneration_driver_skips_the_properties_on_request() -> None:
++    from tests.canonical import regenerate as framework
++
++    source = inspect.getsource(framework._arguments)
++    assert "--skip-properties" in source
++
++
++# ---------------------------------------------------------------------------- the truths
++
++
++@pytest.mark.parametrize("horizon", [1, 2, 3])
++@pytest.mark.parametrize("plan", ["never", "always", law.RULE])
++def test_the_sdr_limit_is_the_truth_whatever_the_regression_when_the_mechanisms_are_true(
++    plan: str, horizon: int
++) -> None:
++    truth = law.BINARY.counterfactual(plan, horizon)
++    for key in ("baseline", "outcomes", "full"):
++        limit = law.BINARY.sdr_limit(plan, horizon, [key] * horizon, ["true"] * horizon)
++        assert limit == pytest.approx(truth, abs=1e-10)
++
++
++def test_the_declared_truth_table_matches_the_law() -> None:
++    for name in study.LABELS:
++        plan, reference, horizon = properties.label_parts(name)
++        value = law.BINARY.counterfactual(plan, horizon)
++        if reference is not None:
++            value -= law.BINARY.counterfactual(reference, horizon)
++        assert _truth(name) == pytest.approx(value, abs=1e-10)
++        # The canonical module reads the same truth.
++        assert study.TRUTH[properties.label_estimand(name)] == pytest.approx(value, abs=1e-10)
++
++
++# ---------------------------------------------------------------------------- the controls
++
++
++def test_the_pairing_plug_in_misses_the_truth_in_eleven_of_thirteen_cells() -> None:
++    """Plan L3: a fit that skipped the correction would fail the bias gate in eleven cells."""
++    gaps = {
++        name: _gap_in_se(
++            properties._sdr_value(name, "y_only", "true", plug=True),
++            _truth(name),
++            name,
++            study.PRIMARY_N,
++        )
++        for name in study.LABELS
++    }
++    pinned = {
++        "never_t1": -0.57,
++        "never_t2": -1.24,
++        "never_t3": -1.61,
++        "always_t1": 0.52,
++        "always_t2": 1.00,
++        "always_t3": 1.21,
++        "always_vs_never_t1": 0.76,
++        "always_vs_never_t2": 1.60,
++        "always_vs_never_t3": 2.02,
++        "rule_vs_never_t2": 0.87,
++        "rule_vs_never_t3": 1.02,
++        "rule_t2": -0.15,
++        "rule_t3": -0.24,
++    }
++    assert set(gaps) == set(pinned)
++    for name, value in pinned.items():
++        assert gaps[name] == pytest.approx(value, abs=0.006), name
++    # Every gap but the rule's two means exceeds 0.25 EIF-SE, which is the bias margin.
++    small = {name for name, gap in gaps.items() if abs(gap) <= 0.25}
++    assert small == {"rule_t2", "rule_t3"}
++
++
++def test_the_both_wrong_limits_are_nonzero_on_both_sides_at_the_declared_size() -> None:
++    gaps = {
++        name: _gap_in_se(properties.BOTH_WRONG_LIMIT[name], _truth(name), name, properties.N)
++        for name in study.GATED_LABELS
++    }
++    assert gaps["never_t3"] == pytest.approx(-1.82, abs=0.01)
++    assert gaps["always_t3"] == pytest.approx(1.03, abs=0.01)
++    assert gaps["rule_t3"] == pytest.approx(-0.76, abs=0.01)
++    assert gaps["always_vs_never_t3"] == pytest.approx(2.07, abs=0.01)
++    assert gaps["rule_vs_never_t3"] == pytest.approx(0.82, abs=0.01)
++    assert min(gaps.values()) < -1.7 < 1.9 < max(gaps.values())
++    assert min(abs(gap) for gap in gaps.values()) > 0.7
++
++
++def test_the_uncorrected_plug_in_limit_is_nonzero_and_differs_from_both_wrong_for_the_rule() -> (
++    None
++):
++    gaps = {
++        name: _gap_in_se(properties.PLUG_IN_LIMIT[name], _truth(name), name, properties.N)
++        for name in study.GATED_LABELS
++    }
++    assert gaps["never_t3"] == pytest.approx(-1.82, abs=0.01)
++    assert gaps["always_t3"] == pytest.approx(1.03, abs=0.01)
++    assert gaps["rule_t3"] == pytest.approx(-0.79, abs=0.01)
++    assert gaps["always_vs_never_t3"] == pytest.approx(2.07, abs=0.01)
++    assert gaps["rule_vs_never_t3"] == pytest.approx(0.80, abs=0.01)
++    # A static plan's correction is inert under intercept mechanisms, so the two limits agree.
++    # The rule's does not, because its ratio reads ``Y_{t-1}``.  This is the nonzero witness.
++    for name in ("never_t3", "always_t3", "always_vs_never_t3"):
++        assert properties.PLUG_IN_LIMIT[name] == pytest.approx(
++            properties.BOTH_WRONG_LIMIT[name], abs=1e-10
++        )
++    for name in ("rule_t3", "rule_vs_never_t3"):
++        assert abs(properties.PLUG_IN_LIMIT[name] - properties.BOTH_WRONG_LIMIT[name]) > 5e-4
++
++
++def test_the_markov_limit_separates_from_the_truth_on_both_sides() -> None:
++    gaps = {
++        name: _gap_in_se(
++            properties.MARKOV_LIMIT[name], _truth(name), name, properties.FULL_HISTORY_N
++        )
++        for name in study.GATED_LABELS
++    }
++    assert gaps["never_t3"] == pytest.approx(-3.22, abs=0.02)
++    assert gaps["always_t3"] == pytest.approx(1.93, abs=0.02)
++    assert gaps["rule_t3"] == pytest.approx(-2.14, abs=0.02)
++    assert gaps["always_vs_never_t3"] == pytest.approx(3.73, abs=0.02)
++    # The smallest N3 gap, and the plan's pinned value.
++    assert gaps["rule_vs_never_t3"] == pytest.approx(0.91, abs=0.01)
++    assert min(gaps.values()) < 0 < max(gaps.values())
++
++
++def test_the_absorbing_reading_separates_from_the_truth_at_the_declared_size() -> None:
++    gaps = [
++        abs(
++            _gap_in_se(properties.ABSORBING_LIMIT[name], _truth(name), name, properties.ABSORBING_N)
++        )
++        for name in properties.ABSORBING_LABELS
++    ]
++    assert min(gaps) == pytest.approx(11.88, abs=0.02)
++    assert max(gaps) == pytest.approx(16.17, abs=0.02)
++
++
++def test_the_history_free_and_reversed_limits_are_nonzero_on_both_sides() -> None:
++    history = {
++        name: _gap_in_se(
++            properties.HISTORY_FREE_LIMIT[name], _truth(name), name, properties.HISTORY_FREE_N
++        )
++        for name in properties.HISTORY_LABELS
++    }
++    assert history["never_t3"] == pytest.approx(-1.42, abs=0.01)
++    assert history["always_t3"] == pytest.approx(0.73, abs=0.01)
++    assert history["always_vs_never_t3"] == pytest.approx(1.56, abs=0.01)
++    reverse = {
++        name: _gap_in_se(properties.REVERSED_TRUTH[name], _truth(name), name, properties.N)
++        for name in properties.RULE_LABELS
++    }
++    assert reverse["rule_t2"] == pytest.approx(-3.39, abs=0.02)
++    assert reverse["rule_t3"] == pytest.approx(-2.14, abs=0.02)
++
++
++def test_the_longhand_uncorrected_plug_in_reads_the_plug_in_limit_on_a_large_sample() -> None:
++    frame = properties.sample("in_sample", seed=3, n=300_000)
++    for name in study.GATED_LABELS:
++        value = properties.uncorrected(frame, name)
++        spread = properties.EFFICIENCY_SD[name] / np.sqrt(len(frame))
++        assert abs(value - properties.PLUG_IN_LIMIT[name]) < 4.0 * spread
++        # Nonzero witness: the plug-in is not the truth, so a function that returned the truth
++        # would fail the line above.
++        assert abs(value - _truth(name)) > 4.0 * spread
++
++
++@pytest.mark.parametrize("configuration", ["both_wrong", "markov_history", "mechanism_correct"])
++def test_a_large_sample_fit_reaches_its_declared_limit_and_not_the_truth(
++    configuration: str,
++) -> None:
++    frame = properties.sample("in_sample", seed=17, n=120_000)
++    result = properties.fit(frame, configuration)
++    targets = {
++        "both_wrong": properties.BOTH_WRONG_LIMIT,
++        "markov_history": properties.MARKOV_LIMIT,
++        "mechanism_correct": {name: _truth(name) for name in study.GATED_LABELS},
++    }[configuration]
++    separated = 0
++    for name, limit in targets.items():
++        fitted = result[properties.label_estimand(name)]
++        assert abs(fitted.psi - limit) < 3.5 * fitted.std_error, name
++        separated += int(abs(fitted.psi - _truth(name)) > 3.5 * fitted.std_error)
++    if configuration != "mechanism_correct":
++        # Nonzero witness: a fit that converged to the truth would pass every line above.
++        assert separated >= 1
++
++
++def test_the_pairing_learner_reads_the_earlier_outcomes_only() -> None:
++    assert study.CellMeansOnOutcomes.columns("outcomes", 1) == []
++    assert study.CellMeansOnOutcomes.columns("outcomes", 3) == [1]
++    assert study.CellMeansOnOutcomes.columns("outcomes", 5) == [1, 3]
++    rng = np.random.default_rng(0)
++    design = rng.integers(0, 2, size=(400, 5)).astype(float)
++    y = (design[:, 1] + design[:, 3] + rng.normal(0, 0.5, 400) > 1.0).astype(float)
++    learner = clone(study.CellMeansOnOutcomes(properties.CellMeans())).fit(design, y)
++    shifted = design.copy()
++    shifted[:, [0, 2, 4]] = 1.0 - shifted[:, [0, 2, 4]]
++    assert np.allclose(learner.predict(design), learner.predict(shifted))
++    # Nonzero witness: the two kept columns do move the prediction.
++    moved = design.copy()
++    moved[:, 1] = 1.0 - moved[:, 1]
++    assert not np.allclose(learner.predict(design), learner.predict(moved))
++    # At the first node the key is empty and every row gets the mean.
++    first = clone(study.CellMeansOnOutcomes(properties.CellMeans())).fit(design[:, :1], y)
++    assert np.allclose(first.predict(design[:, :1]), np.mean(y))
++
++
++def test_the_baseline_and_booster_learners_are_the_declared_ones() -> None:
++    q, pseudo, _, _ = properties._learners("mechanism_correct")
++    assert q.kind == pseudo.kind == "baseline"
++    q, _, g, _ = properties._learners("both_wrong")
++    assert q.kind == "baseline"
++    assert type(g).__name__ == "DummyClassifier"
++    q, _, g, _ = properties._learners("outcome_correct")
++    assert type(g).__name__ == "BaselineOnly"
++    q, _, _, _ = properties._learners("markov_history")
++    assert q.kind == "markov"
++    q, pseudo, _, _ = properties._learners(properties.BOOSTER_ARM)
++    assert type(q).__name__ == "HistGradientBoostingClassifier"
++    assert type(pseudo).__name__ == "HistGradientBoostingRegressor"
++
++
++@pytest.mark.parametrize("horizon", [2, 3])
++def test_the_control_fits_report_the_declared_estimand_names(horizon: int) -> None:
++    frame = properties.sample("in_sample", seed=5, n=SMALL_N)
++    absorbing = properties.absorbing_fit(frame, horizon)
++    history_free = properties.history_free_fit(frame, horizon)
++    for result, labels in (
++        (absorbing, properties.ABSORBING_LABELS),
++        (history_free, properties.HISTORY_LABELS),
++    ):
++        for name in labels:
++            if properties.label_parts(name)[2] != horizon and result is absorbing:
++                continue
++            fitted = result[properties._end_of_study_name(name)]
++            assert np.isfinite(fitted.psi)
++            assert fitted.std_error > 0.0
++
++
++def test_the_booster_arm_is_gated_one_sided_and_the_other_arms_are_two_sided() -> None:
++    assert properties.ONE_SIDED_ARMS == (properties.BOOSTER_ARM,)
++    cells = study.STUDY.property_cells["interval_calibration"]
++    assert [c for c in cells if c.endswith(f"__{properties.BOOSTER_ARM}")] == [
++        f"{name}__{properties.BOOSTER_ARM}" for name in study.GATED_LABELS
++    ]
++    # The booster fits at five folds, like the cross-fit arm.
++    assert properties.fit_n("interval_calibration", properties.BOOSTER_ARM) == 8_000
++
++
++def _booster_summary(
++    se_low: float, se_high: float, cover_low: float, cover_high: float
++) -> pd.DataFrame:
++    return pd.DataFrame(
++        {
++            "property": ["interval_calibration"],
++            "cell": [f"never_t3__{properties.BOOSTER_ARM}"],
++            "passed": [True],
++            "two_sided_passed": [np.nan],
++            "se_ratio_ci_lower": [se_low],
++            "se_ratio_ci_upper": [se_high],
++            "coverage_ci_lower": [cover_low],
++            "coverage_ci_upper": [cover_high],
++        }
++    )
++
++
++@pytest.mark.parametrize(
++    ("interval", "one_sided", "two_sided"),
++    [
++        # Conservative: above the two-sided band, so only the one-sided rule passes.
++        ((1.09, 1.14, 0.965, 0.975), True, False),
++        # Inside both bands.
++        ((0.99, 1.03, 0.94, 0.96), True, True),
++        # The SE ratio's lower bound is below 0.93: anti-conservative.
++        ((0.90, 0.95, 0.94, 0.96), False, False),
++        # The coverage interval's lower end is below 0.92.
++        ((0.99, 1.03, 0.91, 0.94), False, False),
++    ],
++)
++def test_the_one_sided_rule_reads_the_lower_ends_and_reports_the_two_sided_result(
++    interval: tuple[float, float, float, float], one_sided: bool, two_sided: bool
++) -> None:
++    summary = _booster_summary(*interval)
++    # ``apply_shared_verdicts`` wrote the two-sided verdict into ``passed``.
++    margins = properties.MARGINS
++    summary.loc[0, "passed"] = bool(
++        interval[0] >= margins.calibration_se_ratio[0]
++        and interval[1] <= margins.calibration_se_ratio[1]
++        and interval[2] >= margins.calibration_coverage[0]
++        and interval[3] <= margins.calibration_coverage[1]
++    )
++    properties.one_sided_calibration_verdicts(summary)
++    assert bool(summary.loc[0, "passed"]) is one_sided
++    assert bool(summary.loc[0, "two_sided_passed"]) is two_sided
++
++
++def test_the_one_sided_rule_leaves_the_other_arms_alone() -> None:
++    summary = _booster_summary(1.09, 1.14, 0.965, 0.975)
++    summary.loc[0, "cell"] = "never_t3__crossfit"
++    summary.loc[0, "passed"] = False
++    properties.one_sided_calibration_verdicts(summary)
++    assert bool(summary.loc[0, "passed"]) is False
++    assert np.isnan(summary.loc[0, "two_sided_passed"])
++
++
++# ---------------------------------------------------------------------------- the pairing columns
++
++
++def test_the_pairing_helpers_equal_the_x32a_copies() -> None:
++    """The helpers are a copy of ``canonical_longitudinal_sdr``'s, applied to the repeated fit."""
++    frame, _ = study.draw_scenario("repeated_folds_5", SMALL_N, 0)
++    result = study.fit_cleverly(frame, folds=5)
++    for plan in study.plans_of(result):
++        ratios = study.supplied_ratios(result, plan)
++        np.testing.assert_array_equal(ratios, sdr_pairing.supplied_ratios(result, plan))
++        study.check_ratios(result, plan, ratios)
++        sdr_pairing.check_ratios(result, plan, ratios)
++        # Nonzero witness: a plan has followers, so some ratio is positive.
++        assert (ratios > 0.0).any()
++    assert study.slug("treat then treat after an outcome") == sdr_pairing.slug(
++        "treat then treat after an outcome"
++    )
++
++
++def test_a_wrong_ratio_is_refused() -> None:
++    """A mutation control: ratios that are not the weights the engine reads are refused."""
++    frame, _ = study.draw_scenario("repeated_folds_1", SMALL_N, 1)
++    result = study.fit_cleverly(frame, folds=1)
++    plan = study.plans_of(result)[1]
++    ratios = study.supplied_ratios(result, plan)
++    broken = ratios.copy()
++    followers = np.flatnonzero(broken[:, 1] > 0.0)
++    broken[followers[0], 1] *= 1.01
++    with pytest.raises(AssertionError, match="not the weights"):
++        study.check_ratios(result, plan, broken)
++
++
++def test_the_pairing_columns_hold_the_ratio_and_the_arm_of_every_plan() -> None:
++    frame, _ = study.draw_scenario("repeated_folds_1", SMALL_N, 2)
++    result = study.fit_cleverly(frame, folds=1)
++    columns = study.pairing_columns(result)
++    assert len(columns) == 3 * 3 * 2
++    for node in (1, 2, 3):
++        # A unit that leaves the study carries no arm, and its ratio is zero.
++        observed = frame[f"A{node}"].notna().to_numpy()
++        never = np.asarray(columns[f"shift__never__{node}__1"], dtype=float)
++        always = np.asarray(columns[f"shift__always__{node}__1"], dtype=float)
++        assert np.all(never[observed] == 0.0)
++        assert np.all(always[observed] == 1.0)
++        # Nonzero witness: some unit is censored, so the check above reads a strict subset.
++        assert observed.mean() < 1.0 or node == 1
++    rule = study.slug(RULE_LABEL)
++    seen = frame["A2"].notna().to_numpy()
++    arms = np.asarray(columns[f"shift__{rule}__2__1"], dtype=float)
++    previous = frame["Y1"].to_numpy()
++    assert np.array_equal(arms[seen], (previous[seen] > 0).astype(float))
++    # The ratio is the plan's density over the known mechanism at the observed arm.
++    observed = frame["A1"].to_numpy() == 1
++    assert np.all(columns["ratio__never__1"][observed] == 0.0)
++    stayed = frame["C1"].to_numpy() == 1
++    assert (columns["ratio__never__1"][~observed & stayed] > 0.0).all()
++    assert np.all(columns["ratio__never__1"][~stayed] == 0.0)
++
++
++def test_the_pairing_columns_do_not_depend_on_the_fold() -> None:
++    """The mechanisms are known, so the ratios are fold free and the training-fold recursion
++    of the cross-fitted fit reads the same ratios as ``lmtp::cf_sdr``."""
++    frame, _ = study.draw_scenario("repeated_folds_5", SMALL_N, 3)
++    one = study.pairing_columns(study.fit_cleverly(frame, folds=1))
++    five = study.pairing_columns(study.fit_cleverly(frame, folds=5))
++    assert set(one) == set(five)
++    for name in one:
++        np.testing.assert_array_equal(np.asarray(one[name]), np.asarray(five[name]))
++
++
++def test_the_correction_is_nonzero_at_both_fold_counts() -> None:
++    """The pairing learner is wrong, so the estimate differs from the first-node plug-in."""
++    frame, _ = study.draw_scenario("repeated_folds_5", 4_000, 4)
++    for folds in (1, 5):
++        result = study.fit_cleverly(frame, folds=folds)
++        initial = study.initials(result)
++        moved = [
++            abs(float(result[name].psi) - initial[name])
++            for name in study.ESTIMANDS
++            if name.endswith("@ t=3]")
++        ]
++        assert min(moved) > 1e-4
++        assert max(moved) > 1e-3
++
++
++# ---------------------------------------------------------------------------- the sizes
++
++
++def test_the_pilot_tables_are_placeholders() -> None:
++    """The tables are uniform planning values.  No pilot has run."""
++    assert study.PILOT_STATE == "placeholder"
++    assert set(properties.PRIMARY_PILOT_COVERED.values()) == {1_900}
++    assert set(properties.PRIMARY_PILOT_BIASES.values()) == {0.0}
++    assert set(properties.PRIMARY_PILOT_RATIOS.values()) == {1.0}
++    assert set(properties.CALIBRATION_PILOT_RATIOS.values()) == {1.0}
++    assert set(properties.CALIBRATION_PILOT_BIASES.values()) == {0.0}
++    assert set(properties.PROPERTY_PILOT_BIASES.values()) == {0.0}
++    assert properties.CALIBRATION_PILOT_JOINT_COVERAGE == 0.95
++
++
++def test_each_declared_size_is_the_rule_applied_to_the_placeholder_pilots() -> None:
++    derived = properties.declared_sizes()
++    assert derived["primary_replicates"] == study.PRIMARY_REPLICATES
++    assert derived["calibration_replicates"] == properties.CALIBRATION_REPLICATES
++    assert derived["calibration_budget_met"] == properties.CALIBRATION_BUDGET_MET
++    assert derived["double_robustness"] == properties.DOUBLE_ROBUST_REPLICATES
++    assert derived["correction_necessity"] == properties.CORRECTION_REPLICATES
++    assert derived["rule_necessity"] == properties.RULE_REPLICATES
++    assert derived["repeated_outcome_necessity"] == properties.ABSORBING_REPLICATES
++    assert derived["outcome_history_necessity"] == properties.HISTORY_FREE_REPLICATES
++    assert derived["full_history_necessity"] == properties.FULL_HISTORY_REPLICATES
++    # No rule fires on placeholder tables, so no size has doubled.
++    assert not any(derived[key] for key in ("primary_n_rule", "c6_n_rule", "n1_n_rule"))
++    assert properties.BOOSTER_REPLICATES == properties.CALIBRATION_REPLICATES
++    assert study.STUDY.replicates == study.PRIMARY_REPLICATES
++    assert study.STUDY.n == study.PRIMARY_N == 12_000
++    assert properties.CALIBRATION_N == properties.CONTINUOUS_N == 8_000
++
++
++def test_the_property_instrument_has_six_families() -> None:
++    sizes = properties.property_replicates(
++        properties.PROPERTY_PILOT_BIASES, properties.PROPERTY_PILOT_REPLICATES
++    )
++    assert set(sizes) == set(properties.PROPERTY_FAMILIES)
++    assert len(properties.PROPERTY_FAMILIES) == 6
++    assert sizing.family_share(6) == pytest.approx(1.0 - 0.049 / 3.0 / 6.0)
++    assert sizing.family_share(6) == pytest.approx(0.997278, abs=1e-6)
++
++
++def test_the_union_bound_allocation_sums_to_the_study_failure_probability() -> None:
++    d = 0.049 / 3.0
++    assert pytest.approx(d) == sizing.SIZED_FAIL
++    assert pytest.approx(0.05) == sizing.DISCRIMINATION_FAIL + 3.0 * sizing.SIZED_FAIL
++    assert pytest.approx(0.991833, abs=1e-6) == sizing.PRIMARY_CLAUSE_SHARE
++    assert sizing.SDR_CALIBRATION_TERMS == 5
++    assert pytest.approx(1.0 - d / 5.0) == properties.C6_SHARE
++    # The C6 rule of this study reads the five-term share, which is lower than the IPSI one.
++    assert properties.C6_SHARE > sizing.C6_SHARE
++
++
++def test_the_pilot_rules_applied_to_the_placeholder_tables_give_the_declared_sizes() -> None:
++    primary = (
++        properties.PRIMARY_PILOT_COVERED,
++        properties.PRIMARY_PILOT_BIASES,
++        properties.PRIMARY_PILOT_REPLICATES,
++    )
++    verdicts = properties.apply_pilot_rules(
++        primary=primary,
++        calibration={
++            "ratios": properties.CALIBRATION_PILOT_RATIOS,
++            "biases": properties.CALIBRATION_PILOT_BIASES,
++            "replicates": properties.CALIBRATION_PILOT_REPLICATES,
++            "joint_coverage": properties.CALIBRATION_PILOT_JOINT_COVERAGE,
++        },
++        properties=(properties.PROPERTY_PILOT_BIASES, properties.PROPERTY_PILOT_REPLICATES),
++    )
++    assert verdicts["primary_replicates"] == study.PRIMARY_REPLICATES
++    assert verdicts["calibration_replicates"] == properties.CALIBRATION_REPLICATES
++    assert verdicts["property_replicates"]["double_robustness"] == (
++        properties.DOUBLE_ROBUST_REPLICATES
++    )
++    assert not verdicts["primary_n_rule_fires"]
++    assert not verdicts["c6_n_rule_fires"]
++    assert not verdicts["n1_n_rule_fires"]
++
++
++def test_the_calibration_rule_reaches_the_cap_when_the_c6_ratio_is_off() -> None:
++    """Plan WA: C6 ratios of 0.95 at 8,000 draws put the rule at the cap, and 0.96 does not."""
++    for ratio, expected in ((0.95, (50_000, False)), (0.96, (21_200, True))):
++        ratios = {
++            cell: ratio if cell.endswith("__continuous") else 1.0
++            for cell in properties.CALIBRATION_PILOT_RATIOS
++        }
++        size = properties.calibration_size(
++            ratios,
++            properties.CALIBRATION_PILOT_BIASES,
++            properties.CALIBRATION_PILOT_REPLICATES,
++            properties.CALIBRATION_PILOT_JOINT_COVERAGE,
++        )
++        assert tuple(size) == expected
++
++
++def test_the_n_rules_fire_on_a_biased_pilot_and_not_on_an_unbiased_one() -> None:
++    biased = dict.fromkeys(properties.PRIMARY_PILOT_BIASES, 0.45)
++    assert properties.primary_n_rule_fires(biased, properties.PRIMARY_PILOT_REPLICATES)
++    calibration = dict.fromkeys(properties.CALIBRATION_PILOT_BIASES, 0.0)
++    assert not properties.c6_rule_fires(calibration, properties.CALIBRATION_PILOT_REPLICATES)
++    calibration.update(
++        {cell: 0.6 for cell in calibration if cell.endswith("__continuous")},
++    )
++    assert properties.c6_rule_fires(calibration, properties.CALIBRATION_PILOT_REPLICATES)
++    families = dict(properties.PROPERTY_PILOT_BIASES)
++    assert not properties.property_n_rule_fires(
++        families, properties.PROPERTY_PILOT_REPLICATES, "repeated_outcome_necessity"
++    )
++    for cell in families:
++        if cell.startswith("repeated_outcome_necessity/"):
++            families[cell] = 0.5
++    assert properties.property_n_rule_fires(
++        families, properties.PROPERTY_PILOT_REPLICATES, "repeated_outcome_necessity"
++    )
++
++
++def test_the_primary_size_is_the_smallest_with_a_small_expected_number_of_unseen_cells() -> None:
++    assert study.minimum_primary_n(study.PRIMARY_REPLICATES) == study.PRIMARY_N
++    # The plan's pins for the smallest cell and the expected counts.
++    assert study.cell_masses().min() == pytest.approx(0.0016, abs=1e-4)
++    assert study.expected_unseen_cell_fits(2_400, 11_000) == pytest.approx(0.018, abs=5e-4)
++    assert study.expected_unseen_cell_fits(2_400, 12_000) == pytest.approx(0.005, abs=5e-4)
++    assert study.expected_unseen_cell_fits(3_600, 12_000) == pytest.approx(0.0075, abs=5e-4)
++    assert study.expected_unseen_cell_fits(5_200, 12_000) == pytest.approx(0.0108, abs=5e-4)
++    assert study.minimum_primary_n(3_600) == 12_000
++    assert study.minimum_primary_n(5_200) == 13_000
++    # The ``n`` rule may double the size twice, and the count then still holds.
++    for n in (24_000, 48_000):
++        assert study.expected_unseen_cell_fits(study.PRIMARY_REPLICATES, n) < 1e-6
++
++
++def _arm_spread(family: str, cell: str, n: int) -> float:
++    """The spread of a cell's estimate: the pilot's once recorded, else the law's own."""
++    if study.PILOT_STATE == "recorded":
++        return properties.PROPERTY_PILOT_SPREADS[f"{family}/{cell}"]
++    name = cell.split("__", 1)[0]
++    return properties.EFFICIENCY_SD[name] / np.sqrt(n)
++
++
++def _joint_control_probability() -> float:
++    """P(the pointwise joint control's 99% interval lies below the nominal rate).
++
++    The control's exact limit is the joint coverage of the pointwise intervals under the law's
++    correlation of the influence curves.  The two duplicate parameters of the fifteen reported
++    equal ``always``'s, so the thirteen labels carry the same limit.
++    """
++    correlation = properties.label_correlations(study.LABELS)
++    draws = np.random.default_rng(0).multivariate_normal(
++        np.zeros(len(study.LABELS)), correlation, size=200_000
++    )
++    critical = float(norm.ppf(1.0 - properties.MARGINS.alpha / 2.0))
++    limit = float(np.mean(np.all(np.abs(draws) <= critical, axis=1)))
++    replicates = properties.CALIBRATION_REPLICATES
++    z = float(norm.ppf(0.5 + properties.MARGINS.confidence_level / 2.0))
++    se = np.sqrt(limit * (1.0 - limit) / replicates)
++    nominal = 1.0 - properties.MARGINS.alpha
++    return float(norm.cdf((nominal - limit) / se - z))
++
++
++def _replicates(family: str) -> int:
++    return {
++        "double_robustness": properties.DOUBLE_ROBUST_REPLICATES,
++        "correction_necessity": properties.CORRECTION_REPLICATES,
++        "rule_necessity": properties.RULE_REPLICATES,
++        "repeated_outcome_necessity": properties.ABSORBING_REPLICATES,
++        "outcome_history_necessity": properties.HISTORY_FREE_REPLICATES,
++        "full_history_necessity": properties.FULL_HISTORY_REPLICATES,
++    }[family]
++
++
++def _discrimination_probabilities() -> dict[str, float]:
++    """The pass probability of every discrimination check, at the declared sizes.
++
++    The checks are: every control that must miss its truth (26), every paired displacement of a
++    necessity family (21), the two derived calibration controls of each of thirteen labels (26)
++    and the C4 pointwise control (1).  That is 74.
++    """
++    margins = properties.MARGINS
++    out: dict[str, float] = {}
++    for family, (arm, limits) in properties.CONTROL_LIMITS.items():
++        positive_arm = properties.property_cells()[family][0].split("__", 1)[1]
++        for name, limit in limits.items():
++            cell = f"{name}__{arm}"
++            n = properties.family_n(family)
++            spread = _arm_spread(family, cell, n)
++            gap = (limit - _truth(name)) / spread
++            out[f"miss/{family}/{cell}"] = sizing.bias_discriminated_probability(
++                margins, gap, _replicates(family)
++            )
++            if family == "double_robustness":
++                continue
++            # The paired displacement is the mean difference over the positive arm's spread.
++            # Its standard deviation is at most the sum of the two spreads over the positive's.
++            positive = _arm_spread(family, f"{name}__{positive_arm}", n)
++            noise = (spread + positive) / positive
++            threshold = (
++                properties.CORRECTION_DISPLACEMENT
++                if family == "correction_necessity"
++                else properties.NECESSITY_DISPLACEMENT
++            )
++            out[f"displacement/{family}/{cell}"] = float(
++                norm.cdf(np.sqrt(_replicates(family)) * (abs(gap) - threshold) / noise)
++            )
++    for name in study.LABELS:
++        ratio = properties.CALIBRATION_PILOT_RATIOS[f"{name}__in_sample"]
++        for control, factor in (
++            ("shrunken_se_control", properties.SHRUNKEN_SE_FACTOR),
++            ("noise_control", 2.0**-0.5),
++        ):
++            out[f"interval_calibration/{name}__{control}"] = sizing.calibration_control_probability(
++                margins, properties.CALIBRATION_REPLICATES, factor * ratio
++            )
++    out["simultaneous_coverage/pointwise_joint_control"] = _joint_control_probability()
++    return out
++
++
++def test_every_control_is_discriminated_at_the_declared_sizes() -> None:
++    """The union bound gives each of 74 checks the pass probability 1 - 0.001 / 74.
++
++    The law gaps stand in for the pilot spreads while ``PILOT_STATE`` is "placeholder".  The
++    test reads the pilot spreads and ratios from the recorded tables once the state changes.
++    """
++    probabilities = _discrimination_probabilities()
++    floor = sizing.discrimination_floor(74)
++    assert floor == pytest.approx(1.0 - 0.001 / 74)
++    kinds = [key.split("/", 1)[0] for key in probabilities]
++    assert kinds.count("miss") == 26
++    assert kinds.count("displacement") == 21
++    assert kinds.count("interval_calibration") == 26
++    assert kinds.count("simultaneous_coverage") == 1
++    assert len(probabilities) == 74
++    below = {key: value for key, value in probabilities.items() if value < floor}
++    assert not below, below
++
++
++def test_the_discrimination_check_fails_a_control_that_sits_on_the_truth() -> None:
++    """A mutation control: a gap of zero must not clear the floor, or the check is vacuous."""
++    floor = sizing.discrimination_floor(74)
++    probability = sizing.bias_discriminated_probability(
++        properties.MARGINS, 0.0, properties.DOUBLE_ROBUST_REPLICATES
++    )
++    assert probability < floor
++    assert (
++        sizing.calibration_control_probability(
++            properties.MARGINS, properties.CALIBRATION_REPLICATES, 1.0
++        )
++        < floor
++    )
++    # A gap at the margin is not discriminated either.
++    assert (
++        sizing.bias_discriminated_probability(
++            properties.MARGINS,
++            properties.MARGINS.standardized_bias,
++            properties.DOUBLE_ROBUST_REPLICATES,
++        )
++        < floor
++    )
++
++
++def test_each_pilot_table_names_its_size_and_its_replicates() -> None:
++    """A recorded table must come from the declared pilot, at the current declared sizes."""
++    assert properties.PRIMARY_PILOT_N > 0
++    assert set(properties.CALIBRATION_PILOT_N) == set(properties.PILOT_UNITS["P2"])
++    assert set(properties.PROPERTY_PILOT_N) == set(properties.PILOT_UNITS["P3"])
++    assert set(properties.PILOT_UNITS["P1"]) == set(study.SCENARIOS)
++    if study.PILOT_STATE != "recorded":
++        assert study.PILOT_STATE == "placeholder"
++        return
++    assert properties.PRIMARY_PILOT_REPLICATES == 2_000
++    assert properties.CALIBRATION_PILOT_REPLICATES == 8_000
++    assert properties.PROPERTY_PILOT_REPLICATES == 2_000
++    for pilot_name, recorded in (
++        ("P1", dict.fromkeys(properties.PILOT_UNITS["P1"], properties.PRIMARY_PILOT_N)),
++        ("P2", properties.CALIBRATION_PILOT_N),
++        ("P3", properties.PROPERTY_PILOT_N),
++    ):
++        for unit, size in recorded.items():
++            assert size == properties.pilot_declared_n(pilot_name, unit)
++            assert size == properties.pilot_recorded_n(pilot_name, unit)
++
++
++def test_the_pins_cover_every_cell_the_pilots_report() -> None:
++    primary = {f"{s}/{n}" for s in study.SCENARIOS for n in study.LABELS}
++    assert set(properties.PRIMARY_PILOT_RATIOS) == primary == set(properties.PRIMARY_PILOT_COVERED)
++    cells = set(properties.CALIBRATION_CELLS)
++    assert set(properties.CALIBRATION_PILOT_COVERED) == cells
++    assert set(properties.CALIBRATION_PILOT_SPREADS) == cells
++    assert len(cells) == 13 + 5 + 5 + 5
++    declared = {key for names in properties.property_cells().values() for key in names}
++    assert len(declared) == 57
++    for table in (
++        properties.PROPERTY_PILOT_BIASES,
++        properties.PROPERTY_PILOT_RATIOS,
++        properties.PROPERTY_PILOT_COVERED,
++        properties.PROPERTY_PILOT_SPREADS,
++    ):
++        assert set(table) == declared
++
++
++def test_the_c6_arm_has_its_own_declared_size() -> None:
++    assert properties.fit_n("interval_calibration", "continuous") == properties.CONTINUOUS_N
++    assert properties.fit_n("interval_calibration", "crossfit") == properties.CALIBRATION_N
++    payload_sizes = {
++        payload[0][1]: payload[0][5]
++        for payload in properties._payloads()
++        if payload[0][0] == "interval_calibration"
++    }
++    assert payload_sizes["continuous"] == properties.CONTINUOUS_N
++    assert payload_sizes[properties.BOOSTER_ARM] == properties.CALIBRATION_N
++
++
++def test_doubling_the_c6_size_leaves_the_other_arms_alone(monkeypatch: pytest.MonkeyPatch) -> None:
++    monkeypatch.setattr(properties, "CONTINUOUS_N", 16_000)
++    assert properties.fit_n("interval_calibration", "continuous") == 16_000
++    assert properties.fit_n("interval_calibration", "in_sample") == 8_000
++    assert properties.pilot_declared_n("P2", "continuous") == 16_000
++    assert properties.pilot_declared_n("P2", "crossfit") == 8_000
++    assert properties.pilot_declared_n("P2", properties.BOOSTER_ARM) == 8_000
++
++
++def test_doubling_the_n1_size_leaves_the_other_families_alone(
++    monkeypatch: pytest.MonkeyPatch,
++) -> None:
++    monkeypatch.setattr(properties, "ABSORBING_N", 16_000)
++    assert properties.family_n("repeated_outcome_necessity") == 16_000
++    assert properties.pilot_declared_n("P3", "repeated_outcome_necessity") == 16_000
++    assert properties.pilot_declared_n("P3", "full_history_necessity") == 8_000
++    assert properties.pilot_declared_n("P3", "outcome_history_necessity") == 2_000
++
++
++def test_the_declared_primary_run_is_refused_while_the_pilots_are_placeholders() -> None:
++    with pytest.raises(study.PlaceholderPilotsError, match="placeholder pilot tables"):
++        study.draw_and_fit(replicates=study.PRIMARY_REPLICATES, n=study.PRIMARY_N, n_jobs=1)
++
++
++def test_the_declared_property_run_is_refused_while_the_pilots_are_placeholders() -> None:
++    with pytest.raises(study.PlaceholderPilotsError, match="placeholder pilot tables"):
++        properties.generate_property_rows(n_jobs=1)
++
++
++# ---------------------------------------------------------------------------- the drivers
++
++
++def test_draw_and_fit_returns_a_phase_result_with_the_pairing_columns() -> None:
++    result = study.draw_and_fit(replicates=1, n=SMALL_N, n_jobs=1)
++    assert isinstance(result, replication.PhaseResult)
++    rows = result.rows
++    assert set(rows["scenario"]) == set(study.SCENARIOS)
++    for scenario in study.SCENARIOS:
++        assert set(rows.loc[rows["scenario"] == scenario, "estimand"]) == set(study.ESTIMANDS)
++    samples = result.samples
++    assert samples is not None
++    assert len(samples) == 2 * SMALL_N
++    expected = {
++        f"{kind}__{plan}__{node}" + ("__1" if kind == "shift" else "")
++        for kind in ("ratio", "shift")
++        for plan in ("never", "always", study.slug(RULE_LABEL))
++        for node in (1, 2, 3)
++    }
++    assert expected <= set(samples.columns)
++    assert {"scenario", "replicate", "fold", "row"} <= set(samples.columns)
++    folds = samples.groupby("scenario")["fold"].nunique()
++    assert folds["repeated_folds_1"] == 1
++    assert folds["repeated_folds_5"] == 5
++    assert result.truths is not None
++    assert set(result.truths["estimand"]) == set(study.ESTIMANDS)
++    # The initial estimate is the plug-in, and it differs from the estimate.
++    assert (rows["initial_estimate"].notna()).all()
++    assert (rows["initial_estimate"] != rows["estimate"]).all()
++
++
++def test_the_fit_sets_emit_exactly_the_declared_cells() -> None:
++    outcomes = [
++        properties._replication((family, configuration, replicate, 2, 11 + replicate, SMALL_N))
++        for family, configuration, _ in properties.FIT_SETS
++        for replicate in range(2)
++    ]
++    rows = properties.assemble_property_rows(outcomes)
++    emitted: dict[str, set[str]] = {}
++    for family, cell in set(zip(rows["property"], rows["cell"], strict=True)):
++        emitted.setdefault(family, set()).add(cell)
++    assert {family: set(cells) for family, cells in study.STUDY.property_cells.items()} == emitted
++    roles = rows.groupby("property")["role"].agg(set)
++    assert roles["small_sample_calibration"] == {"diagnostic"}
++    assert roles["double_robustness"] == {"positive", "control"}
++
++
++def test_the_property_verdicts_publish_the_two_sided_column_for_the_booster_cells() -> None:
++    """A wiring check on a few replications: the verdict code runs on the declared cells."""
++    fit_sets = tuple(
++        item
++        for item in properties.FIT_SETS
++        if item[0] in {"interval_calibration", "simultaneous_coverage"}
++    )
++    outcomes = [
++        properties._replication((family, configuration, replicate, 8, 31 + replicate, SMALL_N))
++        for family, configuration, _ in fit_sets
++        for replicate in range(8)
++    ]
++    rows = properties.assemble_property_rows(outcomes)
++    summary = properties.summarize_properties(rows)
++    assert "two_sided_passed" in summary.columns
++    boosted = summary["cell"].str.endswith(f"__{properties.BOOSTER_ARM}")
++    assert boosted.sum() == 5
++    assert summary.loc[boosted, "two_sided_passed"].notna().all()
++    assert summary.loc[~boosted, "two_sided_passed"].isna().all()
++
++
++# ---------------------------------------------------------------------------- the pilot driver
++
++
++@pytest.fixture
++def small_declared(monkeypatch: pytest.MonkeyPatch) -> None:
++    """Declare a small size everywhere, so a pilot unit fits in a fraction of a second."""
++    for name in (
++        "PRIMARY_N",
++        "CALIBRATION_N",
++        "CONTINUOUS_N",
++        "ABSORBING_N",
++        "HISTORY_FREE_N",
++        "FULL_HISTORY_N",
++        "N",
++    ):
++        monkeypatch.setattr(properties, name, SMALL_N)
++
++
++def test_the_pilot_task_lists_cover_every_unit() -> None:
++    sizes = {unit: properties.pilot_declared_n("P3", unit) for unit in properties.PILOT_UNITS["P3"]}
++    tasks = pilot.task_list("P3", 3, sizes)
++    assert len(tasks) == 3 * 6
++    assert {task[2] for task in tasks} == {
++        properties.N,
++        properties.ABSORBING_N,
++        properties.HISTORY_FREE_N,
++        properties.FULL_HISTORY_N,
++    }
++    assert pilot.resolve_n("P2", ["in_sample", "continuous"], None, {}) == {
++        "in_sample": properties.CALIBRATION_N,
++        "continuous": properties.CONTINUOUS_N,
++    }
++    assert pilot.resolve_n("P2", ["in_sample", "continuous"], 100, {"continuous": 200}) == {
++        "in_sample": 100,
++        "continuous": 200,
++    }
++    assert pilot.DEFAULT_REPLICATES == {"P1": 2_000, "P2": 8_000, "P3": 2_000}
++
++
++@pytest.mark.usefixtures("small_declared")
++def test_the_pilot_driver_writes_parts_records_the_plan_and_resumes(
++    tmp_path: Path, capsys: pytest.CaptureFixture[str]
++) -> None:
++    out = tmp_path / "p1"
++    written = pilot.run("P1", out, jobs=1, chunk=2, replicates=2)
++    assert written == 2
++    assert len(list(out.glob("part-*.json"))) == 2
++    assert not list(out.glob("*.tmp"))
++    assert capsys.readouterr().out.count("[P1] part") == 2
++    plan = json.loads((out / "plan.json").read_text())
++    assert plan["resolved_n"] == dict.fromkeys(study.SCENARIOS, SMALL_N)
++    assert set(plan["modules"]) == set(pilot.STUDY_FILES)
++    assert plan["head"]
++    assert pilot.run("P1", out, jobs=1, chunk=2, replicates=2) == 0
++    assert "skipped" in capsys.readouterr().out
++    with pytest.raises(SystemExit):
++        pilot.run("P1", out, jobs=1, chunk=2, replicates=3)
++    with pytest.raises(SystemExit):
++        pilot.run("P1", out, jobs=1, chunk=2, replicates=2, n=SMALL_N + 1)
++    _, by_unit = pilot.load_parts("P1", out)
++    assert {unit: len(results) for unit, results in by_unit.items()} == dict.fromkeys(
++        study.SCENARIOS, 2
++    )
++    row = by_unit["repeated_folds_1"][0][0]
++    assert row["n"] == SMALL_N
++
++
++def test_a_part_that_exists_is_never_replaced(tmp_path: Path) -> None:
++    path = tmp_path / "part-00000000.json"
++    assert pilot._write_once(path, [1])
++    assert not pilot._write_once(path, [2])
++    assert json.loads(path.read_text()) == [1]
++    assert not list(tmp_path.glob("*.tmp"))
++
++
++def test_two_launches_write_their_temporary_files_under_different_names(
++    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
++) -> None:
++    path = tmp_path / "part-00000000.json"
++    names = []
++    for pid in (101, 202):
++        monkeypatch.setattr(pilot.os, "getpid", lambda pid=pid: pid)
++        names.append(path.with_name(f"{path.name}.{pilot.os.getpid()}.tmp").name)
++    assert names[0] != names[1]
++    assert pilot._write_once(path, [1])
++
++
++@pytest.mark.usefixtures("small_declared")
++def test_the_pilot_driver_runs_the_tail_down_to_an_index(tmp_path: Path) -> None:
++    out = tmp_path / "p3"
++    pilot.run("P3", out, jobs=1, chunk=1, replicates=1, start=2, descending=True)
++    assert [p.name for p in sorted(out.glob("part-*.json"))] == [
++        f"part-{index:08d}.json" for index in range(2, 6)
++    ]
++    with pytest.raises(SystemExit, match="missing"):
++        pilot.load_parts("P3", out)
++
++
++@pytest.mark.usefixtures("small_declared")
++def test_a_unit_drawn_at_an_old_size_is_refused_until_it_is_rerun(
++    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
++) -> None:
++    """The N1 path: the n rule doubles ABSORBING_N, only N1 is piloted again, and the
++    assembly reads the old directory for the other families."""
++    first = tmp_path / "p3"
++    pilot.run("P3", first, jobs=1, chunk=6, replicates=2)
++    chosen, sizes = pilot.collect("P3", [first])
++    assert sizes["repeated_outcome_necessity"] == SMALL_N
++    monkeypatch.setattr(properties, "ABSORBING_N", 2 * SMALL_N)
++    with pytest.raises(SystemExit, match="no directory supplies"):
++        pilot.collect("P3", [first])
++    assert "skipped repeated_outcome_necessity" in capsys.readouterr().out
++    second = tmp_path / "p3-n1"
++    pilot.run("P3", second, jobs=1, chunk=6, replicates=2, units=["repeated_outcome_necessity"])
++    chosen, sizes = pilot.collect("P3", [first, second])
++    assert sizes == {
++        "double_robustness": SMALL_N,
++        "correction_necessity": SMALL_N,
++        "rule_necessity": SMALL_N,
++        "repeated_outcome_necessity": 2 * SMALL_N,
++        "outcome_history_necessity": SMALL_N,
++        "full_history_necessity": SMALL_N,
++    }
++    rows = pilot._flatten("P3", [r for unit in properties.PILOT_UNITS["P3"] for r in chosen[unit]])
++    table = properties.property_cell_table(rows)
++    assert set(table.index) == {k for names in properties.property_cells().values() for k in names}
++    sizes_found = properties.pilot_row_sizes("P3", rows)
++    assert sizes_found["repeated_outcome_necessity"] == {2 * SMALL_N}
++    # The directory order does not matter for a unit that only one directory supplies.
++    assert pilot.collect("P3", [second, first])[1] == sizes
++
++
++@pytest.mark.usefixtures("small_declared")
++def test_rows_at_the_wrong_size_stop_the_assembly(tmp_path: Path) -> None:
++    out = tmp_path / "p1"
++    pilot.run("P1", out, jobs=1, chunk=2, replicates=1)
++    for part in out.glob("part-*.json"):
++        results = json.loads(part.read_text())
++        for result in results:
++            for row in result:
++                row["n"] = SMALL_N + 5
++        part.write_text(json.dumps(results))
++    with pytest.raises(SystemExit, match="the rows of"):
++        pilot.collect("P1", [out])
++
++
++@pytest.mark.usefixtures("small_declared")
++def test_a_plan_without_resolved_sizes_is_refused(tmp_path: Path) -> None:
++    out = tmp_path / "p1"
++    pilot.run("P1", out, jobs=1, chunk=2, replicates=1)
++    legacy = {"pilot": "P1", "replicates": 1, "n": None, "chunk": 2, "tasks": 2}
++    (out / "plan.json").write_text(json.dumps(legacy))
++    with pytest.raises(SystemExit, match="resolved sample sizes"):
++        pilot.load_parts("P1", out)
++
++
++@pytest.mark.usefixtures("small_declared")
++def test_the_p2_arms_run_one_at_a_time(tmp_path: Path) -> None:
++    out = tmp_path / "p2-booster"
++    pilot.run("P2", out, jobs=1, chunk=2, replicates=2, units=[properties.BOOSTER_ARM])
++    plan = json.loads((out / "plan.json").read_text())
++    assert plan["units"] == [properties.BOOSTER_ARM]
++    _, by_unit = pilot.load_parts("P2", out)
++    cells = {row["cell"] for row in by_unit[properties.BOOSTER_ARM][0]}
++    assert cells == {f"{name}__{properties.BOOSTER_ARM}" for name in study.GATED_LABELS}
++
++
++@pytest.mark.usefixtures("small_declared")
++def test_the_in_sample_pilot_arm_carries_the_joint_band(tmp_path: Path) -> None:
++    out = tmp_path / "p2-in-sample"
++    pilot.run("P2", out, jobs=1, chunk=2, replicates=2, units=["in_sample"])
++    _, by_unit = pilot.load_parts("P2", out)
++    cells = {row["cell"] for row in by_unit["in_sample"][0]}
++    assert f"{properties.JOINT_LABEL}__simultaneous_band" in cells
++    assert f"{properties.JOINT_LABEL}__pointwise_joint_control" in cells
++    assert len([cell for cell in cells if cell.endswith("__in_sample")]) == 13
++
++
++def test_the_pilot_summaries_read_synthetic_rows() -> None:
++    rng = np.random.default_rng(0)
++    rows = pd.DataFrame(
++        [
++            {
++                "scenario": scenario,
++                "replicate": r,
++                "label": name,
++                "estimate": _truth(name) + rng.normal(0, 0.01),
++                "std_error": 0.01,
++                "covered": int(rng.random() < 0.95),
++                "n": 1_000,
++            }
++            for scenario in study.SCENARIOS
++            for name in study.LABELS
++            for r in range(40)
++        ]
++    )
++    covered, biases, replicates = properties.summarize_primary_pilot(rows)
++    assert replicates == 40
++    assert set(covered) == {f"{s}/{n}" for s in study.SCENARIOS for n in study.LABELS}
++    assert max(abs(value) for value in biases.values()) > 0.0
++    table = properties.primary_cell_table(rows)
++    assert list(table.columns) == ["draws", "covered", "ratio", "bias", "spread"]
++    assert (table["ratio"] > 0.5).all()
++    assert properties.pilot_row_sizes("P1", rows) == {
++        scenario: {1_000} for scenario in study.SCENARIOS
++    }
+-- 
+2.43.0
+

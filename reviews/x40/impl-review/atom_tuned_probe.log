@@ -1,0 +1,5 @@
+share at the atom 0.4106666666666667 sample median 3.0
+fit ran: psi 0.5574686954885582 se 0.002913708455275128
+['alpha', 'bootstrap', 'ci', 'covariance_rule', 'inference', 'inference_value', 'influence_curve', 'log_psi', 'n', 'n_clusters', 'name', 'plugin_interval', 'plugin_std_error', 'psi', 'pvalue', 'reference_df', 'scale', 'score', 'spread_columns', 'std_error', 'supplies_inference', 'to_dict', 'transform', 'variance', 'wald_test', 'with_bootstrap']
+raised AttributeError 'tuple' object has no attribute 'policies'
+exit 0
