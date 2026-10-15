@@ -1,4 +1,4 @@
-# X45 plan: parametric forward-simulation g-formula (rev 1)
+# X45 plan: parametric forward-simulation g-formula (rev 2)
 
 Row: roadmap X45, milestone B5, readiness "source audit". Dependency X41 (merged #309, main
 1dd77126). Owner: cloud session 0ivfrf, branch `claude/project-thread-0ivfrf` in both repos.
@@ -10,6 +10,141 @@ integration. Compare a shared target under correctly specified laws, and account
 simulation error. A model-based fixed continuous path states its model reliance and its
 extrapolation assumptions. Acceptance: a registered study on a shared target, with the Monte Carlo
 error declared."
+
+## Rev 2: plan review remediated (2026-10-15)
+
+`X45-plan-review.md` (Opus medium): 3 blockers, 12 majors, 11 minors, 3 nits. All adopted. Rev 1
+is kept as `_x45_plan_rev1.md`. This section **overrides** any rev 1 text below that it
+contradicts; the implementer reads it first. Open questions: tilts accepted (M4), pooled models
+out of scope with follow-up row X72 claimed in TRACKER (m4), `n_draws = 10` with a summary share
+and a warning (m5). Repeated outcomes are refused in X45 and folded into X71 (M5 option a).
+
+### R2.1 Random numbers and draws (B1, M1, M2)
+
+| item | rule |
+| --- | --- |
+| generator | counter-based: `np.random.Philox` keyed by the fit's simulation seed; the uniform $U_{i,j,t,c}$ is a pure function of (stream, unit, copy, node, column). Column indices are fixed per panel; the natural-treatment and policy draws take their own column indices |
+| draws | inverse CDF only: Bernoulli $1\{U < p\}$, categorical cumulative sums, Gaussian $\mu + \sigma\,\Phi^{-1}(U)$. No rejection sampling, nothing whose consumption depends on $\theta$ |
+| streams | stream 0 gives the `n_draws` copies behind $\hat\Phi_i$. Stream 1 gives `n_derivative_draws` copies (default $\max(m, 10)$, at least 2) for every $D_k$; the score-function baseline is leave-one-copy-out within stream 1. So $D_k$ is defined at every `n_draws`, and its error is independent of $\hat\psi$'s |
+| Monte Carlo share | $\sigma_i^2$ estimated from stream 1's within-unit variance of $f$ (valid at `n_draws = 1`); share $= \overline{w^2\sigma^2}/(m\,\bar w^2) / \widehat{\mathrm{Var}}(\mathrm{IF})$ per parameter, in `summary()` and on the result; `MonteCarloWarning` above 10% |
+| common random numbers | every regimen reads the same uniforms. Witness: two plans equal before node $t$ give bitwise-identical paths before $t$ |
+| memory | $n\,m\,T\,p$ floats; units processed in chunks |
+
+### R2.2 Covariate typing (B3, m3, m6)
+
+`covariate_types=` maps a column, or a tuple of one-hot columns, to `"binary"`, `"categorical"` or
+`"normal"`. Only `binary` is inferred (exactly two observed values, coded 0/1). Any other
+undeclared time-varying column at nodes 2..T is refused before any learner (RM42a code
+`INVALID_REQUEST`; message names `covariate_types=`). Each column is fitted with an explicit
+`GLM(family=...)`. A categorical covariate enters every later design as drop-first indicators,
+with a witness on a law non-monotone in the code. A one-hot group is one categorical variable,
+drawn once. A screened (dropped) column is neither modelled nor simulated, and no design reads it.
+The declared types and the within-node order are recorded on the result. Docs state that within-
+node orders define non-nested models, so at most one order is correctly specified in general.
+
+### R2.3 Theory corrections (M1, M3, M4, M6, M12, m1, n1-n3)
+
+| item | rule |
+| --- | --- |
+| 2.4 derivation | augment $O_i$ with its uniforms $U_i$. $(O_i, U_i)$ are iid; $\hat\psi = P_n[\bar f(O,U;\hat\theta)]$ is a two-step estimator with influence function $w(\bar f(O,U;\theta_0) - \psi)/\bar w + D^\top M^{-1} S$. $E[\bar f - \Phi \mid O] = 0$, so the variance is $\mathrm{Var}_{\text{stat}} + E[w^2\sigma^2]/(m\bar w^2)$, for contrasts under common random numbers and for cluster sums too |
+| 2.5 new row | simulated estimating equation: $\bar f(O,U;\theta)$ is not smooth in $\theta$ (a binary draw is $1\{U < p_\theta\}$); stochastic equicontinuity over a VC class with $L_2$ continuity in $\theta$, then the derivative of the expectation, which is the score-function $D$. Pakes and Pollard (1989), *Econometrica* 57(5); Newey and McFadden (1994), *Handbook of Econometrics* IV, Section 7. Both go to the research session; not cited until read. Verdict unchanged: natural extension |
+| linear remainder | second order in $\hat\theta - \theta$ (not "exactly zero") |
+| Gaussian variance | the MLE divisor $\sum wR$ on the mean's rows and weights, so the cross block is exactly zero; the draw SD is the same $\hat\sigma$ |
+| MTP | node 1 takes the observed $A_1$ as the natural value (as `pygformula`, `lmtp`, `LTMLE`); the natural treatment is drawn from $\hat g_t$ for $t \ge 2$ only; $\theta_{A,1}$ is not in the stack |
+| odds tilt | accepted. Draw from $q_\theta = \delta g_\theta / (\delta g_\theta + 1 - g_\theta)$ at every node including node 1; $D$ uses the score $\partial_\theta \log q_\theta(A \mid H)$ of the tilted draw; the treatment GLM joins the stack and the status read set. Binary nodes only, as `IPSI`. The risk-ratio tilt is refused with a code |
+| competing risks | a baseline-category multinomial `GLM` over event codes {none, cause 1, ...} at each node, fitted on rows at risk, uncensored and event-free before the node; risk is the discrete-time cumulative incidence $F_j(k) = \sum_{t \le k} S(t-1)\, h_{jt}$. One cause is the binomial special case. Every covariate model in a survival panel fits on at-risk rows only |
+| fixed continuous dose | accepted. `model_reliance` field on the result and a summary line, always present for a fixed dose. Support diagnostic per node: the share of simulated histories with $\lvert d - \hat\mu_A(h)\rvert / \hat\sigma_A > 2$, and the marginal window share beside it. $\hat g$ is fitted for the diagnostic only, not stacked |
+| repeated outcomes | refused (`refuse_repeated_outcome`), and X71 gains the parametric g-formula (roadmap edit in this PR) |
+| aliased extrapolation | `GLM.outside_span` on every simulated design row of every model and plan; refuse with the X41 message pattern; witness: a column constant on the fit rows that varies under the plan |
+| non-GLM learners | `adaptive_baseline_plugin`; the diagnostic curve is the stacked curve with each non-GLM block dropped. A non-GLM learner for a `normal` covariate is refused (its in-sample residual variance is biased down) |
+| positivity | docs: the estimate exists without positivity (it extrapolates); point to the mechanism diagnostics |
+
+### R2.4 Status (m11)
+
+The set that decides `influence_curve` is: every covariate model, the outcome model, every hazard
+model, and the treatment model of an MTP (nodes $\ge 2$) or a tilt (every tilt node). A
+categorical covariate always fits a multinomial `GLM` (a non-GLM learner for it gives the plugin
+status).
+
+### R2.5 Witnesses and mutations (B2, M11, m8, M12)
+
+| id | check | tolerance |
+| --- | --- | --- |
+| W1 | saturated binary laws: estimate (large `n_draws`) equals the exact g-formula; static, dynamic at $t \ge 2$ on the simulated history, policy, tilt, survival, competing | 4 Monte Carlo SE |
+| W2 | non-saturated laws: estimate equals the enumerated (or Gauss-Hermite) $\psi(\hat\theta, P_n)$; node-1 covariates observed; order-dependent law | 4 Monte Carlo SE |
+| W3a | an internal hook computes $D_k$ exactly (enumeration; Gauss-Hermite for one or two Gaussian nodes); the curve equals the Gâteaux derivative in each observation weight, non-uniform weights, and a cluster variant | `1e-6` relative, `n = 200` |
+| W3b | production $\hat D_k$ against the exact $D_k$, per draw kind (binary, categorical, Gaussian mean, Gaussian variance, natural treatment, tilt) and per pathwise kind (outcome, hazard, competing hazard), on laws where $f$ is nonlinear in the draw | 4 Monte Carlo SE from replicate streams |
+| W4 | at `n_draws` 1 and 200: curve variance minus the exact statistical variance equals $\overline{w^2\sigma^2}/(m\bar w^2)$ | within its sampling error |
+| W5 | the curve has mean zero | `1e-10` relative |
+| W6 | common random numbers: contrast curve is the difference of level curves; regimen-invariance witness | exact |
+| W8 | (folded into W3b) |  |
+| W9 | saturated laws: the enumerated functional at $\hat\theta$ and `SequentialGComputation` both equal the nonparametric plug-in, and both statistical curves equal the efficient influence curve | `1e-8` |
+| W10 | fixed dose on a linear-Gaussian law: estimate and delta-method SE equal the closed form | 4 Monte Carlo SE; SE `1e-6` |
+| W11 | aliased extrapolation refused; categorical non-monotone law; typing refusal | exact |
+
+| mutation | killer |
+| --- | --- |
+| drop one model kind's score term; flip its sign | W3a |
+| drop the Gaussian variance equation | W3a (law nonlinear in the Gaussian draw) |
+| use the exact $\Phi_i$ in the curve (removes the Monte Carlo term) | W4 |
+| baseline includes the copy's own $f$ | W3b at stream size 2 |
+| Gaussian score without $1/\sigma^2$ in $D$ | W3b Gaussian |
+| pathwise derivative through the inverse CDF added to the score term | W3b |
+| weights dropped from one score, or from the outer mean | W3a, non-uniform weights |
+| unit instead of cluster sums | W3a cluster variant |
+| the $(1 - \sum_j h_j)$ survival factor dropped | W1 competing |
+| rule or policy read on the observed history | W1 dynamic at $t \ge 2$ |
+| per-regimen streams | W6 |
+| survival covariate model fitted on rows past the event | W1 survival |
+| within-node order swapped in fit and draw | W2 order-dependent law |
+| node-1 covariates simulated | W2 |
+| covariates simulated in the wrong order (fit order kept) | W2 |
+| simulated censoring | W1 censored law |
+| MTP draws $A_1$ | W2 (misspecified $\hat g_1$) |
+| tilt uses the score of $g$ | W3b tilt |
+
+### R2.6 Study (M8, M9, m10)
+
+- Rules from X41: `bias_equivalent` (99% interval inside 0.25 SD) on calibration labels; the
+  shared ladder rule at $n$ = 2,000, 4,000, 8,000; the ladder starts where every GLM's MLE
+  existence probability is at least 0.999 (design test); predicted-direction cells gated only at
+  predictive power at least 0.95, reported otherwise; X41's shrunken-SE and added-noise controls
+  per calibration label; R sized for pass probability at least 0.90.
+- Term evidence: the design test lists each $D$ term kind with its SE share at the calibration
+  size. Each kind reaches at least 3% in some calibration label, or the docs say it is evidenced
+  by W3a/W3b only. G2 makes $f$ nonlinear in the Gaussian draw (a binary $L$ after the Gaussian
+  $L$, with a strong slope).
+- Laws: specify $W$ (continuous), and treatment and censoring as main-terms logistic in the
+  history design (so `LTMLE`'s shared-target cell is consistent through $g$). G3 is generated from
+  the multinomial event form. Truth: enumeration (binary laws), Gauss-Hermite quadrature (G2),
+  closed form (G4).
+- Labels: G1 static and dynamic; G1 tilt $\delta = 2$ (shared target: `IPSI` on the same draws,
+  reported); G2 static and policy; G3 survival and competing; G4 MTP; G4 fixed dose (calibration;
+  closed-form truth); a reported quadratic-dose law fitted main-terms (extrapolation bias,
+  reported only).
+- Monte Carlo control: at `n_draws = 1`, the curve with $\hat\Phi_i$ replaced by $\Phi_i$ from an
+  independent $m' = 500$ stream while $\hat\psi$ stays at $m = 1$. Its SE ratio is predicted in
+  the design test; gated as a direction only at power at least 0.95.
+- Paired ICE contrast: the design test computes the main-terms ICE limit (ICE fit at $n = 10^6$
+  or exact projection); the cell is gated only where its predictive power is at least 0.95.
+- Budget: the pilot measures per-fit time of NICE, ICE and `LTMLE` at $n$ = 2,000 and gives a
+  4 vCPU wall-clock figure; parts saved as for X41.
+
+### R2.7 Comparator (M10)
+
+`pygformula` cannot express node-specific covariate models (bare-column parsing at `fit.py:132-135`,
+pooled residual SD, bare-column competing model at `simulate.py:406-407`). Fixtures: $T = 2$ for
+the covariate laws (one simulated node, so pooled equals node-specific and $\hat\sigma$ matches);
+survival at $T \ge 3$ with time-interacted *outcome* statements; one competing cause in the
+sequential form, generated and fitted in that form through a test-only path. Gate coefficients
+first (statsmodels against `GLM`, `rtol=1e-6`), then the estimate with Monte Carlo SE from at least
+20 seeds at `n_simul = n`. Pending, not blocking.
+
+### R2.8 Sources still to read (m9)
+
+McGrath et al. (2020), `gfoRmula` (including whether it pools $\sigma$ and takes the observed
+time-0 treatment as the natural value), Robins (1986), Pakes and Pollard (1989), Newey and
+McFadden (1994) section 7. Requested from the research session; nothing is cited until read.
 
 ## 0. Sources
 
