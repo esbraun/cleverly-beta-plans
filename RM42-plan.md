@@ -344,6 +344,12 @@ runs a classify-only smoke of each study's subject and control fits (M3).
 - Studies outside the key (`omitted-variable-bound-se`, `calibration-slope-warning`) are an
   explicit exemption list or a row kind of their own.
 - Known mechanisms are a per-factor qualifier on longitudinal fits.
+- Learner class is an axis, matched by exact class (X58 request, 2026-10-14): the per-arm OAT row
+  admits a fit only when its outcome and mechanism learners are exactly `ParametricOutcome` and
+  `ParametricMechanism` (X58-plan.md 3.3, 3.5, 7).
+- A status whose refusal comes from one sample's numerical failure (X58's `stack_failure_plugin`)
+  declares `code=INVALID_DECLARATION` on its `StatusRecord`; RM42a added the field (default
+  `INFERENCE_GAP`).
 - The support page states how a mixed-family fit is classified.
 - A target family needs an exact-law or theory row in `evidence.md` before the classifier can call
   a fit of it experimental; otherwise the fit is refused (m4).

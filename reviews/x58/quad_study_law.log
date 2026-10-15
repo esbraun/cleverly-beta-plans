@@ -1,0 +1,63 @@
+correct Q, cubic logit G: psi*=(0.44070,0.55930) psi0=(0.44070,0.55930) eps*=(-1.18e-14,1.20e-14) clipped=(0.000,0.000)
+  sqrt(n) sd: ey0 0.7943 ey1 0.7943 ate 1.1234 corr 0.000
+  plugin ate sd 0.9494
+  zero beta      : ate sd 0.9494  ratio to full 0.8452
+  zero gamma     : ate sd 1.1234  ratio to full 1.0000
+  zero kappa     : ate sd 1.1234  ratio to full 1.0000
+  zero beta_via_G: ate sd 1.1234  ratio to full 1.0000
+  kappa[0.0] = 1.0000
+  kappa[1.0] = 1.0000
+correct Q, linear logit G: psi*=(0.44070,0.55930) psi0=(0.44070,0.55930) eps*=(-1.21e-14,1.21e-14) clipped=(0.000,0.000)
+  sqrt(n) sd: ey0 0.7943 ey1 0.7943 ate 1.1234 corr 0.000
+  plugin ate sd 0.9494
+  zero beta      : ate sd 0.9494  ratio to full 0.8452
+  zero gamma     : ate sd 1.1234  ratio to full 1.0000
+  zero kappa     : ate sd 1.1234  ratio to full 1.0000
+  zero beta_via_G: ate sd 1.1234  ratio to full 1.0000
+  kappa[0.0] = 1.0000
+  kappa[1.0] = 1.0000
+correct Q, linear raw-q G: psi*=(0.44070,0.55930) psi0=(0.44070,0.55930) eps*=(-1.67e-14,1.67e-14) clipped=(0.000,0.000)
+  sqrt(n) sd: ey0 0.7944 ey1 0.7944 ate 1.1235 corr 0.000
+  plugin ate sd 0.9491
+  zero beta      : ate sd 0.9494  ratio to full 0.8450
+  zero gamma     : ate sd 1.1235  ratio to full 1.0000
+  zero kappa     : ate sd 1.1235  ratio to full 1.0000
+  zero beta_via_G: ate sd 1.1235  ratio to full 1.0000
+  kappa[0.0] = 1.0003
+  kappa[1.0] = 1.0003
+Q drops W2, cubic logit G: psi*=(0.44071,0.55929) psi0=(0.44070,0.55930) eps*=(-4.24e-05,4.24e-05) clipped=(0.000,0.000)
+  sqrt(n) sd: ey0 0.8258 ey1 0.8258 ate 1.1465 corr 0.036
+  plugin ate sd 0.9593
+  zero beta      : ate sd 0.9593  ratio to full 0.8367
+  zero gamma     : ate sd 1.1469  ratio to full 1.0003
+  zero kappa     : ate sd 1.1465  ratio to full 1.0000
+  zero beta_via_G: ate sd 1.1469  ratio to full 1.0004
+  kappa[0.0] = 1.0000
+  kappa[1.0] = 1.0000
+Q main terms only W1,W2 (no W3): psi*=(0.44070,0.55930) psi0=(0.44070,0.55930) eps*=(-1.18e-14,1.17e-14) clipped=(0.000,0.000)
+  sqrt(n) sd: ey0 0.6757 ey1 0.6757 ate 0.9556 corr 0.000
+  plugin ate sd 0.9494
+  zero beta      : ate sd 0.9494  ratio to full 0.9935
+  zero gamma     : ate sd 0.9556  ratio to full 1.0000
+  zero kappa     : ate sd 0.9556  ratio to full 1.0000
+  zero beta_via_G: ate sd 0.9556  ratio to full 1.0000
+  kappa[0.0] = 1.0000
+  kappa[1.0] = 1.0000
+correct Q, bounds (0.1,0.9): psi*=(0.44070,0.55930) psi0=(0.44070,0.55930) eps*=(-1.18e-14,1.20e-14) clipped=(0.000,0.000)
+  sqrt(n) sd: ey0 0.7943 ey1 0.7943 ate 1.1234 corr 0.000
+  plugin ate sd 0.9494
+  zero beta      : ate sd 0.9494  ratio to full 0.8452
+  zero gamma     : ate sd 1.1234  ratio to full 1.0000
+  zero kappa     : ate sd 1.1234  ratio to full 1.0000
+  zero beta_via_G: ate sd 1.1234  ratio to full 1.0000
+  kappa[0.0] = 1.0000
+  kappa[1.0] = 1.0000
+correct Q, bounds (0.2,0.8): psi*=(0.44070,0.55930) psi0=(0.44070,0.55930) eps*=(-1.26e-14,1.28e-14) clipped=(0.000,0.000)
+  sqrt(n) sd: ey0 0.7943 ey1 0.7943 ate 1.1234 corr 0.000
+  plugin ate sd 0.9494
+  zero beta      : ate sd 0.9494  ratio to full 0.8452
+  zero gamma     : ate sd 1.1234  ratio to full 1.0000
+  zero kappa     : ate sd 1.1234  ratio to full 1.0000
+  zero beta_via_G: ate sd 1.1234  ratio to full 1.0000
+  kappa[0.0] = 1.0000
+  kappa[1.0] = 1.0000

@@ -1,0 +1,19 @@
+plug-in gap of the pairing key Y_<t at n = 12,000 (EIF-SE):
+  never_t1: -0.57  (necessity cell: |gap| > 0.25)
+  always_t1: +0.52  (necessity cell: |gap| > 0.25)
+  always_vs_never_t1: +0.76  (necessity cell: |gap| > 0.25)
+  never_t2: -1.24  (necessity cell: |gap| > 0.25)
+  always_t2: +1.00  (necessity cell: |gap| > 0.25)
+  rule_t2: -0.15
+  always_vs_never_t2: +1.60  (necessity cell: |gap| > 0.25)
+  rule_vs_never_t2: +0.87  (necessity cell: |gap| > 0.25)
+  never_t3: -1.61  (necessity cell: |gap| > 0.25)
+  always_t3: +1.21  (necessity cell: |gap| > 0.25)
+  rule_t3: -0.24
+  always_vs_never_t3: +2.02  (necessity cell: |gap| > 0.25)
+  rule_vs_never_t3: +1.02  (necessity cell: |gap| > 0.25)
+cells with |gap| > 0.25: 11 of 13
+R = 2400: expected unseen-cell fits n 11000: 0.0180; n 12000: 0.0050; n 13000: 0.0014; n 24000: 0.0000
+R = 2800: expected unseen-cell fits n 11000: 0.0210; n 12000: 0.0058; n 13000: 0.0016; n 24000: 0.0000
+R = 3600: expected unseen-cell fits n 11000: 0.0270; n 12000: 0.0075; n 13000: 0.0021; n 24000: 0.0000
+R = 5200: expected unseen-cell fits n 11000: 0.0390; n 12000: 0.0108; n 13000: 0.0030; n 24000: 0.0000

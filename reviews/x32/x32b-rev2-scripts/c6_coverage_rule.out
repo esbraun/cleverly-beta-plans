@@ -1,0 +1,32 @@
+C6 share 0.995917; accepted covered counts at 50000: (46156, 48917)
+  bias 0.0: Wald coverage 0.9500; coverage half passes at the cap with P 1.000000
+  bias 0.3: Wald coverage 0.9396; coverage half passes at the cap with P 1.000000
+  bias 0.4: Wald coverage 0.9315; coverage half passes at the cap with P 1.000000
+  bias 0.45: Wald coverage 0.9265; coverage half passes at the cap with P 0.998038
+  bias 0.5: Wald coverage 0.9209; coverage half passes at the cap with P 0.033290
+  bias 0.55: Wald coverage 0.9147; coverage half passes at the cap with P 0.000000
+  the coverage half at the cap passes with P = 0.5 at bias 0.481
+--- P5 at 4000 draws per arm
+  every cell unbiased, 10,000 sims: P(fire) 0.0000; P(outlier flagged) 0.0010
+  common C6 bias 0.12: P(fire) 0.000; P(outlier flagged) 0.000
+  common C6 bias 0.30: P(fire) 0.000; P(outlier flagged) 0.000
+  common C6 bias 0.40: P(fire) 0.051; P(outlier flagged) 0.000
+  common C6 bias 0.45: P(fire) 0.984; P(outlier flagged) 0.000
+  common C6 bias 0.50: P(fire) 1.000; P(outlier flagged) 0.000
+  common C6 bias 0.55: P(fire) 1.000; P(outlier flagged) 0.000
+  common C6 bias 0.60: P(fire) 1.000; P(outlier flagged) 0.000
+  one C6 cell at 0.45: P(fire) 0.885; P(outlier flagged) 1.000
+  one C6 cell at 0.50: P(fire) 1.000; P(outlier flagged) 1.000
+  one C6 cell at 0.60: P(fire) 1.000; P(outlier flagged) 1.000
+--- P5 at 8000 draws per arm
+  every cell unbiased, 10,000 sims: P(fire) 0.0000; P(outlier flagged) 0.0010
+  common C6 bias 0.12: P(fire) 0.000; P(outlier flagged) 0.000
+  common C6 bias 0.30: P(fire) 0.000; P(outlier flagged) 0.000
+  common C6 bias 0.40: P(fire) 0.002; P(outlier flagged) 0.000
+  common C6 bias 0.45: P(fire) 0.975; P(outlier flagged) 0.000
+  common C6 bias 0.50: P(fire) 1.000; P(outlier flagged) 0.000
+  common C6 bias 0.55: P(fire) 1.000; P(outlier flagged) 0.000
+  common C6 bias 0.60: P(fire) 1.000; P(outlier flagged) 0.000
+  one C6 cell at 0.45: P(fire) 0.808; P(outlier flagged) 1.000
+  one C6 cell at 0.50: P(fire) 1.000; P(outlier flagged) 1.000
+  one C6 cell at 0.60: P(fire) 1.000; P(outlier flagged) 1.000

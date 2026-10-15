@@ -1,0 +1,14 @@
+study-pooled tau80 over 33 gated rows: 0.0080 (row ratio sd 0.0114, mean pilot sd 0.0100)
+
+per-cell budgets (family over the cell's gated rows, pass >= 0.95):
+  binary_active__n1500: (6800, 0.9556769828951578) ; at 2k/4k/8k/16k best 0.998 at R=16000
+  ladder__n500: (14400, 0.9591288567412289) ; at 2k/4k/8k/16k best 0.966 at R=16000
+  ladder__n2000: (4400, 0.9510096224929561) ; at 2k/4k/8k/16k best 1.000 at R=16000
+  ladder__n8000: (4400, 0.956421875602533) ; at 2k/4k/8k/16k best 1.000 at R=16000
+  shared_prognosis__n1500: (4800, 0.9514687447383161) ; at 2k/4k/8k/16k best 0.999 at R=16000
+  kappa_cubic__n1500: (8400, 0.9620725238347629) ; at 2k/4k/8k/16k best 0.988 at R=16000
+  kappa_linear__n1500: (5200, 0.964939387761753) ; at 2k/4k/8k/16k best 1.000 at R=16000
+  bounds_active__n1500: (5200, 0.9622156112244908) ; at 2k/4k/8k/16k best 0.999 at R=16000
+  auto_bounds__n1500: (4400, 0.9508589277424775) ; at 2k/4k/8k/16k best 0.999 at R=16000
+  bounded_outcome__n1500: (6800, 0.9519603040158697) ; at 2k/4k/8k/16k best 0.986 at R=16000
+  pseudo_true__n1500: (4400, 0.9597811204789503) ; at 2k/4k/8k/16k best 1.000 at R=16000

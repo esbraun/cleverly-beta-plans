@@ -1,0 +1,9 @@
+wall 78.8
+hajek ey_regimen[treat_all] ratio 1.0031 +- 0.0191 cov 0.9429 bias/sd -0.017
+hajek ey_regimen[treat_none] ratio 0.9691 +- 0.0184 cov 0.9436 bias/sd -0.019
+hajek ey_regimen[rule] ratio 0.9933 +- 0.019 cov 0.9564 bias/sd -0.013
+hajek ate_regimen[treat_all vs treat_none] ratio 0.9891 +- 0.0188 cov 0.9514 bias/sd 0.002
+ht ey_regimen[treat_all] ratio 1.0056 +- 0.0192 cov 0.9429 bias/sd -0.026
+ht ey_regimen[treat_none] ratio 0.9764 +- 0.0186 cov 0.9421 bias/sd -0.011
+ht ey_regimen[rule] ratio 0.9852 +- 0.0188 cov 0.9507 bias/sd -0.014
+ht ate_regimen[treat_all vs treat_none] ratio 0.9908 +- 0.0188 cov 0.9557 bias/sd -0.007

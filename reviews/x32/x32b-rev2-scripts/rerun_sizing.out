@@ -1,0 +1,8 @@
+pilot coverage 0.95: SDR 26x2 pilot=400: R=2400; IPSI 30x1 pilot=400: R=2400; SDR 26x2 pilot=2000: R=2400; IPSI 30x1 pilot=2000: R=2400
+pilot coverage 0.945: SDR 26x2 pilot=400: R=2400; IPSI 30x1 pilot=400: R=2400; SDR 26x2 pilot=2000: R=2400; IPSI 30x1 pilot=2000: R=2400
+pilot coverage 0.94: SDR 26x2 pilot=400: R=3600; IPSI 30x1 pilot=400: R=3200; SDR 26x2 pilot=2000: R=2400; IPSI 30x1 pilot=2000: R=2400
+pilot coverage 0.935: SDR 26x2 pilot=400: R=5200; IPSI 30x1 pilot=400: R=5200; SDR 26x2 pilot=2000: R=2800; IPSI 30x1 pilot=2000: R=2800
+X32a P1 -> 2400
+2000 bias@0.15 0.971 bias@0 1.0 floor@0.93 0.9857 floor@0.92 0.6781
+2400 bias@0.15 0.9899 bias@0 1.0 floor@0.93 0.9964 floor@0.92 0.7864
+3200 bias@0.15 0.999 bias@0 1.0 floor@0.93 0.9998 floor@0.92 0.9081
