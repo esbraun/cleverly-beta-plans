@@ -143,3 +143,61 @@ clause-bindings rows + 3 `fixed at size` reasons (root-n coverage resolves, R=1,
   probability columns are refused); per-node binding share not in the property rows; S3 "untargeted beside transform"
   reporting pair not implemented (not concrete in the plan); type I/power at POWER_N 52,000; noise controls read the
   SE-ratio-below-band rule (efficiency_bounds None); the driver cannot run properties alone, so parts prefill checkpoints.
+
+## Review remediation (session 6, plan rev 4.2)
+
+Review: `X39-impl-review.md` (0 blocker, 3 major, 6 minor, 3 nit) at cleverly-tmle `ef4d7a52`. Merge of
+`origin/main` `1dd77126` (X41: `SequentialGComputation`, `SequentialIPW`, roadmap F35 and X71) first: no
+conflicts, 338 X39 unit tests pass. Three commits on `claude/project-thread-qy2g99`:
+
+- `eaff6f49` red-cell table in the six study docstrings, SDR cross-fit label, root-n reason text
+- `f6d1e27e` gated rows and cells, post-run gate, F2 coverage, band rule, binding share, shared declarations
+- `1aa9c4a5` equivalence check, multi-root merge, the rev 4.2 pilot parts, truth reading on gated rows
+
+| finding | commit | test (all in `tests/unit/`) |
+| --- | --- | --- |
+| **M1** (a) `check --rtol`, equivalence record | `1aa9c4a5` | `test_long_horizon_pilots.py`: `test_check_rtol_passes_ulp_noise_and_fails_a_change_of_1e_6`, `test_check_rtol_reads_integers_text_and_zero_exactly`, `test_check_rtol_compares_a_json_part_value_by_value`, `test_check_writes_an_equivalence_record` |
+| **M1** (b) one part per configuration kind | `1aa9c4a5` | `test_every_kind_has_a_part_and_the_picker_takes_the_cheapest`, `test_the_kinds_command_prints_the_indices` |
+| **M1** (c) `merge --accept-key`, second root | `1aa9c4a5` | `test_merge_refuses_a_foreign_root_without_an_accepted_key_or_records`, `test_merge_accepts_a_foreign_root_whose_records_cover_every_kind`, `test_merge_reads_a_part_from_the_current_key_target_before_a_source`, `test_merge_refuses_a_record_for_a_part_that_changed_since`, `test_merge_reports_a_stopped_reading` |
+| **M2** (a) `GATED_ROWS`, `GATED_CELLS` | `f6d1e27e` | `test_long_horizon_design.py`: `test_the_gated_rows_are_the_rows_in_their_gating_scenario_only`, `test_the_gated_cells_are_every_positive_and_control_with_a_verdict` (cross-checks the property fit sets) |
+| **M2** (b) `read_truth` on gated rows | `1aa9c4a5` | `test_long_horizon_pilots.py`: `test_the_truth_reading_uses_only_the_gated_rows` |
+| **M2** (c) post-run test | `f6d1e27e` | `test_long_horizon_design.py`: `test_no_gated_truth_row_or_property_cell_is_red_on_the_committed_summaries` (per study; skips with the missing file names until the summaries are committed), `test_red_gated_names_a_red_truth_row_a_red_cell_and_an_absent_one` |
+| **M2** (d) red-cell table | `eaff6f49` | the table is in the six module docstrings; no test reads prose |
+| **M3** band pilot, two-sided rule, stop | `f6d1e27e`, `1aa9c4a5` | `test_long_horizon_pilots.py`: `test_the_band_pilot_is_the_property_phases_fit`, `test_the_band_reading_sizes_r_under_the_two_sided_rule_and_stops_without_a_rung`, `test_the_band_pass_probability_is_the_two_sided_rule` |
+| minor 1 root-n reason and rung pilots | `eaff6f49`, `1aa9c4a5` | `test_the_rung_reading_names_the_control_rung_and_the_slope_rows`, `test_the_slope_pass_probability_fails_a_flat_ladder`; the reason is checked by the differential (270 cases pass) |
+| minor 2 F2 measured coverage | `f6d1e27e`, `1aa9c4a5` | `test_long_horizon_design.py`: `test_f2_uses_each_arms_measured_coverage`; `test_long_horizon_pilots.py`: `test_the_f2_reading_prints_each_arms_coverage_and_its_error` |
+| minor 4 SDR cross-fit label | `eaff6f49` | `test_long_horizon_studies.py`: `test_the_cross_fitted_scenario_compares_a_different_estimator` |
+| minor 5 binding share | `f6d1e27e` | `test_long_horizon_properties.py`: `test_the_support_loss_and_learned_rows_record_the_binding_share_per_node`, `test_a_gated_row_records_no_binding_share`, `test_the_summary_publishes_the_mean_share_of_each_cell` |
+| minor 6 per-node witness on the fallback laws | `1aa9c4a5` | `test_a_per_node_witness_part_reports_the_floors_and_the_fallback`, `test_the_witness_part_of_a_fallback_law_is_valid_at_every_node` |
+| part list stability | `1aa9c4a5` | `test_the_rev_41_parts_keep_their_idents_order_and_seeds` (sha256 of the first 3,288 idents and file names, and of the seeds of the first and last replicate of each sample part), `test_the_new_families_are_the_declared_pilots` |
+| plan nits 1, 2; band and rung wording | plans repo | this commit |
+
+Decisions made in implementation (all within the brief):
+- Kinds: `ltmle`, `sdr`, `ltmle_fivefold`, `sdr_fivefold`, `trees`, `msm`, `plugin`, `complement`, `exact_scan`
+  (scan, patterns, witness), `law_scan`, and `band` (an eleventh kind, so a band part is not credited to an LTMLE record).
+- `check` compares integer and boolean columns exactly (a seed one off is 2e-10 of a 32-bit seed and must not pass as
+  noise); `atol=0`, so a stored zero admits no noise. A record is void if the stored part's sha256 changed.
+- Rung pilots cover all three rungs (4,000, 12,000, 48,000), because the slope rows fit all three. 9 streams of 1,000.
+- Band ladder (declared here): 2,000, 3,000, 4,000, 6,000, 8,000, 12,000, 16,000, target pass probability 0.99.
+- `merge` exits with status 1 after printing when any reading prints `-> stop`.
+- Slope rows' pass probability: 200 resampled ladders, each through the shipped `rate` with 2,000 bootstrap draws.
+
+Checks at `1aa9c4a5`: ruff format and check on the tree clean; `mypy` (configured) clean; 448 passed and 3 skipped in
+`tests/unit/test_long_horizon_*.py`, `test_scenario_sizes.py`, `test_study_provenance.py` (the 3 skips are the post-run
+gate, per study, until the summaries are committed); property differential `-k long_horizon` 270 passed;
+`test_method_evidence.py -k "long_horizon or binding or reason or differential"` 5 passed. The full fast suite was not run.
+
+Pilot list at `1aa9c4a5`: 3,449 parts, 185.6 CPU-h (rev 4.1: 3,288, 170.5). New: band 64 parts 13.7 CPU-h, rung 90 parts
+1.3, witness 7 parts 0.05 (measured 31 to 38 s each at K = 5, 5 s at K = 4). Key at that head: `5e36a688467681c81277`.
+Exact witness parts run in a scratch directory: all 7 laws valid at every node; 3 laws (0.25, 0, 3.5), (0.5, 0.05, 3.5),
+(0.5, 0.1, 3.5) have one node at one tenth of the record.
+
+Commands for the local share and the cloud root (plain `PYTHONPATH=. OMP_NUM_THREADS=1 .venv/bin/python`):
+- New families, any machine: `-m tests.long_horizon_pilots run --from 3288 --to 3449 --jobs 4` (band first: `--family band`;
+  parts 3288 to 3351 band, 3352 to 3441 rung, 3442 to 3448 witness).
+- Equivalence of the cloud root (stamped `c66e0eb60813e687347c`) at this head: `-m tests.long_horizon_pilots kinds --from 0
+  --to 1589 --root <cloud root>` prints one index per kind; then `-m tests.long_horizon_pilots check <those indices> --root
+  <cloud root> --jobs 2`. Each check recomputes the part and writes `<cloud root>/equivalence/`. Do the same for the local
+  share's root with its own stamped key.
+- Merge: `-m tests.long_horizon_pilots merge --root <new root at this head> --source <cloud root> --source <share root>
+  --accept-key c66e0eb60813e687347c --accept-key <share key>`.
