@@ -886,3 +886,75 @@ Status stays `working_mechanism_plugin`.
 2. Declared differences from R: D7 (ctmle takes the last tied minimum) and D7b (ctmle scores the rest of its batch after
    the counter fires; cleverly stops at the counter). Both are recorded in `tests/unit/test_patience.py`.
 3. Docs (G12, G13) are not written here, as in earlier groups.
+
+## G11 - R comparator fixtures, pending (808dc17f, pushed)
+
+Added `tests/canonical/option_fixtures/`: four R scripts (`tmle3_updater.R`, `drtmle_stratify.R`, `ctmle_patience.R`,
+`ctmle_wg.R`, LF bytes, `options(digits = 17)`, base-R JSON writer, provenance block with script sha256, image id, R and
+package versions), `registry.py` (script hashes, state, `PENDING_LABEL`, the build and run command builders), `parity.py`
+(the comparisons at the I-3.3 tolerances), `stand_ins.py` (the R payload schema written from Python for the self-test),
+`README.md`. Tests: `tests/unit/test_option_fixtures.py`, 91 passed, 4 xfailed.
+State: all four entries are **pending**: no JSON, reason text, script hash equal to the registry. The parity test of a
+pending entry calls `pytest.xfail(reason)`, so it shows under `-ra` and is neither a pass nor a silent skip. The self-test
+writes a stand-in payload in the R schema, round-trips it through JSON and requires the comparison to pass, then requires
+each mutated copy (epsilon, step count, best step, threshold, ED, psi, bound flag, replay, Qn, gn, TMLE estimate, best_k,
+CV scores, estimate, stop flag, pool, terms, initial Q) to fail, and a below-tolerance nudge to pass. The label test ties
+the rows that name `<fixture>.json` to the registry: they carry "exact tests, with comparator runs pending" exactly when
+pending; a control flips one entry to present in a copy.
+
+### Queue request text for the local Study queue (request X22-R-fixtures)
+
+Run from the repository root of `cleverly-tmle` at 808dc17f or later. Docker only; R is not needed on the host.
+Build once (the images are the pinned ones of the registered studies; base `rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c`):
+
+    docker build -t cleverly-tmle3-reference:ed72f8a tests/canonical/tmle3
+    docker build -t cleverly-drtmle-reference:538a3a2 tests/canonical/drtmle
+    docker build -t cleverly-ctmle-reference:18de559 tests/canonical/ctmle_selector
+
+Then one command per fixture (`<F>` = fixture, `<S>` = script, `<I>` = image):
+
+    docker run --rm --entrypoint Rscript -e CLEVERLY_IMAGE_ID="$(docker image inspect --format '{{.Id}}' <I>)" -e CLEVERLY_SCRIPT_SHA256="$(sha256sum $PWD/tests/canonical/option_fixtures/<S>.R | cut -d" " -f1)" -v "$PWD/tests/canonical/option_fixtures:/fixture" <I> /fixture/<S>.R /fixture/<F>.json
+
+| fixture | script | image |
+| --- | --- | --- |
+| tmle3_updater | tmle3_updater.R | cleverly-tmle3-reference:ed72f8a |
+| drtmle_stratify | drtmle_stratify.R | cleverly-drtmle-reference:538a3a2 |
+| ctmle_patience | ctmle_patience.R | cleverly-ctmle-reference:18de559 |
+| ctmle_wg | ctmle_wg.R | cleverly-ctmle-reference:18de559 |
+
+The exact command strings are in `tests/canonical/option_fixtures/README.md` and `registry.run_command(name)`.
+Expected outputs: `tests/canonical/option_fixtures/{tmle3_updater,drtmle_stratify,ctmle_patience,ctmle_wg}.json`, LF
+bytes, each with `provenance.script_sha256` equal to the registry hash. Script hashes at 808dc17f:
+tmle3_updater 479960e4..., drtmle_stratify 784c8893..., ctmle_patience a66fb369..., ctmle_wg b24782f3... (full values in
+`registry.py`; `python -m tests.canonical.option_fixtures.registry` prints them).
+After the run: set `status="present"`, `reason=""` on each entry; run `pytest tests/unit/test_option_fixtures.py` (the
+parity test now compares the file); fix every finding in cleverly or in the script (a script change changes its hash, so
+reprint and update the registry); remove the pending label from the rows that cite the file. A first-run failure of a
+script is expected to be possible (see unchecked calls); fix the script and rerun that one command.
+
+### Unchecked R calls (sources read, scripts not run)
+
+Read against `_x16_ctmle_src/`, `_x21_src/drtmle-*/R/` and the tmle3 sources at ed72f8a per plan section 0, with argument
+names matched to the definitions: `ctmleDiscrete(Y, A, W, Wg, Q, preOrder, order, patience, family, gbound, like_type,
+PEN, V, folds, detailed)`, `drtmle(stratify, guard, glm_Q, glm_g, ...)`, `tmle3_Update`. Not verified by running:
+`tools::sha256sum` (believed new in R 4.5.0; the fallback is `CLEVERLY_SCRIPT_SHA256`), the shape of `fit$cv.res`
+(`penlikelihood`, `best_k`) and `fit$candidates$terms` under `detailed = TRUE`, the 1-based `best_k` convention, `Wg`
+passed as a data frame subset, and the tmle3 task/learner construction in `tmle3_updater.R` (read, not executed).
+Nothing was parsed by R; the four files were syntax-checked with a tree-sitter R grammar.
+
+### Deviations (G11)
+
+1. `tmle3_Update$update` takes a step before it first tests the rule; `solve_fluctuation` tests first. The comparison covers a
+   fit whose initial score meets the rule with one forced step. Recorded in the README.
+2. The unconstrained tmle3 updater takes one maximum-likelihood step; the comparison uses the Newton solution of
+   `solve_fluctuation`, not a walk.
+3. `drtmle(stratify = FALSE)` runs with `glm_Q = "A + W1 + W2"`; the formula `"W1 + W2"` would drop treatment from the pooled fit.
+4. For ctmle the scripts export `q_covariates` and the initial Q arms; the comparison checks cleverly's GLM against R's `glm`
+   at 1e-8 before comparing the path, so a difference in the start is not read as a difference in the rule.
+5. D7 and D7b (G10) do not show with `preOrder = TRUE`, where a batch is one covariate.
+6. Docs rows that name the `.json` files are not written here. G12 must add them with the pending label
+   "exact tests, with comparator runs pending"; the label test then requires every fixture to be named on that page.
+7. Gates: ruff format and check clean over the tree; pins `compare base5 g11` exit 0 (0 differing leaves over 91 entries).
+   Replay and the B side were not run (not needed for G11). Full fast suite did not finish in the 10 min foreground limit;
+   the canonical, study-provenance, registry, documentation-prose and links test files plus the new file pass (3728 passed,
+   1 skipped, 4 xfailed).
