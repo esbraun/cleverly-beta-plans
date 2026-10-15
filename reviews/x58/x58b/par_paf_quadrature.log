@@ -1,0 +1,18 @@
+binary_active psi_obs 0.5
+  ey0: stacked 0.7943 shipped 0.6713 ratio 0.845
+  ey1: stacked 0.7943 shipped 0.6713 ratio 0.845
+  ate: stacked 1.1234 shipped 0.9494 ratio 0.845
+  par: stacked 0.6605 shipped 0.5060 ratio 0.766
+  paf: stacked 1.3164 shipped 1.0059 ratio 0.764
+shared_prognosis psi_obs 0.5
+  ey0: stacked 0.6638 shipped 0.5932 ratio 0.894
+  ey1: stacked 0.6638 shipped 0.5932 ratio 0.894
+  ate: stacked 0.7646 shipped 0.6380 ratio 0.834
+  par: stacked 0.4389 shipped 0.3223 ratio 0.734
+  paf: stacked 0.8796 shipped 0.6471 ratio 0.736
+u_shaped psi_obs 0.4906
+  ey0: stacked 0.7521 shipped 0.7626 ratio 1.014
+  ey1: stacked 0.7911 shipped 0.7680 ratio 0.971
+  ate: stacked 1.0453 shipped 1.0357 ratio 0.991
+  par: stacked 0.5559 shipped 0.5684 ratio 1.022
+  paf: stacked 1.1359 shipped 1.1615 ratio 1.022
