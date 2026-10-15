@@ -1,4 +1,4 @@
-# X39 plan: longitudinal evidence over three to five decisions (rev 4.1)
+# X39 plan: longitudinal evidence over three to five decisions (rev 4.2)
 
 Row: roadmap B1, X39 in `docs/roadmap.md` (`docs/roadmap.md:652-670` at cleverly-tmle `bb7a0ce`).
 Owner: cloud session qy2g99, branch `claude/project-thread-qy2g99` in both repos. Rev 1 to rev 3.1
@@ -14,12 +14,37 @@ state; `replication.py` is unchanged from `65464964`). Rev 4 is kept byte for by
 `bbbf69cc...`), rev 3 at `_x39/X39-plan-rev3.md`, rev 2 at `_x39/X39-plan-rev2.md`, rev 1 at
 `_x39/X39-plan-rev1.md`.
 
+Rev 4.2 written 2026-10-15 against `X39-impl-review.md` (three majors, six minors, three nits);
+it changes no law, margin, floor or test. Rev 4.1 is kept at `_x39/X39-plan-rev4.1.md`.
+
 The row is evidence. It registers three studies over 3, 4 and 5 decision nodes, for `LTMLE` and
 `SDR`, with censoring and support loss that grows over time. The evidence is property evidence:
 exact-law witnesses, property cells and primary truth rows, with no comparator. It changes `src/`
 only where a study or a witness exposes a defect (section 3.1 found none by probe). A defect found
 later is fixed in this row, and the affected study is regenerated in the same PR. It changes one
 piece of shared harness: a per-scenario n in the primary driver (Q10(a), section 5.4).
+
+## Review remediation (rev 4.2)
+
+Reviewed code: cleverly-tmle `claude/project-thread-qy2g99` at `ef4d7a52`. Fixed in `eaff6f49`,
+`f6d1e27e` and `1aa9c4a5` (after the merge of `origin/main` `1dd77126`, X41). Details and tests are
+in `X39-progress.md`, "Review remediation". The first 3,288 pilot parts keep their idents, order
+and seeds (`tests/unit/test_long_horizon_pilots.py`); rev 4.2 appends 161 parts and 15.1 CPU-h.
+
+| finding | change | section |
+| --- | --- | --- |
+| **M1** pilot parts of several code states cannot be merged | `check --rtol` (default 1e-9; floating point at `isclose(rtol, atol=0)`, integers, booleans and text exactly) writes an equivalence record per part under `<root>/equivalence/`; `kinds` picks the cheapest part of each configuration kind in an index range; `merge --source ROOT --accept-key KEY` reads a foreign root only when its records cover every kind it contributes, and refuses otherwise | 5.6 |
+| **M2** gated rows and cells not carried into the pilot or any gate | `GATED_ROWS` and `GATED_CELLS` in the design module; `read_truth` reads `GATED_ROWS` only; the design test fails on a red member once the summaries are committed and skips with a reason until then; the complete red-cell table is in the six study docstrings | 5.6 |
+| **M3** the band is sized against the wrong rule and has no pilot | the band rule is the two-sided one; the 0.9293 sentence is replaced; a `band` pilot of 3,200 replicates per band sets R from (2,000 to 16,000) at pass probability 0.99, and stops when no rung reaches it | 5.3 |
+| minor 1 the root-n control rung | kept at R = 1,000, claims nothing; the page does not list it as a control; `rung` pilots of 1,000 replicates per rung and study give the positive rungs' and slope rows' pass probability | 5.2, 5.3 |
+| minor 2 F2 ignores the measured coverage | `D.calibration_pass` and `D.f2_family_pass` take each arm's measured coverage and its binomial error | 5.3 |
+| minor 3 provisional R and budget | unchanged: updated when the local share lands | 5.6 |
+| minor 4 S3 cross-fit comparison label | `comparison_overrides={"sdr_categorical_k5_crossfit:*": "different estimator"}` | 5.4 |
+| minor 5 binding share | the `support_loss` and `learned_mechanism` rows record `binding_share_1` to `binding_share_5` (`diagnostics.support()`, `share_truncated`); the summary publishes the cell mean | 5.2, 5.6 |
+| minor 6 per-node witness on the fallback laws | one exact `witness` part per distinct fallback law (7 parts); all 7 read valid at every node, 3 laws have one node at one tenth of the record | 4.2 |
+| nit 1 | the outcome term reads `(1 + 0.1 (t-1))` | 5.1 |
+| nit 2 | `sdr_policy_k5` reads 44,000 | 5.4 |
+| nit 3 | open: the pages quote per-scenario n (step 10) | 6 |
 
 ## Review remediation (rev 4.1)
 
@@ -542,7 +567,7 @@ for `low` at node 1, K = 5, m = 3).
 | $L_t$, $t \ge 2$ | binary, logit $-0.4 + 0.5 z + 0.9\, e(A_{t-1}) + 0.7 L_{t-1} - 0.2(t-2)$ |
 | $A_t$ | m arms, softmax; arm $k \ge 1$ has logit $B\,\{1 + s(t-1)\}\,\{-0.3k + 0.7 z\,\gamma_k + 0.9(L_t - 0.5)\,\delta_k + 1\{A_{t-1} = k\}\}$ with $\gamma_{m-1} = \delta_{m-1} = 1$ and $\gamma_k = -0.5$, $\delta_k = 0.5$ otherwise. $B$ scales confounding; $s$ sharpens it over time |
 | $C_t$ | logit $c_0 - 0.35(t-1) + \gamma_C\{0.3 z - 0.5 L_t - 0.4\, e(A_t)\}$, with $\gamma_C = 1$ on every study law and $\gamma_C = 4$ on the censoring-witness law of section 4.2 |
-| $Y$ | logit $-0.6 + 0.4 z + 0.9 z^2 - 0.6\,1\{z > 0.5\} + \sum_t 0.22\, e(A_t)(1 + 0.1 t) + 0.8 L_K + 0.4 L_{K-1} - 0.3 L_K e(A_K)$ |
+| $Y$ | logit $-0.6 + 0.4 z + 0.9 z^2 - 0.6\,1\{z > 0.5\} + \sum_t 0.22\, e(A_t)(1 + 0.1 (t-1)) + 0.8 L_K + 0.4 L_{K-1} - 0.3 L_K e(A_K)$ |
 
 $e(a) = a/(m-1)$. The truths depend on $L$ and $Y$ only, so every law of the family has the same
 truths ($\psi(\text{always}) = 0.8242$, $\psi(\text{never}) = 0.5388$ at K = 5).
@@ -707,7 +732,7 @@ column names the assignment for the cells whose law is not obvious from the sect
 | same | every positive: `shrunken_se_control` (SE times 0.8) and `noise_control` (one efficiency-bound unit of added noise), from `calibration_controls` (`property_verdicts.py:809-878`) | controls | no new fit | the positive's | a curve right on average and wrong per replicate | yes | yes | yes |
 | same | `policy_vs_policylast__k{K}__inflated_se_control` (and the cross-fitted one): the contrast SE from the two variances alone (pattern of `mar_attributable_properties.py:171-179`) | control, must rise above the band | no new fit | the positive's | a contrast variance that ignores the paired covariance | yes | yes | yes |
 | `support_loss` | `static__k5__n4000__{default_bounds,no_bounds}` and `policy__k5__n4000__{default_bounds,no_bounds}`; for m = 3 also `static__k5__n{16000,64000}__no_bounds` | reporting | known mechanism, GLM | $L_R$ at the named n, below the regime for every static top plan | the shortfall below the regime, and what the bound trades for it; publishes the binding share per node beside the exact-law prediction | m = 2 | m = 3 | m = 2 and m = 3 |
-| `root_n_and_efficiency`, `root_n_rate` | m = 2: `static_contrast__k4__n_{4000, 12000, 48000}`; m = 3: `respond_vs_ref__k4__n_{4000, 12000, 48000}` | gated as shipped: 12,000 and 48,000 are positive rungs (coverage floor, SE sanity band (0.80, 1.20), bias); 4,000 is the control rung, which must resolve | known mechanism, GLM | $L_R$ ($n_\kappa$ 5,320 and 5,183, so 4,000 lies below the regime and 12,000 above it). The three-level K = 4 `static_contrast` needs (1, 0, 4.5) at 124,000, where every rung lies below the regime, so the ladder reads `respond_vs_ref` there | that the spread scales as $n^{-1/2}$ and the interval holds inside the regime | m = 2 | m = 3 | m = 3 |
+| `root_n_and_efficiency`, `root_n_rate` | m = 2: `static_contrast__k4__n_{4000, 12000, 48000}`; m = 3: `respond_vs_ref__k4__n_{4000, 12000, 48000}` | gated as shipped: 12,000 and 48,000 are positive rungs (coverage floor, SE sanity band (0.80, 1.20), bias); 4,000 is the control rung, which carries no claim at R = 1,000 (section 5.3) | known mechanism, GLM | $L_R$ ($n_\kappa$ 5,320 and 5,183, so 4,000 lies below the regime and 12,000 above it). The three-level K = 4 `static_contrast` needs (1, 0, 4.5) at 124,000, where every rung lies below the regime, so the ladder reads `respond_vs_ref` there | that the spread scales as $n^{-1/2}$ and the interval holds inside the regime | m = 2 | m = 3 | m = 3 |
 | `double_robustness` | `respond_vs_ref__k5__{both_correct, outcome_correct, mechanism_correct, both_wrong}` | three positives, one control | \"outcome correct\" is `OracleOffsetGLM` (one plan per call); \"outcome wrong\" the GLM; \"mechanism wrong\" in the positive `outcome_correct` is the constant mechanism. The `both_wrong` control is the section 5.3 pick on the sampling SD: S1 C1 (constant mechanism, GLM), S2 C5 (confounder-blind treatment, retention 1, intercept) | $L_R$; positives at 40,000 (m = 2) and 48,000 (m = 3); the control at 40,000 (m = 2) and 52,000 (m = 3) | the sequential-regression and mechanism paths over five nodes, through a fitted regression | yes | yes | no |
 | `sequential_double_robustness` | `P_odd`, `P_even` (gated bias) and the same at 4,000 (reporting), `odd_nodes_both_wrong_control`, `ltmle_P_odd_control` | positives report bias with a verdict and coverage without one; two controls | declared node by node in section 5.3: one right nuisance at each node, the (R, M) pair picked by the section 5.3 rule | `respond_vs_low` on $L_R$: positives at 56,000 and 4,000, `odd_nodes_both_wrong_control` at 56,000, `ltmle_P_odd_control` at 72,000 | the multiply robust property over five nodes | no | no | m = 3 |
 | `targeting_necessity` | `{policy,respond}__k{K}__{targeted,untargeted}` | positive and control | known mechanism; the outcome rung of the section 5.3 pick (O3 intercept in 11 cells, O4 L-blind GLM for `respond`, K = 3, m = 3); the untargeted arm is `untargeted_plugin` with the same rung | per cell, section 5.3 table, each arm in its own stream (rev 4.1): the positive at its own $n'$ (m = 2: 4,000; m = 3: 4,000 to 116,000), the control at its pick's n (m = 2: 4,000 to 16,000; m = 3: 4,000 to 116,000); $L_R$ except `policy` K = 5, m = 3 on (1, 0.05, 3.5) | an update that does nothing at some node; the material targeting move | yes | yes | no (S3 publishes `untargeted` beside `transform` as a reporting pair) |
@@ -1128,10 +1153,21 @@ summary.loc[small, "passed"] = (
 with `alpha = 0.05` and `coverage_floor = 0.90` (`registry.py:36`, `:41`). So the control rung
 passes when its coverage interval lies wholly below 0.95, or when its lower limit is at least 0.90.
 It fails only when its interval reaches 0.95 and its lower limit falls below 0.90 (rev 3.1
-paraphrased this as "clear of 0.95 on one side", review rev 3 minor 2). The design test computes
-the rung's pass probability under this rule from the oracle-curve prediction and a
-1,000-replicate pilot, and it diagnoses before declaration a rung whose pass probability is below
-0.99.
+paraphrased this as "clear of 0.95 on one side", review rev 3 minor 2).
+
+**The 4,000 rung carries no claim at R = 1,000 (rev 4.2, review minor 1).** At R = 1,000 the 99
+percent Clopper-Pearson interval is at most 0.042 wide, which is narrower than the 0.05 gap
+between `coverage_floor` 0.90 and nominal 0.95. The rule above then passes the rung at every true
+coverage, so it cannot fail and states nothing about the interval. The rung stays at R = 1,000
+because it is the smallest size of the `root_n_rate` rows, which are the family's failure-detecting
+evidence (slope within 0.125 of -0.5, excluding -0.25). Lowering R to make the rung able to fail
+would weaken the slope rows and add no evidence. The page says that the rung carries no claim and
+does not list it as a control; the clause-binding reason says the same. The positive rungs (12,000
+and 48,000) have pilots (rev 4.2): 1,000 replicates of each rung of the ladder (4,000, 12,000 and
+48,000, because the slope fits all three) in each study, the `rung` family of the pilot driver. The
+driver reads each positive rung's coverage clause, and the pass probability of the two slope rows
+by resampling the pilots through the shipped `rate` and its percentile interval. It diagnoses
+before declaration a positive rung or a slope row whose pass probability is below 0.99.
 
 **Type I error and power.** R = 2,000 per cell. Size: the rejection interval's upper limit must be
 at most 0.10; at true size 0.05 the half-width is 0.0126, so it passes above 0.999. Power: the
@@ -1142,8 +1178,20 @@ $\sigma_{\mathrm{eff}} = 1.181$ need $n \ge (1.96 + 1.2816)^2 (1.181/0.0176)^2 =
 n = 48,000 with power 0.904 (`ec_5_2_pilot.log`). The design test recomputes with $\sigma_\infty$
 and raises n again if it reads below 0.90. The sharp-null cell runs at the same n.
 
-**Band, overfitting, learned mechanism, support loss.** R = 2,000 per cell. The band's positive
-reads the coverage floor: true band coverage at least 0.9293 gives a 0.99 pass at R = 2,000. The
+**Band, overfitting, learned mechanism, support loss.** R = 2,000 per cell, except the band. The
+band's verdict is two-sided (`simultaneous_coverage_verdicts`, `property_verdicts.py:806-824`):
+its 99 percent exact joint-coverage interval must lie inside `calibration_coverage` = (0.92,
+0.98). Rev 4.1 quoted 0.9293, the one-sided `coverage_floor` threshold, which is not the band's
+rule. Under the shipped rule the band passes with probability 0.99 at R = 2,000 only for a true
+joint coverage in [0.947, 0.962]; at 0.945 the probability is 0.97, at 0.940 it is 0.82 and at
+0.935 it is 0.49 (`D.band_pass`). A joint coverage near 0.94 is plausible: the cloud F2 pilots
+read per-cell SE ratios of 0.966 to 1.02. So the band has a pilot (rev 4.2): 3,200 replicates of
+each band (S1 and S2) at its declared law and n, the `band` family of `tests/long_horizon_pilots.py`.
+The band R is the first rung of (2,000, 3,000, 4,000, 6,000, 8,000, 12,000, 16,000) at which the
+pass probability at the measured joint coverage reaches 0.99. The true coverage that reaches 0.99
+is [0.947, 0.962] at 2,000, [0.940, 0.968] at 4,000, [0.934, 0.972] at 8,000 and [0.930, 0.974]
+at 16,000. If no rung reaches 0.99, the driver prints `none -> stop` and exits with status 1, and
+the band is diagnosed before the declaration. The
 overfitting positive's pass probability comes from a 3,200-replicate pilot of its SE ratio, as F2
 reads it. The in-sample control must fall below 0.85 with probability above 0.999. Reporting cells
 carry no verdict; 2,000 replicates put the coverage half-width near 0.013.
@@ -1175,7 +1223,7 @@ rows it gates, at the n of those rows.
 configuration on the row's law, the row is gated in the scenario with the smallest n that is at
 least the row's $n_\kappa$. A tie goes to the scenario listed first in the table below. Every
 other fit of that row is a reporting row. The design test prints the gating scenario of every row.
-For example, the `low` mean at K = 5, m = 3 on $L_R$ is gated in `sdr_policy_k5` (48,000), not in
+For example, the `low` mean at K = 5, m = 3 on $L_R$ is gated in `sdr_policy_k5` (44,000), not in
 `sdr_categorical_k5` (116,000). A cross-fitted scenario is a different configuration. So
 `categorical_k5_crossfit` and `sdr_categorical_k5_crossfit` gate their own rows as rows of the
 cross-fitted estimator, with the same truth-row rule as every other scenario.
@@ -1205,7 +1253,7 @@ returns `PhaseResult(samples=None, truths=None)`, so no sample is written, archi
 | S3 | `sdr_binary_k3`, `_k4`, `_k5` | $L_R$, 4,000 / 16,000 / 76,000 | 3, 4, 5; 2 | 1 | `never`, `always`, `respond`, `switch`, `coin` | as `binary_k*` |
 | S3 | `sdr_categorical_k5`, `sdr_categorical_k5_crossfit` | $L_R$, 116,000 | 5; 3 | 1 and 5 | as `categorical_k5` | as `categorical_k5`; the five-fold scenario gates its rows as rows of the training-fold recursion |
 | S3 | `sdr_categorical_k5_static`, `_switch`, `_high`, `_mix` | as the S2 companions | 5; 3 | 1 | as the S2 companions | as the S2 companions |
-| S3 | `sdr_policy_k5` | $L_R$, 48,000 | 5; 3 | 1 | `low`, `mix`, `taper` | `taper_vs_low` (42,420); the `mix` and `taper` means and `taper_vs_mix` report |
+| S3 | `sdr_policy_k5` | $L_R$, 44,000 | 5; 3 | 1 | `low`, `mix`, `taper` | `taper_vs_low` (42,420); the `mix` and `taper` means and `taper_vs_mix` report |
 | S3 | `sdr_policy_k5_mix` | (1, 0.05, 3.5), 96,000 | 5; 3 | 1 | `low`, `mix`, `taper` | `mix` (92,984), `taper_vs_mix` (93,227) |
 | S3 | `sdr_policy_k5_taper` | (1, 0, 3.5), 76,000 | 5; 3 | 1 | `low`, `taper` | `taper` (74,816) |
 

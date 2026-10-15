@@ -70,3 +70,8 @@ Bring main in with a merge commit once X4 and X14 merge. Never rebase.
 - F (docs), H (checks, PR). Study registration waits for the artefacts (X14 precedent):
   a registered study without artefacts fails the fast suite (as X4's `longitudinal-sdr` does
   on this branch today).
+
+- 2026-10-15: S1 property artifacts (cleverly-tmle f23fc924) assembled from 525 parts of 40 fits
+  by `X19-s1props.py`. Parts 0 to 7,960 (cloud): this repo, commit e88035b5, folder
+  `X19-s1parts-cloud/`. Parts 8,000 to 20,960 (local queue, run at dd77aea8): branch
+  `queue/x19-s1parts` at b6ce277b, folder `X19-s1parts/` (plans #187, closed unmerged). Keep both.

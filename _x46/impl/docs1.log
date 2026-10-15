@@ -1,0 +1,909 @@
+nox > Running session docs
+nox > Creating virtual environment (uv) using python3 in .nox/docs
+nox > uv pip install -e '.[docs]'
+nox > sphinx-build -W --keep-going -b html docs docs/_build/html
+Running Sphinx v8.2.3
+loading translations [en]... done
+making output directory... done
+myst v4.0.1: MdParserConfig(commonmark_only=False, gfm_only=False, enable_extensions={'deflist', 'tasklist', 'fieldlist', 'dollarmath', 'colon_fence', 'substitution'}, disable_syntax=[], all_links_external=False, links_external_new_tab=False, url_schemes=('http', 'https', 'mailto', 'ftp'), ref_domains=None, fence_as_directive=set(), number_code_blocks=[], title_to_header=False, heading_anchors=3, heading_slug_func=None, html_meta={}, footnote_sort=True, footnote_transition=True, words_per_minute=200, substitutions={}, linkify_fuzzy_links=True, dmath_allow_labels=True, dmath_allow_space=True, dmath_allow_digits=True, dmath_double_inline=False, update_mathjax=True, mathjax_classes='tex2jax_process|mathjax_process|math|output_area', enable_checkboxes=False, suppress_warnings=[], highlight_code_blocks=True)
+myst-nb v1.4.0: NbParserConfig(custom_formats={}, metadata_key='mystnb', cell_metadata_key='mystnb', kernel_rgx_aliases={}, eval_name_regex='^[a-zA-Z_][a-zA-Z0-9_]*$', execution_mode='off', execution_cache_path='', execution_excludepatterns=(), execution_timeout=30, execution_in_temp=False, execution_allow_errors=False, execution_raise_on_error=False, execution_show_tb=False, merge_streams=False, render_plugin='default', remove_code_source=False, remove_code_outputs=False, scroll_outputs=False, code_prompt_show='Show code cell {type}', code_prompt_hide='Hide code cell {type}', number_source_lines=False, output_stderr='show', render_text_lexer='myst-ansi', render_error_lexer='ipythontb', render_image_options={}, render_figure_options={}, render_markdown_format='commonmark', output_folder='build', append_css=True, metadata_to_fm=False)
+Using jupyter-cache at: /home/claude/cleverly-tmle/docs/_build/.jupyter_cache
+[autosummary] generating autosummary for: README.md, api/datasets.md, api/estimands.md, api/exceptions.md, api/index.md, api/interventions.md, api/learners.md, api/methods.md, api/object-index.rst, api/results-assessment.md, ..., technical-reference/scope-and-refusals.md, technical-reference/validation-methods.md, user-guide/capabilities.md, user-guide/data-design.md, user-guide/estimands.md, user-guide/index.md, user-guide/longitudinal.md, user-guide/methods-learners.md, user-guide/results-assessment.md, workflow.md
+[autosummary] generating autosummary for: /home/claude/cleverly-tmle/docs/api/generated/cleverly.ATC.rst, /home/claude/cleverly-tmle/docs/api/generated/cleverly.ATE.rst, /home/claude/cleverly-tmle/docs/api/generated/cleverly.ATT.rst, /home/claude/cleverly-tmle/docs/api/generated/cleverly.AssessmentCapability.rst, /home/claude/cleverly-tmle/docs/api/generated/cleverly.AssessmentReport.rst, /home/claude/cleverly-tmle/docs/api/generated/cleverly.AssessmentStatus.rst, /home/claude/cleverly-tmle/docs/api/generated/cleverly.BackdoorMeanContrast.rst, /home/claude/cleverly-tmle/docs/api/generated/cleverly.CapabilityError.rst, /home/claude/cleverly-tmle/docs/api/generated/cleverly.CausalResult.rst, /home/claude/cleverly-tmle/docs/api/generated/cleverly.CausalStudy.rst, ..., /home/claude/cleverly-tmle/docs/api/generated/cleverly.validation.ReplicationCheckpoint.rst, /home/claude/cleverly-tmle/docs/api/generated/cleverly.validation.ReplicationFailure.rst, /home/claude/cleverly-tmle/docs/api/generated/cleverly.validation.ReplicationRecord.rst, /home/claude/cleverly-tmle/docs/api/generated/cleverly.validation.ScoreCheck.rst, /home/claude/cleverly-tmle/docs/api/generated/cleverly.validation.ScoreCheckRow.rst, /home/claude/cleverly-tmle/docs/api/generated/cleverly.validation.StudyResult.rst, /home/claude/cleverly-tmle/docs/api/generated/cleverly.validation.nuisance_diagnostics.rst, /home/claude/cleverly-tmle/docs/api/generated/cleverly.validation.refute.rst, /home/claude/cleverly-tmle/docs/api/generated/cleverly.validation.score_check.rst, /home/claude/cleverly-tmle/docs/api/generated/cleverly.variable_importance.rst
+loading intersphinx inventory 'python' from https://docs.python.org/3/objects.inv ...
+loading intersphinx inventory 'numpy' from https://numpy.org/doc/stable/objects.inv ...
+loading intersphinx inventory 'scipy' from https://docs.scipy.org/doc/scipy/objects.inv ...
+loading intersphinx inventory 'sklearn' from https://scikit-learn.org/stable/objects.inv ...
+building [mo]: targets for 0 po files that are out of date
+writing output... 
+building [html]: targets for 138 source files that are out of date
+updating environment: [new config] 328 added, 0 changed, 0 removed
+reading sources... [  0%] README
+reading sources... [  1%] api/datasets
+reading sources... [  1%] api/estimands
+reading sources... [  1%] api/exceptions
+reading sources... [  2%] api/generated/cleverly.ATC
+reading sources... [  2%] api/generated/cleverly.ATE
+reading sources... [  2%] api/generated/cleverly.ATT
+reading sources... [  2%] api/generated/cleverly.AssessmentCapability
+reading sources... [  3%] api/generated/cleverly.AssessmentReport
+reading sources... [  3%] api/generated/cleverly.AssessmentStatus
+reading sources... [  3%] api/generated/cleverly.BackdoorMeanContrast
+reading sources... [  4%] api/generated/cleverly.CapabilityError
+reading sources... [  4%] api/generated/cleverly.CausalResult
+reading sources... [  4%] api/generated/cleverly.CausalStudy
+reading sources... [  5%] api/generated/cleverly.CleverlyError
+reading sources... [  5%] api/generated/cleverly.CollaborativeTMLEMethod
+reading sources... [  5%] api/generated/cleverly.ControlledDirectEffect
+reading sources... [  5%] api/generated/cleverly.ConvergenceWarning
+reading sources... [  6%] api/generated/cleverly.CounterfactualMean
+reading sources... [  6%] api/generated/cleverly.CrossFitting
+reading sources... [  6%] api/generated/cleverly.DRTMLEMethod
+reading sources... [  7%] api/generated/cleverly.DataError
+reading sources... [  7%] api/generated/cleverly.DiagnosticReport
+reading sources... [  7%] api/generated/cleverly.Estimand
+reading sources... [  8%] api/generated/cleverly.EstimationMethod
+reading sources... [  8%] api/generated/cleverly.ExplicitAdjustmentProvider
+reading sources... [  8%] api/generated/cleverly.IPSIMethod
+reading sources... [  9%] api/generated/cleverly.IdentificationProvider
+reading sources... [  9%] api/generated/cleverly.IdentifiedEffect
+reading sources... [  9%] api/generated/cleverly.IncrementalEffect
+reading sources... [  9%] api/generated/cleverly.IncrementalMean
+reading sources... [ 10%] api/generated/cleverly.Inference
+reading sources... [ 10%] api/generated/cleverly.LearnedRuleValue
+reading sources... [ 10%] api/generated/cleverly.LongPanel
+reading sources... [ 11%] api/generated/cleverly.LongitudinalTreatment
+reading sources... [ 11%] api/generated/cleverly.MSMProjection
+reading sources... [ 11%] api/generated/cleverly.MethodAvailability
+reading sources... [ 12%] api/generated/cleverly.MethodConfigurationError
+reading sources... [ 12%] api/generated/cleverly.ModelSpec
+reading sources... [ 12%] api/generated/cleverly.ModifiedTreatmentPolicy
+reading sources... [ 12%] api/generated/cleverly.ModifiedTreatmentPolicyEffect
+reading sources... [ 13%] api/generated/cleverly.NaturalCourseMean
+reading sources... [ 13%] api/generated/cleverly.NotFittedError
+reading sources... [ 13%] api/generated/cleverly.OddsRatio
+reading sources... [ 14%] api/generated/cleverly.ParameterEstimate
+reading sources... [ 14%] api/generated/cleverly.ParameterKey
+reading sources... [ 14%] api/generated/cleverly.ParameterSpaceWarning
+reading sources... [ 15%] api/generated/cleverly.PointTreatment
+reading sources... [ 15%] api/generated/cleverly.PopulationAttributableFraction
+reading sources... [ 15%] api/generated/cleverly.PopulationAttributableRisk
+reading sources... [ 16%] api/generated/cleverly.PositivityWarning
+reading sources... [ 16%] api/generated/cleverly.Provenance
+reading sources... [ 16%] api/generated/cleverly.RegimeContrast
+reading sources... [ 16%] api/generated/cleverly.RegimeMean
+reading sources... [ 17%] api/generated/cleverly.Replayability
+reading sources... [ 17%] api/generated/cleverly.RiskRatio
+reading sources... [ 17%] api/generated/cleverly.Runtime
+reading sources... [ 18%] api/generated/cleverly.SDRMethod
+reading sources... [ 18%] api/generated/cleverly.SplitPlan
+reading sources... [ 18%] api/generated/cleverly.StudyProtocol
+reading sources... [ 19%] api/generated/cleverly.SuperLearner
+reading sources... [ 19%] api/generated/cleverly.TMLEMethod
+reading sources... [ 19%] api/generated/cleverly.Targeting
+reading sources... [ 20%] api/generated/cleverly.TimeToEvent
+reading sources... [ 20%] api/generated/cleverly.ValidationReport
+reading sources... [ 20%] api/generated/cleverly.VariableImportanceEntry
+reading sources... [ 20%] api/generated/cleverly.VariableImportanceResult
+reading sources... [ 21%] api/generated/cleverly.VersionMismatchWarning
+reading sources... [ 21%] api/generated/cleverly.WeightingWarning
+reading sources... [ 21%] api/generated/cleverly.assessment.DiagnosticsFacade
+reading sources... [ 22%] api/generated/cleverly.assessment.SensitivityFacade
+reading sources... [ 22%] api/generated/cleverly.datasets.available
+reading sources... [ 22%] api/generated/cleverly.datasets.longitudinal_navigation_protocol
+reading sources... [ 23%] api/generated/cleverly.datasets.make_biased_sample
+reading sources... [ 23%] api/generated/cleverly.datasets.make_binary_outcome
+reading sources... [ 23%] api/generated/cleverly.datasets.make_cde
+reading sources... [ 23%] api/generated/cleverly.datasets.make_clustered
+reading sources... [ 24%] api/generated/cleverly.datasets.make_heterogeneous
+reading sources... [ 24%] api/generated/cleverly.datasets.make_instrument
+reading sources... [ 24%] api/generated/cleverly.datasets.make_linear_ate
+reading sources... [ 25%] api/generated/cleverly.datasets.make_longitudinal
+reading sources... [ 25%] api/generated/cleverly.datasets.make_longitudinal_competing
+reading sources... [ 25%] api/generated/cleverly.datasets.make_longitudinal_survival
+reading sources... [ 26%] api/generated/cleverly.datasets.make_longitudinal_weighted
+reading sources... [ 26%] api/generated/cleverly.datasets.make_missing_outcome
+reading sources... [ 26%] api/generated/cleverly.datasets.make_missing_outcome_binary
+reading sources... [ 27%] api/generated/cleverly.datasets.make_multi_arm
+reading sources... [ 27%] api/generated/cleverly.datasets.make_nonlinear_ate
+reading sources... [ 27%] api/generated/cleverly.datasets.make_nonlinear_bounded
+reading sources... [ 27%] api/generated/cleverly.datasets.make_point_survival
+reading sources... [ 28%] api/generated/cleverly.datasets.make_shift_dose
+reading sources... [ 28%] api/generated/cleverly.datasets.make_weak_overlap
+reading sources... [ 28%] api/generated/cleverly.datasets.navigation_data
+reading sources... [ 29%] api/generated/cleverly.datasets.navigation_protocol
+reading sources... [ 29%] api/generated/cleverly.datasets.point_survival_truth
+reading sources... [ 29%] api/generated/cleverly.estimators.TMLEResult
+reading sources... [ 30%] api/generated/cleverly.fluctuation.Fluctuation
+reading sources... [ 30%] api/generated/cleverly.fluctuation.FoldFluctuation
+reading sources... [ 30%] api/generated/cleverly.inference.BootstrapResult
+reading sources... [ 30%] api/generated/cleverly.inference.SimultaneousBands
+reading sources... [ 31%] api/generated/cleverly.inference.delta_method
+reading sources... [ 31%] api/generated/cleverly.inference.influence_covariance
+reading sources... [ 31%] api/generated/cleverly.inference.influence_variance
+reading sources... [ 32%] api/generated/cleverly.inference.multiplier_critical_value
+reading sources... [ 32%] api/generated/cleverly.inference.run_bootstrap
+reading sources... [ 32%] api/generated/cleverly.inference.simultaneous_bands
+reading sources... [ 33%] api/generated/cleverly.interventions.IPSISet
+reading sources... [ 33%] api/generated/cleverly.interventions.Incremental
+reading sources... [ 33%] api/generated/cleverly.interventions.IncrementalSupport
+reading sources... [ 34%] api/generated/cleverly.interventions.Intervention
+reading sources... [ 34%] api/generated/cleverly.interventions.LearnedRule
+reading sources... [ 34%] api/generated/cleverly.interventions.LearnedRuleRecord
+reading sources... [ 34%] api/generated/cleverly.interventions.ModifiedPolicy
+reading sources... [ 35%] api/generated/cleverly.interventions.Piece
+reading sources... [ 35%] api/generated/cleverly.interventions.Piecewise
+reading sources... [ 35%] api/generated/cleverly.interventions.PolicySet
+reading sources... [ 36%] api/generated/cleverly.interventions.PolicySupport
+reading sources... [ 36%] api/generated/cleverly.interventions.Randomizer
+reading sources... [ 36%] api/generated/cleverly.interventions.RegimeSet
+reading sources... [ 37%] api/generated/cleverly.interventions.RegimeSupport
+reading sources... [ 37%] api/generated/cleverly.interventions.RiskRatioTilt
+reading sources... [ 37%] api/generated/cleverly.interventions.Rule
+reading sources... [ 38%] api/generated/cleverly.interventions.Scale
+reading sources... [ 38%] api/generated/cleverly.interventions.Shift
+reading sources... [ 38%] api/generated/cleverly.interventions.Static
+reading sources... [ 38%] api/generated/cleverly.interventions.Stochastic
+reading sources... [ 39%] api/generated/cleverly.interventions.SupportReport
+reading sources... [ 39%] api/generated/cleverly.interventions.check_incremental_support
+reading sources... [ 39%] api/generated/cleverly.interventions.check_policy_support
+reading sources... [ 40%] api/generated/cleverly.interventions.check_support
+reading sources... [ 40%] api/generated/cleverly.learners.ConditionalDensity
+reading sources... [ 40%] api/generated/cleverly.learners.CorrelationScreener
+reading sources... [ 41%] api/generated/cleverly.learners.CrossFitPlan
+reading sources... [ 41%] api/generated/cleverly.learners.DensityDiagnostics
+reading sources... [ 41%] api/generated/cleverly.learners.FoldOrigin
+reading sources... [ 41%] api/generated/cleverly.learners.Folds
+reading sources... [ 42%] api/generated/cleverly.learners.SuperLearnerDiagnostics
+reading sources... [ 42%] api/generated/cleverly.learners.default_library
+reading sources... [ 42%] api/generated/cleverly.learners.get_thread_limit
+reading sources... [ 43%] api/generated/cleverly.learners.make_folds
+reading sources... [ 43%] api/generated/cleverly.learners.random_partition
+reading sources... [ 43%] api/generated/cleverly.learners.set_thread_limit
+reading sources... [ 44%] api/generated/cleverly.learners.thread_limit
+reading sources... [ 44%] api/generated/cleverly.load
+reading sources... [ 44%] api/generated/cleverly.longitudinal.DynamicRegimen
+reading sources... [ 45%] api/generated/cleverly.longitudinal.LongitudinalData.from_long_panel
+reading sources... [ 45%] api/generated/cleverly.longitudinal.LongitudinalData.to_long_panel
+reading sources... [ 45%] api/generated/cleverly.longitudinal.LongitudinalRepeat
+reading sources... [ 45%] api/generated/cleverly.longitudinal.LongitudinalResult
+reading sources... [ 46%] api/generated/cleverly.longitudinal.NodeRule
+reading sources... [ 46%] api/generated/cleverly.longitudinal.PanelLayout
+reading sources... [ 46%] api/generated/cleverly.longitudinal.each_node
+reading sources... [ 47%] api/generated/cleverly.sensitivity.BenchmarkResult
+reading sources... [ 47%] api/generated/cleverly.sensitivity.ConfounderStrengthGrid
+reading sources... [ 47%] api/generated/cleverly.sensitivity.EValue
+reading sources... [ 48%] api/generated/cleverly.sensitivity.ObservedConfounderCalibration
+reading sources... [ 48%] api/generated/cleverly.sensitivity.PositivityReport
+reading sources... [ 48%] api/generated/cleverly.sensitivity.SensitivityBounds
+reading sources... [ 48%] api/generated/cleverly.sensitivity.SensitivityElements
+reading sources... [ 49%] api/generated/cleverly.sensitivity.SimulatedConfoundingCell
+reading sources... [ 49%] api/generated/cleverly.sensitivity.SimulatedConfoundingResult
+reading sources... [ 49%] api/generated/cleverly.sensitivity.benchmark
+reading sources... [ 50%] api/generated/cleverly.sensitivity.evalue.evalue
+reading sources... [ 50%] api/generated/cleverly.sensitivity.missingness_tilt
+reading sources... [ 50%] api/generated/cleverly.sensitivity.omitted_variable_bounds
+reading sources... [ 51%] api/generated/cleverly.sensitivity.positivity_report
+reading sources... [ 51%] api/generated/cleverly.sensitivity.robustness_value
+reading sources... [ 51%] api/generated/cleverly.sensitivity.simulated_confounding
+reading sources... [ 52%] api/generated/cleverly.sensitivity.tipping_gamma
+reading sources... [ 52%] api/generated/cleverly.sensitivity.truncation_curve
+reading sources... [ 52%] api/generated/cleverly.validation.BootstrapMeasurementError
+reading sources... [ 52%] api/generated/cleverly.validation.CoverageStudy
+reading sources... [ 53%] api/generated/cleverly.validation.DirectoryCheckpoint
+reading sources... [ 53%] api/generated/cleverly.validation.EmpiricalInclusionRule
+reading sources... [ 53%] api/generated/cleverly.validation.EmpiricalRefitRecord
+reading sources... [ 54%] api/generated/cleverly.validation.GaussianAdjustmentOutcome
+reading sources... [ 54%] api/generated/cleverly.validation.GaussianIndependentOutcome
+reading sources... [ 54%] api/generated/cleverly.validation.GaussianNoise
+reading sources... [ 55%] api/generated/cleverly.validation.NuisanceDiagnostics
+reading sources... [ 55%] api/generated/cleverly.validation.NuisanceModelReport
+reading sources... [ 55%] api/generated/cleverly.validation.RefutationResult
+reading sources... [ 55%] api/generated/cleverly.validation.RefutationTest
+reading sources... [ 56%] api/generated/cleverly.validation.RelativeGaussianNoise
+reading sources... [ 56%] api/generated/cleverly.validation.RepeatSpreadRow
+reading sources... [ 56%] api/generated/cleverly.validation.ReplicationCheckpoint
+reading sources... [ 57%] api/generated/cleverly.validation.ReplicationFailure
+reading sources... [ 57%] api/generated/cleverly.validation.ReplicationRecord
+reading sources... [ 57%] api/generated/cleverly.validation.ScoreCheck
+reading sources... [ 58%] api/generated/cleverly.validation.ScoreCheckRow
+reading sources... [ 58%] api/generated/cleverly.validation.StudyResult
+reading sources... [ 58%] api/generated/cleverly.validation.nuisance_diagnostics
+reading sources... [ 59%] api/generated/cleverly.validation.refute
+reading sources... [ 59%] api/generated/cleverly.validation.score_check
+reading sources... [ 59%] api/generated/cleverly.variable_importance
+reading sources... [ 59%] api/index
+reading sources... [ 60%] api/interventions
+reading sources... [ 60%] api/learners
+reading sources... [ 60%] api/methods
+reading sources... [ 61%] api/object-index
+reading sources... [ 61%] api/results-assessment
+reading sources... [ 61%] api/sensitivity-validation
+reading sources... [ 62%] api/study-design
+reading sources... [ 62%] architecture-invariants
+reading sources... [ 62%] development/contributing
+reading sources... [ 62%] development/example-notebooks
+reading sources... [ 63%] development/index
+reading sources... [ 63%] development/method-benchmarking
+reading sources... [ 63%] development/pull-requests
+reading sources... [ 64%] development/release-notes-0.1.2
+reading sources... [ 64%] development/release-notes-template
+reading sources... [ 64%] development/releases
+reading sources... [ 65%] development/testing-strategy
+reading sources... [ 65%] examples/collaborative-tmle
+reading sources... [ 65%] examples/cross-fitting
+reading sources... [ 66%] examples/dr-tmle
+reading sources... [ 66%] examples/index
+reading sources... [ 66%] examples/interventions
+reading sources... [ 66%] examples/longitudinal-survival
+reading sources... [ 67%] examples/longitudinal-tmle
+reading sources... [ 67%] examples/msm-projections
+reading sources... [ 67%] examples/point-treatment-tmle
+reading sources... [ 68%] examples/survey-nonresponse
+reading sources... [ 68%] examples/twins-causal-inference
+reading sources... [ 68%] getting-started/index
+reading sources... [ 69%] getting-started/installation
+reading sources... [ 69%] getting-started/quickstart
+reading sources... [ 69%] index
+reading sources... [ 70%] references
+reading sources... [ 70%] roadmap
+reading sources... [ 70%] technical-reference/collaborative-tmle
+reading sources... [ 70%] technical-reference/cv-tmle
+reading sources... [ 71%] technical-reference/dr-tmle/diagnostics
+reading sources... [ 71%] technical-reference/dr-tmle/index
+reading sources... [ 71%] technical-reference/dr-tmle/nuisance-conditions
+reading sources... [ 72%] technical-reference/dr-tmle/supported-estimands
+reading sources... [ 72%] technical-reference/dr-tmle/targeting
+reading sources... [ 72%] technical-reference/dr-tmle/theorem
+reading sources... [ 73%] technical-reference/dr-tmle/validation-programme
+reading sources... [ 73%] technical-reference/evidence
+reading sources... [ 73%] technical-reference/hard-stop-review
+reading sources... [ 73%] technical-reference/index
+reading sources... [ 74%] technical-reference/inference
+reading sources... [ 74%] technical-reference/longitudinal-tmle
+reading sources... [ 74%] technical-reference/method-evidence/calibration-slope-warning
+reading sources... [ 75%] technical-reference/method-evidence/canonical-dr-tmle
+reading sources... [ 75%] technical-reference/method-evidence/canonical-point-treatment-tmle
+reading sources... [ 75%] technical-reference/method-evidence/clustered-cross-fitted-longitudinal-tmle
+reading sources... [ 76%] technical-reference/method-evidence/clustered-few-cluster-tmle
+reading sources... [ 76%] technical-reference/method-evidence/clustered-point-treatment-cv-tmle
+reading sources... [ 76%] technical-reference/method-evidence/clustered-unequal-cv-tmle
+reading sources... [ 77%] technical-reference/method-evidence/continuous-modified-treatment-policies
+reading sources... [ 77%] technical-reference/method-evidence/controlled-direct-effect-tmle
+reading sources... [ 77%] technical-reference/method-evidence/cross-fitted-categorical-longitudinal-tmle
+reading sources... [ 77%] technical-reference/method-evidence/cross-fitted-competing-risk-longitudinal-tmle
+reading sources... [ 78%] technical-reference/method-evidence/cross-fitted-end-of-study-longitudinal-tmle
+reading sources... [ 78%] technical-reference/method-evidence/cross-fitted-longitudinal-msm-projection
+reading sources... [ 78%] technical-reference/method-evidence/cross-fitted-point-treatment-survival
+reading sources... [ 79%] technical-reference/method-evidence/cross-fitted-survival-curve-longitudinal-tmle
+reading sources... [ 79%] technical-reference/method-evidence/cross-fitted-weighted-end-of-study-longitudinal-tmle
+reading sources... [ 79%] technical-reference/method-evidence/default-simultaneous-bands
+reading sources... [ 80%] technical-reference/method-evidence/deterministic-point-treatment-regimes
+reading sources... [ 80%] technical-reference/method-evidence/dr-tmle-one-inconsistent-nuisance
+reading sources... [ 80%] technical-reference/method-evidence/few-cluster-cross-fitted-longitudinal-tmle
+reading sources... [ 80%] technical-reference/method-evidence/fold-evaluated-point-treatment-cv-tmle
+reading sources... [ 81%] technical-reference/method-evidence/fold-targeted-point-treatment-cv-tmle
+reading sources... [ 81%] technical-reference/method-evidence/full-refit-bootstrap-and-derived-contrasts
+reading sources... [ 81%] technical-reference/method-evidence/how-to-read
+reading sources... [ 82%] technical-reference/method-evidence/incremental-propensity-interventions
+reading sources... [ 82%] technical-reference/method-evidence/index
+reading sources... [ 82%] technical-reference/method-evidence/known-mechanism-dr-tmle
+reading sources... [ 83%] technical-reference/method-evidence/known-node-mechanisms-ltmle
+reading sources... [ 83%] technical-reference/method-evidence/known-treatment-mechanism
+reading sources... [ 83%] technical-reference/method-evidence/learned-rule-cvtmle
+reading sources... [ 84%] technical-reference/method-evidence/learned-rule-cvtmle-boundary
+reading sources... [ 84%] technical-reference/method-evidence/learned-weighted-point-treatment-tmle
+reading sources... [ 84%] technical-reference/method-evidence/longitudinal-modified-treatment-policies
+reading sources... [ 84%] technical-reference/method-evidence/missing-outcome-attributable-effects-tmle
+reading sources... [ 85%] technical-reference/method-evidence/multi-arm-dr-tmle
+reading sources... [ 85%] technical-reference/method-evidence/observational-missing-data-dr-tmle
+reading sources... [ 85%] technical-reference/method-evidence/omitted-variable-bound-standard-error
+reading sources... [ 86%] technical-reference/method-evidence/ordinary-categorical-longitudinal-tmle
+reading sources... [ 86%] technical-reference/method-evidence/ordinary-competing-risk-longitudinal-tmle
+reading sources... [ 86%] technical-reference/method-evidence/ordinary-end-of-study-longitudinal-tmle
+reading sources... [ 87%] technical-reference/method-evidence/ordinary-longitudinal-msm-projection
+reading sources... [ 87%] technical-reference/method-evidence/ordinary-missing-outcome-natural-course-tmle
+reading sources... [ 87%] technical-reference/method-evidence/ordinary-missing-outcome-tmle
+reading sources... [ 88%] technical-reference/method-evidence/ordinary-multi-arm-tmle
+reading sources... [ 88%] technical-reference/method-evidence/ordinary-survival-curve-longitudinal-tmle
+reading sources... [ 88%] technical-reference/method-evidence/ordinary-weighted-end-of-study-longitudinal-tmle
+reading sources... [ 88%] technical-reference/method-evidence/outcome-adaptive-multi-arm-c-tmle
+reading sources... [ 89%] technical-reference/method-evidence/outcome-adaptive-per-arm-c-tmle
+reading sources... [ 89%] technical-reference/method-evidence/outcome-adaptive-per-arm-c-tmle-strata-missing
+reading sources... [ 89%] technical-reference/method-evidence/outcome-adaptive-point-treatment-c-tmle
+reading sources... [ 90%] technical-reference/method-evidence/point-modified-treatment-policies
+reading sources... [ 90%] technical-reference/method-evidence/point-treatment-msm-projection
+reading sources... [ 90%] technical-reference/method-evidence/point-treatment-survival
+reading sources... [ 91%] technical-reference/method-evidence/point-treatment-survival-policies
+reading sources... [ 91%] technical-reference/method-evidence/randomized-missing-outcome-dr-tmle
+reading sources... [ 91%] technical-reference/method-evidence/randomized-multi-arm-missing-outcome-dr-tmle
+reading sources... [ 91%] technical-reference/method-evidence/red-cells
+reading sources... [ 92%] technical-reference/method-evidence/repeated-cross-fitting
+reading sources... [ 92%] technical-reference/method-evidence/selector-based-multi-arm-c-tmle
+reading sources... [ 92%] technical-reference/method-evidence/selector-based-point-treatment-c-tmle
+reading sources... [ 93%] technical-reference/method-evidence/sequentially-doubly-robust-estimation
+reading sources... [ 93%] technical-reference/method-evidence/stacked-arm-indexed-missing-outcome-cvtmle
+reading sources... [ 93%] technical-reference/method-evidence/stacked-missing-outcome-natural-course-cvtmle
+reading sources... [ 94%] technical-reference/method-evidence/stacked-point-treatment-cv-tmle
+reading sources... [ 94%] technical-reference/method-evidence/stochastic-categorical-longitudinal-tmle
+reading sources... [ 94%] technical-reference/method-evidence/stochastic-point-treatment-regimes
+reading sources... [ 95%] technical-reference/method-evidence/stratified-dr-tmle
+reading sources... [ 95%] technical-reference/method-evidence/stratified-incremental-msm
+reading sources... [ 95%] technical-reference/method-evidence/stratified-msm-identity
+reading sources... [ 95%] technical-reference/method-evidence/stratified-point-treatment-tmle
+reading sources... [ 96%] technical-reference/method-evidence/validation-grid
+reading sources... [ 96%] technical-reference/method-evidence/weighted-point-treatment-tmle
+reading sources... [ 96%] technical-reference/msm-projections
+reading sources... [ 97%] technical-reference/natural-extension-verdicts
+reading sources... [ 97%] technical-reference/point-treatment-tmle
+reading sources... [ 97%] technical-reference/scope-and-refusals
+reading sources... [ 98%] technical-reference/validation-methods
+reading sources... [ 98%] user-guide/capabilities
+reading sources... [ 98%] user-guide/data-design
+reading sources... [ 98%] user-guide/estimands
+reading sources... [ 99%] user-guide/index
+reading sources... [ 99%] user-guide/longitudinal
+reading sources... [ 99%] user-guide/methods-learners
+reading sources... [100%] user-guide/results-assessment
+reading sources... [100%] workflow
+
+looking for now-outdated files... none found
+pickling environment... done
+checking consistency... done
+preparing documents... done
+copying assets... 
+copying static files... 
+Writing evaluated template result to /home/claude/cleverly-tmle/docs/_build/html/_static/basic.css
+Writing evaluated template result to /home/claude/cleverly-tmle/docs/_build/html/_static/documentation_options.js
+Writing evaluated template result to /home/claude/cleverly-tmle/docs/_build/html/_static/language_data.js
+Writing evaluated template result to /home/claude/cleverly-tmle/docs/_build/html/_static/copybutton.js
+copying static files: done
+copying extra files... 
+copying extra files: done
+copying assets: done
+writing output... [  0%] README
+writing output... [  1%] api/datasets
+writing output... [  1%] api/estimands
+writing output... [  1%] api/exceptions
+writing output... [  2%] api/generated/cleverly.ATC
+writing output... [  2%] api/generated/cleverly.ATE
+writing output... [  2%] api/generated/cleverly.ATT
+writing output... [  2%] api/generated/cleverly.AssessmentCapability
+writing output... [  3%] api/generated/cleverly.AssessmentReport
+writing output... [  3%] api/generated/cleverly.AssessmentStatus
+writing output... [  3%] api/generated/cleverly.BackdoorMeanContrast
+writing output... [  4%] api/generated/cleverly.CapabilityError
+writing output... [  4%] api/generated/cleverly.CausalResult
+writing output... [  4%] api/generated/cleverly.CausalStudy
+writing output... [  5%] api/generated/cleverly.CleverlyError
+writing output... [  5%] api/generated/cleverly.CollaborativeTMLEMethod
+writing output... [  5%] api/generated/cleverly.ControlledDirectEffect
+writing output... [  5%] api/generated/cleverly.ConvergenceWarning
+writing output... [  6%] api/generated/cleverly.CounterfactualMean
+writing output... [  6%] api/generated/cleverly.CrossFitting
+writing output... [  6%] api/generated/cleverly.DRTMLEMethod
+writing output... [  7%] api/generated/cleverly.DataError
+writing output... [  7%] api/generated/cleverly.DiagnosticReport
+writing output... [  7%] api/generated/cleverly.Estimand
+writing output... [  8%] api/generated/cleverly.EstimationMethod
+writing output... [  8%] api/generated/cleverly.ExplicitAdjustmentProvider
+writing output... [  8%] api/generated/cleverly.IPSIMethod
+writing output... [  9%] api/generated/cleverly.IdentificationProvider
+writing output... [  9%] api/generated/cleverly.IdentifiedEffect
+writing output... [  9%] api/generated/cleverly.IncrementalEffect
+writing output... [  9%] api/generated/cleverly.IncrementalMean
+writing output... [ 10%] api/generated/cleverly.Inference
+writing output... [ 10%] api/generated/cleverly.LearnedRuleValue
+writing output... [ 10%] api/generated/cleverly.LongPanel
+writing output... [ 11%] api/generated/cleverly.LongitudinalTreatment
+writing output... [ 11%] api/generated/cleverly.MSMProjection
+writing output... [ 11%] api/generated/cleverly.MethodAvailability
+writing output... [ 12%] api/generated/cleverly.MethodConfigurationError
+writing output... [ 12%] api/generated/cleverly.ModelSpec
+writing output... [ 12%] api/generated/cleverly.ModifiedTreatmentPolicy
+writing output... [ 12%] api/generated/cleverly.ModifiedTreatmentPolicyEffect
+writing output... [ 13%] api/generated/cleverly.NaturalCourseMean
+writing output... [ 13%] api/generated/cleverly.NotFittedError
+writing output... [ 13%] api/generated/cleverly.OddsRatio
+writing output... [ 14%] api/generated/cleverly.ParameterEstimate
+writing output... [ 14%] api/generated/cleverly.ParameterKey
+writing output... [ 14%] api/generated/cleverly.ParameterSpaceWarning
+writing output... [ 15%] api/generated/cleverly.PointTreatment
+writing output... [ 15%] api/generated/cleverly.PopulationAttributableFraction
+writing output... [ 15%] api/generated/cleverly.PopulationAttributableRisk
+writing output... [ 16%] api/generated/cleverly.PositivityWarning
+writing output... [ 16%] api/generated/cleverly.Provenance
+writing output... [ 16%] api/generated/cleverly.RegimeContrast
+writing output... [ 16%] api/generated/cleverly.RegimeMean
+writing output... [ 17%] api/generated/cleverly.Replayability
+writing output... [ 17%] api/generated/cleverly.RiskRatio
+writing output... [ 17%] api/generated/cleverly.Runtime
+writing output... [ 18%] api/generated/cleverly.SDRMethod
+writing output... [ 18%] api/generated/cleverly.SplitPlan
+writing output... [ 18%] api/generated/cleverly.StudyProtocol
+writing output... [ 19%] api/generated/cleverly.SuperLearner
+writing output... [ 19%] api/generated/cleverly.TMLEMethod
+writing output... [ 19%] api/generated/cleverly.Targeting
+writing output... [ 20%] api/generated/cleverly.TimeToEvent
+writing output... [ 20%] api/generated/cleverly.ValidationReport
+writing output... [ 20%] api/generated/cleverly.VariableImportanceEntry
+writing output... [ 20%] api/generated/cleverly.VariableImportanceResult
+writing output... [ 21%] api/generated/cleverly.VersionMismatchWarning
+writing output... [ 21%] api/generated/cleverly.WeightingWarning
+writing output... [ 21%] api/generated/cleverly.assessment.DiagnosticsFacade
+writing output... [ 22%] api/generated/cleverly.assessment.SensitivityFacade
+writing output... [ 22%] api/generated/cleverly.datasets.available
+writing output... [ 22%] api/generated/cleverly.datasets.longitudinal_navigation_protocol
+writing output... [ 23%] api/generated/cleverly.datasets.make_biased_sample
+writing output... [ 23%] api/generated/cleverly.datasets.make_binary_outcome
+writing output... [ 23%] api/generated/cleverly.datasets.make_cde
+writing output... [ 23%] api/generated/cleverly.datasets.make_clustered
+writing output... [ 24%] api/generated/cleverly.datasets.make_heterogeneous
+writing output... [ 24%] api/generated/cleverly.datasets.make_instrument
+writing output... [ 24%] api/generated/cleverly.datasets.make_linear_ate
+writing output... [ 25%] api/generated/cleverly.datasets.make_longitudinal
+writing output... [ 25%] api/generated/cleverly.datasets.make_longitudinal_competing
+writing output... [ 25%] api/generated/cleverly.datasets.make_longitudinal_survival
+writing output... [ 26%] api/generated/cleverly.datasets.make_longitudinal_weighted
+writing output... [ 26%] api/generated/cleverly.datasets.make_missing_outcome
+writing output... [ 26%] api/generated/cleverly.datasets.make_missing_outcome_binary
+writing output... [ 27%] api/generated/cleverly.datasets.make_multi_arm
+writing output... [ 27%] api/generated/cleverly.datasets.make_nonlinear_ate
+writing output... [ 27%] api/generated/cleverly.datasets.make_nonlinear_bounded
+writing output... [ 27%] api/generated/cleverly.datasets.make_point_survival
+writing output... [ 28%] api/generated/cleverly.datasets.make_shift_dose
+writing output... [ 28%] api/generated/cleverly.datasets.make_weak_overlap
+writing output... [ 28%] api/generated/cleverly.datasets.navigation_data
+writing output... [ 29%] api/generated/cleverly.datasets.navigation_protocol
+writing output... [ 29%] api/generated/cleverly.datasets.point_survival_truth
+writing output... [ 29%] api/generated/cleverly.estimators.TMLEResult
+writing output... [ 30%] api/generated/cleverly.fluctuation.Fluctuation
+writing output... [ 30%] api/generated/cleverly.fluctuation.FoldFluctuation
+writing output... [ 30%] api/generated/cleverly.inference.BootstrapResult
+writing output... [ 30%] api/generated/cleverly.inference.SimultaneousBands
+writing output... [ 31%] api/generated/cleverly.inference.delta_method
+writing output... [ 31%] api/generated/cleverly.inference.influence_covariance
+writing output... [ 31%] api/generated/cleverly.inference.influence_variance
+writing output... [ 32%] api/generated/cleverly.inference.multiplier_critical_value
+writing output... [ 32%] api/generated/cleverly.inference.run_bootstrap
+writing output... [ 32%] api/generated/cleverly.inference.simultaneous_bands
+writing output... [ 33%] api/generated/cleverly.interventions.IPSISet
+writing output... [ 33%] api/generated/cleverly.interventions.Incremental
+writing output... [ 33%] api/generated/cleverly.interventions.IncrementalSupport
+writing output... [ 34%] api/generated/cleverly.interventions.Intervention
+writing output... [ 34%] api/generated/cleverly.interventions.LearnedRule
+writing output... [ 34%] api/generated/cleverly.interventions.LearnedRuleRecord
+writing output... [ 34%] api/generated/cleverly.interventions.ModifiedPolicy
+writing output... [ 35%] api/generated/cleverly.interventions.Piece
+writing output... [ 35%] api/generated/cleverly.interventions.Piecewise
+writing output... [ 35%] api/generated/cleverly.interventions.PolicySet
+writing output... [ 36%] api/generated/cleverly.interventions.PolicySupport
+writing output... [ 36%] api/generated/cleverly.interventions.Randomizer
+writing output... [ 36%] api/generated/cleverly.interventions.RegimeSet
+writing output... [ 37%] api/generated/cleverly.interventions.RegimeSupport
+writing output... [ 37%] api/generated/cleverly.interventions.RiskRatioTilt
+writing output... [ 37%] api/generated/cleverly.interventions.Rule
+writing output... [ 38%] api/generated/cleverly.interventions.Scale
+writing output... [ 38%] api/generated/cleverly.interventions.Shift
+writing output... [ 38%] api/generated/cleverly.interventions.Static
+writing output... [ 38%] api/generated/cleverly.interventions.Stochastic
+writing output... [ 39%] api/generated/cleverly.interventions.SupportReport
+writing output... [ 39%] api/generated/cleverly.interventions.check_incremental_support
+writing output... [ 39%] api/generated/cleverly.interventions.check_policy_support
+writing output... [ 40%] api/generated/cleverly.interventions.check_support
+writing output... [ 40%] api/generated/cleverly.learners.ConditionalDensity
+writing output... [ 40%] api/generated/cleverly.learners.CorrelationScreener
+writing output... [ 41%] api/generated/cleverly.learners.CrossFitPlan
+writing output... [ 41%] api/generated/cleverly.learners.DensityDiagnostics
+writing output... [ 41%] api/generated/cleverly.learners.FoldOrigin
+writing output... [ 41%] api/generated/cleverly.learners.Folds
+writing output... [ 42%] api/generated/cleverly.learners.SuperLearnerDiagnostics
+writing output... [ 42%] api/generated/cleverly.learners.default_library
+writing output... [ 42%] api/generated/cleverly.learners.get_thread_limit
+writing output... [ 43%] api/generated/cleverly.learners.make_folds
+writing output... [ 43%] api/generated/cleverly.learners.random_partition
+writing output... [ 43%] api/generated/cleverly.learners.set_thread_limit
+writing output... [ 44%] api/generated/cleverly.learners.thread_limit
+writing output... [ 44%] api/generated/cleverly.load
+writing output... [ 44%] api/generated/cleverly.longitudinal.DynamicRegimen
+writing output... [ 45%] api/generated/cleverly.longitudinal.LongitudinalData.from_long_panel
+writing output... [ 45%] api/generated/cleverly.longitudinal.LongitudinalData.to_long_panel
+writing output... [ 45%] api/generated/cleverly.longitudinal.LongitudinalRepeat
+writing output... [ 45%] api/generated/cleverly.longitudinal.LongitudinalResult
+writing output... [ 46%] api/generated/cleverly.longitudinal.NodeRule
+writing output... [ 46%] api/generated/cleverly.longitudinal.PanelLayout
+writing output... [ 46%] api/generated/cleverly.longitudinal.each_node
+writing output... [ 47%] api/generated/cleverly.sensitivity.BenchmarkResult
+writing output... [ 47%] api/generated/cleverly.sensitivity.ConfounderStrengthGrid
+writing output... [ 47%] api/generated/cleverly.sensitivity.EValue
+writing output... [ 48%] api/generated/cleverly.sensitivity.ObservedConfounderCalibration
+writing output... [ 48%] api/generated/cleverly.sensitivity.PositivityReport
+writing output... [ 48%] api/generated/cleverly.sensitivity.SensitivityBounds
+writing output... [ 48%] api/generated/cleverly.sensitivity.SensitivityElements
+writing output... [ 49%] api/generated/cleverly.sensitivity.SimulatedConfoundingCell
+writing output... [ 49%] api/generated/cleverly.sensitivity.SimulatedConfoundingResult
+writing output... [ 49%] api/generated/cleverly.sensitivity.benchmark
+writing output... [ 50%] api/generated/cleverly.sensitivity.evalue.evalue
+writing output... [ 50%] api/generated/cleverly.sensitivity.missingness_tilt
+writing output... [ 50%] api/generated/cleverly.sensitivity.omitted_variable_bounds
+writing output... [ 51%] api/generated/cleverly.sensitivity.positivity_report
+writing output... [ 51%] api/generated/cleverly.sensitivity.robustness_value
+writing output... [ 51%] api/generated/cleverly.sensitivity.simulated_confounding
+writing output... [ 52%] api/generated/cleverly.sensitivity.tipping_gamma
+writing output... [ 52%] api/generated/cleverly.sensitivity.truncation_curve
+writing output... [ 52%] api/generated/cleverly.validation.BootstrapMeasurementError
+writing output... [ 52%] api/generated/cleverly.validation.CoverageStudy
+writing output... [ 53%] api/generated/cleverly.validation.DirectoryCheckpoint
+writing output... [ 53%] api/generated/cleverly.validation.EmpiricalInclusionRule
+writing output... [ 53%] api/generated/cleverly.validation.EmpiricalRefitRecord
+writing output... [ 54%] api/generated/cleverly.validation.GaussianAdjustmentOutcome
+writing output... [ 54%] api/generated/cleverly.validation.GaussianIndependentOutcome
+writing output... [ 54%] api/generated/cleverly.validation.GaussianNoise
+writing output... [ 55%] api/generated/cleverly.validation.NuisanceDiagnostics
+writing output... [ 55%] api/generated/cleverly.validation.NuisanceModelReport
+writing output... [ 55%] api/generated/cleverly.validation.RefutationResult
+writing output... [ 55%] api/generated/cleverly.validation.RefutationTest
+writing output... [ 56%] api/generated/cleverly.validation.RelativeGaussianNoise
+writing output... [ 56%] api/generated/cleverly.validation.RepeatSpreadRow
+writing output... [ 56%] api/generated/cleverly.validation.ReplicationCheckpoint
+writing output... [ 57%] api/generated/cleverly.validation.ReplicationFailure
+writing output... [ 57%] api/generated/cleverly.validation.ReplicationRecord
+writing output... [ 57%] api/generated/cleverly.validation.ScoreCheck
+writing output... [ 58%] api/generated/cleverly.validation.ScoreCheckRow
+writing output... [ 58%] api/generated/cleverly.validation.StudyResult
+writing output... [ 58%] api/generated/cleverly.validation.nuisance_diagnostics
+writing output... [ 59%] api/generated/cleverly.validation.refute
+writing output... [ 59%] api/generated/cleverly.validation.score_check
+writing output... [ 59%] api/generated/cleverly.variable_importance
+writing output... [ 59%] api/index
+writing output... [ 60%] api/interventions
+writing output... [ 60%] api/learners
+writing output... [ 60%] api/methods
+writing output... [ 61%] api/object-index
+writing output... [ 61%] api/results-assessment
+writing output... [ 61%] api/sensitivity-validation
+writing output... [ 62%] api/study-design
+writing output... [ 62%] architecture-invariants
+writing output... [ 62%] development/contributing
+writing output... [ 62%] development/example-notebooks
+writing output... [ 63%] development/index
+writing output... [ 63%] development/method-benchmarking
+writing output... [ 63%] development/pull-requests
+writing output... [ 64%] development/release-notes-0.1.2
+writing output... [ 64%] development/release-notes-template
+writing output... [ 64%] development/releases
+writing output... [ 65%] development/testing-strategy
+writing output... [ 65%] examples/collaborative-tmle
+writing output... [ 65%] examples/cross-fitting
+writing output... [ 66%] examples/dr-tmle
+writing output... [ 66%] examples/index
+writing output... [ 66%] examples/interventions
+writing output... [ 66%] examples/longitudinal-survival
+writing output... [ 67%] examples/longitudinal-tmle
+writing output... [ 67%] examples/msm-projections
+writing output... [ 67%] examples/point-treatment-tmle
+writing output... [ 68%] examples/survey-nonresponse
+writing output... [ 68%] examples/twins-causal-inference
+writing output... [ 68%] getting-started/index
+writing output... [ 69%] getting-started/installation
+writing output... [ 69%] getting-started/quickstart
+writing output... [ 69%] index
+writing output... [ 70%] references
+writing output... [ 70%] roadmap
+writing output... [ 70%] technical-reference/collaborative-tmle
+writing output... [ 70%] technical-reference/cv-tmle
+writing output... [ 71%] technical-reference/dr-tmle/diagnostics
+writing output... [ 71%] technical-reference/dr-tmle/index
+writing output... [ 71%] technical-reference/dr-tmle/nuisance-conditions
+writing output... [ 72%] technical-reference/dr-tmle/supported-estimands
+writing output... [ 72%] technical-reference/dr-tmle/targeting
+writing output... [ 72%] technical-reference/dr-tmle/theorem
+writing output... [ 73%] technical-reference/dr-tmle/validation-programme
+writing output... [ 73%] technical-reference/evidence
+writing output... [ 73%] technical-reference/hard-stop-review
+writing output... [ 73%] technical-reference/index
+writing output... [ 74%] technical-reference/inference
+writing output... [ 74%] technical-reference/longitudinal-tmle
+writing output... [ 74%] technical-reference/method-evidence/calibration-slope-warning
+writing output... [ 75%] technical-reference/method-evidence/canonical-dr-tmle
+writing output... [ 75%] technical-reference/method-evidence/canonical-point-treatment-tmle
+writing output... [ 75%] technical-reference/method-evidence/clustered-cross-fitted-longitudinal-tmle
+writing output... [ 76%] technical-reference/method-evidence/clustered-few-cluster-tmle
+writing output... [ 76%] technical-reference/method-evidence/clustered-point-treatment-cv-tmle
+writing output... [ 76%] technical-reference/method-evidence/clustered-unequal-cv-tmle
+writing output... [ 77%] technical-reference/method-evidence/continuous-modified-treatment-policies
+writing output... [ 77%] technical-reference/method-evidence/controlled-direct-effect-tmle
+writing output... [ 77%] technical-reference/method-evidence/cross-fitted-categorical-longitudinal-tmle
+writing output... [ 77%] technical-reference/method-evidence/cross-fitted-competing-risk-longitudinal-tmle
+writing output... [ 78%] technical-reference/method-evidence/cross-fitted-end-of-study-longitudinal-tmle
+writing output... [ 78%] technical-reference/method-evidence/cross-fitted-longitudinal-msm-projection
+writing output... [ 78%] technical-reference/method-evidence/cross-fitted-point-treatment-survival
+writing output... [ 79%] technical-reference/method-evidence/cross-fitted-survival-curve-longitudinal-tmle
+writing output... [ 79%] technical-reference/method-evidence/cross-fitted-weighted-end-of-study-longitudinal-tmle
+writing output... [ 79%] technical-reference/method-evidence/default-simultaneous-bands
+writing output... [ 80%] technical-reference/method-evidence/deterministic-point-treatment-regimes
+writing output... [ 80%] technical-reference/method-evidence/dr-tmle-one-inconsistent-nuisance
+writing output... [ 80%] technical-reference/method-evidence/few-cluster-cross-fitted-longitudinal-tmle
+writing output... [ 80%] technical-reference/method-evidence/fold-evaluated-point-treatment-cv-tmle
+writing output... [ 81%] technical-reference/method-evidence/fold-targeted-point-treatment-cv-tmle
+writing output... [ 81%] technical-reference/method-evidence/full-refit-bootstrap-and-derived-contrasts
+writing output... [ 81%] technical-reference/method-evidence/how-to-read
+writing output... [ 82%] technical-reference/method-evidence/incremental-propensity-interventions
+writing output... [ 82%] technical-reference/method-evidence/index
+writing output... [ 82%] technical-reference/method-evidence/known-mechanism-dr-tmle
+writing output... [ 83%] technical-reference/method-evidence/known-node-mechanisms-ltmle
+writing output... [ 83%] technical-reference/method-evidence/known-treatment-mechanism
+writing output... [ 83%] technical-reference/method-evidence/learned-rule-cvtmle
+writing output... [ 84%] technical-reference/method-evidence/learned-rule-cvtmle-boundary
+writing output... [ 84%] technical-reference/method-evidence/learned-weighted-point-treatment-tmle
+writing output... [ 84%] technical-reference/method-evidence/longitudinal-modified-treatment-policies
+writing output... [ 84%] technical-reference/method-evidence/missing-outcome-attributable-effects-tmle
+writing output... [ 85%] technical-reference/method-evidence/multi-arm-dr-tmle
+writing output... [ 85%] technical-reference/method-evidence/observational-missing-data-dr-tmle
+writing output... [ 85%] technical-reference/method-evidence/omitted-variable-bound-standard-error
+writing output... [ 86%] technical-reference/method-evidence/ordinary-categorical-longitudinal-tmle
+writing output... [ 86%] technical-reference/method-evidence/ordinary-competing-risk-longitudinal-tmle
+writing output... [ 86%] technical-reference/method-evidence/ordinary-end-of-study-longitudinal-tmle
+writing output... [ 87%] technical-reference/method-evidence/ordinary-longitudinal-msm-projection
+writing output... [ 87%] technical-reference/method-evidence/ordinary-missing-outcome-natural-course-tmle
+writing output... [ 87%] technical-reference/method-evidence/ordinary-missing-outcome-tmle
+writing output... [ 88%] technical-reference/method-evidence/ordinary-multi-arm-tmle
+writing output... [ 88%] technical-reference/method-evidence/ordinary-survival-curve-longitudinal-tmle
+writing output... [ 88%] technical-reference/method-evidence/ordinary-weighted-end-of-study-longitudinal-tmle
+writing output... [ 88%] technical-reference/method-evidence/outcome-adaptive-multi-arm-c-tmle
+writing output... [ 89%] technical-reference/method-evidence/outcome-adaptive-per-arm-c-tmle
+writing output... [ 89%] technical-reference/method-evidence/outcome-adaptive-per-arm-c-tmle-strata-missing
+writing output... [ 89%] technical-reference/method-evidence/outcome-adaptive-point-treatment-c-tmle
+writing output... [ 90%] technical-reference/method-evidence/point-modified-treatment-policies
+writing output... [ 90%] technical-reference/method-evidence/point-treatment-msm-projection
+writing output... [ 90%] technical-reference/method-evidence/point-treatment-survival
+writing output... [ 91%] technical-reference/method-evidence/point-treatment-survival-policies
+writing output... [ 91%] technical-reference/method-evidence/randomized-missing-outcome-dr-tmle
+writing output... [ 91%] technical-reference/method-evidence/randomized-multi-arm-missing-outcome-dr-tmle
+writing output... [ 91%] technical-reference/method-evidence/red-cells
+writing output... [ 92%] technical-reference/method-evidence/repeated-cross-fitting
+writing output... [ 92%] technical-reference/method-evidence/selector-based-multi-arm-c-tmle
+writing output... [ 92%] technical-reference/method-evidence/selector-based-point-treatment-c-tmle
+writing output... [ 93%] technical-reference/method-evidence/sequentially-doubly-robust-estimation
+writing output... [ 93%] technical-reference/method-evidence/stacked-arm-indexed-missing-outcome-cvtmle
+writing output... [ 93%] technical-reference/method-evidence/stacked-missing-outcome-natural-course-cvtmle
+writing output... [ 94%] technical-reference/method-evidence/stacked-point-treatment-cv-tmle
+writing output... [ 94%] technical-reference/method-evidence/stochastic-categorical-longitudinal-tmle
+writing output... [ 94%] technical-reference/method-evidence/stochastic-point-treatment-regimes
+writing output... [ 95%] technical-reference/method-evidence/stratified-dr-tmle
+writing output... [ 95%] technical-reference/method-evidence/stratified-incremental-msm
+writing output... [ 95%] technical-reference/method-evidence/stratified-msm-identity
+writing output... [ 95%] technical-reference/method-evidence/stratified-point-treatment-tmle
+writing output... [ 96%] technical-reference/method-evidence/validation-grid
+writing output... [ 96%] technical-reference/method-evidence/weighted-point-treatment-tmle
+writing output... [ 96%] technical-reference/msm-projections
+writing output... [ 97%] technical-reference/natural-extension-verdicts
+writing output... [ 97%] technical-reference/point-treatment-tmle
+writing output... [ 97%] technical-reference/scope-and-refusals
+writing output... [ 98%] technical-reference/validation-methods
+writing output... [ 98%] user-guide/capabilities
+writing output... [ 98%] user-guide/data-design
+writing output... [ 98%] user-guide/estimands
+writing output... [ 99%] user-guide/index
+writing output... [ 99%] user-guide/longitudinal
+writing output... [ 99%] user-guide/methods-learners
+writing output... [100%] user-guide/results-assessment
+writing output... [100%] workflow
+
+/home/claude/cleverly-tmle/src/cleverly/assessment.py:docstring of cleverly.assessment.AssessmentCapability:16: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/assessment.py:docstring of cleverly.assessment.AssessmentCapability:29: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/assessment.py:docstring of cleverly.assessment.AssessmentCapability:45: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.BackdoorMeanContrast:38: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.CausalResult.assess:7: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.CausalResult.assess:10: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.CausalResult.contrast:10: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.CausalResult.covariance:7: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/methods.py:docstring of cleverly.methods.CollaborativeTMLEMethod:49: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/methods.py:docstring of cleverly.methods.CollaborativeTMLEMethod.estimator_kwargs:7: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/methods.py:docstring of cleverly.methods.CrossFitting:7: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/methods.py:docstring of cleverly.methods.CrossFitting:33: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/methods.py:docstring of cleverly.methods.DRTMLEMethod:47: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/methods.py:docstring of cleverly.methods.DRTMLEMethod.estimator_kwargs:7: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/assessment.py:docstring of cleverly.assessment.DiagnosticReport:10: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/assessment.py:docstring of cleverly.assessment.DiagnosticReport:13: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/methods.py:docstring of cleverly.methods.EstimationMethod.estimator_kwargs:7: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/methods.py:docstring of cleverly.methods.IPSIMethod.estimator_kwargs:7: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.IncrementalEffect:7: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.IncrementalMean:7: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/methods.py:docstring of cleverly.methods.Inference:16: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.LongPanel:18: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.LongPanel:21: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.LongPanel:24: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.LongPanel:37: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.LongPanel:50: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.LongPanel:56: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.LongitudinalTreatment:7: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.LongitudinalTreatment:7: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.LongitudinalTreatment:10: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.LongitudinalTreatment:15: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.LongitudinalTreatment:18: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.LongitudinalTreatment:18: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.LongitudinalTreatment:21: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.LongitudinalTreatment:33: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.LongitudinalTreatment:39: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.MSMProjection:13: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/methods.py:docstring of cleverly.methods.MethodAvailability:10: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/methods.py:docstring of cleverly.methods.ModelSpec:31: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.ModifiedTreatmentPolicy:7: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.ModifiedTreatmentPolicyEffect:7: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/inference/influence.py:docstring of cleverly.inference.influence.ParameterEstimate:85: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/inference/influence.py:docstring of cleverly.inference.influence.ParameterEstimate.spread_columns:12: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.PointTreatment:13: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.PointTreatment:16: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.PointTreatment:31: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.PointTreatment:37: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.RegimeContrast:15: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.RegimeMean:15: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/assessment.py:docstring of cleverly.assessment.Replayability:7: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/assessment.py:docstring of cleverly.assessment.Replayability:10: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/assessment.py:docstring of cleverly.assessment.Replayability:14: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/assessment.py:docstring of cleverly.assessment.Replayability:17: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/assessment.py:docstring of cleverly.assessment.Replayability:20: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/methods.py:docstring of cleverly.methods.SDRMethod.estimator_kwargs:7: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/learners/crossfit.py:docstring of cleverly.learners.crossfit.SplitPlan:12: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/learners/crossfit.py:docstring of cleverly.learners.crossfit.SplitPlan:12: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/learners/crossfit.py:docstring of cleverly.learners.crossfit.SplitPlan.from_folds:7: WARNING: term not in glossary: 'python:iterable' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/protocol.py:docstring of cleverly.protocol.StudyProtocol:10: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/protocol.py:docstring of cleverly.protocol.StudyProtocol:16: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/protocol.py:docstring of cleverly.protocol.StudyProtocol:19: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/protocol.py:docstring of cleverly.protocol.StudyProtocol:28: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/protocol.py:docstring of cleverly.protocol.StudyProtocol:34: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/learners/super_learner.py:docstring of cleverly.learners.super_learner.SuperLearner:7: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/.nox/docs/lib/python3.13/site-packages/sklearn/utils/_metadata_requests.py:docstring of sklearn.utils._metadata_requests.RequestMethod.__get__.<locals>.func:4: WARNING: term not in glossary: 'meta-estimator' [ref.term]
+/home/claude/cleverly-tmle/.nox/docs/lib/python3.13/site-packages/sklearn/utils/_metadata_requests.py:docstring of sklearn.utils._metadata_requests.RequestMethod.__get__.<locals>.func:4: WARNING: undefined label: 'metadata_routing' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/methods.py:docstring of cleverly.methods.TMLEMethod.estimator_kwargs:7: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/methods.py:docstring of cleverly.methods.Targeting:29: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.TimeToEvent:24: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.TimeToEvent:27: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.TimeToEvent:46: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/study.py:docstring of cleverly.study.TimeToEvent:53: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/assessment.py:docstring of cleverly.assessment.DiagnosticsFacade.run_all:7: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/assessment.py:docstring of cleverly.assessment.DiagnosticsFacade.run_all:10: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/assessment.py:docstring of cleverly.assessment.DiagnosticsFacade.truncation_curve:17: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/assessment.py:docstring of cleverly.assessment.DiagnosticsFacade.truncation_curve:26: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/assessment.py:docstring of cleverly.assessment.DiagnosticsFacade.truncation_curve:29: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/assessment.py:docstring of cleverly.assessment.SensitivityFacade.run_all:7: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/assessment.py:docstring of cleverly.assessment.SensitivityFacade.run_all:10: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/datasets/synthetic.py:docstring of cleverly.datasets.synthetic.available:10: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/datasets/longitudinal.py:docstring of cleverly.datasets.longitudinal.make_longitudinal:33: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/datasets/longitudinal.py:docstring of cleverly.datasets.longitudinal.make_longitudinal_competing:26: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/datasets/longitudinal.py:docstring of cleverly.datasets.longitudinal.make_longitudinal_survival:30: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/datasets/survival_point.py:docstring of cleverly.datasets.survival_point.make_point_survival:29: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/datasets/survival_point.py:docstring of cleverly.datasets.survival_point.make_point_survival:32: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/datasets/survival_point.py:docstring of cleverly.datasets.survival_point.make_point_survival:36: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/datasets/survival_point.py:docstring of cleverly.datasets.survival_point.make_point_survival:43: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/datasets/survival_point.py:docstring of cleverly.datasets.survival_point.make_point_survival:46: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/datasets/synthetic.py:docstring of cleverly.datasets.synthetic.make_shift_dose:14: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/datasets/survival_point.py:docstring of cleverly.datasets.survival_point.point_survival_truth:22: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/datasets/survival_point.py:docstring of cleverly.datasets.survival_point.point_survival_truth:28: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/datasets/survival_point.py:docstring of cleverly.datasets.survival_point.point_survival_truth:31: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/datasets/survival_point.py:docstring of cleverly.datasets.survival_point.point_survival_truth:34: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/estimators/base.py:docstring of cleverly.estimators.base.TMLEResult:62: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/estimators/base.py:docstring of cleverly.estimators.base.TMLEResult.assess:7: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/estimators/base.py:docstring of cleverly.estimators.base.TMLEResult.assess:10: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/estimators/base.py:docstring of cleverly.estimators.base.TMLEResult.contrast:29: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/estimators/base.py:docstring of cleverly.estimators.base.TMLEResult.covariance:24: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/fluctuation/iterative.py:docstring of cleverly.fluctuation.iterative.Fluctuation:18: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/fluctuation/iterative.py:docstring of cleverly.fluctuation.iterative.FoldFluctuation:21: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/inference/delta.py:docstring of cleverly.inference.delta.delta_method:14: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/inference/delta.py:docstring of cleverly.inference.delta.delta_method:17: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/inference/multiplier.py:docstring of cleverly.inference.multiplier.simultaneous_bands:9: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/interventions/incremental.py:docstring of cleverly.interventions.incremental.IPSISet:44: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/interventions/incremental.py:docstring of cleverly.interventions.incremental.IPSISet.evaluate:13: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/interventions/incremental.py:docstring of cleverly.interventions.incremental.IPSISet.subset:10: WARNING: term not in glossary: 'numpy:array_like' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/interventions/policy.py:docstring of cleverly.interventions.policy.Piece:37: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/interventions/policy.py:docstring of cleverly.interventions.policy.PolicySet:83: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/interventions/policy.py:docstring of cleverly.interventions.policy.PolicySet.evaluate:12: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/interventions/policy.py:docstring of cleverly.interventions.policy.PolicySet.evaluate_by_classifier:12: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/interventions/policy.py:docstring of cleverly.interventions.policy.PolicySet.subset:11: WARNING: term not in glossary: 'numpy:array_like' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/interventions/base.py:docstring of cleverly.interventions.base.RegimeSet.evaluate:7: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/interventions/base.py:docstring of cleverly.interventions.base.RegimeSet.subset:11: WARNING: term not in glossary: 'numpy:array_like' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/interventions/policy.py:docstring of cleverly.interventions.policy.check_policy_support:33: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/learners/density.py:docstring of cleverly.learners.density.ConditionalDensity.subset:11: WARNING: term not in glossary: 'numpy:array_like' [ref.term]
+/home/claude/cleverly-tmle/.nox/docs/lib/python3.13/site-packages/sklearn/utils/_metadata_requests.py:docstring of sklearn.utils._metadata_requests.RequestMethod.__get__.<locals>.func:4: WARNING: term not in glossary: 'meta-estimator' [ref.term]
+/home/claude/cleverly-tmle/.nox/docs/lib/python3.13/site-packages/sklearn/utils/_metadata_requests.py:docstring of sklearn.utils._metadata_requests.RequestMethod.__get__.<locals>.func:4: WARNING: undefined label: 'metadata_routing' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/longitudinal/regimen.py:docstring of cleverly.longitudinal.regimen.DynamicRegimen:62: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/longitudinal/regimen.py:docstring of cleverly.longitudinal.regimen.DynamicRegimen.is_mtp:14: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/longitudinal/regimen.py:docstring of cleverly.longitudinal.regimen.DynamicRegimen.is_policy:14: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/longitudinal/regimen.py:docstring of cleverly.longitudinal.regimen.DynamicRegimen.is_rule:14: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/longitudinal/regimen.py:docstring of cleverly.longitudinal.regimen.DynamicRegimen.is_tilt:14: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/longitudinal/data.py:docstring of cleverly.longitudinal.data.LongitudinalData.from_long_panel:27: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/longitudinal/data.py:docstring of cleverly.longitudinal.data.LongitudinalData.from_long_panel:30: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/longitudinal/data.py:docstring of cleverly.longitudinal.data.LongitudinalData.from_long_panel:34: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/longitudinal/data.py:docstring of cleverly.longitudinal.data.LongitudinalData.from_long_panel:52: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/longitudinal/data.py:docstring of cleverly.longitudinal.data.LongitudinalData.from_long_panel:65: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/longitudinal/data.py:docstring of cleverly.longitudinal.data.LongitudinalData.from_long_panel:71: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/longitudinal/estimator.py:docstring of cleverly.longitudinal.estimator.LongitudinalResult.assess:7: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/longitudinal/estimator.py:docstring of cleverly.longitudinal.estimator.LongitudinalResult.assess:10: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/longitudinal/estimator.py:docstring of cleverly.longitudinal.estimator.LongitudinalResult.contrast:10: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/longitudinal/estimator.py:docstring of cleverly.longitudinal.estimator.LongitudinalResult.covariance:16: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/sensitivity/evalue.py:docstring of cleverly.sensitivity.evalue.EValue:29: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/sensitivity/simulated_confounding.py:docstring of cleverly.sensitivity.simulated_confounding.SimulatedConfoundingResult:82: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/sensitivity/omitted_variable.py:docstring of cleverly.sensitivity.omitted_variable.benchmark:16: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/sensitivity/missingness.py:docstring of cleverly.sensitivity.missingness.missingness_tilt:27: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/sensitivity/missingness.py:docstring of cleverly.sensitivity.missingness.missingness_tilt:30: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/sensitivity/missingness.py:docstring of cleverly.sensitivity.missingness.tipping_gamma:39: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/sensitivity/positivity.py:docstring of cleverly.sensitivity.positivity.truncation_curve:35: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/sensitivity/positivity.py:docstring of cleverly.sensitivity.positivity.truncation_curve:40: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/sensitivity/positivity.py:docstring of cleverly.sensitivity.positivity.truncation_curve:49: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/validation/simulation.py:docstring of cleverly.validation.simulation.CoverageStudy:22: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/validation/simulation.py:docstring of cleverly.validation.simulation.CoverageStudy:31: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/validation/refute.py:docstring of cleverly.validation.refute.EmpiricalInclusionRule.evaluate:7: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/validation/refute.py:docstring of cleverly.validation.refute.EmpiricalInclusionRule.evaluate:13: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/validation/refute.py:docstring of cleverly.validation.refute.EmpiricalInclusionRule.evaluate:20: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/validation/refute.py:docstring of cleverly.validation.refute.EmpiricalInclusionRule.pvalue:7: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/validation/refute.py:docstring of cleverly.validation.refute.GaussianAdjustmentOutcome.adjustment:7: WARNING: term not in glossary: 'numpy:array_like' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/validation/refute.py:docstring of cleverly.validation.refute.RefutationTest:22: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/validation/refute.py:docstring of cleverly.validation.refute.RelativeGaussianNoise.draw:10: WARNING: term not in glossary: 'numpy:array_like' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/validation/simulation.py:docstring of cleverly.validation.simulation.ReplicationRecord:25: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/validation/simulation.py:docstring of cleverly.validation.simulation.ReplicationRecord:28: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/validation/score.py:docstring of cleverly.validation.score.ScoreCheck:18: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/validation/score.py:docstring of cleverly.validation.score.ScoreCheckRow:29: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/validation/score.py:docstring of cleverly.validation.score.ScoreCheckRow:32: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/validation/score.py:docstring of cleverly.validation.score.ScoreCheckRow:51: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/validation/refute.py:docstring of cleverly.validation.refute.refute:13: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/variable_importance.py:docstring of cleverly.variable_importance.variable_importance:32: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/variable_importance.py:docstring of cleverly.variable_importance.variable_importance:35: WARNING: term not in glossary: 'python:sequence' [ref.term]
+/home/claude/cleverly-tmle/src/cleverly/variable_importance.py:docstring of cleverly.variable_importance.variable_importance:46: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+/home/claude/cleverly-tmle/src/cleverly/variable_importance.py:docstring of cleverly.variable_importance.variable_importance:59: WARNING: undefined label: 'python:bltin-boolean-values' [ref.ref]
+generating indices... genindex done
+highlighting module code... [  2%] cleverly.assessment
+highlighting module code... [  5%] cleverly.datasets.longitudinal
+highlighting module code... [  7%] cleverly.datasets.navigation
+highlighting module code... [  9%] cleverly.datasets.survival_point
+highlighting module code... [ 12%] cleverly.datasets.synthetic
+highlighting module code... [ 14%] cleverly.estimators.base
+highlighting module code... [ 16%] cleverly.estimators.serialize
+highlighting module code... [ 19%] cleverly.exceptions
+highlighting module code... [ 21%] cleverly.fluctuation.iterative
+highlighting module code... [ 23%] cleverly.inference.bootstrap
+highlighting module code... [ 26%] cleverly.inference.cluster
+highlighting module code... [ 28%] cleverly.inference.delta
+highlighting module code... [ 30%] cleverly.inference.influence
+highlighting module code... [ 33%] cleverly.inference.multiplier
+highlighting module code... [ 35%] cleverly.interventions.base
+highlighting module code... [ 37%] cleverly.interventions.incremental
+highlighting module code... [ 40%] cleverly.interventions.learned
+highlighting module code... [ 42%] cleverly.interventions.policy
+highlighting module code... [ 44%] cleverly.interventions.support
+highlighting module code... [ 47%] cleverly.learners._threads
+highlighting module code... [ 49%] cleverly.learners.crossfit
+highlighting module code... [ 51%] cleverly.learners.density
+highlighting module code... [ 53%] cleverly.learners.library
+highlighting module code... [ 56%] cleverly.learners.screeners
+highlighting module code... [ 58%] cleverly.learners.super_learner
+highlighting module code... [ 60%] cleverly.longitudinal.data
+highlighting module code... [ 63%] cleverly.longitudinal.estimator
+highlighting module code... [ 65%] cleverly.longitudinal.panel
+highlighting module code... [ 67%] cleverly.longitudinal.regimen
+highlighting module code... [ 70%] cleverly.methods
+highlighting module code... [ 72%] cleverly.protocol
+highlighting module code... [ 74%] cleverly.provenance
+highlighting module code... [ 77%] cleverly.sensitivity.evalue
+highlighting module code... [ 79%] cleverly.sensitivity.missingness
+highlighting module code... [ 81%] cleverly.sensitivity.omitted_variable
+highlighting module code... [ 84%] cleverly.sensitivity.positivity
+highlighting module code... [ 86%] cleverly.sensitivity.simulated_confounding
+highlighting module code... [ 88%] cleverly.study
+highlighting module code... [ 91%] cleverly.validation.nuisance
+highlighting module code... [ 93%] cleverly.validation.refute
+highlighting module code... [ 95%] cleverly.validation.score
+highlighting module code... [ 98%] cleverly.validation.simulation
+highlighting module code... [100%] cleverly.variable_importance
+
+writing additional pages... search done
+copying images... [ 33%] _build/jupyter_execute/22d30be21c08082a07d8ab3aa915ec5b7d61d999c9d8ff618ef0d0f0ea560360.png
+copying images... [ 67%] _build/jupyter_execute/9c8fc76ab03904c9fdeac2c650b3806d24a3934e0cb282104374ae50d9bdcd72.png
+copying images... [100%] _build/jupyter_execute/9afcafaa81abbd55149f6c2b52253f4e2e1dbaa28e5a1159fa7f9e4ddcd23768.png
+
+dumping search index in English (code: en)... done
+dumping object inventory... done
+build finished with problems, 161 warnings (with warnings treated as errors).
+nox > Command sphinx-build -W --keep-going -b html docs docs/_build/html failed with exit code 1
+nox > Session docs failed.
+exit 1

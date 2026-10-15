@@ -1,0 +1,83 @@
+== capabilities (diagnostics, sensitivity) at R=1 vs R=3
+  diagnostics.support: R1=(True, <AssessmentStatus.PASSED: 'passed'>) R3=(True, <AssessmentStatus.PASSED: 'passed'>)
+  diagnostics.nuisance_models: R1=(True, <AssessmentStatus.PASSED: 'passed'>) R3=(True, <AssessmentStatus.PASSED: 'passed'>)
+  diagnostics.score_equations: R1=(True, <AssessmentStatus.PASSED: 'passed'>) R3=(True, <AssessmentStatus.PASSED: 'passed'>)
+  diagnostics.corrections: R1=(False, <AssessmentStatus.NOT_APPLICABLE: 'not_applicable'>) R3=(False, <AssessmentStatus.NOT_APPLICABLE: 'not_applicable'>)
+  diagnostics.truncation_curve: R1=(True, <AssessmentStatus.PASSED: 'passed'>) R3=(True, <AssessmentStatus.PASSED: 'passed'>)
+  diagnostics.refute: R1=(False, <AssessmentStatus.UNAVAILABLE: 'unavailable'>) R3=(False, <AssessmentStatus.UNAVAILABLE: 'unavailable'>)
+  sensitivity.omitted_confounding: R1=(False, <AssessmentStatus.UNAVAILABLE: 'unavailable'>) R3=(False, <AssessmentStatus.UNAVAILABLE: 'unavailable'>)
+  sensitivity.robustness_value: R1=(False, <AssessmentStatus.UNAVAILABLE: 'unavailable'>) R3=(False, <AssessmentStatus.UNAVAILABLE: 'unavailable'>)
+  sensitivity.elements: R1=(False, <AssessmentStatus.UNAVAILABLE: 'unavailable'>) R3=(False, <AssessmentStatus.UNAVAILABLE: 'unavailable'>)
+  sensitivity.benchmark: R1=(False, <AssessmentStatus.UNAVAILABLE: 'unavailable'>) R3=(False, <AssessmentStatus.UNAVAILABLE: 'unavailable'>)
+  sensitivity.simulated_confounding: R1=(False, <AssessmentStatus.UNAVAILABLE: 'unavailable'>) R3=(False, <AssessmentStatus.UNAVAILABLE: 'unavailable'>)
+  sensitivity.contour: R1=(False, <AssessmentStatus.UNAVAILABLE: 'unavailable'>) R3=(False, <AssessmentStatus.UNAVAILABLE: 'unavailable'>)
+  sensitivity.evalue: R1=(False, <AssessmentStatus.UNAVAILABLE: 'unavailable'>) R3=(False, <AssessmentStatus.UNAVAILABLE: 'unavailable'>)
+  sensitivity.missingness: R1=(False, <AssessmentStatus.UNAVAILABLE: 'unavailable'>) R3=(False, <AssessmentStatus.UNAVAILABLE: 'unavailable'>)
+  sensitivity.tipping_gamma: R1=(False, <AssessmentStatus.UNAVAILABLE: 'unavailable'>) R3=(False, <AssessmentStatus.UNAVAILABLE: 'unavailable'>)
+== validate / assess items on R=3
+   score_equations passed | 18 score row(s); worst abs(score) / threshold = 2.46e-08
+   support completed | maximum truncated fraction 0.0%; minimum effective-sample-size ratio 93.8%
+   nuisance_models completed | 10 longitudinal nuisance loss value(s) are available; the rows describe draw 1 of 3; split spread for 5 parameter(s) across 3 draws; largest sd/se 0.285 for ate_regimen[always vs never]
+   validation score_equations passed | 18 score row(s); worst abs(score) / threshold = 2.46e-08
+   validation support completed | maximum truncated fraction 0.0%; minimum effective-sample-size ratio 93.8%
+   validation nuisance_models completed | 10 longitudinal nuisance loss value(s) are available; the rows describe draw 1 of 3; split spread for 5 parameter(s) across 3 draws; largest sd/se 0.285 for ate_regimen[always vs never]
+   diagnostics support completed | maximum truncated fraction 0.0%; minimum effective-sample-size ratio 93.8%
+   diagnostics nuisance_models completed | 10 longitudinal nuisance loss value(s) are available; the rows describe draw 1 of 3; split spread for 5 parameter(s) across 3 draws; largest sd/se 0.285 for ate_regimen[always vs never]
+   diagnostics score_equations passed | 18 score row(s); worst abs(score) / threshold = 2.46e-08
+   diagnostics corrections not_applicable | longitudinal targeting does not use the point-treatment correction system
+   diagnostics truncation_curve deferred | needs an explicit bounds argument, which a combined report has no basis to choose
+   diagnostics refute unavailable | no evidence-backed longitudinal perturbation/refit adapter is implemented
+   sensitivity omitted_confounding unavailable | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/roadmap.md F16 tracks this stop)
+   sensitivity robustness_value unavailable | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/roadmap.md F16 tracks this stop)
+   sensitivity elements unavailable | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/roadmap.md F16 tracks this stop)
+   sensitivity benchmark unavailable | no longitudinal benchmarking derivation is registered
+   sensitivity simulated_confounding unavailable | simulated_confounding has no time-indexed latent law for longitudinal treatments, censoring, histories, outcomes, and contrasts; docs/roadmap.md X48 tracks one time-fixed latent on uncensored terminal-outcome fits, and docs/roadmap.md F13 tracks censoring, survival outcomes, time-varying covariates 
+   sensitivity contour unavailable | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/roadmap.md F16 tracks this stop)
+   sensitivity evalue unavailable | no longitudinal sensitivity derivation is registered for an E-value: the bounding factor needs a per-period latent law for a sequential g-formula target (docs/roadmap.md F16 tracks this stop)
+   sensitivity missingness unavailable | no longitudinal missingness-tilt adapter is implemented
+   sensitivity tipping_gamma unavailable | no longitudinal missingness-tilt adapter is implemented
+== summary tail R=3
+Longitudinal TMLE (2 time points, n = 2000)
+
+parameter                          estimate  std. error  95% CI             p-value
+---------------------------------  --------  ----------  -----------------  -------
+ey_regimen[never]                  0.4511    0.0323      [0.3879, 0.5143]   <1e-4  
+ey_regimen[always]                 0.6105    0.0573      [0.4982, 0.7227]   <1e-4  
+ey_regimen[treat_if_l2]            0.3993    0.0282      [0.3440, 0.4545]   <1e-4  
+ate_regimen[always vs never]       0.1594    0.0663      [0.0294, 0.2893]   0.0162 
+ate_regimen[treat_if_l2 vs never]  -0.0509   0.0269      [-0.1037, 0.0019]  0.0590 
+
+the report above is coordinatewise: each row is the median of its own draws, so algebraic identities among the rows (ate versus ey1 - ey0, say) do not hold.
+
+split noise -- spread across the 3 draws on the inference scale (the log scale for a ratio), a diagnostic and not a standard error:
+  ey_regimen[never] 0.003019  (9% of std_err)
+  ey_regimen[always] 0.01592  (28% of std_err)
+  ey_regimen[treat_if_l2] 0.00386  (14% of std_err)
+  ate_regimen[always vs never] 0.01889  (28% of std_err)
+  ate_regimen[treat_if_l2 vs never] 0.00111  (4% of std_err)
+
+  time points: 2
+  outcome family: binomial
+  regimens: never=(0/0), always=(1/1), treat_if_l2=(0/d)
+    a 'd' is a rule d_t(H_t) read off [W, L_1, ..., L_t]; its followers are a covariate-dependent set, so the counts below describe this sample
+    assigned arms, treat_if_l2: 9bdede1e9ea4fbbc
+  reference: never
+  cross-fitting: 5 fold(s), median over 3 draws
+  g_bounds: fixed [0.01, 1] on each cumulative treatment-and-censoring probability (package default; R ltmle-compatible heuristic -- inspect truncation diagnostics)
+  confidence level: 95%
+  random_state: 11
+  causal study protocol: absent
+  data 0bed9f56f8558dc2 | folds b4a1206c5877648a | cleverly 0.1.2 | 2026-10-14T22:20:07+00:00
+  leverage of draw 1 of 3 (every draw is in result.repeats):
+  never: 257 of 2000 units followed it throughout; max weight 15.4, effective n 241; max truncated share 0.0% at t=1
+  always: 84 of 2000 units followed it throughout; max weight 46.4, effective n 81; max truncated share 0.0% at t=1
+  treat_if_l2: 332 of 2000 units followed it throughout; max weight 9.2, effective n 312; max truncated share 0.0% at t=1
+
+  simultaneous 95% bands (multiplier bootstrap, critical value 2.529 vs 1.960 pointwise):
+    ey_regimen[never]  [0.3695, 0.5327]
+    ey_regimen[always]  [0.4657, 0.7553]
+    ey_regimen[treat_if_l2]  [0.3280, 0.4706]
+    ate_regimen[always vs never]  [-0.0083, 0.3270]
+    ate_regimen[treat_if_l2 vs never]  [-0.1190, 0.0172]
+== support frame columns ['regimen', 'time', 'n_followed', 'share_assigned_1', 'max_weight', 'effective_n', 'share_truncated', 'epsilon', 'converged']
+== nuisance frame columns ['regimen', 'cause', 'horizon', 'time', 'n', 'mse', 'role', 'evaluation', 'loss_name', 'loss', 'model', 'kind', 'auc', 'brier', 'log_loss', 'calibration_slope', 'calibration_slope_se', 'mean_predicted', 'mean_observed', 'r2', 'regression_slope']

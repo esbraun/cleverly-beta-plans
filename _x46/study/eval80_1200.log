@@ -1,0 +1,12 @@
+primary mean_x0_5 -0.0221 0.9996 1200 1.0 1.0
+primary mean_x1 0.0078 1.0007 1200 1.0 1.0
+primary mean_x2 0.0351 1.0001 1200 1.0 1.0
+primary contrast_x0_5 -0.0769 0.9764 1200 0.9993 0.9978
+primary contrast_x2 0.0672 0.9787 1200 0.9998 0.999
+calibration i_contrast_x2 0.0672 0.9787 [0.9498, 0.9892, 0.998] 0.8829
+calibration i_contrast_x0_5 -0.0769 0.9764 [0.9274, 0.9814, 0.9958] 0.8625
+family 0.9825 predictive 0.5115
+family at 3600 0.6864
+family at 4800 0.9192
+band 0.9458 0.0065 [0.9995, 1.0]
+band control 0.8583 1.0
