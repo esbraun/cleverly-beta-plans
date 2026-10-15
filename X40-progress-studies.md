@@ -161,3 +161,12 @@ and its port to the RM39b2 contract:
   equal at `check_exact=True` on 2 replicates of sampled cells in each module.
 - Tests: property loops and failures 395 passed. The design, parity and provenance files fail only
   on the missing manifests (3 runner parity, 4 provenance); the first study run removes those.
+
+## Main gained X16 (#308), 2026-10-15 13:57
+
+A trial merge of origin/main into c3c37a07 conflicts in three files:
+`docs/technical-reference/natural-extension-verdicts.md`, `src/cleverly/longitudinal/sequential.py`
+and `tests/studies/evidence/descriptions.py`. X40 builds on X31, and X31 merges main before its PR.
+So X40 takes main through X31's next sync, which keeps one resolution of those files. If X31 has not
+synced by the time the X40 Python studies finish, X40 merges main itself before its PR opens.
+The studies run on c3c37a07; the merge must be result-neutral for them, or they re-run.
