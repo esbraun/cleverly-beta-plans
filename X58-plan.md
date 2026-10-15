@@ -688,3 +688,31 @@ all lie within 0.023 of 1 (`pilot/pilot_report5k.log`). The design review decide
 two. The negative controls separate at any of these sizes: the shipped curve reads 0.83 to 0.85
 on `binary_active` and the dropped cross term 1.238 on the shared-prognosis law. The whole study
 costs about one CPU-hour at these sizes.
+
+## 12. Reviews, study-wise sizing and the study run (rev 2.2, 2026-10-15)
+
+The implementation review (`claude/project-thread-qm2csl`) found the stacked curve correct on every
+check it ran (FD Jacobian to `1.7e-10` relative with every clip binding; reported curves equal the
+stacked curves times the scale to `5e-15`). Its blocking findings are fixed on the branch.
+
+| finding | change |
+| --- | --- |
+| a retarget could request estimands the stack does not cover (`att` raised; `ey_obs`, `par`, `paf` published intervals) | a call outside `STACKED_ESTIMANDS` reads no stack, and its estimates take `generated_design_plugin` |
+| a refused fit did not name what is missing | the generated-design refusal names the parametric route and `per_arm_parametric_support`; the summary of a refused per-arm fit prints the first unmet requirement |
+| a singular block wrote NaN into the held arm through zero cross-arm entries | a singular block solves to zeros; the arm that reads it fails |
+| the point-treatment summary raised on a parameter status | rows with a parameter status print as withheld, with the status note |
+| C-clip at the outer kink fails when the inner `alpha` clip binds and `eps* = 0` | stated in the docs: the effect scales with `alpha (1 - alpha)`, negligible at the default `0.9995` |
+
+The pre-queue design review changed the study as follows.
+
+| change | reason |
+| --- | --- |
+| each of the 12 gated calibration groups (the `generated_design` pair included) is sized to `0.95 ** (1 / 12)`; 190,400 calibration replicates in all | section 11 sized each cell to 0.95 on its own, a study-wise pass probability of about 0.63 under `gated` |
+| every group was read at its declared budget on pilot-only seeds before the declaration (`reviews/x58/pilot/x58_declared.py`, `declared_report.log`) | 5.3 requires it; all 35 positive rows calibrated, no failed fit in about 185,000 replicates, predicted study-wise pass probability 0.993 |
+| fresh study seeds | the review read draws of the first stream |
+| the Monte Carlo covariance is reported, not gated | at 10,000 replicates its 99% interval is about ±12% relative; the ATE row of the shared-prognosis cell and the dropped-cross-term control carry the covariance |
+| failures follow RM39b2: `failure_bound` 0.01, property loop through `fit_properties`; a stack failure counts as a failed replicate | RM39b2 merged during the work |
+
+The declared study ran in the cloud at `d1c7628` and is committed (`1355672`): every gated row
+passes (SE ratios 0.964 to 1.015, coverage 0.943 to 0.954), the shipped-curve control reads 0.848
+and the dropped-cross-term control 1.217, both red on their declared sides; no failed replicate.
