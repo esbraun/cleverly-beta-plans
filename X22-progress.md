@@ -867,9 +867,9 @@ fold risk, `>=` patience steps without one ends the walk), `iter_path`, a lazy f
 `_cross_validate_patient` (lockstep over folds, so the stop is a function of the summed fold risk at each position), the
 `_nuisances` dispatch, `CTMLESelection.patience` and `stopped_at` (summary line and describe clause), `CTMLE(patience=None)`
 and `CollaborativeTMLEMethod(patience=None)` (field, docstring, `estimator_kwargs`, example). R-g1: `patience` must be a
-positive integer or None. R-g2: a fit with `patience=` and a strategy that selects no path position is refused. Covers every
-strategy that selects by CV risk: greedy, ordered, discrete, oat, X16 lasso and learners, X30 derivative. Every stored array
-is truncated at the stop. `patience=None` runs the old eager path.
+positive integer or None. R-g2: `patience=` with a strategy that scores no path (`oat`, X30 `derivative`) is refused with
+`ValueError`. Covers every strategy that selects a path position by CV risk: greedy, ordered, discrete, X16 lasso and
+learners. Every stored array is truncated at the stop. `patience=None` runs the old eager path.
 Tests: `tests/unit/test_patience.py`, 93 tests: the I-3.2 (g) rows (stub risk sequence vs a transcription of the ctmle
 counter; lazy path equals eager path when p exceeds the path; a law whose global minimum lies past the stop changes
 `selected`), mutation controls `>=` for `>` and no-reset-on-ties, each failing when applied.
@@ -883,6 +883,6 @@ Status stays `working_mechanism_plugin`.
 
 1. The plan's selector change is lockstep across folds (`_cross_validate_patient`) rather than a per-fold early exit, so the
    stop is judged on the pooled held-out risk and one stop position applies to the full-sample path too.
-2. Declared differences from R: D7 (ctmle takes the last tied minimum; cleverly takes the first) and D7b (ctmle scores the
-   rest of a batch; cleverly stops at the counter). Both are noted in the `CTMLE` docstring.
+2. Declared differences from R: D7 (ctmle takes the last tied minimum) and D7b (ctmle scores the rest of its batch after
+   the counter fires; cleverly stops at the counter). Both are recorded in `tests/unit/test_patience.py`.
 3. Docs (G12, G13) are not written here, as in earlier groups.
