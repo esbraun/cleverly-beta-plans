@@ -122,3 +122,80 @@ m2-m4, m6, S2). The S1 and S2 design tests pass (69, 2026-10-15). The provenance
 tests still fail as expected (no manifests before step K). M1 needs no library change.
 Next: the pilots, cheap pairs first (`necessity`, `pairs`, `classifier_split`), then the S2
 screen and the calibration pilots.
+
+## Pending sync: RM39b2 (#304, main 37873ba5), noted 2026-10-15 10:03
+
+After X31 relays its re-sync commit: adapt the S1/S2 property modules to replication.fit_properties, PROPERTY_RULES, PROPERTY_WITNESS, failure_bound on each StudyRecord, and rows in tests/canonical/clause-bindings.csv (CI job property-differential). Check that pilot readings are unchanged by the port before reusing them.
+
+## S1 SDR re-pilot with the [0, 1] projection (2026-10-15)
+
+Worktree head 584465a9 (`UnitRangePseudo` at the SDR first node). 3,000 draws per arm on the
+`diagnostic` stream, n = 2,000. JSON: `reviews/x40/pilots/s1-calibration-sdr-clipped-pilot.json`.
+
+| arm | SE ratio | coverage | standardized bias | in the rule-3 band (±0.046)? |
+| --- | --- | --- | --- | --- |
+| `p4_sdr` | 0.919 (unclipped 0.573) | 0.925 | 0.010 | no |
+| `p5_sdr` | 0.999 | 0.949 | 0.022 | yes |
+
+The projection removes most of the excess variance, but `p4_sdr` stays outside the band. The
+diagnosis (E4) reads the rest as the same finite-sample remainder: the clipped fit reads 0.978 at
+n = 8,000. Under plan rule 2, `p4` (LTMLE, 0.942) and `p4_sdr` move to n = 4,000 and are
+re-piloted on fresh seeds (worktree f6823881, `--n 4000`). If either stays outside the band it is
+declared `reporting` with an owner before the run.
+
+## RM39b2 port (2026-10-15)
+
+cleverly-tmle `claude/project-thread-r322db` at c3c37a07 (pushed) carries the S1/S2 study scaffold
+and its port to the RM39b2 contract:
+
+- Each of `mtp_{boundaries,pricing,tuning}_properties` runs its study loop through one
+  `fit_properties` call (`draw=` split, `checkpoint=tools.property_checkpoint(parts)`), and declares
+  `FAILURE_BOUND = 0.01`, `PROPERTY_WITNESS = SAMPLE_WITNESS` and `PROPERTY_RULES`.
+- Necessity verdicts read `Necessity` objects. The boundaries and pricing records add `"lmtp": 0.01`
+  to `failure_bound`.
+- The three modules are in `SYNTHETIC_MODULES`. `clause-bindings.csv` has 35 new rows, and every
+  used clause is bound. When committed rows exist, the subjects move from module paths to slugs.
+- The X40 standard-error controls get their own clause names (`_se_control_clause`).
+- Each record's `modules` names every module the study imports.
+- Pilots are unchanged: they keep `run_in_parts`, their keys and seeds. Old and new study rows are
+  equal at `check_exact=True` on 2 replicates of sampled cells in each module.
+- Tests: property loops and failures 395 passed. The design, parity and provenance files fail only
+  on the missing manifests (3 runner parity, 4 provenance); the first study run removes those.
+
+## Main gained X16 (#308), 2026-10-15 13:57
+
+A trial merge of origin/main into c3c37a07 conflicts in three files:
+`docs/technical-reference/natural-extension-verdicts.md`, `src/cleverly/longitudinal/sequential.py`
+and `tests/studies/evidence/descriptions.py`. X40 builds on X31, and X31 merges main before its PR.
+So X40 takes main through X31's next sync, which keeps one resolution of those files. If X31 has not
+synced by the time the X40 Python studies finish, X40 merges main itself before its PR opens.
+The studies run on c3c37a07; the merge must be result-neutral for them, or they re-run.
+
+## S1 declaration (2026-10-15, cleverly-tmle ea94ee79)
+
+n = 4,000 re-pilot, 3,000 fresh draws per arm (`reviews/x40/pilots/s1-calibration-n4000-pilot.json`):
+
+| arm | SE ratio | coverage | standardized bias | in the screen (±0.046)? |
+| --- | --- | --- | --- | --- |
+| `p4` (LTMLE) | 0.971 | 0.939 | -0.001 | yes |
+| `p4_sdr` (projected learner) | 0.926 | 0.935 | 0.033 | no |
+
+Declared under sizing rule 2, before any study run:
+
+- `p4` and `p4_sdr` run at n = 4,000. The other five calibration positives stay at n = 2,000.
+- `p4_sdr` is `reporting` and runs at 3,000 replications. Its owner is a caveat on the SDR page
+  (`longitudinal-tmle.md`), written at step K. The caveat states 0.573 unprojected and 0.919 projected
+  at n = 2,000, and 0.926 projected at n = 4,000. It also states the n = 8,000 probe readings,
+  0.888 unprojected and 0.978 projected on 202 draws.
+- The pooled rule over the six gating arms (1.0182, 0.9797, 0.9938, 0.9707, 0.9957, 0.9988) gives
+  mean 0.9928, tau 0.0196, R = 26,400, per-cell 0.991 and family-wise 0.950. The rule found no
+  suspect arm.
+- `GATING_CELLS` drops the three `p4_sdr` cells, so 6 x 3 + 4 x 2 = 26 cells gate.
+- A design test witnesses the projection: on `p4_sdr` pilot draw 0 the two SDR fits differ by more
+  than 0.01. A second design test reads R off the published ratios.
+- Budget is about 62 CPU-h of Python (calibration 58.7, necessity 1.5, primary 0.9). The run uses
+  the cloud (TRACKER queue row 36).
+
+The p4_sdr finding is not hidden. The projected learner narrows the gap but does not close it at
+n = 4,000. A follow-up can study SDR intervals under heavy cumulative ratios (max ratio median 66),
+for example with a cross-fitted first node.

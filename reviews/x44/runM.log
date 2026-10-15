@@ -1,0 +1,7 @@
+law M  truth {'10': 1.56, '01': 0.5, '11': 2.06}
+  dml 10: mean +1.5575 bias -0.0025 bias/SE -0.7 sd 0.0589
+  lt  10: mean +1.5593 bias -0.0007 bias/SE -0.1 sd 0.0965
+  dml 01: mean +1.4248 bias +0.9248 bias/SE +228.1 sd 0.0702
+  lt  01: mean +0.5027 bias +0.0027 bias/SE +0.5 sd 0.0959
+  dml 11: mean +2.9824 bias +0.9224 bias/SE +177.4 sd 0.0901
+  lt  11: mean +2.0617 bias +0.0017 bias/SE +0.3 sd 0.1038
