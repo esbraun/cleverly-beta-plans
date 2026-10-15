@@ -170,3 +170,32 @@ and `tests/studies/evidence/descriptions.py`. X40 builds on X31, and X31 merges 
 So X40 takes main through X31's next sync, which keeps one resolution of those files. If X31 has not
 synced by the time the X40 Python studies finish, X40 merges main itself before its PR opens.
 The studies run on c3c37a07; the merge must be result-neutral for them, or they re-run.
+
+## S1 declaration (2026-10-15, cleverly-tmle ea94ee79)
+
+n = 4,000 re-pilot, 3,000 fresh draws per arm (`reviews/x40/pilots/s1-calibration-n4000-pilot.json`):
+
+| arm | SE ratio | coverage | standardized bias | in the screen (±0.046)? |
+| --- | --- | --- | --- | --- |
+| `p4` (LTMLE) | 0.971 | 0.939 | -0.001 | yes |
+| `p4_sdr` (projected learner) | 0.926 | 0.935 | 0.033 | no |
+
+Declared under sizing rule 2, before any study run:
+
+- `p4` and `p4_sdr` run at n = 4,000. The other five calibration positives stay at n = 2,000.
+- `p4_sdr` is `reporting` and runs at 3,000 replications. Its owner is a caveat on the SDR page
+  (`longitudinal-tmle.md`), written at step K. The caveat states 0.573 unprojected and 0.919 projected
+  at n = 2,000, and 0.926 projected at n = 4,000. It also states the n = 8,000 probe readings,
+  0.888 unprojected and 0.978 projected on 202 draws.
+- The pooled rule over the six gating arms (1.0182, 0.9797, 0.9938, 0.9707, 0.9957, 0.9988) gives
+  mean 0.9928, tau 0.0196, R = 26,400, per-cell 0.991 and family-wise 0.950. The rule found no
+  suspect arm.
+- `GATING_CELLS` drops the three `p4_sdr` cells, so 6 x 3 + 4 x 2 = 26 cells gate.
+- A design test witnesses the projection: on `p4_sdr` pilot draw 0 the two SDR fits differ by more
+  than 0.01. A second design test reads R off the published ratios.
+- Budget is about 62 CPU-h of Python (calibration 58.7, necessity 1.5, primary 0.9). The run uses
+  the cloud (TRACKER queue row 36).
+
+The p4_sdr finding is not hidden. The projected learner narrows the gap but does not close it at
+n = 4,000. A follow-up can study SDR intervals under heavy cumulative ratios (max ratio median 66),
+for example with a cross-fitted first node.
