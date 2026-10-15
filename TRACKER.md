@@ -279,3 +279,4 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 - 2026-10-15: X31 (11hqi6) property phase split (coordinator approved): cloud runs item 29 from chunk 0 up, the local queue runs item 33 from chunk 97 down with `X31-props.py` (budget-2 digest check), pushing parts to plans branch `queue/x31-parts`.
 - 2026-10-15: X31 (11hqi6) cross-platform check: Windows and Linux budget-2 outputs agree in every verdict and to 1.8e-15 absolute; item 33 may proceed with the Windows digest. The assembled artifact records which chunks ran on which platform.
+- 2026-10-15: ID reservation (RM42a, cloud 3qebl2): F32 (fold policies that read the treatment or the outcome), F33 (other intervention and design compositions), F34 (E-values beyond the total-population arm contrast), from the X60-X67 review (RM42a-roadmap-items-review.md). Eric chose "Open grouped items" (card, 2026-10-15 01:22), so X60-X67 stand.
