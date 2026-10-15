@@ -142,3 +142,22 @@ diagnosis (E4) reads the rest as the same finite-sample remainder: the clipped f
 n = 8,000. Under plan rule 2, `p4` (LTMLE, 0.942) and `p4_sdr` move to n = 4,000 and are
 re-piloted on fresh seeds (worktree f6823881, `--n 4000`). If either stays outside the band it is
 declared `reporting` with an owner before the run.
+
+## RM39b2 port (2026-10-15)
+
+cleverly-tmle `claude/project-thread-r322db` at c3c37a07 (pushed) carries the S1/S2 study scaffold
+and its port to the RM39b2 contract:
+
+- Each of `mtp_{boundaries,pricing,tuning}_properties` runs its study loop through one
+  `fit_properties` call (`draw=` split, `checkpoint=tools.property_checkpoint(parts)`), and declares
+  `FAILURE_BOUND = 0.01`, `PROPERTY_WITNESS = SAMPLE_WITNESS` and `PROPERTY_RULES`.
+- Necessity verdicts read `Necessity` objects. The boundaries and pricing records add `"lmtp": 0.01`
+  to `failure_bound`.
+- The three modules are in `SYNTHETIC_MODULES`. `clause-bindings.csv` has 35 new rows, and every
+  used clause is bound. When committed rows exist, the subjects move from module paths to slugs.
+- The X40 standard-error controls get their own clause names (`_se_control_clause`).
+- Each record's `modules` names every module the study imports.
+- Pilots are unchanged: they keep `run_in_parts`, their keys and seeds. Old and new study rows are
+  equal at `check_exact=True` on 2 replicates of sampled cells in each module.
+- Tests: property loops and failures 395 passed. The design, parity and provenance files fail only
+  on the missing manifests (3 runner parity, 4 provenance); the first study run removes those.
