@@ -358,6 +358,31 @@ moves most anchors in `estimators/tmle.py` (about +178), `methods.py` and `longi
 The G1 anchor table (to `8041f32`) is stale. Re-find a site by the old text column, not by line number.
 The brief's paths now name `base2` and `A2`.
 
+## M2. Merge of `origin/main` 37873ba (RM39b2 #304) and re-baseline
+
+**The base of every A side and every pin is now `37873ba58450d6a38f64b3869bd22c374d96d26f`** (worktree
+`/tmp/claude-0/x22-base`, detached there). This supersedes the `a80087b5` base of M1. Merge commit
+`deb3071` on `claude/project-thread-l5rmbi`, pushed. The merge was clean (no conflict). `git diff a80087b 37873ba -- src`
+is empty: RM39b2 touches tests, `tests/studies/evidence/property_failures.py`, `tests/canonical/` and docs only.
+Tests of X22 and the refusal codes on the merge: `test_stopping_rule*.py` (4 files), `test_replay_committed.py`,
+`test_refusal_codes.py`, `test_causal_study.py`: 502 passed.
+
+| item | value |
+| --- | --- |
+| pins at the base | `/tmp/claude-0/x22-pins/base3`, two parallel runs byte-identical, `compare --same-source` exit 0, without the flag exit 2 |
+| `pins.json` sha256 | `859525c9b7e336dde58cd92623831770faf125e0b499469b159064a61418e8d1` (equal to M1, `base2` and G1) |
+| 85 entries, failures | 85, 0; 80.8 s; `meta.json` head `37873ba5` |
+| pins gate, merged branch | `write` sha256 `d8965a45...` (equal to `g3a2`/`g3b`/`g4`), `compare base3 m2` **exit 0**, 0 differing leaves |
+| replay A3 (base worktree) | `/tmp/claude-0/x22-replay/A3`, exit 0, 349 s |
+| replay AA3 (same) | `/tmp/claude-0/x22-replay/AA3`, exit 0, 365 s |
+| replay B (merged branch) | deleted after the pass, exit 0, 381 s |
+| `compare A3 AA3 --rtol 0` | exit 2 (one source); with `--same-source` exit 0 |
+| `compare A3 B --rtol 0` | **exit 0**, 69 of 69 rows equal |
+
+The replay study list did not change: 69 registered studies, `REPLAY_EXCLUDED` empty, `errors: {}`. RM39b2
+added no registered study. Deleted: `A2`, `AA2`, `base2`, `B`. The brief's gate paths name `base3` and `A3`.
+The pins script run from the branch needs `PYTHONPATH=<repo>/src:<repo>` (its own directory is not the repo root).
+
 ## G3b: stopping context at every point site, rule-ratio outer exits
 
 Commit `9dcc343` on `cleverly-tmle` (`claude/project-thread-l5rmbi`, on top of `8e1d755`).
