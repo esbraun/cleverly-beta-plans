@@ -140,4 +140,4 @@ refused. The refusal edit changes a message and a code, not a result.
 
 ## Disposition (2026-10-15)
 
-SHOULD-FIX and NITs 2, 3, 4 done in the library commit after 77c9ac3b (DataError for a repeated or unhashable key, tuple-shaped refusal tests for the four designs, docstring fixes, plan wording corrected). NIT 5 and 6 noted: no caller builds empty reports; the `evidence.md` ledger row was dropped after main split that paragraph, and the `test_ctmle.py` per-arm failure was fixed on main by daccc27b.
+SHOULD-FIX and NITs 2, 3, 4 done in the library commit after 77c9ac3b (DataError for a repeated or unhashable key, tuple-shaped refusal tests for the four designs, docstring fixes, plan wording corrected). NIT 5 and 6 noted: no caller builds empty reports; the `evidence.md` ledger row was dropped after main split that paragraph, and the `test_ctmle.py` per-arm failure is still on main after the merge (db00dea1), owned by X58.
