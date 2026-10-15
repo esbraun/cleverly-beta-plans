@@ -1,6 +1,0 @@
-﻿cleverly.ParameterSpaceWarning
-==============================
-
-.. currentmodule:: cleverly
-
-.. autoexception:: ParameterSpaceWarning

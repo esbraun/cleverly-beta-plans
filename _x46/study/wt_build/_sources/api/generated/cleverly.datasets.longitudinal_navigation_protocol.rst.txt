@@ -1,6 +1,0 @@
-﻿cleverly.datasets.longitudinal\_navigation\_protocol
-====================================================
-
-.. currentmodule:: cleverly.datasets
-
-.. autofunction:: longitudinal_navigation_protocol

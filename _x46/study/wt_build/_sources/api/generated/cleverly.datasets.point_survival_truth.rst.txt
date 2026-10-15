@@ -1,6 +1,0 @@
-﻿cleverly.datasets.point\_survival\_truth
-========================================
-
-.. currentmodule:: cleverly.datasets
-
-.. autofunction:: point_survival_truth

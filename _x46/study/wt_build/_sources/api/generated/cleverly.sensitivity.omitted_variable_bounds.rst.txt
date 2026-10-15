@@ -1,6 +1,0 @@
-﻿cleverly.sensitivity.omitted\_variable\_bounds
-==============================================
-
-.. currentmodule:: cleverly.sensitivity
-
-.. autofunction:: omitted_variable_bounds

@@ -1,6 +1,0 @@
-﻿cleverly.interventions.check\_policy\_support
-=============================================
-
-.. currentmodule:: cleverly.interventions
-
-.. autofunction:: check_policy_support

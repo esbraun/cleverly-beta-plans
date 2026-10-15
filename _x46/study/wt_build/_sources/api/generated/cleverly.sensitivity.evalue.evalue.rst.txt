@@ -1,6 +1,0 @@
-﻿cleverly.sensitivity.evalue.evalue
-==================================
-
-.. currentmodule:: cleverly.sensitivity.evalue
-
-.. autofunction:: evalue

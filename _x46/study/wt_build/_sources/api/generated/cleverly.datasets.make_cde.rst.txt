@@ -1,6 +1,0 @@
-﻿cleverly.datasets.make\_cde
-===========================
-
-.. currentmodule:: cleverly.datasets
-
-.. autofunction:: make_cde

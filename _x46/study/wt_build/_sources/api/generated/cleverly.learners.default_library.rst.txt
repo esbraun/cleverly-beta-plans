@@ -1,6 +1,0 @@
-﻿cleverly.learners.default\_library
-==================================
-
-.. currentmodule:: cleverly.learners
-
-.. autofunction:: default_library

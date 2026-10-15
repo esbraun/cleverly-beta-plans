@@ -1,6 +1,0 @@
-﻿cleverly.longitudinal.each\_node
-================================
-
-.. currentmodule:: cleverly.longitudinal
-
-.. autofunction:: each_node

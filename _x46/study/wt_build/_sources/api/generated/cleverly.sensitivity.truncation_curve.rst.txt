@@ -1,6 +1,0 @@
-﻿cleverly.sensitivity.truncation\_curve
-======================================
-
-.. currentmodule:: cleverly.sensitivity
-
-.. autofunction:: truncation_curve

@@ -1,6 +1,0 @@
-﻿cleverly.datasets.make\_longitudinal\_weighted
-==============================================
-
-.. currentmodule:: cleverly.datasets
-
-.. autofunction:: make_longitudinal_weighted

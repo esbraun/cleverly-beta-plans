@@ -1,6 +1,0 @@
-﻿cleverly.PositivityWarning
-==========================
-
-.. currentmodule:: cleverly
-
-.. autoexception:: PositivityWarning

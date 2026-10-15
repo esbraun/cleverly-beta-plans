@@ -1,6 +1,0 @@
-﻿cleverly.learners.get\_thread\_limit
-====================================
-
-.. currentmodule:: cleverly.learners
-
-.. autofunction:: get_thread_limit

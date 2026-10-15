@@ -1,6 +1,0 @@
-﻿cleverly.datasets.make\_multi\_arm
-==================================
-
-.. currentmodule:: cleverly.datasets
-
-.. autofunction:: make_multi_arm

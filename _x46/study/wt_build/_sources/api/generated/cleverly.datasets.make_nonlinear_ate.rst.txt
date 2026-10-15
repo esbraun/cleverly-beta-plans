@@ -1,6 +1,0 @@
-﻿cleverly.datasets.make\_nonlinear\_ate
-======================================
-
-.. currentmodule:: cleverly.datasets
-
-.. autofunction:: make_nonlinear_ate

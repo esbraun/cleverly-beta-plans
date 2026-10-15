@@ -1,6 +1,0 @@
-﻿cleverly.VersionMismatchWarning
-===============================
-
-.. currentmodule:: cleverly
-
-.. autoexception:: VersionMismatchWarning

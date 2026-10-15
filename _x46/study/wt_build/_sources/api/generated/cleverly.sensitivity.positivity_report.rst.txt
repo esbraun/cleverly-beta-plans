@@ -1,6 +1,0 @@
-﻿cleverly.sensitivity.positivity\_report
-=======================================
-
-.. currentmodule:: cleverly.sensitivity
-
-.. autofunction:: positivity_report

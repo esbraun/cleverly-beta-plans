@@ -1,6 +1,0 @@
-﻿cleverly.sensitivity.simulated\_confounding
-===========================================
-
-.. currentmodule:: cleverly.sensitivity
-
-.. autofunction:: simulated_confounding

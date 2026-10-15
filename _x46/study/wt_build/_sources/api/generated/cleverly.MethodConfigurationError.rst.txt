@@ -1,6 +1,0 @@
-﻿cleverly.MethodConfigurationError
-=================================
-
-.. currentmodule:: cleverly
-
-.. autoexception:: MethodConfigurationError

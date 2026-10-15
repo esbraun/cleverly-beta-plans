@@ -1,6 +1,0 @@
-﻿cleverly.datasets.make\_point\_survival
-=======================================
-
-.. currentmodule:: cleverly.datasets
-
-.. autofunction:: make_point_survival

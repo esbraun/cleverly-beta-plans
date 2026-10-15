@@ -1,6 +1,0 @@
-﻿cleverly.datasets.make\_weak\_overlap
-=====================================
-
-.. currentmodule:: cleverly.datasets
-
-.. autofunction:: make_weak_overlap

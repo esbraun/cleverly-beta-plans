@@ -1,6 +1,0 @@
-﻿cleverly.datasets.make\_longitudinal
-====================================
-
-.. currentmodule:: cleverly.datasets
-
-.. autofunction:: make_longitudinal

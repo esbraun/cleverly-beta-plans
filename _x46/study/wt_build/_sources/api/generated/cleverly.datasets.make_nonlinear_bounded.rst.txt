@@ -1,6 +1,0 @@
-﻿cleverly.datasets.make\_nonlinear\_bounded
-==========================================
-
-.. currentmodule:: cleverly.datasets
-
-.. autofunction:: make_nonlinear_bounded

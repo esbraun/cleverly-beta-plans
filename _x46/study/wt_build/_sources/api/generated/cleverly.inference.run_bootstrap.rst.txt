@@ -1,6 +1,0 @@
-﻿cleverly.inference.run\_bootstrap
-=================================
-
-.. currentmodule:: cleverly.inference
-
-.. autofunction:: run_bootstrap

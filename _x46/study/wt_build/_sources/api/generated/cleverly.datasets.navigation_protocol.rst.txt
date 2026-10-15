@@ -1,6 +1,0 @@
-﻿cleverly.datasets.navigation\_protocol
-======================================
-
-.. currentmodule:: cleverly.datasets
-
-.. autofunction:: navigation_protocol

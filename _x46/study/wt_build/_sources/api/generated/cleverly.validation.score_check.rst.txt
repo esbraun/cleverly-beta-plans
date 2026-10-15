@@ -1,6 +1,0 @@
-﻿cleverly.validation.score\_check
-================================
-
-.. currentmodule:: cleverly.validation
-
-.. autofunction:: score_check

@@ -1,6 +1,0 @@
-﻿cleverly.longitudinal.LongitudinalData.from\_long\_panel
-========================================================
-
-.. currentmodule:: cleverly.longitudinal
-
-.. automethod:: LongitudinalData.from_long_panel

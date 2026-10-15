@@ -1,6 +1,0 @@
-﻿cleverly.sensitivity.missingness\_tilt
-======================================
-
-.. currentmodule:: cleverly.sensitivity
-
-.. autofunction:: missingness_tilt

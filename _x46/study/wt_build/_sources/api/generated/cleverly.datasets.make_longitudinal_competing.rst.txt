@@ -1,6 +1,0 @@
-﻿cleverly.datasets.make\_longitudinal\_competing
-===============================================
-
-.. currentmodule:: cleverly.datasets
-
-.. autofunction:: make_longitudinal_competing

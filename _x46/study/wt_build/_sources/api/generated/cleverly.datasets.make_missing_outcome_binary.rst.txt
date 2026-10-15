@@ -1,6 +1,0 @@
-﻿cleverly.datasets.make\_missing\_outcome\_binary
-================================================
-
-.. currentmodule:: cleverly.datasets
-
-.. autofunction:: make_missing_outcome_binary
