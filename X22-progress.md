@@ -576,9 +576,9 @@ Measured on arm-mean fits with `tol=1e-10`, `step_bound` in {0.01, 0.05, 0.25}. 
 
 | setting | result |
 | --- | --- |
-| `step_search=True`, default `max_iter=20` | **never reached**: 0 of 6 point fits and 0 of 32 solver cells; the unconverged walk sits at 1.6e-9 to 8e-9 |
+| `step_search=True`, default `max_iter=20` | **never reached**: 0 of 6 point fits and 0 of 32 solver cells; the unconverged walk sits at 1.3e-9 to 8.2e-9 |
 | `step_search=True`, `max_iter=100` | 5 of 6 point fits (n_iter 35, 61, 63, 67, 92), 20 of 32 solver cells |
-| `step_search=True`, `max_iter=1000` | 6 of 6 point fits (n_iter 35 to 145, median 64), 28 of 32 solver cells (21 to 444 iterations, median 52); the 4 misses plateau at 1.1e-10 to 4e-10 |
+| `step_search=True`, `max_iter=1000` | 6 of 6 point fits (n_iter 35 to 145, median 65), 28 of 32 solver cells (21 to 444 iterations, median 52); the 4 misses plateau at 1.1e-10 to 4e-10 |
 | `step_search=False` | **never reached**, 0 of 38 cells at any `max_iter` up to 1000; the walk lands within one bound of the root and oscillates; relative score 5e-4 to 1e-2 on the point fits |
 | LTMLE nodes (one column), `step_bound=0.05`, search on | 3 of 4 nodes reach `relative` within `max_iter=20` (median 13.5 iterations), 4 of 4 within 200; search off: 0 of 4 |
 | `stopping="sample_size"` or `"scaled_var"`, `step_bound=0.05`, search on | met in 0 to 4 iterations (point: 1 and 0; LTMLE nodes median 3.5); search off: 3 of 4 nodes |
