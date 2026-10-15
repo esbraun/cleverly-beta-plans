@@ -1,0 +1,10 @@
+P_M3_no_displacement: exit 2 -> RED
+    !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 2 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+    !!!!!!!!!!!! xdist.dsession.Interrupted: stopping after 1 failures !!!!!!!!!!!!!
+    2 failed, 37 passed in 13.93s
+   restored src/cleverly/inference/influence.py sha256 dc17d4ee803a73a0 verified
+P_M7_draw0_critical: exit 0 -> GREEN (blind)
+    ........................................................................ [ 76%]
+    ......................                                                   [100%]
+    94 passed in 17.87s
+   restored src/cleverly/inference/multiplier.py sha256 6dc47b14d3d1762d verified

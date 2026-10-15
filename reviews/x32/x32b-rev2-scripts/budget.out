@@ -1,20 +1,22 @@
 SDR | P1 cleverly side, 2 scenarios | 1.7 CPU-h
-SDR | P2 calibration arms C1, C3, C5, C6, 4000 draws | 7.2 CPU-h
+SDR | P2 calibration arms C1, C3, C5, C6, 8000 draws | 14.3 CPU-h
 SDR | P3 every property family | 2.3 CPU-h
 SDR | primary, cleverly side, R = 2400, n = 12,000 | 2.0 CPU-h
 SDR | C1, C3, C5, C6 at R = 7200 | 12.9 CPU-h
 SDR | small_sample_calibration, 2,000 | 0.2 CPU-h
 SDR | property families at planning sizes | 3.2 CPU-h
-SDR total | 29.3 CPU-h
+SDR total | 36.5 CPU-h
 IPSI | P4 primary, 2 scenarios | 6.1 CPU-h
-IPSI | P5 calibration arms C1, C3, C6, 4000 draws | 14.2 CPU-h
+IPSI | P5 calibration arms C1, C3, C6, 8000 draws | 28.4 CPU-h
 IPSI | P6 every property family | 5.5 CPU-h
 IPSI | primary, R = 2400, n = 8,000 | 7.3 CPU-h
 IPSI | C1, C3, C6 at R = 8800 | 31.3 CPU-h
 IPSI | C5 (reported) and small_sample_calibration, 2,000 each | 3.9 CPU-h
 IPSI | property families at planning sizes | 8.2 CPU-h
-IPSI total | 76.4 CPU-h
+IPSI total | 90.6 CPU-h
 contingency: IPSI primary n rule fires once (n = 16,000): P4 repeat + primary = 30.7 CPU-h in place of 13.4
 contingency: SDR primary n rule fires once (n = 24,000, linear in n from 12,000): 7.3 CPU-h in place of 3.7
+contingency: the calibration rule reaches its cap (R = 50,000): IPSI C1, C3, C6 177.8 CPU-h in place of 31.3; SDR C1, C3, C5, C6 89.4 in place of 12.9
+fallback (section 10): PR C re-runs the SDR primary Python phase, 2.0 CPU-h
 registration (PR C), owner's machine: 2400 replicates x 18 lmtp calls x 1 to 3 s = 12 to 36 CPU-h, plus P0 (5 replicates) and G1r (20 per scenario)
 rev 1 for comparison: about 69 CPU-h of Python (rev 1 section 5.8)

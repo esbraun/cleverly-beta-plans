@@ -1,0 +1,94 @@
+first pass 507s rows 912
+                 property                                  cell        role  passed  property_passed
+0    interval_calibration         c_static__correctly_specified    positive   False            False
+1    interval_calibration         c_static__shrunken_se_control     control   False            False
+2    interval_calibration  d_ltmle_dynamic__correctly_specified    positive   False            False
+3    interval_calibration  d_ltmle_dynamic__shrunken_se_control     control   False            False
+4    interval_calibration   d_ltmle_static__correctly_specified    positive   False            False
+5    interval_calibration   d_ltmle_static__shrunken_se_control     control   False            False
+6    interval_calibration    d_sdr_dynamic__correctly_specified    positive   False            False
+7    interval_calibration    d_sdr_dynamic__shrunken_se_control     control   False            False
+8    interval_calibration     d_sdr_static__correctly_specified    positive   False            False
+9    interval_calibration     d_sdr_static__shrunken_se_control     control   False            False
+10   interval_calibration  i_contrast_x0_5__correctly_specified    positive   False            False
+11   interval_calibration  i_contrast_x0_5__shrunken_se_control     control   False            False
+12   interval_calibration    i_contrast_x2__correctly_specified    positive   False            False
+13   interval_calibration    i_contrast_x2__shrunken_se_control     control   False            False
+14   interval_calibration       m_duration__correctly_specified    positive   False            False
+15   interval_calibration       m_duration__shrunken_se_control     control   False            False
+16   interval_calibration    s_contrast_h2__correctly_specified    positive   False            False
+17   interval_calibration    s_contrast_h2__shrunken_se_control     control   False            False
+18           ipsi_primary               contrast_x0_5__repeated    positive   False            False
+19           ipsi_primary                 contrast_x2__repeated    positive   False            False
+20           ipsi_primary                   mean_x0_5__repeated    positive   False            False
+21           ipsi_primary                     mean_x1__repeated    positive   False            False
+22           ipsi_primary                     mean_x2__repeated    positive   False            False
+23       repeat_increment                     h1__repeat_median  diagnostic    True             True
+24       repeat_increment                       h1__single_draw  diagnostic    True             True
+25       repeat_increment                     h2__repeat_median  diagnostic    True             True
+26       repeat_increment                       h2__single_draw  diagnostic    True             True
+27       repeat_increment               h3__inflated_se_control     control    True            False
+28       repeat_increment                     h3__repeat_median    positive   False            False
+29       repeat_increment                       h3__single_draw    positive   False            False
+30       repeat_stability   d_ltmle_dynamic__one_repeat_control     control   False            False
+31       repeat_stability        d_ltmle_dynamic__three_repeats    positive   False            False
+32       repeat_stability    d_ltmle_static__one_repeat_control     control   False            False
+33       repeat_stability         d_ltmle_static__three_repeats    positive   False            False
+34       repeat_stability     d_sdr_dynamic__one_repeat_control     control   False            False
+35       repeat_stability          d_sdr_dynamic__three_repeats    positive   False            False
+36       repeat_stability      d_sdr_static__one_repeat_control     control   False            False
+37       repeat_stability           d_sdr_static__three_repeats    positive   False            False
+38       repeat_stability     i_contrast_x2__one_repeat_control     control    True             True
+39       repeat_stability          i_contrast_x2__three_repeats    positive    True             True
+40  root_n_and_efficiency                  ltmle_static__n_2000     control   False            False
+41  root_n_and_efficiency                 ltmle_static__n_32000    positive   False            False
+42  root_n_and_efficiency                  ltmle_static__n_8000    positive   False            False
+43  root_n_and_efficiency                    sdr_static__n_2000     control   False            False
+44  root_n_and_efficiency                   sdr_static__n_32000    positive   False            False
+45  root_n_and_efficiency                    sdr_static__n_8000    positive   False            False
+46            root_n_rate            ltmle_static__empirical_sd    positive   False            False
+47            root_n_rate             ltmle_static__reported_se    positive    True             True
+48            root_n_rate              sdr_static__empirical_sd    positive   False            False
+49            root_n_rate               sdr_static__reported_se    positive    True             True
+50  simultaneous_coverage      c_ltmle__pointwise_joint_control     control   False            False
+51  simultaneous_coverage            c_ltmle__simultaneous_band    positive   False            False
+52  simultaneous_coverage      d_ltmle__pointwise_joint_control     control   False            False
+53  simultaneous_coverage            d_ltmle__simultaneous_band    positive   False            False
+54  simultaneous_coverage        d_sdr__pointwise_joint_control     control   False            False
+55  simultaneous_coverage              d_sdr__simultaneous_band    positive   False            False
+56  simultaneous_coverage       i_ipsi__pointwise_joint_control     control   False            False
+57  simultaneous_coverage             i_ipsi__simultaneous_band    positive   False            False
+58  simultaneous_coverage      m_ltmle__pointwise_joint_control     control   False            False
+59  simultaneous_coverage            m_ltmle__simultaneous_band    positive   False            False
+60  simultaneous_coverage      s_ltmle__pointwise_joint_control     control    True             True
+61  simultaneous_coverage            s_ltmle__simultaneous_band    positive   False            False
+62    single_draw_reading                      c_static__draw_0  diagnostic    True             True
+63    single_draw_reading               d_ltmle_dynamic__draw_0  diagnostic    True             True
+64    single_draw_reading                d_ltmle_static__draw_0  diagnostic    True             True
+65    single_draw_reading                 d_sdr_dynamic__draw_0  diagnostic    True             True
+66    single_draw_reading                  d_sdr_static__draw_0  diagnostic    True             True
+67    single_draw_reading               i_contrast_x0_5__draw_0  diagnostic    True             True
+68    single_draw_reading                 i_contrast_x2__draw_0  diagnostic    True             True
+69    single_draw_reading                    m_duration__draw_0  diagnostic    True             True
+70    single_draw_reading                 s_contrast_h2__draw_0  diagnostic    True             True
+71     split_displacement                       c_static__share  diagnostic    True             True
+72     split_displacement                d_ltmle_dynamic__share  diagnostic    True             True
+73     split_displacement                 d_ltmle_static__share  diagnostic    True             True
+74     split_displacement                  d_sdr_dynamic__share  diagnostic    True             True
+75     split_displacement                   d_sdr_static__share  diagnostic    True             True
+76     split_displacement                i_contrast_x0_5__share  diagnostic    True             True
+77     split_displacement                  i_contrast_x2__share  diagnostic    True             True
+78     split_displacement                     m_duration__share  diagnostic    True             True
+79     split_displacement                  s_contrast_h2__share  diagnostic    True             True
+cleverly-repeated-longitudinal/properties/calibration_d: reusing 12 checkpointed replicates
+cleverly-repeated-longitudinal/properties/calibration_i: reusing 12 checkpointed replicates
+cleverly-repeated-longitudinal/properties/calibration_s: reusing 12 checkpointed replicates
+cleverly-repeated-longitudinal/properties/calibration_c: reusing 12 checkpointed replicates
+cleverly-repeated-longitudinal/properties/calibration_m: reusing 12 checkpointed replicates
+cleverly-repeated-longitudinal/properties/rate_2000: reusing 12 checkpointed replicates
+cleverly-repeated-longitudinal/properties/rate_8000: reusing 12 checkpointed replicates
+cleverly-repeated-longitudinal/properties/rate_32000: reusing 12 checkpointed replicates
+cleverly-repeated-longitudinal/properties/ipsi_primary: reusing 12 checkpointed replicates
+cleverly-repeated-longitudinal/properties/stability_d: reusing 12 checkpointed replicates
+cleverly-repeated-longitudinal/properties/stability_i: reusing 12 checkpointed replicates
+resume pass 1s identical True
