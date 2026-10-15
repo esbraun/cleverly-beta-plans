@@ -503,3 +503,86 @@ Before implementation, check every interval this plan ships against the linear-r
 in AGENT-BRIEF.md ("Check every interval against the linear-remainder pattern") and
 LINEAR-REMAINDER-AUDIT.md. Record the result in the progress file. If an interval is exposed, stop
 and report before implementing it.
+
+---
+
+## 8. Rev 3 delta: rebase on main 74781afd (2026-10-15, cloud session c3ei6p)
+
+Rev 2 was written against `d7727727` (2026-10-07). Main has since merged X15 (known mechanism),
+RM42a (reason codes), RM43 (hard-stop review), RM39b2 (property-module contract), X31 and others.
+Rev 2 is saved as `_x26_plan_rev2.md`. Sections 1 to 7 stand except where this section overrides
+them. Branch: `claude/project-thread-c3ei6p` in cleverly-tmle (not `agent/beta-x26`); the run guard
+reads that branch. The line "Implementation starts only after X34 merges" is void: X34 folded into
+X21, and TRACKER gated X26 on X31, which merged as #335.
+
+### 8.1 Known mechanism (RM43 F26 (b), now in the X26 roadmap row)
+
+RM43 moved "the plug-in limits with a declared known mechanism" into X26
+(`hard-stop-review.md` F26 (b); roadmap X26 acceptance: "a known-mechanism witness"). Conditions
+row: "a declared known mechanism, with no truncation of it".
+
+| item | decision |
+| --- | --- |
+| predicate | `repeat.nuisance.treatment_mechanism == "known"` (a `KnownPropensity`). The fit already refuses any `g_bounds` that moves a known value (`moved_known_values_refusal`, X15), so the clip is never active. The stack asserts that the `Truncation` of the bounds moves no cell, and refuses with clause `known_truncated` if it ever does (defence in depth; unreachable through the public API) |
+| curve | $\psi^\gamma = 0$. $\psi_{\nu^2} = w(\alpha(g_0)^2-\nu^2) + \psi^p$ (ATT/ATC share term). Linearity plus the delta method for the share |
+| learner rule | not read: the fit has no fitted mechanism. Checks 1 to 12 of 2.1 run only on an estimated mechanism |
+| witness W9 | two-arm and three-arm finite laws with the law's own $g_0$ declared via `treatment_probabilities=`: the package curve equals the Gateaux derivative of $P\mapsto E_P[\alpha(g_0)^2]/p(P)^2$ (with $g_0$ held fixed) row by row, for `ey`, `ate`, `att`, `atc` |
+| mutation M12 | add the logistic $\psi^\gamma$ to a known-mechanism fit (treat it as estimated): must fail W9 |
+| study | new scenario `binary_known`: `make_linear_ate(n=1000)` with its true propensity declared known, in-sample TMLE, `LinearRegression` outcome; estimands `ate, att, atc`; 9 positive cells; no `inflated_se_control` (there is no $\psi^\gamma$ to drop). The design test computes its positives' half-widths like the others |
+
+### 8.2 Refusal contract under RM42a
+
+Every mechanism refusal raises `CapabilityError(..., reason=RefusalReason.INFERENCE_GAP,
+roadmap="F26", alternative=<text>)`, as the `plugin` branch of `_limit_refusal` does today. The
+`alternative` is "Fit the bound with nu2_estimator='doubly_robust', which has derived limits for
+any mechanism learner." for the learner keys (1 to 7), and the clause's own remedy for the fold
+keys (8 to 12). The message keeps the 2.6 stem and clause. `SensitivityBounds` stores
+`limit_refusal: str | None`; the `_limit_refusal` order (inference status first, then the
+mechanism reason, then zero bias) is unchanged. The stem's citation of the bound's lemma follows
+the module's current wording (the RM43 note on arXiv v5 Lemma 2 versus v6 Lemma 3 is not
+re-litigated here).
+
+### 8.3 RM39b2 property contract and pass probability
+
+The study follows the current study contract: `draw_and_fit` returns `replication.PhaseResult`;
+the property module declares `FAILURE_BOUND = 0.01`, `PROPERTY_RULES` and `PROPERTY_WITNESS` and
+runs through `replication.fit_properties`; each clause gets its `clause-bindings.csv` row; every
+`passed` column is read by the property module. Model the modules on
+`tests/studies/omitted_variable_bound*.py` as they are on main.
+
+Replicates: 3.5 sizes R = 10,000 per scenario. The design test adds (f): the family-wise pass
+probability of all positive cells under perfect calibration, by the arm-pooled predictive rule,
+is at least 0.95; if it is not at R = 10,000, R becomes the smallest multiple of 400 that reaches
+0.95, computed before the declaration commit. With `binary_known` there are 5 scenarios, 45
+positive cells and 24 controls.
+
+### 8.4 Experimental standard (RM42b, in flight)
+
+X26 adds no refusal for a composition that is well posed but outside the study (multinomial
+cross-fit, weights, clusters, pipelines, grouped folds). Those open with the witnesses as
+evidence. If RM42b has merged when X26 is ready, those configurations take its experimental
+label through RM42b's API; if not, RM42b's repo-wide conversion labels them. State of RM42b asked
+of the coordinator 2026-10-15.
+
+### 8.5 X22 (h) composition
+
+`treatment_adjustment` is not on main (X22 open). The stack builds its design from
+`result.data.covariates`, which is what `fit_nuisances` trains the treatment learner on today. A
+learner-rule check reads the design the treatment model was trained on; if X26 merges first, the
+X22 thread adds the restriction sentence its plan G13 names and points the design at the
+treatment covariates. If X22 merges first, X26 adds check 0: when the fit's treatment covariates
+differ from its adjustment set, the limits read the restricted model and the summary says so
+(X22 plan I-2.6.4 wording), with the design built from those covariates.
+
+### 8.6 Environment facts
+
+scikit-learn 1.9.1, numpy 2.5.4 in the cloud venv. CI installs the latest scikit-learn; the floor
+is `>=1.3`. The penalty-resolution table of 2.1 covers 1.8+ (`penalty` deprecated, `l1_ratio`).
+
+### 8.7 Order of work (replaces section 4 step 1)
+
+1. Plan rev 3 review (Opus medium) of this section only.
+2. Steps 2 to 8 of section 4, with W9 and M12 added.
+3. Study modules, design test, pre-queue design review (Opus medium), declaration commit.
+4. Implementation review (Opus medium), remediation.
+5. The study runs in the cloud (Python only), once, last; post-run review; PR; CI.
