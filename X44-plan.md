@@ -503,7 +503,7 @@ sums to m - 1.
 - Time-varying covariate features: psi and E[Y(0)] keep their inference. A static level or
   contrast then needs the counterfactual covariate law (Lemma 6), with inference only in arXiv
   Corollary 9 (preprint only). Decided: the static values refuse with `IMPLEMENTATION_GAP` and a
-  new roadmap id (5.1).
+  new roadmap id X72 (5.1).
 - Section 2, rows "dynamic regimen value", MTP and IPSI: identified through the blips plus the
   history law under the policy (Lemma 6); this row does not estimate that law and redirects to
   `LTMLE`, `SDR` or `IPSI`.
