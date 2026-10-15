@@ -175,3 +175,53 @@ Commits `1444133` (code) and `5907cbc` (docs).
 - `nox -s docs`: 154 warnings, all unresolved intersphinx targets (`python:`, `numpy:`, sklearn glossary), which points to inventories that did not load in this container. None in a docstring this work added.
 
 Next: step H.
+
+## Point R-f1 (task 1 of the step H prompt)
+
+**Stopped, not committed: a registered study uses the shift law.** The work is in `/tmp/claude-0/x40-impl-h/point-r-f1-attempt2.patch` (reverted from the tree). It holds:
+
+- a bounded `make_shift_dose`: `Y` in `SHIFT_DOSE_OUTCOME_SUPPORT = (-2.5, 7.5)`, the same confounding, and exact truths by `scipy` quadrature (`ate` +0.5 capped at 5 = 0.38411816436767743);
+- the point R-f1 method with `CapabilityError`, restored from `/tmp/claude-0/point-r-f1.py.txt`;
+- dataset tests (`TestTheBoundedShiftDose`: a Gauss-Legendre check to 1e-10, a Monte Carlo check, support and confounding), with the fingerprint `Y` and the truth re-captured (a fixture change from the deliberate API change);
+- `q_bounds=SHIFT_DOSE_OUTCOME_SUPPORT` at 10 callers.
+
+`make_shift_dose` itself appears in no registered study. Point R-f1, though, refuses the registered study `shift-policies`: `tests/studies/canonical_shift_policies.py` and `shift_policy_properties.py` fit a point `Shift` on `shift_dgp`'s Gaussian `Y` with no `q_bounds`. `test_oracle_shift.py` fails too (22 tests). The targeted run with R-f1 gave 75 failed and 225 errors, and 299 of them carry the R-f1 text. The dose section of the notebook also cites 120-seed probe results (`reviews/notebook-review/probes/interventions-final/sweep_dose.py`), and those would need a re-run.
+
+Decision needed:
+
+| option | effect |
+| --- | --- |
+| (a) a bounded `shift_dgp`, then regenerate `shift-policies` | the study's results move. Its R comparator `lmtp_shift` runs locally |
+| (b) a narrower point R-f1 | the refusal does not cover the study |
+| (c) keep point R-f1 out | the current state |
+
+Not started, because each one depends on the decision: the remaining callers (`test_shift_fit`, `_simulated_confounding_support`, `test_assessment_contract`, `test_causal_study`, `test_intervention_kind_refusals`, `test_shift_ratio_mean`, `test_capability_row_*`), the notebook re-execution and the `results-assessment.md` example. Known issue in the patch: the Gaussian latent perturbation of simulated confounding pushes a bounded `Y` outside `q_bounds`.
+
+## Step H
+
+Commits:
+
+- `8683a5f`: the study spine carries the declared dose support and atoms. `PointTreatment`, `TimeToEvent` and `LongPanel` gain `treatment_support` and `dose_atoms`. `LongitudinalTreatment` takes the mapping form of `continuous_treatment` and gains a `dose_atoms` mapping. Tests: `tests/unit/test_mtp_spine_declarations.py` (8).
+- `6f49bb0`: the vector-node identification text, with the two readings of part (d), in `point-treatment-tmle.md` and `longitudinal-tmle.md`. T-d1 gains the point-vector and mixed-node parametrizations (`test_mtp_interpretations.py`, 10).
+- `67df464`: a declared support for each continuous component of a vector node. This lifts the `CapabilityError` in `with_dose_declarations` (point and longitudinal) for supports. The support reads the chain-rule conditioning set: the history, the categorical components, and the earlier doses in column order. R-a2 checks the natural values. R-a1 checks each branch at the components that branch assigns (Díaz et al. 2023, Assumption 1, on the vector). The point fit checks before any learner (`preflight_vector_policies`), and the longitudinal fit checks in `_resolve_mtp_node`. Tests: `tests/unit/test_mtp_vector_support.py` (12). Witness (i): set the flag on and shift the dose; it passes. Witness (ii): set the flag off; it is refused at node `D`. Mutation M reads the support at the natural flag and reverses both witnesses, at the point vector and at the mixed node. A non-binding support gives bit-identical estimates on both exact mixed laws. The tests also cover the spine and the declaration refusals. Docs: a row each in `point-treatment-tmle.md`, `longitudinal-tmle.md` and `scope-and-refusals.md`.
+
+Not done (remaining):
+
+- Atoms on a component: still `CapabilityError`, with the reason in the text. The joint density evaluator builds each dose factor against Lebesgue measure only.
+- The atom-image and tie checks on every counterfactual frame.
+- Tuned caps inside `JointPolicy` components: the existing refusal stays (`policy.py`, about line 986).
+- `ModelSpec.ratio` and the remaining study spine fields.
+- T-r1 `vector-mtp`: this branch has no `vector-mtp` artifacts.
+
+Deviation: mypy found argument-type errors in `8683a5f`'s spine helpers. The component commit fixes them.
+
+## Checks (step H)
+
+- `ruff format` (1133 files, unchanged) and `ruff check`: clean. `mypy`: no issues in 117 files.
+- 43 MTP, policy, vector, mixed-node, density-ratio, atoms, shift, dataset and spine modules (`-n 3`): 1208 passed, 1 failed. The failure is the known worker crash (OOM) in `test_longitudinal_mtp_design.py::test_the_continuous_efficiency_bound_has_mean_zero_influence`.
+- Full fast suite (`-n 3 --dist loadgroup`, after `67df464`): 38 failed, 34 errors, 20069 passed, 310 skipped. None is caused by step H:
+  - `vector-mtp` has no artifacts on this branch: `test_method_evidence` and `test_red_cell_ledger` (all errors and failures), `test_study_provenance[vector-mtp]`, `test_canonical_runner_parity[vector_mtp_runner.R]` and `test_harness_failures[lmtp_vector_adapter.R]`.
+  - `test_package_metadata`: the environment's installed metadata says 0.1.2, but the runtime is 0.1.3.
+  - `test_point_tuned_caps[CTMLE]` (from `dd296c1`): the merge `c2c80a9` brought in an earlier CTMLE refusal ("CTMLE and policies= are not combined", `ctmle.py:500`, from `e9a5ad8`). The step H commits do not touch `ctmle.py`. The test's expected text needs updating (not done here).
+- `python -m tests.prose`: 3 findings, all pre-existing. `--update` changed no ledger row.
+- `nox -s docs`: 170 warnings, all unresolved intersphinx labels and glossary terms (`python:`, `numpy:`). The inventories do not load in this container. The count was 154 before; the new `Parameters` entries (`mapping`, `sequence`) add the rest.
