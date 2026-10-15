@@ -1,0 +1,19 @@
+up_oracle_tau2 psi 0.6432 se 0.0166 truth 0.6456
+up_learned_density_tau2 psi 0.6355 se 0.0201 truth 0.6456
+ node 1 bottom 10% of support: n=121 oracle mean 0.000 learned mean 0.000 log-err sd 0.000 mean 0.000
+ node 1 middle: n=1739 oracle mean 0.951 learned mean 0.942 log-err sd 0.921 mean -0.075
+ node 1 top 10%: n=140 oracle mean 2.502 learned mean 2.849 log-err sd 0.458 mean 0.013
+ node 2 bottom 10% of support: n=134 oracle mean 0.000 learned mean 0.000 log-err sd 0.000 mean 0.000
+ node 2 middle: n=1742 oracle mean 0.974 learned mean 0.956 log-err sd 1.126 mean -0.059
+ node 2 top 10%: n=124 oracle mean 2.510 learned mean 3.020 log-err sd 0.423 mean 0.068
+ cumulative: oracle max 7.31 sd 1.124; learned max 23.22 sd 1.547
+up_oracle_tau2 psi 0.6333 se 0.0167 truth 0.6456
+up_learned_density_tau2 psi 0.6393 se 0.0217 truth 0.6456
+ node 1 bottom 10% of support: n=129 oracle mean 0.000 learned mean 0.000 log-err sd 0.000 mean 0.000
+ node 1 middle: n=1744 oracle mean 0.954 learned mean 0.963 log-err sd 0.737 mean -0.092
+ node 1 top 10%: n=127 oracle mean 2.535 learned mean 3.044 log-err sd 0.480 mean 0.053
+ node 2 bottom 10% of support: n=121 oracle mean 0.000 learned mean 0.000 log-err sd 0.000 mean 0.000
+ node 2 middle: n=1737 oracle mean 0.975 learned mean 0.942 log-err sd 1.146 mean -0.125
+ node 2 top 10%: n=142 oracle mean 2.491 learned mean 2.901 log-err sd 0.444 mean 0.034
+ cumulative: oracle max 8.82 sd 1.177; learned max 26.62 sd 1.682
+exit 0

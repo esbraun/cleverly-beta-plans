@@ -1,0 +1,54 @@
+..................................F.............................F....    [100%]
+=================================== FAILURES ===================================
+_____________________ test_the_pinned_bounds_recompute[p3] _____________________
+
+label = 'p3'
+
+    @pytest.mark.parametrize("label", ["p1", "p3"])
+    def test_the_pinned_bounds_recompute(label: str) -> None:
+>       assert common.contrast_sd(label, 20_000) == pytest.approx(common.BOUNDS[label], rel=0.1)
+E       assert 3.4544844717798253 == 3.0346873042919578 ± 0.303469
+E         
+E         comparison failed
+E         Obtained: 3.4544844717798253
+E         Expected: 3.0346873042919578 ± 0.303469
+
+tests/unit/test_mtp_boundaries_design.py:334: AssertionError
+_____________ test_the_declared_density_reads_the_declared_support _____________
+
+    def test_the_declared_density_reads_the_declared_support() -> None:
+        """Design review M1: on the pooled grid ``[4, 10]`` a bin means different doses at
+        ``L = 0`` (support ``[4, 8]``) and ``L = 1`` (``[6, 10]``).  The declared hazard reads the
+        support-relative position, so its density puts no mass outside the row's support, and it
+        recovers the truncated-normal law within 0.05 in total variation at n = 2,000."""
+        frame = common.sample(2_000, 61, 1)
+        bins = 64
+        hazard, edges, _ = _node_one_hazard(frame, bins)
+        width = np.diff(edges)
+        for l in (0.0, 1.0):
+            rows = np.column_stack([np.full(bins, 0.3), np.full(bins, l), np.arange(bins)])
+            h = hazard.predict_proba(rows)[:, 1]
+            survive = np.concatenate([[1.0], np.cumprod(1.0 - h)[:-1]])
+            mass = h * survive
+            mid = 0.5 * (edges[:-1] + edges[1:])
+            low, high = common.lower(l), common.upper(l)
+            assert mass.sum() == pytest.approx(1.0, abs=1e-9)
+            assert mass[edges[1:] <= low].sum() < 1e-9
+            assert mass[edges[:-1] >= high].sum() < 1e-9
+            mean = common.price_mean(0.3, l, 0.0)
+            truth = common.tn_pdf(mid, mean, low, high) * width
+>           assert 0.5 * np.abs(mass - truth / truth.sum()).sum() < 0.05
+E           AssertionError: assert (0.5 * np.float64(0.14423233937699292)) < 0.05
+E            +  where np.float64(0.14423233937699292) = <built-in method sum of numpy.ndarray object at 0x7f4ede11a850>()
+E            +    where <built-in method sum of numpy.ndarray object at 0x7f4ede11a850> = array([1.10915372e-003, 5.84457367e-003, 2.09623513e-003, 3.76258113e-003,\n       5.78271880e-003, 5.64796136e-003, 7....335e-146, 1.22455626e-158, 1.22452917e-170,\n       1.22450208e-182, 1.22447499e-194, 1.22444790e-206, 1.22442082e-218]).sum
+E            +      where array([1.10915372e-003, 5.84457367e-003, 2.09623513e-003, 3.76258113e-003,\n       5.78271880e-003, 5.64796136e-003, 7....335e-146, 1.22455626e-158, 1.22452917e-170,\n       1.22450208e-182, 1.22447499e-194, 1.22444790e-206, 1.22442082e-218]) = <ufunc 'absolute'>((array([2.90252389e-002, 2.83668549e-002, 2.90656684e-002, 3.02820059e-002,\n       3.18572319e-002, 3.30839824e-002, 3....335e-146, 1.22455626e-158, 1.22452917e-170,\n       1.22450208e-182, 1.22447499e-194, 1.22444790e-206, 1.22442082e-218]) - (array([0.02811156, 0.03445099, 0.03138011, 0.03428298, 0.03790352,\n       0.02762814, 0.04233784, 0.04208897, 0.042339...    0.        , 0.        , 0.        , 0.        , 0.        ,\n       0.        , 0.        , 0.        , 0.        ]) / np.float64(1.0070022699286159))))
+E            +        where <ufunc 'absolute'> = np.abs
+E            +        and   np.float64(1.0070022699286159) = <built-in method sum of numpy.ndarray object at 0x7f4ede2b0690>()
+E            +          where <built-in method sum of numpy.ndarray object at 0x7f4ede2b0690> = array([0.02811156, 0.03445099, 0.03138011, 0.03428298, 0.03790352,\n       0.02762814, 0.04233784, 0.04208897, 0.042339...    0.        , 0.        , 0.        , 0.        , 0.        ,\n       0.        , 0.        , 0.        , 0.        ]).sum
+
+tests/unit/test_mtp_pricing_design.py:401: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_mtp_boundaries_design.py::test_the_pinned_bounds_recompute[p3]
+FAILED tests/unit/test_mtp_pricing_design.py::test_the_declared_density_reads_the_declared_support
+2 failed, 67 passed in 166.65s (0:02:46)
+exit 1

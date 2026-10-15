@@ -86,3 +86,39 @@ Run the S2 screen before the S2 calibration pilot. Then record the winners in
 - The runner-manifest parity rows for `mtp_boundaries_runner.R` and `mtp_pricing_runner.R`.
 - Present at base: `test_harness_failures[lmtp_vector_adapter.R]` and the vector-mtp manifest
   and provenance-revision tests.
+
+## Design review dispositions (2026-10-15, `X40-design-review.md`)
+
+Worktree `/home/claude/x40-studies`, branch `x40-studies-local`. Probe logs are in
+`/tmp/claude-0/x40-study/` (`b1_jac.log`, `b1_pairs_alt.log`, `batch2.log`, `m1_density.log`,
+`m3_pairs.log`).
+
+| id | disposition | evidence |
+| --- | --- | --- |
+| B1 | fixed. p3 is `u - D(u - a)`, `D` a log-cosh warp of the gap to the top (`WARP = 0.6`, centre 1.6, width 0.8), strictly increasing on the line; inverse slope 0.63 to 2.5 over the assigned mass (1% to 99%). A first redesign, `u - sqrt(u (u - a))`, had an influence function with kurtosis 5,138 (top 10 of 200,000 draws held 32% of the variance), so it was dropped. The warp's bound is 0.503, max |IC| 4.7, kurtosis 15. The map alone does not make the control fail: under `WrongOutcome` (error U-shaped in the dose) the control read 0.07 own SD. The Jacobian pair reads `DoseBlindOutcome` (no `A2`, no `A2^2`): control 1.69 own SD, displacement 0.71 positive SD (MC SE 0.07), positive -0.01 (100 paired draws, `b1_final.log`). New contrast -0.025184762881319434 | `NECESSITY_OUTCOME`, pinned truth and bound |
+| B2 | fixed. `NOISE_SD` per arm from each arm's own spread; `arm_summary` and the tuning pilot report `noise_sd = NOISE_FACTOR * SD * sqrt(n)`, `NOISE_FACTOR = 1` (expected control ratio 0.707). Values provisional until the pilot | `test_each_noise_control_reads_its_own_arm` |
+| M1 | fixed study-side, **no library change**. `SplineHazard` reads the bin midpoint relative to the row's own support and fixes the hazard to 0 below `l_t` and 1 at the bin reaching `u_t`. Probe: zero mass below the support; SE 1.21x and 1.30x the oracle's on two draws (was about 2x). Optional library change, not made: truncate and renormalize a learned density to the declared `Support` in `src/cleverly/learners/density.py` (`fit_conditional_density` / `ConditionalDensity.density_at`), with a fast-tier witness | `test_the_declared_density_reads_the_declared_support` |
+| M2 | fixed. `pair_reading` standardizes each arm by its own SD; `PAIR_PILOT_DRAWS = 100` (S1), 200 (S2 pairs) | `mtp_study_tools.pair_reading` |
+| M3 | no redesign. 100 paired draws: branch control -0.69 own SD (positive -0.02), atom control 0.48 own SD (positive 0.11), power at R = 1,000: 1.00 and 1.00 (0.94 at one MC SE below the atom reading); equivalence power 0.97 for the atom positive | `m3_pairs.log` |
+| M4 | fixed. `SPLIT_CLASSIFIER = "boosted_depth4"` passed by argument; the declared exit (unregistered below power 0.90) stands | `pair_fits(..., classifier_name)` |
+| M5 | fixed. `pair_pilot` covers `dr_tau3`, `wrong_tau3`, `wrong_tau5` with both arms | CLI `pairs` |
+| M6 | fixed. `kernel_biases` by quadrature at n = 2,000. Dose quantile at Silverman: `f1` 1.86%, `f2` 1.79% (> 1%), so the rule declares `undersmoothed` (max 0.48%). Regression at Silverman: max 0.085%, `silverman` | `BANDWIDTH`, `test_the_kernel_bias_rule_picks_the_declared_bandwidth` |
+| M7 | fixed. `GATING_CELLS` per module (reviewer's list; S1 also `GATING_TRUTH`), `tools.gating_findings` applies the three-condition reading to committed tables | `test_the_gating_cells_are_published_and_hold_no_inadmissible_red` (both files) |
+| M8 | fixed. `QuadraticLogistic` standardizes its design and records `n_iter_` | `test_the_declared_quadratic_logistic_converges` |
+| m1 | fixed. Both R runners wrap `fit_plan` in `study_stage` | runners |
+| m2 | fixed. One `S2_REPLICATES`; `POOLED_LABELS` excludes `REPORTING_LABELS`; `pooled_replicates` takes a dict | `test_both_s2_records_read_one_r` |
+| m3 | fixed (text). Calibration cells are stated as calibration under a correct outcome | `mtp_pricing_properties` docstring |
+| m4 | fixed. Renamed `declared_hazard_default_bins_tau2__declared`, diagnostic stream | |
+| m5 | fixed. `chunk_lines = 256000L` | runners |
+| m6 | fixed. A `reporting` arm leaves the pool and runs at `PILOT_DRAWS` | `CALIBRATION_REPLICATES` |
+| m7 | deferred to the pilot: `calibration_pilot` reports `control_se_ratio` for both fold-average arms; no cheap design test exists without fold-average fits | |
+| m8 | open: re-run the design tests after the merge with remediation | |
+| n1 | noted in the `ratio_necessity` docstring: no coverage reading of the unit-ratio control | |
+| n2 | no change (the reviewer's answer: independent streams, budgeted) | |
+
+Commits (grouped by file, since several findings share a file): `caf78eb7` (m1, m5),
+`9ea850f6` (B1), `6ebd67d8` (M2, M3, M7, n1, S1), `f09621bc` (M1, M8), `5c199100` (B2, M4-M7,
+m2-m4, m6, S2). The S1 and S2 design tests pass (69, 2026-10-15). The provenance manifest
+tests still fail as expected (no manifests before step K). M1 needs no library change.
+Next: the pilots, cheap pairs first (`necessity`, `pairs`, `classifier_split`), then the S2
+screen and the calibration pilots.
