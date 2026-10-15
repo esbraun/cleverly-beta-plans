@@ -1,0 +1,3 @@
+run scratch: /home/claude/cleverly-beta-plans/_x46/dr_fix/smoke/lad/cleverly/runs/longitudinal-repeated-crossfit/220b272ea8ac
+cleverly-repeated-longitudinal/properties/rate_2000/800: reusing 3 checkpointed replicates
+rate_2000: 24 fits or rows in 4 s

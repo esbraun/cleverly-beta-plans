@@ -1,0 +1,61 @@
+                          rule                                           cell   pass  predictive
+                  primary bias                  law_d_ltmle/ey_regimen[never] 1.0000      1.0000
+                  primary bias                 law_d_ltmle/ey_regimen[always] 1.0000      1.0000
+                  primary bias            law_d_ltmle/ey_regimen[treat_if_l2] 1.0000      1.0000
+                  primary bias       law_d_ltmle/ate_regimen[always vs never] 1.0000      1.0000
+                  primary bias  law_d_ltmle/ate_regimen[treat_if_l2 vs never] 1.0000      0.9999
+                  primary bias        law_d_ltmle/rr_regimen[always vs never] 1.0000      1.0000
+                  primary bias                    law_d_sdr/ey_regimen[never] 1.0000      1.0000
+                  primary bias                   law_d_sdr/ey_regimen[always] 1.0000      1.0000
+                  primary bias              law_d_sdr/ey_regimen[treat_if_l2] 1.0000      1.0000
+                  primary bias         law_d_sdr/ate_regimen[always vs never] 1.0000      1.0000
+                  primary bias    law_d_sdr/ate_regimen[treat_if_l2 vs never] 1.0000      0.9999
+                  primary bias          law_d_sdr/rr_regimen[always vs never] 1.0000      1.0000
+                  primary bias               law_s/risk_regimen[always @ t=1] 1.0000      1.0000
+                  primary bias               law_s/risk_regimen[always @ t=2] 1.0000      1.0000
+                  primary bias               law_s/risk_regimen[always @ t=3] 1.0000      1.0000
+                  primary bias                law_s/risk_regimen[never @ t=1] 1.0000      1.0000
+                  primary bias                law_s/risk_regimen[never @ t=2] 1.0000      1.0000
+                  primary bias                law_s/risk_regimen[never @ t=3] 1.0000      1.0000
+                  primary bias       law_s/ate_regimen[always vs never @ t=1] 1.0000      1.0000
+                  primary bias       law_s/ate_regimen[always vs never @ t=2] 1.0000      1.0000
+                  primary bias       law_s/ate_regimen[always vs never @ t=3] 1.0000      1.0000
+                  primary bias                       law_c/ey_regimen[always] 1.0000      1.0000
+                  primary bias                        law_c/ey_regimen[never] 1.0000      1.0000
+                  primary bias             law_c/ate_regimen[always vs never] 1.0000      1.0000
+                  primary bias                 law_m/msm_regimen[(intercept)] 1.0000      1.0000
+                  primary bias                    law_m/msm_regimen[duration] 1.0000      1.0000
+                  primary bias                    law_i/ey_regimen[odds x0.5] 1.0000      1.0000
+                  primary bias               law_i/ey_regimen[natural course] 1.0000      1.0000
+                  primary bias                      law_i/ey_regimen[odds x2] 1.0000      1.0000
+                  primary bias law_i/ate_regimen[odds x0.5 vs natural course] 0.9993      0.9978
+                  primary bias   law_i/ate_regimen[odds x2 vs natural course] 0.9998      0.9990
+                   calibration                                 d_ltmle_static 0.9983      0.9248
+                   calibration                                d_ltmle_dynamic 0.9999      0.9693
+                   calibration                                   d_sdr_static 0.9983      0.9247
+                   calibration                                  d_sdr_dynamic 0.9999      0.9693
+                   calibration                                  i_contrast_x2 0.9980      0.8829
+                   calibration                                i_contrast_x0_5 0.9958      0.8625
+                   calibration                                  s_contrast_h2 0.9936      0.8889
+                   calibration                                       c_static 1.0000      0.9721
+                   calibration                                     m_duration 0.9985      0.9677
+            calibration family                            independent product 0.9825      0.5115
+                          band                                        d_ltmle 1.0000      1.0000
+            band control power                                        d_ltmle 1.0000      1.0000
+                          band                                          d_sdr 1.0000      1.0000
+            band control power                                          d_sdr 1.0000      1.0000
+                          band                                         i_ipsi 1.0000      0.9899
+            band control power                                         i_ipsi 1.0000      1.0000
+                          band                                        s_ltmle 1.0000      0.9998
+            band control power                                        s_ltmle 1.0000      1.0000
+                          band                                        c_ltmle 1.0000      0.9930
+            band control power                                        c_ltmle 1.0000      1.0000
+                          band                                        m_ltmle 1.0000      1.0000
+            band control power                                        m_ltmle 1.0000      1.0000
+              repeat_increment                                             h3 0.9998      0.9615
+repeat_increment control power                                             h3 1.0000      1.0000
+              repeat_stability                                 d_ltmle_static 1.0000      0.9999
+              repeat_stability                                d_ltmle_dynamic 1.0000      0.9994
+              repeat_stability                                   d_sdr_static 1.0000      0.9999
+              repeat_stability                                  d_sdr_dynamic 1.0000      0.9994
+              repeat_stability                                  i_contrast_x2 1.0000      1.0000

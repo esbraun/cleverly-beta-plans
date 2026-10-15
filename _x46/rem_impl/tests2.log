@@ -1,0 +1,53 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 15%]
+........................................................................ [ 30%]
+........................................................................ [ 45%]
+........................................................................ [ 61%]
+........................................................................ [ 76%]
+........................................................................ [ 91%]
+........................................                                 [100%]
+=============================== warnings summary ===============================
+tests/unit/test_repeated_outcome_container.py::test_w10_a_screened_constant_outcome_copy_does_not_refuse_the_design
+  /home/claude/cleverly-tmle/src/cleverly/longitudinal/data.py:582: UserWarning: dropped 1 constant or duplicated covariate(s): ['Y1']
+    built = cls._build(
+
+tests/unit/test_assessment_contract.py::test_multi_arm_simulated_confounding_capability_matches_direct_refusal
+  /home/claude/cleverly-tmle/src/cleverly/estimators/tmle.py:1192: PositivityWarning: 18.9% of units have an estimated treatment probability outside the truncation bounds [0.07177, 0.9282] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_assessment_contract.py::test_an_ambiguous_default_estimand_defers_and_runs_once_it_is_named[diagnostics-refute]
+  /home/claude/cleverly-tmle/src/cleverly/estimators/tmle.py:1326: PositivityWarning: 17.8% of units have an estimated treatment probability outside the truncation bounds [0.07177, 0.9282] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return estimator._fit_single(data, intermediate_value=intermediate_value)
+
+tests/unit/test_assessment_contract.py::test_an_ambiguous_default_estimand_defers_and_runs_once_it_is_named[diagnostics-refute]
+tests/unit/test_assessment_contract.py::test_an_ambiguous_default_estimand_defers_and_runs_once_it_is_named[diagnostics-refute]
+  /home/claude/cleverly-tmle/src/cleverly/estimators/tmle.py:1326: PositivityWarning: 20.6% of units have an estimated treatment probability outside the truncation bounds [0.07177, 0.9282] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return estimator._fit_single(data, intermediate_value=intermediate_value)
+
+tests/unit/test_assessment_contract.py::test_an_ambiguous_default_estimand_defers_and_runs_once_it_is_named[diagnostics-refute]
+  /home/claude/cleverly-tmle/src/cleverly/estimators/tmle.py:1326: PositivityWarning: 20.0% of units have an estimated treatment probability outside the truncation bounds [0.07177, 0.9282] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return estimator._fit_single(data, intermediate_value=intermediate_value)
+
+tests/unit/test_assessment_contract.py::test_an_ambiguous_default_estimand_defers_and_runs_once_it_is_named[diagnostics-refute]
+  /home/claude/cleverly-tmle/src/cleverly/estimators/tmle.py:1326: PositivityWarning: 22.8% of units have an estimated treatment probability outside the truncation bounds [0.07177, 0.9282] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return estimator._fit_single(data, intermediate_value=intermediate_value)
+
+tests/unit/test_assessment_contract.py::test_an_ambiguous_default_estimand_defers_and_runs_once_it_is_named[diagnostics-refute]
+  /home/claude/cleverly-tmle/src/cleverly/estimators/tmle.py:1326: PositivityWarning: 30.4% of units have an estimated treatment probability outside the truncation bounds [0.09262, 0.9074] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return estimator._fit_single(data, intermediate_value=intermediate_value)
+
+tests/unit/test_assessment_contract.py::test_an_ambiguous_default_estimand_defers_and_runs_once_it_is_named[diagnostics-refute]
+tests/unit/test_assessment_contract.py::test_an_ambiguous_default_estimand_defers_and_runs_once_it_is_named[diagnostics-refute]
+  /home/claude/cleverly-tmle/src/cleverly/estimators/tmle.py:1326: PositivityWarning: 32.0% of units have an estimated treatment probability outside the truncation bounds [0.09262, 0.9074] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return estimator._fit_single(data, intermediate_value=intermediate_value)
+
+tests/unit/test_assessment_contract.py::test_an_ambiguous_default_estimand_defers_and_runs_once_it_is_named[diagnostics-refute]
+tests/unit/test_assessment_contract.py::test_an_ambiguous_default_estimand_defers_and_runs_once_it_is_named[diagnostics-refute]
+  /home/claude/cleverly-tmle/src/cleverly/estimators/tmle.py:1326: PositivityWarning: 26.4% of units have an estimated treatment probability outside the truncation bounds [0.09262, 0.9074] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return estimator._fit_single(data, intermediate_value=intermediate_value)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+472 passed, 12 warnings in 28.54s
+exit 0

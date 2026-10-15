@@ -1,0 +1,243 @@
+                   set     scenario                                      name            reading      n  replicates  standardized_bias    mcse  se_ratio  coverage   share   value  value_se
+0               c@2000        law_c              ate_regimen[always vs never]             median   2000         500            -0.0448  0.0447    1.0757    0.9700  0.0287     NaN       NaN
+1               c@2000        law_c              ate_regimen[always vs never]             draw_0   2000         500            -0.0629  0.0447    1.0024    0.9560     NaN     NaN       NaN
+2               c@2000        law_c              ate_regimen[always vs never]          increment   2000         500                NaN     NaN       NaN       NaN  0.0045  0.0732    0.0180
+3               c@2000        law_c                        ey_regimen[always]             median   2000         500            -0.0480  0.0447    1.0623    0.9680  0.0273     NaN       NaN
+4               c@2000        law_c                        ey_regimen[always]             draw_0   2000         500            -0.0701  0.0447    1.0046    0.9680     NaN     NaN       NaN
+5               c@2000        law_c                        ey_regimen[always]          increment   2000         500                NaN     NaN       NaN       NaN  0.0007  0.0577    0.0143
+6               c@2000        law_c                         ey_regimen[never]             median   2000         500             0.0004  0.0447    1.0512    0.9700  0.0077     NaN       NaN
+7               c@2000        law_c                         ey_regimen[never]             draw_0   2000         500            -0.0050  0.0447    1.0375    0.9640     NaN     NaN       NaN
+8               c@2000        law_c                         ey_regimen[never]          increment   2000         500                NaN     NaN       NaN       NaN  0.0046  0.0137    0.0066
+9               c@8000        law_c              ate_regimen[always vs never]             median   8000        1600            -0.0274  0.0250    0.9911    0.9419  0.0050     NaN       NaN
+10              c@8000        law_c              ate_regimen[always vs never]             draw_0   8000        1600            -0.0292  0.0250    0.9831    0.9400     NaN     NaN       NaN
+11              c@8000        law_c              ate_regimen[always vs never]          increment   8000        1600                NaN     NaN       NaN       NaN  0.0026  0.0080    0.0027
+12              c@8000        law_c                        ey_regimen[always]             median   8000        1600            -0.0049  0.0250    0.9910    0.9519  0.0042     NaN       NaN
+13              c@8000        law_c                        ey_regimen[always]             draw_0   8000        1600            -0.0053  0.0250    0.9856    0.9512     NaN     NaN       NaN
+14              c@8000        law_c                        ey_regimen[always]          increment   8000        1600                NaN     NaN       NaN       NaN  0.0018  0.0054    0.0023
+15              c@8000        law_c                         ey_regimen[never]             median   8000        1600             0.0289  0.0250    1.0156    0.9519  0.0016     NaN       NaN
+16              c@8000        law_c                         ey_regimen[never]             draw_0   8000        1600             0.0312  0.0250    1.0110    0.9519     NaN     NaN       NaN
+17              c@8000        law_c                         ey_regimen[never]          increment   8000        1600                NaN     NaN       NaN       NaN  0.0010  0.0045    0.0017
+18              d@2000  law_d_ltmle              ate_regimen[always vs never]             median   2000         500             0.0237  0.0447    0.9904    0.9340  0.0188     NaN       NaN
+19              d@2000  law_d_ltmle              ate_regimen[always vs never]             draw_0   2000         500             0.0029  0.0447    0.9645    0.9280     NaN     NaN       NaN
+20              d@2000  law_d_ltmle              ate_regimen[always vs never]          increment   2000         500                NaN     NaN       NaN       NaN  0.0077  0.0260    0.0130
+21              d@2000  law_d_ltmle         ate_regimen[treat_if_l2 vs never]             median   2000         500             0.0096  0.0447    1.0073    0.9580  0.0115     NaN       NaN
+22              d@2000  law_d_ltmle         ate_regimen[treat_if_l2 vs never]             draw_0   2000         500            -0.0103  0.0447    0.9941    0.9540     NaN     NaN       NaN
+23              d@2000  law_d_ltmle         ate_regimen[treat_if_l2 vs never]          increment   2000         500                NaN     NaN       NaN       NaN  0.0036  0.0132    0.0081
+24              d@2000  law_d_ltmle                        ey_regimen[always]             median   2000         500             0.0038  0.0447    0.9854    0.9480  0.0232     NaN       NaN
+25              d@2000  law_d_ltmle                        ey_regimen[always]             draw_0   2000         500            -0.0140  0.0447    0.9545    0.9400     NaN     NaN       NaN
+26              d@2000  law_d_ltmle                        ey_regimen[always]          increment   2000         500                NaN     NaN       NaN       NaN  0.0079  0.0309    0.0148
+27              d@2000  law_d_ltmle                         ey_regimen[never]             median   2000         500            -0.0437  0.0447    1.0095    0.9620  0.0094     NaN       NaN
+28              d@2000  law_d_ltmle                         ey_regimen[never]             draw_0   2000         500            -0.0306  0.0447    1.0008    0.9560     NaN     NaN       NaN
+29              d@2000  law_d_ltmle                         ey_regimen[never]          increment   2000         500                NaN     NaN       NaN       NaN  0.0030  0.0087    0.0072
+30              d@2000  law_d_ltmle                   ey_regimen[treat_if_l2]             median   2000         500            -0.0447  0.0447    1.0380    0.9540  0.0045     NaN       NaN
+31              d@2000  law_d_ltmle                   ey_regimen[treat_if_l2]             draw_0   2000         500            -0.0462  0.0447    1.0381    0.9460     NaN     NaN       NaN
+32              d@2000  law_d_ltmle                   ey_regimen[treat_if_l2]          increment   2000         500                NaN     NaN       NaN       NaN  0.0024 -0.0002    0.0051
+33              d@2000  law_d_ltmle               rr_regimen[always vs never]             median   2000         500             0.0138  0.0447    0.9979    0.9440  0.0180     NaN       NaN
+34              d@2000    law_d_sdr              ate_regimen[always vs never]             median   2000         500             0.0240  0.0447    0.9911    0.9360  0.0201     NaN       NaN
+35              d@2000    law_d_sdr              ate_regimen[always vs never]             draw_0   2000         500             0.0038  0.0447    0.9617    0.9260     NaN     NaN       NaN
+36              d@2000    law_d_sdr              ate_regimen[always vs never]          increment   2000         500                NaN     NaN       NaN       NaN  0.0089  0.0293    0.0136
+37              d@2000    law_d_sdr         ate_regimen[treat_if_l2 vs never]             median   2000         500             0.0095  0.0447    1.0072    0.9580  0.0122     NaN       NaN
+38              d@2000    law_d_sdr         ate_regimen[treat_if_l2 vs never]             draw_0   2000         500            -0.0111  0.0447    0.9927    0.9520     NaN     NaN       NaN
+39              d@2000    law_d_sdr         ate_regimen[treat_if_l2 vs never]          increment   2000         500                NaN     NaN       NaN       NaN  0.0038  0.0145    0.0082
+40              d@2000    law_d_sdr                        ey_regimen[always]             median   2000         500             0.0041  0.0447    0.9858    0.9460  0.0250     NaN       NaN
+41              d@2000    law_d_sdr                        ey_regimen[always]             draw_0   2000         500            -0.0126  0.0447    0.9510    0.9420     NaN     NaN       NaN
+42              d@2000    law_d_sdr                        ey_regimen[always]          increment   2000         500                NaN     NaN       NaN       NaN  0.0094  0.0348    0.0149
+43              d@2000    law_d_sdr                         ey_regimen[never]             median   2000         500            -0.0435  0.0447    1.0094    0.9620  0.0099     NaN       NaN
+44              d@2000    law_d_sdr                         ey_regimen[never]             draw_0   2000         500            -0.0299  0.0447    0.9997    0.9560     NaN     NaN       NaN
+45              d@2000    law_d_sdr                         ey_regimen[never]          increment   2000         500                NaN     NaN       NaN       NaN  0.0032  0.0097    0.0074
+46              d@2000    law_d_sdr                   ey_regimen[treat_if_l2]             median   2000         500            -0.0447  0.0447    1.0381    0.9540  0.0047     NaN       NaN
+47              d@2000    law_d_sdr                   ey_regimen[treat_if_l2]             draw_0   2000         500            -0.0463  0.0447    1.0381    0.9460     NaN     NaN       NaN
+48              d@2000    law_d_sdr                   ey_regimen[treat_if_l2]          increment   2000         500                NaN     NaN       NaN       NaN  0.0024  0.0000    0.0052
+49              d@2000    law_d_sdr               rr_regimen[always vs never]             median   2000         500             0.0141  0.0447    0.9986    0.9440  0.0192     NaN       NaN
+50              d@8000  law_d_ltmle              ate_regimen[always vs never]             median   8000        2000            -0.0122  0.0224    1.0187    0.9540  0.0038     NaN       NaN
+51              d@8000  law_d_ltmle              ate_regimen[always vs never]             draw_0   8000        2000            -0.0100  0.0224    1.0112    0.9555     NaN     NaN       NaN
+52              d@8000  law_d_ltmle              ate_regimen[always vs never]          increment   8000        2000                NaN     NaN       NaN       NaN  0.0023  0.0076    0.0021
+53              d@8000  law_d_ltmle         ate_regimen[treat_if_l2 vs never]             median   8000        2000            -0.0583  0.0224    1.0107    0.9475  0.0025     NaN       NaN
+54              d@8000  law_d_ltmle         ate_regimen[treat_if_l2 vs never]             draw_0   8000        2000            -0.0555  0.0224    1.0049    0.9475     NaN     NaN       NaN
+55              d@8000  law_d_ltmle         ate_regimen[treat_if_l2 vs never]          increment   8000        2000                NaN     NaN       NaN       NaN  0.0013  0.0058    0.0018
+56              d@8000  law_d_ltmle                        ey_regimen[always]             median   8000        2000             0.0035  0.0224    1.0410    0.9555  0.0045     NaN       NaN
+57              d@8000  law_d_ltmle                        ey_regimen[always]             draw_0   8000        2000             0.0043  0.0224    1.0311    0.9515     NaN     NaN       NaN
+58              d@8000  law_d_ltmle                        ey_regimen[always]          increment   8000        2000                NaN     NaN       NaN       NaN  0.0027  0.0099    0.0024
+59              d@8000  law_d_ltmle                         ey_regimen[never]             median   8000        2000             0.0261  0.0224    1.0126    0.9445  0.0022     NaN       NaN
+60              d@8000  law_d_ltmle                         ey_regimen[never]             draw_0   8000        2000             0.0253  0.0224    1.0088    0.9470     NaN     NaN       NaN
+61              d@8000  law_d_ltmle                         ey_regimen[never]          increment   8000        2000                NaN     NaN       NaN       NaN  0.0013  0.0038    0.0015
+62              d@8000  law_d_ltmle                   ey_regimen[treat_if_l2]             median   8000        2000            -0.0228  0.0224    1.0026    0.9560  0.0012     NaN       NaN
+63              d@8000  law_d_ltmle                   ey_regimen[treat_if_l2]             draw_0   8000        2000            -0.0213  0.0224    1.0014    0.9550     NaN     NaN       NaN
+64              d@8000  law_d_ltmle                   ey_regimen[treat_if_l2]          increment   8000        2000                NaN     NaN       NaN       NaN  0.0007  0.0012    0.0012
+65              d@8000  law_d_ltmle               rr_regimen[always vs never]             median   8000        2000            -0.0189  0.0224    1.0158    0.9505  0.0036     NaN       NaN
+66              d@8000    law_d_sdr              ate_regimen[always vs never]             median   8000        2000            -0.0121  0.0224    1.0187    0.9540  0.0039     NaN       NaN
+67              d@8000    law_d_sdr              ate_regimen[always vs never]             draw_0   8000        2000            -0.0097  0.0224    1.0110    0.9555     NaN     NaN       NaN
+68              d@8000    law_d_sdr              ate_regimen[always vs never]          increment   8000        2000                NaN     NaN       NaN       NaN  0.0023  0.0077    0.0022
+69              d@8000    law_d_sdr         ate_regimen[treat_if_l2 vs never]             median   8000        2000            -0.0583  0.0224    1.0107    0.9475  0.0025     NaN       NaN
+70              d@8000    law_d_sdr         ate_regimen[treat_if_l2 vs never]             draw_0   8000        2000            -0.0555  0.0224    1.0048    0.9475     NaN     NaN       NaN
+71              d@8000    law_d_sdr         ate_regimen[treat_if_l2 vs never]          increment   8000        2000                NaN     NaN       NaN       NaN  0.0013  0.0059    0.0018
+72              d@8000    law_d_sdr                        ey_regimen[always]             median   8000        2000             0.0036  0.0224    1.0410    0.9555  0.0046     NaN       NaN
+73              d@8000    law_d_sdr                        ey_regimen[always]             draw_0   8000        2000             0.0046  0.0224    1.0309    0.9515     NaN     NaN       NaN
+74              d@8000    law_d_sdr                        ey_regimen[always]          increment   8000        2000                NaN     NaN       NaN       NaN  0.0028  0.0101    0.0025
+75              d@8000    law_d_sdr                         ey_regimen[never]             median   8000        2000             0.0261  0.0224    1.0125    0.9445  0.0023     NaN       NaN
+76              d@8000    law_d_sdr                         ey_regimen[never]             draw_0   8000        2000             0.0253  0.0224    1.0087    0.9470     NaN     NaN       NaN
+77              d@8000    law_d_sdr                         ey_regimen[never]          increment   8000        2000                NaN     NaN       NaN       NaN  0.0013  0.0038    0.0015
+78              d@8000    law_d_sdr                   ey_regimen[treat_if_l2]             median   8000        2000            -0.0228  0.0224    1.0026    0.9560  0.0012     NaN       NaN
+79              d@8000    law_d_sdr                   ey_regimen[treat_if_l2]             draw_0   8000        2000            -0.0213  0.0224    1.0014    0.9550     NaN     NaN       NaN
+80              d@8000    law_d_sdr                   ey_regimen[treat_if_l2]          increment   8000        2000                NaN     NaN       NaN       NaN  0.0007  0.0012    0.0012
+81              d@8000    law_d_sdr               rr_regimen[always vs never]             median   8000        2000            -0.0188  0.0224    1.0159    0.9505  0.0037     NaN       NaN
+82             i@40000        law_i  ate_regimen[odds x0.5 vs natural course]             median  40000         600            -0.1235  0.0408    1.0407    0.9533  0.0003     NaN       NaN
+83             i@40000        law_i  ate_regimen[odds x0.5 vs natural course]             draw_0  40000         600            -0.1247  0.0408    1.0415    0.9517     NaN     NaN       NaN
+84             i@40000        law_i  ate_regimen[odds x0.5 vs natural course]          increment  40000         600                NaN     NaN       NaN       NaN  0.0001 -0.0008    0.0010
+85             i@40000        law_i    ate_regimen[odds x2 vs natural course]             median  40000         600             0.1377  0.0408    1.0319    0.9533  0.0003     NaN       NaN
+86             i@40000        law_i    ate_regimen[odds x2 vs natural course]             draw_0  40000         600             0.1379  0.0408    1.0330    0.9550     NaN     NaN       NaN
+87             i@40000        law_i    ate_regimen[odds x2 vs natural course]          increment  40000         600                NaN     NaN       NaN       NaN  0.0002 -0.0011    0.0010
+88             i@40000        law_i                ey_regimen[natural course]             median  40000         600             0.0348  0.0408    1.0006    0.9517  0.0000     NaN       NaN
+89             i@40000        law_i                ey_regimen[natural course]             draw_0  40000         600             0.0348  0.0408    1.0006    0.9517     NaN     NaN       NaN
+90             i@40000        law_i                ey_regimen[natural course]          increment  40000         600                NaN     NaN       NaN       NaN -0.0000  0.0000    0.0000
+91             i@40000        law_i                     ey_regimen[odds x0.5]             median  40000         600            -0.0097  0.0408    1.0007    0.9517  0.0000     NaN       NaN
+92             i@40000        law_i                     ey_regimen[odds x0.5]             draw_0  40000         600            -0.0101  0.0408    1.0011    0.9500     NaN     NaN       NaN
+93             i@40000        law_i                     ey_regimen[odds x0.5]          increment  40000         600                NaN     NaN       NaN       NaN  0.0000 -0.0004    0.0004
+94             i@40000        law_i                       ey_regimen[odds x2]             median  40000         600             0.0882  0.0408    1.0024    0.9483  0.0000     NaN       NaN
+95             i@40000        law_i                       ey_regimen[odds x2]             draw_0  40000         600             0.0882  0.0408    1.0019    0.9483     NaN     NaN       NaN
+96             i@40000        law_i                       ey_regimen[odds x2]          increment  40000         600                NaN     NaN       NaN       NaN  0.0000  0.0005    0.0004
+97             i@70000        law_i  ate_regimen[odds x0.5 vs natural course]             median  70000         100            -0.0641  0.1000    0.9787    0.9500  0.0001     NaN       NaN
+98             i@70000        law_i  ate_regimen[odds x0.5 vs natural course]             draw_0  70000         100            -0.0657  0.1000    0.9797    0.9500     NaN     NaN       NaN
+99             i@70000        law_i  ate_regimen[odds x0.5 vs natural course]          increment  70000         100                NaN     NaN       NaN       NaN  0.0001 -0.0010    0.0016
+100            i@70000        law_i    ate_regimen[odds x2 vs natural course]             median  70000         100             0.0786  0.1000    0.9561    0.9600  0.0002     NaN       NaN
+101            i@70000        law_i    ate_regimen[odds x2 vs natural course]             draw_0  70000         100             0.0779  0.1000    0.9566    0.9600     NaN     NaN       NaN
+102            i@70000        law_i    ate_regimen[odds x2 vs natural course]          increment  70000         100                NaN     NaN       NaN       NaN  0.0001 -0.0005    0.0017
+103            i@70000        law_i                ey_regimen[natural course]             median  70000         100            -0.0395  0.1000    0.9457    0.9200  0.0000     NaN       NaN
+104            i@70000        law_i                ey_regimen[natural course]             draw_0  70000         100            -0.0395  0.1000    0.9457    0.9200     NaN     NaN       NaN
+105            i@70000        law_i                ey_regimen[natural course]          increment  70000         100                NaN     NaN       NaN       NaN  0.0000  0.0000    0.0000
+106            i@70000        law_i                     ey_regimen[odds x0.5]             median  70000         100            -0.0638  0.1000    0.9419    0.9400  0.0000     NaN       NaN
+107            i@70000        law_i                     ey_regimen[odds x0.5]             draw_0  70000         100            -0.0643  0.1000    0.9413    0.9400     NaN     NaN       NaN
+108            i@70000        law_i                     ey_regimen[odds x0.5]          increment  70000         100                NaN     NaN       NaN       NaN  0.0000  0.0006    0.0007
+109            i@70000        law_i                       ey_regimen[odds x2]             median  70000         100            -0.0090  0.1000    0.9519    0.9300  0.0000     NaN       NaN
+110            i@70000        law_i                       ey_regimen[odds x2]             draw_0  70000         100            -0.0093  0.1000    0.9521    0.9300     NaN     NaN       NaN
+111            i@70000        law_i                       ey_regimen[odds x2]          increment  70000         100                NaN     NaN       NaN       NaN  0.0000 -0.0002    0.0006
+112            i@80000        law_i  ate_regimen[odds x0.5 vs natural course]             median  80000        1200            -0.0769  0.0289    0.9764    0.9467  0.0001     NaN       NaN
+113            i@80000        law_i  ate_regimen[odds x0.5 vs natural course]             draw_0  80000        1200            -0.0764  0.0289    0.9758    0.9483     NaN     NaN       NaN
+114            i@80000        law_i  ate_regimen[odds x0.5 vs natural course]          increment  80000        1200                NaN     NaN       NaN       NaN  0.0001  0.0007    0.0005
+115            i@80000        law_i    ate_regimen[odds x2 vs natural course]             median  80000        1200             0.0672  0.0289    0.9787    0.9467  0.0001     NaN       NaN
+116            i@80000        law_i    ate_regimen[odds x2 vs natural course]             draw_0  80000        1200             0.0672  0.0289    0.9788    0.9458     NaN     NaN       NaN
+117            i@80000        law_i    ate_regimen[odds x2 vs natural course]          increment  80000        1200                NaN     NaN       NaN       NaN  0.0001 -0.0001    0.0005
+118            i@80000        law_i                ey_regimen[natural course]             median  80000        1200             0.0078  0.0289    1.0007    0.9458  0.0000     NaN       NaN
+119            i@80000        law_i                ey_regimen[natural course]             draw_0  80000        1200             0.0078  0.0289    1.0007    0.9458     NaN     NaN       NaN
+120            i@80000        law_i                ey_regimen[natural course]          increment  80000        1200                NaN     NaN       NaN       NaN  0.0000  0.0000    0.0000
+121            i@80000        law_i                     ey_regimen[odds x0.5]             median  80000        1200            -0.0221  0.0289    0.9996    0.9450  0.0000     NaN       NaN
+122            i@80000        law_i                     ey_regimen[odds x0.5]             draw_0  80000        1200            -0.0219  0.0289    0.9996    0.9450     NaN     NaN       NaN
+123            i@80000        law_i                     ey_regimen[odds x0.5]          increment  80000        1200                NaN     NaN       NaN       NaN  0.0000 -0.0000    0.0002
+124            i@80000        law_i                       ey_regimen[odds x2]             median  80000        1200             0.0351  0.0289    1.0001    0.9508  0.0000     NaN       NaN
+125            i@80000        law_i                       ey_regimen[odds x2]             draw_0  80000        1200             0.0351  0.0289    1.0002    0.9508     NaN     NaN       NaN
+126            i@80000        law_i                       ey_regimen[odds x2]          increment  80000        1200                NaN     NaN       NaN       NaN  0.0000 -0.0001    0.0002
+127             m@2000        law_m                  msm_regimen[(intercept)]             median   2000         500            -0.0076  0.0447    1.0061    0.9460  0.0108     NaN       NaN
+128             m@2000        law_m                  msm_regimen[(intercept)]             draw_0   2000         500            -0.0070  0.0447    0.9790    0.9400     NaN     NaN       NaN
+129             m@2000        law_m                  msm_regimen[(intercept)]          increment   2000         500                NaN     NaN       NaN       NaN  0.0052  0.0271    0.0068
+130             m@2000        law_m                     msm_regimen[duration]             median   2000         500            -0.0099  0.0447    1.1254    0.9680  0.0175     NaN       NaN
+131             m@2000        law_m                     msm_regimen[duration]             draw_0   2000         500            -0.0126  0.0447    1.0655    0.9680     NaN     NaN       NaN
+132             m@2000        law_m                     msm_regimen[duration]          increment   2000         500                NaN     NaN       NaN       NaN  0.0061  0.0599    0.0121
+133             m@8000        law_m                  msm_regimen[(intercept)]             median   8000        4000             0.0235  0.0158    0.9985    0.9510  0.0020     NaN       NaN
+134             m@8000        law_m                  msm_regimen[(intercept)]             draw_0   8000        4000             0.0221  0.0158    0.9946    0.9508     NaN     NaN       NaN
+135             m@8000        law_m                  msm_regimen[(intercept)]          increment   8000        4000                NaN     NaN       NaN       NaN  0.0013  0.0039    0.0011
+136             m@8000        law_m                     msm_regimen[duration]             median   8000        4000            -0.0055  0.0158    1.0184    0.9555  0.0037     NaN       NaN
+137             m@8000        law_m                     msm_regimen[duration]             draw_0   8000        4000            -0.0069  0.0158    1.0120    0.9545     NaN     NaN       NaN
+138             m@8000        law_m                     msm_regimen[duration]          increment   8000        4000                NaN     NaN       NaN       NaN  0.0024  0.0064    0.0014
+139             s@2000        law_s        ate_regimen[always vs never @ t=1]             median   2000         500            -0.0082  0.0447    0.9924    0.9460  0.0008     NaN       NaN
+140             s@2000        law_s        ate_regimen[always vs never @ t=1]             draw_0   2000         500            -0.0108  0.0447    0.9909    0.9460     NaN     NaN       NaN
+141             s@2000        law_s        ate_regimen[always vs never @ t=1]          increment   2000         500                NaN     NaN       NaN       NaN  0.0003  0.0015    0.0020
+142             s@2000        law_s        ate_regimen[always vs never @ t=2]             median   2000         500            -0.0116  0.0447    0.9964    0.9480  0.0038     NaN       NaN
+143             s@2000        law_s        ate_regimen[always vs never @ t=2]             draw_0   2000         500            -0.0085  0.0447    0.9912    0.9480     NaN     NaN       NaN
+144             s@2000        law_s        ate_regimen[always vs never @ t=2]          increment   2000         500                NaN     NaN       NaN       NaN  0.0014  0.0052    0.0049
+145             s@2000        law_s        ate_regimen[always vs never @ t=3]             median   2000         500            -0.0207  0.0447    1.0250    0.9460  0.0317     NaN       NaN
+146             s@2000        law_s        ate_regimen[always vs never @ t=3]             draw_0   2000         500            -0.0419  0.0447    0.9685    0.9380     NaN     NaN       NaN
+147             s@2000        law_s        ate_regimen[always vs never @ t=3]          increment   2000         500                NaN     NaN       NaN       NaN  0.0134  0.0565    0.0225
+148             s@2000        law_s                risk_regimen[always @ t=1]             median   2000         500            -0.0106  0.0447    1.0233    0.9440  0.0012     NaN       NaN
+149             s@2000        law_s                risk_regimen[always @ t=1]             draw_0   2000         500            -0.0148  0.0447    1.0230    0.9420     NaN     NaN       NaN
+150             s@2000        law_s                risk_regimen[always @ t=1]          increment   2000         500                NaN     NaN       NaN       NaN  0.0004  0.0003    0.0024
+151             s@2000        law_s                risk_regimen[always @ t=2]             median   2000         500             0.0426  0.0447    1.0158    0.9560  0.0045     NaN       NaN
+152             s@2000        law_s                risk_regimen[always @ t=2]             draw_0   2000         500             0.0488  0.0447    1.0072    0.9520     NaN     NaN       NaN
+153             s@2000        law_s                risk_regimen[always @ t=2]          increment   2000         500                NaN     NaN       NaN       NaN  0.0014  0.0086    0.0055
+154             s@2000        law_s                risk_regimen[always @ t=3]             median   2000         500             0.0683  0.0447    1.0517    0.9500  0.0347     NaN       NaN
+155             s@2000        law_s                risk_regimen[always @ t=3]             draw_0   2000         500             0.0151  0.0447    0.9880    0.9500     NaN     NaN       NaN
+156             s@2000        law_s                risk_regimen[always @ t=3]          increment   2000         500                NaN     NaN       NaN       NaN  0.0062  0.0638    0.0248
+157             s@2000        law_s                 risk_regimen[never @ t=1]             median   2000         500             0.0003  0.0447    0.9633    0.9320  0.0003     NaN       NaN
+158             s@2000        law_s                 risk_regimen[never @ t=1]             draw_0   2000         500            -0.0007  0.0447    0.9627    0.9320     NaN     NaN       NaN
+159             s@2000        law_s                 risk_regimen[never @ t=1]          increment   2000         500                NaN     NaN       NaN       NaN  0.0001  0.0006    0.0012
+160             s@2000        law_s                 risk_regimen[never @ t=2]             median   2000         500             0.0749  0.0447    1.0254    0.9620  0.0021     NaN       NaN
+161             s@2000        law_s                 risk_regimen[never @ t=2]             draw_0   2000         500             0.0791  0.0447    1.0237    0.9620     NaN     NaN       NaN
+162             s@2000        law_s                 risk_regimen[never @ t=2]          increment   2000         500                NaN     NaN       NaN       NaN  0.0009  0.0017    0.0036
+163             s@2000        law_s                 risk_regimen[never @ t=3]             median   2000         500             0.1175  0.0447    1.0258    0.9600  0.0203     NaN       NaN
+164             s@2000        law_s                 risk_regimen[never @ t=3]             draw_0   2000         500             0.0914  0.0447    0.9806    0.9500     NaN     NaN       NaN
+165             s@2000        law_s                 risk_regimen[never @ t=3]          increment   2000         500                NaN     NaN       NaN       NaN  0.0082  0.0452    0.0124
+166             s@8000        law_s        ate_regimen[always vs never @ t=1]             median   8000        2000            -0.0067  0.0224    1.0003    0.9525  0.0002     NaN       NaN
+167             s@8000        law_s        ate_regimen[always vs never @ t=1]             draw_0   8000        2000            -0.0069  0.0224    1.0005    0.9530     NaN     NaN       NaN
+168             s@8000        law_s        ate_regimen[always vs never @ t=1]          increment   8000        2000                NaN     NaN       NaN       NaN  0.0001 -0.0002    0.0005
+169             s@8000        law_s        ate_regimen[always vs never @ t=2]             median   8000        2000            -0.0159  0.0224    1.0227    0.9555  0.0008     NaN       NaN
+170             s@8000        law_s        ate_regimen[always vs never @ t=2]             draw_0   8000        2000            -0.0156  0.0224    1.0213    0.9565     NaN     NaN       NaN
+171             s@8000        law_s        ate_regimen[always vs never @ t=2]          increment   8000        2000                NaN     NaN       NaN       NaN  0.0005  0.0014    0.0010
+172             s@8000        law_s        ate_regimen[always vs never @ t=3]             median   8000        2000             0.0209  0.0224    1.0211    0.9510  0.0077     NaN       NaN
+173             s@8000        law_s        ate_regimen[always vs never @ t=3]             draw_0   8000        2000             0.0170  0.0224    1.0046    0.9515     NaN     NaN       NaN
+174             s@8000        law_s        ate_regimen[always vs never @ t=3]          increment   8000        2000                NaN     NaN       NaN       NaN  0.0025  0.0165    0.0038
+175             s@8000        law_s                risk_regimen[always @ t=1]             median   8000        2000             0.0054  0.0224    1.0039    0.9450  0.0003     NaN       NaN
+176             s@8000        law_s                risk_regimen[always @ t=1]             draw_0   8000        2000             0.0052  0.0224    1.0042    0.9450     NaN     NaN       NaN
+177             s@8000        law_s                risk_regimen[always @ t=1]          increment   8000        2000                NaN     NaN       NaN       NaN  0.0001 -0.0002    0.0006
+178             s@8000        law_s                risk_regimen[always @ t=2]             median   8000        2000            -0.0169  0.0224    1.0260    0.9585  0.0010     NaN       NaN
+179             s@8000        law_s                risk_regimen[always @ t=2]             draw_0   8000        2000            -0.0164  0.0224    1.0248    0.9595     NaN     NaN       NaN
+180             s@8000        law_s                risk_regimen[always @ t=2]          increment   8000        2000                NaN     NaN       NaN       NaN  0.0006  0.0012    0.0011
+181             s@8000        law_s                risk_regimen[always @ t=3]             median   8000        2000             0.0015  0.0224    1.0227    0.9510  0.0094     NaN       NaN
+182             s@8000        law_s                risk_regimen[always @ t=3]             draw_0   8000        2000            -0.0015  0.0224    1.0026    0.9500     NaN     NaN       NaN
+183             s@8000        law_s                risk_regimen[always @ t=3]          increment   8000        2000                NaN     NaN       NaN       NaN  0.0022  0.0201    0.0049
+184             s@8000        law_s                 risk_regimen[never @ t=1]             median   8000        2000             0.0175  0.0224    0.9816    0.9455  0.0001     NaN       NaN
+185             s@8000        law_s                 risk_regimen[never @ t=1]             draw_0   8000        2000             0.0173  0.0224    0.9822    0.9455     NaN     NaN       NaN
+186             s@8000        law_s                 risk_regimen[never @ t=1]          increment   8000        2000                NaN     NaN       NaN       NaN  0.0000 -0.0006    0.0003
+187             s@8000        law_s                 risk_regimen[never @ t=2]             median   8000        2000             0.0050  0.0224    0.9738    0.9410  0.0005     NaN       NaN
+188             s@8000        law_s                 risk_regimen[never @ t=2]             draw_0   8000        2000             0.0041  0.0224    0.9729    0.9410     NaN     NaN       NaN
+189             s@8000        law_s                 risk_regimen[never @ t=2]          increment   8000        2000                NaN     NaN       NaN       NaN  0.0003  0.0009    0.0007
+190             s@8000        law_s                 risk_regimen[never @ t=3]             median   8000        2000            -0.0301  0.0224    0.9983    0.9495  0.0034     NaN       NaN
+191             s@8000        law_s                 risk_regimen[never @ t=3]             draw_0   8000        2000            -0.0290  0.0224    0.9946    0.9485     NaN     NaN       NaN
+192             s@8000        law_s                 risk_regimen[never @ t=3]          increment   8000        2000                NaN     NaN       NaN       NaN  0.0018  0.0037    0.0018
+193             c@2000        law_c                                      band       band_covered   2000         500                NaN     NaN       NaN       NaN     NaN  0.9720    0.0074
+194             c@2000        law_c                                      band  pointwise_covered   2000         500                NaN     NaN       NaN       NaN     NaN  0.9220    0.0120
+195             c@8000        law_c                                      band       band_covered   8000        1600                NaN     NaN       NaN       NaN     NaN  0.9450    0.0057
+196             c@8000        law_c                                      band  pointwise_covered   8000        1600                NaN     NaN       NaN       NaN     NaN  0.8806    0.0081
+197             d@2000  law_d_ltmle                                      band       band_covered   2000         500                NaN     NaN       NaN       NaN     NaN  0.9580    0.0090
+198             d@2000  law_d_ltmle                                      band  pointwise_covered   2000         500                NaN     NaN       NaN       NaN     NaN  0.8260    0.0170
+199             d@2000    law_d_sdr                                      band       band_covered   2000         500                NaN     NaN       NaN       NaN     NaN  0.9560    0.0092
+200             d@2000    law_d_sdr                                      band  pointwise_covered   2000         500                NaN     NaN       NaN       NaN     NaN  0.8240    0.0170
+201             d@8000  law_d_ltmle                                      band       band_covered   8000        2000                NaN     NaN       NaN       NaN     NaN  0.9525    0.0048
+202             d@8000  law_d_ltmle                                      band  pointwise_covered   8000        2000                NaN     NaN       NaN       NaN     NaN  0.8265    0.0085
+203             d@8000    law_d_sdr                                      band       band_covered   8000        2000                NaN     NaN       NaN       NaN     NaN  0.9525    0.0048
+204             d@8000    law_d_sdr                                      band  pointwise_covered   8000        2000                NaN     NaN       NaN       NaN     NaN  0.8265    0.0085
+205            i@40000        law_i                                      band       band_covered  40000         600                NaN     NaN       NaN       NaN     NaN  0.9517    0.0088
+206            i@40000        law_i                                      band  pointwise_covered  40000         600                NaN     NaN       NaN       NaN     NaN  0.8583    0.0142
+207            i@70000        law_i                                      band       band_covered  70000         100                NaN     NaN       NaN       NaN     NaN  0.9600    0.0197
+208            i@70000        law_i                                      band  pointwise_covered  70000         100                NaN     NaN       NaN       NaN     NaN  0.8400    0.0368
+209            i@80000        law_i                                      band       band_covered  80000        1200                NaN     NaN       NaN       NaN     NaN  0.9458    0.0065
+210            i@80000        law_i                                      band  pointwise_covered  80000        1200                NaN     NaN       NaN       NaN     NaN  0.8583    0.0101
+211             m@2000        law_m                                      band       band_covered   2000         500                NaN     NaN       NaN       NaN     NaN  0.9540    0.0094
+212             m@2000        law_m                                      band  pointwise_covered   2000         500                NaN     NaN       NaN       NaN     NaN  0.9160    0.0124
+213             m@8000        law_m                                      band       band_covered   8000        4000                NaN     NaN       NaN       NaN     NaN  0.9505    0.0034
+214             m@8000        law_m                                      band  pointwise_covered   8000        4000                NaN     NaN       NaN       NaN     NaN  0.9075    0.0046
+215             s@2000        law_s                                      band       band_covered   2000         500                NaN     NaN       NaN       NaN     NaN  0.9340    0.0111
+216             s@2000        law_s                                      band  pointwise_covered   2000         500                NaN     NaN       NaN       NaN     NaN  0.7160    0.0202
+217             s@8000        law_s                                      band       band_covered   8000        2000                NaN     NaN       NaN       NaN     NaN  0.9500    0.0049
+218             s@8000        law_s                                      band  pointwise_covered   8000        2000                NaN     NaN       NaN       NaN     NaN  0.7160    0.0101
+219        stability_d  law_d_ltmle              ate_regimen[always vs never]          stability   8000         120                NaN     NaN       NaN       NaN  0.0033  0.6175    0.0669
+220        stability_d  law_d_ltmle         ate_regimen[treat_if_l2 vs never]          stability   8000         120                NaN     NaN       NaN       NaN  0.0010  0.7154    0.0554
+221        stability_d    law_d_sdr              ate_regimen[always vs never]          stability   8000         120                NaN     NaN       NaN       NaN  0.0033  0.6168    0.0688
+222        stability_d    law_d_sdr         ate_regimen[treat_if_l2 vs never]          stability   8000         120                NaN     NaN       NaN       NaN  0.0010  0.7149    0.0567
+223        stability_i        law_i    ate_regimen[odds x2 vs natural course]          stability  40000         120                NaN     NaN       NaN       NaN  0.0001  0.6198    0.0439
+224        stability_i        law_i                ey_regimen[natural course]          stability  40000         120                NaN     NaN       NaN       NaN  0.0000  1.0000    0.0000
+225  stability_i@80000        law_i    ate_regimen[odds x2 vs natural course]          stability  80000         120                NaN     NaN       NaN       NaN  0.0001  0.7285    0.0447
+226  stability_i@80000        law_i                ey_regimen[natural course]          stability  80000         120                NaN     NaN       NaN       NaN  0.0000  0.7135    0.0822
+                          mean  count
+set     scenario                     
+c@2000  law_c         0.302360   1500
+c@8000  law_c         0.968599   4800
+d@2000  law_d_ltmle   0.199350   3000
+        law_d_sdr     0.373231   3000
+d@8000  law_d_ltmle   0.613710  12000
+        law_d_sdr     1.245703  12000
+i@40000 law_i        19.370976   3000
+i@70000 law_i        35.824048    500
+i@80000 law_i        39.926205   6000
+m@2000  law_m         0.234772   1000
+m@8000  law_m         0.688312   8000
+s@2000  law_s         0.372588   4500
+s@8000  law_s         1.201407  18000
