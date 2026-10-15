@@ -22,6 +22,17 @@
       "numpy": "2.5.4",
       "threads": "OMP/OPENBLAS/MKL = 1",
       "note": "origin/main a80087b (RM42a #303 merged); same sha256 as 8041f32: RM42a moves refusal texts and codes, no pinned number"
+    },
+    "5a8b31c7e98d98df268f78dd29e0cf6c52c5c722": {
+      "pins_sha256": "359b865691fd5e1e35f1d4cc3231124fc04d0d16f2ecfcf6bd4dc002c56d8758",
+      "entries": 87,
+      "seconds": 86.0,
+      "runs_identical": 2,
+      "cleverly_file": "/tmp/claude-0/x22-base/src/cleverly/__init__.py",
+      "python": "3.13.16",
+      "numpy": "2.5.4",
+      "threads": "OMP/OPENBLAS/MKL = 1",
+      "note": "origin/main 5a8b31c7 (X16 #308 and X41 #309 merged); the sha256 moves because main adds two pinned entries (study:canonical-ctmle-sequences, study:sequential-baselines). The 85 earlier entries are unchanged (compare base3 base4 lists only those two as only in B)"
     }
   }
 }

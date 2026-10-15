@@ -706,3 +706,110 @@ directory is deleted.
    (`K x folds` entries); `_aggregate_learner_info` averages entries, so readers are unchanged.
 7. Commit trailer: the Sonnet 5.5 line from the session attribution reminder.
 8. The full unit run excludes `test_method_evidence.py`; docs (G12, G13) are not written here.
+
+## M3. Merge of `origin/main` 5a8b31c7 (X16 #308, X41 #309) and re-baseline
+
+**The base of every A side and every pin is now `5a8b31c7e98d98df268f78dd29e0cf6c52c5c722`** (worktree
+`/tmp/claude-0/x22-base`, detached there). This supersedes the `37873ba5` base of M2. The merge commit is
+`809ba464` on `claude/project-thread-l5rmbi`, pushed (after G9a, `aae0ee33`).
+
+Conflicts, both kept on both sides: `estimators/ctmle.py` (the `_nuisance` import union) and
+`longitudinal/estimator.py` (the recipe and recursion fields). No judgment call.
+
+One semantic break that git did not flag, fixed in `43116ec1`: X41's `_BaselineMethod.estimator_kwargs`
+(`GComputationMethod`, `IPWMethod`) refused and dropped only `alpha`, `max_iter` and `tol`. X22 G3a added
+`stopping`, `step_bound`, `step_search` and `iterate` to `Targeting`, so a default baseline method passed them to an
+engine whose `SDR_REFUSED_SETTINGS` refuses them. 22 `test_capability_row_predicates.py` /
+`test_capability_row_sweep.py` cases failed on the merge (the base passes them). The baseline methods now treat the four
+settings as `SDRMethod` and `IPSIMethod` do (a non-default value raises `baseline_no_fluctuation_refusal(name)`, the
+default is not passed on). `test_sequential_baselines_study.py` gained three parametrized rows (`stopping`, `step_bound`,
+`iterate`; `step_search=False` alone is refused by `Targeting` itself).
+
+| item | value |
+| --- | --- |
+| pins at the base | `/tmp/claude-0/x22-pins/base4`, two parallel runs byte-identical (`base4b`, deleted), `compare --same-source` exit 0, without the flag exit 2 |
+| `pins.json` sha256 | `359b865691fd5e1e35f1d4cc3231124fc04d0d16f2ecfcf6bd4dc002c56d8758` (87 entries, 0 failures, 86.0 s) |
+| change from `base3` | main adds two entries (`study:canonical-ctmle-sequences`, `study:sequential-baselines`); the 85 earlier entries are equal (`compare --same-source base3 base4` lists only those two as only in B) |
+| pins gate, merge commit alone | worktree at `809ba464`, `compare base4 m3` **exit 0**, 0 differing leaves over 87 entries |
+| replay A4 (base worktree) | `/tmp/claude-0/x22-replay/A4`, exit 0, 433 s, 71 studies (X16 and X41 add two), `errors: {}` |
+| replay AA4 (same) | exit 0, 854 s (run beside the unit suite); `compare A4 AA4 --rtol 0` exit 2 (one source), with `--same-source` exit 0 |
+
+`_x22_baseline_pins.hashes.json` gained the `5a8b31c7` entry. Deleted: `base3`, `A3`, `AA3`, `AA4`, `base4b`, the old group
+pin directories. The brief's gate paths name `base4` and `A4`.
+
+## G9a - treatment-mechanism covariates for the point mechanism (aae0ee33, pushed)
+
+New module `src/cleverly/data/treatment_covariates.py` holds the pinned `RESTRICTION_TEMPLATE` (byte-equal to the plan
+text), `treatment_mechanism_restriction`, `check_treatment_covariates` (R-h1, R-h6) and `known_and_restricted` (R-h4).
+`CausalData.treatment_covariate_names` (None means every covariate, normalised when the declaration equals the whole
+design), `mechanism_covariate_names`, `mechanism_covariates` (one zero column when empty), `treatment_adjustment_sources`,
+`with_treatment_covariates`. `PointTreatment(treatment_adjustment=)`, `prepare`, `_check_prepared`,
+`TMLE.fit(treatment_covariates=)`, the pinned text in `Identification.model_restrictions`, and a data-derived
+`model restrictions:` line in `TMLEResult.summary` for a fit without a study. Mechanism sites that read the accessor:
+the dose density, the classifier and screening, `retained`/`_retained_covariates`, `fit_inner_designs`, the evaluation
+companion (`_check_companion` compares the field) and `evaluate_by_classifier`. Full set kept at treatment and outcome
+observation, missingness, the outcome regression, rule evaluation.
+
+Refusals: R-h1 and R-h6 (`DataError`, texts as the plan), R-h4 (`DataError`), R-h3 (`CapabilityError`,
+`DIFFERENT_ESTIMAND`, in `_check_incremental`). Data copies: `with_known_mechanism` refuses a restricted object,
+`without_covariates` intersects the field.
+
+Tests: `tests/unit/test_treatment_covariates.py`, 46 tests; helpers in `_known_mechanism_support.py`
+(`CellMeanClassifier`, `RawScaleOutcome`, `instrument_frame`, `instrument_mechanism`). A spy learner sees exactly Wg at
+every site (a mutation per site fails; the companion site needed its own test). I-2.6.5 witnesses: exact law
+(m = 64, 1,024 rows, `P_n = P_0`), `q_bounds=(0, 1)`, raw-scale stub, cell-mean classifier; the arm-1 error equals the
+linear formula (-1/75) and the logistic formula (-0.0138815) to 1e-10, is nonzero, vanishes in both controls, and the
+mutation that fits g on the full set fails.
+
+Gates: ruff format and check clean; mypy clean on the touched modules; `tests/unit` minus `test_method_evidence.py`
+16775 passed, 1 skipped; pins `compare base3 g9a` **exit 0**, 0 differing leaves over 85 entries (sha256 `d8965a45...`).
+No replay gate (the closing tests of G9a do not name one).
+
+## G9b - treatment-mechanism covariates for the collaborative fits (ff056732, pushed)
+
+Commits on `claude/project-thread-l5rmbi`: `809ba464` (M3 merge), `43116ec1` (baseline methods, see M3), `ff056732`
+(G9b).
+
+- C-TMLE pool: `_forward_path`, `_ordering` (logistic and partial-correlation preorders, explicit `ordering=`),
+  `_configured_for_refit`, X16's `_lasso_propensities` (design, default penalty grid, active names) and
+  `indexed_propensities` (declared learners and the terminal candidate) read `mechanism_covariate_names` /
+  `mechanism_covariates`. The outcome regression keeps the full set. `declares_no_selection` takes the pool as its
+  fourth argument. `CTMLESelection.covariates` is the pool and the new field `restricted_pool` is set only when the design
+  declares a subset; `summary()` prints `collaborative candidate pool: {Wg}` after the criterion line.
+- Admitted fits: a `discrete` candidate equal to Wg and X16's empty-`learners` fit take the `TMLE` status through
+  `declares_no_selection`; every collaborative fit on the design prints the pinned restriction text.
+- DRTMLE line: pinned in `treatment_covariates.DRTMLE_LINE_TEMPLATE` (byte-equal to the plan), printed by
+  `TMLEResult.summary` after `reduced.describe()`.
+- OVB: `omitted_variable_bounds` Notes state that the bound reads the restriction. A plain TMLE fit with Wg is admitted
+  and its summary carries the text (test). The guard still refuses every collaborative fit, including the no-selection
+  ones, with the X16 "selects nothing" sentence; that sentence now compares with the pool.
+- R-h2: `CTMLE(strategy="oat")` beside a declared subset raises `CapabilityError(INVALID_DECLARATION)` before any split or
+  learner. R-h5: `candidates=` or `ordering=` naming a covariate outside the subset raises `ValueError`
+  ("candidates names [...] outside treatment_adjustment="), before any learner for `candidates=`/`ordering=` at fit.
+- `CausalData.with_extra_covariate` adds the new column to Wg, so the common-cause refutation refits with the
+  restriction on the old covariates plus the new column (plan I-6 Q7).
+
+Tests: `tests/unit/test_treatment_covariates_collaborative.py`, 44 tests. A spy learner sees Wg only at greedy, ordered
+(logistic, partial-correlation, explicit order) and discrete. For X16's `lasso` and `learners` (the lasso solver and
+the declared learners): equality, to 1e-12, of the propensity of the Wg fit with the fit that omits the other covariates
+(the outcome learner ignores the covariates, so only g can differ), plus a control showing the full set moves g. Mutation
+controls (each fails when applied, passes unmutated): the greedy pool, the preorder, the lasso design, the learners names.
+Empty-learners fit: TMLE status, equal estimate to the TMLE fit on Wg, pinned text in the summary.
+
+Gates: ruff format and check clean over the tree; mypy clean on the 6 touched src modules; `tests/unit` minus
+`test_method_evidence.py` 17399 passed, 5 skipped (1401 s, `-n 3`; the 5 skips are X16 and X41 skips that also skip on
+main). Pins `write` exit 0 (sha256 `baea5932...` = the merge commit's), `compare base4 g9b` **exit 0**, 0 differing
+leaves over 87 entries. Replay (20 replicates, `--jobs 4`, 71 studies, 464 s) exit 0, `compare A4 g9b --rtol 0`
+**exit 0**; the B directory is deleted.
+
+### Deviations (G9a, G9b, M3)
+
+1. G9a added the module `data/treatment_covariates.py`, and the data field and accessor live in `data/causal_data.py`; the
+   plan's anchors for the C-TMLE sites moved with X16, so each was re-found by its text.
+2. `declares_no_selection` has the pool as its fourth argument; its docstring and the plan's name for it
+   (`declares_full_adjustment_only`) are superseded by X16's rename.
+3. The merge fix `43116ec1` (above) is outside the G9 scope; the plan did not foresee X41's baseline methods.
+4. For an empty Wg, a `learners` fit with a declared learner entry and `treatment_candidates=[]` fits the intercept-only
+   mechanism (the selector's existing empty-covariates branch), not a learner on one zero column as plain `TMLE` does.
+   Both read no covariate. Not tested for equality; the empty-Wg test asserts the pool only.
+5. Docs (G12, G13) are not written here, as in earlier groups.
