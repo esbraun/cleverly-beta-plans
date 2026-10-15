@@ -325,10 +325,11 @@ Re-included by `.gitignore` on 2026-10-11: `_x16_ctmle_src/` (all), `_x19_kim_sr
 | `_x17_rprobe/*.csv`, `_x17_rfail/*.csv.gz` | raw rows and binaries | re-run `_x17_rprobe/probe.R` and `probe2.R`; see `X17-progress.md` |
 | the 13 copyrighted paper texts | copyright | the DOI or arXiv identifier in the citing plan |
 
-## 7. Session handoffs
+## 7. Session handoffs (optional)
 
-A thread restarts at a natural break: a merge, a long wait, or a finished phase. Before the
-restart it writes a handoff file. A fresh session resumes from that file.
+Use this procedure when a thread or the coordinator decides to restart a session, for example
+at a merge, a long wait, or a finished phase. No rule requires a restart. Before the restart the
+thread writes a handoff file, and a fresh session resumes from that file.
 Project file storage is full and drops new files without an error, so handoffs live in this repo.
 
 ### Write a handoff
