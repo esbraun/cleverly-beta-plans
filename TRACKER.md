@@ -313,6 +313,7 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 - 2026-10-15: X30 merged as cleverly-tmle #312 (241a851e). Comparator registration branch pushed (c0f706 @ 74562fae); queue item 18 local part is ready.
 - 2026-10-15: X44 claims F36 (locally efficient / variance-weighted SNMM g-estimation, future investigations; impl-review MINOR-9). Next free F37. X44 implementation review: 1 blocker (the study, next step), 3 majors, 11 minors; remediation running.
 - 2026-10-15: X44 claims X74 (StructuralNestedMean in the CausalStudy assessment layer; impl-review MINOR-10). Next free X75. X44 review remediated: model check now averages over 5 sample splits (2-fold size 18% -> 2.2%), cluster and model-check witnesses added. Next: the registered Python study.
-
+- 2026-10-15: X58b plan delta rev 3.0 drafted (qm2csl); review next.
+- 2026-10-15: X58b plan rev 3.1 remediates the design review (0 BLOCKER, 2 MAJOR, 14 MINOR, 6 NIT, all adopted); hotfix for m3/m4 in flight.
 - 2026-10-15 18:00: X42a merged as cleverly-tmle #315 (4e0f34ef). X42b (pricing) waits on X40.
 - 2026-10-15 18:05: ID reservation (cloud eimhlw): RM45 (row 0e), X42a library defects (support().to_frame() on baselines, replace on LongPanel, LongPanel without baseline). Next free RM46.

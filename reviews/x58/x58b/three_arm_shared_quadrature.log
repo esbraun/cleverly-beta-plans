@@ -1,0 +1,12 @@
+u (2.5, 0.8) psi [0.4495 0.5    0.5505] corr [0.183 0.185 0.177]
+  ate[1 vs 0]: stacked 1.0443 dropped-cross ratio 1.106 shipped ratio 0.890
+  ate[2 vs 0]: stacked 1.0270 dropped-cross ratio 1.108 shipped ratio 0.896
+  ey[0] shipped ratio 0.998
+  ey[1] shipped ratio 0.826
+  ey[2] shipped ratio 0.832
+u (3.5, 0.8) psi [0.4602 0.5    0.5398] corr [0.261 0.262 0.252]
+  ate[1 vs 0]: stacked 0.9208 dropped-cross ratio 1.163 shipped ratio 0.890
+  ate[2 vs 0]: stacked 0.9091 dropped-cross ratio 1.164 shipped ratio 0.895
+  ey[0] shipped ratio 0.999
+  ey[1] shipped ratio 0.843
+  ey[2] shipped ratio 0.848
