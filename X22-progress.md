@@ -966,3 +966,51 @@ Nothing was parsed by R; the four files were syntax-checked with a tree-sitter R
 - Gates: prose tool 0 undecided (5 pre-existing accepted, `--update` no change); doc/refusal/fixture tests 2851 passed, 4 xfailed; broader docs batch 3004 passed, 4 xfailed; ruff format/check clean; mypy clean on iterative.py, score.py, methods.py.
 - `nox -s docs` exits 1 only through 168 intersphinx warnings: docs.python.org, numpy.org, docs.scipy.org and scikit-learn.org return proxy 403 here. The same build with `-D suppress_warnings=ref.ref,ref.term` exits 0, so no other warning remains. CI (with network) should exit 0.
 - Deviations: plan's reviewer-only log (reviews/x22/bound.log, ratio 10.09) not cited; the doc cites the repo test (ratio 9.95, coverage 0.8277). R-abc4 documented as IMPLEMENTATION_GAP with NO_ALTERNATIVE, roadmap X33. Stale claim (TypeError for alpha=/max_iter=/tol= on sequential baselines) corrected to MethodConfigurationError. No pinned code text changed. `Identification` keeps its loose Attributes style (pre-existing, no build warning).
+
+## G13 (roadmap edit, merges of origin/main, full gates): head 2fc05ec0
+
+Commits on the branch: `3ac82690` roadmap edit (X22 row and section deleted; X33 row and section complete); merges
+`8d279256` (#313), `0a5439c9` (#314, #315, #316), `2fa0f695` (#317-#319), `10615d7a` (633e6571, 141 commits), `5497f5db`
+(b4fe88e9), `2fc05ec0` (bcc0ef02); fixes `7422e503` (numpydoc form of `treatment_covariates`). Main moved six times during
+the group; `git merge-tree HEAD origin/main` exits 0 (no conflict) at `2fc05ec0` against bcc0ef02. Pushed.
+
+Roadmap: the X22 row and section are gone. X33 holds (d) ratio trim (per-node ratio, one pooled quantile, zeros included:
+section 0 correction 2), (e) Markov order, (i) node bounds (was lettered (h); G10's minimal heading did not list the
+letters), (j) pooled hazards (the X14 row text), the hazard-walk refusal paragraph, and Part II acceptance. Section 0
+correction 1 (the "variance-scaled" rule of part (b)) leaves with the X22 section. X33 now depends on none. The X26 table
+gains a paragraph that its first inherited condition means the `treatment_adjustment=` restriction plus a correct model on
+`Wg`. No new roadmap id. `X22` is gone from `docs/`, `src/` and `tests/` except the R scripts (their SHA-256 is pinned in the
+registry, so their comment lines keep it), the request id `X22-R-fixtures` of the Study queue, and the file names
+`test_hazard_x22_refusal.py` and `test_x22_derivative_strategy.py`.
+
+Merge work for main's new code (as M3/M4):
+- X58a (#315) added `PER_ARM_PARAMETRIC_OPTIONS` (an allow-list that `tests/unit/test_oat_per_arm_support.py` checks against
+  every constructor option). Entries: `stopping="relative"`, `step_bound=None`, `iterate="last"`, `outcome_by_arm=False`,
+  `patience=None`, `step_search` any. Reason: the stacked equations assume the solved fluctuation and one outcome model; a
+  relaxed value takes the `generated_design_plugin` status. Documented in `collaborative-tmle.md`.
+- X31 (vector treatments, 633e6571): `outcome_by_arm=True` beside a vector with a continuous component now meets R-f1
+  (`_refuse_by_arm_dose` reads `treatment_kind`; new test). The classifier-ratio and joint-density routes of a vector read
+  `data.mechanism_covariates`, as the scalar classifier route does (default identical).
+- Conflicts resolved by union: `causal_data.py`, `tmle.py`, `study.py` (signatures `treatment_covariates` and
+  `continuous_treatment`), `methods.py` SHORTCUTS, `inference.md`, `roadmap.md`.
+
+Gates, each on the final source (the last merges bcc0ef02, b4fe88e9 changed notebooks, tests and one `np.intp` index in
+`joint_density.py` only):
+- Pins: `write` exit 0; `compare base8 g13d` exit 0 (0 differing leaves over 93 entries). Earlier bases base5 to base7 gave
+  exit 0 too.
+- Replay `--all` 20 replicates, `--jobs 4`: A8 (base b4fe88e9, tool of the tip with `PYTHONPATH` on the base) exit 0, g13d exit 0,
+  `compare A8 g13d --rtol 0` **exit 0**. Earlier pairs (A5/g13, A6/g13b, A7/g13c) exit 0.
+- Fast suite `pytest -q -n 3 --dist loadgroup` (nothing excluded): 24497 passed, 470 skipped, 4 xfailed, one failure
+  (`test_an_unrendered_entry_point_documents_each_parameter_as_name_and_type[TMLE.fit]`, the loose `treatment_covariates:`
+  docstring line that the vector merge exposed). Fixed in `7422e503`; the documentation, prose, link, example, outcome_by_arm
+  and provenance tests then pass (2862), as do the 221 vector and joint tests after the last merge. The full suite was not
+  repeated after that fix (a docstring edit) or the last two merges.
+- `nox -s docs` exit 1 only through intersphinx warnings (proxy 403: `ref.ref`, `ref.term`); with `-D suppress_warnings=ref.ref,ref.term`
+  exit 0 (re-run after the docstring fix: exit 0).
+- ruff format `--check` and ruff check exit 0; mypy exit 0 (125 source files).
+- Prose: `python -m tests.prose` 0 undecided; `--update` run.
+
+Deviations: (1) the first merge base A5 was reused for the #313 merge (it changed one unit test only); later merges got new
+bases. (2) The fast suite failed twice on main's own defects before the fix landed on main (`test_outcome_adaptive_status`
+and `test_ctmle` per-arm describe at db00dea1, fixed by main in 030ad34f and 9e4096de). (3) R scripts keep "X22" in comment
+lines because their hash is pinned.
