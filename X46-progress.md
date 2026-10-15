@@ -235,3 +235,53 @@ the plan's 85 CPU-h report threshold.
   of decision 4, or move law I's cells to a declared owner).
 - S h2 calibration predictive 0.889 (point 0.994): reported, no floor in the plan.
 - Then: commit the design test, declare, run, apply the staged patch, fill descriptions.
+
+### Law I re-sizing (parent decision, 2026-10-15)
+
+Decision: raise law I's n to the smallest size at which every law-I cell (ipsi_primary rows,
+both calibration cells, family with the other seven >= 0.95) passes, read from a pilot at that n.
+Law unchanged; 6,000 calibration replications kept.
+
+- One fit at 80,000 (three draws + band): 40.6 s CPU, peak RSS 825 MB (`_x46/study/mem80.py`).
+- Pilot `i@80000`, 1,200 samples, seed index 11 (`_x46/study/sizing80.log`, 1,015 s per chunk of
+  100 at 4 workers), reading `_x46/study/eval80_1200.log`:
+
+| cell | bias (SD) | SE ratio | pass |
+| --- | --- | --- | --- |
+| primary contrast x2 / x0.5 (1,600) | +0.067 / -0.077 | 0.979 / 0.976 | 0.9998 / 0.9993 |
+| primary means x0.5 / x1 / x2 | -0.022 / +0.008 / +0.035 | about 1.00 | 1.000 |
+| calibration x2 / x0.5 at 3,600 / 4,800 / 6,000 | | | 0.950, 0.989, 0.998 / 0.927, 0.981, 0.996 |
+| family (nine cells) at 3,600 / 4,800 / 6,000 | | | 0.686 / 0.919 / **0.9825** (predictive 0.51) |
+| band / pointwise control | 0.946 / 0.858 | | 0.9995 / power 1.000 |
+
+  At 600 samples the same pilot read family 0.940 (x2 SE ratio 0.967), so the 1,200 reading is
+  the declared one.
+- Projection of that reading: 60,000 gives family about 0.94 (fails); 70,000 about 0.97. A
+  direct pilot `i@70000` (1,200 samples, seed index 13) runs now (`_x46/study/sizing70.log`).
+- Stability at 80,000 (`stability_i@80000`, 120 trials): x2 spread ratio 0.728 (bootstrap SE
+  0.045), pass 1.000; natural-course split SD 1.7e-15.
+- **Chosen n = 80,000** (commit 3031871, pushed): `IPSI_N = 80_000`; design test 84 passed;
+  `test_study_drivers`, `test_study_provenance` and the X46 driver test also pass (174 total);
+  ruff clean over the tree. `reading.csv` now holds only complete probe sets (`complete()` in
+  `run.py`). The staged registration patch now says 80,000 and still applies.
+- The 70,000 pilot was still running at that commit (200 of 1,200 samples, 900-1,600 s per
+  chunk). If its full reading passes every law-I cell, 70,000 is the smaller passing size and
+  `IPSI_N` drops to 70,000 in one more commit; otherwise 80,000 stands.
+- Budget at 80,000 (probe median CPU; law I 39.9 s per fit, peak 825 MB per worker):
+
+| part | CPU-h | wall at 4 workers |
+| --- | --- | --- |
+| primary | 2.3 | 0.6 h |
+| calibration_d / _s / _c / _m | 3.1 / 2.0 / 2.6 / 1.1 | 0.8 / 0.5 / 0.6 / 0.3 h |
+| calibration_i (5 chunks of 1,200) | 66.5 | 16.6 h (3.3 h per chunk) |
+| ipsi_primary | 17.7 | 4.4 h |
+| rate_2000 / 8000 / 32000 | 2.3 total | 0.6 h |
+| stability_d / stability_i | 0.3 / 5.9 | 0.1 / 1.5 h |
+| total | about 104 | about 26 h |
+
+  Law I is 87% of the total. 104 CPU-h exceeds the 85 CPU-h report threshold; per the parent's
+  decision that threshold is not a cap.
+
+### 2026-10-15 parent decision: law I stays at n = 80,000
+
+The 70,000 pilot was stopped at about 200 of 1,200 samples. A smaller n could only lower study cost; it cannot improve the estimator's finite-sample behaviour, so under the best-theoretical-option rule the size that passes every law-I cell (80,000) stands without searching for the smallest passing n. The predictive family probability at 80,000 (0.51, reported, not gated) goes to the pre-queue design review for a judgement.
