@@ -553,7 +553,22 @@ evidence page and blocks nothing.
 | truth-gate necessity (L3) | The pairing learner's plug-in at `n = 12,000`, declared key `Y_{<t}`, misses the truth in 11 of 13 cells by more than 0.25 EIF-SE (`sdr_primary_necessity.py`): `never` −0.57, −1.24, −1.61 (`h = 1, 2, 3`); `always` +0.52, +1.00, +1.21; `always_vs_never` +0.76, +1.60, +2.02; `rule_vs_never` +0.87, +1.02 (`h = 2, 3`). The rule's means miss by −0.15 and −0.24, too small to count, and the pin test says so. A fit that skipped the correction would fail the bias gate in the 11 cells. A fast test pins all 13 values. Rev 1 cited the `(W, Y_{<t})` key, whose `h = 3` gaps are −0.45 and +0.29. |
 
 **Property families** (cleverly only, Python, cloud). `n = 8,000` for calibration, as X32a
-measured on this law. Every property family pilots 2,000 draws (P3). The calibration arms pilot 8,000 draws per arm (P2).
+measured on this law.
+
+**Amendment after pilot P2 (2026-10-15, declared before any run).** P2 at `n = 8,000` read
+in-sample SE ratios of 0.920 (C1 `rule_t3`), 0.949 (C1 `rule_vs_never_t3`), 0.897 and 0.911
+(C6). C3 and C5 read 0.98 to 1.00. The cause is a finite-sample shortfall of the in-sample
+variance estimate under saturated full-history `CellMeansBackoff` outcome regressions: in-sample
+residuals of a cell with `k` units lose variance by `(k − 1)/k`, and rare high-weight cells
+dominate. The deficit decays as `1/n`. The C1 `rule_t3` SE·√n / EIF-SD reads 0.857, 0.907,
+0.944, 0.966 and 0.984 at `n` = 2,000 to 32,000. It is not an estimator defect: `LTMLE` with the
+same learners gives the same SE to 1e-6, and a GLM outcome reads 0.98 to 1.00 at every `n`.
+X32a's `n = 8,000` came from GLM outcome regressions and does not carry over. Following the
+declared route for a finite-sample shortfall (section 5.2), C1 (with C4) and C6 run at
+`n = 32,000` (two doublings, `IN_SAMPLE_N` and `CONTINUOUS_N`); C3 and C5 stay at 8,000. P2
+re-pilots those two arms at 32,000 on fresh seeds. Under a wrong mechanism the Wald SE is
+inconsistent (`double_robustness` `outcome_correct` reads 0.76); those families gate bias only.
+Diagnosis scripts: `reviews/x32/sdr-pilots/`. Every property family pilots 2,000 draws (P3). The calibration arms pilot 8,000 draws per arm (P2).
 
 | family | cells | fitted | role |
 | --- | --- | --- | --- |
