@@ -1,7 +1,7 @@
 # X22 and X33 plan: targeting and fitting options
 
-Revision 3.1 (2026-10-15), Part I against `cleverly-tmle` main at `92671c64`. Revision 3 is saved
-as `_x22_plan_rev3.md`, revision 2 as `_x22_plan_rev2.md`, revision 1 as `_x22_plan_rev1.md`. Every file:line in Part I was read at
+Revision 3.2 (2026-10-15), Part I against `cleverly-tmle` main at `92671c64`. Revision 3.1 is saved
+as `_x22_plan_rev3.1.md`, revision 3 as `_x22_plan_rev3.md`, revision 2 as `_x22_plan_rev2.md`, revision 1 as `_x22_plan_rev1.md`. Every file:line in Part I was read at
 `92671c64` unless a branch is named. Part II keeps its rev 2 anchors and adds rev 3 notes only
 where Part I forces a change.
 
@@ -13,6 +13,21 @@ where Part I forces a change.
 
 A reader needs no other file to implement Part I. Section 0 gives the comparator conventions that
 the tests transcribe.
+
+---
+
+## Rev 3.2. Disposition of `X22-plan-review-rev3.1.md`
+
+All 3 findings are adopted. None is rejected.
+
+| id | severity | disposition | changed sections |
+| --- | --- | --- | --- |
+| F1 DRTMLE exits read a stale `rule_ratio` (`"benkeser"` order, `targeting.py:1943`; missing-outcome reduction, `:2200` then `:2251-2294`) | blocker | adopted. A new pure function `rule_ratio_at` computes thresholds and the ratio from the scores and contributions at the pair being judged. `_restated_outcome_score` takes the `StopContext` and refreshes `thresholds` and `rule_ratio` at the restated pair, with `sd_j` from the restated `Q*`. The missing-outcome loop computes the outcome ratio from the restated `standard_score` and `extra_score` it already builds. No DRTMLE exit reads the solver's ratio. Point IPSI is unchanged: its outcome solve (`:858`) is the last step of each round. The test now recomputes the ratio by hand at the reported pair, with a stale-ratio witness and a mutation control | I-2.1, I-3.2, I-5 (G3b) |
+| M1 `rule_bound_se` statement and `se_j` | minor | adopted. `se_j = sd_j/sqrt(n_u)`, the threshold's own SE, which equals the package variance (`inference/cluster.py:152`, `:158`). `residual_se <= rule_bound_se` holds for a fit that met its rule. A score-column arm row is "about `c`", and the test computes it | I-1.2, I-2.4, I-3.2 |
+| M2 `meta.json` dirty flag | minor | adopted. It records the sha256 of `git diff HEAD` and of the untracked files under `src/`. `compare` refuses only when tree, HEAD and diff hash are all equal | I-3.1, I-5 (G1) |
+
+Rev 3.2 changes a test and the exit plumbing of F4. It changes no theory claim, scope or pinned
+text, so it needs no further review beyond a check of the I-2.1 table.
 
 ---
 
@@ -135,9 +150,10 @@ column `j`, the residual `r_j` is the score part `P_n S_j`, and the threshold is
 with `sd_j` the SD of the column's contribution (I-2.1).
 
 - **One column that targets one arm mean.** Its contribution is the full arm curve, whose SD is the
-  arm mean's SE times `sqrt(n_u)`. So `|r_j| <= c * se_j`, which is the table below. The same
-  holds when the contribution is the score column alone, because the score part and `Q*_a(W)` are
-  uncorrelated, so the full-curve SD is at least the score SD.
+  arm mean's SE times `sqrt(n_u)`. So `|r_j| <= c * se_j` for a fit that met its rule, which is the
+  table below. When the contribution is the score column alone (D4), the bound is about `c`: the
+  score part and `Q*_a(W)` are uncorrelated in the population, but not exactly in sample
+  (`[rev 3.2]` M1).
 - **A contrast `g`.** `|g . r| <= c * sum_j |g_j| se_j`, so `b <= c * sum_j |g_j| se_j / se_contrast`.
   The arm curves share the `Q*_a(W)` terms, which the contrast's curve cancels. So the ratio
   `sum_j |g_j| se_j / se_contrast` has no a priori value. On the reviewer's prognostic law
@@ -272,15 +288,32 @@ The warning under a new rule is pinned:
 **Outer exits of the alternating engines (`[rev 3.1]` F4).** Under a declared rule the ruled
 solvers record `Fluctuation.rule_ratio = max_j |P_n S_j| * span / threshold_j` at the reported fit.
 The rule is met when `rule_ratio <= 1`. The outer loops that test the outcome equation on the
-relative ruler read it instead. Under `relative` each exit keeps its shipped expression verbatim,
-in an `if spec.stopping == "relative":` branch.
+relative ruler read a rule ratio instead. Under `relative` each exit keeps its shipped expression
+verbatim, in an `if spec.stopping == "relative":` branch.
+
+`[rev 3.2]` F1. A ratio is valid only at the pair it was computed at. Two DRTMLE paths judge the
+outcome equation at a pair that moved after the outcome solve: the `"benkeser"` order (steps 4 and
+6 move the regression and the mechanism; `_restated_outcome_score` at `:1943`, defined at `:2564`,
+restates the score), and every round of the missing-outcome reduction (outcome solve at `:2200`;
+mechanisms and reductions move at `:2215-2249`; scores restated at `:2251-2294`). So:
+
+- `_score.rule_ratio_at(score, contributions, stop, stopping) -> (thresholds, ratio)` is a pure
+  function. The ruled solvers call it at their reported fit.
+- `_restated_outcome_score` gains `stop=` and, under a declared rule, calls `rule_ratio_at` on the
+  restated score and the contributions at the restated `Q*` (so `sd_j` is the restated one). It
+  returns the record with fresh `thresholds` and `rule_ratio`. Under `"drtmle"` the restatement is
+  a no-op (docstring `:2581-2594`), and the fresh ratio equals the solver's.
+- The missing-outcome loop calls `rule_ratio_at` on the stacked restated `standard_score` and
+  `extra_score` with their contributions at `targeted_q`. It never reads `outcome_fit.rule_ratio`.
+- Point IPSI reads the solver's ratio: its outcome solve (`:858`) is the last step of each round,
+  so the ratio is current at `:877`.
 
 | engine | exit at `92671c64` | outcome-equation test under a declared rule | other equations |
 | --- | --- | --- | --- |
 | point IPSI, `solve_with_mechanism` | `targeting.py:877`, `max(fluctuation.relative_score_norm, settled_score) <= spec.tol` | `max(spec.tol * fluctuation.rule_ratio, settled_score) <= spec.tol` | the mechanism score keeps `spec.tol` |
-| DRTMLE, `solve_with_reduction` | `:2005` (`_solved(...)` on all three), stall `worst` at `:1992` | `fluctuation.rule_ratio <= 1`; the outcome entry of `worst` is `spec.tol * fluctuation.rule_ratio` | equations (9) and (10) keep `_solved(..., spec.tol, negligible)` |
-| DRTMLE closing judgements | `:2092` (`_UNSOLVED`), `:2123` (`converged`) | `fluctuation.rule_ratio <= 1` for both | unchanged |
-| DRTMLE missing outcome, `_solve_missing_outcome_reduction` | `:2320`, `worst <= spec.tol` with `worst` from `scores` at `:2294`, outcome first; judgements `:2355`, `:2374` | the outcome entry of `worst` is `spec.tol * fluctuation.rule_ratio`; judgements read `rule_ratio <= 1` | the drift blocks keep `spec.tol` |
+| DRTMLE, `solve_with_reduction` | `:2005` (`_solved(...)` on all three), stall `worst` at `:1992` | the restated ratio `<= 1` (`[rev 3.2]`: from `_restated_outcome_score`, both orders); the outcome entry of `worst` is `spec.tol` times that ratio | equations (9) and (10) keep `_solved(..., spec.tol, negligible)` |
+| DRTMLE closing judgements | `:2092` (`_UNSOLVED`), `:2123` (`converged`) | the ratio of the record they judge, computed by `rule_ratio_at` at that record's pair (`[rev 3.2]`); G3b records which record each site reads | unchanged |
+| DRTMLE missing outcome, `_solve_missing_outcome_reduction` | `:2320`, `worst <= spec.tol` with `worst` from `scores` at `:2294`, outcome first; judgements `:2355`, `:2374` | `[rev 3.2]` the outcome entry of `worst` is `spec.tol` times the ratio from `rule_ratio_at` on the restated `standard_score` and `extra_score`; judgements read the same restated ratio | the drift blocks keep `spec.tol` |
 | `_close_at_frozen_reductions` | `:2639`; its loop exits on the mechanism score only (`:2780`, `:2793`) | no outer outcome test; the outcome solves at `:2802`, `:2845` apply the rule themselves | unchanged |
 | MSM projection | `:651`, shift in `beta` | unchanged: it tests the projection, not the outcome score | n/a |
 
@@ -330,9 +363,14 @@ on that path ties take the **last** iterate, pinned by a test with an equal-norm
   their kind and bar (`DEFAULT_TOLERANCE`, `score_threshold` at `98`).
   `[rev 3.1]` F2: under `scaled_var` each estimand row also records
   `rule_bound_se = c * sum_j |g_j| se_j / se_est`, the bound the rule implies before the fit is
-  read, with `g` the estimand's column weights and `se_j` the column SEs. For a single arm mean it
-  is at most `c`. For a contrast it has no a priori value, and the docs say so. `residual_se` is
-  the realised value and is never above `rule_bound_se`.
+  read, with `g` the estimand's column weights. `[rev 3.2]` M1: `se_j = sd_j / sqrt(n_u)`, the
+  threshold's own SE. It equals the package variance: `influence_variance`
+  (`inference/cluster.py:152`, `:158`) gives `n_c var(sums, ddof=1)/n^2`, which is `sd_j^2/n_u` for
+  `IC_uj = (n_u/n) sum_i c_ij`. For a unit-weight mean-group arm row it equals `c`. For a
+  score-column arm row (D4) it is about `c`, up to the in-sample covariance between the score part
+  and `Q*_a(W)`. For a contrast it has no a priori value, and the docs say so. `residual_se` is the
+  realised value. For a fit that met its rule, `residual_se <= rule_bound_se`; an unconverged fit
+  can exceed it.
 - `TMLEResult.summary` (`base.py:1477`) and the `LongitudinalResult` summary
   (`estimator.py:2471-2472`) print one pinned line under a non-default rule:
   `"stopping rule {rule}: the largest score residual is {b:.3g} standard errors, on {name}. At that residual a {level:.0%} Wald interval keeps at least {bound:.4f} coverage."`
@@ -600,8 +638,8 @@ Three layers. Layers 1 and 3 are local and are the proof; layer 2 is committed.
      `PYTHONPATH=<dir>/src`, which `import cleverly` resolved to.
    - Branch side: the same command from the branch checkout with `--write B`.
    - `--write` stores `meta.json`: `cleverly.__file__`, the `git rev-parse HEAD` of the tree that
-     holds it, `git diff --quiet` of that tree, the thread variables and `--jobs`.
-   - `compare` exits 2 when the two `meta.json` files name the same source tree and commit, unless
+     holds it, the sha256 of `git diff HEAD` of that tree and of the untracked files under `src/` (`[rev 3.2]` M2), the thread variables and `--jobs`.
+   - `compare` exits 2 when the two `meta.json` files name the same source tree, commit and diff hash, unless
      `--same-source` declares an A/A run. It exits 1 on any difference, 0 otherwise.
    - A/A control (G1): write A twice at the base with the same command, `compare --same-source
      --rtol 0` must exit 0. It shows that the same-machine gate is deterministic at `--jobs 4`.
@@ -644,8 +682,8 @@ Run each side in the background with output to a file. Do not run it beside the 
 | (b) | thresholds by hand from the tmle3 formula on a clustered continuous fixture (`n_u`, `span`, `sd_j` with `ddof=1`, the arm-mean full curve, the per-unit sum); the one-step stop index under `sample_size` | the `sample_size` one-step estimate differs from `relative` by > 1e-6 | rows for `n_u`; drop `span`; uncapped `log n` at `n_u = 30,000`; score column on an arm column; `ddof=0` |
 | (b) plumbing | a non-default rule with `stop=None` raises | n/a | n/a |
 | (b) report | the I-2.4 line and verdict on a `scaled_var` fit, a contrast, an MSM, and an LTMLE fit; `rule_bound_se` by hand | `b` equals `|mean IC|/se` by hand | verdict read at the `relative` bar |
-| (b) contrast bound (`[rev 3.1]` F2) | a prognostic law with `(se_1 + se_0)/se_ATE > 3`: the ATE row's `rule_bound_se` equals `c (se_1 + se_0)/se_ATE` by hand and exceeds `sqrt(2) c`; each arm row's `rule_bound_se <= c` | the ratio above 3 | a `rule_bound_se` computed as `sqrt(2) c` fails the test |
-| (b) alternating exits (`[rev 3.1]` F4) | a DRTMLE fit (both orders), a DRTMLE missing-outcome fit and a point IPSI fit with `step_bound=0.01, stopping="sample_size"` end at `exit_reason == "tolerance"` (DRTMLE) or the tolerance break (IPSI), with `failure is None` and `rule_ratio <= 1` | the reported outcome `relative_score_norm` exceeds `spec.tol`, so the shipped exit could not fire there | the outer test reads `relative_score_norm` again; the outcome entry of `worst` drops `rule_ratio` |
+| (b) contrast bound (`[rev 3.1]` F2) | a prognostic law with `(se_1 + se_0)/se_ATE > 3`: the ATE row's `rule_bound_se` equals `c (se_1 + se_0)/se_ATE` by hand and exceeds `sqrt(2) c`; each unit-weight mean-group arm row's `rule_bound_se` equals `c` (1e-12); a weighted arm row's value is computed by hand, not asserted `<= c` (`[rev 3.2]` M1); `residual_se <= rule_bound_se` is asserted only on fits that met the rule | the ratio above 3 | a `rule_bound_se` computed as `sqrt(2) c` fails the test |
+| (b) alternating exits (`[rev 3.1]` F4, `[rev 3.2]` F1) | a DRTMLE fit (both orders), a DRTMLE missing-outcome fit and a point IPSI fit with `step_bound=0.01, stopping="sample_size"`. The test recomputes the outcome rule ratio **by hand** from the reported `Q*`, mechanism and reductions (scores and contributions at the reported pair). It asserts that the record's ratio equals it (1e-12), and that an exit at `"tolerance"` (DRTMLE) or the tolerance break (IPSI) with `failure is None` has the hand ratio `<= 1` | (1) the reported outcome `relative_score_norm` exceeds `spec.tol`, so the shipped exit could not fire there. (2) Stale-ratio witness: under `order="benkeser"` and on the missing-outcome fit, the solver's ratio and the restated ratio differ by more than 1e-2 in ratio units at some round (recorded per round in the trace) | the outer test reads `relative_score_norm` again; the outcome entry of `worst` drops the ratio; **the exits read the solver's `rule_ratio` instead of the restated one** (fails the equality, given witness 2); `_restated_outcome_score` keeps the solver's thresholds |
 | (b) longitudinal | per-node `n_u` on a clustered LTMLE fit; a repeated-outcome fit applies the rule at every horizon | n/a | rows for clusters |
 | (c) | per-step `t*` against a SciPy reference written from tmle3 `fit_submodel`; fixed step `t* = delta`; LTMLE intercept node `d = sign(s)` | first bounded step below the Newton step; a fit unconverged at `max_iter` moves the estimate | un-normalised `H s`; `xatol=1e-3`; upper bound `2 delta`; Newton direction. `[rev 3.1]` M2: `bounds=(-delta, delta)` is removed, because the quasi-loss along `d` has derivative `-‖s‖ < 0` at 0, so its minimiser lies in `(0, delta]` for either lower bound |
 | (f) | per-arm predictions equal hand-fit per-arm `LogisticRegression` (1e-12), at all three sites | `A x W` interaction law: per-arm differs from pooled by > 1e-3 | swap the arm models; mask without `A == a` |
@@ -728,10 +766,10 @@ with `compare --rtol 0`.
 
 | group | content | closing tests |
 | --- | --- | --- |
-| G1 | `git merge origin/main`; re-read every anchor of this plan and record moved lines. Replay tool: `--write` with `meta.json`, `--rtol`, `--all` with `REPLAY_EXCLUDED`, `compare` with the one-source refusal and `--same-source`. A side and the A/A control from a worktree with `PYTHONPATH` (I-3.1). Baseline pins script with `meta.json`; JSON hash in the progress file | `tests/unit/test_replay_committed.py`: write, compare equal, compare a mutated frame fails, rtol, `--all` equals the registry minus the exclusions, **compare exits 2 on two directories from one source** and 0 with `--same-source` (`[rev 3.1]` F1, F3) |
+| G1 | `git merge origin/main`; re-read every anchor of this plan and record moved lines. Replay tool: `--write` with `meta.json`, `--rtol`, `--all` with `REPLAY_EXCLUDED`, `compare` with the one-source refusal and `--same-source`. A side and the A/A control from a worktree with `PYTHONPATH` (I-3.1). Baseline pins script with `meta.json`; JSON hash in the progress file | `tests/unit/test_replay_committed.py`: write, compare equal, compare a mutated frame fails, rtol, `--all` equals the registry minus the exclusions, **compare exits 2 on two directories from one source** (same tree, HEAD and diff hash) and 0 with `--same-source`; two directories from one tree and HEAD with different diff hashes compare normally (`[rev 3.2]` M2) (`[rev 3.1]` F1, F3) |
 | G2 | `Identification.model_restrictions`, printing in `IdentifiedEffect.summary`, `summary_lines`, result identification lines; `_matches_registered_point_identification` compares it | empty default prints nothing; a test restriction prints after the assumptions; pins |
 | G3a | `StopContext`, rule thresholds, `_solve_fluctuation_ruled`, `_solve_one_step_ruled`, `Fluctuation.stopping` and `thresholds`, the warning text, `solve_submodel(stop=)` with the loud failure; `Targeting`, `TargetingSpec`, SHORTCUTS, R-b1, R-abc1 | (b) exact, plumbing, mutation rows; refusal tests |
-| G3b | `_stop_context` built in `_retarget_detailed` and passed to every point site of I-1.3: TMLE, point IPSI, CV-TMLE `restrict`, DRTMLE, CTMLE candidates with `restrict(rows)`. `Fluctuation.rule_ratio`. The rule-ratio outer exits of I-2.1 (`[rev 3.1]` F4) | a non-default rule fits every point group without the loud failure; fold and C-TMLE `n_u`; a truncation curve and a bootstrap run under `stopping="scaled_var"` (M1); the (b) alternating-exits rows of I-3.2 (F4); replay |
+| G3b | `_stop_context` built in `_retarget_detailed` and passed to every point site of I-1.3: TMLE, point IPSI, CV-TMLE `restrict`, DRTMLE, CTMLE candidates with `restrict(rows)`. `Fluctuation.rule_ratio`. The rule-ratio outer exits of I-2.1 (`[rev 3.1]` F4) | a non-default rule fits every point group without the loud failure; fold and C-TMLE `n_u`; a truncation curve and a bootstrap run under `stopping="scaled_var"` (M1); `rule_ratio_at` and the restated ratio in `_restated_outcome_score` and the missing-outcome loop (`[rev 3.2]` F1); the (b) alternating-exits rows of I-3.2 (F4); replay |
 | G4 | LTMLE: `_fluctuate_node`, `_pooled_targeting`, `msm.py:694`, recursion dict, `_targeting()`, replay recipe; R-abc2, R-abc3 | (b) longitudinal rows; SDR and IPSI refusals; replay |
 | G5 | score check and summary lines (I-2.4) for point and longitudinal results | (b) report rows |
 | G6 | (c) `_bounded_step`, `step_search`, R-c1 to R-c3; measure `relative` reachability | (c) rows; replay |
@@ -1076,6 +1114,10 @@ study.
 ### 9.3 `X22-plan-review-rev3.md` (rev 3.1)
 
 See the "Rev 3.1" table at the top of this file: 16 findings, all adopted.
+
+### 9.4 `X22-plan-review-rev3.1.md` (rev 3.2)
+
+See the "Rev 3.2" table at the top of this file: 3 findings, all adopted.
 
 ## Orchestrator note (2026-10-08): linear-remainder check
 
