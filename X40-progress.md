@@ -128,3 +128,50 @@ Checks:
 - The 31 modules matching `*mtp*`, `*policy*`, `*density_ratio*`, `*vector*`, `*mixed_node*`, `*atoms*`, `*declared_support*`, `*classifier_ratio*`: 778 passed (`-n 3`, 6.5 min), before the typing-only edits of `6d966b8`.
 - Full fast suite, `-n 2`, on a worktree of `e6a3a30`: 46 failed, 19,775 passed, 307 skipped, 34 errors (52 min). One was new: `test_cross_fitted_longitudinal_msm.py::test_m3_a_fold_targeted_carry_moves_the_stitched_initial_fit`, fixed by `3415e14` (104 passed with the tuned-cap module). The rest carry no X40 text: `test_method_evidence.py` and `test_red_cell_ledger.py` (`vector-mtp` has no artifacts), `test_study_provenance.py[vector-mtp]`, `test_canonical_runner_parity.py`, `test_harness_failures.py[lmtp_vector_adapter.R]` (no file under `tests/canonical` changed), and `test_no_provenance_revision_outlives_the_manifest_it_explains` (in the step B/C baseline).
 - `nox -s docs` not run. The prose check has no unjudged finding on `docs/api/interventions.md`, and `--update` changed no ledger row.
+
+## Step E (point)
+
+Commit `dd296c1` "Fit a tuned cap on the point TMLE (X40 part (e))". `TMLE(policies=...)` accepts a `Shift`/`Scale` with a tuned cap; the construction refusal is gone, and so is its test (`test_the_point_fit_refuses_a_tuned_cap` in `tests/unit/test_mtp_tuned_caps.py`), which the task replaces.
+
+| piece | where |
+| --- | --- |
+| resolution, expansion, curve term, composition refusals | new `src/cleverly/estimators/_tuned_policies.py` (`resolve_point_policies`, `PointTunedPolicies.finish`, `refuse_tuned_compositions`) |
+| `PolicySet.component_rows` (n, C), `PolicySet.curve_terms` (n, S); `evaluate_by_classifier(by_fold=)` | `interventions/policy.py` |
+| `policy_means(rows=, terms=)`: a component reads only its rows; the term is added per policy | `inference/influence.py`, `TargetContext.policy_rows/policy_terms` |
+| outcome probes at `c` and `e` | `fit_nuisances(probe_doses=, policy_by_fold=)` |
+
+Tests: `tests/unit/test_point_tuned_caps.py` (40) on the new oracle `tests/law_q_point.py` (node 1 of law Q, Beta outcome, quadrature). T-e4(i) identity on the W and A paths to 1e-8 (quantile and regression), SD shares 0.71 and 0.43, M-e4; T-e4(ii) longhand term equals `curve_terms` to 1e-8 on five (folds, tuner, route) cases, and dropping it moves only the curve; T-e1/M-e1 exact UNIT grid law; T-e2/M-e2, T-e3/M-e3 (fold scores < 1e-10, three ε), T-e7/M-e7 (classifier stacks per fold, density reads θ_n), T-e8/M-e8, T-e6 (R-e1 to R-e4), and every composition refusal by exact text.
+
+Deviations:
+
+1. (e1) on the point fit is pooled cross-fitting with fold-masked components, not the fold-evaluated route of plan 3.1: `cv_evaluation=True` and `targeting_scheme="fold"` are refused with a tuned cap. The curve on fold k is (W/W_k) w (D − ψ_k), the variance of Hubbard et al. Theorem 1.
+2. `∂Φ_n` reads the initial cross-fitted outcome regression at the probes, not the targeted one (first-order equivalent; the longitudinal fits do the same).
+3. No `type(estimator) is TMLE` guard: DRTMLE and CTMLE already refuse `policies=` by their own text (tested).
+4. A vector treatment, strata, an intermediate, missing data, and resampling on the fold average are refused, not built.
+
+## Step F
+
+Commit `bac504b` "Refuse an undeclared outcome scale under a longitudinal policy (R-f1)". `policy_scale_refusal(outcome)` in `utils/bounds.py` holds the m4 text; `_refuse_undeclared_policy_scale` in `longitudinal/estimator.py` raises `LongitudinalError` before the cross-fitted scale refusal, in sample and cross-fitted. `tests/unit/test_mtp_outcome_bounds.py` (7): R-f1 by exact text on LTMLE and SDR at 1 and 3 folds with raising learners; a binary outcome fits; T-f1 (outcome 1.25 with `q_bounds=(0, 1)` raises in LTMLE, SDR, point in sample and point cross-fitted); M-f1 (clipping scaler) makes all four fit.
+
+**Blocked: the point `TMLE` half of R-f1 is not committed.** Enforced, it failed about 300 tests in 25 modules (full fast suite at `-n 3`: 125 failed, 259 errors, of which all but the `vector-mtp` set carry the R-f1 text). The callers fit `Shift` on `make_shift_dose`, whose outcome is Gaussian (`noise_scale=0.8`) with no known support: `test_shift_fit.py` (16), `test_capability_row_sweep.py` (34), `test_capability_row_predicates.py` (99 errors), `test_intervention_load_diagnostics.py` (45 errors), `test_simulated_confounding*.py`, `test_omitted_variable_refusals.py` (7), `test_oracle_shift.py`, `test_policy_fit.py`, `test_public_api_parity.py`, `test_sensitivity_and_validation.py`, `test_documentation_runtime.py` (`results-assessment.md`, `docs/examples/interventions.ipynb`), and others. `test_shift_fit.py:68-71` already records that this outcome has no support it can truthfully declare. Declaring the sample range plus a margin would contradict the refusal's own sentence, and changing the shipped dataset moves every documented shift result. The longitudinal half broke no test. The removed method is kept at `/tmp/claude-0/x40-impl-f/point-r-f1.py.txt` (condition: policies, scalar continuous dose, not vector, non-binomial outcome, `q_bounds is None` → `CapabilityError(policy_scale_refusal(...))`, called before `_refuse_unbounded_cross_fitted_scale`). Decision needed: a bounded outcome for `make_shift_dose` (and regenerate dependent docs and notebook), or a narrower point rule.
+
+## Step G
+
+Commits `1444133` (code) and `5907cbc` (docs).
+
+- `Interpretation(label, meaning, assumptions, references)` and `Identification.interpretations`, documented under `Parameters`, exported from `cleverly.targets`. `meaning` is an extra field the plan's signature lacks; the summary needs it to say what each number is.
+- The point (`ey_policy`, `ate_policy`) and longitudinal MTP records carry "modified treatment policy effect" (strong sequential randomization, Theorem 1 (ii), Assumption 3, Williams & Díaz 2025) and "stochastic intervention (LMTP-SI)" (standard, Theorem 1 (i), Assumption 2). The point readings say the two coincide at one node. `summary()` and `summary_lines()` print both.
+- Deviation: each shared `assumptions` tuple keeps one exchangeability line (point: the unchanged "no unmeasured confounding" line; longitudinal: a line that names both forms and points to the readings). Removing it broke `test_t11_a_study_identifies_and_estimates_a_contrast_of_policies` (asserts "Assumption 3" and "LMTP-SI" in the assumptions), and `NO_CONFOUNDING_PREFIX` readers rely on the point line.
+- T-d1: `tests/unit/test_mtp_interpretations.py` (6).
+- `docs/references.md`: the erratum entry is rewritten per plan 2.6, with the relayed-read note. `python -m tests.prose`: 3 findings, all pre-existing and judged; `--update` changed no ledger row.
+- X31's vector-node text is left for step H (plan section 7).
+
+## Checks (steps E point, F, G)
+
+- `ruff format --check` (1125 files) and `ruff check`: clean. `mypy`: no issues in 116 files.
+- 37 policy-related modules (`-n 3`, before F/G): 1243 passed.
+- Full fast suite (`-n 3`, with the point R-f1 still in): see Step F. Rerun of the 25 failing modules after its removal: 45 failed, 6538 passed, 34 errors, all from `vector-mtp` (no artifacts on this branch; the same set as the step E baseline).
+- New modules: `test_point_tuned_caps.py` 40, `test_mtp_outcome_bounds.py` 7, `test_mtp_interpretations.py` 6, all passed.
+- `nox -s docs`: 154 warnings, all unresolved intersphinx targets (`python:`, `numpy:`, sklearn glossary), which points to inventories that did not load in this container. None in a docstring this work added.
+
+Next: step H.
