@@ -617,3 +617,40 @@ this and names the test. A bounded `relative` fit that stops short warns and `sc
    it is covered by the spy on the width of the collapsed covariate and by the two-column point references.
 10. The G12 docs rows for R-c1 to R-c3 and the `scope-and-refusals.md` entries are not written here (G12).
 11. Commit trailer: the Sonnet 5.5 line from the session attribution reminder.
+
+## G7 - best iterate (e5319c2, pushed)
+
+Branch `claude/project-thread-l5rmbi`, on top of `b550ad6` (G6).
+
+Code: `fluctuation/_score.py` holds `ITERATES`, `check_iterate` (R-a1), `iterate_norm` and `BestIterate`
+(strict `<`, first of ties; `last_on_ties=True` for the one-step walk). `iterate="best"` snapshots iterates
+`k >= 1` with the raw score on the reported scale and reports the minimiser of `||P_n S * span||_2`. The initial
+fit is never a candidate. `Fluctuation.best_iterate: int | None = None` (and `FoldFluctuation.best_iterate`) holds
+the index; `n_iter` and `trace` describe the whole walk; `converged` is judged at the reported iterate.
+`solve_fluctuation`, `solve_one_step`, `solve_submodel`, `_solve_fluctuation_bounded` take `iterate=`; the ruled
+solvers `_solve_fluctuation_ruled` and `_solve_one_step_ruled` are generalised (no shipped body edited), so
+`iterate="last"` runs the shipped path. `Targeting`, `TargetingSpec`, `TMLE`, `SHORTCUTS`, `TMLEMethod.
+estimator_kwargs` (point and longitudinal), `LTMLE`, `_run_recursion`, `_targeting()`, the replay recipe,
+`fit_regimen`, `_fit_regimen_crossfit`, `_pooled_targeting`, `fit_regimens_msm` and `_refit_bound` carry it.
+SDR and longitudinal IPSI refuse it (`SDR_REFUSED_SETTINGS`, `IPSI_REFUSED_SETTINGS`). Alternation loops apply (a)
+per inner solve because they call `solve_submodel`.
+
+Tests: new `tests/unit/test_best_iterate.py` (92). Reference walk in the test; `k*` by hand on seeds with an
+oscillating fixed-step walk (`k* != last`, estimate difference above 1e-6); equal-norm scripted Newton and
+one-step ties; converged at the reported iterate; overshoot where iterate 0 would be smaller; composes with
+`sample_size`, `scaled_var` and `step_bound`; every point group, fold-targeted, CTMLE, LTMLE sites, serialization
+round trip, R-a1. Mutation controls (all fail when applied): report `k*+1`, rank by the relative statistic,
+include iterate 0, first-of-ties on the one-step path (and `<=` for `<`).
+
+Gates: ruff format/check clean; mypy on the 10 touched modules clean; `tests/unit` minus `test_method_evidence.py`:
+16659 passed, 1 skipped (1335 s, `-n 3`). Pins: `write` exit 0, sha256 `d8965a45...` (equal to `g6`), `compare
+base3 g7` **exit 0**, 0 differing leaves over 85 entries; `NEW_LEAF_DEFAULTS` gains `"best_iterate": None`. Replay
+(20 replicates, `--jobs 4`, 69 studies, 384 s) exit 0, `compare A3 g7 --rtol 0` **exit 0**, 69 of 69 rows equal; the g7
+directory is deleted.
+
+### Deviations
+
+1. With zero steps taken, `best_iterate = 0` (the plan is silent); the initial fit is reported.
+2. `FoldFluctuation` gains `best_iterate` so the fold-targeted result reports the same field.
+3. Commit trailer: the Sonnet 5.5 line from the session attribution reminder.
+4. The full unit run excludes `test_method_evidence.py` (run separately by the caller).

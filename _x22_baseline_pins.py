@@ -579,8 +579,9 @@ def write(out_dir: Path, names: list[str] | None) -> int:
 # A field that a group adds to a dataclass the pins walk appears in B only. It is accepted when
 # its last dotted name is listed here and its value is the default the group declares, because
 # the gate proves that nothing the old code computed has moved. G3a adds Fluctuation.stopping
-# (thresholds is None under the default and is not a numeric leaf). Later groups append theirs.
-NEW_LEAF_DEFAULTS: dict[str, Any] = {"stopping": "relative"}
+# (thresholds is None under the default and is not a numeric leaf). G7 adds Fluctuation.best_iterate
+# (and FoldFluctuation.best_iterate), None under iterate="last". Later groups append theirs.
+NEW_LEAF_DEFAULTS: dict[str, Any] = {"stopping": "relative", "best_iterate": None}
 
 
 def _is_default_new_leaf(key: str, value: Any) -> bool:
