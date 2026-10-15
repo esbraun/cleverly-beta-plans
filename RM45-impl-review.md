@@ -137,3 +137,7 @@ refused. The refusal edit changes a message and a code, not a result.
 6. Record in the PR body that the `evidence.md` ledger row and the known
    `test_ctmle.py::...test_but_oat_reports_the_table_from_its_own_fits[per_arm]` failure come from
    main, not RM45. Run `nox -s docs` in CI, because the local `-W` build was not clean offline.
+
+## Disposition (2026-10-15)
+
+SHOULD-FIX and NITs 2, 3, 4 done in the library commit after 77c9ac3b (DataError for a repeated or unhashable key, tuple-shaped refusal tests for the four designs, docstring fixes, plan wording corrected). NIT 5 and 6 noted: no caller builds empty reports; the `evidence.md` ledger row was dropped after main split that paragraph, and the `test_ctmle.py` per-arm failure was fixed on main by daccc27b.

@@ -34,7 +34,7 @@ Source: `_x42/notes.md` items 1, 3 and 4. Library at origin/main 4e0f34ef.
   so `DataError`). `event` of `LongPanel` already round-trips.
 - Fix: make each normalizer idempotent. A private helper reads a stored tuple of pairs back as the
   mapping it came from, and every `__post_init__` applies it before the existing check. The
-  public input forms do not change.
+  the constructor now also accepts the tuple of pairs a design stores (the form `replace` hands back), so the public input forms widen. Pairs that repeat a key, or hold an unhashable key, raise `DataError`, because a mapping cannot say them. The docstrings list the pairs form.
 - Tests (`tests/unit/test_design_replace.py`): for each of the four designs, `replace(design)` with
   no change equals the design, and `replace` of each field that has a normalized storage form
   (`treatment_probabilities`, `censoring_probabilities`, `event`, `baseline`, `time_varying`,
@@ -90,3 +90,7 @@ result.
 - No registered study reads the changed paths: no module under `tests/studies` calls the
   longitudinal `support().to_frame()`, `LongitudinalStageRow.converged`, or `replace` on a design,
   and the new normalizer branch runs only on a tuple of pairs, which was refused before.
+
+## Review follow-up (2026-10-15)
+
+The review's SHOULD-FIX is done: `_stored_pairs` raises `DataError` for a repeated or unhashable key, and `tests/unit/test_design_replace.py` pins both on every affected design, including the nested and censoring forms. The `LongitudinalDiagnostics` docstring now names IPSI and the mixed-row fill. The merge of origin/main (db00dea1) removed the stale `evidence.md` ledger row, because main split that paragraph.
