@@ -11,6 +11,17 @@
       "python": "3.13.16",
       "numpy": "2.5.4",
       "threads": "OMP/OPENBLAS/MKL = 1"
+    },
+    "a80087b573a6fa96543a408c502007f9ec656964": {
+      "pins_sha256": "859525c9b7e336dde58cd92623831770faf125e0b499469b159064a61418e8d1",
+      "entries": 85,
+      "seconds": 88.6,
+      "runs_identical": 2,
+      "cleverly_file": "/tmp/claude-0/x22-base/src/cleverly/__init__.py",
+      "python": "3.13.16",
+      "numpy": "2.5.4",
+      "threads": "OMP/OPENBLAS/MKL = 1",
+      "note": "origin/main a80087b (RM42a #303 merged); same sha256 as 8041f32: RM42a moves refusal texts and codes, no pinned number"
     }
   }
 }

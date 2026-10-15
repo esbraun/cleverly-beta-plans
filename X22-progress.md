@@ -291,3 +291,69 @@ Deviations from the plan, with reasons:
    hour on 4 vCPU. Nothing in G2 or G3a reaches study code, and a run that included them was at 63%
    with no failure when I stopped it. Run that file alone before the PR. Also: `-n 4` workers were
    killed by the memory cgroup (`dmesg` oom-kill), so use `-n 3` here.
+
+## M1. Merge of `origin/main` a80087b (RM42a #303) and re-baseline (plan I-3.1, rev 3.1 F1)
+
+**The base of every A side and every pin is now `a80087b573a6fa96543a408c502007f9ec656964`.**
+This supersedes the `8041f32` base of G1. Commits on `claude/project-thread-l5rmbi`:
+
+| commit | content |
+| --- | --- |
+| `e857e7f` | merge of `origin/main` (no rebase). Two conflicts, both import blocks: `estimators/targeting.py` (main's `Refusal, RefusalReason` import plus G3a's `_score` names) and `methods.py` (`Refusal, RefusalReason` plus `StoppingRule`, `check_stopping_rule`). Both sides kept |
+| `8e1d755` | RM42a rules applied to G3a code |
+
+RM42a code fixes in `8e1d755`:
+
+- `_score.LINEAR_RULE_REFUSAL` (R-abc1) was a text constant with a `# RefusalReason: INVALID_DECLARATION`
+  comment. It is now `Refusal(RefusalReason.INVALID_DECLARATION, <same text>)`, raised with
+  `MethodConfigurationError.from_refusal(...)` in `check_stopping_rule` and `_solve_fluctuation_ruled`.
+  `Refusal.message()` returns the condition unchanged when there is no alternative or roadmap, so the
+  pinned text is byte-identical. `test_r_abc1...` now asserts `expected == LINEAR_RULE_REFUSAL.message()`
+  and the code.
+- `_solve_submodel_ruled` raised `CapabilityError(ONE_STEP_NESTED_REFUSAL)`. Main turned that constant into
+  a `Refusal` record, so the call is now `CapabilityError.from_refusal(...)`. This is the one finding of
+  `test_refusal_codes.py` after the merge.
+- R-b1 (`stopping` invalid) stays a plain `ValueError` with no code, as plan I-2.8 says; the builtin-refusal
+  scan in `test_refusal_codes.py` does not flag it. No other X22 raise site exists yet.
+
+Tests after the fix: `test_refusal_codes.py`, `test_stopping_rule.py`, `test_causal_study.py`,
+`test_replay_committed.py`: 245 passed. `ruff format .` and `ruff check .` clean, mypy clean on 11 touched
+src modules. The full fast suite was not re-run for this merge (the next group's handoff runs it).
+
+### Pins at the new base
+
+| item | value |
+| --- | --- |
+| directory | `/tmp/claude-0/x22-pins/base2` (the G1 `base1` and `base2` are deleted) |
+| `pins.json` sha256 | `859525c9b7e336dde58cd92623831770faf125e0b499469b159064a61418e8d1` |
+| determinism | two parallel runs byte-identical; `compare --same-source` exit 0, without the flag exit 2 |
+| 85 entries, failures | 85, 0; 88.6 s |
+| `meta.json` source | `head a80087b5`, tree `/tmp/claude-0/x22-base`, empty diff and untracked-src hashes |
+
+The sha256 equals the one at `8041f32`: RM42a changes refusal texts and codes, and no pinned number
+moves. The hash record `_x22_baseline_pins.hashes.json` gained an entry for `a80087b5`.
+Gate on the merged branch (`8e1d755`): `write` to `/tmp/claude-0/x22-pins/g3a2` (sha256
+`d8965a457e15c8aefebb89a76254f19324cc8c0c16381bfb70f48a0d08f7a9ed`), `compare base2 g3a2` **exit 0**,
+0 differing leaves over 85 entries (the `NEW_LEAF_DEFAULTS` rule applies to `stopping == "relative"`).
+
+### Replay at the new base (20 replicates, `--jobs 4`, 69 studies, `errors: {}`)
+
+| run | directory | exit | wall |
+| --- | --- | --- | --- |
+| A2 (base worktree, branch tool by path, `PYTHONPATH` at the worktree) | `/tmp/claude-0/x22-replay/A2` | 0 | 392 s |
+| AA2 (same) | `/tmp/claude-0/x22-replay/AA2` | 0 | 376 s |
+| B (merged branch, `python -m tests.canonical.replay_committed`) | deleted after the pass | 0 | 390 s |
+| `compare A2 AA2 --rtol 0` | | 2 | refuses one source |
+| `compare A2 AA2 --rtol 0 --same-source` | | 0 | 69 of 69 equal |
+| `compare A2 B --rtol 0` | | **0** | 69 of 69 equal, every row |
+
+`A`, `AA` and `B` are deleted. Scripts: `/tmp/claude-0/x22-replay/run_sides2.sh`, `run_b.sh`.
+
+### Anchors at `a80087b`
+
+`X22-anchors-a80087b.txt` (this repo) maps every Part I anchor from `92671c64` to `a80087b5`
+(`/tmp/claude-0/x22-g1/anchors.py 92671c64 a80087b`): 19 in unchanged files, 10 unmoved, 123 moved,
+1 edited (`sensitivity/omitted_variable.py` `_refuse_selected_mechanism`, 346-358 now 359-371). RM42a
+moves most anchors in `estimators/tmle.py` (about +178), `methods.py` and `longitudinal/estimator.py`.
+The G1 anchor table (to `8041f32`) is stale. Re-find a site by the old text column, not by line number.
+The brief's paths now name `base2` and `A2`.
