@@ -249,3 +249,7 @@ Commits: `f3429bb` (the CTMLE test text) and `77e0e6d` (vector R-b4, the spine w
 Fixture change (deliberate API change): eleven X31 test modules on the grid mixed laws (doses on {0, 1, 2}) now set `pytest.mark.usefixtures("exact_grid_law")` module-wide, as the scalar exact tests do (X40-plan.md:515). Those modules are `test_point_vector_{treatment,mutations,coarsened,assessment}`, `test_longitudinal_mixed_node{,_mutations}`, `test_vector_{density_route,density_mutations,component_randomizer,simulated_confounding,study_spine}`. Two bit-identity tests in `test_mtp_vector_support.py` also set it. The fixture turns off R-b4 only. No assertion changed.
 
 Checks (part 2): `ruff format` (1133 files, unchanged) and `ruff check`: clean. `mypy`: no issues in 117 files. The 44 MTP, policy, vector, mixed-node, density-ratio, atoms, shift, dataset, spine and tuned-cap modules at `-n 3`: 1253 passed, 1 failed. The failure is the known worker crash (out of memory) in `test_longitudinal_mtp_design`. `test_documentation_runtime`, `test_documentation_api`, `test_vector_mtp_design` and `test_mtp_atoms`: 318 passed. `python -m tests.prose`: the 3 old findings, no ledger change.
+
+## Decision (Eric, 2026-10-15 05:07)
+
+Point R-f1 stays out: point MTP fits keep the sample-range scale validated by the shift-policies study. The docs say point fits use the sample range and that a revenue-like outcome should declare q_bounds. The saved attempt is reviews/x40/impl/.
