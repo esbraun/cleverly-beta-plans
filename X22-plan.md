@@ -1,7 +1,7 @@
 # X22 and X33 plan: targeting and fitting options
 
-Revision 3 (2026-10-15), Part I against `cleverly-tmle` main at `92671c64`. Revision 2 is saved as
-`_x22_plan_rev2.md`, revision 1 as `_x22_plan_rev1.md`. Every file:line in Part I was read at
+Revision 3.1 (2026-10-15), Part I against `cleverly-tmle` main at `92671c64`. Revision 3 is saved
+as `_x22_plan_rev3.md`, revision 2 as `_x22_plan_rev2.md`, revision 1 as `_x22_plan_rev1.md`. Every file:line in Part I was read at
 `92671c64` unless a branch is named. Part II keeps its rev 2 anchors and adds rev 3 notes only
 where Part I forces a change.
 
@@ -13,6 +13,35 @@ where Part I forces a change.
 
 A reader needs no other file to implement Part I. Section 0 gives the comparator conventions that
 the tests transcribe.
+
+---
+
+## Rev 3.1. Disposition of `X22-plan-review-rev3.md`
+
+All 16 findings are adopted. None is rejected. The reviewer's scripts and logs are in
+`reviews/x22/` of this repo.
+
+| id | severity | disposition | changed sections |
+| --- | --- | --- | --- |
+| F1 base side imports the main checkout | blocker | adopted. Base sides run with `PYTHONPATH=<worktree>/src:<worktree>`. `replay --write` and the pins record `cleverly.__file__`, the source tree's HEAD and its dirty flag in `meta.json`. `compare` exits 2 on one source unless `--same-source`. An A/A control runs at the base. The base is re-written and re-pinned after every merge of `origin/main` | I-3.1, I-5 (G1, G13), II-3.1 |
+| F2 two-arm coverage column is not a bound | blocker | adopted. **Theory changed**: the threshold uses the full arm curve, so a contrast has no a priori bound. The contrast column is removed. The contrast claim is the computable `b <= c * sum_j |g_j| se_j / se_contrast` plus the realised line. A counterexample test is added | I-1.2, I-2.4, I-3.2, I-4 |
+| F3 replay list omits 30 studies | major | adopted. The tool builds the list from the registry minus a declared exclusion list. The budget is re-measured | I-3.1, I-5 (G1), II-3.1 |
+| F4 outer exits of alternating engines read `tol` | major | adopted, option 1. **Scope changed**: under a declared rule the outer exits judge the outcome equation by the rule ratio. The other equations keep `tol`. Per-engine closing tests are added | I-1.3, I-2.1, I-3.2, I-5 (G3b) |
+| F5 (h) witness cannot meet its assertions | major | adopted. `q_bounds=(0, 1)` with a raw-scale outcome stub, and a saturated cell-mean classifier | I-2.6.5 |
+| F6 (h) text claims consistency under the restriction alone | major | adopted. **Pinned text changed**. The same correction goes to the X33 (e) text | I-2.6.3, II-2.2 |
+| M1 C-TMLE and retarget stop context | minor | adopted. C-TMLE candidates use `stop.restrict(rows)`; `_retarget_detailed` is the builder site | I-1.3, I-2.1, I-5 (G3b) |
+| M2 a (c) mutation control cannot fail | minor | adopted. Replaced by `xatol=1e-3` and an upper bound `2 delta` | I-3.2 |
+| M3 roadmap and docs locators | minor | adopted. X22 section is `:830-852`; `point-treatment-survival.md:250` is repointed to X33 | I-4 |
+| M4 R-abc4 codes and X14 merge order | minor | adopted. (a) and (b) name `NO_ALTERNATIVE`; X14 hand-off recorded | I-2.8, I-6 |
+| M5 no test ties the pending label to the registry | minor | adopted | I-3.3 |
+| M6 DRTMLE line overstates | minor | adopted, the reviewer's text | I-2.6.3 |
+| M7 X33 collisions not listed | minor | adopted | I-2.0 |
+| M8 budget after F3 | minor | adopted, re-measured | I-3.1 |
+| N1 0.9441 | nit | adopted; the column is removed by F2 | I-1.2 |
+| N2 `tmle.py` call sites | nit | adopted | I-1.3 |
+
+F2, F4 and F6 change a theory claim, the engine scope and a pinned text. So rev 3.1 needs another
+review of I-1.2, I-1.3, I-2.1, I-2.4, I-2.6.3 and II-2.2.
 
 ---
 
@@ -95,28 +124,38 @@ with a remainder factor that does not shrink. Each part is checked against it.
 | part | status | linear-remainder verdict | statement |
 | --- | --- | --- | --- |
 | (a) | unchanged | not exposed: a choice of reported iterate | the convergence diagnostics judge the reported iterate |
-| (b) | `influence_curve` (decision 1) | not exposed: the residual is a score residual with a stated bound, not a nuisance remainder | the score check reads the declared rule (I-2.4); the result prints the realised residual in SE units and its coverage bound |
+| (b) | `influence_curve` (decision 1) | not exposed: the residual is a score residual, not a nuisance remainder | the score check reads the declared rule (I-2.4); the result prints the realised residual in SE units and its coverage bound. An a priori bound exists for one arm-mean column only (`[rev 3.1]` F2) |
 | (c) | unchanged | not exposed: numerical | with `stopping="relative"` a bounded walk may stop unconverged; allowed and diagnosed (decision 3) |
 | (f) | unchanged | not exposed: one full-`W` regression per arm, no reduced index | a nuisance estimator choice |
 | (g) | `working_mechanism_plugin` | no interval ships | a shorter path. X18 (j) still applies when the stopped path's one candidate equals the full treatment adjustment |
 | (h) | `influence_curve` **under a declared statistical-model restriction** (I-2.6) | **exposed when the restriction fails** (instruments, or omitted confounders). The term vanishes when the restriction holds (case A, H1 analogue). The shipped interval is claimed only under the declared restriction, as X33 (e) does | the restriction text, the DRTMLE pointer, the witnesses |
 
-Coverage bound of a `scaled_var` stop (kept from rev 2). The rule leaves at most
-`c = 1/min(log n_u, 10)` SE of score per column. A contrast adds its columns' residuals:
-`|g . r| <= c * sum_j |g_j| se_j`. Two arm columns with disjoint support give `sqrt(2) c`. Columns
-that share support (MSM columns) have no a priori bound relative to the contrast's SE; for them only
-the realised line of I-2.4 is a statement.
+Coverage bound of a `scaled_var` stop (`[rev 3.1]` F2). Write `c = 1/min(log n_u, 10)`. For a
+column `j`, the residual `r_j` is the score part `P_n S_j`, and the threshold is `c * sd_j/sqrt(n_u)`
+with `sd_j` the SD of the column's contribution (I-2.1).
 
-| n_u | c | 95% interval, one column | two-arm contrast, `sqrt(2) c` |
-| ---: | ---: | ---: | ---: |
-| 50 | 0.256 | 0.9425 | 0.9349 |
-| 100 | 0.217 | 0.9446 | 0.9391 |
-| 500 | 0.161 | 0.9470 | 0.9441 |
-| 1,000 | 0.145 | 0.9476 | 0.9452 |
-| 22,026 and above | 0.100 | 0.9489 | 0.9477 |
+- **One column that targets one arm mean.** Its contribution is the full arm curve, whose SD is the
+  arm mean's SE times `sqrt(n_u)`. So `|r_j| <= c * se_j`, which is the table below. The same
+  holds when the contribution is the score column alone, because the score part and `Q*_a(W)` are
+  uncorrelated, so the full-curve SD is at least the score SD.
+- **A contrast `g`.** `|g . r| <= c * sum_j |g_j| se_j`, so `b <= c * sum_j |g_j| se_j / se_contrast`.
+  The arm curves share the `Q*_a(W)` terms, which the contrast's curve cancels. So the ratio
+  `sum_j |g_j| se_j / se_contrast` has no a priori value. On the reviewer's prognostic law
+  (`W ~ N(0,1)`, `A ~ Bern(0.5)`, `Y = W + A + 0.1 eps`) it is 10.09, which gives `b = 1.009` and a
+  coverage bound of 0.8277 at `c = 0.1` (`reviews/x22/bound.log`). The fit computes the bound from
+  its own SEs, and the realised line of I-2.4 reports the exact `b`. These are the only contrast
+  claims. MSM columns are contrasts in this sense.
+
+| n_u | c | 95% interval, one arm-mean column |
+| ---: | ---: | ---: |
+| 50 | 0.256 | 0.9425 |
+| 100 | 0.217 | 0.9446 |
+| 500 | 0.161 | 0.9470 |
+| 1,000 | 0.145 | 0.9476 |
+| 22,026 and above | 0.100 | 0.9489 |
 
 The bound is `Phi(1.96 - b) - Phi(-1.96 - b)` at residual `b` SE (values verified in
-`X22-plan-review.md`). `sample_size` leaves `r/se <= 1/(n_u se)`, which is `o(n^{-1/2})`, but it
+`X22-plan-review.md` and `reviews/x22/bound.log`). `sample_size` leaves `r/se <= 1/(n_u se)`, which is `o(n^{-1/2})`, but it
 depends on the outcome's units: for a rare binary outcome or a narrow `span` it can reach about one
 SE at `n = 100`. The realised line reports it on every fit.
 
@@ -126,11 +165,11 @@ SE at `n = 100`. The realised line reports it on every fit.
 
 | engine or path | solve site at `92671c64` | (a)-(c) | (b) unit set `n_u` |
 | --- | --- | --- | --- |
-| `TMLE`, every point group (arm, ATT, MSM, shift and MTP, policy, CDE, missing outcome and treatment, strata, clusters, weights) | `solve_submodel` (`estimators/targeting.py:417-467`), called at `targeting.py:644, 662, 1703, 1753, 1786, 1872, 1898` and `tmle.py:4032, 4053, 4141, 4189, 4221, 4289` | yes | distinct clusters (`CausalData.cluster`, `causal_data.py:183`) among the solver's rows, else rows |
-| point IPSI (`incremental=`) | `solve_with_mechanism` (`targeting.py:778`); outcome solves at `:843`, `:858` | outcome solves only. The mechanism, projection (`:545`, `:672`) and reduction (`:1451`, `:2137`, `:2639`) exits keep `tol` | as above |
+| `TMLE`, every point group (arm, ATT, MSM, shift and MTP, policy, CDE, missing outcome and treatment, strata, clusters, weights) | `solve_submodel` (`estimators/targeting.py:417-467`), called at `targeting.py:644, 662, 843, 858, 1703, 1753, 1786, 1872, 1898, 2200, 2802, 2845`, `tmle.py:4310` (inside `_solve_rows`; `tmle.py:4032, 4053, 4141, 4189, 4221, 4289` call `_solve_rows` or pass `targeting_spec()`) and `ctmle.py:2116` | yes | distinct clusters (`CausalData.cluster`, `causal_data.py:183`) among the solver's rows, else rows. `[rev 3.1]` The context is built in `TMLE._retarget_detailed` (`tmle.py:3453`), which serves the fit (`:1676`), `retarget` (`:3440`), the repeats path (`:4768`), the truncation curve (`sensitivity/positivity.py:1647`) and derived sensitivity (`sensitivity/_derived.py:35`) |
+| point IPSI (`incremental=`) | `solve_with_mechanism` (`targeting.py:778`); outcome solves at `:843`, `:858`; outer exit `:877` | yes. `[rev 3.1]` F4: the outer exit judges the outcome equation by the rule ratio (I-2.1); the mechanism equation keeps `tol`. The projection exits (`:545`, `:651`, `:672`) test the shift in `beta` and are unchanged | as above |
 | CV-TMLE pooled, fold-targeted, repeated cross-fit | `_solve_rows` `tmle.py:4299-4312`, `_solve_by_fold` `:4314` | yes | `stop.restrict(rows)`: the rows each solve receives. A fold-targeted fit uses the fold's units, which makes the bound per fold |
-| `DRTMLE` | outcome solves in `solve_with_reduction` (`targeting.py:1451`), `_solve_missing_outcome_reduction` (`:2137`), `_close_at_frozen_reductions` (`:2639`), call sites `:1703-1898, 2200, 2802, 2845` | outcome solves; reduction exits keep `tol` | as `TMLE` |
-| `CTMLE` candidate and final solves | `ctmle.py:2116` | yes, every candidate | as `TMLE` |
+| `DRTMLE` | outcome solves in `solve_with_reduction` (`targeting.py:1451`), `_solve_missing_outcome_reduction` (`:2137`), `_close_at_frozen_reductions` (`:2639`), call sites `:1703-1898, 2200, 2802, 2845` | yes. `[rev 3.1]` F4: the outer exits (`:2005`, `:2320`) and the closing judgements (`:2092`, `:2123`, `:2355`, `:2374`) judge the outcome equation by the rule ratio; the reduced and mechanism equations keep `_solved(..., spec.tol, negligible)` | as `TMLE` |
+| `CTMLE` candidate and final solves | `ctmle.py:2116` (solves on `self.scaled[rows]`) | yes, every candidate | `[rev 3.1]` M1: `stop.restrict(rows)`, the candidate's training rows |
 | `LTMLE`: static, dynamic, F1 policy, X12 MTP, X19 tilt plans, survival, competing risks, MSM (`longitudinal/msm.py:694`), cross-fit (`_pooled_targeting`, `sequential.py:2624`, call `:2695`) | `_fluctuate_node` (`sequential.py:1881-1971`, `solve_fluctuation` at `:1957`), from `fit_regimen` (`:2135`, call `:2228`) | yes, per node | distinct `LongitudinalData.cluster` (`longitudinal/data.py:291`) among the node's rows, else rows |
 | LTMLE repeated outcomes (X32a) | `_run_recursion` calls `fit_regimen` per plan, cause and horizon (`estimator.py:2620`; `data.reports_curve`) | yes, each horizon's nodes | per node, as above |
 | LTMLE long panels (X38 `LongPanel`) | the same `fit_regimen` path | yes | per node |
@@ -162,7 +201,7 @@ SE at `n = 100`. The realised line reports it on every fit.
 | `TMLE.targeting_spec()` / `TMLEConfig.targeting_spec` | `tmle.py:3798-3812`; `base.py:136` | fill them |
 | `TMLE.__init__` | `tmle.py:816` | the four targeting keywords |
 | LTMLE | `estimator.py:4158-4225` (`__init__`), `_targeting` `4231-4232`, `_SequentialEstimator._targeting()` `3256-3258`, recursion dict `2602-2611`, replay recipe `4855-4858` | the four targeting keywords carried to `_fluctuate_node` |
-| `Fluctuation` | `iterative.py:287-481` | `stopping: str = "relative"`, `best_iterate: int \| None = None`, `thresholds: FloatArray \| None = None` |
+| `Fluctuation` | `iterative.py:287-481` | `stopping: str = "relative"`, `best_iterate: int \| None = None`, `thresholds: FloatArray \| None = None`, `rule_ratio: float \| None = None` (`[rev 3.1]` F4) |
 | `CTMLESelection` | `ctmle.py` | `patience`, `stopped_at`, `treatment_pool` |
 | `Identification` | `targets/base.py:197-221` | `model_restrictions: tuple[str, ...] = ()` (G2) |
 | `CausalData` | `data/causal_data.py` | `treatment_covariate_names: tuple[str, ...] \| None = None` |
@@ -171,13 +210,20 @@ SE at `n = 100`. The realised line reports it on every fit.
 `if options are default: return <old function>(...)`. The new behaviour lives in new functions
 (`_solve_fluctuation_ruled`, `_solve_one_step_ruled`, `_bounded_step`, `_cross_validate_patient`,
 `_fit_outcome_by_arm`). No old body changes, and no default goes through an arithmetic identity.
-The new `Fluctuation` fields default to the old behaviour.
+The new `Fluctuation` fields default to the old behaviour. `[rev 3.1]` One exception, forced by F4:
+the outer exits of the alternating engines (I-2.1 table) sit inside long loop bodies. There the
+edit is a branch `if spec.stopping == "relative": <shipped expression, verbatim> else: <rule test>`,
+so the default evaluates the shipped expression. The hex pins and the A/B replay cover it.
 
 **Merge collisions with X33** (`origin/claude/project-thread-7ib1e3`, merge-base `709e5d98`): X33
 adds `Targeting.__post_init__` (`check_ratio_trim`), `ModelSpec.hazard_pooling`, SHORTCUTS
 entries, `_POINT_LONGITUDINAL_ONLY`, `_POINT_RATIO_TRIM`, `IPSI_RATIO_TRIM_REFUSAL`, and keys in the
-longitudinal `common` dict of `estimator_kwargs`. Whichever row merges second keeps both: one
-`__post_init__` calls every check, and the SDR and IPSI refusal loops list both rows' names.
+longitudinal `common` dict of `estimator_kwargs`. `[rev 3.1]` M7: X33 also edits
+`longitudinal/estimator.py` `_run_recursion` (hunks at `2506-2526` on the X33 branch), the LTMLE and SDR `__init__`
+(`4016-4145`, `4178`), and `longitudinal/sequential.py` `fit_mechanism` and `outcome_design`. G4
+edits the recursion dict and the `__init__` keywords, so those hunks collide too. Whichever row
+merges second keeps both: one `__post_init__` calls every check, the SDR and IPSI refusal loops
+list both rows' names, and the recursion dict and `__init__` carry both rows' keywords.
 
 ### I-2.1 (b) stopping rule
 
@@ -209,8 +255,10 @@ Definitions:
 
 Plumbing. `solve_submodel(..., stop: StopContext | None = None)` raises `ValueError` when
 `stopping != "relative"` and `stop is None`, so a call site that misses the context fails loudly.
-The estimator builds `_stop_context(data, nuisance)` once; fold solves pass `stop.restrict(rows)`.
-`_fluctuate_node` builds its own from the node rows and `LongitudinalData.cluster`.
+The estimator builds `_stop_context(data, nuisance)` once, in `TMLE._retarget_detailed`
+(`tmle.py:3453`), so every retarget caller gets it (`[rev 3.1]` M1). Fold solves and C-TMLE
+candidate solves (`ctmle.py:2116`, training rows) pass `stop.restrict(rows)`. `_fluctuate_node`
+builds its own from the node rows and `LongitudinalData.cluster`.
 
 Where the rule acts: the outer test of `solve_fluctuation` (loop `iterative.py:563-580`, stop
 `trace[-1] <= tol or (step_converged and max|step| <= tol)`; `converged` at `584`; warning
@@ -220,6 +268,25 @@ iterative fit the rule usually changes only `converged`, `failure`, `n_iter` and
 moves the estimate when the shrink binds after step 1, under (c), and under `algorithm="one_step"`.
 The warning under a new rule is pinned:
 `"targeting step did not meet the {rule} stopping rule after {k} iteration(s) (largest score over its threshold = {x:.3g}): ..."`.
+
+**Outer exits of the alternating engines (`[rev 3.1]` F4).** Under a declared rule the ruled
+solvers record `Fluctuation.rule_ratio = max_j |P_n S_j| * span / threshold_j` at the reported fit.
+The rule is met when `rule_ratio <= 1`. The outer loops that test the outcome equation on the
+relative ruler read it instead. Under `relative` each exit keeps its shipped expression verbatim,
+in an `if spec.stopping == "relative":` branch.
+
+| engine | exit at `92671c64` | outcome-equation test under a declared rule | other equations |
+| --- | --- | --- | --- |
+| point IPSI, `solve_with_mechanism` | `targeting.py:877`, `max(fluctuation.relative_score_norm, settled_score) <= spec.tol` | `max(spec.tol * fluctuation.rule_ratio, settled_score) <= spec.tol` | the mechanism score keeps `spec.tol` |
+| DRTMLE, `solve_with_reduction` | `:2005` (`_solved(...)` on all three), stall `worst` at `:1992` | `fluctuation.rule_ratio <= 1`; the outcome entry of `worst` is `spec.tol * fluctuation.rule_ratio` | equations (9) and (10) keep `_solved(..., spec.tol, negligible)` |
+| DRTMLE closing judgements | `:2092` (`_UNSOLVED`), `:2123` (`converged`) | `fluctuation.rule_ratio <= 1` for both | unchanged |
+| DRTMLE missing outcome, `_solve_missing_outcome_reduction` | `:2320`, `worst <= spec.tol` with `worst` from `scores` at `:2294`, outcome first; judgements `:2355`, `:2374` | the outcome entry of `worst` is `spec.tol * fluctuation.rule_ratio`; judgements read `rule_ratio <= 1` | the drift blocks keep `spec.tol` |
+| `_close_at_frozen_reductions` | `:2639`; its loop exits on the mechanism score only (`:2780`, `:2793`) | no outer outcome test; the outcome solves at `:2802`, `:2845` apply the rule themselves | unchanged |
+| MSM projection | `:651`, shift in `beta` | unchanged: it tests the projection, not the outcome score | n/a |
+
+The scaled quantity `spec.tol * rule_ratio` is one ruler on every round, so the stall rule still
+compares like with like (the concern of the comment at `:1996-2002`). A fit that met its rule exits
+at `"tolerance"`; a fit that did not reports the rule's failure line (I-2.4).
 
 ### I-2.2 (c) step bound
 
@@ -261,6 +328,11 @@ on that path ties take the **last** iterate, pinned by a test with an equal-norm
   under a declared rule, with `residual_se = |P_n IC_est| / se_est` and
   `coverage_bound = Phi(z - b) - Phi(-z - b)` at the fit's `alpha`. Under `relative` they keep
   their kind and bar (`DEFAULT_TOLERANCE`, `score_threshold` at `98`).
+  `[rev 3.1]` F2: under `scaled_var` each estimand row also records
+  `rule_bound_se = c * sum_j |g_j| se_j / se_est`, the bound the rule implies before the fit is
+  read, with `g` the estimand's column weights and `se_j` the column SEs. For a single arm mean it
+  is at most `c`. For a contrast it has no a priori value, and the docs say so. `residual_se` is
+  the realised value and is never above `rule_bound_se`.
 - `TMLEResult.summary` (`base.py:1477`) and the `LongitudinalResult` summary
   (`estimator.py:2471-2472`) print one pinned line under a non-default rule:
   `"stopping rule {rule}: the largest score residual is {b:.3g} standard errors, on {name}. At that residual a {level:.0%} Wald interval keeps at least {bound:.4f} coverage."`
@@ -354,9 +426,11 @@ probabilities are multiples of 1/16, so `16 m` rows give `P_n = P_0` exactly.
 | `k = W1` | 0 | 0 |
 | `g_0 = ḡ` (drop the `Z` term from `g_0`) | 0 | 0 |
 
+`[rev 3.1]` The reviewer reproduced both nonzero values through `cleverly` `TMLE` at `92671c64`, but only with `q_bounds=(0, 1)` (`reviews/x22/cleverly_law.py`); I-2.6.5 pins that setting.
+
 DRTMLE: case B is the mechanism-wrong branch of `docs/technical-reference/dr-tmle/theorem.md`. Its
-H1 condition needs `1/ḡ - 1/g_0` to be a function of `Q_0` (`theorem.md:462`, case table about
-`527-537`), which fails for instruments. On a finite law the reduced regressions can recover part
+H1 condition needs `1/ḡ - 1/g_0` to be a function of `Q_0` (heading `theorem.md:462`, condition `:516`,
+case table `527-540`), which fails for instruments. On a finite law the reduced regressions can recover part
 of the term, so no DRTMLE error formula is pinned; the text and the pointer line are pinned.
 
 #### I-2.6.3 Text
@@ -365,7 +439,7 @@ of the term, so no DRTMLE error formula is pinned; the text and the pointer line
 when `treatment_adjustment` is set and differs from `adjustment`, one entry to
 `Identification.model_restrictions`, pinned:
 
-> `"statistical-model restriction, treatment-mechanism covariates {Wg}: the treatment mechanism depends on the adjustment covariates only through {Wg}. It restricts the observed-data model and does not change the estimand. The fit is consistent when the restriction holds or when the outcome regression is consistent. The interval needs the restriction and both nuisances consistent at the usual product rate. When the restriction fails, the remainder is first order in the outcome-regression error. To exclude instruments, omit them from adjustment= instead: the outcome regression and the treatment mechanism then both use {Wg}."`
+> `"statistical-model restriction, treatment-mechanism covariates {Wg}: the treatment mechanism depends on the adjustment covariates only through {Wg}. It restricts the observed-data model and does not change the estimand. The fit is consistent when the treatment mechanism fitted on {Wg} is consistent, which needs the restriction, or when the outcome regression is consistent. The interval needs the restriction and both nuisances consistent at the usual product rate. When the restriction fails, the remainder is first order in the outcome-regression error. To exclude instruments, omit them from adjustment= instead: the outcome regression and the treatment mechanism then both use {Wg}."`
 
 It is design-level, so every estimator on the design prints it: `TMLE`, `DRTMLE`, and every C-TMLE
 fit, including the fits that take the TMLE status (a `discrete` candidate equal to `Wg`, X16's
@@ -373,9 +447,16 @@ empty-`learners` fit). `IdentifiedEffect.summary` (`study.py:3518-3550`), `summa
 (`3552-3572`) and the result's identification lines (`base.py:1507-1510`) print it after the
 assumptions. A low-level `TMLE.fit(treatment_covariates=)` prints the same text from the data.
 
+`[rev 3.1]` F6: the consistency sentence names the fitted mechanism, because the restriction is a
+property of the law and a misspecified mechanism on `{Wg}` with a wrong outcome regression is
+inconsistent under it. M6: the DRTMLE line no longer says the mechanism-branch condition fails,
+because the mechanism-wrong rows (`theorem.md:527-540`) still include H2 and negligible bias. Under
+the restriction the shipped EIF stays efficient: the restriction acts on `g` only, and the EIF has
+no `g`-tangent component (reviewer's argument, accepted).
+
 DRTMLE adds one pinned result-summary line:
 
-> `"DRTMLE with treatment-mechanism covariates {Wg}: when the restriction fails, the mechanism-branch condition of the DR-TMLE theorem fails, and the one-wrong table in docs/technical-reference/dr-tmle/theorem.md gives the remainder."`
+> `"DRTMLE with treatment-mechanism covariates {Wg}: when the restriction fails, the treatment mechanism is inconsistent, and the mechanism-wrong rows of the one-wrong table in docs/technical-reference/dr-tmle/theorem.md decide the interval."`
 
 `CTMLESelection.summary` adds `"collaborative candidate pool: {Wg}"`.
 
@@ -395,8 +476,22 @@ plus a correct parametric model on `Wg` when `treatment_adjustment` differs from
 
 #### I-2.6.5 Witnesses and mutation controls
 
-The exact law of I-2.6.2 with `m = 64` (1,024 rows), a saturated logistic mechanism on `W1` (gives
-`ḡ` exactly) and `OracleOutcome` (`tests/conftest.py:409`) returning `Q_0 + δ k`:
+`[rev 3.1]` F5. The exact law of I-2.6.2 with `m = 64` (1,024 rows), fitted by `TMLE` with
+`cross_fit=False`, `q_bounds=(0, 1)` and `g_bounds=(0.01, 0.99)` (neither binds: `Y` lies in
+`[0.2, 0.7]`, `g_0` in `[0.25, 0.75]`). The two test learners:
+
+- **Cell-mean classifier** (new test helper in `tests/unit/_known_mechanism_support.py`). For each
+  distinct design row it receives, it returns the training mean of `A` in that cell. On `{W1}` it
+  returns `ḡ` exactly; on `{W1, Z}` it returns `g_0` exactly. It reads whatever columns it gets, so
+  the mutation below changes its output. A saturated logistic regression is not exact: the
+  reviewer measured `max |g_n - ḡ|` of `2.1e-06` unpenalised, `4.0e-10` at `tol=1e-12`, and
+  `2.0e-03` at the default `C=1` (`reviews/x22/lr.log`).
+- **Raw-scale outcome stub** returning `Q_0(A, W1) + δ k` from the design columns `(A, W1, Z)`; it
+  asserts the design width. With `q_bounds=(0, 1)` the scaler is the identity, so the stub's
+  predictions are read on their own scale. `OracleOutcome` is binary-only, and the default scaler
+  widens the range by 10 per cent: the reviewer measured `-0.0080000` (linear) and `-0.0069586`
+  (logistic) under it, against `-0.0133333` and `-0.0138815` with `q_bounds=(0, 1)`
+  (`reviews/x22/cleverly_law.py`).
 
 | test | assertion |
 | --- | --- |
@@ -404,8 +499,8 @@ The exact law of I-2.6.2 with `m = 64` (1,024 rows), a saturated logistic mechan
 | witness, logistic | arm-1 error equals `P_0[(1 - g_0/ḡ)(Q* - Q_0)]` (from the fit's `Q*`) to 1e-10, and `abs(error) > 1e-3` |
 | vanishing control 1 | `k = W1`: error 0 to 1e-10 |
 | vanishing control 2 | `g_0 = ḡ`: error 0 to 1e-10 |
-| case B with `Z` out of `adjustment=` | error 0 to 1e-10 |
-| mutation: fit `g` on the full set | `mutate(...)` (`tests/unit/_source_mutation.py`) replaces the accessor by `data.covariates`; the witness assertion fails (the error becomes 0) |
+| case B with `Z` out of `adjustment=` | the stub returns `Q_0 + δ W1` (wrong, but a function of `Wg`); error 0 to 1e-10 (H2 analogue) |
+| mutation: fit `g` on the full set | `mutate(...)` (`tests/unit/_source_mutation.py`) replaces the accessor by `data.covariates`; the cell-mean classifier then returns `g_0`, the error becomes 0, and the witness assertion fails |
 | spy learner | the mechanism learner sees exactly `Wg`; the outcome, missingness and treatment-observation learners see the full set |
 
 #### I-2.6.6 Alternative: a withholding status (contained swap)
@@ -450,7 +545,7 @@ roadmap=)`; a non-`INVALID_DECLARATION` code needs `alternative=`; raise with
 | R-abc1 | non-default (a)-(c) with `fluctuation="linear"` | MethodConfigurationError | `INVALID_DECLARATION` | `fluctuation='linear' solves the score equation in one closed-form step, so it has no iterate, stopping rule or step bound to choose. Remove iterate=, stopping= and step_bound=, or use fluctuation='logistic'` |
 | R-abc2 | non-default (a)-(c) on `SDR` | MethodConfigurationError | `INVALID_DECLARATION` | `sdr_no_fluctuation_refusal(name)`; extend `SDR_REFUSED_SETTINGS` (`estimator.py:215`) and the loop at `methods.py:1094-1103` |
 | R-abc3 | non-default (a)-(c) on `IPSI` | MethodConfigurationError | `INVALID_DECLARATION` | the `IPSI_NO_FLUCTUATION` refusal; extend `IPSI_REFUSED_SETTINGS` (`estimator.py:4452`) and the loop at `methods.py:1179` |
-| R-abc4 | (a)-(c) on X14 `survival_model="hazard"` (only if X14 lands first) | CapabilityError | (c) `API_REDIRECTION` to `survival_model='iterated_mean'`; (a), (b) `IMPLEMENTATION_GAP`, roadmap `X33` | `survival_model='hazard' walks its own path in steps of step_size, so {names} do not apply to it` |
+| R-abc4 | (a)-(c) on X14 `survival_model="hazard"` (only if X14 lands first) | CapabilityError | (c) `API_REDIRECTION`, alternative `survival_model='iterated_mean'`; (a), (b) `IMPLEMENTATION_GAP`, roadmap `X33`, alternative `NO_ALTERNATIVE` (`[rev 3.1]` M4: RM42a requires an alternative, `_refusal.py:92-99`) | `survival_model='hazard' walks its own path in steps of step_size, so {names} do not apply to it` |
 | R-f1 | `outcome_by_arm` with a continuous treatment | CapabilityError | `INVALID_DECLARATION` | `outcome_by_arm=True fits one outcome regression per treatment arm, so it needs an arm-coded treatment. A continuous dose has no arms` |
 | R-f2 | an arm with no training row in a fold | DataError | default | `outcome_by_arm=True found no row with {treatment} = {arm!r} and an observed outcome in training fold {k}, so that arm's outcome regression has nothing to fit. Use fewer folds, or outcome_by_arm=False` |
 | R-f3 | `outcome_by_arm` on a longitudinal design | the `_LONGITUDINAL_POINT_ONLY` message | as RM42a assigns that list | shipped |
@@ -480,48 +575,63 @@ Three layers. Layers 1 and 3 are local and are the proof; layer 2 is committed.
 1. **Hex pins.** `_x22_baseline_pins.py` (plans repo, never committed to `cleverly-tmle`) fits a
    default matrix and writes `float.hex` of estimates, ICs, epsilons, traces and CV risks. Matrix:
    TMLE (arm, ATT, MSM logit, point IPSI, shift, CDE, missing outcome, strata, clusters, continuous
-   outcome, one-step, pooled and fold-targeted CV-TMLE), DRTMLE (both orders), CTMLE (every
-   strategy on main, plus X16's if merged), LTMLE (static, dynamic, F1 policy, X12 MTP, X19 tilt,
-   survival, competing risks, MSM, cross-fit, X32a repeated outcome, X38 long panel), SDR,
+   outcome, one-step, pooled and fold-targeted CV-TMLE), DRTMLE (both orders, missing outcome),
+   CTMLE (every strategy on main, plus X16's if merged), LTMLE (static, dynamic, F1 policy, X12 MTP,
+   X19 tilt, survival, competing risks, MSM, cross-fit, X32a repeated outcome, X38 long panel), SDR,
    longitudinal IPSI. SDR, longitudinal IPSI and X38 have no registered study in the replay, so the
-   pins are their only coverage. The progress file records the base SHA and the JSON's sha256.
-   Seconds per run.
+   pins are their only coverage. `[rev 3.1]` F1: the script writes a `meta.json` beside the JSON
+   (item 3), and the base side runs from a worktree with the `PYTHONPATH` of item 3. After every
+   merge of `origin/main` the base is re-pinned at the new merge base. The progress file records
+   each base SHA and JSON sha256. Seconds per run.
 2. **Committed** `tests/unit/test_option_defaults.py`: literal pins at `rtol=1e-12` only for
    deterministic nuisances (IRLS GLMs, saturated means, `FixedMechanism`). No hex pins in CI. A
    SHORTCUTS plumbing test asserts `fit(option=default) == fit()`.
-3. **A/B replay.** G1 extends `tests/canonical/replay_committed.py` (244 lines; CLI `216-240`):
-   `replay --write <dir>`, `replay --rtol <r>`, and `compare <dir_a> <dir_b> --rtol 0`.
-   `replay` already calls `module.draw_and_fit(replicates, n, n_jobs)`, Python only.
-   Procedure: `git worktree add` at the base, `replay --write A`; on the branch `replay --write B`
-   (same seeds); `compare A B --rtol 0` must exit 0.
+3. **A/B replay.** G1 extends `tests/canonical/replay_committed.py` (244 lines; CLI from `216`; it
+   compares `REPLAYED = ("estimate", "std_error")`): `replay --write <dir>`, `replay --rtol <r>`,
+   `replay --all` and `compare <dir_a> <dir_b> --rtol 0`. `replay` already calls
+   `module.draw_and_fit(replicates, n, n_jobs)`, Python only.
+   `[rev 3.1]` F1. The venv installs `cleverly` editable through `_editable_impl_cleverly.pth`,
+   which points at `/home/claude/cleverly-tmle/src`. A worktree's `src/` is not on `sys.path`, so a
+   plain run in a worktree imports the main checkout. The procedure fixes that and the tool checks
+   it:
+   - Base side: `git worktree add <wt> <base>`, then from `<wt>`:
+     `PYTHONPATH=<wt>/src:<wt> OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m tests.canonical.replay_committed replay --all --replicates 20 --jobs 4 --write A`.
+     `PYTHONPATH` precedes the `.pth` entry: checked here with a dummy package at
+     `PYTHONPATH=<dir>/src`, which `import cleverly` resolved to.
+   - Branch side: the same command from the branch checkout with `--write B`.
+   - `--write` stores `meta.json`: `cleverly.__file__`, the `git rev-parse HEAD` of the tree that
+     holds it, `git diff --quiet` of that tree, the thread variables and `--jobs`.
+   - `compare` exits 2 when the two `meta.json` files name the same source tree and commit, unless
+     `--same-source` declares an A/A run. It exits 1 on any difference, 0 otherwise.
+   - A/A control (G1): write A twice at the base with the same command, `compare --same-source
+     --rtol 0` must exit 0. It shows that the same-machine gate is deterministic at `--jobs 4`.
+   - After every merge of `origin/main`, re-write A at the new merge base before the next B.
 
 Measured at `92671c64` in this container: `replay` against the **committed** rows exits 1 on main
-itself. Most differences are at most 3e-15, but `known-treatment-mechanism` differs by 1.15e-10
-and `known-treatment-mechanism-drtmle` by 6.5e-12 (cross-platform last-bit drift). So the
-committed comparison cannot gate. Report it; the same-machine A/B compare at `rtol 0` gates.
+itself. Most differences are at most 3e-15, but `known-treatment-mechanism` differs by 1.15e-10,
+`known-treatment-mechanism-drtmle` by 6.5e-12, and among the other 30 studies the largest is
+9.1e-12 at 20 replicates. This is cross-platform last-bit drift. So the committed comparison cannot
+gate. Report it; the same-machine A/B compare at `rtol 0` gates.
 
-Study list (39, every registered study that runs a fluctuation or a C-TMLE path; all ran here):
-canonical-tmle, canonical-multi-arm-tmle, weighted-tmle, clustered-tmle,
-canonical-stratified-tmle, mar-tmle, cde-tmle, point-msm, canonical-stratified-msm-identity,
-shift-policies, policy-point-mtp, incremental-interventions, deterministic-regimes,
-stochastic-regimes, canonical-cvtmle, fold-targeted-cvtmle, repeated-crossfit-tmle,
-known-treatment-mechanism, canonical-drtmle, canonical-multi-arm-drtmle, mar-drtmle,
-composite-missing-drtmle, known-treatment-mechanism-drtmle, canonical-ctmle-selector,
-canonical-multi-arm-ctmle-selector, canonical-ctmle-oat, ctmle-oat-per-arm, canonical-ltmle,
-canonical-ltmle-crossfit, clustered-cross-fitted-ltmle, longitudinal-msm, canonical-ltmle-survival,
-canonical-ltmle-competing, longitudinal-mtp, stochastic-categorical-ltmle,
-longitudinal-repeated-outcome, point-treatment-survival, known-node-mechanisms, longitudinal-sdr.
-Add X16's selector studies by slug if X16 merged.
+Study list (`[rev 3.1]` F3). `replay --all` takes every registered record whose runner has
+`draw_and_fit`, minus a declared exclusion tuple `REPLAY_EXCLUDED` with a reason per entry. At
+`92671c64` that is all 69 registered studies, and the exclusion tuple is empty. Rev 3 listed 39 and
+missed 30, among them `omitted-variable-bound-se` (the OVB composition of I-2.6.4), the weighted,
+categorical and cross-fitted LTMLE studies, `drtmle-one-wrong` and the CV-TMLE variants. X16's
+selector studies join automatically when X16 merges.
 
-Budget (measured, one thread per process):
+Budget (measured here, one thread per process):
 
 | measurement | value |
 | --- | --- |
-| all 39 studies, 1 replicate | 255.7 s (about 4 s import per study, about 100 s fitting) |
+| rev 3's 39 studies, 1 replicate | 255.7 s (about 4 s import per study, about 100 s fitting) |
 | 5 replicates: canonical-drtmle, shift-policies, longitudinal-mtp, canonical-tmle | 73 s, 26 s, 19 s, 5 s |
-| one side at 20 replicates | about 0.55-0.6 CPU-h; 10-15 min wall with `--jobs 4` |
-| plan: A once, B after G3b, G4, G6, G7, G8, G9b, G10 and G13 | 9 sides, about 5-5.5 CPU-h, 1.5-2 h wall |
+| the other 30 studies, 20 replicates, `--jobs 4` | 155 s wall, 535 s user+sys (about 0.15 CPU-h) |
+| one side, all 69 studies, 20 replicates | about 0.7-0.75 CPU-h; 13-18 min wall with `--jobs 4` |
+| plan: A, A/A control, B after G3b, G4, G6, G7, G8, G9b, G10 and G13, and up to two re-written A sides after merges of main | up to 12 sides, about 8.5-9 CPU-h, about 3-3.5 h wall |
 | R needed | none; replay is Python only |
+
+G5, G11 and G12 touch no default path, so they need no B side (M8).
 
 Run each side in the background with output to a file. Do not run it beside the fast suite.
 
@@ -533,9 +643,11 @@ Run each side in the background with output to a file. Do not run it beside the 
 | (a) one-step | best equals last, including an equal-norm step | n/a | first of ties on the one-step path |
 | (b) | thresholds by hand from the tmle3 formula on a clustered continuous fixture (`n_u`, `span`, `sd_j` with `ddof=1`, the arm-mean full curve, the per-unit sum); the one-step stop index under `sample_size` | the `sample_size` one-step estimate differs from `relative` by > 1e-6 | rows for `n_u`; drop `span`; uncapped `log n` at `n_u = 30,000`; score column on an arm column; `ddof=0` |
 | (b) plumbing | a non-default rule with `stop=None` raises | n/a | n/a |
-| (b) report | the I-2.4 line and verdict on a `scaled_var` fit, a contrast, an MSM, and an LTMLE fit | `b` equals `|mean IC|/se` by hand | verdict read at the `relative` bar |
+| (b) report | the I-2.4 line and verdict on a `scaled_var` fit, a contrast, an MSM, and an LTMLE fit; `rule_bound_se` by hand | `b` equals `|mean IC|/se` by hand | verdict read at the `relative` bar |
+| (b) contrast bound (`[rev 3.1]` F2) | a prognostic law with `(se_1 + se_0)/se_ATE > 3`: the ATE row's `rule_bound_se` equals `c (se_1 + se_0)/se_ATE` by hand and exceeds `sqrt(2) c`; each arm row's `rule_bound_se <= c` | the ratio above 3 | a `rule_bound_se` computed as `sqrt(2) c` fails the test |
+| (b) alternating exits (`[rev 3.1]` F4) | a DRTMLE fit (both orders), a DRTMLE missing-outcome fit and a point IPSI fit with `step_bound=0.01, stopping="sample_size"` end at `exit_reason == "tolerance"` (DRTMLE) or the tolerance break (IPSI), with `failure is None` and `rule_ratio <= 1` | the reported outcome `relative_score_norm` exceeds `spec.tol`, so the shipped exit could not fire there | the outer test reads `relative_score_norm` again; the outcome entry of `worst` drops `rule_ratio` |
 | (b) longitudinal | per-node `n_u` on a clustered LTMLE fit; a repeated-outcome fit applies the rule at every horizon | n/a | rows for clusters |
-| (c) | per-step `t*` against a SciPy reference written from tmle3 `fit_submodel`; fixed step `t* = delta`; LTMLE intercept node `d = sign(s)` | first bounded step below the Newton step; a fit unconverged at `max_iter` moves the estimate | un-normalised `H s`; `bounds=(-delta, delta)`; Newton direction |
+| (c) | per-step `t*` against a SciPy reference written from tmle3 `fit_submodel`; fixed step `t* = delta`; LTMLE intercept node `d = sign(s)` | first bounded step below the Newton step; a fit unconverged at `max_iter` moves the estimate | un-normalised `H s`; `xatol=1e-3`; upper bound `2 delta`; Newton direction. `[rev 3.1]` M2: `bounds=(-delta, delta)` is removed, because the quasi-loss along `d` has derivative `-‖s‖ < 0` at 0, so its minimiser lies in `(0, delta]` for either lower bound |
 | (f) | per-arm predictions equal hand-fit per-arm `LogisticRegression` (1e-12), at all three sites | `A x W` interaction law: per-arm differs from pooled by > 1e-3 | swap the arm models; mask without `A == a` |
 | (g) | stub risk sequence: stop index and `stopped_at` equal the transcribed counter; the lazy path equals the eager path at every position when `p` exceeds the path | a law whose global minimum lies past the stop changes `selected` | `>=` for `>`; no reset on ties |
 | (h) | I-2.6.5 | I-2.6.5 | I-2.6.5; also C-TMLE pool reads the full set |
@@ -559,6 +671,11 @@ Mechanism (reuses the idea of #302's comparator-pending registry, `tests/unit/te
   - a self-test writes a JSON from Python in the comparator's schema, runs the parity comparison,
     and then mutates one value, which must fail. It is a check, not a skip.
 - Docs label: `"exact tests, with comparator runs pending"`.
+- `[rev 3.1]` M5: a test in `tests/unit/test_option_fixtures.py`, modelled on the #302 label check
+  in `tests/unit/test_method_evidence.py`, asserts that the `evidence.md` and
+  `technical-reference/index.md` rows carry the label exactly for the pending fixtures. A control
+  sets one registry entry to `present` in a temporary copy and asserts that its row then fails the
+  check while it still carries the label.
 - The follow-up PR runs the images, adds the JSON, flips `status`, and fixes any defect it finds.
   This container did not run R.
 
@@ -573,14 +690,16 @@ Mechanism (reuses the idea of #302's comparator-pending registry, `tests/unit/te
 
 ## I-4. Docs and roadmap edit
 
-- `point-treatment-tmle.md` "Estimator options" (`:574`): rows for (a), (b) with the I-1.2 table
-  and contrasts, (c), (f), (h) with the restriction text, the case table and the instrument
+- `point-treatment-tmle.md` "Estimator options" (`:574`): rows for (a), (b) with the I-1.2
+  one-column table and the contrast statement (no a priori contrast bound; `[rev 3.1]` F2), (c), (f), (h) with the restriction text, the case table and the instrument
   advice.
 - `longitudinal-tmle.md`: finite-sample choices (`:83`), repeated outcomes (`:212`), long panel
   (`:567`): (a)-(c) per node; SDR (`:1001`) and IPSI (`:1124`): the refusals.
 - `collaborative-tmle.md`: patience, D7, D7b, `Wg` pool, the restriction on admitted fits.
 - `dr-tmle/theorem.md`: one sentence at the case table naming `treatment_adjustment` as a source
   of the mechanism-wrong branch.
+- `point-treatment-tmle.md` (point IPSI) and `dr-tmle/targeting.md` (DRTMLE): the outer exits
+  under a declared rule (`[rev 3.1]` F4).
 - `scope-and-refusals.md` (sections at `:38`, `:317`, `:336`): every I-2.8 row with its code.
 - `architecture-invariants.md` ("Theory and comparators", `:33`; `:45`): option defaults keep the
   old function; `score_check` reads the declared rule; the option-fixture pending state.
@@ -589,9 +708,13 @@ Mechanism (reuses the idea of #302's comparator-pending registry, `tests/unit/te
 - Docstrings: numpydoc for every new field; `PointTreatment`, `CollaborativeTMLEMethod`,
   `ModelSpec` and `Targeting` are example targets (`tests/unit/test_documentation_api.py`), so each
   gets a fast example of its new field.
-- Roadmap (`docs/roadmap.md`): delete the X22 row (`:215`) and section (`:830-858`); add X33 if X33
-  has not landed; apply the section 0 corrections; add the X26 sentence (I-2.6.4); grep `X22` and
-  `#x22-` in `docs/`, `src/`, `tests/` and repoint.
+- Roadmap (`docs/roadmap.md`): delete the X22 row (`:215`) and section (`:830` to the line before
+  `### X21` at `:853`; `[rev 3.1]` M3); add X33 if X33 has not landed; apply the section 0
+  corrections; add the X26 sentence (I-2.6.4); grep `X22` and `#x22-` in `docs/`, `src/`, `tests/`
+  and repoint. The grep at `92671c64` finds `roadmap.md:215`, `:830` and
+  `technical-reference/method-evidence/point-treatment-survival.md:250`. That page links
+  `#x22-targeting-and-fitting-options` "part (h)", which is roadmap (h), node bounds. Repoint it to
+  X33 (plan part (i)), not to any X22 text.
 - Prose: `python -m tests.prose`, judge each finding, `python -m tests.prose --update`,
   `accepted: <reason>` in `tests/prose-report.md`; `nox -s docs`.
 
@@ -605,10 +728,10 @@ with `compare --rtol 0`.
 
 | group | content | closing tests |
 | --- | --- | --- |
-| G1 | `git merge origin/main`; re-read every anchor of this plan and record moved lines. Replay tool: `--write`, `--rtol`, `compare`. A side. Baseline pins script and JSON hash in the progress file | `tests/unit/test_replay_committed.py` (write, compare equal, compare a mutated frame fails, rtol) |
+| G1 | `git merge origin/main`; re-read every anchor of this plan and record moved lines. Replay tool: `--write` with `meta.json`, `--rtol`, `--all` with `REPLAY_EXCLUDED`, `compare` with the one-source refusal and `--same-source`. A side and the A/A control from a worktree with `PYTHONPATH` (I-3.1). Baseline pins script with `meta.json`; JSON hash in the progress file | `tests/unit/test_replay_committed.py`: write, compare equal, compare a mutated frame fails, rtol, `--all` equals the registry minus the exclusions, **compare exits 2 on two directories from one source** and 0 with `--same-source` (`[rev 3.1]` F1, F3) |
 | G2 | `Identification.model_restrictions`, printing in `IdentifiedEffect.summary`, `summary_lines`, result identification lines; `_matches_registered_point_identification` compares it | empty default prints nothing; a test restriction prints after the assumptions; pins |
 | G3a | `StopContext`, rule thresholds, `_solve_fluctuation_ruled`, `_solve_one_step_ruled`, `Fluctuation.stopping` and `thresholds`, the warning text, `solve_submodel(stop=)` with the loud failure; `Targeting`, `TargetingSpec`, SHORTCUTS, R-b1, R-abc1 | (b) exact, plumbing, mutation rows; refusal tests |
-| G3b | `_stop_context` at every point site of I-1.3: TMLE, point IPSI outcome solves, CV-TMLE `restrict`, DRTMLE outcome solves, CTMLE candidates | a non-default rule fits every point group without the loud failure; fold `n_u`; replay |
+| G3b | `_stop_context` built in `_retarget_detailed` and passed to every point site of I-1.3: TMLE, point IPSI, CV-TMLE `restrict`, DRTMLE, CTMLE candidates with `restrict(rows)`. `Fluctuation.rule_ratio`. The rule-ratio outer exits of I-2.1 (`[rev 3.1]` F4) | a non-default rule fits every point group without the loud failure; fold and C-TMLE `n_u`; a truncation curve and a bootstrap run under `stopping="scaled_var"` (M1); the (b) alternating-exits rows of I-3.2 (F4); replay |
 | G4 | LTMLE: `_fluctuate_node`, `_pooled_targeting`, `msm.py:694`, recursion dict, `_targeting()`, replay recipe; R-abc2, R-abc3 | (b) longitudinal rows; SDR and IPSI refusals; replay |
 | G5 | score check and summary lines (I-2.4) for point and longitudinal results | (b) report rows |
 | G6 | (c) `_bounded_step`, `step_search`, R-c1 to R-c3; measure `relative` reachability | (c) rows; replay |
@@ -619,7 +742,7 @@ with `compare --rtol 0`.
 | G10 | (g) `_cross_validate_patient`, `CTMLESelection.patience`, `stopped_at`, R-g1, R-g2; X16 strategies if X16 merged | (g) rows; replay |
 | G11 | `tests/canonical/option_fixtures/` scripts, registry, README, `test_option_fixtures.py` in the pending state | state and self-tests |
 | G12 | docs (I-4) except the roadmap | `nox -s docs`; prose ledger |
-| G13 | roadmap edit; prose ledger refresh; merge `origin/main`; full replay; pins; fast suite `pytest -q -n auto --dist loadgroup`; `nox -s docs`; MERGEABLE | all of it; exit codes in the progress file |
+| G13 | roadmap edit; prose ledger refresh; merge `origin/main`; re-write A and re-pin at the new merge base (F1); full replay; fast suite `pytest -q -n auto --dist loadgroup`; `nox -s docs`; MERGEABLE | all of it; exit codes in the progress file |
 
 ---
 
@@ -628,13 +751,13 @@ with `compare --rtol 0`.
 | # | question | recommendation |
 | --- | --- | --- |
 | 1 | (h) status: keep `influence_curve` under the declared restriction, or withhold (I-2.6.6)? | keep `influence_curve`. It matches X33 (e) and RM40a; case B users get a covered route by dropping the instruments from `adjustment=`. The user confirms |
-| 2 | (h) registered study? | none. The exact-law witnesses pin the term. This is in tension with the brief's literal rule (withhold an exposed interval or add a non-H1 study cell); the recommended option relies on the declaration, as X33 (e) does. The user confirms |
+| 2 | (h) registered study? | none. The exact-law witnesses pin the term. This is in tension with the brief's literal rule (withhold an exposed interval or add a non-H1 study cell); the recommended option relies on the declaration, as X33 (e) does. The user confirms. `[rev 3.1]` The reviewer notes the restriction is testable on the observed law: a later diagnostic could compare the cross-validated loss of `g` on `Wg` with `g` on `adjustment` and warn on case B. Not in X22 scope |
 | 3 | fixtures: pending in the merge PR, or a follow-up PR? | pending in the merge PR (I-3.3) |
-| 4 | X14 hazard if it lands first | refuse (R-abc4), point to X33 |
+| 4 | X14 hazard and merge order | if X14 lands first, X22 refuses (R-abc4) and points to X33. If X22 lands first, X14 adds R-abc4 itself. `[rev 3.1]` M4: the parent session records that hand-off in TRACKER and in the X14 plan |
 | 5 | D4 (score column on non-mean columns) | keep |
 | 6 | estimand rows of `score_check` under a declared rule | diagnostic |
 | 7 | `with_extra_covariate` and `Wg` | add the column to `Wg`, so refute keeps the restriction on the remaining columns |
-| 8 | merge order with X16 and RM42a | RM42a and X16 first; G1 re-reads. If X22 goes first, use the RM42a fallback (I-2.8) and tell X16 that `declares_no_selection` must read `Wg` |
+| 8 | merge order with X16 and RM42a | RM42a and X16 first; G1 re-reads, re-writes A and re-pins at the new base (F1). If X22 goes first, use the RM42a fallback (I-2.8) and tell X16 that `declares_no_selection` must read `Wg` |
 | 9 | merge order with X33 | X22 first; X33 merges main and resolves the collisions of I-2.0. X33 then fills `model_restrictions` (Part II note) |
 
 ---
@@ -653,6 +776,11 @@ with `compare --rtol 0`.
 4. II-3.3: the X33 R fixtures follow I-3.3's pending rule; they do not block the X33 merge.
 5. II-2.5: refusals take RefusalReason codes as in I-2.8.
 6. Letter map in section 0; merge collisions in I-2.0.
+7. `[rev 3.1]` F6 applies to the (e) text: the consistency sentence must name the fitted nuisances,
+   not the restriction alone. II-2.2 carries the corrected text. `markov_restriction(k)` on the X33
+   branch (`longitudinal/data.py:166`) and its pinned test change with it.
+8. `[rev 3.1]` F1 and F3 apply to II-3.1: the base side runs with `PYTHONPATH`, and the list is
+   `replay --all`.
 
 ## II-1. Scope
 
@@ -723,7 +851,7 @@ shipped EIF is a valid IC, though not necessarily the restricted model's efficie
 
 Pinned text in `Identification.model_restrictions` (X22's field; `[rev 3]` filled by
 `_identify_longitudinal` from `markov_restriction(k)`):
-`"statistical-model restriction, Markov order {k}: at every node the outcome regression and the treatment and censoring mechanisms depend on the history only through W and the last {k+1} nodes. It restricts the observed-data model and does not change the estimand. The fit is consistent when the restriction holds for the outcome regressions or for the mechanisms. The interval needs it for both."`
+`"statistical-model restriction, Markov order {k}: at every node the outcome regression and the treatment and censoring mechanisms depend on the history only through W and the last {k+1} nodes. It restricts the observed-data model and does not change the estimand. The fit is consistent when the outcome regressions fitted on the window are consistent, which needs the restriction for them, or when the treatment and censoring mechanisms fitted on the window are consistent, which needs the restriction for them. The interval needs the restriction for both families and both families consistent at the usual product rate."` (`[rev 3.1]` F6; rev 3 read "The fit is consistent when the restriction holds for the outcome regressions or for the mechanisms. The interval needs it for both.")
 
 Window at every design call site (`k` given, indices below 1 dropped):
 
@@ -794,7 +922,9 @@ per-node indicators, then with linear `t` (finding 6b). Scope: designs with one 
 
 New hex pins on the post-X22 main (II-A3), with the I-3.1 procedure. `[rev 3]` Use X22's
 `replay --write` and `compare --rtol 0`, 20 replicates, with the I-3.1 budget method; the
-committed-row comparison is reported, not gated. A/B replay list: `canonical-ltmle`,
+committed-row comparison is reported, not gated. `[rev 3.1]` The base side runs from a worktree
+with `PYTHONPATH=<wt>/src:<wt>`, and `compare` refuses one source (F1). The list is
+`replay --all` (F3); the studies below are the ones X33 must see in it. A/B replay list: `canonical-ltmle`,
 `canonical-ltmle-survival`, `canonical-ltmle-competing`, `canonical-ltmle-crossfit`,
 `clustered-cross-fitted-ltmle`, `longitudinal-mtp`, `policy-point-mtp`,
 `stochastic-categorical-ltmle`, `point-treatment-survival`, `longitudinal-msm`,
@@ -889,6 +1019,8 @@ study.
 | D-d | (h) text | `[rev 3]` a statistical-model restriction (I-2.6.3); `influence_curve` under the restriction; the withholding status is the contained alternative (I-2.6.6) |
 | D-e | (e) text | a statistical-model restriction; one family suffices for consistency (decision 5) |
 | D-f | R fixtures | `[rev 3]` pending in the merge PR; Python exact tests gate |
+| D-g | outer exits of alternating engines under a declared rule | `[rev 3.1]` F4 option 1: the outcome equation is judged by `rule_ratio`; the other equations keep `tol` |
+| D-h | contrast coverage under `scaled_var` | `[rev 3.1]` F2: no a priori bound; `rule_bound_se` computed per fit; realised line |
 | D4 | `scaled_var` on non-mean or weighted columns uses the score column | declared |
 | D7, D7b | `ctmle` tie and batch conventions | declared; the fixture trigger sits at a batch end |
 | D10 | study convention gaps | pre-routed under `reporting` if the smoke shows one; no margin change |
@@ -940,6 +1072,10 @@ study.
 | status options | recommended option adopted; the alternative written as a swap | I-2.6.6, I-6 Q1 |
 | witness | adopted, **corrected**: the δ-formula holds for linear fluctuation only; the logistic witness uses `Q*` | I-2.6.5 |
 | X26 composition flag | adopted as a roadmap sentence | I-2.6.4 |
+
+### 9.3 `X22-plan-review-rev3.md` (rev 3.1)
+
+See the "Rev 3.1" table at the top of this file: 16 findings, all adopted.
 
 ## Orchestrator note (2026-10-08): linear-remainder check
 
