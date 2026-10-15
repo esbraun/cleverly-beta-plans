@@ -126,3 +126,19 @@ screen and the calibration pilots.
 ## Pending sync: RM39b2 (#304, main 37873ba5), noted 2026-10-15 10:03
 
 After X31 relays its re-sync commit: adapt the S1/S2 property modules to replication.fit_properties, PROPERTY_RULES, PROPERTY_WITNESS, failure_bound on each StudyRecord, and rows in tests/canonical/clause-bindings.csv (CI job property-differential). Check that pilot readings are unchanged by the port before reusing them.
+
+## S1 SDR re-pilot with the [0, 1] projection (2026-10-15)
+
+Worktree head 584465a9 (`UnitRangePseudo` at the SDR first node). 3,000 draws per arm on the
+`diagnostic` stream, n = 2,000. JSON: `reviews/x40/pilots/s1-calibration-sdr-clipped-pilot.json`.
+
+| arm | SE ratio | coverage | standardized bias | in the rule-3 band (±0.046)? |
+| --- | --- | --- | --- | --- |
+| `p4_sdr` | 0.919 (unclipped 0.573) | 0.925 | 0.010 | no |
+| `p5_sdr` | 0.999 | 0.949 | 0.022 | yes |
+
+The projection removes most of the excess variance, but `p4_sdr` stays outside the band. The
+diagnosis (E4) reads the rest as the same finite-sample remainder: the clipped fit reads 0.978 at
+n = 8,000. Under plan rule 2, `p4` (LTMLE, 0.942) and `p4_sdr` move to n = 4,000 and are
+re-piloted on fresh seeds (worktree f6823881, `--n 4000`). If either stays outside the band it is
+declared `reporting` with an owner before the run.
