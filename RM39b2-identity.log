@@ -488,3 +488,15 @@ canonical-ltmle [fail]: identical [truncated scope, 3 records, 12 cell replicate
 known-treatment-mechanism [fail]: identical [budget scope, 7 records, 21 cell replicates lost, 2 noise_control rows] (14 s)
 0 studies differ or failed: []
 Comparison basis: the identity script runs base and head in one environment and compares their rows; it does not compare with the committed bytes, which carry float noise of 1e-16 to 3e-12 (L8).
+
+== X32a/X32b merge HEAD ba6df15c, base 8041f324 (origin/main): longitudinal-repeated-outcome after the draw split ==
+longitudinal-repeated-outcome [payload]: identical [1 calls, workers differs, declared: the draw moves to ``draw=`` and the worker takes the drawn sample (F5), 3 cells per loop, rows not compared, stopped: head TypeError after 1 calls] (19 s)
+0 studies differ or failed: []
+(rerun at af3b699b after the worker-signature fix; the first payload run at ba6df15c stopped with a head TypeError in the draw)
+longitudinal-repeated-outcome [payload]: identical [1 calls, workers differs, declared: the draw moves to ``draw=`` and the worker takes the drawn sample (F5), 3 cells per loop, rows identical] (19 s)
+0 studies differ or failed: []
+longitudinal-repeated-outcome [labels]: identical [labels ['properties']] (0 s)
+0 studies differ or failed: []
+longitudinal-repeated-outcome [fail]: identical [truncated scope, 3 records, 40 cell replicates lost, 10 noise_control rows] (24 s)
+0 studies differ or failed: []
+Comparison basis as above; base worktree removed.
