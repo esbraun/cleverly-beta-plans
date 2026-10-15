@@ -425,3 +425,54 @@ Scratch: `_x46/dr_fix/`. Run procedure: `_x46/run/RUNBOOK.md` (scripts `x46run.p
   checkpoints equal a fresh fit; restored files byte-identical. Periodic push (`--every 5`):
   three pushes during one part (`_x46/dr_fix/smoke_periodic.log`).
 - Fast suite `.venv/bin/pytest -q -n 2 --dist loadgroup` on ce0c801 (`_x46/dr_fix/fast.log`): 20405 passed, 382 skipped, 0 failed in 40.8 min.
+
+## 2026-10-15 re-declaration on current main for the local Windows run
+
+Scratch: `_x46/redecl/`. **Declaration commit: `e1b27e0f572921e7749604db0566d55d8179744d`**
+(pushed to `origin/claude/project-thread-hmaaex`; it supersedes `ce0c8018`). Freeze the branch
+at this commit until the artifact commit.
+
+### Commits
+
+- 9688ddd merge of origin/main (RM39b2 #304 at 37873ba5 and the other rows): no conflict.
+- 1998d59 cherry-pick of f2c00d0c: `CALIBRATION_REPLICATES = 24_000` (Eric's decision card),
+  pins recomputed (joint predictive family 0.89). The `x46-24k` worktree and branch are removed.
+- e1b27e0 the RM39b2 property contract (below).
+
+### RM39b2 contract
+
+| item | change |
+| --- | --- |
+| loops | `_fit` calls `fit_properties(keys, fit_rows, draw=draw, cells_of=cells_of, cell_of, replicate_of, derived=DERIVED_CELLS)`; the draw (fit-set sample, or the law's fixed stability sample) runs outside the classifier; label `properties/<fit set>_r<R>` |
+| declarations | `FAILURE_BOUND = 0.01`, `PROPERTY_WITNESS = SAMPLE_WITNESS`, `DERIVED_CELLS` (shrunken-SE control per calibration label, inflated-SE control of h3), `declared_cells()`, `PROPERTY_RULES`; `STUDY.failure_bound = {"cleverly-repeated-longitudinal": 0.01}` |
+| rules | `repeat_stability`: one S9 clause, spread ratio upper < 1 and one-draw share > `STABILITY_SPREAD_FLOOR` (new summary column `one_draw_spread_share`); `repeat_increment`: two S5-type clauses (gated pair below 0.03, control at or above), group `family`; `ipsi_primary`: S1 bias equivalent, S2 coverage floor, S5 SE ratio in the sanity band. `interval_calibration`, `simultaneous_coverage`, `root_n_*` read the shared rules; `single_draw_reading` and `split_displacement` are diagnostic rows |
+| MA2 replaced | `failure_counts`, `survivors`, `apply_failure_bound`, `allowed_failures`, `invalid_rows` and the `failed_replicates` stamping in `_fit` are removed: the driver stamps, reconciles, summarizes survivors (`require_accounted`, `paired` in the increment) and accounts each cell |
+| parts | `fit_part` opens `replication.recording(STUDY.implementation)`, so a part's checkpoints land under the subject the declared run reuses (outside a collector `fit_properties` would write under `properties/` and raise on a failure) and a recorded failure is printed, checkpointed and replayed |
+| differential | the module joins `SYNTHETIC_MODULES` and `UNCOMMITTED_MODULES`; 15 rows in `tests/canonical/clause-bindings.csv`, one `fixed at size` reason (root-n control `coverage resolves` at R = 800) |
+| policy | `RED_CELL_POLICY` rule 9 reads the contract (bound, worst case, `property-failures.csv`); rule 11 now says a red calibration row has probability about 0.11 (joint 0.89), replacing "likely". `PASS_PROBABILITIES` unchanged from f2c00d0c |
+| registration | not applied (the contract does not need it; `declared_cells` and the synthetic subject cover the checks). `_x46/study/staged/registration.patch` rebuilt with the page updated for 24,000, 0.89 and the accounting; `git apply --check` passes at e1b27e0 |
+
+### Validation
+
+- One key of every fit set and stability law through `fit_properties` (`one_key_each.log`): no
+  `CellsOfMismatch`, no failure. Law I at 80,000: about 43 s per calibration key, 42 s per
+  `ipsi_primary` key, 56 s per `stability_i` trial.
+- ruff format/check over the tree: clean (1137 files). mypy: Success, 115 source files.
+- Design, driver (8, including the new resume-with-failure and driver-accounting witnesses),
+  `test_property_loops`, `test_refusal_codes`, `TestDeclaredRules`, `TestPropertyDifferential`:
+  188 passed. `test_study_drivers.py` + `test_study_provenance.py`: 87 passed.
+- Property differential for this subject
+  (`pytest -n 2 --dist loadgroup tests/canonical/property_differential.py -k longitudinal_repeated_crossfit`,
+  `differential_x46.log`): 81 passed in 11.3 min (61 perturbations, extra columns, reach,
+  binding, F18 with 112 candidates, 15 witnesses, 1 reason). The other subjects' cases were not
+  rerun; nothing they read changed.
+- `python -m tests.prose`: no new finding; `--update`: 4 findings, 0 undecided. `nox -s docs`
+  not run (one word in a table cell of `method-benchmarking.md`).
+- Fast suite `.venv/bin/pytest -q -n 2 --dist loadgroup` (`fast.log`): 21484 passed, 382
+  skipped, 0 failed in 42.5 min.
+- Run guard at e1b27e0: `refusals(False) == []`.
+
+### Run
+
+Local Windows thread, procedure and command in `_x46/run/RUNBOOK.md` section "Local run".
+About 330 CPU-hours (calibration_i about 270); 24-40 h wall at `--jobs 14`. No Docker, no R.

@@ -1,8 +1,8 @@
 diff --git a/docs/roadmap.md b/docs/roadmap.md
-index d0b9d5c8..0ae8e752 100644
+index 51c9483d..df579e84 100644
 --- a/docs/roadmap.md
 +++ b/docs/roadmap.md
-@@ -218,7 +218,6 @@ not change the package version.
+@@ -129,7 +129,6 @@ not change the package version.
  | B3 | Sequential g-computation and IPW baselines | published support; pending source read | the shipped `LTMLE` plan resolution | [X41](#x41-sequential-g-computation-and-ipw-baselines) |
  | B3 | Applied tutorials for offers and pricing | no new theory | X40, X41 | [X42](#x42-applied-tutorials-for-offers-and-pricing) |
  | B4 | Categorical incremental policies | natural extension candidate; source audit | the shipped binary `IPSI` estimator | [X43](#x43-categorical-incremental-policies) |
@@ -10,7 +10,7 @@ index d0b9d5c8..0ae8e752 100644
  | BP | Repeated outcomes for SDR and IPSI | published support for the incremental case; a per-horizon reduction for `SDR` | the shipped `LTMLE` repeated outcome | [X32b](#x32b-repeated-outcomes-for-sdr-and-ipsi) |
  | BP | Adaptive-propensity IPTW | published support; pending source read | none | [X21](#x21-adaptive-propensity-iptw) |
  | BP | C-TMLE candidate sequences | published support; pending source read | shipped selector paths | [X16](#x16-c-tmle-candidate-sequences) |
-@@ -758,22 +757,6 @@ continuous path states its model reliance and its extrapolation assumptions.
+@@ -669,22 +668,6 @@ continuous path states its model reliance and its extrapolation assumptions.
  
  Acceptance: a registered study on a shared target, with the Monte Carlo error declared.
  
@@ -34,7 +34,7 @@ index d0b9d5c8..0ae8e752 100644
  
  The shipped `CTMLE` builds candidates from covariate sets: the greedy, ordered and discrete paths.
 diff --git a/docs/technical-reference/index.md b/docs/technical-reference/index.md
-index 758e8d1c..9f9c5610 100644
+index 2b363149..435ec2a3 100644
 --- a/docs/technical-reference/index.md
 +++ b/docs/technical-reference/index.md
 @@ -35,7 +35,7 @@ family `cleverly` ships, and names the correctness evidence for each.
@@ -47,7 +47,7 @@ index 758e8d1c..9f9c5610 100644
  
  "Existing implementation" has two meanings in this matrix. One is the local module that executes
 diff --git a/docs/technical-reference/longitudinal-tmle.md b/docs/technical-reference/longitudinal-tmle.md
-index 81e8b76a..e84bb414 100644
+index e43d0c14..ae0fb66c 100644
 --- a/docs/technical-reference/longitudinal-tmle.md
 +++ b/docs/technical-reference/longitudinal-tmle.md
 @@ -1031,9 +1031,9 @@ record captured before the change. It checks that each draw of every design in
@@ -64,10 +64,10 @@ index 81e8b76a..e84bb414 100644
  ### Clusters
  
 diff --git a/docs/technical-reference/method-evidence/index.md b/docs/technical-reference/method-evidence/index.md
-index ee8ac9f6..4aaf240d 100644
+index a3468bbf..f348d121 100644
 --- a/docs/technical-reference/method-evidence/index.md
 +++ b/docs/technical-reference/method-evidence/index.md
-@@ -45,6 +45,7 @@ few-cluster-cross-fitted-longitudinal-tmle
+@@ -46,6 +46,7 @@ few-cluster-cross-fitted-longitudinal-tmle
  fold-evaluated-point-treatment-cv-tmle
  fold-targeted-point-treatment-cv-tmle
  repeated-cross-fitting
@@ -77,10 +77,10 @@ index ee8ac9f6..4aaf240d 100644
  outcome-adaptive-point-treatment-c-tmle
 diff --git a/docs/technical-reference/method-evidence/repeated-cross-fitted-longitudinal.md b/docs/technical-reference/method-evidence/repeated-cross-fitted-longitudinal.md
 new file mode 100644
-index 00000000..6945c10d
+index 00000000..163f3d25
 --- /dev/null
 +++ b/docs/technical-reference/method-evidence/repeated-cross-fitted-longitudinal.md
-@@ -0,0 +1,99 @@
+@@ -0,0 +1,113 @@
 +# Repeated cross-fitted longitudinal TMLE, SDR and IPSI
 +
 +This study measures the repeated cross-fitted report of the longitudinal estimators. A fit with
@@ -132,11 +132,11 @@ index 00000000..6945c10d
 +
 +| family | what it measures |
 +| --- | --- |
-+| `interval_calibration` | the SE ratio and coverage of nine contrasts at 6,000 replications, each with a control that multiplies the reported SE by 0.70 |
++| `interval_calibration` | the SE ratio and coverage of nine contrasts at 24,000 replications, each with a control that multiplies the reported SE by 0.70 |
 +| `simultaneous_coverage` | the joint coverage of the shipped band on each law, with a pointwise control |
 +| `repeat_increment` | the median SE ratio minus the first draw's SE ratio on law S; horizon 3 is gated at 0.03, with a control that multiplies the median SE by 1.05 |
 +| `repeat_stability` | the spread of the three-draw median over the spread of its first draw, on one fixed sample per law |
-+| `root_n_and_efficiency` and `root_n_rate` | the law-D static contrast at n = 2,000, 8,000 and 32,000 |
++| `root_n_and_efficiency` and `root_n_rate` | the law-D static contrast at n = 2,000, 8,000 and 32,000; the slope rows carry the check, because the 2,000 rung cannot fail at 800 replications |
 +| `ipsi_primary` | law I's means and contrasts at n = 80,000, read by the primary rules |
 +| `single_draw_reading` and `split_displacement` | the first draw's calibration and the displacement share, reported only |
 +
@@ -145,17 +145,28 @@ index 00000000..6945c10d
 +
 +## Declared red-cell reading
 +
-+The study module states this reading before the run. A red calibration or band row is finite
-+sample only when it meets each condition in this table.
++The study module states this reading before the run, in `RED_CELL_POLICY`. Each red row is first
++a defect suspect. The owner of a reported red row is `X46-finite-sample`. A row goes to the owner
++only when its diagnosis finds no defect.
 +
-+| condition | what must hold |
-+| --- | --- |
-+| SE ratio | the 99% interval contains 1 |
-+| coverage | the 99% interval contains 0.95 |
-+| diagnosis | the label's `single_draw_reading` row and its median row show no defect |
++| red row | diagnosis | reported with the owner when |
++| --- | --- | --- |
++| calibration or band, SE-ratio interval contains 1 | the `single_draw_reading` row against the median row, the `split_displacement` share and the pilot reading | the coverage interval contains 0.95 and the diagnosis finds no defect |
++| calibration, SE-ratio interval excludes 1 | the same diagnosis, and the unit witnesses of the split adjustment at the run's commit | the draw-0 row is off by the same amount, the share is below 0.01, and the pilot agrees within its Monte Carlo error |
++| `ipsi_primary` | the law-I calibration rows at the same size, and the pilot bias of +0.067 and -0.077 SD | the draw-0 rows share the bias and the pilot agrees |
++| `root_n_rate` | the per-rung rows and the pilot segment slope of -0.587 | the positive rungs and the pilot explain the slope |
++| `repeat_stability` or `repeat_increment` | a defect suspect in the repeat layer | never |
++| a cell that lost more than 1% of its replicates to recorded fitting failures, or whose clause fails at its worst case | the records in `property-failures.csv` and `property-failure-accounting.csv`; the summary is read again from the checkpoints | the records show no defect |
++| a control that does not fail | a design defect | never |
 +
-+A red `repeat_increment` cell is a defect suspect in the repeat layer. A red control is a design
-+defect.
++A median red row whose draw-0 row is green is a defect suspect in the repeat layer. A cell that
++lost 1% or less of its replicates keeps its verdict only when each declared clause holds at its
++worst case. The cell publishes the count in `failed_replicates`.
++
++The design test states the declared pass probability of each gated cell. The nine calibration
++cells pass together with probability 1.00 at the pilot reading. With the pilot's correlated
++errors integrated out, that probability is 0.89. A red calibration row has a probability of about
++0.11, and this table reads it. Each band cell passes with probability 0.99 or more.
 +
 +## Result
 +
@@ -175,28 +186,31 @@ index 00000000..6945c10d
 +| The nuisances are saturated cell means on finite laws | The row does not measure flexible learners, continuous covariates or a misspecified nuisance |
 +| The repeat count is three | The row does not establish behavior at other repeat counts |
 +| Each draw uses one unstratified split | The row does not establish a stratified, grouped by design, or supplied split plan |
++| The calibration, `ipsi_primary` and band cells cannot see the split adjustment | The pilot displacement share is 1.2e-4 to 0.0050 on the calibration labels, so the adjustment moves a reported SE by 0.25% or less. Only `repeat_stability` and `repeat_increment` at horizon 3 read the repeat layer. The unit witnesses of the library tests carry the exact check of the displacement term |
++| Every calibration and primary fit uses `random_state = 0` | All replications share one set of three fold partitions. The folds do not depend on the data, so each replication stays valid |
++| `SDR` equals `LTMLE` under saturated cell means | The pilot SE ratios of the two estimators correlate at 1.000. The `SDR` cells exercise the code path of `SDR`, not independent statistical evidence |
 +
 +## Reproduction
 +
 +The [fixture README](https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/longitudinal_repeated_crossfit/README.md)
 +gives the regeneration command and the commands that run the study in parts.
 diff --git a/docs/technical-reference/method-evidence/validation-grid.md b/docs/technical-reference/method-evidence/validation-grid.md
-index e379373d..2e4322f6 100644
+index 9dc5afa1..ef47e3eb 100644
 --- a/docs/technical-reference/method-evidence/validation-grid.md
 +++ b/docs/technical-reference/method-evidence/validation-grid.md
 @@ -40,6 +40,7 @@ to a registered study.
  | fold-evaluated point-treatment CV-TMLE | none claimed. No maintained package pairs a pooled targeting update with fold plug-in evaluation, so a zero-row equivalence artifact records the absence | arm means, ATE, ATT, and ATC; ten-fold nuisance fitting, a pooled update, equal-fold plug-in evaluation, cross-validated variance, and pointwise 95% Wald intervals | [10/10 implementation-estimand tests against known truth pass using 99% confidence bounds](fold-evaluated-point-treatment-cv-tmle.md) | [0/0 external comparisons; the row rests on the other two columns](fold-evaluated-point-treatment-cv-tmle.md) | [14/14 cells pass on bounded laws: double robustness and its control, bias, coverage, and SE checks at three sizes, two root-n rates, interval calibration, null and power controls, and flexible-learner cross-fit versus in-sample controls](fold-evaluated-point-treatment-cv-tmle.md) | 1,600 replications x n=1,000 on two laws; worst standardized bias 0.0393, lowest coverage 0.9425 | [four declared limits; bounded to one unstratified ten-fold split and a known continuous outcome support, and this is not parity evidence for stacked R CV-TMLE](fold-evaluated-point-treatment-cv-tmle.md) |
- | fold-targeted point-treatment CV-TMLE | Python `zEpid` 0.9.1 at commit `16a0f96`, in a digest-pinned Python 3.10 image | binary-outcome ATE; one exact equal two-fold partition, complement-trained logistic nuisances, equal $1/V$ fold targeting and evaluation, cross-validated variance, and pointwise 95% Wald intervals | [2/2 implementation-estimand tests against known truth pass using 99% confidence bounds](fold-targeted-point-treatment-cv-tmle.md#accuracy-against-known-truth) | [1/1 paired similarity and non-inferiority tests pass using 99% confidence bounds](fold-targeted-point-treatment-cv-tmle.md#agreement-with-the-canonical-implementation) | [14/14 cells pass on bounded laws: double robustness and its control, rates, calibration, null, power, and overfitting controls](fold-targeted-point-treatment-cv-tmle.md#theory-properties) | 1,600 replications x n=1,000 on one law; worst standardized bias 0.0256, lowest coverage 0.9569 | [seven declared limits; gated ATE-only parity at one fixed unstratified two-fold partition; the property cells need a known outcome support; zEpid's `ddof=1` variance differs from `cleverly`'s second moment, and RR and OR remain refused](fold-targeted-point-treatment-cv-tmle.md#limitations) |
+ | fold-targeted point-treatment CV-TMLE | Python `zEpid` 0.9.1 at commit `16a0f96`, in a digest-pinned Python 3.10 image | binary-outcome ATE; one exact equal two-fold partition, complement-trained logistic nuisances, equal $1/V$ fold targeting and evaluation, cross-validated variance, and pointwise 95% Wald intervals | [2/2 implementation-estimand tests against known truth pass using 99% confidence bounds](fold-targeted-point-treatment-cv-tmle.md#accuracy-against-known-truth) | comparator-backed: [1/1 paired similarity and non-inferiority tests pass using 99% confidence bounds](fold-targeted-point-treatment-cv-tmle.md#agreement-with-the-canonical-implementation) | [14/14 cells pass on bounded laws: double robustness and its control, rates, calibration, null, power, and overfitting controls](fold-targeted-point-treatment-cv-tmle.md#theory-properties) | 1,600 replications x n=1,000 on one law; worst standardized bias 0.0256, lowest coverage 0.9569 | [seven declared limits; gated ATE-only parity at one fixed unstratified two-fold partition; the property cells need a known outcome support; zEpid's `ddof=1` variance differs from `cleverly`'s second moment, and RR and OR remain refused](fold-targeted-point-treatment-cv-tmle.md#limitations) |
  | repeated point-treatment cross-fitted TMLE | none claimed for the full estimator. zEpid at `16a0f96` corroborates the median point and split-adjusted median variance formula; its nuisance training and foldwise targeting differ, so a zero-row equivalence artifact records the absence of full-method parity | arm means, ATE, ATT, ATC, observed mean, PAR, PAF, RR, and OR; five folds, three primary fold draws, median points, median within-draw variance plus squared split displacement, and pointwise 95% Wald intervals | [17/17 implementation-estimand tests against known truth pass using 99% confidence bounds](repeated-cross-fitting.md) | [0/0 full-method external comparisons; the aggregation formula has pinned implementation corroboration](repeated-cross-fitting.md) | [14/14 declared repeated-sampling property cells pass on bounded laws, including paired one-versus-three-draw stability](repeated-cross-fitting.md) | 800 replications x n=1,000 on two primary laws; worst standardized bias 0.0557, lowest coverage 0.9337 | [reporting, not gated: every cell is green, and the policy means no test asserts that; eight declared limits, including no full-method comparator, no median-superiority claim, fixed-law stability evidence, one unstratified split per draw, a known continuous outcome support, and marginal-only inference](repeated-cross-fitting.md) |
-+| repeated cross-fitted longitudinal TMLE, SDR and IPSI | none claimed. The pinned `lmtp` and `npcausal` adapters take a supplied fold list but no repeat option, so a zero-row equivalence artifact records the absence | `LTMLE` and `SDR` regimen means, contrasts and a risk ratio on a censored two-node law; `IPSI` at three odds multipliers; survival risks at three horizons; clustered static means; a centred identity MSM; five folds, three fold draws, median points and the split-adjusted median variance | [RUN/RUN implementation-estimand tests against known truth pass using 99% confidence bounds](repeated-cross-fitted-longitudinal.md#accuracy-against-known-truth) | [0/0 external comparisons; the row rests on the other two columns](repeated-cross-fitted-longitudinal.md) | [RUN/RUN cells pass: nine calibration contrasts with shrunken-SE controls, six bands with pointwise controls, the repeat increment with its control, paired repeat stability, the root-n ladder and law I's primary rows](repeated-cross-fitted-longitudinal.md#theory-properties) | 1,600 replications x n=8,000 on five laws; worst standardized bias RUN, lowest coverage RUN | [five declared limits; reporting, not gated: no comparator, saturated cell means on finite laws, three repeats, one unstratified split per draw](repeated-cross-fitted-longitudinal.md#limitations) |
- | selector-based point-treatment C-TMLE | R `ctmle` 0.1.2 at commit `18de559`, the maintained comparator for these selector entry points | greedy, ordered, and discrete binary-treatment ATE selectors, reporting point estimates and a working-mechanism plug-in diagnostic. The package publishes no interval and no p-value for these paths, and `F18` in the roadmap is the condition that reopens that | [6/6 implementation-strategy tests against known truth pass using 99% confidence bounds](selector-based-point-treatment-c-tmle.md) | [3/3 paired similarity and non-inferiority tests pass using 99% confidence bounds](selector-based-point-treatment-c-tmle.md) | [11/14 cells pass their own and family verdicts: double robustness with its both-wrong control, bias, coverage, and SE checks at three sizes, two root-n rates, calibration, and power are green; the forced-selection cell and the null-size cell are red, and the empty-path control passes on its own but its selector family does not](selector-based-point-treatment-c-tmle.md) | 800 replications x n=2,000 on three selector strategies; worst standardized bias 0.0429, lowest coverage 0.9387 | [reporting, not gated: ten declared limits; parity is unpenalized, non-cross-fitted, binary ATE only; the forced-selection cell and the null-size cell are red; the coverage and interval cells measure a diagnostic that the package does not publish as inference](selector-based-point-treatment-c-tmle.md) |
++| repeated cross-fitted longitudinal TMLE, SDR and IPSI | none claimed. The pinned `lmtp` and `npcausal` adapters take a supplied fold list but no repeat option, so a zero-row equivalence artifact records the absence | `LTMLE` and `SDR` regimen means, contrasts and a risk ratio on a censored two-node law; `IPSI` at three odds multipliers; survival risks at three horizons; clustered static means; a centred identity MSM; five folds, three fold draws, median points and the split-adjusted median variance | [RUN/RUN implementation-estimand tests against known truth pass using 99% confidence bounds](repeated-cross-fitted-longitudinal.md#accuracy-against-known-truth) | [0/0 external comparisons; the row rests on the other two columns](repeated-cross-fitted-longitudinal.md) | [RUN/RUN cells pass: nine calibration contrasts with shrunken-SE controls, six bands with pointwise controls, the repeat increment with its control, paired repeat stability, the root-n ladder and law I's primary rows](repeated-cross-fitted-longitudinal.md#theory-properties) | 1,600 replications x n=8,000 on four laws and x n=80,000 on law I; worst standardized bias RUN, lowest coverage RUN, both including law I's `ipsi_primary` rows | [eight declared limits; reporting, not gated: no comparator, saturated cell means on finite laws, three repeats, one unstratified split per draw, calibration and band cells blind to the split adjustment, one fold partition per draw across replications, and `SDR` equal to `LTMLE` under cell means](repeated-cross-fitted-longitudinal.md#limitations) |
+ | selector-based point-treatment C-TMLE | R `ctmle` 0.1.2 at commit `18de559`, the maintained comparator for these selector entry points | greedy, ordered, and discrete binary-treatment ATE selectors, reporting point estimates and a working-mechanism plug-in diagnostic. The package publishes no interval and no p-value for these paths, and `F18` in the roadmap is the condition that reopens that | [6/6 implementation-strategy tests against known truth pass using 99% confidence bounds](selector-based-point-treatment-c-tmle.md) | comparator-backed: [3/3 paired similarity and non-inferiority tests pass using 99% confidence bounds](selector-based-point-treatment-c-tmle.md) | [11/14 cells pass their own and family verdicts: double robustness with its both-wrong control, bias, coverage, and SE checks at three sizes, two root-n rates, calibration, and power are green; the forced-selection cell and the null-size cell are red, and the empty-path control passes on its own but its selector family does not](selector-based-point-treatment-c-tmle.md) | 800 replications x n=2,000 on three selector strategies; worst standardized bias 0.0429, lowest coverage 0.9387 | [reporting, not gated: ten declared limits; parity is unpenalized, non-cross-fitted, binary ATE only; the forced-selection cell and the null-size cell are red; the coverage and interval cells measure a diagnostic that the package does not publish as inference](selector-based-point-treatment-c-tmle.md) |
  | selector-based multi-arm C-TMLE | none claimed. R `ctmle` 0.1.2 is binary-treatment only, so the empty equivalence artifact avoids a surrogate comparison | greedy, ordered, and discrete selectors for three labelled arm means plus ATE, RR, and OR contrasts against the `high` arm, reporting point estimates and a working-mechanism plug-in diagnostic. The package publishes no interval and no p-value for these paths, and `F18` in the roadmap is the condition that reopens that | [27/27 implementation-estimand tests against known truth pass using 99% confidence bounds](selector-based-multi-arm-c-tmle.md#accuracy-against-known-truth) | [0/0 external comparisons; no canonical multi-arm selector was identified](selector-based-multi-arm-c-tmle.md#canonical-comparison) | [5/12 cells pass their own and family verdicts: the n=2,000 and n=8,000 size cells, both root-n rates, and power are green; calibration, null size, the n=500 coverage bound, and all three selector paths are red, while the empty-path control passes on its own but its selector family does not](selector-based-multi-arm-c-tmle.md#theory-properties) | 800 replications x n=1,500 on three selector strategies; worst standardized bias 0.0597, lowest coverage 0.9363 | [reporting, not gated: no external equivalence claim; the selector-necessity law is the only law here that leaves the declared truncation bounds, and the discrete ladder stops at the empty candidate on it; the n=500 coverage bound misses its floor under the unstratified split this row now declares; the coverage and interval cells measure a diagnostic that the package does not publish as inference, with no simultaneous intervals, conditional effects, missingness, weights, clusters, fold repeats, or longitudinal treatment](selector-based-multi-arm-c-tmle.md#limitations) |
- | outcome-adaptive point-treatment C-TMLE | archived tlverse `ctmle3` 0.1.0 at commit `a4ea77b`, with contemporaneous `tmle3` at `3a61005` and `sl3` at `821ca89` | binary treatment-specific means, ATE, marginal RR, and marginal OR, reporting point estimates and a generated-design plug-in diagnostic on the identity or log scale. The study fits `oat_design="shared"`. The package publishes no interval and no p-value for either design, and `F19` in the roadmap is the condition that reopens that | [10/10 implementation-estimand tests against known truth pass using 99% confidence bounds](outcome-adaptive-point-treatment-c-tmle.md) | [5/5 paired similarity and non-inferiority tests pass using 99% confidence bounds](outcome-adaptive-point-treatment-c-tmle.md) | [14/14 cells pass on bounded laws: the robustness contract and its control, three-size and root-n checks, calibration, null size, power, cross-fit controls, and the design-estimation pair](outcome-adaptive-point-treatment-c-tmle.md) | 800 replications x n=1,000 on one law; worst standardized bias 0.0513, lowest coverage 0.9425 | [reporting, not gated: every cell is green, and the policy means no test asserts that; ten declared limits, including binary, two-arm, GLM and non-cross-fitted parity, a paper that directly proves one treatment-specific mean rather than the package's joint derived-target vector, a known continuous outcome support, and one unstratified split; the coverage and interval cells measure a diagnostic that the package does not publish as inference](outcome-adaptive-point-treatment-c-tmle.md) |
+ | outcome-adaptive point-treatment C-TMLE | archived tlverse `ctmle3` 0.1.0 at commit `a4ea77b`, with contemporaneous `tmle3` at `3a61005` and `sl3` at `821ca89` | binary treatment-specific means, ATE, marginal RR, and marginal OR, reporting point estimates and a generated-design plug-in diagnostic on the identity or log scale. The study fits `oat_design="shared"`. The package publishes no interval and no p-value for either design, and `F19` in the roadmap is the condition that reopens that | [10/10 implementation-estimand tests against known truth pass using 99% confidence bounds](outcome-adaptive-point-treatment-c-tmle.md) | comparator-backed: [5/5 paired similarity and non-inferiority tests pass using 99% confidence bounds](outcome-adaptive-point-treatment-c-tmle.md) | [14/14 cells pass on bounded laws: the robustness contract and its control, three-size and root-n checks, calibration, null size, power, cross-fit controls, and the design-estimation pair](outcome-adaptive-point-treatment-c-tmle.md) | 800 replications x n=1,000 on one law; worst standardized bias 0.0513, lowest coverage 0.9425 | [reporting, not gated: every cell is green, and the policy means no test asserts that; ten declared limits, including binary, two-arm, GLM and non-cross-fitted parity, a paper that directly proves one treatment-specific mean rather than the package's joint derived-target vector, a known continuous outcome support, and one unstratified split; the coverage and interval cells measure a diagnostic that the package does not publish as inference](outcome-adaptive-point-treatment-c-tmle.md) |
 diff --git a/tests/studies/evidence/registry.py b/tests/studies/evidence/registry.py
-index e9a1957e..7c4d40b1 100644
+index 6e162c3a..4f6875c8 100644
 --- a/tests/studies/evidence/registry.py
 +++ b/tests/studies/evidence/registry.py
-@@ -466,6 +466,7 @@ def registered() -> tuple[StudyRecord, ...]:
+@@ -511,6 +511,7 @@ def registered() -> tuple[StudyRecord, ...]:
      from tests.studies.learned_rule_cvtmle import STUDY as LEARNED_RULE_CVTMLE
      from tests.studies.learned_rule_cvtmle_boundary import STUDY as LEARNED_RULE_CVTMLE_BOUNDARY
      from tests.studies.omitted_variable_bound import STUDY as OMITTED_VARIABLE_BOUND_SE
@@ -204,7 +218,7 @@ index e9a1957e..7c4d40b1 100644
      from tests.studies.repeated_crossfit import STUDY as REPEATED_CROSSFIT_TMLE
  
      return (
-@@ -486,6 +487,7 @@ def registered() -> tuple[StudyRecord, ...]:
+@@ -531,6 +532,7 @@ def registered() -> tuple[StudyRecord, ...]:
          FOLD_EVALUATED_CVTMLE,
          FOLD_TARGETED_CVTMLE,
          REPEATED_CROSSFIT_TMLE,
