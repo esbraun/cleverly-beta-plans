@@ -525,3 +525,95 @@ Deviations:
    carries terms the outcome columns do not (the plan gives no bound there).
 4. The `LongitudinalResult` has no `score_check`; its (b) report row is the summary line.
 5. Commit trailer: the Sonnet 5.5 line from the session attribution reminder.
+
+## G6 - step bound (b550ad6, pushed)
+
+Branch `claude/project-thread-l5rmbi`, on top of `deb3071` (M2 merge).
+
+Code: `fluctuation/_score.py` holds `check_step_bound`, `STEP_BOUND_ONE_STEP_REFUSAL` (R-c2,
+API_REDIRECTION) and `STEP_SEARCH_REFUSAL` (R-c3, INVALID_DECLARATION). `fluctuation/iterative.py`
+holds `_bounded_step(x, y, offset, weights, score, delta, search)` and
+`_solve_fluctuation_bounded`; `solve_fluctuation(step_bound=, step_search=)` dispatches to it at the
+top, so `step_bound=None` runs the shipped solver (and the G3a ruled solver) byte for byte. The step is
+`t* d`, `d = s/||s||_2`, `t* = argmin` of the weighted mean quasi-loss along `d` over `[0, delta]` by
+`minimize_scalar(method="bounded", xatol=1.4901161193847656e-08)`, or `delta`. `Targeting`,
+`TargetingSpec`, `TMLE`, `SHORTCUTS` and `TMLEMethod.estimator_kwargs` (point and longitudinal) carry
+`step_bound` and `step_search`. `solve_submodel` sends a bound to `_solve_submodel_ruled` (stop may be
+`None` under `relative`). Longitudinal: `_fluctuate_node` dispatches to `_fluctuate_node_ruled` when a rule
+or a bound is declared; `fit_regimen`, `_fit_regimen_crossfit`, `_pooled_targeting`, `fit_regimens_msm`
+(stacked, multi-column `d`), `_run_recursion`, `LTMLE`, `_targeting()` and the replay recipe carry the two
+fields. SDR and IPSI refuse them (R-abc2, R-abc3: `SDR_REFUSED_SETTINGS`, `IPSI_REFUSED_SETTINGS`, the
+Method loops). `Fluctuation` gains no field, so `NEW_LEAF_DEFAULTS` is unchanged.
+
+Tests: new `tests/unit/test_step_bound.py` (118): per-step `t*` and the whole `epsilon`/`Q*` path against a
+SciPy walk written in the test from the tmle3 `fit_submodel` description, at 1e-7 (first step binds at 0.15
+and is below the Newton step 0.2157, second step is interior at 0.0657); fixed step `t* = delta` at 1e-15
+with direction and length checked by hand; weights and an observed mask; the weighted form; carried fits; the
+one-column node (`d = sign(s)`) through `_fluctuate_node`; every node of end-of-study, cross-fitted,
+survival, competing-risks, repeated-outcome, long-panel, clustered and every `COMPOSITIONS` fit against the
+reference walk started from the node's own `pseudo_outcome`, `initial`, weights and follower mask; the
+working-model stacked node (spy: width of `x` equals the term count); every point group of the G3b table
+(minus `one-step`, which now refuses), fold-targeted, CTMLE, retarget, truncation curve, bootstrap,
+serialization round trip; the (b) alternating-exits rows of I-3.2 rerun in the plan's regime
+(`step_bound=0.01` replaces the G3b `one_step` walk through a constructor swap): DRTMLE both orders and
+guards, the missing-outcome loop and point IPSI all keep their per-round hand ratios; a bounded walk under
+`sample_size` stops at the first iterate whose hand ratio is at most one. Mutation controls on
+`_bounded_step` (all fail the reference and pass it unmutated): un-normalised `H s`, reversed direction,
+`xatol=1e-3`, upper bound `2 delta`, Newton direction (two columns), unweighted loss; plus two plumbing
+mutations in `_solve_submodel_ruled` (drop `step_search`, drop `step_bound`). Refusals R-c1 (7 values, four
+surfaces), R-c2, R-c3, R-abc1, R-abc2, R-abc3 by exact text and code.
+
+Gates: ruff format and check over the tree clean; mypy 115 files clean; `tests/unit` minus
+`test_method_evidence.py`: 16558 passed, 1 skipped (1296 s, `-n 3`). Pins: `write` exit 0, sha256
+`d8965a45...` (equal to `m2`/`g4`/`g5`), `compare base3 g6` **exit 0**, 0 differing leaves over 85 entries.
+Replay (20 replicates, `--jobs 4`, 69 studies, 381 s) exit 0, `compare A3 g6 --rtol 0` **exit 0**,
+69 of 69 rows equal; the g6 directory is deleted.
+
+### Is `relative` reachable under (c)? (for the docs, G12)
+
+Measured on arm-mean fits with `tol=1e-10`, `step_bound` in {0.01, 0.05, 0.25}. Test:
+`TestRelativeReachability`; scripts `/tmp/claude-0/x22-g6/measure.py`, `measure2.py`.
+
+| setting | result |
+| --- | --- |
+| `step_search=True`, default `max_iter=20` | **never reached**: 0 of 6 point fits and 0 of 32 solver cells; the unconverged walk sits at 1.6e-9 to 8e-9 |
+| `step_search=True`, `max_iter=100` | 5 of 6 point fits (n_iter 35, 61, 63, 67, 92), 20 of 32 solver cells |
+| `step_search=True`, `max_iter=1000` | 6 of 6 point fits (n_iter 35 to 145, median 64), 28 of 32 solver cells (21 to 444 iterations, median 52); the 4 misses plateau at 1.1e-10 to 4e-10 |
+| `step_search=False` | **never reached**, 0 of 38 cells at any `max_iter` up to 1000; the walk lands within one bound of the root and oscillates; relative score 5e-4 to 1e-2 on the point fits |
+| LTMLE nodes (one column), `step_bound=0.05`, search on | 3 of 4 nodes reach `relative` within `max_iter=20` (median 13.5 iterations), 4 of 4 within 200; search off: 0 of 4 |
+| `stopping="sample_size"` or `"scaled_var"`, `step_bound=0.05`, search on | met in 0 to 4 iterations (point: 1 and 0; LTMLE nodes median 3.5); search off: 3 of 4 nodes |
+
+Why: each outer iteration is one line search along the steepest-ascent direction, so convergence is linear and
+takes tens of iterations; the search itself stops within `xatol = 1.5e-8` of the minimiser, which leaves a
+relative score of about 1e-10 to 1e-9 at the root, at the edge of `tol`. So the docs should say: `relative` is
+reachable only with `step_search=True` and a `max_iter` of a few hundred (35 to 145 here); `step_search=False`
+cannot reach it; the tmle3 pairing (a declared rule) stops in a few iterations. The `Targeting` docstring states
+this and names the test. A bounded `relative` fit that stops short warns and `score_check` fails it (decision 3).
+
+### Deviations
+
+1. A walk whose initial fit already meets its rule (`ratio <= 1`, or `relative <= tol`) takes no step
+   (`n_iter=0`), as the G3a ruled one-step walk does. The Newton paths always take at least one step. Under a
+   loose declared rule this can mean no targeting at all (`scaled_var`, point TMLE, seed 2: `n_iter=0`).
+   Documented in the `Targeting` docstring.
+2. The loop also breaks when a step moves nothing (`max|step| <= tol`), the analogue of the shipped
+   `step_converged and max|step| <= tol` exit.
+3. `hessian_condition`, `epsilon_std_error` and `loglik` are read at the reported fit by `_observe_at_fit`
+   (the walk forms no Newton Hessian). A near-singular Hessian there sets `failure="singular_hessian"`.
+4. Under `target_weights` the loss and covariate are the fit's own weighted form, while `d` comes from the
+   unweighted score of the same equation (the two share the score for disjoint columns). The plan says "weighted
+   mean quasi-loss"; this is that loss for the form the fit uses. Tested against a weighted-form reference.
+5. New refusal not in the plan: a non-bool `step_search` raises `ValueError("step_search must be True or
+   False; got ...")`. A `bool` or `np.bool_` bound (`step_bound=True`) is refused by R-c1.
+6. R-c2 text: the plan's condition and alternative are joined as two sentences ending in full stops, as
+   `Refusal` documents. The words are the plan's. For `TMLE` the keyword is `targeting='one_step'`, the text
+   names `algorithm=` (the `Targeting` field), as the plan has it.
+7. R-c4 (X14 hazard) not applicable: `claude/project-thread-njvfas` (56c2d18b) is not an ancestor of
+   `origin/main`, and `survival_model` appears nowhere in `src/`.
+8. An unconverged bounded walk on a binary outcome with a linear learner reports `failure="bounds_pinned"`
+   (more than 1% of predictions at the shrink bounds), not `"max_iter_reached"`: `_classify` names that
+   first, as it does for the Newton path. On a continuous outcome it is `"max_iter_reached"` as the plan says.
+9. The MSM stacked node has no hand reference of its own (its design is built inside `fit_regimens_msm`);
+   it is covered by the spy on the width of the collapsed covariate and by the two-column point references.
+10. The G12 docs rows for R-c1 to R-c3 and the `scope-and-refusals.md` entries are not written here (G12).
+11. Commit trailer: the Sonnet 5.5 line from the session attribution reminder.
