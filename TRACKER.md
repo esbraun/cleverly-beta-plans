@@ -308,3 +308,4 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 - 2026-10-15: cloud session 0ivfrf claimed X45 (coordinator assigned after X41 merged as #309). Work branch claude/project-thread-0ivfrf in both repos.
 - 2026-10-15: ID reservation (X45, cloud 0ivfrf): X73 (after beta: pooled-over-time parametric g-formula models with history summaries; X72 went to X44 first). Next free X74. X45 also adds the parametric g-formula to X71 (repeated outcomes for the sequential baselines).
 - 2026-10-15: X30 merged as cleverly-tmle #312 (241a851e). Comparator registration branch pushed (c0f706 @ 74562fae); queue item 18 local part is ready.
+- 2026-10-15: X44 claims F36 (locally efficient / variance-weighted SNMM g-estimation, future investigations; impl-review MINOR-9). Next free F37. X44 implementation review: 1 blocker (the study, next step), 3 majors, 11 minors; remediation running.
