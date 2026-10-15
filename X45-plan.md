@@ -1,4 +1,4 @@
-# X45 plan: parametric forward-simulation g-formula (rev 2)
+# X45 plan: parametric forward-simulation g-formula (rev 2.1)
 
 Row: roadmap X45, milestone B5, readiness "source audit". Dependency X41 (merged #309, main
 1dd77126). Owner: cloud session 0ivfrf, branch `claude/project-thread-0ivfrf` in both repos.
@@ -140,7 +140,7 @@ sequential form, generated and fitted in that form through a test-only path. Gat
 first (statsmodels against `GLM`, `rtol=1e-6`), then the estimate with Monte Carlo SE from at least
 20 seeds at `n_simul = n`. Pending, not blocking.
 
-### R2.8 Sources still to read (m9)
+### R2.8 Sources (m9; rev 2.1: read, see X45-sources.md)
 
 McGrath et al. (2020), `gfoRmula` (including whether it pools $\sigma$ and takes the observed
 time-0 treatment as the natural value), Robins (1986), Pakes and Pollard (1989), Newey and
