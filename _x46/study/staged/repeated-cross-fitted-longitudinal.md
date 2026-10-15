@@ -53,7 +53,7 @@ every pass probability. It reads them from the sizing probe in `tests/diagnostic
 | `simultaneous_coverage` | the joint coverage of the shipped band on each law, with a pointwise control |
 | `repeat_increment` | the median SE ratio minus the first draw's SE ratio on law S; horizon 3 is gated at 0.03, with a control that multiplies the median SE by 1.05 |
 | `repeat_stability` | the spread of the three-draw median over the spread of its first draw, on one fixed sample per law |
-| `root_n_and_efficiency` and `root_n_rate` | the law-D static contrast at n = 2,000, 8,000 and 32,000 |
+| `root_n_and_efficiency` and `root_n_rate` | the law-D static contrast at n = 2,000, 8,000 and 32,000; the slope rows carry the check, because the 2,000 rung cannot fail at 800 replications |
 | `ipsi_primary` | law I's means and contrasts at n = 80,000, read by the primary rules |
 | `single_draw_reading` and `split_displacement` | the first draw's calibration and the displacement share, reported only |
 
@@ -62,17 +62,28 @@ every pass probability. It reads them from the sizing probe in `tests/diagnostic
 
 ## Declared red-cell reading
 
-The study module states this reading before the run. A red calibration or band row is finite
-sample only when it meets each condition in this table.
+The study module states this reading before the run, in `RED_CELL_POLICY`. Each red row is first
+a defect suspect. The owner of a reported red row is `X46-finite-sample`. A row goes to the owner
+only when its diagnosis finds no defect.
 
-| condition | what must hold |
-| --- | --- |
-| SE ratio | the 99% interval contains 1 |
-| coverage | the 99% interval contains 0.95 |
-| diagnosis | the label's `single_draw_reading` row and its median row show no defect |
+| red row | diagnosis | reported with the owner when |
+| --- | --- | --- |
+| calibration or band, SE-ratio interval contains 1 | the `single_draw_reading` row against the median row, the `split_displacement` share and the pilot reading | the coverage interval contains 0.95 and the diagnosis finds no defect |
+| calibration, SE-ratio interval excludes 1 | the same diagnosis, and the unit witnesses of the split adjustment at the run's commit | the draw-0 row is off by the same amount, the share is below 0.01, and the pilot agrees within its Monte Carlo error |
+| `ipsi_primary` | the law-I calibration rows at the same size, and the pilot bias of +0.067 and -0.077 SD | the draw-0 rows share the bias and the pilot agrees |
+| `root_n_rate` | the per-rung rows and the pilot segment slope of -0.587 | the positive rungs and the pilot explain the slope |
+| `repeat_stability` or `repeat_increment` | a defect suspect in the repeat layer | never |
+| a cell whose fit set lost more than 1% of its replicates to recorded fitting failures | the failure records in `run.log`; the summary is read again from the checkpoints | the records show no defect |
+| a control that does not fail | a design defect | never |
 
-A red `repeat_increment` cell is a defect suspect in the repeat layer. A red control is a design
-defect.
+A median red row whose draw-0 row is green is a defect suspect in the repeat layer. A cell whose
+fit set lost 1% or less keeps the verdict of its surviving replicates and publishes the count in
+`failed_replicates`.
+
+The design test states the declared pass probability of each gated cell. The nine calibration
+cells pass together with probability 0.98 at the pilot reading. With the pilot's correlated
+errors integrated out, that probability is 0.55. A red calibration row is therefore probable, and
+this table reads it. Each band cell passes with probability 0.99 or more.
 
 ## Result
 
@@ -92,6 +103,9 @@ defect.
 | The nuisances are saturated cell means on finite laws | The row does not measure flexible learners, continuous covariates or a misspecified nuisance |
 | The repeat count is three | The row does not establish behavior at other repeat counts |
 | Each draw uses one unstratified split | The row does not establish a stratified, grouped by design, or supplied split plan |
+| The calibration, `ipsi_primary` and band cells cannot see the split adjustment | The pilot displacement share is 1.2e-4 to 0.0050 on the calibration labels, so the adjustment moves a reported SE by 0.25% or less. Only `repeat_stability` and `repeat_increment` at horizon 3 read the repeat layer. The unit witnesses of the library tests carry the exact check of the displacement term |
+| Every calibration and primary fit uses `random_state = 0` | All replications share one set of three fold partitions. The folds do not depend on the data, so each replication stays valid |
+| `SDR` equals `LTMLE` under saturated cell means | The pilot SE ratios of the two estimators correlate at 1.000. The `SDR` cells exercise the code path of `SDR`, not independent statistical evidence |
 
 ## Reproduction
 
