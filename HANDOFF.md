@@ -22,6 +22,7 @@ authority. Before acting on a branch, run `git status -sb` and `git log origin/m
 2. In the cleverly-tmle clone: `uv venv --python 3.13 && uv pip install -e ".[dev,docs]"`. Do
    not rely on a venv from the setup script; a later session can start from a fresh clone.
 3. Read section 4, "Cloud sessions". Its rules override any local-only line in this folder.
+4. Get rtk working (section 7). If this session resumes from a handoff, follow section 8.
 
 ### How the local thread joins
 
@@ -323,3 +324,118 @@ Re-included by `.gitignore` on 2026-10-11: `_x16_ctmle_src/` (all), `_x19_kim_sr
 | `_lra_runs/*.csv` | raw rows | `reviews/rm40/lra_mar_sim.py` on `agent/beta-rm40a` (commit 4da8ce36) gives the commands and seeds; `lra_summary.log` there is the committed copy of `_lra_runs/summary.log` |
 | `_x17_rprobe/*.csv`, `_x17_rfail/*.csv.gz` | raw rows and binaries | re-run `_x17_rprobe/probe.R` and `probe2.R`; see `X17-progress.md` |
 | the 13 copyrighted paper texts | copyright | the DOI or arXiv identifier in the citing plan |
+
+## 7. rtk
+
+Every thread uses [rtk](https://github.com/rtk-ai/rtk) (user rule, 2026-10-15). rtk shortens the
+output of shell commands before Claude reads it. It works through a Claude Code `PreToolUse`
+hook on the Bash tool: `git status` runs as `rtk git status`. The hook does not touch the Read,
+Grep or Glob tools. Pin: **rtk v1.0.1** (tag commit `4ef8730c`). Tested in a cloud container on
+2026-10-15.
+
+### What was tested (cloud, v1.0.1)
+
+| check | result |
+| --- | --- |
+| `git status`, `git log`, `git push`, `git fetch` | rewritten; compact output; exit codes kept |
+| `gh api ... --jq ...` | rewritten; output identical to plain `gh api` |
+| `pytest -q ...`, `python -m pytest -q ...` | rewritten; prints `Pytest: N passed, M failed` and the failures only; exit code kept (1 on a failure) |
+| `.venv/bin/pytest ...`, `.venv/bin/python -m ...`, `nox ...`, `python -m tests.prose` | **not** rewritten; full output |
+| any command with `> file` or `\| tee file` | **not** rewritten; the file gets the full output |
+| `run_in_background: true` | the hook keeps the flag |
+| `cat f`, `head -n N f` | rewritten to `rtk read`; full file content (identical bytes on a 74 KB source file) |
+| `git diff` | rewritten; long diffs are cut, with the line `[full diff: rtk git diff --no-compact]` |
+| `git show <rev>:<path>` | rewritten; long files are cut after about 150 lines, with a recovery command |
+
+Rules for threads that follow from the table:
+
+- For a review diff, or for file content from another revision, use `rtk bypass git diff ...`,
+  `rtk bypass git show ...`, or redirect to a file and read the file.
+- Logs that a later step parses (fast suite, studies) go to a file, as before. rtk does not
+  change them.
+- If any output looks empty or contradicts its exit code, re-run it as `rtk bypass <cmd>`.
+
+### Cloud install
+
+The hook goes in `~/.claude/settings.json`. **A thread cannot write that file itself.** The
+auto-mode permission check refuses `rtk init -g` as "Self-Modification" (tested 2026-10-15). Do
+not retry it or work around it (section 4, "Both"). So the reliable install is the cloud
+environment's setup script, which runs before Claude Code starts:
+
+1. The user adds a cloud environment for this project once: Project settings > Environment >
+   Cloud environment > Add cloud environment. Paste `cloud-setup.sh` from this repo as the setup
+   script. Today the project runs on the built-in environment, which has no setup script, so
+   `cloud-setup.sh` has never run.
+2. Step 3 of `cloud-setup.sh` installs rtk v1.0.1 and runs `rtk init -g --auto-patch`. It tries
+   the release binary first and builds from source with `cargo` when the release host is blocked.
+   The source build takes about 6 minutes on 4 cores. The setup filesystem is cached for about
+   7 days, so most sessions pay nothing.
+3. Each session checks `rtk init --show`. It must print `[ok] Hook: rtk hook claude`. If it does
+   not, use the interim mode below and tell the coordinator once.
+
+Not yet verified: that the environment keeps the setup script's `~/.claude/settings.json` when
+the session starts. The first session on the new environment checks this with step 3.
+
+**Interim mode** (no environment yet, or the check in step 3 fails):
+
+1. At session start, build rtk as a tracked background Bash task (`run_in_background: true`),
+   before any CPU-heavy work:
+   `cargo install --locked --git https://github.com/rtk-ai/rtk --tag v1.0.1 rtk > ~/rtk-build.log 2>&1`.
+   The release download (`install.sh`, github.com release assets) returns 403 in the built-in
+   environment. `git` over github.com and `index.crates.io` work.
+2. When it finishes, check `rtk --version` (1.0.1) and `rtk gain` (a dashboard, not an error).
+   `cargo install rtk` without `--git` installs an unrelated crate.
+3. Call rtk explicitly: `rtk git status`, `rtk git log -5`, `rtk pytest -q ...`, `rtk rg ...`,
+   `rtk ls`, `rtk find ...`. `rtk rewrite "<cmd>"` prints the rewrite the hook would make.
+4. Without the hook, rtk prints one warning per day on stderr: `No hook installed`. Ignore it.
+
+### Windows install (local queue and research sessions on eudaimonia)
+
+The install persists on Windows, so it is a one-time step. The user runs it in PowerShell,
+because `rtk init -g` edits `%USERPROFILE%\.claude\settings.json`, and a Claude session's
+permission check can refuse that edit.
+
+```powershell
+winget install rtk-ai.rtk
+winget install BurntSushi.ripgrep.MSVC   # some rtk filters call rg
+# open a new PowerShell window so PATH updates
+rtk --version          # 1.0.1 or later
+rtk gain               # must show the savings dashboard
+rtk init -g --auto-patch
+rtk init --show        # must print: [ok] Hook: rtk hook claude (native binary command)
+```
+
+Then restart each local Claude Code session (the Study queue and the research session). Claude
+Code reads hooks when a session starts. The hook is a native binary, so Git Bash, PowerShell and
+cmd all work. Commands that start with `.venv/Scripts/python.exe` are not rewritten, so queue
+logs are unchanged. If `winget` is not available, download `rtk-x86_64-pc-windows-msvc.zip` from
+the rtk v1.0.1 release, put `rtk.exe` on PATH, and continue from `rtk --version`.
+
+## 8. Session handoffs
+
+A thread restarts at a natural break: a merge, a long wait, or a finished phase. Before the
+restart it writes a handoff file. A fresh session (with rtk active) resumes from that file.
+Project file storage is full and drops new files without an error, so handoffs live in this repo.
+
+### Write a handoff
+
+1. Push every branch the thread works on. A container's local state is lost on restart.
+2. Copy `handoffs/TEMPLATE.md` to `handoffs/<ID>.md`. `<ID>` is the row id (`X46`, `RM42b`) or
+   the thread role (`queue`, `research`, `coordinator`, `rtk`). Overwrite an older handoff for
+   the same id. Git keeps the history.
+3. Fill in every section. Write "none" where a section is empty.
+4. Land it on plans main through a plans PR from your working branch, and merge it (the merge
+   rule). If the merge is refused, push the branch and give the branch and commit instead.
+5. Reply in the thread with the path and the plans commit. Tell the coordinator, which starts
+   the fresh session with a brief that names the file.
+
+### Resume from a handoff
+
+1. Do the first steps at the top of this file, and section 7 (rtk).
+2. Read `TRACKER.md`, `AGENT-BRIEF.md`, then `handoffs/<ID>.md` and the row's `<ID>-progress.md`.
+3. Verify the recorded state before acting. Compare each branch head with
+   `git ls-remote origin <branch>`. Read each PR's live state, CI and review threads. Read the
+   queue row in TRACKER. Where git or GitHub disagrees with the handoff, git and GitHub win.
+4. Restore what does not carry over between sessions: call `subscribe_pr_activity` for each open
+   PR, re-arm each `send_later` check-in, and relaunch each resumable background run.
+5. Continue with "Next steps". Do not redo the steps listed under "Do not redo".
