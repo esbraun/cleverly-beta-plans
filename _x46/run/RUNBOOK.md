@@ -9,9 +9,9 @@ no Docker and no R.
 
 | item | value |
 | --- | --- |
-| cost | about 330 CPU-hours; `calibration_i` (law I, n = 80,000, 24,000 fits at about 41 s) is about 270 of them |
-| wall time | about 24 h at 14 workers at the cloud per-core speed; plan for 24 to 40 h |
-| memory | one law-I fit peaks at about 825 MB, so 14 workers need about 12 GB; lower `--jobs` if the machine has less free |
+| cost | about 357 CPU-hours by the one-key timings; `calibration_i` (law I, n = 80,000, 24,000 fits at about 41 s) is about 290 of them |
+| wall time | about 26 h at 14 workers at the cloud per-core speed; plan for 24 to 40 h |
+| memory | one law-I fit peaks at about 825 MB (14 workers: about 12 GB), and the driver holds about 2 GB of rows (1.34M rows, measured): peak about 15-16 GB plus the OS. Keep `--jobs 14` only with at least 24 GB RAM free; the host has 34 GB. Check the physical core count first |
 | workers | `--jobs 14` leaves two of the 16 cores for the system |
 
 Run in PowerShell. Use a clone with `core.autocrlf=false`, so the tree the guard checks and the
@@ -38,6 +38,10 @@ $env:NUMEXPR_NUM_THREADS = "1"
 New-Item -ItemType Directory -Force C:\x46\localappdata | Out-Null
 $env:LOCALAPPDATA = "C:\x46\localappdata"
 
+# 4a. Pre-flight (one wave of law-I fits, about 10 minutes): proves memory and the run path on
+#     this machine. Watch peak memory in Task Manager. Its checkpoints are reused by step 4.
+C:\x46\venv\Scripts\python.exe -m tests.canonical.longitudinal_repeated_crossfit.part --part calibration_i --first 14 --jobs 14 *> C:\x46\preflight.log
+
 # 4. The declared run, into a fresh empty --output outside the repository
 if (Test-Path C:\x46\out-1) { throw "--output must be a new, empty directory" }
 C:\x46\venv\Scripts\python.exe -m tests.canonical.longitudinal_repeated_crossfit.regenerate --jobs 14 --output C:\x46\out-1 *> C:\x46\declared-1.log
@@ -55,7 +59,7 @@ directory must be deleted before the rerun.
 
 **Recorded fitting failures** do not stop the run. The driver writes `property-failures.csv`,
 `property-failure-accounting.csv` and `property-failure-witnesses.csv` and reads each cell under
-`FAILURE_BOUND = 0.01`. Read them, and `run.log`, before any verdict (`RED_CELL_POLICY` rule 9).
+`FAILURE_BOUND = 0.01`. Under the project-wide RM39b2 contract this bound now also covers the primary phase (it was 0 before the re-declaration). Read them, and `run.log`, before any verdict (`RED_CELL_POLICY` rule 9).
 
 **After the run:** the artifacts, `manifest.json` and `run.log` are in
 `tests/canonical/longitudinal_repeated_crossfit/`. Then step 5 below: check
