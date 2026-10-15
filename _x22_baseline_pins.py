@@ -576,9 +576,23 @@ def write(out_dir: Path, names: list[str] | None) -> int:
     return 1 if failures else 0
 
 
+# A field that a group adds to a dataclass the pins walk appears in B only. It is accepted when
+# its last dotted name is listed here and its value is the default the group declares, because
+# the gate proves that nothing the old code computed has moved. G3a adds Fluctuation.stopping
+# (thresholds is None under the default and is not a numeric leaf). Later groups append theirs.
+NEW_LEAF_DEFAULTS: dict[str, Any] = {"stopping": "relative"}
+
+
+def _is_default_new_leaf(key: str, value: Any) -> bool:
+    name = key.rsplit(".", 1)[-1]
+    return name in NEW_LEAF_DEFAULTS and value == NEW_LEAF_DEFAULTS[name]
+
+
 def diff_leaves(a: Any, b: Any, path: str = "") -> Iterator[str]:
     if isinstance(a, dict) and isinstance(b, dict):
         for key in sorted(set(a) | set(b)):
+            if key not in a and _is_default_new_leaf(key, b[key]):
+                continue
             if key not in a or key not in b:
                 yield f"{path}/{key}: only in {'A' if key in a else 'B'}"
             else:

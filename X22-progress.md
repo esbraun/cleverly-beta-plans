@@ -180,3 +180,114 @@ other `tests/studies` files appear when mypy follows imports; not touched). Push
 - To verify a branch against the pins: write a `--out` directory at the branch, then
   `_x22_baseline_pins.py compare /tmp/claude-0/x22-pins/base1 <dir>`. The branch pins differ in
   `meta.json` only if the default path is unchanged.
+
+## G2. `Identification.model_restrictions` (cleverly-tmle commit `5d3165f`)
+
+- `targets/base.py`: `Identification.model_restrictions: tuple[str, ...] = ()`. `study.py`:
+  `IdentifiedEffect.summary` prints a `model restrictions:` block (one `  - item` per entry) after the
+  `assumptions:` block, and `summary_lines` adds one `model restrictions: a; b` fact right after
+  `identification assumptions:`. Both print nothing for an empty tuple. The result summaries
+  (`base.py:1507-1510`, `estimator.py:2442`) call `summary_lines`, so they inherit it with no edit.
+- `_matches_registered_point_identification` compares `actual == expected`, a whole-record dataclass
+  equality, so it already compares the new field. I added a comment and a test row
+  (`altered_restrictions`) instead of a redundant clause.
+- Tests (`tests/unit/test_causal_study.py`): empty default prints nothing (`summary`, `summary_lines`),
+  a restriction prints after the assumptions in `summary` and `summary_lines`, a fitted result prints
+  it after `identification assumptions`, and the provenance matcher refuses an added restriction.
+  115 tests in that file pass.
+- Pins: `/tmp/claude-0/x22-pins/g2`, `compare base1 g2` exit 0 (0 differing leaves over 85 entries).
+- Deviation: none. Population of the field is G9a (`_point_identification`).
+
+## G3a. Stopping-rule core (cleverly-tmle commit `d8c0e93`)
+
+Files: `fluctuation/_score.py` (`StopContext`, `rule_contributions`, `rule_thresholds`,
+`rule_ratio_at`, `unit_influence`, `check_stopping_rule`, `ruled_warning`, the R-abc1 text and
+`STOP_CONTEXT_MISSING`), `fluctuation/iterative.py` (`Fluctuation.stopping`, `.thresholds`;
+`solve_fluctuation(stopping=, stop=)` dispatches to `_solve_fluctuation_ruled`; `_rule_state`),
+`fluctuation/one_step.py` (`_solve_one_step_ruled`), `estimators/targeting.py` (`TargetingSpec.stopping`,
+`solve_submodel(stop=)`, `_solve_submodel_ruled`), `estimators/tmle.py` (`TMLE(stopping=)`,
+`targeting_spec()`), `methods.py` (`Targeting.stopping` plus `__post_init__`, SHORTCUTS `stopping`,
+point `estimator_kwargs`), `_typing.py` (`StoppingRule`).
+
+How the plan was realised:
+
+- Thresholds live in `rule_thresholds`, reached only through `rule_ratio_at(score, contributions,
+  stop, stopping) -> (thresholds, ratio)`. `rule_contributions` takes plain arrays; the group-aware
+  choice (arm curve for a unit-weight `"mean"` column with `arm_columns`, else the score column, D4)
+  is `iterative._rule_state`, which the one-step solver imports.
+- `solve_fluctuation` and `solve_one_step` gain `stopping="relative"`, `stop=None`. The first line is
+  `if stopping != "relative": return <ruled>`; the shipped bodies are untouched. `solve_submodel`
+  adds `stop=`; under `relative` it runs the old body verbatim, under a declared rule a missing
+  `stop` raises `ValueError(STOP_CONTEXT_MISSING)`.
+- The ruled iterative loop stops when `ratio <= 1` or when a Newton step moves nothing (the shipped
+  second condition); `converged = ratio <= 1` at the reported fit; the trace stays the relative norm.
+  The ruled one-step walk takes the shipped steps and halvings and ends at the first accepted step
+  whose ratio is at most one (zero steps when the initial fit meets the rule). The warning is the
+  pinned prefix (`ruled_warning`) plus the failure text (iterative) or a step-size hint (one-step).
+- `n_u` is the count of distinct unit codes among all rows the solver receives; `StopContext.restrict`
+  accepts row indices or a boolean mask. `StopContext` with a unit array of the wrong length raises.
+- Refusals: R-b1 (`ValueError`, text pinned) and R-abc1 (`MethodConfigurationError`, text pinned) are
+  raised by `check_stopping_rule`, called from `Targeting.__post_init__`, `TMLE._validate_settings`
+  and `TargetingSpec.__post_init__`, and by `_solve_fluctuation_ruled` for `kind="linear"`.
+  `src/cleverly/` has no `RefusalReason` yet, so this uses the I-2.8 fallback: a module constant
+  with a `# RefusalReason: INVALID_DECLARATION` comment (`_score.LINEAR_RULE_REFUSAL`). R-b1 has no code.
+
+Tests: `tests/unit/test_stopping_rule.py`, 44 tests, 0.8 s. Hand thresholds (pandas group sums,
+ddof=1, arm curve vs score column) for `scaled_var` and `sample_size` on a clustered continuous
+fixture (60 units of 4, span 12), unit-less rows, ATT contrast, weighted arm column, missing outcome
+rows, the log cap at `n_u = 30,000`, a one-unit refusal, `restrict`, a fold solve. One-step: a
+transcribed hand walk fixes the stop index under both rules, and the ruled walk equals the shipped
+walk truncated at that index (`assert_array_equal`); witness: the ruled arm mean differs from the
+full-walk mean by more than 1e-6. Iterative witness: with separation and `alpha=0.99`, `sample_size`
+converges at iteration 1 while the shipped test stays unconverged at 20 iterations
+(`epsilon[1]` differs by more than 100). Pinned warning text. Plumbing: loud failure for
+`solve_submodel`, `solve_fluctuation` and `solve_one_step`; `relative` ignores a context
+(`assert_array_equal`); SHORTCUTS and `estimator_kwargs`; the longitudinal branch refuses; a fit with
+`stopping="relative"` equals a fit without it. Mutation rows (via `tests/unit/_source_mutation.py`):
+rows for `n_u`, span dropped from the contributions, span dropped from the statistic (the one-step
+stop index moves), uncapped `log n` (fails at `n_u = 30,000`, passes on the clustered fixture, which
+the test states), arm column read as a score column, `ddof=0`. Each fails and the unmutated control
+passes. Refusal tests: R-b1 and R-abc1 through `Targeting`, `TMLE`, `TargetingSpec`, `with_overrides`.
+
+Gates:
+
+| gate | result |
+| --- | --- |
+| `ruff format --check .`, `ruff check .` | clean |
+| `mypy` on touched src modules (11 files) | no issues |
+| `tests/unit/test_stopping_rule.py` | 44 passed |
+| fast suite, `-n 3 --dist loadgroup`, `--ignore=tests/unit/test_method_evidence.py` | 16223 passed, 1 skipped (skip is `test_canonical_runner_parity`, a declared study that has not run), 1362 s |
+| pins `compare base1 g3a` (`/tmp/claude-0/x22-pins/g3a`) | exit 0 |
+| replay | not required for G3a (no engine wired) |
+
+Deviations from the plan, with reasons:
+
+1. `Targeting`, `TargetingSpec`, `TMLE` and SHORTCUTS gain `stopping` only. The plan's I-2.0 lists four
+   fields (`iterate`, `stopping`, `step_bound`, `step_search`), but G3a's content names only
+   `stopping`, and `iterate`, `step_bound` and `step_search` have no behaviour before G6 and G7. A
+   field that is accepted and ignored would return the shipped answer under a different name. G6/G7
+   add them with R-a1, R-c1 to R-c3, and extend `check_stopping_rule` or its R-abc1 sibling for the
+   linear fluctuation. The R-abc1 text already names `iterate=` and `step_bound=` as pinned.
+2. `("targeting", "stopping", "stopping")` is added to `_LONGITUDINAL_POINT_ONLY`, so a longitudinal
+   design refuses a declared rule with the shipped "point-treatment option" message until G4 applies
+   it per node. G4 must remove that row and pass `stopping` in the longitudinal branch.
+3. `Fluctuation.rule_ratio` is not added; it is a G3b field in I-5. The ruled solvers compute the ratio
+   internally and the thresholds are stored.
+4. No point engine passes `stop=` yet, so `TMLE(stopping="scaled_var").fit(...)` raises the loud
+   `ValueError` (STOP_CONTEXT_MISSING) from `solve_submodel`. That is the intended G3a state; G3b
+   builds the context in `_retarget_detailed`. No test pins the end-to-end failure, so G3b deletes none.
+5. The pins script's `compare` (plans repo) now accepts a B-only leaf whose last dotted name is in
+   `NEW_LEAF_DEFAULTS` with the declared default (`stopping == "relative"`). The walker records
+   `Fluctuation.stopping` as a new string leaf in 673 places, so without this the gate cannot exit 0
+   for any group that adds a defaulted field. Every other leaf still compares exactly. `thresholds` is
+   `None` under the default and is not recorded. Later groups append their defaulted fields
+   (`best_iterate`, `rule_ratio`) to that dict. The base pins `pins.json` hash is unchanged.
+6. Commit trailer: the commit messages end with `Co-Authored-By: Claude Sonnet 5.5`, the session's
+   attribution reminder, not the `Opus 5.5 (1M context)` line of the brief.
+7. Fast suite: `tests/unit/test_method_evidence.py` (4111 tests that recompute study bootstrap
+   verdicts) was excluded. Its tests `test_a_collapsed_reported_error_fails_the_union_model_cells`,
+   `test_a_control_that_leaves_its_exact_limit_fails_alone` and
+   `test_understated_standard_errors_fail_the_calibration_cell_alone` each hold a worker for over an
+   hour on 4 vCPU. Nothing in G2 or G3a reaches study code, and a run that included them was at 63%
+   with no failure when I stopped it. Run that file alone before the PR. Also: `-n 4` workers were
+   killed by the memory cgroup (`dmesg` oom-kill), so use `-n 3` here.
