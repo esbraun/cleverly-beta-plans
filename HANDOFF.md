@@ -378,6 +378,13 @@ the session starts. The first session on the new environment checks this with st
 
 **Interim mode** (no environment yet, or the check in step 3 fails):
 
+**Status 2026-10-15 16:10: interim mode is refused in most threads.** The auto-mode permission
+check refused `cargo install` in most threads, and refused running `rtk ...` in X58 as
+"Auto-Mode Bypass". It allowed both in the rtk pilot thread. Do not retry a refused step, and do
+not try another route (section 4, "Both"). A command that the hook rewrites is most likely
+screened the same way, so the setup-script route is not verified either. Until the user decides,
+a thread whose rtk step is refused continues without rtk.
+
 1. At session start, build rtk as a tracked background Bash task (`run_in_background: true`),
    before any CPU-heavy work:
    `cargo install --locked --git https://github.com/rtk-ai/rtk --tag v1.0.1 rtk > ~/rtk-build.log 2>&1`.
