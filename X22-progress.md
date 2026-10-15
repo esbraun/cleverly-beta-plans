@@ -813,3 +813,76 @@ leaves over 87 entries. Replay (20 replicates, `--jobs 4`, 71 studies, 464 s) ex
    mechanism (the selector's existing empty-covariates branch), not a learner on one zero column as plain `TMLE` does.
    Both read no covariate. Not tested for equality; the empty-Wg test asserts the pool only.
 5. Docs (G12, G13) are not written here, as in earlier groups.
+
+## M4. Merge of `origin/main` 241a851e (X14 #310, X30 #311 and #312) and re-baseline (01f7724e, 923fde5f, e623a25e)
+
+Merge commit `01f7724e`. Conflicts in `_typing.py`, `longitudinal/sequential.py`, `longitudinal/estimator.py` and
+`methods.py` were resolved by union. `LTMLE._refit_bound` keeps the hazard replay branch and the `_run_recursion` branch
+with X22's kwargs, then `_project_fits` when `isotonic`. Re-baseline: pins `base5` (sha256 `66d027e4...`, 91 entries) and
+replay `A5` and `AA5` (both at 241a851e); `base4` and `A4` are deleted. The brief's paths now name base5 and A5.
+
+Fix `923fde5f` (X30 C-TMLE0, `strategy="derivative"`, passes X22 settings where it refused them, as X41 did):
+- `derivative_update` and `fitted_update` take `stop=` and hand it to `solve_submodel`. The `ctmle.py` call sites pass
+  `self._stop_context(data, nuisance)`. A declared `stopping=` before raised the solver backstop `ValueError` on every
+  derivative fit.
+- `_derivative_nuisances` reads `data.mechanism_covariates` and the update gets `treatment_covariates=
+  data.mechanism_covariate_names`, so `treatment_adjustment=` (Wg) reaches the derivative strategy.
+- `outcome_by_arm`, `iterate` and `step_bound` already reach the strategy through the shared initial fit and the solver; a
+  step bound that stops short of the derivative equation raises (tested).
+Tests: `tests/unit/test_x22_derivative_strategy.py`, 14 tests, with mutation controls for the stop context and the Wg design.
+Fix `e623a25e`: `test_ltmle_still_refuses_a_point_option_other_than_the_rule` used `step_size`, which X14 moved out of the
+point-only list. It now uses `Targeting(target_weights=True)`.
+
+Gates: pins `compare base5 m5` exit 0 (0 differing leaves); replay `compare A5 m5 --rtol 0` exit 0.
+
+## R-abc4 - hazard walk refuses iterate, stopping and step_bound (2d2927b5, pushed)
+
+`refuse_hazard_settings` in `longitudinal/hazard.py` raises `CapabilityError(refusal=hazard_rules_refusal(names))` for
+`iterate=`, `stopping=` and `step_bound=` (in that order, joined "a, b and c") when `survival_model="hazard"`. `LTMLE`
+calls it from `_validate_settings`, after the validity checks, so a malformed value keeps its own error (R-a1, R-b1, R-c1).
+Text: "survival_model='hazard' walks its own path in steps of step_size, so <names> do not apply to it. X33 in
+docs/roadmap.md tracks this. <NO_ALTERNATIVE>".
+Tests: `tests/unit/test_hazard_x22_refusal.py`, 25 tests (`pytest.raises(match=re.escape(...))`; refusal before data and
+learners; both targetings; method route; iterated-mean control; error class). Solver check: the hazard walk imports only
+`relative_score` and `TargetingFailure` from X22's modules; a tripwire test replaces `solve_fluctuation`,
+`_solve_fluctuation_ruled`, `_solve_fluctuation_bounded`, `solve_submodel` and the sequential solver and a default hazard fit
+still runs. Written-out defaults are bit-identical to omitted ones. X14's registered studies are in the A5 replay list.
+Gates: pins and replay in M4 cover the defaults (R-abc4 touches no default path).
+
+### Deviations (M4, R-abc4)
+
+1. The brief said "RefusalReason NO_ALTERNATIVE". `NO_ALTERNATIVE` is a string constant, not a `RefusalReason`. The refusal is
+   `IMPLEMENTATION_GAP` with `alternative=NO_ALTERNATIVE` and `roadmap="X33"`. The plan had `API_REDIRECTION` for
+   `step_bound=`; one code for all three settings fits the one tracking item.
+2. `docs/roadmap.md` needed an `### X33.` heading for `test_refusal_codes.py`. A minimal X33 section ("Longitudinal fitting
+   options") is added with parts (d), (e), (h) and (j) moved from X22, plus a milestone-table row. G13 should extend it.
+   `point-treatment-survival.md` links to X33 part (h).
+3. No pinned claim text or inference status changed.
+
+## G10 - patience for the cross-validated C-TMLE path (f080b74c, pushed)
+
+Code (`estimators/ctmle.py`, `methods.py`): `_PatienceCounter` (the R `ctmle` counter: reset on a strict decrease of the
+fold risk, `>=` patience steps without one ends the walk), `iter_path`, a lazy full-sample path, `_indexed_fluctuator`,
+`_indexed_candidates_iter` beside the list-returning `_indexed_candidates_path`, `_fold_selector`,
+`_cross_validate_patient` (lockstep over folds, so the stop is a function of the summed fold risk at each position), the
+`_nuisances` dispatch, `CTMLESelection.patience` and `stopped_at` (summary line and describe clause), `CTMLE(patience=None)`
+and `CollaborativeTMLEMethod(patience=None)` (field, docstring, `estimator_kwargs`, example). R-g1: `patience` must be a
+positive integer or None. R-g2: a fit with `patience=` and a strategy that selects no path position is refused. Covers every
+strategy that selects by CV risk: greedy, ordered, discrete, oat, X16 lasso and learners, X30 derivative. Every stored array
+is truncated at the stop. `patience=None` runs the old eager path.
+Tests: `tests/unit/test_patience.py`, 93 tests: the I-3.2 (g) rows (stub risk sequence vs a transcription of the ctmle
+counter; lazy path equals eager path when p exceeds the path; a law whose global minimum lies past the stop changes
+`selected`), mutation controls `>=` for `>` and no-reset-on-ties, each failing when applied.
+Gates: ruff format and check clean over the tree; mypy clean on the touched src modules; `tests/unit` minus
+`test_method_evidence.py` run with `-n 3`: 18025 passed, 11 skipped, 1 failed before the fix `e623a25e` (the failing test
+passes after the fix; 89 tests in its file). Pins `write` exit 0, `compare base5 g10` **exit 0**. Replay (864 s) exit 0,
+`compare A5 g10 --rtol 0` **exit 0**.
+Status stays `working_mechanism_plugin`.
+
+### Deviations (G10)
+
+1. The plan's selector change is lockstep across folds (`_cross_validate_patient`) rather than a per-fold early exit, so the
+   stop is judged on the pooled held-out risk and one stop position applies to the full-sample path too.
+2. Declared differences from R: D7 (ctmle takes the last tied minimum; cleverly takes the first) and D7b (ctmle scores the
+   rest of a batch; cleverly stops at the counter). Both are noted in the `CTMLE` docstring.
+3. Docs (G12, G13) are not written here, as in earlier groups.
