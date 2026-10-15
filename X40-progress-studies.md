@@ -199,3 +199,22 @@ Declared under sizing rule 2, before any study run:
 The p4_sdr finding is not hidden. The projected learner narrows the gap but does not close it at
 n = 4,000. A follow-up can study SDR intervals under heavy cumulative ratios (max ratio median 66),
 for example with a cross-fitted first node.
+
+## S2 learner screen (2026-10-15, cleverly-tmle 7d16a4da)
+
+2,000 draws per candidate and `tau` on the `diagnostic` stream (`reviews/x40/pilots/s2-screen-pilot.json`;
+parts on plans branch `x40-s2-parts`, `_x40/s2-screen-parts.zip`). Band (0.95, 1.05).
+
+| tau | quadratic logistic | boosted depth 2 | 320-bin density | winner |
+| --- | --- | --- | --- | --- |
+| 2 | 0.971 | 0.929 | 1.052 | quadratic logistic |
+| 3 | 0.997 | 0.960 | 1.105 | quadratic logistic (smaller |bias|/SD) |
+| 5 | 0.968 | 0.933 | 1.079 | quadratic logistic |
+
+The density is outside the band at every `tau`, on the conservative side (coverage 0.96 to 0.965).
+So `up_learned_density_tau{2,3,5}` are declared `reporting` before the run. They run at 2,000
+replications, and they leave the pooled rule and the gate. The owner is the learned-density sentence
+in `longitudinal-tmle.md`. The remaining S2 pilots (about 20 CPU-h) go to the local queue as row 37,
+because S1 holds the four cloud cores until it ends.
+S1 now runs from a worktree pinned at ea94ee79 at its next relaunch, so commits on r322db cannot
+change its run key.

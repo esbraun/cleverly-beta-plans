@@ -1,0 +1,8 @@
+1500 in-sample 0.045 s influence_curve
+1500 cf5 0.082 s generated_design_plugin
+1500 cf5 r3 0.182 s generated_design_plugin
+4000 in-sample 0.084 s influence_curve
+4000 cf5 0.106 s generated_design_plugin
+4000 cf5 r3 0.312 s generated_design_plugin
+three-arm in-sample 0.026 s ['ate[1 vs 0]', 'ate[2 vs 0]', 'ey[0]', 'ey[1]', 'ey[2]']
+weighted in-sample 0.017 s generated_design_plugin
