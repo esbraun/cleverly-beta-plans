@@ -1,0 +1,1424 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>cleverly.longitudinal.panel &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/cleverly/longitudinal/panel';</script>
+    <script src="../../../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/_modules/cleverly/longitudinal/panel.html" />
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">cleverly.longitudinal.panel</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for cleverly.longitudinal.panel</h1><div class="highlight"><pre>
+<span></span><span class="sa">r</span><span class="sd">"""Read a long panel: one row per unit and decision time.</span>
+
+<span class="sd">Customer data usually arrives long: a row per customer and decision time, holding the</span>
+<span class="sd">covariates measured before that decision, the decision, whether the customer stays under</span>
+<span class="sd">observation, and the outcome.  :class:`~cleverly.longitudinal.LongitudinalData` holds one</span>
+<span class="sd">trajectory per unit.  :meth:`~cleverly.longitudinal.LongitudinalData.from_long_panel`</span>
+<span class="sd">converts the first into the second, and</span>
+<span class="sd">:meth:`~cleverly.longitudinal.LongitudinalData.to_long_panel` converts back.</span>
+
+<span class="sd">The conversion is a reshape followed by</span>
+<span class="sd">:meth:`~cleverly.longitudinal.LongitudinalData.from_frame`, so every check of the wide path</span>
+<span class="sd">runs unchanged.  The checks here are the ones a wide frame cannot express: a duplicated or</span>
+<span class="sd">missing decision time, late entry, a unit-level column that varies within a unit, and a</span>
+<span class="sd">column that would put a later value or the outcome into the history a rule reads.</span>
+
+<span class="sd">A generated wide column is named ``"{column}@{t}"``, with ``t`` the node index counted from</span>
+<span class="sd">one.  The original decision-time labels stay in :class:`PanelLayout`.  A rule at node ``t``</span>
+<span class="sd">reads ``"{column}@{s}"`` for ``s &lt;= t``.  :func:`each_node` writes one rule for every node.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span><span class="p">,</span> <span class="n">replace</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span><span class="p">,</span> <span class="n">timedelta</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">pairwise</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">..exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..utils.frames</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_frame</span><span class="p">,</span> <span class="n">backend_of</span><span class="p">,</span> <span class="n">column_array</span><span class="p">,</span> <span class="n">frame_from_dict</span><span class="p">,</span> <span class="n">is_dataframe</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">LongitudinalData</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"NodeRule"</span><span class="p">,</span> <span class="s2">"PanelLayout"</span><span class="p">,</span> <span class="s2">"each_node"</span><span class="p">]</span>
+
+<span class="c1">#: The separator of a generated wide column name, ``"{column}@{t}"``.</span>
+<span class="n">SEPARATOR</span> <span class="o">=</span> <span class="s2">"@"</span>
+
+
+<div class="viewcode-block" id="PanelLayout">
+<a class="viewcode-back" href="../../../api/generated/cleverly.longitudinal.PanelLayout.html#cleverly.longitudinal.PanelLayout">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PanelLayout</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The long-panel roles a container was built from.</span>
+
+<span class="sd">    :meth:`~cleverly.longitudinal.LongitudinalData.from_long_panel` records it, and</span>
+<span class="sd">    :meth:`~cleverly.longitudinal.LongitudinalData.to_long_panel` reads it.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    unit : str</span>
+<span class="sd">        The unit identifier column.</span>
+<span class="sd">    time : str</span>
+<span class="sd">        The decision-time column.</span>
+<span class="sd">    decision_times : tuple</span>
+<span class="sd">        The decision-time labels, in node order.  Node ``t`` is ``decision_times[t - 1]``.</span>
+<span class="sd">    treatment : tuple of str</span>
+<span class="sd">        The treatment column, or the components of a vector treatment.</span>
+<span class="sd">    baseline : tuple of str</span>
+<span class="sd">        The unit-level covariates.</span>
+<span class="sd">    time_varying : tuple of str</span>
+<span class="sd">        The covariates measured at each row before its decision.</span>
+<span class="sd">    censoring : str or None</span>
+<span class="sd">        The observation indicator column.</span>
+<span class="sd">    outcome : str or None</span>
+<span class="sd">        The end-of-study outcome column.</span>
+<span class="sd">    event : tuple of str</span>
+<span class="sd">        The event indicator columns of a survival outcome, one per cause.</span>
+<span class="sd">    causes : tuple of str</span>
+<span class="sd">        The cause labels of competing risks, else empty.</span>
+<span class="sd">    cluster : str or None</span>
+<span class="sd">        The cluster identifier column.</span>
+<span class="sd">    cluster_labels : tuple</span>
+<span class="sd">        The cluster identifiers in the order that the container's cluster codes index.</span>
+<span class="sd">    weights : str or None</span>
+<span class="sd">        The unit-level weight column.</span>
+<span class="sd">    omitted : tuple of tuple of (str, int)</span>
+<span class="sd">        Each time-varying column and node that the leading run of missing values left out.</span>
+<span class="sd">    treatment_probabilities : tuple of tuple or None</span>
+<span class="sd">        The ``(level, column)`` pairs of a known treatment mechanism.</span>
+<span class="sd">    censoring_probabilities : str or None</span>
+<span class="sd">        The column of the known retention probabilities.</span>
+<span class="sd">    """</span>
+
+    <span class="n">unit</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">time</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">decision_times</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">treatment</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">baseline</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">time_varying</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+    <span class="n">censoring</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">outcome</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">event</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+    <span class="n">causes</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+    <span class="n">cluster</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">cluster_labels</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+    <span class="n">weights</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">omitted</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">tuple</span><span class="p">)</span>
+    <span class="n">treatment_probabilities</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">censoring_probabilities</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+<div class="viewcode-block" id="PanelLayout.describe">
+<a class="viewcode-back" href="../../../api/generated/cleverly.longitudinal.PanelLayout.html#cleverly.longitudinal.PanelLayout.describe">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the settings line of a fit on an adapted panel.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        str</span>
+<span class="sd">            The unit and time columns and the decision-time labels.</span>
+<span class="sd">        """</span>
+        <span class="n">times</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">label</span><span class="p">)</span> <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">decision_times</span><span class="p">)</span>
+        <span class="n">line</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"long panel: unit column </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">unit</span><span class="si">!r}</span><span class="s2">, decision times </span><span class="si">{</span><span class="n">times</span><span class="si">}</span><span class="s2"> (column </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">time</span><span class="si">!r}</span><span class="s2">)"</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">omitted</span><span class="p">:</span>
+            <span class="n">gaps</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">@</span><span class="si">{</span><span class="n">node</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">node</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">omitted</span><span class="p">)</span>
+            <span class="n">line</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"; no value recorded, so left out: </span><span class="si">{</span><span class="n">gaps</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">return</span> <span class="n">line</span></div>
+</div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">node_name</span><span class="p">(</span><span class="n">column</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">node</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The wide name of ``column`` at node ``node``, counted from one."""</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">column</span><span class="si">}{</span><span class="n">SEPARATOR</span><span class="si">}{</span><span class="n">node</span><span class="si">}</span><span class="s2">"</span>
+
+
+<div class="viewcode-block" id="NodeRule">
+<a class="viewcode-back" href="../../../api/generated/cleverly.longitudinal.NodeRule.html#cleverly.longitudinal.NodeRule">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">NodeRule</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One node of a rule written for every node: calls ``rule(frame, time)``.</span>
+
+<span class="sd">    Build these with :func:`each_node`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    rule : callable</span>
+<span class="sd">        Maps a node's frame and the node index to one value per row.</span>
+<span class="sd">    time : int</span>
+<span class="sd">        The node, counted from one.</span>
+<span class="sd">    """</span>
+
+    <span class="n">rule</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Any</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">Any</span><span class="p">]</span>
+    <span class="n">time</span><span class="p">:</span> <span class="nb">int</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">frame</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return ``rule(frame, time)``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        frame : DataFrame</span>
+<span class="sd">            The history or policy frame of the node.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        array-like</span>
+<span class="sd">            What ``rule`` returns.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">rule</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">time</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">__name__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The rule's own name and the node, as ``describe_plan`` prints it."""</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rule</span><span class="p">,</span> <span class="s2">"__name__"</span><span class="p">,</span> <span class="s2">"&lt;lambda&gt;"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'d'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'&lt;lambda&gt;'</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">name</span><span class="si">}</span><span class="s2">@</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">time</span><span class="si">}</span><span class="s2">"</span></div>
+
+
+
+<div class="viewcode-block" id="each_node">
+<a class="viewcode-back" href="../../../api/generated/cleverly.longitudinal.each_node.html#cleverly.longitudinal.each_node">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">each_node</span><span class="p">(</span><span class="n">rule</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Any</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">Any</span><span class="p">],</span> <span class="n">n_times</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">NodeRule</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Write one rule for every node, each reading its own node's columns by name.</span>
+
+<span class="sd">    Node ``t`` calls ``rule(frame, t)``.  On a container built from a long panel, the</span>
+<span class="sd">    covariate ``eng`` measured at node ``t`` is the column ``f"eng@{t}"``.  A rule that names</span>
+<span class="sd">    it reads exactly that node's value.  When that column is absent, for example because it</span>
+<span class="sd">    was constant at the node and screened out, the fit raises rather than read an earlier</span>
+<span class="sd">    node.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    rule : callable</span>
+<span class="sd">        ``rule(frame, t)`` returns one arm per row for a rule node, or one probability per</span>
+<span class="sd">        level for a :class:`~cleverly.interventions.Stochastic` density.</span>
+<span class="sd">    n_times : int</span>
+<span class="sd">        The number of nodes.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    tuple of NodeRule</span>
+<span class="sd">        One callable per node, in node order.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    DataError</span>
+<span class="sd">        If ``n_times`` is not a positive integer.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    cleverly.longitudinal.DynamicRegimen : The plan that holds the rules.</span>
+<span class="sd">    cleverly.longitudinal.LongitudinalData.from_long_panel : The names the rules read.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">    &gt;&gt;&gt; import pandas as pd</span>
+<span class="sd">    &gt;&gt;&gt; from cleverly.longitudinal import each_node</span>
+<span class="sd">    &gt;&gt;&gt; rules = each_node(lambda h, t: np.where(h[f"eng@{t}"] &gt; 0, "offer", "none"), 2)</span>
+<span class="sd">    &gt;&gt;&gt; history = pd.DataFrame({"W": [0.0, 1.0], "eng@1": [0.5, -1.0], "eng@2": [-2.0, 3.0]})</span>
+<span class="sd">    &gt;&gt;&gt; rules[0](history).tolist(), rules[1](history).tolist()</span>
+<span class="sd">    (['offer', 'none'], ['none', 'offer'])</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">n_times</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">n_times</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">))</span> <span class="ow">or</span> <span class="n">n_times</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"each_node needs a positive number of nodes; got </span><span class="si">{</span><span class="n">n_times</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">NodeRule</span><span class="p">(</span><span class="n">rule</span><span class="p">,</span> <span class="n">time</span><span class="p">)</span> <span class="k">for</span> <span class="n">time</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_times</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span></div>
+
+
+
+<span class="c1"># ------------------------------------------------------------------ reading</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_present</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Whether each cell of an object or float array holds a recorded value."""</span>
+    <span class="n">array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">array</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="ow">in</span> <span class="s2">"biufc"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">_categorical_value_is_present</span>
+
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">fromiter</span><span class="p">(</span>
+        <span class="p">(</span><span class="n">_categorical_value_is_present</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">array</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="n">array</span><span class="o">.</span><span class="n">size</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_sorted_unique</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""``np.unique`` with the inverse, refusing values that do not sort."""</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">labels</span><span class="p">,</span> <span class="n">codes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">return_inverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"column </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> holds values that do not sort against each other, such as "</span>
+            <span class="s2">"numbers and strings together. Use one type"</span>
+        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+    <span class="k">return</span> <span class="n">labels</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">codes</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_orders_in_time</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Whether a decision-time label sorts in time order: a number or a date."""</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">bool</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">)):</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="nb">isinstance</span><span class="p">(</span>
+        <span class="n">value</span><span class="p">,</span>
+        <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">datetime64</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">timedelta64</span><span class="p">,</span> <span class="n">date</span><span class="p">,</span> <span class="n">timedelta</span><span class="p">),</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_label</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A numpy scalar as its Python value, so messages and layouts print plainly."""</span>
+    <span class="k">return</span> <span class="n">value</span><span class="o">.</span><span class="n">item</span><span class="p">()</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">generic</span><span class="p">)</span> <span class="k">else</span> <span class="n">value</span>
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_Panel</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The reshaped index of a long panel: unit codes, node positions and row order."""</span>
+
+    <span class="n">unit_labels</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">unit_code</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">node</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">grid</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">present</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">first_row</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">last_node</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">n</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">unit_labels</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">n_times</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">unit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">code</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_label</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">unit_labels</span><span class="p">[</span><span class="n">code</span><span class="p">])</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">time</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">[</span><span class="n">node</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">scatter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">dtype</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Row values into an ``(n, T)`` array, missing where the unit has no row."""</span>
+        <span class="k">if</span> <span class="n">dtype</span> <span class="ow">is</span> <span class="nb">float</span><span class="p">:</span>
+            <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_times</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_times</span><span class="p">),</span> <span class="kc">None</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
+        <span class="n">out</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">unit_code</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">node</span><span class="p">]</span> <span class="o">=</span> <span class="n">values</span>
+        <span class="k">return</span> <span class="n">out</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_index</span><span class="p">(</span><span class="n">frame</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">unit</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">time</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">times</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_Panel</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Validate the unit and time columns and map every row onto a unit and a node."""</span>
+    <span class="n">ids</span> <span class="o">=</span> <span class="n">column_array</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">unit</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
+    <span class="n">stamps</span> <span class="o">=</span> <span class="n">column_array</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">time</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="p">((</span><span class="n">unit</span><span class="p">,</span> <span class="n">ids</span><span class="p">),</span> <span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">stamps</span><span class="p">)):</span>
+        <span class="n">missing</span> <span class="o">=</span> <span class="o">~</span><span class="n">_present</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">missing</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"column </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> is missing on </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">missing</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2"> row(s); every row needs a "</span>
+                <span class="s2">"unit and a decision time"</span>
+            <span class="p">)</span>
+    <span class="n">unit_labels</span><span class="p">,</span> <span class="n">unit_code</span> <span class="o">=</span> <span class="n">_sorted_unique</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">unit</span><span class="p">)</span>
+    <span class="n">observed</span><span class="p">,</span> <span class="n">node</span> <span class="o">=</span> <span class="n">_sorted_unique</span><span class="p">(</span><span class="n">stamps</span><span class="p">,</span> <span class="n">time</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">times</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># Sorting defines the node order, so it must be the time order.  Numbers, dates and</span>
+        <span class="c1"># durations sort in time; labels such as "w1", "w10", "w2" do not, and would put a later</span>
+        <span class="c1"># node's covariates into an earlier node's history.</span>
+        <span class="n">unordered</span> <span class="o">=</span> <span class="p">[</span><span class="n">_label</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">observed</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">_orders_in_time</span><span class="p">(</span><span class="n">value</span><span class="p">)]</span>
+        <span class="k">if</span> <span class="n">unordered</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"column </span><span class="si">{</span><span class="n">time</span><span class="si">!r}</span><span class="s2"> holds decision time(s) </span><span class="si">{</span><span class="n">unordered</span><span class="p">[:</span><span class="mi">3</span><span class="p">]</span><span class="si">}</span><span class="s2"> that are not numbers, "</span>
+                <span class="s2">"dates or durations, so their sort order need not be their time order. "</span>
+                <span class="s2">"Pass times= with every decision time in time order"</span>
+            <span class="p">)</span>
+        <span class="n">grid</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">_label</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">observed</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># A declared grid is taken in the order given: that order is the time order.</span>
+        <span class="n">grid</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">_label</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">times</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">grid</span><span class="p">))</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span><span class="s2">"times= lists a decision time more than once"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">_orders_in_time</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">grid</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span>
+            <span class="n">later</span> <span class="o">&lt;=</span> <span class="n">earlier</span> <span class="k">for</span> <span class="n">earlier</span><span class="p">,</span> <span class="n">later</span> <span class="ow">in</span> <span class="n">pairwise</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"times= lists </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span><span class="si">}</span><span class="s2">, which is not increasing. It gives the decision "</span>
+                <span class="s2">"times in time order"</span>
+            <span class="p">)</span>
+        <span class="n">position</span> <span class="o">=</span> <span class="p">{</span><span class="n">value</span><span class="p">:</span> <span class="n">index</span> <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid</span><span class="p">)}</span>
+        <span class="n">unknown</span> <span class="o">=</span> <span class="p">[</span><span class="n">_label</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">observed</span> <span class="k">if</span> <span class="n">_label</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">position</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"column </span><span class="si">{</span><span class="n">time</span><span class="si">!r}</span><span class="s2"> holds decision time(s) </span><span class="si">{</span><span class="n">unknown</span><span class="p">[:</span><span class="mi">5</span><span class="p">]</span><span class="si">}</span><span class="s2"> that times= does not "</span>
+                <span class="sa">f</span><span class="s2">"list. times= is </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span><span class="si">}</span><span class="s2">; it names every decision time, and cannot "</span>
+                <span class="s2">"coarsen them"</span>
+            <span class="p">)</span>
+        <span class="n">remap</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">([</span><span class="n">position</span><span class="p">[</span><span class="n">_label</span><span class="p">(</span><span class="n">value</span><span class="p">)]</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">observed</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+        <span class="n">node</span> <span class="o">=</span> <span class="n">remap</span><span class="p">[</span><span class="n">node</span><span class="p">]</span>
+    <span class="n">n_units</span><span class="p">,</span> <span class="n">n_times</span> <span class="o">=</span> <span class="n">unit_labels</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span>
+    <span class="n">key</span> <span class="o">=</span> <span class="n">unit_code</span> <span class="o">*</span> <span class="n">n_times</span> <span class="o">+</span> <span class="n">node</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">minlength</span><span class="o">=</span><span class="n">n_units</span> <span class="o">*</span> <span class="n">n_times</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">counts</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">first</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">counts</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">int</span><span class="p">((</span><span class="n">counts</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2"> (unit, decision time) pair(s) appear on more than one "</span>
+            <span class="sa">f</span><span class="s2">"row; the first is unit </span><span class="si">{</span><span class="n">_label</span><span class="p">(</span><span class="n">unit_labels</span><span class="p">[</span><span class="n">first</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">n_times</span><span class="p">])</span><span class="si">!r}</span><span class="s2"> at "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">grid</span><span class="p">[</span><span class="n">first</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">n_times</span><span class="p">]</span><span class="si">!r}</span><span class="s2">. A long panel holds one row per unit and decision time"</span>
+        <span class="p">)</span>
+    <span class="n">present</span> <span class="o">=</span> <span class="p">(</span><span class="n">counts</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">n_units</span><span class="p">,</span> <span class="n">n_times</span><span class="p">)</span>
+    <span class="n">first_node</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">present</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">last_node</span> <span class="o">=</span> <span class="n">n_times</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">present</span><span class="p">[:,</span> <span class="p">::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">late</span> <span class="o">=</span> <span class="n">first_node</span> <span class="o">&gt;</span> <span class="mi">0</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">late</span><span class="p">):</span>
+        <span class="n">code</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">late</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">late</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2"> unit(s) have no row at the first decision time "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">grid</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">!r}</span><span class="s2">; the first is unit </span><span class="si">{</span><span class="n">_label</span><span class="p">(</span><span class="n">unit_labels</span><span class="p">[</span><span class="n">code</span><span class="p">])</span><span class="si">!r}</span><span class="s2">, whose first row is "</span>
+            <span class="sa">f</span><span class="s2">"at </span><span class="si">{</span><span class="n">grid</span><span class="p">[</span><span class="n">first_node</span><span class="p">[</span><span class="n">code</span><span class="p">]]</span><span class="si">!r}</span><span class="s2">. Every trajectory starts at the first decision; "</span>
+            <span class="s2">"late entry is a different observation scheme"</span>
+        <span class="p">)</span>
+    <span class="n">gap</span> <span class="o">=</span> <span class="n">present</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">!=</span> <span class="n">last_node</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">gap</span><span class="p">):</span>
+        <span class="n">code</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">gap</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">skipped</span> <span class="o">=</span> <span class="n">grid</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="o">~</span><span class="n">present</span><span class="p">[</span><span class="n">code</span><span class="p">,</span> <span class="p">:</span> <span class="n">last_node</span><span class="p">[</span><span class="n">code</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">])[</span><span class="mi">0</span><span class="p">])]</span>
+        <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">gap</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2"> unit(s) skip a decision time between two of their rows; the "</span>
+            <span class="sa">f</span><span class="s2">"first is unit </span><span class="si">{</span><span class="n">_label</span><span class="p">(</span><span class="n">unit_labels</span><span class="p">[</span><span class="n">code</span><span class="p">])</span><span class="si">!r}</span><span class="s2">, with no row at </span><span class="si">{</span><span class="n">skipped</span><span class="si">!r}</span><span class="s2">. "</span>
+            <span class="s2">"Intermittent observation is not censoring: a unit that leaves does not return"</span>
+        <span class="p">)</span>
+    <span class="c1"># The row of each unit at its first node, for the unit-level columns.</span>
+    <span class="n">first_row</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n_units</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+    <span class="n">starts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">node</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">first_row</span><span class="p">[</span><span class="n">unit_code</span><span class="p">[</span><span class="n">starts</span><span class="p">]]</span> <span class="o">=</span> <span class="n">starts</span>
+    <span class="k">return</span> <span class="n">_Panel</span><span class="p">(</span>
+        <span class="n">unit_labels</span><span class="o">=</span><span class="n">unit_labels</span><span class="p">,</span>
+        <span class="n">unit_code</span><span class="o">=</span><span class="n">unit_code</span><span class="p">,</span>
+        <span class="n">node</span><span class="o">=</span><span class="n">node</span><span class="p">,</span>
+        <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
+        <span class="n">present</span><span class="o">=</span><span class="n">present</span><span class="p">,</span>
+        <span class="n">first_row</span><span class="o">=</span><span class="n">first_row</span><span class="p">,</span>
+        <span class="n">last_node</span><span class="o">=</span><span class="n">last_node</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_unit_level</span><span class="p">(</span>
+    <span class="n">panel</span><span class="p">:</span> <span class="n">_Panel</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">first_row</span><span class="p">:</span> <span class="nb">bool</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One value per unit from a column that a unit repeats on its rows.</span>
+
+<span class="sd">    A unit may leave the column missing on some rows, and must not hold two different</span>
+<span class="sd">    values.  With ``first_row``, the value must be recorded on the unit's first row: a</span>
+<span class="sd">    unit-level column is measured before the first decision.</span>
+<span class="sd">    """</span>
+    <span class="n">present</span> <span class="o">=</span> <span class="n">_present</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+    <span class="n">numeric</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">values</span><span class="p">)</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="ow">in</span> <span class="s2">"biufc"</span>
+    <span class="n">out</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">panel</span><span class="o">.</span><span class="n">n</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span> <span class="k">if</span> <span class="n">numeric</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">panel</span><span class="o">.</span><span class="n">n</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
+    <span class="n">seen</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">panel</span><span class="o">.</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="n">clash</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">panel</span><span class="o">.</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">lexsort</span><span class="p">((</span><span class="n">panel</span><span class="o">.</span><span class="n">node</span><span class="p">,</span> <span class="n">panel</span><span class="o">.</span><span class="n">unit_code</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">order</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">present</span><span class="p">[</span><span class="n">row</span><span class="p">]:</span>
+            <span class="k">continue</span>
+        <span class="n">code</span> <span class="o">=</span> <span class="n">panel</span><span class="o">.</span><span class="n">unit_code</span><span class="p">[</span><span class="n">row</span><span class="p">]</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="n">values</span><span class="p">[</span><span class="n">row</span><span class="p">]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">seen</span><span class="p">[</span><span class="n">code</span><span class="p">]:</span>
+            <span class="n">out</span><span class="p">[</span><span class="n">code</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+            <span class="n">seen</span><span class="p">[</span><span class="n">code</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">elif</span> <span class="ow">not</span> <span class="n">clash</span><span class="p">[</span><span class="n">code</span><span class="p">]</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_same</span><span class="p">(</span><span class="n">out</span><span class="p">[</span><span class="n">code</span><span class="p">],</span> <span class="n">value</span><span class="p">):</span>
+            <span class="n">clash</span><span class="p">[</span><span class="n">code</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">clash</span><span class="p">):</span>
+        <span class="n">code</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">clash</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">reason</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"baseline"</span><span class="p">:</span> <span class="s2">"A column that changes over time is time-varying. Read as a baseline "</span>
+            <span class="s2">"covariate, a later value would let a rule at an earlier node read the future"</span><span class="p">,</span>
+            <span class="s2">"outcome"</span><span class="p">:</span> <span class="s2">"An end-of-study outcome holds one value per unit. A per-row outcome is "</span>
+            <span class="s2">"a survival event, declared with event="</span><span class="p">,</span>
+        <span class="p">}</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">role</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"A </span><span class="si">{</span><span class="n">role</span><span class="si">}</span><span class="s2"> column holds one value per unit"</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"column </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> holds more than one value for </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">clash</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2"> unit(s); the "</span>
+            <span class="sa">f</span><span class="s2">"first is unit </span><span class="si">{</span><span class="n">panel</span><span class="o">.</span><span class="n">unit</span><span class="p">(</span><span class="n">code</span><span class="p">)</span><span class="si">!r}</span><span class="s2">. </span><span class="si">{</span><span class="n">reason</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">first_row</span><span class="p">:</span>
+        <span class="n">late</span> <span class="o">=</span> <span class="n">seen</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">present</span><span class="p">[</span><span class="n">panel</span><span class="o">.</span><span class="n">first_row</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">late</span><span class="p">):</span>
+            <span class="n">code</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">late</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+            <span class="n">rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">((</span><span class="n">panel</span><span class="o">.</span><span class="n">unit_code</span> <span class="o">==</span> <span class="n">code</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">present</span><span class="p">)</span>
+            <span class="n">when</span> <span class="o">=</span> <span class="n">panel</span><span class="o">.</span><span class="n">time</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">panel</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">rows</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()))</span>
+            <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"column </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> is missing on the first row of </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">late</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2"> unit(s) and "</span>
+                <span class="sa">f</span><span class="s2">"recorded later; the first is unit </span><span class="si">{</span><span class="n">panel</span><span class="o">.</span><span class="n">unit</span><span class="p">(</span><span class="n">code</span><span class="p">)</span><span class="si">!r}</span><span class="s2">, first recorded at "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">when</span><span class="si">!r}</span><span class="s2">. A </span><span class="si">{</span><span class="n">role</span><span class="si">}</span><span class="s2"> column is measured before the first decision, so it is "</span>
+                <span class="s2">"recorded on the unit's first row"</span>
+            <span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_same</span><span class="p">(</span><span class="n">left</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">right</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">left</span> <span class="o">==</span> <span class="n">right</span><span class="p">)</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">left</span> <span class="ow">is</span> <span class="n">right</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">from_long_panel</span><span class="p">(</span>
+    <span class="bp">cls</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">LongitudinalData</span><span class="p">],</span>
+    <span class="n">data</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">unit</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">time</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">treatment</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">baseline</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">time_varying</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
+    <span class="n">censoring</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">outcome</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">event</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">times</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">cluster</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">weights</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">weights_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"probability"</span><span class="p">,</span>
+    <span class="n">weights_estimated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">family</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
+    <span class="n">continuous_treatment</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">treatment_probabilities</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">censoring_probabilities</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LongitudinalData</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The body of :meth:`LongitudinalData.from_long_panel`, which documents it."""</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">is_dataframe</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span><span class="s2">"LongitudinalData.from_long_panel expects a pandas or polars DataFrame"</span><span class="p">)</span>
+    <span class="n">frame</span> <span class="o">=</span> <span class="n">as_frame</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+    <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">frame</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">outcome</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">event</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span>
+            <span class="s2">"declare exactly one of outcome= (one end-of-study value per unit) and event= "</span>
+            <span class="s2">"(an event indicator on each row, for a survival outcome)"</span>
+        <span class="p">)</span>
+    <span class="n">components</span> <span class="o">=</span> <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">treatment</span><span class="p">),)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">treatment</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">treatment</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">components</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span><span class="s2">"treatment= is empty; a long panel needs a treatment column"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">event</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">event</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span><span class="s2">"event= is an empty mapping; name each cause and its column"</span><span class="p">)</span>
+        <span class="n">causes</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">label</span><span class="p">)</span> <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">event</span><span class="p">)</span>
+        <span class="n">event_columns</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">event</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="k">elif</span> <span class="n">event</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">causes</span> <span class="o">=</span> <span class="p">()</span>
+        <span class="n">event_columns</span> <span class="o">=</span> <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">event</span><span class="p">),)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">causes</span><span class="p">,</span> <span class="n">event_columns</span> <span class="o">=</span> <span class="p">(),</span> <span class="p">()</span>
+    <span class="n">baseline_names</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">baseline</span><span class="p">)</span>
+    <span class="n">varying</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">time_varying</span><span class="p">)</span>
+    <span class="n">roles</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"unit="</span><span class="p">,</span> <span class="n">unit</span><span class="p">),</span> <span class="p">(</span><span class="s2">"time="</span><span class="p">,</span> <span class="n">time</span><span class="p">)]</span>
+    <span class="n">roles</span> <span class="o">+=</span> <span class="p">[(</span><span class="s2">"treatment="</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">components</span><span class="p">]</span>
+    <span class="n">roles</span> <span class="o">+=</span> <span class="p">[(</span><span class="s2">"baseline="</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">baseline_names</span><span class="p">]</span>
+    <span class="n">roles</span> <span class="o">+=</span> <span class="p">[(</span><span class="s2">"time_varying="</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">varying</span><span class="p">]</span>
+    <span class="n">roles</span> <span class="o">+=</span> <span class="p">[(</span><span class="s2">"event="</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">event_columns</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">role</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span>
+        <span class="p">(</span><span class="s2">"censoring="</span><span class="p">,</span> <span class="n">censoring</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"outcome="</span><span class="p">,</span> <span class="n">outcome</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"cluster="</span><span class="p">,</span> <span class="n">cluster</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"weights="</span><span class="p">,</span> <span class="n">weights</span><span class="p">),</span>
+    <span class="p">):</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">roles</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">role</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)))</span>
+    <span class="n">probability_columns</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">treatment_probabilities</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">treatment_probabilities</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span>
+            <span class="nb">isinstance</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">treatment_probabilities</span><span class="o">.</span><span class="n">values</span><span class="p">()</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span>
+                <span class="s2">"treatment_probabilities= maps each treatment level to the column that holds "</span>
+                <span class="s2">"P(A_t = level | past) on each row"</span>
+            <span class="p">)</span>
+        <span class="n">probability_columns</span> <span class="o">+=</span> <span class="nb">list</span><span class="p">(</span><span class="n">treatment_probabilities</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="k">if</span> <span class="n">censoring_probabilities</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">censoring</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span><span class="s2">"censoring_probabilities= needs censoring="</span><span class="p">)</span>
+        <span class="n">probability_columns</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">censoring_probabilities</span><span class="p">))</span>
+    <span class="n">missing</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">roles</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">columns</span><span class="p">]</span>
+    <span class="n">missing</span> <span class="o">+=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">probability_columns</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">columns</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"columns not found in the frame: </span><span class="si">{</span><span class="n">missing</span><span class="si">}</span><span class="s2">; available: </span><span class="si">{</span><span class="n">columns</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">owner</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">role</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[</span><span class="o">*</span><span class="n">roles</span><span class="p">,</span> <span class="o">*</span><span class="p">((</span><span class="s2">"a probability"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">probability_columns</span><span class="p">)]:</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">owner</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"column </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> is declared as </span><span class="si">{</span><span class="n">owner</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="si">}</span><span class="s2"> and as </span><span class="si">{</span><span class="n">role</span><span class="si">}</span><span class="s2">. A column holds one "</span>
+                <span class="s2">"role; an outcome in a second role would let a rule read it"</span>
+            <span class="p">)</span>
+        <span class="n">owner</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">role</span>
+
+    <span class="n">panel</span> <span class="o">=</span> <span class="n">_index</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">unit</span><span class="p">,</span> <span class="n">time</span><span class="p">,</span> <span class="n">times</span><span class="p">)</span>
+    <span class="n">n</span><span class="p">,</span> <span class="n">n_times</span> <span class="o">=</span> <span class="n">panel</span><span class="o">.</span><span class="n">n</span><span class="p">,</span> <span class="n">panel</span><span class="o">.</span><span class="n">n_times</span>
+    <span class="n">nodes</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_times</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+
+    <span class="n">generated</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">node_name</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span> <span class="n">name</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="o">*</span><span class="n">components</span><span class="p">,</span> <span class="o">*</span><span class="n">varying</span><span class="p">,</span> <span class="o">*</span><span class="n">event_columns</span><span class="p">,</span> <span class="o">*</span><span class="n">probability_columns</span><span class="p">)</span>
+        <span class="o">+</span> <span class="p">((</span><span class="n">censoring</span><span class="p">,)</span> <span class="k">if</span> <span class="n">censoring</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">())</span>
+        <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">nodes</span>
+    <span class="p">}</span>
+    <span class="n">clash</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">generated</span><span class="p">)</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">(</span><span class="n">columns</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">clash</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"column </span><span class="si">{</span><span class="n">clash</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">!r}</span><span class="s2"> is also the generated name of </span><span class="si">{</span><span class="n">generated</span><span class="p">[</span><span class="n">clash</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span><span class="si">!r}</span><span class="s2"> at node "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">clash</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="n">SEPARATOR</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">. Rename it"</span>
+        <span class="p">)</span>
+    <span class="n">clash</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">generated</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">{</span><span class="o">*</span><span class="n">baseline_names</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="n">outcome</span><span class="p">,)</span> <span class="k">if</span> <span class="n">n</span><span class="p">)})</span>
+    <span class="k">if</span> <span class="n">clash</span><span class="p">:</span>  <span class="c1"># pragma: no cover - covered by the frame-column check above</span>
+        <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"column </span><span class="si">{</span><span class="n">clash</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">!r}</span><span class="s2"> collides with a generated name"</span><span class="p">)</span>
+
+    <span class="c1"># ---------------------------------------------------- leaving the study</span>
+    <span class="n">censor</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">censoring</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">column_array</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">censoring</span><span class="p">)</span>
+    <span class="n">events</span> <span class="o">=</span> <span class="p">[</span><span class="n">column_array</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">event_columns</span><span class="p">]</span>
+    <span class="n">after</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span> <span class="o">+</span> <span class="n">n_times</span>  <span class="c1"># first node after which a unit has left</span>
+    <span class="k">if</span> <span class="n">censor</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">left</span> <span class="o">=</span> <span class="p">(</span><span class="n">censor</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">censor</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">event_columns</span><span class="p">,</span> <span class="n">events</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="n">stray</span> <span class="o">=</span> <span class="n">left</span> <span class="o">&amp;</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">stray</span><span class="p">):</span>
+                <span class="n">row</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">stray</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+                <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"column </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> holds a value on </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">stray</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2"> row(s) whose "</span>
+                    <span class="sa">f</span><span class="s2">"censoring </span><span class="si">{</span><span class="n">censoring</span><span class="si">!r}</span><span class="s2"> is 0; the first is unit "</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">panel</span><span class="o">.</span><span class="n">unit</span><span class="p">(</span><span class="n">panel</span><span class="o">.</span><span class="n">unit_code</span><span class="p">[</span><span class="n">row</span><span class="p">])</span><span class="si">!r}</span><span class="s2"> at "</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">panel</span><span class="o">.</span><span class="n">time</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">panel</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">row</span><span class="p">]))</span><span class="si">!r}</span><span class="s2">. The order at a node is A_t, C_t, "</span>
+                    <span class="s2">"Y_t, so the event is unobserved once the unit is censored. Record an event "</span>
+                    <span class="s2">"as censoring 1 and event 1, and a loss after an event-free interval as "</span>
+                    <span class="s2">"censoring 0 with the event missing"</span>
+                <span class="p">)</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">left</span><span class="p">)</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">after</span><span class="p">,</span> <span class="n">panel</span><span class="o">.</span><span class="n">unit_code</span><span class="p">[</span><span class="n">rows</span><span class="p">],</span> <span class="n">panel</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">rows</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">values</span> <span class="ow">in</span> <span class="n">events</span><span class="p">:</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">values</span> <span class="o">==</span> <span class="mf">1.0</span><span class="p">)</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">after</span><span class="p">,</span> <span class="n">panel</span><span class="o">.</span><span class="n">unit_code</span><span class="p">[</span><span class="n">rows</span><span class="p">],</span> <span class="n">panel</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">rows</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">beyond</span> <span class="o">=</span> <span class="n">panel</span><span class="o">.</span><span class="n">last_node</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&gt;</span> <span class="n">after</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">beyond</span><span class="p">):</span>
+        <span class="n">code</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">beyond</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">beyond</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2"> unit(s) have rows after they left the study; the first is "</span>
+            <span class="sa">f</span><span class="s2">"unit </span><span class="si">{</span><span class="n">panel</span><span class="o">.</span><span class="n">unit</span><span class="p">(</span><span class="n">code</span><span class="p">)</span><span class="si">!r}</span><span class="s2">, which left at </span><span class="si">{</span><span class="n">panel</span><span class="o">.</span><span class="n">time</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">after</span><span class="p">[</span><span class="n">code</span><span class="p">])</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="si">!r}</span><span class="s2"> "</span>
+            <span class="sa">f</span><span class="s2">"and has a row at </span><span class="si">{</span><span class="n">panel</span><span class="o">.</span><span class="n">time</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">panel</span><span class="o">.</span><span class="n">last_node</span><span class="p">[</span><span class="n">code</span><span class="p">]))</span><span class="si">!r}</span><span class="s2">. A unit that is "</span>
+            <span class="s2">"censored or has the event leaves for good"</span>
+        <span class="p">)</span>
+    <span class="n">short</span> <span class="o">=</span> <span class="p">(</span><span class="n">panel</span><span class="o">.</span><span class="n">last_node</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="n">n_times</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">after</span> <span class="o">==</span> <span class="n">n_times</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">short</span><span class="p">):</span>
+        <span class="n">code</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">short</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">instruction</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Its censoring </span><span class="si">{</span><span class="n">censoring</span><span class="si">!r}</span><span class="s2"> must be 0 on its last row"</span>
+            <span class="k">if</span> <span class="n">censoring</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="k">else</span> <span class="s2">"Declare censoring= with 0 on the last row of a unit that left"</span>
+        <span class="p">)</span>
+        <span class="n">stop</span> <span class="o">=</span> <span class="n">panel</span><span class="o">.</span><span class="n">time</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">panel</span><span class="o">.</span><span class="n">last_node</span><span class="p">[</span><span class="n">code</span><span class="p">]))</span>
+        <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">short</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2"> unit(s) have no row after </span><span class="si">{</span><span class="n">stop</span><span class="si">!r}</span><span class="s2"> but neither left nor had "</span>
+            <span class="sa">f</span><span class="s2">"the event there; the first is unit </span><span class="si">{</span><span class="n">panel</span><span class="o">.</span><span class="n">unit</span><span class="p">(</span><span class="n">code</span><span class="p">)</span><span class="si">!r}</span><span class="s2">. </span><span class="si">{</span><span class="n">instruction</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+
+    <span class="c1"># ---------------------------------------------------------- unit level</span>
+    <span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">baseline_names</span><span class="p">:</span>
+        <span class="n">payload</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">_unit_level</span><span class="p">(</span>
+            <span class="n">panel</span><span class="p">,</span> <span class="n">column_array</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">name</span><span class="p">),</span> <span class="n">name</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">"baseline"</span><span class="p">,</span> <span class="n">first_row</span><span class="o">=</span><span class="kc">True</span>
+        <span class="p">)</span>
+    <span class="n">cluster_labels</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+    <span class="k">if</span> <span class="n">cluster</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">labels</span> <span class="o">=</span> <span class="n">_unit_level</span><span class="p">(</span>
+            <span class="n">panel</span><span class="p">,</span>
+            <span class="n">column_array</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">cluster</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">),</span>
+            <span class="n">cluster</span><span class="p">,</span>
+            <span class="n">role</span><span class="o">=</span><span class="s2">"cluster"</span><span class="p">,</span>
+            <span class="n">first_row</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">_present</span><span class="p">(</span><span class="n">labels</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"cluster column </span><span class="si">{</span><span class="n">cluster</span><span class="si">!r}</span><span class="s2"> is missing for some units"</span><span class="p">)</span>
+        <span class="n">uniques</span><span class="p">,</span> <span class="n">codes</span> <span class="o">=</span> <span class="n">_sorted_unique</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">cluster</span><span class="p">)</span>
+        <span class="n">cluster_labels</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">_label</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">uniques</span><span class="p">)</span>
+        <span class="n">payload</span><span class="p">[</span><span class="n">cluster</span><span class="p">]</span> <span class="o">=</span> <span class="n">codes</span>
+    <span class="k">if</span> <span class="n">weights</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">payload</span><span class="p">[</span><span class="n">weights</span><span class="p">]</span> <span class="o">=</span> <span class="n">_unit_level</span><span class="p">(</span>
+            <span class="n">panel</span><span class="p">,</span> <span class="n">column_array</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">weights</span><span class="p">),</span> <span class="n">weights</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">"weights"</span><span class="p">,</span> <span class="n">first_row</span><span class="o">=</span><span class="kc">True</span>
+        <span class="p">)</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">outcome</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">_unit_level</span><span class="p">(</span>
+            <span class="n">panel</span><span class="p">,</span> <span class="n">column_array</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">outcome</span><span class="p">),</span> <span class="n">outcome</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">"outcome"</span><span class="p">,</span> <span class="n">first_row</span><span class="o">=</span><span class="kc">False</span>
+        <span class="p">)</span>
+        <span class="n">payload</span><span class="p">[</span><span class="n">outcome</span><span class="p">]</span> <span class="o">=</span> <span class="n">y</span>
+
+    <span class="c1"># ---------------------------------------------------------- per node</span>
+    <span class="n">treatment_values</span> <span class="o">=</span> <span class="p">[</span><span class="n">column_array</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">components</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">continuous_treatment</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">components</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span>
+                <span class="s2">"continuous_treatment=True needs one treatment column; a vector node is categorical"</span>
+            <span class="p">)</span>
+        <span class="n">treatment_values</span> <span class="o">=</span> <span class="p">[</span><span class="n">column_array</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">components</span><span class="p">[</span><span class="mi">0</span><span class="p">])]</span>
+    <span class="n">blocks</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">name</span><span class="p">:</span> <span class="n">panel</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="p">((</span><span class="n">name</span><span class="p">,</span> <span class="n">column_array</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">name</span><span class="p">))</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">varying</span><span class="p">)</span>
+    <span class="p">}</span>
+    <span class="n">reachable</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n_times</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="n">reachable</span><span class="p">[</span><span class="n">panel</span><span class="o">.</span><span class="n">unit_code</span><span class="p">,</span> <span class="n">panel</span><span class="o">.</span><span class="n">node</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">omitted</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">kept</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">matrix</span> <span class="ow">in</span> <span class="n">blocks</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">recorded</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">matrix</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">reachable</span>
+        <span class="n">any_value</span> <span class="o">=</span> <span class="n">recorded</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">any_value</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"time-varying column </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> holds no value at any node"</span><span class="p">)</span>
+        <span class="n">first</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">any_value</span><span class="p">))</span>
+        <span class="n">later</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="o">~</span><span class="n">any_value</span><span class="p">[</span><span class="n">first</span><span class="p">:])</span> <span class="o">+</span> <span class="n">first</span>
+        <span class="k">if</span> <span class="n">later</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"time-varying column </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> has no value at decision time "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">panel</span><span class="o">.</span><span class="n">time</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">later</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span><span class="si">!r}</span><span class="s2"> after it was first recorded at "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">panel</span><span class="o">.</span><span class="n">time</span><span class="p">(</span><span class="n">first</span><span class="p">)</span><span class="si">!r}</span><span class="s2">. Leaving it out there would remove a confounder from "</span>
+                <span class="s2">"that node's adjustment set; record it, or drop the column"</span>
+            <span class="p">)</span>
+        <span class="n">omitted</span> <span class="o">+=</span> <span class="p">[(</span><span class="n">name</span><span class="p">,</span> <span class="n">node</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">first</span><span class="p">)]</span>
+        <span class="n">kept</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">n_times</span><span class="p">))</span>
+    <span class="n">_refuse_outcome_copies</span><span class="p">(</span>
+        <span class="n">panel</span><span class="p">,</span> <span class="n">frame</span><span class="p">,</span> <span class="n">baseline_names</span><span class="p">,</span> <span class="n">varying</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">outcome</span><span class="p">,</span> <span class="n">events</span><span class="p">,</span> <span class="n">event_columns</span><span class="p">,</span> <span class="n">reachable</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">n_times</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">_refuse_held_treatment</span><span class="p">(</span><span class="n">panel</span><span class="p">,</span> <span class="n">treatment_values</span><span class="p">,</span> <span class="n">components</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">nodes</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">varying</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">t</span> <span class="o">-</span> <span class="mi">1</span> <span class="ow">in</span> <span class="n">kept</span><span class="p">[</span><span class="n">name</span><span class="p">]:</span>
+                <span class="n">payload</span><span class="p">[</span><span class="n">node_name</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">t</span><span class="p">)]</span> <span class="o">=</span> <span class="n">blocks</span><span class="p">[</span><span class="n">name</span><span class="p">][:,</span> <span class="n">t</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">components</span><span class="p">,</span> <span class="n">treatment_values</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="n">scattered</span> <span class="o">=</span> <span class="n">panel</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span> <span class="k">if</span> <span class="n">continuous_treatment</span> <span class="k">else</span> <span class="nb">object</span><span class="p">)</span>
+            <span class="n">payload</span><span class="p">[</span><span class="n">node_name</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">t</span><span class="p">)]</span> <span class="o">=</span> <span class="n">scattered</span><span class="p">[:,</span> <span class="n">t</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">censor</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">payload</span><span class="p">[</span><span class="n">node_name</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">censoring</span><span class="p">),</span> <span class="n">t</span><span class="p">)]</span> <span class="o">=</span> <span class="n">panel</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">censor</span><span class="p">)[:,</span> <span class="n">t</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">event_columns</span><span class="p">,</span> <span class="n">events</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="n">payload</span><span class="p">[</span><span class="n">node_name</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">t</span><span class="p">)]</span> <span class="o">=</span> <span class="n">panel</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">values</span><span class="p">)[:,</span> <span class="n">t</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">probability_columns</span><span class="p">:</span>
+            <span class="n">payload</span><span class="p">[</span><span class="n">node_name</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">t</span><span class="p">)]</span> <span class="o">=</span> <span class="n">panel</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">column_array</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">name</span><span class="p">))[:,</span> <span class="n">t</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+
+    <span class="n">wide</span> <span class="o">=</span> <span class="n">frame_from_dict</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="n">backend_of</span><span class="p">(</span><span class="n">frame</span><span class="p">))</span>
+    <span class="n">wide_treatment</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">node_name</span><span class="p">(</span><span class="n">components</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">t</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">components</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
+        <span class="k">else</span> <span class="p">[</span><span class="n">node_name</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">components</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">nodes</span>
+    <span class="p">]</span>
+    <span class="n">wide_outcome</span><span class="p">:</span> <span class="n">Any</span>
+    <span class="k">if</span> <span class="n">outcome</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">wide_outcome</span> <span class="o">=</span> <span class="n">outcome</span>
+    <span class="k">elif</span> <span class="n">causes</span><span class="p">:</span>
+        <span class="n">wide_outcome</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">label</span><span class="p">:</span> <span class="p">[</span><span class="n">node_name</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">nodes</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">causes</span><span class="p">,</span> <span class="n">event_columns</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="p">}</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">wide_outcome</span> <span class="o">=</span> <span class="p">[</span><span class="n">node_name</span><span class="p">(</span><span class="n">event_columns</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">nodes</span><span class="p">]</span>
+    <span class="n">node_labels</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"+"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">node_name</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">components</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">nodes</span><span class="p">]</span>
+    <span class="n">built</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">from_frame</span><span class="p">(</span>
+        <span class="n">wide</span><span class="p">,</span>
+        <span class="n">outcome</span><span class="o">=</span><span class="n">wide_outcome</span><span class="p">,</span>
+        <span class="n">treatment</span><span class="o">=</span><span class="n">wide_treatment</span><span class="p">,</span>
+        <span class="n">baseline</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">baseline_names</span><span class="p">),</span>
+        <span class="n">time_varying</span><span class="o">=</span><span class="p">[</span>
+            <span class="p">[</span><span class="n">node_name</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">varying</span> <span class="k">if</span> <span class="n">t</span> <span class="o">-</span> <span class="mi">1</span> <span class="ow">in</span> <span class="n">kept</span><span class="p">[</span><span class="n">name</span><span class="p">]]</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">nodes</span>
+        <span class="p">],</span>
+        <span class="n">censoring</span><span class="o">=</span><span class="kc">None</span> <span class="k">if</span> <span class="n">censoring</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[</span><span class="n">node_name</span><span class="p">(</span><span class="n">censoring</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">nodes</span><span class="p">],</span>
+        <span class="nb">id</span><span class="o">=</span><span class="n">cluster</span><span class="p">,</span>
+        <span class="n">weights</span><span class="o">=</span><span class="n">weights</span><span class="p">,</span>
+        <span class="n">weights_type</span><span class="o">=</span><span class="n">weights_type</span><span class="p">,</span>
+        <span class="n">weights_estimated</span><span class="o">=</span><span class="n">weights_estimated</span><span class="p">,</span>
+        <span class="n">family</span><span class="o">=</span><span class="n">family</span><span class="p">,</span>
+        <span class="n">continuous_treatment</span><span class="o">=</span><span class="p">(</span>
+            <span class="p">[</span><span class="n">node_name</span><span class="p">(</span><span class="n">components</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">nodes</span><span class="p">]</span> <span class="k">if</span> <span class="n">continuous_treatment</span> <span class="k">else</span> <span class="p">()</span>
+        <span class="p">),</span>
+        <span class="n">treatment_probabilities</span><span class="o">=</span><span class="p">(</span>
+            <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">treatment_probabilities</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="k">else</span> <span class="p">{</span>
+                <span class="n">label</span><span class="p">:</span> <span class="p">{</span>
+                    <span class="n">level</span><span class="p">:</span> <span class="n">node_name</span><span class="p">(</span><span class="n">column</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">level</span><span class="p">,</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">treatment_probabilities</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+                <span class="p">}</span>
+                <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">node_labels</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="p">}</span>
+        <span class="p">),</span>
+        <span class="n">censoring_probabilities</span><span class="o">=</span><span class="p">(</span>
+            <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">censoring_probabilities</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="k">else</span> <span class="p">{</span>
+                <span class="n">node_name</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">censoring</span><span class="p">),</span> <span class="n">t</span><span class="p">):</span> <span class="n">node_name</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">censoring_probabilities</span><span class="p">),</span> <span class="n">t</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">nodes</span>
+            <span class="p">}</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">layout</span> <span class="o">=</span> <span class="n">PanelLayout</span><span class="p">(</span>
+        <span class="n">unit</span><span class="o">=</span><span class="n">unit</span><span class="p">,</span>
+        <span class="n">time</span><span class="o">=</span><span class="n">time</span><span class="p">,</span>
+        <span class="n">decision_times</span><span class="o">=</span><span class="n">panel</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
+        <span class="n">treatment</span><span class="o">=</span><span class="n">components</span><span class="p">,</span>
+        <span class="n">baseline</span><span class="o">=</span><span class="n">baseline_names</span><span class="p">,</span>
+        <span class="n">time_varying</span><span class="o">=</span><span class="n">varying</span><span class="p">,</span>
+        <span class="n">censoring</span><span class="o">=</span><span class="n">censoring</span><span class="p">,</span>
+        <span class="n">outcome</span><span class="o">=</span><span class="n">outcome</span><span class="p">,</span>
+        <span class="n">event</span><span class="o">=</span><span class="n">event_columns</span><span class="p">,</span>
+        <span class="n">causes</span><span class="o">=</span><span class="n">causes</span><span class="p">,</span>
+        <span class="n">cluster</span><span class="o">=</span><span class="n">cluster</span><span class="p">,</span>
+        <span class="n">cluster_labels</span><span class="o">=</span><span class="n">cluster_labels</span><span class="p">,</span>
+        <span class="n">weights</span><span class="o">=</span><span class="n">weights</span><span class="p">,</span>
+        <span class="n">omitted</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">omitted</span><span class="p">),</span>
+        <span class="n">treatment_probabilities</span><span class="o">=</span><span class="p">(</span>
+            <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">treatment_probabilities</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="k">else</span> <span class="nb">tuple</span><span class="p">((</span><span class="n">level</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">column</span><span class="p">))</span> <span class="k">for</span> <span class="n">level</span><span class="p">,</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">treatment_probabilities</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+        <span class="p">),</span>
+        <span class="n">censoring_probabilities</span><span class="o">=</span><span class="p">(</span>
+            <span class="kc">None</span> <span class="k">if</span> <span class="n">censoring_probabilities</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">censoring_probabilities</span><span class="p">)</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">replace</span><span class="p">(</span><span class="n">built</span><span class="p">,</span> <span class="n">panel</span><span class="o">=</span><span class="n">layout</span><span class="p">,</span> <span class="n">unit_ids</span><span class="o">=</span><span class="n">panel</span><span class="o">.</span><span class="n">unit_labels</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_refuse_outcome_copies</span><span class="p">(</span>
+    <span class="n">panel</span><span class="p">:</span> <span class="n">_Panel</span><span class="p">,</span>
+    <span class="n">frame</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="n">baseline</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">varying</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">y</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">outcome</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">events</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span>
+    <span class="n">event_columns</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">reachable</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Refuse a covariate that holds the outcome, or the row's event, under another name.</span>
+
+<span class="sd">    Compared on the units or rows where the outcome is recorded, and only where the outcome</span>
+<span class="sd">    varies there, so a constant covariate is never mistaken for a copy of a constant outcome.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">y</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># Compared on every row where both the covariate and its unit's outcome are</span>
+        <span class="c1"># recorded, so a copy kept on the last row only, or on the first, is caught too.</span>
+        <span class="n">target</span> <span class="o">=</span> <span class="n">y</span><span class="p">[</span><span class="n">panel</span><span class="o">.</span><span class="n">unit_code</span><span class="p">]</span>
+        <span class="c1"># A status column can hold interim values at earlier nodes and the outcome at a</span>
+        <span class="c1"># later one, so a time-varying column is also compared one node at a time.</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="o">*</span><span class="n">baseline</span><span class="p">,</span> <span class="o">*</span><span class="n">varying</span><span class="p">):</span>
+            <span class="n">values</span> <span class="o">=</span> <span class="n">column_array</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+            <span class="n">recorded</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+            <span class="n">subsets</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">""</span><span class="p">,</span> <span class="n">recorded</span><span class="p">)]</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">varying</span><span class="p">:</span>
+                <span class="n">subsets</span> <span class="o">+=</span> <span class="p">[</span>
+                    <span class="p">(</span><span class="sa">f</span><span class="s2">" at decision time </span><span class="si">{</span><span class="n">panel</span><span class="o">.</span><span class="n">time</span><span class="p">(</span><span class="n">node</span><span class="p">)</span><span class="si">!r}</span><span class="s2">"</span><span class="p">,</span> <span class="n">recorded</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">panel</span><span class="o">.</span><span class="n">node</span> <span class="o">==</span> <span class="n">node</span><span class="p">))</span>
+                    <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">panel</span><span class="o">.</span><span class="n">n_times</span><span class="p">)</span>
+                <span class="p">]</span>
+            <span class="k">for</span> <span class="n">where</span><span class="p">,</span> <span class="n">rows</span> <span class="ow">in</span> <span class="n">subsets</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">target</span><span class="p">[</span><span class="n">rows</span><span class="p">])</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">values</span><span class="p">[</span><span class="n">rows</span><span class="p">],</span> <span class="n">target</span><span class="p">[</span><span class="n">rows</span><span class="p">]):</span>
+                    <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">"column </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> equals the outcome </span><span class="si">{</span><span class="n">outcome</span><span class="si">!r}{</span><span class="n">where</span><span class="si">}</span><span class="s2"> on every row "</span>
+                        <span class="s2">"where both are recorded. It is the outcome under another name, and a "</span>
+                        <span class="s2">"rule could read it. Remove it from the covariates"</span>
+                    <span class="p">)</span>
+    <span class="k">for</span> <span class="n">event_name</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">event_columns</span><span class="p">,</span> <span class="n">events</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">rows</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">values</span><span class="p">[</span><span class="n">rows</span><span class="p">])</span><span class="o">.</span><span class="n">size</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">varying</span><span class="p">:</span>
+            <span class="n">covariate</span> <span class="o">=</span> <span class="n">column_array</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">covariate</span><span class="p">[</span><span class="n">rows</span><span class="p">],</span> <span class="n">values</span><span class="p">[</span><span class="n">rows</span><span class="p">]):</span>
+                <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"column </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> equals the event </span><span class="si">{</span><span class="n">event_name</span><span class="si">!r}</span><span class="s2"> on every row where the "</span>
+                    <span class="s2">"event is recorded. A covariate of a row is measured before its decision, "</span>
+                    <span class="s2">"and the event after it; remove it from the covariates"</span>
+                <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_refuse_held_treatment</span><span class="p">(</span>
+    <span class="n">panel</span><span class="p">:</span> <span class="n">_Panel</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="n">components</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Refuse a treatment that never changes within a unit: that is one held decision."""</span>
+    <span class="n">rows_per_unit</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">panel</span><span class="o">.</span><span class="n">unit_code</span><span class="p">,</span> <span class="n">minlength</span><span class="o">=</span><span class="n">panel</span><span class="o">.</span><span class="n">n</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">rows_per_unit</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="k">return</span>
+    <span class="n">first</span> <span class="o">=</span> <span class="n">panel</span><span class="o">.</span><span class="n">first_row</span><span class="p">[</span><span class="n">panel</span><span class="o">.</span><span class="n">unit_code</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">values</span><span class="p">:</span>
+        <span class="n">array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">column</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
+        <span class="n">same</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromiter</span><span class="p">(</span>
+            <span class="p">(</span><span class="n">_same</span><span class="p">(</span><span class="n">array</span><span class="p">[</span><span class="n">row</span><span class="p">],</span> <span class="n">array</span><span class="p">[</span><span class="n">first</span><span class="p">[</span><span class="n">row</span><span class="p">]])</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">array</span><span class="o">.</span><span class="n">size</span><span class="p">)),</span>
+            <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">,</span>
+            <span class="n">count</span><span class="o">=</span><span class="n">array</span><span class="o">.</span><span class="n">size</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">same</span><span class="p">):</span>
+            <span class="k">return</span>
+    <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"treatment </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">components</span><span class="p">)</span><span class="si">}</span><span class="s2"> never changes within a unit, so it is one baseline "</span>
+        <span class="s2">"decision held over every node rather than a decision at each time. Build the wide "</span>
+        <span class="s2">"frame with one row per unit and declare the held design, treatment='A' in "</span>
+        <span class="s2">"LongitudinalData.from_frame or LongitudinalTreatment"</span>
+    <span class="p">)</span>
+
+
+<span class="c1"># ------------------------------------------------------------------ writing</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">to_long_panel</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">LongitudinalData</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The body of :meth:`LongitudinalData.to_long_panel`, which documents it."""</span>
+    <span class="n">layout</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">panel</span>
+    <span class="k">if</span> <span class="n">layout</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">data</span><span class="o">.</span><span class="n">unit_ids</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span>
+            <span class="s2">"to_long_panel needs a container built by LongitudinalData.from_long_panel; this "</span>
+            <span class="s2">"one was built from a wide frame"</span>
+        <span class="p">)</span>
+    <span class="n">n_times</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">n_times</span>
+    <span class="n">units</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">nodes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">time</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_times</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">uncensored_through</span><span class="p">(</span><span class="n">time</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">data</span><span class="o">.</span><span class="n">event_free_through</span><span class="p">(</span><span class="n">time</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
+        <span class="n">units</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">rows</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+        <span class="n">nodes</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="n">time</span><span class="p">]</span> <span class="o">*</span> <span class="n">rows</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+    <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">lexsort</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">nodes</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">units</span><span class="p">)))</span>
+    <span class="n">unit_rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">units</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)[</span><span class="n">order</span><span class="p">]</span>
+    <span class="n">node_index</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)[</span><span class="n">order</span><span class="p">]</span>
+    <span class="n">out</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">layout</span><span class="o">.</span><span class="n">unit</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">([</span><span class="n">_label</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">unit_ids</span><span class="p">[</span><span class="n">unit_rows</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">unit_ids</span><span class="p">)</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="nb">object</span>
+        <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">unit_ids</span><span class="p">)[</span><span class="n">unit_rows</span><span class="p">],</span>
+        <span class="n">layout</span><span class="o">.</span><span class="n">time</span><span class="p">:</span> <span class="n">_column_of</span><span class="p">([</span><span class="n">layout</span><span class="o">.</span><span class="n">decision_times</span><span class="p">[</span><span class="n">t</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">node_index</span><span class="o">.</span><span class="n">tolist</span><span class="p">()]),</span>
+    <span class="p">}</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">layout</span><span class="o">.</span><span class="n">baseline</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">baseline_names</span><span class="p">:</span>
+            <span class="n">out</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">baseline</span><span class="p">[</span><span class="n">unit_rows</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">baseline_names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">name</span><span class="p">)]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">out</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">unit_rows</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">layout</span><span class="o">.</span><span class="n">time_varying</span><span class="p">:</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">unit_rows</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_times</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="n">wide</span> <span class="o">=</span> <span class="n">node_name</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+            <span class="n">names</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">time_varying_names</span><span class="p">[</span><span class="n">t</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">wide</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
+                <span class="n">at</span> <span class="o">=</span> <span class="n">node_index</span> <span class="o">==</span> <span class="n">t</span>
+                <span class="n">values</span><span class="p">[</span><span class="n">at</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">time_varying</span><span class="p">[</span><span class="n">t</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="n">unit_rows</span><span class="p">[</span><span class="n">at</span><span class="p">],</span> <span class="n">names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">wide</span><span class="p">)]</span>
+        <span class="n">out</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">values</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">observed_labels</span><span class="p">(</span><span class="n">t</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_times</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>
+    <span class="k">for</span> <span class="n">position</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">layout</span><span class="o">.</span><span class="n">treatment</span><span class="p">):</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">unit_rows</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">unit_rows</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">node_index</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)):</span>
+            <span class="n">label</span> <span class="o">=</span> <span class="n">labels</span><span class="p">[</span><span class="n">t</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="n">row</span><span class="p">]</span>
+            <span class="n">values</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">label</span><span class="p">[</span><span class="n">position</span><span class="p">]</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">layout</span><span class="o">.</span><span class="n">treatment</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">label</span>
+        <span class="n">out</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">_column_of</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">values</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">layout</span><span class="o">.</span><span class="n">censoring</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">out</span><span class="p">[</span><span class="n">layout</span><span class="o">.</span><span class="n">censoring</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">uncensored</span><span class="p">[</span><span class="n">unit_rows</span><span class="p">,</span> <span class="n">node_index</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">layout</span><span class="o">.</span><span class="n">outcome</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">out</span><span class="p">[</span><span class="n">layout</span><span class="o">.</span><span class="n">outcome</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">outcome</span><span class="p">[</span><span class="n">unit_rows</span><span class="p">]</span>
+    <span class="k">elif</span> <span class="n">data</span><span class="o">.</span><span class="n">event</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">cumulative</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">event</span> <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">cause_event</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="k">for</span> <span class="n">cause</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">layout</span><span class="o">.</span><span class="n">event</span><span class="p">):</span>
+            <span class="n">by_node</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">cause_event</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">cause</span><span class="p">]</span> <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">cause_event</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">cumulative</span>
+            <span class="k">assert</span> <span class="n">by_node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="n">before</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">),</span> <span class="n">by_node</span><span class="p">[:,</span> <span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
+            <span class="n">fired</span> <span class="o">=</span> <span class="p">(</span><span class="n">by_node</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">before</span><span class="p">)[</span><span class="n">unit_rows</span><span class="p">,</span> <span class="n">node_index</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+            <span class="n">stayed</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">uncensored</span><span class="p">[</span><span class="n">unit_rows</span><span class="p">,</span> <span class="n">node_index</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+            <span class="n">out</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">stayed</span><span class="p">,</span> <span class="n">fired</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">layout</span><span class="o">.</span><span class="n">cluster</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">data</span><span class="o">.</span><span class="n">cluster</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">out</span><span class="p">[</span><span class="n">layout</span><span class="o">.</span><span class="n">cluster</span><span class="p">]</span> <span class="o">=</span> <span class="n">_column_of</span><span class="p">(</span>
+            <span class="p">[</span><span class="n">layout</span><span class="o">.</span><span class="n">cluster_labels</span><span class="p">[</span><span class="n">code</span><span class="p">]</span> <span class="k">for</span> <span class="n">code</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">cluster</span><span class="p">[</span><span class="n">unit_rows</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()]</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">layout</span><span class="o">.</span><span class="n">weights</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">out</span><span class="p">[</span><span class="n">layout</span><span class="o">.</span><span class="n">weights</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">weights</span><span class="p">[</span><span class="n">unit_rows</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">data</span><span class="o">.</span><span class="n">frame_like</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_column_of</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A list of labels as a numpy column: numeric when every label is a number."""</span>
+    <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="p">(</span><span class="nb">bool</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">))</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">all</span><span class="p">(</span>
+        <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">))</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span>
+    <span class="p">):</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
+    <span class="n">out</span><span class="p">[:]</span> <span class="o">=</span> <span class="n">values</span>
+    <span class="k">return</span> <span class="n">out</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+﻿cleverly.VariableImportanceResult
+=================================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: VariableImportanceResult
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: VariableImportanceResult.to_frame
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: VariableImportanceResult.backend
+
+
+
+
+.. autoattribute:: VariableImportanceResult.method
+
+
+
+
+.. autoattribute:: VariableImportanceResult.entries
+
+
+
+
+.. autoattribute:: VariableImportanceResult.fits
+
+
+

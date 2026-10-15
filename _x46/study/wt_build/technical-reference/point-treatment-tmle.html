@@ -1,0 +1,2286 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Point-treatment TMLE &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'technical-reference/point-treatment-tmle';</script>
+    <script src="../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/technical-reference/point-treatment-tmle.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="CV-TMLE and cross-fitting" href="cv-tmle.html" />
+    <link rel="prev" title="How every method reports uncertainty" href="inference.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="method-evidence/index.html">Implementation validation studies</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/validation-grid.html">Implementation validation grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/how-to-read.html">How to read these studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/red-cells.html">The red-cell ledger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/canonical-point-treatment-tmle.html">Canonical point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/weighted-point-treatment-tmle.html">Weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/learned-weighted-point-treatment-tmle.html">Learned weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-multi-arm-tmle.html">Ordinary multi-arm TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stratified-point-treatment-tmle.html">Stratified point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stratified-incremental-msm.html">Stratified incremental MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stratified-msm-identity.html">Stratified identity-link MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stratified-dr-tmle.html">Stratified DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stacked-point-treatment-cv-tmle.html">Stacked point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/clustered-point-treatment-cv-tmle.html">Clustered point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/clustered-unequal-cv-tmle.html">Clustered point-treatment CV-TMLE at unequal cluster sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/clustered-few-cluster-tmle.html">Clustered TMLE intervals on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/clustered-cross-fitted-longitudinal-tmle.html">Clustered cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/few-cluster-cross-fitted-longitudinal-tmle.html">Cross-fitted clustered longitudinal TMLE on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/fold-evaluated-point-treatment-cv-tmle.html">Fold-evaluated point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/fold-targeted-point-treatment-cv-tmle.html">Fold-targeted point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/repeated-cross-fitting.html">Repeated point-treatment cross-fitted TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/repeated-cross-fitted-longitudinal.html">Repeated cross-fitted longitudinal TMLE, SDR and IPSI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/selector-based-point-treatment-c-tmle.html">Selector-based point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/selector-based-multi-arm-c-tmle.html">Selector-based multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/outcome-adaptive-point-treatment-c-tmle.html">Outcome-adaptive point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/outcome-adaptive-multi-arm-c-tmle.html">Outcome-adaptive multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/outcome-adaptive-per-arm-c-tmle.html">Outcome-adaptive per-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/outcome-adaptive-per-arm-c-tmle-strata-missing.html">Outcome-adaptive per-arm C-TMLE with strata and missing data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/canonical-dr-tmle.html">Canonical DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/multi-arm-dr-tmle.html">Multi-arm DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-missing-outcome-tmle.html">Ordinary missing-outcome TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-missing-outcome-natural-course-tmle.html">Ordinary missing-outcome natural-course TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stacked-missing-outcome-natural-course-cvtmle.html">Stacked missing-outcome natural-course CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stacked-arm-indexed-missing-outcome-cvtmle.html">Stacked arm-indexed missing-outcome CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/missing-outcome-attributable-effects-tmle.html">Missing-outcome attributable-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/controlled-direct-effect-tmle.html">Ordinary controlled direct-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/randomized-missing-outcome-dr-tmle.html">Randomized missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/observational-missing-data-dr-tmle.html">Observational missing-data DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/randomized-multi-arm-missing-outcome-dr-tmle.html">Randomized multi-arm missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/point-treatment-msm-projection.html">Point-treatment MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/deterministic-point-treatment-regimes.html">Deterministic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/learned-rule-cvtmle.html">CV-TMLE of the fold-local learned-rule value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/learned-rule-cvtmle-boundary.html">CV-TMLE of the fold-local learned-rule value at exceptional and weak-blip laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stochastic-point-treatment-regimes.html">Stochastic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/continuous-modified-treatment-policies.html">Continuous modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/point-modified-treatment-policies.html">Point modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/incremental-propensity-interventions.html">Incremental propensity interventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-end-of-study-longitudinal-tmle.html">Ordinary end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-weighted-end-of-study-longitudinal-tmle.html">Ordinary weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-categorical-longitudinal-tmle.html">Ordinary categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stochastic-categorical-longitudinal-tmle.html">Stochastic categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/longitudinal-modified-treatment-policies.html">Longitudinal modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/sequentially-doubly-robust-estimation.html">Sequentially doubly robust estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-longitudinal-msm-projection.html">Ordinary longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-longitudinal-msm-projection.html">Cross-fitted longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-end-of-study-longitudinal-tmle.html">Cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-weighted-end-of-study-longitudinal-tmle.html">Cross-fitted weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-categorical-longitudinal-tmle.html">Cross-fitted categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-survival-curve-longitudinal-tmle.html">Ordinary survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-survival-curve-longitudinal-tmle.html">Cross-fitted survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-competing-risk-longitudinal-tmle.html">Ordinary competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-competing-risk-longitudinal-tmle.html">Cross-fitted competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/point-treatment-survival.html">Point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-point-treatment-survival.html">Cross-fitted point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/point-treatment-survival-policies.html">Point-treatment survival policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/known-treatment-mechanism.html">TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/known-mechanism-dr-tmle.html">DR-TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/dr-tmle-one-inconsistent-nuisance.html">DR-TMLE with one inconsistent nuisance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/known-node-mechanisms-ltmle.html">LTMLE on declared known node mechanisms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/omitted-variable-bound-standard-error.html">Omitted-variable bound standard error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/calibration-slope-warning.html">Calibration-slope warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/default-simultaneous-bands.html">Default simultaneous bands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/full-refit-bootstrap-and-derived-contrasts.html">Full-refit bootstrap and derived contrasts</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="evidence.html">What each estimand’s correctness rests on</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation-methods.html">Sensitivity and validation methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="inference.html">How every method reports uncertainty</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Point-treatment TMLE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cv-tmle.html">CV-TMLE and cross-fitting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="collaborative-tmle.html">Collaborative TMLE</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="dr-tmle/index.html">DR-TMLE</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/supported-estimands.html">Supported estimands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/theorem.html">The theorem-backed contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/targeting.html">Targeting and cross-fitting, as implemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/nuisance-conditions.html">What the nuisances must satisfy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/diagnostics.html">Diagnostics to inspect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/validation-programme.html">What the validation programme established</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="longitudinal-tmle.html">Longitudinal TMLE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="msm-projections.html">Marginal structural model projections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scope-and-refusals.html">Scope and refusals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="natural-extension-verdicts.html">Natural-extension verdicts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hard-stop-review.html">Hard-stop review</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Technical reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Point-treatment TMLE</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="point-treatment-tmle">
+<h1>Point-treatment TMLE<a class="headerlink" href="#point-treatment-tmle" title="Link to this heading">#</a></h1>
+<section id="what-this-solves">
+<h2>What this solves<a class="headerlink" href="#what-this-solves" title="Link to this heading">#</a></h2>
+<p>You have one exposure, measured once, and an outcome measured after it. You want the effect of that
+exposure on that outcome, and the exposure was not randomized. Adjusting for confounders by putting
+them in a regression gives you a coefficient whose meaning depends on the model. Weighting by the
+inverse propensity gives you an estimate whose variance depends on the worst-behaved row.</p>
+<p>Point-treatment TMLE gives you a plug-in estimate of a parameter you named before you fitted
+anything, with a valid interval, while letting a machine-learning model fit both nuisances.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>your situation</p></th>
+<th class="head"><p>what this method buys</p></th>
+<th class="head"><p>what it costs</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>observational data, confounders measured</p></td>
+<td><p>a doubly-robust estimate: consistent if the outcome regression <strong>or</strong> the treatment mechanism is consistent</p></td>
+<td><p>you must name the estimand first. The method will not tell you which contrast you meant</p></td>
+</tr>
+<tr class="row-odd"><td><p>you want flexible learners for the nuisances</p></td>
+<td><p>the estimate stays a plug-in, so it respects the outcome’s bounds and the parameter’s range</p></td>
+<td><p>a valid interval needs a <em>product</em> rate on the two nuisances, which flexible learners do not guarantee. See <a class="reference internal" href="cv-tmle.html#what-this-solves"><span class="std std-ref">CV-TMLE</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>you want more than a difference in means</p></td>
+<td><p>arm means, ATE, ATT, ATC, natural-course mean, PAR, PAF, risk ratio, and odds ratio from one fit</p></td>
+<td><p>each target is a separate registered parameter with its own influence curve. Two axes cannot share one fit</p></td>
+</tr>
+<tr class="row-odd"><td><p>some outcomes are missing, or you want an effect at a fixed intermediate</p></td>
+<td><p>missingness and a controlled direct effect compose into the same clever covariate</p></td>
+<td><p>arm-indexed targets need positivity for the product of the mechanisms; the natural-course mean needs response positivity only</p></td>
+</tr>
+<tr class="row-even"><td><p>the exposure is continuous, or the policy is a rule rather than a level</p></td>
+<td><p>regimes, modified treatment policies, and incremental tilts run through the same engine</p></td>
+<td><p>each axis is a different estimand with a different influence curve. They are not interchangeable</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Reach for a different entry in four cases.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>when</p></th>
+<th class="head"><p>read</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the exposure repeats over time</p></td>
+<td><p><a class="reference internal" href="longitudinal-tmle.html"><span class="std std-doc">longitudinal TMLE</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>you want the effect summarised by a working model</p></td>
+<td><p><a class="reference internal" href="msm-projections.html"><span class="std std-doc">MSM projections</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>the adjustment set is large and mostly irrelevant</p></td>
+<td><p><a class="reference internal" href="collaborative-tmle.html"><span class="std std-doc">collaborative TMLE</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>you expect one nuisance to be inconsistent and still want an interval</p></td>
+<td><p>a declared <a class="reference internal" href="#known-treatment-mechanism">known treatment mechanism</a>, or <a class="reference internal" href="dr-tmle/index.html"><span class="std std-doc">DR-TMLE</span></a>, whose one-wrong interval is established only in <a class="reference internal" href="dr-tmle/theorem.html#the-conditioning-terms-are-linear-in-one-error"><span class="std std-ref">the listed cases</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Three worked applied analyses cover this entry. The
+<a class="reference internal" href="../examples/point-treatment-tmle.html"><span class="std std-doc">point-treatment tutorial</span></a> is the main one, and it also
+demonstrates the conditional-population effects below. The intervention axes have their own
+tutorial in <a class="reference internal" href="../examples/interventions.html"><span class="std std-doc">intervention axes</span></a>. Missing outcomes have theirs in
+<a class="reference internal" href="../examples/survey-nonresponse.html"><span class="std std-doc">survey non-response</span></a>.</p>
+</section>
+<section id="the-algorithm-as-implemented">
+<h2>The algorithm as implemented<a class="headerlink" href="#the-algorithm-as-implemented" title="Link to this heading">#</a></h2>
+<p>The ordinary fit does five things in order. It fits the outcome regression <span class="math notranslate nohighlight">\(Q\)</span> and the treatment
+mechanism <span class="math notranslate nohighlight">\(g\)</span>. It bounds the predictions where the estimand requires it. It fluctuates <span class="math notranslate nohighlight">\(Q\)</span> along a
+least-favorable logistic submodel. It evaluates the targeted counterfactual means. It builds the
+interval from the targeted influence curve.</p>
+<p>Implementation:
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/estimators/tmle.py"><code class="docutils literal notranslate"><span class="pre">estimators/tmle.py</span></code></a>,
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/estimators/targeting.py"><code class="docutils literal notranslate"><span class="pre">estimators/targeting.py</span></code></a>,
+and
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/targets/builtin.py"><code class="docutils literal notranslate"><span class="pre">targets/builtin.py</span></code></a>.
+The theory is van der Laan and Rubin (2006) and Gruber and van der Laan (2010); see the
+<a class="reference internal" href="../references.html#targeted-learning-in-general"><span class="std std-ref">targeted-learning references</span></a>. R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> and the
+pinned <code class="docutils literal notranslate"><span class="pre">tmle3</span></code> update and parameter source are implementation references and not oracles.</p>
+<section id="counterfactual-means-and-arm-contrasts">
+<h3>Counterfactual means and arm contrasts<a class="headerlink" href="#counterfactual-means-and-arm-contrasts" title="Link to this heading">#</a></h3>
+<p>For observed data <span class="math notranslate nohighlight">\(O=(W,A,Y)\)</span> and treatment level <span class="math notranslate nohighlight">\(a\)</span>, the counterfactual mean is</p>
+<div class="math notranslate nohighlight">
+\[
+\psi_a(P) = E_P\{Q_P(a,W)\}, \qquad Q_P(a,w)=E_P(Y\mid A=a,W=w).
+\]</div>
+<p>Under consistency, no interference, conditional exchangeability, and treatment positivity, this
+observed-data functional identifies <span class="math notranslate nohighlight">\(E(Y^a)\)</span>. Its efficient influence function is</p>
+<div class="math notranslate nohighlight">
+\[
+D_a(P)(O)=\frac{\mathbb{1}(A=a)}{g_P(a\mid W)}\{Y-Q_P(A,W)\}
+            + Q_P(a,W)-\psi_a(P).
+\]</div>
+<p><code class="docutils literal notranslate"><span class="pre">CounterfactualMean</span></code> reports one or all <span class="math notranslate nohighlight">\(\psi_a\)</span>. <code class="docutils literal notranslate"><span class="pre">ATE</span></code> reports <span class="math notranslate nohighlight">\(\psi_a-\psi_{a_0}\)</span> for each
+non-reference arm. <code class="docutils literal notranslate"><span class="pre">RiskRatio</span></code> and <code class="docutils literal notranslate"><span class="pre">OddsRatio</span></code> apply smooth transformations and use delta-method
+influence curves. Binary and multi-valued discrete treatments run through the same code. The arm
+label stays a structured parameter-key field rather than a string to parse.</p>
+</section>
+<section id="conditional-population-effects">
+<h3>Conditional-population effects<a class="headerlink" href="#conditional-population-effects" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">ATT</span></code> and <code class="docutils literal notranslate"><span class="pre">ATC</span></code> condition the effect on the population that received one observed arm. Their
+influence curves include the randomness of that conditioning event. They are not ATE curves with a
+different summary label. Positivity is needed at the counterfactual reference arm <em>within</em> the
+conditioning population.</p>
+<p>The estimators are <code class="docutils literal notranslate"><span class="pre">att_estimate</span></code> and <code class="docutils literal notranslate"><span class="pre">atc_estimate</span></code> in
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/inference/influence.py"><code class="docutils literal notranslate"><span class="pre">inference/influence.py</span></code></a>.</p>
+</section>
+<section id="population-interventions">
+<h3>Population interventions<a class="headerlink" href="#population-interventions" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">NaturalCourseMean</span></code> reports <span class="math notranslate nohighlight">\(E(Y)\)</span>. With a declared reference intervention <span class="math notranslate nohighlight">\(a_0\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[
+\operatorname{PAR}=E(Y)-E(Y^{a_0}), \qquad
+\operatorname{PAF}=1-\frac{E(Y^{a_0})}{E(Y)}.
+\]</div>
+<p>The intervention mean uses the targeted arm mean. With complete outcomes, the natural-course mean
+uses the empirical distribution. PAF is undefined when the observed outcome risk is zero. The
+complete-data construction follows Díaz Muñoz and van der Laan (2012). Hubbard and van der Laan
+(2008), Equation (2), give the two transforms. The missing-outcome natural-course construction is
+stated below, and <a class="reference internal" href="#par-and-paf-with-missing-outcomes">PAR and PAF with missing outcomes</a> gives the
+attributable stack.</p>
+</section>
+<section id="missing-outcomes-and-controlled-direct-effects">
+<h3>Missing outcomes and controlled direct effects<a class="headerlink" href="#missing-outcomes-and-controlled-direct-effects" title="Link to this heading">#</a></h3>
+<p>With an observation indicator <span class="math notranslate nohighlight">\(\Delta\)</span>, let <span class="math notranslate nohighlight">\(X=(A,W)\)</span>,
+<span class="math notranslate nohighlight">\(m(X)=E(Y\mid\Delta=1,X)\)</span>, and <span class="math notranslate nohighlight">\(\pi(X)=P(\Delta=1\mid X)\)</span>. Under missingness at random given
+<span class="math notranslate nohighlight">\((A,W)\)</span> and response positivity, <code class="docutils literal notranslate"><span class="pre">NaturalCourseMean</span></code> identifies</p>
+<div class="math notranslate nohighlight">
+\[
+\psi=E\{m(X)\}, \qquad
+D(O)=\frac{\Delta}{\pi(X)}\{Y-m(X)\}+m(X)-\psi.
+\]</div>
+<p>The estimator fits the logistic fluctuation among respondents with the clever covariate
+<span class="math notranslate nohighlight">\(1/\pi(X)\)</span>. It then averages the targeted outcome regression over every input row. This target
+has two nuisance functions: the outcome regression and the response mechanism. It is consistent
+when either is correct, and its exact remainder is</p>
+<div class="math notranslate nohighlight">
+\[
+R_2(P,P_0)=E_0\left[\left\{1-\frac{\pi_0(X)}{\pi(X)}\right\}
+  \{m(X)-m_0(X)\}\right].
+\]</div>
+<p>For the ordinary first-order interval, the fitted response probability is bounded away from zero.
+The estimated influence curve converges in <span class="math notranslate nohighlight">\(L_2(P_0)\)</span> inside one Donsker class. The remainder is
+<span class="math notranslate nohighlight">\(o_P(n^{-1/2})\)</span>. A sufficient remainder rate is
+<span class="math notranslate nohighlight">\(\|\hat\pi-\pi_0\|_{P_0}\|\hat m^\star-m_0\|_{P_0}=o_P(n^{-1/2})\)</span>.</p>
+<p>The efficiency claim also requires the bounded response fit to converge to <span class="math notranslate nohighlight">\(\pi_0\)</span>. Clipping cannot
+supply that condition below the true response probability on a set with positive probability.</p>
+<section id="stacked-cv-tmle-for-this-target">
+<h4>Stacked CV-TMLE for this target<a class="headerlink" href="#stacked-cv-tmle-for-this-target" title="Link to this heading">#</a></h4>
+<p>The cross-fitted implementation uses one package-generated, near-balanced V-fold partition. For
+fold <span class="math notranslate nohighlight">\(v\)</span>, it fits <span class="math notranslate nohighlight">\(m_v\)</span> and <span class="math notranslate nohighlight">\(\pi_v\)</span> on the training complement. The outcome regression uses only
+respondents in that complement. Both nuisances predict only the held-out rows.</p>
+<p>One common fluctuation coefficient targets the stacked predictions:</p>
+<div class="math notranslate nohighlight">
+\[
+\operatorname{logit}m_{v,\epsilon}(X)
+=\operatorname{logit}m_v(X)+\frac{\epsilon}{\pi_v(X)},
+\qquad
+P_n\!\left[\frac{\Delta}{\pi_v(X)}\{Y-m_{v,\epsilon}(X)\}\right]=0.
+\]</div>
+<p>Here <span class="math notranslate nohighlight">\(v\)</span> is the fold that holds each row. The estimator evaluates the point and influence curve on
+the same stacked rows:</p>
+<div class="math notranslate nohighlight">
+\[
+\widehat\psi=P_n m_{v,\widehat\epsilon}(X),
+\qquad
+D_i=\frac{\Delta_i}{\pi_v(X_i)}\{Y_i-m_{v,\widehat\epsilon}(X_i)\}
+    +m_{v,\widehat\epsilon}(X_i)-\widehat\psi.
+\]</div>
+<p>The variance is <span class="math notranslate nohighlight">\(P_nD_i^2/n\)</span>, the raw second moment of the curve. The score equation and the
+plug-in point above give <span class="math notranslate nohighlight">\(P_nD_i=0\)</span> to targeting tolerance. This variance therefore equals the
+centered-rule variance <span class="math notranslate nohighlight">\(\{n(n-1)\}^{-1}\sum_i(D_i-\bar D)^2\)</span> times <span class="math notranslate nohighlight">\((n-1)/n\)</span>. The estimate
+declares the <code class="docutils literal notranslate"><span class="pre">&quot;second_moment&quot;</span></code> covariance rule, so <code class="docutils literal notranslate"><span class="pre">covariance()</span></code> and contrasts use the same moment. See
+<a class="reference internal" href="inference.html#covariance-rules"><span class="std std-ref">covariance rules</span></a>.</p>
+<p>The estimator needs at least one respondent and one nonrespondent in each training complement. It
+checks the sample and then every complement, before either learner receives data. Each failure
+raises <code class="docutils literal notranslate"><span class="pre">DataError</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>failure</p></th>
+<th class="head"><p>what the message tells you to do</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the sample holds fewer than two respondents or fewer than two nonrespondents</p></td>
+<td><p>use the in-sample estimator. No fold count or <code class="docutils literal notranslate"><span class="pre">random_state</span></code> can succeed</p></td>
+</tr>
+<tr class="row-odd"><td><p>one training complement holds no respondent or no nonrespondent</p></td>
+<td><p>use the in-sample estimator, or collect more observations at the rare level</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Both messages name the in-sample estimator as <code class="docutils literal notranslate"><span class="pre">CrossFitting(enabled=False)</span></code>. The engine form is
+<code class="docutils literal notranslate"><span class="pre">cross_fit=False</span></code>. Change that one setting. The complement message names no redraw. The split is
+drawn from the seed alone, so a fold count or a seed that happens to fit was chosen by reading the
+values the split must not read.</p>
+<p><code class="docutils literal notranslate"><span class="pre">stratify_by=&quot;none&quot;</span></code> is the default, and it is the only policy any fit that draws a split accepts.
+A non-collaborative in-sample fit draws no split, so it keeps whichever policy the declaration
+carries and applies none of it. The
+<a class="reference internal" href="cv-tmle.html#fold-and-outcome-scale-rules"><span class="std std-ref">fold and outcome-scale rules</span></a> give the refusals in full.</p>
+<p>Cross-fitting removes the Donsker condition on the initial nuisance classes. It does not remove
+response positivity, <span class="math notranslate nohighlight">\(L_2(P_0)\)</span> convergence of the estimated curve, or the second-order condition.
+The common coefficient must converge. Its finite-dimensional fluctuation class must satisfy the
+source’s entropy condition.</p>
+<p>The fold-specific remainder is</p>
+<div class="math notranslate nohighlight">
+\[
+R_{2,v}=P_0\!\left[
+  \left\{1-\frac{\pi_0(X)}{\pi_v(X)}\right\}
+  \{m_{v,\widehat\epsilon}(X)-m_0(X)\}
+\right].
+\]</div>
+<p>The stacked remainder <span class="math notranslate nohighlight">\(\sum_v(n_v/n)R_{2,v}\)</span> must be <span class="math notranslate nohighlight">\(o_P(n^{-1/2})\)</span>. The corresponding product
+rate for the response and targeted outcome errors is sufficient.</p>
+<p>After relabeling the response indicator as its treatment, Levy (2018) supplies the stacked update
+and whole-sample plug-in in its abstract. Levy’s Section 3.1 supplies the asymptotic expansion
+after the pooled score is solved. Zheng and van der Laan (2011), Sections 2 and 2.1, supply the
+training-complement nuisance construction and the untargeted empirical-distribution component.
+Their Theorem 2 gives the partial-targeting expansion and its conditions. The
+<a class="reference internal" href="cv-tmle.html"><span class="std std-doc">CV-TMLE reference</span></a> gives the fold-weighting boundary.</p>
+<p>No treatment mechanism enters either implementation of the scalar <code class="docutils literal notranslate"><span class="pre">ey_obs</span></code>. Both fits require
+iterative unweighted logistic targeting. The treatment may have two or more arms. The covariate of
+the natural course is <span class="math notranslate nohighlight">\((A,W)\)</span>, so the number of arms changes nothing in the derivation.</p>
+<p>The in-sample fit admits fixed analysis weights (<code class="docutils literal notranslate"><span class="pre">weights=</span></code>) and clusters (<code class="docutils literal notranslate"><span class="pre">id=</span></code>), with the rules of
+<a class="reference internal" href="#weights-strata-and-clusters">weights, strata, and clusters</a>. The stacked fit covers unweighted
+iid rows. With three or more arms, the stacked fit also needs two respondents in each arm in the
+sample and one in each training complement. It checks this before any learner and raises
+<code class="docutils literal notranslate"><span class="pre">DataError</span></code> otherwise.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>fit</p></th>
+<th class="head"><p>outcome</p></th>
+<th class="head"><p>cross-fitting declaration</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ordinary</p></td>
+<td><p>binary, or continuous with fixed <code class="docutils literal notranslate"><span class="pre">q_bounds</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CrossFitting(enabled=False)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>stacked</p></td>
+<td><p>binary</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CrossFitting(enabled=True,</span> <span class="pre">n_folds=10,</span> <span class="pre">repeats=1,</span> <span class="pre">stratify_by=&quot;none&quot;,</span> <span class="pre">targeting_scheme=&quot;pooled&quot;,</span> <span class="pre">fold_evaluation=False,</span> <span class="pre">split_plan=None)</span></code>. <code class="docutils literal notranslate"><span class="pre">n_folds</span></code> must be 2 or more. The registered study uses 10</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>One fold is the in-sample estimator. <code class="docutils literal notranslate"><span class="pre">CrossFitting(enabled=True,</span> <span class="pre">n_folds=1)</span></code> is therefore refused
+when the declaration is constructed, with <code class="docutils literal notranslate"><span class="pre">MethodConfigurationError</span></code>. The engine raises
+<code class="docutils literal notranslate"><span class="pre">ValueError</span></code> for the same input. The refusal stops that estimate from being reported under the
+stacked contract and its second-moment covariance rule.</p>
+<p><a class="reference internal" href="scope-and-refusals.html#missing-outcome-natural-course-contracts"><span class="std std-ref">Missing-outcome natural-course contracts</span></a>
+lists every refusal for both fits. The same refusals apply to a fit that reports <code class="docutils literal notranslate"><span class="pre">ey_obs</span></code>, PAR
+or PAF beside arm targets. The source for the ordinary fit is
+Díaz, Carone and van der Laan (2016), Section 2 and Equations (1)–(5). The registered
+<a class="reference internal" href="method-evidence/ordinary-missing-outcome-natural-course-tmle.html"><span class="std std-doc">ordinary missing-outcome natural-course TMLE study</span></a>
+checks both robustness halves, targeting, complete-case controls, root-<span class="math notranslate nohighlight">\(n\)</span> behavior, efficiency,
+and interval calibration. It also compares both laws with the R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> 2.1.1 population-mean path.
+The separate
+<a class="reference internal" href="method-evidence/stacked-missing-outcome-natural-course-cvtmle.html"><span class="std std-doc">stacked missing-outcome natural-course CV-TMLE study</span></a>
+checks the cross-fitted estimator under its own contract.</p>
+<p>For arm-indexed counterfactual means, the outcome residual instead carries the inverse product of
+the treatment mechanism <span class="math notranslate nohighlight">\(g(A\mid W)\)</span> and the observation mechanism <span class="math notranslate nohighlight">\(\pi(A,W)\)</span>. That
+missing-at-random composition needs positivity of both mechanisms wherever the intervention places
+mass. Missingness is a design role. Missing adjustment values are not covered. A missing treatment
+is covered only when it is declared, as the next paragraph says.</p>
+<p><strong>A missing treatment.</strong> Declare the treatment observation indicator with <code class="docutils literal notranslate"><span class="pre">treatment_delta=&lt;column&gt;</span></code>
+on <code class="docutils literal notranslate"><span class="pre">fit()</span></code> or <code class="docutils literal notranslate"><span class="pre">CausalData</span></code>, <code class="docutils literal notranslate"><span class="pre">treatment_missingness=&lt;column&gt;</span></code> on <code class="docutils literal notranslate"><span class="pre">PointTreatment</span></code>, or <code class="docutils literal notranslate"><span class="pre">DeltaA=</span></code> on
+<code class="docutils literal notranslate"><span class="pre">tmle()</span></code>. The indicator is 1 where the treatment is recorded. The package does not infer a missing
+treatment from a missing value. The fit then runs the composite TMLE for the arm means and their
+contrasts. For arm <span class="math notranslate nohighlight">\(a\)</span> its clever covariate is <span class="math notranslate nohighlight">\(C_a / g_{c,a}\)</span>, with the composite indicator
+<span class="math notranslate nohighlight">\(C_a = \Delta_A \Delta 1\{A = a\}\)</span> and the composite mechanism
+<span class="math notranslate nohighlight">\(g_{c,a}(W) = P(\Delta_A = 1 \mid W)\,g(a \mid \Delta_A = 1, W)\,\pi(a, W)\)</span>. The table gives
+the conditions, and the <a class="reference internal" href="dr-tmle/theorem.html#observational-missing-data-the-composite-indicator"><span class="std std-ref">DR-TMLE contract</span></a>
+gives the argument.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>condition</p></th>
+<th class="head"><p>statement</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>treatment missing at random</p></td>
+<td><p><span class="math notranslate nohighlight">\(Y(a)\)</span> is independent of <span class="math notranslate nohighlight">\(\Delta_A\)</span> given <span class="math notranslate nohighlight">\((A, W)\)</span>. The recording may depend on <span class="math notranslate nohighlight">\(A\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>outcome missing at random</p></td>
+<td><p><span class="math notranslate nohighlight">\(Y\)</span> is independent of <span class="math notranslate nohighlight">\(\Delta\)</span> given <span class="math notranslate nohighlight">\((A, \Delta_A = 1, W)\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>composite positivity</p></td>
+<td><p><span class="math notranslate nohighlight">\(g_{c,a}(W) &gt; 0\)</span> for every arm</p></td>
+</tr>
+<tr class="row-odd"><td><p>fit</p></td>
+<td><p>in sample, <code class="docutils literal notranslate"><span class="pre">cross_fit=False</span></code>; <code class="docutils literal notranslate"><span class="pre">W</span></code> complete on every row</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The recording may depend on the treatment, so <span class="math notranslate nohighlight">\(P(A = a \mid W)\)</span> is not identified. The ATT, the
+ATC, <code class="docutils literal notranslate"><span class="pre">ey_obs</span></code>, the PAR and the PAF each read the treatment law of every row, and the fit refuses
+each one by name. The default and <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code> target lists drop them. Fixed weights, clusters, baseline
+strata and the bootstrap are admitted, with the rules of the next section.</p>
+<p>For a declared intermediate <span class="math notranslate nohighlight">\(Z\)</span>, <code class="docutils literal notranslate"><span class="pre">ControlledDirectEffect(intermediate=z)</span></code> targets the treatment
+contrast with <span class="math notranslate nohighlight">\(Z\)</span> fixed at <span class="math notranslate nohighlight">\(z\)</span>. Its clever covariate composes the treatment, intermediate, and
+observation mechanisms. This is a controlled direct effect at a specified level. It is not a
+mediation decomposition.</p>
+<p><strong>Double robustness differs between these targets.</strong> The natural-course mean is consistent if
+<span class="math notranslate nohighlight">\(m\)</span> is right or if <span class="math notranslate nohighlight">\(\pi\)</span> is right. An arm-indexed target with missingness is consistent if <span class="math notranslate nohighlight">\(Q\)</span> is
+right, or if the <em>product</em> <span class="math notranslate nohighlight">\(g\pi\)</span> is right. A correct treatment mechanism buys nothing on its own
+when the response mechanism is wrong, and errors in the two mechanisms can cancel exactly.</p>
+<p>Arm-indexed and controlled-direct-effect implementation:
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/estimators/direct_effect.py"><code class="docutils literal notranslate"><span class="pre">estimators/direct_effect.py</span></code></a>.
+Diaz and van der Laan (2017) supplies the randomized-trial missing-outcome construction. The
+composite construction is in
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/estimators/composite.py"><code class="docutils literal notranslate"><span class="pre">estimators/composite.py</span></code></a>.
+<a class="reference internal" href="#stacked-cv-tmle-for-arm-indexed-targets">Stacked CV-TMLE for arm-indexed targets</a> states the
+cross-fitted contract and its evidence.</p>
+</section>
+</section>
+<section id="par-and-paf-with-missing-outcomes">
+<h3>PAR and PAF with missing outcomes<a class="headerlink" href="#par-and-paf-with-missing-outcomes" title="Link to this heading">#</a></h3>
+<p>With missing outcomes, PAR and PAF compare two parameters of one observed law. The reference arm is
+<span class="math notranslate nohighlight">\(a_0\)</span>, and <span class="math notranslate nohighlight">\(g(a\mid W)=P(A=a\mid W)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+\psi_{\mathrm{obs}}=E\{m(A,W)\},\qquad \psi_{a_0}=E\{m(a_0,W)\},\qquad
+\operatorname{PAR}=\psi_{\mathrm{obs}}-\psi_{a_0},\qquad
+\operatorname{PAF}=1-\psi_{a_0}/\psi_{\mathrm{obs}}.
+\]</div>
+<p>Each parent is a shipped estimator. The natural-course mean is the estimator above. The arm mean
+is the missing-outcome arm mean of the previous section, with the clever covariate
+<span class="math notranslate nohighlight">\(1\{A=a_0\}/\{g(a_0\mid W)\pi(a_0,W)\}\)</span>. The fit solves the two fluctuations separately, from
+one initial fit. It then reports every estimate from one stack on the same rows. The table gives
+each step.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>step</p></th>
+<th class="head"><p>statement</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>stack</p></td>
+<td><p>both parents are asymptotically linear on the same rows, with curves <span class="math notranslate nohighlight">\(D_{\mathrm{obs}}\)</span> and <span class="math notranslate nohighlight">\(D_{a_0}\)</span>, so the pair is jointly normal with the covariance of the same-row curves</p></td>
+</tr>
+<tr class="row-odd"><td><p>PAR</p></td>
+<td><p>linearity: <span class="math notranslate nohighlight">\(D_{\mathrm{PAR}}=D_{\mathrm{obs}}-D_{a_0}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>PAF</p></td>
+<td><p>the delta method: <span class="math notranslate nohighlight">\(D_{\mathrm{PAF}}=-D_{a_0}/\psi_{\mathrm{obs}}+\psi_{a_0}D_{\mathrm{obs}}/\psi_{\mathrm{obs}}^2\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>targeting</p></td>
+<td><p>each parent keeps its own fluctuation. The stack needs only that each parent is asymptotically linear, so separate targeting is valid</p></td>
+</tr>
+<tr class="row-even"><td><p>weights</p></td>
+<td><p>a fixed weight defines a tilted law, and both curves carry the weight</p></td>
+</tr>
+<tr class="row-odd"><td><p>clusters</p></td>
+<td><p>the cluster is the unit, and both curves are summed within each cluster</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The two points are plug-ins of two different targeted regressions. The report is therefore not one
+substitution estimator, and <span class="math notranslate nohighlight">\(\hat\psi_{\mathrm{obs}}\)</span> need not equal
+<span class="math notranslate nohighlight">\(\sum_aP_n[1\{A=a\}\hat m^\star_{\mathrm{mean}}(a,W)]\)</span>. Validity does not depend on that
+equality. Each coordinate is the shipped estimator: the joint <code class="docutils literal notranslate"><span class="pre">ey_obs</span></code> equals the scalar fit, and
+each arm mean equals the arm-only fit (<code class="docutils literal notranslate"><span class="pre">tests/unit/test_attributable_mar_stack.py</span></code>). The
+covariance, a contrast and the default band read the cross-covariance of the two curves. On the
+registered law their correlation is 0.775.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>condition</p></th>
+<th class="head"><p>from</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>iid rows, or independent clusters as the units, with optional fixed analysis weights; one outcome regression <span class="math notranslate nohighlight">\(m\)</span> fitted on respondents; <span class="math notranslate nohighlight">\(\pi(A,W)\)</span> and <span class="math notranslate nohighlight">\(g\)</span> fitted on all rows</p></td>
+<td><p>both parents</p></td>
+</tr>
+<tr class="row-odd"><td><p>missing at random, <span class="math notranslate nohighlight">\(Y\perp\Delta\mid A,W\)</span>; consistency and <span class="math notranslate nohighlight">\(Y(a_0)\perp A\mid W\)</span> for the reference arm</p></td>
+<td><p>both parents. The natural course needs no treatment exchangeability</p></td>
+</tr>
+<tr class="row-even"><td><p>response positivity <span class="math notranslate nohighlight">\(\pi(A,W)&gt;0\)</span>, and product positivity <span class="math notranslate nohighlight">\(g(a_0\mid W)\pi(a_0,W)&gt;0\)</span></p></td>
+<td><p>the natural course; the reference arm</p></td>
+</tr>
+<tr class="row-odd"><td><p>each parent’s remainder is <span class="math notranslate nohighlight">\(o_P(n^{-1/2})\)</span>: <span class="math notranslate nohighlight">\(E_0[(1-\pi_0/\hat\pi)(\hat m-m_0)]\)</span> and <span class="math notranslate nohighlight">\(E_0[(1-g_0\pi_0/(\hat g\hat\pi))(\hat Q-Q_0)(a_0,\cdot)]\)</span></p></td>
+<td><p>Díaz, Carone and van der Laan (2016), Equation (3); the arm-mean remainder</p></td>
+</tr>
+<tr class="row-even"><td><p>in sample, the Donsker conditions of each parent. Stacked, each parent’s stacked remainder</p></td>
+<td><p>the parents</p></td>
+</tr>
+<tr class="row-odd"><td><p>PAF: a binary outcome, and <span class="math notranslate nohighlight">\(\psi_{\mathrm{obs}}\)</span> bounded away from zero</p></td>
+<td><p>the delta method</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>PAR and PAF are consistent if <span class="math notranslate nohighlight">\(m\)</span> is consistent, or if both <span class="math notranslate nohighlight">\(\hat\pi\)</span> and the product
+<span class="math notranslate nohighlight">\(\hat g\hat\pi\)</span> at <span class="math notranslate nohighlight">\(a_0\)</span> are consistent. A correct product with a wrong <span class="math notranslate nohighlight">\(\hat\pi\)</span> rescues the
+reference arm and not the natural course. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_remainder_attributable_mar.py</span></code> checks
+this case on an exact law. The PAF uses the shipped denominator rule. It raises when
+<span class="math notranslate nohighlight">\(\hat\psi_{\mathrm{obs}}\le0\)</span>, and no other guard is added. <code class="docutils literal notranslate"><span class="pre">res.ratio(&quot;ey0&quot;,</span> <span class="pre">&quot;ey_obs&quot;)</span></code> gives the log-scale interval of
+<span class="math notranslate nohighlight">\(1-\operatorname{PAF}=\psi_{a_0}/\psi_{\mathrm{obs}}\)</span> from the same-row curves.</p>
+<p>The table gives the admitted fits. Each fit is <code class="docutils literal notranslate"><span class="pre">TMLE</span></code> or <code class="docutils literal notranslate"><span class="pre">TMLEMethod</span></code>. A request that reads the
+natural course beside arm targets takes this route: <code class="docutils literal notranslate"><span class="pre">par</span></code>, <code class="docutils literal notranslate"><span class="pre">paf</span></code>, or <code class="docutils literal notranslate"><span class="pre">ey_obs</span></code> beside any arm mean,
+contrast, or, in sample, the ATT and the ATC.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>fit</p></th>
+<th class="head"><p>admitted</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>in sample</p></td>
+<td><p>two or more arms; binary outcome, or PAR with a continuous outcome and fixed <code class="docutils literal notranslate"><span class="pre">q_bounds</span></code>; fixed <code class="docutils literal notranslate"><span class="pre">weights=</span></code> and <code class="docutils literal notranslate"><span class="pre">id=</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>stacked</p></td>
+<td><p>the binary outcome, two or more arms, unweighted iid rows, and both stacked contracts: this one and the <a class="reference internal" href="#stacked-cv-tmle-for-arm-indexed-targets">arm-indexed contract</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">estimands=&quot;all&quot;</span></code> keeps its arm-only target list with missing outcomes. A joint fit adds a second
+fluctuation, so it is a named request. The refusals keep their reasons:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>composition</p></th>
+<th class="head"><p>reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DRTMLE</span></code>, <code class="docutils literal notranslate"><span class="pre">CTMLE</span></code> other than the per-arm <code class="docutils literal notranslate"><span class="pre">oat</span></code> design</p></td>
+<td><p>no DR-TMLE natural-course mean ships, and no selector-based or shared-design collaborative one. The per-arm <code class="docutils literal notranslate"><span class="pre">oat</span></code> design reports a point estimate. Its observation factor is <code class="docutils literal notranslate"><span class="pre">P(Delta</span> <span class="pre">=</span> <span class="pre">1</span> <span class="pre">|</span> <span class="pre">A,</span> <span class="pre">Qbar(A,</span> <span class="pre">W))</span></code>, read at the realised arm (<a class="reference internal" href="collaborative-tmle.html#baseline-strata-and-missing-data-in-the-per-arm-design"><span class="std std-ref">collaborative TMLE</span></a>). <code class="docutils literal notranslate"><span class="pre">DRTMLE(guard=())</span></code> is the ordinary TMLE, and the message says to use <code class="docutils literal notranslate"><span class="pre">TMLE</span></code>. <a class="reference internal" href="../roadmap.html#x50-further-dr-tmle-compositions"><span class="std std-ref">X50</span></a> part (c) tracks the DR-TMLE natural-course mean, and <a class="reference internal" href="../roadmap.html#x51-c-tmle-point-estimates-for-further-targets"><span class="std std-ref">X51</span></a> part (a) the C-TMLE point estimates</p></td>
+</tr>
+<tr class="row-odd"><td><p>stacked PAR, PAF, or <code class="docutils literal notranslate"><span class="pre">ey_obs</span></code> beside arm targets, with baseline strata</p></td>
+<td><p>the arm-indexed stacked contract refuses strata. The finite-partition step qualifies, and it needs a witness and a registered cell (<a class="reference internal" href="../roadmap.html#x53-missing-outcome-cv-tmle-variants"><span class="std std-ref">X53</span></a> part (e)). The scalar stacked <code class="docutils literal notranslate"><span class="pre">ey_obs</span></code> and every in-sample fit admit strata</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_bootstrap</span> <span class="pre">&gt;</span> <span class="pre">0</span></code></p></td>
+<td><p>the package does not implement a bootstrap for this fit. <a class="reference internal" href="../roadmap.html#x55-bootstrap-extensions"><span class="std std-ref">X55</span></a> part (a) holds the in-sample fit, and <a class="reference internal" href="../roadmap.html#f2-targeted-bootstrap-inference"><span class="std std-ref">F2</span></a> the stacked fit</p></td>
+</tr>
+<tr class="row-odd"><td><p>stacked <code class="docutils literal notranslate"><span class="pre">weights=</span></code> or <code class="docutils literal notranslate"><span class="pre">id=</span></code>, stacked continuous outcome, fold targeting, fold evaluation, repeats</p></td>
+<td><p>the stacked contracts cover unweighted iid rows and a binary outcome (<a class="reference internal" href="../roadmap.html#x53-missing-outcome-cv-tmle-variants"><span class="std std-ref">X53</span></a> parts (a), (b) and (e))</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The registered
+<a class="reference internal" href="method-evidence/missing-outcome-attributable-effects-tmle.html"><span class="std std-doc">missing-outcome attributable-effect TMLE study</span></a>
+checks the stack on two laws, both robustness halves, the product-only case, calibration of PAR and
+PAF, the default band, and fixed weights and clusters. It pairs every scenario with R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> 2.1.1.</p>
+</section>
+<section id="stacked-cv-tmle-for-arm-indexed-targets">
+<h3>Stacked CV-TMLE for arm-indexed targets<a class="headerlink" href="#stacked-cv-tmle-for-arm-indexed-targets" title="Link to this heading">#</a></h3>
+<p>Ordinary TMLE cross-fits arm-indexed means and contrasts with missing outcomes under one stacked
+CV-TMLE contract. The contract applies to a fit when all of the conditions below hold
+(<code class="docutils literal notranslate"><span class="pre">_is_arm_indexed_missing_crossfit</span></code> in <code class="docutils literal notranslate"><span class="pre">estimators/tmle.py</span></code>):</p>
+<ul class="simple">
+<li><p>the outcome is missing for at least one row;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CrossFitting(enabled=True)</span></code>;</p></li>
+<li><p>the parameters are indexed by the arms of a discrete treatment;</p></li>
+<li><p>the design declares no intermediate; and</p></li>
+<li><p>the request is not the scalar <code class="docutils literal notranslate"><span class="pre">NaturalCourseMean</span></code>.</p></li>
+</ul>
+<p>The shift, incremental, regime, MSM, and controlled-direct-effect fits are outside this contract.
+The scalar natural-course mean has its own contract above. A fit that reports <code class="docutils literal notranslate"><span class="pre">ey_obs</span></code>, PAR or PAF
+beside arm targets meets both contracts, and it may also request <code class="docutils literal notranslate"><span class="pre">ey_obs</span></code>, <code class="docutils literal notranslate"><span class="pre">par</span></code> and <code class="docutils literal notranslate"><span class="pre">paf</span></code>.</p>
+<p>The table gives the admitted settings. Before fold generation, the fit refuses a departure from
+each row except the band settings in the inference row. The table leaves other settings open, for
+example the learners and <code class="docutils literal notranslate"><span class="pre">g_bounds</span></code>.
+<a class="reference internal" href="scope-and-refusals.html#missing-outcome-arm-indexed-contract"><span class="std std-ref">Missing-outcome arm-indexed contract</span></a>
+lists each refusal and its order.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>setting</p></th>
+<th class="head"><p>admitted</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>estimator</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TMLE</span></code> or <code class="docutils literal notranslate"><span class="pre">TMLEMethod</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>targets</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey</span></code>, <code class="docutils literal notranslate"><span class="pre">ey0</span></code>, <code class="docutils literal notranslate"><span class="pre">ey1</span></code>, and <code class="docutils literal notranslate"><span class="pre">ate</span></code>. <code class="docutils literal notranslate"><span class="pre">rr</span></code> and <code class="docutils literal notranslate"><span class="pre">or</span></code> for a binary outcome. With K arms, <code class="docutils literal notranslate"><span class="pre">ey</span></code> reports <code class="docutils literal notranslate"><span class="pre">ey[a]</span></code> for each arm, and <code class="docutils literal notranslate"><span class="pre">ate</span></code>, <code class="docutils literal notranslate"><span class="pre">rr</span></code>, and <code class="docutils literal notranslate"><span class="pre">or</span></code> compare each non-reference arm with the reference arm</p></td>
+</tr>
+<tr class="row-even"><td><p>treatment</p></td>
+<td><p>two or more arms</p></td>
+</tr>
+<tr class="row-odd"><td><p>outcome</p></td>
+<td><p>binary, or continuous with a fixed <code class="docutils literal notranslate"><span class="pre">q_bounds</span></code> equal to the known outcome support</p></td>
+</tr>
+<tr class="row-even"><td><p>folds</p></td>
+<td><p>package-generated, <code class="docutils literal notranslate"><span class="pre">stratify_by=&quot;none&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">n_folds</span></code> of at least 2, <code class="docutils literal notranslate"><span class="pre">repeats=1</span></code>, and <code class="docutils literal notranslate"><span class="pre">split_plan=None</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>targeting</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Targeting(fluctuation=&quot;logistic&quot;,</span> <span class="pre">algorithm=&quot;iterative&quot;,</span> <span class="pre">target_weights=False)</span></code>, with <code class="docutils literal notranslate"><span class="pre">targeting_scheme=&quot;pooled&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">fold_evaluation=False</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>rows</p></td>
+<td><p>unweighted iid rows, with no clusters and no baseline strata</p></td>
+</tr>
+<tr class="row-odd"><td><p>inference</p></td>
+<td><p>pointwise influence-curve Wald intervals, and <code class="docutils literal notranslate"><span class="pre">n_bootstrap=0</span></code>. The simultaneous band is on by default. It admits every <code class="docutils literal notranslate"><span class="pre">multiplier_kind</span></code> and a custom <code class="docutils literal notranslate"><span class="pre">n_multiplier</span></code>. The registered study measures only the Rademacher default with 1,000 draws</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">CrossFitting</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">stratify_by=&quot;none&quot;</span></code>, so this contract’s fold policy needs no setting.
+The default estimand list of a two-arm fit includes <code class="docutils literal notranslate"><span class="pre">att</span></code> and <code class="docutils literal notranslate"><span class="pre">atc</span></code>, so a two-arm fit must name its
+estimands. Unstratified folds and a prespecified <code class="docutils literal notranslate"><span class="pre">q_bounds</span></code> are not special to this contract. The
+<a class="reference internal" href="cv-tmle.html#fold-and-outcome-scale-rules"><span class="std std-ref">fold and outcome-scale rules</span></a> apply them to every
+cross-fitted fit, because the audit found no result for treatment-stratified folds and none for an
+outcome scale taken from held-out rows.</p>
+<p><strong>The joint vector.</strong> For fold <span class="math notranslate nohighlight">\(v\)</span>, the fit trains <span class="math notranslate nohighlight">\(Q_v\)</span> on the respondents of the training
+complement, and it trains <span class="math notranslate nohighlight">\(g_v\)</span> and <span class="math notranslate nohighlight">\(\pi_v\)</span> on the whole complement. Each nuisance predicts only
+the held-out rows. One logistic fluctuation has one coefficient for each arm. The clever
+covariate for arm <span class="math notranslate nohighlight">\(a\)</span> is</p>
+<div class="math notranslate nohighlight">
+\[
+H_a(O)=\frac{\mathbb 1\{A=a\}\,\Delta}{g_v(a\mid W)\,\pi_v(a,W)}.
+\]</div>
+<p>The fluctuation fits on the respondents only. Each row has at most one nonzero column
+(<code class="docutils literal notranslate"><span class="pre">src/cleverly/fluctuation/submodel.py</span></code>). The arm-<span class="math notranslate nohighlight">\(a\)</span> counterfactual prediction moves by
+<span class="math notranslate nohighlight">\(\epsilon_a/\{g_v(a\mid W)\pi_v(a,W)\}\)</span> on the logit scale. The point and the curve for arm <span class="math notranslate nohighlight">\(a\)</span> are</p>
+<div class="math notranslate nohighlight">
+\[
+\widehat\psi_a=P_n Q^\star_v(a,W),
+\qquad
+D_{a,i}=\frac{\mathbb 1\{A_i=a\}\Delta_i}{g_v(a\mid W_i)\pi_v(a,W_i)}
+  \{Y_i-Q^\star_v(a,W_i)\}+Q^\star_v(a,W_i)-\widehat\psi_a.
+\]</div>
+<p>For a continuous outcome, <span class="math notranslate nohighlight">\(Y\)</span> enters on the scale that <code class="docutils literal notranslate"><span class="pre">q_bounds</span></code> fixes, and the fit reports the
+original units. Each <code class="docutils literal notranslate"><span class="pre">ate</span></code>, <code class="docutils literal notranslate"><span class="pre">rr</span></code>, and <code class="docutils literal notranslate"><span class="pre">or</span></code> is a function of two coordinates of the joint vector.
+Its curve is the delta-method combination of the two same-row arm curves, with ratios on the log
+scale. The gradient and the Hessian separate by arm, but the line search and the stopping rule act
+on the whole vector. The joint fit therefore equals separate per-arm fits to solver tolerance only.</p>
+<p><strong>The centered rule and the band.</strong> Each estimate declares the <code class="docutils literal notranslate"><span class="pre">&quot;centered&quot;</span></code> covariance rule. The
+variance is <span class="math notranslate nohighlight">\(\operatorname{var}(D_a)/n\)</span> with the <span class="math notranslate nohighlight">\(n-1\)</span> denominator. <code class="docutils literal notranslate"><span class="pre">covariance()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">contrast()</span></code> use the sample covariance of the same-row curves. See
+<a class="reference internal" href="inference.html#covariance-rules"><span class="std std-ref">covariance rules</span></a>. The stacked natural-course mean keeps the
+<code class="docutils literal notranslate"><span class="pre">&quot;second_moment&quot;</span></code> rule. The two rules agree to first order.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Inference(simultaneous=True)</span></code> is the default. The band draws multipliers on the matrix of centered
+curves. The default multipliers are Rademacher, and <code class="docutils literal notranslate"><span class="pre">multiplier_kind=&quot;mammen&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;normal&quot;</span></code> also
+fits. The band takes the max-t quantile of those draws, scaled by the pointwise standard errors.</p>
+<p>The band rests on two results. The first is the joint expansion of Zheng and van der Laan
+(2011), Theorem 2. The second is a conditional multiplier central limit theorem for a fixed number
+of estimands. No reviewed paper states this band. The
+<a class="reference internal" href="../references.html#point-treatment-and-stochastic-interventions"><span class="std std-ref">audit record</span></a> gives the support
+chain for each step.</p>
+<p><strong>The preflight.</strong> After fold generation and before any learner call, the fit checks the minimum
+content below. A failure raises <code class="docutils literal notranslate"><span class="pre">DataError</span></code>, and the message names the remedy in the last column.
+In that column, “in sample” is <code class="docutils literal notranslate"><span class="pre">CrossFitting(enabled=False)</span></code>. The engine form is
+<code class="docutils literal notranslate"><span class="pre">cross_fit=False</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>scope</p></th>
+<th class="head"><p>minimum content</p></th>
+<th class="head"><p>remedy the message names</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>sample</p></td>
+<td><p>two respondents, two nonrespondents, and two respondents in each arm</p></td>
+<td><p>fit in sample</p></td>
+</tr>
+<tr class="row-odd"><td><p>sample, binary outcome</p></td>
+<td><p>two respondents with each outcome</p></td>
+<td><p>fit in sample. With no respondent at one outcome, no remedy: an in-sample fit sees the same single class</p></td>
+</tr>
+<tr class="row-even"><td><p>sample, each role whose learner is a package <code class="docutils literal notranslate"><span class="pre">SuperLearner</span></code> with a classification task</p></td>
+<td><p>three rows in each class of the role target</p></td>
+<td><p>replace that learner. With exactly two rows in the class, the message also names fit in sample</p></td>
+</tr>
+<tr class="row-odd"><td><p>each training complement</p></td>
+<td><p>one respondent, one nonrespondent, one row in each arm, and one respondent in each arm</p></td>
+<td><p>fit in sample, or collect more observations at the rare level</p></td>
+</tr>
+<tr class="row-even"><td><p>each training complement, binary outcome</p></td>
+<td><p>both outcome classes among the respondents</p></td>
+<td><p>the same as the row above</p></td>
+</tr>
+<tr class="row-odd"><td><p>each training complement, each role whose learner is a package <code class="docutils literal notranslate"><span class="pre">SuperLearner</span></code> with a classification task</p></td>
+<td><p>two rows in each class of the role target</p></td>
+<td><p>the same as the row above</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The role targets are the outcome among respondents, the response indicator, and the treatment. The
+outcome target is the scaled outcome that the fit trains on. A complement failure names the repeat
+and the fold. It names no redraw, because the split reads no treatment and no outcome, and a fold
+count or a seed that happens to fit was chosen by reading them.</p>
+<p>A cross-fitted fit outside this contract runs the same three questions under
+<code class="docutils literal notranslate"><span class="pre">_preflight_training_support</span></code>. It asks that each arm appear in at least two independent units,
+that each training complement hold every arm and both observed outcome classes of a binary
+outcome, and that a package classification <code class="docutils literal notranslate"><span class="pre">SuperLearner</span></code> hold two rows of each class in each
+complement. The independent unit is the row, and it is the <em>cluster</em> when <code class="docutils literal notranslate"><span class="pre">id=</span></code> declares one. The
+<a class="reference internal" href="cv-tmle.html#fold-and-outcome-scale-rules"><span class="std std-ref">fold and outcome-scale rules</span></a> give every message.</p>
+<p>Each sample row is the least count that some partition can satisfy. A class with <span class="math notranslate nohighlight">\(c\)</span> rows puts at
+least one row in some validation fold, so that fold’s complement holds at most <span class="math notranslate nohighlight">\(c - 1\)</span>. With
+<code class="docutils literal notranslate"><span class="pre">n_folds</span></code> equal to <span class="math notranslate nohighlight">\(n\)</span>, every complement drops exactly one row and holds <span class="math notranslate nohighlight">\(c - 1\)</span>. A complement
+minimum of <span class="math notranslate nohighlight">\(k\)</span> therefore needs <span class="math notranslate nohighlight">\(c \ge k + 1\)</span> in the sample, and no fold count or <code class="docutils literal notranslate"><span class="pre">random_state</span></code>
+rescues a smaller sample. The comment above the check in <code class="docutils literal notranslate"><span class="pre">src/cleverly/estimators/tmle.py</span></code> gives
+the same argument.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">SuperLearner</span></code> fitted in sample runs its own stratified split over all <span class="math notranslate nohighlight">\(c\)</span> rows. That split
+needs two rows in each class, so the in-sample remedy holds for a Super Learner class only at
+<span class="math notranslate nohighlight">\(c = 2\)</span>.</p>
+<p>The last row follows from the package <code class="docutils literal notranslate"><span class="pre">SuperLearner</span></code>. For a classification task, its inner split
+stratifies on the learner target (<code class="docutils literal notranslate"><span class="pre">src/cleverly/learners/super_learner.py</span></code>), and the fold resolver
+raises when a class has one member (<code class="docutils literal notranslate"><span class="pre">src/cleverly/learners/crossfit.py</span></code>). With two rows in each
+class, every inner training set holds both classes. A <code class="docutils literal notranslate"><span class="pre">SuperLearner</span></code> with <code class="docutils literal notranslate"><span class="pre">task=None</span></code> counts when
+it infers a classification task from its target. The default learner for a binary role is a
+classification <code class="docutils literal notranslate"><span class="pre">SuperLearner</span></code>, so the rule applies when you pass no learner.</p>
+<p>The preflight reads the resolved learner of each role and fits nothing. It cannot see a
+<code class="docutils literal notranslate"><span class="pre">SuperLearner</span></code> nested inside a user pipeline or another wrapper. That learner can still fail
+inside the fit with too few rows in a class.</p>
+<p><strong>Sources and evidence.</strong> Díaz and van der Laan (2017), Section 2.1 and Equation (1), give the
+per-arm curve. Gruber and van der Laan (2012), Section 2.3, give the clever covariate for a
+generic arm, and their Appendix A gives each contrast. Zheng and van der Laan (2011), Section 2
+and Theorem 2, give the vector parameter and the training-complement construction. Levy (2018)
+gives the stacked update and the whole-sample plug-in. The
+<a class="reference internal" href="../references.html#point-treatment-and-stochastic-interventions"><span class="std std-ref">audit record</span></a> gives each locator.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>evidence</p></th>
+<th class="head"><p>what it checks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="method-evidence/stacked-arm-indexed-missing-outcome-cvtmle.html"><span class="std std-doc">stacked arm-indexed missing-outcome CV-TMLE study</span></a></p></td>
+<td><p>truth tests, paired R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> 2.1.1 comparisons, calibration, band joint coverage, union-model cells, and overfitting controls on two-arm and three-arm laws</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_arm_indexed_stacked_mar.py</span></code></p></td>
+<td><p>each refusal and preflight row with zero learner calls, and nonzero witnesses with deliberate mutations for the fluctuation, the mask, both inverse factors, the contrasts, the covariance, the band, the held-out scale, and training-set leakage</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="weights-strata-and-clusters">
+<h3>Weights, strata, and clusters<a class="headerlink" href="#weights-strata-and-clusters" title="Link to this heading">#</a></h3>
+<p>Fixed observation weights define the tilted target law <span class="math notranslate nohighlight">\(dP_w=w\,dP/E_P(w)\)</span>. They are used in the
+nuisance losses, in targeting, in the plug-in average, and in the influence-curve covariance.
+The registered <a class="reference internal" href="method-evidence/weighted-point-treatment-tmle.html"><span class="std std-doc">weighted point-treatment study</span></a>
+checks that construction against R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> and includes an omitted-weight control that recovers the
+exact selected-population target.
+The <a class="reference internal" href="method-evidence/learned-weighted-point-treatment-tmle.html"><span class="std std-doc">learned-nuisance weighted study</span></a>
+also fits both nuisance regressions with those weights. Its learner-only control separates the
+target and selected plug-ins, while weighted targeting repairs the control under a correct
+treatment mechanism.</p>
+<p><code class="docutils literal notranslate"><span class="pre">strata=</span></code> produces stratum-specific parameters. A stratum parameter is the marginal parameter of
+the law given <span class="math notranslate nohighlight">\(S=s\)</span>, for a fixed partition <span class="math notranslate nohighlight">\(S\)</span> of the adjustment columns with <span class="math notranslate nohighlight">\(P(S=s)&gt;0\)</span>. Every
+target group solves one score block <span class="math notranslate nohighlight">\(I(S=s) H_s / P_n(S=s)\)</span> for each equation of its targeting.
+Each stratum curve is <span class="math notranslate nohighlight">\(I(S=s) D_s / P_n(S=s)\)</span>. The table gives the construction of each group.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>target group</p></th>
+<th class="head"><p>stratum construction</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>arm means and contrasts, ATT, ATC, PAR, regimes, shifts, identity-link MSMs, the natural-course mean in sample and stacked</p></td>
+<td><p>the blocks in one pooled fluctuation</p></td>
+</tr>
+<tr class="row-odd"><td><p>incremental interventions (<code class="docutils literal notranslate"><span class="pre">incremental=</span></code>)</p></td>
+<td><p>outcome blocks and treatment-mechanism blocks, alternating until both settle</p></td>
+</tr>
+<tr class="row-even"><td><p>MSMs with a log or logit link</p></td>
+<td><p>the marginal coefficients from the unstratified solve, and the stratum coefficients from a nested fluctuation of the blocks at each stratum’s coefficients, recorded on <code class="docutils literal notranslate"><span class="pre">Fluctuation.stratified</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>continuous-dose MSMs</p></td>
+<td><p>as the identity or linked MSM above; a dose has no arm share</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DRTMLE</span></code> at a non-empty <code class="docutils literal notranslate"><span class="pre">guard</span></code></p></td>
+<td><p>every equation and tilt in blocks, with every reduced regression fitted inside each stratum</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The marginal estimate of an alternating group is the <span class="math notranslate nohighlight">\(P_n(S=s)\)</span>-weighted mixture of the stratum
+estimates. A linked MSM is the exception: its marginal coefficients come from their own
+fluctuation, because each stratum block reads that stratum’s coefficients. The stratum
+coefficients are the coefficients of one MSM with the expanded design <span class="math notranslate nohighlight">\((I(S=s)\varphi)_s\)</span>, whose
+projection loss separates by stratum. The marginal estimate of a stratified <code class="docutils literal notranslate"><span class="pre">DRTMLE</span></code> fit reduces
+on <span class="math notranslate nohighlight">\((g_n(W), S)\)</span>, so it differs from the unstratified fit. The
+<a class="reference internal" href="dr-tmle/supported-estimands.html"><span class="std std-doc">DR-TMLE estimands page</span></a> states the conditions under which it is
+valid.</p>
+<p>The extension is the finite-partition step of each base result: Kennedy (2019), Theorem 2 of
+arXiv v3, for the incremental curve; the package’s least-squares projection for MSMs; Díaz,
+Carone and van der Laan (2016) for the natural course; Benkeser et al. (2017), Theorem 1, for
+DR-TMLE. Each stratum inherits the base result’s conditions inside the stratum. The
+<a class="reference internal" href="method-evidence/stratified-point-treatment-tmle.html"><span class="std std-doc">baseline-strata study</span></a> measures the arm
+targets against an exact law and pairs them with R <code class="docutils literal notranslate"><span class="pre">tmle3</span></code> <code class="docutils literal notranslate"><span class="pre">tmle_stratified</span></code>. Exact-law tests pin
+each new construction: <code class="docutils literal notranslate"><span class="pre">tests/unit/test_stratified_incremental_exact.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_stratified_msm_exact.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_stratified_continuous_msm_exact.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_stratified_natural_course_exact.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_stratified_drtmle_exact.py</span></code>. Three registered studies measure them: the
+<a class="reference internal" href="method-evidence/stratified-incremental-msm.html"><span class="std std-doc">stratified incremental MSM study</span></a>, the
+<a class="reference internal" href="method-evidence/stratified-msm-identity.html"><span class="std std-doc">stratified identity-link MSM study</span></a>, and the
+<a class="reference internal" href="method-evidence/stratified-dr-tmle.html"><span class="std std-doc">stratified DR-TMLE study</span></a>.</p>
+<p>These requests with <code class="docutils literal notranslate"><span class="pre">strata=</span></code> refuse before any learner:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>request</p></th>
+<th class="head"><p>reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">targeting_scheme=&quot;fold&quot;</span></code></p></td>
+<td><p>fold targeting fits the fluctuation on the validation rows. Zheng and van der Laan (2010) and Montoya et al. (2023) publish that update, and the package does not implement it with strata. No roadmap row holds this composition</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cv_evaluation=True</span></code></p></td>
+<td><p>the fold-evaluated estimate needs stratum shares and a stratum-indexed fold average in each validation fold (<a class="reference internal" href="../roadmap.html#x28-fold-evaluated-cv-tmle-with-baseline-strata"><span class="std std-ref">X28</span></a>)</p></td>
+</tr>
+<tr class="row-even"><td><p>an incremental target with a stratum that lacks a treatment arm</p></td>
+<td><p>the stratum’s treatment-mechanism equation has no finite root</p></td>
+</tr>
+<tr class="row-odd"><td><p>an MSM whose design is singular inside a stratum</p></td>
+<td><p>the stratum projection is not one coefficient vector; the shipped rank rule decides</p></td>
+</tr>
+<tr class="row-even"><td><p>a <code class="docutils literal notranslate"><span class="pre">DRTMLE</span></code> stratum with no trainable rows of an arm in some training complement</p></td>
+<td><p>its reduced regressions cannot be fitted inside the stratum</p></td>
+</tr>
+<tr class="row-odd"><td><p>a stacked PAR, PAF, or <code class="docutils literal notranslate"><span class="pre">ey_obs</span></code> beside arm targets</p></td>
+<td><p>the arm-indexed stacked contract refuses strata. The step qualifies, and it needs a witness and a registered cell (<a class="reference internal" href="../roadmap.html#x53-missing-outcome-cv-tmle-variants"><span class="std std-ref">X53</span></a> part (e))</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">cluster=</span></code> changes the independent unit for covariance and fold construction, and it does not
+change the estimand. The estimand is the row-weighted mean <span class="math notranslate nohighlight">\(\mu_I\)</span> of Wang, Park, Small and Li
+(2024), Section 2, at equal or unequal cluster sizes. Pass <code class="docutils literal notranslate"><span class="pre">weights</span></code> equal to one over the
+cluster size to estimate the cluster-average mean <span class="math notranslate nohighlight">\(\mu_C\)</span>. Below 40 clusters with positive weight
+mass the interval uses a Student <span class="math notranslate nohighlight">\(t\)</span> reference, and below 10 the fit withholds it
+(<a class="reference internal" href="inference.html#clusters"><span class="std std-ref">clusters</span></a>).</p>
+<p>A fit with a declared missing treatment admits fixed weights, clusters and baseline strata, as the
+missing-outcome TMLE does. The weights tilt the law, and the composite mechanism is the tilted
+law’s mechanism, because every factor is fitted with weighted loss. A cluster stays the unit of
+the covariance. Each stratum’s score block uses the composite covariate.</p>
+<p>A grouped fold draw permutes the distinct cluster labels and cuts them into near-equal parts, so
+every row of a cluster lands in one fold. The cluster is then the independent unit the preflight
+counts, so each arm must appear in two distinct clusters. See
+<a class="reference internal" href="inference.html#clusters"><span class="std std-ref">how every method reports uncertainty</span></a> and the
+<a class="reference internal" href="cv-tmle.html#fold-and-outcome-scale-rules"><span class="std std-ref">fold and outcome-scale rules</span></a>.</p>
+</section>
+</section>
+<section id="variations">
+<h2>Variations<a class="headerlink" href="#variations" title="Link to this heading">#</a></h2>
+<section id="estimator-options">
+<h3>Estimator options<a class="headerlink" href="#estimator-options" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>option</p></th>
+<th class="head"><p>what it changes</p></th>
+<th class="head"><p>is it a different estimator?</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fluctuation=&quot;logistic&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;linear&quot;</span></code></p></td>
+<td><p>the submodel the outcome regression is fluctuated along</p></td>
+<td><p>no. Both solve the same score</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">algorithm=&quot;iterative&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;one_step&quot;</span></code></p></td>
+<td><p>Newton iteration, or the universal least-favorable submodel of van der Laan and Gruber (2016)</p></td>
+<td><p>no. The two are pinned to agree by an exact identity</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">target_weights=</span></code></p></td>
+<td><p>whether the fluctuation carries the covariate as a weight or as a regressor</p></td>
+<td><p>no. The weighted and clever-covariate forms solve the same equation</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">g_bounds=</span></code></p></td>
+<td><p>the treatment-mechanism truncation. <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> is target-aware</p></td>
+<td><p>it changes the finite-sample procedure. Report it with the support diagnostics</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">q_bounds=</span></code>, <code class="docutils literal notranslate"><span class="pre">submodel_alpha=</span></code></p></td>
+<td><p>the outcome scaling, and the logistic submodel bound</p></td>
+<td><p>no. A cross-fitted fit of a continuous outcome refuses <code class="docutils literal notranslate"><span class="pre">q_bounds=None</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">screen_treatment=</span></code>, <code class="docutils literal notranslate"><span class="pre">screen_threshold=</span></code>, <code class="docutils literal notranslate"><span class="pre">min_retain=</span></code></p></td>
+<td><p>covariate screening for the treatment mechanism</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cross_fit=</span></code>, <code class="docutils literal notranslate"><span class="pre">n_folds=</span></code>, <code class="docutils literal notranslate"><span class="pre">repeats=</span></code></p></td>
+<td><p>sample splitting for the nuisances</p></td>
+<td><p><strong>yes.</strong> See <a class="reference internal" href="cv-tmle.html"><span class="std std-doc">CV-TMLE</span></a>. <code class="docutils literal notranslate"><span class="pre">cross_fit=True</span></code> with fewer than two folds is refused at construction</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">submodel_alpha</span></code> bounds the logistic submodel. <code class="docutils literal notranslate"><span class="pre">alpha</span></code> is the interval’s significance level. The
+two are separate keywords because they once shared a name and a fit read one as the other.</p>
+</section>
+<section id="known-treatment-mechanism">
+<h3>Known treatment mechanism<a class="headerlink" href="#known-treatment-mechanism" title="Link to this heading">#</a></h3>
+<p>A randomized trial fixes its treatment mechanism <span class="math notranslate nohighlight">\(g_0(a\mid W)\)</span> by design. Declare it with
+<code class="docutils literal notranslate"><span class="pre">treatment_probabilities=</span></code> in <code class="docutils literal notranslate"><span class="pre">TMLE.fit</span></code> or in <code class="docutils literal notranslate"><span class="pre">CausalData.from_frame</span></code>. In the study API, declare
+it with <code class="docutils literal notranslate"><span class="pre">PointTreatment(treatment_probabilities=...)</span></code>. The fit then divides by <span class="math notranslate nohighlight">\(g_0\)</span>, and it fits no
+treatment learner.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>form</p></th>
+<th class="head"><p>reading</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">{level:</span> <span class="pre">&quot;column&quot;}</span></code></p></td>
+<td><p>each level’s probability is the named frame column. The columns are not adjustment covariates</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">{level:</span> <span class="pre">array}</span></code></p></td>
+<td><p>one <code class="docutils literal notranslate"><span class="pre">(n,)</span></code> array per arm. Every arm must be named</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">K)</span></code> array</p></td>
+<td><p>columns in the sorted level order</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">(n,)</span></code> array</p></td>
+<td><p>two arms only, read as <span class="math notranslate nohighlight">\(P(A = \text{levels}[1]\mid W)\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The declaration is a data field (<code class="docutils literal notranslate"><span class="pre">CausalData.known_treatment</span></code>), not an estimator setting.
+<code class="docutils literal notranslate"><span class="pre">TMLE.fit</span></code> accepts it beside a dataframe, and the array forms beside a prepared <code class="docutils literal notranslate"><span class="pre">CausalData</span></code>. A
+container that already declares a mechanism refuses a second declaration.</p>
+<p>The claims below hold when every mechanism the fit divides by is declared. For a
+point treatment, that is complete data with no <code class="docutils literal notranslate"><span class="pre">intermediate=</span></code>.</p>
+<p>With <span class="math notranslate nohighlight">\(g=g_0\)</span> the remainder
+<span class="math notranslate nohighlight">\(P_0\{(g-g_0)/g\,(\bar Q-\bar Q_0)\}\)</span> is zero. The estimate is then consistent for any limit
+<span class="math notranslate nohighlight">\(\bar Q_\infty\)</span> of the outcome regression. Its influence curve is exactly
+<span class="math notranslate nohighlight">\(D^*(\bar Q_\infty,g_0)\)</span>. Moore and van der Laan (2009), Section 2, state the consistency.
+Their Section 5 states that inference with the true mechanism is not conservative. The table gives
+the curve each fit reports.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>fit with a declared mechanism</p></th>
+<th class="head"><p>reported curve</p></th>
+<th class="head"><p>source</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>arm means, ATE, RR, OR, PAR, PAF, regimes and MSMs, on complete data</p></td>
+<td><p>the ordinary curve at <span class="math notranslate nohighlight">\(g_0\)</span>, which is the exact influence curve</p></td>
+<td><p>Moore and van der Laan (2009), Sections 2 and 5</p></td>
+</tr>
+<tr class="row-odd"><td><p>missing outcomes (<code class="docutils literal notranslate"><span class="pre">delta=</span></code>) and a controlled direct effect (<code class="docutils literal notranslate"><span class="pre">intermediate=</span></code>)</p></td>
+<td><p>the ordinary curve at <span class="math notranslate nohighlight">\(g_0\)</span> and at the estimated second mechanism. The declaration replaces the treatment mechanism only. The observation mechanism <span class="math notranslate nohighlight">\(\hat\pi\)</span>, or the intermediate mechanism <span class="math notranslate nohighlight">\(\hat q_z\)</span>, is still estimated. The remainder is the product of that mechanism’s error and the outcome error, so the ordinary TMLE conditions apply. The interval is established when both are consistent at a product rate. It is not established for a wrong outcome regression</p></td>
+<td><p>the missing-outcome and controlled-direct-effect contracts above</p></td>
+</tr>
+<tr class="row-even"><td><p>ATT and ATC</p></td>
+<td><p>the shipped ATT and ATC curve at <span class="math notranslate nohighlight">\(g_0\)</span>. It is exact, and it is not the known-score efficient curve</p></td>
+<td><p>the algebra below; Hahn (1998)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">incremental=</span></code></p></td>
+<td><p>the curve of the known stochastic regime <span class="math notranslate nohighlight">\(q_\delta(g_0)\)</span>, with no term in <span class="math notranslate nohighlight">\((A-g)\)</span></p></td>
+<td><p>Kennedy (2019), the remark after Corollary 2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">learned_rule=</span></code></p></td>
+<td><p>the shipped learned-rule curve. The rule reads the outcome regression only</p></td>
+<td><p>the learned-rule contract above</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DRTMLE</span></code></p></td>
+<td><p>see the <a class="reference internal" href="dr-tmle/theorem.html#a-known-treatment-mechanism"><span class="std std-ref">DR-TMLE contract</span></a></p></td>
+<td><p>Benkeser et al. (2017), Theorem 1</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LTMLE</span></code></p></td>
+<td><p>see <a class="reference internal" href="longitudinal-tmle.html#known-node-mechanisms"><span class="std std-ref">known node mechanisms</span></a></p></td>
+<td><p>van der Laan and Gruber (2012), Theorem 2 and Section 4</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A known mechanism is not the only choice. The table compares the three mechanisms a trial analyst
+can use.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>mechanism</p></th>
+<th class="head"><p>what the interval means</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the declared design mechanism, on complete data with no <code class="docutils literal notranslate"><span class="pre">intermediate=</span></code></p></td>
+<td><p>an interval that is not conservative, for any outcome learner</p></td>
+</tr>
+<tr class="row-odd"><td><p>maximum likelihood in a parametric model that contains <span class="math notranslate nohighlight">\(g_0\)</span>, such as a logistic regression on the randomization strata</p></td>
+<td><p>a smaller true variance when <span class="math notranslate nohighlight">\(\bar Q\)</span> is wrong. The reported standard error is then conservative (Moore and van der Laan 2009, Section 4.2 and Section 7.3, Table IV; Petersen et al. 2014, Section 3.7)</p></td>
+</tr>
+<tr class="row-even"><td><p>a flexible treatment learner, with an outcome regression that can be wrong</p></td>
+<td><p>the TMLE need not be asymptotically linear (Benkeser et al. 2017). Use the declared mechanism</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The registered <a class="reference internal" href="method-evidence/known-treatment-mechanism.html"><span class="std std-doc">known-mechanism TMLE study</span></a> reports
+the spread of the first two side by side, as a row with no verdict.</p>
+<p><strong>The ATT and the ATC.</strong> Write <span class="math notranslate nohighlight">\(p=P(A=1)\)</span> and <span class="math notranslate nohighlight">\(\bar Q_{a,0}\)</span> for the true arm regression. At the
+declared mechanism,</p>
+<div class="math notranslate nohighlight">
+\[
+P_0\{A(Y-\bar Q_1)\} = P_0\{g_0(\bar Q_{1,0}-\bar Q_1)\}, \qquad
+P_0\Big\{(1-A)\frac{g_0}{1-g_0}(Y-\bar Q_0)\Big\} = P_0\{g_0(\bar Q_{0,0}-\bar Q_0)\}.
+\]</div>
+<p>The shipped plug-in is the treated mean of <span class="math notranslate nohighlight">\(\bar Q^*_1-\bar Q^*_0\)</span>. With the ATT score
+equation, it gives <span class="math notranslate nohighlight">\(\hat\psi-\psi_0=(P_n-P_0)D^*_{\text{ATT}}(\bar Q_\infty,g_0)\)</span> up to
+the empirical-process term. The remainder is zero for any <span class="math notranslate nohighlight">\(\bar Q\)</span>, and the ATC is the mirror
+image.</p>
+<p>The curve is not the efficient one when the score is known. Hahn (1998) gives a smaller ATT
+bound for a known propensity score than for an unknown one, as read from the abstract. By the
+remainder algebra above, the g-weighted plug-in <span class="math notranslate nohighlight">\(P_n\{g_0(\bar Q^*_1-\bar Q^*_0)\}/P_n g_0\)</span> has
+the smaller curve. The package does not ship it.</p>
+<p><strong>Incremental interventions.</strong> With <span class="math notranslate nohighlight">\(g_0\)</span> known, <span class="math notranslate nohighlight">\(q_\delta(g_0)=\delta g_0/(\delta g_0+1-g_0)\)</span> is
+a known stochastic regime. The model with a known mechanism has no mechanism scores, so the
+efficient curve is Kennedy’s curve projected off that tangent space. The projection removes the
+middle term in <span class="math notranslate nohighlight">\((A-g)\)</span> and leaves the regime curve. Kennedy (2019), arXiv v3, states it after
+Corollary 2: “If the propensity scores were known, the efficient influence function would just be
+the first weighted average term.” The fit therefore solves no mechanism equation.
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_known_treatment_mechanism.py</span></code> checks that the fit equals the
+<code class="docutils literal notranslate"><span class="pre">Stochastic(density_kind=&quot;known&quot;)</span></code> fit at <span class="math notranslate nohighlight">\(q_\delta(g_0)\)</span>.</p>
+<p><strong>Modified treatment policies.</strong> A discrete <code class="docutils literal notranslate"><span class="pre">policies=</span></code> fit reads <span class="math notranslate nohighlight">\(g\)</span> only in the ratio
+<span class="math notranslate nohighlight">\(g^d/g\)</span>, and the plug-in reads the observed treatment. A declared <span class="math notranslate nohighlight">\(g_0\)</span> is the degenerate estimate
+<span class="math notranslate nohighlight">\(g_n=g_0\)</span>. The remainder is a product of the ratio error and the outcome error, so it is zero.
+The shipped curve at <span class="math notranslate nohighlight">\((\bar Q_\infty,g_0)\)</span> is therefore exact. The fit evaluates the discrete formula at the
+declaration. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_known_treatment_mechanism.py</span></code> checks that the fit equals the fit
+whose learner returns <span class="math notranslate nohighlight">\(g_0\)</span>, at two and three arms. <code class="docutils literal notranslate"><span class="pre">ratio=&quot;classifier&quot;</span></code> learns the ratio, so it
+is refused beside a declaration.</p>
+<p><strong>Weights.</strong> With <code class="docutils literal notranslate"><span class="pre">weights=</span></code>, the declaration is the mechanism of the weight-tilted law. That law’s
+mechanism equals the design mechanism when the weights depend on <span class="math notranslate nohighlight">\(W\)</span> only, as survey and transport
+weights do. The declaration is the analyst’s assertion, as the array itself is.</p>
+<p><strong>Bounds.</strong> Truncating a known mechanism moves the estimate with no variance reason. Before any
+learner, the fit checks each declared value against every bound pair it uses. These are the
+ATE-family pair, and the ATT and ATC pair when <code class="docutils literal notranslate"><span class="pre">att</span></code> or <code class="docutils literal notranslate"><span class="pre">atc</span></code> is requested. If a pair would move
+a value, the fit refuses:</p>
+<blockquote>
+<div><p>treatment_probabilities has {k} values outside the truncation bounds [{lo}, {hi}] (smallest
+{min}, largest {max}). Truncating a known design mechanism moves the estimate with no variance
+reason. Pass g_bounds=(lower, upper) that contains every known probability.</p>
+</div></blockquote>
+<p>The truncation curve still sweeps other bounds. Each row of a sweep on a known mechanism carries a
+<code class="docutils literal notranslate"><span class="pre">treatment_mechanism</span></code> column that reads <code class="docutils literal notranslate"><span class="pre">&quot;known&quot;</span></code>.</p>
+<p><strong>Readers.</strong> Each reader that refits uses the data it is handed, so the declaration follows the
+rows.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>reader</p></th>
+<th class="head"><p>declared mechanism</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_bootstrap=</span></code> and the subset refutation</p></td>
+<td><p>carried. Each replicate reads the declared values of the rows it drew</p></td>
+</tr>
+<tr class="row-odd"><td><p>the placebo refutation</p></td>
+<td><p>dropped, because a permuted treatment has a mechanism of its own. The refit estimates it, and the report says so. The permuted treatment is independent of <span class="math notranslate nohighlight">\(W\)</span>, so the re-estimated null stays centred</p></td>
+</tr>
+<tr class="row-even"><td><p>simulated confounding</p></td>
+<td><p>carried as the flipped mechanism. The flip of strength <span class="math notranslate nohighlight">\(s\)</span> is independent of <span class="math notranslate nohighlight">\(W\)</span>, so the flipped treatment’s mechanism is <span class="math notranslate nohighlight">\(g_s(a\mid W)=(1-s)\,g_0(a\mid W)+s\,g_0(1-a\mid W)\)</span>. Each cell declares <span class="math notranslate nohighlight">\(g_s\)</span>, and its refit fits no treatment learner</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">random_common_cause</span></code>, measurement error and the negative-control outcome</p></td>
+<td><p>carried</p></td>
+</tr>
+<tr class="row-even"><td><p>replay and <code class="docutils literal notranslate"><span class="pre">refit</span></code></p></td>
+<td><p>carried. A refit of a known-mechanism fit reproduces it bit for bit</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">retarget</span></code>, the truncation curve, the MNAR tilt, and the omitted-variable bound</p></td>
+<td><p>read the cached declared mechanism</p></td>
+</tr>
+<tr class="row-even"><td><p>the omitted-variable <code class="docutils literal notranslate"><span class="pre">benchmark</span></code></p></td>
+<td><p>refused. A declared mechanism does not change when a covariate is dropped</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">variable_importance</span></code></p></td>
+<td><p>not carried. Each candidate is a different treatment with no declaration</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Refusals.</strong> Each of these refuses before any learner.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>composition</p></th>
+<th class="head"><p>error</p></th>
+<th class="head"><p>reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CTMLE</span></code>, or <code class="docutils literal notranslate"><span class="pre">CollaborativeTMLEMethod</span></code> on a declaring design</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code></p></td>
+<td><p>C-TMLE selects the mechanism, and the declaration leaves nothing to select</p></td>
+</tr>
+<tr class="row-odd"><td><p>a continuous treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code></p></td>
+<td><p>the declaration gives arm probabilities, and a dose has a conditional density</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">policies=</span></code> with <code class="docutils literal notranslate"><span class="pre">ratio=&quot;classifier&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code></p></td>
+<td><p>the classifier learns the ratio that the declaration fixes. Pass <code class="docutils literal notranslate"><span class="pre">ratio=&quot;density&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">treatment_delta=</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code></p></td>
+<td><p>a missing treatment needs <span class="math notranslate nohighlight">\(P(A=a\mid\Delta_A=1,W)\)</span>, which equals the design mechanism only when recording is independent of treatment given <span class="math notranslate nohighlight">\(W\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">screen_treatment=True</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ValueError</span></code></p></td>
+<td><p>the screen selects covariates for the treatment learner, which the declaration replaces</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DRTMLE(evaluation=...)</span></code> whose companion declares no mechanism</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code></p></td>
+<td><p>the companion’s mechanism must be its own declaration. Declare the same columns on an evaluation frame, or pass a <code class="docutils literal notranslate"><span class="pre">CausalData</span></code> companion that declares its own</p></td>
+</tr>
+<tr class="row-even"><td><p>a second declaration of the mechanism</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ValueError</span></code></p></td>
+<td><p>declare it once, on the data or at fit</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The result records the choice. <code class="docutils literal notranslate"><span class="pre">TMLEConfig.treatment_mechanism</span></code> reads <code class="docutils literal notranslate"><span class="pre">&quot;known&quot;</span></code>, the summary
+prints <code class="docutils literal notranslate"><span class="pre">treatment</span> <span class="pre">mechanism:</span> <span class="pre">known</span> <span class="pre">(declared)</span></code>, and <code class="docutils literal notranslate"><span class="pre">to_frame()</span></code> adds a <code class="docutils literal notranslate"><span class="pre">treatment_mechanism</span></code>
+column. A saved result keeps the record.</p>
+</section>
+<section id="known-regimes">
+<h3>Known regimes<a class="headerlink" href="#known-regimes" title="Link to this heading">#</a></h3>
+<p>For a known stochastic intervention <span class="math notranslate nohighlight">\(g^*(a\mid w)\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[
+\psi_{g^*}(P)=E_P\left\{\sum_a Q_P(a,W)g^*(a\mid W)\right\}.
+\]</div>
+<p>Its efficient influence function has residual weight <span class="math notranslate nohighlight">\(g^*(A\mid W)/g_P(A\mid W)\)</span> and a centered
+plug-in term. Deterministic static and dynamic rules are degenerate cases of <span class="math notranslate nohighlight">\(g^*\)</span>. Identification
+needs positivity only where the regime assigns mass. A fixed rule does not depend on <span class="math notranslate nohighlight">\(P\)</span>, so its
+influence function carries no term for learning the rule.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Rule</span></code> asks for this condition as a declaration: pass <code class="docutils literal notranslate"><span class="pre">rule_kind=&quot;known&quot;</span></code>. The package refuses an
+undeclared rule, and a rule declared <code class="docutils literal notranslate"><span class="pre">&quot;estimated&quot;</span></code>, when the rule is built. <code class="docutils literal notranslate"><span class="pre">TMLE</span></code> refuses both
+again before any learner. For a threshold at a sample mean, the
+<a class="reference internal" href="scope-and-refusals.html#wrong-by-construction"><span class="std std-ref">scope page</span></a> gives the ratio of the reported to the
+exact standard error on one exact law.</p>
+<p>A user-written <code class="docutils literal notranslate"><span class="pre">Intervention</span></code> class declares <code class="docutils literal notranslate"><span class="pre">density_kind</span> <span class="pre">=</span> <span class="pre">&quot;known&quot;</span></code> as an attribute. <code class="docutils literal notranslate"><span class="pre">TMLE</span></code>
+refuses the class before any learner when that attribute is missing, <code class="docutils literal notranslate"><span class="pre">None</span></code>, or <code class="docutils literal notranslate"><span class="pre">&quot;estimated&quot;</span></code>.
+Code cannot inspect a closure, so a false <code class="docutils literal notranslate"><span class="pre">&quot;known&quot;</span></code> declaration on a rule or a class still fits.
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/4ce96cda2bda93ba9233026977e3ff63ea3e0003/docs/roadmap.md#rm28-declared-densities-of-user-written-interventions">RM28</a> records the decision.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Stochastic</span></code> asks for this condition as a declaration: pass <code class="docutils literal notranslate"><span class="pre">density_kind=&quot;known&quot;</span></code>. The package
+refuses an undeclared density, and a density declared <code class="docutils literal notranslate"><span class="pre">&quot;estimated&quot;</span></code>, when the regime is built.
+<code class="docutils literal notranslate"><span class="pre">TMLE</span></code> refuses both again before any learner. For a population-law odds tilt of the mechanism,
+the <a class="reference internal" href="scope-and-refusals.html#wrong-by-construction"><span class="std std-ref">scope page</span></a> gives the omitted variance term on
+one exact law. A realized learned density defines a different target. Its inference needs
+conditions that the <code class="docutils literal notranslate"><span class="pre">Stochastic</span></code> API does not check.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Static</span></code>, <code class="docutils literal notranslate"><span class="pre">Rule</span></code>, and <code class="docutils literal notranslate"><span class="pre">Stochastic</span></code> implement the intervention protocol. <code class="docutils literal notranslate"><span class="pre">RegimeMean</span></code> and
+<code class="docutils literal notranslate"><span class="pre">RegimeContrast</span></code> define the levels and the contrasts. See Robins (2004), Diaz Munoz and van der
+Laan (2012), and Diaz and van der Laan (2013). Implementation:
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/interventions/base.py"><code class="docutils literal notranslate"><span class="pre">interventions/base.py</span></code></a>
+and
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/interventions/support.py"><code class="docutils literal notranslate"><span class="pre">interventions/support.py</span></code></a>.</p>
+</section>
+<section id="learned-rules">
+<h3>Learned rules<a class="headerlink" href="#learned-rules" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">LearnedRuleValue</span></code> estimates the value of a treatment rule that the fit learns. The engine
+spelling is <code class="docutils literal notranslate"><span class="pre">TMLE(learned_rule=LearnedRule())</span></code>. Van der Laan and Luedtke (2015), Section 7, define
+the target, and their Appendix B gives its CV-TMLE. The target is a data-adaptive parameter. It
+depends on the realized split and on the rules that the fit learns:</p>
+<div class="math notranslate nohighlight">
+\[
+\tilde\psi_{0n} = \frac1V \sum_{v=1}^V \Psi_{d_{nv}}(P_0),\qquad
+\Psi_d(P) = E_P\,\bar Q_P(d(W), W),\qquad
+d_{nv}(w) = \mathbb 1\{\bar Q_{nv}(1, w) - \bar Q_{nv}(0, w) &gt; 0\}.
+\]</div>
+<p>Here <span class="math notranslate nohighlight">\(\bar Q_{nv}\)</span> is the outcome regression that the fit trains on the training rows of fold
+<span class="math notranslate nohighlight">\(v\)</span>. A tie assigns control. The target is not the value of one rule fitted on all rows, and it is
+not the value of the optimal rule.
+<a class="reference internal" href="../roadmap.html#x11-learned-policy-follow-ups"><span class="std std-ref">X11</span></a> parts (a) and (f) hold those two targets.</p>
+<p>The fit reuses the regime fluctuation and the fold-evaluated CV-TMLE. The table gives each step.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>step</p></th>
+<th class="head"><p>what the fit computes</p></th>
+<th class="head"><p>source</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>rule</p></td>
+<td><p><span class="math notranslate nohighlight">\(d_i = d_{n,v(i)}(W_i)\)</span> from the out-of-fold outcome regression, so no fit that saw row <span class="math notranslate nohighlight">\(i\)</span> sets its rule</p></td>
+<td><p>JCI, Section 7.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>clever covariate</p></td>
+<td><p><span class="math notranslate nohighlight">\(H_i = \mathbb 1\{A_i = d_i\} / g_{n,v(i)}(A_i \mid W_i)\)</span>, with <span class="math notranslate nohighlight">\(g\)</span> truncated at <code class="docutils literal notranslate"><span class="pre">g_bounds</span></code></p></td>
+<td><p>JCI, Appendix B</p></td>
+</tr>
+<tr class="row-even"><td><p>fluctuation</p></td>
+<td><p>one <span class="math notranslate nohighlight">\(\varepsilon\)</span> on the pooled validation rows, with the weights <span class="math notranslate nohighlight">\(n / (V n_v)\)</span></p></td>
+<td><p>JCI, Appendix B, Equation (21)</p></td>
+</tr>
+<tr class="row-odd"><td><p>estimate</p></td>
+<td><p><span class="math notranslate nohighlight">\(\psi^*_n = (1/V) \sum_v \psi^*_{nv}\)</span>, where <span class="math notranslate nohighlight">\(\psi^*_{nv}\)</span> is the mean of <span class="math notranslate nohighlight">\(\bar Q^*_{nv}(d_i, W_i)\)</span> over the validation rows of fold <span class="math notranslate nohighlight">\(v\)</span></p></td>
+<td><p>Montoya (2023b), Section 3.2</p></td>
+</tr>
+<tr class="row-even"><td><p>influence curve</p></td>
+<td><p><span class="math notranslate nohighlight">\(D_i = H_i\,(Y_i - \bar Q^*_{nv}(A_i, W_i)) + \bar Q^*_{nv}(d_i, W_i) - \psi^*_{nv}\)</span>, centred at each fold’s own estimate</p></td>
+<td><p>Montoya (2023b), Section 4.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>variance</p></td>
+<td><p><span class="math notranslate nohighlight">\(V^{-2} \sum_v n_v^{-2} \sum_{i \in v} D_i^2\)</span></p></td>
+<td><p>JCI, Section 7.2, at equal folds</p></td>
+</tr>
+<tr class="row-even"><td><p>interval</p></td>
+<td><p>the Wald interval at the 0.975 normal quantile</p></td>
+<td><p>Montoya (2023b), Section 4.2</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>“JCI” is van der Laan and Luedtke (2015). “Montoya (2023b)” is Montoya, van der Laan, Skeem and
+Petersen (2023), <em>International Journal of Biostatistics</em> 19(1):239–259. The
+<a class="reference internal" href="../references.html#point-treatment-and-stochastic-interventions"><span class="std std-ref">references</span></a> give every locator
+and the version of each source that this project read.</p>
+<p>The conditions come from JCI, Theorem 6 and Corollary 3. The data cannot confirm C2 to C4.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>id</p></th>
+<th class="head"><p>condition</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>C1</p></td>
+<td><p>a bounded outcome: a binary outcome, or a continuous outcome with a declared <code class="docutils literal notranslate"><span class="pre">q_bounds</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>C2</p></td>
+<td><p>strong positivity. <code class="docutils literal notranslate"><span class="pre">g_bounds</span></code> regularizes the fitted denominator only</p></td>
+</tr>
+<tr class="row-even"><td><p>C3</p></td>
+<td><p>a limiting rule: the fold curves converge to the curve of one fixed rule</p></td>
+</tr>
+<tr class="row-odd"><td><p>C4</p></td>
+<td><p>the fold-average remainder is <span class="math notranslate nohighlight">\(o_P(n^{-1/2})\)</span>. Alternatively, Corollary 3 requires Theorem 6 with <span class="math notranslate nohighlight">\(g=g_0\)</span>, negligible remainder replacement, and the linearization in Equation (14). Under these conditions, each fold’s maximum-likelihood mechanism fit in a correct model gives a conservative interval</p></td>
+</tr>
+<tr class="row-even"><td><p>C5</p></td>
+<td><p>no Donsker condition, so the learners can be flexible</p></td>
+</tr>
+<tr class="row-odd"><td><p>C6</p></td>
+<td><p>iid rows, with no weights, clusters, missing outcomes or intermediate variable</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>C3 fails at an exceptional law, where the effect is zero for a share of units and the learner is
+consistent. The fold rules then have no fixed limit, and the interval can under-cover. Two
+registered studies measure the interval. The table gives their readings.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>study</p></th>
+<th class="head"><p>laws</p></th>
+<th class="head"><p>reading</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="method-evidence/learned-rule-cvtmle.html"><span class="std std-doc">gated study</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">non_exceptional</span></code> and <code class="docutils literal notranslate"><span class="pre">misspecified_limit</span></code>, which meet C3</p></td>
+<td><p>every primary test and every property cell passes. Coverage is 0.9465 and 0.9413 over 6,000 replications at n = 2,000</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="method-evidence/learned-rule-cvtmle-boundary.html"><span class="std std-doc">boundary study</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">exceptional</span></code>, where C3 fails, and <code class="docutils literal notranslate"><span class="pre">weak_blip</span></code>, within C3</p></td>
+<td><p>the interval under-covers at each law. Coverage is 0.8938 and 0.8948, and the SE ratio is 0.8211 and 0.8314</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The fit needs <code class="docutils literal notranslate"><span class="pre">CrossFitting(enabled=True,</span> <span class="pre">fold_evaluation=True)</span></code>, one repeat, pooled targeting and
+no full-refit bootstrap. <code class="docutils literal notranslate"><span class="pre">refuse_learned_rule_composition</span></code> in
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/interventions/learned.py"><code class="docutils literal notranslate"><span class="pre">interventions/learned.py</span></code></a>
+refuses every other composition before any learner, in the order that the table gives. A refusal
+that no setting repairs comes before a refusal whose remedy is a setting, as the
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/4ce96cda2bda93ba9233026977e3ff63ea3e0003/docs/roadmap.md#rm24-refusals-after-the-nuisance-fit">RM24</a> order rule requires. For
+<code class="docutils literal notranslate"><span class="pre">LearnedRuleValue</span></code>, <code class="docutils literal notranslate"><span class="pre">CausalStudy.identify</span></code> runs the rows that the data decide, and
+<code class="docutils literal notranslate"><span class="pre">IdentifiedEffect.estimate</span></code> runs the rows that the settings decide.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>order</p></th>
+<th class="head"><p>request</p></th>
+<th class="head"><p>item</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CTMLE</span></code> or <code class="docutils literal notranslate"><span class="pre">DRTMLE</span></code> with <code class="docutils literal notranslate"><span class="pre">learned_rule=</span></code></p></td>
+<td><p><a class="reference internal" href="../roadmap.html#f27-learned-policy-value-outside-the-published-conditions"><span class="std std-ref">F27</span></a></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">learned_rule=</span></code> beside <code class="docutils literal notranslate"><span class="pre">interventions=</span></code>, <code class="docutils literal notranslate"><span class="pre">policies=</span></code>, <code class="docutils literal notranslate"><span class="pre">incremental=</span></code>, <code class="docutils literal notranslate"><span class="pre">msm=</span></code> or <code class="docutils literal notranslate"><span class="pre">reference=</span></code>, or beside an arm estimand</p></td>
+<td><p><a class="reference internal" href="../roadmap.html#x11-learned-policy-follow-ups"><span class="std std-ref">X11</span></a> (c)</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>3</p></td>
+<td><p>a continuous treatment</p></td>
+<td><p>F27</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>4</p></td>
+<td><p>a treatment with more than two arms</p></td>
+<td><p>X11 (d)</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>5</p></td>
+<td><p>missing outcomes, <code class="docutils literal notranslate"><span class="pre">delta=</span></code></p></td>
+<td><p>F27, with a learned-rule text that runs before the missing-outcome refusal</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>6</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">intermediate=</span></code></p></td>
+<td><p>X11 (j)</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>7</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">weights=</span></code></p></td>
+<td><p>X11 (k)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>8</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">id=</span></code></p></td>
+<td><p>X11 (l)</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>9</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">strata=</span></code></p></td>
+<td><p>X11 (m)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>10</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cross_fit=False</span></code>, or one fold</p></td>
+<td><p>X11 (a)</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>11</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cv_evaluation=False</span></code></p></td>
+<td><p>X11 (e)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>12</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">targeting_scheme=&quot;fold&quot;</span></code></p></td>
+<td><p>X11 (h)</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>13</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">repeats</span></code> above 1</p></td>
+<td><p>X11 (i)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>14</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">n_bootstrap</span></code> above 0, the full-refit bootstrap</p></td>
+<td><p>F27</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Rows 1 and 2 run when the estimator is built. <code class="docutils literal notranslate"><span class="pre">CrossFitting</span></code>, <code class="docutils literal notranslate"><span class="pre">TMLEMethod</span></code> and the <code class="docutils literal notranslate"><span class="pre">TMLE</span></code>
+constructor also refuse a fold policy that the shared rules forbid, before the data exist. On a
+learned-rule <code class="docutils literal notranslate"><span class="pre">TMLE</span></code>, rows 10 to 14 replace such a refusal where one of them applies.
+<a class="reference internal" href="cv-tmle.html#the-refusals-a-caller-can-meet"><span class="std std-ref">The refusals a caller can meet</span></a> quotes each remedy.</p>
+<p>The result records the fit under <code class="docutils literal notranslate"><span class="pre">result.extra[&quot;learned_rule&quot;]</span></code>, a <code class="docutils literal notranslate"><span class="pre">LearnedRuleRecord</span></code>. The
+table gives its fields.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>field</p></th>
+<th class="head"><p>content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fold_sizes</span></code>, <code class="docutils literal notranslate"><span class="pre">fold_weights</span></code></p></td>
+<td><p>the validation rows of each fold, and the weight <span class="math notranslate nohighlight">\(1/V\)</span> of each fold</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fold_estimates</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\psi^*_{nv}\)</span> for each fold</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">treated_shares</span></code></p></td>
+<td><p>the share of each fold’s validation rows that its rule assigns to the higher arm code</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">blip_quantiles</span></code>, <code class="docutils literal notranslate"><span class="pre">quantile_levels</span></code></p></td>
+<td><p>quantiles of the estimated blip on each fold’s validation rows</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rule</span></code>, <code class="docutils literal notranslate"><span class="pre">target</span></code></p></td>
+<td><p>the rule class and the target kind, in words</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">result.summary()</span></code> prints the target line of <code class="docutils literal notranslate"><span class="pre">LearnedRuleRecord.describe()</span></code>. The rule of each row
+is <code class="docutils literal notranslate"><span class="pre">result.nuisance.regimes.values[:,</span> <span class="pre">1,</span> <span class="pre">0]</span></code>. The fit keeps no fitted fold model, and the saved
+folds, learner templates and seeds replay it.</p>
+<p>A refit relearns the rules, so <code class="docutils literal notranslate"><span class="pre">refute</span></code> reads <code class="docutils literal notranslate"><span class="pre">unavailable</span></code>, and the full-refit bootstrap and
+<code class="docutils literal notranslate"><span class="pre">repeats</span></code> above 1 refuse. Every sensitivity analysis reads <code class="docutils literal notranslate"><span class="pre">unavailable</span></code> for another reason: the
+package does not implement one for this target. <a class="reference internal" href="../roadmap.html#x11-learned-policy-follow-ups"><span class="std std-ref">X11</span></a> part (n) holds the
+omitted-variable bound, and part (o) simulated confounding and <code class="docutils literal notranslate"><span class="pre">refute</span></code>. <a class="reference internal" href="../roadmap.html#f27-learned-policy-value-outside-the-published-conditions"><span class="std std-ref">F27</span></a> holds the
+E-value and the missingness tilt. The support report and <code class="docutils literal notranslate"><span class="pre">truncation_curve</span></code> run, because they read the same
+rules.</p>
+</section>
+<section id="modified-treatment-policies">
+<h3>Modified treatment policies<a class="headerlink" href="#modified-treatment-policies" title="Link to this heading">#</a></h3>
+<p>For a continuous exposure and an invertible shift <span class="math notranslate nohighlight">\(d(a,w)\)</span>, a modified treatment policy targets</p>
+<div class="math notranslate nohighlight">
+\[
+\psi_d(P)=E_P\{Q_P(d(A,W),W)\}.
+\]</div>
+<p>The residual clever covariate is a conditional-density ratio. For a simple additive shift by
+<span class="math notranslate nohighlight">\(\delta\)</span> away from a boundary it takes the form</p>
+<div class="math notranslate nohighlight">
+\[
+H_d(A,W)=\frac{g_P(A-\delta\mid W)}{g_P(A\mid W)},
+\]</div>
+<p>with the inverse-map and Jacobian terms the declared policy needs. Identification requires the
+shifted dose to stay inside the observed conditional support. A fixed <code class="docutils literal notranslate"><span class="pre">cap=</span></code> is part of the policy.
+Estimating the cap from the same data would define a different, pathwise-dependent intervention.</p>
+<p><code class="docutils literal notranslate"><span class="pre">TMLE(policies=...)</span></code> accepts the policy classes in the table. On a continuous dose, each class
+gives the ratio by Equation (3) of Díaz, Williams, Hoffman and Schenck (2023):
+<span class="math notranslate nohighlight">\(g^d(b \mid w) = \sum_j 1\{b \in I_j\}\, g(b_j(b) \mid w)\, |b_j'(b)|\)</span>. Here piece <span class="math notranslate nohighlight">\(j\)</span> maps the
+interval <span class="math notranslate nohighlight">\(I_j\)</span>, and <span class="math notranslate nohighlight">\(b_j\)</span> is the inverse of that piece.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>class</p></th>
+<th class="head"><p>map <span class="math notranslate nohighlight">\(d(a, w)\)</span></p></th>
+<th class="head"><p>ratio source</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Shift(delta,</span> <span class="pre">cap)</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(a + \delta\)</span>, held at <span class="math notranslate nohighlight">\(a\)</span> where <span class="math notranslate nohighlight">\(a + \delta\)</span> exceeds <code class="docutils literal notranslate"><span class="pre">cap</span></code></p></td>
+<td><p>closed form</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Scale(factor,</span> <span class="pre">cap)</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(a \cdot\)</span> <code class="docutils literal notranslate"><span class="pre">factor</span></code>, held at <span class="math notranslate nohighlight">\(a\)</span> where the product exceeds <code class="docutils literal notranslate"><span class="pre">cap</span></code></p></td>
+<td><p>closed form, Jacobian <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">factor</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Piecewise(pieces,</span> <span class="pre">closed)</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">Shift</span></code> or a <code class="docutils literal notranslate"><span class="pre">Scale</span></code> on each interval</p></td>
+<td><p>closed form per piece</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ModifiedPolicy(name,</span> <span class="pre">pieces=...)</span></code></p></td>
+<td><p>a declared <code class="docutils literal notranslate"><span class="pre">map</span></code>, <code class="docutils literal notranslate"><span class="pre">inverse</span></code> and <code class="docutils literal notranslate"><span class="pre">derivative</span></code> per <code class="docutils literal notranslate"><span class="pre">Piece</span></code></p></td>
+<td><p>Equation (3)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ModifiedPolicy(name,</span> <span class="pre">apply=...)</span></code></p></td>
+<td><p>any function that returns a level</p></td>
+<td><p>categorical treatment only</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ModifiedPolicy(...,</span> <span class="pre">randomizer=Randomizer(...))</span></code></p></td>
+<td><p>one branch per randomizer value, with known probabilities</p></td>
+<td><p>the weighted mean of the branch ratios</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RiskRatioTilt(delta)</span></code></p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">ipsi</span></code> rule of <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> on a 0/1 treatment</p></td>
+<td><p>discrete formula</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Every observed dose must lie in exactly one piece of a <code class="docutils literal notranslate"><span class="pre">ModifiedPolicy</span></code>. A <code class="docutils literal notranslate"><span class="pre">Piecewise</span></code> policy
+leaves a dose in no interval unchanged, and its ratio counts that dose as an identity piece.
+Each moving piece must be strictly monotone, and its declared inverse must invert its map. The
+declared derivative of the inverse must equal <span class="math notranslate nohighlight">\(1 / d'(a)\)</span> from a central difference of the map.
+<code class="docutils literal notranslate"><span class="pre">policy_kind=&quot;known&quot;</span></code> declares that the map does not
+depend on the observed-data law, and a fit accepts no other value. A policy that fails these
+checks is refused before any nuisance fit.</p>
+<p>On a categorical treatment the ratio is the discrete formula
+<span class="math notranslate nohighlight">\(g^d(b \mid w) = \sum_a 1\{d(a, w) = b\}\, g(a \mid w)\)</span>, and a map must return a level of the
+treatment. <code class="docutils literal notranslate"><span class="pre">RiskRatioTilt</span></code> reports on its own axis, <code class="docutils literal notranslate"><span class="pre">ey_rr_tilt</span></code> and <code class="docutils literal notranslate"><span class="pre">ate_rr_tilt</span></code>, and needs the
+levels 0 and 1. A randomized policy reports one mean. That mean and its influence curve are the
+mixtures of the branch means and curves, with the known probabilities as weights.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ratio=&quot;classifier&quot;</span></code> replaces the density with the stacked classification of Section 5.4 of
+Díaz et al. (2023). The treatment learner classifies an observed row against its policy copy,
+and the ratio is the odds <span class="math notranslate nohighlight">\(u / (1 - u)\)</span>. This route fits no density, so the support report gives
+<code class="docutils literal notranslate"><span class="pre">min_density</span></code> and <code class="docutils literal notranslate"><span class="pre">unsupported</span></code> as <code class="docutils literal notranslate"><span class="pre">None</span></code> and says that they are not measured.</p>
+<p>Evidence: <code class="docutils literal notranslate"><span class="pre">tests/unit/test_policy_point_exact.py</span></code> checks the ratio and the influence curve of each
+class on the exact laws of <code class="docutils literal notranslate"><span class="pre">tests/discrete_law_policy_point.py</span></code>. Its mutation controls drop the
+inverse and the Jacobian, and each control fails. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_rr_tilt.py</span></code>
+checks the tilt on <code class="docutils literal notranslate"><span class="pre">tests/discrete_law.py</span></code>. The registered study is
+<a class="reference internal" href="method-evidence/point-modified-treatment-policies.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">policy-point-mtp</span></code></span></a>.</p>
+<p>The bin count limits the density route at a point treatment as it does at a longitudinal node. The
+default <code class="docutils literal notranslate"><span class="pre">density_bins=None</span></code> grows the count with the sample, <code class="docutils literal notranslate"><span class="pre">max(20,</span> <span class="pre">ceil(2</span> <span class="pre">n^(1/3)))</span></code>. A
+growing count is necessary for a consistent density, and the hazard learner must also be
+consistent.</p>
+<p>An explicit <code class="docutils literal notranslate"><span class="pre">density_bins=</span></code> is used as given. The memory paragraph of the
+<a class="reference internal" href="longitudinal-tmle.html#modified-treatment-policies-at-a-node"><span class="std std-ref">longitudinal section</span></a> applies here
+too. A coarse count
+inflates the influence curve where the tail bins are wide, so the intervals are conservative.
+When efficiency matters, use <code class="docutils literal notranslate"><span class="pre">ratio=&quot;classifier&quot;</span></code> with a flexible classifier, or set
+<code class="docutils literal notranslate"><span class="pre">density_bins=</span></code> higher. The
+<a class="reference internal" href="longitudinal-tmle.html#modified-treatment-policies-at-a-node"><span class="std std-ref">longitudinal section</span></a> gives the
+measurements.</p>
+<p>The implementation fits a conditional density, targets the outcome regression as a function of
+dose, and evaluates it at <span class="math notranslate nohighlight">\(d(A,W)\)</span>. Missingness and intermediate mechanisms multiply the density
+ratio when those roles are declared. The estimator is doubly robust in the outcome regression and
+the complete density-and-mechanism product.</p>
+<p><strong>A modified treatment policy is not the stochastic regime it induces.</strong> The shift <span class="math notranslate nohighlight">\(d\)</span> induces
+<span class="math notranslate nohighlight">\(g^d(b \mid W) = \sum_{a: d(a,W)=b} g(a \mid W)\)</span>, and a <code class="docutils literal notranslate"><span class="pre">Stochastic</span></code> regime at that density has the
+same mean <em>and</em> the same clever covariate, entry for entry. The influence curves differ anyway. A
+regime’s plug-in term averages <span class="math notranslate nohighlight">\(Q\)</span> over the doses and is a function of <span class="math notranslate nohighlight">\(W\)</span> alone. A shift’s reads
+the dose the unit actually received. The gap is exactly</p>
+<div class="math notranslate nohighlight">
+\[
+\operatorname{Var}(D_{\text{mtp}}) = \operatorname{Var}(D_{\text{regime}})
+  + \operatorname{Var}\{Q(d(A,W),W) - E[Q(d(A,W),W) \mid W]\},
+\]</div>
+<p>so a modified treatment policy has variance at least as large as the regime inducing the same mean.
+The added term is a conditional variance, and it is positive wherever the shift moves the dose.
+Delegating one to the other omits that term and reports a standard error that is too small.</p>
+<p><strong>The standard error reads the estimated density ratio.</strong> When that ratio is far from the true
+ratio, the standard error does not describe the spread of the TMLE. In the probe below, a flexible
+density fitted out of fold overstates the spread. An overfit density fitted in sample understates
+it. The table gives
+the mean standard error over the empirical SD for the <code class="docutils literal notranslate"><span class="pre">+1.0</span></code> uncapped shift. The data are
+<code class="docutils literal notranslate"><span class="pre">make_shift_dose(n=3000)</span></code> on 60 seeds, with three folds when cross-fitted. The outcome learner is
+<code class="docutils literal notranslate"><span class="pre">HistGradientBoostingRegressor</span></code> in every row.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>density learner</p></th>
+<th class="head"><p>bins</p></th>
+<th class="head"><p>fit</p></th>
+<th class="head"><p>mean SE / empirical SD</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HistGradientBoostingClassifier</span></code>, default settings</p></td>
+<td><p>40</p></td>
+<td><p>cross-fitted</p></td>
+<td><p>3.91</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">HistGradientBoostingClassifier</span></code>, default settings</p></td>
+<td><p>40</p></td>
+<td><p>cross-fitted, ratio trimmed at its 0.999 quantile</p></td>
+<td><p>2.46</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HistGradientBoostingClassifier</span></code>, default settings</p></td>
+<td><p>40</p></td>
+<td><p>in sample</p></td>
+<td><p>0.76</p></td>
+</tr>
+<tr class="row-odd"><td><p>exact law</p></td>
+<td><p>320</p></td>
+<td><p>cross-fitted</p></td>
+<td><p>0.98</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The probe build trimmed the ratio at its 0.999 quantile in the last three rows. The shipped
+estimator applies no bound to the ratio, and the first row is its behavior. The trim bound 3 of
+3000 rows on seed 9000. The influence curve matched an independent recomputation to 5e-12 in
+every fit, so the cause is the ratio and not the formula.</p>
+<p>The table gives the expected ratio at the observed dose under the true density.
+An upper cap alone does not preserve conditional support for negative shifts or support gaps.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>policy condition</p></th>
+<th class="head"><p>expected ratio under the true density</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>any capped or uncapped shift</p></td>
+<td><p><span class="math notranslate nohighlight">\(P(d(A,W) \in \operatorname{supp} g(\cdot \mid W))\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>policy preserves conditional support</p></td>
+<td><p>1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">diagnostics.support()</span></code> reports that mean as <code class="docutils literal notranslate"><span class="pre">mean_ratio</span></code> and its value on the rows each fold
+holds out as <code class="docutils literal notranslate"><span class="pre">fold_mean_ratio</span></code>. The <code class="docutils literal notranslate"><span class="pre">+1.0</span></code> probe shift is uncapped. The <code class="docutils literal notranslate"><span class="pre">make_shift_dose</span></code> dose is
+normal given the covariates, so the reference mean is 1. On seed 9000 the cross-fitted booster
+reads fold means 1.46, 1.20 and 1.87. The exact law reads 1.03, 0.98 and 1.07.</p>
+<p>A fold mean far from its reference value can signal density estimation error, but sampling variation also affects it.
+Estimated zero densities at assigned doses flag model support failures.
+These diagnostics do not establish true conditional support or identification.</p>
+<p>No source here calibrates a threshold, so the report gives the number and no warning. No
+registered study covers an estimated or cross-fitted shift density.</p>
+<p>Evidence: the probe scripts and logs in <code class="docutils literal notranslate"><span class="pre">reviews/notebook-review/probes/iv-n3/</span></code> (<code class="docutils literal notranslate"><span class="pre">probe_ic.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">summary_ic.log</span></code>, <code class="docutils literal notranslate"><span class="pre">fold_check.log</span></code>), the analysis in
+<code class="docutils literal notranslate"><span class="pre">reviews/notebook-review/investigations/iv-n3.md</span></code>, and <code class="docutils literal notranslate"><span class="pre">tests/unit/test_shift_ratio_mean.py</span></code>.</p>
+<p>Theory: Díaz Muñoz and van der Laan (2012), Haneuse and Rotnitzky (2013), and Díaz, Williams,
+Hoffman and Schenck (2023). Implementation:
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/interventions/policy.py"><code class="docutils literal notranslate"><span class="pre">interventions/policy.py</span></code></a>,
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/learners/density.py"><code class="docutils literal notranslate"><span class="pre">learners/density.py</span></code></a>,
+and
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/fluctuation/submodel.py"><code class="docutils literal notranslate"><span class="pre">fluctuation/submodel.py</span></code></a>.</p>
+</section>
+<section id="incremental-propensity-score-interventions">
+<h3>Incremental propensity-score interventions<a class="headerlink" href="#incremental-propensity-score-interventions" title="Link to this heading">#</a></h3>
+<p>For binary treatment, an incremental intervention multiplies the observed odds by <span class="math notranslate nohighlight">\(\delta\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+q_\delta(1\mid W)=\frac{\delta g_P(1\mid W)}
+                       {\delta g_P(1\mid W)+1-g_P(1\mid W)}.
+\]</div>
+<p>The denominator keeps the clever covariate bounded even when the observed propensity approaches
+zero, so this parameter does not need conventional treatment positivity.</p>
+<p><strong>This is the one axis that targets the treatment mechanism.</strong> The intervention is a functional of
+<span class="math notranslate nohighlight">\(P\)</span>, so the efficient influence function carries a term for the pathwise derivative through <span class="math notranslate nohighlight">\(g\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+D = \frac{\delta A + 1 - A}{D_\delta}\{Y-Q(A,W)\}
+  + \frac{\delta\{Q(1,W)-Q(0,W)\}}{D_\delta^2}(A-g)
+  + m(W) - \psi(\delta).
+\]</div>
+<p>The middle term lives in the tangent space of the treatment mechanism, so no fluctuation of <span class="math notranslate nohighlight">\(Q\)</span>
+reaches it. The mechanism therefore gets a logistic submodel of its own whose score is exactly that
+term. Each covariate reads the other’s fitted value, so the two alternate. The alternation is
+coordinate ascent on one joint likelihood, because the outcome and treatment quasi-likelihoods are
+separate factors, so the joint value never decreases. <code class="docutils literal notranslate"><span class="pre">score_check()</span></code> reports two rows for such a
+fit rather than one.</p>
+<p><strong>It is the only estimand here that is not doubly robust.</strong> Because <span class="math notranslate nohighlight">\(g\)</span> appears in the estimand,
+every term of the second-order remainder carries <span class="math notranslate nohighlight">\((\hat g - g_0)\)</span> as a factor. A consistent
+mechanism kills the remainder whatever <span class="math notranslate nohighlight">\(Q\)</span> does. A consistent <span class="math notranslate nohighlight">\(Q\)</span> does not, and no accuracy in it
+can. Read the interval as conditional on <span class="math notranslate nohighlight">\(g\)</span> being right, which is why <code class="docutils literal notranslate"><span class="pre">diagnostics.support()</span></code>
+matters more here than elsewhere. There is no doubly-robust fallback.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">delta=</span></code> the guarantee <em>tightens</em> rather than weakening: <span class="math notranslate nohighlight">\(\hat g\)</span> right <strong>and</strong> one of
+<span class="math notranslate nohighlight">\(\hat\pi\)</span>, <span class="math notranslate nohighlight">\(Q\)</span> right, because the squared mechanism-error term is free of <span class="math notranslate nohighlight">\(\pi\)</span> and survives
+everything else.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">strata=</span></code>, the outcome and mechanism equations each take one block per stratum, so each
+stratum’s mechanism is tilted along its own covariate. A stratum that holds no row of some arm
+refuses before any learner, because its mechanism equation then has no finite root. Kennedy (2019),
+arXiv v3, Section 6, lists “how mean outcomes under different interventions vary with covariates” as future
+work. That is a conditional curve in the covariates. A fixed finite partition is the marginal
+result applied inside each stratum, so the passage records no objection to it.
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_stratified_incremental_exact.py</span></code> checks each stratum curve against Theorem 2.</p>
+<p>Kennedy (2019) is the primary theory reference. Implementation:
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/interventions/incremental.py"><code class="docutils literal notranslate"><span class="pre">interventions/incremental.py</span></code></a>
+and
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/fluctuation/mechanism.py"><code class="docutils literal notranslate"><span class="pre">fluctuation/mechanism.py</span></code></a>.</p>
+</section>
+<section id="support-reports">
+<h3>Support reports<a class="headerlink" href="#support-reports" title="Link to this heading">#</a></h3>
+<p>Arm positivity, regime support, shift support, and incremental support answer four different
+questions. The intervention classes therefore expose distinct reports rather than reducing every
+overlap question to one propensity histogram.</p>
+<p>The regime support table reads two mechanisms. <code class="docutils literal notranslate"><span class="pre">min</span> <span class="pre">g</span></code>, <code class="docutils literal notranslate"><span class="pre">max</span> <span class="pre">ratio</span></code> and <code class="docutils literal notranslate"><span class="pre">ratio</span> <span class="pre">effective</span> <span class="pre">n</span></code> read
+the treatment mechanism before truncation, which is what the data support. <code class="docutils literal notranslate"><span class="pre">score</span> <span class="pre">load</span></code> reads the
+clever covariate of the targeting step, which divides by the truncated mechanism. The table prints
+both facts under its rows. A bound that binds makes the two counts differ.
+<code class="docutils literal notranslate"><span class="pre">TestTheSupportTableStatesEachColumnsBasis</span></code> in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_summary_and_message_accuracy.py</span></code>
+checks each count against its own mechanism at such a bound.</p>
+</section>
+</section>
+<section id="validation-issues-special-to-this-method">
+<h2>Validation issues special to this method<a class="headerlink" href="#validation-issues-special-to-this-method" title="Link to this heading">#</a></h2>
+<p>The generic instruments are described in
+<a class="reference internal" href="validation-methods.html#how-the-library-certifies-itself"><span class="std std-ref">sensitivity and validation methods</span></a>. Five
+things about <em>this</em> method are not generic.</p>
+<p><strong>Two arms cannot distinguish arm-keyed code from two-column code.</strong> A law with three arms can, and
+its labels sort into a different order than they were written in, so a helper that equates an arm
+code with an arm position fails rather than passes. Every multi-arm claim is made on that law.</p>
+<p><strong>Two static regimes cannot distinguish mixing over the arms from picking a column.</strong> The regime
+oracle therefore carries three kinds of regime: a static one, a rule that depends on <span class="math notranslate nohighlight">\(W\)</span>, and a
+stochastic one that is degenerate nowhere.</p>
+<p><strong>A cap above the largest dose never exercises the shift’s boundary indicator.</strong> A unit can only
+have been shifted <em>to</em> dose <span class="math notranslate nohighlight">\(a\)</span> if the shift from <span class="math notranslate nohighlight">\(a-\delta\)</span> was not itself held back, so the
+covariate carries a further indicator. The shift law therefore has two caps, and the tight one is
+what caught that indicator missing.</p>
+<p><strong>A Gateaux check on an exact law cannot see a mechanism read at the wrong dose.</strong> At the truth
+<span class="math notranslate nohighlight">\(\epsilon\)</span> is zero, so the reported curve reads the observed block and the untargeted <span class="math notranslate nohighlight">\(Q\)</span>, and no
+counterfactual block is read at all. That mutation is pinned structurally in
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_shift_submodel.py</span></code> and behaviourally at nonzero <span class="math notranslate nohighlight">\(\epsilon\)</span> in
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_shift_fit.py</span></code>. It was applied and seen to pass the Gateaux module first.</p>
+<p><strong>The two halves of double robustness are not interchangeable when positivity is strained.</strong> With
+<span class="math notranslate nohighlight">\(Q\)</span> right, the estimand is recovered by integrating a regression over the covariate distribution,
+which needs no overlap at all. With only <span class="math notranslate nohighlight">\(g\)</span> right, everything rests on inverse-propensity weights.
+On a process with 11% of the population below <span class="math notranslate nohighlight">\(g=0.05\)</span>, that half stops delivering, at a measured
+bias of <span class="math notranslate nohighlight">\(-0.13\)</span> against <span class="math notranslate nohighlight">\(-0.01\)</span> for the outcome half. That is the positivity premise failing rather
+than a truncation artefact. <code class="docutils literal notranslate"><span class="pre">tests/e2e/test_double_robustness.py</span></code> runs both overlap regimes and
+pins the asymmetry.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>where to read the evidence</p></th>
+<th class="head"><p>what is there</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="method-evidence/validation-grid.html"><span class="std std-doc">implementation validation grid</span></a></p></td>
+<td><p>the registered study row for ordinary point-treatment TMLE</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="method-evidence/canonical-point-treatment-tmle.html"><span class="std std-doc">canonical point-treatment TMLE</span></a></p></td>
+<td><p>34 accuracy tests, 17 paired comparisons against R <code class="docutils literal notranslate"><span class="pre">tmle3</span></code>, and 12 theory-property cells, test by test</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="method-evidence/ordinary-missing-outcome-tmle.html"><span class="std std-doc">ordinary missing-outcome TMLE</span></a></p></td>
+<td><p>observational MAR truth tests, paired R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> comparisons, and the three-nuisance robustness contract</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="method-evidence/stacked-arm-indexed-missing-outcome-cvtmle.html"><span class="std std-doc">stacked arm-indexed missing-outcome CV-TMLE</span></a></p></td>
+<td><p>cross-fitted two-arm and three-arm MAR means and contrasts, paired R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> comparisons, calibration, a simultaneous band, union-model cells, and overfitting controls</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="method-evidence/controlled-direct-effect-tmle.html"><span class="std std-doc">controlled direct-effect TMLE</span></a></p></td>
+<td><p>both intermediate levels, paired recoded R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> comparisons, four-nuisance robustness, exact efficiency, and a frozen native-result defect</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="method-evidence/deterministic-point-treatment-regimes.html"><span class="std std-doc">deterministic regimes</span></a></p></td>
+<td><p>a dynamic rule and static reduction against pinned R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code>, with rule and targeting mutations</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="method-evidence/stochastic-point-treatment-regimes.html"><span class="std std-doc">known stochastic regimes</span></a></p></td>
+<td><p>a comparator-free known-density study with stochastic-density and targeting controls</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="method-evidence/continuous-modified-treatment-policies.html"><span class="std std-doc">continuous modified treatment policies</span></a></p></td>
+<td><p>natural, uncapped, and actively capped policies against pinned R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code>, with density-ratio and cap controls</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="method-evidence/incremental-propensity-interventions.html"><span class="std std-doc">incremental interventions</span></a></p></td>
+<td><p>a treatment-mechanism-dependent curve, including its treatment-score control and a gated R <code class="docutils literal notranslate"><span class="pre">npcausal</span></code> comparison</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="evidence.html#the-table"><span class="std std-ref">the evidence manifest</span></a></p></td>
+<td><p>which oracle, Gateaux, remainder, and identity instruments each registered target has, and what none of them would see</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="inference.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">How every method reports uncertainty</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="cv-tmle.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">CV-TMLE and cross-fitting</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-this-solves">What this solves</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-algorithm-as-implemented">The algorithm as implemented</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#counterfactual-means-and-arm-contrasts">Counterfactual means and arm contrasts</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conditional-population-effects">Conditional-population effects</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#population-interventions">Population interventions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#missing-outcomes-and-controlled-direct-effects">Missing outcomes and controlled direct effects</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#stacked-cv-tmle-for-this-target">Stacked CV-TMLE for this target</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#par-and-paf-with-missing-outcomes">PAR and PAF with missing outcomes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stacked-cv-tmle-for-arm-indexed-targets">Stacked CV-TMLE for arm-indexed targets</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#weights-strata-and-clusters">Weights, strata, and clusters</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variations">Variations</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#estimator-options">Estimator options</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#known-treatment-mechanism">Known treatment mechanism</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#known-regimes">Known regimes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#learned-rules">Learned rules</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modified-treatment-policies">Modified treatment policies</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#incremental-propensity-score-interventions">Incremental propensity-score interventions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#support-reports">Support reports</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validation-issues-special-to-this-method">Validation issues special to this method</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/esbraun/cleverly-tmle/edit/main/docs/technical-reference/point-treatment-tmle.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/technical-reference/point-treatment-tmle.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

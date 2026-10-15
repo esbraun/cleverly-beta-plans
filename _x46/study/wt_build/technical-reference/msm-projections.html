@@ -1,0 +1,1188 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Marginal structural model projections &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'technical-reference/msm-projections';</script>
+    <script src="../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/technical-reference/msm-projections.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Scope and refusals" href="scope-and-refusals.html" />
+    <link rel="prev" title="Longitudinal TMLE" href="longitudinal-tmle.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="method-evidence/index.html">Implementation validation studies</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/validation-grid.html">Implementation validation grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/how-to-read.html">How to read these studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/red-cells.html">The red-cell ledger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/canonical-point-treatment-tmle.html">Canonical point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/weighted-point-treatment-tmle.html">Weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/learned-weighted-point-treatment-tmle.html">Learned weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-multi-arm-tmle.html">Ordinary multi-arm TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stratified-point-treatment-tmle.html">Stratified point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stratified-incremental-msm.html">Stratified incremental MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stratified-msm-identity.html">Stratified identity-link MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stratified-dr-tmle.html">Stratified DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stacked-point-treatment-cv-tmle.html">Stacked point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/clustered-point-treatment-cv-tmle.html">Clustered point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/clustered-unequal-cv-tmle.html">Clustered point-treatment CV-TMLE at unequal cluster sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/clustered-few-cluster-tmle.html">Clustered TMLE intervals on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/clustered-cross-fitted-longitudinal-tmle.html">Clustered cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/few-cluster-cross-fitted-longitudinal-tmle.html">Cross-fitted clustered longitudinal TMLE on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/fold-evaluated-point-treatment-cv-tmle.html">Fold-evaluated point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/fold-targeted-point-treatment-cv-tmle.html">Fold-targeted point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/repeated-cross-fitting.html">Repeated point-treatment cross-fitted TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/repeated-cross-fitted-longitudinal.html">Repeated cross-fitted longitudinal TMLE, SDR and IPSI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/selector-based-point-treatment-c-tmle.html">Selector-based point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/selector-based-multi-arm-c-tmle.html">Selector-based multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/outcome-adaptive-point-treatment-c-tmle.html">Outcome-adaptive point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/outcome-adaptive-multi-arm-c-tmle.html">Outcome-adaptive multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/outcome-adaptive-per-arm-c-tmle.html">Outcome-adaptive per-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/outcome-adaptive-per-arm-c-tmle-strata-missing.html">Outcome-adaptive per-arm C-TMLE with strata and missing data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/canonical-dr-tmle.html">Canonical DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/multi-arm-dr-tmle.html">Multi-arm DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-missing-outcome-tmle.html">Ordinary missing-outcome TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-missing-outcome-natural-course-tmle.html">Ordinary missing-outcome natural-course TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stacked-missing-outcome-natural-course-cvtmle.html">Stacked missing-outcome natural-course CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stacked-arm-indexed-missing-outcome-cvtmle.html">Stacked arm-indexed missing-outcome CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/missing-outcome-attributable-effects-tmle.html">Missing-outcome attributable-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/controlled-direct-effect-tmle.html">Ordinary controlled direct-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/randomized-missing-outcome-dr-tmle.html">Randomized missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/observational-missing-data-dr-tmle.html">Observational missing-data DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/randomized-multi-arm-missing-outcome-dr-tmle.html">Randomized multi-arm missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/point-treatment-msm-projection.html">Point-treatment MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/deterministic-point-treatment-regimes.html">Deterministic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/learned-rule-cvtmle.html">CV-TMLE of the fold-local learned-rule value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/learned-rule-cvtmle-boundary.html">CV-TMLE of the fold-local learned-rule value at exceptional and weak-blip laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stochastic-point-treatment-regimes.html">Stochastic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/continuous-modified-treatment-policies.html">Continuous modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/point-modified-treatment-policies.html">Point modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/incremental-propensity-interventions.html">Incremental propensity interventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-end-of-study-longitudinal-tmle.html">Ordinary end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-weighted-end-of-study-longitudinal-tmle.html">Ordinary weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-categorical-longitudinal-tmle.html">Ordinary categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stochastic-categorical-longitudinal-tmle.html">Stochastic categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/longitudinal-modified-treatment-policies.html">Longitudinal modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/sequentially-doubly-robust-estimation.html">Sequentially doubly robust estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-longitudinal-msm-projection.html">Ordinary longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-longitudinal-msm-projection.html">Cross-fitted longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-end-of-study-longitudinal-tmle.html">Cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-weighted-end-of-study-longitudinal-tmle.html">Cross-fitted weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-categorical-longitudinal-tmle.html">Cross-fitted categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-survival-curve-longitudinal-tmle.html">Ordinary survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-survival-curve-longitudinal-tmle.html">Cross-fitted survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-competing-risk-longitudinal-tmle.html">Ordinary competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-competing-risk-longitudinal-tmle.html">Cross-fitted competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/point-treatment-survival.html">Point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-point-treatment-survival.html">Cross-fitted point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/point-treatment-survival-policies.html">Point-treatment survival policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/known-treatment-mechanism.html">TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/known-mechanism-dr-tmle.html">DR-TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/dr-tmle-one-inconsistent-nuisance.html">DR-TMLE with one inconsistent nuisance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/known-node-mechanisms-ltmle.html">LTMLE on declared known node mechanisms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/omitted-variable-bound-standard-error.html">Omitted-variable bound standard error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/calibration-slope-warning.html">Calibration-slope warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/default-simultaneous-bands.html">Default simultaneous bands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/full-refit-bootstrap-and-derived-contrasts.html">Full-refit bootstrap and derived contrasts</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="evidence.html">What each estimand’s correctness rests on</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation-methods.html">Sensitivity and validation methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="inference.html">How every method reports uncertainty</a></li>
+<li class="toctree-l1"><a class="reference internal" href="point-treatment-tmle.html">Point-treatment TMLE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cv-tmle.html">CV-TMLE and cross-fitting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="collaborative-tmle.html">Collaborative TMLE</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="dr-tmle/index.html">DR-TMLE</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/supported-estimands.html">Supported estimands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/theorem.html">The theorem-backed contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/targeting.html">Targeting and cross-fitting, as implemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/nuisance-conditions.html">What the nuisances must satisfy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/diagnostics.html">Diagnostics to inspect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/validation-programme.html">What the validation programme established</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="longitudinal-tmle.html">Longitudinal TMLE</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Marginal structural model projections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scope-and-refusals.html">Scope and refusals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="natural-extension-verdicts.html">Natural-extension verdicts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hard-stop-review.html">Hard-stop review</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Technical reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Marginal structural model projections</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="marginal-structural-model-projections">
+<h1>Marginal structural model projections<a class="headerlink" href="#marginal-structural-model-projections" title="Link to this heading">#</a></h1>
+<section id="what-this-solves">
+<h2>What this solves<a class="headerlink" href="#what-this-solves" title="Link to this heading">#</a></h2>
+<p>You have four arms, or six regimens, or a dose you want to read as a trend. Reporting every
+counterfactual mean separately is honest and unreadable. You want one summary: a slope in the dose,
+or an effect that varies with one baseline characteristic.</p>
+<p>A marginal structural model in <code class="docutils literal notranslate"><span class="pre">cleverly</span></code> is a <strong>projection</strong>. It is the best approximation of the
+true counterfactual surface within a working model you declared. It is not a claim that the working
+model is the true causal response surface, and the estimand is well defined whether or not the
+working model fits.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>your situation</p></th>
+<th class="head"><p>what this method buys</p></th>
+<th class="head"><p>what it costs</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>many arms, or many regimens</p></td>
+<td><p>one coefficient vector instead of one mean per level</p></td>
+<td><p>the coefficients mean what the working model says they mean. Read them as a projection</p></td>
+</tr>
+<tr class="row-odd"><td><p>a dose you want to summarise as a trend</p></td>
+<td><p>a slope, with an influence curve and an interval</p></td>
+<td><p>a model linear in the arm reads the arm as a dose, so non-numeric labels are refused</p></td>
+</tr>
+<tr class="row-even"><td><p>effect modification by a baseline variable</p></td>
+<td><p>an interaction term in the working design</p></td>
+<td><p>the design must be full rank on the <em>realized</em> cells</p></td>
+</tr>
+<tr class="row-odd"><td><p>repeated treatment over time</p></td>
+<td><p>the same projection over regimen and horizon cells</p></td>
+<td><p>the node fluctuations are pooled. Under a link, one in-sample round of the alternation is a whole backward pass</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The projection is a fourth parameter axis. <code class="docutils literal notranslate"><span class="pre">msm=</span></code> cannot be combined with <code class="docutils literal notranslate"><span class="pre">interventions=</span></code> or
+<code class="docutils literal notranslate"><span class="pre">policies=</span></code>, because one fluctuation solves one set of score equations, and a fit reporting
+parameters from two axes would put two of them under one heading.</p>
+<p>A worked applied analysis is in the
+<a class="reference internal" href="../examples/msm-projections.html"><span class="std std-doc">MSM projections tutorial</span></a>. It checks the saturated case
+against the per-arm report.</p>
+</section>
+<section id="the-algorithm-as-implemented">
+<h2>The algorithm as implemented<a class="headerlink" href="#the-algorithm-as-implemented" title="Link to this heading">#</a></h2>
+<p>For design vector <span class="math notranslate nohighlight">\(\phi(a,V)\)</span>, nonnegative projection weight <span class="math notranslate nohighlight">\(h(a,V)\)</span>, and the identity link,</p>
+<div class="math notranslate nohighlight">
+\[
+\beta(P)=\arg\min_b E_P\left[\sum_a h(a,V)\{\bar Q_P(a,W)-\phi(a,V)^\top b\}^2\right].
+\]</div>
+<p>With <span class="math notranslate nohighlight">\(M=E\sum_a h\phi\phi^\top\)</span> and <span class="math notranslate nohighlight">\(r=E\sum_a h\phi\,\bar Q_P(a,W)\)</span>, the coefficient is
+<span class="math notranslate nohighlight">\(\beta=M^{-1}r\)</span>. The working design and the weights are known functions, and <span class="math notranslate nohighlight">\(M\)</span> must be full rank.
+The package cannot inspect a callable, so it reads a declaration for each one. <code class="docutils literal notranslate"><span class="pre">design_kind</span></code>
+declares the design, and <code class="docutils literal notranslate"><span class="pre">weights_kind</span></code> declares the weights. <a class="reference internal" href="#variations">Variations</a> gives both
+declarations and their refusals.</p>
+<p>With the identity link the clever covariate is <span class="math notranslate nohighlight">\(h(a,V)\,\phi(a,V)/g(a\mid W)\)</span>, one column per term,
+so the score equation is one per coefficient rather than one per arm. The counterfactuals are still
+the arms. What changed is the summary. A <strong>saturated</strong> working model, with one indicator per arm,
+reproduces the per-arm report exactly, at the point estimate and at the influence curve.</p>
+<p>On a continuous dose, a trapezoid sum over the declared grid <code class="docutils literal notranslate"><span class="pre">doses=</span></code> replaces the sum over arms.
+The clever covariate then divides by the conditional treatment density at the observed dose and
+at each grid dose. <code class="docutils literal notranslate"><span class="pre">build_submodel</span></code> in <code class="docutils literal notranslate"><span class="pre">src/cleverly/estimators/targeting.py</span></code> builds it.</p>
+<p>Theory: Neugebauer and van der Laan (2007), Rosenblum and van der Laan (2010), and chapter 12 of
+van der Laan and Rose (2011). Petersen et al. (2014) gives the longitudinal construction. See the
+<a class="reference internal" href="../references.html#longitudinal-survival-and-marginal-structural-models"><span class="std std-ref">reference list</span></a>.
+Implementation:
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/msm.py"><code class="docutils literal notranslate"><span class="pre">msm.py</span></code></a>,
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/longitudinal/msm.py"><code class="docutils literal notranslate"><span class="pre">longitudinal/msm.py</span></code></a>,
+and
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/fluctuation/submodel.py"><code class="docutils literal notranslate"><span class="pre">fluctuation/submodel.py</span></code></a>.</p>
+<section id="under-a-link">
+<h3>Under a link<a class="headerlink" href="#under-a-link" title="Link to this heading">#</a></h3>
+<p>Three things change inside, and each is a place where the obvious generalisation is wrong.</p>
+<p><strong>The clever covariate reads the coefficient.</strong> It becomes
+<span class="math notranslate nohighlight">\(h(a,V)\,(dm/d\eta)\,\phi(a,V)/g(a\mid W)\)</span>, and <span class="math notranslate nohighlight">\(dm/d\eta\)</span> is a function of <span class="math notranslate nohighlight">\(m(a,V;\beta)\)</span>. So the
+fluctuation and the projection are solved <em>together</em>, alternating until both settle. It converges
+fast, because the coefficient reaches the covariate only through that smooth factor. The shift falls
+by a factor of <span class="math notranslate nohighlight">\(10^{-3}\)</span> to <span class="math notranslate nohighlight">\(10^{-4}\)</span> per round, and <code class="docutils literal notranslate"><span class="pre">res.fluctuations[&quot;msm&quot;].projection</span></code> carries
+the per-round trace.</p>
+<p><strong>The matrix the influence curve is premultiplied by is no longer the Gram matrix.</strong> It is</p>
+<div class="math notranslate nohighlight">
+\[
+M = E\left[\sum_a h\left\{(dm/d\eta)^2 - (\bar Q_P-m)\,d^2m/d\eta^2\right\}\phi\phi^\top\right],
+\]</div>
+<p>and the second term vanishes only where the working model <em>fits</em>, which is exactly what a
+projection does not promise. Dropping it is wrong in a way that no saturated-model check can see.</p>
+<p><strong>The remainder is second order without being zero.</strong> With the identity link a correct mechanism
+drives the remainder to exactly zero, and that exactness is the <em>linearity</em> of the estimating
+equation in the coefficient rather than a stronger form of double robustness. Under a link what is
+left is quadratic in the coefficient error. The other half is untouched: a correct outcome
+regression still gives exactly zero, under every link.</p>
+<p>A saturated working model still reproduces the per-arm report through the link. The inverse link of
+the coefficient is the counterfactual mean to machine precision, with the influence curves related
+by the delta method. That is what says a link is a reparameterisation of the same counterfactual
+means rather than a second estimator.</p>
+</section>
+<section id="the-longitudinal-projection">
+<h3>The longitudinal projection<a class="headerlink" href="#the-longitudinal-projection" title="Link to this heading">#</a></h3>
+<p>The longitudinal MSM projects regimen, horizon, and cause-specific means onto a pooled working
+model. Three things differ, and each is again a place where the obvious generalisation is wrong.</p>
+<p><strong>The node fluctuation is pooled across the regimens.</strong> At one node the design’s columns get their
+rank by summing over the arms <em>within a row</em>, because a unit contributes its design at the arm it
+received. A regimen is a plan and not a value some unit took, so there is nothing to sum over within
+a row. Whenever the working model has no effect modifier, the design is constant down the rows,
+which makes a per-regimen design rank one and collapses its score equations into one. Each node
+therefore solves a <strong>single</strong> fluctuation over the regimens stacked, with one shared coefficient.
+The backward recursion is lockstep: outer over the nodes, inner over the regimens, one update,
+all carried forward together.</p>
+<p><strong>A saturated working model reproduces the per-regimen report</strong>, and not bit for bit on the
+estimate. One indicator per regimen makes the stacked design exactly block diagonal, and each block
+carries the loss weight the plain recursion uses. The pooled Newton convergence test and line search
+are taken over all the stacked rows, so the two can stop on different iterates. On a law the sample
+realises exactly, no step is taken at all and the agreement is exact. Elsewhere the gap is of the
+order of the targeting tolerance <code class="docutils literal notranslate"><span class="pre">tol</span></code>. At the default <code class="docutils literal notranslate"><span class="pre">tol=1e-10</span></code> and five folds it measured
+<code class="docutils literal notranslate"><span class="pre">1.1e-10</span></code>, when one stacked solve stopped one Newton step away from the separate solves.</p>
+<p><strong>Cross-fitting pools the update.</strong> Above one fold, each outer fold runs the untargeted backward
+recursion of every regimen and horizon cell on its training rows. The fit stitches the held-out
+predictions into one out-of-fold initial fit per node and cell. One stacked fluctuation per node
+then targets every follower of every live cell. Its loss weight carries the out-of-fold cumulative
+mechanism and the projection weight. No fold solves a fluctuation, and no fold computes a
+coefficient.</p>
+<p>The base result is the cross-fitted construction of Díaz, Williams, Hoffman and Schenck (2023),
+Section 5.2, page 852, with Theorem 3, page 853, for each cell. The arXiv v4 algorithm fits the
+tilting model “using all the data points in the sample”, with the cross-fitted initial nuisances.
+The stacked solve does not solve each cell’s own score, so no cell estimate is a Section 5.2 TMLE
+on its own. The coefficient error has three parts: the delta-method image of each cell’s stitched
+second-order remainder, the mean of the coefficient’s curve, and an empirical-process term. Each
+cell remainder has the product-rate form of Theorem 3.</p>
+<p>Each fold’s initial fit is fixed given its training rows, and that controls the empirical-process
+term. The targeted fit adds a fixed-dimension index: one fluctuation coefficient per term at each
+node, and the projection coefficients. This is the fixed-dimension stack of the
+<a class="reference internal" href="natural-extension-verdicts.html"><span class="std std-doc">natural-extension verdicts</span></a>. The inherited conditions are the
+Theorem 3 rates and bounded density ratios in every cell, a fixed number of cells, and a full-rank
+realized design. With <code class="docutils literal notranslate"><span class="pre">id=</span></code>, the <a class="reference internal" href="longitudinal-tmle.html#clusters"><span class="std std-ref">cluster rules</span></a> apply as well.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>evidence</p></th>
+<th class="head"><p>what it shows</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_cross_fitted_longitudinal_msm.py</span></code></p></td>
+<td><p>a saturated model reproduces the cross-fitted per-regimen report on survival, competing-risk, dynamic and three-level grids. The coefficient curve is the stacked delta-method curve. Every node’s stacked score is solved. Eight mutations fail, including a fold-local fluctuation</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_ltmle_msm.py</span></code></p></td>
+<td><p>the saturated reduction at one and five folds, under the identity and the logit link</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="method-evidence/cross-fitted-longitudinal-msm-projection.html"><span class="std std-doc">cross-fitted longitudinal MSM projection</span></a></p></td>
+<td><p>repeated-sampling properties on the projection law of the ordinary study, paired with a projection of four cross-fitted R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> regimen fits</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Survival, competing-risk, weighted and clustered projections have the fast-tier exact identities
+only. A cross-fitted <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> 1.5.4 regimen fit differs from this construction twice. It fluctuates
+on each training fold, and it targets each regimen with its own scalar fluctuation. Upstream
+commit <code class="docutils literal notranslate"><span class="pre">9996b04</span></code> classifies that training-fold update as a bug.</p>
+<p><strong>Under a link, one in-sample round of the alternation is a whole backward pass.</strong> The coefficient
+enters the covariate through the derivative of the inverse link, so each targeted regression moves
+with it. A targeted regression is the previous node’s regression <em>target</em>, so every earlier node’s
+learner is refit. The fixed point is stated over the whole pass, and it costs four or five passes
+in practice. The mechanism is free of the coefficient and is fitted once. Above one fold, a round
+re-solves the pooled update only, because the stitched initial fit carries no coefficient.</p>
+<p><strong>The projection weight and the observation weight are different objects and must stay so.</strong> The
+first says how the regimens are traded off inside the projection. The second tilts the <em>population</em>
+the projection is taken over. Both multiply the node’s loss weight, and only the observation weight
+multiplies the finished influence curve row by row. The projection is solved on the <strong>raw</strong> outcome
+scale, because a coefficient vector has no single scale to map back with.</p>
+<p><strong>Under <code class="docutils literal notranslate"><span class="pre">SDR</span></code>, the projection solves one estimating equation over the transforms.</strong> The
+<a class="reference internal" href="longitudinal-tmle.html#the-sequentially-doubly-robust-estimator"><span class="std std-ref">sequentially doubly robust estimator</span></a>
+fits no fluctuation. Each regimen and horizon cell <span class="math notranslate nohighlight">\(c\)</span> has its own first transform
+<span class="math notranslate nohighlight">\(\varphi_{1,c}\)</span>, and <code class="docutils literal notranslate"><span class="pre">project_sdr_cells</span></code> solves the working model’s equation over the stacked
+cells. The coefficient curve is</p>
+<div class="math notranslate nohighlight">
+\[
+M^{-1} \sum_c h \, \frac{dm}{d\eta} \, x(c, V) \bigl(\varphi_{1,c} - m(c, V; \beta)\bigr),
+\]</div>
+<p>with <span class="math notranslate nohighlight">\(x\)</span> the design, <span class="math notranslate nohighlight">\(V\)</span> the baseline covariates, and <span class="math notranslate nohighlight">\(M\)</span> the derivative of the equation in
+<span class="math notranslate nohighlight">\(\beta\)</span>. The conditional form of Lemma 1 of Díaz, Williams, Hoffman and Schenck (2023) at <span class="math notranslate nohighlight">\(H_1\)</span>
+makes each cell’s transform unbiased given <span class="math notranslate nohighlight">\(V\)</span>. No published result states this composition, and
+the <a class="reference internal" href="natural-extension-verdicts.html"><span class="std std-doc">natural-extension verdicts</span></a> record its steps. The identity link
+always has a solution. A transform can leave <span class="math notranslate nohighlight">\([0, 1]\)</span>, so a logit or log projection can have no
+finite solution. The fit raises <code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code> when that projection does not converge.
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_sdr_exact_laws.py</span></code> checks the four families on the exact law, and
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_sdr_double_robustness.py</span></code> checks the identity projection in every robustness
+pattern.</p>
+</section>
+</section>
+<section id="variations">
+<h2>Variations<a class="headerlink" href="#variations" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>option</p></th>
+<th class="head"><p>what it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MSM(...)</span></code> design</p></td>
+<td><p>the working design vector, including effect modifiers and interactions</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">design_kind=&quot;known&quot;</span></code></p></td>
+<td><p>the declaration that a <code class="docutils literal notranslate"><span class="pre">design=</span></code> callable is a fixed function of the arm, or of the regimen and horizon, and the covariates, chosen without reading the data. <code class="docutils literal notranslate"><span class="pre">MSM.linear</span></code> takes no <code class="docutils literal notranslate"><span class="pre">design_kind</span></code>, because the design it builds is known by construction</p></td>
+</tr>
+<tr class="row-even"><td><p>projection weights</p></td>
+<td><p>how the arms or regimens are traded off inside the projection</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">weights_kind=&quot;known&quot;</span></code></p></td>
+<td><p>the declaration that a <code class="docutils literal notranslate"><span class="pre">weights=</span></code> callable is a fixed function of the arm and the covariates, chosen without reading the data. <code class="docutils literal notranslate"><span class="pre">MSM.linear</span></code> forwards it. Uniform weights, <code class="docutils literal notranslate"><span class="pre">weights=None</span></code>, need no declaration</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">link=&quot;identity&quot;</span></code></p></td>
+<td><p>the clever covariate is free of the coefficient, and a correct mechanism drives the remainder to exactly zero</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">link=&quot;log&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">link=&quot;logit&quot;</span></code></p></td>
+<td><p>the covariate reads the coefficient, so the fluctuation and the projection alternate. <code class="docutils literal notranslate"><span class="pre">res.coefficients(scale=&quot;ratio&quot;)</span></code> exponentiates them</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MSM.linear</span></code></p></td>
+<td><p>a model linear in the arm. <strong>Refused on non-numeric labels</strong>, because it would read the sort order as a dose scale nobody chose</p></td>
+</tr>
+<tr class="row-odd"><td><p>longitudinal <code class="docutils literal notranslate"><span class="pre">msm=</span></code></p></td>
+<td><p>the same projection over regimen, horizon, and cause cells, with rank checked on the actual realized design. Above one fold, the fold recursions stay untargeted and one stacked fluctuation per node pools the update</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">targeting_scheme=&quot;fold&quot;</span></code></p></td>
+<td><p>each fold solves its own coefficient, since the coefficient is something the covariate reads. This removes coupling <em>between</em> folds, and the rows inside a fold still fit both the coefficient and the fluctuation used for that fold. The pooled score is exactly zero because each fold’s is zero at its own coefficient. This is a package extension and not the common-update CV-TMLE of Zheng and van der Laan</p></td>
+</tr>
+<tr class="row-odd"><td><p>point-treatment <code class="docutils literal notranslate"><span class="pre">&quot;fold&quot;</span></code> against longitudinal <code class="docutils literal notranslate"><span class="pre">n_folds</span></code></p></td>
+<td><p>point-treatment fold targeting is supported. A longitudinal fit never targets inside a fold: above one fold it pools the update over every follower</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="baseline-strata">
+<h3>Baseline strata<a class="headerlink" href="#baseline-strata" title="Link to this heading">#</a></h3>
+<p>With <code class="docutils literal notranslate"><span class="pre">strata=</span></code>, a stratum’s coefficients <span class="math notranslate nohighlight">\(\beta_s\)</span> are the projection on the law given <span class="math notranslate nohighlight">\(S=s\)</span>.
+The projection loss separates by stratum, so <span class="math notranslate nohighlight">\((\beta_s)_s\)</span> are the coefficients of one working
+model with the expanded design <span class="math notranslate nohighlight">\((I(S=s)\varphi)_s\)</span>. The table gives where each estimate comes
+from.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>link</p></th>
+<th class="head"><p>stratum coefficients</p></th>
+<th class="head"><p>marginal coefficients</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>identity, finite arms or a dose grid</p></td>
+<td><p>one block <span class="math notranslate nohighlight">\(I(S=s)H/P_n(S=s)\)</span> per stratum, in one pooled fluctuation</p></td>
+<td><p>the same fluctuation; its score is the weighted sum of the blocks</p></td>
+</tr>
+<tr class="row-odd"><td><p>log, logit</p></td>
+<td><p>a nested fluctuation of the blocks <span class="math notranslate nohighlight">\(I(S=s)H(\beta_s)/P_n(S=s)\)</span>, alternating with the projection on each stratum’s rows, recorded on <code class="docutils literal notranslate"><span class="pre">Fluctuation.stratified</span></code></p></td>
+<td><p>the unstratified alternation, unchanged</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The two links differ because a linked block reads its own stratum’s coefficients. One
+fluctuation cannot be the stratum fluctuation for every stratum and the marginal fluctuation at
+once, so a linked fit carries two. Each estimate is asymptotically linear with its own curve, so
+the stacked-curve covariance of any marginal and stratum coefficients stays valid.</p>
+<p>Before any learner, the fit restricts the evaluated design to each stratum’s rows and reruns the
+shipped rank rule. A design singular inside a stratum refuses with the stratum named first. A
+term that is constant there, such as the stratum column itself, and a term that copies another
+there, such as <code class="docutils literal notranslate"><span class="pre">a:S</span></code> in stratum <code class="docutils literal notranslate"><span class="pre">S</span> <span class="pre">=</span> <span class="pre">1</span></code>, are both singular. A link does not change the rank,
+because <span class="math notranslate nohighlight">\(dm/d\eta&gt;0\)</span>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_stratified_msm_exact.py</span></code> checks the linked coefficients and curves against the
+expanded-design fit, and the curve against a complex-step Gateaux derivative of <span class="math notranslate nohighlight">\(\beta_s\)</span>.
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_stratified_continuous_msm_exact.py</span></code> checks the dose case against the expanded
+design under the identity and logit links. The
+<a class="reference internal" href="method-evidence/stratified-msm-identity.html"><span class="std std-doc">stratified identity-link MSM study</span></a> and the
+<a class="reference internal" href="method-evidence/stratified-incremental-msm.html"><span class="std std-doc">stratified incremental MSM study</span></a> measure the
+stratum coefficients against exact laws.</p>
+<p>The package cannot inspect a callable, so it reads the declarations of the design and of the
+projection weight. The table gives each place that checks both declarations.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>checked by</p></th>
+<th class="head"><p>when</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the <code class="docutils literal notranslate"><span class="pre">MSM</span></code> class</p></td>
+<td><p>when you declare the model</p></td>
+</tr>
+<tr class="row-odd"><td><p>the <code class="docutils literal notranslate"><span class="pre">TMLE</span></code> and <code class="docutils literal notranslate"><span class="pre">LTMLE</span></code> fits</p></td>
+<td><p>before the first learner and before the first call to the design. A copied or modified model can carry a declaration that the fit refuses. The <code class="docutils literal notranslate"><span class="pre">TMLE</span></code> fit also checks before each refusal of its configuration, for example <code class="docutils literal notranslate"><span class="pre">cv_evaluation=True</span></code>. So a modified model gets the declaration refusal first</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TMLE.retarget()</span></code></p></td>
+<td><p>before it recomputes an estimate. Each sweep that calls it, such as <code class="docutils literal notranslate"><span class="pre">truncation_curve()</span></code>, meets this check</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MSMSet.evaluate</span></code> and <code class="docutils literal notranslate"><span class="pre">evaluate_regimen_msm</span></code></p></td>
+<td><p>before they call the design or the weight. A direct call and the simulated-confounding replay both meet this check</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each refusal raises <code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code>. The
+<a class="reference internal" href="scope-and-refusals.html#how-to-read-a-refusal"><span class="std std-ref">scope and refusals</span></a> page defines its kind.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>refused</p></th>
+<th class="head"><p>kind</p></th>
+<th class="head"><p>reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>a <code class="docutils literal notranslate"><span class="pre">design=</span></code> callable with no <code class="docutils literal notranslate"><span class="pre">design_kind</span></code></p></td>
+<td><p>wrong by construction</p></td>
+<td><p>the package cannot tell a fixed design from a design computed from the sample. The message asks for <code class="docutils literal notranslate"><span class="pre">design_kind=&quot;known&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">design_kind=&quot;estimated&quot;</span></code>, for example a covariate centred at its sample mean</p></td>
+<td><p>wrong by construction</p></td>
+<td><p>for a population-law target that centres at <span class="math notranslate nohighlight">\(E_P[W]\)</span>, the curve needs the derivative through that mean. The reported curve omits it. Conditioning on a centre learned from these same rows defines a different target, with no validated interval here</p></td>
+</tr>
+<tr class="row-even"><td><p>a <code class="docutils literal notranslate"><span class="pre">weights=</span></code> callable with no <code class="docutils literal notranslate"><span class="pre">weights_kind</span></code></p></td>
+<td><p>wrong by construction</p></td>
+<td><p>the package cannot tell a fixed weight from a weight computed from the sample. The message asks for <code class="docutils literal notranslate"><span class="pre">weights_kind=&quot;known&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">weights_kind=&quot;estimated&quot;</span></code>, a “stabilised” MSM</p></td>
+<td><p>wrong by construction</p></td>
+<td><p>the weight is a functional of <span class="math notranslate nohighlight">\(P\)</span>, so the influence curve needs a further term for the pathwise derivative through the estimated mechanism. The reported curve does not have it. This is the same argument that gives an incremental intervention its own axis</p></td>
+</tr>
+<tr class="row-even"><td><p>an array in place of a <code class="docutils literal notranslate"><span class="pre">weights=</span></code> callable</p></td>
+<td><p>wrong by construction</p></td>
+<td><p>an array is one evaluation of the weight, and nothing shows that the sample did not set it</p></td>
+</tr>
+<tr class="row-odd"><td><p>a continuous dose with missing outcomes (<code class="docutils literal notranslate"><span class="pre">delta=</span></code>, or <code class="docutils literal notranslate"><span class="pre">PointTreatment(missingness=...)</span></code>) or with <code class="docutils literal notranslate"><span class="pre">intermediate=</span></code>, in sample or cross-fitted</p></td>
+<td><p><a class="reference internal" href="scope-and-refusals.html#not-written-yet"><span class="std std-ref">not written yet</span></a></p></td>
+<td><p>the continuous-dose covariate that the package builds must then also divide by the response or intermediate mechanism at each grid dose. The package does not predict either mechanism at a grid dose. <code class="docutils literal notranslate"><span class="pre">TMLE</span></code> refuses before any learner, and <code class="docutils literal notranslate"><span class="pre">CausalStudy.identify</span></code> refuses <code class="docutils literal notranslate"><span class="pre">MSMProjection</span></code> with a missing outcome. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_continuous_msm_mechanism_refusals.py</span></code> checks both. <a class="reference internal" href="../roadmap.html#x10-continuous-dose-msm-with-a-second-mechanism"><span class="std std-ref">X10</span></a> tracks the construction</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A malformed input raises <code class="docutils literal notranslate"><span class="pre">DataError</span></code>. The table gives the four cases.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>input</p></th>
+<th class="head"><p>example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>a <code class="docutils literal notranslate"><span class="pre">design=</span></code> value that is not callable</p></td>
+<td><p>an array or a float. The message gives the point-treatment signature and the longitudinal signature</p></td>
+</tr>
+<tr class="row-odd"><td><p>a <code class="docutils literal notranslate"><span class="pre">design_kind</span></code> value other than <code class="docutils literal notranslate"><span class="pre">&quot;known&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;estimated&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;Known&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">True</span></code>, or <code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>a <code class="docutils literal notranslate"><span class="pre">weights_kind</span></code> value other than <code class="docutils literal notranslate"><span class="pre">&quot;known&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;estimated&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>an array or <code class="docutils literal notranslate"><span class="pre">pandas.NA</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">weights_kind=&quot;estimated&quot;</span></code> with <code class="docutils literal notranslate"><span class="pre">weights=None</span></code></p></td>
+<td><p>the declaration describes a weight that the model does not have</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The simulated-confounding replay reports each of these inputs as <code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code>. Its function
+<code class="docutils literal notranslate"><span class="pre">validate_fixed_replay</span></code> converts each <code class="docutils literal notranslate"><span class="pre">DataError</span></code> that its checks raise into a <code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code>.</p>
+<p>A longitudinal MSM stores evaluated arrays and evidence that its source declarations passed. A
+projection built by hand has no such evidence, and it refuses truncation replay. The evidence
+survives a save and a load.</p>
+<p>Except under the rule below, every call that recomputes an estimate from a <code class="docutils literal notranslate"><span class="pre">TMLE</span></code> result with an
+undeclared function refuses with the undeclared message. <code class="docutils literal notranslate"><span class="pre">retarget()</span></code> checks the declarations first,
+so each sweep that calls it refuses, for example <code class="docutils literal notranslate"><span class="pre">truncation_curve()</span></code>. <code class="docutils literal notranslate"><span class="pre">refute()</span></code> refits through
+<code class="docutils literal notranslate"><span class="pre">fit()</span></code>, which checks them too. The simulated-confounding replay refuses in <code class="docutils literal notranslate"><span class="pre">MSMSet.evaluate</span></code>,
+before the design or the weight runs.</p>
+<p>One rule reads a design with no declaration as known. <code class="docutils literal notranslate"><span class="pre">MSM.linear</span></code> leaves <code class="docutils literal notranslate"><span class="pre">design_kind</span></code> as <code class="docutils literal notranslate"><span class="pre">None</span></code>.
+When the design has the exact type that <code class="docutils literal notranslate"><span class="pre">MSM.linear</span></code> builds, the model reads as
+<code class="docutils literal notranslate"><span class="pre">design_kind=&quot;known&quot;</span></code>. Its result still recomputes when its weight is uniform or declared
+<code class="docutils literal notranslate"><span class="pre">&quot;known&quot;</span></code>. That design is a fixed function of the arm and the named covariates.</p>
+<p>A result with any other undeclared design refuses every recomputation. The <code class="docutils literal notranslate"><span class="pre">from_linear</span></code> flag
+is not a declaration, because a user can set it on any design. A subclass of the <code class="docutils literal notranslate"><span class="pre">MSM.linear</span></code> design
+type is not a declaration either.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>test file</p></th>
+<th class="head"><p>what it pins</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_msm_projection_weights.py</span></code></p></td>
+<td><p>for the weight: the stored interval, the refusals, the evaluator checks, a declared control, and a mutation that removes the check</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_msm_design_declaration.py</span></code></p></td>
+<td><p>for the design: the same five items, the exact-type rule, a malformed model at each fit entry, the replay refusal before any call to the design or the weight, and an <code class="docutils literal notranslate"><span class="pre">MSM.linear</span></code> result that still recomputes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>An <code class="docutils literal notranslate"><span class="pre">LTMLE</span></code> MSM result holds the evaluated design and weight arrays, not the <code class="docutils literal notranslate"><span class="pre">MSM</span></code> object. Its
+<code class="docutils literal notranslate"><span class="pre">truncation_curve()</span></code> reuses those arrays, runs no user function, and reports point estimates only.
+It therefore needs no declaration check. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_longitudinal_truncation_refit.py</span></code> pins the
+columns of an <code class="docutils literal notranslate"><span class="pre">LTMLE</span></code> truncation curve, and it replays an MSM result from the stored arrays.</p>
+<p><code class="docutils literal notranslate"><span class="pre">dataclasses.replace(model,</span> <span class="pre">design=new)</span></code> keeps the <code class="docutils literal notranslate"><span class="pre">design_kind</span></code> of <code class="docutils literal notranslate"><span class="pre">model</span></code>, as it keeps
+<code class="docutils literal notranslate"><span class="pre">weights_kind</span></code>. Pass <code class="docutils literal notranslate"><span class="pre">design_kind</span></code> again when you replace the design function. A model from
+<code class="docutils literal notranslate"><span class="pre">MSM.linear</span></code> holds <code class="docutils literal notranslate"><span class="pre">None</span></code>, so <code class="docutils literal notranslate"><span class="pre">replace</span></code> refuses a new design that has no <code class="docutils literal notranslate"><span class="pre">design_kind</span></code>. The test
+<code class="docutils literal notranslate"><span class="pre">test_replacing_the_shorthand_design_drops_its_declaration</span></code> pins this.</p>
+<p>A weight computed from the sample and declared <code class="docutils literal notranslate"><span class="pre">&quot;known&quot;</span></code> still fits, because the declaration is
+your statement. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_msm_projection_weights.py</span></code> measures the cost on an exact law, with
+the arm share as the weight. The reported curve is the efficient influence function of the
+fixed-weight coefficient. The table gives its standard error over that of the estimated-weight
+coefficient. <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/4ce96cda2bda93ba9233026977e3ff63ea3e0003/docs/roadmap.md#rm13-estimated-msm-projection-weights">RM13</a> records the defect.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>coefficient</p></th>
+<th class="head"><p>standard-error ratio</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">msm[W]</span></code></p></td>
+<td><p>0.742</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">msm[(intercept)]</span></code></p></td>
+<td><p>0.913</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">msm[a]</span></code></p></td>
+<td><p>1.000, because the share term vanishes for this coefficient on this design</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A design computed from the sample and declared <code class="docutils literal notranslate"><span class="pre">&quot;known&quot;</span></code> also still fits.
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_msm_design_declaration.py</span></code> measures the cost on an exact law with the design
+<span class="math notranslate nohighlight">\([1, a, W-c]\)</span>. Here <span class="math notranslate nohighlight">\(c\)</span> is the sample mean of <span class="math notranslate nohighlight">\(W\)</span>, which is 0.7. The reported curve is the efficient
+influence function of the fixed-centre coefficient. The table gives its standard error over that of
+the estimated-centre coefficient. <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/4ce96cda2bda93ba9233026977e3ff63ea3e0003/docs/roadmap.md#rm27-declared-msm-design-functions">RM27</a> records
+the defect.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>coefficient</p></th>
+<th class="head"><p>standard-error ratio</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">msm[(intercept)]</span></code></p></td>
+<td><p>0.893</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">msm[a]</span></code></p></td>
+<td><p>1.000, because the centre term moves only the intercept</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">msm[W]</span></code></p></td>
+<td><p>1.000, because the centre term moves only the intercept</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The omitted term is <span class="math notranslate nohighlight">\(\beta_W(W-c)\)</span> in the intercept curve. It changes the variance of the intercept
+by <span class="math notranslate nohighlight">\(\beta_W^2\,\mathrm{Var}(W)+2\beta_W\,\mathrm{Cov}(D,W)\)</span>, where <span class="math notranslate nohighlight">\(D\)</span> is the reported curve. That
+change can have either sign, and it vanishes at <span class="math notranslate nohighlight">\(\beta_W=0\)</span>. The class
+<code class="docutils literal notranslate"><span class="pre">TestAKnownDesignKeepsItsInterval</span></code> fits two controls, a design with the fixed centre 0.7 and
+<code class="docutils literal notranslate"><span class="pre">MSM.linear</span></code>. Both keep their intervals. The code cannot detect the false <code class="docutils literal notranslate"><span class="pre">&quot;known&quot;</span></code> declaration: the
+fixed-centre curve and the witness curve are bitwise equal.</p>
+<p>A one-shot non-identity-link fit is also refused. The derivative of the inverse link depends on the
+coefficient, so a single pass would report a standard error for an equation it did not solve. The
+link is supported. What is refused is skipping the alternation it needs.</p>
+</section>
+</section>
+<section id="validation-issues-special-to-this-method">
+<h2>Validation issues special to this method<a class="headerlink" href="#validation-issues-special-to-this-method" title="Link to this heading">#</a></h2>
+<p><strong>A saturated oracle proves nothing about a projection.</strong> A saturated working model <em>fits</em>, which
+is exactly what a projection does not promise. A check against the per-arm means therefore cannot
+see a component that vanishes when the model fits, such as the projection weight or a link’s
+curvature term. The oracle’s working model is therefore deliberately <strong>not</strong> saturated: three
+coefficients against six covariate-and-arm cells at one node, and three coefficients against twelve
+regimen cells longitudinally. Both choices are asserted on the law itself, so they are shown to be
+load-bearing rather than claimed to be.</p>
+<p><strong>Uniform weights are equally disqualifying.</strong> With a constant weight the design is orthogonal and
+the coefficient collapses to the marginal ATE <em>identically</em>, so code that reported the ATE under
+the name of an MSM coefficient would pass every check. The oracle’s weights are deliberately not
+uniform.</p>
+<p><strong>A comparison is not analytic.</strong> Under a link the oracle solves its own normal equations by a
+<em>fixed</em> number of Newton steps with no convergence test, because a functional that branched on a
+convergence test could not be differentiated by a complex step at all. A separate check requires
+that doubling the step count moves neither the value nor the curve.</p>
+<p><strong>Coefficient parity with R <code class="docutils literal notranslate"><span class="pre">ltmleMSM</span></code> is not an acceptance check.</strong> That package uses a
+quasibinomial working-model projection. <code class="docutils literal notranslate"><span class="pre">cleverly</span></code> declares an outcome-scale weighted least-squares
+projection. Raw coefficient parity would compare different estimands.</p>
+<p><strong>Seven mutations were applied to the longitudinal projection and the tests watched.</strong> Three passed
+on the first try and exposed real gaps. That is why deliberate mutation is part of the development
+guidance rather than an optional extra.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>where to read the evidence</p></th>
+<th class="head"><p>what is there</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="evidence.html#the-table"><span class="std std-ref">the <code class="docutils literal notranslate"><span class="pre">msm</span></code> row</span></a></p></td>
+<td><p>the Gateaux comparison, the nonzero remainder, the saturated reduction, the link-specific submodel tests, and the continuous-dose density-ratio scores</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="evidence.html#longitudinal-estimands-outside-the-target-registry"><span class="std std-ref">working model over regimen and horizon cells</span></a></p></td>
+<td><p>the non-saturated, nonuniform projection law, the exact pooled-design and loss-weight checks, and the rank-refusal tests</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="method-evidence/point-treatment-msm-projection.html"><span class="std std-doc">point-treatment repeated-sampling study</span></a></p></td>
+<td><p>truth, R <code class="docutils literal notranslate"><span class="pre">tmle3</span></code> agreement, coefficient efficiency, robustness, targeting, and a load-bearing projection-measure control</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="method-evidence/ordinary-longitudinal-msm-projection.html"><span class="std std-doc">ordinary longitudinal repeated-sampling study</span></a></p></td>
+<td><p>projected joint R <code class="docutils literal notranslate"><span class="pre">ltmle</span></code> curves, longitudinal robustness, coefficient efficiency, targeting, and the projection-measure control</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="method-evidence/cross-fitted-longitudinal-msm-projection.html"><span class="std std-doc">cross-fitted longitudinal repeated-sampling study</span></a></p></td>
+<td><p>projected joint cross-fitted R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> curves, the same families at five folds, logit-link calibration, a fully grown tree pair, and a simultaneous band</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The registered rows cover fixed projections. In sample they cover the identity link. Under
+cross-fitting they cover the identity link and the calibration of a logit link. The continuous-dose
+test still uses a linear truth, and a nonlinear continuous-dose Gateaux oracle remains absent.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="longitudinal-tmle.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Longitudinal TMLE</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="scope-and-refusals.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Scope and refusals</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-this-solves">What this solves</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-algorithm-as-implemented">The algorithm as implemented</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#under-a-link">Under a link</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-longitudinal-projection">The longitudinal projection</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variations">Variations</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#baseline-strata">Baseline strata</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validation-issues-special-to-this-method">Validation issues special to this method</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/esbraun/cleverly-tmle/edit/main/docs/technical-reference/msm-projections.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/technical-reference/msm-projections.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

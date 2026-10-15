@@ -1,0 +1,6 @@
+﻿cleverly.interventions.check\_incremental\_support
+==================================================
+
+.. currentmodule:: cleverly.interventions
+
+.. autofunction:: check_incremental_support

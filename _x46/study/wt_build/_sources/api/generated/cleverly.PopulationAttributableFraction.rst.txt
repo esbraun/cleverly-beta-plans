@@ -1,0 +1,36 @@
+﻿cleverly.PopulationAttributableFraction
+=======================================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: PopulationAttributableFraction
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: PopulationAttributableFraction.definition
+
+
+
+
+.. autoattribute:: PopulationAttributableFraction.name
+
+
+
+
+.. autoattribute:: PopulationAttributableFraction.reference
+
+
+

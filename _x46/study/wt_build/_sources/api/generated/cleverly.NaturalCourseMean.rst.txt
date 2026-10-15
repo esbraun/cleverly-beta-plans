@@ -1,0 +1,31 @@
+﻿cleverly.NaturalCourseMean
+==========================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: NaturalCourseMean
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: NaturalCourseMean.definition
+
+
+
+
+.. autoattribute:: NaturalCourseMean.name
+
+
+

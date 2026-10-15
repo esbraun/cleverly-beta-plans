@@ -1,0 +1,828 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Methods, learners, and cross-fitting &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'user-guide/methods-learners';</script>
+    <script src="../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/user-guide/methods-learners.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Results, inference, and assessment" href="results-assessment.html" />
+    <link rel="prev" title="Estimands and interventions" href="estimands.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="data-design.html">Data and study design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="estimands.html">Estimands and interventions</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Methods, learners, and cross-fitting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="results-assessment.html">Results, inference, and assessment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="longitudinal.html">Longitudinal treatment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="capabilities.html">Capabilities and refusals</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Methods, learners, and cross-fitting</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="methods-learners-and-cross-fitting">
+<h1>Methods, learners, and cross-fitting<a class="headerlink" href="#methods-learners-and-cross-fitting" title="Link to this heading">#</a></h1>
+<section id="method-presets">
+<h2>Method presets<a class="headerlink" href="#method-presets" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">&quot;tmle&quot;</span></code> is the ordinary default. <code class="docutils literal notranslate"><span class="pre">CollaborativeTMLEMethod</span></code> and <code class="docutils literal notranslate"><span class="pre">DRTMLEMethod</span></code> select compatible
+estimator variants; they do not change the causal question.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearRegression</span><span class="p">,</span> <span class="n">LogisticRegression</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">cleverly</span><span class="w"> </span><span class="kn">import</span> <span class="n">CollaborativeTMLEMethod</span><span class="p">,</span> <span class="n">DRTMLEMethod</span><span class="p">,</span> <span class="n">ModelSpec</span>
+
+<span class="n">parametric</span> <span class="o">=</span> <span class="n">ModelSpec</span><span class="p">(</span>
+    <span class="n">outcome_learner</span><span class="o">=</span><span class="n">LinearRegression</span><span class="p">(),</span>
+    <span class="n">treatment_learner</span><span class="o">=</span><span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">),</span>
+<span class="p">)</span>
+
+<span class="n">collaborative</span> <span class="o">=</span> <span class="n">effect</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span>
+    <span class="n">method</span><span class="o">=</span><span class="n">CollaborativeTMLEMethod</span><span class="p">(</span><span class="n">models</span><span class="o">=</span><span class="n">parametric</span><span class="p">,</span> <span class="n">strategy</span><span class="o">=</span><span class="s2">"greedy"</span><span class="p">),</span>
+    <span class="n">random_state</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">doubly_robust</span> <span class="o">=</span> <span class="n">effect</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span>
+    <span class="n">method</span><span class="o">=</span><span class="n">DRTMLEMethod</span><span class="p">(</span><span class="n">models</span><span class="o">=</span><span class="n">parametric</span><span class="p">),</span>
+    <span class="n">random_state</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Call <code class="docutils literal notranslate"><span class="pre">effect.available_methods()</span></code> before fitting when method availability matters. An unavailable
+method comes with a capability reason.</p>
+<p><code class="docutils literal notranslate"><span class="pre">SDRMethod</span></code> selects the sequentially doubly robust estimator for a longitudinal functional. A
+point-treatment functional lists it as unavailable. The estimator fits no fluctuation, so it
+refuses a non-default <code class="docutils literal notranslate"><span class="pre">submodel_alpha</span></code>, <code class="docutils literal notranslate"><span class="pre">max_iter</span></code> or <code class="docutils literal notranslate"><span class="pre">tol</span></code>. Its <code class="docutils literal notranslate"><span class="pre">pseudo_learner</span></code> fits a
+transform that can leave <span class="math notranslate nohighlight">\([0, 1]\)</span>, so give it a learner of a real-valued target, such as
+<code class="docutils literal notranslate"><span class="pre">LinearRegression()</span></code>. The default is a regression Super Learner with no clip.
+<a class="reference internal" href="../technical-reference/longitudinal-tmle.html#the-sequentially-doubly-robust-estimator"><span class="std std-ref">The sequentially doubly robust estimator</span></a>
+states its contract.</p>
+<p><code class="docutils literal notranslate"><span class="pre">IPSIMethod</span></code> selects the incremental estimator of Kennedy (2019) for <code class="docutils literal notranslate"><span class="pre">IncrementalMean</span></code> or
+<code class="docutils literal notranslate"><span class="pre">IncrementalEffect</span></code> on a longitudinal design. A point-treatment functional lists it as
+unavailable. It fits no fluctuation either, so it refuses the same three settings. At a tilt
+node the treatment mechanism defines the plan, and the estimator is not doubly robust. Give
+<code class="docutils literal notranslate"><span class="pre">treatment_learner</span></code> a learner that can fit the mechanism at every node.
+<a class="reference internal" href="../technical-reference/longitudinal-tmle.html#incremental-interventions-over-time"><span class="std std-ref">Incremental interventions over time</span></a> states
+its contract.</p>
+<p>The collaborative fit above reports no confidence interval, no p-value, and no standard error. The
+<code class="docutils literal notranslate"><span class="pre">&quot;greedy&quot;</span></code> strategy is the default. <code class="docutils literal notranslate"><span class="pre">&quot;ordered&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;discrete&quot;</span></code>, and <code class="docutils literal notranslate"><span class="pre">&quot;oat&quot;</span></code> refuse the same three
+accessors. Each estimate keeps <code class="docutils literal notranslate"><span class="pre">plugin_std_error</span></code> and <code class="docutils literal notranslate"><span class="pre">plugin_interval</span></code> as a diagnostic. For an
+interval, use <code class="docutils literal notranslate"><span class="pre">TMLEMethod</span></code>. <a class="reference internal" href="../technical-reference/collaborative-tmle.html"><span class="std std-doc">Collaborative TMLE</span></a>
+gives the reason for each strategy.</p>
+<p>Both variants are named here with a parametric learner on purpose. Neither fits a fixed number of
+nuisance models: collaborative TMLE fits one per candidate along its selection path, and DR-TMLE
+re-fits its reduced regressions on every round of the alternation that solves its extra score
+equations, because those regressions are regressions <em>on</em> the current targeted pair. Each of those
+fits is then multiplied by the cross-fitting folds and again by the learner library. Leaving both
+at the default library is the difference between seconds and hours on the same data, so decide the
+learner deliberately for these two rather than inheriting it.</p>
+</section>
+<section id="immutable-configuration">
+<h2>Immutable configuration<a class="headerlink" href="#immutable-configuration" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cleverly</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrossFitting</span><span class="p">,</span> <span class="n">Inference</span><span class="p">,</span> <span class="n">ModelSpec</span><span class="p">,</span> <span class="n">Runtime</span><span class="p">,</span> <span class="n">TMLEMethod</span><span class="p">,</span> <span class="n">Targeting</span>
+
+<span class="n">method</span> <span class="o">=</span> <span class="n">TMLEMethod</span><span class="p">(</span>
+    <span class="n">models</span><span class="o">=</span><span class="n">ModelSpec</span><span class="p">(</span>
+        <span class="n">outcome_learner</span><span class="o">=</span><span class="n">LinearRegression</span><span class="p">(),</span>
+        <span class="n">treatment_learner</span><span class="o">=</span><span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">),</span>
+    <span class="p">),</span>
+    <span class="n">cross_fitting</span><span class="o">=</span><span class="n">CrossFitting</span><span class="p">(</span><span class="n">n_folds</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">learner_folds</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">repeats</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+    <span class="n">targeting</span><span class="o">=</span><span class="n">Targeting</span><span class="p">(</span><span class="n">g_bounds</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span> <span class="n">algorithm</span><span class="o">=</span><span class="s2">"iterative"</span><span class="p">),</span>
+    <span class="n">inference</span><span class="o">=</span><span class="n">Inference</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">simultaneous</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+    <span class="n">runtime</span><span class="o">=</span><span class="n">Runtime</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">n_jobs</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">effect</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Keyword shortcuts such as <code class="docutils literal notranslate"><span class="pre">n_folds=</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha=</span></code>, and <code class="docutils literal notranslate"><span class="pre">random_state=</span></code> normalize into these same
+groups. A method object makes the normalized configuration serializable and reviewable.</p>
+<p>This example fits a binary outcome, so its <code class="docutils literal notranslate"><span class="pre">Targeting</span></code> declares no <code class="docutils literal notranslate"><span class="pre">q_bounds</span></code>. Read <a class="reference internal" href="#two-fold-layers">Two fold layers</a> below before you copy the shape onto a continuous
+outcome, which needs its support declared there.</p>
+</section>
+<section id="learner-choices">
+<h2>Learner choices<a class="headerlink" href="#learner-choices" title="Link to this heading">#</a></h2>
+<p>Every nuisance slot takes an sklearn-compatible estimator object. Strings such as <code class="docutils literal notranslate"><span class="pre">&quot;glm&quot;</span></code> and
+<code class="docutils literal notranslate"><span class="pre">&quot;default&quot;</span></code> are rejected so the configuration always identifies the actual model being fitted.</p>
+<p>When learners are omitted, cleverly constructs a task-appropriate <code class="docutils literal notranslate"><span class="pre">SuperLearner</span></code> over three
+concrete sklearn candidates: histogram gradient boosting, a random forest, and lasso (<code class="docutils literal notranslate"><span class="pre">LassoCV</span></code>
+for a mean regression or L1 logistic cross-validation for a probability). No optional model
+package is imported. Install XGBoost or LightGBM yourself and pass its estimator object when that
+is the model you want.</p>
+<p>Construct an ensemble explicitly by passing model objects, optionally paired with report names:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">HistGradientBoostingRegressor</span><span class="p">,</span> <span class="n">RandomForestRegressor</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">cleverly</span><span class="w"> </span><span class="kn">import</span> <span class="n">SuperLearner</span>
+
+<span class="n">outcome_model</span> <span class="o">=</span> <span class="n">SuperLearner</span><span class="p">(</span>
+    <span class="n">library</span><span class="o">=</span><span class="p">[</span>
+        <span class="p">(</span><span class="s2">"boost"</span><span class="p">,</span> <span class="n">HistGradientBoostingRegressor</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">3</span><span class="p">)),</span>
+        <span class="p">(</span><span class="s2">"forest"</span><span class="p">,</span> <span class="n">RandomForestRegressor</span><span class="p">(</span><span class="n">n_jobs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">3</span><span class="p">)),</span>
+        <span class="p">(</span><span class="s2">"linear"</span><span class="p">,</span> <span class="n">LinearRegression</span><span class="p">()),</span>
+    <span class="p">],</span>
+    <span class="n">n_folds</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">random_state</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>The estimator clones each candidate before fitting. The objects supplied by the caller therefore
+remain unfitted and can be reused in another method configuration.</p>
+<p>Library size multiplies with both fold layers below, so it is the first thing to reach for when a
+fit is slower than expected.</p>
+<p>Outcome regressions need predictions on the outcome’s mean scale. Binary treatment and censoring
+mechanisms need probability predictions. Continuous treatment policies use a conditional density
+model. <code class="docutils literal notranslate"><span class="pre">cleverly</span></code> validates learner task compatibility and sample-weight support.</p>
+</section>
+<section id="two-fold-layers">
+<h2>Two fold layers<a class="headerlink" href="#two-fold-layers" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">n_folds</span></code> defines the outer cross-fitting split used to keep each observation out of the nuisance
+fit that predicts it. Default 10.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">learner_folds</span></code> defines internal model-selection folds for learners such as a Super Learner.
+Default 5.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">repeats</span></code> repeats the outer split and reports the median of the draws. Default 1. The value must
+be at least 1, and a value above 1 requires <code class="docutils literal notranslate"><span class="pre">enabled=True</span></code>. A repeated point-treatment fit
+refuses a simultaneous band, because the band needs the joint influence curves of one draw. Pass
+<code class="docutils literal notranslate"><span class="pre">simultaneous=False</span></code> to a repeated point-treatment fit. A longitudinal fit accepts <code class="docutils literal notranslate"><span class="pre">repeats</span></code> and
+builds the band from every draw, as
+<a class="reference internal" href="../technical-reference/longitudinal-tmle.html#repeated-fold-draws"><span class="std std-ref">repeated fold draws</span></a> states.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">enabled=False</span></code> sets a one-fold analysis with no cross-fitting.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stratify_by=&quot;none&quot;</span></code> draws unstratified folds, so the split reads neither the treatment nor the
+outcome. This is the default, and it is the only policy a fit that draws a split accepts.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stratify_by=&quot;treatment&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">stratify_by=&quot;treatment+outcome&quot;</span></code> are refused when the fit draws
+folds. A selector-based collaborative fit refuses them at every setting, because its search draws
+selection folds without cross-fitting. In-sample outcome-adaptive C-TMLE draws no selection folds
+and accepts an unused policy.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">CrossFitting</span></code> raises <code class="docutils literal notranslate"><span class="pre">MethodConfigurationError</span></code> when you construct a declaration its own checks
+refuse. Four inputs earn one: <code class="docutils literal notranslate"><span class="pre">repeats</span></code> below 1, <code class="docutils literal notranslate"><span class="pre">repeats</span></code> above 1 with <code class="docutils literal notranslate"><span class="pre">enabled=False</span></code>,
+<code class="docutils literal notranslate"><span class="pre">enabled=True</span></code> with fewer than two folds, and a <code class="docutils literal notranslate"><span class="pre">stratify_by</span></code> above. The engine raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>
+with the same reason. <a class="reference internal" href="../technical-reference/cv-tmle.html#fold-and-outcome-scale-rules"><span class="std std-ref">Fold and outcome-scale rules</span></a>
+gives every message and the audit behind it.</p>
+<p>A cross-fitted fit of a continuous outcome needs a declared <code class="docutils literal notranslate"><span class="pre">Targeting(q_bounds=(lower,</span> <span class="pre">upper))</span></code>
+equal to the outcome’s known support. With <code class="docutils literal notranslate"><span class="pre">q_bounds=None</span></code> the scale would come from every observed
+outcome, held-out rows included. The fit is refused before any learner. Declare the support, or fit
+in sample with <code class="docutils literal notranslate"><span class="pre">CrossFitting(enabled=False)</span></code>. Never read the interval off the sample.</p>
+<p>Because the split reads no treatment, it cannot keep a rare arm in every training complement. The
+fit checks the realized draw instead, before the first learner. Each arm must appear in at least
+two independent units, which are rows for iid data and <em>clusters</em> under <code class="docutils literal notranslate"><span class="pre">id=</span></code>. Each training
+complement must hold every arm, and both observed outcome classes of a binary outcome. A package
+classification <code class="docutils literal notranslate"><span class="pre">SuperLearner</span></code> needs two rows of each class of its target in each complement, which
+the default library makes the common case.</p>
+<p>None of these refusals names a redraw. The remedy is <code class="docutils literal notranslate"><span class="pre">CrossFitting(enabled=False)</span></code>, or more
+observations at the rare level.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>missing-outcome fit</p></th>
+<th class="head"><p>what it needs beyond the rules above</p></th>
+<th class="head"><p>contract table</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>binary <code class="docutils literal notranslate"><span class="pre">NaturalCourseMean</span></code>, stacked</p></td>
+<td><p>a binary outcome, pooled targeting, and one repeat</p></td>
+<td><p><a class="reference internal" href="../technical-reference/scope-and-refusals.html#missing-outcome-natural-course-contracts"><span class="std std-ref">natural-course contracts</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>arm-indexed means and contrasts, cross-fitted</p></td>
+<td><p>ordinary TMLE, and no <code class="docutils literal notranslate"><span class="pre">ATT</span></code> or <code class="docutils literal notranslate"><span class="pre">ATC</span></code> target</p></td>
+<td><p><a class="reference internal" href="../technical-reference/scope-and-refusals.html#missing-outcome-arm-indexed-contract"><span class="std std-ref">arm-indexed contract</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>arm-indexed means and contrasts, per-arm <code class="docutils literal notranslate"><span class="pre">CTMLE(strategy=&quot;oat&quot;)</span></code></p></td>
+<td><p>a respondent in each arm and stratum of each training complement, and a nonrespondent in each complement. The fit reports a point estimate only</p></td>
+<td><p><a class="reference internal" href="../technical-reference/collaborative-tmle.html#baseline-strata-and-missing-data-in-the-per-arm-design"><span class="std std-ref">per-arm design contract</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>shift, incremental, regime, MSM, and controlled-direct-effect targets, cross-fitted</p></td>
+<td><p>no contract. The fit refuses them before the first learner</p></td>
+<td><p><a class="reference internal" href="../technical-reference/scope-and-refusals.html#not-written-yet"><span class="std std-ref">not written yet</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>To fit any target in the table in sample, set <code class="docutils literal notranslate"><span class="pre">CrossFitting(enabled=False)</span></code>. One fold balances nothing, so
+the fold policy makes no difference there.</p>
+<p>The two layers multiply: one nuisance fit at the defaults is <code class="docutils literal notranslate"><span class="pre">10</span> <span class="pre">×</span> <span class="pre">5</span></code> model fits per library
+candidate, before an estimator variant multiplies it again. The examples in this documentation set
+<code class="docutils literal notranslate"><span class="pre">n_folds=5,</span> <span class="pre">learner_folds=3</span></code> to stay quick to run, which is not a recommendation for an analysis.</p>
+<p>Keep all rows from one declared cluster in the same fold. A grouped draw does that by permuting the
+distinct cluster labels and cutting them into near-equal parts. Ordinary TMLE, DR-TMLE and
+longitudinal TMLE accept <code class="docutils literal notranslate"><span class="pre">id=</span></code> under cross-fitting. C-TMLE refuses <code class="docutils literal notranslate"><span class="pre">id=</span></code> at every setting.
+Cross-fitting reduces empirical-process bias. It does not establish positivity, correct
+identification, or nuisance consistency.</p>
+<p>Four fold declarations are refused by name. A blocked temporal split needs a row-level time
+ordering that no design role carries. A rolling-origin split nests its training sets, so no single
+fold holds out each row, and <code class="docutils literal notranslate"><span class="pre">Folds</span></code> stores exactly one fold per row. The rolling-origin refusal
+would survive a time index; it asks for a different storage contract. The two stratified policies
+are refused for a third reason, which the fold and outcome-scale rules give.</p>
+</section>
+<section id="reuse-an-outer-split">
+<h2>Reuse an outer split<a class="headerlink" href="#reuse-an-outer-split" title="Link to this heading">#</a></h2>
+<p>Every point-treatment result records its realized outer folds as an immutable <code class="docutils literal notranslate"><span class="pre">split_plan</span></code>. Most
+point-treatment methods accept that plan to compare methods on the same validation rows.</p>
+<p>A fit accepts a plan only when the plan records how <code class="docutils literal notranslate"><span class="pre">random_partition</span></code> drew each repeat. Before
+the first learner runs, the fit draws each repeat again from that record and compares the labels.
+A plan whose labels no recorded draw produces could have been chosen by reading the outcome, and
+the fit refuses it. Two plans carry the record: the plan <code class="docutils literal notranslate"><span class="pre">SplitPlan.from_folds</span></code> copies off
+<code class="docutils literal notranslate"><span class="pre">random_partition</span></code> draws, and <code class="docutils literal notranslate"><span class="pre">result.split_plan</span></code> from a cross-fitted fit. A plan you build from
+labels alone carries no record, and neither does the one-fold plan of an in-sample fit.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cleverly</span><span class="w"> </span><span class="kn">import</span> <span class="n">SplitPlan</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">cleverly.learners</span><span class="w"> </span><span class="kn">import</span> <span class="n">random_partition</span>
+
+<span class="n">plan</span> <span class="o">=</span> <span class="n">SplitPlan</span><span class="o">.</span><span class="n">from_folds</span><span class="p">([</span><span class="n">random_partition</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">n</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">3</span><span class="p">)])</span>
+<span class="n">reused_method</span> <span class="o">=</span> <span class="n">TMLEMethod</span><span class="p">(</span>
+    <span class="n">models</span><span class="o">=</span><span class="n">method</span><span class="o">.</span><span class="n">models</span><span class="p">,</span>
+    <span class="n">cross_fitting</span><span class="o">=</span><span class="n">CrossFitting</span><span class="p">(</span>
+        <span class="n">n_folds</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+        <span class="n">learner_folds</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+        <span class="n">repeats</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+        <span class="n">split_plan</span><span class="o">=</span><span class="n">plan</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="n">targeting</span><span class="o">=</span><span class="n">method</span><span class="o">.</span><span class="n">targeting</span><span class="p">,</span>
+    <span class="n">inference</span><span class="o">=</span><span class="n">method</span><span class="o">.</span><span class="n">inference</span><span class="p">,</span>
+    <span class="n">runtime</span><span class="o">=</span><span class="n">method</span><span class="o">.</span><span class="n">runtime</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">reused_result</span> <span class="o">=</span> <span class="n">effect</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="n">reused_method</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">reused_result</span><span class="o">.</span><span class="n">provenance</span><span class="o">.</span><span class="n">fold_fingerprint</span> <span class="o">==</span> <span class="n">plan</span><span class="o">.</span><span class="n">fingerprint</span>
+</pre></div>
+</div>
+<p>Set <code class="docutils literal notranslate"><span class="pre">repeats</span></code> to the repeat count the plan records. Set <code class="docutils literal notranslate"><span class="pre">n_folds</span></code> to the count the plan was
+declared under, which can exceed the plan’s own fold count when the data capped it. A declaration
+the plan cannot serve raises <code class="docutils literal notranslate"><span class="pre">MethodConfigurationError</span></code> instead of changing the plan.</p>
+<p>A plan read off a result is bound to the rows that produced it, by position. Reuse it on those
+rows, in that order. Call <code class="docutils literal notranslate"><span class="pre">plan.unbound()</span></code> to reuse the labels on other rows deliberately. The
+method keeps the generator record and drops the binding.</p>
+<p>The two stacked missing-outcome contracts do not accept <code class="docutils literal notranslate"><span class="pre">split_plan=</span></code>. They cover the binary
+<code class="docutils literal notranslate"><span class="pre">NaturalCourseMean</span></code> and the cross-fitted arm-indexed means and contrasts. Each audited contract
+covers package-generated near-balanced folds only. The result still records the realized plan for
+provenance. The
+<a class="reference internal" href="../technical-reference/scope-and-refusals.html#missing-outcome-natural-course-contracts"><span class="std std-ref">natural-course table</span></a>
+and the
+<a class="reference internal" href="../technical-reference/scope-and-refusals.html#missing-outcome-arm-indexed-contract"><span class="std std-ref">arm-indexed table</span></a>
+list the other refusals.</p>
+<p><a class="reference internal" href="../technical-reference/cv-tmle.html#reusable-outer-split-plans"><span class="std std-ref">Reusable outer split plans</span></a> states
+the whole contract: the counts, the row binding, what validation checks, and every refusal.</p>
+</section>
+<section id="targeting-and-bounds">
+<h2>Targeting and bounds<a class="headerlink" href="#targeting-and-bounds" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">g_bounds=&quot;auto&quot;</span></code> chooses target-aware treatment-mechanism truncation. The bound changes the
+finite-sample estimating procedure and should be reported with support diagnostics. The logistic
+submodel bound, <code class="docutils literal notranslate"><span class="pre">submodel_alpha</span></code>, is separate from the confidence interval’s <code class="docutils literal notranslate"><span class="pre">alpha</span></code>.</p>
+<p>Unknown settings and settings an engine cannot use raise <code class="docutils literal notranslate"><span class="pre">MethodConfigurationError</span></code> before fitting
+rather than being ignored. A longitudinal fit refuses a point-only control such as
+<code class="docutils literal notranslate"><span class="pre">targeting_scheme=</span></code> instead of accepting it and discarding it.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="estimands.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Estimands and interventions</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="results-assessment.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Results, inference, and assessment</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#method-presets">Method presets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#immutable-configuration">Immutable configuration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#learner-choices">Learner choices</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-fold-layers">Two fold layers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reuse-an-outer-split">Reuse an outer split</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#targeting-and-bounds">Targeting and bounds</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/esbraun/cleverly-tmle/edit/main/docs/user-guide/methods-learners.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/user-guide/methods-learners.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

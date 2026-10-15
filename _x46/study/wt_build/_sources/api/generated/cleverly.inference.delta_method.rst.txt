@@ -1,0 +1,6 @@
+﻿cleverly.inference.delta\_method
+================================
+
+.. currentmodule:: cleverly.inference
+
+.. autofunction:: delta_method

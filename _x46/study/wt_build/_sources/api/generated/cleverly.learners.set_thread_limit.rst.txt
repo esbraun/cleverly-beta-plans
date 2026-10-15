@@ -1,0 +1,6 @@
+﻿cleverly.learners.set\_thread\_limit
+====================================
+
+.. currentmodule:: cleverly.learners
+
+.. autofunction:: set_thread_limit

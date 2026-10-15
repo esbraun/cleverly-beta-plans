@@ -1,0 +1,6 @@
+﻿cleverly.ConvergenceWarning
+===========================
+
+.. currentmodule:: cleverly
+
+.. autoexception:: ConvergenceWarning

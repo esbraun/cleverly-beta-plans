@@ -1,0 +1,6 @@
+﻿cleverly.learners.random\_partition
+===================================
+
+.. currentmodule:: cleverly.learners
+
+.. autofunction:: random_partition

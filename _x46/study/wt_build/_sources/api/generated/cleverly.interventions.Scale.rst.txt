@@ -1,0 +1,41 @@
+﻿cleverly.interventions.Scale
+============================
+
+.. currentmodule:: cleverly.interventions
+
+.. autoclass:: Scale
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: Scale.apply
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: Scale.name
+
+
+
+
+.. autoattribute:: Scale.factor
+
+
+
+
+.. autoattribute:: Scale.cap
+
+
+

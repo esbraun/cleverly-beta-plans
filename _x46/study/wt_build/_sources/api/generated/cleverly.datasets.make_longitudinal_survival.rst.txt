@@ -1,0 +1,6 @@
+﻿cleverly.datasets.make\_longitudinal\_survival
+==============================================
+
+.. currentmodule:: cleverly.datasets
+
+.. autofunction:: make_longitudinal_survival

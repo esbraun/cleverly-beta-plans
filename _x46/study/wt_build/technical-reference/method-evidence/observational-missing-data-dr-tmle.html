@@ -1,0 +1,1950 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Observational missing-data DR-TMLE &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'technical-reference/method-evidence/observational-missing-data-dr-tmle';</script>
+    <script src="../../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/technical-reference/method-evidence/observational-missing-data-dr-tmle.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Randomized multi-arm missing-outcome DR-TMLE" href="randomized-multi-arm-missing-outcome-dr-tmle.html" />
+    <link rel="prev" title="Randomized missing-outcome DR-TMLE" href="randomized-missing-outcome-dr-tmle.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Implementation validation studies</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="validation-grid.html">Implementation validation grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how-to-read.html">How to read these studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="red-cells.html">The red-cell ledger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="canonical-point-treatment-tmle.html">Canonical point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="weighted-point-treatment-tmle.html">Weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learned-weighted-point-treatment-tmle.html">Learned weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-multi-arm-tmle.html">Ordinary multi-arm TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stratified-point-treatment-tmle.html">Stratified point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stratified-incremental-msm.html">Stratified incremental MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stratified-msm-identity.html">Stratified identity-link MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stratified-dr-tmle.html">Stratified DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stacked-point-treatment-cv-tmle.html">Stacked point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clustered-point-treatment-cv-tmle.html">Clustered point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clustered-unequal-cv-tmle.html">Clustered point-treatment CV-TMLE at unequal cluster sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clustered-few-cluster-tmle.html">Clustered TMLE intervals on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clustered-cross-fitted-longitudinal-tmle.html">Clustered cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="few-cluster-cross-fitted-longitudinal-tmle.html">Cross-fitted clustered longitudinal TMLE on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fold-evaluated-point-treatment-cv-tmle.html">Fold-evaluated point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fold-targeted-point-treatment-cv-tmle.html">Fold-targeted point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="repeated-cross-fitting.html">Repeated point-treatment cross-fitted TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="repeated-cross-fitted-longitudinal.html">Repeated cross-fitted longitudinal TMLE, SDR and IPSI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="selector-based-point-treatment-c-tmle.html">Selector-based point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="selector-based-multi-arm-c-tmle.html">Selector-based multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome-adaptive-point-treatment-c-tmle.html">Outcome-adaptive point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome-adaptive-multi-arm-c-tmle.html">Outcome-adaptive multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html">Outcome-adaptive per-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html">Outcome-adaptive per-arm C-TMLE with strata and missing data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="canonical-dr-tmle.html">Canonical DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multi-arm-dr-tmle.html">Multi-arm DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-missing-outcome-tmle.html">Ordinary missing-outcome TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-missing-outcome-natural-course-tmle.html">Ordinary missing-outcome natural-course TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stacked-missing-outcome-natural-course-cvtmle.html">Stacked missing-outcome natural-course CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stacked-arm-indexed-missing-outcome-cvtmle.html">Stacked arm-indexed missing-outcome CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="missing-outcome-attributable-effects-tmle.html">Missing-outcome attributable-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="controlled-direct-effect-tmle.html">Ordinary controlled direct-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="randomized-missing-outcome-dr-tmle.html">Randomized missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Observational missing-data DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="randomized-multi-arm-missing-outcome-dr-tmle.html">Randomized multi-arm missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-treatment-msm-projection.html">Point-treatment MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deterministic-point-treatment-regimes.html">Deterministic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learned-rule-cvtmle.html">CV-TMLE of the fold-local learned-rule value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learned-rule-cvtmle-boundary.html">CV-TMLE of the fold-local learned-rule value at exceptional and weak-blip laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stochastic-point-treatment-regimes.html">Stochastic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="continuous-modified-treatment-policies.html">Continuous modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-modified-treatment-policies.html">Point modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="incremental-propensity-interventions.html">Incremental propensity interventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-end-of-study-longitudinal-tmle.html">Ordinary end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-weighted-end-of-study-longitudinal-tmle.html">Ordinary weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-categorical-longitudinal-tmle.html">Ordinary categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stochastic-categorical-longitudinal-tmle.html">Stochastic categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="longitudinal-modified-treatment-policies.html">Longitudinal modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sequentially-doubly-robust-estimation.html">Sequentially doubly robust estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-longitudinal-msm-projection.html">Ordinary longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-longitudinal-msm-projection.html">Cross-fitted longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-end-of-study-longitudinal-tmle.html">Cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-weighted-end-of-study-longitudinal-tmle.html">Cross-fitted weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-categorical-longitudinal-tmle.html">Cross-fitted categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-survival-curve-longitudinal-tmle.html">Ordinary survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-survival-curve-longitudinal-tmle.html">Cross-fitted survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-competing-risk-longitudinal-tmle.html">Ordinary competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-competing-risk-longitudinal-tmle.html">Cross-fitted competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-treatment-survival.html">Point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-point-treatment-survival.html">Cross-fitted point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-treatment-survival-policies.html">Point-treatment survival policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-treatment-mechanism.html">TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-mechanism-dr-tmle.html">DR-TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle-one-inconsistent-nuisance.html">DR-TMLE with one inconsistent nuisance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-node-mechanisms-ltmle.html">LTMLE on declared known node mechanisms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="omitted-variable-bound-standard-error.html">Omitted-variable bound standard error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration-slope-warning.html">Calibration-slope warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="default-simultaneous-bands.html">Default simultaneous bands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="full-refit-bootstrap-and-derived-contrasts.html">Full-refit bootstrap and derived contrasts</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence.html">What each estimand’s correctness rests on</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../validation-methods.html">Sensitivity and validation methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../inference.html">How every method reports uncertainty</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../point-treatment-tmle.html">Point-treatment TMLE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cv-tmle.html">CV-TMLE and cross-fitting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../collaborative-tmle.html">Collaborative TMLE</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../dr-tmle/index.html">DR-TMLE</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/supported-estimands.html">Supported estimands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/theorem.html">The theorem-backed contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/targeting.html">Targeting and cross-fitting, as implemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/nuisance-conditions.html">What the nuisances must satisfy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/diagnostics.html">Diagnostics to inspect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/validation-programme.html">What the validation programme established</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../longitudinal-tmle.html">Longitudinal TMLE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../msm-projections.html">Marginal structural model projections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scope-and-refusals.html">Scope and refusals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../natural-extension-verdicts.html">Natural-extension verdicts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hard-stop-review.html">Hard-stop review</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Technical reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Implementation validation studies</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Observational missing-data DR-TMLE</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="observational-missing-data-dr-tmle">
+<h1>Observational missing-data DR-TMLE<a class="headerlink" href="#observational-missing-data-dr-tmle" title="Link to this heading">#</a></h1>
+<p>This study tests the composite-indicator construction for an observational missing outcome
+and a missing treatment. The <a class="reference internal" href="../dr-tmle/theorem.html#observational-missing-data-the-composite-indicator"><span class="std std-ref">contract</span></a>
+gives the construction and its conditions. For arm <span class="math notranslate nohighlight">\(a\)</span> the fit targets
+<span class="math notranslate nohighlight">\(C_a = \Delta_A \Delta 1\{A = a\}\)</span> with the mechanism
+<span class="math notranslate nohighlight">\(g_{c,a}(W) = P(\Delta_A = 1 \mid W)\,g(a \mid \Delta_A = 1, W)\,\pi(a, W)\)</span>.</p>
+<p>The study has three scenarios. Each is a law of <code class="docutils literal notranslate"><span class="pre">tests/studies/mar_arm_indexed_laws.py</span></code>, with
+every table indexed by the three levels of <span class="math notranslate nohighlight">\(W\)</span> and the arms.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>scenario</p></th>
+<th class="head"><p>arms</p></th>
+<th class="head"><p>missing</p></th>
+<th class="head"><p>smallest composite <span class="math notranslate nohighlight">\(g_{c,a}\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">binary_observational_mar</span></code></p></td>
+<td><p>2</p></td>
+<td><p>the outcome</p></td>
+<td><p>0.12</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">binary_mar_outcome_and_treatment</span></code></p></td>
+<td><p>2</p></td>
+<td><p>the outcome and the treatment</p></td>
+<td><p>0.0825</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">three_arm_mar_outcome_and_treatment</span></code></p></td>
+<td><p>3</p></td>
+<td><p>the outcome and the treatment</p></td>
+<td><p>0.07</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The treatment is observational in each scenario. The fit estimates the treatment mechanism and
+receives no known probabilities. In the two missing-treatment scenarios the recording of the
+treatment depends on the treatment, so <span class="math notranslate nohighlight">\(P(A = a \mid W)\)</span> is not identified.</p>
+<p>The comparator is R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> 1.1.2 at pinned commit
+<a class="reference external" href="https://github.com/benkeser/drtmle/tree/538a3a264c1ca984b6d88978ca7f96165f43152c"><code class="docutils literal notranslate"><span class="pre">538a3a2</span></code></a>.
+It implements the same construction. An <code class="docutils literal notranslate"><span class="pre">NA</span></code> treatment gives <code class="docutils literal notranslate"><span class="pre">DeltaA</span> <span class="pre">=</span> <span class="pre">0</span></code>, and its fluctuation
+indicator is <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">==</span> <span class="pre">a</span> <span class="pre">&amp;</span> <span class="pre">DeltaA</span> <span class="pre">==</span> <span class="pre">1</span> <span class="pre">&amp;</span> <span class="pre">DeltaY</span> <span class="pre">==</span> <span class="pre">1</span></code>. The runner passes the oracle outcome
+regressions and the oracle composite mechanism, so <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> skips <code class="docutils literal notranslate"><span class="pre">estimateG</span></code>. <code class="docutils literal notranslate"><span class="pre">out$drtmle</span></code> pairs
+with the composite DR-TMLE. <code class="docutils literal notranslate"><span class="pre">out$tmle</span></code> is one logistic fluctuation along <span class="math notranslate nohighlight">\(C_a / g_{c,a}\)</span>, which on
+a binary outcome is the fit the composite TMLE reaches. It pairs with the composite TMLE under
+<code class="docutils literal notranslate"><span class="pre">tmle_ate</span></code> and <code class="docutils literal notranslate"><span class="pre">tmle_ate_mid</span></code>.</p>
+<section id="accuracy-against-known-truth">
+<h2>Accuracy against known truth<a class="headerlink" href="#accuracy-against-known-truth" title="Link to this heading">#</a></h2>
+<!-- generated: accuracy -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>law</p></th>
+<th class="head"><p>estimand</p></th>
+<th class="head"><p>what was tested</p></th>
+<th class="head"><p>implementation</p></th>
+<th class="head"><p>bias (99% interval)</p></th>
+<th class="head"><p>coverage</p></th>
+<th class="head"><p>SE ratio</p></th>
+<th class="head"><p>result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate</span></code></p></td>
+<td><p>average treatment effect</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> composite-indicator missing-data DR-TMLE</p></td>
+<td><p>-0.0039 to 0.0036</p></td>
+<td><p>0.9400</p></td>
+<td><p>0.9831</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1: two-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate</span></code></p></td>
+<td><p>average treatment effect</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> with an NA treatment and a missing outcome</p></td>
+<td><p>-0.0039 to 0.0036</p></td>
+<td><p>0.9387</p></td>
+<td><p>0.9827</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey0</span></code></p></td>
+<td><p>counterfactual mean under no treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> composite-indicator missing-data DR-TMLE</p></td>
+<td><p>-0.0027 to 0.0029</p></td>
+<td><p>0.9325</p></td>
+<td><p>0.9829</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1: two-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey0</span></code></p></td>
+<td><p>counterfactual mean under no treatment</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> with an NA treatment and a missing outcome</p></td>
+<td><p>-0.0027 to 0.0029</p></td>
+<td><p>0.9363</p></td>
+<td><p>0.9829</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey1</span></code></p></td>
+<td><p>counterfactual mean under treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> composite-indicator missing-data DR-TMLE</p></td>
+<td><p>-0.0025 to 0.0023</p></td>
+<td><p>0.9513</p></td>
+<td><p>1.0149</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1: two-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey1</span></code></p></td>
+<td><p>counterfactual mean under treatment</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> with an NA treatment and a missing outcome</p></td>
+<td><p>-0.0025 to 0.0023</p></td>
+<td><p>0.9513</p></td>
+<td><p>1.0145</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">or</span></code></p></td>
+<td><p>marginal odds ratio, reported on the log scale</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> composite-indicator missing-data DR-TMLE</p></td>
+<td><p>-0.0134 to 0.0183</p></td>
+<td><p>0.9387</p></td>
+<td><p>0.9823</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1: two-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">or</span></code></p></td>
+<td><p>marginal odds ratio, reported on the log scale</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> with an NA treatment and a missing outcome</p></td>
+<td><p>-0.0134 to 0.0183</p></td>
+<td><p>0.9387</p></td>
+<td><p>0.9819</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rr</span></code></p></td>
+<td><p>marginal risk ratio, reported on the log scale</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> composite-indicator missing-data DR-TMLE</p></td>
+<td><p>-0.0067 to 0.0105</p></td>
+<td><p>0.9413</p></td>
+<td><p>0.9806</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1: two-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rr</span></code></p></td>
+<td><p>marginal risk ratio, reported on the log scale</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> with an NA treatment and a missing outcome</p></td>
+<td><p>-0.0066 to 0.0106</p></td>
+<td><p>0.9413</p></td>
+<td><p>0.9803</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tmle_ate</span></code></p></td>
+<td><p>average treatment effect of the composite TMLE, paired with R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code>’s out$tmle</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> composite-indicator missing-data DR-TMLE</p></td>
+<td><p>-0.0039 to 0.0036</p></td>
+<td><p>0.9375</p></td>
+<td><p>0.9775</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1: two-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tmle_ate</span></code></p></td>
+<td><p>average treatment effect of the composite TMLE, paired with R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code>’s out$tmle</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> with an NA treatment and a missing outcome</p></td>
+<td><p>-0.0039 to 0.0036</p></td>
+<td><p>0.9375</p></td>
+<td><p>0.9775</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome observational law with MAR outcomes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate</span></code></p></td>
+<td><p>average treatment effect</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> composite-indicator missing-data DR-TMLE</p></td>
+<td><p>-0.0046 to 0.0015</p></td>
+<td><p>0.9487</p></td>
+<td><p>1.0050</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1: two-arm binary-outcome observational law with MAR outcomes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate</span></code></p></td>
+<td><p>average treatment effect</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> with an NA treatment and a missing outcome</p></td>
+<td><p>-0.0046 to 0.0015</p></td>
+<td><p>0.9487</p></td>
+<td><p>1.0048</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome observational law with MAR outcomes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey0</span></code></p></td>
+<td><p>counterfactual mean under no treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> composite-indicator missing-data DR-TMLE</p></td>
+<td><p>-0.0017 to 0.0027</p></td>
+<td><p>0.9475</p></td>
+<td><p>1.0005</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1: two-arm binary-outcome observational law with MAR outcomes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey0</span></code></p></td>
+<td><p>counterfactual mean under no treatment</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> with an NA treatment and a missing outcome</p></td>
+<td><p>-0.0017 to 0.0027</p></td>
+<td><p>0.9487</p></td>
+<td><p>1.0006</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome observational law with MAR outcomes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey1</span></code></p></td>
+<td><p>counterfactual mean under treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> composite-indicator missing-data DR-TMLE</p></td>
+<td><p>-0.0032 to 0.0011</p></td>
+<td><p>0.9500</p></td>
+<td><p>0.9952</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1: two-arm binary-outcome observational law with MAR outcomes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey1</span></code></p></td>
+<td><p>counterfactual mean under treatment</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> with an NA treatment and a missing outcome</p></td>
+<td><p>-0.0032 to 0.0011</p></td>
+<td><p>0.9500</p></td>
+<td><p>0.9946</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome observational law with MAR outcomes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">or</span></code></p></td>
+<td><p>marginal odds ratio, reported on the log scale</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> composite-indicator missing-data DR-TMLE</p></td>
+<td><p>-0.0171 to 0.0084</p></td>
+<td><p>0.9450</p></td>
+<td><p>1.0047</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1: two-arm binary-outcome observational law with MAR outcomes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">or</span></code></p></td>
+<td><p>marginal odds ratio, reported on the log scale</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> with an NA treatment and a missing outcome</p></td>
+<td><p>-0.0172 to 0.0084</p></td>
+<td><p>0.9450</p></td>
+<td><p>1.0045</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome observational law with MAR outcomes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rr</span></code></p></td>
+<td><p>marginal risk ratio, reported on the log scale</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> composite-indicator missing-data DR-TMLE</p></td>
+<td><p>-0.0087 to 0.0049</p></td>
+<td><p>0.9525</p></td>
+<td><p>1.0064</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1: two-arm binary-outcome observational law with MAR outcomes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rr</span></code></p></td>
+<td><p>marginal risk ratio, reported on the log scale</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> with an NA treatment and a missing outcome</p></td>
+<td><p>-0.0087 to 0.0048</p></td>
+<td><p>0.9525</p></td>
+<td><p>1.0063</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate[low</span> <span class="pre">vs</span> <span class="pre">high]</span></code></p></td>
+<td><p>difference in counterfactual means, low versus high</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> composite-indicator missing-data DR-TMLE</p></td>
+<td><p>-0.0030 to 0.0060</p></td>
+<td><p>0.9437</p></td>
+<td><p>0.9702</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate[low</span> <span class="pre">vs</span> <span class="pre">high]</span></code></p></td>
+<td><p>difference in counterfactual means, low versus high</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> with an NA treatment and a missing outcome</p></td>
+<td><p>-0.0030 to 0.0060</p></td>
+<td><p>0.9437</p></td>
+<td><p>0.9712</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate[mid</span> <span class="pre">vs</span> <span class="pre">high]</span></code></p></td>
+<td><p>difference in counterfactual means, mid versus high</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> composite-indicator missing-data DR-TMLE</p></td>
+<td><p>-0.0020 to 0.0064</p></td>
+<td><p>0.9475</p></td>
+<td><p>0.9844</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate[mid</span> <span class="pre">vs</span> <span class="pre">high]</span></code></p></td>
+<td><p>difference in counterfactual means, mid versus high</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> with an NA treatment and a missing outcome</p></td>
+<td><p>-0.0020 to 0.0064</p></td>
+<td><p>0.9475</p></td>
+<td><p>0.9849</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey[high]</span></code></p></td>
+<td><p>counterfactual mean under treatment arm ‘high’</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> composite-indicator missing-data DR-TMLE</p></td>
+<td><p>-0.0054 to 0.0013</p></td>
+<td><p>0.9225</p></td>
+<td><p>0.9342</p></td>
+<td><p><strong>fail</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey[high]</span></code></p></td>
+<td><p>counterfactual mean under treatment arm ‘high’</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> with an NA treatment and a missing outcome</p></td>
+<td><p>-0.0054 to 0.0013</p></td>
+<td><p>0.9237</p></td>
+<td><p>0.9349</p></td>
+<td><p><strong>fail</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey[low]</span></code></p></td>
+<td><p>counterfactual mean under treatment arm ‘low’</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> composite-indicator missing-data DR-TMLE</p></td>
+<td><p>-0.0036 to 0.0025</p></td>
+<td><p>0.9450</p></td>
+<td><p>0.9988</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey[low]</span></code></p></td>
+<td><p>counterfactual mean under treatment arm ‘low’</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> with an NA treatment and a missing outcome</p></td>
+<td><p>-0.0036 to 0.0025</p></td>
+<td><p>0.9450</p></td>
+<td><p>0.9994</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey[mid]</span></code></p></td>
+<td><p>counterfactual mean under treatment arm ‘mid’</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> composite-indicator missing-data DR-TMLE</p></td>
+<td><p>-0.0025 to 0.0028</p></td>
+<td><p>0.9437</p></td>
+<td><p>0.9859</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey[mid]</span></code></p></td>
+<td><p>counterfactual mean under treatment arm ‘mid’</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> with an NA treatment and a missing outcome</p></td>
+<td><p>-0.0025 to 0.0028</p></td>
+<td><p>0.9437</p></td>
+<td><p>0.9859</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">or[low</span> <span class="pre">vs</span> <span class="pre">high]</span></code></p></td>
+<td><p>marginal odds ratio, low versus high, reported on the log scale</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> composite-indicator missing-data DR-TMLE</p></td>
+<td><p>-0.0208 to 0.0195</p></td>
+<td><p>0.9437</p></td>
+<td><p>0.9692</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">or[low</span> <span class="pre">vs</span> <span class="pre">high]</span></code></p></td>
+<td><p>marginal odds ratio, low versus high, reported on the log scale</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> with an NA treatment and a missing outcome</p></td>
+<td><p>-0.0207 to 0.0195</p></td>
+<td><p>0.9450</p></td>
+<td><p>0.9700</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">or[mid</span> <span class="pre">vs</span> <span class="pre">high]</span></code></p></td>
+<td><p>marginal odds ratio, mid versus high, reported on the log scale</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> composite-indicator missing-data DR-TMLE</p></td>
+<td><p>-0.0130 to 0.0240</p></td>
+<td><p>0.9437</p></td>
+<td><p>0.9822</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">or[mid</span> <span class="pre">vs</span> <span class="pre">high]</span></code></p></td>
+<td><p>marginal odds ratio, mid versus high, reported on the log scale</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> with an NA treatment and a missing outcome</p></td>
+<td><p>-0.0130 to 0.0240</p></td>
+<td><p>0.9437</p></td>
+<td><p>0.9827</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rr[low</span> <span class="pre">vs</span> <span class="pre">high]</span></code></p></td>
+<td><p>marginal risk ratio, low versus high, reported on the log scale</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> composite-indicator missing-data DR-TMLE</p></td>
+<td><p>-0.0104 to 0.0085</p></td>
+<td><p>0.9450</p></td>
+<td><p>0.9840</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rr[low</span> <span class="pre">vs</span> <span class="pre">high]</span></code></p></td>
+<td><p>marginal risk ratio, low versus high, reported on the log scale</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> with an NA treatment and a missing outcome</p></td>
+<td><p>-0.0104 to 0.0085</p></td>
+<td><p>0.9450</p></td>
+<td><p>0.9849</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rr[mid</span> <span class="pre">vs</span> <span class="pre">high]</span></code></p></td>
+<td><p>marginal risk ratio, mid versus high, reported on the log scale</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> composite-indicator missing-data DR-TMLE</p></td>
+<td><p>-0.0036 to 0.0101</p></td>
+<td><p>0.9537</p></td>
+<td><p>0.9885</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rr[mid</span> <span class="pre">vs</span> <span class="pre">high]</span></code></p></td>
+<td><p>marginal risk ratio, mid versus high, reported on the log scale</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> with an NA treatment and a missing outcome</p></td>
+<td><p>-0.0036 to 0.0101</p></td>
+<td><p>0.9537</p></td>
+<td><p>0.9890</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tmle_ate_mid</span></code></p></td>
+<td><p>difference in counterfactual means, mid versus high, of the composite TMLE, paired with R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code>’s out$tmle</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> composite-indicator missing-data DR-TMLE</p></td>
+<td><p>-0.0019 to 0.0064</p></td>
+<td><p>0.9475</p></td>
+<td><p>0.9839</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tmle_ate_mid</span></code></p></td>
+<td><p>difference in counterfactual means, mid versus high, of the composite TMLE, paired with R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code>’s out$tmle</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> with an NA treatment and a missing outcome</p></td>
+<td><p>-0.0019 to 0.0064</p></td>
+<td><p>0.9475</p></td>
+<td><p>0.9839</p></td>
+<td><p>pass</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- /generated -->
+<p>One arm mean is red in both implementations: <code class="docutils literal notranslate"><span class="pre">ey[high]</span></code> of the three-arm scenario. Its coverage
+is 0.9225 in the package and 0.9237 in R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code>, and each 99% interval ends below the 0.90
+floor. The two implementations differ by 4e-6 on average. <code class="docutils literal notranslate"><span class="pre">high</span></code> has the smallest composite
+mechanism of the law, 0.070 where <code class="docutils literal notranslate"><span class="pre">W</span> <span class="pre">=</span> <span class="pre">0</span></code>. The mean standard error, 0.0342, is on the efficiency
+bound, 0.0344. The capped fits cover at 0.957.</p>
+<p>The roadmap owner
+<a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">composite-high-arm</span></code></span></a> records the reading. The row stays red
+under the <code class="docutils literal notranslate"><span class="pre">reporting</span></code> policy.</p>
+</section>
+<section id="agreement-with-the-canonical-implementation">
+<h2>Agreement with the canonical implementation<a class="headerlink" href="#agreement-with-the-canonical-implementation" title="Link to this heading">#</a></h2>
+<!-- generated: agreement -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>law</p></th>
+<th class="head"><p>estimand</p></th>
+<th class="head"><p>what was compared</p></th>
+<th class="head"><p>paired difference</p></th>
+<th class="head"><p>share of margin used</p></th>
+<th class="head"><p>RMSE ratio bound</p></th>
+<th class="head"><p>coverage difference</p></th>
+<th class="head"><p>calibration resolution</p></th>
+<th class="head"><p>result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate</span></code></p></td>
+<td><p>average treatment effect</p></td>
+<td><p>-0.000015</p></td>
+<td><p>0.0024</p></td>
+<td><p>1.0007</p></td>
+<td><p>0.0012</p></td>
+<td><p>0.0013 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1: two-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey0</span></code></p></td>
+<td><p>counterfactual mean under no treatment</p></td>
+<td><p>0.000003</p></td>
+<td><p>0.000578</p></td>
+<td><p>1.0019</p></td>
+<td><p>-0.0037</p></td>
+<td><p>0.0010 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey1</span></code></p></td>
+<td><p>counterfactual mean under treatment</p></td>
+<td><p>-0.000012</p></td>
+<td><p>0.0031</p></td>
+<td><p>1.0002</p></td>
+<td><p>0</p></td>
+<td><p>0.000654 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1: two-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">or</span></code></p></td>
+<td><p>marginal odds ratio, reported on the log scale</p></td>
+<td><p>-0.000134</p></td>
+<td><p>0.0021</p></td>
+<td><p>1.0008</p></td>
+<td><p>0</p></td>
+<td><p>0.0013 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rr</span></code></p></td>
+<td><p>marginal risk ratio, reported on the log scale</p></td>
+<td><p>-0.000030</p></td>
+<td><p>0.0013</p></td>
+<td><p>1.0011</p></td>
+<td><p>0</p></td>
+<td><p>0.0012 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1: two-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tmle_ate</span></code></p></td>
+<td><p>average treatment effect of the composite TMLE, paired with R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code>’s out$tmle</p></td>
+<td><p>1.668e-09</p></td>
+<td><p>2.704e-07</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>5.707e-09 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome observational law with MAR outcomes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate</span></code></p></td>
+<td><p>average treatment effect</p></td>
+<td><p>0.000009</p></td>
+<td><p>0.0017</p></td>
+<td><p>1.0002</p></td>
+<td><p>0</p></td>
+<td><p>0.000534 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1: two-arm binary-outcome observational law with MAR outcomes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey0</span></code></p></td>
+<td><p>counterfactual mean under no treatment</p></td>
+<td><p>-0.000003</p></td>
+<td><p>0.000798</p></td>
+<td><p>1.0004</p></td>
+<td><p>-0.0012</p></td>
+<td><p>0.000595 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome observational law with MAR outcomes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey1</span></code></p></td>
+<td><p>counterfactual mean under treatment</p></td>
+<td><p>0.000006</p></td>
+<td><p>0.0016</p></td>
+<td><p>0.9999</p></td>
+<td><p>0</p></td>
+<td><p>0.0017 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1: two-arm binary-outcome observational law with MAR outcomes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">or</span></code></p></td>
+<td><p>marginal odds ratio, reported on the log scale</p></td>
+<td><p>0.000070</p></td>
+<td><p>0.0014</p></td>
+<td><p>1.0003</p></td>
+<td><p>0</p></td>
+<td><p>0.000530 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome observational law with MAR outcomes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rr</span></code></p></td>
+<td><p>marginal risk ratio, reported on the log scale</p></td>
+<td><p>0.000027</p></td>
+<td><p>0.0016</p></td>
+<td><p>1.0004</p></td>
+<td><p>0</p></td>
+<td><p>0.000460 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate[low</span> <span class="pre">vs</span> <span class="pre">high]</span></code></p></td>
+<td><p>difference in counterfactual means, low versus high</p></td>
+<td><p>-0.000007</p></td>
+<td><p>0.000913</p></td>
+<td><p>1.0015</p></td>
+<td><p>0</p></td>
+<td><p>0.000717 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate[mid</span> <span class="pre">vs</span> <span class="pre">high]</span></code></p></td>
+<td><p>difference in counterfactual means, mid versus high</p></td>
+<td><p>-0.000001</p></td>
+<td><p>0.000205</p></td>
+<td><p>1.0013</p></td>
+<td><p>0</p></td>
+<td><p>0.000935 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey[high]</span></code></p></td>
+<td><p>counterfactual mean under treatment arm ‘high’</p></td>
+<td><p>0.000004</p></td>
+<td><p>0.000791</p></td>
+<td><p>1.0014</p></td>
+<td><p>-0.0012</p></td>
+<td><p>0.000952 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey[low]</span></code></p></td>
+<td><p>counterfactual mean under treatment arm ‘low’</p></td>
+<td><p>-0.000002</p></td>
+<td><p>0.000479</p></td>
+<td><p>1.0014</p></td>
+<td><p>0</p></td>
+<td><p>0.000684 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey[mid]</span></code></p></td>
+<td><p>counterfactual mean under treatment arm ‘mid’</p></td>
+<td><p>0.000003</p></td>
+<td><p>0.000665</p></td>
+<td><p>1.0008</p></td>
+<td><p>0</p></td>
+<td><p>0.000972 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">or[low</span> <span class="pre">vs</span> <span class="pre">high]</span></code></p></td>
+<td><p>marginal odds ratio, low versus high, reported on the log scale</p></td>
+<td><p>-6.250e-08</p></td>
+<td><p>0.000006</p></td>
+<td><p>1.0017</p></td>
+<td><p>-0.0012</p></td>
+<td><p>0.000738 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">or[mid</span> <span class="pre">vs</span> <span class="pre">high]</span></code></p></td>
+<td><p>marginal odds ratio, mid versus high, reported on the log scale</p></td>
+<td><p>0.000002</p></td>
+<td><p>0.000088</p></td>
+<td><p>1.0014</p></td>
+<td><p>0</p></td>
+<td><p>0.000914 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rr[low</span> <span class="pre">vs</span> <span class="pre">high]</span></code></p></td>
+<td><p>marginal risk ratio, low versus high, reported on the log scale</p></td>
+<td><p>-0.000004</p></td>
+<td><p>0.000479</p></td>
+<td><p>1.0015</p></td>
+<td><p>0</p></td>
+<td><p>0.000658 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rr[mid</span> <span class="pre">vs</span> <span class="pre">high]</span></code></p></td>
+<td><p>marginal risk ratio, mid versus high, reported on the log scale</p></td>
+<td><p>0.000002</p></td>
+<td><p>0.000208</p></td>
+<td><p>1.0012</p></td>
+<td><p>0</p></td>
+<td><p>0.000917 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome observational law with a MAR outcome and a MAR treatment whose recording depends on the treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tmle_ate_mid</span></code></p></td>
+<td><p>difference in counterfactual means, mid versus high, of the composite TMLE, paired with R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code>’s out$tmle</p></td>
+<td><p>-2.193e-10</p></td>
+<td><p>3.188e-08</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>4.432e-09 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- /generated -->
+</section>
+<section id="repeated-sampling-properties">
+<h2>Repeated-sampling properties<a class="headerlink" href="#repeated-sampling-properties" title="Link to this heading">#</a></h2>
+<!-- generated: properties -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>property</p></th>
+<th class="head"><p>cell</p></th>
+<th class="head"><p>role</p></th>
+<th class="head"><p>what was tested</p></th>
+<th class="head"><p>what must hold</p></th>
+<th class="head"><p>measured</p></th>
+<th class="head"><p>result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">corrected_mar_inference</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">composite_binary_ate__both_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the ATE of the two-arm law with a MAR outcome and treatment: the outcome regression and the composite mechanism are correct</p></td>
+<td><p>bias interval inside the margin, coverage clears the floor, SE ratio inside the band, SE ratio must remain between 0.1 and 10.0</p></td>
+<td><p>bias -0.0041 to 0.0036, coverage 0.9208 to 0.9637, SE ratio 0.9675</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">corrected_mar_inference</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">composite_binary_ate__both_wrong</span></code></p></td>
+<td><p>control</p></td>
+<td><p>the ATE of the two-arm law with a MAR outcome and treatment: the outcome regression and the composite mechanism are both misspecified</p></td>
+<td><p>bias interval must fall entirely outside the margin, and its distance from zero must clear the declared floor, SE ratio must remain between 0.1 and 10.0</p></td>
+<td><p>bias -0.0530 to -0.0451, coverage 0.7308 to 0.8084, SE ratio 0.9468</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">corrected_mar_inference</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">composite_binary_ate__mechanism_drift</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the ATE of the two-arm law with a MAR outcome and treatment: the outcome regression is correct and the treatment factor and treatment observation factor of the composite mechanism are misspecified</p></td>
+<td><p>bias interval inside the margin, coverage clears the floor, SE ratio inside the band, SE ratio must remain between 0.1 and 10.0</p></td>
+<td><p>bias -0.0063 to 0.000835, coverage 0.9416 to 0.9776, SE ratio 1.1390</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">corrected_mar_inference</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">composite_binary_ate__outcome_drift</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the ATE of the two-arm law with a MAR outcome and treatment: the outcome regression is misspecified and the composite mechanism is correct</p></td>
+<td><p>bias interval inside the margin, coverage clears the floor, SE ratio inside the band, SE ratio must remain between 0.1 and 10.0</p></td>
+<td><p>bias -0.0016 to 0.0060, coverage 0.9267 to 0.9677, SE ratio 1.0077</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">corrected_mar_inference</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">composite_observational_ate__both_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the ATE of the two-arm law with an observational MAR outcome: the outcome regression and the composite mechanism are correct</p></td>
+<td><p>bias interval inside the margin, coverage clears the floor, SE ratio inside the band, SE ratio must remain between 0.1 and 10.0</p></td>
+<td><p>bias -0.0044 to 0.0018, coverage 0.9208 to 0.9637, SE ratio 0.9767</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">corrected_mar_inference</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">composite_observational_ate__both_wrong</span></code></p></td>
+<td><p>control</p></td>
+<td><p>the ATE of the two-arm law with an observational MAR outcome: the outcome regression and the composite mechanism are both misspecified</p></td>
+<td><p>bias interval must fall entirely outside the margin, and its distance from zero must clear the declared floor, SE ratio must remain between 0.1 and 10.0</p></td>
+<td><p>bias -0.0941 to -0.0871, coverage 0.2068 to 0.2863, SE ratio 0.8904</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">corrected_mar_inference</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">composite_observational_ate__mechanism_drift</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the ATE of the two-arm law with an observational MAR outcome: the outcome regression is correct and the treatment factor and treatment observation factor of the composite mechanism are misspecified</p></td>
+<td><p>bias interval inside the margin, coverage clears the floor, SE ratio inside the band, SE ratio must remain between 0.1 and 10.0</p></td>
+<td><p>bias -0.0022 to 0.0038, coverage 0.9297 to 0.9698, SE ratio 1.0626</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">corrected_mar_inference</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">composite_observational_ate__outcome_drift</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the ATE of the two-arm law with an observational MAR outcome: the outcome regression is misspecified and the composite mechanism is correct</p></td>
+<td><p>bias interval inside the margin, coverage clears the floor, SE ratio inside the band, SE ratio must remain between 0.1 and 10.0</p></td>
+<td><p>bias -0.0029 to 0.0034, coverage 0.9282 to 0.9688, SE ratio 1.0063</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">corrected_mar_inference</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">composite_three_arm_ate_low__both_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the difference low versus high of the three-arm law with a MAR outcome and treatment: the outcome regression and the composite mechanism are correct</p></td>
+<td><p>bias interval inside the margin, coverage clears the floor, SE ratio inside the band, SE ratio must remain between 0.1 and 10.0</p></td>
+<td><p>bias -0.0065 to 0.0026, coverage 0.9238 to 0.9657, SE ratio 0.9564</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">corrected_mar_inference</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">composite_three_arm_ate_low__both_wrong</span></code></p></td>
+<td><p>control</p></td>
+<td><p>the difference low versus high of the three-arm law with a MAR outcome and treatment: the outcome table’s arm columns rolled, a uniform treatment factor, and a wrong treatment observation factor: a drift of this contrast’s own</p></td>
+<td><p>bias interval must fall entirely outside the margin, and its distance from zero must clear the declared floor, SE ratio must remain between 0.1 and 10.0</p></td>
+<td><p>bias 0.0166 to 0.0255, coverage 0.9035 to 0.9512, SE ratio 1.0048</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">corrected_mar_inference</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">composite_three_arm_ate_low__mechanism_drift</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the difference low versus high of the three-arm law with a MAR outcome and treatment: the outcome regression is correct and the treatment factor and treatment observation factor of the composite mechanism are misspecified</p></td>
+<td><p>bias interval inside the margin, coverage clears the floor, SE ratio inside the band, SE ratio must remain between 0.1 and 10.0</p></td>
+<td><p>bias -0.0014 to 0.0076, coverage 0.9208 to 0.9637, SE ratio 0.9703</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">corrected_mar_inference</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">composite_three_arm_ate_low__outcome_drift</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the difference low versus high of the three-arm law with a MAR outcome and treatment: the outcome regression is misspecified and the composite mechanism is correct</p></td>
+<td><p>bias interval inside the margin, coverage clears the floor, SE ratio inside the band, SE ratio must remain between 0.1 and 10.0</p></td>
+<td><p>bias -0.0071 to 0.0020, coverage 0.9267 to 0.9677, SE ratio 0.9798</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">corrected_mar_inference</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">composite_three_arm_ate_mid__both_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the difference mid versus high of the three-arm law with a MAR outcome and treatment: the outcome regression and the composite mechanism are correct</p></td>
+<td><p>bias interval inside the margin, coverage clears the floor, SE ratio inside the band, SE ratio must remain between 0.1 and 10.0</p></td>
+<td><p>bias -0.0061 to 0.0023, coverage 0.9092 to 0.9554, SE ratio 0.9852</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">corrected_mar_inference</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">composite_three_arm_ate_mid__both_wrong</span></code></p></td>
+<td><p>control</p></td>
+<td><p>the difference mid versus high of the three-arm law with a MAR outcome and treatment: the outcome regression and the composite mechanism are both misspecified</p></td>
+<td><p>bias interval must fall entirely outside the margin, and its distance from zero must clear the declared floor, SE ratio must remain between 0.1 and 10.0</p></td>
+<td><p>bias -0.0797 to -0.0711, coverage 0.5644 to 0.6543, SE ratio 1.0003</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">corrected_mar_inference</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">composite_three_arm_ate_mid__mechanism_drift</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the difference mid versus high of the three-arm law with a MAR outcome and treatment: the outcome regression is correct and the treatment factor and treatment observation factor of the composite mechanism are misspecified</p></td>
+<td><p>bias interval inside the margin, coverage clears the floor, SE ratio inside the band, SE ratio must remain between 0.1 and 10.0</p></td>
+<td><p>bias 0.000142 to 0.0081, coverage 0.9356 to 0.9737, SE ratio 1.0469</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">corrected_mar_inference</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">composite_three_arm_ate_mid__outcome_drift</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the difference mid versus high of the three-arm law with a MAR outcome and treatment: the outcome regression is misspecified and the composite mechanism is correct</p></td>
+<td><p>bias interval inside the margin, coverage clears the floor, SE ratio inside the band, SE ratio must remain between 0.1 and 10.0</p></td>
+<td><p>bias -0.0072 to 0.0013, coverage 0.9223 to 0.9647, SE ratio 0.9826</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">correction_necessity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">composite_cycle__closed_score</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>composite-indicator correction cycle: the largest equation-(9) and equation-(10) scores over the arms after the cycle, under the outcome drift</p></td>
+<td><p>the upper confidence endpoint is below the declared fraction of the initial-score lower endpoint</p></td>
+<td><p>score 4.071e-11 to 4.475e-11</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">correction_necessity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">composite_cycle__initial_score_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>composite-indicator correction cycle: the largest equation-(10) score over the arms before the cycle is run</p></td>
+<td><p>the lower confidence endpoint clears the declared unresolved-score floor</p></td>
+<td><p>score 0.0024 to 0.0027</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>average treatment effect: all four required nuisance functions are correctly specified with an independently computed efficiency bound</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands, with both efficiency-ratio intervals inside their bands</p></td>
+<td><p>coverage 0.9255 to 0.9511, SE ratio 0.9305 to 1.0022, empirical efficiency ratio 0.9975 to 1.0741, reported efficiency ratio 0.9975 to 1.0018</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>average treatment effect: one efficiency-bound unit of independent noise is added to each estimate</p></td>
+<td><p>the empirical efficiency ratio must rise above the band</p></td>
+<td><p>coverage 0.8046 to 0.8449, SE ratio 0.6677 to 0.7185, empirical efficiency ratio 1.3914 to 1.4974, reported efficiency ratio 0.9976 to 1.0019</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>average treatment effect: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.7894 to 0.8310, SE ratio 0.6524 to 0.7016, empirical efficiency ratio 0.9973 to 1.0724, reported efficiency ratio 0.6983 to 0.7013</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ordinary_targeting</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">binary</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the composite TMLE on the two-arm law with a MAR outcome and treatment</p></td>
+<td><p>bias interval inside the margin, coverage lower bound at least 0.90, SE ratio inside (0.80, 1.20)</p></td>
+<td><p>bias -0.0034 to 0.0042, coverage 0.9136 to 0.9585, SE ratio 0.9659</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ordinary_targeting</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">binary_msm</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the composite TMLE of the linear arm MSM slope on the two-arm law with a MAR outcome and treatment</p></td>
+<td><p>bias interval inside the margin, coverage lower bound at least 0.90, SE ratio inside (0.80, 1.20)</p></td>
+<td><p>bias -0.0021 to 0.0051, coverage 0.9252 to 0.9667, SE ratio 1.0247</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ordinary_targeting</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">binary_regime</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the composite TMLE of a known W-dependent regime mean on the two-arm law with a MAR outcome and treatment</p></td>
+<td><p>bias interval inside the margin, coverage lower bound at least 0.90, SE ratio inside (0.80, 1.20)</p></td>
+<td><p>bias -0.0027 to 0.0018, coverage 0.9121 to 0.9575, SE ratio 1.0148</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ordinary_targeting</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">three_arm</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the composite TMLE on the three-arm law, mid versus high</p></td>
+<td><p>bias interval inside the margin, coverage lower bound at least 0.90, SE ratio inside (0.80, 1.20)</p></td>
+<td><p>bias -0.0036 to 0.0043, coverage 0.9386 to 0.9757, SE ratio 1.0442</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">power</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the same test applied to the binary missing-treatment law’s ATE of 0.21, at n = 1,000</p></td>
+<td><p>rejection lower bound clears the minimum power</p></td>
+<td><p>rejection 0.9350, 0.9145 to 0.9520</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_and_efficiency</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">n_2000</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>bias, coverage and SE calibration at n = 2,000</p></td>
+<td><p>bias inside the margin, coverage clears the floor, SE ratio inside the sanity band</p></td>
+<td><p>bias 0.000450, coverage 0.9182 to 0.9549, SE ratio 0.9668</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_and_efficiency</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">n_500</span></code></p></td>
+<td><p>control</p></td>
+<td><p>bias, coverage and SE calibration at n = 500</p></td>
+<td><p>coverage interval lies below nominal or clears the declared floor</p></td>
+<td><p>bias -0.000127, coverage 0.9258 to 0.9606, SE ratio 0.9742</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_and_efficiency</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">n_8000</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>bias, coverage and SE calibration at n = 8,000</p></td>
+<td><p>bias inside the margin, coverage clears the floor, SE ratio inside the sanity band</p></td>
+<td><p>bias -0.0014, coverage 0.9296 to 0.9634, SE ratio 0.9808</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_rate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">empirical_sd</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>log empirical spread of the estimates regressed on log n across three sizes</p></td>
+<td><p>slope interval inside the root-n band and excluding -1/4</p></td>
+<td><p>slope -0.5292 to -0.4748</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_rate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reported_se</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the same regression applied to the mean reported standard error</p></td>
+<td><p>slope interval inside the root-n band and excluding -1/4</p></td>
+<td><p>slope -0.5017 to -0.4969</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">composite_binary__pointwise_joint_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>the two arm means, the difference, the risk ratio and the odds ratio of the two-arm law with a MAR outcome and treatment: the pointwise 95% intervals of the same fits, read jointly</p></td>
+<td><p>joint coverage upper endpoint must fall below the nominal rate</p></td>
+<td><p>joint coverage 0.8474 to 0.8836</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">composite_binary__simultaneous_band</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the two arm means, the difference, the risk ratio and the odds ratio of the two-arm law with a MAR outcome and treatment: the max-t multiplier band over every estimand the law reports, from the same-row centered influence curves</p></td>
+<td><p>joint coverage interval inside the calibration coverage band</p></td>
+<td><p>joint coverage 0.9250 to 0.9507</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">composite_observational__pointwise_joint_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>the two arm means, the difference, the risk ratio and the odds ratio of the two-arm law with an observational MAR outcome: the pointwise 95% intervals of the same fits, read jointly</p></td>
+<td><p>joint coverage upper endpoint must fall below the nominal rate</p></td>
+<td><p>joint coverage 0.8659 to 0.9000</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">composite_observational__simultaneous_band</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the two arm means, the difference, the risk ratio and the odds ratio of the two-arm law with an observational MAR outcome: the max-t multiplier band over every estimand the law reports, from the same-row centered influence curves</p></td>
+<td><p>joint coverage interval inside the calibration coverage band</p></td>
+<td><p>joint coverage 0.9337 to 0.9578</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">composite_three_arm__pointwise_joint_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>the three arm means, two differences, two risk ratios and two odds ratios of the three-arm law with a MAR outcome and treatment: the pointwise 95% intervals of the same fits, read jointly</p></td>
+<td><p>joint coverage upper endpoint must fall below the nominal rate</p></td>
+<td><p>joint coverage 0.7994 to 0.8402</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">composite_three_arm__simultaneous_band</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the three arm means, two differences, two risk ratios and two odds ratios of the three-arm law with a MAR outcome and treatment: the max-t multiplier band over every estimand the law reports, from the same-row centered influence curves</p></td>
+<td><p>joint coverage interval inside the calibration coverage band</p></td>
+<td><p>joint coverage 0.9383 to 0.9615</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">treatment_complete_case</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drop_unrecorded__control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>the rows with an unrecorded treatment dropped, and the rest fitted with delta= alone</p></td>
+<td><p>bias interval must fall entirely outside the margin</p></td>
+<td><p>bias -0.0487 to -0.0422, margin 0.0089</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type_i_error</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sharp_null</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>a confounded law whose true contrast is exactly zero</p></td>
+<td><p>one-sided rejection bound stays under the declared type-I ceiling</p></td>
+<td><p>rejection 0.0533, 0.0380 to 0.0723</p></td>
+<td><p>pass</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- /generated -->
+<p>The study declared every budget, seed, law, learner, size, drift and floor before any verdict. The
+policy is <code class="docutils literal notranslate"><span class="pre">reporting</span></code>: a red cell stays red at its budget and margin, and the
+<a class="reference internal" href="red-cells.html"><span class="std std-doc">red-cell ledger</span></a> records it.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>family</p></th>
+<th class="head"><p>what it tests</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">corrected_mar_inference</span></code></p></td>
+<td><p>each contrast with both nuisances correct, the outcome regression wrong, the composite mechanism wrong, and both wrong. The outcome drift is the constant regression <span class="math notranslate nohighlight">\(\bar Q = 0.5\)</span>. The mechanism drift replaces <span class="math notranslate nohighlight">\(g(a \mid \Delta_A = 1, W)\)</span> and, where the treatment can be missing, <span class="math notranslate nohighlight">\(P(\Delta_A = 1 \mid W)\)</span>. The both-wrong control must clear a declared floor of half its large-sample bias. Under the shared drifts the three-arm <code class="docutils literal notranslate"><span class="pre">low</span></code> contrast moves by at most 0.010, inside the margin. Its control therefore runs under its own drift: the outcome table’s arm columns rolled, a uniform treatment factor, and the wrong observation factor</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ordinary_targeting</span></code></p></td>
+<td><p>the composite TMLE, <code class="docutils literal notranslate"><span class="pre">guard=()</span></code>, on the two missing-treatment scenarios. Two further cells fit the binary missing-treatment scenario: the mean of a known <code class="docutils literal notranslate"><span class="pre">W</span></code>-dependent regime, and the slope of the linear arm MSM</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_and_efficiency</span></code>, <code class="docutils literal notranslate"><span class="pre">root_n_rate</span></code></p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">ate</span></code> of the binary missing-treatment scenario at n = 500, 2,000 and 8,000, and the efficiency ratio against the exact EIF SD</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p>the same <code class="docutils literal notranslate"><span class="pre">ate</span></code> against the calibration bands, with a shrunken-SE and a noise control</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage</span></code></p></td>
+<td><p>the default band over every reported name of each scenario, and its pointwise joint control</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type_i_error</span></code>, <code class="docutils literal notranslate"><span class="pre">power</span></code></p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">ate</span></code> at a sharp null, and at n = 1,000</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">correction_necessity</span></code></p></td>
+<td><p>the extra scores of every arm after and before the correction cycle, under the outcome drift</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">treatment_complete_case</span></code></p></td>
+<td><p>a control that drops the rows with an unrecorded treatment. It must miss the truth</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each property row and each package primary row records how the fit’s DR-TMLE outer loop ended,
+in <code class="docutils literal notranslate"><span class="pre">exit_reason</span></code> and <code class="docutils literal notranslate"><span class="pre">rounds</span></code>. <code class="docutils literal notranslate"><span class="pre">fit-exits.csv</span></code> publishes the primary fits’ records. A composite
+TMLE fit has no outer loop and records <code class="docutils literal notranslate"><span class="pre">none</span></code>. A fit that reaches <code class="docutils literal notranslate"><span class="pre">max_outer=100</span></code> rounds records
+<code class="docutils literal notranslate"><span class="pre">cap</span></code>. It counts as it is when its scores pass. The study does not raise <code class="docutils literal notranslate"><span class="pre">max_outer</span></code> after a result.
+Of the 2,400 primary DR-TMLE fits, 48 reached the cap and 9 stalled, 47 and 8 of them on the
+three-arm scenario. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_composite_high_arm_reading.py</span></code> recomputes these counts from
+<code class="docutils literal notranslate"><span class="pre">fit-exits.csv</span></code>.</p>
+<p>The power cell runs at n = 1,000, not at the plan’s n = 500. At n = 500 the planned power of the
+two-sided test is 0.738, and at n = 1,000 it is 0.957. The design of the band cells is in
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_simultaneous_cell_design.py</span></code>: pointwise joint coverage 0.8832, 0.8835 and 0.8220,
+and control power 1.0 at 2,400 replications.</p>
+</section>
+<section id="measured-values-and-declared-margins">
+<h2>Measured values and declared margins<a class="headerlink" href="#measured-values-and-declared-margins" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>quantity</p></th>
+<th class="head"><p>value</p></th>
+<th class="head"><p>source</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">replicates</span></code></p></td>
+<td><p>800</p></td>
+<td><p>paired replications</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n</span></code></p></td>
+<td><p>2000</p></td>
+<td><p>observations per primary replication</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">independent_tests_passed</span></code></p></td>
+<td><p>40</p></td>
+<td><p>truth tests passing</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">independent_tests_total</span></code></p></td>
+<td><p>42</p></td>
+<td><p>truth tests reported</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">paired_tests_passed</span></code></p></td>
+<td><p>21</p></td>
+<td><p>paired comparisons passing</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">paired_tests_total</span></code></p></td>
+<td><p>21</p></td>
+<td><p>paired comparisons reported</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">property_cells_passed</span></code></p></td>
+<td><p>39</p></td>
+<td><p>property cells passing</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">property_cells_total</span></code></p></td>
+<td><p>39</p></td>
+<td><p>property cells reported</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_standardized_bias</span></code></p></td>
+<td><p>0.0565</p></td>
+<td><p>largest primary standardized bias</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min_coverage</span></code></p></td>
+<td><p>0.9225</p></td>
+<td><p>lowest primary coverage</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_margin_utilization</span></code></p></td>
+<td><p>0.0031</p></td>
+<td><p>largest paired similarity-margin share</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:confidence_level</span></code></p></td>
+<td><p>0.9900</p></td>
+<td><p>Monte Carlo confidence level</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:alpha</span></code></p></td>
+<td><p>0.0500</p></td>
+<td><p>nominal test size</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:nominal_coverage</span></code></p></td>
+<td><p>0.9500</p></td>
+<td><p>nominal interval coverage</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:standardized_bias</span></code></p></td>
+<td><p>0.2500</p></td>
+<td><p>standardized-bias margin</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:coverage_floor</span></code></p></td>
+<td><p>0.9000</p></td>
+<td><p>primary coverage floor</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:se_ratio_sanity_lower</span></code></p></td>
+<td><p>0.8000</p></td>
+<td><p>primary SE-ratio lower screen</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:se_ratio_sanity_upper</span></code></p></td>
+<td><p>1.2000</p></td>
+<td><p>primary SE-ratio upper screen</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_coverage_lower</span></code></p></td>
+<td><p>0.9200</p></td>
+<td><p>calibration coverage lower bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_coverage_upper</span></code></p></td>
+<td><p>0.9800</p></td>
+<td><p>calibration coverage upper bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:type_i_ceiling</span></code></p></td>
+<td><p>0.1000</p></td>
+<td><p>type-I upper bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:minimum_power</span></code></p></td>
+<td><p>0.8000</p></td>
+<td><p>minimum power lower bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:bootstrap_replicates</span></code></p></td>
+<td><p>10000</p></td>
+<td><p>resamples behind every bootstrap interval</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:paired_difference</span></code></p></td>
+<td><p>0.1500</p></td>
+<td><p>paired similarity margin, in pooled empirical standard deviations</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:coverage_noninferiority</span></code></p></td>
+<td><p>-0.0250</p></td>
+<td><p>smallest external-comparison coverage difference bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:rmse_noninferiority</span></code></p></td>
+<td><p>1.1000</p></td>
+<td><p>largest external-comparison RMSE ratio bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_noninferiority</span></code></p></td>
+<td><p>0.0500</p></td>
+<td><p>largest external-comparison calibration excess bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:over_coverage_ceiling</span></code></p></td>
+<td><p>0.9900</p></td>
+<td><p>above this, coverage is conservative rather than invalid</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_se_ratio_lower</span></code></p></td>
+<td><p>0.9300</p></td>
+<td><p>calibration-cell SE-ratio band, lower limit</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_se_ratio_upper</span></code></p></td>
+<td><p>1.0700</p></td>
+<td><p>calibration-cell SE-ratio band, upper limit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:efficiency_ratio_lower</span></code></p></td>
+<td><p>0.9000</p></td>
+<td><p>efficiency-ratio lower bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:efficiency_ratio_upper</span></code></p></td>
+<td><p>1.1000</p></td>
+<td><p>efficiency-ratio upper bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:shrunken_se_factor</span></code></p></td>
+<td><p>0.7000</p></td>
+<td><p>negative-control SE multiplier</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:root_n_slope</span></code></p></td>
+<td><p>-0.5000</p></td>
+<td><p>contraction rate root-n asymptotics predict</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:root_n_slope_lower</span></code></p></td>
+<td><p>-0.6250</p></td>
+<td><p>accepted root-n slope band, lower limit</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:root_n_slope_upper</span></code></p></td>
+<td><p>-0.3750</p></td>
+<td><p>accepted root-n slope band, upper limit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:excluded_slope</span></code></p></td>
+<td><p>-0.2500</p></td>
+<td><p>slower rate a root-n interval must exclude</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:correction_score_ratio</span></code></p></td>
+<td><p>0.0100</p></td>
+<td><p>maximum closed-to-initial score-endpoint ratio</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:uncorrected_score_floor</span></code></p></td>
+<td><p>0.0010</p></td>
+<td><p>unresolved initial-score floor</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:union_model_se_lower</span></code></p></td>
+<td><p>0.1000</p></td>
+<td><p>union-model SE-ratio screen, lower limit. No cell of this study reads it</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:union_model_se_upper</span></code></p></td>
+<td><p>10</p></td>
+<td><p>union-model SE-ratio screen, upper limit. No cell of this study reads it</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="limits">
+<h2>Limits<a class="headerlink" href="#limits" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>The study covers a binary outcome, one three-level baseline covariate, and finite-support
+oracle primaries. The reduced regressions are linear and logistic models fitted in sample.</p></li>
+<li><p>Partial guards, the bivariate reduction, weights and clusters have no coverage cell of their
+own. The exact laws of <code class="docutils literal notranslate"><span class="pre">tests/unit/test_composite_missing_data.py</span></code> cover the guards, the
+reductions and a weight. The <a class="reference internal" href="weighted-point-treatment-tmle.html"><span class="std std-doc">weighted</span></a> and
+<a class="reference internal" href="clustered-point-treatment-cv-tmle.html"><span class="std std-doc">clustered</span></a> studies cover the weight and cluster algebra,
+which the composite does not change.</p></li>
+<li><p>The composite is tilted inside <span class="math notranslate nohighlight">\([10^{-6}, 0.99]\)</span> at <code class="docutils literal notranslate"><span class="pre">g_bounds=(0.01,</span> <span class="pre">0.99)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">nuisance_bound=0.01</span></code> with both indicators, against <span class="math notranslate nohighlight">\(10^{-4}\)</span> with a missing outcome alone.
+The default <code class="docutils literal notranslate"><span class="pre">g_bounds=&quot;auto&quot;</span></code> floors the treatment factor at <span class="math notranslate nohighlight">\(5 / (\sqrt{n} \ln n)\)</span> instead.
+No scenario reaches that floor.</p></li>
+<li><p>No instrument here can detect a violation of the treatment condition, <span class="math notranslate nohighlight">\(Y(a)\)</span> independent of
+<span class="math notranslate nohighlight">\(\Delta_A\)</span> given <span class="math notranslate nohighlight">\((A, W)\)</span>.</p></li>
+<li><p>The drift cells give the consistent nuisance as its exact law table, so the conditioning terms of
+<a class="reference internal" href="../dr-tmle/theorem.html#the-conditioning-terms-are-linear-in-one-error"><span class="std std-ref">the theorem</span></a> are zero by construction. The cells measure the targeting, not one-wrong
+inference with an estimated nuisance.</p></li>
+</ul>
+</section>
+<section id="reproduction">
+<h2>Reproduction<a class="headerlink" href="#reproduction" title="Link to this heading">#</a></h2>
+<p>The <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/drtmle_composite/README.md">fixture README</a>,
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/drtmle_composite/manifest.json">manifest</a>,
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/drtmle_composite/replicates.csv.gz">replications</a>,
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/drtmle_composite/equivalence.csv">paired decisions</a>,
+and <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/drtmle_composite/properties.csv">property results</a>
+carry the protocol, provenance, and every published row.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="randomized-missing-outcome-dr-tmle.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Randomized missing-outcome DR-TMLE</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="randomized-multi-arm-missing-outcome-dr-tmle.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Randomized multi-arm missing-outcome DR-TMLE</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accuracy-against-known-truth">Accuracy against known truth</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#agreement-with-the-canonical-implementation">Agreement with the canonical implementation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#repeated-sampling-properties">Repeated-sampling properties</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#measured-values-and-declared-margins">Measured values and declared margins</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limits">Limits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reproduction">Reproduction</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/esbraun/cleverly-tmle/edit/main/docs/technical-reference/method-evidence/observational-missing-data-dr-tmle.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../../_sources/technical-reference/method-evidence/observational-missing-data-dr-tmle.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,824 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>cleverly.learners._threads &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/cleverly/learners/_threads';</script>
+    <script src="../../../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/_modules/cleverly/learners/_threads.html" />
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">cleverly.learners._threads</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for cleverly.learners._threads</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Thread limits for nuisance-model fits.</span>
+
+<span class="sd">Cross-fitting and the Super Learner already provide parallelism at the level that</span>
+<span class="sd">matters: independent fits across folds and candidates, dispatched with joblib.  The</span>
+<span class="sd">native thread pools inside individual learners (OpenMP in LightGBM and scikit-learn's</span>
+<span class="sd">histogram gradient boosting, BLAS in the linear models) then add a *second* layer of</span>
+<span class="sd">parallelism over the same cores.</span>
+
+<span class="sd">Nested parallelism is redundant at best.  Each joblib worker spawns as many native</span>
+<span class="sd">threads as there are visible cores, so with ``n_jobs=4`` on four cores the process asks</span>
+<span class="sd">for sixteen threads' worth of work; they contend rather than progress.  The nuisance</span>
+<span class="sd">models TMLE fits are also small -- a few thousand rows -- which is the regime where</span>
+<span class="sd">thread startup and synchronisation cost more than the arithmetic saved.  A single</span>
+<span class="sd">gradient-boosting fit on 600 rows measured 0.24s with default threading and 0.16s</span>
+<span class="sd">limited to one thread here: the native threads were a net loss even before any</span>
+<span class="sd">oversubscription.</span>
+
+<span class="sd">The default is therefore to run each individual fit single-threaded and to parallelise</span>
+<span class="sd">across fits.  Call :func:`set_thread_limit` to change it -- ``None`` leaves the native</span>
+<span class="sd">pools untouched, which is the right choice if you are fitting one very large model</span>
+<span class="sd">rather than many small ones.</span>
+
+<span class="sd">The controller is built once, and that is a performance fix</span>
+<span class="sd">-----------------------------------------------------------</span>
+
+<span class="sd">:func:`threadpoolctl.threadpool_limits` constructs a fresh ``ThreadpoolController`` on</span>
+<span class="sd">every call, and constructing one walks **every shared object the process has loaded**</span>
+<span class="sd">(``dl_iterate_phdr``, then a prefix match against each library's path).  That is a fixed</span>
+<span class="sd">cost paid per entry, and this context manager is entered once per fit *and* once per</span>
+<span class="sd">predict -- thousands of times in a DR-TMLE ``retarget``, which measured **57%** of its</span>
+<span class="sd">runtime inside ``threadpoolctl`` before this change, against 40% of an LTMLE fit.</span>
+
+<span class="sd">Reusing one controller makes the walk a once-per-process cost.  Measured on the</span>
+<span class="sd">four-core container this repository's cloud sessions run in, with OpenBLAS and OpenMP</span>
+<span class="sd">loaded: **0.688 ms per entry building a controller each time, 0.013 ms reusing one**</span>
+<span class="sd">-- 53x, and the gap widens with the number of loaded libraries (1.44 ms per entry was</span>
+<span class="sd">measured in a process that had also imported LightGBM).</span>
+
+<span class="sd">What that trades away is the ability to see a pool loaded *after* the cached controller was</span>
+<span class="sd">built. Cleverly itself no longer imports an optional learner backend lazily; callers who load a</span>
+<span class="sd">native third-party estimator after the first fit can call :func:`refresh_thread_pools` explicitly.</span>
+
+<span class="sd">Overlapping blocks: every one applies, and only the last one out restores</span>
+<span class="sd">-------------------------------------------------------------------------</span>
+
+<span class="sd">A ``threadpoolctl`` limiter snapshots whatever is in force when it is built and writes that</span>
+<span class="sd">back when it is released.  That is exactly right for one thread nesting blocks, and wrong</span>
+<span class="sd">the moment two blocks overlap::</span>
+
+<span class="sd">    A enters limit(1)          snapshots 4, applies 1</span>
+<span class="sd">    B enters limit(1)          snapshots 1, applies 1</span>
+<span class="sd">    A exits                    writes back 4   &lt;- B is still inside, and is no longer limited</span>
+<span class="sd">    B exits                    writes back 1   &lt;- the process is limited for good</span>
+
+<span class="sd">Both halves are wrong: B silently loses the limit it asked for, and the setting the process</span>
+<span class="sd">started with never comes back.  This is **not** something the controller cache introduced --</span>
+<span class="sd">a fresh ``threadpool_limits`` per call has the identical save/restore race, and did -- and</span>
+<span class="sd">nothing inside this package reaches it, because every</span>
+<span class="sd">:func:`cleverly.utils.parallel.map_parallel` call leaves ``prefer=None``, so joblib</span>
+<span class="sd">dispatches to loky *processes* and each worker has pools of its own.  But</span>
+<span class="sd">:func:`thread_limit` is public API, and an ambient ``joblib.parallel_backend("threading")``</span>
+<span class="sd">or a caller's own threads reach it in one step.</span>
+
+<span class="sd">So the *snapshots* are refcounted rather than the applies.  ``_STACK`` is the limits</span>
+<span class="sd">currently in force, innermost last; exactly one limiter is kept -- ``_ROOT``, built by the</span>
+<span class="sd">outermost block, whose snapshot is the process's own setting -- and it is what the last</span>
+<span class="sd">block out restores.  An inner exit re-*applies* the limit that is now outermost rather than</span>
+<span class="sd">restoring its own snapshot, because under overlap a snapshot is some other block's setting</span>
+<span class="sd">rather than the enclosing one's.</span>
+
+<span class="sd">**Every block applies, including one asking for a limit already in force**, and that is the</span>
+<span class="sd">part it is tempting to optimise away.  It cannot be, because the limits are not uniformly</span>
+<span class="sd">process-global -- which is the half of "threadpoolctl is process-global" that is false, and</span>
+<span class="sd">the half that decides this design.  Measured here with numpy, scikit-learn and their pools</span>
+<span class="sd">loaded, applying ``limits=1`` in the main thread and reading the pools from another::</span>
+
+<span class="sd">    openblas   1     &lt;- process-global: the other thread sees the limit</span>
+<span class="sd">    openblas   1</span>
+<span class="sd">    openmp     4     &lt;- thread-local: it does not</span>
+
+<span class="sd">OpenMP's thread count is an ICV that ``omp_set_num_threads`` sets for the *calling* thread,</span>
+<span class="sd">so a second thread that took a reference on the first thread's block instead of applying</span>
+<span class="sd">would run its OpenMP regions unlimited -- silently, and only for the backends that use</span>
+<span class="sd">OpenMP, which here is LightGBM and scikit-learn's histogram gradient boosting.  It is also</span>
+<span class="sd">why "apply one outer limit from the coordinating thread" is not the fix it sounds like: the</span>
+<span class="sd">coordinating thread's ICV is not the workers'.  Re-applying is cheap in any case -- the</span>
+<span class="sd">walk is what the cache removed, and setting the counts on already-discovered libraries is</span>
+<span class="sd">the 0.013 ms half.</span>
+
+<span class="sd">What none of this does is make two *different* simultaneous limits both hold.  There is one</span>
+<span class="sd">set of pools, so the alternatives were to raise (which would break the single-thread nesting</span>
+<span class="sd">that is a legitimate pattern) or to quietly take the minimum (so a caller asking for four</span>
+<span class="sd">gets one and is never told).  A later block's limit wins while it holds it, the enclosing</span>
+<span class="sd">one comes back when it leaves, and the process's own setting comes back when the last block</span>
+<span class="sd">does -- in whatever order the exits arrive.  If you need two different limits at once, you</span>
+<span class="sd">need two processes.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">contextlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"get_thread_limit"</span><span class="p">,</span>
+    <span class="s2">"refresh_thread_pools"</span><span class="p">,</span>
+    <span class="s2">"set_thread_limit"</span><span class="p">,</span>
+    <span class="s2">"thread_limit"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="n">_LIMIT</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="mi">1</span>
+
+<span class="k">try</span><span class="p">:</span>  <span class="c1"># pragma: no cover - threadpoolctl ships with scikit-learn</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">threadpoolctl</span><span class="w"> </span><span class="kn">import</span> <span class="n">ThreadpoolController</span> <span class="k">as</span> <span class="n">_ThreadpoolController</span>
+<span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>  <span class="c1"># pragma: no cover - defensive</span>
+    <span class="n">_ThreadpoolController</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="c1">#: The process-wide controller, built on first use.  ``_CONTROLLER_LOCK`` guards its</span>
+<span class="c1">#: *construction* and nothing else: two threads racing to build one would each pay the</span>
+<span class="c1">#: walk, which is harmless but is precisely the cost this cache exists to avoid.  What</span>
+<span class="c1">#: makes overlapping :func:`thread_limit` blocks correct is the single kept snapshot</span>
+<span class="c1">#: below, not this lock -- see the module docstring for why the two are different problems.</span>
+<span class="n">_CONTROLLER</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">_CONTROLLER_LOCK</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Lock</span><span class="p">()</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">eq</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_Entry</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One open block, and the limit it put in force.</span>
+
+<span class="sd">    ``eq=False`` so that :meth:`list.remove` takes out the block that is actually leaving:</span>
+<span class="sd">    two blocks at the same limit would otherwise compare equal and the wrong one would go.</span>
+<span class="sd">    """</span>
+
+    <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span>
+
+
+<span class="c1">#: The open blocks, innermost last.  Guarded by ``_STATE_LOCK``, which is held across the</span>
+<span class="c1">#: bookkeeping *and* the apply -- deciding whether this is the outermost block and taking</span>
+<span class="c1">#: its snapshot has to be atomic -- and never across the ``yield``.  Holding it for the</span>
+<span class="c1">#: duration of a limited block would serialise every nuisance fit in the process, which is</span>
+<span class="c1">#: the whole thing this module exists to avoid; do not "simplify" it into a lock around</span>
+<span class="c1">#: the context manager.</span>
+<span class="n">_STACK</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">_Entry</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="c1">#: The one limiter kept, built by the outermost block.  Its snapshot is the process's own</span>
+<span class="c1">#: setting, so it -- and nothing else -- is what the last block out restores.</span>
+<span class="n">_ROOT</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">_STATE_LOCK</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Lock</span><span class="p">()</span>
+
+
+<div class="viewcode-block" id="set_thread_limit">
+<a class="viewcode-back" href="../../../api/generated/cleverly.learners.set_thread_limit.html#cleverly.learners.set_thread_limit">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">set_thread_limit</span><span class="p">(</span><span class="n">limit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Set the native thread limit applied around each nuisance-model fit.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    limit : int or None</span>
+<span class="sd">        Threads per fit.  ``1`` (the default) keeps each fit single-threaded so the</span>
+<span class="sd">        parallelism happens across folds and candidates instead.  ``None`` disables the</span>
+<span class="sd">        limiting entirely and leaves each library's own defaults in place.</span>
+<span class="sd">    """</span>
+    <span class="k">global</span> <span class="n">_LIMIT</span>
+    <span class="k">if</span> <span class="n">limit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">limit</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"thread limit must be a positive integer or None; got </span><span class="si">{</span><span class="n">limit</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">_LIMIT</span> <span class="o">=</span> <span class="n">limit</span></div>
+
+
+
+<div class="viewcode-block" id="get_thread_limit">
+<a class="viewcode-back" href="../../../api/generated/cleverly.learners.get_thread_limit.html#cleverly.learners.get_thread_limit">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_thread_limit</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The thread limit currently applied around each fit.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    int or None</span>
+<span class="sd">        Threads allowed per fit, or ``None`` when limiting is disabled.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">_LIMIT</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">refresh_thread_pools</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Discard the cached controller, so the next limit re-scans the loaded libraries.</span>
+
+<span class="sd">    Call this after loading a native library whose thread pool should be limited --</span>
+<span class="sd">    importing a learner backend, or ``dlopen``-ing something directly.  The package calls</span>
+<span class="sd">    it itself where it imports LightGBM.  It is cheap: the cost is one deferred walk, on</span>
+<span class="sd">    the next :func:`thread_limit` entry rather than on this call.</span>
+
+<span class="sd">    It deliberately leaves ``_STACK`` and ``_ROOT`` alone.  Blocks that are already open</span>
+<span class="sd">    still have to unwind, and the root limiter holds the process's own setting on its own</span>
+<span class="sd">    reference rather than through the cache.  What a refresh cannot do is retroactively</span>
+<span class="sd">    limit a pool discovered part-way through an open block -- which is what "the cost is</span>
+<span class="sd">    one deferred walk, on the next entry" means.</span>
+<span class="sd">    """</span>
+    <span class="k">global</span> <span class="n">_CONTROLLER</span>
+    <span class="k">with</span> <span class="n">_CONTROLLER_LOCK</span><span class="p">:</span>
+        <span class="n">_CONTROLLER</span> <span class="o">=</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_controller</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The process-wide controller, built on first use.  ``None`` without threadpoolctl."""</span>
+    <span class="k">global</span> <span class="n">_CONTROLLER</span>
+    <span class="k">if</span> <span class="n">_ThreadpoolController</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># pragma: no cover - defensive</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">_CONTROLLER</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">_CONTROLLER_LOCK</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">_CONTROLLER</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">_CONTROLLER</span> <span class="o">=</span> <span class="n">_ThreadpoolController</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">_CONTROLLER</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_before_fork</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Take both locks so the child cannot inherit one held by a thread it does not have."""</span>
+    <span class="n">_CONTROLLER_LOCK</span><span class="o">.</span><span class="n">acquire</span><span class="p">()</span>
+    <span class="n">_STATE_LOCK</span><span class="o">.</span><span class="n">acquire</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_after_fork_in_parent</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">_STATE_LOCK</span><span class="o">.</span><span class="n">release</span><span class="p">()</span>
+    <span class="n">_CONTROLLER_LOCK</span><span class="o">.</span><span class="n">release</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_after_fork_in_child</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Start the child with no open blocks, and with the locks free.</span>
+
+<span class="sd">    The child inherits the *applied* limits, so from where it stands those are the</span>
+<span class="sd">    process's own setting and its first block should snapshot from there.  Carrying the</span>
+<span class="sd">    parent's stack across instead would record blocks no frame in the child will ever</span>
+<span class="sd">    exit, and the limit would never be restored.</span>
+<span class="sd">    """</span>
+    <span class="k">global</span> <span class="n">_STACK</span><span class="p">,</span> <span class="n">_ROOT</span>
+    <span class="n">_STACK</span><span class="p">,</span> <span class="n">_ROOT</span> <span class="o">=</span> <span class="p">[],</span> <span class="kc">None</span>
+    <span class="n">_STATE_LOCK</span><span class="o">.</span><span class="n">release</span><span class="p">()</span>
+    <span class="n">_CONTROLLER_LOCK</span><span class="o">.</span><span class="n">release</span><span class="p">()</span>
+    <span class="n">refresh_thread_pools</span><span class="p">()</span>
+
+
+<span class="c1"># A forked child inherits the parent's mappings, so the cached controller's handles stay</span>
+<span class="c1"># valid there and a refresh would only pay for the walk again.  A *spawned* child</span>
+<span class="c1"># re-imports this module and starts with no cache at all.  Both are correct without a</span>
+<span class="c1"># hook; this one exists for the third case -- a child that goes on to load a library the</span>
+<span class="c1"># parent never had -- where the cache is stale in the child alone and rebuilding it is</span>
+<span class="c1"># one walk.  The ``before``/``after_in_parent`` halves are not about the cache at all:</span>
+<span class="c1"># a fork taken while another thread held either lock would give the child a lock nobody</span>
+<span class="c1"># can release, and the child deadlocks on its first entry.</span>
+<span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">os</span><span class="p">,</span> <span class="s2">"register_at_fork"</span><span class="p">):</span>  <span class="c1"># pragma: no branch - POSIX</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">register_at_fork</span><span class="p">(</span>
+        <span class="n">before</span><span class="o">=</span><span class="n">_before_fork</span><span class="p">,</span>
+        <span class="n">after_in_parent</span><span class="o">=</span><span class="n">_after_fork_in_parent</span><span class="p">,</span>
+        <span class="n">after_in_child</span><span class="o">=</span><span class="n">_after_fork_in_child</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_acquire</span><span class="p">(</span><span class="n">controller</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">resolved</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_Entry</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Put ``resolved`` in force from *this* thread, and record the open block."""</span>
+    <span class="k">global</span> <span class="n">_ROOT</span>
+    <span class="k">with</span> <span class="n">_STATE_LOCK</span><span class="p">:</span>
+        <span class="c1"># `controller.limit(...)` applies on construction rather than on `__enter__`, so</span>
+        <span class="c1"># this is the apply -- and it happens for every block, since OpenMP's count is</span>
+        <span class="c1"># thread-local and a block that skipped it would run unlimited.  The returned</span>
+        <span class="c1"># limiter is kept only for the outermost one: every other snapshot records some</span>
+        <span class="c1"># inner state rather than the process's own, and restoring from one of those is</span>
+        <span class="c1"># the bug the module docstring opens with.</span>
+        <span class="n">limiter</span> <span class="o">=</span> <span class="n">controller</span><span class="o">.</span><span class="n">limit</span><span class="p">(</span><span class="n">limits</span><span class="o">=</span><span class="n">resolved</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">_STACK</span><span class="p">:</span>
+            <span class="n">_ROOT</span> <span class="o">=</span> <span class="n">limiter</span>
+        <span class="n">entry</span> <span class="o">=</span> <span class="n">_Entry</span><span class="p">(</span><span class="n">resolved</span><span class="p">)</span>
+        <span class="n">_STACK</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">entry</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_release</span><span class="p">(</span><span class="n">controller</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">entry</span><span class="p">:</span> <span class="n">_Entry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Close the block, and put back whatever it was covering."""</span>
+    <span class="k">global</span> <span class="n">_ROOT</span>
+    <span class="k">with</span> <span class="n">_STATE_LOCK</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">entry</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_STACK</span><span class="p">:</span>
+            <span class="c1"># The stack was reset under this frame, which is what a forked child looks</span>
+            <span class="c1"># like: it inherits the frame but not the blocks, and the reset already left</span>
+            <span class="c1"># its view of the limits at what it inherited.  Nothing to put back.</span>
+            <span class="k">return</span>
+        <span class="n">_STACK</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">_STACK</span><span class="p">:</span>
+            <span class="c1"># Re-*apply* the limit that is now innermost rather than restore this block's</span>
+            <span class="c1"># snapshot: with overlapping blocks that snapshot is another one's setting.</span>
+            <span class="n">controller</span><span class="o">.</span><span class="n">limit</span><span class="p">(</span><span class="n">limits</span><span class="o">=</span><span class="n">_STACK</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">limit</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">_ROOT</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">_ROOT</span><span class="o">.</span><span class="n">restore_original_limits</span><span class="p">()</span>
+            <span class="n">_ROOT</span> <span class="o">=</span> <span class="kc">None</span>
+
+
+<div class="viewcode-block" id="thread_limit">
+<a class="viewcode-back" href="../../../api/generated/cleverly.learners.thread_limit.html#cleverly.learners.thread_limit">[docs]</a>
+<span class="nd">@contextlib</span><span class="o">.</span><span class="n">contextmanager</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">thread_limit</span><span class="p">(</span><span class="n">limit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="kc">None</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Limit native thread pools for the duration of the block.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    limit : int or None</span>
+<span class="sd">        Threads per fit inside the block.  ``-1`` (the default) means "use the configured</span>
+<span class="sd">        default"; pass an explicit value to override it for one call.</span>
+
+<span class="sd">    Yields</span>
+<span class="sd">    ------</span>
+<span class="sd">    None</span>
+<span class="sd">        The block runs with the limit applied, and the previous limit is restored on exit.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    The controller doing the limiting is process-wide and built once.  See the module</span>
+<span class="sd">    docstring for why, for what refcounting the blocks buys when two of them overlap, and</span>
+<span class="sd">    :func:`refresh_thread_pools` for when the cache has to be discarded.</span>
+<span class="sd">    """</span>
+    <span class="n">resolved</span> <span class="o">=</span> <span class="n">_LIMIT</span> <span class="k">if</span> <span class="n">limit</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span> <span class="k">else</span> <span class="n">limit</span>
+    <span class="n">controller</span> <span class="o">=</span> <span class="n">_controller</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">resolved</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">controller</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">yield</span>
+        <span class="k">return</span>
+    <span class="n">entry</span> <span class="o">=</span> <span class="n">_acquire</span><span class="p">(</span><span class="n">controller</span><span class="p">,</span> <span class="n">resolved</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">yield</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">_release</span><span class="p">(</span><span class="n">controller</span><span class="p">,</span> <span class="n">entry</span><span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

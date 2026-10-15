@@ -1,0 +1,6 @@
+﻿cleverly.NotFittedError
+=======================
+
+.. currentmodule:: cleverly
+
+.. autoexception:: NotFittedError

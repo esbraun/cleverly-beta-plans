@@ -1,0 +1,31 @@
+﻿cleverly.interventions.Randomizer
+=================================
+
+.. currentmodule:: cleverly.interventions
+
+.. autoclass:: Randomizer
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: Randomizer.values
+
+
+
+
+.. autoattribute:: Randomizer.probabilities
+
+
+

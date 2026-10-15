@@ -1,0 +1,156 @@
+﻿cleverly.fluctuation.Fluctuation
+================================
+
+.. currentmodule:: cleverly.fluctuation
+
+.. autoclass:: Fluctuation
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: Fluctuation.coefficients
+
+
+
+
+.. automethod:: Fluctuation.describe_failure
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: Fluctuation.absolute_score_weights
+
+
+
+
+.. autoattribute:: Fluctuation.carried
+
+
+
+
+.. autoattribute:: Fluctuation.epsilon_std_error
+
+
+
+
+.. autoattribute:: Fluctuation.failure
+
+
+
+
+.. autoattribute:: Fluctuation.folds
+
+
+
+
+.. autoattribute:: Fluctuation.hessian_condition
+
+
+
+
+.. autoattribute:: Fluctuation.initial_score_norm
+
+
+
+
+.. autoattribute:: Fluctuation.loglik
+
+
+
+
+.. autoattribute:: Fluctuation.mechanism
+
+
+
+
+.. autoattribute:: Fluctuation.n_solver_calls
+
+
+
+
+.. autoattribute:: Fluctuation.projection
+
+
+
+
+.. autoattribute:: Fluctuation.reduction
+
+
+
+
+.. autoattribute:: Fluctuation.relative_score_norm
+
+
+
+
+.. autoattribute:: Fluctuation.score_initial
+
+
+
+
+.. autoattribute:: Fluctuation.score_norm
+
+
+
+
+.. autoattribute:: Fluctuation.score_scale
+
+
+
+
+.. autoattribute:: Fluctuation.stratified
+
+
+
+
+.. autoattribute:: Fluctuation.epsilon
+
+
+
+
+.. autoattribute:: Fluctuation.targeted
+
+
+
+
+.. autoattribute:: Fluctuation.score
+
+
+
+
+.. autoattribute:: Fluctuation.converged
+
+
+
+
+.. autoattribute:: Fluctuation.n_iter
+
+
+
+
+.. autoattribute:: Fluctuation.trace
+
+
+
+
+.. autoattribute:: Fluctuation.method
+
+
+
+
+.. autoattribute:: Fluctuation.names
+
+
+

@@ -1,0 +1,1285 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Repeated point-treatment cross-fitted TMLE &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'technical-reference/method-evidence/repeated-cross-fitting';</script>
+    <script src="../../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/technical-reference/method-evidence/repeated-cross-fitting.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Repeated cross-fitted longitudinal TMLE, SDR and IPSI" href="repeated-cross-fitted-longitudinal.html" />
+    <link rel="prev" title="Fold-targeted point-treatment CV-TMLE" href="fold-targeted-point-treatment-cv-tmle.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Implementation validation studies</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="validation-grid.html">Implementation validation grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how-to-read.html">How to read these studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="red-cells.html">The red-cell ledger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="canonical-point-treatment-tmle.html">Canonical point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="weighted-point-treatment-tmle.html">Weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learned-weighted-point-treatment-tmle.html">Learned weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-multi-arm-tmle.html">Ordinary multi-arm TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stratified-point-treatment-tmle.html">Stratified point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stratified-incremental-msm.html">Stratified incremental MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stratified-msm-identity.html">Stratified identity-link MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stratified-dr-tmle.html">Stratified DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stacked-point-treatment-cv-tmle.html">Stacked point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clustered-point-treatment-cv-tmle.html">Clustered point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clustered-unequal-cv-tmle.html">Clustered point-treatment CV-TMLE at unequal cluster sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clustered-few-cluster-tmle.html">Clustered TMLE intervals on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clustered-cross-fitted-longitudinal-tmle.html">Clustered cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="few-cluster-cross-fitted-longitudinal-tmle.html">Cross-fitted clustered longitudinal TMLE on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fold-evaluated-point-treatment-cv-tmle.html">Fold-evaluated point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fold-targeted-point-treatment-cv-tmle.html">Fold-targeted point-treatment CV-TMLE</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Repeated point-treatment cross-fitted TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="repeated-cross-fitted-longitudinal.html">Repeated cross-fitted longitudinal TMLE, SDR and IPSI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="selector-based-point-treatment-c-tmle.html">Selector-based point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="selector-based-multi-arm-c-tmle.html">Selector-based multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome-adaptive-point-treatment-c-tmle.html">Outcome-adaptive point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome-adaptive-multi-arm-c-tmle.html">Outcome-adaptive multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html">Outcome-adaptive per-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html">Outcome-adaptive per-arm C-TMLE with strata and missing data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="canonical-dr-tmle.html">Canonical DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multi-arm-dr-tmle.html">Multi-arm DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-missing-outcome-tmle.html">Ordinary missing-outcome TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-missing-outcome-natural-course-tmle.html">Ordinary missing-outcome natural-course TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stacked-missing-outcome-natural-course-cvtmle.html">Stacked missing-outcome natural-course CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stacked-arm-indexed-missing-outcome-cvtmle.html">Stacked arm-indexed missing-outcome CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="missing-outcome-attributable-effects-tmle.html">Missing-outcome attributable-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="controlled-direct-effect-tmle.html">Ordinary controlled direct-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="randomized-missing-outcome-dr-tmle.html">Randomized missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="observational-missing-data-dr-tmle.html">Observational missing-data DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="randomized-multi-arm-missing-outcome-dr-tmle.html">Randomized multi-arm missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-treatment-msm-projection.html">Point-treatment MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deterministic-point-treatment-regimes.html">Deterministic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learned-rule-cvtmle.html">CV-TMLE of the fold-local learned-rule value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learned-rule-cvtmle-boundary.html">CV-TMLE of the fold-local learned-rule value at exceptional and weak-blip laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stochastic-point-treatment-regimes.html">Stochastic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="continuous-modified-treatment-policies.html">Continuous modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-modified-treatment-policies.html">Point modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="incremental-propensity-interventions.html">Incremental propensity interventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-end-of-study-longitudinal-tmle.html">Ordinary end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-weighted-end-of-study-longitudinal-tmle.html">Ordinary weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-categorical-longitudinal-tmle.html">Ordinary categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stochastic-categorical-longitudinal-tmle.html">Stochastic categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="longitudinal-modified-treatment-policies.html">Longitudinal modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sequentially-doubly-robust-estimation.html">Sequentially doubly robust estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-longitudinal-msm-projection.html">Ordinary longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-longitudinal-msm-projection.html">Cross-fitted longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-end-of-study-longitudinal-tmle.html">Cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-weighted-end-of-study-longitudinal-tmle.html">Cross-fitted weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-categorical-longitudinal-tmle.html">Cross-fitted categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-survival-curve-longitudinal-tmle.html">Ordinary survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-survival-curve-longitudinal-tmle.html">Cross-fitted survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-competing-risk-longitudinal-tmle.html">Ordinary competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-competing-risk-longitudinal-tmle.html">Cross-fitted competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-treatment-survival.html">Point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-point-treatment-survival.html">Cross-fitted point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-treatment-survival-policies.html">Point-treatment survival policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-treatment-mechanism.html">TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-mechanism-dr-tmle.html">DR-TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle-one-inconsistent-nuisance.html">DR-TMLE with one inconsistent nuisance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-node-mechanisms-ltmle.html">LTMLE on declared known node mechanisms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="omitted-variable-bound-standard-error.html">Omitted-variable bound standard error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration-slope-warning.html">Calibration-slope warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="default-simultaneous-bands.html">Default simultaneous bands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="full-refit-bootstrap-and-derived-contrasts.html">Full-refit bootstrap and derived contrasts</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence.html">What each estimand’s correctness rests on</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../validation-methods.html">Sensitivity and validation methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../inference.html">How every method reports uncertainty</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../point-treatment-tmle.html">Point-treatment TMLE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cv-tmle.html">CV-TMLE and cross-fitting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../collaborative-tmle.html">Collaborative TMLE</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../dr-tmle/index.html">DR-TMLE</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/supported-estimands.html">Supported estimands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/theorem.html">The theorem-backed contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/targeting.html">Targeting and cross-fitting, as implemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/nuisance-conditions.html">What the nuisances must satisfy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/diagnostics.html">Diagnostics to inspect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/validation-programme.html">What the validation programme established</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../longitudinal-tmle.html">Longitudinal TMLE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../msm-projections.html">Marginal structural model projections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scope-and-refusals.html">Scope and refusals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../natural-extension-verdicts.html">Natural-extension verdicts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hard-stop-review.html">Hard-stop review</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Technical reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Implementation validation studies</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Repeated point-treatment cross-fitted TMLE</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="repeated-point-treatment-cross-fitted-tmle">
+<h1>Repeated point-treatment cross-fitted TMLE<a class="headerlink" href="#repeated-point-treatment-cross-fitted-tmle" title="Link to this heading">#</a></h1>
+<p>This study validates <code class="docutils literal notranslate"><span class="pre">cleverly</span></code>’s repeated stacked CV-TMLE report: five-fold nuisance fitting,
+one pooled targeting update per draw, whole-sample plug-in evaluation, median aggregation over
+three independent fold draws, and the split-adjusted median variance. Risk ratios and odds ratios
+are aggregated on their log inference scale.</p>
+<p>For draw-specific points <span class="math notranslate nohighlight">\(\hat\psi_r\)</span> and variances <span class="math notranslate nohighlight">\(\hat\sigma_r^2\)</span>, the report is</p>
+<div class="math notranslate nohighlight">
+\[
+\widetilde\psi = \operatorname{median}_r(\hat\psi_r), \qquad
+\widetilde\sigma^2 = \operatorname{median}_r\left\{
+\hat\sigma_r^2 + (\hat\psi_r - \widetilde\psi)^2
+\right\}.
+\]</div>
+<p><a class="reference external" href="https://academic.oup.com/ectj/article/21/1/C1/5056401">Chernozhukov et al. (2018), Definition 3.3 and equation
+(3.14)</a> supply this fixed-repeat rule.
+<a class="reference external" href="https://github.com/pzivich/zEpid/blob/16a0f96f8b2c65df8715085801f21757d1478e1e/zepid/causal/doublyrobust/crossfit.py#L1602-L1641">zEpid at <code class="docutils literal notranslate"><span class="pre">16a0f96</span></code></a>
+independently implements the same point and variance calculation for repeated cross-fit TMLE.
+<strong>No canonical implementation is compared.</strong> zEpid is an aggregation-level comparator, not a
+canonical implementation of the complete estimator. It trains each nuisance on one partition and
+targets separately inside validation partitions. <code class="docutils literal notranslate"><span class="pre">cleverly</span></code> trains on the complement and makes one
+stacked pooled targeting update. The zero-row equivalence artifact records the absence of a
+full-method comparator.</p>
+<section id="what-was-tested">
+<h2>What was tested<a class="headerlink" href="#what-was-tested" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>setting</p></th>
+<th class="head"><p>declaration</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>primary construction</p></td>
+<td><p>five folds, three complete fold draws, pooled targeting and whole-sample evaluation</p></td>
+</tr>
+<tr class="row-odd"><td><p>primary folds</p></td>
+<td><p>unstratified, drawn from the estimator’s own seed</p></td>
+</tr>
+<tr class="row-even"><td><p>primary outcome scale</p></td>
+<td><p>declared <code class="docutils literal notranslate"><span class="pre">q_bounds</span></code> of 0 to 1 on the continuous law, identity and no declaration on the binary law</p></td>
+</tr>
+<tr class="row-odd"><td><p>primary variance</p></td>
+<td><p>median within-draw variance plus squared split displacement</p></td>
+</tr>
+<tr class="row-even"><td><p>primary estimands</p></td>
+<td><p>arm means, ATE, ATT, ATC, observed mean, PAR, PAF, RR, and OR where defined by the law</p></td>
+</tr>
+<tr class="row-odd"><td><p>primary laws</p></td>
+<td><p>binary and bounded-continuous point-treatment laws with exact truth</p></td>
+</tr>
+<tr class="row-even"><td><p>Monte Carlo inference</p></td>
+<td><p>99% intervals around all declared endpoints</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="accuracy-against-known-truth">
+<h2>Accuracy against known truth<a class="headerlink" href="#accuracy-against-known-truth" title="Link to this heading">#</a></h2>
+<!-- generated: accuracy -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>law</p></th>
+<th class="head"><p>estimand</p></th>
+<th class="head"><p>what was tested</p></th>
+<th class="head"><p>implementation</p></th>
+<th class="head"><p>bias (99% interval)</p></th>
+<th class="head"><p>coverage</p></th>
+<th class="head"><p>SE ratio</p></th>
+<th class="head"><p>result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>binary-outcome law</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">atc</span></code></p></td>
+<td><p>average effect on the untreated</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> repeated stacked CV-TMLE</p></td>
+<td><p>-0.0017 to 0.0039</p></td>
+<td><p>0.9487</p></td>
+<td><p>1.0148</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary-outcome law</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate</span></code></p></td>
+<td><p>average treatment effect</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> repeated stacked CV-TMLE</p></td>
+<td><p>-0.0015 to 0.0040</p></td>
+<td><p>0.9563</p></td>
+<td><p>1.0114</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>binary-outcome law</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">att</span></code></p></td>
+<td><p>average effect on the treated</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> repeated stacked CV-TMLE</p></td>
+<td><p>-0.0014 to 0.0043</p></td>
+<td><p>0.9587</p></td>
+<td><p>1.0146</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary-outcome law</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey0</span></code></p></td>
+<td><p>counterfactual mean under no treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> repeated stacked CV-TMLE</p></td>
+<td><p>-0.0027 to 0.0014</p></td>
+<td><p>0.9487</p></td>
+<td><p>0.9929</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>binary-outcome law</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey1</span></code></p></td>
+<td><p>counterfactual mean under treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> repeated stacked CV-TMLE</p></td>
+<td><p>-0.0013 to 0.0026</p></td>
+<td><p>0.9500</p></td>
+<td><p>1.0239</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary-outcome law</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_obs</span></code></p></td>
+<td><p>observed outcome mean under the natural course</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> repeated stacked CV-TMLE</p></td>
+<td><p>-0.0014 to 0.0016</p></td>
+<td><p>0.9387</p></td>
+<td><p>0.9705</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>binary-outcome law</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">or</span></code></p></td>
+<td><p>marginal odds ratio, reported on the log scale</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> repeated stacked CV-TMLE</p></td>
+<td><p>-0.0045 to 0.0183</p></td>
+<td><p>0.9550</p></td>
+<td><p>1.0113</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary-outcome law</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">paf</span></code></p></td>
+<td><p>population attributable fraction</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> repeated stacked CV-TMLE</p></td>
+<td><p>-0.0014 to 0.0048</p></td>
+<td><p>0.9513</p></td>
+<td><p>1.0104</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>binary-outcome law</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par</span></code></p></td>
+<td><p>population attributable risk</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> repeated stacked CV-TMLE</p></td>
+<td><p>-0.000726 to 0.0022</p></td>
+<td><p>0.9563</p></td>
+<td><p>1.0122</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary-outcome law</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rr</span></code></p></td>
+<td><p>marginal risk ratio, reported on the log scale</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> repeated stacked CV-TMLE</p></td>
+<td><p>-0.0024 to 0.0101</p></td>
+<td><p>0.9537</p></td>
+<td><p>1.0042</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>bounded continuous-outcome law with effect modification</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">atc</span></code></p></td>
+<td><p>average effect on the untreated</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> repeated stacked CV-TMLE</p></td>
+<td><p>-0.000375 to 0.000887</p></td>
+<td><p>0.9563</p></td>
+<td><p>1.0197</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>bounded continuous-outcome law with effect modification</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate</span></code></p></td>
+<td><p>average treatment effect</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> repeated stacked CV-TMLE</p></td>
+<td><p>-0.000364 to 0.000816</p></td>
+<td><p>0.9650</p></td>
+<td><p>1.0336</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>bounded continuous-outcome law with effect modification</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">att</span></code></p></td>
+<td><p>average effect on the treated</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> repeated stacked CV-TMLE</p></td>
+<td><p>-0.000340 to 0.000925</p></td>
+<td><p>0.9487</p></td>
+<td><p>1.0099</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>bounded continuous-outcome law with effect modification</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey0</span></code></p></td>
+<td><p>counterfactual mean under no treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> repeated stacked CV-TMLE</p></td>
+<td><p>-0.000855 to 0.000482</p></td>
+<td><p>0.9375</p></td>
+<td><p>0.9590</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>bounded continuous-outcome law with effect modification</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey1</span></code></p></td>
+<td><p>counterfactual mean under treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> repeated stacked CV-TMLE</p></td>
+<td><p>-0.000701 to 0.000783</p></td>
+<td><p>0.9550</p></td>
+<td><p>1.0164</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>bounded continuous-outcome law with effect modification</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_obs</span></code></p></td>
+<td><p>observed outcome mean under the natural course</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> repeated stacked CV-TMLE</p></td>
+<td><p>-0.000874 to 0.000607</p></td>
+<td><p>0.9337</p></td>
+<td><p>0.9607</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>bounded continuous-outcome law with effect modification</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par</span></code></p></td>
+<td><p>population attributable risk</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> repeated stacked CV-TMLE</p></td>
+<td><p>-0.000356 to 0.000462</p></td>
+<td><p>0.9550</p></td>
+<td><p>0.9985</p></td>
+<td><p>pass</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- /generated -->
+</section>
+<section id="theory-properties">
+<h2>Theory properties<a class="headerlink" href="#theory-properties" title="Link to this heading">#</a></h2>
+<p>Every inherited cell samples an outcome in the open interval 0 to 1, drawn as a beta variate
+around the law’s conditional mean. A proportion has a known support, so each cell declares
+<code class="docutils literal notranslate"><span class="pre">q_bounds</span></code> of 0 to 1 and the outcome scaler is the identity. Each law is a bounded twin of the
+Gaussian law the ordinary point-treatment row samples, and it keeps that law’s treatment
+mechanism unchanged. <code class="docutils literal notranslate"><span class="pre">tests/studies/bounded_cv_laws.py</span></code> records the pilot measurement behind
+every declared constant.</p>
+<p>The double-robustness cells use a bounded nonlinear confounded law with exact ATE 0.2368749. Its
+treatment mechanism stays between 0.076 and 0.924, so the configured bounds do not clip it. Its
+conditional mean stays between 0.088 and 0.924 on the quadrature grid, so both beta shapes stay
+away from zero.</p>
+<p>The wrong main-effects outcome regression imposes a constant contrast, while the true contrast
+varies with <code class="docutils literal notranslate"><span class="pre">W1</span></code> and <code class="docutils literal notranslate"><span class="pre">I(W2</span> <span class="pre">&gt;</span> <span class="pre">0)</span></code>. The treatment-correct cell uses n = 2,000. The other three
+cells use n = 700. Each cell uses 1,200 replications and the existing predeclared margin.</p>
+<p>The root-n ladder and the calibration cell sample a bounded linear law with exact ATE 0.1072047.
+A quasibinomial solver recovers that law’s six coefficients to 1.4e-15 on a quadrature grid, so
+both nuisances are correctly specified there.</p>
+<p>The repeat-stability cells stay on the binary law, because they vary the fold seed rather than
+the sample. They hold one binary-law sample of 1,000 rows fixed across 400 fold-seed trials.
+Each control uses the first actual fold draw from its paired three-repeat fit. The 99%
+paired-bootstrap interval compares the three-repeat ATE spread with the control spread.</p>
+<!-- generated: properties -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>property</p></th>
+<th class="head"><p>cell</p></th>
+<th class="head"><p>role</p></th>
+<th class="head"><p>what was tested</p></th>
+<th class="head"><p>what must hold</p></th>
+<th class="head"><p>measured</p></th>
+<th class="head"><p>result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">both_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>both the outcome regression and the treatment mechanism are correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.000589 to 0.0011, margin 0.0029, SE ratio 0.9687</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">both_wrong</span></code></p></td>
+<td><p>control</p></td>
+<td><p>both nuisances are misspecified</p></td>
+<td><p>bias interval must fall entirely outside the margin, with the reported standard error still on the scale of the empirical spread</p></td>
+<td><p>bias -0.0359 to -0.0335, margin 0.0040, SE ratio 1.0162</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">outcome_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>only the outcome regression is correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.000840 to 0.000728, margin 0.0026, SE ratio 1.0531</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">treatment_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>only the treatment mechanism is correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.000818 to 0.000668, margin 0.0025, SE ratio 0.9704</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9351 to 0.9589, SE ratio 0.9678 to 1.0431</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">power</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">alternative</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the same test applied to a law with a real effect</p></td>
+<td><p>rejection lower bound clears the minimum power</p></td>
+<td><p>rejection 1, 0.9868 to 1</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">repeat_stability</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">one_repeat_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>the ATE from each repeated fit’s first actual fold draw</p></td>
+<td><p>the paired spread-ratio upper endpoint must fall below the declared boundary</p></td>
+<td><p>spread ratio 0.6349, 0.5643 to 0.7150, boundary 1</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">repeat_stability</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">three_repeats</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the median ATE over three fold draws across labelled base seeds</p></td>
+<td><p>the paired spread-ratio upper endpoint must fall below the declared boundary</p></td>
+<td><p>spread ratio 0.6349, 0.5643 to 0.7150, boundary 1</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_and_efficiency</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">n_2000</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>bias, coverage and SE calibration at n = 2,000</p></td>
+<td><p>bias inside the margin, coverage clears the floor, SE ratio inside the sanity band</p></td>
+<td><p>bias 0.000054, coverage 0.9107 to 0.9565, SE ratio 0.9692</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_and_efficiency</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">n_500</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>bias, coverage and SE calibration at n = 500</p></td>
+<td><p>bias inside the margin, coverage clears the floor, SE ratio inside the band</p></td>
+<td><p>bias -0.000305, coverage 0.9401 to 0.9767, SE ratio 1.0212</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_and_efficiency</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">n_8000</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>bias, coverage and SE calibration at n = 8,000</p></td>
+<td><p>bias inside the margin, coverage clears the floor, SE ratio inside the sanity band</p></td>
+<td><p>bias 0.000055, coverage 0.9223 to 0.9647, SE ratio 1.0001</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_rate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">empirical_sd</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>log empirical spread of the estimates regressed on log n across three sizes</p></td>
+<td><p>slope interval inside the root-n band and excluding -1/4</p></td>
+<td><p>slope -0.5356 to -0.4707</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_rate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reported_se</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the same regression applied to the mean reported standard error</p></td>
+<td><p>slope interval inside the root-n band and excluding -1/4</p></td>
+<td><p>slope -0.5113 to -0.5089</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type_i_error</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sharp_null</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>a confounded law whose true contrast is exactly zero</p></td>
+<td><p>one-sided rejection bound stays under the declared type-I ceiling</p></td>
+<td><p>rejection 0.0425, 0.0208 to 0.0757</p></td>
+<td><p>pass</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- /generated -->
+</section>
+<section id="result">
+<h2>Result<a class="headerlink" href="#result" title="Link to this heading">#</a></h2>
+<p>The median repeated estimator and every declared repeated-sampling property passed. The
+repeat-stability ratio was 0.6349, with a 99% interval from 0.5643 to 0.7150. Mean aggregation is
+not a public option. This record tests the method that the library ships.</p>
+</section>
+<section id="measured-values">
+<h2>Measured values<a class="headerlink" href="#measured-values" title="Link to this heading">#</a></h2>
+<p>Names beginning <code class="docutils literal notranslate"><span class="pre">margin:</span></code> are thresholds declared before the run. Everything else is measured
+from the committed results and checked at the precision printed.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>quantity</p></th>
+<th class="head"><p>value</p></th>
+<th class="head"><p>source</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">replicates</span></code></p></td>
+<td><p>800</p></td>
+<td><p>primary replications per law</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n</span></code></p></td>
+<td><p>1000</p></td>
+<td><p>observations per primary replication</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">independent_tests_total</span></code></p></td>
+<td><p>17</p></td>
+<td><p>estimand-law tests against truth</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">independent_tests_passed</span></code></p></td>
+<td><p>17</p></td>
+<td><p>of those, passing</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">paired_tests_total</span></code></p></td>
+<td><p>0</p></td>
+<td><p>external comparisons declared</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">paired_tests_passed</span></code></p></td>
+<td><p>0</p></td>
+<td><p>external comparisons passing</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">property_cells_total</span></code></p></td>
+<td><p>14</p></td>
+<td><p>repeated-sampling property cells</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">property_cells_passed</span></code></p></td>
+<td><p>14</p></td>
+<td><p>cells whose own and family verdicts pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_standardized_bias</span></code></p></td>
+<td><p>0.0557</p></td>
+<td><p>largest absolute primary bias in empirical standard deviations</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min_coverage</span></code></p></td>
+<td><p>0.9337</p></td>
+<td><p>lowest measured primary-study coverage</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">min_coverage_ci_lower</span></code></p></td>
+<td><p>0.9078</p></td>
+<td><p>lowest exact 99% primary coverage endpoint</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min_se_ratio_ci_lower</span></code></p></td>
+<td><p>0.8960</p></td>
+<td><p>lowest bootstrap primary SE-ratio endpoint</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_se_ratio_ci_upper</span></code></p></td>
+<td><p>1.1009</p></td>
+<td><p>highest bootstrap primary SE-ratio endpoint</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:confidence_level</span></code></p></td>
+<td><p>0.9900</p></td>
+<td><p>confidence level of every Monte Carlo interval</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:alpha</span></code></p></td>
+<td><p>0.0500</p></td>
+<td><p>nominal size of the estimator’s own intervals</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:nominal_coverage</span></code></p></td>
+<td><p>0.9500</p></td>
+<td><p>nominal coverage those intervals claim</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:bootstrap_replicates</span></code></p></td>
+<td><p>10000</p></td>
+<td><p>resamples behind every bootstrap interval</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:standardized_bias</span></code></p></td>
+<td><p>0.2500</p></td>
+<td><p>bias equivalence margin, in empirical standard deviations</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:coverage_floor</span></code></p></td>
+<td><p>0.9000</p></td>
+<td><p>validity floor the coverage lower endpoint must clear</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:over_coverage_ceiling</span></code></p></td>
+<td><p>0.9900</p></td>
+<td><p>above this, coverage is conservative rather than invalid</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:se_ratio_sanity_lower</span></code></p></td>
+<td><p>0.8000</p></td>
+<td><p>SE-ratio screen, lower limit</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:se_ratio_sanity_upper</span></code></p></td>
+<td><p>1.2000</p></td>
+<td><p>SE-ratio screen, upper limit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_se_ratio_lower</span></code></p></td>
+<td><p>0.9300</p></td>
+<td><p>calibration-cell SE-ratio band, lower limit</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_se_ratio_upper</span></code></p></td>
+<td><p>1.0700</p></td>
+<td><p>calibration-cell SE-ratio band, upper limit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_coverage_lower</span></code></p></td>
+<td><p>0.9200</p></td>
+<td><p>calibration-cell coverage band, lower limit</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_coverage_upper</span></code></p></td>
+<td><p>0.9800</p></td>
+<td><p>calibration-cell coverage band, upper limit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:type_i_ceiling</span></code></p></td>
+<td><p>0.1000</p></td>
+<td><p>largest size the one-sided type-I bound may establish</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:paired_difference</span></code></p></td>
+<td><p>0.1500</p></td>
+<td><p>paired similarity margin, in pooled empirical standard deviations</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:rmse_noninferiority</span></code></p></td>
+<td><p>1.1000</p></td>
+<td><p>largest external-comparison RMSE ratio bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:coverage_noninferiority</span></code></p></td>
+<td><p>-0.0250</p></td>
+<td><p>smallest external-comparison coverage difference bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_noninferiority</span></code></p></td>
+<td><p>0.0500</p></td>
+<td><p>largest external-comparison calibration excess bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:minimum_power</span></code></p></td>
+<td><p>0.8000</p></td>
+<td><p>rejection lower bound the power control must clear</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:root_n_slope</span></code></p></td>
+<td><p>-0.5000</p></td>
+<td><p>contraction rate root-n asymptotics predict</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:root_n_slope_lower</span></code></p></td>
+<td><p>-0.6250</p></td>
+<td><p>accepted root-n slope band, lower limit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:root_n_slope_upper</span></code></p></td>
+<td><p>-0.3750</p></td>
+<td><p>accepted root-n slope band, upper limit</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:excluded_slope</span></code></p></td>
+<td><p>-0.2500</p></td>
+<td><p>slower rate the root-n interval must exclude</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:union_model_se_lower</span></code></p></td>
+<td><p>0.1000</p></td>
+<td><p>union-model SE-ratio screen, lower limit</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:union_model_se_upper</span></code></p></td>
+<td><p>10</p></td>
+<td><p>union-model SE-ratio screen, upper limit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:repeat_spread_ratio</span></code></p></td>
+<td><p>1</p></td>
+<td><p>largest accepted upper endpoint for the paired repeat-stability spread ratio</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="limitations">
+<h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>limitation</p></th>
+<th class="head"><p>what it means for use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>The row publishes under the reporting policy, not gated</p></td>
+<td><p>Every declared cell is green. The <code class="docutils literal notranslate"><span class="pre">reporting</span></code> policy does not assert that, so the fast tier recomputes each verdict and does not fail on a red one</p></td>
+</tr>
+<tr class="row-odd"><td><p>There is no full-method cross-implementation evidence</p></td>
+<td><p>zEpid corroborates the aggregation formula, not the complement-trained stacked pooled estimator</p></td>
+</tr>
+<tr class="row-even"><td><p>The study does not claim median superiority</p></td>
+<td><p>Median is the source-backed reporting standard, not an option chosen because this law makes it beat a mean alternative</p></td>
+</tr>
+<tr class="row-odd"><td><p>The stability law and repeat budget are fixed</p></td>
+<td><p>Spread reduction is measured on one fixed binary-law sample at one versus three fold draws. It does not establish behavior for other samples, laws, or arbitrary repeat counts</p></td>
+</tr>
+<tr class="row-even"><td><p>The continuous evidence needs a known outcome support</p></td>
+<td><p>The continuous primary law and every inherited property cell draw a proportion and declare <code class="docutils literal notranslate"><span class="pre">q_bounds</span></code> of 0 to 1. The row says nothing about a continuous outcome whose support the analyst does not know, because the package refuses that composition under cross-fitting</p></td>
+</tr>
+<tr class="row-odd"><td><p>Each draw uses one unstratified split</p></td>
+<td><p>The outer split reads neither the treatment nor the outcome, and the fit asserts the realized scheme. The row does not establish a stratified or grouped split, or a supplied plan</p></td>
+</tr>
+<tr class="row-even"><td><p>Inference is marginal</p></td>
+<td><p>Coordinatewise medians do not supply joint covariance or post-fit contrasts; the central-draw curve does not support simultaneous bands for the split-adjusted estimator</p></td>
+</tr>
+<tr class="row-odd"><td><p>The scientific scope is point treatment</p></td>
+<td><p>The row does not validate clustering, observation weights, missing outcomes, longitudinal data, bootstrap inference, or severe positivity violations outside the declared law</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="reproduction">
+<h2>Reproduction<a class="headerlink" href="#reproduction" title="Link to this heading">#</a></h2>
+<p>The <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/repeated_crossfit/README.md">fixture README</a>
+gives the regeneration command. The
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/repeated_crossfit/manifest.json">manifest</a>
+records the seeds, margins, exact estimator configuration, source hashes, and result hashes. The
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/repeated_crossfit/replicates.csv.gz">replications</a>
+and <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/repeated_crossfit/properties.csv">property results</a>
+carry every published row.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="fold-targeted-point-treatment-cv-tmle.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Fold-targeted point-treatment CV-TMLE</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="repeated-cross-fitted-longitudinal.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Repeated cross-fitted longitudinal TMLE, SDR and IPSI</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-was-tested">What was tested</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accuracy-against-known-truth">Accuracy against known truth</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#theory-properties">Theory properties</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#result">Result</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#measured-values">Measured values</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limitations">Limitations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reproduction">Reproduction</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/esbraun/cleverly-tmle/edit/main/docs/technical-reference/method-evidence/repeated-cross-fitting.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../../_sources/technical-reference/method-evidence/repeated-cross-fitting.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

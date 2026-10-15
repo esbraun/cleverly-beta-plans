@@ -1,0 +1,1627 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>cleverly.estimators.TMLEResult &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/cleverly.estimators.TMLEResult';</script>
+    <script src="../../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/api/generated/cleverly.estimators.TMLEResult.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="cleverly.longitudinal.LongitudinalResult" href="cleverly.longitudinal.LongitudinalResult.html" />
+    <link rel="prev" title="cleverly.CausalResult" href="cleverly.CausalResult.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../study-design.html">Study design and identification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../estimands.html">Estimands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../methods.html">Estimation methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../results-assessment.html">Results and assessment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../learners.html">Learners</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../interventions.html">Interventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sensitivity-validation.html">Sensitivity and validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Synthetic datasets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exceptions.html">Exceptions and warnings</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../object-index.html">Object index</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="cleverly.CausalStudy.html">cleverly.CausalStudy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.StudyProtocol.html">cleverly.StudyProtocol</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.PointTreatment.html">cleverly.PointTreatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.LongitudinalTreatment.html">cleverly.LongitudinalTreatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.TimeToEvent.html">cleverly.TimeToEvent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.LongPanel.html">cleverly.LongPanel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.longitudinal.PanelLayout.html">cleverly.longitudinal.PanelLayout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.longitudinal.LongitudinalData.from_long_panel.html">cleverly.longitudinal.LongitudinalData.from_long_panel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.longitudinal.LongitudinalData.to_long_panel.html">cleverly.longitudinal.LongitudinalData.to_long_panel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.Estimand.html">cleverly.Estimand</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.IdentificationProvider.html">cleverly.IdentificationProvider</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.ExplicitAdjustmentProvider.html">cleverly.ExplicitAdjustmentProvider</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.IdentifiedEffect.html">cleverly.IdentifiedEffect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.CausalResult.html">cleverly.CausalResult</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">cleverly.estimators.TMLEResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.longitudinal.LongitudinalResult.html">cleverly.longitudinal.LongitudinalResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.longitudinal.LongitudinalRepeat.html">cleverly.longitudinal.LongitudinalRepeat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.fluctuation.Fluctuation.html">cleverly.fluctuation.Fluctuation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.fluctuation.FoldFluctuation.html">cleverly.fluctuation.FoldFluctuation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.ParameterKey.html">cleverly.ParameterKey</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.Provenance.html">cleverly.Provenance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.ATE.html">cleverly.ATE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.ATT.html">cleverly.ATT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.ATC.html">cleverly.ATC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.BackdoorMeanContrast.html">cleverly.BackdoorMeanContrast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.CounterfactualMean.html">cleverly.CounterfactualMean</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.NaturalCourseMean.html">cleverly.NaturalCourseMean</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.PopulationAttributableRisk.html">cleverly.PopulationAttributableRisk</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.PopulationAttributableFraction.html">cleverly.PopulationAttributableFraction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.RiskRatio.html">cleverly.RiskRatio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.OddsRatio.html">cleverly.OddsRatio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.RegimeMean.html">cleverly.RegimeMean</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.RegimeContrast.html">cleverly.RegimeContrast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.LearnedRuleValue.html">cleverly.LearnedRuleValue</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.ModifiedTreatmentPolicy.html">cleverly.ModifiedTreatmentPolicy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.ModifiedTreatmentPolicyEffect.html">cleverly.ModifiedTreatmentPolicyEffect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.IncrementalMean.html">cleverly.IncrementalMean</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.IncrementalEffect.html">cleverly.IncrementalEffect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.MSMProjection.html">cleverly.MSMProjection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.ControlledDirectEffect.html">cleverly.ControlledDirectEffect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.EstimationMethod.html">cleverly.EstimationMethod</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.TMLEMethod.html">cleverly.TMLEMethod</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.CollaborativeTMLEMethod.html">cleverly.CollaborativeTMLEMethod</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.DRTMLEMethod.html">cleverly.DRTMLEMethod</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.SDRMethod.html">cleverly.SDRMethod</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.IPSIMethod.html">cleverly.IPSIMethod</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.ModelSpec.html">cleverly.ModelSpec</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.CrossFitting.html">cleverly.CrossFitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.SplitPlan.html">cleverly.SplitPlan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.Targeting.html">cleverly.Targeting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.Inference.html">cleverly.Inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.Runtime.html">cleverly.Runtime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.MethodAvailability.html">cleverly.MethodAvailability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.ParameterEstimate.html">cleverly.ParameterEstimate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.AssessmentCapability.html">cleverly.AssessmentCapability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.AssessmentReport.html">cleverly.AssessmentReport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.AssessmentStatus.html">cleverly.AssessmentStatus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.DiagnosticReport.html">cleverly.DiagnosticReport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.ValidationReport.html">cleverly.ValidationReport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.Replayability.html">cleverly.Replayability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.VariableImportanceEntry.html">cleverly.VariableImportanceEntry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.VariableImportanceResult.html">cleverly.VariableImportanceResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.variable_importance.html">cleverly.variable_importance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.load.html">cleverly.load</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.SuperLearner.html">cleverly.SuperLearner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.CleverlyError.html">cleverly.CleverlyError</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.CapabilityError.html">cleverly.CapabilityError</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.DataError.html">cleverly.DataError</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.MethodConfigurationError.html">cleverly.MethodConfigurationError</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.NotFittedError.html">cleverly.NotFittedError</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.ConvergenceWarning.html">cleverly.ConvergenceWarning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.ParameterSpaceWarning.html">cleverly.ParameterSpaceWarning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.PositivityWarning.html">cleverly.PositivityWarning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.VersionMismatchWarning.html">cleverly.VersionMismatchWarning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.WeightingWarning.html">cleverly.WeightingWarning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.learners.SuperLearnerDiagnostics.html">cleverly.learners.SuperLearnerDiagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.learners.CorrelationScreener.html">cleverly.learners.CorrelationScreener</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.learners.CrossFitPlan.html">cleverly.learners.CrossFitPlan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.learners.Folds.html">cleverly.learners.Folds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.learners.FoldOrigin.html">cleverly.learners.FoldOrigin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.learners.ConditionalDensity.html">cleverly.learners.ConditionalDensity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.learners.DensityDiagnostics.html">cleverly.learners.DensityDiagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.learners.default_library.html">cleverly.learners.default_library</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.learners.make_folds.html">cleverly.learners.make_folds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.learners.random_partition.html">cleverly.learners.random_partition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.learners.thread_limit.html">cleverly.learners.thread_limit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.learners.set_thread_limit.html">cleverly.learners.set_thread_limit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.learners.get_thread_limit.html">cleverly.learners.get_thread_limit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.Intervention.html">cleverly.interventions.Intervention</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.Static.html">cleverly.interventions.Static</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.Rule.html">cleverly.interventions.Rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.Stochastic.html">cleverly.interventions.Stochastic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.longitudinal.DynamicRegimen.html">cleverly.longitudinal.DynamicRegimen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.longitudinal.each_node.html">cleverly.longitudinal.each_node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.longitudinal.NodeRule.html">cleverly.longitudinal.NodeRule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.LearnedRule.html">cleverly.interventions.LearnedRule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.LearnedRuleRecord.html">cleverly.interventions.LearnedRuleRecord</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.RegimeSet.html">cleverly.interventions.RegimeSet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.Incremental.html">cleverly.interventions.Incremental</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.IPSISet.html">cleverly.interventions.IPSISet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.Shift.html">cleverly.interventions.Shift</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.Scale.html">cleverly.interventions.Scale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.Piecewise.html">cleverly.interventions.Piecewise</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.Piece.html">cleverly.interventions.Piece</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.ModifiedPolicy.html">cleverly.interventions.ModifiedPolicy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.Randomizer.html">cleverly.interventions.Randomizer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.RiskRatioTilt.html">cleverly.interventions.RiskRatioTilt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.PolicySet.html">cleverly.interventions.PolicySet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.SupportReport.html">cleverly.interventions.SupportReport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.RegimeSupport.html">cleverly.interventions.RegimeSupport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.IncrementalSupport.html">cleverly.interventions.IncrementalSupport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.PolicySupport.html">cleverly.interventions.PolicySupport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.check_support.html">cleverly.interventions.check_support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.check_incremental_support.html">cleverly.interventions.check_incremental_support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.check_policy_support.html">cleverly.interventions.check_policy_support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.assessment.SensitivityFacade.html">cleverly.assessment.SensitivityFacade</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.PositivityReport.html">cleverly.sensitivity.PositivityReport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.SensitivityBounds.html">cleverly.sensitivity.SensitivityBounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.SensitivityElements.html">cleverly.sensitivity.SensitivityElements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.BenchmarkResult.html">cleverly.sensitivity.BenchmarkResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.ConfounderStrengthGrid.html">cleverly.sensitivity.ConfounderStrengthGrid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.ObservedConfounderCalibration.html">cleverly.sensitivity.ObservedConfounderCalibration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.SimulatedConfoundingCell.html">cleverly.sensitivity.SimulatedConfoundingCell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.SimulatedConfoundingResult.html">cleverly.sensitivity.SimulatedConfoundingResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.EValue.html">cleverly.sensitivity.EValue</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.positivity_report.html">cleverly.sensitivity.positivity_report</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.truncation_curve.html">cleverly.sensitivity.truncation_curve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.omitted_variable_bounds.html">cleverly.sensitivity.omitted_variable_bounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.robustness_value.html">cleverly.sensitivity.robustness_value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.benchmark.html">cleverly.sensitivity.benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.evalue.evalue.html">cleverly.sensitivity.evalue.evalue</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.missingness_tilt.html">cleverly.sensitivity.missingness_tilt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.tipping_gamma.html">cleverly.sensitivity.tipping_gamma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.simulated_confounding.html">cleverly.sensitivity.simulated_confounding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.assessment.DiagnosticsFacade.html">cleverly.assessment.DiagnosticsFacade</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.ScoreCheck.html">cleverly.validation.ScoreCheck</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.ScoreCheckRow.html">cleverly.validation.ScoreCheckRow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.NuisanceDiagnostics.html">cleverly.validation.NuisanceDiagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.NuisanceModelReport.html">cleverly.validation.NuisanceModelReport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.RepeatSpreadRow.html">cleverly.validation.RepeatSpreadRow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.GaussianNoise.html">cleverly.validation.GaussianNoise</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.GaussianIndependentOutcome.html">cleverly.validation.GaussianIndependentOutcome</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.GaussianAdjustmentOutcome.html">cleverly.validation.GaussianAdjustmentOutcome</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.RelativeGaussianNoise.html">cleverly.validation.RelativeGaussianNoise</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.BootstrapMeasurementError.html">cleverly.validation.BootstrapMeasurementError</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.EmpiricalInclusionRule.html">cleverly.validation.EmpiricalInclusionRule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.EmpiricalRefitRecord.html">cleverly.validation.EmpiricalRefitRecord</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.RefutationTest.html">cleverly.validation.RefutationTest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.RefutationResult.html">cleverly.validation.RefutationResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.CoverageStudy.html">cleverly.validation.CoverageStudy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.StudyResult.html">cleverly.validation.StudyResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.ReplicationRecord.html">cleverly.validation.ReplicationRecord</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.ReplicationFailure.html">cleverly.validation.ReplicationFailure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.ReplicationCheckpoint.html">cleverly.validation.ReplicationCheckpoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.DirectoryCheckpoint.html">cleverly.validation.DirectoryCheckpoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.score_check.html">cleverly.validation.score_check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.nuisance_diagnostics.html">cleverly.validation.nuisance_diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.refute.html">cleverly.validation.refute</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.inference.BootstrapResult.html">cleverly.inference.BootstrapResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.inference.SimultaneousBands.html">cleverly.inference.SimultaneousBands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.inference.delta_method.html">cleverly.inference.delta_method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.inference.influence_covariance.html">cleverly.inference.influence_covariance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.inference.influence_variance.html">cleverly.inference.influence_variance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.inference.multiplier_critical_value.html">cleverly.inference.multiplier_critical_value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.inference.simultaneous_bands.html">cleverly.inference.simultaneous_bands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.inference.run_bootstrap.html">cleverly.inference.run_bootstrap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.available.html">cleverly.datasets.available</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_linear_ate.html">cleverly.datasets.make_linear_ate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_nonlinear_ate.html">cleverly.datasets.make_nonlinear_ate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_nonlinear_bounded.html">cleverly.datasets.make_nonlinear_bounded</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_binary_outcome.html">cleverly.datasets.make_binary_outcome</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_multi_arm.html">cleverly.datasets.make_multi_arm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_heterogeneous.html">cleverly.datasets.make_heterogeneous</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_instrument.html">cleverly.datasets.make_instrument</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_shift_dose.html">cleverly.datasets.make_shift_dose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_missing_outcome.html">cleverly.datasets.make_missing_outcome</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_missing_outcome_binary.html">cleverly.datasets.make_missing_outcome_binary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_cde.html">cleverly.datasets.make_cde</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_clustered.html">cleverly.datasets.make_clustered</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_biased_sample.html">cleverly.datasets.make_biased_sample</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_weak_overlap.html">cleverly.datasets.make_weak_overlap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_longitudinal.html">cleverly.datasets.make_longitudinal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_longitudinal_survival.html">cleverly.datasets.make_longitudinal_survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_longitudinal_competing.html">cleverly.datasets.make_longitudinal_competing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_longitudinal_weighted.html">cleverly.datasets.make_longitudinal_weighted</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_point_survival.html">cleverly.datasets.make_point_survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.point_survival_truth.html">cleverly.datasets.point_survival_truth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.navigation_data.html">cleverly.datasets.navigation_data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.navigation_protocol.html">cleverly.datasets.navigation_protocol</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.longitudinal_navigation_protocol.html">cleverly.datasets.longitudinal_navigation_protocol</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Python API</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../object-index.html" class="nav-link">Object index</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">cleverly.estimators.TMLEResult</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="cleverly-estimators-tmleresult">
+<h1>cleverly.estimators.TMLEResult<a class="headerlink" href="#cleverly-estimators-tmleresult" title="Link to this heading">#</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cleverly.estimators.</span></span><span class="sig-name descname"><span class="pre">TMLEResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">estimates:</span> <span class="pre">dict[str,</span> <span class="pre">~cleverly.inference.influence.ParameterEstimate],</span> <span class="pre">repeats:</span> <span class="pre">tuple[~cleverly.estimators._nuisance.RepeatFit,</span> <span class="pre">...],</span> <span class="pre">data:</span> <span class="pre">~cleverly.data.causal_data.CausalData,</span> <span class="pre">config:</span> <span class="pre">~cleverly.estimators.base.TMLEConfig,</span> <span class="pre">estimator:</span> <span class="pre">~typing.Any</span> <span class="pre">=</span> <span class="pre">None,</span> <span class="pre">provenance:</span> <span class="pre">~cleverly.provenance.Provenance</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None,</span> <span class="pre">simultaneous:</span> <span class="pre">~cleverly.inference.multiplier.SimultaneousBands</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None,</span> <span class="pre">bootstrap:</span> <span class="pre">~cleverly.inference.bootstrap.BootstrapResult</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None,</span> <span class="pre">intermediate_value:</span> <span class="pre">float</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None,</span> <span class="pre">extra:</span> <span class="pre">dict[str,</span> <span class="pre">~typing.Any]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;,</span> <span class="pre">identified_effect:</span> <span class="pre">~typing.Any</span> <span class="pre">=</span> <span class="pre">None,</span> <span class="pre">method:</span> <span class="pre">~typing.Any</span> <span class="pre">=</span> <span class="pre">None,</span> <span class="pre">parameter_keys:</span> <span class="pre">dict[str,</span> <span class="pre">~typing.Any]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;,</span> <span class="pre">fitted_method:</span> <span class="pre">str</span> <span class="pre">=</span> <span class="pre">'unknown',</span> <span class="pre">solved_corrections:</span> <span class="pre">bool</span> <span class="pre">=</span> <span class="pre">False</span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/cleverly/estimators/base.html#TMLEResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cleverly.estimators.TMLEResult" title="Link to this definition">#</a></dt>
+<dd><p>Store a fitted point-treatment TMLE result.</p>
+<p>Behaves like a mapping from estimand name to
+<code class="xref py py-class docutils literal notranslate"><span class="pre">ParameterEstimate</span></code>, and carries the nuisance fits so
+that sensitivity and validation analyses can be run without refitting.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>estimates</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">python:dict</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <code class="xref py py-class docutils literal notranslate"><span class="pre">python:str</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">to</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">ParameterEstimate</span></code></span></dt><dd><p>Estimates keyed by stable parameter alias.</p>
+</dd>
+<dt><strong>repeats</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">python:tuple</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">RepeatFit</span></code></span></dt><dd><p>One <code class="xref py py-class docutils literal notranslate"><span class="pre">RepeatFit</span></code> per draw of the
+cross-fitting split – a one-element tuple for an ordinary fit, <code class="docutils literal notranslate"><span class="pre">R</span></code> of them
+under <code class="docutils literal notranslate"><span class="pre">repeats=R</span></code>.  This is where the nuisances and the fluctuations actually
+live; <a class="reference internal" href="#cleverly.estimators.TMLEResult.nuisance" title="cleverly.estimators.TMLEResult.nuisance"><code class="xref py py-attr docutils literal notranslate"><span class="pre">nuisance</span></code></a> and <a class="reference internal" href="#cleverly.estimators.TMLEResult.fluctuations" title="cleverly.estimators.TMLEResult.fluctuations"><code class="xref py py-attr docutils literal notranslate"><span class="pre">fluctuations</span></code></a> read through to the first entry,
+which is what keeps every analysis written against a single fit working unchanged.
+Anything that must account for <em>all</em> the draws – and every analysis that produces
+a number, as against one that describes a mechanism, must – iterates this.</p>
+</dd>
+<dt><strong>data</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CausalData</span></code></span></dt><dd><p>Validated study data and dataframe backend.</p>
+</dd>
+<dt><strong>config</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TMLEConfig</span></code></span></dt><dd><p>Normalized implementation configuration.</p>
+</dd>
+<dt><strong>estimator</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Any</span></code> or <code class="xref py py-data docutils literal notranslate"><span class="pre">python:None</span></code></span></dt><dd><p>Fitted estimator that produced this result.</p>
+</dd>
+<dt><strong>provenance</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Provenance</span></code> or <code class="xref py py-data docutils literal notranslate"><span class="pre">python:None</span></code></span></dt><dd><p>Runtime, dependency, and data fingerprints.</p>
+</dd>
+<dt><strong>simultaneous</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SimultaneousBands</span></code> or <code class="xref py py-data docutils literal notranslate"><span class="pre">python:None</span></code></span></dt><dd><p>Joint confidence bands for multi-parameter fits.</p>
+</dd>
+<dt><strong>bootstrap</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BootstrapResult</span></code> or <code class="xref py py-data docutils literal notranslate"><span class="pre">python:None</span></code></span></dt><dd><p>Optional refit-bootstrap draws and failure counts.</p>
+</dd>
+<dt><strong>intermediate_value</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">python:float</span></code> or <code class="xref py py-data docutils literal notranslate"><span class="pre">python:None</span></code></span></dt><dd><p>The level of the intermediate variable this fit targets, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for an
+ordinary point-treatment fit.  It is part of the <em>estimand</em>, not a setting: every
+estimate here is a controlled direct effect holding <code class="docutils literal notranslate"><span class="pre">Z</span></code> at this level, and the
+same data yields a different parameter at the other one.  See
+<code class="xref py py-mod docutils literal notranslate"><span class="pre">cleverly.estimators.direct_effect</span></code>.</p>
+</dd>
+<dt><strong>extra</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">python:dict</span></code></span></dt><dd><p>Method-specific fitted artifacts.</p>
+</dd>
+<dt><strong>identified_effect</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IdentifiedEffect</span></code> or <code class="xref py py-data docutils literal notranslate"><span class="pre">python:None</span></code></span></dt><dd><p>Causal question and identifying assumptions.</p>
+</dd>
+<dt><strong>method</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">EstimationMethod</span></code> or <code class="xref py py-data docutils literal notranslate"><span class="pre">python:None</span></code></span></dt><dd><p>Typed public method configuration.</p>
+</dd>
+<dt><strong>parameter_keys</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">python:dict</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <code class="xref py py-class docutils literal notranslate"><span class="pre">python:str</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">to</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">ParameterKey</span></code></span></dt><dd><p>Structured identities for reported aliases.</p>
+</dd>
+<dt><strong>fitted_method</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">python:str</span></code></span></dt><dd><p>Method identity stamped by the estimator; unknown for unstamped artifacts.</p>
+</dd>
+<dt><strong>solved_corrections</strong><span class="classifier"><span class="xref std std-ref">bool</span></span></dt><dd><p>Whether the fit participated in the guarded correction system.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Attributes<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>assessment_cache</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">python:dict</span></code></span></dt><dd><p>Saved diagnostic and sensitivity outputs. Not a constructor argument, so every
+constructed result owns its own cache. A result derived with
+<code class="xref py py-func docutils literal notranslate"><span class="pre">dataclasses.replace()</span></code> therefore starts empty and cannot serve the original
+result’s verdicts. Persistence restores the mapping without the constructor.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="cleverly.ParameterEstimate.html#cleverly.ParameterEstimate" title="cleverly.ParameterEstimate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cleverly.ParameterEstimate</span></code></a></dt><dd><p>One entry of <a class="reference internal" href="#cleverly.estimators.TMLEResult.estimates" title="cleverly.estimators.TMLEResult.estimates"><code class="xref py py-attr docutils literal notranslate"><span class="pre">estimates</span></code></a>.</p>
+</dd>
+<dt><a class="reference internal" href="cleverly.assessment.DiagnosticsFacade.html#cleverly.assessment.DiagnosticsFacade" title="cleverly.assessment.DiagnosticsFacade"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cleverly.assessment.DiagnosticsFacade</span></code></a></dt><dd><p>Reached as <code class="docutils literal notranslate"><span class="pre">result.diagnostics</span></code>.</p>
+</dd>
+<dt><a class="reference internal" href="cleverly.assessment.SensitivityFacade.html#cleverly.assessment.SensitivityFacade" title="cleverly.assessment.SensitivityFacade"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cleverly.assessment.SensitivityFacade</span></code></a></dt><dd><p>Reached as <code class="docutils literal notranslate"><span class="pre">result.sensitivity</span></code>.</p>
+</dd>
+<dt><a class="reference internal" href="cleverly.longitudinal.LongitudinalResult.html#cleverly.longitudinal.LongitudinalResult" title="cleverly.longitudinal.LongitudinalResult"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cleverly.longitudinal.LongitudinalResult</span></code></a></dt><dd><p>The same contract for a sequential fit.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearRegression</span><span class="p">,</span> <span class="n">LogisticRegression</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">cleverly</span><span class="w"> </span><span class="kn">import</span> <span class="n">ATE</span><span class="p">,</span> <span class="n">CausalStudy</span><span class="p">,</span> <span class="n">PointTreatment</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">cleverly.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_linear_ate</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">frame</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">make_linear_ate</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">study</span> <span class="o">=</span> <span class="n">CausalStudy</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">frame</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">design</span><span class="o">=</span><span class="n">PointTreatment</span><span class="p">(</span>
+<span class="gp">... </span>        <span class="n">outcome</span><span class="o">=</span><span class="s2">"Y"</span><span class="p">,</span> <span class="n">treatment</span><span class="o">=</span><span class="s2">"A"</span><span class="p">,</span> <span class="n">adjustment</span><span class="o">=</span><span class="p">(</span><span class="s2">"W1"</span><span class="p">,</span> <span class="s2">"W2"</span><span class="p">,</span> <span class="s2">"W3"</span><span class="p">,</span> <span class="s2">"W4"</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="p">),</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">study</span><span class="o">.</span><span class="n">identify</span><span class="p">(</span><span class="n">ATE</span><span class="p">())</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">outcome_learner</span><span class="o">=</span><span class="n">LinearRegression</span><span class="p">(),</span>
+<span class="gp">... </span>    <span class="n">treatment_learner</span><span class="o">=</span><span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">),</span>
+<span class="gp">... </span>    <span class="n">cross_fit</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+<span class="gp">... </span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The result is a mapping from estimand alias to
+<code class="xref py py-class docutils literal notranslate"><span class="pre">ParameterEstimate</span></code>:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">sorted</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">estimates</span><span class="p">)</span>
+<span class="go">['ate']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"ate"</span><span class="p">]</span><span class="o">.</span><span class="n">ci</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">low</span> <span class="o">&lt;</span> <span class="n">high</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<p>The interval bounds are ordered. The default validation battery reads the fitted
+artifacts without refitting:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">result</span><span class="p">[</span><span class="s2">"ate"</span><span class="p">]</span><span class="o">.</span><span class="n">std_error</span> <span class="o">&gt;</span> <span class="mi">0</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">validate</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<section id="methods">
+<h2>Methods<a class="headerlink" href="#methods" title="Link to this heading">#</a></h2>
+<dl class="py method">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.assess">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">assess</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_refits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_retargets</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arguments</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="cleverly.AssessmentReport.html#cleverly.AssessmentReport" title="cleverly.AssessmentReport"><span class="pre">AssessmentReport</span></a></span></span><a class="reference internal" href="../../_modules/cleverly/estimators/base.html#TMLEResult.assess"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cleverly.estimators.TMLEResult.assess" title="Link to this definition">#</a></dt>
+<dd><p>Run the applicable post-fit assessment battery.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>include_refits</strong><span class="classifier"><span class="xref std std-ref">bool</span></span></dt><dd><p>Run requested operations that refit nuisance models.</p>
+</dd>
+<dt><strong>include_retargets</strong><span class="classifier"><span class="xref std std-ref">bool</span></span></dt><dd><p>Include moderate retargets; cheap E-value retargets run by default.</p>
+</dd>
+<dt><strong>arguments</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mapping</span></code> or <code class="xref py py-data docutils literal notranslate"><span class="pre">python:None</span></code></span></dt><dd><p>Per-operation keyword arguments.</p>
+</dd>
+<dt><strong>random_state</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">python:int</span></code> or <code class="xref py py-data docutils literal notranslate"><span class="pre">python:None</span></code></span></dt><dd><p>Common seed for stochastic refit operations.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><a class="reference internal" href="cleverly.AssessmentReport.html#cleverly.AssessmentReport" title="cleverly.AssessmentReport"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cleverly.AssessmentReport</span></code></a></dt><dd><p>Validation, diagnostics, and sensitivity in one report.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#cleverly.estimators.TMLEResult.validate" title="cleverly.estimators.TMLEResult.validate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TMLEResult.validate</span></code></a></dt><dd><p>Run the stored-artifact validation checks.</p>
+</dd>
+<dt><a class="reference internal" href="cleverly.assessment.DiagnosticsFacade.html#cleverly.assessment.DiagnosticsFacade.run_all" title="cleverly.assessment.DiagnosticsFacade.run_all"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cleverly.assessment.DiagnosticsFacade.run_all</span></code></a></dt><dd><p>Run diagnostics alone.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearRegression</span><span class="p">,</span> <span class="n">LogisticRegression</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">cleverly</span><span class="w"> </span><span class="kn">import</span> <span class="n">ATE</span><span class="p">,</span> <span class="n">CausalStudy</span><span class="p">,</span> <span class="n">PointTreatment</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">cleverly.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_linear_ate</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">frame</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">make_linear_ate</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">CausalStudy</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">frame</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">design</span><span class="o">=</span><span class="n">PointTreatment</span><span class="p">(</span>
+<span class="gp">... </span>        <span class="n">outcome</span><span class="o">=</span><span class="s2">"Y"</span><span class="p">,</span> <span class="n">treatment</span><span class="o">=</span><span class="s2">"A"</span><span class="p">,</span> <span class="n">adjustment</span><span class="o">=</span><span class="p">(</span><span class="s2">"W1"</span><span class="p">,</span> <span class="s2">"W2"</span><span class="p">,</span> <span class="s2">"W3"</span><span class="p">,</span> <span class="s2">"W4"</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="p">),</span>
+<span class="gp">... </span><span class="p">)</span><span class="o">.</span><span class="n">identify</span><span class="p">(</span><span class="n">ATE</span><span class="p">())</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">outcome_learner</span><span class="o">=</span><span class="n">LinearRegression</span><span class="p">(),</span>
+<span class="gp">... </span>    <span class="n">treatment_learner</span><span class="o">=</span><span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">),</span>
+<span class="gp">... </span>    <span class="n">cross_fit</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span><span class="o">.</span><span class="n">assess</span><span class="p">()</span><span class="o">.</span><span class="n">validation</span><span class="o">.</span><span class="n">passed</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.coefficients">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">coefficients</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'link'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="reference internal" href="../../_modules/cleverly/estimators/base.html#TMLEResult.coefficients"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cleverly.estimators.TMLEResult.coefficients" title="Link to this definition">#</a></dt>
+<dd><p>A working model’s coefficients, on the link scale or exponentiated.</p>
+<p><code class="docutils literal notranslate"><span class="pre">scale=&quot;link&quot;</span></code> reports what the fit estimated: <span class="math notranslate nohighlight">\(\hat\beta\)</span>, with a Wald
+interval on the scale the model is linear on.  <code class="docutils literal notranslate"><span class="pre">scale=&quot;ratio&quot;</span></code> reports
+<span class="math notranslate nohighlight">\(e^{\hat\beta}\)</span> with the interval exponentiated from that same scale, which
+is how the applied literature reports a log- or logit-link marginal structural
+model and the reason those links exist here.</p>
+<p><strong>What the exponential means depends on the link, and the two are not
+interchangeable.</strong>  Under <code class="docutils literal notranslate"><span class="pre">link=&quot;log&quot;</span></code> a coefficient exponentiates to a risk (or
+rate) ratio; under <code class="docutils literal notranslate"><span class="pre">link=&quot;logit&quot;</span></code> to an <em>odds</em> ratio.  Reporting one as the other
+is a real error rather than a wording preference, so the <code class="docutils literal notranslate"><span class="pre">scale</span></code> column of the
+returned frame names which it is, row by row.  The <strong>intercept</strong> is a third thing
+again: <span class="math notranslate nohighlight">\(e^{\beta_0}\)</span> is a baseline mean (log) or a baseline odds (logit),
+not a ratio of anything, and its p-value tests <span class="math notranslate nohighlight">\(\beta_0 = 0\)</span> rather than any
+absence of effect.  It is reported rather than dropped – it is a coefficient of
+the declared model like the others – and labelled <code class="docutils literal notranslate"><span class="pre">&quot;baseline&quot;</span></code>.</p>
+<p>Refused on an identity-link fit, where <span class="math notranslate nohighlight">\(\beta\)</span> is a risk difference and
+<span class="math notranslate nohighlight">\(e^\beta\)</span> is not a quantity; and on a fit with no working model at all,
+whose parameters are counterfactual means rather than coefficients.</p>
+<p>Nothing is re-estimated: the interval and the p-value come from the influence
+curve the fit already reported, read on the scale <code class="docutils literal notranslate"><span class="pre">scale</span></code> names.  This is a
+<em>view</em>, in the sense <code class="xref py py-meth docutils literal notranslate"><span class="pre">cleverly.longitudinal.LTMLEResult.curve()</span></code> is one.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>scale</strong><span class="classifier">{“link”, “ratio”}</span></dt><dd><p>Coefficient scale to report.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">dataframe</span></code></dt><dd><p>One row per working-model coefficient in the input backend.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.contrast">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">contrast</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">function</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'level'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'difference'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'ratio'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'fraction'</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'difference'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gradient</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transform</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Transform</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="cleverly.ParameterEstimate.html#cleverly.ParameterEstimate" title="cleverly.inference.influence.ParameterEstimate"><span class="pre">ParameterEstimate</span></a></span></span><a class="reference internal" href="../../_modules/cleverly/estimators/base.html#TMLEResult.contrast"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cleverly.estimators.TMLEResult.contrast" title="Link to this definition">#</a></dt>
+<dd><p>A smooth function of several estimands, with correct inference.</p>
+<p>Applies the delta method to the <em>joint</em> influence curve, so the correlation
+between the estimands is handled rather than ignored:
+<span class="math notranslate nohighlight">\(D_\phi = \nabla\phi(\hat\psi)^\top D\)</span>. For example,
+<code class="docutils literal notranslate"><span class="pre">result.contrast(lambda</span> <span class="pre">p:</span> <span class="pre">p[0]</span> <span class="pre">-</span> <span class="pre">p[1],</span> <span class="pre">[&quot;ey1&quot;,</span> <span class="pre">&quot;ey0&quot;])</span></code> compares two
+means already stored on <code class="docutils literal notranslate"><span class="pre">result</span></code>.</p>
+<p>Pass <code class="docutils literal notranslate"><span class="pre">gradient</span></code> when the function’s derivative is known in closed form.  The
+default is a central difference, which is accurate to about <code class="docutils literal notranslate"><span class="pre">1e-10</span></code> relative
+– fine for reporting, but not for a test asserting agreement at <code class="docutils literal notranslate"><span class="pre">1e-12</span></code>.</p>
+<p>The result is an ordinary <code class="xref py py-class docutils literal notranslate"><span class="pre">ParameterEstimate</span></code>, so it
+carries its own influence curve and can itself be fed back into a contrast.
+It inherits the inference status of the estimates it reads, so a contrast of
+non-inferential estimates refuses an interval exactly as they do.</p>
+<p><code class="docutils literal notranslate"><span class="pre">scale=&quot;ratio&quot;</span></code> reports a positive contrast with its interval on the log scale.
+<code class="docutils literal notranslate"><span class="pre">transform=</span></code> computes the interval and the test on the scale of a declared
+monotone map and maps the interval back with the inverse, as
+<code class="docutils literal notranslate"><span class="pre">ci(contrast</span> <span class="pre">=</span> <span class="pre">list(f,</span> <span class="pre">f_inv,</span> <span class="pre">h,</span> <span class="pre">fh_grad))</span></code> in R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> 1.1.2 does.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>function</strong><span class="classifier"><code class="xref py py-func docutils literal notranslate"><span class="pre">python:callable()</span></code></span></dt><dd><p>Smooth scalar function of the selected estimates.</p>
+</dd>
+<dt><strong>names</strong><span class="classifier"><span class="xref std std-term">python:sequence</span> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <code class="xref py py-class docutils literal notranslate"><span class="pre">python:str</span></code></span></dt><dd><p>Aliases passed to <code class="docutils literal notranslate"><span class="pre">function</span></code> in order.</p>
+</dd>
+<dt><strong>name</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">python:str</span></code> or <code class="xref py py-data docutils literal notranslate"><span class="pre">python:None</span></code></span></dt><dd><p>Alias for the derived estimate.</p>
+</dd>
+<dt><strong>scale</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">python:str</span></code></span></dt><dd><p>Reported scale of the derived estimate. With <code class="docutils literal notranslate"><span class="pre">transform=</span></code> it must be
+<code class="docutils literal notranslate"><span class="pre">&quot;level&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;difference&quot;</span></code>.</p>
+</dd>
+<dt><strong>gradient</strong><span class="classifier"><code class="xref py py-func docutils literal notranslate"><span class="pre">python:callable()</span></code> or <code class="xref py py-data docutils literal notranslate"><span class="pre">python:None</span></code></span></dt><dd><p>Analytic gradient. <code class="docutils literal notranslate"><span class="pre">None</span></code> uses central differences.</p>
+</dd>
+<dt><strong>transform</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Transform</span></code> or <code class="xref py py-data docutils literal notranslate"><span class="pre">python:None</span></code></span></dt><dd><p>The map the interval and the test are computed on. <code class="docutils literal notranslate"><span class="pre">None</span></code> computes them on
+the reported scale, or on the log scale for <code class="docutils literal notranslate"><span class="pre">scale=&quot;ratio&quot;</span></code>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">ParameterEstimate</span></code></dt><dd><p>Derived estimate with influence-curve inference.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.covariance">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">covariance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">names</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../_modules/cleverly/estimators/base.html#TMLEResult.covariance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cleverly.estimators.TMLEResult.covariance" title="Link to this definition">#</a></dt>
+<dd><p>Return joint covariance for selected estimates.</p>
+<p>The estimands are <em>not</em> independent – they are functionals of one targeted
+distribution and share most of their influence curve – so a contrast built
+from two of them needs this rather than the two variances.  Computed from the
+influence curves at the right independent unit, so a clustered fit gets the
+cluster-level covariance.</p>
+<p>Each estimate declares its <code class="docutils literal notranslate"><span class="pre">covariance_rule</span></code>, and every selection size applies
+that one rule. The ordinary rule is the sample covariance of the
+curves. On a fold-evaluated CV-TMLE fit, the diagonal therefore differs from the
+stored cross-validated variance. The stacked cross-fitted natural-course mean
+declares the raw second moment, which is also its stored variance. A selection that
+mixes rules, or a raw second-moment selection on a clustered result, raises
+<code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p>
+<p>On a fit whose <a class="reference internal" href="#cleverly.estimators.TMLEResult.inference_status" title="cleverly.estimators.TMLEResult.inference_status"><code class="xref py py-attr docutils literal notranslate"><span class="pre">inference_status</span></code></a> supplies no inference, the matrix is the
+plug-in covariance of the reported curves. It is a diagnostic and it licenses no
+interval, for the reason that status records.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>names</strong><span class="classifier"><span class="xref std std-term">python:sequence</span> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <code class="xref py py-class docutils literal notranslate"><span class="pre">python:str</span></code> or <code class="xref py py-data docutils literal notranslate"><span class="pre">python:None</span></code></span></dt><dd><p>Aliases in output order. <code class="docutils literal notranslate"><span class="pre">None</span></code> selects all estimates.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">ndarray</span></code></dt><dd><p>Covariance matrix in the requested order.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.influence_frame">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">influence_frame</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="reference internal" href="../../_modules/cleverly/estimators/base.html#TMLEResult.influence_frame"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cleverly.estimators.TMLEResult.influence_frame" title="Link to this definition">#</a></dt>
+<dd><p>One column per estimand of per-observation influence-curve values.</p>
+<p>On a fit whose <a class="reference internal" href="#cleverly.estimators.TMLEResult.inference_status" title="cleverly.estimators.TMLEResult.inference_status"><code class="xref py py-attr docutils literal notranslate"><span class="pre">inference_status</span></code></a> supplies no inference, no result shows
+the column is the estimator’s influence curve, so this frame emits curves and
+not inference.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">dataframe</span></code></dt><dd><p>One column per estimand of per-observation influence-curve values.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.psi">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">psi</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference internal" href="../../_modules/cleverly/estimators/base.html#TMLEResult.psi"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cleverly.estimators.TMLEResult.psi" title="Link to this definition">#</a></dt>
+<dd><p>Return one point estimate.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>name</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">python:str</span></code> or <code class="xref py py-data docutils literal notranslate"><span class="pre">python:None</span></code></span></dt><dd><p>Parameter alias. <code class="docutils literal notranslate"><span class="pre">None</span></code> requires a single-parameter result.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">python:float</span></code></dt><dd><p>Point estimate on its reported scale.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.ratio">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">ratio</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">numerator</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">denominator</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'rr'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'or'</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'rr'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="cleverly.ParameterEstimate.html#cleverly.ParameterEstimate" title="cleverly.inference.influence.ParameterEstimate"><span class="pre">ParameterEstimate</span></a></span></span><a class="reference internal" href="../../_modules/cleverly/estimators/base.html#TMLEResult.ratio"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cleverly.estimators.TMLEResult.ratio" title="Link to this definition">#</a></dt>
+<dd><p>The risk ratio or odds ratio of two level estimates of this fit.</p>
+<p>The interval is computed on the log scale and exponentiated, as
+<code class="docutils literal notranslate"><span class="pre">lmtp_contrast(type</span> <span class="pre">=</span> <span class="pre">&quot;rr&quot;)</span></code> and <code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">=</span> <span class="pre">&quot;or&quot;</span></code> in R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> 1.5.4 compute
+it. The p-value tests a ratio of one. <code class="xref py py-meth docutils literal notranslate"><span class="pre">ParameterEstimate.wald_test()</span></code> tests
+any positive null. The ratio inherits the inference status of its inputs.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>numerator</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">python:str</span></code></span></dt><dd><p>The name of the level in the numerator, such as <code class="docutils literal notranslate"><span class="pre">&quot;ey1&quot;</span></code>.</p>
+</dd>
+<dt><strong>denominator</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">python:str</span></code></span></dt><dd><p>The name of the level in the denominator, such as <code class="docutils literal notranslate"><span class="pre">&quot;ey0&quot;</span></code>.</p>
+</dd>
+<dt><strong>kind</strong><span class="classifier">{“rr”, “or”}, default=”rr”</span></dt><dd><p>A ratio of the levels, or a ratio of their odds. <code class="docutils literal notranslate"><span class="pre">&quot;or&quot;</span></code> needs a binary
+outcome.</p>
+</dd>
+<dt><strong>name</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">python:str</span></code> or <code class="xref py py-data docutils literal notranslate"><span class="pre">python:None</span></code>, default=None</span></dt><dd><p>The name of the derived estimate. <code class="docutils literal notranslate"><span class="pre">None</span></code> gives the registered name when
+the inputs are an arm and the reference arm, such as <code class="docutils literal notranslate"><span class="pre">&quot;rr&quot;</span></code> for
+<code class="docutils literal notranslate"><span class="pre">ratio(&quot;ey[1]&quot;,</span> <span class="pre">&quot;ey[0]&quot;)</span></code> on a two-armed fit. Otherwise it gives
+<code class="docutils literal notranslate"><span class="pre">&quot;rr[&lt;numerator&gt;</span> <span class="pre">vs</span> <span class="pre">&lt;denominator&gt;]&quot;</span></code>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">ParameterEstimate</span></code></dt><dd><p>The ratio, on the <code class="docutils literal notranslate"><span class="pre">&quot;ratio&quot;</span></code> scale.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">CapabilityError</span></code></dt><dd><p>When <code class="docutils literal notranslate"><span class="pre">kind=&quot;or&quot;</span></code> and the outcome is not binary.</p>
+</dd>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">ValueError</span></code></dt><dd><p>When an input is not a level, or a level is outside the domain of the log.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">cleverly.inference.ParameterEstimate.wald_test</span></code></dt><dd><p>Test the ratio at a null.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogisticRegression</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">cleverly</span><span class="w"> </span><span class="kn">import</span> <span class="n">CausalStudy</span><span class="p">,</span> <span class="n">CounterfactualMean</span><span class="p">,</span> <span class="n">PointTreatment</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">cleverly.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_binary_outcome</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">frame</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">make_binary_outcome</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">study</span> <span class="o">=</span> <span class="n">CausalStudy</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">frame</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">design</span><span class="o">=</span><span class="n">PointTreatment</span><span class="p">(</span><span class="n">outcome</span><span class="o">=</span><span class="s2">"Y"</span><span class="p">,</span> <span class="n">treatment</span><span class="o">=</span><span class="s2">"A"</span><span class="p">,</span> <span class="n">adjustment</span><span class="o">=</span><span class="p">(</span><span class="s2">"W1"</span><span class="p">,</span> <span class="s2">"W2"</span><span class="p">)),</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">study</span><span class="o">.</span><span class="n">identify</span><span class="p">(</span><span class="n">CounterfactualMean</span><span class="p">())</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">outcome_learner</span><span class="o">=</span><span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">),</span>
+<span class="gp">... </span>    <span class="n">treatment_learner</span><span class="o">=</span><span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">),</span>
+<span class="gp">... </span>    <span class="n">cross_fit</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rr</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">ratio</span><span class="p">(</span><span class="s2">"ey[1]"</span><span class="p">,</span> <span class="s2">"ey[0]"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rr</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">rr</span><span class="o">.</span><span class="n">scale</span><span class="p">,</span> <span class="n">rr</span><span class="o">.</span><span class="n">psi</span> <span class="o">&gt;</span> <span class="mi">0</span>
+<span class="go">('rr', 'ratio', True)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.repeat_spread">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">repeat_spread</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../_modules/cleverly/estimators/base.html#TMLEResult.repeat_spread"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cleverly.estimators.TMLEResult.repeat_spread" title="Link to this definition">#</a></dt>
+<dd><p>Split spread of the estimate across the cross-fitting draws, per estimand.</p>
+<p>A <em>diagnostic</em>, and emphatically not a standard error.  It measures how much the
+arbitrary fold assignment moved the answer: the <code class="docutils literal notranslate"><span class="pre">R</span></code> draws differ in nothing but
+the split, so this is the size of the fold noise a single fit carries silently.</p>
+<p>Reported <strong>on the inference scale</strong>, which is the scale
+<a class="reference internal" href="cleverly.ParameterEstimate.html#cleverly.ParameterEstimate.std_error" title="cleverly.ParameterEstimate.std_error"><code class="xref py py-attr docutils literal notranslate"><span class="pre">std_error</span></code></a> is on: the original outcome scale
+for a level or a difference, and the log scale for a ratio.  A <code class="docutils literal notranslate"><span class="pre">ratio</span></code> estimand
+therefore contributes <span class="math notranslate nohighlight">\(\mathrm{sd}(\log\hat\psi_r)\)</span>.  Read against
+<a class="reference internal" href="cleverly.ParameterEstimate.html#cleverly.ParameterEstimate.std_error" title="cleverly.ParameterEstimate.std_error"><code class="xref py py-attr docutils literal notranslate"><span class="pre">std_error</span></code></a>: a spread that is an appreciable
+fraction of the standard error means the split mattered, and one near zero means
+the nuisance fits were stable enough that repeating bought little.  That is a way
+to read the number and not a threshold on it.  No rule in this package assigns the
+ratio a status, and
+<a class="reference internal" href="cleverly.validation.RepeatSpreadRow.html#cleverly.validation.RepeatSpreadRow" title="cleverly.validation.RepeatSpreadRow"><code class="xref py py-class docutils literal notranslate"><span class="pre">RepeatSpreadRow</span></code></a> reports it without one.  A spread taken
+on <code class="docutils literal notranslate"><span class="pre">psi</span></code> itself would not be comparable with the standard error of an <code class="docutils literal notranslate"><span class="pre">rr</span></code> or
+an <code class="docutils literal notranslate"><span class="pre">or</span></code>, and would be wrong by roughly the estimate’s own magnitude.</p>
+<p>A draw whose <code class="docutils literal notranslate"><span class="pre">psi</span></code> is not finite, or whose ratio-scale <code class="docutils literal notranslate"><span class="pre">psi</span></code> is not positive,
+yields <code class="docutils literal notranslate"><span class="pre">nan</span></code> for that estimand rather than <code class="docutils literal notranslate"><span class="pre">-inf</span></code> or an exception.  There is no
+spread on the inference scale to report there, and the caller needs the other
+estimands.</p>
+<p>What it must not be used for is inference.  It says nothing about the <em>sampling</em>
+variability of the estimand, so it is not an alternative to the reported standard
+error. The median variance rule already includes between-draw displacement.</p>
+<p>Raises when there is only one draw, since the standard deviation of one number is
+not a diagnostic but an artefact.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">python:dict</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <code class="xref py py-class docutils literal notranslate"><span class="pre">python:str</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">to</span></code> <code class="xref py py-class docutils literal notranslate"><span class="pre">python:float</span></code></dt><dd><p>Standard deviation across the cross-fitting draws, per estimand, on the
+inference scale of that estimand.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.save">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="reference internal" href="../../_modules/cleverly/estimators/base.html#TMLEResult.save"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cleverly.estimators.TMLEResult.save" title="Link to this definition">#</a></dt>
+<dd><p>Write this result to a trusted joblib artifact; see <a class="reference internal" href="cleverly.load.html#cleverly.load" title="cleverly.load"><code class="xref py py-func docutils literal notranslate"><span class="pre">cleverly.load()</span></code></a>.</p>
+<p>Loading joblib data can execute arbitrary Python code. Only load files from a
+trusted source in a compatible Python and dependency environment. The artifact
+records <code class="xref py py-data docutils literal notranslate"><span class="pre">cleverly.__version__</span></code>. A load by a different version warns with
+<a class="reference internal" href="cleverly.VersionMismatchWarning.html#cleverly.VersionMismatchWarning" title="cleverly.exceptions.VersionMismatchWarning"><code class="xref py py-class docutils literal notranslate"><span class="pre">VersionMismatchWarning</span></code></a> and does not migrate the result.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>path</strong><span class="classifier">path-like</span></dt><dd><p>Destination file.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">Path</span></code></dt><dd><p>The destination path, as given.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.summary">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">summary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">protocol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'full'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'fingerprint'</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'full'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../_modules/cleverly/estimators/base.html#TMLEResult.summary"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cleverly.estimators.TMLEResult.summary" title="Link to this definition">#</a></dt>
+<dd><p>A printable report of the fit.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>protocol</strong><span class="classifier">{“full”, “fingerprint”}</span></dt><dd><p><code class="docutils literal notranslate"><span class="pre">&quot;full&quot;</span></code> prints every field of the study protocol record. <code class="docutils literal notranslate"><span class="pre">&quot;fingerprint&quot;</span></code>
+prints only its schema and fingerprint, for a reader who has the record already.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">python:str</span></code></dt><dd><p>A printable report: the estimates, the settings, then the diagnostics.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.to_frame">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">to_frame</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="reference internal" href="../../_modules/cleverly/estimators/base.html#TMLEResult.to_frame"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cleverly.estimators.TMLEResult.to_frame" title="Link to this definition">#</a></dt>
+<dd><p>Tidy results, one row per estimand, in the caller’s dataframe backend.</p>
+<p>An ordinary fit emits <code class="docutils literal notranslate"><span class="pre">std_err</span></code>, <code class="docutils literal notranslate"><span class="pre">ci_lower</span></code>, <code class="docutils literal notranslate"><span class="pre">ci_upper</span></code> and <code class="docutils literal notranslate"><span class="pre">p_value</span></code>.
+A fit whose <a class="reference internal" href="#cleverly.estimators.TMLEResult.inference_status" title="cleverly.estimators.TMLEResult.inference_status"><code class="xref py py-attr docutils literal notranslate"><span class="pre">inference_status</span></code></a> supplies no inference emits an
+<code class="docutils literal notranslate"><span class="pre">inference</span></code> column naming that status, and <code class="docutils literal notranslate"><span class="pre">plugin_std_err</span></code>,
+<code class="docutils literal notranslate"><span class="pre">plugin_interval_lower</span></code> and <code class="docutils literal notranslate"><span class="pre">plugin_interval_upper</span></code> in their place. Those
+three are a diagnostic and they are not a confidence interval. Exactly one of
+<code class="docutils literal notranslate"><span class="pre">std_err</span></code> and <code class="docutils literal notranslate"><span class="pre">inference</span></code> is present in any frame, so a consumer that has to
+tell the two apart has a total test.  A fit that divided by a declared known
+treatment mechanism adds a <code class="docutils literal notranslate"><span class="pre">treatment_mechanism</span></code> column that reads <code class="docutils literal notranslate"><span class="pre">&quot;known&quot;</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">dataframe</span></code></dt><dd><p>One row per estimand, in the backend the data arrived in.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.validate">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">validate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="cleverly.ValidationReport.html#cleverly.ValidationReport" title="cleverly.ValidationReport"><span class="pre">ValidationReport</span></a></span></span><a class="reference internal" href="../../_modules/cleverly/estimators/base.html#TMLEResult.validate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cleverly.estimators.TMLEResult.validate" title="Link to this definition">#</a></dt>
+<dd><p>Run the inexpensive method-appropriate checks without refitting.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">ValidationReport</span></code></dt><dd><p>One item per check the fitted method declares, read off stored artifacts.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="cleverly.ValidationReport.html#cleverly.ValidationReport" title="cleverly.ValidationReport"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cleverly.ValidationReport</span></code></a></dt><dd><p>The returned validation statuses.</p>
+</dd>
+<dt><a class="reference internal" href="cleverly.assessment.DiagnosticsFacade.html#cleverly.assessment.DiagnosticsFacade.run_all" title="cleverly.assessment.DiagnosticsFacade.run_all"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cleverly.assessment.DiagnosticsFacade.run_all</span></code></a></dt><dd><p>Run the broader diagnostic set.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearRegression</span><span class="p">,</span> <span class="n">LogisticRegression</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">cleverly</span><span class="w"> </span><span class="kn">import</span> <span class="n">ATE</span><span class="p">,</span> <span class="n">CausalStudy</span><span class="p">,</span> <span class="n">PointTreatment</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">cleverly.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_linear_ate</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">frame</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">make_linear_ate</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">study</span> <span class="o">=</span> <span class="n">CausalStudy</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">frame</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">design</span><span class="o">=</span><span class="n">PointTreatment</span><span class="p">(</span>
+<span class="gp">... </span>        <span class="n">outcome</span><span class="o">=</span><span class="s2">"Y"</span><span class="p">,</span> <span class="n">treatment</span><span class="o">=</span><span class="s2">"A"</span><span class="p">,</span> <span class="n">adjustment</span><span class="o">=</span><span class="p">(</span><span class="s2">"W1"</span><span class="p">,</span> <span class="s2">"W2"</span><span class="p">,</span> <span class="s2">"W3"</span><span class="p">,</span> <span class="s2">"W4"</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="p">),</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">study</span><span class="o">.</span><span class="n">identify</span><span class="p">(</span><span class="n">ATE</span><span class="p">())</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">outcome_learner</span><span class="o">=</span><span class="n">LinearRegression</span><span class="p">(),</span>
+<span class="gp">... </span>    <span class="n">treatment_learner</span><span class="o">=</span><span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">),</span>
+<span class="gp">... </span>    <span class="n">cross_fit</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">report</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">validate</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">items</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="attributes">
+<h2>Attributes<a class="headerlink" href="#attributes" title="Link to this heading">#</a></h2>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.assessment_family">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">assessment_family</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'point'</span></em><a class="headerlink" href="#cleverly.estimators.TMLEResult.assessment_family" title="Link to this definition">#</a></dt>
+<dd><p>Which family of assessment declarations applies to this result.  A class constant
+rather than a property: the family is a property of the result <em>type</em>, and nothing
+a fit can do changes it.  <code class="docutils literal notranslate"><span class="pre">cleverly.assessment</span></code> reads it to pick the capability
+table.  The method identity is <a class="reference internal" href="#cleverly.estimators.TMLEResult.fitted_method" title="cleverly.estimators.TMLEResult.fitted_method"><code class="xref py py-attr docutils literal notranslate"><span class="pre">fitted_method</span></code></a>, which is the only name for
+it, because two names for one value drift.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.ate">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">ate</span></span><a class="headerlink" href="#cleverly.estimators.TMLEResult.ate" title="Link to this definition">#</a></dt>
+<dd><p>The average treatment effect, the most commonly wanted estimand.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.bootstrap">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">bootstrap</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="cleverly.inference.BootstrapResult.html#cleverly.inference.BootstrapResult" title="cleverly.inference.bootstrap.BootstrapResult"><span class="pre">BootstrapResult</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#cleverly.estimators.TMLEResult.bootstrap" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.ctmle_selection">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">ctmle_selection</span></span><a class="headerlink" href="#cleverly.estimators.TMLEResult.ctmle_selection" title="Link to this definition">#</a></dt>
+<dd><p>The collaborative selection artifact a C-TMLE fit retained, if any.</p>
+<p>The sibling of <a class="reference internal" href="#cleverly.estimators.TMLEResult.cv_targeting" title="cleverly.estimators.TMLEResult.cv_targeting"><code class="xref py py-attr docutils literal notranslate"><span class="pre">cv_targeting</span></code></a> for the <code class="docutils literal notranslate"><span class="pre">ctmle</span></code> key, and typed for the same
+reason: a reader who reaches into <code class="docutils literal notranslate"><span class="pre">extra</span></code> gets <code class="docutils literal notranslate"><span class="pre">Any</span></code> and has to re-assert the
+type at every call site.  <code class="docutils literal notranslate"><span class="pre">None</span></code> covers both an ordinary fit and a collaborative
+result whose artifact is absent, which the reports distinguish by
+<a class="reference internal" href="#cleverly.estimators.TMLEResult.fitted_method" title="cleverly.estimators.TMLEResult.fitted_method"><code class="xref py py-attr docutils literal notranslate"><span class="pre">fitted_method</span></code></a>.</p>
+<p>The two classes are imported inside the property because
+<code class="xref py py-mod docutils literal notranslate"><span class="pre">cleverly.estimators.ctmle</span></code> imports this module, so the dependency only runs
+in the direction the package already has.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.cv_targeting">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">cv_targeting</span></span><a class="headerlink" href="#cleverly.estimators.TMLEResult.cv_targeting" title="Link to this definition">#</a></dt>
+<dd><p>Fold-level detail for fold evaluation or fold-specific targeting.</p>
+<p>Carries both the stacked and original fold-evaluated reports whichever one
+<code class="docutils literal notranslate"><span class="pre">result[name]</span></code> was configured to show, so the two can always be compared.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.diagnostics">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">diagnostics</span></span><a class="reference internal" href="../../_modules/cleverly/estimators/base.html#TMLEResult.diagnostics"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cleverly.estimators.TMLEResult.diagnostics" title="Link to this definition">#</a></dt>
+<dd><p>Unified support, nuisance, score, and refutation diagnostics.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.estimate">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">estimate</span></span><a class="headerlink" href="#cleverly.estimators.TMLEResult.estimate" title="Link to this definition">#</a></dt>
+<dd><p>The sole parameter estimate, with an explicit refusal for multi-parameter fits.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.estimator">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">estimator</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#cleverly.estimators.TMLEResult.estimator" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.fitted_method">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">fitted_method</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'unknown'</span></em><a class="headerlink" href="#cleverly.estimators.TMLEResult.fitted_method" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.fluctuations">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">fluctuations</span></span><a class="headerlink" href="#cleverly.estimators.TMLEResult.fluctuations" title="Link to this definition">#</a></dt>
+<dd><p>The first draw’s solved fluctuations, keyed by target group.</p>
+<p>Reads through to <a class="reference internal" href="#cleverly.estimators.TMLEResult.repeats" title="cleverly.estimators.TMLEResult.repeats"><code class="xref py py-attr docutils literal notranslate"><span class="pre">repeats</span></code></a> for the reason <a class="reference internal" href="#cleverly.estimators.TMLEResult.nuisance" title="cleverly.estimators.TMLEResult.nuisance"><code class="xref py py-attr docutils literal notranslate"><span class="pre">nuisance</span></code></a> does, and carries
+the same warning: on a repeated fit this is one draw’s <code class="docutils literal notranslate"><span class="pre">epsilon</span></code> and one draw’s
+targeted <code class="docutils literal notranslate"><span class="pre">Qbar</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.identified_effect">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">identified_effect</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#cleverly.estimators.TMLEResult.identified_effect" title="Link to this definition">#</a></dt>
+<dd><p>Fits made through <code class="docutils literal notranslate"><span class="pre">CausalStudy</span></code> record this effect. Direct estimator calls
+leave it unset.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.inference_status">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">inference_status</span></span><a class="headerlink" href="#cleverly.estimators.TMLEResult.inference_status" title="Link to this definition">#</a></dt>
+<dd><p>The inference status every reported estimate declares.</p>
+<p>One status per fit: the estimator stamps it on every estimate it produces, and
+<code class="xref py py-func docutils literal notranslate"><span class="pre">inference_status()</span></code> refuses a mix with
+<code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code>. <code class="docutils literal notranslate"><span class="pre">&quot;influence_curve&quot;</span></code> when the fit reports no estimate,
+because such a fit refuses nothing.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.influence_curves">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">influence_curves</span></span><a class="headerlink" href="#cleverly.estimators.TMLEResult.influence_curves" title="Link to this definition">#</a></dt>
+<dd><p>Return influence curves by parameter alias.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.intermediate_value">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">intermediate_value</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#cleverly.estimators.TMLEResult.intermediate_value" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.method">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">method</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#cleverly.estimators.TMLEResult.method" title="Link to this definition">#</a></dt>
+<dd><p>The normalized typed method configuration used by <code class="docutils literal notranslate"><span class="pre">IdentifiedEffect.estimate</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.n">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">n</span></span><a class="headerlink" href="#cleverly.estimators.TMLEResult.n" title="Link to this definition">#</a></dt>
+<dd><p>Return the number of observations.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.n_repeats">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">n_repeats</span></span><a class="headerlink" href="#cleverly.estimators.TMLEResult.n_repeats" title="Link to this definition">#</a></dt>
+<dd><p>How many draws of the cross-fitting split this fit combined.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.nuisance">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">nuisance</span></span><a class="headerlink" href="#cleverly.estimators.TMLEResult.nuisance" title="Link to this definition">#</a></dt>
+<dd><p>The first draw’s nuisance predictions.</p>
+<p>The attribute every sensitivity analysis and validation diagnostic was written
+against, kept pointing at one object so that a fit with no repeats behaves exactly
+as it always has.  On a repeated fit this is draw zero of <code class="docutils literal notranslate"><span class="pre">R</span></code> and <em>nothing
+else</em>: it is the right thing to describe a fitted mechanism with, and the wrong
+thing to compute a reported number from.  Use <a class="reference internal" href="#cleverly.estimators.TMLEResult.repeats" title="cleverly.estimators.TMLEResult.repeats"><code class="xref py py-attr docutils literal notranslate"><span class="pre">repeats</span></code></a> for the latter.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.nuisances">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">nuisances</span></span><a class="headerlink" href="#cleverly.estimators.TMLEResult.nuisances" title="Link to this definition">#</a></dt>
+<dd><p>Every draw’s nuisance predictions, in fit order.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.provenance">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">provenance</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="cleverly.Provenance.html#cleverly.Provenance" title="cleverly.provenance.Provenance"><span class="pre">Provenance</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#cleverly.estimators.TMLEResult.provenance" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.replayability">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">replayability</span></span><a class="headerlink" href="#cleverly.estimators.TMLEResult.replayability" title="Link to this definition">#</a></dt>
+<dd><p>Which post-fit operations this in-memory or loaded result can replay.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.score_verdict">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">score_verdict</span></span><a class="reference internal" href="../../_modules/cleverly/estimators/base.html#TMLEResult.score_verdict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cleverly.estimators.TMLEResult.score_verdict" title="Link to this definition">#</a></dt>
+<dd><p>This fit’s own answer to whether its interval is licensed.</p>
+<p>The same object <code class="docutils literal notranslate"><span class="pre">result.diagnostics.score_equations()</span></code> returns, at the default
+tolerance, held here because <a class="reference internal" href="#cleverly.estimators.TMLEResult.summary" title="cleverly.estimators.TMLEResult.summary"><code class="xref py py-meth docutils literal notranslate"><span class="pre">summary()</span></code></a> reports it and because a caller
+should not have to know which subsystem owns the question.  <strong>Derived, never
+stored</strong>: it is recomputed from the fluctuations a result carries, so a fit
+reloaded from disk answers with its own records rather than with a flag written
+at fit time that nothing could check afterwards. Whole-result persistence retains
+those records directly instead of rebuilding a partial result graph.
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">__getstate__()</span></code> is what makes that true across a save, because the memo this
+property writes is otherwise part of the artifact.</p>
+<p>Free: it reads cached arrays and refits nothing.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.sensitivity">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">sensitivity</span></span><a class="reference internal" href="../../_modules/cleverly/estimators/base.html#TMLEResult.sensitivity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cleverly.estimators.TMLEResult.sensitivity" title="Link to this definition">#</a></dt>
+<dd><p>Capability-aware sensitivity analyses for this fitted method.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.simultaneous">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">simultaneous</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="cleverly.inference.SimultaneousBands.html#cleverly.inference.SimultaneousBands" title="cleverly.inference.multiplier.SimultaneousBands"><span class="pre">SimultaneousBands</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#cleverly.estimators.TMLEResult.simultaneous" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.solved_corrections">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">solved_corrections</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#cleverly.estimators.TMLEResult.solved_corrections" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.split_plan">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">split_plan</span></span><a class="headerlink" href="#cleverly.estimators.TMLEResult.split_plan" title="Link to this definition">#</a></dt>
+<dd><p>Return immutable assignments for every fitted repeat.</p>
+<p>Bound to the rows that produced it, through the same data fingerprint
+<a class="reference internal" href="#cleverly.estimators.TMLEResult.provenance" title="cleverly.estimators.TMLEResult.provenance"><code class="xref py py-attr docutils literal notranslate"><span class="pre">provenance</span></code></a> records.  A fold label is a <em>position</em>, so a plan is only
+meaningful for the rows it was realised on: reuse it on reordered rows, or on
+rows a refutation replaced, and every label points at a different unit while the
+row count still agrees.  <a class="reference internal" href="cleverly.SplitPlan.html#cleverly.SplitPlan.validate" title="cleverly.SplitPlan.validate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">validate()</span></code></a> refuses that, and a
+caller who means to reuse the labels on other rows says so with
+<a class="reference internal" href="cleverly.SplitPlan.html#cleverly.SplitPlan.unbound" title="cleverly.SplitPlan.unbound"><code class="xref py py-meth docutils literal notranslate"><span class="pre">unbound()</span></code></a>.</p>
+<p>The plan carries each repeat’s <a class="reference internal" href="cleverly.learners.FoldOrigin.html#cleverly.learners.FoldOrigin" title="cleverly.learners.FoldOrigin"><code class="xref py py-class docutils literal notranslate"><span class="pre">FoldOrigin</span></code></a> when
+<a class="reference internal" href="cleverly.learners.random_partition.html#cleverly.learners.random_partition" title="cleverly.learners.random_partition"><code class="xref py py-func docutils literal notranslate"><span class="pre">random_partition()</span></code></a> drew every repeat, and a fit accepts
+only such a plan.  A stratified or in-sample fit returns a plan whose
+<a class="reference internal" href="cleverly.SplitPlan.html#cleverly.SplitPlan.provenance" title="cleverly.SplitPlan.provenance"><code class="xref py py-attr docutils literal notranslate"><span class="pre">provenance</span></code></a> is <code class="docutils literal notranslate"><span class="pre">None</span></code>: it records the split the fit
+ran, and no fit accepts it back.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.estimates">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">estimates</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="cleverly.ParameterEstimate.html#cleverly.ParameterEstimate" title="cleverly.inference.influence.ParameterEstimate"><span class="pre">ParameterEstimate</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#cleverly.estimators.TMLEResult.estimates" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.repeats">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">repeats</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">RepeatFit</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#cleverly.estimators.TMLEResult.repeats" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.data">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">data</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">CausalData</span></em><a class="headerlink" href="#cleverly.estimators.TMLEResult.data" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.config">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">TMLEConfig</span></em><a class="headerlink" href="#cleverly.estimators.TMLEResult.config" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.extra">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">extra</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#cleverly.estimators.TMLEResult.extra" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.parameter_keys">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">parameter_keys</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#cleverly.estimators.TMLEResult.parameter_keys" title="Link to this definition">#</a></dt>
+<dd><p>Alias-to-structured-key mapping. Routing must read this rather than parse aliases.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.estimators.TMLEResult.assessment_cache">
+<span class="sig-prename descclassname"><span class="pre">TMLEResult.</span></span><span class="sig-name descname"><span class="pre">assessment_cache</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#cleverly.estimators.TMLEResult.assessment_cache" title="Link to this definition">#</a></dt>
+<dd><p>Persistent assessment results, keyed by operation plus normalized arguments.
+Filling this mapping never changes the fitted parameter or its summary.</p>
+<p><code class="docutils literal notranslate"><span class="pre">init=False</span></code> because the key records the operation and its arguments and nothing
+about the result that answered them.  <code class="docutils literal notranslate"><span class="pre">dataclasses.replace</span></code> used to pass the
+original’s mapping straight through, so a result derived by <code class="docutils literal notranslate"><span class="pre">attach_bootstrap</span></code> –
+which changes <code class="docutils literal notranslate"><span class="pre">estimates</span></code>, and therefore every sensitivity answer – served the
+original’s cached verdicts under a different method stamp.  A constructed result
+now owns an empty cache, and joblib persistence restores the saved mapping with the
+instance state rather than through <code class="docutils literal notranslate"><span class="pre">__init__</span></code>.</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="cleverly.CausalResult.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">cleverly.CausalResult</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="cleverly.longitudinal.LongitudinalResult.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">cleverly.longitudinal.LongitudinalResult</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult"><code class="docutils literal notranslate"><span class="pre">TMLEResult</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#methods">Methods</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.assess"><code class="docutils literal notranslate"><span class="pre">TMLEResult.assess()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.coefficients"><code class="docutils literal notranslate"><span class="pre">TMLEResult.coefficients()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.contrast"><code class="docutils literal notranslate"><span class="pre">TMLEResult.contrast()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.covariance"><code class="docutils literal notranslate"><span class="pre">TMLEResult.covariance()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.influence_frame"><code class="docutils literal notranslate"><span class="pre">TMLEResult.influence_frame()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.psi"><code class="docutils literal notranslate"><span class="pre">TMLEResult.psi()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.ratio"><code class="docutils literal notranslate"><span class="pre">TMLEResult.ratio()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.repeat_spread"><code class="docutils literal notranslate"><span class="pre">TMLEResult.repeat_spread()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.save"><code class="docutils literal notranslate"><span class="pre">TMLEResult.save()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.summary"><code class="docutils literal notranslate"><span class="pre">TMLEResult.summary()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.to_frame"><code class="docutils literal notranslate"><span class="pre">TMLEResult.to_frame()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.validate"><code class="docutils literal notranslate"><span class="pre">TMLEResult.validate()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#attributes">Attributes</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.assessment_family"><code class="docutils literal notranslate"><span class="pre">TMLEResult.assessment_family</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.ate"><code class="docutils literal notranslate"><span class="pre">TMLEResult.ate</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.bootstrap"><code class="docutils literal notranslate"><span class="pre">TMLEResult.bootstrap</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.ctmle_selection"><code class="docutils literal notranslate"><span class="pre">TMLEResult.ctmle_selection</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.cv_targeting"><code class="docutils literal notranslate"><span class="pre">TMLEResult.cv_targeting</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.diagnostics"><code class="docutils literal notranslate"><span class="pre">TMLEResult.diagnostics</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.estimate"><code class="docutils literal notranslate"><span class="pre">TMLEResult.estimate</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.estimator"><code class="docutils literal notranslate"><span class="pre">TMLEResult.estimator</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.fitted_method"><code class="docutils literal notranslate"><span class="pre">TMLEResult.fitted_method</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.fluctuations"><code class="docutils literal notranslate"><span class="pre">TMLEResult.fluctuations</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.identified_effect"><code class="docutils literal notranslate"><span class="pre">TMLEResult.identified_effect</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.inference_status"><code class="docutils literal notranslate"><span class="pre">TMLEResult.inference_status</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.influence_curves"><code class="docutils literal notranslate"><span class="pre">TMLEResult.influence_curves</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.intermediate_value"><code class="docutils literal notranslate"><span class="pre">TMLEResult.intermediate_value</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.method"><code class="docutils literal notranslate"><span class="pre">TMLEResult.method</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.n"><code class="docutils literal notranslate"><span class="pre">TMLEResult.n</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.n_repeats"><code class="docutils literal notranslate"><span class="pre">TMLEResult.n_repeats</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.nuisance"><code class="docutils literal notranslate"><span class="pre">TMLEResult.nuisance</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.nuisances"><code class="docutils literal notranslate"><span class="pre">TMLEResult.nuisances</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.provenance"><code class="docutils literal notranslate"><span class="pre">TMLEResult.provenance</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.replayability"><code class="docutils literal notranslate"><span class="pre">TMLEResult.replayability</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.score_verdict"><code class="docutils literal notranslate"><span class="pre">TMLEResult.score_verdict</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.sensitivity"><code class="docutils literal notranslate"><span class="pre">TMLEResult.sensitivity</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.simultaneous"><code class="docutils literal notranslate"><span class="pre">TMLEResult.simultaneous</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.solved_corrections"><code class="docutils literal notranslate"><span class="pre">TMLEResult.solved_corrections</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.split_plan"><code class="docutils literal notranslate"><span class="pre">TMLEResult.split_plan</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.estimates"><code class="docutils literal notranslate"><span class="pre">TMLEResult.estimates</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.repeats"><code class="docutils literal notranslate"><span class="pre">TMLEResult.repeats</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.data"><code class="docutils literal notranslate"><span class="pre">TMLEResult.data</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.config"><code class="docutils literal notranslate"><span class="pre">TMLEResult.config</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.extra"><code class="docutils literal notranslate"><span class="pre">TMLEResult.extra</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.parameter_keys"><code class="docutils literal notranslate"><span class="pre">TMLEResult.parameter_keys</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.estimators.TMLEResult.assessment_cache"><code class="docutils literal notranslate"><span class="pre">TMLEResult.assessment_cache</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/esbraun/cleverly-tmle/edit/main/docs/api/generated/cleverly.estimators.TMLEResult.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../../_sources/api/generated/cleverly.estimators.TMLEResult.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

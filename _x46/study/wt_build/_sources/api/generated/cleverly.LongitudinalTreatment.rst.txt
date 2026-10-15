@@ -1,0 +1,91 @@
+﻿cleverly.LongitudinalTreatment
+==============================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: LongitudinalTreatment
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: LongitudinalTreatment.prepare
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: LongitudinalTreatment.censoring
+
+
+
+
+.. autoattribute:: LongitudinalTreatment.censoring_probabilities
+
+
+
+
+.. autoattribute:: LongitudinalTreatment.cluster
+
+
+
+
+.. autoattribute:: LongitudinalTreatment.continuous_treatment
+
+
+
+
+.. autoattribute:: LongitudinalTreatment.outcome_family
+
+
+
+
+.. autoattribute:: LongitudinalTreatment.time_varying
+
+
+
+
+.. autoattribute:: LongitudinalTreatment.treatment_probabilities
+
+
+
+
+.. autoattribute:: LongitudinalTreatment.weights
+
+
+
+
+.. autoattribute:: LongitudinalTreatment.weights_estimated
+
+
+
+
+.. autoattribute:: LongitudinalTreatment.weights_type
+
+
+
+
+.. autoattribute:: LongitudinalTreatment.outcome
+
+
+
+
+.. autoattribute:: LongitudinalTreatment.treatment
+
+
+
+
+.. autoattribute:: LongitudinalTreatment.baseline
+
+
+

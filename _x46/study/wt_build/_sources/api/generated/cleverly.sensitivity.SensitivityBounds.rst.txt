@@ -1,0 +1,136 @@
+﻿cleverly.sensitivity.SensitivityBounds
+======================================
+
+.. currentmodule:: cleverly.sensitivity
+
+.. autoclass:: SensitivityBounds
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: SensitivityBounds.summary
+
+
+
+
+.. automethod:: SensitivityBounds.to_dict
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: SensitivityBounds.bias
+
+
+
+
+.. autoattribute:: SensitivityBounds.ci_lower
+
+
+
+
+.. autoattribute:: SensitivityBounds.ci_upper
+
+
+
+
+.. autoattribute:: SensitivityBounds.inference
+
+
+
+
+.. autoattribute:: SensitivityBounds.nu2_estimator
+
+
+
+
+.. autoattribute:: SensitivityBounds.plugin_interval_lower
+
+
+
+
+.. autoattribute:: SensitivityBounds.plugin_interval_upper
+
+
+
+
+.. autoattribute:: SensitivityBounds.robustness_value_ci
+
+
+
+
+.. autoattribute:: SensitivityBounds.robustness_value_plugin_interval
+
+
+
+
+.. autoattribute:: SensitivityBounds.estimand
+
+
+
+
+.. autoattribute:: SensitivityBounds.psi
+
+
+
+
+.. autoattribute:: SensitivityBounds.cf_y
+
+
+
+
+.. autoattribute:: SensitivityBounds.cf_d
+
+
+
+
+.. autoattribute:: SensitivityBounds.rho
+
+
+
+
+.. autoattribute:: SensitivityBounds.confounding_strength
+
+
+
+
+.. autoattribute:: SensitivityBounds.max_bias
+
+
+
+
+.. autoattribute:: SensitivityBounds.lower
+
+
+
+
+.. autoattribute:: SensitivityBounds.upper
+
+
+
+
+.. autoattribute:: SensitivityBounds.level
+
+
+
+
+.. autoattribute:: SensitivityBounds.robustness_value
+
+
+
+
+.. autoattribute:: SensitivityBounds.null_hypothesis
+
+
+

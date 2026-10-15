@@ -1,0 +1,71 @@
+﻿cleverly.interventions.IncrementalSupport
+=========================================
+
+.. currentmodule:: cleverly.interventions
+
+.. autoclass:: IncrementalSupport
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: IncrementalSupport.summary
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: IncrementalSupport.score_load
+
+
+
+
+.. autoattribute:: IncrementalSupport.score_load_omission
+
+
+
+
+.. autoattribute:: IncrementalSupport.name
+
+
+
+
+.. autoattribute:: IncrementalSupport.delta
+
+
+
+
+.. autoattribute:: IncrementalSupport.guaranteed
+
+
+
+
+.. autoattribute:: IncrementalSupport.min_propensity
+
+
+
+
+.. autoattribute:: IncrementalSupport.max_ratio
+
+
+
+
+.. autoattribute:: IncrementalSupport.effective_sample_size
+
+
+
+
+.. autoattribute:: IncrementalSupport.ess_ratio
+
+
+

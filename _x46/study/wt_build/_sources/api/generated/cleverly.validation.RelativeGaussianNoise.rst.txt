@@ -1,0 +1,31 @@
+﻿cleverly.validation.RelativeGaussianNoise
+=========================================
+
+.. currentmodule:: cleverly.validation
+
+.. autoclass:: RelativeGaussianNoise
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: RelativeGaussianNoise.draw
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: RelativeGaussianNoise.standard_deviation
+
+
+

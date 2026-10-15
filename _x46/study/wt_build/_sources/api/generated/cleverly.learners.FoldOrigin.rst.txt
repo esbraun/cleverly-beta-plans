@@ -1,0 +1,41 @@
+﻿cleverly.learners.FoldOrigin
+============================
+
+.. currentmodule:: cleverly.learners
+
+.. autoclass:: FoldOrigin
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: FoldOrigin.generator
+
+
+
+
+.. autoattribute:: FoldOrigin.scheme
+
+
+
+
+.. autoattribute:: FoldOrigin.requested_n_folds
+
+
+
+
+.. autoattribute:: FoldOrigin.seed
+
+
+

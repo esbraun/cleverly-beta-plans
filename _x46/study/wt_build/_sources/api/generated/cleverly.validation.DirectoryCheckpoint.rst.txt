@@ -1,0 +1,36 @@
+﻿cleverly.validation.DirectoryCheckpoint
+=======================================
+
+.. currentmodule:: cleverly.validation
+
+.. autoclass:: DirectoryCheckpoint
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: DirectoryCheckpoint.load
+
+
+
+
+.. automethod:: DirectoryCheckpoint.save
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: DirectoryCheckpoint.directory
+
+
+

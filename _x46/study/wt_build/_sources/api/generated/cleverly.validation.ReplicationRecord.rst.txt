@@ -1,0 +1,76 @@
+﻿cleverly.validation.ReplicationRecord
+=====================================
+
+.. currentmodule:: cleverly.validation
+
+.. autoclass:: ReplicationRecord
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: ReplicationRecord.inference
+
+
+
+
+.. autoattribute:: ReplicationRecord.replicate
+
+
+
+
+.. autoattribute:: ReplicationRecord.seed
+
+
+
+
+.. autoattribute:: ReplicationRecord.estimand
+
+
+
+
+.. autoattribute:: ReplicationRecord.truth
+
+
+
+
+.. autoattribute:: ReplicationRecord.estimate
+
+
+
+
+.. autoattribute:: ReplicationRecord.std_error
+
+
+
+
+.. autoattribute:: ReplicationRecord.covered
+
+
+
+
+.. autoattribute:: ReplicationRecord.rejected
+
+
+
+
+.. autoattribute:: ReplicationRecord.inference_estimate
+
+
+
+
+.. autoattribute:: ReplicationRecord.alpha
+
+
+

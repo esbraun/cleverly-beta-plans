@@ -1,0 +1,36 @@
+﻿cleverly.RiskRatio
+==================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: RiskRatio
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: RiskRatio.definition
+
+
+
+
+.. autoattribute:: RiskRatio.name
+
+
+
+
+.. autoattribute:: RiskRatio.reference
+
+
+

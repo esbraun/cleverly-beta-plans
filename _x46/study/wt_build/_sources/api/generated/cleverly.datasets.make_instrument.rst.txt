@@ -1,0 +1,6 @@
+﻿cleverly.datasets.make\_instrument
+==================================
+
+.. currentmodule:: cleverly.datasets
+
+.. autofunction:: make_instrument

@@ -1,0 +1,46 @@
+﻿cleverly.learners.DensityDiagnostics
+====================================
+
+.. currentmodule:: cleverly.learners
+
+.. autoclass:: DensityDiagnostics
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: DensityDiagnostics.learner
+
+
+
+
+.. autoattribute:: DensityDiagnostics.n_bins
+
+
+
+
+.. autoattribute:: DensityDiagnostics.edges
+
+
+
+
+.. autoattribute:: DensityDiagnostics.min_density
+
+
+
+
+.. autoattribute:: DensityDiagnostics.integrated
+
+
+

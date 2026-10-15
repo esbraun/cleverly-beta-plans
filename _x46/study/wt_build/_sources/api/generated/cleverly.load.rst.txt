@@ -1,0 +1,6 @@
+﻿cleverly.load
+=============
+
+.. currentmodule:: cleverly
+
+.. autofunction:: load

@@ -1,0 +1,71 @@
+﻿cleverly.ParameterKey
+=====================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: ParameterKey
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: ParameterKey.axis
+
+
+
+
+.. autoattribute:: ParameterKey.cause
+
+
+
+
+.. autoattribute:: ParameterKey.horizon
+
+
+
+
+.. autoattribute:: ParameterKey.reference
+
+
+
+
+.. autoattribute:: ParameterKey.regimen
+
+
+
+
+.. autoattribute:: ParameterKey.stratum
+
+
+
+
+.. autoattribute:: ParameterKey.term
+
+
+
+
+.. autoattribute:: ParameterKey.value
+
+
+
+
+.. autoattribute:: ParameterKey.alias
+
+
+
+
+.. autoattribute:: ParameterKey.estimand
+
+
+

@@ -1,0 +1,101 @@
+﻿cleverly.Provenance
+===================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: Provenance
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: Provenance.describe
+
+
+
+
+.. automethod:: Provenance.from_dict
+
+
+
+
+.. automethod:: Provenance.to_dict
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: Provenance.protocol_fingerprint
+
+
+
+
+.. autoattribute:: Provenance.random_state
+
+
+
+
+.. autoattribute:: Provenance.run_id
+
+
+
+
+.. autoattribute:: Provenance.cleverly_version
+
+
+
+
+.. autoattribute:: Provenance.python_version
+
+
+
+
+.. autoattribute:: Provenance.platform
+
+
+
+
+.. autoattribute:: Provenance.created_utc
+
+
+
+
+.. autoattribute:: Provenance.n
+
+
+
+
+.. autoattribute:: Provenance.n_covariates
+
+
+
+
+.. autoattribute:: Provenance.n_clusters
+
+
+
+
+.. autoattribute:: Provenance.data_fingerprint
+
+
+
+
+.. autoattribute:: Provenance.fold_fingerprint
+
+
+
+
+.. autoattribute:: Provenance.package_versions
+
+
+

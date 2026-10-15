@@ -1,0 +1,31 @@
+﻿cleverly.interventions.RiskRatioTilt
+====================================
+
+.. currentmodule:: cleverly.interventions
+
+.. autoclass:: RiskRatioTilt
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: RiskRatioTilt.name
+
+
+
+
+.. autoattribute:: RiskRatioTilt.delta
+
+
+

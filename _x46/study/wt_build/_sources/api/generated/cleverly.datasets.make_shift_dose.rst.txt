@@ -1,0 +1,6 @@
+﻿cleverly.datasets.make\_shift\_dose
+===================================
+
+.. currentmodule:: cleverly.datasets
+
+.. autofunction:: make_shift_dose

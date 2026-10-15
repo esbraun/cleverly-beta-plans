@@ -1,0 +1,6 @@
+﻿cleverly.CapabilityError
+========================
+
+.. currentmodule:: cleverly
+
+.. autoexception:: CapabilityError

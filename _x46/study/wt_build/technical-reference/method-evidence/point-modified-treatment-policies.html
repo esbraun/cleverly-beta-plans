@@ -1,0 +1,1435 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Point modified treatment policies &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'technical-reference/method-evidence/point-modified-treatment-policies';</script>
+    <script src="../../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/technical-reference/method-evidence/point-modified-treatment-policies.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Incremental propensity interventions" href="incremental-propensity-interventions.html" />
+    <link rel="prev" title="Continuous modified treatment policies" href="continuous-modified-treatment-policies.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Implementation validation studies</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="validation-grid.html">Implementation validation grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how-to-read.html">How to read these studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="red-cells.html">The red-cell ledger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="canonical-point-treatment-tmle.html">Canonical point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="weighted-point-treatment-tmle.html">Weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learned-weighted-point-treatment-tmle.html">Learned weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-multi-arm-tmle.html">Ordinary multi-arm TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stratified-point-treatment-tmle.html">Stratified point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stratified-incremental-msm.html">Stratified incremental MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stratified-msm-identity.html">Stratified identity-link MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stratified-dr-tmle.html">Stratified DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stacked-point-treatment-cv-tmle.html">Stacked point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clustered-point-treatment-cv-tmle.html">Clustered point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clustered-unequal-cv-tmle.html">Clustered point-treatment CV-TMLE at unequal cluster sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clustered-few-cluster-tmle.html">Clustered TMLE intervals on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clustered-cross-fitted-longitudinal-tmle.html">Clustered cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="few-cluster-cross-fitted-longitudinal-tmle.html">Cross-fitted clustered longitudinal TMLE on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fold-evaluated-point-treatment-cv-tmle.html">Fold-evaluated point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fold-targeted-point-treatment-cv-tmle.html">Fold-targeted point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="repeated-cross-fitting.html">Repeated point-treatment cross-fitted TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="repeated-cross-fitted-longitudinal.html">Repeated cross-fitted longitudinal TMLE, SDR and IPSI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="selector-based-point-treatment-c-tmle.html">Selector-based point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="selector-based-multi-arm-c-tmle.html">Selector-based multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome-adaptive-point-treatment-c-tmle.html">Outcome-adaptive point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome-adaptive-multi-arm-c-tmle.html">Outcome-adaptive multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html">Outcome-adaptive per-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html">Outcome-adaptive per-arm C-TMLE with strata and missing data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="canonical-dr-tmle.html">Canonical DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multi-arm-dr-tmle.html">Multi-arm DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-missing-outcome-tmle.html">Ordinary missing-outcome TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-missing-outcome-natural-course-tmle.html">Ordinary missing-outcome natural-course TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stacked-missing-outcome-natural-course-cvtmle.html">Stacked missing-outcome natural-course CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stacked-arm-indexed-missing-outcome-cvtmle.html">Stacked arm-indexed missing-outcome CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="missing-outcome-attributable-effects-tmle.html">Missing-outcome attributable-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="controlled-direct-effect-tmle.html">Ordinary controlled direct-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="randomized-missing-outcome-dr-tmle.html">Randomized missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="observational-missing-data-dr-tmle.html">Observational missing-data DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="randomized-multi-arm-missing-outcome-dr-tmle.html">Randomized multi-arm missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-treatment-msm-projection.html">Point-treatment MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deterministic-point-treatment-regimes.html">Deterministic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learned-rule-cvtmle.html">CV-TMLE of the fold-local learned-rule value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learned-rule-cvtmle-boundary.html">CV-TMLE of the fold-local learned-rule value at exceptional and weak-blip laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stochastic-point-treatment-regimes.html">Stochastic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="continuous-modified-treatment-policies.html">Continuous modified treatment policies</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Point modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="incremental-propensity-interventions.html">Incremental propensity interventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-end-of-study-longitudinal-tmle.html">Ordinary end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-weighted-end-of-study-longitudinal-tmle.html">Ordinary weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-categorical-longitudinal-tmle.html">Ordinary categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stochastic-categorical-longitudinal-tmle.html">Stochastic categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="longitudinal-modified-treatment-policies.html">Longitudinal modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sequentially-doubly-robust-estimation.html">Sequentially doubly robust estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-longitudinal-msm-projection.html">Ordinary longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-longitudinal-msm-projection.html">Cross-fitted longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-end-of-study-longitudinal-tmle.html">Cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-weighted-end-of-study-longitudinal-tmle.html">Cross-fitted weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-categorical-longitudinal-tmle.html">Cross-fitted categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-survival-curve-longitudinal-tmle.html">Ordinary survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-survival-curve-longitudinal-tmle.html">Cross-fitted survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-competing-risk-longitudinal-tmle.html">Ordinary competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-competing-risk-longitudinal-tmle.html">Cross-fitted competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-treatment-survival.html">Point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-point-treatment-survival.html">Cross-fitted point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-treatment-survival-policies.html">Point-treatment survival policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-treatment-mechanism.html">TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-mechanism-dr-tmle.html">DR-TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle-one-inconsistent-nuisance.html">DR-TMLE with one inconsistent nuisance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-node-mechanisms-ltmle.html">LTMLE on declared known node mechanisms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="omitted-variable-bound-standard-error.html">Omitted-variable bound standard error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration-slope-warning.html">Calibration-slope warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="default-simultaneous-bands.html">Default simultaneous bands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="full-refit-bootstrap-and-derived-contrasts.html">Full-refit bootstrap and derived contrasts</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence.html">What each estimand’s correctness rests on</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../validation-methods.html">Sensitivity and validation methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../inference.html">How every method reports uncertainty</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../point-treatment-tmle.html">Point-treatment TMLE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cv-tmle.html">CV-TMLE and cross-fitting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../collaborative-tmle.html">Collaborative TMLE</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../dr-tmle/index.html">DR-TMLE</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/supported-estimands.html">Supported estimands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/theorem.html">The theorem-backed contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/targeting.html">Targeting and cross-fitting, as implemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/nuisance-conditions.html">What the nuisances must satisfy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/diagnostics.html">Diagnostics to inspect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/validation-programme.html">What the validation programme established</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../longitudinal-tmle.html">Longitudinal TMLE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../msm-projections.html">Marginal structural model projections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scope-and-refusals.html">Scope and refusals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../natural-extension-verdicts.html">Natural-extension verdicts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hard-stop-review.html">Hard-stop review</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Technical reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Implementation validation studies</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Point modified treatment policies</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="point-modified-treatment-policies">
+<h1>Point modified treatment policies<a class="headerlink" href="#point-modified-treatment-policies" title="Link to this heading">#</a></h1>
+<p>This study validates point-treatment TMLE under modified treatment policies beyond the additive
+shift. The law has one dose, a normal truncated to <span class="math notranslate nohighlight">\([0, 6]\)</span> given two covariates, and a binary
+outcome whose mean is quadratic in the dose. The
+<a class="reference internal" href="../point-treatment-tmle.html#modified-treatment-policies"><span class="std std-ref">modified treatment policies</span></a> section
+states the estimator, its conditions and its exact-law evidence.</p>
+<p>The study pairs each fit with pinned <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> 1.5.4. Both sides read the same density ratio, the
+one this package computed, and the same policy dose. The adapter
+<code class="docutils literal notranslate"><span class="pre">tests/canonical/lmtp_mtp_adapter.R</span></code> writes both into an <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> task, so <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> fits no ratio.</p>
+<section id="what-was-compared">
+<h2>What was compared<a class="headerlink" href="#what-was-compared" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>setting</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code></p></th>
+<th class="head"><p>R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>datasets</p></td>
+<td><p>1,000 samples of 2,000 rows</p></td>
+<td><p>the identical rows</p></td>
+</tr>
+<tr class="row-odd"><td><p>policies</p></td>
+<td><p>the natural course; <code class="docutils literal notranslate"><span class="pre">Scale(1.25,</span> <span class="pre">cap=5.5)</span></code>; a <code class="docutils literal notranslate"><span class="pre">Piecewise</span></code> policy that lowers doses above 3 by 0.5; the declared <code class="docutils literal notranslate"><span class="pre">ModifiedPolicy</span></code> “halve below 3”, which moves a dose at or below 3 halfway toward 3</p></td>
+<td><p>the same policy doses, read from the replicate data</p></td>
+</tr>
+<tr class="row-even"><td><p>density ratio</p></td>
+<td><p>Equation (3) of Díaz, Williams, Hoffman and Schenck (2023) on an oracle binned density with <code class="docutils literal notranslate"><span class="pre">ceil(320</span> <span class="pre">(n</span> <span class="pre">/</span> <span class="pre">2000)^(2/3))</span></code> bins (320 at n = 2,000)</p></td>
+<td><p>the same ratio array, read from the replicate data</p></td>
+</tr>
+<tr class="row-odd"><td><p>outcome regression</p></td>
+<td><p>a logistic regression on the dose, its square and both covariates</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SL.glm</span></code> on the same design, through <code class="docutils literal notranslate"><span class="pre">SL.glm.quadratic</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>targeting</p></td>
+<td><p>the covariate submodel over the observed and policy doses</p></td>
+<td><p>the intercept fluctuation weighted by the ratio</p></td>
+</tr>
+<tr class="row-odd"><td><p>intervals</p></td>
+<td><p>pointwise 95% Wald from the influence curve</p></td>
+<td><p>the same, from <code class="docutils literal notranslate"><span class="pre">lmtp</span></code>’s influence curve</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The untargeted estimates agree to rounding. The two fluctuations differ by construction, so the
+paired rows are read under the default margins and are not an exactness check.</p>
+</section>
+<section id="accuracy-against-known-truth">
+<h2>Accuracy against known truth<a class="headerlink" href="#accuracy-against-known-truth" title="Link to this heading">#</a></h2>
+<!-- generated: accuracy -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>law</p></th>
+<th class="head"><p>estimand</p></th>
+<th class="head"><p>what was tested</p></th>
+<th class="head"><p>implementation</p></th>
+<th class="head"><p>bias (99% interval)</p></th>
+<th class="head"><p>coverage</p></th>
+<th class="head"><p>SE ratio</p></th>
+<th class="head"><p>result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>one truncated-normal dose on [0, 6] with an outcome quadratic in the dose</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_policy[halve</span> <span class="pre">below</span> <span class="pre">3</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course]</span></code></p></td>
+<td><p>difference in means under the modified treatment policies “move a dose at or below 3 halfway toward 3” against “leave the observed treatment mechanism unchanged”</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> point-treatment TMLE under modified treatment policies</p></td>
+<td><p>-0.000050 to 0.000822</p></td>
+<td><p>0.9520</p></td>
+<td><p>0.9931</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>one truncated-normal dose on [0, 6] with an outcome quadratic in the dose</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_policy[halve</span> <span class="pre">below</span> <span class="pre">3</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course]</span></code></p></td>
+<td><p>difference in means under the modified treatment policies “move a dose at or below 3 halfway toward 3” against “leave the observed treatment mechanism unchanged”</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code></p></td>
+<td><p>-0.000058 to 0.000813</p></td>
+<td><p>0.9510</p></td>
+<td><p>0.9945</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>one truncated-normal dose on [0, 6] with an outcome quadratic in the dose</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_policy[piecewise</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course]</span></code></p></td>
+<td><p>difference in means under the modified treatment policies “lower the dose by 0.5 above 3, and leave it unchanged at or below 3” against “leave the observed treatment mechanism unchanged”</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> point-treatment TMLE under modified treatment policies</p></td>
+<td><p>-0.000197 to 0.000675</p></td>
+<td><p>0.9550</p></td>
+<td><p>1.0481</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>one truncated-normal dose on [0, 6] with an outcome quadratic in the dose</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_policy[piecewise</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course]</span></code></p></td>
+<td><p>difference in means under the modified treatment policies “lower the dose by 0.5 above 3, and leave it unchanged at or below 3” against “leave the observed treatment mechanism unchanged”</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code></p></td>
+<td><p>-0.000199 to 0.000677</p></td>
+<td><p>0.9540</p></td>
+<td><p>1.0429</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>one truncated-normal dose on [0, 6] with an outcome quadratic in the dose</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_policy[x1.25</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course]</span></code></p></td>
+<td><p>difference in means under the modified treatment policies “multiply the dose by 1.25, holding doses whose product exceeds 5.5” against “leave the observed treatment mechanism unchanged”</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> point-treatment TMLE under modified treatment policies</p></td>
+<td><p>-0.000575 to 0.000992</p></td>
+<td><p>0.9510</p></td>
+<td><p>1.0150</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>one truncated-normal dose on [0, 6] with an outcome quadratic in the dose</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_policy[x1.25</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course]</span></code></p></td>
+<td><p>difference in means under the modified treatment policies “multiply the dose by 1.25, holding doses whose product exceeds 5.5” against “leave the observed treatment mechanism unchanged”</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code></p></td>
+<td><p>-0.000589 to 0.000964</p></td>
+<td><p>0.9560</p></td>
+<td><p>1.0275</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>one truncated-normal dose on [0, 6] with an outcome quadratic in the dose</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_policy[halve</span> <span class="pre">below</span> <span class="pre">3]</span></code></p></td>
+<td><p>mean under the modified treatment policy move a dose at or below 3 halfway toward 3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> point-treatment TMLE under modified treatment policies</p></td>
+<td><p>-0.000142 to 0.0018</p></td>
+<td><p>0.9550</p></td>
+<td><p>1.0256</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>one truncated-normal dose on [0, 6] with an outcome quadratic in the dose</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_policy[halve</span> <span class="pre">below</span> <span class="pre">3]</span></code></p></td>
+<td><p>mean under the modified treatment policy move a dose at or below 3 halfway toward 3</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code></p></td>
+<td><p>-0.000150 to 0.0018</p></td>
+<td><p>0.9550</p></td>
+<td><p>1.0264</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>one truncated-normal dose on [0, 6] with an outcome quadratic in the dose</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_policy[natural</span> <span class="pre">course]</span></code></p></td>
+<td><p>mean under the modified treatment policy leave the observed treatment mechanism unchanged</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> point-treatment TMLE under modified treatment policies</p></td>
+<td><p>-0.000408 to 0.0013</p></td>
+<td><p>0.9630</p></td>
+<td><p>1.0373</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>one truncated-normal dose on [0, 6] with an outcome quadratic in the dose</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_policy[natural</span> <span class="pre">course]</span></code></p></td>
+<td><p>mean under the modified treatment policy leave the observed treatment mechanism unchanged</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code></p></td>
+<td><p>-0.000408 to 0.0013</p></td>
+<td><p>0.9630</p></td>
+<td><p>1.0373</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>one truncated-normal dose on [0, 6] with an outcome quadratic in the dose</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_policy[piecewise]</span></code></p></td>
+<td><p>mean under the modified treatment policy lower the dose by 0.5 above 3, and leave it unchanged at or below 3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> point-treatment TMLE under modified treatment policies</p></td>
+<td><p>-0.000280 to 0.0017</p></td>
+<td><p>0.9560</p></td>
+<td><p>1.0267</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>one truncated-normal dose on [0, 6] with an outcome quadratic in the dose</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_policy[piecewise]</span></code></p></td>
+<td><p>mean under the modified treatment policy lower the dose by 0.5 above 3, and leave it unchanged at or below 3</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code></p></td>
+<td><p>-0.000281 to 0.0017</p></td>
+<td><p>0.9590</p></td>
+<td><p>1.0258</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>one truncated-normal dose on [0, 6] with an outcome quadratic in the dose</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_policy[x1.25]</span></code></p></td>
+<td><p>mean under the modified treatment policy multiply the dose by 1.25, holding doses whose product exceeds 5.5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> point-treatment TMLE under modified treatment policies</p></td>
+<td><p>-0.000507 to 0.0018</p></td>
+<td><p>0.9490</p></td>
+<td><p>1.0332</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>one truncated-normal dose on [0, 6] with an outcome quadratic in the dose</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_policy[x1.25]</span></code></p></td>
+<td><p>mean under the modified treatment policy multiply the dose by 1.25, holding doses whose product exceeds 5.5</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code></p></td>
+<td><p>-0.000521 to 0.0018</p></td>
+<td><p>0.9540</p></td>
+<td><p>1.0418</p></td>
+<td><p>pass</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- /generated -->
+</section>
+<section id="agreement-with-the-canonical-implementation">
+<h2>Agreement with the canonical implementation<a class="headerlink" href="#agreement-with-the-canonical-implementation" title="Link to this heading">#</a></h2>
+<!-- generated: agreement -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>law</p></th>
+<th class="head"><p>estimand</p></th>
+<th class="head"><p>what was compared</p></th>
+<th class="head"><p>paired difference</p></th>
+<th class="head"><p>share of margin used</p></th>
+<th class="head"><p>RMSE ratio bound</p></th>
+<th class="head"><p>coverage difference</p></th>
+<th class="head"><p>calibration resolution</p></th>
+<th class="head"><p>result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>one truncated-normal dose on [0, 6] with an outcome quadratic in the dose</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_policy[halve</span> <span class="pre">below</span> <span class="pre">3</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course]</span></code></p></td>
+<td><p>difference in means under the modified treatment policies “move a dose at or below 3 halfway toward 3” against “leave the observed treatment mechanism unchanged”</p></td>
+<td><p>0.000008</p></td>
+<td><p>0.0104</p></td>
+<td><p>1.0065</p></td>
+<td><p>0.0010</p></td>
+<td><p>0.0039 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>one truncated-normal dose on [0, 6] with an outcome quadratic in the dose</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_policy[piecewise</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course]</span></code></p></td>
+<td><p>difference in means under the modified treatment policies “lower the dose by 0.5 above 3, and leave it unchanged at or below 3” against “leave the observed treatment mechanism unchanged”</p></td>
+<td><p>1.898e-07</p></td>
+<td><p>0.000236</p></td>
+<td><p>1.0014</p></td>
+<td><p>0.0010</p></td>
+<td><p>0.0061 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>one truncated-normal dose on [0, 6] with an outcome quadratic in the dose</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_policy[x1.25</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course]</span></code></p></td>
+<td><p>difference in means under the modified treatment policies “multiply the dose by 1.25, holding doses whose product exceeds 5.5” against “leave the observed treatment mechanism unchanged”</p></td>
+<td><p>0.000021</p></td>
+<td><p>0.0147</p></td>
+<td><p>1.0183</p></td>
+<td><p>-0.0050</p></td>
+<td><p>0.0293 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>one truncated-normal dose on [0, 6] with an outcome quadratic in the dose</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_policy[halve</span> <span class="pre">below</span> <span class="pre">3]</span></code></p></td>
+<td><p>mean under the modified treatment policy move a dose at or below 3 halfway toward 3</p></td>
+<td><p>0.000008</p></td>
+<td><p>0.0046</p></td>
+<td><p>1.0021</p></td>
+<td><p>0</p></td>
+<td><p>0.0023 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>one truncated-normal dose on [0, 6] with an outcome quadratic in the dose</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_policy[natural</span> <span class="pre">course]</span></code></p></td>
+<td><p>mean under the modified treatment policy leave the observed treatment mechanism unchanged</p></td>
+<td><p>-1.977e-10</p></td>
+<td><p>1.249e-07</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>1.439e-08 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>one truncated-normal dose on [0, 6] with an outcome quadratic in the dose</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_policy[piecewise]</span></code></p></td>
+<td><p>mean under the modified treatment policy lower the dose by 0.5 above 3, and leave it unchanged at or below 3</p></td>
+<td><p>1.896e-07</p></td>
+<td><p>0.000106</p></td>
+<td><p>1.0007</p></td>
+<td><p>-0.0030</p></td>
+<td><p>0.0020 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>one truncated-normal dose on [0, 6] with an outcome quadratic in the dose</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_policy[x1.25]</span></code></p></td>
+<td><p>mean under the modified treatment policy multiply the dose by 1.25, holding doses whose product exceeds 5.5</p></td>
+<td><p>0.000021</p></td>
+<td><p>0.0099</p></td>
+<td><p>1.0117</p></td>
+<td><p>-0.0050</p></td>
+<td><p>0.0174 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- /generated -->
+</section>
+<section id="theory-properties">
+<h2>Theory properties<a class="headerlink" href="#theory-properties" title="Link to this heading">#</a></h2>
+<!-- generated: properties -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>property</p></th>
+<th class="head"><p>cell</p></th>
+<th class="head"><p>role</p></th>
+<th class="head"><p>what was tested</p></th>
+<th class="head"><p>what must hold</p></th>
+<th class="head"><p>measured</p></th>
+<th class="head"><p>result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x1_25__both_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the contrast of the dose times 1.25, capped at 5.5, against the natural course: both the outcome regression and the treatment mechanism are correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.000902 to 0.000752, margin 0.0025, SE ratio 0.9623</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x1_25__both_wrong</span></code></p></td>
+<td><p>control</p></td>
+<td><p>the contrast of the dose times 1.25, capped at 5.5, against the natural course: both nuisances are misspecified</p></td>
+<td><p>bias interval must fall entirely outside the margin, with the reported standard error still on the scale of the empirical spread</p></td>
+<td><p>bias 0.0293 to 0.0308, margin 0.0023, SE ratio 1.3549</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x1_25__density_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the contrast of the dose times 1.25, capped at 5.5, against the natural course: only the continuous-dose density ratio is correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.000541 to 0.0012, margin 0.0027, SE ratio 0.9778</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x1_25__outcome_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the contrast of the dose times 1.25, capped at 5.5, against the natural course: only the outcome regression is correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.000585 to 0.000905, margin 0.0023, SE ratio 1.2833</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">classifier_route__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the primary policy contrast, its ratio estimated by a classifier on the true log ratio: both nuisances are correctly specified with an independently computed efficiency bound</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands, with both efficiency-ratio intervals inside their bands</p></td>
+<td><p>coverage 0.9255 to 0.9533, SE ratio 0.9431 to 1.0244, empirical efficiency ratio 0.9598 to 1.0421, reported efficiency ratio 0.9793 to 0.9860</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">classifier_route__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>the primary policy contrast, its ratio estimated by a classifier on the true log ratio: one efficiency-bound unit of independent noise is added to each estimate</p></td>
+<td><p>the empirical efficiency ratio must rise above the band</p></td>
+<td><p>coverage 0.7916 to 0.8368, SE ratio 0.6667 to 0.7239, empirical efficiency ratio 1.3578 to 1.4732, reported efficiency ratio 0.9793 to 0.9861</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">classifier_route__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>the primary policy contrast, its ratio estimated by a classifier on the true log ratio: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8010 to 0.8454, SE ratio 0.6605 to 0.7178, empirical efficiency ratio 0.9587 to 1.0408, reported efficiency ratio 0.6855 to 0.6902</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">halve__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the contrast of the declared policy halve below 3 against the natural course: both nuisances are correctly specified with an independently computed efficiency bound</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands, with both efficiency-ratio intervals inside their bands</p></td>
+<td><p>coverage 0.9479 to 0.9709, SE ratio 1.0011 to 1.0881, empirical efficiency ratio 0.9208 to 1.0003, reported efficiency ratio 1.0003 to 1.0034</p></td>
+<td><p><strong>fail</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">halve__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>the contrast of the declared policy halve below 3 against the natural course: one efficiency-bound unit of independent noise is added to each estimate</p></td>
+<td><p>the empirical efficiency ratio must rise above the band</p></td>
+<td><p>coverage 0.8268 to 0.8685, SE ratio 0.6982 to 0.7588, empirical efficiency ratio 1.3202 to 1.4346, reported efficiency ratio 1.0004 to 1.0033</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">halve__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>the contrast of the declared policy halve below 3 against the natural course: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8315 to 0.8728, SE ratio 0.7014 to 0.7624, empirical efficiency ratio 0.9196 to 0.9996, reported efficiency ratio 0.7002 to 0.7023</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">piecewise__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the contrast of the dose lowered by 0.5 above 3 against the natural course: both nuisances are correctly specified with an independently computed efficiency bound</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands, with both efficiency-ratio intervals inside their bands</p></td>
+<td><p>coverage 0.9422 to 0.9665, SE ratio 0.9660 to 1.0414, empirical efficiency ratio 0.9608 to 1.0360, reported efficiency ratio 0.9993 to 1.0018</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">piecewise__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>the contrast of the dose lowered by 0.5 above 3 against the natural course: one efficiency-bound unit of independent noise is added to each estimate</p></td>
+<td><p>the empirical efficiency ratio must rise above the band</p></td>
+<td><p>coverage 0.8068 to 0.8506, SE ratio 0.6751 to 0.7295, empirical efficiency ratio 1.3718 to 1.4819, reported efficiency ratio 0.9994 to 1.0018</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">piecewise__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>the contrast of the dose lowered by 0.5 above 3 against the natural course: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8042 to 0.8482, SE ratio 0.6751 to 0.7302, empirical efficiency ratio 0.9591 to 1.0374, reported efficiency ratio 0.6996 to 0.7013</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x1_25__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the contrast of the dose times 1.25, capped at 5.5, against the natural course: both nuisances are correctly specified with an independently computed efficiency bound</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands, with both efficiency-ratio intervals inside their bands</p></td>
+<td><p>coverage 0.9250 to 0.9529, SE ratio 0.9533 to 1.0320, empirical efficiency ratio 0.9548 to 1.0312, reported efficiency ratio 0.9804 to 0.9877</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x1_25__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>the contrast of the dose times 1.25, capped at 5.5, against the natural course: one efficiency-bound unit of independent noise is added to each estimate</p></td>
+<td><p>the empirical efficiency ratio must rise above the band</p></td>
+<td><p>coverage 0.8210 to 0.8634, SE ratio 0.6915 to 0.7495, empirical efficiency ratio 1.3139 to 1.4224, reported efficiency ratio 0.9805 to 0.9876</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x1_25__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>the contrast of the dose times 1.25, capped at 5.5, against the natural course: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.7995 to 0.8440, SE ratio 0.6677 to 0.7225, empirical efficiency ratio 0.9542 to 1.0313, reported efficiency ratio 0.6863 to 0.6914</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">inverse_necessity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">halve__declared_inverse</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the contrast of the declared policy halve below 3 against the natural course: the density ratio reads each piece at its declared inverse</p></td>
+<td><p>bias interval inside the equivalence margin</p></td>
+<td><p>bias -0.000694 to 0.000252, margin 0.0014</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">inverse_necessity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">halve__inverse_dropped_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>the contrast of the declared policy halve below 3 against the natural course: the same fit reads each moving piece at the dose itself</p></td>
+<td><p>bias interval must fall entirely outside the margin</p></td>
+<td><p>bias -0.0149 to -0.0149, margin 0</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">power</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x1_25__alternative</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the contrast of the dose times 1.25, capped at 5.5, against the natural course: the same test applied to a law with a real effect</p></td>
+<td><p>rejection lower bound clears the minimum power</p></td>
+<td><p>rejection 0.9617, 0.9367 to 0.9790</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_and_efficiency</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x1_25__n_2000</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the contrast of the dose times 1.25, capped at 5.5, against the natural course: bias, coverage and SE calibration at n = 2,000</p></td>
+<td><p>bias inside the margin, coverage clears the floor, SE ratio inside the sanity band</p></td>
+<td><p>bias 0.000496, coverage 0.9204 to 0.9688, SE ratio 0.9897</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_and_efficiency</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x1_25__n_500</span></code></p></td>
+<td><p>control</p></td>
+<td><p>the contrast of the dose times 1.25, capped at 5.5, against the natural course: bias, coverage and SE calibration at n = 500</p></td>
+<td><p>coverage interval lies below nominal or clears the declared floor</p></td>
+<td><p>bias 0.000758, coverage 0.8833 to 0.9432, SE ratio 0.9515</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_and_efficiency</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x1_25__n_8000</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the contrast of the dose times 1.25, capped at 5.5, against the natural course: bias, coverage and SE calibration at n = 8,000</p></td>
+<td><p>bias inside the margin, coverage clears the floor, SE ratio inside the sanity band</p></td>
+<td><p>bias 0.000072, coverage 0.9125 to 0.9636, SE ratio 1.0197</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_rate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x1_25__empirical_sd</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the contrast of the dose times 1.25, capped at 5.5, against the natural course: log empirical spread of the estimates regressed on log n across three sizes</p></td>
+<td><p>slope interval inside the root-n band and excluding -1/4</p></td>
+<td><p>slope -0.5503 to -0.4760</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_rate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x1_25__reported_se</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the contrast of the dose times 1.25, capped at 5.5, against the natural course: the same regression applied to the mean reported standard error</p></td>
+<td><p>slope interval inside the root-n band and excluding -1/4</p></td>
+<td><p>slope -0.4922 to -0.4826</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">targeting_necessity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x1_25__targeted</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the contrast of the dose times 1.25, capped at 5.5, against the natural course: the estimator fluctuates a misspecified outcome model, so targeting does all the adjusting</p></td>
+<td><p>bias interval inside the equivalence margin</p></td>
+<td><p>bias -0.000143 to 0.0015, margin 0.0026</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">targeting_necessity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x1_25__untargeted</span></code></p></td>
+<td><p>control</p></td>
+<td><p>the contrast of the dose times 1.25, capped at 5.5, against the natural course: the identical fit with every fluctuation step removed</p></td>
+<td><p>bias interval must fall entirely outside the margin</p></td>
+<td><p>bias -0.0247 to -0.0247, margin 0</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type_i_error</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x1_25__sharp_null</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the contrast of the dose times 1.25, capped at 5.5, against the natural course: a confounded law whose true contrast is exactly zero</p></td>
+<td><p>one-sided rejection bound stays under the declared type-I ceiling</p></td>
+<td><p>rejection 0.0667, 0.0431 to 0.0973</p></td>
+<td><p>pass</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- /generated -->
+<p>Every family reads the law with the declared policies. The truths come from Gauss-Legendre
+quadrature over the dose and Gauss-Hermite quadrature over the continuous covariate, checked at
+twice the order. The efficiency bounds are the standard deviations of the closed-form efficient
+influence functions, over 400,000 draws.</p>
+<p><code class="docutils literal notranslate"><span class="pre">classifier_route</span></code> estimates the ratio by stacked classification. Its classifier is a logistic
+regression on the true log ratio, so it is correctly specified. <code class="docutils literal notranslate"><span class="pre">inverse_necessity</span></code> fits “halve
+below 3” twice on one sample. The positive arm reads Equation (3) at the declared inverse, and the
+control reads it at the dose itself.</p>
+<p>The oracle’s bin count grows as <span class="math notranslate nohighlight">\(n^{2/3}\)</span>. The first run read a fixed 160 bins at every size.
+After <code class="docutils literal notranslate"><span class="pre">longitudinal-mtp</span></code> found that a fixed count leaves the binned ratio inconsistent, this
+study re-ran under a fresh declaration.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">halve__correctly_specified</span></code> calibration cell is red on its SE-ratio band, in both runs. The
+SE ratio is 1.0429, and its 99% interval is 1.0011 to 1.0881 against an upper bound of 1.07. It
+was 1.0430 at 160 bins, so the bin count does not move it. Its coverage is 0.9605, and the
+reported standard error matches the efficiency bound (ratio 1.0018).</p>
+<p>The influence curve with the binned ratio predicts a ratio of 0.9998. A diagnostic refitted the same configuration on 2,000
+fresh draws, the cell’s own budget. It read an SE ratio of 0.999, with a bootstrap 99% interval of
+0.959 to 1.043. Fewer than 1% of its bootstrap ratios reach 1.0429
+(<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/tree/main/tests/diagnostics/mtp_point_halve_excursion"><code class="docutils literal notranslate"><span class="pre">tests/diagnostics/mtp_point_halve_excursion/</span></code></a>). So the registered draw set is a Monte
+Carlo excursion. The diagnostic cannot change the verdict.</p>
+<p>The diagnosis finds no defect. By the red-cell rule the study moved to <code class="docutils literal notranslate"><span class="pre">reporting</span></code>, with the owner
+row <code class="docutils literal notranslate"><span class="pre">mtp-point-calibration</span></code>, and the run repeated with no other change. The repeat reproduced
+every artifact.</p>
+</section>
+<section id="measured-values-and-declared-margins">
+<h2>Measured values and declared margins<a class="headerlink" href="#measured-values-and-declared-margins" title="Link to this heading">#</a></h2>
+<p>Names beginning <code class="docutils literal notranslate"><span class="pre">margin:</span></code> are thresholds declared before the run. Everything else is measured from
+the committed results and checked at the precision printed.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>quantity</p></th>
+<th class="head"><p>value</p></th>
+<th class="head"><p>source</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">replicates</span></code></p></td>
+<td><p>1000</p></td>
+<td><p>paired replications</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n</span></code></p></td>
+<td><p>2000</p></td>
+<td><p>observations per paired replication</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">independent_tests_passed</span></code></p></td>
+<td><p>14</p></td>
+<td><p>truth tests passing</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">independent_tests_total</span></code></p></td>
+<td><p>14</p></td>
+<td><p>truth tests reported</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">paired_tests_passed</span></code></p></td>
+<td><p>7</p></td>
+<td><p>paired comparisons passing</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">paired_tests_total</span></code></p></td>
+<td><p>7</p></td>
+<td><p>paired comparisons reported</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">property_cells_passed</span></code></p></td>
+<td><p>26</p></td>
+<td><p>property cells passing</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">property_cells_total</span></code></p></td>
+<td><p>27</p></td>
+<td><p>property cells reported</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_standardized_bias</span></code></p></td>
+<td><p>0.0722</p></td>
+<td><p>largest primary standardized bias</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min_coverage</span></code></p></td>
+<td><p>0.9490</p></td>
+<td><p>lowest primary coverage</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_margin_utilization</span></code></p></td>
+<td><p>0.0147</p></td>
+<td><p>largest paired similarity-margin share</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:confidence_level</span></code></p></td>
+<td><p>0.9900</p></td>
+<td><p>Monte Carlo confidence level</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:standardized_bias</span></code></p></td>
+<td><p>0.2500</p></td>
+<td><p>standardized-bias margin</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:coverage_floor</span></code></p></td>
+<td><p>0.9000</p></td>
+<td><p>primary coverage floor</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_se_ratio_lower</span></code></p></td>
+<td><p>0.9300</p></td>
+<td><p>calibration SE-ratio lower bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_se_ratio_upper</span></code></p></td>
+<td><p>1.0700</p></td>
+<td><p>calibration SE-ratio upper bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_coverage_lower</span></code></p></td>
+<td><p>0.9200</p></td>
+<td><p>calibration coverage lower bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_coverage_upper</span></code></p></td>
+<td><p>0.9800</p></td>
+<td><p>calibration coverage upper bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:paired_difference</span></code></p></td>
+<td><p>0.1500</p></td>
+<td><p>paired similarity margin in pooled SDs</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:alpha</span></code></p></td>
+<td><p>0.0500</p></td>
+<td><p>test size</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:bootstrap_replicates</span></code></p></td>
+<td><p>10000</p></td>
+<td><p>bootstrap replications</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:nominal_coverage</span></code></p></td>
+<td><p>0.9500</p></td>
+<td><p>nominal interval coverage</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:over_coverage_ceiling</span></code></p></td>
+<td><p>0.9900</p></td>
+<td><p>descriptive overcoverage threshold</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:se_ratio_sanity_lower</span></code></p></td>
+<td><p>0.8000</p></td>
+<td><p>primary SE-ratio lower screen</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:se_ratio_sanity_upper</span></code></p></td>
+<td><p>1.2000</p></td>
+<td><p>primary SE-ratio upper screen</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:coverage_noninferiority</span></code></p></td>
+<td><p>-0.0250</p></td>
+<td><p>coverage-difference noninferiority bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:rmse_noninferiority</span></code></p></td>
+<td><p>1.1000</p></td>
+<td><p>RMSE-ratio noninferiority bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_noninferiority</span></code></p></td>
+<td><p>0.0500</p></td>
+<td><p>calibration-excess noninferiority bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:root_n_slope</span></code></p></td>
+<td><p>-0.5000</p></td>
+<td><p>expected root-n slope</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:root_n_slope_lower</span></code></p></td>
+<td><p>-0.6250</p></td>
+<td><p>root-n slope lower bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:root_n_slope_upper</span></code></p></td>
+<td><p>-0.3750</p></td>
+<td><p>root-n slope upper bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:excluded_slope</span></code></p></td>
+<td><p>-0.2500</p></td>
+<td><p>slower rate the interval must exclude</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:union_model_se_lower</span></code></p></td>
+<td><p>0.1000</p></td>
+<td><p>union-model SE-ratio screen, lower limit</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:union_model_se_upper</span></code></p></td>
+<td><p>10</p></td>
+<td><p>union-model SE-ratio screen, upper limit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:efficiency_ratio_lower</span></code></p></td>
+<td><p>0.9000</p></td>
+<td><p>exact-EIF ratio lower bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:efficiency_ratio_upper</span></code></p></td>
+<td><p>1.1000</p></td>
+<td><p>exact-EIF ratio upper bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:shrunken_se_factor</span></code></p></td>
+<td><p>0.7000</p></td>
+<td><p>negative-control SE multiplier</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:targeting_displacement</span></code></p></td>
+<td><p>0.1000</p></td>
+<td><p>minimum targeting displacement</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:inverse_displacement</span></code></p></td>
+<td><p>0.1000</p></td>
+<td><p>minimum inverse displacement</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:type_i_ceiling</span></code></p></td>
+<td><p>0.1000</p></td>
+<td><p>type-I upper bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:minimum_power</span></code></p></td>
+<td><p>0.8000</p></td>
+<td><p>power lower bound</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="limits">
+<h2>Limits<a class="headerlink" href="#limits" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>limit</p></th>
+<th class="head"><p>what it means for use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>one law, one dose and two covariates</p></td>
+<td><p>the evidence covers one bounded dose law with policies fixed before the run</p></td>
+</tr>
+<tr class="row-odd"><td><p>the density is an oracle</p></td>
+<td><p>the ratio reads the generating density through a bin count that grows with <span class="math notranslate nohighlight">\(n\)</span>. The <a class="reference internal" href="../longitudinal-tmle.html#modified-treatment-policies-at-a-node"><span class="std std-ref">bin count paragraph</span></a> states why a fixed count is not consistent</p></td>
+</tr>
+<tr class="row-even"><td><p>one calibration cell is red under <code class="docutils literal notranslate"><span class="pre">reporting</span></code></p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">halve</span></code> cell’s draw set sits in the upper tail of a calibrated cell’s spread. On fresh draws the same fit reads an SE ratio of 0.999. The <code class="docutils literal notranslate"><span class="pre">mtp-point-calibration</span></code> owner holds it</p></td>
+</tr>
+<tr class="row-odd"><td><p>the paired rows are not an exactness check</p></td>
+<td><p>the two fluctuations differ by construction, so the pairs read under the default margins</p></td>
+</tr>
+<tr class="row-even"><td><p>a policy must be known and fixed</p></td>
+<td><p>a policy learned from the sample, or one that depends on the law, is outside this evidence</p></td>
+</tr>
+<tr class="row-odd"><td><p>no cell for a categorical treatment, a risk-ratio tilt or a randomized policy</p></td>
+<td><p>these compositions have the exact-law and end-to-end evidence of the <a class="reference internal" href="../point-treatment-tmle.html#modified-treatment-policies"><span class="std std-ref">point-treatment section</span></a> only</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="continuous-modified-treatment-policies.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Continuous modified treatment policies</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="incremental-propensity-interventions.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Incremental propensity interventions</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-was-compared">What was compared</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accuracy-against-known-truth">Accuracy against known truth</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#agreement-with-the-canonical-implementation">Agreement with the canonical implementation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#theory-properties">Theory properties</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#measured-values-and-declared-margins">Measured values and declared margins</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limits">Limits</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/esbraun/cleverly-tmle/edit/main/docs/technical-reference/method-evidence/point-modified-treatment-policies.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../../_sources/technical-reference/method-evidence/point-modified-treatment-policies.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

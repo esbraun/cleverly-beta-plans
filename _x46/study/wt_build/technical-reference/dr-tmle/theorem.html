@@ -1,0 +1,1653 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>The theorem-backed contract &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'technical-reference/dr-tmle/theorem';</script>
+    <script src="../../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/technical-reference/dr-tmle/theorem.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Targeting and cross-fitting, as implemented" href="targeting.html" />
+    <link rel="prev" title="Supported estimands" href="supported-estimands.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../method-evidence/index.html">Implementation validation studies</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/validation-grid.html">Implementation validation grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/how-to-read.html">How to read these studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/red-cells.html">The red-cell ledger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/canonical-point-treatment-tmle.html">Canonical point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/weighted-point-treatment-tmle.html">Weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/learned-weighted-point-treatment-tmle.html">Learned weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/ordinary-multi-arm-tmle.html">Ordinary multi-arm TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/stratified-point-treatment-tmle.html">Stratified point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/stratified-incremental-msm.html">Stratified incremental MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/stratified-msm-identity.html">Stratified identity-link MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/stratified-dr-tmle.html">Stratified DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/stacked-point-treatment-cv-tmle.html">Stacked point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/clustered-point-treatment-cv-tmle.html">Clustered point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/clustered-unequal-cv-tmle.html">Clustered point-treatment CV-TMLE at unequal cluster sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/clustered-few-cluster-tmle.html">Clustered TMLE intervals on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/clustered-cross-fitted-longitudinal-tmle.html">Clustered cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/few-cluster-cross-fitted-longitudinal-tmle.html">Cross-fitted clustered longitudinal TMLE on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/fold-evaluated-point-treatment-cv-tmle.html">Fold-evaluated point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/fold-targeted-point-treatment-cv-tmle.html">Fold-targeted point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/repeated-cross-fitting.html">Repeated point-treatment cross-fitted TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/repeated-cross-fitted-longitudinal.html">Repeated cross-fitted longitudinal TMLE, SDR and IPSI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/selector-based-point-treatment-c-tmle.html">Selector-based point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/selector-based-multi-arm-c-tmle.html">Selector-based multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/outcome-adaptive-point-treatment-c-tmle.html">Outcome-adaptive point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/outcome-adaptive-multi-arm-c-tmle.html">Outcome-adaptive multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/outcome-adaptive-per-arm-c-tmle.html">Outcome-adaptive per-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/outcome-adaptive-per-arm-c-tmle-strata-missing.html">Outcome-adaptive per-arm C-TMLE with strata and missing data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/canonical-dr-tmle.html">Canonical DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/multi-arm-dr-tmle.html">Multi-arm DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/ordinary-missing-outcome-tmle.html">Ordinary missing-outcome TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/ordinary-missing-outcome-natural-course-tmle.html">Ordinary missing-outcome natural-course TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/stacked-missing-outcome-natural-course-cvtmle.html">Stacked missing-outcome natural-course CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/stacked-arm-indexed-missing-outcome-cvtmle.html">Stacked arm-indexed missing-outcome CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/missing-outcome-attributable-effects-tmle.html">Missing-outcome attributable-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/controlled-direct-effect-tmle.html">Ordinary controlled direct-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/randomized-missing-outcome-dr-tmle.html">Randomized missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/observational-missing-data-dr-tmle.html">Observational missing-data DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/randomized-multi-arm-missing-outcome-dr-tmle.html">Randomized multi-arm missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/point-treatment-msm-projection.html">Point-treatment MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/deterministic-point-treatment-regimes.html">Deterministic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/learned-rule-cvtmle.html">CV-TMLE of the fold-local learned-rule value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/learned-rule-cvtmle-boundary.html">CV-TMLE of the fold-local learned-rule value at exceptional and weak-blip laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/stochastic-point-treatment-regimes.html">Stochastic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/continuous-modified-treatment-policies.html">Continuous modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/point-modified-treatment-policies.html">Point modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/incremental-propensity-interventions.html">Incremental propensity interventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/ordinary-end-of-study-longitudinal-tmle.html">Ordinary end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/ordinary-weighted-end-of-study-longitudinal-tmle.html">Ordinary weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/ordinary-categorical-longitudinal-tmle.html">Ordinary categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/stochastic-categorical-longitudinal-tmle.html">Stochastic categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/longitudinal-modified-treatment-policies.html">Longitudinal modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/sequentially-doubly-robust-estimation.html">Sequentially doubly robust estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/ordinary-longitudinal-msm-projection.html">Ordinary longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/cross-fitted-longitudinal-msm-projection.html">Cross-fitted longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/cross-fitted-end-of-study-longitudinal-tmle.html">Cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/cross-fitted-weighted-end-of-study-longitudinal-tmle.html">Cross-fitted weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/cross-fitted-categorical-longitudinal-tmle.html">Cross-fitted categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/ordinary-survival-curve-longitudinal-tmle.html">Ordinary survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/cross-fitted-survival-curve-longitudinal-tmle.html">Cross-fitted survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/ordinary-competing-risk-longitudinal-tmle.html">Ordinary competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/cross-fitted-competing-risk-longitudinal-tmle.html">Cross-fitted competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/point-treatment-survival.html">Point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/cross-fitted-point-treatment-survival.html">Cross-fitted point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/point-treatment-survival-policies.html">Point-treatment survival policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/known-treatment-mechanism.html">TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/known-mechanism-dr-tmle.html">DR-TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/dr-tmle-one-inconsistent-nuisance.html">DR-TMLE with one inconsistent nuisance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/known-node-mechanisms-ltmle.html">LTMLE on declared known node mechanisms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/omitted-variable-bound-standard-error.html">Omitted-variable bound standard error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/calibration-slope-warning.html">Calibration-slope warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/default-simultaneous-bands.html">Default simultaneous bands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/full-refit-bootstrap-and-derived-contrasts.html">Full-refit bootstrap and derived contrasts</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence.html">What each estimand’s correctness rests on</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../validation-methods.html">Sensitivity and validation methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../inference.html">How every method reports uncertainty</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../point-treatment-tmle.html">Point-treatment TMLE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cv-tmle.html">CV-TMLE and cross-fitting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../collaborative-tmle.html">Collaborative TMLE</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">DR-TMLE</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="supported-estimands.html">Supported estimands</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">The theorem-backed contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="targeting.html">Targeting and cross-fitting, as implemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nuisance-conditions.html">What the nuisances must satisfy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diagnostics.html">Diagnostics to inspect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation-programme.html">What the validation programme established</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../longitudinal-tmle.html">Longitudinal TMLE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../msm-projections.html">Marginal structural model projections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scope-and-refusals.html">Scope and refusals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../natural-extension-verdicts.html">Natural-extension verdicts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hard-stop-review.html">Hard-stop review</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Technical reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">DR-TMLE</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">The theorem-backed contract</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="the-theorem-backed-contract">
+<h1>The theorem-backed contract<a class="headerlink" href="#the-theorem-backed-contract" title="Link to this heading">#</a></h1>
+<p>This page carries what Theorem 1 states, the objects it is stated over, and the conditions it
+rests on. <a class="reference internal" href="targeting.html"><span class="std std-doc">Targeting and cross-fitting</span></a> carries what the implementation chooses where
+the theorem is silent. Every source and locator is in
+<a class="reference internal" href="../../references.html#doubly-robust-inference-drtmle"><span class="std std-ref">references</span></a>.</p>
+<section id="the-objects">
+<h2>The objects<a class="headerlink" href="#the-objects" title="Link to this heading">#</a></h2>
+<p>For treatment level <code class="docutils literal notranslate"><span class="pre">a</span></code>, with <code class="docutils literal notranslate"><span class="pre">Q̄_0(a,</span> <span class="pre">w)</span> <span class="pre">=</span> <span class="pre">E_0(Y</span> <span class="pre">|</span> <span class="pre">A</span> <span class="pre">=</span> <span class="pre">a,</span> <span class="pre">W</span> <span class="pre">=</span> <span class="pre">w)</span></code>, the target is
+<code class="docutils literal notranslate"><span class="pre">ψ_0(a)</span> <span class="pre">=</span> <span class="pre">E_0{Q̄_0(a,</span> <span class="pre">W)}</span></code> and <code class="docutils literal notranslate"><span class="pre">ATE</span> <span class="pre">=</span> <span class="pre">ψ_0(1)</span> <span class="pre">−</span> <span class="pre">ψ_0(0)</span></code>. The ordinary efficient influence function
+is <code class="docutils literal notranslate"><span class="pre">D*(Q,</span> <span class="pre">g)(O)</span> <span class="pre">=</span> <span class="pre">A/g(W)·{Y</span> <span class="pre">−</span> <span class="pre">Q̄(W)}</span> <span class="pre">+</span> <span class="pre">Q̄(W)</span> <span class="pre">−</span> <span class="pre">Ψ(Q)</span></code>.</p>
+<p>The default construction uses three univariate reduced regressions however many covariates the fit
+adjusted for:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Q_r    := Q̄_{0,r}(Q̄, g)(w)      = E_0[ Y − Q̄(W) | A = 1, g(W) = g(w) ]
+g_{r,1} := g_{1,0,r}(Q̄)(w)       = E_0[ A | Q̄(W) = Q̄(w) ]
+g_{r,2} := g_{2,0,r}(Q̄, g)(w)    = E_0[ (A − g(W))/g(W) | Q̄(W) = Q̄(w) ]
+</pre></div>
+</div>
+<p>The two corrections, in the orientation this package computes and the appendices derive:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>D_A = D*_g = (Q_r/g)·{A − g}
+D_Y = D*_Q = 1_a·(g_{r,2}/g_{r,1})·{Y − Q̄}
+</pre></div>
+</div>
+<p>The bivariate alternative retains <code class="docutils literal notranslate"><span class="pre">Q_r</span></code> and replaces both reduced mechanisms by one probability:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>g_r(a|w) = P_0{A=a | Qbar(a,W)=Qbar(a,w), g(a|W)=g(a|w)}
+D_Y      = 1_a·{g_r(a|W)-g(a|W)}/[g(a|W)g_r(a|W)]·{Y-Qbar(a,W)}
+</pre></div>
+</div>
+<p>This is exactly the pinned R source’s two-column <code class="docutils literal notranslate"><span class="pre">estimategrn</span></code> branch, <code class="docutils literal notranslate"><span class="pre">fluctuateQ2</span></code> clever
+covariate, and <code class="docutils literal notranslate"><span class="pre">eval_Dstar_Q</span></code> correction. Those branches loop over every requested level of a
+discrete treatment, so cleverly uses the same one-versus-rest probability and correction for each
+arm. In the stored state <code class="docutils literal notranslate"><span class="pre">gr1</span></code> is that probability and
+<code class="docutils literal notranslate"><span class="pre">gr2</span></code> is <code class="docutils literal notranslate"><span class="pre">NaN</span></code>, because the latter regression does not exist on this path; using zero would make
+an accidental univariate formula look valid.</p>
+<p>and the limiting influence function</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>D^{*,#}(Q, g) = D*(Q, g) − I(g = g_0)·D_A − I(Q̄ = Q̄_0)·D_Y
+</pre></div>
+</div>
+<p>The indicators contain the doubly-robust claim. At the true primary nuisance functions, both
+corrections vanish and the ordinary efficient influence function is recovered.</p>
+<p>The two extra score equations, as the software article states them:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(9)   P_n[ Q_r(a,W)/g*(a|W) · {1_a − g*(a|W)} ]                    = 0
+(10)  P_n[ 1_a · g_{r,2}(a|W)/g_{r,1}(a|W) · {Y − Q̄*(a,W)} ]        = 0
+</pre></div>
+</div>
+</section>
+<section id="theorem-1">
+<h2>Theorem 1<a class="headerlink" href="#theorem-1" title="Link to this heading">#</a></h2>
+<p><strong>Suppose</strong> either <code class="docutils literal notranslate"><span class="pre">Q̄</span> <span class="pre">=</span> <span class="pre">Q̄_0</span></code> or <code class="docutils literal notranslate"><span class="pre">g</span> <span class="pre">=</span> <span class="pre">g_0</span></code>, and let the targeted collection
+<code class="docutils literal notranslate"><span class="pre">(Q̄*_n,</span> <span class="pre">Q̄*_{n,r},</span> <span class="pre">g*_n,</span> <span class="pre">g*_{1,n,r},</span> <span class="pre">g*_{2,n,r})</span></code> satisfy the three empirical score conditions</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>B_n     = P_n D*(Q*_n, g*_n)                            = o_p(n^(−1/2))
+B_{A,n} = P_n D_A(Q̄*_{n,r}, g*_n)                       = o_p(n^(−1/2))
+B_{Y,n} = P_n D_Y(Q̄*_n, g*_{1,n,r}, g*_{2,n,r})         = o_p(n^(−1/2))
+</pre></div>
+</div>
+<p><strong>and</strong> suppose the appendix remainder terms satisfy <code class="docutils literal notranslate"><span class="pre">R_{Q,n}</span> <span class="pre">=</span> <span class="pre">o_p(n^(−1/2))</span></code> and
+<code class="docutils literal notranslate"><span class="pre">R_{g,n}</span> <span class="pre">=</span> <span class="pre">o_p(n^(−1/2))</span></code>. <strong>Then</strong> the targeted plug-in is asymptotically linear with influence
+function <code class="docutils literal notranslate"><span class="pre">D^{*,#}</span></code>, and <code class="docutils literal notranslate"><span class="pre">√n(ψ̂</span> <span class="pre">−</span> <span class="pre">ψ_0)</span> <span class="pre">⇝</span> <span class="pre">N(0,</span> <span class="pre">σ²)</span></code> with</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>σ̂²_n = P_n [ D*(Q*_n, g*_n) − D_A − D_Y ]²
+</pre></div>
+</div>
+<p>Four things to read off it:</p>
+<ul class="simple">
+<li><p>the remainder conditions do not follow from the union condition and the rates.
+<a class="reference internal" href="#the-conditioning-terms-are-linear-in-one-error">The conditioning terms</a> shows why. With one
+nuisance wrong, the interval is established only in the cases that section lists;</p></li>
+<li><p>the score conditions are <code class="docutils literal notranslate"><span class="pre">o_p(n^(−1/2))</span></code>, <strong>not</strong> exact zeros. This implementation’s exact-zero
+ambition is stricter than the theorem, and its numerical stopping rule is not obviously either;</p></li>
+<li><p>the conditions are on the <strong>targeted</strong> collection, including the starred <em>reduced</em> nuisances,
+which is why <code class="docutils literal notranslate"><span class="pre">retarget</span></code> on a <code class="docutils literal notranslate"><span class="pre">DRTMLE</span></code> result costs a fit rather than arithmetic on cached
+arrays. That cost follows the source, and is not a design slip;</p></li>
+<li><p>the variance is <code class="docutils literal notranslate"><span class="pre">P_n[·]²</span></code> of the <strong>rowwise</strong> corrected curve, so nothing that summarises the
+curve before squaring is computing this. The ATE curve is the <strong>rowwise difference</strong> of the two
+arm curves, which is what makes an ATE-only diagnostic insufficient: arm-specific errors cancel
+in a difference.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_theorem_drtmle.py::TestTheReportedVarianceIsTheorem1s</span></code> pins the last property.
+The interval built from the package’s own corrections is the one Theorem 1’s terms give. The
+uncentred <code class="docutils literal notranslate"><span class="pre">P_n{D}²</span></code> differs from the reported variance by exactly <code class="docutils literal notranslate"><span class="pre">(P_n</span> <span class="pre">D)²</span></code>, and the contrast
+reads the covariance rather than the sum of the arms.</p>
+</section>
+<section id="a-known-treatment-mechanism">
+<h2>A known treatment mechanism<a class="headerlink" href="#a-known-treatment-mechanism" title="Link to this heading">#</a></h2>
+<p>Data can declare its treatment mechanism with <code class="docutils literal notranslate"><span class="pre">treatment_probabilities=</span></code> (the
+<a class="reference internal" href="../point-treatment-tmle.html#known-treatment-mechanism"><span class="std std-ref">point-treatment contract</span></a> gives the forms).
+A complete-data fit is then Theorem 1 at the degenerate estimator <code class="docutils literal notranslate"><span class="pre">g_n</span> <span class="pre">≡</span> <span class="pre">g_0</span></code>. The branch
+<code class="docutils literal notranslate"><span class="pre">g</span> <span class="pre">=</span> <span class="pre">g_0</span></code> of the theorem’s hypothesis holds by declaration, and <code class="docutils literal notranslate"><span class="pre">R_{g,n}</span></code> is trivial at <code class="docutils literal notranslate"><span class="pre">g_0</span></code>.
+This is a case where the interval with a wrong outcome regression is established
+(<a class="reference internal" href="#the-conditioning-terms-are-linear-in-one-error">the conditioning terms</a>). The ordinary TMLE
+interval is valid here too.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>guard</p></th>
+<th class="head"><p>what the fit does with the declared <code class="docutils literal notranslate"><span class="pre">g_0</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">()</span></code></p></td>
+<td><p>the ordinary TMLE at <code class="docutils literal notranslate"><span class="pre">g_0</span></code>, which is exact for any <code class="docutils literal notranslate"><span class="pre">Q̄</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">(&quot;g&quot;,)</span></code></p></td>
+<td><p>equation (10) fluctuates <code class="docutils literal notranslate"><span class="pre">Q̄</span></code> only, so the mechanism stays <code class="docutils literal notranslate"><span class="pre">g_0</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">(&quot;Q&quot;,)</span></code> and <code class="docutils literal notranslate"><span class="pre">(&quot;Q&quot;,</span> <span class="pre">&quot;g&quot;)</span></code></p></td>
+<td><p>equation (9) fluctuates <code class="docutils literal notranslate"><span class="pre">g*</span></code> along <code class="docutils literal notranslate"><span class="pre">Q_r/g</span></code> (step 6 of the algorithm in Benkeser et al. 2017, Section 3.2), so <code class="docutils literal notranslate"><span class="pre">g*</span></code> moves off <code class="docutils literal notranslate"><span class="pre">g_0</span></code> on purpose</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Under the <code class="docutils literal notranslate"><span class="pre">&quot;Q&quot;</span></code> guard the reported curve <code class="docutils literal notranslate"><span class="pre">D*</span> <span class="pre">−</span> <span class="pre">D_A</span> <span class="pre">−</span> <span class="pre">D_Y</span></code> is the curve of the estimator that
+fluctuates a known mechanism. It is not the curve of the known-mechanism TMLE. R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> 1.1.2
+does the same with a supplied <code class="docutils literal notranslate"><span class="pre">gn</span></code>: its <code class="docutils literal notranslate"><span class="pre">gnStar</span></code> starts at <code class="docutils literal notranslate"><span class="pre">gn</span></code>, and <code class="docutils literal notranslate"><span class="pre">fluctuateG</span></code> moves it. The
+fluctuated <code class="docutils literal notranslate"><span class="pre">g*</span></code> is no longer the declaration, so it keeps the shipped truncation. The declaration
+itself answers to the bound rule of the point-treatment contract before any learner.</p>
+<p>At an exact law the <code class="docutils literal notranslate"><span class="pre">&quot;Q&quot;</span></code> guards are blind. There <code class="docutils literal notranslate"><span class="pre">P_n</span> <span class="pre">D_A</span> <span class="pre">=</span> <span class="pre">0</span></code> at <code class="docutils literal notranslate"><span class="pre">g_0</span></code> before any
+fluctuation, so equation (9) solves at <code class="docutils literal notranslate"><span class="pre">ε_g</span> <span class="pre">=</span> <span class="pre">0</span></code> whether the fluctuation exists or not.
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_known_treatment_mechanism.py</span></code> therefore checks the fluctuation on a finite sample:
+the initial <code class="docutils literal notranslate"><span class="pre">P_n</span> <span class="pre">D_A</span></code> exceeds <code class="docutils literal notranslate"><span class="pre">1e-3</span></code>, the final score is solved, and <code class="docutils literal notranslate"><span class="pre">max</span> <span class="pre">|g*</span> <span class="pre">−</span> <span class="pre">g_0|</span></code> exceeds
+<code class="docutils literal notranslate"><span class="pre">1e-4</span></code>.</p>
+<p>Every reduction and both <code class="docutils literal notranslate"><span class="pre">reduced_crossfit</span></code> settings admit a declared mechanism. The nested
+construction reuses <code class="docutils literal notranslate"><span class="pre">g_0</span></code> in every inner fold, because a declared mechanism does not depend on the
+rows a model saw. An <code class="docutils literal notranslate"><span class="pre">evaluation=</span></code> companion must declare the same columns. The registered
+<a class="reference internal" href="../method-evidence/known-mechanism-dr-tmle.html"><span class="std std-doc">known-mechanism DR-TMLE study</span></a> pairs each guard
+with R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> (<code class="docutils literal notranslate"><span class="pre">gn=</span></code>) at a wrong outcome regression.</p>
+<p>The statements above are for complete data. With <code class="docutils literal notranslate"><span class="pre">delta=</span></code>, the declaration supplies the treatment
+mechanism <code class="docutils literal notranslate"><span class="pre">g_A</span></code> only, and the fit still estimates the observation mechanism <code class="docutils literal notranslate"><span class="pre">g_Delta</span></code>. The table
+gives what follows for the randomized missing-outcome route.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>question</p></th>
+<th class="head"><p>answer</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the remainder with a wrong outcome regression</p></td>
+<td><p>linear in the error of <code class="docutils literal notranslate"><span class="pre">g_A</span> <span class="pre">g_Delta</span></code>, not a product of two errors. The term sits in the step at equation (21) of the proof in Díaz and van der Laan (2017), Appendix A.1. A known <code class="docutils literal notranslate"><span class="pre">g_A</span></code> does not remove it, because <code class="docutils literal notranslate"><span class="pre">g_Delta</span></code> is estimated</p></td>
+</tr>
+<tr class="row-odd"><td><p>the measured effect</p></td>
+<td><p>a project probe simulated a known <code class="docutils literal notranslate"><span class="pre">g_A</span></code>, a wrong outcome regression and a slowly converging <code class="docutils literal notranslate"><span class="pre">g_Delta</span></code>. Coverage of <code class="docutils literal notranslate"><span class="pre">ey[1]</span></code> fell to 0.850 at n = 16,000, and the bias grew with n (<code class="docutils literal notranslate"><span class="pre">reviews/rm40/lra_summary.log</span></code>, not a registered study). The registered <a class="reference internal" href="../method-evidence/dr-tmle-one-inconsistent-nuisance.html"><span class="std std-doc">one-inconsistent-nuisance study</span></a> repeats the setting on law M at n = 4,000. Its arm-mean bias was −0.53 and −0.54 SD, with coverage 0.920 and 0.926</p></td>
+</tr>
+<tr class="row-even"><td><p>when the interval is established</p></td>
+<td><p>when the outcome regression and <code class="docutils literal notranslate"><span class="pre">g_Delta</span></code> are both consistent</p></td>
+</tr>
+<tr class="row-odd"><td><p>what a declared <code class="docutils literal notranslate"><span class="pre">g_A</span></code> alone gives</p></td>
+<td><p>no established interval with a wrong outcome regression. This is a gap in the theory, not in the evidence</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_bootstrap=</span></code></p></td>
+<td><p>admitted, as on the route with an estimated <code class="docutils literal notranslate"><span class="pre">g_A</span></code>. A full-refit bootstrap resamples the same estimator, so its range rests on the same remainder as the analytic interval and carries the same limit</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="randomized-trials-with-missing-outcomes">
+<h2>Randomized trials with missing outcomes<a class="headerlink" href="#randomized-trials-with-missing-outcomes" title="Link to this heading">#</a></h2>
+<p>For observed data <code class="docutils literal notranslate"><span class="pre">O=(W,A,Delta,Delta</span> <span class="pre">Y)</span></code>, write <code class="docutils literal notranslate"><span class="pre">g_A(a|W)=P(A=a|W)</span></code>,
+<code class="docutils literal notranslate"><span class="pre">g_Delta(a,W)=P(Delta=1|A=a,W)</span></code>, and <code class="docutils literal notranslate"><span class="pre">g=g_A</span> <span class="pre">g_Delta</span></code>. Díaz &amp; van der Laan’s
+efficient influence function is</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>D* = 1(A=a, Delta=1)/g · {Y − Qbar(a,W)} + Qbar(a,W) − psi(a).
+</pre></div>
+</div>
+<p>The implementation keeps the five one-dimensional regressions and the three correction
+blocks in the paper separate:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>gamma_A = P(A=a | Qbar_a)
+gamma_Delta = P(Delta=1 | A=a,Qbar_a)
+r_A = E[{1(A=a)-g_A}/g_A | Qbar_a]
+r_Delta = E[{Delta-g_Delta}/(g_A g_Delta) | A=a,Qbar_a]
+e = E[Y-Qbar_a | A=a,Delta=1,g_A g_Delta]
+
+D_A = e/g_A · {1(A=a)-g_A}
+D_Delta = 1(A=a)e/(g_A g_Delta) · {Delta-g_Delta}
+D_Y = 1(A=a,Delta=1) · {r_A/(gamma_A gamma_Delta)+r_Delta/gamma_Delta}
+      · {Y-Qbar_a}
+</pre></div>
+</div>
+<p>The targeting cycle jointly updates the ordinary outcome and <code class="docutils literal notranslate"><span class="pre">D_Y</span></code> covariates, updates
+<code class="docutils literal notranslate"><span class="pre">g_Delta</span></code> within each arm, updates <code class="docutils literal notranslate"><span class="pre">g_A</span></code>, refits all five reductions, and repeats until all four
+score blocks settle. The <code class="docutils literal notranslate"><span class="pre">g_A</span></code> update takes one of two routes, and both solve the equation
+<code class="docutils literal notranslate"><span class="pre">P_n[e_a/g_a</span> <span class="pre">·</span> <span class="pre">{1(A=a)</span> <span class="pre">−</span> <span class="pre">g_a}]</span> <span class="pre">=</span> <span class="pre">0</span></code> for every arm.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>arms</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">g_A</span></code> update</p></th>
+<th class="head"><p>covariate</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>two</p></td>
+<td><p>one two-parameter logistic tilt of <code class="docutils literal notranslate"><span class="pre">g_1</span></code>, with <code class="docutils literal notranslate"><span class="pre">g_0</span> <span class="pre">=</span> <span class="pre">1</span> <span class="pre">−</span> <span class="pre">g_1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(−e_0/g_0,</span> <span class="pre">+e_1/g_1)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>three or more</p></td>
+<td><p>one logistic tilt of each column <code class="docutils literal notranslate"><span class="pre">g_a</span></code>, with the response <code class="docutils literal notranslate"><span class="pre">1(A=a)</span></code>, on all rows</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">+e_a/g_a</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>At two arms the arm-0 column carries a minus sign, because its score <code class="docutils literal notranslate"><span class="pre">−(e_0/g_0)(A</span> <span class="pre">−</span> <span class="pre">g_1)</span></code> equals
+<code class="docutils literal notranslate"><span class="pre">(e_0/g_0){1(A=0)</span> <span class="pre">−</span> <span class="pre">g_0}</span></code>. Above two arms the tilted columns are not renormalized. They are nuisance
+denominators and not an intervention. <code class="docutils literal notranslate"><span class="pre">correction_check</span></code> reports <code class="docutils literal notranslate"><span class="pre">D_A</span></code>, <code class="docutils literal notranslate"><span class="pre">D_Delta</span></code> and <code class="docutils literal notranslate"><span class="pre">D_Y</span></code>
+separately; checking only <code class="docutils literal notranslate"><span class="pre">D_A</span> <span class="pre">+</span> <span class="pre">D_Delta</span></code> would be blind to equal and opposite score errors.
+Missing-outcome fits therefore require <code class="docutils literal notranslate"><span class="pre">guard=(&quot;Q&quot;,</span> <span class="pre">&quot;g&quot;)</span></code>.</p>
+<p>Treatment probabilities and observation probabilities retain their own bounds: <code class="docutils literal notranslate"><span class="pre">g_bounds</span></code>
+applies to <code class="docutils literal notranslate"><span class="pre">g_A</span></code> and <code class="docutils literal notranslate"><span class="pre">gamma_A</span></code>, while <code class="docutils literal notranslate"><span class="pre">nuisance_bound</span></code> applies to <code class="docutils literal notranslate"><span class="pre">g_Delta</span></code> and
+<code class="docutils literal notranslate"><span class="pre">gamma_Delta</span></code>. Their product is derived for the ordinary outcome clever covariate and the
+positivity report, never stored as a third nuisance. The treatment truncation curve moves only
+the treatment bound; <code class="docutils literal notranslate"><span class="pre">mechanism=True</span></code> moves only the observation bound.</p>
+<p>The positivity report’s <code class="docutils literal notranslate"><span class="pre">P(A=a,Delta=1|W)</span></code> row is derived, so it <strong>has no bound of its own</strong>.
+Reading it as though it did is a mistake worth naming. Each factor is truncated and the two are
+then multiplied, so the product is never compared against <code class="docutils literal notranslate"><span class="pre">g_bounds[0]</span> <span class="pre">×</span> <span class="pre">nuisance_bound</span></code>. That row’s <code class="docutils literal notranslate"><span class="pre">clipped</span></code> therefore counts the cells where either factor’s
+truncation moved the product. Its <code class="docutils literal notranslate"><span class="pre">ess_ratio</span></code> weights by <code class="docutils literal notranslate"><span class="pre">clip(g)·clip(π)</span></code>, so the denominator
+the equation forms. Counting against the product of the floors instead reports a strict subset,
+since a small factor beside a large one leaves the product above it: measured at <strong>1.1%</strong> against
+a true <strong>20.1%</strong> on the pinched fixture in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_drtmle_missing.py</span></code>.</p>
+<p>The shipped scope follows the paper rather than the broader canonical package: randomized treatment
+at any number of arms, MAR and positivity, no cross-fitting, and no weights, repeats, fold
+targeting, or evaluation companion. <code class="docutils literal notranslate"><span class="pre">randomized=True</span></code> estimates <code class="docutils literal notranslate"><span class="pre">g_A</span></code>. Data that declares its
+mechanism (<a class="reference internal" href="#a-known-treatment-mechanism">a known treatment mechanism</a>) supplies <code class="docutils literal notranslate"><span class="pre">g_A</span></code> and fits no
+treatment learner. An observational missing outcome and a missing treatment take the construction
+of <a class="reference internal" href="#observational-missing-data-the-composite-indicator">the composite indicator</a> instead.</p>
+<p><strong>With a wrong outcome regression the theorem does not establish the interval in general.</strong> The
+proof of Theorem 1 is in Appendix A.1 of Díaz and van der Laan (2017). It conditions a residual
+mean on the pair <code class="docutils literal notranslate"><span class="pre">(g_0,</span> <span class="pre">ĝ)</span></code>. It then replaces that mean by one given <code class="docutils literal notranslate"><span class="pre">g_0</span></code> alone, and calls the difference, the
+term at equation (21), <code class="docutils literal notranslate"><span class="pre">O_P(‖ĝ</span> <span class="pre">−</span> <span class="pre">g_0‖²)</span></code>. The difference is linear in <code class="docutils literal notranslate"><span class="pre">ĝ</span> <span class="pre">−</span> <span class="pre">g_0</span></code> when the error of
+<code class="docutils literal notranslate"><span class="pre">ĝ</span></code> breaks the level sets of <code class="docutils literal notranslate"><span class="pre">g_0</span></code>. Lemma 1 and Theorem 2 inherit the step. Here
+<code class="docutils literal notranslate"><span class="pre">g</span> <span class="pre">=</span> <span class="pre">g_A</span> <span class="pre">g_Delta</span></code>, so the term has the same structure as <code class="docutils literal notranslate"><span class="pre">R_{3,n}</span></code> of
+<a class="reference internal" href="#the-conditioning-terms-are-linear-in-one-error">the conditioning terms</a>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>observation mechanism, with the outcome regression wrong</p></th>
+<th class="head"><p>the interval</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the product mechanism <code class="docutils literal notranslate"><span class="pre">g_A</span> <span class="pre">g_Delta</span></code> known</p></td>
+<td><p>established. The package always estimates <code class="docutils literal notranslate"><span class="pre">g_Delta</span></code>, so no fit is in this row</p></td>
+</tr>
+<tr class="row-odd"><td><p>a correctly specified parametric model</p></td>
+<td><p>the projection argument of <a class="reference internal" href="#the-conditioning-terms-are-linear-in-one-error">the conditioning terms</a> suggests a conservative interval. The page derives it for a complete outcome only. A re-check of the probe’s GLM cell (n = 4,000, R = 1,000) found no bias: every 99% bias interval contains zero, and the SE ratios are 0.96 to 1.01 (<code class="docutils literal notranslate"><span class="pre">reviews/rm40/lra_recheck.log</span></code>, not a registered study)</p></td>
+</tr>
+<tr class="row-even"><td><p>a data-adaptive learner</p></td>
+<td><p>not established. A project probe found an arm-mean bias that grows with n. The law-M control of the registered <a class="reference internal" href="../method-evidence/dr-tmle-one-inconsistent-nuisance.html"><span class="std std-doc">one-inconsistent-nuisance study</span></a> shows the bias at n = 4,000</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The probe declared <code class="docutils literal notranslate"><span class="pre">g_A</span></code>, fitted a wrong outcome regression, and gave <code class="docutils literal notranslate"><span class="pre">g_Delta</span></code> a constructed slow
+error (<code class="docutils literal notranslate"><span class="pre">reviews/rm40/lra_summary.log</span></code>). The <code class="docutils literal notranslate"><span class="pre">ey[1]</span></code> bias was −0.24, −0.60 and −0.98 SD at
+n = 1,000, 4,000 and 16,000. Its SE ratio stayed between 0.88 and 1.10. A known <code class="docutils literal notranslate"><span class="pre">g_A</span></code> alone is not
+enough.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">ate</span></code> bias cancelled on
+that law, because the errors of both arms moved the same way. The mirror branch, where <code class="docutils literal notranslate"><span class="pre">r̂_{A,0}</span></code> and <code class="docutils literal notranslate"><span class="pre">r̂_{M,0}</span></code> condition on <code class="docutils literal notranslate"><span class="pre">(m_1,</span> <span class="pre">m̂)</span></code>, has the same
+structure. No probe measured it.</p>
+<section id="more-than-two-arms">
+<h3>More than two arms<a class="headerlink" href="#more-than-two-arms" title="Link to this heading">#</a></h3>
+<p>Díaz and van der Laan (2017) state their result for one arm indicator. Above two arms, the fit
+applies it to each indicator <code class="docutils literal notranslate"><span class="pre">1(A=a)</span></code> and stacks the arm estimators. The contract below gives the
+argument in five parts. Page numbers are those of the arXiv v1 author manuscript that
+<a class="reference internal" href="../../references.html"><span class="std std-doc">the references</span></a> cite.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>part</p></th>
+<th class="head"><p>content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>base result</p></td>
+<td><p>Theorem 2 (p. 20) under Condition 2 (Donsker, p. 13) and Condition 3 (p. 15). It gives <code class="docutils literal notranslate"><span class="pre">n^(1/2)(psi_dtmle</span> <span class="pre">−</span> <span class="pre">psi_0)</span> <span class="pre">→</span> <span class="pre">N(0,</span> <span class="pre">Var</span> <span class="pre">D_dr)</span></code> with <code class="docutils literal notranslate"><span class="pre">D_dr</span></code> of Theorem 1 (p. 16), for one indicator <code class="docutils literal notranslate"><span class="pre">A</span></code> and the target <code class="docutils literal notranslate"><span class="pre">E(Y_1)</span></code>. Section 2.1 (p. 6) applies it to “four such indicators” in its application. With a wrong outcome regression the result holds only in the cases <a class="reference internal" href="#randomized-trials-with-missing-outcomes">above</a>, because the proof’s step at equation (21) is linear in <code class="docutils literal notranslate"><span class="pre">ĝ</span> <span class="pre">−</span> <span class="pre">g_0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>steps</p></td>
+<td><p>indicator reduction: arm <code class="docutils literal notranslate"><span class="pre">a</span></code> uses <code class="docutils literal notranslate"><span class="pre">(W,</span> <span class="pre">1(A=a),</span> <span class="pre">Delta,</span> <span class="pre">Delta</span> <span class="pre">Y)</span></code> and its own `g_A(a</p></td>
+</tr>
+<tr class="row-even"><td><p>objection search</p></td>
+<td><p>p. 25 rejects a composite <code class="docutils literal notranslate"><span class="pre">T</span> <span class="pre">=</span> <span class="pre">AM</span></code> reduction. The armwise construction keeps <code class="docutils literal notranslate"><span class="pre">g_A</span></code> and <code class="docutils literal notranslate"><span class="pre">g_Delta</span></code> apart, so the objection does not apply. p. 26 discusses cross-fitting, not arms. No source records the indicator reduction or the stack as open</p></td>
+</tr>
+<tr class="row-odd"><td><p>conditions</p></td>
+<td><p>Assumptions 1 to 4 (pp. 6-7) at every arm, with positivity `g_A(a</p></td>
+</tr>
+<tr class="row-even"><td><p>evidence</p></td>
+<td><p>the exact-law checks, nonzero witnesses, mutation controls and independent reference of <code class="docutils literal notranslate"><span class="pre">tests/unit/test_drtmle_missing_multi_arm.py</span></code>, and the registered <a class="reference internal" href="../method-evidence/randomized-multi-arm-missing-outcome-dr-tmle.html"><span class="std std-doc">multi-arm missing-outcome study</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>No fluctuation parameter is shared across arms above two arms.</strong> This condition is what lets
+each arm’s expansion hold inside the joint loop. Theorem 2’s proof uses only that arm’s solved
+equations and Conditions 2 and 3. Four places carry the condition.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>block</p></th>
+<th class="head"><p>where it is per arm</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>outcome tilt</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">missing_outcome_outcome_submodel</span></code> builds a zero block for every other arm</p></td>
+</tr>
+<tr class="row-odd"><td><p>observation tilt</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">_solve_missing_observation_mechanism</span></code> tilts <code class="docutils literal notranslate"><span class="pre">g_Delta</span></code> within each arm</p></td>
+</tr>
+<tr class="row-even"><td><p>reductions</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fit_missing_outcome_reduced</span></code> fits each arm’s five regressions on that arm’s columns</p></td>
+</tr>
+<tr class="row-odd"><td><p>treatment tilt</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">solve_armwise_bounded_mechanism</span></code> tilts each column <code class="docutils literal notranslate"><span class="pre">g_a</span></code> alone</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The loop stops on the largest score over all arms, and so does the final check. That rule is
+stricter than Theorem 2’s per-arm requirement. At two arms the one shared tilt of <code class="docutils literal notranslate"><span class="pre">g_1</span></code> is a
+different path to the same two solved equations. The proof reads only the solved equations, so
+the result holds there too.</p>
+</section>
+</section>
+<section id="observational-missing-data-the-composite-indicator">
+<h2>Observational missing data: the composite indicator<a class="headerlink" href="#observational-missing-data-the-composite-indicator" title="Link to this heading">#</a></h2>
+<p>An observational fit with <code class="docutils literal notranslate"><span class="pre">delta=</span></code> and a fit with a missing treatment use one construction. The
+fit declares a missing treatment with <code class="docutils literal notranslate"><span class="pre">treatment_delta=&lt;column&gt;</span></code>, the 0/1 column that is 1 where
+the treatment is recorded. The package never infers a missing treatment from a missing value, for
+the reason it never infers a missing outcome: an accidental gap must not start a missing-data
+analysis. The roadmap words for this item read “a missing treatment coded as a missing value”, and
+the declaration is a deliberate deviation from them.</p>
+<p>For arm <code class="docutils literal notranslate"><span class="pre">a</span></code>, write <code class="docutils literal notranslate"><span class="pre">Delta_A</span></code> for the treatment indicator and define the composite indicator and its
+mechanism:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>C_a = Delta_A · Delta · 1(A=a)
+g_c,a(W) = P(C_a=1 | W) = pi_A(W) · g(a | Delta_A=1, W) · pi(a, W)
+pi_A(W) = P(Delta_A=1 | W),    pi(a, W) = P(Delta=1 | A=a, Delta_A=1, W)
+</pre></div>
+</div>
+<p>The product is the law of total probability, so it holds for every law. No factor needs a causal
+reading. The fit estimates each factor on the rows it conditions on, and the outcome regression
+on the rows where <code class="docutils literal notranslate"><span class="pre">C_a</span></code> can be 1.</p>
+<p><strong>The route.</strong> <code class="docutils literal notranslate"><span class="pre">cleverly.estimators.composite.missing_data_route</span></code> chooses the construction, and
+the fit records it under <code class="docutils literal notranslate"><span class="pre">result.extra[&quot;missing_data&quot;]</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">delta=</span></code></p></th>
+<th class="head"><p>missing treatment</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">randomized=True</span></code>, or a declared mechanism on <code class="docutils literal notranslate"><span class="pre">DRTMLE</span></code></p></th>
+<th class="head"><p>guard</p></th>
+<th class="head"><p>route</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>no</p></td>
+<td><p>no</p></td>
+<td><p>any</p></td>
+<td><p>any</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">complete</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>yes</p></td>
+<td><p>no</p></td>
+<td><p>yes</p></td>
+<td><p>non-empty</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">randomized_missing_outcome</span></code> (Díaz and van der Laan above)</p></td>
+</tr>
+<tr class="row-even"><td><p>yes</p></td>
+<td><p>no</p></td>
+<td><p>no</p></td>
+<td><p>non-empty</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">composite</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>yes</p></td>
+<td><p>no</p></td>
+<td><p>any</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">()</span></code>, or <code class="docutils literal notranslate"><span class="pre">TMLE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">missing_outcome</span></code> (the shipped missing-outcome TMLE)</p></td>
+</tr>
+<tr class="row-even"><td><p>any</p></td>
+<td><p>yes</p></td>
+<td><p>no</p></td>
+<td><p>any, or <code class="docutils literal notranslate"><span class="pre">TMLE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">composite</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>any</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p>any</p></td>
+<td><p>refused: <code class="docutils literal notranslate"><span class="pre">randomized=True</span></code> selects a construction that observes the treatment on every row, and a declared mechanism is not the mechanism of the recorded rows</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A per-arm outcome-adaptive <code class="docutils literal notranslate"><span class="pre">CTMLE</span></code> fit takes the <code class="docutils literal notranslate"><span class="pre">missing_outcome</span></code> route with <code class="docutils literal notranslate"><span class="pre">delta=</span></code> alone, and
+the <code class="docutils literal notranslate"><span class="pre">composite</span></code> route with a missing treatment, in sample only. Its factors regress on
+<code class="docutils literal notranslate"><span class="pre">Qbar_n(a,</span> <span class="pre">W)</span></code> and not on <code class="docutils literal notranslate"><span class="pre">W</span></code>, and the fit reports a point estimate only. The
+<a class="reference internal" href="../collaborative-tmle.html#baseline-strata-and-missing-data-in-the-per-arm-design"><span class="std std-ref">collaborative TMLE reference</span></a>
+states that contract. The other C-TMLE strategies refuse a missing treatment.</p>
+<p><strong>The contract</strong> has five parts.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>part</p></th>
+<th class="head"><p>content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>base result</p></td>
+<td><p>Benkeser, Carone, van der Laan and Gilbert (2017), Section 3.2, Theorem 1: on <code class="docutils literal notranslate"><span class="pre">O</span> <span class="pre">=</span> <span class="pre">(W,</span> <span class="pre">A,</span> <span class="pre">Y)</span></code> with a binary <code class="docutils literal notranslate"><span class="pre">A</span></code>, the estimator that solves the targeting equation and the equations of the reduced regressions is asymptotically linear with curve <code class="docutils literal notranslate"><span class="pre">D*</span> <span class="pre">−</span> <span class="pre">D*_Q</span> <span class="pre">−</span> <span class="pre">D*_g</span></code> under the theorem’s score and remainder conditions. Both nuisances consistent meet them. With one nuisance wrong, <a class="reference internal" href="#the-conditioning-terms-are-linear-in-one-error">the conditioning terms</a> limit the claim to the cases listed there, applied to <code class="docutils literal notranslate"><span class="pre">(W,</span> <span class="pre">C_a,</span> <span class="pre">C_a</span> <span class="pre">Y)</span></code> with the composite mechanism <code class="docutils literal notranslate"><span class="pre">g_c,a</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>steps</p></td>
+<td><p>indicator reduction: Theorem 1 applies as stated to <code class="docutils literal notranslate"><span class="pre">O'_a</span> <span class="pre">=</span> <span class="pre">(W,</span> <span class="pre">C_a,</span> <span class="pre">C_a</span> <span class="pre">Y)</span></code>, with the binary treatment <code class="docutils literal notranslate"><span class="pre">C_a</span></code>, the mechanism <code class="docutils literal notranslate"><span class="pre">g_c,a</span></code> and the regression `E(Y</p></td>
+</tr>
+<tr class="row-even"><td><p>objection search</p></td>
+<td><p>Benkeser et al. (2017) mention no missing data and no caveat about coarsening. Díaz and van der Laan (2017, p. 25) reject a composite <code class="docutils literal notranslate"><span class="pre">T</span> <span class="pre">=</span> <span class="pre">AM</span></code> for a randomized trial, because it discards known design information. On an observational law nothing about the treatment mechanism is known, so the composite discards nothing. R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> 1.1.2 implements this construction (<code class="docutils literal notranslate"><span class="pre">R/drtmle.R</span></code> lines 207-209, <code class="docutils literal notranslate"><span class="pre">R/fluctuate.R</span></code> lines 28, 98 and 169-172, <code class="docutils literal notranslate"><span class="pre">R/estimate.R</span></code> lines 116-200)</p></td>
+</tr>
+<tr class="row-odd"><td><p>conditions</p></td>
+<td><p>the four conditions below; Theorem 1’s conditions for each arm on <code class="docutils literal notranslate"><span class="pre">O'_a</span></code>, which include the Donsker condition, hence <code class="docutils literal notranslate"><span class="pre">cross_fit=False</span></code>; the solved equations of every arm at <code class="docutils literal notranslate"><span class="pre">o_P(n^(−1/2))</span></code>. The loop stops on the largest score over the arms, which is stricter than the per-arm requirement</p></td>
+</tr>
+<tr class="row-even"><td><p>evidence</p></td>
+<td><p>the exact-law checks, nonzero witnesses, mutation controls and per-arm reference of <code class="docutils literal notranslate"><span class="pre">tests/unit/test_composite_missing_data.py</span></code>, and the registered composite study</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>The conditions</strong> are these.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>condition</p></th>
+<th class="head"><p>statement</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>consistency and no unmeasured confounding</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Y</span> <span class="pre">=</span> <span class="pre">Y(a)</span></code> when <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">=</span> <span class="pre">a</span></code>, and <code class="docutils literal notranslate"><span class="pre">Y(a)</span></code> is independent of <code class="docutils literal notranslate"><span class="pre">A</span></code> given <code class="docutils literal notranslate"><span class="pre">W</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>treatment missing at random</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Y(a)</span></code> is independent of <code class="docutils literal notranslate"><span class="pre">Delta_A</span></code> given <code class="docutils literal notranslate"><span class="pre">(A,</span> <span class="pre">W)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>outcome missing at random</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Y</span></code> is independent of <code class="docutils literal notranslate"><span class="pre">Delta</span></code> given <code class="docutils literal notranslate"><span class="pre">(A,</span> <span class="pre">Delta_A=1,</span> <span class="pre">W)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>composite positivity</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_c,a(W)</span> <span class="pre">&gt;</span> <span class="pre">0</span></code> for every arm, and <code class="docutils literal notranslate"><span class="pre">W</span></code> complete on every row</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>What the data do not identify.</strong> The conditions let <code class="docutils literal notranslate"><span class="pre">Delta_A</span></code> depend on <code class="docutils literal notranslate"><span class="pre">A</span></code>. Then
+<code class="docutils literal notranslate"><span class="pre">P(A</span> <span class="pre">=</span> <span class="pre">a</span> <span class="pre">|</span> <span class="pre">W)</span></code> is not identified, and only <code class="docutils literal notranslate"><span class="pre">P(A</span> <span class="pre">=</span> <span class="pre">a</span> <span class="pre">|</span> <span class="pre">Delta_A</span> <span class="pre">=</span> <span class="pre">1,</span> <span class="pre">W)</span></code> is. A target or a clever
+covariate that reads the treatment law of every row is therefore not identified with a missing
+treatment. That covers <code class="docutils literal notranslate"><span class="pre">att</span></code>, <code class="docutils literal notranslate"><span class="pre">atc</span></code>, <code class="docutils literal notranslate"><span class="pre">ey_obs</span></code>, <code class="docutils literal notranslate"><span class="pre">par</span></code>, <code class="docutils literal notranslate"><span class="pre">paf</span></code>, <code class="docutils literal notranslate"><span class="pre">incremental=</span></code> and <code class="docutils literal notranslate"><span class="pre">policies=</span></code>. The
+shared preflight refuses each one by name, and each refusal repeats this statement. A regime mean
+and an arm-indexed <code class="docutils literal notranslate"><span class="pre">msm=</span></code> coefficient read only the outcome regression and the law of <code class="docutils literal notranslate"><span class="pre">W</span></code>, so the
+composite identifies them.</p>
+<p>No observed-data check can detect a violation of the treatment condition.</p>
+<p><strong>The carrier.</strong> <code class="docutils literal notranslate"><span class="pre">g_c,0</span> <span class="pre">+</span> <span class="pre">g_c,1</span> <span class="pre">&lt;</span> <span class="pre">1</span></code> whenever a row can be unrecorded, so the composite is not a
+distribution over the arms. It always travels as an <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">K)</span></code> mechanism off the simplex. Every site
+that tilts or reads a two-arm mechanism uses one rule: the mechanism is one column exactly when
+the two-arm complement form applies. The composite therefore tilts each arm’s column alone at
+every arm count, two included. No fluctuation parameter is shared across arms.</p>
+<p><strong>The bounds.</strong> Each factor is bounded as the shipped missing-outcome TMLE bounds it: the
+treatment factor by <code class="docutils literal notranslate"><span class="pre">g_bounds</span></code>, and each observation factor below by <code class="docutils literal notranslate"><span class="pre">nuisance_bound</span></code>. The
+composite is then tilted and clipped inside <code class="docutils literal notranslate"><span class="pre">[g_lo</span> <span class="pre">·</span> <span class="pre">nb^k,</span> <span class="pre">g_hi]</span></code>, where <code class="docutils literal notranslate"><span class="pre">k</span></code> counts the
+observation factors. That floor is the smallest product of the bounded factors, so the initial
+clip moves no value. At <code class="docutils literal notranslate"><span class="pre">g_bounds=(0.01,</span> <span class="pre">0.99)</span></code> and <code class="docutils literal notranslate"><span class="pre">nuisance_bound=0.01</span></code> with both indicators,
+the floor is <code class="docutils literal notranslate"><span class="pre">0.01</span> <span class="pre">·</span> <span class="pre">0.01²</span> <span class="pre">=</span> <span class="pre">1e−6</span></code>, against <code class="docutils literal notranslate"><span class="pre">1e−4</span></code> on a missing outcome alone. The default
+<code class="docutils literal notranslate"><span class="pre">g_bounds=&quot;auto&quot;</span></code> sets <code class="docutils literal notranslate"><span class="pre">g_lo</span> <span class="pre">=</span> <span class="pre">5</span> <span class="pre">/</span> <span class="pre">(sqrt(n)</span> <span class="pre">ln</span> <span class="pre">n)</span></code> instead. The positivity report adds the composite row with its minimum
+and the share of unit-arm cells below <code class="docutils literal notranslate"><span class="pre">g_lo</span></code>.</p>
+<p>The rejected alternative floors the composite at <code class="docutils literal notranslate"><span class="pre">g_lo</span></code> after the tilt, as R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code>’s <code class="docutils literal notranslate"><span class="pre">tolg</span></code>
+floors its product. That floor clips legitimate products of three probabilities. It also breaks an
+exact reduction: without a missing treatment the composite’s initial covariate is the shipped
+missing-outcome covariate <code class="docutils literal notranslate"><span class="pre">1(A=a)</span> <span class="pre">Delta/(g</span> <span class="pre">pi)</span></code> bit for bit, and that covariate is not floored at
+<code class="docutils literal notranslate"><span class="pre">g_lo</span></code>.</p>
+</section>
+<section id="the-sign-of-the-mechanism-correction">
+<h2>The sign of the mechanism correction<a class="headerlink" href="#the-sign-of-the-mechanism-correction" title="Link to this heading">#</a></h2>
+<p><strong>The implementation’s sign is the derived one, on the working paper’s own appendices.</strong> Only a
+variance check could have caught this. All three empirical means are driven to zero, so a flipped
+sign moves the variance and leaves the point estimate alone.</p>
+<p><strong>The discrepancy.</strong> The §3.1 display defines <code class="docutils literal notranslate"><span class="pre">D_A</span> <span class="pre">:=</span> <span class="pre">−(Q_r/g)(A</span> <span class="pre">−</span> <span class="pre">g)</span></code>, with a leading minus.
+Theorem 1 then reports <code class="docutils literal notranslate"><span class="pre">D^{*,#}</span> <span class="pre">=</span> <span class="pre">D*</span> <span class="pre">−</span> <span class="pre">D_A</span> <span class="pre">−</span> <span class="pre">D_Y</span></code>. Read off those two displays, the theorem’s
+mechanism contribution is <code class="docutils literal notranslate"><span class="pre">+u</span></code> where the code’s is <code class="docutils literal notranslate"><span class="pre">−u</span></code>.</p>
+<p><strong>What settles it.</strong> The same paper prints the object twice with two signs. §3.2 redefines <code class="docutils literal notranslate"><span class="pre">D_Y</span></code>
+for the univariate construction, which is the default here, with <strong>no</strong> leading minus. That is
+twelve lines after printing the bivariate one with one. Two displays of one object with opposite
+signs is already a reason not to settle the question from a display.</p>
+<p><strong>Appendices A and B decide it.</strong> Each derives one term, and each derivation fixes the orientation.
+Each reads <code class="docutils literal notranslate"><span class="pre">P_0[term]</span> <span class="pre">=</span> <span class="pre">−(P_n</span> <span class="pre">−</span> <span class="pre">P_0)·D</span> <span class="pre">+</span> <span class="pre">B_n</span> <span class="pre">+</span> <span class="pre">(second</span> <span class="pre">order)</span></code> with <code class="docutils literal notranslate"><span class="pre">B_n</span> <span class="pre">:=</span> <span class="pre">P_n·D</span></code>. For any <code class="docutils literal notranslate"><span class="pre">u</span></code>
+whatever, <code class="docutils literal notranslate"><span class="pre">P_0[u]</span> <span class="pre">=</span> <span class="pre">P_n[u]</span> <span class="pre">−</span> <span class="pre">(P_n</span> <span class="pre">−</span> <span class="pre">P_0)[u]</span></code> is an identity. The decomposition is therefore
+satisfiable <strong>only</strong> with <code class="docutils literal notranslate"><span class="pre">D</span></code> equal to the positive term. Appendix A’s opening step names the
+quantity being decomposed, and it is checkable rather than interpretable:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>−P_0{ (Q_r/g_0)·(g_n − g_0) } = P_0{ (Q_r/g_0)·(A − g_n) }      since E_0[A | W] = g_0
+</pre></div>
+</div>
+<p>The right-hand side is positive. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_theorem_drtmle.py</span></code> checks that identity on the
+exact law. It also checks that the correction’s mean is materially nonzero there, because a zero
+mean would make both readings agree and the question unanswerable. The test then checks the
+consequence. The asymptotic-linearity representation closes to <code class="docutils literal notranslate"><span class="pre">1e-12</span></code> with the corrections
+<strong>subtracted</strong>, and fails by <strong>exactly twice the correction</strong> when they are added. Three mutations
+are watched to fail it, one of them the flipped sign in the library itself.</p>
+<p>The leading minus in the §3.1 display is therefore not a rival convention to match. It contradicts
+the derivation in the same document, Theorem 1’s own variance formula, and the exact-law arithmetic
+here. The published 2017 article confirms the corrected constructions. It does not replace that
+algebraic sign witness. The code follows the identity rather than a display in either edition.</p>
+<p>Two further sign slips sit in the same document. Equation (2) prints <code class="docutils literal notranslate"><span class="pre">+(P_n</span> <span class="pre">−</span> <span class="pre">P_0)D</span> <span class="pre">−</span> <span class="pre">B_n</span></code> where
+its appendices derive <code class="docutils literal notranslate"><span class="pre">−(P_n</span> <span class="pre">−</span> <span class="pre">P_0)D</span> <span class="pre">+</span> <span class="pre">B_n</span></code>, which is the same slip under <code class="docutils literal notranslate"><span class="pre">D</span> <span class="pre">→</span> <span class="pre">−D</span></code>. Equation (2)
+also crosses its second-order labels: appendix A’s block is the <code class="docutils literal notranslate"><span class="pre">D_A</span></code> one and is collected into
+<code class="docutils literal notranslate"><span class="pre">R_{Q,n}</span></code>, while (2) pairs <code class="docutils literal notranslate"><span class="pre">D_A</span></code> with <code class="docutils literal notranslate"><span class="pre">R_{g,n}</span></code>. Neither affects the implementation, which reads
+no label. Both are worth knowing before you quote (2).</p>
+</section>
+<section id="appendix-c-a-correction-that-is-not-needed-costs-nothing">
+<h2>Appendix C: a correction that is not needed costs nothing<a class="headerlink" href="#appendix-c-a-correction-that-is-not-needed-costs-nothing" title="Link to this heading">#</a></h2>
+<p>The paper’s own account of why solving an equation you did not need is asymptotically free. Both
+answers rest on a vanishing:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>D_A = 0  for every g,   because Q_r    = 0 when Q̄ = Q̄_0
+D_Y = 0  for every Q̄,   because g_{r,2} = 0 when g  = g_0
+</pre></div>
+</div>
+<p>Each <code class="docutils literal notranslate"><span class="pre">B</span></code> then decomposes into an empirical-process term plus a second-order one, both
+<code class="docutils literal notranslate"><span class="pre">o_p(n^(−1/2))</span></code> under the appendices’ rate conditions.</p>
+<p><strong>This is also the source of the blindness that shapes every test on this estimator.</strong> <code class="docutils literal notranslate"><span class="pre">Q_r</span></code> and
+<code class="docutils literal notranslate"><span class="pre">g_{r,2}</span></code> are zero <em>row by row</em> at correct nuisances. Any check taken at the truth is therefore
+blind to a flipped sign, to an update order, and to a reduction vintage alike. That is why
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_theorem_drtmle.py</span></code> and <code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_drtmle.py</span></code> are taken at
+values where the corrections do <strong>not</strong> vanish, and why their fixtures are misspecified on
+purpose.</p>
+</section>
+<section id="the-remainder-terms-and-the-rate-conditions">
+<h2>The remainder terms, and the rate conditions<a class="headerlink" href="#the-remainder-terms-and-the-rate-conditions" title="Link to this heading">#</a></h2>
+<p>The mechanism-misspecification branch, appendix B:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>R̃_{5,n} = P_0[ { (A/g_{1,0n,r})·g_{2,0n,r} − (A/g_{1,0,r})·g_{2,0,r} } · (Q̄_0 − Q̄_n) ]
+R̃_{6,n} = P_0[ { (A/g_{1,0,r})·g_{2,0,r}   − (A/g_{1,n,r})·g_{2,n,r} } · (Q̄_0 − Q̄_n) ]
+M̃_{2,n} = (P_n − P_0)[ D_Y(Q̄_n, g_{1,n,r}, g_{2,n,r}) − D_Y(Q̄_0, g_{1,0,r}, g_{2,0,r}) ]
+R_{g,n} = R̃_{5,n} + R̃_{6,n} + M̃_{2,n}
+</pre></div>
+</div>
+<p>The published displays carry the factor <code class="docutils literal notranslate"><span class="pre">(Q̄_0</span> <span class="pre">−</span> <span class="pre">Q̄_n)</span></code>. The leading <code class="docutils literal notranslate"><span class="pre">A</span></code> makes
+<code class="docutils literal notranslate"><span class="pre">(Y</span> <span class="pre">−</span> <span class="pre">Q̄_n)</span></code> give the same <code class="docutils literal notranslate"><span class="pre">P_0</span></code> value, because <code class="docutils literal notranslate"><span class="pre">E_0[A(Y</span> <span class="pre">−</span> <span class="pre">Q̄_n)</span> <span class="pre">|</span> <span class="pre">W]</span> <span class="pre">=</span> <span class="pre">E_0[A(Q̄_0</span> <span class="pre">−</span> <span class="pre">Q̄_n)</span> <span class="pre">|</span> <span class="pre">W]</span></code>.</p>
+<p>The outcome-misspecification branch, appendix A, <code class="docutils literal notranslate"><span class="pre">R_{Q,n}</span> <span class="pre">=</span> <span class="pre">R_{3,n}</span> <span class="pre">+</span> <span class="pre">R_{4,n}</span> <span class="pre">+</span> <span class="pre">M_{1,n}</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>R_{3,n} = P_0[ { (Q̄_{0n,r} − Q̄_{0,r}) / g_0 } · (g_0 − g_n) ]
+R_{4,n} = P_0[ { Q̄_{0,r}/g_0 − Q̄_{n,r}/g_n }  · (g_0 − g_n) ]
+M_{1,n} = (P_n − P_0)[ D_A(Q̄_{n,r}, g_n) − D_A(Q̄_{0,r}, g_0) ]
+</pre></div>
+</div>
+<p>with <code class="docutils literal notranslate"><span class="pre">Q̄_{0n,r}(w)</span> <span class="pre">:=</span> <span class="pre">E_0{Y</span> <span class="pre">−</span> <span class="pre">Q̄(W)</span> <span class="pre">|</span> <span class="pre">A</span> <span class="pre">=</span> <span class="pre">1,</span> <span class="pre">g_n(W)</span> <span class="pre">=</span> <span class="pre">g_n(w),</span> <span class="pre">g_0(W)</span> <span class="pre">=</span> <span class="pre">g_0(w)}</span></code> evaluated at the
+<em>estimated</em> propensity as well as the true one, which is what makes <code class="docutils literal notranslate"><span class="pre">R_{3,n}</span></code> an approximation
+error rather than a fitted one. The published display omits <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">=</span> <span class="pre">1</span></code> under the paper’s “abuse of
+notation”. The first equality of the same display needs it, because it rewrites
+<code class="docutils literal notranslate"><span class="pre">P_0{(A/g_0²)(Y</span> <span class="pre">−</span> <span class="pre">Q̄)(g_n</span> <span class="pre">−</span> <span class="pre">g_0)}</span></code> as <code class="docutils literal notranslate"><span class="pre">P_0{(Q̄_{0n,r}/g_0)(g_n</span> <span class="pre">−</span> <span class="pre">g_0)}</span></code>. Appendix A also carries
+<code class="docutils literal notranslate"><span class="pre">R*_n</span> <span class="pre">=</span> <span class="pre">R_{1,n}</span> <span class="pre">+</span> <span class="pre">R_{2,n}</span></code>, the part that is second order whichever nuisance is right.</p>
+<p><strong>The paper states these rates as sufficient conditions.</strong> It states that it <em>generally suffices</em>
+that, for <code class="docutils literal notranslate"><span class="pre">R_{g,n}</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>‖Q̄_n − Q̄_0‖_2 = o_p(n^(−1/4))
+‖g_{2,0n,r} − g_{2,0,r}‖_2 = o_p(n^(−1/4))
+‖g_{2,n,r}  − g_{2,0,r}‖_2 = o_p(n^(−1/4))
+</pre></div>
+</div>
+<p>and for <code class="docutils literal notranslate"><span class="pre">R_{Q,n}</span></code>, in the same “if, for example” form, <code class="docutils literal notranslate"><span class="pre">o_p(n^(−1/4))</span></code> on the reduced regression’s
+approximation error <code class="docutils literal notranslate"><span class="pre">‖Q̄_{0n,r}</span> <span class="pre">−</span> <span class="pre">Q̄_{n,r}‖_2</span></code>, on its fitted error <code class="docutils literal notranslate"><span class="pre">‖Q̄_{n,r}</span> <span class="pre">−</span> <span class="pre">Q̄_{0,r}‖_2</span></code>, and on
+the primary propensity’s error <code class="docutils literal notranslate"><span class="pre">‖g_n</span> <span class="pre">−</span> <span class="pre">g_0‖_2</span></code>. Both appendices add an empirical-process pair in
+one shape: a <code class="docutils literal notranslate"><span class="pre">P_0</span></code>-Donsker class containing the <em>estimated</em> curve, plus <code class="docutils literal notranslate"><span class="pre">L_2(P_0)</span></code> convergence of
+the estimated curve to its limit. The next subsection shows that two of these rates need not hold
+when one nuisance is wrong.</p>
+<p><strong>These are conditions on estimated functions that no fit can check for itself.</strong></p>
+<section id="the-conditioning-terms-are-linear-in-one-error">
+<h3>The conditioning terms are linear in one error<a class="headerlink" href="#the-conditioning-terms-are-linear-in-one-error" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">R_{3,n}</span></code> and <code class="docutils literal notranslate"><span class="pre">R̃_{5,n}</span></code> are not products of two errors. Each one is linear in the error of the
+consistent nuisance. The rates above make neither term negligible when the other nuisance is wrong.
+The tables below state when each term vanishes.</p>
+<p>The notation is for arm 1. Arm 0 replaces <code class="docutils literal notranslate"><span class="pre">g</span></code> by <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">−</span> <span class="pre">g</span></code> throughout. <code class="docutils literal notranslate"><span class="pre">Q̄</span></code> and <code class="docutils literal notranslate"><span class="pre">ḡ</span></code> are the limits of
+<code class="docutils literal notranslate"><span class="pre">Q̄_n</span></code> and <code class="docutils literal notranslate"><span class="pre">g_n</span></code>. Write <code class="docutils literal notranslate"><span class="pre">Q̄_{0,r}</span> <span class="pre">=</span> <span class="pre">E_0[Y</span> <span class="pre">−</span> <span class="pre">Q̄</span> <span class="pre">|</span> <span class="pre">A</span> <span class="pre">=</span> <span class="pre">1,</span> <span class="pre">g_0(W)]</span></code> and <code class="docutils literal notranslate"><span class="pre">F</span> <span class="pre">=</span> <span class="pre">Q̄_0</span> <span class="pre">−</span> <span class="pre">Q̄</span> <span class="pre">−</span> <span class="pre">Q̄_{0,r}</span></code>.</p>
+<p><strong>The outcome branch.</strong> On a level set of <code class="docutils literal notranslate"><span class="pre">(g_n,</span> <span class="pre">g_0)</span></code> the probability <code class="docutils literal notranslate"><span class="pre">P(A</span> <span class="pre">=</span> <span class="pre">1</span> <span class="pre">|</span> <span class="pre">W)</span> <span class="pre">=</span> <span class="pre">g_0</span></code> is
+constant. Conditioning on <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">=</span> <span class="pre">1</span></code> therefore leaves the law of <code class="docutils literal notranslate"><span class="pre">W</span></code> unchanged there, and
+<code class="docutils literal notranslate"><span class="pre">Q̄_{0n,r}</span> <span class="pre">=</span> <span class="pre">E_0[Q̄_0</span> <span class="pre">−</span> <span class="pre">Q̄_n</span> <span class="pre">|</span> <span class="pre">g_n,</span> <span class="pre">g_0]</span></code>. The factor <code class="docutils literal notranslate"><span class="pre">(g_0</span> <span class="pre">−</span> <span class="pre">g_n)/g_0</span></code> is a function of
+<code class="docutils literal notranslate"><span class="pre">(g_n,</span> <span class="pre">g_0)</span></code>. The tower rule gives, with no approximation,</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>R_{3,n} = P_0[ (Q̄_0 − Q̄_n − Q̄_{0,r})/g_0 · (g_0 − g_n) ]
+</pre></div>
+</div>
+<p>The first factor tends to <code class="docutils literal notranslate"><span class="pre">F</span></code>. <code class="docutils literal notranslate"><span class="pre">F</span></code> is zero only when <code class="docutils literal notranslate"><span class="pre">Q̄_0</span> <span class="pre">−</span> <span class="pre">Q̄</span></code> is a function of <code class="docutils literal notranslate"><span class="pre">g_0</span></code>. So
+<code class="docutils literal notranslate"><span class="pre">R_{3,n}</span></code> is linear in <code class="docutils literal notranslate"><span class="pre">g_n</span> <span class="pre">−</span> <span class="pre">g_0</span></code>.</p>
+<p>The paper’s own premise for <code class="docutils literal notranslate"><span class="pre">R_{4,n}</span></code> is that the fitted
+reduction converges to <code class="docutils literal notranslate"><span class="pre">Q̄_{0,r}</span></code>. Under that premise <code class="docutils literal notranslate"><span class="pre">R_{3,n}</span></code> is the first-order leftover of the
+estimator. The paper puts <code class="docutils literal notranslate"><span class="pre">o_P(n^(−1/4))</span></code> on <code class="docutils literal notranslate"><span class="pre">‖Q̄_{0n,r}</span> <span class="pre">−</span> <span class="pre">Q̄_{n,r}‖_2</span></code>. For an error of <code class="docutils literal notranslate"><span class="pre">g_n</span></code> that
+breaks the level sets of <code class="docutils literal notranslate"><span class="pre">g_0</span></code>, that norm stays of order one. The implication is correct, and its
+premise fails in the generic one-wrong case.</p>
+<p><strong>Only the bias of the error moves the centre of the estimate.</strong> The stochastic part of <code class="docutils literal notranslate"><span class="pre">g_n</span> <span class="pre">−</span> <span class="pre">g_0</span></code> has mean
+zero. It changes the variance, as <a class="reference internal" href="#a-parametric-mechanism-makes-the-interval-conservative">the projection</a>
+shows. A first-order bias needs a bias of <code class="docutils literal notranslate"><span class="pre">g_n</span></code> of order <code class="docutils literal notranslate"><span class="pre">r_n</span> <span class="pre">≫</span> <span class="pre">n^(−1/2)</span></code> along <code class="docutils literal notranslate"><span class="pre">F/g_0</span></code>.</p>
+<p><strong>Finite support.</strong> On a law with discrete covariates, an estimate can break a tie of <code class="docutils literal notranslate"><span class="pre">g_0</span></code>. The
+exact reduction <code class="docutils literal notranslate"><span class="pre">E[·</span> <span class="pre">|</span> <span class="pre">g_n]</span></code> can then recover the whole residual, so that <code class="docutils literal notranslate"><span class="pre">R_{4,n}</span> <span class="pre">=</span> <span class="pre">−R_{3,n}</span></code> and
+the leftover vanishes. The tables below are for laws where the conditional mean given <code class="docutils literal notranslate"><span class="pre">g</span></code> is
+continuous in <code class="docutils literal notranslate"><span class="pre">g</span></code>.</p>
+<p><strong>The mechanism branch.</strong> Appendix B states the exact step
+<code class="docutils literal notranslate"><span class="pre">P_0{(Q̄_n</span> <span class="pre">−</span> <span class="pre">Q̄_0)(g</span> <span class="pre">−</span> <span class="pre">g_0)/g}</span> <span class="pre">=</span> <span class="pre">−P_0{g_{2,0n,r}(Q̄_n</span> <span class="pre">−</span> <span class="pre">Q̄_0)}</span></code>. There <code class="docutils literal notranslate"><span class="pre">g_{1,0n,r}</span></code> and <code class="docutils literal notranslate"><span class="pre">g_{2,0n,r}</span></code>
+condition on <code class="docutils literal notranslate"><span class="pre">(Q̄_n(W),</span> <span class="pre">Q̄_0(W))</span></code>. After equation (10) the leftover reduces to
+<code class="docutils literal notranslate"><span class="pre">P_0[h·(Q̄_0</span> <span class="pre">−</span> <span class="pre">Q̄_n)]</span></code>, with</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>r = (g_0 − ḡ)/ḡ,    h = r − g_0·E[r | Q̄_0]/E[g_0 | Q̄_0],    E[h | Q̄_0] = 0
+</pre></div>
+</div>
+<p>It is linear in <code class="docutils literal notranslate"><span class="pre">Q̄_n</span> <span class="pre">−</span> <span class="pre">Q̄_0</span></code>.</p>
+<p><strong>When the term adds no first-order bias.</strong> The table is for the univariate reduction. The first three rows make the term <code class="docutils literal notranslate"><span class="pre">o_P(n^(−1/2))</span></code>. Negligible bias leaves a stochastic part of order <code class="docutils literal notranslate"><span class="pre">n^(−1/2)</span></code>. Its effect on the interval is derived only for a parametric index, where it makes the interval conservative.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>condition</p></th>
+<th class="head"><p>outcome branch (<code class="docutils literal notranslate"><span class="pre">Q̄</span></code> wrong)</p></th>
+<th class="head"><p>mechanism branch (<code class="docutils literal notranslate"><span class="pre">g</span></code> wrong)</p></th>
+<th class="head"><p>checkable from a fit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>both nuisances consistent at the product rates</p></td>
+<td><p>the first factor shrinks too</p></td>
+<td><p>the same</p></td>
+<td><p>no. This is the ordinary TMLE rate condition</p></td>
+</tr>
+<tr class="row-odd"><td><p>H2: the consistent estimate keeps the level sets of its truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_n</span> <span class="pre">=</span> <span class="pre">g_0</span></code>, or <code class="docutils literal notranslate"><span class="pre">g_n</span> <span class="pre">=</span> <span class="pre">φ_n(g_0)</span></code> with <code class="docutils literal notranslate"><span class="pre">φ_n</span></code> tending to the identity</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Q̄_n</span> <span class="pre">=</span> <span class="pre">φ_n(Q̄_0)</span></code></p></td>
+<td><p>yes for a declared known mechanism. Otherwise no</p></td>
+</tr>
+<tr class="row-even"><td><p>H1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Q̄_0</span> <span class="pre">−</span> <span class="pre">Q̄</span></code> is a function of <code class="docutils literal notranslate"><span class="pre">g_0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1/ḡ</span> <span class="pre">−</span> <span class="pre">1/g_0</span></code> is a function of <code class="docutils literal notranslate"><span class="pre">Q̄_0</span></code>, which is <code class="docutils literal notranslate"><span class="pre">h</span> <span class="pre">≡</span> <span class="pre">0</span></code></p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-odd"><td><p>negligible bias</p></td>
+<td><p>the bias of <code class="docutils literal notranslate"><span class="pre">g_n</span></code> along <code class="docutils literal notranslate"><span class="pre">F/g_0</span></code> is <code class="docutils literal notranslate"><span class="pre">o(n^(−1/2))</span></code></p></td>
+<td><p>the bias of <code class="docutils literal notranslate"><span class="pre">Q̄_n</span></code> along <code class="docutils literal notranslate"><span class="pre">h</span></code> is <code class="docutils literal notranslate"><span class="pre">o(n^(−1/2))</span></code></p></td>
+<td><p>no</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For arm 0, the outcome-branch H1 is: <code class="docutils literal notranslate"><span class="pre">Q̄_0(0,</span> <span class="pre">·)</span> <span class="pre">−</span> <span class="pre">Q̄(0,</span> <span class="pre">·)</span></code> is a function of <code class="docutils literal notranslate"><span class="pre">g_0</span></code>. The
+mechanism-branch H1 is: <code class="docutils literal notranslate"><span class="pre">1/(1</span> <span class="pre">−</span> <span class="pre">ḡ)</span> <span class="pre">−</span> <span class="pre">1/(1</span> <span class="pre">−</span> <span class="pre">g_0)</span></code> is a function of <code class="docutils literal notranslate"><span class="pre">Q̄_0(0,</span> <span class="pre">·)</span></code>. A limit <code class="docutils literal notranslate"><span class="pre">ḡ</span></code> that
+is constant on the level sets of <code class="docutils literal notranslate"><span class="pre">Q̄_0</span></code> need not meet it.</p>
+<p><strong>Law L</strong> has <code class="docutils literal notranslate"><span class="pre">W1,</span> <span class="pre">W2</span> <span class="pre">~</span> <span class="pre">N(0,</span> <span class="pre">1)</span></code>, <code class="docutils literal notranslate"><span class="pre">g_0</span> <span class="pre">=</span> <span class="pre">expit(0.6</span> <span class="pre">W1</span> <span class="pre">+</span> <span class="pre">0.3</span> <span class="pre">W2)</span></code> and <code class="docutils literal notranslate"><span class="pre">Q̄_0</span> <span class="pre">=</span> <span class="pre">expit(−0.2</span> <span class="pre">+</span> <span class="pre">0.5</span> <span class="pre">A</span> <span class="pre">−</span> <span class="pre">W1</span> <span class="pre">+</span> <span class="pre">2</span> <span class="pre">W2)</span></code>. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_drtmle_h1_symmetry.py</span></code> pins a constant <code class="docutils literal notranslate"><span class="pre">ḡ</span></code> on law L for which <code class="docutils literal notranslate"><span class="pre">L_2(h)</span></code> is 0.305.</p>
+<p><code class="docutils literal notranslate"><span class="pre">g_n</span> <span class="pre">=</span> <span class="pre">φ_n(g_0)</span></code>, with <code class="docutils literal notranslate"><span class="pre">φ_n</span></code> tending to the identity, is a one-wrong case where the DR-TMLE interval holds and
+the plain TMLE interval does not. The plain TMLE leftover there is
+<code class="docutils literal notranslate"><span class="pre">P_0[(g_0</span> <span class="pre">−</span> <span class="pre">g_n)/g_n</span> <span class="pre">·</span> <span class="pre">E(Q̄_0</span> <span class="pre">−</span> <span class="pre">Q̄</span> <span class="pre">|</span> <span class="pre">g_0)]</span></code>, which is first order. Equation (9) removes it.</p>
+<p><strong>The case table.</strong> The rows are for the univariate reduction and a binary treatment. Above two
+arms each row applies arm by arm.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>conditioning term</p></th>
+<th class="head"><p>reported interval</p></th>
+<th class="head"><p>evidence</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>both nuisances consistent at the product rates, plus the reduced-regression and solve conditions</p></td>
+<td><p>second order</p></td>
+<td><p>valid (Theorem 1)</p></td>
+<td><p>the registered both-correct cells of the <a class="reference internal" href="../method-evidence/canonical-dr-tmle.html"><span class="std std-doc">canonical</span></a>, <a class="reference internal" href="../method-evidence/stratified-dr-tmle.html"><span class="std std-doc">stratified</span></a> and <a class="reference internal" href="../method-evidence/multi-arm-dr-tmle.html"><span class="std std-doc">multi-arm</span></a> studies</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Q̄</span></code> wrong, <code class="docutils literal notranslate"><span class="pre">g</span></code> declared known</p></td>
+<td><p>second order (its first-order part is zero). Equation (9) moves <code class="docutils literal notranslate"><span class="pre">g*</span></code> along <code class="docutils literal notranslate"><span class="pre">Q_r/g_0</span></code>, a function of <code class="docutils literal notranslate"><span class="pre">g_0</span></code></p></td>
+<td><p>valid. The ordinary TMLE interval is valid too</p></td>
+<td><p>Theorem 1 at <code class="docutils literal notranslate"><span class="pre">g_n</span> <span class="pre">=</span> <span class="pre">g_0</span></code>, the registered <a class="reference internal" href="../method-evidence/known-mechanism-dr-tmle.html"><span class="std std-doc">known-mechanism DR-TMLE study</span></a> with a wrong outcome regression, and the declared-mechanism cells of the registered <a class="reference internal" href="../method-evidence/dr-tmle-one-inconsistent-nuisance.html"><span class="std std-doc">one-inconsistent-nuisance study</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Q̄</span></code> wrong, <code class="docutils literal notranslate"><span class="pre">g_n</span> <span class="pre">=</span> <span class="pre">φ_n(g_0)</span></code> with <code class="docutils literal notranslate"><span class="pre">φ_n</span></code> tending to the identity, or H1</p></td>
+<td><p>second order (its first-order part is zero)</p></td>
+<td><p>valid under the remaining rates</p></td>
+<td><p>the derivation. The Section 5.1 law of the paper is H1 (<code class="docutils literal notranslate"><span class="pre">tests/unit/test_drtmle_h1_symmetry.py</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Q̄</span></code> wrong, <code class="docutils literal notranslate"><span class="pre">g</span></code> a correctly specified fixed-dimension parametric model fitted by maximum likelihood, in sample or cross-fitted</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">O_P(n^(−1/2))</span></code>, linear in the score</p></td>
+<td><p><strong>conservative</strong>: asymptotically linear, with a reported variance too large by <code class="docutils literal notranslate"><span class="pre">c'I^(−1)c</span></code></p></td>
+<td><p>the derivation below, and the registered <a class="reference internal" href="../method-evidence/dr-tmle-one-inconsistent-nuisance.html"><span class="std std-doc">one-inconsistent-nuisance study</span></a>: an ATE SE ratio of 1.161 in sample and 1.191 cross-fitted at n = 4,000, with coverage 0.975 and 0.982</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Q̄</span></code> wrong, <code class="docutils literal notranslate"><span class="pre">g</span></code> with a bias of order <code class="docutils literal notranslate"><span class="pre">r_n</span> <span class="pre">≫</span> <span class="pre">n^(−1/2)</span></code> along <code class="docutils literal notranslate"><span class="pre">F/g_0</span></code></p></td>
+<td><p>of order <code class="docutils literal notranslate"><span class="pre">r_n</span></code></p></td>
+<td><p><strong>not established</strong></p></td>
+<td><p>the identity, and the registered <a class="reference internal" href="../method-evidence/dr-tmle-one-inconsistent-nuisance.html"><span class="std std-doc">one-inconsistent-nuisance study</span></a>: a constructed level-set-breaking error of order <code class="docutils literal notranslate"><span class="pre">n^(−1/3)</span></code> gave an ATE bias of −0.65, −0.86 and −1.16 SD, with coverage 0.935, 0.917 and 0.843, at n = 1,000, 4,000 and 16,000. A cross-fitted gradient-boosting mechanism gave +1.53, +2.01 and +1.51 SD, with coverage 0.75, 0.63 and 0.81. There <code class="docutils literal notranslate"><span class="pre">Q_r</span></code> is fitted on <code class="docutils literal notranslate"><span class="pre">g_n</span></code>, so <code class="docutils literal notranslate"><span class="pre">R_{4,n}</span></code> is first order too (<a class="reference internal" href="#a-data-adaptive-mechanism">a data-adaptive mechanism</a>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Q̄</span></code> wrong, <code class="docutils literal notranslate"><span class="pre">g</span></code> fitted in sample by a learner whose own-row term is not negligible</p></td>
+<td><p>an own-row term, measured larger than the conditioning term and of the opposite sign</p></td>
+<td><p><strong>not established</strong></p></td>
+<td><p>the probe in <a class="reference internal" href="#a-data-adaptive-mechanism">a data-adaptive mechanism</a>: an in-sample gradient-boosting mechanism gave −1.22, −2.28 and −2.50 SD, with coverage 0.75, 0.41 and 0.41</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">g</span></code> wrong, <code class="docutils literal notranslate"><span class="pre">Q̄</span></code> a correctly specified parametric model</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">O_P(n^(−1/2))</span></code></p></td>
+<td><p>not established. An extra first-order term of no fixed sign remains, because the target depends on the parameters of <code class="docutils literal notranslate"><span class="pre">Q̄</span></code></p></td>
+<td><p>the derivation only</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">g</span></code> wrong, <code class="docutils literal notranslate"><span class="pre">Q̄</span></code> with a bias along <code class="docutils literal notranslate"><span class="pre">h</span></code> of order larger than <code class="docutils literal notranslate"><span class="pre">n^(−1/2)</span></code></p></td>
+<td><p>linear</p></td>
+<td><p><strong>not established</strong></p></td>
+<td><p>the identity, and the registered study: a constructed error gave an ATE bias of −0.88, −1.07 and −1.35 SD, with coverage 0.825, 0.789 and 0.687, at the same sizes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>No fit can tell which row it is in, except a declared known mechanism. The registered study
+publishes a verdict for each measured row, and its page gives the rules. The earlier project
+probe, <code class="docutils literal notranslate"><span class="pre">reviews/rm40/drdr_sim.py</span></code> with its log <code class="docutils literal notranslate"><span class="pre">reviews/rm40/drdr_summary.log</span></code>, agrees with it.
+The registered <a class="reference internal" href="../method-evidence/multi-arm-dr-tmle.html"><span class="std std-doc">multi-arm study</span></a> has a law that no test
+pins as H1, and a correctly specified multinomial mechanism. Its SE ratios of 1.00 to 1.04 do not
+contradict the conservative row. Its verdicts cannot detect a conservative interval, because
+its coverage rule is a floor.</p>
+<p><strong>One registered study detects the term.</strong> The <a class="reference internal" href="../method-evidence/dr-tmle-one-inconsistent-nuisance.html"><span class="std std-doc">one-inconsistent-nuisance study</span></a> uses law L, which is not H1 in either branch. The verdicts of the
+other studies cannot detect it. The canonical and stratified laws are H1 in both branches by
+symmetry, as <code class="docutils literal notranslate"><span class="pre">tests/unit/test_drtmle_h1_symmetry.py</span></code> pins. The missing-data studies give the
+consistent nuisance as an exact law table, which is H2.</p>
+<p><strong>The routes.</strong> DR-TMLE is the only shipped family that publishes an interval exposed to this
+term. Its status stays <code class="docutils literal notranslate"><span class="pre">influence_curve</span></code> on every route, because a fit cannot tell which case it
+is in, and the interval is valid when both nuisances are consistent at the product rates.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>route</p></th>
+<th class="head"><p>index of the conditioning term</p></th>
+<th class="head"><p>one-wrong interval established when</p></th>
+<th class="head"><p>evidence</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>complete outcome: binary, more arms, strata, fixed weights, clusters, both reductions</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_n</span></code> with the outcome wrong, <code class="docutils literal notranslate"><span class="pre">Q̄_n</span></code> with the mechanism wrong</p></td>
+<td><p>the case table above</p></td>
+<td><p>the registered <a class="reference internal" href="../method-evidence/dr-tmle-one-inconsistent-nuisance.html"><span class="std std-doc">one-inconsistent-nuisance study</span></a>, and the probe log <code class="docutils literal notranslate"><span class="pre">reviews/rm40/drdr_summary.log</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#randomized-trials-with-missing-outcomes">randomized missing outcome</a></p></td>
+<td><p>the product <code class="docutils literal notranslate"><span class="pre">ĝ_A</span> <span class="pre">ĝ_Delta</span></code></p></td>
+<td><p>the product mechanism is known. A known <code class="docutils literal notranslate"><span class="pre">g_A</span></code> alone is not enough</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reviews/rm40/lra_summary.log</span></code>, and the law-M control of the registered study: with <code class="docutils literal notranslate"><span class="pre">g_A</span></code> declared and a slow observation mechanism, an arm-mean bias of −0.53 and −0.54 SD</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#observational-missing-data-the-composite-indicator">composite indicator</a></p></td>
+<td><p>the composite mechanism <code class="docutils literal notranslate"><span class="pre">g_c,a</span></code></p></td>
+<td><p>the case table above, applied arm by arm to <code class="docutils literal notranslate"><span class="pre">(W,</span> <span class="pre">C_a,</span> <span class="pre">C_a</span> <span class="pre">Y)</span></code></p></td>
+<td><p>the complete-outcome probe applies, because this route is the same theorem on a recoded treatment</p></td>
+</tr>
+<tr class="row-odd"><td><p>results computed from a fit on these routes: <code class="docutils literal notranslate"><span class="pre">variable_importance</span></code>, E-values, truncation curves, the full-refit bootstrap</p></td>
+<td><p>inherited from the fit</p></td>
+<td><p>as for the fit</p></td>
+<td><p>none</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="a-data-adaptive-mechanism">
+<h3>A data-adaptive mechanism<a class="headerlink" href="#a-data-adaptive-mechanism" title="Link to this heading">#</a></h3>
+<p>RM40’s pre-declaration probe found a large DR-TMLE bias with a gradient-boosting mechanism and a
+wrong outcome regression on law L. The probe <code class="docutils literal notranslate"><span class="pre">reviews/rm41/probe.py</span></code> finds the cause. Its log is
+<code class="docutils literal notranslate"><span class="pre">reviews/rm41/probe.log</span></code>. It is a probe and not a registered study.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>setting</p></th>
+<th class="head"><p>value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>law</p></td>
+<td><p>law L</p></td>
+</tr>
+<tr class="row-odd"><td><p>outcome regression</p></td>
+<td><p>a logistic GLM on <code class="docutils literal notranslate"><span class="pre">(A,</span> <span class="pre">W1)</span></code>, which is wrong</p></td>
+</tr>
+<tr class="row-even"><td><p>mechanism</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">HistGradientBoostingClassifier</span></code> with 100 iterations, 15 leaves, 20 rows per leaf and no early stopping</p></td>
+</tr>
+<tr class="row-odd"><td><p>reduced learners</p></td>
+<td><p>cubic polynomials in the scalar design</p></td>
+</tr>
+<tr class="row-even"><td><p>fit</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_bounds=(0.01,</span> <span class="pre">0.99)</span></code>, <code class="docutils literal notranslate"><span class="pre">guard=(&quot;Q&quot;,</span> <span class="pre">&quot;g&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">reduction=&quot;univariate&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>size</p></td>
+<td><p>n = 1,000, 4,000 and 16,000, with 200 draws each</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The results apply to this tuning on law L. The probe does not measure other learners or laws.
+Each number below is an ATE bias divided by the Monte Carlo SD of its cell, unless a row names
+another SD. The coverage readings have a Monte Carlo SE of at most 0.035. The independent solver
+keeps only fits whose scores are below 1e-8. At one mechanism fitted on a separate draw, it keeps
+98, 187 and 198 of 200 fits at n = 1,000, 4,000 and 16,000.</p>
+<p><strong>The bias is a property of the method, not of the code.</strong> An independent solver of equations
+(8) to (10) shares no code with <code class="docutils literal notranslate"><span class="pre">cleverly</span></code>. The checks below compare it with <code class="docutils literal notranslate"><span class="pre">DRTMLE</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>check</p></th>
+<th class="head"><p>result at n = 1,000, 4,000 and 16,000</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DRTMLE</span></code> against the independent solver at one mechanism fitted on a separate draw, paired by draw</p></td>
+<td><p>a mean difference of −0.06, −0.06 and −0.07 SD</p></td>
+</tr>
+<tr class="row-odd"><td><p>the two <code class="docutils literal notranslate"><span class="pre">update_order</span></code> values at that mechanism</p></td>
+<td><p>a mean difference of −0.01, −0.02 and −0.06 SD</p></td>
+</tr>
+<tr class="row-even"><td><p>the population limit of the solver at that mechanism, against the bias of the solver on the same draws, both divided by the SD of the solver</p></td>
+<td><p>+1.56, +1.70 and +1.13 SD, against +1.51, +1.66 and +1.03 SD</p></td>
+</tr>
+<tr class="row-odd"><td><p>the independent solver without corrections, against <code class="docutils literal notranslate"><span class="pre">TMLE</span></code></p></td>
+<td><p>equal to 1.7e-12 over 1,800 estimates</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>The bias has two parts.</strong> The first part is in the population limit. The second part comes from
+the rows that the mechanism was fitted on.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>fit</p></th>
+<th class="head"><p>bias at n = 1,000, 4,000 and 16,000</p></th>
+<th class="head"><p>coverage</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DRTMLE</span></code>, <code class="docutils literal notranslate"><span class="pre">cross_fit=True</span></code> (the default)</p></td>
+<td><p>+1.53, +2.01, +1.51</p></td>
+<td><p>0.75, 0.63, 0.81</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DRTMLE</span></code>, <code class="docutils literal notranslate"><span class="pre">cross_fit=False</span></code></p></td>
+<td><p>−1.22, −2.28, −2.50</p></td>
+<td><p>0.75, 0.41, 0.41</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TMLE</span></code>, the same learners, <code class="docutils literal notranslate"><span class="pre">cross_fit=True</span></code></p></td>
+<td><p>+0.42, +0.32, −0.05</p></td>
+<td><p>1.000, 0.995, 0.980</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TMLE</span></code>, the same learners, <code class="docutils literal notranslate"><span class="pre">cross_fit=False</span></code></p></td>
+<td><p>−0.18, +0.24, +0.34</p></td>
+<td><p>0.93, 0.96, 0.98</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Part 1: the reduction conditions on the fitted index.</strong> Write <code class="docutils literal notranslate"><span class="pre">D</span> <span class="pre">=</span> <span class="pre">Q̄_0</span> <span class="pre">−</span> <span class="pre">Q̄</span></code>. Equation (9)
+removes the part of the remainder that is a function of <code class="docutils literal notranslate"><span class="pre">g_n</span></code>, through
+<code class="docutils literal notranslate"><span class="pre">Q_r°</span> <span class="pre">=</span> <span class="pre">E_0[D</span> <span class="pre">|</span> <span class="pre">A</span> <span class="pre">=</span> <span class="pre">1,</span> <span class="pre">g_n(W)]</span></code>. The exact leftover is</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>P_0[(g_0 − g_n)/g_n · (D − Q_r°)] = E_0[ Cov(g_0, D | g_n) / E_0(g_0 | g_n) ]
+</pre></div>
+</div>
+<p>This term is linear in the spread of <code class="docutils literal notranslate"><span class="pre">g_0</span></code> inside the level sets of <code class="docutils literal notranslate"><span class="pre">g_n</span></code>. It is zero under H2.
+The probe splits it into the page’s <code class="docutils literal notranslate"><span class="pre">R_{3,n}</span></code> and <code class="docutils literal notranslate"><span class="pre">R_{4,n}</span></code>. It uses a mechanism fitted on a
+separate draw, so that no row enters its own mechanism.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>cell</p></th>
+<th class="head"><p>term</p></th>
+<th class="head"><p>bias at n = 1,000, 4,000 and 16,000</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Q_r</span></code> fitted on <code class="docutils literal notranslate"><span class="pre">g_0</span></code> instead of <code class="docutils literal notranslate"><span class="pre">g_n</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">R_{3,n}</span></code>: the case-table row for a bias of order <code class="docutils literal notranslate"><span class="pre">r_n</span></code> along <code class="docutils literal notranslate"><span class="pre">F/g_0</span></code></p></td>
+<td><p>+0.66, +0.50, +0.26</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Q_r</span></code> on <code class="docutils literal notranslate"><span class="pre">g_n</span></code> minus <code class="docutils literal notranslate"><span class="pre">Q_r</span></code> on <code class="docutils literal notranslate"><span class="pre">g_0</span></code>, paired by draw, divided by the SD of the in-sample <code class="docutils literal notranslate"><span class="pre">DRTMLE</span></code> fit</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">R_{4,n}</span></code>: <code class="docutils literal notranslate"><span class="pre">Q_r</span></code> converges to a regression on <code class="docutils literal notranslate"><span class="pre">g_n</span></code>, not on <code class="docutils literal notranslate"><span class="pre">g_0</span></code></p></td>
+<td><p>+0.50, +0.95, +0.91</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Q_r</span></code> replaced by its population version on <code class="docutils literal notranslate"><span class="pre">g_n</span></code></p></td>
+<td><p>the fitted error of <code class="docutils literal notranslate"><span class="pre">Q_r</span></code></p></td>
+<td><p>none at n = 4,000 and 16,000: +1.82, +1.78, +1.05 against +1.51, +1.66, +1.03</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>This part is in the population limit at the fitted mechanism. Cross-fitting, nested reductions and
+the update order do not remove it.</p>
+<p><strong>Part 2: the own-row term.</strong> An in-sample mechanism and a mechanism fitted on a separate draw have
+the same law. Their population terms are therefore equal in distribution. The mean paired difference on
+the same rows therefore estimates the mean of the empirical-process term. The table divides it by the SD of
+the in-sample <code class="docutils literal notranslate"><span class="pre">DRTMLE</span></code> fit.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>paired difference</p></th>
+<th class="head"><p>n = 1,000</p></th>
+<th class="head"><p>4,000</p></th>
+<th class="head"><p>16,000</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>own-row term of DR-TMLE</p></td>
+<td><p>−2.30</p></td>
+<td><p>−3.92</p></td>
+<td><p>−4.10</p></td>
+</tr>
+<tr class="row-odd"><td><p>own-row term with <code class="docutils literal notranslate"><span class="pre">Q_r</span></code> fitted on <code class="docutils literal notranslate"><span class="pre">g_0</span></code></p></td>
+<td><p>−1.82</p></td>
+<td><p>−1.60</p></td>
+<td><p>−0.98</p></td>
+</tr>
+<tr class="row-even"><td><p>own-row term of plain TMLE</p></td>
+<td><p>−0.24</p></td>
+<td><p>−0.01</p></td>
+<td><p>+0.34</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>At n = 16,000 most of the own-row term acts through <code class="docutils literal notranslate"><span class="pre">Q_r</span></code> fitted on the in-sample <code class="docutils literal notranslate"><span class="pre">g_n</span></code>. The rest
+acts through the other steps, mainly equation (10).</p>
+<p>In equation (10), <code class="docutils literal notranslate"><span class="pre">g_{r,2}</span></code> regresses <code class="docutils literal notranslate"><span class="pre">(1_a</span> <span class="pre">−</span> <span class="pre">g_n)/g_n</span></code> on <code class="docutils literal notranslate"><span class="pre">Q̄_n</span></code>. A least-squares
+fit with an intercept keeps the mean of its target. The mean of that target is −0.147, −0.062 and
+−0.023 on the training rows, and +0.253, +0.067 and +0.017 on fresh rows. Both means are zero at
+<code class="docutils literal notranslate"><span class="pre">g_0</span></code>. So equation (10) corrects in the wrong direction in sample.</p>
+<p>Theorem 1’s Donsker condition is sufficient for this term to vanish, and a fit cannot check it. The measured term is consistent
+with its failure.</p>
+<p><strong>What this does not show.</strong> Plain TMLE stays within 0.42 SD for the ATE on law L. Its own leftover
+is first order when the outcome regression is wrong, so its interval is not established in this
+case either. On law L its parts nearly cancel. This page does not recommend plain TMLE.</p>
+<p><strong>Why no fix ships.</strong> A reduction on another index is a different estimator, and it needs its own
+proof. No fit can tell which case-table row it is in, so the status stays <code class="docutils literal notranslate"><span class="pre">influence_curve</span></code>, and
+no warning can separate the rows.</p>
+</section>
+<section id="a-parametric-mechanism-makes-the-interval-conservative">
+<h3>A parametric mechanism makes the interval conservative<a class="headerlink" href="#a-parametric-mechanism-makes-the-interval-conservative" title="Link to this heading">#</a></h3>
+<p>Take a logistic maximum-likelihood fit of <code class="docutils literal notranslate"><span class="pre">g</span></code> with the design <code class="docutils literal notranslate"><span class="pre">X</span></code>. Then
+<code class="docutils literal notranslate"><span class="pre">g_n</span> <span class="pre">−</span> <span class="pre">g_0</span> <span class="pre">≈</span> <span class="pre">g_0(1</span> <span class="pre">−</span> <span class="pre">g_0)X'(β_n</span> <span class="pre">−</span> <span class="pre">β_0)</span></code> and <code class="docutils literal notranslate"><span class="pre">β_n</span> <span class="pre">−</span> <span class="pre">β_0</span> <span class="pre">≈</span> <span class="pre">I^(−1)P_n</span> <span class="pre">S</span></code>, with the score
+<code class="docutils literal notranslate"><span class="pre">S</span> <span class="pre">=</span> <span class="pre">X(A</span> <span class="pre">−</span> <span class="pre">g_0)</span></code>. So <code class="docutils literal notranslate"><span class="pre">R_{3,n}</span> <span class="pre">≈</span> <span class="pre">−c'I^(−1)P_n</span> <span class="pre">S</span></code>, with <code class="docutils literal notranslate"><span class="pre">c</span> <span class="pre">=</span> <span class="pre">P_0[F(1</span> <span class="pre">−</span> <span class="pre">g_0)X]</span></code>. In the outcome-wrong
+branch <code class="docutils literal notranslate"><span class="pre">D_Y</span></code> tends to zero, because <code class="docutils literal notranslate"><span class="pre">g_{2,0,r}</span> <span class="pre">=</span> <span class="pre">0</span></code> at <code class="docutils literal notranslate"><span class="pre">g</span> <span class="pre">=</span> <span class="pre">g_0</span></code>. Then:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Cov(D*, S)   = P_0[(1 − g_0)(Q̄_0 − Q̄)X]
+Cov(D_A, S)  = P_0[Q̄_{0,r}(1 − g_0)X]
+Cov(D^{*,#}, S) = c
+</pre></div>
+</div>
+<p>The estimator’s curve is therefore <code class="docutils literal notranslate"><span class="pre">D^{*,#}</span> <span class="pre">−</span> <span class="pre">c'I^(−1)S</span></code>. That is the <code class="docutils literal notranslate"><span class="pre">L_2</span></code> residual of <code class="docutils literal notranslate"><span class="pre">D^{*,#}</span></code>
+after its projection on the score span. Its variance is <code class="docutils literal notranslate"><span class="pre">Var(D^{*,#})</span> <span class="pre">−</span> <span class="pre">c'I^(−1)c</span></code>, and the
+reported variance is <code class="docutils literal notranslate"><span class="pre">Var(D^{*,#})</span></code>. Arm 0 flips both signs, so the ATE curve is again a residual.
+Equation (9) moves <code class="docutils literal notranslate"><span class="pre">g</span></code> along <code class="docutils literal notranslate"><span class="pre">Q_r/g</span></code>, a function of <code class="docutils literal notranslate"><span class="pre">g_n</span></code>, so it adds second-order terms only.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>fact</p></th>
+<th class="head"><p>reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the conservative case does not need a consistent reduction</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D*</span> <span class="pre">−</span> <span class="pre">D_A(Q_r)</span></code> has mean zero at every <code class="docutils literal notranslate"><span class="pre">g</span></code> in the model, for any fixed limit <code class="docutils literal notranslate"><span class="pre">Q_r</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>cross-fitting gives the same projection</p></td>
+<td><p>the fold scores average to the full-sample score: <code class="docutils literal notranslate"><span class="pre">(1/V)</span> <span class="pre">Σ_v</span> <span class="pre">P_{n,−v}</span> <span class="pre">S</span> <span class="pre">=</span> <span class="pre">P_n</span> <span class="pre">S</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>the simultaneous band is conservative too</p></td>
+<td><p>the reported covariance exceeds the true one by a positive semidefinite matrix. A symmetric convex set then has at least its nominal Gaussian probability (Anderson’s inequality)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The steps are standard: a linearization of the maximum-likelihood fit, a fixed-dimension stacked
+equation, and an <code class="docutils literal notranslate"><span class="pre">L_2</span></code> projection. The derivation is this repository’s. In the probe, the
+in-sample SE ratio after the projection is 0.977 to 0.983 at n = 1,000 to 16,000. The
+cross-fitted cell has an SE ratio of 1.231 and a projected SE ratio of 1.047 at R = 400. In the
+registered study, the projected SE ratio is 0.994 in sample and 1.012 cross-fitted.</p>
+</section>
+<section id="the-bivariate-reduction">
+<h3>The bivariate reduction<a class="headerlink" href="#the-bivariate-reduction" title="Link to this heading">#</a></h3>
+<p>The bivariate reduction keeps <code class="docutils literal notranslate"><span class="pre">Q_r</span></code>, so its outcome branch is the one above. Its mechanism branch
+has the same linear structure. Appendix A, in the display of <code class="docutils literal notranslate"><span class="pre">R_{5n}</span></code> for that construction, gives
+<code class="docutils literal notranslate"><span class="pre">R_{5n}</span> <span class="pre">=</span> <span class="pre">−P_0{(g_{0n,r}</span> <span class="pre">−</span> <span class="pre">g_{0,r})/g</span> <span class="pre">·</span> <span class="pre">(Q̄_n</span> <span class="pre">−</span> <span class="pre">Q̄_0)}</span></code>, with <code class="docutils literal notranslate"><span class="pre">g_{0n,r}</span> <span class="pre">=</span> <span class="pre">E_0[A</span> <span class="pre">|</span> <span class="pre">Q̄_n,</span> <span class="pre">Q̄_0,</span> <span class="pre">g]</span></code>.
+That conditioning set includes <code class="docutils literal notranslate"><span class="pre">g</span></code>, so its H1 condition differs from the one above. The H1 column
+above is for the univariate reduction only.</p>
+</section>
+<section id="the-release-claim">
+<h3>The release claim<a class="headerlink" href="#the-release-claim" title="Link to this heading">#</a></h3>
+<p>The interval is valid when both nuisances are consistent at the product rates, under DR-TMLE’s own reduced-regression
+and solve conditions. With one nuisance inconsistent, the two extra equations remove the part of
+the first-order remainder that is a function of the consistent nuisance. The rest, <code class="docutils literal notranslate"><span class="pre">R_{3,n}</span></code> or
+<code class="docutils literal notranslate"><span class="pre">R̃_{5,n}</span></code>, can stay first order.</p>
+<p>The one-wrong interval is valid for a declared known mechanism and
+conservative for a correctly specified parametric mechanism. With the mechanism wrong, the interval is not established, even for a correctly specified parametric outcome regression. It is also valid where the consistent
+estimate keeps the level sets of its truth, or where H1 holds. No fit can check the last two. A
+constructed level-set-breaking error produced a bias that grows with <code class="docutils literal notranslate"><span class="pre">n</span></code> in the registered study.
+On law L, one gradient-boosting mechanism with a wrong outcome regression produced a bias of +1.5
+to +2.0 SD cross-fitted and −1.2 to −2.5 SD in sample
+(<a class="reference internal" href="#a-data-adaptive-mechanism">a data-adaptive mechanism</a>).</p>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="supported-estimands.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Supported estimands</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="targeting.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Targeting and cross-fitting, as implemented</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-objects">The objects</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#theorem-1">Theorem 1</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-known-treatment-mechanism">A known treatment mechanism</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#randomized-trials-with-missing-outcomes">Randomized trials with missing outcomes</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#more-than-two-arms">More than two arms</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#observational-missing-data-the-composite-indicator">Observational missing data: the composite indicator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-sign-of-the-mechanism-correction">The sign of the mechanism correction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#appendix-c-a-correction-that-is-not-needed-costs-nothing">Appendix C: a correction that is not needed costs nothing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-remainder-terms-and-the-rate-conditions">The remainder terms, and the rate conditions</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-conditioning-terms-are-linear-in-one-error">The conditioning terms are linear in one error</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-data-adaptive-mechanism">A data-adaptive mechanism</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-parametric-mechanism-makes-the-interval-conservative">A parametric mechanism makes the interval conservative</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-bivariate-reduction">The bivariate reduction</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-release-claim">The release claim</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/esbraun/cleverly-tmle/edit/main/docs/technical-reference/dr-tmle/theorem.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../../_sources/technical-reference/dr-tmle/theorem.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

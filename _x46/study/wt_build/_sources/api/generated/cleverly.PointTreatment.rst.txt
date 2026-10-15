@@ -1,0 +1,101 @@
+﻿cleverly.PointTreatment
+=======================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: PointTreatment
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: PointTreatment.prepare
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: PointTreatment.cluster
+
+
+
+
+.. autoattribute:: PointTreatment.intermediate
+
+
+
+
+.. autoattribute:: PointTreatment.missingness
+
+
+
+
+.. autoattribute:: PointTreatment.outcome_family
+
+
+
+
+.. autoattribute:: PointTreatment.randomized
+
+
+
+
+.. autoattribute:: PointTreatment.treatment_kind
+
+
+
+
+.. autoattribute:: PointTreatment.treatment_missingness
+
+
+
+
+.. autoattribute:: PointTreatment.treatment_probabilities
+
+
+
+
+.. autoattribute:: PointTreatment.weights
+
+
+
+
+.. autoattribute:: PointTreatment.weights_estimated
+
+
+
+
+.. autoattribute:: PointTreatment.weights_type
+
+
+
+
+.. autoattribute:: PointTreatment.outcome
+
+
+
+
+.. autoattribute:: PointTreatment.treatment
+
+
+
+
+.. autoattribute:: PointTreatment.adjustment
+
+
+
+
+.. autoattribute:: PointTreatment.strata
+
+
+

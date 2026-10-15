@@ -1,0 +1,1350 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Method benchmarking strategy &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'development/method-benchmarking';</script>
+    <script src="../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/development/method-benchmarking.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="Fast tests and validation studies" href="testing-strategy.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pull-requests.html">Pull requests</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="releases.html">Releases</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="release-notes-0.1.3.html">cleverly 0.1.3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-notes-0.1.2.html">cleverly 0.1.2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="example-notebooks.html">Example notebooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release-notes-template.html">Release notes template</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture-invariants.html">Architecture invariants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing-strategy.html">Fast tests and validation studies</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Method benchmarking strategy</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Development reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Method benchmarking strategy</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="method-benchmarking-strategy">
+<h1>Method benchmarking strategy<a class="headerlink" href="#method-benchmarking-strategy" title="Link to this heading">#</a></h1>
+<p>Method benchmarking has two complementary parts: bounded comparisons with an external R
+implementation and independent statistical studies against properties implied by the derivation.
+Neither replaces the package’s exact-law, Gateaux, remainder, identity, and deliberate-mutation
+checks. Use this strategy when adding or changing a method-level row in the
+<a class="reference internal" href="../technical-reference/method-evidence/validation-grid.html"><span class="std std-doc">implementation validation grid</span></a>.</p>
+<section id="begin-with-the-scientific-claim">
+<h2>Begin with the scientific claim<a class="headerlink" href="#begin-with-the-scientific-claim" title="Link to this heading">#</a></h2>
+<p>Record the identified parameter, estimator construction, governing source, supported
+compositions, and inference rule before choosing a comparator. Agreement with an R package is
+acceptance evidence for the claims the comparison covers, as
+<a class="reference internal" href="../architecture-invariants.html#theory-and-comparators"><span class="std std-ref">Theory and comparators</span></a> states.
+<a class="reference internal" href="../roadmap.html#rm42-acceptance-status-and-refusal-reasons"><span class="std std-ref">RM42</span></a> part (e) adds the comparator-backed
+label to the evidence pages. Agreement does not prove that the parameter, influence curve, or
+theorem is correct.</p>
+<p>Give materially different estimators separate evidence rows. Ordinary TMLE, stacked CV-TMLE,
+fold-evaluated CV-TMLE, and fold-specific extensions may share a limit while differing in finite
+samples; one method does not inherit another’s parity or coverage claims.</p>
+</section>
+<section id="reference-implementation-comparisons">
+<h2>Reference implementation comparisons<a class="headerlink" href="#reference-implementation-comparisons" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Pin the runtime base image and packages immutably. Record hashes for the Dockerfile, runner, and
+reference sources in the study manifest.</p></li>
+<li><p>Give both implementations the same realized datasets, covariates, contrasts, nuisance-model
+families, bounds, targeting controls, and interval scale. Declare any setting that cannot be
+matched and exclude only the affected comparison.</p></li>
+<li><p>Supply and assert the exact row-to-fold assignment for cross-fitted methods. A common seed or
+fold count is not enough when splitters or dependency versions differ.</p></li>
+<li><p>Preserve native inference scales, including log-scale risk-ratio and odds-ratio intervals.</p></li>
+<li><p>Record each fitting failure of either implementation, and account for it as
+<a class="reference internal" href="#comparator-fitting-failures">Comparator fitting failures</a> states. The run fails on a
+missing replication that has no record. Do not replace samples or summarize a shorter run
+than the one declared.</p></li>
+<li><p>Resume a reference phase that a killed worker or container stopped. The phase refits only the
+groups without a checkpoint, as the <a class="reference internal" href="testing-strategy.html#resume-a-study-run"><span class="std std-ref">testing strategy</span></a> describes.</p></li>
+<li><p>Retain paired replication-level estimates, standard errors, interval endpoints, truth,
+coverage, initial estimates where exposed, and pairing keys. Require a nonzero targeting
+witness so parity cannot be explained by both implementations returning their initial fits.</p></li>
+</ul>
+<p>Test each implementation against known truth before comparing them. Use predeclared equivalence
+and non-inferiority margins for the paired comparison rather than a null test of exact equality.</p>
+<section id="comparator-fitting-failures">
+<h3>Comparator fitting failures<a class="headerlink" href="#comparator-fitting-failures" title="Link to this heading">#</a></h3>
+<p>The R harness (<code class="docutils literal notranslate"><span class="pre">tests/canonical/study_harness.R</span></code>) runs each comparator call inside
+<code class="docutils literal notranslate"><span class="pre">study_stage</span></code>. An error in that call becomes a failure record, and the run continues. The
+Python phase fits each <code class="docutils literal notranslate"><span class="pre">cleverly</span></code> replicate through <code class="docutils literal notranslate"><span class="pre">fit_replicates</span></code>
+(<code class="docutils literal notranslate"><span class="pre">tests/studies/evidence/replication.py</span></code>), and a recordable error there also becomes a record.
+The driver publishes both sides’ records as <code class="docutils literal notranslate"><span class="pre">failures.csv</span></code> and the accounting as
+<code class="docutils literal notranslate"><span class="pre">failure-accounting.csv</span></code>. Both files exist only when a fit failed.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>rule</p></th>
+<th class="head"><p>statement</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>bound</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">StudyRecord.failure_bound</span></code> declares a bound <code class="docutils literal notranslate"><span class="pre">b</span></code> in [0, 0.05] per implementation. A cell may lose <code class="docutils literal notranslate"><span class="pre">floor(b</span> <span class="pre">*</span> <span class="pre">R)</span></code> replicates. The default is 0</p></td>
+</tr>
+<tr class="row-odd"><td><p>bound 0</p></td>
+<td><p>One failure makes the cell red. Diagnose the red cell, fix a genuine defect, and re-run under a fresh declaration. Otherwise report it</p></td>
+</tr>
+<tr class="row-even"><td><p>raising a bound</p></td>
+<td><p>Declare a bound before the study runs under it. A study whose run has shown failures may not raise its bound</p></td>
+</tr>
+<tr class="row-odd"><td><p>fallback fit</p></td>
+<td><p>Do not replace a failed replicate by a fallback fit or a new sample</p></td>
+</tr>
+<tr class="row-even"><td><p>invalid result</p></td>
+<td><p>A comparator row with a non-finite value, a non-positive standard error, an inverted interval, or a <code class="docutils literal notranslate"><span class="pre">covered</span></code> flag that disagrees with its interval becomes an <code class="docutils literal notranslate"><span class="pre">invalid_result</span></code> record</p></td>
+</tr>
+<tr class="row-odd"><td><p>worst case</p></td>
+<td><p>Each verdict leg must pass under its least favourable candidate fill of the lost values. The bias, coverage, and similarity candidates lie inside the surviving range. The RMSE and coverage-difference legs fill the reference at its best case: the estimate at the truth and the interval covering it. They fill the subject at its worst case: each lost estimate at the surviving estimate farthest from the truth, and each lost interval missing the truth. The calibration leg tries every pair of the two sides’ candidate fills. The range is an assumption, and the accounting records it</p></td>
+</tr>
+<tr class="row-even"><td><p>enumeration</p></td>
+<td><p>The SE-ratio and calibration candidates are a finite set: edge, mean, and root fills. They are not a proof that no other fill is less favourable</p></td>
+</tr>
+<tr class="row-odd"><td><p>routes</p></td>
+<td><p>A paired cell passes by equivalence or by superiority. A route survives when each of its legs passes its worst case. A <code class="docutils literal notranslate"><span class="pre">superior</span></code> cell that keeps only equivalence reads <code class="docutils literal notranslate"><span class="pre">equivalent</span></code>. A cell that keeps no route reads <code class="docutils literal notranslate"><span class="pre">unaccounted</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>pairing</p></td>
+<td><p>A paired cell drops the replicates that either side lost</p></td>
+</tr>
+<tr class="row-odd"><td><p>witness</p></td>
+<td><p>The accounting reports the subject’s mean error on the replicates only the reference lost and on the shared ones. It reports the reference’s mean error on the replicates only the subject lost and on the shared ones. The witness is descriptive. No gate reads it</p></td>
+</tr>
+<tr class="row-even"><td><p>hooks</p></td>
+<td><p>A study hook must define <code class="docutils literal notranslate"><span class="pre">account_failures</span></code>, or its accounting row reads <code class="docutils literal notranslate"><span class="pre">failures</span> <span class="pre">not</span> <span class="pre">accountable</span></code>, which is red. A probe that refits a replication outside <code class="docutils literal notranslate"><span class="pre">study_stage</span></code> stops the run when that refit fails</p></td>
+</tr>
+<tr class="row-odd"><td><p>calibration</p></td>
+<td><p>A group that fails during memory calibration is skipped, and calibration takes the next group of its scenario. When 20 groups of one scenario fail, the run stops as systematic</p></td>
+</tr>
+<tr class="row-even"><td><p>recording off</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CLEVERLY_R_NO_RECORD=1</span></code> turns recording off. Every error in a stage then stops the run, as it did before this rule</p></td>
+</tr>
+<tr class="row-odd"><td><p>subject failures</p></td>
+<td><p>The Python phase records a <code class="docutils literal notranslate"><span class="pre">DataError</span></code>, a <code class="docutils literal notranslate"><span class="pre">LongitudinalError</span></code>, a <code class="docutils literal notranslate"><span class="pre">numpy.linalg.LinAlgError</span></code>, a <code class="docutils literal notranslate"><span class="pre">FloatingPointError</span></code>, a <code class="docutils literal notranslate"><span class="pre">ZeroDivisionError</span></code>, an <code class="docutils literal notranslate"><span class="pre">OverflowError</span></code>, and a plain <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> or <code class="docutils literal notranslate"><span class="pre">RuntimeError</span></code> that <code class="docutils literal notranslate"><span class="pre">numpy</span></code>, <code class="docutils literal notranslate"><span class="pre">scipy</span></code>, <code class="docutils literal notranslate"><span class="pre">sklearn</span></code> or <code class="docutils literal notranslate"><span class="pre">statsmodels</span></code> raised (<code class="docutils literal notranslate"><span class="pre">cleverly.validation._failures</span></code>). Any other error stops the run. An error in the draw stops the run</p></td>
+</tr>
+<tr class="row-even"><td><p>subject rows</p></td>
+<td><p>A subject row that breaks a row rule of the <code class="docutils literal notranslate"><span class="pre">invalid</span> <span class="pre">result</span></code> rule becomes an <code class="docutils literal notranslate"><span class="pre">invalid_result</span></code> record</p></td>
+</tr>
+<tr class="row-odd"><td><p>side bounds</p></td>
+<td><p>Each implementation’s failures count against its own bound. A paired cell is red when either side exceeds its bound</p></td>
+</tr>
+<tr class="row-even"><td><p>paired input</p></td>
+<td><p>A study whose reference input does not need the subject’s fit still writes the sample of a replicate that the subject lost, so the reference fits it. A study whose reference input comes from the subject’s fit writes no such sample. The driver then writes a <code class="docutils literal notranslate"><span class="pre">paired_input_missing</span></code> reference record, which counts against the subject’s bound</p></td>
+</tr>
+<tr class="row-odd"><td><p>Python checkpoints</p></td>
+<td><p>Under the driver, each Python replicate runs in a worker and leaves a checkpoint. A killed worker costs the replicates in flight. Each one runs once more alone, and a second kill stops the run. A <code class="docutils literal notranslate"><span class="pre">MemoryError</span></code> in a worker’s fit is a kill. A <code class="docutils literal notranslate"><span class="pre">MemoryError</span></code> elsewhere in the worker stops the run</p></td>
+</tr>
+<tr class="row-even"><td><p>zEpid</p></td>
+<td><p>The zEpid runner records failures with a copy of the Python rule that adds <code class="docutils literal notranslate"><span class="pre">zepid</span></code> to the libraries. It runs in one container, so the driver’s stored reference result is its resume</p></td>
+</tr>
+<tr class="row-odd"><td><p>property phase</p></td>
+<td><p>The property studies record no failure in this release. An error there stops the run</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The stage covers the comparator call only. These conditions stay fatal and stop the run:</p>
+<ul class="simple">
+<li><p>an error outside a stage, such as a data read or an output write,</p></li>
+<li><p>a <code class="docutils literal notranslate"><span class="pre">study_fatal_error</span></code>, such as a promoted warning,</p></li>
+<li><p>a C stack overflow,</p></li>
+<li><p>the first 20 groups, or Python replicates, of one cell all fail (a cell is one scenario, or the set of scenarios one key spans), and</p></li>
+<li><p>every group, or every Python replicate, of the run fails.</p></li>
+</ul>
+<p>A memory-exhaustion error ends the worker as a kill. The same run then refits that group with
+half the workers.
+A failure message can carry a container path. The record keeps it as written.</p>
+</section>
+<section id="choose-the-comparator-before-you-write-the-runner">
+<h3>Choose the comparator before you write the runner<a class="headerlink" href="#choose-the-comparator-before-you-write-the-runner" title="Link to this heading">#</a></h3>
+<p>Search for every maintained implementation of the parameter. Record what you found. Record why
+you rejected each candidate you did not use. A study that reports no comparator makes a claim
+about the field, and a reader cannot check that claim unless the study names what it examined.
+A study with no comparator is still eligible to register. It records the independent evidence
+that replaces the comparison, as <a class="reference internal" href="../architecture-invariants.html#theory-and-comparators"><span class="std std-ref">Theory and comparators</span></a>
+requires.</p>
+<p>A comparator phase can finish after the method merges. The method merges when its Python phases
+pass with their expected properties. Until the comparator results are registered, the evidence
+page labels the evidence “comparator runs pending”. A later change
+registers the comparator results and fixes each defect that they show.</p>
+<p>Prefer the implementation that the governing source publishes. That implementation reports the
+influence curve the source derives. A separate package that reproduces the point estimate does
+not have to report the same influence curve, and one such package does not.</p>
+<p>Match the comparator’s nuisance specification. Give both implementations the same regression
+family over the same design. An asymmetric pair measures two model choices instead of two
+targeting steps. The asymmetry then fails a calibration comparison for a reason that belongs to
+neither estimator.</p>
+<p>This survey covers the intervention family. Each verdict names the evidence behind it.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>candidate</p></th>
+<th class="head"><p>parameter it reaches</p></th>
+<th class="head"><p>verdict</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> 1.5.4 with R <code class="docutils literal notranslate"><span class="pre">ife</span></code> 0.2.3</p></td>
+<td><p>clustered point-treatment effects, clustered cross-fitted longitudinal regimen effects at equal cluster sizes, deterministic regimes, categorical longitudinal regimes, known stochastic regimes, modified treatment policies</p></td>
+<td><p>Used by point and longitudinal studies. The adapters supply analytic density ratios and exact rowwise folds. The clustered study also supplies identifiers and forms contrasts from joint influence curves. Its longitudinal TMLE fits each fold’s fluctuation on training rows, and <code class="docutils literal notranslate"><span class="pre">cleverly</span></code> fits one pooled fluctuation per node, so each cross-fitted longitudinal paired verdict compares two constructions under the registered margin.</p></td>
+</tr>
+<tr class="row-odd"><td><p>R <code class="docutils literal notranslate"><span class="pre">npcausal</span></code> at <code class="docutils literal notranslate"><span class="pre">56a5ac1</span></code></p></td>
+<td><p>point-treatment effects, counterfactual densities, continuous-treatment curves, and incremental propensity-score interventions</p></td>
+<td><p>Used by the incremental study. Its public estimator list has no deterministic categorical longitudinal regimen.</p></td>
+</tr>
+<tr class="row-even"><td><p>R <code class="docutils literal notranslate"><span class="pre">stremr</span></code></p></td>
+<td><p>static, dynamic, and stochastic longitudinal regimes with categorical exposures</p></td>
+<td><p>Not used for categorical parity. Its required long-form data introduces a second representation, while pinned <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> accepts the study’s node columns directly.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Poulos <code class="docutils literal notranslate"><span class="pre">multi-ltmle</span></code> companion</p></td>
+<td><p>simulation code for longitudinal multi-valued treatment</p></td>
+<td><p>Retained as supporting source provenance. It is a simulation repository, not a versioned package entry point for rowwise paired studies.</p></td>
+</tr>
+<tr class="row-even"><td><p>R <code class="docutils literal notranslate"><span class="pre">imtp</span></code> 0.1.0 at <code class="docutils literal notranslate"><span class="pre">d4b5204</span></code></p></td>
+<td><p>incremental odds curve</p></td>
+<td><p>Rejected. Its influence curve omits that derivative, so it witnesses the point curve and cannot gate inference.</p></td>
+</tr>
+<tr class="row-odd"><td><p>R <code class="docutils literal notranslate"><span class="pre">ltmle</span></code> 1.3-0</p></td>
+<td><p>deterministic point-treatment regimes</p></td>
+<td><p>Available and not used. <code class="docutils literal notranslate"><span class="pre">abar</span></code> accepts a single treatment node, which <code class="docutils literal notranslate"><span class="pre">ltmle_regimen_adapter.R</span></code> already reaches at <code class="docutils literal notranslate"><span class="pre">horizon</span> <span class="pre">=</span> <span class="pre">1</span></code>. One comparator per study is the framework limit today.</p></td>
+</tr>
+<tr class="row-even"><td><p>R <code class="docutils literal notranslate"><span class="pre">txshift</span></code> 0.3.8</p></td>
+<td><p>continuous shift interventions</p></td>
+<td><p>Not used. It estimates the exposure density through a second density path, which requires a separate study rather than serving as a second opinion on this one.</p></td>
+</tr>
+<tr class="row-odd"><td><p>R <code class="docutils literal notranslate"><span class="pre">tmle3</span></code> at <code class="docutils literal notranslate"><span class="pre">ed72f8a</span></code></p></td>
+<td><p>static and dynamic point-treatment regimes</p></td>
+<td><p>Rejected for stochastic regimes. <code class="docutils literal notranslate"><span class="pre">Param_TSM</span></code> evaluates a counterfactual at one treatment value and does not integrate over a declared density.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The point-treatment survival survey covers one baseline treatment and an event over visits.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>candidate</p></th>
+<th class="head"><p>parameter it reaches</p></th>
+<th class="head"><p>verdict</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>R <code class="docutils literal notranslate"><span class="pre">survtmle</span></code> 1.1.1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">method=&quot;mean&quot;</span></code>: the iterated-mean TMLE of the cumulative incidence of Benkeser, Carone and Gilbert (2018), for two arms and competing causes</p></td>
+<td><p>Used by <code class="docutils literal notranslate"><span class="pre">point-treatment-survival</span></code>. It is the governing source’s own implementation. It refuses more than two arms and has no RMST, so those are property cells. Its fluctuation fits one logistic coefficient per arm’s clever covariate, which separates by arm, and this package fluctuates each node’s intercept</p></td>
+</tr>
+<tr class="row-odd"><td><p>R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> 1.5.4</p></td>
+<td><p>survival with a baseline treatment, a known policy or a modified treatment policy</p></td>
+<td><p>Used by <code class="docutils literal notranslate"><span class="pre">point-treatment-survival-policies</span></code> with K copied treatment columns and the identity policy after node 1. With <code class="docutils literal notranslate"><span class="pre">trt</span></code> of length one it evaluates every node’s regression at the shifted treatment, which applies a policy that is not idempotent once per node, a different estimand</p></td>
+</tr>
+<tr class="row-even"><td><p>R <code class="docutils literal notranslate"><span class="pre">tmle3</span></code> at <code class="docutils literal notranslate"><span class="pre">ed72f8a</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tmle_survival</span></code>: a whole-curve hazard fluctuation on <code class="docutils literal notranslate"><span class="pre">k_grid</span> <span class="pre">&lt;-</span> <span class="pre">1:max(T_tilde)</span></code>, binary treatment</p></td>
+<td><p>Not used. It belongs to the hazard-based targeting of <a class="reference internal" href="../roadmap.html#x14-hazard-based-and-monotone-survival-curves"><span class="std std-ref">X14</span></a>, whose pairing must pass the same grid</p></td>
+</tr>
+<tr class="row-odd"><td><p>MOSS, <code class="docutils literal notranslate"><span class="pre">concrete</span></code></p></td>
+<td><p>monotone and continuous-time survival</p></td>
+<td><p>Not used. They belong to X14 and to continuous-time intensities</p></td>
+</tr>
+<tr class="row-even"><td><p>R <code class="docutils literal notranslate"><span class="pre">ltmle</span></code> 1.3-0</p></td>
+<td><p>a point treatment with survival nodes</p></td>
+<td><p>Not used. It adds no witness that <code class="docutils literal notranslate"><span class="pre">survtmle</span></code> does not, for one comparator per study</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The cluster survey records how each pinned comparator aggregates a clustered curve. At unequal
+cluster sizes the cluster sum is the delta-method variance of the row mean, and the cluster mean
+is a different variance (<a class="reference internal" href="../references.html#grouped-folds-and-clustered-cross-fitting"><span class="std std-ref">references</span></a>
+gives the source locators).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>candidate</p></th>
+<th class="head"><p>aggregation</p></th>
+<th class="head"><p>verdict</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>R <code class="docutils literal notranslate"><span class="pre">ltmle</span></code> 1.3-0</p></td>
+<td><p>the cluster sum, <span class="math notranslate nohighlight">\(t\)</span> with <span class="math notranslate nohighlight">\(J-1\)</span> degrees of freedom below 100 clusters</p></td>
+<td><p>Used by <code class="docutils literal notranslate"><span class="pre">clustered-few-cluster-tmle</span></code> in sample. Its point and standard error pair with this package. Its interval uses <span class="math notranslate nohighlight">\(J-1\)</span> degrees of freedom and this package uses <span class="math notranslate nohighlight">\(J-2\)</span>, a declared difference</p></td>
+</tr>
+<tr class="row-odd"><td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> 2.1.1</p></td>
+<td><p>the cluster mean, normal reference</p></td>
+<td><p>Not used at unequal sizes. Its variance is a different quantity there</p></td>
+</tr>
+<tr class="row-even"><td><p>R <code class="docutils literal notranslate"><span class="pre">tmle3</span></code> at <code class="docutils literal notranslate"><span class="pre">ed72f8a</span></code></p></td>
+<td><p>the cluster mean, normal reference</p></td>
+<td><p>Not used at unequal sizes, for the same reason</p></td>
+</tr>
+<tr class="row-odd"><td><p>R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> 1.5.4 with R <code class="docutils literal notranslate"><span class="pre">ife</span></code> 0.2.3</p></td>
+<td><p>the cluster mean, normal reference</p></td>
+<td><p>Used by <code class="docutils literal notranslate"><span class="pre">clustered-tmle</span></code> at equal sizes only, where the two aggregations agree</p></td>
+</tr>
+<tr class="row-even"><td><p>R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> 1.1.2 at <code class="docutils literal notranslate"><span class="pre">538a3a2</span></code></p></td>
+<td><p>no cluster argument</p></td>
+<td><p>Not applicable</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The missing-outcome survey is separate because the response mechanism changes the observed-data
+likelihood and the comparator boundary.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>candidate</p></th>
+<th class="head"><p>parameter it reaches</p></th>
+<th class="head"><p>verdict</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> 2.1.1</p></td>
+<td><p>ordinary point-treatment TMLE with MAR outcomes</p></td>
+<td><p>Used for the observational arm-indexed row. It accepts separate treatment and response nuisance predictions and reports arm means and their contrast.</p></td>
+</tr>
+<tr class="row-odd"><td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> 2.1.1 population-mean path</p></td>
+<td><p>missing-outcome natural-course mean</p></td>
+<td><p>Used for the stacked natural-course row, conditional on supplied stitched outcome and response predictions. Used for both laws of the ordinary natural-course row, conditional on the supplied in-sample predictions. A continuous fit plants the two <code class="docutils literal notranslate"><span class="pre">q_bounds</span></code> on two <code class="docutils literal notranslate"><span class="pre">Delta</span> <span class="pre">=</span> <span class="pre">0</span></code> rows, and a committed probe checks that workaround on every continuous replication. Neither row compares nuisance training, and the stacked row does not compare fold generation.</p></td>
+</tr>
+<tr class="row-even"><td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> 2.1.1 two-arm and population-mean paths</p></td>
+<td><p>stacked arm-indexed missing-outcome means and contrasts</p></td>
+<td><p>Used for the stacked arm-indexed row, conditional on supplied stitched outcome, treatment, and response predictions. L1 and L2 use the two-arm path. L3 and L4 run the population-mean path once for each arm, and the runner builds the joint covariance from the per-arm curves. A continuous fit plants the two <code class="docutils literal notranslate"><span class="pre">q_bounds</span></code> on two <code class="docutils literal notranslate"><span class="pre">Delta</span> <span class="pre">=</span> <span class="pre">0</span></code> rows, because R takes the scale from every non-<code class="docutils literal notranslate"><span class="pre">NA</span></code> outcome, and a committed probe checks that workaround.</p></td>
+</tr>
+<tr class="row-odd"><td><p>R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> 1.1.2 at <code class="docutils literal notranslate"><span class="pre">538a3a2</span></code></p></td>
+<td><p>corrected randomized point-treatment means with missing outcomes</p></td>
+<td><p>Used only in the both-correct limit. Its <code class="docutils literal notranslate"><span class="pre">gn</span></code> is the joint treatment-response mechanism, so it cannot witness <code class="docutils literal notranslate"><span class="pre">cleverly</span></code>’s separate five-reduction cycle or either component-specific drift direction.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The fixed-weight survey is separate because observation weights change the target law and every
+estimation stage.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>candidate</p></th>
+<th class="head"><p>weighted construction it reaches</p></th>
+<th class="head"><p>verdict</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> 2.1.1</p></td>
+<td><p>ordinary point-treatment TMLE through <code class="docutils literal notranslate"><span class="pre">obsWeights=</span></code></p></td>
+<td><p>Used by both weighted point-treatment rows. The fixed-nuisance runner supplies the same weights and exact predictions to both implementations. The learned-nuisance runner fits matching weighted main-effects Gaussian and binomial GLMs. In the fixed-nuisance row, R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> reports a marginal log-odds-ratio standard error below the exact bound. That comparison therefore witnesses the point estimate rather than the inference. The learned-nuisance row reports two arm means and their difference, and no ratio.</p></td>
+</tr>
+<tr class="row-odd"><td><p>R <code class="docutils literal notranslate"><span class="pre">ltmle</span></code> 1.3-0</p></td>
+<td><p>ordinary weighted longitudinal TMLE through <code class="docutils literal notranslate"><span class="pre">observation.weights=</span></code></p></td>
+<td><p>Used by the registered ordinary weighted longitudinal reporting study. Its sequential data layout adds no witness to the point-treatment row.</p></td>
+</tr>
+<tr class="row-even"><td><p>R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> 1.5.4</p></td>
+<td><p>cross-fitted weighted longitudinal TMLE through <code class="docutils literal notranslate"><span class="pre">weights</span></code></p></td>
+<td><p>Used by the registered cross-fitted weighted longitudinal reporting study. It is not ordinary point-treatment TMLE.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The cross-fitting survey is separate because the question is how an implementation aggregates over
+folds, not which parameter it reaches. Every candidate below describes itself as cross-fitted or
+cross-validated, and the candidates do not agree on what that means. Read the aggregation line in
+the source before you accept one.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>candidate</p></th>
+<th class="head"><p>how it aggregates over folds</p></th>
+<th class="head"><p>verdict</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>R <code class="docutils literal notranslate"><span class="pre">tmle3</span></code> at <code class="docutils literal notranslate"><span class="pre">ed72f8a</span></code></p></td>
+<td><p>stacks the validation rows, targets once, and evaluates on the whole sample</p></td>
+<td><p>Used by the stacked CV-TMLE row. It is not the fold-evaluated construction.</p></td>
+</tr>
+<tr class="row-odd"><td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> 2.1.1 population-mean path</p></td>
+<td><p>accepts stitched out-of-fold outcome and response predictions, targets once, and evaluates on the whole sample</p></td>
+<td><p>Used by the stacked missing-outcome natural-course row and, once for each arm, by the stacked arm-indexed row. Each comparison is conditional on the supplied predictions.</p></td>
+</tr>
+<tr class="row-even"><td><p>R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> 1.1.2</p></td>
+<td><p>pools the out-of-fold predictions and forms one estimate on the whole sample</p></td>
+<td><p>Rejected for the fold-evaluated row.</p></td>
+</tr>
+<tr class="row-odd"><td><p>R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> 1.5.4</p></td>
+<td><p>takes <code class="docutils literal notranslate"><span class="pre">weighted.mean</span></code> of the pooled shifted regression column. Its TMLE fits each fold’s fluctuation on that fold’s training rows. After upstream commit <code class="docutils literal notranslate"><span class="pre">9996b04</span></code>, it fits the fluctuation on validation rows. Neither version fits the pooled fluctuation of Section 5.2 of Díaz, Williams, Hoffman and Schenck (2023)</p></td>
+<td><p>Rejected for the fold-evaluated row. Used elsewhere for its intervention family.</p></td>
+</tr>
+<tr class="row-even"><td><p>R <code class="docutils literal notranslate"><span class="pre">medoutcon</span></code> at <code class="docutils literal notranslate"><span class="pre">nhejazi/medoutcon</span></code></p></td>
+<td><p>binds the per-fold results, then targets over the pooled validation rows</p></td>
+<td><p>Rejected. Its estimand is a mediation effect, and its aggregation is pooled.</p></td>
+</tr>
+<tr class="row-odd"><td><p>R <code class="docutils literal notranslate"><span class="pre">npcausal</span></code> at <code class="docutils literal notranslate"><span class="pre">56a5ac1</span></code></p></td>
+<td><p>averages the influence-function values over all rows</p></td>
+<td><p>Rejected. It is a one-step AIPW estimator, and its aggregation is pooled.</p></td>
+</tr>
+<tr class="row-even"><td><p>Julia <code class="docutils literal notranslate"><span class="pre">TMLE.jl</span></code> v0.20.4</p></td>
+<td><p>takes the mean of the counterfactual aggregate over all rows, after one fluctuation</p></td>
+<td><p>Rejected for the fold-evaluated row. The multi-arm selector survey below also rejects it as a canonical comparator.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Python <code class="docutils literal notranslate"><span class="pre">zEpid</span></code> 0.9.1 at <a class="reference external" href="https://github.com/pzivich/zEpid/blob/16a0f96f8b2c65df8715085801f21757d1478e1e/zepid/causal/doublyrobust/crossfit.py#L976-L1048"><code class="docutils literal notranslate"><span class="pre">16a0f96</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SingleCrossfitTMLE</span></code> targets separately by validation split, then takes the mean over the stacked targeted rows, which size-weights the folds. It uses a within-fold sample variance with <code class="docutils literal notranslate"><span class="pre">ddof=1</span></code>; <code class="docutils literal notranslate"><span class="pre">cleverly</span></code> uses an equal <span class="math notranslate nohighlight">\(1/V\)</span> fold average and the raw influence-curve second moment instead</p></td>
+<td><p>Used by the fold-targeted CV-TMLE row at two equal folds and one partition. The two point-estimate weightings coincide only at these equal sizes. At two folds, each nuisance training split is the complete validation-fold complement. It also corroborates repeated-report aggregation, but it does not compare with the stacked pooled update.</p></td>
+</tr>
+<tr class="row-even"><td><p>R <code class="docutils literal notranslate"><span class="pre">Crossfit</span></code> at <code class="docutils literal notranslate"><span class="pre">momenulhaque/Crossfit</span></code></p></td>
+<td><p>takes the median of the split estimates under a double cross-fit</p></td>
+<td><p>Rejected. Double cross-fitting fits each nuisance on a separate split, which is a different estimator.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Chernozhukov et al. (2018), Definition 3.3 and equation (3.14)</p></td>
+<td><p>explicitly define median aggregation for fixed repeated partitions with within-partition variance plus squared split displacement</p></td>
+<td><p>Governing source for the median reporting rule and fixed-repeat first-order validity. It does not make the DML score a TMLE or establish full-method numerical parity.</p></td>
+</tr>
+<tr class="row-even"><td><p>current R and Python <code class="docutils literal notranslate"><span class="pre">DoubleML</span></code></p></td>
+<td><p>uses median aggregation with a between-partition dispersion adjustment</p></td>
+<td><p>Further corroboration for the reporting rule, but rejected as a comparator because it is DML rather than a targeted estimator and does not expose <code class="docutils literal notranslate"><span class="pre">cleverly</span></code>’s stacked update.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The multi-arm collaborative survey is separate because the selector, not the parameter, is what a
+comparator has to reach.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>candidate</p></th>
+<th class="head"><p>selector it reaches</p></th>
+<th class="head"><p>verdict</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>R <code class="docutils literal notranslate"><span class="pre">ctmle</span></code> 0.1.2</p></td>
+<td><p>greedy and pre-ordered selectors for a binary treatment</p></td>
+<td><p>Rejected. <code class="docutils literal notranslate"><span class="pre">ctmleDiscrete</span></code> and <code class="docutils literal notranslate"><span class="pre">ctmleGeneral</span></code> both document the treatment as a binary indicator.</p></td>
+</tr>
+<tr class="row-odd"><td><p>R <code class="docutils literal notranslate"><span class="pre">ctmle</span></code> 0.1.2 through <code class="docutils literal notranslate"><span class="pre">ctmleGeneral</span></code>, one arm against the rest</p></td>
+<td><p>greedy and pre-ordered selectors on <code class="docutils literal notranslate"><span class="pre">1{A</span> <span class="pre">=</span> <span class="pre">a}</span></code></p></td>
+<td><p>Rejected, and not because the parameter differs. An arm mean under the indicator is the same parameter. Per-arm selection is a different mechanism from this package’s joint multiclass selection, and the return value carries no influence curve, so a contrast would have no covariance.</p></td>
+</tr>
+<tr class="row-even"><td><p>archived R <code class="docutils literal notranslate"><span class="pre">ctmle3</span></code> at <code class="docutils literal notranslate"><span class="pre">a4ea77b</span></code></p></td>
+<td><p>the outcome-adaptive treatment model</p></td>
+<td><p>Used by the outcome-adaptive rows. It ships no greedy, ordered, or discrete selector.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Julia <a class="reference external" href="https://doi.org/10.21105/joss.08446"><code class="docutils literal notranslate"><span class="pre">TMLE.jl</span></code> v0.20.4</a></p></td>
+<td><p>componentwise <code class="docutils literal notranslate"><span class="pre">GreedyStrategy</span></code> and dynamic <code class="docutils literal notranslate"><span class="pre">AdaptiveCorrelationStrategy</span></code> paths</p></td>
+<td><p>Rejected as a canonical comparator and not planned as a roadmap priority. Its <a class="reference external" href="https://github.com/TARGENE/TMLE.jl/blob/dacc908df9addb174e24d4a7ec61a9a26ad46914/src/estimators.jl#L294-L306"><code class="docutils literal notranslate"><span class="pre">JointEstimand</span></code> method</a> fits each requested component separately. The <a class="reference external" href="https://github.com/TARGENE/TMLE.jl/blob/dacc908df9addb174e24d4a7ec61a9a26ad46914/src/counterfactual_mean_based/covariate_based_strategies.jl#L46-L92">adaptive strategy</a> reorders covariates from the latest targeted residual. That differs from the fixed published preorder that <code class="docutils literal notranslate"><span class="pre">cleverly</span></code> uses. It has no native ratio target, so ratios require composition across separately selected components. The survey found no published multi-arm selector-aware theorem for either construction. The v0.20.4 <a class="reference external" href="https://github.com/TARGENE/TMLE.jl/blob/dacc908df9addb174e24d4a7ec61a9a26ad46914/src/counterfactual_mean_based/collaborative_template.jl#L195-L220">candidate fluctuation</a> receives the complete data. Its <a class="reference external" href="https://github.com/TARGENE/TMLE.jl/blob/dacc908df9addb174e24d4a7ec61a9a26ad46914/src/counterfactual_mean_based/collaborative_template.jl#L290-L314">held-out loss</a> is evaluated afterward, so the implementation is not suitable for a numerical comparison without a fold audit.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="multi-arm-selector-recommendation">
+<h3>Multi-arm selector recommendation<a class="headerlink" href="#multi-arm-selector-recommendation" title="Link to this heading">#</a></h3>
+<p>Keep the shipped joint selector. Do not replace it with the componentwise <code class="docutils literal notranslate"><span class="pre">TMLE.jl</span></code> path.
+The library review records the alternative and its limitations; implementing it is not a current
+priority and it is not tracked on the roadmap.</p>
+<p><a class="reference external" href="https://doi.org/10.2202/1557-4679.1181">van der Laan and Gruber (2010)</a> derive greedy
+collaborative selection for one target parameter. <a class="reference external" href="https://doi.org/10.1177/0962280217729845">Ju et al.
+(2019)</a> develop the scalable pre-ordered approach.
+Neither paper supplies a theorem for separately selected multi-arm components and their contrast
+covariance. The <a class="reference external" href="https://doi.org/10.21105/joss.08446"><code class="docutils literal notranslate"><span class="pre">TMLE.jl</span></code> JOSS paper</a> documents the software,
+but it does not add that theorem.</p>
+<p>Two limits of the framework shape these tables. A study record names one <code class="docutils literal notranslate"><span class="pre">reference</span></code>, so a second
+comparator needs a second registered study. A comparator that fits its own nuisances also fixes
+the specification the subject must match.</p>
+</section>
+</section>
+<section id="independent-statistical-evidence">
+<h2>Independent statistical evidence<a class="headerlink" href="#independent-statistical-evidence" title="Link to this heading">#</a></h2>
+<p>Each property cell declares an exact-truth law, fixed estimator configuration, replication budget,
+margin, and seed rule before the full run. Size the budget against the binding confidence bound,
+not the most favorable point estimate.</p>
+<p>Primary replications use the study record’s <code class="docutils literal notranslate"><span class="pre">replicate_seed</span></code>; property cells use fixed shared
+seeds so methods see identical draws and paired controls merge by replication index. Resampling
+uses independently labelled <code class="docutils literal notranslate"><span class="pre">stream_seed</span></code> streams rather than adjacent integer offsets.</p>
+<p>Use interval-shaped verdicts: bias intervals must fit inside a practical equivalence margin,
+coverage lower bounds must clear a validity floor, and one-sided type-I bounds must rule out
+material over-rejection. Positive claims need a control that makes the same instrument fail:</p>
+<ul class="simple">
+<li><p>double robustness includes a both-wrong nuisance control;</p></li>
+<li><p>type-I error includes a nonzero-effect power control;</p></li>
+<li><p>coverage or standard-error calibration includes deliberately invalid inference; and</p></li>
+<li><p>convergence uses at least three sample sizes and excludes a predeclared slower rate.</p></li>
+</ul>
+<p>Repeated-sampling, large-sample, and flexible-learner claims belong in a registered study and its
+committed artifacts. Documentation examples never count as statistical evidence.</p>
+<section id="a-truth-that-varies-by-replication">
+<h3>A truth that varies by replication<a class="headerlink" href="#a-truth-that-varies-by-replication" title="Link to this heading">#</a></h3>
+<p>Set <code class="docutils literal notranslate"><span class="pre">truth_varies_by_replicate=True</span></code> on a <code class="docutils literal notranslate"><span class="pre">StudyRecord</span></code> when the target is a data-adaptive
+parameter. The value of the rules that each training fold learns is an example: each replication
+has its own truth. The spread of the estimate then differs from the spread of the error, so every
+statistic must read the error. The flag defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code>. Every other record keeps its
+arithmetic byte for byte, because subtracting a constant truth moves the last bits.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>statistic</p></th>
+<th class="head"><p>a record with one truth</p></th>
+<th class="head"><p>a record that sets the flag</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>schema check of the truth</p></td>
+<td><p>constant within <code class="docutils literal notranslate"><span class="pre">TRUTH_TOLERANCE</span></code></p></td>
+<td><p>finite on every row. <code class="docutils literal notranslate"><span class="pre">covered</span></code> is checked against the row’s own truth</p></td>
+</tr>
+<tr class="row-odd"><td><p>inference scale</p></td>
+<td><p>any declared scale</p></td>
+<td><p>the level scale only</p></td>
+</tr>
+<tr class="row-even"><td><p>bias, its interval, and the standardized bias</p></td>
+<td><p>the mean estimate minus the truth, over the SD of the estimate</p></td>
+<td><p>the mean error, over the SD of the error</p></td>
+</tr>
+<tr class="row-odd"><td><p>empirical SE, RMSE, SE ratio and its bootstrap</p></td>
+<td><p>from the estimates</p></td>
+<td><p>from the errors. The bootstrap resamples the error and the SE together</p></td>
+</tr>
+<tr class="row-even"><td><p>the empirical efficiency ratio and the root-n <code class="docutils literal notranslate"><span class="pre">spread</span></code> slope</p></td>
+<td><p>the SD of the estimate</p></td>
+<td><p>the SD of the error</p></td>
+</tr>
+<tr class="row-odd"><td><p>paired displacement</p></td>
+<td><p>on the estimates</p></td>
+<td><p>on the errors. Each arm subtracts its own truth</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">summary.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">properties.csv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">truth</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">truth</span></code> holds the mean truth, beside <code class="docutils literal notranslate"><span class="pre">truth_min</span></code> and <code class="docutils literal notranslate"><span class="pre">truth_max</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Such a record cannot declare a reference, because the paired comparison reads one truth per cell.
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_per_replicate_truth.py</span></code> holds the witnesses. The learned-rule studies set the
+flag.</p>
+</section>
+</section>
+<section id="registration-and-acceptance">
+<h2>Registration and acceptance<a class="headerlink" href="#registration-and-acceptance" title="Link to this heading">#</a></h2>
+<p>Register the scenarios, estimands, sample size, replication count, margins, runner and property
+modules, expected cells, artifact directory, document anchor, and every result-determining module.
+A study without an external comparator records a valid empty equivalence artifact rather than a
+surrogate reference.</p>
+<p>The manifest must record a hash under <code class="docutils literal notranslate"><span class="pre">study_module_sha256</span></code> for every study-specific module. List
+each one in the <code class="docutils literal notranslate"><span class="pre">StudyRecord</span></code> <code class="docutils literal notranslate"><span class="pre">modules</span></code> field, which supplies that list.
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_study_provenance.py</span></code> checks the manifest against the rule below.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>rule</p></th>
+<th class="head"><p>detail</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>which modules count</p></td>
+<td><p>every <code class="docutils literal notranslate"><span class="pre">tests</span></code> module that the runner module or the properties module imports, directly or transitively within <code class="docutils literal notranslate"><span class="pre">tests/</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>which imports count</p></td>
+<td><p>every import in a file, including an import inside a function and a relative import. The test reads imports with <code class="docutils literal notranslate"><span class="pre">ast</span></code> and imports no study module</p></td>
+</tr>
+<tr class="row-even"><td><p>what is excluded</p></td>
+<td><p>the shared framework under <code class="docutils literal notranslate"><span class="pre">tests/studies/evidence/</span></code> and <code class="docutils literal notranslate"><span class="pre">tests/parallel.py</span></code>. The walk does not follow imports inside them. Some framework modules feed results, for example <code class="docutils literal notranslate"><span class="pre">pairing.py</span></code>, but the rule still excludes them. A package <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> is never required</p></td>
+</tr>
+<tr class="row-odd"><td><p>older gaps</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">KNOWN_GAPS</span></code> in the test file lists them. The test fails when a listed gap is repaired but still listed, so the list can only shrink</p></td>
+</tr>
+<tr class="row-even"><td><p>gaps from a result-neutral refactor</p></td>
+<td><p>the table with the <code class="docutils literal notranslate"><span class="pre">study</span></code>, <code class="docutils literal notranslate"><span class="pre">source</span></code>, and <code class="docutils literal notranslate"><span class="pre">judgement</span></code> columns in <code class="docutils literal notranslate"><span class="pre">provenance-revisions.md</span></code> declares them. The test fails when a declared module is no longer a gap</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The test names both routes when it finds a new gap. Choose the route by the kind of change.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>change</p></th>
+<th class="head"><p>action</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>result-determining</p></td>
+<td><p>Add the module to the <code class="docutils literal notranslate"><span class="pre">StudyRecord</span></code> <code class="docutils literal notranslate"><span class="pre">modules</span></code> field and regenerate the study. The manifest list must equal the <code class="docutils literal notranslate"><span class="pre">modules</span></code> field, so name the module in both</p></td>
+</tr>
+<tr class="row-odd"><td><p>result-neutral, for example a helper moved into a new module</p></td>
+<td><p>Declare the study slug and the module path in <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/provenance-revisions.md"><code class="docutils literal notranslate"><span class="pre">tests/canonical/provenance-revisions.md</span></code></a>. Do not add a hash, because the new bytes never ran</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A gap leaves <code class="docutils literal notranslate"><span class="pre">KNOWN_GAPS</span></code> in one of two ways. Regenerate the study, or record the hash of a file
+that git shows unchanged since the run and declare it in the same ledger. A declared gap leaves
+the ledger when you regenerate the study.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">publication_policy=&quot;reporting&quot;</span></code> when a red scientific result is part of the declared
+evidence. This policy writes failed statistical verdicts. It does not permit an unrecorded missing
+replication, invalid schemas, non-finite estimates, or incomplete provenance. Existing studies use
+<code class="docutils literal notranslate"><span class="pre">publication_policy=&quot;gated&quot;</span></code> unless they declare otherwise.</p>
+<p>Published studies retain <code class="docutils literal notranslate"><span class="pre">replicates.csv.gz</span></code>, <code class="docutils literal notranslate"><span class="pre">property-replicates.csv.gz</span></code>, <code class="docutils literal notranslate"><span class="pre">summary.csv</span></code>,
+<code class="docutils literal notranslate"><span class="pre">performance-tests.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">equivalence.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">properties.csv</span></code>, and a provenance- and hash-complete
+<code class="docutils literal notranslate"><span class="pre">manifest.json</span></code>. A run with a recorded comparator failure also retains <code class="docutils literal notranslate"><span class="pre">failures.csv</span></code> and
+<code class="docutils literal notranslate"><span class="pre">failure-accounting.csv</span></code>. Run a disposable smoke study first, then the declared study without permitting
+failed replications. The <a class="reference internal" href="#red-cells">red cells</a> section states what may change after a result.</p>
+<p>A regeneration owns its declared core budget. Do not run the Python and R full-core phases concurrently. Do not run the fast tests
+beside a study regeneration. Documentation quotes measured values through
+<code class="docutils literal notranslate"><span class="pre">tests/studies/evidence/claims.py</span></code> so tests can check them against the artifacts.</p>
+<p>Every evidence row states what it does not cover, including relevant outcome and treatment types,
+missingness, weights, clusters, fold repeats, learner class, truncation, interval type, and
+unsupported estimands. Validate changes with the complete fast suite and every registered study
+whose evaluated path a result-determining change can affect. Record each selected study and its
+regeneration command in the pull request.</p>
+</section>
+<section id="red-cells">
+<h2>Red cells<a class="headerlink" href="#red-cells" title="Link to this heading">#</a></h2>
+<p>Diagnose every red cell before you route it. The table gives the route for each diagnosis.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>diagnosis</p></th>
+<th class="head"><p>route</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>a genuine problem: an algorithm defect, an inconsistent estimator, or a test or design bug that makes the cell measure the wrong thing</p></td>
+<td><p>fix the code or the test. Then re-run under a fresh declaration commit that states what changed and why. This is allowed after a verdict</p></td>
+</tr>
+<tr class="row-odd"><td><p>no defect, such as a finite-sample limit</p></td>
+<td><p>publish the cell red under <code class="docutils literal notranslate"><span class="pre">reporting</span></code>, with an owner row. Declare the route before the repeat run</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Never game a test. A change whose effect is to make a test less meaningful or easier to pass is
+refused, before or after a verdict. Examples are moving a margin, adding replications to cross a
+bound, weakening the law, dropping or relabelling a cell, and substituting an oracle.</p>
+</section>
+<section id="what-makes-a-study-stale">
+<h2>What makes a study stale<a class="headerlink" href="#what-makes-a-study-stale" title="Link to this heading">#</a></h2>
+<p>A study’s artifacts are evidence about one run. The <code class="docutils literal notranslate"><span class="pre">manifest.json</span></code> records three groups of
+hashes, and each group answers a different question.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>hash group</p></th>
+<th class="head"><p>what it covers</p></th>
+<th class="head"><p>what the fast tier does</p></th>
+<th class="head"><p>what a difference means</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sha256</span></code></p></td>
+<td><p>every published artifact</p></td>
+<td><p>refuses every difference</p></td>
+<td><p>an artifact differs from the bytes its manifest records</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reference_sha256</span></code></p></td>
+<td><p>Dockerfiles, R runners, shared R harnesses</p></td>
+<td><p>refuses an undeclared difference</p></td>
+<td><p>the comparator’s source moved after the run</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">study_module_sha256</span></code></p></td>
+<td><p>the Python modules the record names</p></td>
+<td><p>checks that the list is complete, and gates no hash</p></td>
+<td><p>a Python source moved after the run</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Ask one question of any change to a hashed source. Does it change what the study computes?</p>
+<p>A <strong>result-determining</strong> change makes the affected evidence stale. Regenerate that evidence under the
+<a class="reference internal" href="testing-strategy.html#targeted-reruns"><span class="std std-ref">testing strategy</span></a>. Laws, margins, cells, seeds, learners,
+estimator arguments, the published schema, and package pins are all result-determining.</p>
+<p>A <strong>result-neutral</strong> change does not. A rename, a comment, a type annotation, an extracted helper,
+and a script moved from an image into a mount are all result-neutral. A regeneration would spend
+hours to write identical bytes.</p>
+<p>No tool separates the two, so each hash group takes its own position.</p>
+<p>The published artifacts are the evidence itself. A difference from their recorded hashes fails.
+An approved regeneration records the hashes of its new artifacts. A targeted record also retains every baseline hash.</p>
+<p>Python module hashes are not gated. Selective regeneration keeps the artifacts honest, and a hash gate
+would mean regenerating twenty studies for a docstring. Refactor the shared machinery in
+<code class="docutils literal notranslate"><span class="pre">tests/studies/evidence/</span></code> freely. Regenerate only the studies whose results the change moves. A
+wrong result-neutral judgment appears as a changed artifact at the next required regeneration.</p>
+<p>Reference sources sit between the two. They are gated, because a pinned container is the one input
+a reader cannot re-derive from this repository. Declare a result-neutral difference in
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/provenance-revisions.md"><code class="docutils literal notranslate"><span class="pre">tests/canonical/provenance-revisions.md</span></code></a>.</p>
+<p>Do not rewrite a recorded hash. The manifest keeps the hash of the bytes that ran. A rewritten
+hash makes the manifest claim that bytes which did not exist produced the result.</p>
+<section id="targeted-regeneration-record">
+<h3>Targeted regeneration record<a class="headerlink" href="#targeted-regeneration-record" title="Link to this heading">#</a></h3>
+<p>A targeted rerun combines inherited replications with new fits under one unchanged study design.
+Its manifest must identify both sources. It cannot describe every row as a new execution.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>record</p></th>
+<th class="head"><p>required contents</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>baseline</p></td>
+<td><p>immutable artifact commit, original manifest and its hash, artifact hashes, source identification, runtime, and original clean-state flag</p></td>
+</tr>
+<tr class="row-odd"><td><p>selection</p></td>
+<td><p>declared reason, complete affected replication keys, and old and new seeds for a seed repair</p></td>
+</tr>
+<tr class="row-even"><td><p>replacement fits</p></td>
+<td><p>source commit, clean-state flag, result-determining module hashes, runtime, command, and fit failures</p></td>
+</tr>
+<tr class="row-odd"><td><p>inherited evidence</p></td>
+<td><p>preserved files and rows, their baseline attribution, and exact comparison results</p></td>
+</tr>
+<tr class="row-even"><td><p>combined analysis</p></td>
+<td><p>complete replication counts, analysis source and runtime, unchanged design, recomputed summaries, bootstrap intervals, controls, and verdicts</p></td>
+</tr>
+<tr class="row-odd"><td><p>final artifacts</p></td>
+<td><p>hashes of every data artifact and replacement record; the completed run log records the manifest hash</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Preserve the original manifest metadata, including an original dirty-worktree flag.
+Record replacement and analysis provenance separately. Do not overwrite historical module hashes with current hashes.
+The record must expose a runtime difference even when the published verdict stays unchanged.</p>
+<p>Derive the selection before fitting. Validate the complete combined key set and all dependent comparisons.
+Require an independent review of the reuse boundary and final artifacts.
+If verification fails, investigate the difference or use a complete rerun.
+Verify the committed run log against the completed execution record.</p>
+<p>A committed notebook follows the same rule under a different name. <code class="docutils literal notranslate"><span class="pre">scripts/execute_notebook.py</span></code>
+stamps it, and <code class="docutils literal notranslate"><span class="pre">tests/notebooks.py</span></code> splits the stamp in two.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>stamp half</p></th>
+<th class="head"><p>holds</p></th>
+<th class="head"><p>behaves like</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>gated</p></td>
+<td><p>the notebook’s code cells and stored outputs</p></td>
+<td><p>the published artifacts. Any difference fails</p></td>
+</tr>
+<tr class="row-odd"><td><p>recorded</p></td>
+<td><p>the package source, the dependency lock, and the generator</p></td>
+<td><p>the module hashes. Nothing is asserted equal</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The recorded half needs no declared exception, because no edit to your tree can fail it. Carry it
+forward when you restamp a notebook you did not re-execute. Recomputing it would name a checkout
+that never produced those outputs, which is the error the paragraph above describes.</p>
+<p>Carry a value forward only while the digest that produced it is unchanged. A carried value that
+predates a change to <code class="docutils literal notranslate"><span class="pre">tests/notebooks.py</span></code> matches no checkout at all, because no commit ever
+computed it that way. Re-execute the notebook instead when a digest definition moves.</p>
+<p>The recorded half names its generator file set. <code class="docutils literal notranslate"><span class="pre">generator_files</span></code> lists the files the generator
+digest folded, and the fast tier compares that list against the current <code class="docutils literal notranslate"><span class="pre">GENERATOR_MODULES</span></code>. A
+file-set change therefore fails with an instruction. A semantic digest change still needs a
+schema-version change and review.</p>
+<p><code class="docutils literal notranslate"><span class="pre">cleverly_commit</span></code> and <code class="docutils literal notranslate"><span class="pre">cleverly_version</span></code> place the run in repository history. A digest reports
+that two trees differ and never reports where. Read <code class="docutils literal notranslate"><span class="pre">cleverly_worktree_clean</span></code> before you interpret
+the commit. A notebook runs before the commit that lands it, so the recorded commit is the parent.
+A <code class="docutils literal notranslate"><span class="pre">false</span></code> value means that the commit does not reconstruct the executed tree.</p>
+</section>
+</section>
+<section id="adding-a-method-row">
+<h2>Adding a method row<a class="headerlink" href="#adding-a-method-row" title="Link to this heading">#</a></h2>
+<p>A row is not written, it is earned by registering a study. The machinery in
+<code class="docutils literal notranslate"><span class="pre">tests/studies/evidence/</span></code> is method-agnostic, so a new method supplies only what is genuinely its
+own and inherits every gate, every negative control and the checks over the validation grid.
+Follow the rest of this guide rather than designing new margins, fold-matching rules,
+artifacts, or provenance conventions for each comparison.</p>
+<ol class="arabic simple">
+<li><p><strong>Declare it.</strong> Add a <code class="docutils literal notranslate"><span class="pre">StudyRecord</span></code> to <code class="docutils literal notranslate"><span class="pre">tests/studies/evidence/registry.py</span></code>’s register: the
+name the validation grid’s first cell must carry, the artefact directory, the document and
+section anchor, the scenarios and their estimands, the replication count and sample size, and a
+<code class="docutils literal notranslate"><span class="pre">Margins</span></code>. The <code class="docutils literal notranslate"><span class="pre">Margins</span></code> carries every acceptance margin, declared before the run rather
+than chosen after it.</p></li>
+<li><p><strong>Write only the method-specific half.</strong> A law to sample from with an exact parameter oracle,
+a fit function, and a reference implementation pinned by digest where one exists. Seeds
+come from <code class="docutils literal notranslate"><span class="pre">replicate_seed</span></code> <em>applied to this study’s own record</em>, so a replication is a fixed
+sample whatever the study’s size and a short probe redraws the published one. Reusing another
+study’s ready-made sampler inherits its seed silently while publishing your own, which a test
+now refuses: two registered studies may share a law but not a set of datasets.</p></li>
+<li><p><strong>Say what a failure would look like.</strong> Property cells are only evidence if a claim can fail:
+pair each positive cell with a control that must fail the same instrument in the opposite
+direction, and pair any rejection-rate cell with a power cell so an inert test cannot pass.</p></li>
+<li><p><strong>Quote nothing by hand.</strong> Numbers in the section go in its measured-values table by quantity
+name; the gate resolves each against the artefacts and checks it at the precision printed.
+The per-test tables are generated between sentinel comments by
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">tests.studies.evidence.document</span></code>, so the section carries three empty
+<code class="docutils literal notranslate"><span class="pre">&lt;!--</span> <span class="pre">generated:</span> <span class="pre">...</span> <span class="pre">--&gt;</span></code> blocks and nothing typed into them.</p></li>
+<li><p><strong>Name every key in plain English.</strong> Add each new scenario, estimand, property family and
+cell to <code class="docutils literal notranslate"><span class="pre">tests/studies/evidence/descriptions.py</span></code>. A key the module does not describe fails
+the gate, so a study cannot publish a row whose meaning a reader cannot recover.</p></li>
+<li><p><strong>Declare the blind spots.</strong> The limitations cell is the column the grid exists for. A
+composition the study does not reach is a separate row, not an implied one. Cross-fitting,
+weights, clustering, missing outcomes, and a flexible learner are each such a composition.</p></li>
+</ol>
+<p>If a registered study has no canonical comparator, its cross-implementation cell says so and its
+row rests on the other two columns. A comparison is acceptance evidence for the claims it covers.
+Today the validation grid lists only a study with property cells.
+<a class="reference internal" href="../roadmap.html#rm42-acceptance-status-and-refusal-reasons"><span class="std std-ref">RM42</span></a> part (e) owns the label and the
+grid row for a comparator-backed study.</p>
+<p>A study with no property cells can still register as a reporting study. It declares
+<code class="docutils literal notranslate"><span class="pre">publication_policy=&quot;reporting&quot;</span></code> and an empty <code class="docutils literal notranslate"><span class="pre">property_cells</span></code>. It keeps its own page, with no
+properties block, and the red-cell ledger reads its verdicts. The validation grid does not list
+it. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_method_evidence.py</span></code> checks each of these facts. The learned-rule boundary
+study is the example.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="testing-strategy.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Fast tests and validation studies</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#begin-with-the-scientific-claim">Begin with the scientific claim</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reference-implementation-comparisons">Reference implementation comparisons</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#comparator-fitting-failures">Comparator fitting failures</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-the-comparator-before-you-write-the-runner">Choose the comparator before you write the runner</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-arm-selector-recommendation">Multi-arm selector recommendation</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#independent-statistical-evidence">Independent statistical evidence</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-truth-that-varies-by-replication">A truth that varies by replication</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#registration-and-acceptance">Registration and acceptance</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#red-cells">Red cells</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-makes-a-study-stale">What makes a study stale</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#targeted-regeneration-record">Targeted regeneration record</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-a-method-row">Adding a method row</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/esbraun/cleverly-tmle/edit/main/docs/development/method-benchmarking.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/development/method-benchmarking.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+﻿cleverly.IPSIMethod
+===================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: IPSIMethod
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: IPSIMethod.estimator_kwargs
+
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+
+
+
+
+
+
+.. autoattribute:: IPSIMethod.name
+
+
+
+
+
+
+

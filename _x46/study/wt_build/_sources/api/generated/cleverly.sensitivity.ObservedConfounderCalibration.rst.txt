@@ -1,0 +1,46 @@
+﻿cleverly.sensitivity.ObservedConfounderCalibration
+==================================================
+
+.. currentmodule:: cleverly.sensitivity
+
+.. autoclass:: ObservedConfounderCalibration
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: ObservedConfounderCalibration.covariate
+
+
+
+
+.. autoattribute:: ObservedConfounderCalibration.role
+
+
+
+
+.. autoattribute:: ObservedConfounderCalibration.family
+
+
+
+
+.. autoattribute:: ObservedConfounderCalibration.strength
+
+
+
+
+.. autoattribute:: ObservedConfounderCalibration.method
+
+
+

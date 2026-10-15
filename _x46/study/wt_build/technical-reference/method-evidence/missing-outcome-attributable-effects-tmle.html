@@ -1,0 +1,2243 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Missing-outcome attributable-effect TMLE &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'technical-reference/method-evidence/missing-outcome-attributable-effects-tmle';</script>
+    <script src="../../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/technical-reference/method-evidence/missing-outcome-attributable-effects-tmle.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Ordinary controlled direct-effect TMLE" href="controlled-direct-effect-tmle.html" />
+    <link rel="prev" title="Stacked arm-indexed missing-outcome CV-TMLE" href="stacked-arm-indexed-missing-outcome-cvtmle.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Implementation validation studies</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="validation-grid.html">Implementation validation grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how-to-read.html">How to read these studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="red-cells.html">The red-cell ledger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="canonical-point-treatment-tmle.html">Canonical point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="weighted-point-treatment-tmle.html">Weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learned-weighted-point-treatment-tmle.html">Learned weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-multi-arm-tmle.html">Ordinary multi-arm TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stratified-point-treatment-tmle.html">Stratified point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stratified-incremental-msm.html">Stratified incremental MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stratified-msm-identity.html">Stratified identity-link MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stratified-dr-tmle.html">Stratified DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stacked-point-treatment-cv-tmle.html">Stacked point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clustered-point-treatment-cv-tmle.html">Clustered point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clustered-unequal-cv-tmle.html">Clustered point-treatment CV-TMLE at unequal cluster sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clustered-few-cluster-tmle.html">Clustered TMLE intervals on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clustered-cross-fitted-longitudinal-tmle.html">Clustered cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="few-cluster-cross-fitted-longitudinal-tmle.html">Cross-fitted clustered longitudinal TMLE on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fold-evaluated-point-treatment-cv-tmle.html">Fold-evaluated point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fold-targeted-point-treatment-cv-tmle.html">Fold-targeted point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="repeated-cross-fitting.html">Repeated point-treatment cross-fitted TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="repeated-cross-fitted-longitudinal.html">Repeated cross-fitted longitudinal TMLE, SDR and IPSI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="selector-based-point-treatment-c-tmle.html">Selector-based point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="selector-based-multi-arm-c-tmle.html">Selector-based multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome-adaptive-point-treatment-c-tmle.html">Outcome-adaptive point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome-adaptive-multi-arm-c-tmle.html">Outcome-adaptive multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html">Outcome-adaptive per-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html">Outcome-adaptive per-arm C-TMLE with strata and missing data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="canonical-dr-tmle.html">Canonical DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multi-arm-dr-tmle.html">Multi-arm DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-missing-outcome-tmle.html">Ordinary missing-outcome TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-missing-outcome-natural-course-tmle.html">Ordinary missing-outcome natural-course TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stacked-missing-outcome-natural-course-cvtmle.html">Stacked missing-outcome natural-course CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stacked-arm-indexed-missing-outcome-cvtmle.html">Stacked arm-indexed missing-outcome CV-TMLE</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Missing-outcome attributable-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="controlled-direct-effect-tmle.html">Ordinary controlled direct-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="randomized-missing-outcome-dr-tmle.html">Randomized missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="observational-missing-data-dr-tmle.html">Observational missing-data DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="randomized-multi-arm-missing-outcome-dr-tmle.html">Randomized multi-arm missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-treatment-msm-projection.html">Point-treatment MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deterministic-point-treatment-regimes.html">Deterministic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learned-rule-cvtmle.html">CV-TMLE of the fold-local learned-rule value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learned-rule-cvtmle-boundary.html">CV-TMLE of the fold-local learned-rule value at exceptional and weak-blip laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stochastic-point-treatment-regimes.html">Stochastic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="continuous-modified-treatment-policies.html">Continuous modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-modified-treatment-policies.html">Point modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="incremental-propensity-interventions.html">Incremental propensity interventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-end-of-study-longitudinal-tmle.html">Ordinary end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-weighted-end-of-study-longitudinal-tmle.html">Ordinary weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-categorical-longitudinal-tmle.html">Ordinary categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stochastic-categorical-longitudinal-tmle.html">Stochastic categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="longitudinal-modified-treatment-policies.html">Longitudinal modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sequentially-doubly-robust-estimation.html">Sequentially doubly robust estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-longitudinal-msm-projection.html">Ordinary longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-longitudinal-msm-projection.html">Cross-fitted longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-end-of-study-longitudinal-tmle.html">Cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-weighted-end-of-study-longitudinal-tmle.html">Cross-fitted weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-categorical-longitudinal-tmle.html">Cross-fitted categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-survival-curve-longitudinal-tmle.html">Ordinary survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-survival-curve-longitudinal-tmle.html">Cross-fitted survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-competing-risk-longitudinal-tmle.html">Ordinary competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-competing-risk-longitudinal-tmle.html">Cross-fitted competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-treatment-survival.html">Point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-point-treatment-survival.html">Cross-fitted point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-treatment-survival-policies.html">Point-treatment survival policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-treatment-mechanism.html">TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-mechanism-dr-tmle.html">DR-TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle-one-inconsistent-nuisance.html">DR-TMLE with one inconsistent nuisance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-node-mechanisms-ltmle.html">LTMLE on declared known node mechanisms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="omitted-variable-bound-standard-error.html">Omitted-variable bound standard error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration-slope-warning.html">Calibration-slope warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="default-simultaneous-bands.html">Default simultaneous bands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="full-refit-bootstrap-and-derived-contrasts.html">Full-refit bootstrap and derived contrasts</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence.html">What each estimand’s correctness rests on</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../validation-methods.html">Sensitivity and validation methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../inference.html">How every method reports uncertainty</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../point-treatment-tmle.html">Point-treatment TMLE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cv-tmle.html">CV-TMLE and cross-fitting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../collaborative-tmle.html">Collaborative TMLE</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../dr-tmle/index.html">DR-TMLE</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/supported-estimands.html">Supported estimands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/theorem.html">The theorem-backed contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/targeting.html">Targeting and cross-fitting, as implemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/nuisance-conditions.html">What the nuisances must satisfy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/diagnostics.html">Diagnostics to inspect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/validation-programme.html">What the validation programme established</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../longitudinal-tmle.html">Longitudinal TMLE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../msm-projections.html">Marginal structural model projections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scope-and-refusals.html">Scope and refusals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../natural-extension-verdicts.html">Natural-extension verdicts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hard-stop-review.html">Hard-stop review</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Technical reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Implementation validation studies</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Missing-outcome attributable-effect TMLE</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="missing-outcome-attributable-effect-tmle">
+<h1>Missing-outcome attributable-effect TMLE<a class="headerlink" href="#missing-outcome-attributable-effect-tmle" title="Link to this heading">#</a></h1>
+<p>This study tests PAR and PAF when outcomes are missing at random. The
+<a class="reference internal" href="../point-treatment-tmle.html#par-and-paf-with-missing-outcomes"><span class="std std-ref">contract</span></a> gives the stack and its
+conditions. The fit solves the shipped natural-course fluctuation and the shipped arm-mean
+fluctuation from one initial fit. It reports both means, PAR and PAF from one stack on the same
+rows.</p>
+<p>The study has seven scenarios. L1 and L3 are the laws of <code class="docutils literal notranslate"><span class="pre">tests/studies/mar_arm_indexed_laws.py</span></code>.
+Each table is indexed by the three levels of <span class="math notranslate nohighlight">\(W\)</span> and the arms.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>scenario</p></th>
+<th class="head"><p>law</p></th>
+<th class="head"><p>fit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">binary_mar_attributable</span></code></p></td>
+<td><p>L1, two arms</p></td>
+<td><p>in sample, the law’s own nuisances</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">continuous_mar_attributable</span></code></p></td>
+<td><p>L1 tables with a Beta outcome</p></td>
+<td><p>in sample, <code class="docutils literal notranslate"><span class="pre">q_bounds=(0,</span> <span class="pre">1)</span></code>. PAR only, because PAF needs a binary outcome</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">three_arm_mar_attributable</span></code></p></td>
+<td><p>L3, three arms</p></td>
+<td><p>in sample, <code class="docutils literal notranslate"><span class="pre">reference=&quot;low&quot;</span></code>, which is not the default reference</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">binary_mar_attributable_cvtmle</span></code></p></td>
+<td><p>L1</p></td>
+<td><p>stacked CV-TMLE, ten folds, depth-five trees for <span class="math notranslate nohighlight">\(Q\)</span>, <span class="math notranslate nohighlight">\(g\)</span> and <span class="math notranslate nohighlight">\(\pi\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">three_arm_mar_attributable_cvtmle</span></code></p></td>
+<td><p>L3</p></td>
+<td><p>stacked CV-TMLE, the same trees</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">binary_mar_attributable_weighted</span></code></p></td>
+<td><p>L1</p></td>
+<td><p>in sample, fixed weights 0.6, 1.0 and 1.8 by level of <span class="math notranslate nohighlight">\(W\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">binary_mar_attributable_clustered</span></code></p></td>
+<td><p>L1 rows in 100 clusters of 20 that share <span class="math notranslate nohighlight">\(W\)</span></p></td>
+<td><p>in sample, <code class="docutils literal notranslate"><span class="pre">id=</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The stacked scenarios and the weighted scenario refit the samples of the in-sample scenario on the
+same law. The in-sample and the stacked fits are therefore paired.</p>
+<p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> 2.1.1 reports no PAR or PAF. The comparator composes them from two shipped paths. The
+population-mean path fits the natural course. The same path with the indicator
+<span class="math notranslate nohighlight">\(1\{A=a\}\Delta\)</span> fits each arm mean, because its clever covariate is then
+<span class="math notranslate nohighlight">\(1\{A=a\}\Delta/(g_a\pi_a)\)</span>.</p>
+<p>The runner forms PAR and PAF from R’s own influence curves,
+<code class="docutils literal notranslate"><span class="pre">fit$estimates$IC$IC.EY1</span></code>. Both paths use this fit’s predictions, so the comparison conditions on
+them. The <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/tmle_mar_attributable/README.md">fixture README</a>
+gives every argument.</p>
+<section id="accuracy-against-known-truth">
+<h2>Accuracy against known truth<a class="headerlink" href="#accuracy-against-known-truth" title="Link to this heading">#</a></h2>
+<!-- generated: accuracy -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>law</p></th>
+<th class="head"><p>estimand</p></th>
+<th class="head"><p>what was tested</p></th>
+<th class="head"><p>implementation</p></th>
+<th class="head"><p>bias (99% interval)</p></th>
+<th class="head"><p>coverage</p></th>
+<th class="head"><p>SE ratio</p></th>
+<th class="head"><p>result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome law with MAR outcomes, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey0</span></code></p></td>
+<td><p>counterfactual mean under no treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.0017 to 0.0028</p></td>
+<td><p>0.9350</p></td>
+<td><p>0.9652</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1: two-arm binary-outcome law with MAR outcomes, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey0</span></code></p></td>
+<td><p>counterfactual mean under no treatment</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.0017 to 0.0028</p></td>
+<td><p>0.9350</p></td>
+<td><p>0.9652</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome law with MAR outcomes, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_obs</span></code></p></td>
+<td><p>observed outcome mean under the natural course</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.0013 to 0.0019</p></td>
+<td><p>0.9450</p></td>
+<td><p>0.9708</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1: two-arm binary-outcome law with MAR outcomes, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_obs</span></code></p></td>
+<td><p>observed outcome mean under the natural course</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.0013 to 0.0019</p></td>
+<td><p>0.9450</p></td>
+<td><p>0.9708</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome law with MAR outcomes, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">paf</span></code></p></td>
+<td><p>population attributable fraction</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.0031 to 0.0029</p></td>
+<td><p>0.9375</p></td>
+<td><p>0.9872</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1: two-arm binary-outcome law with MAR outcomes, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">paf</span></code></p></td>
+<td><p>population attributable fraction</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.0031 to 0.0029</p></td>
+<td><p>0.9375</p></td>
+<td><p>0.9872</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome law with MAR outcomes, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par</span></code></p></td>
+<td><p>population attributable risk</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.0016 to 0.0012</p></td>
+<td><p>0.9500</p></td>
+<td><p>1.0034</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1: two-arm binary-outcome law with MAR outcomes, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par</span></code></p></td>
+<td><p>population attributable risk</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.0016 to 0.0012</p></td>
+<td><p>0.9500</p></td>
+<td><p>1.0034</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L1 rows in 100 clusters of 20 that share W, in sample with id=</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey0</span></code></p></td>
+<td><p>counterfactual mean under no treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.0040 to 0.0010</p></td>
+<td><p>0.9513</p></td>
+<td><p>0.9808</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1 rows in 100 clusters of 20 that share W, in sample with id=</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey0</span></code></p></td>
+<td><p>counterfactual mean under no treatment</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.0040 to 0.0010</p></td>
+<td><p>0.9513</p></td>
+<td><p>0.9808</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L1 rows in 100 clusters of 20 that share W, in sample with id=</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_obs</span></code></p></td>
+<td><p>observed outcome mean under the natural course</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.0028 to 0.000647</p></td>
+<td><p>0.9425</p></td>
+<td><p>1.0006</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1 rows in 100 clusters of 20 that share W, in sample with id=</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_obs</span></code></p></td>
+<td><p>observed outcome mean under the natural course</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.0028 to 0.000647</p></td>
+<td><p>0.9425</p></td>
+<td><p>1.0006</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L1 rows in 100 clusters of 20 that share W, in sample with id=</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">paf</span></code></p></td>
+<td><p>population attributable fraction</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.0018 to 0.0055</p></td>
+<td><p>0.9437</p></td>
+<td><p>0.9705</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1 rows in 100 clusters of 20 that share W, in sample with id=</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">paf</span></code></p></td>
+<td><p>population attributable fraction</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.0018 to 0.0055</p></td>
+<td><p>0.9437</p></td>
+<td><p>0.9705</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L1 rows in 100 clusters of 20 that share W, in sample with id=</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par</span></code></p></td>
+<td><p>population attributable risk</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.0013 to 0.0022</p></td>
+<td><p>0.9487</p></td>
+<td><p>0.9732</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1 rows in 100 clusters of 20 that share W, in sample with id=</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par</span></code></p></td>
+<td><p>population attributable risk</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.0013 to 0.0022</p></td>
+<td><p>0.9487</p></td>
+<td><p>0.9732</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey0</span></code></p></td>
+<td><p>counterfactual mean under no treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.0017 to 0.0028</p></td>
+<td><p>0.9413</p></td>
+<td><p>0.9742</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1: two-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey0</span></code></p></td>
+<td><p>counterfactual mean under no treatment</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.0017 to 0.0028</p></td>
+<td><p>0.9413</p></td>
+<td><p>0.9742</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_obs</span></code></p></td>
+<td><p>observed outcome mean under the natural course</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.0013 to 0.0019</p></td>
+<td><p>0.9475</p></td>
+<td><p>0.9764</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1: two-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_obs</span></code></p></td>
+<td><p>observed outcome mean under the natural course</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.0013 to 0.0019</p></td>
+<td><p>0.9475</p></td>
+<td><p>0.9764</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">paf</span></code></p></td>
+<td><p>population attributable fraction</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.0032 to 0.0027</p></td>
+<td><p>0.9463</p></td>
+<td><p>0.9977</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1: two-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">paf</span></code></p></td>
+<td><p>population attributable fraction</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.0032 to 0.0027</p></td>
+<td><p>0.9463</p></td>
+<td><p>0.9977</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par</span></code></p></td>
+<td><p>population attributable risk</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.0016 to 0.0011</p></td>
+<td><p>0.9525</p></td>
+<td><p>1.0133</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1: two-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par</span></code></p></td>
+<td><p>population attributable risk</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.0016 to 0.0011</p></td>
+<td><p>0.9525</p></td>
+<td><p>1.0133</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L1 with fixed analysis weights 0.6, 1.0 and 1.8 by level of W, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey0</span></code></p></td>
+<td><p>counterfactual mean under no treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.0016 to 0.0024</p></td>
+<td><p>0.9363</p></td>
+<td><p>0.9491</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1 with fixed analysis weights 0.6, 1.0 and 1.8 by level of W, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey0</span></code></p></td>
+<td><p>counterfactual mean under no treatment</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.0016 to 0.0024</p></td>
+<td><p>0.9363</p></td>
+<td><p>0.9491</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L1 with fixed analysis weights 0.6, 1.0 and 1.8 by level of W, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_obs</span></code></p></td>
+<td><p>observed outcome mean under the natural course</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.0013 to 0.0017</p></td>
+<td><p>0.9463</p></td>
+<td><p>0.9594</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1 with fixed analysis weights 0.6, 1.0 and 1.8 by level of W, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_obs</span></code></p></td>
+<td><p>observed outcome mean under the natural course</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.0013 to 0.0017</p></td>
+<td><p>0.9463</p></td>
+<td><p>0.9594</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L1 with fixed analysis weights 0.6, 1.0 and 1.8 by level of W, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">paf</span></code></p></td>
+<td><p>population attributable fraction</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.0029 to 0.0024</p></td>
+<td><p>0.9450</p></td>
+<td><p>0.9847</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1 with fixed analysis weights 0.6, 1.0 and 1.8 by level of W, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">paf</span></code></p></td>
+<td><p>population attributable fraction</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.0029 to 0.0024</p></td>
+<td><p>0.9450</p></td>
+<td><p>0.9847</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L1 with fixed analysis weights 0.6, 1.0 and 1.8 by level of W, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par</span></code></p></td>
+<td><p>population attributable risk</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.0015 to 0.0011</p></td>
+<td><p>0.9500</p></td>
+<td><p>0.9959</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1 with fixed analysis weights 0.6, 1.0 and 1.8 by level of W, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par</span></code></p></td>
+<td><p>population attributable risk</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.0015 to 0.0011</p></td>
+<td><p>0.9500</p></td>
+<td><p>0.9959</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L1 tables with a bounded continuous Beta outcome and MAR outcomes, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey0</span></code></p></td>
+<td><p>counterfactual mean under no treatment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.000361 to 0.000640</p></td>
+<td><p>0.9600</p></td>
+<td><p>1.0285</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1 tables with a bounded continuous Beta outcome and MAR outcomes, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey0</span></code></p></td>
+<td><p>counterfactual mean under no treatment</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.000361 to 0.000640</p></td>
+<td><p>0.9600</p></td>
+<td><p>1.0285</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L1 tables with a bounded continuous Beta outcome and MAR outcomes, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_obs</span></code></p></td>
+<td><p>observed outcome mean under the natural course</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.000330 to 0.000688</p></td>
+<td><p>0.9513</p></td>
+<td><p>0.9826</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1 tables with a bounded continuous Beta outcome and MAR outcomes, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_obs</span></code></p></td>
+<td><p>observed outcome mean under the natural course</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.000330 to 0.000688</p></td>
+<td><p>0.9513</p></td>
+<td><p>0.9826</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L1 tables with a bounded continuous Beta outcome and MAR outcomes, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par</span></code></p></td>
+<td><p>population attributable risk</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.000483 to 0.000564</p></td>
+<td><p>0.9413</p></td>
+<td><p>0.9512</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1 tables with a bounded continuous Beta outcome and MAR outcomes, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par</span></code></p></td>
+<td><p>population attributable risk</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.000483 to 0.000564</p></td>
+<td><p>0.9413</p></td>
+<td><p>0.9512</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome law with MAR outcomes, in sample, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey[high]</span></code></p></td>
+<td><p>counterfactual mean under treatment arm ‘high’</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.0028 to 0.0022</p></td>
+<td><p>0.9413</p></td>
+<td><p>0.9716</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome law with MAR outcomes, in sample, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey[high]</span></code></p></td>
+<td><p>counterfactual mean under treatment arm ‘high’</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.0028 to 0.0022</p></td>
+<td><p>0.9413</p></td>
+<td><p>0.9716</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome law with MAR outcomes, in sample, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey[low]</span></code></p></td>
+<td><p>counterfactual mean under treatment arm ‘low’</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.000996 to 0.0038</p></td>
+<td><p>0.9563</p></td>
+<td><p>1.0303</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome law with MAR outcomes, in sample, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey[low]</span></code></p></td>
+<td><p>counterfactual mean under treatment arm ‘low’</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.000996 to 0.0038</p></td>
+<td><p>0.9563</p></td>
+<td><p>1.0303</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome law with MAR outcomes, in sample, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey[mid]</span></code></p></td>
+<td><p>counterfactual mean under treatment arm ‘mid’</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.0016 to 0.0027</p></td>
+<td><p>0.9437</p></td>
+<td><p>1.0117</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome law with MAR outcomes, in sample, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey[mid]</span></code></p></td>
+<td><p>counterfactual mean under treatment arm ‘mid’</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.0016 to 0.0027</p></td>
+<td><p>0.9437</p></td>
+<td><p>1.0117</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome law with MAR outcomes, in sample, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_obs</span></code></p></td>
+<td><p>observed outcome mean under the natural course</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.000801 to 0.0019</p></td>
+<td><p>0.9625</p></td>
+<td><p>1.0622</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome law with MAR outcomes, in sample, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_obs</span></code></p></td>
+<td><p>observed outcome mean under the natural course</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.000801 to 0.0019</p></td>
+<td><p>0.9625</p></td>
+<td><p>1.0622</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome law with MAR outcomes, in sample, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">paf[low]</span></code></p></td>
+<td><p>population attributable fraction, natural course versus reference arm ‘low’</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.0052 to 0.0021</p></td>
+<td><p>0.9425</p></td>
+<td><p>1.0036</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome law with MAR outcomes, in sample, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">paf[low]</span></code></p></td>
+<td><p>population attributable fraction, natural course versus reference arm ‘low’</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.0052 to 0.0021</p></td>
+<td><p>0.9425</p></td>
+<td><p>1.0036</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome law with MAR outcomes, in sample, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par[low]</span></code></p></td>
+<td><p>population attributable risk, natural course versus reference arm ‘low’</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.0027 to 0.001000</p></td>
+<td><p>0.9463</p></td>
+<td><p>1.0002</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome law with MAR outcomes, in sample, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par[low]</span></code></p></td>
+<td><p>population attributable risk, natural course versus reference arm ‘low’</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.0027 to 0.001000</p></td>
+<td><p>0.9463</p></td>
+<td><p>1.0002</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey[high]</span></code></p></td>
+<td><p>counterfactual mean under treatment arm ‘high’</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.0027 to 0.0023</p></td>
+<td><p>0.9437</p></td>
+<td><p>0.9832</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey[high]</span></code></p></td>
+<td><p>counterfactual mean under treatment arm ‘high’</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.0027 to 0.0023</p></td>
+<td><p>0.9437</p></td>
+<td><p>0.9832</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey[low]</span></code></p></td>
+<td><p>counterfactual mean under treatment arm ‘low’</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.0011 to 0.0037</p></td>
+<td><p>0.9587</p></td>
+<td><p>1.0387</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey[low]</span></code></p></td>
+<td><p>counterfactual mean under treatment arm ‘low’</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.0011 to 0.0037</p></td>
+<td><p>0.9587</p></td>
+<td><p>1.0387</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey[mid]</span></code></p></td>
+<td><p>counterfactual mean under treatment arm ‘mid’</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.0016 to 0.0027</p></td>
+<td><p>0.9487</p></td>
+<td><p>1.0273</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey[mid]</span></code></p></td>
+<td><p>counterfactual mean under treatment arm ‘mid’</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.0016 to 0.0027</p></td>
+<td><p>0.9487</p></td>
+<td><p>1.0273</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_obs</span></code></p></td>
+<td><p>observed outcome mean under the natural course</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.000792 to 0.0019</p></td>
+<td><p>0.9587</p></td>
+<td><p>1.0650</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_obs</span></code></p></td>
+<td><p>observed outcome mean under the natural course</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.000792 to 0.0019</p></td>
+<td><p>0.9587</p></td>
+<td><p>1.0650</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">paf[low]</span></code></p></td>
+<td><p>population attributable fraction, natural course versus reference arm ‘low’</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.0050 to 0.0024</p></td>
+<td><p>0.9500</p></td>
+<td><p>1.0147</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">paf[low]</span></code></p></td>
+<td><p>population attributable fraction, natural course versus reference arm ‘low’</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.0050 to 0.0024</p></td>
+<td><p>0.9500</p></td>
+<td><p>1.0147</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par[low]</span></code></p></td>
+<td><p>population attributable risk, natural course versus reference arm ‘low’</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> missing-outcome attributable-effect TMLE</p></td>
+<td><p>-0.0026 to 0.0012</p></td>
+<td><p>0.9563</p></td>
+<td><p>1.0110</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par[low]</span></code></p></td>
+<td><p>population attributable risk, natural course versus reference arm ‘low’</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> population-mean fits for the natural course and each arm, composed by the delta method from R’s own influence curves</p></td>
+<td><p>-0.0026 to 0.0012</p></td>
+<td><p>0.9563</p></td>
+<td><p>1.0110</p></td>
+<td><p>pass</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- /generated -->
+</section>
+<section id="agreement-with-the-canonical-implementation">
+<h2>Agreement with the canonical implementation<a class="headerlink" href="#agreement-with-the-canonical-implementation" title="Link to this heading">#</a></h2>
+<!-- generated: agreement -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>law</p></th>
+<th class="head"><p>estimand</p></th>
+<th class="head"><p>what was compared</p></th>
+<th class="head"><p>paired difference</p></th>
+<th class="head"><p>share of margin used</p></th>
+<th class="head"><p>RMSE ratio bound</p></th>
+<th class="head"><p>coverage difference</p></th>
+<th class="head"><p>calibration resolution</p></th>
+<th class="head"><p>result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome law with MAR outcomes, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey0</span></code></p></td>
+<td><p>counterfactual mean under no treatment</p></td>
+<td><p>-3.944e-10</p></td>
+<td><p>1.068e-07</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>2.374e-08 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1: two-arm binary-outcome law with MAR outcomes, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_obs</span></code></p></td>
+<td><p>observed outcome mean under the natural course</p></td>
+<td><p>-4.449e-13</p></td>
+<td><p>1.668e-10</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>1.490e-11 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome law with MAR outcomes, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">paf</span></code></p></td>
+<td><p>population attributable fraction</p></td>
+<td><p>7.822e-10</p></td>
+<td><p>1.602e-07</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>3.213e-08 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1: two-arm binary-outcome law with MAR outcomes, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par</span></code></p></td>
+<td><p>population attributable risk</p></td>
+<td><p>3.940e-10</p></td>
+<td><p>1.750e-07</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>3.921e-09 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>L1 rows in 100 clusters of 20 that share W, in sample with id=</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey0</span></code></p></td>
+<td><p>counterfactual mean under no treatment</p></td>
+<td><p>-4.499e-10</p></td>
+<td><p>1.079e-07</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>2.021e-08 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1 rows in 100 clusters of 20 that share W, in sample with id=</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_obs</span></code></p></td>
+<td><p>observed outcome mean under the natural course</p></td>
+<td><p>-4.917e-13</p></td>
+<td><p>1.747e-10</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>1.071e-10 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>L1 rows in 100 clusters of 20 that share W, in sample with id=</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">paf</span></code></p></td>
+<td><p>population attributable fraction</p></td>
+<td><p>9.013e-10</p></td>
+<td><p>1.498e-07</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>2.827e-08 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1 rows in 100 clusters of 20 that share W, in sample with id=</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par</span></code></p></td>
+<td><p>population attributable risk</p></td>
+<td><p>4.494e-10</p></td>
+<td><p>1.594e-07</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>2.638e-08 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey0</span></code></p></td>
+<td><p>counterfactual mean under no treatment</p></td>
+<td><p>-3.170e-10</p></td>
+<td><p>8.565e-08</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>6.937e-09 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1: two-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_obs</span></code></p></td>
+<td><p>observed outcome mean under the natural course</p></td>
+<td><p>-2.225e-11</p></td>
+<td><p>8.322e-09</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>6.049e-10 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>L1: two-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">paf</span></code></p></td>
+<td><p>population attributable fraction</p></td>
+<td><p>6.048e-10</p></td>
+<td><p>1.235e-07</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>1.337e-08 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1: two-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par</span></code></p></td>
+<td><p>population attributable risk</p></td>
+<td><p>2.948e-10</p></td>
+<td><p>1.306e-07</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>3.345e-09 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>L1 with fixed analysis weights 0.6, 1.0 and 1.8 by level of W, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey0</span></code></p></td>
+<td><p>counterfactual mean under no treatment</p></td>
+<td><p>-1.203e-10</p></td>
+<td><p>3.667e-08</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>3.785e-09 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1 with fixed analysis weights 0.6, 1.0 and 1.8 by level of W, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_obs</span></code></p></td>
+<td><p>observed outcome mean under the natural course</p></td>
+<td><p>-1.277e-12</p></td>
+<td><p>5.198e-10</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>5.305e-11 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>L1 with fixed analysis weights 0.6, 1.0 and 1.8 by level of W, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">paf</span></code></p></td>
+<td><p>population attributable fraction</p></td>
+<td><p>2.556e-10</p></td>
+<td><p>5.802e-08</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>5.482e-09 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1 with fixed analysis weights 0.6, 1.0 and 1.8 by level of W, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par</span></code></p></td>
+<td><p>population attributable risk</p></td>
+<td><p>1.190e-10</p></td>
+<td><p>5.743e-08</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>4.419e-09 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>L1 tables with a bounded continuous Beta outcome and MAR outcomes, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey0</span></code></p></td>
+<td><p>counterfactual mean under no treatment</p></td>
+<td><p>-9.118e-14</p></td>
+<td><p>1.109e-10</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>1.819e-10 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1 tables with a bounded continuous Beta outcome and MAR outcomes, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_obs</span></code></p></td>
+<td><p>observed outcome mean under the natural course</p></td>
+<td><p>-4.240e-14</p></td>
+<td><p>5.069e-11</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>1.520e-11 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>L1 tables with a bounded continuous Beta outcome and MAR outcomes, in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par</span></code></p></td>
+<td><p>population attributable risk</p></td>
+<td><p>4.878e-14</p></td>
+<td><p>5.670e-11</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>4.609e-11 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome law with MAR outcomes, in sample, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey[high]</span></code></p></td>
+<td><p>counterfactual mean under treatment arm ‘high’</p></td>
+<td><p>1.108e-09</p></td>
+<td><p>2.718e-07</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>2.044e-09 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome law with MAR outcomes, in sample, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey[low]</span></code></p></td>
+<td><p>counterfactual mean under treatment arm ‘low’</p></td>
+<td><p>-3.087e-10</p></td>
+<td><p>7.885e-08</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>1.509e-09 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome law with MAR outcomes, in sample, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey[mid]</span></code></p></td>
+<td><p>counterfactual mean under treatment arm ‘mid’</p></td>
+<td><p>1.455e-11</p></td>
+<td><p>4.095e-09</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>1.244e-09 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome law with MAR outcomes, in sample, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_obs</span></code></p></td>
+<td><p>observed outcome mean under the natural course</p></td>
+<td><p>-3.927e-12</p></td>
+<td><p>1.786e-09</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>7.039e-11 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome law with MAR outcomes, in sample, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">paf[low]</span></code></p></td>
+<td><p>population attributable fraction, natural course versus reference arm ‘low’</p></td>
+<td><p>5.686e-10</p></td>
+<td><p>9.558e-08</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>1.801e-09 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome law with MAR outcomes, in sample, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par[low]</span></code></p></td>
+<td><p>population attributable risk, natural course versus reference arm ‘low’</p></td>
+<td><p>3.048e-10</p></td>
+<td><p>1.003e-07</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>1.780e-09 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey[high]</span></code></p></td>
+<td><p>counterfactual mean under treatment arm ‘high’</p></td>
+<td><p>2.657e-10</p></td>
+<td><p>6.481e-08</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>1.290e-09 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey[low]</span></code></p></td>
+<td><p>counterfactual mean under treatment arm ‘low’</p></td>
+<td><p>-1.729e-10</p></td>
+<td><p>4.368e-08</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>1.042e-09 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey[mid]</span></code></p></td>
+<td><p>counterfactual mean under treatment arm ‘mid’</p></td>
+<td><p>3.801e-11</p></td>
+<td><p>1.066e-08</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>3.196e-09 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_obs</span></code></p></td>
+<td><p>observed outcome mean under the natural course</p></td>
+<td><p>-4.712e-11</p></td>
+<td><p>2.132e-08</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>8.612e-10 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3: three-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">paf[low]</span></code></p></td>
+<td><p>population attributable fraction, natural course versus reference arm ‘low’</p></td>
+<td><p>2.610e-10</p></td>
+<td><p>4.340e-08</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>1.383e-09 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>L3: three-arm binary-outcome law with MAR outcomes, stacked CV-TMLE with depth-five trees, reference arm low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par[low]</span></code></p></td>
+<td><p>population attributable risk, natural course versus reference arm ‘low’</p></td>
+<td><p>1.258e-10</p></td>
+<td><p>4.096e-08</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>1.494e-09 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- /generated -->
+</section>
+<section id="theory-properties">
+<h2>Theory properties<a class="headerlink" href="#theory-properties" title="Link to this heading">#</a></h2>
+<!-- generated: properties -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>property</p></th>
+<th class="head"><p>cell</p></th>
+<th class="head"><p>role</p></th>
+<th class="head"><p>what was tested</p></th>
+<th class="head"><p>what must hold</p></th>
+<th class="head"><p>measured</p></th>
+<th class="head"><p>result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">paf__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>population attributable fraction: all three required nuisance functions are correctly specified with an independently computed efficiency bound</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands, with both efficiency-ratio intervals inside their bands</p></td>
+<td><p>coverage 0.9369 to 0.9555, SE ratio 0.9635 to 1.0214, empirical efficiency ratio 0.9796 to 1.0386, reported efficiency ratio 0.9989 to 1.0022</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">paf__inflated_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>population attributable fraction: the cross-covariance of the two parent curves is dropped, so the standard error adds the natural-course and reference-arm variances as if independent</p></td>
+<td><p>the SE-ratio interval must fall above the calibration band</p></td>
+<td><p>coverage 0.9977 to 1.0000, SE ratio 1.6503 to 1.7477, empirical efficiency ratio 0.9808 to 1.0383, reported efficiency ratio 1.7111 to 1.7169</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>population attributable risk: all three required nuisance functions are correctly specified with an independently computed efficiency bound</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands, with both efficiency-ratio intervals inside their bands</p></td>
+<td><p>coverage 0.9359 to 0.9546, SE ratio 0.9665 to 1.0225, empirical efficiency ratio 0.9776 to 1.0343, reported efficiency ratio 0.9986 to 1.0005</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par__inflated_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>population attributable risk: the cross-covariance of the two parent curves is dropped, so the standard error adds the natural-course and reference-arm variances as if independent</p></td>
+<td><p>the SE-ratio interval must fall above the calibration band</p></td>
+<td><p>coverage 0.9987 to 1, SE ratio 1.8847 to 1.9927, empirical efficiency ratio 0.9769 to 1.0329, reported efficiency ratio 1.9441 to 1.9488</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>population attributable risk: one efficiency-bound unit of independent noise is added to each estimate</p></td>
+<td><p>the empirical efficiency ratio must rise above the band</p></td>
+<td><p>coverage 0.8103 to 0.8414, SE ratio 0.6808 to 0.7212, empirical efficiency ratio 1.3859 to 1.4684, reported efficiency ratio 0.9986 to 1.0005</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>population attributable risk: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8088 to 0.8400, SE ratio 0.6775 to 0.7161, empirical efficiency ratio 0.9771 to 1.0327, reported efficiency ratio 0.6990 to 0.7004</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mar_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">both_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the outcome regression, treatment mechanism and observation mechanism are correct</p></td>
+<td><p>bias interval inside the equivalence margin, SE ratio must remain between 0.1 and 10.0</p></td>
+<td><p>bias -0.000505 to 0.0017, margin 0.0037, SE ratio 1.0202</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mar_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mechanisms_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the treatment and observation mechanisms are correct and the outcome regression is not</p></td>
+<td><p>bias interval inside the equivalence margin, SE ratio must remain between 0.1 and 10.0</p></td>
+<td><p>bias -0.0027 to 0.000257, margin 0.0050, SE ratio 1.0163</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mar_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">observation_wrong</span></code></p></td>
+<td><p>control</p></td>
+<td><p>only the treatment mechanism is correct</p></td>
+<td><p>bias interval must fall entirely outside the margin, SE ratio must remain between 0.1 and 10.0</p></td>
+<td><p>bias -0.1975 to -0.1953, margin 0.0037, SE ratio 1.2430</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mar_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">outcome_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>only the outcome regression is correct</p></td>
+<td><p>bias interval inside the equivalence margin, SE ratio must remain between 0.1 and 10.0</p></td>
+<td><p>bias -0.000909 to 0.000462, margin 0.0023, SE ratio 3.7687</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mar_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">product_only</span></code></p></td>
+<td><p>control</p></td>
+<td><p>the outcome regression and observation mechanism are wrong, and the product of the treatment and observation mechanisms is correct at the reference arm</p></td>
+<td><p>bias interval must fall entirely outside the margin, SE ratio must remain between 0.1 and 10.0</p></td>
+<td><p>bias -0.1259 to -0.1235, margin 0.0041, SE ratio 0.9745</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mar_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">treatment_wrong</span></code></p></td>
+<td><p>control</p></td>
+<td><p>only the observation mechanism is correct</p></td>
+<td><p>bias interval must fall entirely outside the margin, SE ratio must remain between 0.1 and 10.0</p></td>
+<td><p>bias -0.1371 to -0.1345, margin 0.0044, SE ratio 1.9138</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">missingness_necessity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">paf__complete_case_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>population attributable fraction: the identical estimator silently discards unobserved outcomes and ignores selection</p></td>
+<td><p>bias interval must fall entirely outside the margin</p></td>
+<td><p>bias -0.0592 to -0.0547, margin 0.0075</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">missingness_necessity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par__complete_case_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>population attributable risk: the identical estimator silently discards unobserved outcomes and ignores selection</p></td>
+<td><p>bias interval must fall entirely outside the margin</p></td>
+<td><p>bias -0.0304 to -0.0282, margin 0.0036</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">missingness_necessity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par__declared</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>population attributable risk: the observation indicator is declared and every nuisance is correct</p></td>
+<td><p>bias interval inside the equivalence margin</p></td>
+<td><p>bias -0.0012 to 0.000973, margin 0.0037</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_and_efficiency</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">n_2000</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>bias, coverage and SE calibration at n = 2,000</p></td>
+<td><p>bias inside the margin, coverage clears the floor, SE ratio inside the sanity band</p></td>
+<td><p>bias -7.878e-07, coverage 0.9078 to 0.9544, SE ratio 0.9591</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_and_efficiency</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">n_500</span></code></p></td>
+<td><p>control</p></td>
+<td><p>bias, coverage and SE calibration at n = 500</p></td>
+<td><p>coverage interval lies below nominal or clears the declared floor</p></td>
+<td><p>bias 0.000205, coverage 0.9194 to 0.9627, SE ratio 1.0021</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_and_efficiency</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">n_8000</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>bias, coverage and SE calibration at n = 8,000</p></td>
+<td><p>bias inside the margin, coverage clears the floor, SE ratio inside the sanity band</p></td>
+<td><p>bias -0.000069, coverage 0.9297 to 0.9698, SE ratio 1.0020</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_rate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">empirical_sd</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>log empirical spread of the estimates regressed on log n across three sizes</p></td>
+<td><p>slope interval inside the root-n band and excluding -1/4</p></td>
+<td><p>slope -0.5329 to -0.4672</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_rate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reported_se</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the same regression applied to the mean reported standard error</p></td>
+<td><p>slope interval inside the root-n band and excluding -1/4</p></td>
+<td><p>slope -0.5019 to -0.4989</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">attributable_binary__pointwise_joint_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>L1: ey_obs, ey0, par and paf with MAR outcomes, in sample with the law’s nuisances: the pointwise 95% intervals of the same fits, read jointly</p></td>
+<td><p>joint coverage upper endpoint must fall below the nominal rate</p></td>
+<td><p>joint coverage 0.8642 to 0.8985</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">attributable_binary__simultaneous_band</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>L1: ey_obs, ey0, par and paf with MAR outcomes, in sample with the law’s nuisances: the max-t multiplier band over every estimand the law reports, from the same-row centered influence curves</p></td>
+<td><p>joint coverage interval inside the calibration coverage band</p></td>
+<td><p>joint coverage 0.9328 to 0.9570</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">attributable_binary_cvtmle__pointwise_joint_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>L1: ey_obs, ey0, par and paf with MAR outcomes, stacked CV-TMLE with depth-five trees: the pointwise 95% intervals of the same fits, read jointly</p></td>
+<td><p>joint coverage upper endpoint must fall below the nominal rate</p></td>
+<td><p>joint coverage 0.8761 to 0.9090</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">attributable_binary_cvtmle__simultaneous_band</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>L1: ey_obs, ey0, par and paf with MAR outcomes, stacked CV-TMLE with depth-five trees: the max-t multiplier band over every estimand the law reports, from the same-row centered influence curves</p></td>
+<td><p>joint coverage interval inside the calibration coverage band</p></td>
+<td><p>joint coverage 0.9402 to 0.9630</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">attributable_clustered__pointwise_joint_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>L1 rows in 100 clusters of 20 that share W: ey_obs, ey0, par and paf, in sample with id=: the pointwise 95% intervals of the same fits, read jointly</p></td>
+<td><p>joint coverage upper endpoint must fall below the nominal rate</p></td>
+<td><p>joint coverage 0.8619 to 0.8965</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">attributable_clustered__simultaneous_band</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>L1 rows in 100 clusters of 20 that share W: ey_obs, ey0, par and paf, in sample with id=: the max-t multiplier band over every estimand the law reports, from the same-row centered influence curves</p></td>
+<td><p>joint coverage interval inside the calibration coverage band</p></td>
+<td><p>joint coverage 0.9282 to 0.9533</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">attributable_three_arm__pointwise_joint_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>L3: ey_obs, the three arm means, par[low] and paf[low] with MAR outcomes, in sample: the pointwise 95% intervals of the same fits, read jointly</p></td>
+<td><p>joint coverage upper endpoint must fall below the nominal rate</p></td>
+<td><p>joint coverage 0.7894 to 0.8310</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">attributable_three_arm__simultaneous_band</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>L3: ey_obs, the three arm means, par[low] and paf[low] with MAR outcomes, in sample: the max-t multiplier band over every estimand the law reports, from the same-row centered influence curves</p></td>
+<td><p>joint coverage interval inside the calibration coverage band</p></td>
+<td><p>joint coverage 0.9296 to 0.9544</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">attributable_weighted__pointwise_joint_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>L1 with fixed weights 0.6, 1.0 and 1.8 by W: ey_obs, ey0, par and paf, in sample: the pointwise 95% intervals of the same fits, read jointly</p></td>
+<td><p>joint coverage upper endpoint must fall below the nominal rate</p></td>
+<td><p>joint coverage 0.8597 to 0.8946</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">attributable_weighted__simultaneous_band</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>L1 with fixed weights 0.6, 1.0 and 1.8 by W: ey_obs, ey0, par and paf, in sample: the max-t multiplier band over every estimand the law reports, from the same-row centered influence curves</p></td>
+<td><p>joint coverage interval inside the calibration coverage band</p></td>
+<td><p>joint coverage 0.9365 to 0.9600</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">targeting_necessity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par__targeted</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>population attributable risk: both fluctuations are solved; the outcome regression is wrong and both mechanisms are correct</p></td>
+<td><p>bias interval inside the equivalence margin</p></td>
+<td><p>bias -0.000912 to 0.0023, margin 0.0053</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">targeting_necessity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">par__untargeted</span></code></p></td>
+<td><p>control</p></td>
+<td><p>population attributable risk: the identical wrong outcome regression is read without either fluctuation</p></td>
+<td><p>bias interval must fall entirely outside the margin</p></td>
+<td><p>bias -0.2283 to -0.2276, margin 0.0012</p></td>
+<td><p>pass</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- /generated -->
+<p>The study declared every budget, seed, law, learner and size before any verdict. The policy is
+<code class="docutils literal notranslate"><span class="pre">gated</span></code>. A red cell is diagnosed from the committed rows. A defect in <code class="docutils literal notranslate"><span class="pre">cleverly</span></code> is fixed and the
+study is regenerated. Otherwise a declaration switches the study to <code class="docutils literal notranslate"><span class="pre">reporting</span></code> before one re-run
+with the same seeds, and the <a class="reference internal" href="red-cells.html"><span class="std std-doc">red-cell ledger</span></a> records the cell.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>family</p></th>
+<th class="head"><p>what it tests</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mar_robustness</span></code></p></td>
+<td><p>PAR on L1 with every nuisance correct, with <span class="math notranslate nohighlight">\(g\)</span> and <span class="math notranslate nohighlight">\(\pi\)</span> wrong, and with <span class="math notranslate nohighlight">\(Q\)</span> wrong. Three controls must miss the truth: <span class="math notranslate nohighlight">\(Q\)</span> and <span class="math notranslate nohighlight">\(g\)</span> wrong, <span class="math notranslate nohighlight">\(Q\)</span> and <span class="math notranslate nohighlight">\(\pi\)</span> wrong, and <code class="docutils literal notranslate"><span class="pre">product_only</span></code>. In <code class="docutils literal notranslate"><span class="pre">product_only</span></code> the product <span class="math notranslate nohighlight">\(g\pi\)</span> is correct at the reference arm and <span class="math notranslate nohighlight">\(\pi\)</span> is wrong</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_and_efficiency</span></code>, <code class="docutils literal notranslate"><span class="pre">root_n_rate</span></code></p></td>
+<td><p>PAR at n = 500, 2,000 and 8,000, and the efficiency ratio against the exact EIF SD, 0.67359</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p>PAR and PAF against the calibration bands. A shrunken-SE and a noise control derive from the PAR rows. Two inflated-SE controls drop the cross-covariance of the two parent curves</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">targeting_necessity</span></code></p></td>
+<td><p>PAR with a wrong outcome regression, against its untargeted plug-in</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">missingness_necessity</span></code></p></td>
+<td><p>PAR with the response declared, against complete-case fits of PAR and PAF</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage</span></code></p></td>
+<td><p>the default band of five fits, each with its pointwise joint control: in-sample L1, in-sample L3, stacked L1, and the weighted and clustered in-sample L1 fits</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The table gives the exact large-sample limits that size each control. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_mar_attributable_design.py</span></code>
+recomputes them. One per-replication SD of PAR at n = 2,000 is <span class="math notranslate nohighlight">\(0.67359/\sqrt{2000}=0.0151\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>control</p></th>
+<th class="head text-right"><p>limiting displacement</p></th>
+<th class="head text-right"><p>per-replication SDs</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">treatment_wrong</span></code></p></td>
+<td class="text-right"><p>-0.1354</p></td>
+<td class="text-right"><p>9.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">observation_wrong</span></code></p></td>
+<td class="text-right"><p>-0.1968</p></td>
+<td class="text-right"><p>13.1</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">product_only</span></code></p></td>
+<td class="text-right"><p>-0.1243</p></td>
+<td class="text-right"><p>8.3</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">par__untargeted</span></code></p></td>
+<td class="text-right"><p>-0.2280</p></td>
+<td class="text-right"><p>15.1</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">par__complete_case_control</span></code></p></td>
+<td class="text-right"><p>-0.0295</p></td>
+<td class="text-right"><p>1.96</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">paf__complete_case_control</span></code></p></td>
+<td class="text-right"><p>-0.0574</p></td>
+<td class="text-right"><p>1.79</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">par__inflated_se_control</span></code></p></td>
+<td class="text-right"><p>SE ratio 1.951</p></td>
+<td class="text-right"><p>not applicable</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">paf__inflated_se_control</span></code></p></td>
+<td class="text-right"><p>SE ratio 1.715</p></td>
+<td class="text-right"><p>not applicable</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In <code class="docutils literal notranslate"><span class="pre">treatment_wrong</span></code> the natural course stays exact and the reference arm carries the bias. In
+<code class="docutils literal notranslate"><span class="pre">product_only</span></code> the reference arm stays exact and the natural course carries it. The band design is
+in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_simultaneous_cell_design.py</span></code>. The table gives the limiting pointwise joint
+coverage of each cell. The control power is 1.0 at 2,400 replications in each cell.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>cell</p></th>
+<th class="head"><p>covariance</p></th>
+<th class="head text-right"><p>pointwise joint coverage</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">attributable_binary</span></code>, <code class="docutils literal notranslate"><span class="pre">attributable_binary_cvtmle</span></code></p></td>
+<td><p>exact efficient influence covariance on L1. The stacked fit has the in-sample limit</p></td>
+<td class="text-right"><p>0.8849</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">attributable_three_arm</span></code></p></td>
+<td><p>exact efficient influence covariance on L3</p></td>
+<td class="text-right"><p>0.8148</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">attributable_weighted</span></code></p></td>
+<td><p>the tilted functional’s curves under the sampling law</p></td>
+<td class="text-right"><p>0.8829</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">attributable_clustered</span></code></p></td>
+<td><p>the covariance of the cluster sums of 20 rows that share <span class="math notranslate nohighlight">\(W\)</span></p></td>
+<td class="text-right"><p>0.8855</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The stacked three-arm fit creates one more band shape. It has the in-sample three-arm limit, and
+the stacked binary cell measures its construction, so the gate maps it to those two cells.</p>
+</section>
+<section id="measured-values-and-declared-margins">
+<h2>Measured values and declared margins<a class="headerlink" href="#measured-values-and-declared-margins" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>quantity</p></th>
+<th class="head"><p>value</p></th>
+<th class="head"><p>source</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">replicates</span></code></p></td>
+<td><p>800</p></td>
+<td><p>paired replications</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n</span></code></p></td>
+<td><p>2000</p></td>
+<td><p>observations per primary replication</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">independent_tests_passed</span></code></p></td>
+<td><p>62</p></td>
+<td><p>truth tests passing</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">independent_tests_total</span></code></p></td>
+<td><p>62</p></td>
+<td><p>truth tests reported</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">paired_tests_passed</span></code></p></td>
+<td><p>31</p></td>
+<td><p>paired comparisons passing</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">paired_tests_total</span></code></p></td>
+<td><p>31</p></td>
+<td><p>paired comparisons reported</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">property_cells_passed</span></code></p></td>
+<td><p>32</p></td>
+<td><p>property cells passing</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">property_cells_total</span></code></p></td>
+<td><p>32</p></td>
+<td><p>property cells reported</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_standardized_bias</span></code></p></td>
+<td><p>0.0568</p></td>
+<td><p>largest primary standardized bias</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min_coverage</span></code></p></td>
+<td><p>0.9350</p></td>
+<td><p>lowest primary coverage</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_margin_utilization</span></code></p></td>
+<td><p>2.718e-07</p></td>
+<td><p>largest paired similarity-margin share</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:confidence_level</span></code></p></td>
+<td><p>0.9900</p></td>
+<td><p>Monte Carlo confidence level</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:alpha</span></code></p></td>
+<td><p>0.0500</p></td>
+<td><p>nominal test size</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:nominal_coverage</span></code></p></td>
+<td><p>0.9500</p></td>
+<td><p>nominal interval coverage</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:bootstrap_replicates</span></code></p></td>
+<td><p>10000</p></td>
+<td><p>bootstrap replications</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:standardized_bias</span></code></p></td>
+<td><p>0.2500</p></td>
+<td><p>standardized-bias margin</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:coverage_floor</span></code></p></td>
+<td><p>0.9000</p></td>
+<td><p>primary coverage floor</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:over_coverage_ceiling</span></code></p></td>
+<td><p>0.9900</p></td>
+<td><p>descriptive overcoverage threshold</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:se_ratio_sanity_lower</span></code></p></td>
+<td><p>0.8000</p></td>
+<td><p>primary SE-ratio lower screen</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:se_ratio_sanity_upper</span></code></p></td>
+<td><p>1.2000</p></td>
+<td><p>primary SE-ratio upper screen</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_se_ratio_lower</span></code></p></td>
+<td><p>0.9300</p></td>
+<td><p>calibration SE-ratio lower bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_se_ratio_upper</span></code></p></td>
+<td><p>1.0700</p></td>
+<td><p>calibration SE-ratio upper bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_coverage_lower</span></code></p></td>
+<td><p>0.9200</p></td>
+<td><p>calibration coverage lower bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_coverage_upper</span></code></p></td>
+<td><p>0.9800</p></td>
+<td><p>calibration coverage upper bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:type_i_ceiling</span></code></p></td>
+<td><p>0.1000</p></td>
+<td><p>type-I upper bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:paired_difference</span></code></p></td>
+<td><p>0.1500</p></td>
+<td><p>paired similarity margin in pooled SDs</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:rmse_noninferiority</span></code></p></td>
+<td><p>1.1000</p></td>
+<td><p>RMSE-ratio noninferiority bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:coverage_noninferiority</span></code></p></td>
+<td><p>-0.0250</p></td>
+<td><p>coverage-difference noninferiority bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_noninferiority</span></code></p></td>
+<td><p>0.0500</p></td>
+<td><p>calibration-excess noninferiority bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:minimum_power</span></code></p></td>
+<td><p>0.8000</p></td>
+<td><p>minimum power lower bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:root_n_slope</span></code></p></td>
+<td><p>-0.5000</p></td>
+<td><p>expected root-n slope</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:root_n_slope_lower</span></code></p></td>
+<td><p>-0.6250</p></td>
+<td><p>root-n slope lower bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:root_n_slope_upper</span></code></p></td>
+<td><p>-0.3750</p></td>
+<td><p>root-n slope upper bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:excluded_slope</span></code></p></td>
+<td><p>-0.2500</p></td>
+<td><p>slower rate the interval must exclude</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:union_model_se_lower</span></code></p></td>
+<td><p>0.1000</p></td>
+<td><p>union-model SE-ratio screen, lower limit</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:union_model_se_upper</span></code></p></td>
+<td><p>10</p></td>
+<td><p>union-model SE-ratio screen, upper limit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:shrunken_se_factor</span></code></p></td>
+<td><p>0.7000</p></td>
+<td><p>negative-control SE multiplier</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:efficiency_ratio_lower</span></code></p></td>
+<td><p>0.9000</p></td>
+<td><p>efficiency-ratio lower bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:efficiency_ratio_upper</span></code></p></td>
+<td><p>1.1000</p></td>
+<td><p>efficiency-ratio upper bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:targeting_displacement</span></code></p></td>
+<td><p>0.2500</p></td>
+<td><p>minimum targeting displacement</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:missingness_displacement</span></code></p></td>
+<td><p>0.2500</p></td>
+<td><p>minimum complete-case displacement</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bound:par_standard_error</span></code></p></td>
+<td><p>0.0151</p></td>
+<td><p>exact L1 EIF standard error of PAR at primary n</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bound:paf_standard_error</span></code></p></td>
+<td><p>0.0321</p></td>
+<td><p>exact L1 EIF standard error of PAF at primary n</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="limits">
+<h2>Limits<a class="headerlink" href="#limits" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>The study covers finite-support laws with one three-level baseline covariate. The in-sample
+fits use the law’s own nuisances, and the stacked fits use trees that can fit the saturated
+model.</p></li>
+<li><p>No cross-fitted continuous, clustered or weighted fit is admitted, so none is measured.</p></li>
+<li><p>Stacked strata, the bootstrap, DR-TMLE and C-TMLE are refused, so none is measured. The
+in-sample fit admits strata. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_stratified_natural_course_exact.py</span></code> checks its
+stratum PAR against the stratum curves, and this study does not measure it.</p></li>
+<li><p>The product-only rescue of the reference arm is measured as a control, not claimed. The natural
+course needs a correct <span class="math notranslate nohighlight">\(\hat\pi\)</span> or a correct <span class="math notranslate nohighlight">\(\hat m\)</span>.</p></li>
+<li><p>The evidence for the scalar <code class="docutils literal notranslate"><span class="pre">ey_obs</span></code> at three arms comes from the three-arm cells. The joint
+<code class="docutils literal notranslate"><span class="pre">ey_obs</span></code> equals the scalar fit bit for bit (<code class="docutils literal notranslate"><span class="pre">tests/unit/test_attributable_mar_stack.py</span></code>).</p></li>
+<li><p>No instrument here can detect a violation of missingness at random.</p></li>
+</ul>
+</section>
+<section id="reproduction">
+<h2>Reproduction<a class="headerlink" href="#reproduction" title="Link to this heading">#</a></h2>
+<p>The <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/tmle_mar_attributable/README.md">fixture README</a>,
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/tmle_mar_attributable/manifest.json">manifest</a>,
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/tmle_mar_attributable/replicates.csv.gz">replications</a>,
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/tmle_mar_attributable/equivalence.csv">paired decisions</a>,
+and <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/tmle_mar_attributable/properties.csv">property results</a>
+carry the protocol, provenance, and every published row.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="stacked-arm-indexed-missing-outcome-cvtmle.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Stacked arm-indexed missing-outcome CV-TMLE</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="controlled-direct-effect-tmle.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Ordinary controlled direct-effect TMLE</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accuracy-against-known-truth">Accuracy against known truth</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#agreement-with-the-canonical-implementation">Agreement with the canonical implementation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#theory-properties">Theory properties</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#measured-values-and-declared-margins">Measured values and declared margins</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limits">Limits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reproduction">Reproduction</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/esbraun/cleverly-tmle/edit/main/docs/technical-reference/method-evidence/missing-outcome-attributable-effects-tmle.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../../_sources/technical-reference/method-evidence/missing-outcome-attributable-effects-tmle.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

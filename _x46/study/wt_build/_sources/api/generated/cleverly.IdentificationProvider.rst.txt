@@ -1,0 +1,31 @@
+﻿cleverly.IdentificationProvider
+===============================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: IdentificationProvider
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: IdentificationProvider.identify
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: IdentificationProvider.name
+
+
+

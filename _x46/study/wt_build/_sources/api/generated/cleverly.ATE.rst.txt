@@ -1,0 +1,36 @@
+﻿cleverly.ATE
+============
+
+.. currentmodule:: cleverly
+
+.. autoclass:: ATE
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: ATE.definition
+
+
+
+
+.. autoattribute:: ATE.name
+
+
+
+
+.. autoattribute:: ATE.reference
+
+
+

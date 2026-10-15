@@ -1,0 +1,2317 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>The red-cell ledger &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'technical-reference/method-evidence/red-cells';</script>
+    <script src="../../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/technical-reference/method-evidence/red-cells.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Canonical point-treatment TMLE" href="canonical-point-treatment-tmle.html" />
+    <link rel="prev" title="How to read these studies" href="how-to-read.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Implementation validation studies</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="validation-grid.html">Implementation validation grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how-to-read.html">How to read these studies</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">The red-cell ledger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="canonical-point-treatment-tmle.html">Canonical point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="weighted-point-treatment-tmle.html">Weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learned-weighted-point-treatment-tmle.html">Learned weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-multi-arm-tmle.html">Ordinary multi-arm TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stratified-point-treatment-tmle.html">Stratified point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stratified-incremental-msm.html">Stratified incremental MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stratified-msm-identity.html">Stratified identity-link MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stratified-dr-tmle.html">Stratified DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stacked-point-treatment-cv-tmle.html">Stacked point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clustered-point-treatment-cv-tmle.html">Clustered point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clustered-unequal-cv-tmle.html">Clustered point-treatment CV-TMLE at unequal cluster sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clustered-few-cluster-tmle.html">Clustered TMLE intervals on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clustered-cross-fitted-longitudinal-tmle.html">Clustered cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="few-cluster-cross-fitted-longitudinal-tmle.html">Cross-fitted clustered longitudinal TMLE on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fold-evaluated-point-treatment-cv-tmle.html">Fold-evaluated point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fold-targeted-point-treatment-cv-tmle.html">Fold-targeted point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="repeated-cross-fitting.html">Repeated point-treatment cross-fitted TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="repeated-cross-fitted-longitudinal.html">Repeated cross-fitted longitudinal TMLE, SDR and IPSI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="selector-based-point-treatment-c-tmle.html">Selector-based point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="selector-based-multi-arm-c-tmle.html">Selector-based multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome-adaptive-point-treatment-c-tmle.html">Outcome-adaptive point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome-adaptive-multi-arm-c-tmle.html">Outcome-adaptive multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html">Outcome-adaptive per-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html">Outcome-adaptive per-arm C-TMLE with strata and missing data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="canonical-dr-tmle.html">Canonical DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multi-arm-dr-tmle.html">Multi-arm DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-missing-outcome-tmle.html">Ordinary missing-outcome TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-missing-outcome-natural-course-tmle.html">Ordinary missing-outcome natural-course TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stacked-missing-outcome-natural-course-cvtmle.html">Stacked missing-outcome natural-course CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stacked-arm-indexed-missing-outcome-cvtmle.html">Stacked arm-indexed missing-outcome CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="missing-outcome-attributable-effects-tmle.html">Missing-outcome attributable-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="controlled-direct-effect-tmle.html">Ordinary controlled direct-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="randomized-missing-outcome-dr-tmle.html">Randomized missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="observational-missing-data-dr-tmle.html">Observational missing-data DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="randomized-multi-arm-missing-outcome-dr-tmle.html">Randomized multi-arm missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-treatment-msm-projection.html">Point-treatment MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deterministic-point-treatment-regimes.html">Deterministic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learned-rule-cvtmle.html">CV-TMLE of the fold-local learned-rule value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learned-rule-cvtmle-boundary.html">CV-TMLE of the fold-local learned-rule value at exceptional and weak-blip laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stochastic-point-treatment-regimes.html">Stochastic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="continuous-modified-treatment-policies.html">Continuous modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-modified-treatment-policies.html">Point modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="incremental-propensity-interventions.html">Incremental propensity interventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-end-of-study-longitudinal-tmle.html">Ordinary end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-weighted-end-of-study-longitudinal-tmle.html">Ordinary weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-categorical-longitudinal-tmle.html">Ordinary categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stochastic-categorical-longitudinal-tmle.html">Stochastic categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="longitudinal-modified-treatment-policies.html">Longitudinal modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sequentially-doubly-robust-estimation.html">Sequentially doubly robust estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-longitudinal-msm-projection.html">Ordinary longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-longitudinal-msm-projection.html">Cross-fitted longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-end-of-study-longitudinal-tmle.html">Cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-weighted-end-of-study-longitudinal-tmle.html">Cross-fitted weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-categorical-longitudinal-tmle.html">Cross-fitted categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-survival-curve-longitudinal-tmle.html">Ordinary survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-survival-curve-longitudinal-tmle.html">Cross-fitted survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-competing-risk-longitudinal-tmle.html">Ordinary competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-competing-risk-longitudinal-tmle.html">Cross-fitted competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-treatment-survival.html">Point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-point-treatment-survival.html">Cross-fitted point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-treatment-survival-policies.html">Point-treatment survival policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-treatment-mechanism.html">TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-mechanism-dr-tmle.html">DR-TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle-one-inconsistent-nuisance.html">DR-TMLE with one inconsistent nuisance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-node-mechanisms-ltmle.html">LTMLE on declared known node mechanisms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="omitted-variable-bound-standard-error.html">Omitted-variable bound standard error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration-slope-warning.html">Calibration-slope warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="default-simultaneous-bands.html">Default simultaneous bands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="full-refit-bootstrap-and-derived-contrasts.html">Full-refit bootstrap and derived contrasts</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence.html">What each estimand’s correctness rests on</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../validation-methods.html">Sensitivity and validation methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../inference.html">How every method reports uncertainty</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../point-treatment-tmle.html">Point-treatment TMLE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cv-tmle.html">CV-TMLE and cross-fitting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../collaborative-tmle.html">Collaborative TMLE</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../dr-tmle/index.html">DR-TMLE</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/supported-estimands.html">Supported estimands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/theorem.html">The theorem-backed contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/targeting.html">Targeting and cross-fitting, as implemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/nuisance-conditions.html">What the nuisances must satisfy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/diagnostics.html">Diagnostics to inspect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/validation-programme.html">What the validation programme established</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../longitudinal-tmle.html">Longitudinal TMLE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../msm-projections.html">Marginal structural model projections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scope-and-refusals.html">Scope and refusals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../natural-extension-verdicts.html">Natural-extension verdicts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hard-stop-review.html">Hard-stop review</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Technical reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Implementation validation studies</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">The red-cell ledger</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="the-red-cell-ledger">
+<h1>The red-cell ledger<a class="headerlink" href="#the-red-cell-ledger" title="Link to this heading">#</a></h1>
+<p>This page lists every red verdict that a registered study publishes. It names the roadmap ask that
+owns each one. <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">tests.studies.evidence.red_cells</span></code> writes each table from the committed
+results. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_red_cell_ledger.py</span></code> checks each table against those results.</p>
+<section id="what-counts-as-red">
+<h2>What counts as red<a class="headerlink" href="#what-counts-as-red" title="Link to this heading">#</a></h2>
+<p>A study publishes three kinds of verdict, and a fourth kind of row when a comparator fit failed.
+The ledger reads each kind the way the regeneration gates it.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>kind</p></th>
+<th class="head"><p>source file</p></th>
+<th class="head"><p>red when</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">performance-tests.csv</span></code></p></td>
+<td><p>the row fails its truth gate. The ledger skips a comparator row when the study declares an accepted reference failure</p></td>
+</tr>
+<tr class="row-odd"><td><p>paired</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">equivalence.csv</span></code></p></td>
+<td><p>the paired conclusion is not <code class="docutils literal notranslate"><span class="pre">equivalent</span></code> or <code class="docutils literal notranslate"><span class="pre">superior</span></code>. The ledger computes the conclusion again from the committed endpoints of each leg, and it refuses a row whose committed verdict disagrees</p></td>
+</tr>
+<tr class="row-even"><td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">properties.csv</span></code></p></td>
+<td><p>the cell fails its own rule or the joint clause of its family. A <code class="docutils literal notranslate"><span class="pre">diagnostic</span></code> row states no verdict, so it is never red</p></td>
+</tr>
+<tr class="row-odd"><td><p>accounting</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">failure-accounting.csv</span></code></p></td>
+<td><p>a hook audit fails after the recorded comparator failures are counted. A truth or paired cell that its accounting turns red stays a truth or paired row, and its “fails by” names the accounting</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The ledger reads each verdict column as a boolean. It refuses a table whose verdict column holds
+a blank or any other value, because a blank would otherwise read as a pass. The paired
+<code class="docutils literal notranslate"><span class="pre">reference_valid</span></code> column repeats the comparator’s truth row, so the truth kind covers it.</p>
+<p>The ledger reads verdict rows and accounting rows only. Five study modules also define a <code class="docutils literal notranslate"><span class="pre">scientific_failures</span></code> hook.
+The regeneration adds each hook’s rows to the failures it gates or reports. These hooks audit
+fits and publish no verdict cell, so the ledger does not read them.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>study</p></th>
+<th class="head"><p>policy</p></th>
+<th class="head"><p>what the hook reports</p></th>
+<th class="head"><p>what holds its result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="canonical-dr-tmle.html"><span class="std std-doc">DR-TMLE for binary complete data</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reporting</span></code></p></td>
+<td><p>the score audit of both implementations, and the solver flag of <code class="docutils literal notranslate"><span class="pre">cleverly</span></code></p></td>
+<td><p>the study page and <code class="docutils literal notranslate"><span class="pre">fit-diagnostics.csv</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="multi-arm-dr-tmle.html"><span class="std std-doc">multi-arm point-treatment DR-TMLE</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reporting</span></code></p></td>
+<td><p>the same two audits</p></td>
+<td><p>the study page and <code class="docutils literal notranslate"><span class="pre">fit-diagnostics.csv</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ordinary-missing-outcome-natural-course-tmle.html"><span class="std std-doc">ordinary missing-outcome natural-course TMLE</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gated</span></code></p></td>
+<td><p>the exact-equality probe of the scale workaround</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scale-probe.csv</span></code>. The test requires every row to pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="missing-outcome-attributable-effects-tmle.html"><span class="std std-doc">missing-outcome attributable-effect TMLE</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gated</span></code></p></td>
+<td><p>the exact-equality probe of the scale workaround on both R paths</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scale-probe.csv</span></code>. The test requires every row to pass</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="stacked-arm-indexed-missing-outcome-cvtmle.html"><span class="std std-doc">stacked arm-indexed missing-outcome CV-TMLE</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gated</span></code></p></td>
+<td><p>the same probe</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scale-probe.csv</span></code>. The test requires every row to pass</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_red_cell_ledger.py</span></code> fails when a study module defines a hook that this table
+does not list.</p>
+</section>
+<section id="who-owns-each-red-row">
+<h2>Who owns each red row<a class="headerlink" href="#who-owns-each-red-row" title="Link to this heading">#</a></h2>
+<p>Each owner is an <code class="docutils literal notranslate"><span class="pre">id</span></code> in the <a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref">Red-cell owners</span></a> table of the
+roadmap.
+<a class="reference internal" href="../../roadmap.html#f18-selector-path-c-tmle-inference"><span class="std std-ref">F18</span></a> and
+<a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref">F19</span></a> wait on a
+published result, or on a natural extension that meets the
+<a class="reference internal" href="../../roadmap.html#eligibility"><span class="std std-ref">Eligibility</span></a> conditions.
+<a class="reference internal" href="../../roadmap.html#f27-learned-policy-value-outside-the-published-conditions"><span class="std std-ref">F27</span></a> owns the two
+truth rows of the <a class="reference internal" href="learned-rule-cvtmle-boundary.html"><span class="std std-doc">learned-rule boundary study</span></a>. Its table states
+that the <code class="docutils literal notranslate"><span class="pre">exceptional</span></code> row has no published result and that the <code class="docutils literal notranslate"><span class="pre">weak_blip</span></code> row has one. Each
+<code class="docutils literal notranslate"><span class="pre">RM18-</span></code> owner holds cells that a declared diagnostic read once. Its acceptance cell gives the
+reading and the declaration that a future regeneration needs.</p>
+<p>A red row stays red under the <code class="docutils literal notranslate"><span class="pre">reporting</span></code> policy. It is read again only under the condition its
+owner names. The ledger moves no margin and changes no verdict.</p>
+<p>Every <code class="docutils literal notranslate"><span class="pre">F18</span></code> row measures a working-mechanism plug-in diagnostic. The package does not publish that
+diagnostic as inference: the greedy, ordered, and discrete C-TMLE paths refuse <code class="docutils literal notranslate"><span class="pre">ci</span></code>, <code class="docutils literal notranslate"><span class="pre">pvalue</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">std_error</span></code>. The cells keep their <code class="docutils literal notranslate"><span class="pre">std_error</span></code>, <code class="docutils literal notranslate"><span class="pre">ci_lower</span></code>, <code class="docutils literal notranslate"><span class="pre">ci_upper</span></code>, and <code class="docutils literal notranslate"><span class="pre">covered</span></code> columns, and
+those columns now read <code class="docutils literal notranslate"><span class="pre">plugin_std_error</span></code> and <code class="docutils literal notranslate"><span class="pre">plugin_interval</span></code>. The two accessors call the same
+body the refused ones call, so the reframing changed no number and no study was regenerated. Read a
+red <code class="docutils literal notranslate"><span class="pre">F18</span></code> coverage cell as a measurement of a diagnostic, and not as a refused coverage claim.</p>
+<p>The two red <code class="docutils literal notranslate"><span class="pre">F19</span></code> generated-design cells likewise measure <code class="docutils literal notranslate"><span class="pre">plugin_std_error</span></code> and
+<code class="docutils literal notranslate"><span class="pre">plugin_interval</span></code> for the shipped joint outcome-adaptive fit. Their coverage and SE-ratio numbers
+remain evidence about that diagnostic, not an inference claim. F19 needs a result for the exact
+shared-multinomial, jointly targeted construction before those cells can support one.</p>
+<p>The test fails on four states.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>state</p></th>
+<th class="head"><p>why the test refuses it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>a red row with no owner</p></td>
+<td><p>nobody is on record to close it</p></td>
+</tr>
+<tr class="row-odd"><td><p>an owner entry with no red row</p></td>
+<td><p>the entry describes a verdict that is no longer red</p></td>
+</tr>
+<tr class="row-even"><td><p>an owner that the roadmap <code class="docutils literal notranslate"><span class="pre">id</span></code> column does not list</p></td>
+<td><p>the owner points at no ask</p></td>
+</tr>
+<tr class="row-odd"><td><p>a red row in a study registered as <code class="docutils literal notranslate"><span class="pre">gated</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">gated</span></code> study refuses to publish a red verdict</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- generated: red-cell-summary -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>owner</p></th>
+<th class="head"><p>red rows</p></th>
+<th class="head"><p>studies</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../../roadmap.html#f18-selector-path-c-tmle-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F18</span></code></span></a></p></td>
+<td><p>9</p></td>
+<td><p>selector-based point-treatment C-TMLE, selector-based multi-arm C-TMLE</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+<td><p>90</p></td>
+<td><p>outcome-adaptive multi-arm C-TMLE, outcome-adaptive per-arm C-TMLE, outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../roadmap.html#f27-learned-policy-value-outside-the-published-conditions"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F27</span></code></span></a></p></td>
+<td><p>2</p></td>
+<td><p>CV-TMLE of the fold-local learned-rule value at exceptional and weak-blip laws</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RM18-fixed-weights</span></code></span></a></p></td>
+<td><p>2</p></td>
+<td><p>cross-fitted weighted end-of-study longitudinal TMLE</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RM18-boundary</span></code></span></a></p></td>
+<td><p>8</p></td>
+<td><p>selector-based multi-arm C-TMLE, DR-TMLE for binary complete data, multi-arm point-treatment DR-TMLE, cross-fitted weighted end-of-study longitudinal TMLE</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RM18-one-sided-bias</span></code></span></a></p></td>
+<td><p>3</p></td>
+<td><p>DR-TMLE for binary complete data, multi-arm point-treatment DR-TMLE</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RM18-ordinary-weighted</span></code></span></a></p></td>
+<td><p>6</p></td>
+<td><p>ordinary weighted end-of-study longitudinal TMLE</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RM18-comparator-density</span></code></span></a></p></td>
+<td><p>1</p></td>
+<td><p>ordinary continuous modified treatment policies</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">strata-boundary-mean</span></code></span></a></p></td>
+<td><p>5</p></td>
+<td><p>ordinary point-treatment TMLE with baseline strata</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">band-finite-sample</span></code></span></a></p></td>
+<td><p>6</p></td>
+<td><p>clustered cross-fitted end-of-study longitudinal TMLE, sequentially doubly robust longitudinal estimation, ordinary survival-curve longitudinal TMLE, default simultaneous bands across shipped fit shapes</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F4-calibration-draws</span></code></span></a></p></td>
+<td><p>2</p></td>
+<td><p>randomized multi-arm missing-outcome DR-TMLE</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">composite-high-arm</span></code></span></a></p></td>
+<td><p>2</p></td>
+<td><p>observational missing-data DR-TMLE with a composite indicator</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">X4-finite-sample</span></code></span></a></p></td>
+<td><p>1</p></td>
+<td><p>sequentially doubly robust longitudinal estimation</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">X8-logit-small-stratum</span></code></span></a></p></td>
+<td><p>2</p></td>
+<td><p>stratified incremental and MSM targeting</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">X8-identity-small-stratum</span></code></span></a></p></td>
+<td><p>2</p></td>
+<td><p>identity-link MSM with baseline strata</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">X8-drtmle-one-sided-bias</span></code></span></a></p></td>
+<td><p>4</p></td>
+<td><p>DR-TMLE with baseline strata</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">X8-drtmle-small-stratum</span></code></span></a></p></td>
+<td><p>3</p></td>
+<td><p>DR-TMLE with baseline strata</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F1-power-design</span></code></span></a></p></td>
+<td><p>1</p></td>
+<td><p>ordinary known stochastic categorical longitudinal TMLE</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">mtp-longitudinal-limits</span></code></span></a></p></td>
+<td><p>1</p></td>
+<td><p>longitudinal modified treatment policies</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">mtp-point-calibration</span></code></span></a></p></td>
+<td><p>1</p></td>
+<td><p>ordinary point modified treatment policies</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">X13-finite-sample</span></code></span></a></p></td>
+<td><p>2</p></td>
+<td><p>point-treatment survival, cross-fitted point-treatment survival</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F28</span></code></span></a></p></td>
+<td><p>9</p></td>
+<td><p>clustered point-treatment CV-TMLE at unequal cluster sizes, clustered TMLE intervals on a t reference at few clusters</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">X20-bootstrap</span></code></span></a></p></td>
+<td><p>3</p></td>
+<td><p>full-refit bootstrap and derived contrasts</p></td>
+</tr>
+<tr class="row-odd"><td><p>total</p></td>
+<td><p>165</p></td>
+<td><p>29 studies</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- /generated -->
+</section>
+<section id="the-red-rows">
+<h2>The red rows<a class="headerlink" href="#the-red-rows" title="Link to this heading">#</a></h2>
+<p>The “measured” column gives the endpoints that the failed verdict reads. A property row uses the
+same text as the “measured” column of its study page.</p>
+<!-- generated: red-cells -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>study</p></th>
+<th class="head"><p>kind</p></th>
+<th class="head"><p>row</p></th>
+<th class="head"><p>role</p></th>
+<th class="head"><p>fails by</p></th>
+<th class="head"><p>measured</p></th>
+<th class="head"><p>owner</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="stratified-point-treatment-tmle.html"><span class="std std-doc">ordinary point-treatment TMLE with baseline strata</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-stratified-tmle/stratified_binary/ey[1][V=2]</span></code></p></td>
+<td><p>cleverly-stratified-tmle</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0027 to 0.000813, coverage 0.9170, SE ratio 0.9850</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">strata-boundary-mean</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="stratified-point-treatment-tmle.html"><span class="std std-doc">ordinary point-treatment TMLE with baseline strata</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tmle3-stratified/stratified_binary/ey[1][V=2]</span></code></p></td>
+<td><p>tmle3-stratified</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0027 to 0.000813, coverage 0.9170, SE ratio 0.9849</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">strata-boundary-mean</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="stratified-point-treatment-tmle.html"><span class="std std-doc">ordinary point-treatment TMLE with baseline strata</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration/v2_ey1__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>coverage 0.9056 to 0.9344, SE ratio 0.9315 to 1.0094, empirical efficiency ratio 0.9753 to 1.0552, reported efficiency ratio 0.9742 to 0.9931</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">strata-boundary-mean</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="stratified-point-treatment-tmle.html"><span class="std std-doc">ordinary point-treatment TMLE with baseline strata</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage/crossfit_strata__simultaneous_band</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>joint coverage 0.9038 to 0.9329</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">strata-boundary-mean</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="stratified-point-treatment-tmle.html"><span class="std std-doc">ordinary point-treatment TMLE with baseline strata</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage/strata__simultaneous_band</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>joint coverage 0.8881 to 0.9194</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">strata-boundary-mean</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="stratified-incremental-msm.html"><span class="std std-doc">stratified incremental and MSM targeting</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration/logit_v1_a__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>coverage 0.9283 to 0.9555, SE ratio 0.9273 to 1.0105</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">X8-logit-small-stratum</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="stratified-incremental-msm.html"><span class="std std-doc">stratified incremental and MSM targeting</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration/logit_v2_a__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>coverage 0.9289 to 0.9560, SE ratio 0.7818 to 0.9387</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">X8-logit-small-stratum</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="stratified-msm-identity.html"><span class="std std-doc">identity-link MSM with baseline strata</span></a></p></td>
+<td><p>paired</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stratified_msm_identity/msm[W][V=2]</span></code></p></td>
+<td><p>paired</p></td>
+<td><p>inconclusive: calibration leg</p></td>
+<td><p>difference -0.000049 to 0.000037 within 0.000694, RMSE ratio bound 1.0047 vs 1.1000, coverage difference bound -0.0220 vs -0.0250, calibration excess bound 0.0523 vs 0.0500, resolution 0.0476</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">X8-identity-small-stratum</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="stratified-msm-identity.html"><span class="std std-doc">identity-link MSM with baseline strata</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration/identity_v2_a__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>coverage 0.9233 to 0.9515, SE ratio 0.9264 to 1.0042, empirical efficiency ratio 0.9925 to 1.0766, reported efficiency ratio 0.9937 to 1.0005</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">X8-identity-small-stratum</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="stratified-dr-tmle.html"><span class="std std-doc">DR-TMLE with baseline strata</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-stratified-drtmle/stratified_both_correct/ey[1][V=2]</span></code></p></td>
+<td><p>cleverly-stratified-drtmle</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias 0.0023 to 0.0112, coverage 0.9000, SE ratio 0.9388</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">X8-drtmle-small-stratum</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="stratified-dr-tmle.html"><span class="std std-doc">DR-TMLE with baseline strata</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-stratified/stratified_both_correct/ey[1][V=2]</span></code></p></td>
+<td><p>drtmle-r-stratified</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias 0.0022 to 0.0111, coverage 0.8925, SE ratio 0.9205</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">X8-drtmle-small-stratum</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="stratified-dr-tmle.html"><span class="std std-doc">DR-TMLE with baseline strata</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">double_robustness/marginal_ate__treatment_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias 0.0136 to 0.0185, margin 0.0067, SE ratio 0.9902</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">X8-drtmle-one-sided-bias</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="stratified-dr-tmle.html"><span class="std std-doc">DR-TMLE with baseline strata</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">double_robustness/v0_ate__treatment_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias 0.0094 to 0.0162, margin 0.0093, SE ratio 0.9505</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">X8-drtmle-one-sided-bias</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="stratified-dr-tmle.html"><span class="std std-doc">DR-TMLE with baseline strata</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">double_robustness/v1_ate__treatment_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias 0.0123 to 0.0214, margin 0.0124, SE ratio 0.9364</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">X8-drtmle-one-sided-bias</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="stratified-dr-tmle.html"><span class="std std-doc">DR-TMLE with baseline strata</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">double_robustness/v2_ate__treatment_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias 0.0179 to 0.0286, margin 0.0147, SE ratio 1.0627</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">X8-drtmle-one-sided-bias</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="stratified-dr-tmle.html"><span class="std std-doc">DR-TMLE with baseline strata</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration/v2_ate__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>coverage 0.9069 to 0.9380, SE ratio 0.9294 to 1.0112, empirical efficiency ratio 1.0348 to 1.1237, reported efficiency ratio 1.0296 to 1.0653</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">X8-drtmle-small-stratum</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="clustered-unequal-cv-tmle.html"><span class="std std-doc">clustered point-treatment CV-TMLE at unequal cluster sizes</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">clustered_inference/cluster_robust_fold_evaluated_cluster_covariate</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>coverage 0.9182 to 0.9450, SE ratio 0.9453 to 1.0187, paired coverage gain 0.4021 to 0.4542</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F28</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="clustered-unequal-cv-tmle.html"><span class="std std-doc">clustered point-treatment CV-TMLE at unequal cluster sizes</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">clustered_inference/iid_control_fold_evaluated_cluster_covariate</span></code></p></td>
+<td><p>control</p></td>
+<td><p>the family’s joint clause</p></td>
+<td><p>coverage 0.4781 to 0.5310, SE ratio 0.3326 to 0.3580, paired coverage gain 0.4021 to 0.4542</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F28</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="clustered-few-cluster-tmle.html"><span class="std std-doc">clustered TMLE intervals on a t reference at few clusters</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">few_cluster_reference/drtmle_crossfit__equal10__j10__iid_t_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias -0.0013 to 0.0105, coverage 0.8874 to 0.9121, SE ratio 0.8499 to 1.0008</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F28</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="clustered-few-cluster-tmle.html"><span class="std std-doc">clustered TMLE intervals on a t reference at few clusters</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">few_cluster_reference/drtmle_crossfit__equal10__j20__iid_t_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias -0.000551 to 0.0077, coverage 0.8646 to 0.8915, SE ratio 0.8119 to 0.9042</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F28</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="clustered-few-cluster-tmle.html"><span class="std std-doc">clustered TMLE intervals on a t reference at few clusters</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">few_cluster_reference/drtmle_crossfit__equal10__j30__iid_t_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias -0.0011 to 0.0057, coverage 0.8531 to 0.8810, SE ratio 0.7967 to 0.8764</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F28</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="clustered-few-cluster-tmle.html"><span class="std std-doc">clustered TMLE intervals on a t reference at few clusters</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">few_cluster_reference/drtmle_crossfit__unequal_informative__j10__iid_t_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias 0.0242 to 0.0394, coverage 0.8049 to 0.8363, SE ratio 0.6849 to 0.8247</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F28</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="clustered-few-cluster-tmle.html"><span class="std std-doc">clustered TMLE intervals on a t reference at few clusters</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">few_cluster_reference/tmle_cv_evaluation__unequal_informative__j10__t_reference</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias 0.1146 to 0.1310, coverage 0.8940 to 0.9180, SE ratio 0.8297 to 0.8849</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F28</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="clustered-few-cluster-tmle.html"><span class="std std-doc">clustered TMLE intervals on a t reference at few clusters</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">few_cluster_reference/tmle_cv_evaluation__unequal_informative__j20__t_reference</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias 0.0528 to 0.0638, coverage 0.9078 to 0.9302, SE ratio 0.8994 to 0.9575</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F28</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="clustered-few-cluster-tmle.html"><span class="std std-doc">clustered TMLE intervals on a t reference at few clusters</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">few_cluster_reference/tmle_cv_evaluation__unequal_informative__j30__t_reference</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias 0.0300 to 0.0386, coverage 0.9224 to 0.9430, SE ratio 0.9391 to 0.9971</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F28</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="clustered-cross-fitted-longitudinal-tmle.html"><span class="std std-doc">clustered cross-fitted end-of-study longitudinal TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage/clustered_regimens__simultaneous_band</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>joint coverage 0.9191 to 0.9458</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">band-finite-sample</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="selector-based-point-treatment-c-tmle.html"><span class="std std-doc">selector-based point-treatment C-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">selector_necessity/collaborative</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias 0.0015 to 0.0037, margin 0.0030, RMSE ratio 0.2410</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f18-selector-path-c-tmle-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F18</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="selector-based-point-treatment-c-tmle.html"><span class="std std-doc">selector-based point-treatment C-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">selector_necessity/empty_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>the family’s joint clause</p></td>
+<td><p>bias 0.0495 to 0.0511, margin 0.0022, RMSE ratio 0.2410</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f18-selector-path-c-tmle-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F18</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="selector-based-point-treatment-c-tmle.html"><span class="std std-doc">selector-based point-treatment C-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">type_i_error/sharp_null</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>rejection 0.0700, 0.0412 to 0.1095</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f18-selector-path-c-tmle-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F18</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="selector-based-multi-arm-c-tmle.html"><span class="std std-doc">selector-based multi-arm C-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration/correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>coverage 0.9119 to 0.9454, SE ratio 0.8987 to 0.9862</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f18-selector-path-c-tmle-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F18</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="selector-based-multi-arm-c-tmle.html"><span class="std std-doc">selector-based multi-arm C-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">root_n_and_efficiency/n_500</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias 0.0010, coverage 0.8965 to 0.9627, SE ratio 0.9892</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RM18-boundary</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="selector-based-multi-arm-c-tmle.html"><span class="std std-doc">selector-based multi-arm C-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">selector_necessity/discrete</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias 0.1589 to 0.1660, margin 0.0069, RMSE ratio 1</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f18-selector-path-c-tmle-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F18</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="selector-based-multi-arm-c-tmle.html"><span class="std std-doc">selector-based multi-arm C-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">selector_necessity/empty_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>the family’s joint clause</p></td>
+<td><p>bias 0.1589 to 0.1660, margin 0.0069, RMSE ratio 1</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f18-selector-path-c-tmle-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F18</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="selector-based-multi-arm-c-tmle.html"><span class="std std-doc">selector-based multi-arm C-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">selector_necessity/greedy</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias 0.0279 to 0.0443, margin 0.0158, RMSE ratio 0.4415</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f18-selector-path-c-tmle-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F18</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="selector-based-multi-arm-c-tmle.html"><span class="std std-doc">selector-based multi-arm C-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">selector_necessity/ordered</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias 0.0154 to 0.0304, margin 0.0145, RMSE ratio 0.3781</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f18-selector-path-c-tmle-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F18</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="selector-based-multi-arm-c-tmle.html"><span class="std std-doc">selector-based multi-arm C-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">type_i_error/sharp_null</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>rejection 0.0625, 0.0354 to 0.1004</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f18-selector-path-c-tmle-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F18</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-multi-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive multi-arm C-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">generated_design/estimated</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>coverage 0.9267 to 0.9677, SE ratio 0.9694 to 1.1026</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-multi-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive multi-arm C-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">generated_design/oracle_design</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>coverage 0.9282 to 0.9688, SE ratio 0.9797 to 1.1151</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="canonical-dr-tmle.html"><span class="std std-doc">DR-TMLE for binary complete data</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">double_robust_contraction/treatment_correct_n1500</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>coverage 0.8864 to 0.9385, bias 0.0115</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RM18-boundary</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="canonical-dr-tmle.html"><span class="std std-doc">DR-TMLE for binary complete data</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">double_robustness/outcome_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias 0.0026 to 0.0075, margin 0.0067, SE ratio 0.9888</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RM18-one-sided-bias</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="canonical-dr-tmle.html"><span class="std std-doc">DR-TMLE for binary complete data</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">double_robustness/treatment_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias 0.0068 to 0.0121, margin 0.0072, SE ratio 0.9671</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RM18-one-sided-bias</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="multi-arm-dr-tmle.html"><span class="std std-doc">multi-arm point-treatment DR-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">double_robust_contraction/outcome_correct_n4000</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>coverage 0.8988 to 0.9542, bias 0.000900</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RM18-boundary</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="multi-arm-dr-tmle.html"><span class="std std-doc">multi-arm point-treatment DR-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">double_robustness/treatment_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias 0.0015 to 0.0072, margin 0.0068, SE ratio 0.9998</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RM18-one-sided-bias</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="multi-arm-dr-tmle.html"><span class="std std-doc">multi-arm point-treatment DR-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration/correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>coverage 0.9300 to 0.9597, SE ratio 0.9258 to 1.0123</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RM18-boundary</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="multi-arm-dr-tmle.html"><span class="std std-doc">multi-arm point-treatment DR-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">root_n_and_efficiency/n_500</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias -0.000902, coverage 0.8965 to 0.9627, SE ratio 0.9888</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RM18-boundary</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="randomized-multi-arm-missing-outcome-dr-tmle.html"><span class="std std-doc">randomized multi-arm missing-outcome DR-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration/ate__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>coverage 0.9287 to 0.9537, SE ratio 0.9294 to 1.0000, empirical efficiency ratio 0.9994 to 1.0751, reported efficiency ratio 0.9980 to 1.0008</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F4-calibration-draws</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="randomized-multi-arm-missing-outcome-dr-tmle.html"><span class="std std-doc">randomized multi-arm missing-outcome DR-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage/arms__simultaneous_band</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>joint coverage 0.9196 to 0.9462</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F4-calibration-draws</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="observational-missing-data-dr-tmle.html"><span class="std std-doc">observational missing-data DR-TMLE with a composite indicator</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-composite-drtmle/three_arm_mar_outcome_and_treatment/ey[high]</span></code></p></td>
+<td><p>cleverly-composite-drtmle</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0054 to 0.0013, coverage 0.9225, SE ratio 0.9342</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">composite-high-arm</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="observational-missing-data-dr-tmle.html"><span class="std std-doc">observational missing-data DR-TMLE with a composite indicator</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-composite/three_arm_mar_outcome_and_treatment/ey[high]</span></code></p></td>
+<td><p>drtmle-r-composite</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0054 to 0.0013, coverage 0.9237, SE ratio 0.9349</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">composite-high-arm</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="learned-rule-cvtmle-boundary.html"><span class="std std-doc">CV-TMLE of the fold-local learned-rule value at exceptional and weak-blip laws</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-learned-rule-cvtmle/exceptional/ey_learned_rule[learned</span> <span class="pre">rule]</span></code></p></td>
+<td><p>cleverly-learned-rule-cvtmle</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.000748 to 0.000535, coverage 0.8938, SE ratio 0.8211</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f27-learned-policy-value-outside-the-published-conditions"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F27</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="learned-rule-cvtmle-boundary.html"><span class="std std-doc">CV-TMLE of the fold-local learned-rule value at exceptional and weak-blip laws</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-learned-rule-cvtmle/weak_blip/ey_learned_rule[learned</span> <span class="pre">rule]</span></code></p></td>
+<td><p>cleverly-learned-rule-cvtmle</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.000514 to 0.000732, coverage 0.8948, SE ratio 0.8314</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f27-learned-policy-value-outside-the-published-conditions"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F27</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="continuous-modified-treatment-policies.html"><span class="std std-doc">ordinary continuous modified treatment policies</span></a></p></td>
+<td><p>paired</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">continuous_modified_policy/ate_policy[+0.25</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course]</span></code></p></td>
+<td><p>paired</p></td>
+<td><p>inconclusive: calibration leg</p></td>
+<td><p>difference 0.000061 to 0.000361 within 0.000770, RMSE ratio bound 1.0587 vs 1.1000, coverage difference bound -0.0050 vs -0.0250, calibration excess bound 0.0648 vs 0.0500, resolution 0.0439</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RM18-comparator-density</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="point-modified-treatment-policies.html"><span class="std std-doc">ordinary point modified treatment policies</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration/halve__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>coverage 0.9479 to 0.9709, SE ratio 1.0011 to 1.0881, empirical efficiency ratio 0.9208 to 1.0003, reported efficiency ratio 1.0003 to 1.0034</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">mtp-point-calibration</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ordinary-weighted-end-of-study-longitudinal-tmle.html"><span class="std std-doc">ordinary weighted end-of-study longitudinal TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration/static__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>coverage 0.9187 to 0.9454, SE ratio 0.9263 to 0.9985, empirical efficiency ratio 0.9855 to 1.0615, reported efficiency ratio 0.9783 to 0.9899</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RM18-ordinary-weighted</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ordinary-weighted-end-of-study-longitudinal-tmle.html"><span class="std std-doc">ordinary weighted end-of-study longitudinal TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">targeting_necessity/dynamic__targeted</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the family’s joint clause</p></td>
+<td><p>bias -0.0025 to 0.0019, margin 0.0075</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RM18-ordinary-weighted</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ordinary-weighted-end-of-study-longitudinal-tmle.html"><span class="std std-doc">ordinary weighted end-of-study longitudinal TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">targeting_necessity/dynamic__untargeted</span></code></p></td>
+<td><p>control</p></td>
+<td><p>the family’s joint clause</p></td>
+<td><p>bias 0.0229 to 0.0284, margin 0.0093</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RM18-ordinary-weighted</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ordinary-weighted-end-of-study-longitudinal-tmle.html"><span class="std std-doc">ordinary weighted end-of-study longitudinal TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">targeting_necessity/static__targeted</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the family’s joint clause</p></td>
+<td><p>bias -0.0027 to 0.0075, margin 0.0172</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RM18-ordinary-weighted</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ordinary-weighted-end-of-study-longitudinal-tmle.html"><span class="std std-doc">ordinary weighted end-of-study longitudinal TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">targeting_necessity/static__untargeted</span></code></p></td>
+<td><p>control</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias -0.0242 to -0.0148, margin 0.0158</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RM18-ordinary-weighted</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ordinary-weighted-end-of-study-longitudinal-tmle.html"><span class="std std-doc">ordinary weighted end-of-study longitudinal TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">type_i_error/static__sharp_null</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>rejection 0.0750, 0.0530 to 0.1022</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RM18-ordinary-weighted</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="stochastic-categorical-longitudinal-tmle.html"><span class="std std-doc">ordinary known stochastic categorical longitudinal TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">power/mix__alternative</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>rejection 0.5575, 0.5114 to 0.6029</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F1-power-design</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="longitudinal-modified-treatment-policies.html"><span class="std std-doc">longitudinal modified treatment policies</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration/categorical_mtp__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>coverage 0.9289 to 0.9560, SE ratio 0.9432 to 1.0214, empirical efficiency ratio 1.0746 to 1.1643, reported efficiency ratio 1.0948 to 1.1006</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">mtp-longitudinal-limits</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="sequentially-doubly-robust-estimation.html"><span class="std std-doc">sequentially doubly robust longitudinal estimation</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sequential_double_robustness/both_correct__n_2000</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias 0.000011 to 0.0112, margin 0.0172, coverage 0.8853 to 0.9327, SE ratio 0.9459</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">X4-finite-sample</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="sequentially-doubly-robust-estimation.html"><span class="std std-doc">sequentially doubly robust longitudinal estimation</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage/six_regimens__simultaneous_band</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>joint coverage 0.9085 to 0.9394</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">band-finite-sample</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="cross-fitted-weighted-end-of-study-longitudinal-tmle.html"><span class="std std-doc">cross-fitted weighted end-of-study longitudinal TMLE</span></a></p></td>
+<td><p>paired</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">selected_censored_end_of_study/ey_regimen[always]</span></code></p></td>
+<td><p>paired</p></td>
+<td><p>underpowered: coverage leg, calibration leg, calibration resolution</p></td>
+<td><p>difference -0.000150 to 0.000202 within 0.0031, RMSE ratio bound 1.0162 vs 1.1000, coverage difference bound -0.0475 vs -0.0250, calibration excess bound 0.1050 vs 0.0500, resolution 0.1121</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RM18-boundary</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="cross-fitted-weighted-end-of-study-longitudinal-tmle.html"><span class="std std-doc">cross-fitted weighted end-of-study longitudinal TMLE</span></a></p></td>
+<td><p>paired</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">selected_censored_end_of_study/ey_regimen[never]</span></code></p></td>
+<td><p>paired</p></td>
+<td><p>underpowered: coverage leg, calibration resolution</p></td>
+<td><p>difference -0.000350 to 0.000263 within 0.0047, RMSE ratio bound 1.0245 vs 1.1000, coverage difference bound -0.0300 vs -0.0250, calibration excess bound 0.0465 vs 0.0500, resolution 0.0662</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RM18-fixed-weights</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="cross-fitted-weighted-end-of-study-longitudinal-tmle.html"><span class="std std-doc">cross-fitted weighted end-of-study longitudinal TMLE</span></a></p></td>
+<td><p>paired</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">selected_censored_end_of_study/ey_regimen[treat</span> <span class="pre">then</span> <span class="pre">continue</span> <span class="pre">if</span> <span class="pre">l2</span> <span class="pre">positive]</span></code></p></td>
+<td><p>paired</p></td>
+<td><p>underpowered: coverage leg, calibration resolution</p></td>
+<td><p>difference -0.000118 to 0.000400 within 0.0032, RMSE ratio bound 1.0175 vs 1.1000, coverage difference bound -0.0425 vs -0.0250, calibration excess bound 0.0382 vs 0.0500, resolution 0.1119</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RM18-boundary</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="cross-fitted-weighted-end-of-study-longitudinal-tmle.html"><span class="std std-doc">cross-fitted weighted end-of-study longitudinal TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">double_robustness/static__both_wrong</span></code></p></td>
+<td><p>control</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias -0.0251 to -0.0151, margin 0.0167, SE ratio 0.6640</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RM18-boundary</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="cross-fitted-weighted-end-of-study-longitudinal-tmle.html"><span class="std std-doc">cross-fitted weighted end-of-study longitudinal TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration/static__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>coverage 0.9232 to 0.9492, SE ratio 0.9430 to 1.0203, empirical efficiency ratio 1.0195 to 1.1006, reported efficiency ratio 1.0333 to 1.0442</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RM18-fixed-weights</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ordinary-survival-curve-longitudinal-tmle.html"><span class="std std-doc">ordinary survival-curve longitudinal TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage/all_reported__simultaneous_band</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>joint coverage 0.9140 to 0.9283</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">band-finite-sample</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="point-treatment-survival.html"><span class="std std-doc">point-treatment survival</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration/weighted_t5__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>coverage 0.9421 to 0.9689, SE ratio 0.9807 to 1.0762, empirical efficiency ratio 0.9300 to 1.0204, reported efficiency ratio 1.0000 to 1.0015</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">X13-finite-sample</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="cross-fitted-point-treatment-survival.html"><span class="std std-doc">cross-fitted point-treatment survival</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration/three_arm_t3__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>coverage 0.9421 to 0.9689, SE ratio 0.9650 to 1.0560, empirical efficiency ratio 1.0101 to 1.1085, reported efficiency ratio 1.0592 to 1.0764</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">X13-finite-sample</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/binary_active/ate</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0021 to 0.0031, coverage 0.9087, SE ratio 0.8500</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/binary_active/ey0</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0024 to 0.0013, coverage 0.9025, SE ratio 0.8526</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/binary_active/ey1</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0019 to 0.0018, coverage 0.9062, SE ratio 0.8463</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/binary_active/or</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0078 to 0.0136, coverage 0.9087, SE ratio 0.8493</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/binary_active/paf</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0024 to 0.0036, coverage 0.8875, SE ratio 0.7835</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/binary_active/par</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0013 to 0.0018, coverage 0.8875, SE ratio 0.7859</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/binary_active/rr</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0038 to 0.0070, coverage 0.9163, SE ratio 0.8517</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/three_arm_active/ate[1</span> <span class="pre">vs</span> <span class="pre">0]</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0039 to 0.0030, coverage 0.8888, SE ratio 0.8311</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/three_arm_active/ate[2</span> <span class="pre">vs</span> <span class="pre">0]</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0039 to 0.0028, coverage 0.9087, SE ratio 0.8631</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/three_arm_active/ey[1]</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0026 to 0.0023, coverage 0.8588, SE ratio 0.7608</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/three_arm_active/ey[2]</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0027 to 0.0022, coverage 0.8738, SE ratio 0.7740</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/three_arm_active/or[1</span> <span class="pre">vs</span> <span class="pre">0]</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0148 to 0.0133, coverage 0.8900, SE ratio 0.8329</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/three_arm_active/or[2</span> <span class="pre">vs</span> <span class="pre">0]</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0142 to 0.0137, coverage 0.9113, SE ratio 0.8627</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/three_arm_active/rr[1</span> <span class="pre">vs</span> <span class="pre">0]</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0081 to 0.0072, coverage 0.9000, SE ratio 0.8434</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/three_arm_active/rr[2</span> <span class="pre">vs</span> <span class="pre">0]</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0073 to 0.0068, coverage 0.9175, SE ratio 0.8817</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm/binary_active/ate</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0021 to 0.0031, coverage 0.9087, SE ratio 0.8500</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm/binary_active/ey0</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0024 to 0.0013, coverage 0.9025, SE ratio 0.8526</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm/binary_active/ey1</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0019 to 0.0018, coverage 0.9062, SE ratio 0.8463</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm/binary_active/or</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0078 to 0.0136, coverage 0.9087, SE ratio 0.8493</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm/binary_active/paf</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0024 to 0.0036, coverage 0.8875, SE ratio 0.7835</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm/binary_active/par</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0013 to 0.0018, coverage 0.8875, SE ratio 0.7859</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm/binary_active/rr</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0038 to 0.0070, coverage 0.9163, SE ratio 0.8517</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm/three_arm_active/ate[1</span> <span class="pre">vs</span> <span class="pre">0]</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0039 to 0.0030, coverage 0.8888, SE ratio 0.8311</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm/three_arm_active/ate[2</span> <span class="pre">vs</span> <span class="pre">0]</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0039 to 0.0028, coverage 0.9087, SE ratio 0.8631</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm/three_arm_active/ey[1]</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0026 to 0.0023, coverage 0.8588, SE ratio 0.7608</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm/three_arm_active/ey[2]</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0027 to 0.0022, coverage 0.8738, SE ratio 0.7740</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm/three_arm_active/or[1</span> <span class="pre">vs</span> <span class="pre">0]</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0148 to 0.0133, coverage 0.8900, SE ratio 0.8329</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm/three_arm_active/or[2</span> <span class="pre">vs</span> <span class="pre">0]</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0142 to 0.0137, coverage 0.9113, SE ratio 0.8627</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm/three_arm_active/rr[1</span> <span class="pre">vs</span> <span class="pre">0]</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0081 to 0.0072, coverage 0.9000, SE ratio 0.8434</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm/three_arm_active/rr[2</span> <span class="pre">vs</span> <span class="pre">0]</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0073 to 0.0068, coverage 0.9175, SE ratio 0.8817</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">generated_design/binary_active__estimated</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>coverage 0.8892 to 0.9116, SE ratio 0.8217 to 0.8671</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">generated_design/binary_active__oracle_design</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the family’s joint clause</p></td>
+<td><p>coverage 0.9375 to 0.9545, SE ratio 0.9715 to 1.0241</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">generated_design/three_arm_active__estimated</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>coverage 0.9085 to 0.9290, SE ratio 0.8674 to 0.9131</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">generated_design/three_arm_active__oracle_design</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the family’s joint clause</p></td>
+<td><p>coverage 0.9413 to 0.9578, SE ratio 0.9836 to 1.0360</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration/binary_active__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>coverage 0.8820 to 0.9170, SE ratio 0.8202 to 0.8874</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration/binary_repeats__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>coverage 0.8842 to 0.9189, SE ratio 0.8081 to 0.8753</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration/binary_weighted__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>coverage 0.8863 to 0.9207, SE ratio 0.8060 to 0.8714</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration/three_arm_active__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>coverage 0.8928 to 0.9262, SE ratio 0.8509 to 0.9240</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">root_n_and_efficiency/n_2000</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias -0.000434, coverage 0.8786 to 0.9357, SE ratio 0.8636</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">root_n_and_efficiency/n_500</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias 0.0044, coverage 0.8721 to 0.9308, SE ratio 0.8275</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">root_n_and_efficiency/n_8000</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias -0.000358, coverage 0.8850 to 0.9406, SE ratio 0.8598</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage/three_arm_active__simultaneous_band</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>joint coverage 0.8527 to 0.8883</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">type_i_error/sharp_null</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>rejection 0.0963, 0.0712 to 0.1262</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/missing_outcome/ate</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0040 to 0.000874, coverage 0.8750, SE ratio 0.8249</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/missing_outcome/ey0</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.000251 to 0.0033, coverage 0.8975, SE ratio 0.8426</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/missing_outcome/ey1</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0016 to 0.0016, coverage 0.8738, SE ratio 0.8094</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/missing_outcome/or</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0152 to 0.0056, coverage 0.8875, SE ratio 0.8237</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/missing_outcome/rr</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0076 to 0.0019, coverage 0.8862, SE ratio 0.8323</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/missing_treatment/ate</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0023 to 0.0031, coverage 0.9012, SE ratio 0.8231</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/missing_treatment/ey0</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0017 to 0.0021, coverage 0.9125, SE ratio 0.8751</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/missing_treatment/ey1</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0013 to 0.0026, coverage 0.8675, SE ratio 0.7576</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/missing_treatment/or</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0076 to 0.0158, coverage 0.8950, SE ratio 0.8163</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/missing_treatment/rr</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0041 to 0.0064, coverage 0.9062, SE ratio 0.8453</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/strata/ate</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.000778 to 0.0033, coverage 0.9187, SE ratio 0.9014</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/strata/ate[S=0]</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0013 to 0.0043, coverage 0.9250, SE ratio 0.9175</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/strata/ey0</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0029 to 0.000181, coverage 0.9100, SE ratio 0.8733</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/strata/ey1</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0015 to 0.0012, coverage 0.9038, SE ratio 0.9006</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/three_arm_missing/ate[1</span> <span class="pre">vs</span> <span class="pre">0]</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0024 to 0.0038, coverage 0.9062, SE ratio 0.8510</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/three_arm_missing/ate[2</span> <span class="pre">vs</span> <span class="pre">0]</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0025 to 0.0037, coverage 0.9187, SE ratio 0.9054</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/three_arm_missing/ey[1]</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0012 to 0.0033, coverage 0.8575, SE ratio 0.7364</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/three_arm_missing/ey[2]</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0015 to 0.0034, coverage 0.8800, SE ratio 0.8012</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/three_arm_missing/or[1</span> <span class="pre">vs</span> <span class="pre">0]</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0089 to 0.0160, coverage 0.9100, SE ratio 0.8537</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/three_arm_missing/or[2</span> <span class="pre">vs</span> <span class="pre">0]</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0086 to 0.0172, coverage 0.9187, SE ratio 0.9047</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly-ctmle-oat-per-arm/three_arm_missing/rr[1</span> <span class="pre">vs</span> <span class="pre">0]</span></code></p></td>
+<td><p>cleverly-ctmle-oat-per-arm</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0051 to 0.0084, coverage 0.9137, SE ratio 0.8704</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm-strata-missing/missing_outcome/ate</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm-strata-missing</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0040 to 0.000874, coverage 0.8750, SE ratio 0.8248</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm-strata-missing/missing_outcome/ey0</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm-strata-missing</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.000251 to 0.0033, coverage 0.8975, SE ratio 0.8426</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm-strata-missing/missing_outcome/ey1</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm-strata-missing</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0016 to 0.0016, coverage 0.8738, SE ratio 0.8094</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm-strata-missing/missing_outcome/or</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm-strata-missing</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0152 to 0.0056, coverage 0.8875, SE ratio 0.8237</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm-strata-missing/missing_outcome/rr</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm-strata-missing</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0076 to 0.0019, coverage 0.8862, SE ratio 0.8323</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm-strata-missing/missing_treatment/ate</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm-strata-missing</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0023 to 0.0032, coverage 0.9012, SE ratio 0.8231</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm-strata-missing/missing_treatment/ey0</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm-strata-missing</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0017 to 0.0021, coverage 0.9125, SE ratio 0.8750</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm-strata-missing/missing_treatment/ey1</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm-strata-missing</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0013 to 0.0026, coverage 0.8675, SE ratio 0.7576</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm-strata-missing/missing_treatment/or</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm-strata-missing</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0076 to 0.0158, coverage 0.8950, SE ratio 0.8163</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm-strata-missing/missing_treatment/rr</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm-strata-missing</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0041 to 0.0064, coverage 0.9062, SE ratio 0.8452</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm-strata-missing/strata/ate</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm-strata-missing</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.000772 to 0.0033, coverage 0.9187, SE ratio 0.9013</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm-strata-missing/strata/ate[S=0]</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm-strata-missing</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0013 to 0.0043, coverage 0.9250, SE ratio 0.9175</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm-strata-missing/strata/ey0</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm-strata-missing</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0029 to 0.000176, coverage 0.9100, SE ratio 0.8733</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm-strata-missing/strata/ey1</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm-strata-missing</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0015 to 0.0012, coverage 0.9038, SE ratio 0.9006</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm-strata-missing/three_arm_missing/ate[1</span> <span class="pre">vs</span> <span class="pre">0]</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm-strata-missing</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0024 to 0.0038, coverage 0.9062, SE ratio 0.8510</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm-strata-missing/three_arm_missing/ate[2</span> <span class="pre">vs</span> <span class="pre">0]</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm-strata-missing</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0025 to 0.0037, coverage 0.9187, SE ratio 0.9054</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm-strata-missing/three_arm_missing/ey[1]</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm-strata-missing</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0012 to 0.0033, coverage 0.8575, SE ratio 0.7364</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm-strata-missing/three_arm_missing/ey[2]</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm-strata-missing</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0015 to 0.0034, coverage 0.8800, SE ratio 0.8012</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm-strata-missing/three_arm_missing/or[1</span> <span class="pre">vs</span> <span class="pre">0]</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm-strata-missing</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0089 to 0.0160, coverage 0.9100, SE ratio 0.8538</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm-strata-missing/three_arm_missing/or[2</span> <span class="pre">vs</span> <span class="pre">0]</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm-strata-missing</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0086 to 0.0172, coverage 0.9187, SE ratio 0.9046</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drtmle-r-oat-per-arm-strata-missing/three_arm_missing/rr[1</span> <span class="pre">vs</span> <span class="pre">0]</span></code></p></td>
+<td><p>drtmle-r-oat-per-arm-strata-missing</p></td>
+<td><p>its truth gate</p></td>
+<td><p>bias -0.0051 to 0.0084, coverage 0.9137, SE ratio 0.8704</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">root_n_and_efficiency/n_2000</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias 0.000923, coverage 0.8963 to 0.9460, SE ratio 0.9292</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">root_n_and_efficiency/n_4000</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias 0.000466, coverage 0.8992 to 0.9481, SE ratio 0.8955</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates)</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">root_n_and_efficiency/n_8000</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>bias 0.000447, coverage 0.8949 to 0.9449, SE ratio 0.8812</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">F19</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="default-simultaneous-bands.html"><span class="std std-doc">default simultaneous bands across shipped fit shapes</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage/categorical_ltmle__simultaneous_band</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>joint coverage 0.9101 to 0.9382</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">band-finite-sample</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="default-simultaneous-bands.html"><span class="std std-doc">default simultaneous bands across shipped fit shapes</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage/categorical_ltmle_crossfit__simultaneous_band</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>joint coverage 0.9173 to 0.9443</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">band-finite-sample</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="default-simultaneous-bands.html"><span class="std std-doc">default simultaneous bands across shipped fit shapes</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage/cde_z0__simultaneous_band</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>joint coverage 0.9015 to 0.9309</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">band-finite-sample</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="full-refit-bootstrap-and-derived-contrasts.html"><span class="std std-doc">full-refit bootstrap and derived contrasts</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration/boot_ate_clustered__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>coverage 0.9123 to 0.9342, SE ratio 0.9496 to 1.0065</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">X20-bootstrap</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="full-refit-bootstrap-and-derived-contrasts.html"><span class="std std-doc">full-refit bootstrap and derived contrasts</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration/boot_ate_crossfit__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>coverage 0.9741 to 0.9857, SE ratio 1.2019 to 1.3336</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">X20-bootstrap</span></code></span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="full-refit-bootstrap-and-derived-contrasts.html"><span class="std std-doc">full-refit bootstrap and derived contrasts</span></a></p></td>
+<td><p>property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration/boot_ey_crossfit__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>its own rule</p></td>
+<td><p>coverage 0.9730 to 0.9848, SE ratio 1.1663 to 1.3066</p></td>
+<td><p><a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">X20-bootstrap</span></code></span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- /generated -->
+</section>
+<section id="reporting-studies-with-no-red-row">
+<h2>Reporting studies with no red row<a class="headerlink" href="#reporting-studies-with-no-red-row" title="Link to this heading">#</a></h2>
+<p>These studies publish under the <code class="docutils literal notranslate"><span class="pre">reporting</span></code> policy, and none of them has a red row. The policy
+check reads in one direction. A red row needs <code class="docutils literal notranslate"><span class="pre">reporting</span></code>, but <code class="docutils literal notranslate"><span class="pre">reporting</span></code> does not need a red
+row. A move to <code class="docutils literal notranslate"><span class="pre">gated</span></code> is a separate registry decision.</p>
+<!-- generated: reporting-without-red -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>study</p></th>
+<th class="head"><p>verdicts it publishes</p></th>
+<th class="head"><p>red rows</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="few-cluster-cross-fitted-longitudinal-tmle.html"><span class="std std-doc">cross-fitted clustered longitudinal TMLE on a t reference at few clusters</span></a></p></td>
+<td><p>13</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="repeated-cross-fitting.html"><span class="std std-doc">repeated point-treatment cross-fitted TMLE</span></a></p></td>
+<td><p>31</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="outcome-adaptive-point-treatment-c-tmle.html"><span class="std std-doc">outcome-adaptive point-treatment C-TMLE</span></a></p></td>
+<td><p>29</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="cross-fitted-end-of-study-longitudinal-tmle.html"><span class="std std-doc">cross-fitted end-of-study longitudinal TMLE</span></a></p></td>
+<td><p>47</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="point-treatment-survival-policies.html"><span class="std std-doc">policies at a held baseline treatment</span></a></p></td>
+<td><p>60</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="known-treatment-mechanism.html"><span class="std std-doc">TMLE on a declared known treatment mechanism</span></a></p></td>
+<td><p>57</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="known-mechanism-dr-tmle.html"><span class="std std-doc">DR-TMLE on a declared known treatment mechanism</span></a></p></td>
+<td><p>55</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="dr-tmle-one-inconsistent-nuisance.html"><span class="std std-doc">DR-TMLE with one inconsistent nuisance</span></a></p></td>
+<td><p>22</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="known-node-mechanisms-ltmle.html"><span class="std std-doc">LTMLE on declared known node mechanisms</span></a></p></td>
+<td><p>20</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="omitted-variable-bound-standard-error.html"><span class="std std-doc">omitted-variable bound standard error</span></a></p></td>
+<td><p>14</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="calibration-slope-warning.html"><span class="std std-doc">calibration-slope warning</span></a></p></td>
+<td><p>13</p></td>
+<td><p>0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- /generated -->
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="how-to-read.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">How to read these studies</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="canonical-point-treatment-tmle.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Canonical point-treatment TMLE</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-counts-as-red">What counts as red</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#who-owns-each-red-row">Who owns each red row</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-red-rows">The red rows</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reporting-studies-with-no-red-row">Reporting studies with no red row</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/esbraun/cleverly-tmle/edit/main/docs/technical-reference/method-evidence/red-cells.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../../_sources/technical-reference/method-evidence/red-cells.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

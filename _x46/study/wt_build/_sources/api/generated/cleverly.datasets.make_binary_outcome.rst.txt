@@ -1,0 +1,6 @@
+﻿cleverly.datasets.make\_binary\_outcome
+=======================================
+
+.. currentmodule:: cleverly.datasets
+
+.. autofunction:: make_binary_outcome

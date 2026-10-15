@@ -1,0 +1,75 @@
+﻿cleverly.assessment.SensitivityFacade
+=====================================
+
+.. currentmodule:: cleverly.assessment
+
+.. autoclass:: SensitivityFacade
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: SensitivityFacade.benchmark
+
+
+
+
+
+
+.. automethod:: SensitivityFacade.contour
+
+
+
+
+.. automethod:: SensitivityFacade.elements
+
+
+
+
+.. automethod:: SensitivityFacade.evalue
+
+
+
+
+.. automethod:: SensitivityFacade.missingness
+
+
+
+
+.. automethod:: SensitivityFacade.omitted_confounding
+
+
+
+
+.. automethod:: SensitivityFacade.robustness_value
+
+
+
+
+.. automethod:: SensitivityFacade.run_all
+
+
+
+
+.. automethod:: SensitivityFacade.simulated_confounding
+
+
+
+
+.. automethod:: SensitivityFacade.tipping_gamma
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+

@@ -1,0 +1,151 @@
+﻿cleverly.interventions.PolicySet
+================================
+
+.. currentmodule:: cleverly.interventions
+
+.. autoclass:: PolicySet
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: PolicySet.design_at
+
+
+
+
+.. automethod:: PolicySet.evaluate
+
+
+
+
+.. automethod:: PolicySet.evaluate_by_classifier
+
+
+
+
+.. automethod:: PolicySet.label
+
+
+
+
+.. automethod:: PolicySet.subset
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: PolicySet.capped
+
+
+
+
+.. autoattribute:: PolicySet.codes
+
+
+
+
+.. autoattribute:: PolicySet.component_codes
+
+
+
+
+.. autoattribute:: PolicySet.component_keys
+
+
+
+
+.. autoattribute:: PolicySet.design
+
+
+
+
+.. autoattribute:: PolicySet.is_discrete
+
+
+
+
+.. autoattribute:: PolicySet.labels
+
+
+
+
+.. autoattribute:: PolicySet.mixing
+
+
+
+
+.. autoattribute:: PolicySet.n
+
+
+
+
+.. autoattribute:: PolicySet.n_components
+
+
+
+
+.. autoattribute:: PolicySet.n_policies
+
+
+
+
+.. autoattribute:: PolicySet.observed_codes
+
+
+
+
+.. autoattribute:: PolicySet.policy_ratio
+
+
+
+
+.. autoattribute:: PolicySet.reference
+
+
+
+
+.. autoattribute:: PolicySet.weights
+
+
+
+
+.. autoattribute:: PolicySet.names
+
+
+
+
+.. autoattribute:: PolicySet.descriptions
+
+
+
+
+.. autoattribute:: PolicySet.shifted
+
+
+
+
+.. autoattribute:: PolicySet.ratio
+
+
+
+
+.. autoattribute:: PolicySet.ratio_at
+
+
+
+
+.. autoattribute:: PolicySet.moved
+
+
+

@@ -1,0 +1,66 @@
+﻿cleverly.IdentifiedEffect
+=========================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: IdentifiedEffect
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: IdentifiedEffect.available_methods
+
+
+
+
+.. automethod:: IdentifiedEffect.estimate
+
+
+
+
+.. automethod:: IdentifiedEffect.summary
+
+
+
+
+.. automethod:: IdentifiedEffect.summary_lines
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: IdentifiedEffect.protocol
+
+
+
+
+.. autoattribute:: IdentifiedEffect.estimand
+
+
+
+
+.. autoattribute:: IdentifiedEffect.functional
+
+
+
+
+.. autoattribute:: IdentifiedEffect.identification
+
+
+
+
+.. autoattribute:: IdentifiedEffect.provider
+
+
+

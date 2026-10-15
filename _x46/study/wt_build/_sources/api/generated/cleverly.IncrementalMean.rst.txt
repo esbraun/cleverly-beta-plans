@@ -1,0 +1,41 @@
+﻿cleverly.IncrementalMean
+========================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: IncrementalMean
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: IncrementalMean.definition
+
+
+
+
+.. autoattribute:: IncrementalMean.name
+
+
+
+
+.. autoattribute:: IncrementalMean.reference
+
+
+
+
+.. autoattribute:: IncrementalMean.interventions
+
+
+

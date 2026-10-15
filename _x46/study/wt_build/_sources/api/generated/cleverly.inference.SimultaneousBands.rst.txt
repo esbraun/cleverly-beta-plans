@@ -1,0 +1,56 @@
+﻿cleverly.inference.SimultaneousBands
+====================================
+
+.. currentmodule:: cleverly.inference
+
+.. autoclass:: SimultaneousBands
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: SimultaneousBands.draw_critical_values
+
+
+
+
+.. autoattribute:: SimultaneousBands.pointwise_critical_value
+
+
+
+
+.. autoattribute:: SimultaneousBands.critical_value
+
+
+
+
+.. autoattribute:: SimultaneousBands.bands
+
+
+
+
+.. autoattribute:: SimultaneousBands.alpha
+
+
+
+
+.. autoattribute:: SimultaneousBands.n_replicates
+
+
+
+
+.. autoattribute:: SimultaneousBands.kind
+
+
+

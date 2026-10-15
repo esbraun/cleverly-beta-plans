@@ -1,0 +1,43 @@
+﻿cleverly.SDRMethod
+==================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: SDRMethod
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: SDRMethod.estimator_kwargs
+
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+
+
+
+
+
+
+.. autoattribute:: SDRMethod.name
+
+
+
+
+
+
+

@@ -1,0 +1,56 @@
+﻿cleverly.interventions.Piece
+============================
+
+.. currentmodule:: cleverly.interventions
+
+.. autoclass:: Piece
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: Piece.closed
+
+
+
+
+.. autoattribute:: Piece.derivative
+
+
+
+
+.. autoattribute:: Piece.inverse
+
+
+
+
+.. autoattribute:: Piece.is_identity
+
+
+
+
+.. autoattribute:: Piece.map
+
+
+
+
+.. autoattribute:: Piece.lower
+
+
+
+
+.. autoattribute:: Piece.upper
+
+
+

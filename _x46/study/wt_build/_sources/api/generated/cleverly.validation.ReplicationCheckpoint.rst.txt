@@ -1,0 +1,26 @@
+﻿cleverly.validation.ReplicationCheckpoint
+=========================================
+
+.. currentmodule:: cleverly.validation
+
+.. autoclass:: ReplicationCheckpoint
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: ReplicationCheckpoint.load
+
+
+
+
+.. automethod:: ReplicationCheckpoint.save
+
+
+
+
+

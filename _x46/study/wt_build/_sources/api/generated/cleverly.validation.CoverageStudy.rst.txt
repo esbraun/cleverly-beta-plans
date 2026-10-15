@@ -1,0 +1,26 @@
+﻿cleverly.validation.CoverageStudy
+=================================
+
+.. currentmodule:: cleverly.validation
+
+.. autoclass:: CoverageStudy
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: CoverageStudy.run
+
+
+
+
+.. automethod:: CoverageStudy.run_replication
+
+
+
+
+

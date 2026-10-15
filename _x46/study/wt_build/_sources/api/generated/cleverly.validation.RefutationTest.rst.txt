@@ -1,0 +1,156 @@
+﻿cleverly.validation.RefutationTest
+==================================
+
+.. currentmodule:: cleverly.validation
+
+.. autoclass:: RefutationTest
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: RefutationTest.to_frame
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: RefutationTest.child_seeds
+
+
+
+
+.. autoattribute:: RefutationTest.declaration
+
+
+
+
+.. autoattribute:: RefutationTest.declared_effect
+
+
+
+
+.. autoattribute:: RefutationTest.empirical_pvalue
+
+
+
+
+.. autoattribute:: RefutationTest.failures
+
+
+
+
+.. autoattribute:: RefutationTest.family
+
+
+
+
+.. autoattribute:: RefutationTest.inference
+
+
+
+
+.. autoattribute:: RefutationTest.mean
+
+
+
+
+.. autoattribute:: RefutationTest.mean_kind
+
+
+
+
+.. autoattribute:: RefutationTest.n_failed
+
+
+
+
+.. autoattribute:: RefutationTest.n_replicates
+
+
+
+
+.. autoattribute:: RefutationTest.process
+
+
+
+
+.. autoattribute:: RefutationTest.records
+
+
+
+
+.. autoattribute:: RefutationTest.requested_draws
+
+
+
+
+.. autoattribute:: RefutationTest.resampling
+
+
+
+
+.. autoattribute:: RefutationTest.rule
+
+
+
+
+.. autoattribute:: RefutationTest.spread
+
+
+
+
+.. autoattribute:: RefutationTest.spread_kind
+
+
+
+
+.. autoattribute:: RefutationTest.standard_errors
+
+
+
+
+.. autoattribute:: RefutationTest.name
+
+
+
+
+.. autoattribute:: RefutationTest.estimand
+
+
+
+
+.. autoattribute:: RefutationTest.original
+
+
+
+
+.. autoattribute:: RefutationTest.values
+
+
+
+
+.. autoattribute:: RefutationTest.expectation
+
+
+
+
+.. autoattribute:: RefutationTest.passed
+
+
+
+
+.. autoattribute:: RefutationTest.detail
+
+
+

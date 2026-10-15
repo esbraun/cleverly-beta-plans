@@ -1,0 +1,6 @@
+﻿cleverly.sensitivity.robustness\_value
+======================================
+
+.. currentmodule:: cleverly.sensitivity
+
+.. autofunction:: robustness_value

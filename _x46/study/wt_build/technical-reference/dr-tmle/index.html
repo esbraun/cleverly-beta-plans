@@ -1,0 +1,1002 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>DR-TMLE &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'technical-reference/dr-tmle/index';</script>
+    <script src="../../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/technical-reference/dr-tmle/index.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Supported estimands" href="supported-estimands.html" />
+    <link rel="prev" title="Collaborative TMLE" href="../collaborative-tmle.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../method-evidence/index.html">Implementation validation studies</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/validation-grid.html">Implementation validation grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/how-to-read.html">How to read these studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/red-cells.html">The red-cell ledger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/canonical-point-treatment-tmle.html">Canonical point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/weighted-point-treatment-tmle.html">Weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/learned-weighted-point-treatment-tmle.html">Learned weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/ordinary-multi-arm-tmle.html">Ordinary multi-arm TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/stratified-point-treatment-tmle.html">Stratified point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/stratified-incremental-msm.html">Stratified incremental MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/stratified-msm-identity.html">Stratified identity-link MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/stratified-dr-tmle.html">Stratified DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/stacked-point-treatment-cv-tmle.html">Stacked point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/clustered-point-treatment-cv-tmle.html">Clustered point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/clustered-unequal-cv-tmle.html">Clustered point-treatment CV-TMLE at unequal cluster sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/clustered-few-cluster-tmle.html">Clustered TMLE intervals on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/clustered-cross-fitted-longitudinal-tmle.html">Clustered cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/few-cluster-cross-fitted-longitudinal-tmle.html">Cross-fitted clustered longitudinal TMLE on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/fold-evaluated-point-treatment-cv-tmle.html">Fold-evaluated point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/fold-targeted-point-treatment-cv-tmle.html">Fold-targeted point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/repeated-cross-fitting.html">Repeated point-treatment cross-fitted TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/repeated-cross-fitted-longitudinal.html">Repeated cross-fitted longitudinal TMLE, SDR and IPSI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/selector-based-point-treatment-c-tmle.html">Selector-based point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/selector-based-multi-arm-c-tmle.html">Selector-based multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/outcome-adaptive-point-treatment-c-tmle.html">Outcome-adaptive point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/outcome-adaptive-multi-arm-c-tmle.html">Outcome-adaptive multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/outcome-adaptive-per-arm-c-tmle.html">Outcome-adaptive per-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/outcome-adaptive-per-arm-c-tmle-strata-missing.html">Outcome-adaptive per-arm C-TMLE with strata and missing data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/canonical-dr-tmle.html">Canonical DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/multi-arm-dr-tmle.html">Multi-arm DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/ordinary-missing-outcome-tmle.html">Ordinary missing-outcome TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/ordinary-missing-outcome-natural-course-tmle.html">Ordinary missing-outcome natural-course TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/stacked-missing-outcome-natural-course-cvtmle.html">Stacked missing-outcome natural-course CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/stacked-arm-indexed-missing-outcome-cvtmle.html">Stacked arm-indexed missing-outcome CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/missing-outcome-attributable-effects-tmle.html">Missing-outcome attributable-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/controlled-direct-effect-tmle.html">Ordinary controlled direct-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/randomized-missing-outcome-dr-tmle.html">Randomized missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/observational-missing-data-dr-tmle.html">Observational missing-data DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/randomized-multi-arm-missing-outcome-dr-tmle.html">Randomized multi-arm missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/point-treatment-msm-projection.html">Point-treatment MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/deterministic-point-treatment-regimes.html">Deterministic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/learned-rule-cvtmle.html">CV-TMLE of the fold-local learned-rule value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/learned-rule-cvtmle-boundary.html">CV-TMLE of the fold-local learned-rule value at exceptional and weak-blip laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/stochastic-point-treatment-regimes.html">Stochastic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/continuous-modified-treatment-policies.html">Continuous modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/point-modified-treatment-policies.html">Point modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/incremental-propensity-interventions.html">Incremental propensity interventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/ordinary-end-of-study-longitudinal-tmle.html">Ordinary end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/ordinary-weighted-end-of-study-longitudinal-tmle.html">Ordinary weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/ordinary-categorical-longitudinal-tmle.html">Ordinary categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/stochastic-categorical-longitudinal-tmle.html">Stochastic categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/longitudinal-modified-treatment-policies.html">Longitudinal modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/sequentially-doubly-robust-estimation.html">Sequentially doubly robust estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/ordinary-longitudinal-msm-projection.html">Ordinary longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/cross-fitted-longitudinal-msm-projection.html">Cross-fitted longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/cross-fitted-end-of-study-longitudinal-tmle.html">Cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/cross-fitted-weighted-end-of-study-longitudinal-tmle.html">Cross-fitted weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/cross-fitted-categorical-longitudinal-tmle.html">Cross-fitted categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/ordinary-survival-curve-longitudinal-tmle.html">Ordinary survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/cross-fitted-survival-curve-longitudinal-tmle.html">Cross-fitted survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/ordinary-competing-risk-longitudinal-tmle.html">Ordinary competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/cross-fitted-competing-risk-longitudinal-tmle.html">Cross-fitted competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/point-treatment-survival.html">Point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/cross-fitted-point-treatment-survival.html">Cross-fitted point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/point-treatment-survival-policies.html">Point-treatment survival policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/known-treatment-mechanism.html">TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/known-mechanism-dr-tmle.html">DR-TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/dr-tmle-one-inconsistent-nuisance.html">DR-TMLE with one inconsistent nuisance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/known-node-mechanisms-ltmle.html">LTMLE on declared known node mechanisms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/omitted-variable-bound-standard-error.html">Omitted-variable bound standard error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/calibration-slope-warning.html">Calibration-slope warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/default-simultaneous-bands.html">Default simultaneous bands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../method-evidence/full-refit-bootstrap-and-derived-contrasts.html">Full-refit bootstrap and derived contrasts</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence.html">What each estimand’s correctness rests on</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../validation-methods.html">Sensitivity and validation methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../inference.html">How every method reports uncertainty</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../point-treatment-tmle.html">Point-treatment TMLE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cv-tmle.html">CV-TMLE and cross-fitting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../collaborative-tmle.html">Collaborative TMLE</a></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">DR-TMLE</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="supported-estimands.html">Supported estimands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theorem.html">The theorem-backed contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="targeting.html">Targeting and cross-fitting, as implemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nuisance-conditions.html">What the nuisances must satisfy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diagnostics.html">Diagnostics to inspect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation-programme.html">What the validation programme established</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../longitudinal-tmle.html">Longitudinal TMLE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../msm-projections.html">Marginal structural model projections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scope-and-refusals.html">Scope and refusals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../natural-extension-verdicts.html">Natural-extension verdicts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hard-stop-review.html">Hard-stop review</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Technical reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">DR-TMLE</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="dr-tmle">
+<h1>DR-TMLE<a class="headerlink" href="#dr-tmle" title="Link to this heading">#</a></h1>
+<p>This entry says what applied problem the variant solves, how the algorithm is built, and what is
+special about validating it. The pages beneath it carry the production contract: the
+<a class="reference internal" href="supported-estimands.html"><span class="std std-doc">supported estimands and refusals</span></a>, the
+<a class="reference internal" href="theorem.html"><span class="std std-doc">theorem</span></a>, the <a class="reference internal" href="targeting.html"><span class="std std-doc">targeting and cross-fitting choices</span></a>, the
+<a class="reference internal" href="nuisance-conditions.html"><span class="std std-doc">nuisance conditions</span></a> the interval is conditional on, the
+<a class="reference internal" href="diagnostics.html"><span class="std std-doc">diagnostics</span></a> to inspect, and
+<a class="reference internal" href="validation-programme.html"><span class="std std-doc">what the validation programme established</span></a>.</p>
+<section id="the-release-claim-in-brief">
+<h2>The release claim, in brief<a class="headerlink" href="#the-release-claim-in-brief" title="Link to this heading">#</a></h2>
+<p><strong>Conditional validity.</strong> The default univariate algorithm computes what Benkeser, Carone, van der
+Laan &amp; Gilbert’s Theorem 1 derives. <code class="docutils literal notranslate"><span class="pre">reduction=&quot;bivariate&quot;</span></code> computes van der Laan (2014), Theorem
+3’s earlier binary construction. Benkeser et al. (2017), Section 3.1, gives that theorem number.
+Checks compare both constructions with their remainder derivations and with the parameter’s
+Gateaux derivative. The exact finite-support laws and the remainder
+identities run at three arms as well as two, in the union-model cells where exactly one correction
+survives.</p>
+<p>The reported interval is valid <strong>conditional on</strong> Theorem 1’s conditions. Those are rate
+conditions on estimated functions. They are not verifiable from a fit’s own output, and
+<strong>numerical score convergence does not verify them</strong>. With one nuisance wrong, adequate fits are
+not enough: <a class="reference internal" href="theorem.html#the-conditioning-terms-are-linear-in-one-error"><span class="std std-ref">the conditioning terms</span></a> decide. Read
+<a class="reference internal" href="diagnostics.html#solved-scores-do-not-establish-nuisance-consistency"><span class="std std-ref">solved scores do not establish nuisance consistency</span></a>,
+which is the single most important page in this section.</p>
+<p>The interval is valid when both nuisances are consistent at the product rates, under DR-TMLE’s own reduced-regression
+and solve conditions. With one nuisance inconsistent, the two extra equations remove the part of
+the first-order remainder that is a function of the consistent nuisance. The rest can stay first
+order.</p>
+<p>The one-wrong interval is valid for a declared known mechanism and conservative for a
+correctly specified parametric mechanism. With the mechanism wrong, the interval is not established, even for a correctly specified parametric outcome regression. With a data-adaptive learner for the consistent
+nuisance it is not established (<a class="reference internal" href="theorem.html#the-conditioning-terms-are-linear-in-one-error"><span class="std std-ref">the case table</span></a>).
+On law L, one gradient-boosting mechanism with a wrong outcome regression gave a bias of +1.5 to
++2.0 SD cross-fitted and −1.2 to −2.5 SD in sample
+(<a class="reference internal" href="theorem.html#a-data-adaptive-mechanism"><span class="std std-ref">a data-adaptive mechanism</span></a>).</p>
+<p>What this is <em>not</em>: a better point estimate. The extra fluctuations update the outcome
+regression, the mechanism, or both, so <code class="docutils literal notranslate"><span class="pre">Ψ̂</span></code> differs from the ordinary TMLE in finite samples. The
+<a class="reference internal" href="../../examples/dr-tmle.html"><span class="std std-doc">DR-TMLE tutorial</span></a> prints both estimates on one draw. The design does
+not aim at a smaller error for <code class="docutils literal notranslate"><span class="pre">Ψ̂</span></code>. It removes the part of the first-order remainder that is
+a function of the consistent nuisance. The interval is established with one wrong nuisance only
+in the cases <a class="reference internal" href="theorem.html#the-conditioning-terms-are-linear-in-one-error"><span class="std std-ref">the theorem</span></a> lists.</p>
+<p>And it is <em>not</em> the efficient estimator. Under misspecification the canonical gradient at <code class="docutils literal notranslate"><span class="pre">P_0</span></code> is
+still <code class="docutils literal notranslate"><span class="pre">D*</span></code>. What the three equations leave is <code class="docutils literal notranslate"><span class="pre">D</span> <span class="pre">=</span> <span class="pre">D*</span> <span class="pre">−</span> <span class="pre">D*_Q</span> <span class="pre">−</span> <span class="pre">D*_g</span></code>, the estimator’s asymptotic
+influence function at the nuisance limits, and it is generally not efficient there. When both
+nuisances are consistent, the corrections converge to zero and the curve approaches the ordinary
+efficient curve. At the true nuisance functions, the corrections vanish row by row.</p>
+</section>
+<section id="what-this-solves">
+<h2>What this solves<a class="headerlink" href="#what-this-solves" title="Link to this heading">#</a></h2>
+<p>Ordinary TMLE is <strong>doubly robust for consistency and singly robust for inference</strong>. DR-TMLE
+narrows that gap. It closes it only in the cases the theorem lists.</p>
+<p>Without outcome missingness, the treatment-specific mean under a binary treatment has the exact
+signed remainder</p>
+<div class="math notranslate nohighlight">
+\[
+R_{2,a}=\int \frac{\hat g_a-g_{0,a}}{\hat g_a}
+(\hat Q_a-Q_{0,a})\,dP_0.
+\]</div>
+<p>Here <span class="math notranslate nohighlight">\(g_a(W)=P(A=a\mid W)\)</span>, and the norms below are <span class="math notranslate nohighlight">\(L^2(P_0)\)</span>. The ATE remainder is the difference
+between the two arm remainders. With outcome missingness, the complete treatment-and-observation
+mechanism replaces <span class="math notranslate nohighlight">\(g_a\)</span>. If <span class="math notranslate nohighlight">\(\hat g_a\geq\epsilon&gt;0\)</span>, Cauchy-Schwarz gives the separate bound</p>
+<div class="math notranslate nohighlight">
+\[
+|R_{2,a}|\leq\epsilon^{-1}
+\lVert\hat g_a-g_{0,a}\rVert_2\lVert\hat Q_a-Q_{0,a}\rVert_2.
+\]</div>
+<p>That bound is what double robustness rests on. One error converges, the other stays bounded, and
+the product goes to zero.</p>
+<p>The point estimate needs <span class="math notranslate nohighlight">\(R_2 \to 0\)</span>. Influence-curve inference needs the stronger condition
+<span class="math notranslate nohighlight">\(\sqrt{n}R_2 \to 0\)</span>. Nuisance errors of order <span class="math notranslate nohighlight">\(o(n^{-1/4})\)</span> satisfy it, and errors of exactly
+<span class="math notranslate nohighlight">\(n^{-1/4}\)</span> leave <span class="math notranslate nohighlight">\(\sqrt{n}R_2\)</span> bounded away from zero. If one error does not shrink, the remainder
+is first order in the other. The estimator’s bias then dominates the <span class="math notranslate nohighlight">\(n^{-1/2}\)</span> standard-error
+scale, and coverage decays as the sample grows.</p>
+<p>DR-TMLE solves two further score equations, built from reduced-dimension regressions. They remove
+the part of that first-order remainder that is a function of the consistent nuisance. The part
+that is not, <code class="docutils literal notranslate"><span class="pre">R_{3,n}</span></code> or <code class="docutils literal notranslate"><span class="pre">R̃_{5,n}</span></code>, can stay first order.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>your situation</p></th>
+<th class="head"><p>what this method buys</p></th>
+<th class="head"><p>what it costs</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>you doubt one nuisance and still want an interval</p></td>
+<td><p>an interval that is valid for a known mechanism and conservative for a correctly specified parametric mechanism. With the mechanism wrong, or with a data-adaptive learner, it is not established. On one test law, a <a class="reference internal" href="theorem.html#a-data-adaptive-mechanism"><span class="std std-ref">gradient-boosting mechanism</span></a> gave an absolute bias of 1.2 to 2.5 SD</p></td>
+<td><p>the reduced regressions are refitted inside the alternation, so a fit costs several rounds of several regressions</p></td>
+</tr>
+<tr class="row-odd"><td><p>both nuisances are consistent</p></td>
+<td><p>nothing you need. The corrections converge to zero and the curve converges to the efficient curve</p></td>
+<td><p>the extra cost. The corrections add cost and no asymptotic gain here</p></td>
+</tr>
+<tr class="row-even"><td><p>you want a narrower interval</p></td>
+<td><p>this is not that</p></td>
+<td><p>the corrected curve is the estimator’s own influence function and not the efficient one</p></td>
+</tr>
+<tr class="row-odd"><td><p>you want <code class="docutils literal notranslate"><span class="pre">retarget</span></code> to be cheap</p></td>
+<td><p>it is not. A truncation curve on a <code class="docutils literal notranslate"><span class="pre">DRTMLE</span></code> fit costs about a fit per point</p></td>
+<td><p>a plain <code class="docutils literal notranslate"><span class="pre">TMLE</span></code> handed these nuisances refuses rather than re-solving against arrays it cannot refresh</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">DRTMLE</span></code> ships under <strong>conditional validity</strong>. Read
+<a class="reference internal" href="#the-release-claim-in-brief">the release claim</a> before you rely on it.</p>
+<p>A worked applied analysis is in the <a class="reference internal" href="../../examples/dr-tmle.html"><span class="std std-doc">DR-TMLE tutorial</span></a>. It shows why
+one fit cannot display what this variant buys.</p>
+<p>An inconsistent nuisance model is not unmeasured confounding. This variant still requires the
+recorded history to satisfy exchangeability.</p>
+</section>
+<section id="the-algorithm-as-implemented">
+<h2>The algorithm as implemented<a class="headerlink" href="#the-algorithm-as-implemented" title="Link to this heading">#</a></h2>
+<p>Writing <span class="math notranslate nohighlight">\(1_a\)</span> for <span class="math notranslate nohighlight">\(\mathbb{1}\{A=a\}\)</span>, the three reduced regressions are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+Q_r(a, w) &amp;= E[\,Y - \hat Q(a, W) \mid A = a,\ \hat g(a\mid W) = \hat g(a\mid w)\,] \\
+g_{r1}(a \mid w) &amp;= P(\,A = a \mid \hat Q(a, W) = \hat Q(a, w)\,) \\
+g_{r2}(a \mid w) &amp;= E\!\left[\left.\frac{1_a - \hat g(a\mid W)}{\hat g(a\mid W)}
+                    \;\right|\; \hat Q(a, W) = \hat Q(a, w)\right].
+\end{aligned}
+\end{split}\]</div>
+<p>On the default construction each one is <strong>univariate however many covariates the fit adjusted
+for</strong>. That fixed dimension makes the reduced regressions estimable at a univariate rate. It does
+not control the conditioning term, which conditions on the true nuisance as well
+(<a class="reference internal" href="theorem.html#the-conditioning-terms-are-linear-in-one-error"><span class="std std-ref">the theorem</span></a>).</p>
+<p>The three equations, in the software paper’s numbering, are</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>equation</p></th>
+<th class="head"><p>what it fluctuates</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>(8)</p></td>
+<td><p><span class="math notranslate nohighlight">\(P_n[\,1_a / g^*(a\mid W) \cdot (Y - Q^*(a, W))\,] = 0\)</span></p></td>
+<td><p>the outcome regression, along the ordinary covariate</p></td>
+</tr>
+<tr class="row-odd"><td><p>(9)</p></td>
+<td><p><span class="math notranslate nohighlight">\(P_n[\,Q_r(a, W) / g^*(a\mid W) \cdot (1_a - g^*(a\mid W))\,] = 0\)</span></p></td>
+<td><p><strong>the mechanism</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>(10)</p></td>
+<td><p><span class="math notranslate nohighlight">\(P_n[\,1_a \cdot g_{r2}(a\mid W) / g_{r1}(a\mid W) \cdot (Y - Q^*(a, W))\,] = 0\)</span></p></td>
+<td><p>the outcome regression, along a second covariate</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The reported influence curve is <span class="math notranslate nohighlight">\(D = D^* - D^*_Q - D^*_g\)</span>, with the two corrections being the
+left-hand sides above, row by row. There is <strong>one term per equation the guard asked for</strong>, so a
+single-guard fit reports one of the two and a shorter curve. All three empirical means are zero
+after targeting, so the subtraction cannot move the point estimate. It moves only the variance.</p>
+<p><strong><code class="docutils literal notranslate"><span class="pre">guard=</span></code> is crossed, and the crossing runs through to the curve.</strong> <code class="docutils literal notranslate"><span class="pre">guard=&quot;Q&quot;</span></code> guards against a
+misspecified <em>outcome regression</em> and adds equation (9), which fluctuates the mechanism.
+<code class="docutils literal notranslate"><span class="pre">guard=&quot;g&quot;</span></code> guards against a misspecified <em>mechanism</em> and adds equation (10), which fluctuates the
+outcome regression. The keyword names the nuisance you are worried about, not the one that the
+equation it adds moves. An empty guard fits no reduced regression at all and is bit for bit a plain
+TMLE.</p>
+<p><strong>The three equations are solved at the arrays the curve is built from.</strong> That is not automatic.
+The alternation on its own leaves both extra equations solved somewhere the curve is not built
+from, which is harmless on a converged fit and worth percents of a standard error on one that stops
+early. A closing pass re-solves all three at the reductions the fit reports, refitting nothing.</p>
+<p><strong>On a finite law whose consistent nuisance separates every cell, one guard removes the whole
+first-order remainder; two over-correct.</strong> Each extra equation subtracts a projection of <span class="math notranslate nohighlight">\(R_2\)</span>.
+Where both projections are onto all of <span class="math notranslate nohighlight">\(\sigma(W)\)</span>, either one recovers the whole of it, so the
+pair leaves exactly <span class="math notranslate nohighlight">\(-R_2\)</span>. That is arithmetic on a finite-support law rather than a defect. On a
+continuous law one guard removes the projection on <span class="math notranslate nohighlight">\(\sigma(\hat g)\)</span> only, and the conditioning
+term can remain. <a class="reference internal" href="theorem.html#the-conditioning-terms-are-linear-in-one-error"><span class="std std-ref">The theorem</span></a> lists when it vanishes.</p>
+<p>Both equations are solved by
+default, because a fit does not know which nuisance is wrong. With one nuisance consistent, the
+correction built from its residual tends to zero (<a class="reference internal" href="theorem.html#appendix-c-a-correction-that-is-not-needed-costs-nothing"><span class="std std-ref">Appendix C</span></a>), so the pair costs nothing
+asymptotically.</p>
+<p>Implementation:
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/estimators/drtmle.py"><code class="docutils literal notranslate"><span class="pre">estimators/drtmle.py</span></code></a>,
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/estimators/reduced.py"><code class="docutils literal notranslate"><span class="pre">estimators/reduced.py</span></code></a>,
+and
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/validation/drtmle.py"><code class="docutils literal notranslate"><span class="pre">validation/drtmle.py</span></code></a>.
+The source-to-equation map is in <a class="reference internal" href="theorem.html#the-objects"><span class="std std-ref">the contract</span></a>.</p>
+</section>
+<section id="variations">
+<h2>Variations<a class="headerlink" href="#variations" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>option</p></th>
+<th class="head"><p>what it does</p></th>
+<th class="head"><p>is it a different estimator?</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">guard=(&quot;Q&quot;,</span> <span class="pre">&quot;g&quot;)</span></code></p></td>
+<td><p>which extra equations are posed. The default is both</p></td>
+<td><p><strong>yes</strong>. An empty guard is a plain TMLE, and each single guard is its own construction</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reduction=&quot;univariate&quot;</span></code></p></td>
+<td><p>the three regressions above, from Benkeser et al. (2017). The default, because its reduced regressions can achieve faster rates</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reduction=&quot;bivariate&quot;</span></code></p></td>
+<td><p>van der Laan (2014), Theorem 3, as Benkeser et al. (2017), Section 3.1, cites it: one two-column probability <span class="math notranslate nohighlight">\(P(A=a \mid \hat Q(a,W), \hat g(a\mid W))\)</span>, and equation (10)’s covariate replaced by <span class="math notranslate nohighlight">\(1_a(g_r - g)/(g\,g_r)\)</span></p></td>
+<td><p><strong>yes</strong>. <code class="docutils literal notranslate"><span class="pre">gr2</span></code> is <code class="docutils literal notranslate"><span class="pre">NaN</span></code> on this path by design, so accidental use of the absent regression cannot silently return zero</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">update_order=&quot;drtmle&quot;</span></code></p></td>
+<td><p>the canonical R sequence. The default. One equation-(8) step primes the outcome regression before the first round, and R does not take it. The round refits only the mechanism reductions after equation (9), and only the outcome reduction after equation (8)</p></td>
+<td><p>no. A diagnostic keyword. Both source-specific solve orders are pinned</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">update_order=&quot;benkeser&quot;</span></code></p></td>
+<td><p>the published six-step recursion. The same prime step precedes its first round</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reduced_crossfit=&quot;pooled&quot;</span></code></p></td>
+<td><p>out-of-fold reduced fits sharing the primary split. The default</p></td>
+<td><p>no. A diagnostic keyword</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reduced_crossfit=&quot;nested&quot;</span></code></p></td>
+<td><p>measures the generated-regressor dependence rather than assuming it away</p></td>
+<td><p>no. Refused below three folds, under <code class="docutils literal notranslate"><span class="pre">cross_fit=False</span></code>, and with <code class="docutils literal notranslate"><span class="pre">targeting=&quot;one_step&quot;</span></code> at a non-empty <code class="docutils literal notranslate"><span class="pre">guard</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">randomized=</span></code>, a declared known mechanism</p></td>
+<td><p>with <code class="docutils literal notranslate"><span class="pre">delta=</span></code>, the Diaz and van der Laan (2017) randomized missing-outcome surface: five reductions, and three separate corrections for treatment, observation, and outcome. Above two arms, each arm indicator gets its own construction and the arm estimators are stacked</p></td>
+<td><p><strong>yes</strong>. It requires <code class="docutils literal notranslate"><span class="pre">cross_fit=False</span></code> and both guards. See <a class="reference internal" href="theorem.html#randomized-trials-with-missing-outcomes"><span class="std std-ref">the contract</span></a> and <a class="reference internal" href="theorem.html#more-than-two-arms"><span class="std std-ref">the multi-arm contract</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">delta=</span></code> without <code class="docutils literal notranslate"><span class="pre">randomized=</span></code>, or <code class="docutils literal notranslate"><span class="pre">treatment_delta=</span></code></p></td>
+<td><p>the composite indicator <span class="math notranslate nohighlight">\(C_a = \Delta_A \Delta 1\{A = a\}\)</span> with the mechanism <span class="math notranslate nohighlight">\(g_{c,a} = \pi_A(W)\,g(a \mid \Delta_A = 1, W)\,\pi(a, W)\)</span>, and the complete-data reductions on it. Each arm’s column is tilted alone at every arm count</p></td>
+<td><p><strong>yes</strong>. It requires <code class="docutils literal notranslate"><span class="pre">cross_fit=False</span></code> and accepts every guard and reduction. See <a class="reference internal" href="theorem.html#observational-missing-data-the-composite-indicator"><span class="std std-ref">the composite contract</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">evaluation=</span></code></p></td>
+<td><p>an independent-draw evaluation set carried through targeting</p></td>
+<td><p>no. A remainder diagnostic</p></td>
+</tr>
+<tr class="row-even"><td><p>multiple treatment levels</p></td>
+<td><p>each reduction and correction is indexed by a free level, and equation (9) is solved by independent one-versus-rest fluctuations</p></td>
+<td><p>this follows the published R workflow. The cited theorem is binary, so this is an implementation-backed armwise extension</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The targeted margins deliberately do not renormalise, because a simplex projection would reopen the
+armwise equations. They are not inert either. Equation (8) divides by them, so the estimate does
+read a mechanism that no longer sums to one.</p>
+<p>Refusals by name are listed in <a class="reference internal" href="supported-estimands.html#refused-by-name"><span class="std std-ref">the contract</span></a> and summarised in
+<a class="reference internal" href="../scope-and-refusals.html#not-written-yet"><span class="std std-ref">scope and refusals</span></a>.</p>
+</section>
+<section id="validation-issues-special-to-this-method">
+<h2>Validation issues special to this method<a class="headerlink" href="#validation-issues-special-to-this-method" title="Link to this heading">#</a></h2>
+<p><strong>The exact-law instrument is blind here, and derivably so.</strong> Under a law the sample realises
+exactly with a saturated learner, both nuisances are exact, so <span class="math notranslate nohighlight">\(Q_r\)</span> and <span class="math notranslate nohighlight">\(g_{r2}\)</span> have identically
+zero targets and vanish <em>row by row</em>. Both extra coefficients are then zero, and the estimator
+reproduces ordinary TMLE. The Gateaux modules therefore supply a degeneracy check, and they would
+pass against a wrong sign, an omitted term, or a wrong <span class="math notranslate nohighlight">\(g_{r1}\)</span>. That last one is a probability. It
+does not vanish, and it sits in a denominator whose numerator does.</p>
+<p>This is the reason the only <strong>theorem</strong> instrument in the tree belongs to this variant.
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_theorem_drtmle.py</span></code> checks against Benkeser et al.’s Theorem 1 <em>at values where the
+correction does not vanish</em>. The rest of the estimand catalogue does not need one, because its
+influence curves do not vanish at the truth. The argument for that empty column is written down in
+<a class="reference internal" href="../evidence.html#what-this-table-says-is-missing"><span class="std std-ref">the evidence manifest</span></a>.</p>
+<p><strong>Four nonzero instruments carry the multi-arm extension</strong>, because the exact multi-arm law makes
+every new term vanish and so cannot fail. They are an independent <code class="docutils literal notranslate"><span class="pre">brentq</span></code> solve of the canonical
+package’s own mechanism score equation arm by arm, a misspecified fit where <span class="math notranslate nohighlight">\(Q_r\)</span> is nonzero and
+the mechanism visibly leaves the simplex, a column-permutation witness on the exit state, and an
+armwise covariate formula check on a nonzero <span class="math notranslate nohighlight">\(Q_r\)</span>. They are tabulated in
+<a class="reference internal" href="../evidence.html#estimator-variants-over-registered-targets"><span class="std std-ref">estimator variants over registered targets</span></a>.</p>
+<p><strong>Bounding the two mechanisms separately is what the scope label had to learn.</strong> The contract once
+measured its truncation witnesses on the treatment mechanism alone, which is blind in exactly the
+regime this construction is for. A randomized trial’s mechanism is flat by design and cannot clip,
+so a fit whose observation mechanism was pinned on a fifth of its rows was certified as
+theorem-backed. The fixture is now a pair of fits, and the second is asserted to leave every
+pre-existing column inactive, so a bound-active verdict there can come only from the two new
+witnesses.</p>
+<p><strong>Agreement with the canonical R package does not check the influence curve’s form.</strong>
+The influence curve’s <em>provenance</em> is that its form was read off that package. Its <em>evidence</em> is
+that it has since been checked against Theorem 1’s own appendices at a nonzero <span class="math notranslate nohighlight">\(Q_r\)</span>, and against a
+perturbation of the law where in each half of the union model the corrected curve is the efficient
+influence function row for row. These exact laws let the consistent nuisance separate every cell,
+so the conditioning term is zero on them. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_conditioning_remainder_drtmle.py</span></code> adds
+a law where it is not. Agreement between two transcriptions of one source is evidence
+about the transcription. A changed term keeps its independent check, as the
+<a class="reference internal" href="../../architecture-invariants.html#validation-and-evidence"><span class="std std-ref">validation invariant</span></a> states.</p>
+<p><strong>Solved scores do not establish nuisance consistency.</strong> <code class="docutils literal notranslate"><span class="pre">score_check</span></code> used to sign a doubly-robust
+fit off with one verdict over three rows, two of which are the corrections. It now branches on
+whether the fit is corrected, and says which equations it solved. See
+<a class="reference internal" href="diagnostics.html#solved-scores-do-not-establish-nuisance-consistency"><span class="std std-ref">the contract</span></a>.</p>
+<p>The registered <a class="reference internal" href="../method-evidence/canonical-dr-tmle.html"><span class="std std-doc">canonical complete-outcome DR-TMLE study</span></a>
+reports rather than gates: it publishes failed cells instead of hiding them. The separate
+<a class="reference internal" href="../method-evidence/randomized-missing-outcome-dr-tmle.html"><span class="std std-doc">randomized missing-outcome DR-TMLE study</span></a>
+tests the MAR drift directions and the five-reduction score reduction; its R comparison is limited
+to the shared both-correct limit because R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> collapses treatment and response into one
+joint mechanism. The
+<a class="reference internal" href="../method-evidence/observational-missing-data-dr-tmle.html"><span class="std std-doc">observational missing-data study</span></a>
+tests the composite indicator. There R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> runs the same construction, so its pairing compares
+one estimator with another implementation of it.
+<a class="reference internal" href="validation-programme.html"><span class="std std-doc">What the validation programme established</span></a>
+is the full list of what is and is not settled.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="supported-estimands.html">Supported estimands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="supported-estimands.html#supported-with-conditions">Supported, with conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="supported-estimands.html#refused-by-name">Refused by name</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="theorem.html">The theorem-backed contract</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="theorem.html#the-objects">The objects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theorem.html#theorem-1">Theorem 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theorem.html#a-known-treatment-mechanism">A known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theorem.html#randomized-trials-with-missing-outcomes">Randomized trials with missing outcomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theorem.html#observational-missing-data-the-composite-indicator">Observational missing data: the composite indicator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theorem.html#the-sign-of-the-mechanism-correction">The sign of the mechanism correction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theorem.html#appendix-c-a-correction-that-is-not-needed-costs-nothing">Appendix C: a correction that is not needed costs nothing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theorem.html#the-remainder-terms-and-the-rate-conditions">The remainder terms, and the rate conditions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="targeting.html">Targeting and cross-fitting, as implemented</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="targeting.html#the-alternation">The alternation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="targeting.html#the-update-order">The update order</a></li>
+<li class="toctree-l2"><a class="reference internal" href="targeting.html#how-many-rounds">How many rounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="targeting.html#the-canonical-cvfolds-mapping">The canonical <code class="docutils literal notranslate"><span class="pre">cvFolds</span></code> mapping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="targeting.html#reduced-regression-cross-fitting">Reduced-regression cross-fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="targeting.html#where-the-truncations-are">Where the truncations are</a></li>
+<li class="toctree-l2"><a class="reference internal" href="targeting.html#the-bound-inactive-scope">The bound-inactive scope</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="nuisance-conditions.html">What the nuisances must satisfy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diagnostics.html">Diagnostics to inspect</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="diagnostics.html#solved-scores-do-not-establish-nuisance-consistency">Solved scores do not establish nuisance consistency</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="validation-programme.html">What the validation programme established</a></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../collaborative-tmle.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Collaborative TMLE</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="supported-estimands.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Supported estimands</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-release-claim-in-brief">The release claim, in brief</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-this-solves">What this solves</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-algorithm-as-implemented">The algorithm as implemented</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variations">Variations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validation-issues-special-to-this-method">Validation issues special to this method</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/esbraun/cleverly-tmle/edit/main/docs/technical-reference/dr-tmle/index.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../../_sources/technical-reference/dr-tmle/index.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

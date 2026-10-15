@@ -1,0 +1,6 @@
+﻿cleverly.inference.influence\_variance
+======================================
+
+.. currentmodule:: cleverly.inference
+
+.. autofunction:: influence_variance

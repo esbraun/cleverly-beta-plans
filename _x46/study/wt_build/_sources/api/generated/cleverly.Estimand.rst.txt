@@ -1,0 +1,31 @@
+﻿cleverly.Estimand
+=================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: Estimand
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: Estimand.definition
+
+
+
+
+.. autoattribute:: Estimand.name
+
+
+

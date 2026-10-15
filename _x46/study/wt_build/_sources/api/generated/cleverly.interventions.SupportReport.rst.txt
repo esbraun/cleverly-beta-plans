@@ -1,0 +1,51 @@
+﻿cleverly.interventions.SupportReport
+====================================
+
+.. currentmodule:: cleverly.interventions
+
+.. autoclass:: SupportReport
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: SupportReport.summary
+
+
+
+
+.. automethod:: SupportReport.to_frame
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: SupportReport.backend
+
+
+
+
+.. autoattribute:: SupportReport.n
+
+
+
+
+.. autoattribute:: SupportReport.worst
+
+
+
+
+.. autoattribute:: SupportReport.regimes
+
+
+

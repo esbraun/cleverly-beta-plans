@@ -1,0 +1,111 @@
+﻿cleverly.validation.NuisanceDiagnostics
+=======================================
+
+.. currentmodule:: cleverly.validation
+
+.. autoclass:: NuisanceDiagnostics
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: NuisanceDiagnostics.calibration_frame
+
+
+
+
+.. automethod:: NuisanceDiagnostics.repeat_spread_frame
+
+
+
+
+.. automethod:: NuisanceDiagnostics.summary
+
+
+
+
+.. automethod:: NuisanceDiagnostics.to_frame
+
+
+
+
+.. automethod:: NuisanceDiagnostics.verdict
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: NuisanceDiagnostics.backend
+
+
+
+
+.. autoattribute:: NuisanceDiagnostics.findings
+
+
+
+
+.. autoattribute:: NuisanceDiagnostics.inference
+
+
+
+
+.. autoattribute:: NuisanceDiagnostics.inference_note
+
+
+
+
+.. autoattribute:: NuisanceDiagnostics.n_repeats
+
+
+
+
+.. autoattribute:: NuisanceDiagnostics.repeat_spread
+
+
+
+
+.. autoattribute:: NuisanceDiagnostics.repeat_spread_omission
+
+
+
+
+.. autoattribute:: NuisanceDiagnostics.reported_repeat
+
+
+
+
+.. autoattribute:: NuisanceDiagnostics.selection
+
+
+
+
+.. autoattribute:: NuisanceDiagnostics.selection_omission
+
+
+
+
+.. autoattribute:: NuisanceDiagnostics.treatment_role
+
+
+
+
+.. autoattribute:: NuisanceDiagnostics.models
+
+
+
+
+.. autoattribute:: NuisanceDiagnostics.evaluation
+
+
+

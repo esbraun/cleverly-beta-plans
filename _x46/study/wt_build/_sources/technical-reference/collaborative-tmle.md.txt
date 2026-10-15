@@ -1,0 +1,457 @@
+# Collaborative TMLE
+
+## What this solves
+
+You have many measured covariates and you do not know which ones matter. Some are confounders. Some
+are instruments: they predict the treatment strongly and do not affect the outcome. Putting an
+instrument into the propensity model is not a neutral act. It makes the propensity extreme, which
+makes the clever covariate large, which inflates the variance without removing any bias.
+
+A propensity model chosen by predictive loss will happily include an instrument, because an
+instrument is exactly what predicts treatment best. Collaborative TMLE chooses the treatment
+mechanism against the *target parameter* instead.
+
+| your situation | what this method buys | what it costs |
+| --- | --- | --- |
+| a large adjustment set with unknown structure | a treatment mechanism selected by cross-validated loss on the targeted estimate, so an instrument is left out | one nuisance fit per candidate along the selection path, on top of cross-fitting |
+| near-positivity failure driven by strong treatment predictors | a less adaptive mechanism when the data says a less adaptive one estimates better | selection is data-dependent, and post-selection coverage has not been established |
+| the outcome regression is already good | the *empty* propensity model is a legitimate choice, and the selector will make it | that is not evidence the search discriminates. See the validation section |
+
+Reach for a different entry when your worry is the *inference* rather than the *selection*
+([DR-TMLE](dr-tmle/index.md)), or when the adjustment set is small and you would include all of it
+([point-treatment TMLE](point-treatment-tmle.md)).
+
+Collaborative TMLE is available for point-treatment, arm-axis fits whose target is `ate`, `ey`,
+`ey1`, `ey0`, `rr`, or `or`. It has no longitudinal derivation, and `available_methods()` says so
+before any model is fitted.
+
+A worked applied analysis is in the
+[collaborative TMLE tutorial](../examples/collaborative-tmle.ipynb). It shows both the
+comparison that discriminates and the one that does not.
+
+The selector does not identify a causal adjustment set. Establish the eligible baseline set from
+the study design before the selector chooses an assignment nuisance model.
+
+## The algorithm as implemented
+
+The implementation follows the published pooled construction step by step.
+
+| paper operation | implementation invariant | how it is validated |
+| --- | --- | --- |
+| build increasingly adaptive candidates | the greedy, preordered, and discrete paths retain nested candidate state | exact path and treatment-risk tests |
+| target the outcome regression with each candidate | every candidate carries its complete targeted regression, its fluctuation, and its influence curve | longhand loss, penalty, and score equations |
+| cross-validate the stopping index | every selection fold refits the outcome regression, the auxiliary mechanisms, and every candidate. Training-row predictions are inner-fold out of fold, and validation-row predictions come from the full selection-training fit | row-identity spy learners, and the two-fold degeneracy case |
+| select the candidate estimator | the final fit persists both the selected mechanism and the selected targeted regression | a mutation test in which discarding the targeted regression fails |
+| report and retarget | pooled targeting continues from the selected state, and the continuation score is numerically zero | score, sensitivity, and serialization round trips |
+
+**Selection folds are separate from nuisance cross-fitting.** Inside each selection-training set, a
+dedicated inner split produces out-of-fold predictions for its training rows, and one additional
+model trained on the whole set predicts the selection-validation rows. Matching fold counts or
+seeds is never relied on for independence. A selection-validation observation contributes to no
+nuisance fit used to score it, and no training row contributes to the model that predicts that row.
+The outcome support transform is fixed from the outer fit, so every fold's loss and influence curve
+stay in the same unit.
+
+**Selector-based searches draw folds at every setting, so the fold rules bind in sample.** Both the
+selection split and the nested split come from `random_partition`, which reads the row count and
+the seed and no column. `cross_fit=False` removes the outer split, and it leaves these two. A
+selector-based fit therefore refuses `stratify_by="treatment"` and `stratify_by="treatment+outcome"`
+at every `cross_fit` setting. The message says so: "A collaborative fit draws those folds whether
+or not cross_fit is set, so cross_fit=False does not make this policy available." This is the one
+fit whose fold policy is refused in sample. Outcome-adaptive C-TMLE selects nothing and draws no
+selection folds. Its in-sample fit accepts an unused policy. The
+[fold and outcome-scale rules](cv-tmle.md#fold-and-outcome-scale-rules) give the audit behind it.
+
+**The selection split gets its own preflight.** `CTMLE._preflight_selection_folds` asks the
+realized selection partition the same support questions the outer split answers, before the first
+learner. A selection fold whose training rows lack an arm makes the candidate's propensity
+unfittable inside the search, and the fit refuses it up front instead.
+
+**Selection is joint across arms.** With `K` arms, every candidate is one `n x K` categorical
+mechanism, and the mean fluctuation solves all `K` arm equations. For curve matrix `D` the penalty
+is
+
+$$
+\operatorname{trace}(\operatorname{cov}(D)) + n \lVert \operatorname{mean}(D) \rVert^2 ,
+$$
+
+so no contrast is privileged by its position. `ey` contributes all `K` arm curves. `ate`, `rr`, and
+`or` contribute all `K - 1` curves against the reference. `CTMLESelection.target_names` records the
+exact vector that was optimized.
+
+Theory: van der Laan and Gruber (2010), Gruber and van der Laan (2010), and Ju et al. (2019); see
+[collaborative TMLE](../references.md#collaborative-tmle). Implementation:
+[`estimators/ctmle.py`](https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/estimators/ctmle.py).
+
+## Variations
+
+| option | what it does |
+| --- | --- |
+| `strategy="greedy"` | the package's scalable candidate path. The default |
+| `strategy="ordered"` | both scalable preorders from Ju et al. (2019). `preorder="logistic"` uses one-variable targeting loss and is the default. `preorder="partial_correlation"` conditions the residual-covariate correlation on one-hot treatment indicators rather than on numeric arm codes. Marginal correlation with the outcome is not a published preorder and is not used |
+| `strategy="discrete"` | selection among explicitly supplied candidate covariate sets |
+| `strategy="oat"` | the outcome-adaptive mechanism, fitted on the arm-specific outcome predictions. It has no candidate path and no parameter-specific selector |
+| `oat_design=` | the design of `strategy="oat"`. `"per_arm"` (the default) fits one binary mechanism per arm on that arm's own prediction. `"shared"` fits the one categorical mechanism of the archived `ctmle3`. See [the per-arm outcome-adaptive design](#the-per-arm-outcome-adaptive-design) |
+| `candidates=`, `ordering=` | supply the candidate sets or the preorder explicitly. A refit that adds a covariate, such as the `random_common_cause` refutation, places it after the declared ordering. Independent noise has no prior relevance, so it ranks last |
+| `selection_folds=` | folds for the stopping-index cross-validation. Default 5. The draw is unstratified, and it reads the row count and the seed |
+| `selection_inner_folds=` | the explicit cost control. Default 2, so a selection path uses three fits per nuisance or candidate rather than silently borrowing the outer nuisance fold count. This draw is unstratified as well |
+| `loss=`, `penalty=` | the selection loss, and whether the variance-plus-squared-mean penalty is applied |
+| `selection_estimand=` | which parameter vector the selection optimizes |
+
+**Only the pooled collaborative estimator is exposed.** `targeting_scheme="fold"` and
+`cv_evaluation=True` are refused. Composing collaborative model selection with fold-targeted or
+canonical CV-TMLE changes the estimator and needs a separate derivation.
+
+**Two other refusals reach every collaborative fit.** The first is `id=`: C-TMLE has no clustered
+result. No reviewed result covers clustered inference for the outcome-adaptive mechanism.
+Selector-based fits also lack a result for grouped selection and nested folds or candidate-selection
+variance. [X51](../roadmap.md#x51-c-tmle-point-estimates-for-further-targets) part (e) holds the
+clustered point estimates, and [F22](../roadmap.md#f22-grouped-cross-fitting-beyond-point-treatment-tmle)
+the clustered intervals. The message names two ways out: "Drop id= from fit (PointTreatment(cluster=None)), or use
+the ordinary TMLE (TMLE, or TMLEMethod), which has a clustered result." `available_methods` reports
+`collaborative_tmle` as unavailable with the same reason when the design declares `cluster=`, so a
+study reader sees it before anyone fits. The second is inherited from ordinary TMLE: a cross-fitted
+continuous outcome needs a declared `q_bounds`.
+
+**Retargeting holds the selection fixed.** A sensitivity analysis begins each perturbed targeting
+step from the selected candidate's own targeted regression, not from the initial one. Both the
+iterative and the one-step sweeps are checked to solve the perturbed score. Rerun the fit to redo
+selection.
+
+**Omitted-variable outputs refuse a collaborative fit.** The robustness value, the bounds, and
+`elements()` raise `CapabilityError` on every strategy. The working mechanism conditions on a
+function $V$ of $W$: the selected set $W_S$ on the selector paths, and the fitted outcome
+regression under `oat`. Where the working mechanism is $P(A \mid V)$ in the limit, the
+representer is $E[\alpha_W \mid A, V]$. That representer averages the full representer $\alpha_W$
+within each arm and each value of $V$. Its $\nu^2$ is therefore never larger, and a collaborative robustness value would overstate robustness for the declared
+adjustment set. The constant `_CTMLE_BOUND_REFUSAL` in `cleverly.sensitivity.omitted_variable`
+gives the full reason, and
+[RM11](https://github.com/esbraun/cleverly-tmle/blob/4ce96cda2bda93ba9233026977e3ff63ea3e0003/docs/roadmap.md#rm11-sensitivity-bounds-outside-their-derivation) records the refusal.
+
+**A simulated common-cause surface reruns selection.** Binary complete-outcome fits accept fixed
+probability weights for this operation. The operation refuses estimated weights. Its clustered
+refusal is now unreachable through C-TMLE, because the fit itself refuses `id=`.
+
+Each cell keeps the weight with its observed row and refits the complete collaborative estimator.
+Selector strategies use the normalized weights in their nuisance fits, losses, penalties,
+cross-validated risks, targeting, and plug-in. The outcome-adaptive strategy uses them in its
+outcome and mechanism fits, targeting, and plug-in. See the
+[simulated common-cause contract](validation-methods.md#simulated-common-cause-stress-surface).
+
+The canonical R `ctmle` and archived `ctmle3` implementations provide no weighted comparator.
+This fixed-weight surface claims no numerical parity with either implementation.
+
+**`CTMLE` on an `incremental=` fit is wrong by construction**, not a gap. Each candidate mechanism
+defines a different estimand, so the search would select between estimands rather than between
+estimators.
+
+## Validation issues special to this method
+
+**A favourable comparison against plain TMLE can be won by a selector that selects nothing.** When
+the outcome regression is correctly specified, the *empty* propensity model is a legitimate
+mean-squared-error-minimising choice, and the ordered selector makes it on all five fixed
+`n = 700` unit-test seeds. That is right rather than a defect. It also means such a comparison is
+not evidence that the search discriminates between covariates.
+
+The claim that it does discriminate is therefore tested where selecting nothing is *wrong*. With
+the outcome model reduced to a constant, the e2e test fits three seeds at `n = 1,500`. The search
+includes the confounder on each seed, and the test allows the instrument on at most one. A
+do-nothing selector has mean absolute error 0.695 there, against 0.036
+(`tests/e2e/test_ctmle.py::TestSelectionIsForcedWhenTheOutcomeModelCannotHelp`).
+
+**No R package implements the same complete selector.** `tmle3` is a design reference for the
+shared out-of-fold-nuisance and pooled-fluctuation architecture, and it localises the convention
+that training rows use fold fits while new rows use a full-training refit. It does not implement
+C-TMLE selection. The candidate search is therefore accepted on the paper equations, the exact
+identities, the row-membership audits, the mutation controls, the score checks, and the registered
+studies. It is not accepted on numerical R parity.
+
+**Scoring only one contrast is a load-bearing mutation.** The multi-arm selector's joint penalty is
+checked by a mutation that scores only the first contrast. It changes the penalty by more than 100.
+
+**The selector paths publish no inference.** The greedy, ordered, and discrete paths refuse
+`ci`, `pvalue`, and `std_error`. Each accessor raises `CapabilityError`. One `discrete` fit is the
+exception, and the paragraph on a declared full candidate below states it. The refusal says that the
+reported curve is the ordinary efficient influence curve at the candidate the search stopped at,
+and that no result shows it is this estimator's influence curve when that working mechanism is not
+consistent for the treatment law.
+
+The point estimate, the selection path, and the curve remain. Two accessors report the retained
+diagnostic. `plugin_std_error` gives the plug-in standard error of that curve. `plugin_interval`
+gives its Wald interval. Both are a diagnostic. Neither is a confidence statement.
+
+The reports follow the accessors. `summary()` prints the diagnostic in a `working-mechanism se`
+column, and prints no interval column. `to_frame()` emits `inference`, `plugin_std_err`,
+`plugin_interval_lower`, and `plugin_interval_upper` in place of `std_err`, `ci_lower`, `ci_upper`,
+and `p_value`.
+
+Five derived operations refuse for the same reason. A contrast of two refused estimates is itself
+refused. A simultaneous band is a joint confidence statement, so a selector fit builds none. An
+explicit `simultaneous=True` also builds no band and emits no warning. The default is `True`, and
+`summary()` names the omission when the fit reports more than one estimate.
+
+An E-value reads the estimate and its interval, so every E-value branch reports `unavailable` on these
+paths. `variable_importance()` adjusts one p-value per candidate, so it refuses at its entry point
+rather than after it has fitted one model per candidate. `tipping_gamma(use_ci=True)` follows a
+confidence limit to the null, and it returns one float that cannot name the limit a diagnostic.
+
+Two sweeps keep running, and each renames three columns. `truncation_curve()` and
+`missingness_tilt()` report one point estimate per grid point, which needs no influence curve. Each
+one emits `plugin_std_err`, `plugin_interval_lower`, and `plugin_interval_upper` in place of
+`std_err`, `ci_lower`, and `ci_upper`. `tipping_gamma()` keeps its default `use_ci=False` search of
+the point estimate, and it answers for these paths.
+
+[F18](../roadmap.md#f18-selector-path-c-tmle-inference) is the condition that reopens this. It
+reopens when it supplies the estimator's influence curve.
+
+**A declared full candidate is the ordinary TMLE.** A `discrete` fit whose declared list holds one
+candidate, equal to the full adjustment set, takes the ordinary TMLE status. It reports `ci`,
+`pvalue`, `std_error`, a simultaneous band, and every derived operation that the TMLE fit reports.
+The [natural-extension verdicts](natural-extension-verdicts.md) record this as part (j).
+
+| item | content |
+| --- | --- |
+| base result | the TMLE interval result that [point-treatment TMLE](point-treatment-tmle.md) cites |
+| argument | the search has one candidate, so it selects nothing. The candidate is the full set, so the mechanism is the TMLE mechanism, and the estimator is the TMLE estimator |
+| key | `declares_full_adjustment_only` in `src/cleverly/estimators/ctmle.py`. It reads the strategy, the declared list, and the prepared covariate names. It never reads the fitted path |
+| match rule | one candidate that holds each prepared covariate name once, in any order. A repeated candidate counts as two candidates. A repeated name is not the full set |
+| admitted configurations | every configuration that `CTMLE` accepts: in sample and cross-fitted, two or more arms, fixed weights, `delta=` in sample, `ey`, `ate`, `rr`, `or`, a simultaneous band, `repeats`, and `n_bootstrap` |
+| refit rule | a refit appends each covariate that `CausalData.with_extra_covariate` recorded to every candidate. So the `random_common_cause` refit of an admitted fit is the TMLE refit, and it keeps the status |
+| still refused | the omitted-variable bound. It keys on the fitted method, and its sentence tells the caller to fit `TMLE` |
+| evidence | `tests/unit/test_ctmle.py::TestEquivalenceWithPlainTmle` pins point, curve, standard error, interval, p-value, band, and bootstrap draws against `TMLE` to `1e-12` on ten configurations. The registered `TMLE` studies cover the identical estimator |
+
+The key reads the declaration, so a caller knows the status before the fit. A key on the fitted path
+would admit a fit whose candidate list happened to stop at the full set. The caller cannot predict
+that stop. `TestOnlyTheDeclaredFullCandidateIsAdmitted` holds the controls. A single partial
+candidate, a two-candidate path that stops at the full set, and `[full, full]` all refuse. A
+mutation that keys on the fitted path admits the stopping control, and so fails it.
+
+Van der Laan and Gruber (2010), Theorem 2, establishes the population mean-zero identity that
+supports collaborative consistency when the outcome regression is correct. It does not establish
+the variance of an estimator using an estimated outcome regression and an inconsistent working
+mechanism. Theorem 4 assumes the needed mean-zero rate and adaptive-mechanism expansion rather
+than proving them for the selector. The pinned R `ctmle` computes a binary parametric term for each
+candidate, then uses the selected candidate's variance. Neither source derives the influence
+function of the package's nested stopping-index procedure. The cross-validation oracle inequality
+does not close that gap either, because it bounds risk and states no limit law.
+
+[F18](../roadmap.md#f18-selector-path-c-tmle-inference) records the gap. Adaptive debiased machine
+learning and selective inference for cross-validation are candidate frameworks, but their fixed
+oracle-model, Gaussian quadratic-selection, and joint-Gaussian-selection conditions have not been
+established for this selector.
+
+The pinned R `ctmle` computes a binary parametric term for each candidate and uses the selected
+candidate's variance, as the paragraph above states. The table separates the two intervals.
+
+| interval | what it is | R `ctmle` 0.1.2 at `18de559` |
+| --- | --- | --- |
+| `plugin_interval` | the Wald interval of the plug-in variance of $D^*$ at the bounded $g$ | the first value `calc_varIC` returns. `ctmleDiscrete` does not report it |
+| `logistic_plugin(result)["ate"].plugin_logistic_interval` | the Wald interval of $D^* + \text{term1}\,I^{-1}(A - g)\tilde W$, with $\tilde W$ the selected covariates and an intercept | the second value of `calc_varIC(..., ICg = TRUE)`, which `ctmleDiscrete` reports as `var.psi` and `CI` (`R/functions_discrete.R`, lines 200 and 201, and `R/ctmle_discrete.R`, lines 181 to 196) |
+
+`logistic_plugin` covers `ate`, `ey1` and `ey0` of a greedy, ordered or discrete fit of a binary
+treatment, fitted in sample without weights, missing outcomes or `intermediate=`. The term is a
+parametric-estimation correction only for an unpenalized main-terms logistic treatment learner.
+For any other learner it is R's formula at that learner's prediction. Neither interval carries a
+coverage claim, and the `working_mechanism_plugin` status does not change. At a correctly specified
+outcome regression the term is close to zero.
+`tests/unit/test_ctmle_logistic_plugin.py` compares the diagnostic with R's own `calc_varIC` on the
+inputs of one fit, and with a misspecified-outcome witness where the term is not zero.
+
+Leeb and Pötscher (2006) supply a nonuniformity warning in a finite-dimensional regression
+subset-selection model; their theorem has not been transferred here. A working-mechanism plug-in
+standard error makes no conditional-coverage claim and is not inferential output. The package now
+enforces that sentence rather than only asserting it: the number is reachable under
+`plugin_std_error` and `plugin_interval`, and under no inferential name. Near-ties are an
+especially important unresolved regime.
+
+### The per-arm outcome-adaptive design
+
+`strategy="oat"` has two treatment designs. The `oat_design=` setting selects one.
+
+| design | treatment mechanism | status |
+| --- | --- | --- |
+| `"per_arm"`, the default | for each arm $a$, a binary regression of $1\{A = a\}$ on the one column $\bar Q_n(a, W)$. Column $a$ holds $P(A = a \mid \bar Q_n(a, W))$, so the rows are not a distribution over the arms | `"generated_design_plugin"` on every fit. See [the applied revert](#the-applied-revert) |
+| `"shared"` | one categorical regression of $A$ on the vector $[\bar Q_n(a, W) : a]$, as the archived `ctmle3` `LF_oat` fits it | `"generated_design_plugin"` on every fit |
+
+Both designs use the ordinary $K$-column mean fluctuation. Its columns $1\{A = a\}/g_a$ have
+disjoint supports, so under the per-arm design each arm keeps its own coefficient. At
+convergence, each coefficient equals the scalar fluctuation on that arm's column alone.
+`tests/unit/test_outcome_adaptive_per_arm.py` checks this to `1e-9`.
+
+The source is Benkeser, Cai and van der Laan (2020), *Statistical Science* 35(3), 484-495,
+doi:10.1214/19-STS735. The published article and its supplement were not readable here, so the
+locators below are those of the preprint, arXiv:1901.05056v1. The preprint numbers its
+appendices inconsistently: the text cites "Appendix G" for the conditions, which are in
+Appendix F, and the Remark cites "Appendix F" for the direct ATE estimator, which is in
+Appendix D.
+
+The table states the construction of the per-arm curve. `plugin_std_error` and
+`plugin_interval` report it as a diagnostic. No fit reports it as an interval, because condition
+(v) fails for an estimated outcome regression.
+
+| item | content |
+| --- | --- |
+| base result | Theorem 1 (preprint p. 9) and its construction, Section 3, steps 1-7 (pp. 8-9). Conditions (i)-(vi) and the proof are in Appendix F, "Details for Theorem 1" (pp. 28-33) |
+| the diagnostic curve | $D(O \mid \bar Q_0, Q_{0,W}, G_0(\cdot \mid \bar Q_0))$, the influence function of Theorem 1, with $G_0(a \mid \bar Q_0) = P(A = a \mid \bar Q_0(a, W))$. It is not the efficient influence function. Its variance is at most the efficient variance |
+| the generated-design term | the proof writes the remainder as $R_{21} + R_{22} + R_{23} + R_{24}$ (pp. 30-31). $R_{24}$ is the effect of the generated regressor. Lemma 1 and condition (v) bound it by $\lVert \bar Q_n - \bar Q_0 \rVert$, and condition (ii) makes the product second order. $R_{22}$ is condition (vi) and $R_{23}$ is condition (iii). Condition (v) fails for an estimated outcome regression, so $R_{24}$ is first order. See [the applied revert](#the-applied-revert) |
+| the measurability step | the proof replaces $A$ by $G_0(\cdot \mid \bar Q_n, \bar Q_0)$ inside $P_0[(G_n - A) f]$. That step needs $f$ to be a function of $(\bar Q_n(W), \bar Q_0(W))$. In `cleverly`, $Q^*(a, W) = \operatorname{expit}(\operatorname{logit} \bar Q_n(a, W) + \epsilon_a / g_a(\bar Q_n(a, W)))$, and the fluctuation reads column $a$ only. So $Q^*(a, \cdot)$ is a function of $\bar Q_n(a, W)$, in sample and in each fold |
+| (a) one arm mean | Theorem 1 directly. The design is the arm's own initial prediction |
+| (b) every arm | an indicator reduction to $1\{A = a\}$ for each arm, as the Remark on p. 10 states: "repeating the entire procedure but switching the labeling of the treatment". Then a fixed-dimension stack of the $K$ curves on the same rows. The joint covariance comes from the stacked curves |
+| (c) contrasts | linearity for `ate` and `par`. The delta method for `rr`, `or` and `paf`, with `rr` and `or` on the log scale. `ey_obs` has the curve $Y - E[Y]$. The default band is the multiplier band of the stack |
+| (d) cross-fitted | Appendix D, "Cross-validated CTMLE" (p. 26): fold-trained $\bar Q_{n,v}$ and $G_{n,v}(\cdot \mid \bar Q_{n,v})$, and one coefficient pooled over the validation rows. Sample splitting replaces the Donsker part of condition (iv). The fit pools one coefficient per arm and has no fold-local update. The plug-in is the stacked whole-sample mean, not the mean of fold means. Near-equal folds make the difference $O(V/n)$ |
+| (e) fixed weights | Theorem 1 under the weight-tilted law. The weighted projection gives the same identity, and the weight is a known bounded factor. Weights declared estimated take the `"estimated_weight_plugin"` status. The argument that an interval conditions on the weights concerns the efficient curve, and this curve is Theorem 1's. No cell of the registered study measures estimated weights |
+| (f) repeated splits | each draw is asymptotically linear with the same split-free curve, so the median estimate is the estimator of Chernozhukov et al. (2018), equation (3.14). A default band beside `repeats > 1` is refused, as for `TMLE` |
+| variance | in sample, the empirical variance of the reported curve. Cross-fitted, the variance of the stacked out-of-fold curve |
+| conditions | (i) the curve equation is solved to $o_P(n^{-1/2})$. (ii) $\bar Q_n$ and $Q^*_n$ converge at $o_P(n^{-1/4})$ in $L_2(P_0)$. (iii) the treatment learner is consistent for $P(A = a \mid \bar Q_n(a, W))$ at $o_P(n^{-1/4})$. A misspecified learner makes $R_{23}$ first order whenever $Q^*_n - \bar Q_0 = O_P(n^{-1/2})$, which includes every correctly specified parametric outcome model. (iv) the curve converges in $L_2$, and in sample its class is Donsker. (v) $G_0(\cdot \mid \bar Q_n, \bar Q_0)$ is differentiable in $\bar Q_0$ with a bounded derivative. This condition fails for a root-$n$ outcome regression on a continuous $W$, as the next section states. (vi) the term from fitting $G$ on the initial $\bar Q_n$ is negligible. Positivity: the projection $P(A = a \mid \bar Q_0(a, W))$ lies inside `g_bounds`. Also iid rows, or fixed known weights, and a consistent outcome regression. A correct $g$ alone does not give consistency |
+| the source's warnings | Section 4.1 (p. 12): "the estimated standard errors of CTMLE had poor performance, often underestimating the true variability of the estimator". The Discussion (pp. 17-18) calls the CTMLE "an irregular estimator, it may perform poorly for certain data generating distributions", and notes "the poor behavior of the confidence intervals in both simulations". The limit is pointwise at a fixed law. It is not locally uniform |
+| the key's cases | `strategy="oat"`, `oat_design="per_arm"`, complete outcomes and treatment, no `strata=`, no weights or fixed weights, and `repeats >= 1`. In sample and cross-fitted, at any arm count. Estimands `ey`, `ey1`, `ey0`, `ate`, `rr`, `or`, `ey_obs`, `par` and `paf`. These fits withhold their interval while the revert flag is `False` |
+| withheld | every `strategy="oat"` fit, of either design. [F19](../roadmap.md#f19-outcome-adaptive-c-tmle-generated-design-inference) holds the generated-design term of both designs. A per-arm fit with `strata=`, `delta=` or `treatment_delta=` reports a point estimate under [the contract below](#baseline-strata-and-missing-data-in-the-per-arm-design), and the key excludes it even with the flag set |
+| bootstrap | `n_bootstrap=` is a diagnostic on every `oat` fit. Theorem 1 does not cover the bootstrap of a superefficient estimator |
+| key | `per_arm_design_admits(estimator, data)` in `cleverly.estimators.ctmle`. It reads the strategy, the design, the missing outcomes and treatment, the strata and the revert flag, and never a fitted array |
+
+**The shared design publishes no inference.** It fits one categorical mechanism on the outcome
+predictions of every arm. Theorem 1 covers one scalar design, and no reviewed result supplies the
+vector influence function or the covariance of the shared construction. Cramér--Wold combines
+scalar expansions that are already established. It cannot establish the missing ones. DOPE and
+outcome-adapted AutoDML prove sample-split results with a representation learned on an
+independent sample.
+
+Every `oat_design="shared"` fit takes the `"generated_design_plugin"` status.
+`ci`, `pvalue` and `std_error` raise `CapabilityError` with the reason of the status, and the
+`summary()` column is `generated-design se`.
+
+At `n = 1,000`, the registered point-treatment pair
+resolves a finite-sample deficit in the standard-error ratio without invalid coverage. The
+multi-arm pair resolves no deficit. Neither measurement identifies a first-order term. The
+per-arm measurement does, because its study pins the design to the truth in a paired cell.
+[F19](../roadmap.md#f19-outcome-adaptive-c-tmle-generated-design-inference) records the shared
+design, the generated-design term and uniformity for both designs.
+[RM20](https://github.com/esbraun/cleverly-tmle/blob/4ce96cda2bda93ba9233026977e3ff63ea3e0003/docs/roadmap.md#rm20-intervals-outside-every-claimed-contract) records the first decision.
+
+The selector paths report no interval. Each one reports the spread of the ordinary plug-in curve
+as a diagnostic. Ordinary TMLE conditions alone do not establish validity after selection, and
+`cleverly` claims neither conditional selector coverage nor collaborative-double-robust coverage.
+
+The full-refit bootstrap reruns each adaptive construction. No reviewed theorem validates it for a
+selector path or for either outcome-adaptive design. On those paths, `summary()` therefore prints
+the standard deviation of the replicate estimates as `bootstrap sd`, and a `percentile range`,
+under the diagnostic framing. It prints no percentile confidence interval. `to_frame()` emits
+`bootstrap_sd`, `bootstrap_range_lower` and `bootstrap_range_upper` in place of
+`bootstrap_std_err`, `bootstrap_ci_lower` and `bootstrap_ci_upper`. The targeted-HAL bootstrap
+result cited in the audit fixes its data-adaptive complexity bound rather than reselecting it.
+
+| where to read the evidence | what is there |
+| --- | --- |
+| [selector-based point-treatment C-TMLE](method-evidence/selector-based-point-treatment-c-tmle.md) | greedy, ordered, and discrete selectors against R `ctmle` 0.1.2, with a forced-selection versus empty-path control. Parity is unpenalized, non-cross-fitted, and binary-ATE only |
+| [outcome-adaptive point-treatment C-TMLE](method-evidence/outcome-adaptive-point-treatment-c-tmle.md) | the shared design against the archived `ctmle3`, including a pinned-versus-estimated design pair that measures the finite-sample cost of estimating the design |
+| [outcome-adaptive per-arm C-TMLE](method-evidence/outcome-adaptive-per-arm-c-tmle.md) | the per-arm design against R `drtmle` 1.1.2 with `adapt_g = TRUE`, by a binary recode per arm, on two laws with an arm-specific outcome index and an instrument. Its declared revert cells are red, so every per-arm fit withholds its interval. [The applied revert](#the-applied-revert) gives the cells |
+| `tests/diagnostics/x17_generated_design/` | the generated-design term $c^\top \mathrm{IF}_\beta$ restores the standard-error ratio on the binary law |
+| `tests/unit/test_outcome_adaptive_per_arm.py` | an exact law on which the two designs differ, the curve of Theorem 1 row by row, in-sample and cross-fitted longhands to `1e-8`, the joint covariance, and fixed weights against duplicated rows. Its class `TestEachMutationFailsItsCheck` applies 13 mutations by `monkeypatch`, and each one fails its check |
+| `tests/unit/test_shared_oat_replay.py` | the shared design refits replication 0 of each registered `ctmle3` study to its committed rows |
+| [estimator variants over registered targets](evidence.md#estimator-variants-over-registered-targets) | the candidate-path identities, the selection mutations, and the outcome-adaptive design witnesses |
+
+### The applied revert
+
+`OAT_PER_ARM_INFERENTIAL` in `cleverly.estimators.ctmle` is `False`. Every per-arm fit takes
+`"generated_design_plugin"`, and the reason names condition (v) and the registered study.
+
+The study `ctmle-oat-per-arm` declared its positive coverage and calibration cells as the cells
+that the flag reads. Before the run, it declared that a red cell with no defect sets the flag to
+`False`. The table gives the run at the declared budgets.
+
+| cells | standard-error ratio | coverage |
+| --- | --- | --- |
+| primary, binary law, seven estimands | 0.78 to 0.85 | 0.888 to 0.916 |
+| primary, three-arm law, nine estimands | 0.76 to 0.92 | 0.859 to 0.936 |
+| calibration, binary, three-arm, weighted and repeated fits | 0.84 to 0.89 | 0.900 to 0.911 |
+| generated design, estimated $\bar Q_n$ | 0.84 and 0.89 | 0.901 and 0.919 |
+| generated design, $\bar Q_n$ pinned to the truth | 0.997 and 1.009 | 0.946 and 0.950 |
+| the $n$ ladder, $n$ = 500, 2,000 and 8,000 | 0.83, 0.86 and 0.86 | 0.90 to 0.92 |
+| type I error at the sharp null | 0.88 | 0.904 |
+| the default band over the three-arm family | not applicable | 0.871 joint coverage |
+
+The shipped fit builds no band. The study's band cell sets the flag for its own fit only, so it
+measures the band that the per-arm design would build from its stacked curves.
+
+The deficit does not shrink with $n$. R `drtmle` 1.1.2, with `adapt_g = TRUE`, agrees with
+`cleverly` to `1e-8` in each estimate and standard error. The bias is equivalent to zero in each
+cell. So the code computes the curve that the paper states, and that curve omits a term.
+
+The cause is condition (v). For a root-$n$ outcome regression on a continuous $W$, the
+derivative in that condition grows like $n^{1/2}$, so $R_{24}$ is first order. The remainder is
+linear in $\bar Q_n - \bar Q_0$, with the factor $1 - g_0 / G$. For a parametric outcome
+model, the omitted term is $c^\top \mathrm{IF}_\beta$, with
+$c = E[(1 - g_0 / G)\, \partial \bar Q / \partial \beta]$. The paper reports the same
+symptom: its Section 4.1 (p. 12) and its Discussion (pp. 17-18) state that the standard errors
+underestimate the variability.
+
+`tests/diagnostics/x17_generated_design/run.py` adds $c^\top \mathrm{IF}_\beta$ to the
+reported curve, with the true $g_0$, on the binary law. Its `reading.txt` gives the result over
+400 draws.
+
+| fit | $n$ = 1,500: ratio, coverage | $n$ = 6,000: ratio, coverage |
+| --- | --- | --- |
+| per-arm, estimated $\bar Q_n$ | 0.876, 0.900 | 0.831, 0.905 |
+| the same curve with $c^\top \mathrm{IF}_\beta$ | 1.034, 0.960 | 0.983, 0.950 |
+| per-arm, $\bar Q_n$ pinned to the truth | 0.997, 0.938 | 0.988, 0.950 |
+
+The term needs the full mechanism $g_0$ and the influence function of the outcome learner. The
+per-arm design exists to avoid the first, and no source read here gives it for a flexible learner.
+[F19](../roadmap.md#f19-outcome-adaptive-c-tmle-generated-design-inference) holds it.
+[X58](../roadmap.md#x58-per-arm-outcome-adaptive-c-tmle-intervals-with-a-parametric-outcome) plans a
+corrected interval for a regular parametric outcome model. Until it ships, and outside its support
+predicate afterward, a per-arm fit withholds its interval. The point estimate stands, so the per-arm
+design stays the default.
+
+### Baseline strata and missing data in the per-arm design
+
+The per-arm design accepts `strata=`, `delta=` and, in sample, `treatment_delta=`. These fits
+report point estimates and the `plugin_std_error` diagnostic. They report no interval, p-value or
+standard error.
+
+For arm $a$, with $q_a = \bar Q_n(a, W)$, the fit regresses each factor on the one column $q_a$.
+
+| factor | regression | rows it is fitted on |
+| --- | --- | --- |
+| treatment observation, with `treatment_delta=` only | $\Delta_A$ on $q_a$ | every row |
+| treatment | $1\{A = a\}$ on $q_a$ | the rows with a recorded treatment |
+| outcome observation, with `delta=` | $\Delta$ on $q_a$ | the recorded rows of arm $a$ |
+
+With `strata=`, the fit regresses each factor inside each stratum. By the chain rule, the
+product is $P(C_a = 1 \mid q_a)$, or $P(C_a = 1 \mid q_a, S)$, for
+$C_a = \Delta_A \Delta 1\{A = a\}$. This is the composite indicator of
+[the DR-TMLE missing-data construction](dr-tmle/theorem.md), regressed on the design and not on
+$W$. A factor whose target has one value on its rows predicts that value and fits no learner. The
+fit uses the treatment learner for every factor.
+
+The positivity report names the design as the condition of the product row, for example
+`P(A=a,Delta=1|Qbar(a,W))`. With strata, the condition is `Qbar(a,W),S`.
+
+**Small strata.** Count the rows of each stratum, arm and fold cell before you read
+`plugin_std_error`. The fit regresses each factor on the rows of one stratum and one arm. A
+cross-fitted fit uses only the training complement of each fold. With few rows, a flexible or
+unpenalized treatment learner can extrapolate the design toward zero. The term of one row then
+dominates `plugin_std_error`. The point estimate does not move.
+
+The [strata and missing-data study](method-evidence/outcome-adaptive-per-arm-c-tmle-strata-missing.md#the-re-declared-ladder)
+measured this effect with an unpenalized cubic learner in $\operatorname{logit} q_a$ and five
+folds. Each row of the table is 800 fits of the `strata_missing` law at its n.
+
+| n | expected rows in the smallest cell | fits with `plugin_std_error` above twice the empirical SD | mean `plugin_std_error` over the empirical SD | median `plugin_std_error` over the empirical SD |
+| --- | --- | --- | --- | --- |
+| 500 | 29 | 40 | 1.575 | 1.00 |
+| 2,000 | 117 | 3 | 0.929 | 0.898 |
+
+| item | content |
+| --- | --- |
+| base construction | Benkeser, Cai and van der Laan (2020), Section 3, steps 1-7, for each arm, as the per-arm table above states it |
+| what the point claims | consistency for each arm mean when $\bar Q_n(a, \cdot)$ is consistent for $\bar Q_0(a, \cdot)$ in $L_2(P_0)$. With $D(Q, G) = C_a / G\,(Y - Q) + Q - \Psi(Q)$ and $P_n D(Q^*_n, G_n) = 0$, the expansion is $\psi_n - \psi_0 = (P_n - P_0) D(Q^*_n, G_n) + R_2$, with $R_2 = P_0[(P(C_a = 1 \mid W) - G_n) / G_n\,(\bar Q_0 - Q^*_n)]$. The bounds `g_bounds` and `nuisance_bound` bound each factor below, so $R_2 \to 0$ by Cauchy-Schwarz. The empirical-process term vanishes for a Glivenko-Cantelli class in sample, and for bounded functions when cross-fitted. The one-step and linear variants are consistent through their plug-in form. `rr`, `or`, `par` and `paf` follow by the continuous mapping, strata by a finite partition, and `repeats > 1` as a median of consistent points |
+| what the point does not claim | asymptotic linearity, a rate or an interval. Condition (v) fails for an estimated outcome regression, as [the applied revert](#the-applied-revert) states, and these fits inherit that failure. With $\bar Q_n$ inconsistent, the estimator has neither leg |
+| baseline strata | a fixed finite partition with $P(S = s) > 0$. A stratum parameter is the parameter of the law given $S = s$. The update is a function of $(q_a, S)$. The marginal point is the $P_n(S = s)$ mixture. The marginal design conditions on $(q_a, S)$, so the marginal point differs from an unstratified fit. Stratified DR-TMLE uses the same convention |
+| missing outcome | an indicator reduction to $O'_a = (W, C_a, C_a Y)$, with $\bar Q_0(W) = E[Y \mid C_a = 1, W]$. $E[C_a (Y - \bar Q_0(W)) \mid W] = 0$, so $P_0 D(\bar Q_0, G) = 0$ for every design $G$. Missingness at random enters through $\bar Q$ only |
+| missing treatment | the same reduction with three factors. In sample only. The identification conditions are those of the DR-TMLE composite construction |
+| natural course with a missing outcome | the construction with $\Delta$ as the treatment and the design $(A, \bar Q_n(A, W))$. The fit reads the outcome observation factor at the realised arm. `par` follows by linearity, and `paf` by the delta method on the stack with the arm means. With strata, the stratum step applies on top |
+| identification | $Y(a) \perp A \mid W$; $Y(a) \perp \Delta_A \mid A, W$; $Y \perp \Delta \mid A, \Delta_A = 1, W$; $W$ recorded on every row; positivity $P(C_a = 1 \mid W) > 0$ almost surely, per stratum with strata. The design bounds do not imply positivity |
+| the missingness tilt | `missingness_tilt` and `tipping_gamma` read the full-covariate model $P(\Delta = 1 \mid A, W)$, which the fit stores as `nuisance.tilt_missingness`. No targeting step reads it |
+| refused | a cross-fitted fit with a missing treatment, as for every estimator ([X53](../roadmap.md#x53-missing-outcome-cv-tmle-variants) part (c)); `ey_obs`, `par` and `paf` with a missing treatment, which are not identified; a stratum or a training complement in which a factor has no row to fit; with `delta=`, a training complement with no nonrespondent among its recorded rows, because the full-covariate response model of the tilt needs one; and, when the treatment learner is a package classification `SuperLearner`, a factor target with fewer than two rows of a class in a training complement. Each refusal reads the data and every drawn split before any learner. The selector strategies and the shared design keep their refusals |
+| evidence | `tests/unit/test_outcome_adaptive_per_arm_extensions.py`: in-sample and cross-fitted longhands of the factors and the targeting to `1e-8`, a longhand of `target_weights=True`, each stratum point against a fit on the stratum's rows, the marginal mixture and its mass term, the solved scores, the natural course, the route identity, an exact law on which the factor product is the cell share of $C_a = 1$ and the oracle $\bar Q$ gives the truth, fold-local nesting, fixed weights against duplicated rows, the tilt, the status matrix, and 14 mutation controls. `tests/unit/test_capability_row_sweep.py` sweeps the capability rows of a per-arm fit with missing outcomes. The registered study [`ctmle-oat-per-arm-strata-missing`](method-evidence/outcome-adaptive-per-arm-c-tmle-strata-missing.md) pairs all 31 rows with R `drtmle` and passes every `robustness_contract` cell. F19 owns its short-SE truth rows. The study re-declared its ladder at n = 2,000, 4,000 and 8,000 after the first run. F19 owns the three rungs, which have an equivalent bias and a short standard error |

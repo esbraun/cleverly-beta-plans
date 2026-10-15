@@ -1,0 +1,1523 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Ordinary end-of-study longitudinal TMLE &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'technical-reference/method-evidence/ordinary-end-of-study-longitudinal-tmle';</script>
+    <script src="../../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/technical-reference/method-evidence/ordinary-end-of-study-longitudinal-tmle.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Ordinary weighted end-of-study longitudinal TMLE" href="ordinary-weighted-end-of-study-longitudinal-tmle.html" />
+    <link rel="prev" title="Incremental propensity interventions" href="incremental-propensity-interventions.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Implementation validation studies</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="validation-grid.html">Implementation validation grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how-to-read.html">How to read these studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="red-cells.html">The red-cell ledger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="canonical-point-treatment-tmle.html">Canonical point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="weighted-point-treatment-tmle.html">Weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learned-weighted-point-treatment-tmle.html">Learned weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-multi-arm-tmle.html">Ordinary multi-arm TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stratified-point-treatment-tmle.html">Stratified point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stratified-incremental-msm.html">Stratified incremental MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stratified-msm-identity.html">Stratified identity-link MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stratified-dr-tmle.html">Stratified DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stacked-point-treatment-cv-tmle.html">Stacked point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clustered-point-treatment-cv-tmle.html">Clustered point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clustered-unequal-cv-tmle.html">Clustered point-treatment CV-TMLE at unequal cluster sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clustered-few-cluster-tmle.html">Clustered TMLE intervals on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clustered-cross-fitted-longitudinal-tmle.html">Clustered cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="few-cluster-cross-fitted-longitudinal-tmle.html">Cross-fitted clustered longitudinal TMLE on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fold-evaluated-point-treatment-cv-tmle.html">Fold-evaluated point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fold-targeted-point-treatment-cv-tmle.html">Fold-targeted point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="repeated-cross-fitting.html">Repeated point-treatment cross-fitted TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="repeated-cross-fitted-longitudinal.html">Repeated cross-fitted longitudinal TMLE, SDR and IPSI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="selector-based-point-treatment-c-tmle.html">Selector-based point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="selector-based-multi-arm-c-tmle.html">Selector-based multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome-adaptive-point-treatment-c-tmle.html">Outcome-adaptive point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome-adaptive-multi-arm-c-tmle.html">Outcome-adaptive multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html">Outcome-adaptive per-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html">Outcome-adaptive per-arm C-TMLE with strata and missing data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="canonical-dr-tmle.html">Canonical DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multi-arm-dr-tmle.html">Multi-arm DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-missing-outcome-tmle.html">Ordinary missing-outcome TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-missing-outcome-natural-course-tmle.html">Ordinary missing-outcome natural-course TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stacked-missing-outcome-natural-course-cvtmle.html">Stacked missing-outcome natural-course CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stacked-arm-indexed-missing-outcome-cvtmle.html">Stacked arm-indexed missing-outcome CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="missing-outcome-attributable-effects-tmle.html">Missing-outcome attributable-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="controlled-direct-effect-tmle.html">Ordinary controlled direct-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="randomized-missing-outcome-dr-tmle.html">Randomized missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="observational-missing-data-dr-tmle.html">Observational missing-data DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="randomized-multi-arm-missing-outcome-dr-tmle.html">Randomized multi-arm missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-treatment-msm-projection.html">Point-treatment MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deterministic-point-treatment-regimes.html">Deterministic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learned-rule-cvtmle.html">CV-TMLE of the fold-local learned-rule value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learned-rule-cvtmle-boundary.html">CV-TMLE of the fold-local learned-rule value at exceptional and weak-blip laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stochastic-point-treatment-regimes.html">Stochastic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="continuous-modified-treatment-policies.html">Continuous modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-modified-treatment-policies.html">Point modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="incremental-propensity-interventions.html">Incremental propensity interventions</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Ordinary end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-weighted-end-of-study-longitudinal-tmle.html">Ordinary weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-categorical-longitudinal-tmle.html">Ordinary categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stochastic-categorical-longitudinal-tmle.html">Stochastic categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="longitudinal-modified-treatment-policies.html">Longitudinal modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sequentially-doubly-robust-estimation.html">Sequentially doubly robust estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-longitudinal-msm-projection.html">Ordinary longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-longitudinal-msm-projection.html">Cross-fitted longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-end-of-study-longitudinal-tmle.html">Cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-weighted-end-of-study-longitudinal-tmle.html">Cross-fitted weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-categorical-longitudinal-tmle.html">Cross-fitted categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-survival-curve-longitudinal-tmle.html">Ordinary survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-survival-curve-longitudinal-tmle.html">Cross-fitted survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-competing-risk-longitudinal-tmle.html">Ordinary competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-competing-risk-longitudinal-tmle.html">Cross-fitted competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-treatment-survival.html">Point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-point-treatment-survival.html">Cross-fitted point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-treatment-survival-policies.html">Point-treatment survival policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-treatment-mechanism.html">TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-mechanism-dr-tmle.html">DR-TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle-one-inconsistent-nuisance.html">DR-TMLE with one inconsistent nuisance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-node-mechanisms-ltmle.html">LTMLE on declared known node mechanisms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="omitted-variable-bound-standard-error.html">Omitted-variable bound standard error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration-slope-warning.html">Calibration-slope warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="default-simultaneous-bands.html">Default simultaneous bands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="full-refit-bootstrap-and-derived-contrasts.html">Full-refit bootstrap and derived contrasts</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence.html">What each estimand’s correctness rests on</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../validation-methods.html">Sensitivity and validation methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../inference.html">How every method reports uncertainty</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../point-treatment-tmle.html">Point-treatment TMLE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cv-tmle.html">CV-TMLE and cross-fitting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../collaborative-tmle.html">Collaborative TMLE</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../dr-tmle/index.html">DR-TMLE</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/supported-estimands.html">Supported estimands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/theorem.html">The theorem-backed contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/targeting.html">Targeting and cross-fitting, as implemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/nuisance-conditions.html">What the nuisances must satisfy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/diagnostics.html">Diagnostics to inspect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/validation-programme.html">What the validation programme established</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../longitudinal-tmle.html">Longitudinal TMLE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../msm-projections.html">Marginal structural model projections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scope-and-refusals.html">Scope and refusals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../natural-extension-verdicts.html">Natural-extension verdicts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hard-stop-review.html">Hard-stop review</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Technical reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Implementation validation studies</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Ordinary end-of-study longitudinal TMLE</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="ordinary-end-of-study-longitudinal-tmle">
+<h1>Ordinary end-of-study longitudinal TMLE<a class="headerlink" href="#ordinary-end-of-study-longitudinal-tmle" title="Link to this heading">#</a></h1>
+<p>This study validates <code class="docutils literal notranslate"><span class="pre">cleverly</span></code>’s ordinary, non-cross-fitted two-time-point regimen mean. The law
+has monotone censoring and includes static and dynamic plans. The canonical comparison uses R
+<a class="reference external" href="https://www.jstatsoft.org/article/view/v081i01"><code class="docutils literal notranslate"><span class="pre">ltmle</span></code></a> 1.3-0. The parameter, longitudinal
+double robustness, and efficient influence curve follow Bang and Robins (2005), van der Laan and
+Gruber (2012), and Petersen et al. (2014).</p>
+<p>Agreement with R is secondary to the finite-support functional and Gateaux EIF in
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/tests/discrete_law_longitudinal.py"><code class="docutils literal notranslate"><span class="pre">tests/discrete_law_longitudinal.py</span></code></a>.</p>
+<section id="what-was-compared">
+<h2>What was compared<a class="headerlink" href="#what-was-compared" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>setting</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code></p></th>
+<th class="head"><p>R <code class="docutils literal notranslate"><span class="pre">ltmle</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>datasets</p></td>
+<td><p>1,600 censored samples generated in Python</p></td>
+<td><p>the identical rows</p></td>
+</tr>
+<tr class="row-odd"><td><p>plans</p></td>
+<td><p>never treat, always treat, and “treat, then continue if L2 is positive”</p></td>
+<td><p>the same three, invoked once per regimen</p></td>
+</tr>
+<tr class="row-even"><td><p>contrasts</p></td>
+<td><p>always-minus-never and dynamic-minus-never</p></td>
+<td><p>the same, from the difference of the two rowwise influence curves so covariance is preserved</p></td>
+</tr>
+<tr class="row-odd"><td><p>mechanisms</p></td>
+<td><p>the generating treatment and censoring probabilities</p></td>
+<td><p>the same</p></td>
+</tr>
+<tr class="row-even"><td><p>sequential regressions</p></td>
+<td><p>follower-stratified quasibinomial</p></td>
+<td><p>the same</p></td>
+</tr>
+<tr class="row-odd"><td><p>cumulative-g bounds</p></td>
+<td><p>nonbinding</p></td>
+<td><p>nonbinding</p></td>
+</tr>
+<tr class="row-even"><td><p>intervals</p></td>
+<td><p>pointwise 95% identity-scale Wald, influence-curve variance</p></td>
+<td><p>the same, <code class="docutils literal notranslate"><span class="pre">variance.method=&quot;ic&quot;</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The paired discrepancies are numerical-solver scale rather than statistical scale. Each
+implementation is also tested against quadrature truth on its own, and both verdicts are carried
+beside the paired one. A regeneration fails if either is false.</p>
+</section>
+<section id="accuracy-against-known-truth">
+<h2>Accuracy against known truth<a class="headerlink" href="#accuracy-against-known-truth" title="Link to this heading">#</a></h2>
+<!-- generated: accuracy -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>law</p></th>
+<th class="head"><p>estimand</p></th>
+<th class="head"><p>what was tested</p></th>
+<th class="head"><p>implementation</p></th>
+<th class="head"><p>bias (99% interval)</p></th>
+<th class="head"><p>coverage</p></th>
+<th class="head"><p>SE ratio</p></th>
+<th class="head"><p>result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>two-time-point law with monotone censoring</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_regimen[always</span> <span class="pre">vs</span> <span class="pre">never]</span></code></p></td>
+<td><p>difference in mean outcome between the plans “treat at both times” against “treat at neither time”</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code></p></td>
+<td><p>-0.0025 to 0.0015</p></td>
+<td><p>0.9413</p></td>
+<td><p>0.9890</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>two-time-point law with monotone censoring</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_regimen[always</span> <span class="pre">vs</span> <span class="pre">never]</span></code></p></td>
+<td><p>difference in mean outcome between the plans “treat at both times” against “treat at neither time”</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">ltmle</span></code></p></td>
+<td><p>-0.0025 to 0.0015</p></td>
+<td><p>0.9413</p></td>
+<td><p>0.9890</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>two-time-point law with monotone censoring</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_regimen[treat</span> <span class="pre">then</span> <span class="pre">continue</span> <span class="pre">if</span> <span class="pre">l2</span> <span class="pre">positive</span> <span class="pre">vs</span> <span class="pre">never]</span></code></p></td>
+<td><p>difference in mean outcome between the plans “treat, then continue only if L2 is positive” against “treat at neither time”</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code></p></td>
+<td><p>-0.0025 to 0.0016</p></td>
+<td><p>0.9387</p></td>
+<td><p>0.9943</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>two-time-point law with monotone censoring</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_regimen[treat</span> <span class="pre">then</span> <span class="pre">continue</span> <span class="pre">if</span> <span class="pre">l2</span> <span class="pre">positive</span> <span class="pre">vs</span> <span class="pre">never]</span></code></p></td>
+<td><p>difference in mean outcome between the plans “treat, then continue only if L2 is positive” against “treat at neither time”</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">ltmle</span></code></p></td>
+<td><p>-0.0025 to 0.0016</p></td>
+<td><p>0.9387</p></td>
+<td><p>0.9943</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>two-time-point law with monotone censoring</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_regimen[always]</span></code></p></td>
+<td><p>mean outcome under the plan treat at both times</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code></p></td>
+<td><p>-0.0015 to 0.000862</p></td>
+<td><p>0.9506</p></td>
+<td><p>1.0130</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>two-time-point law with monotone censoring</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_regimen[always]</span></code></p></td>
+<td><p>mean outcome under the plan treat at both times</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">ltmle</span></code></p></td>
+<td><p>-0.0015 to 0.000862</p></td>
+<td><p>0.9506</p></td>
+<td><p>1.0130</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>two-time-point law with monotone censoring</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_regimen[never]</span></code></p></td>
+<td><p>mean outcome under the plan treat at neither time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code></p></td>
+<td><p>-0.0015 to 0.0018</p></td>
+<td><p>0.9450</p></td>
+<td><p>0.9710</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>two-time-point law with monotone censoring</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_regimen[never]</span></code></p></td>
+<td><p>mean outcome under the plan treat at neither time</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">ltmle</span></code></p></td>
+<td><p>-0.0015 to 0.0018</p></td>
+<td><p>0.9450</p></td>
+<td><p>0.9710</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>two-time-point law with monotone censoring</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_regimen[treat</span> <span class="pre">then</span> <span class="pre">continue</span> <span class="pre">if</span> <span class="pre">l2</span> <span class="pre">positive]</span></code></p></td>
+<td><p>mean outcome under the plan treat, then continue only if L2 is positive</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code></p></td>
+<td><p>-0.0016 to 0.0010</p></td>
+<td><p>0.9469</p></td>
+<td><p>0.9854</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>two-time-point law with monotone censoring</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_regimen[treat</span> <span class="pre">then</span> <span class="pre">continue</span> <span class="pre">if</span> <span class="pre">l2</span> <span class="pre">positive]</span></code></p></td>
+<td><p>mean outcome under the plan treat, then continue only if L2 is positive</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">ltmle</span></code></p></td>
+<td><p>-0.0016 to 0.0010</p></td>
+<td><p>0.9469</p></td>
+<td><p>0.9854</p></td>
+<td><p>pass</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- /generated -->
+</section>
+<section id="agreement-with-the-canonical-implementation">
+<h2>Agreement with the canonical implementation<a class="headerlink" href="#agreement-with-the-canonical-implementation" title="Link to this heading">#</a></h2>
+<!-- generated: agreement -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>law</p></th>
+<th class="head"><p>estimand</p></th>
+<th class="head"><p>what was compared</p></th>
+<th class="head"><p>paired difference</p></th>
+<th class="head"><p>share of margin used</p></th>
+<th class="head"><p>RMSE ratio bound</p></th>
+<th class="head"><p>coverage difference</p></th>
+<th class="head"><p>calibration resolution</p></th>
+<th class="head"><p>result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>two-time-point law with monotone censoring</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_regimen[always</span> <span class="pre">vs</span> <span class="pre">never]</span></code></p></td>
+<td><p>difference in mean outcome between the plans “treat at both times” against “treat at neither time”</p></td>
+<td><p>2.101e-10</p></td>
+<td><p>4.449e-08</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>5.021e-10 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>two-time-point law with monotone censoring</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_regimen[treat</span> <span class="pre">then</span> <span class="pre">continue</span> <span class="pre">if</span> <span class="pre">l2</span> <span class="pre">positive</span> <span class="pre">vs</span> <span class="pre">never]</span></code></p></td>
+<td><p>difference in mean outcome between the plans “treat, then continue only if L2 is positive” against “treat at neither time”</p></td>
+<td><p>6.175e-12</p></td>
+<td><p>1.283e-09</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>8.709e-09 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>two-time-point law with monotone censoring</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_regimen[always]</span></code></p></td>
+<td><p>mean outcome under the plan treat at both times</p></td>
+<td><p>8.850e-11</p></td>
+<td><p>3.180e-08</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>9.006e-09 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>two-time-point law with monotone censoring</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_regimen[never]</span></code></p></td>
+<td><p>mean outcome under the plan treat at neither time</p></td>
+<td><p>-1.216e-10</p></td>
+<td><p>3.133e-08</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>4.273e-10 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>two-time-point law with monotone censoring</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_regimen[treat</span> <span class="pre">then</span> <span class="pre">continue</span> <span class="pre">if</span> <span class="pre">l2</span> <span class="pre">positive]</span></code></p></td>
+<td><p>mean outcome under the plan treat, then continue only if L2 is positive</p></td>
+<td><p>-1.155e-10</p></td>
+<td><p>3.766e-08</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>1.753e-08 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- /generated -->
+</section>
+<section id="theory-properties">
+<h2>Theory properties<a class="headerlink" href="#theory-properties" title="Link to this heading">#</a></h2>
+<!-- generated: properties -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>property</p></th>
+<th class="head"><p>cell</p></th>
+<th class="head"><p>role</p></th>
+<th class="head"><p>what was tested</p></th>
+<th class="head"><p>what must hold</p></th>
+<th class="head"><p>measured</p></th>
+<th class="head"><p>result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dynamic__both_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>dynamic plan: both the outcome regression and the treatment mechanism are correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.0019 to 0.0017, margin 0.0062, SE ratio 0.9982</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dynamic__both_wrong</span></code></p></td>
+<td><p>control</p></td>
+<td><p>dynamic plan: both nuisances are misspecified</p></td>
+<td><p>bias interval must fall entirely outside the margin, with the reported standard error still on the scale of the empirical spread</p></td>
+<td><p>bias 0.0146 to 0.0188, margin 0.0070, SE ratio 0.9802</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dynamic__mechanism_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>dynamic plan: only the treatment and censoring mechanisms are correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.0016 to 0.0022, margin 0.0064, SE ratio 1.0386</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dynamic__outcome_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>dynamic plan: only the outcome regression is correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.0020 to 0.0017, margin 0.0062, SE ratio 1.0279</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">static__both_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>static plan: both the outcome regression and the treatment mechanism are correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.0055 to 0.0030, margin 0.0142, SE ratio 1.0047</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">static__both_wrong</span></code></p></td>
+<td><p>control</p></td>
+<td><p>static plan: both nuisances are misspecified</p></td>
+<td><p>bias interval must fall entirely outside the margin, with the reported standard error still on the scale of the empirical spread</p></td>
+<td><p>bias -0.0288 to -0.0201, margin 0.0146, SE ratio 0.6695</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">static__mechanism_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>static plan: only the treatment and censoring mechanisms are correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.0036 to 0.0053, margin 0.0149, SE ratio 1.0132</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">static__outcome_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>static plan: only the outcome regression is correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.0040 to 0.0049, margin 0.0151, SE ratio 0.6124</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dynamic__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>dynamic plan: both nuisances are correctly specified with an independently computed efficiency bound</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands, with both efficiency-ratio intervals inside their bands</p></td>
+<td><p>coverage 0.9282 to 0.9533, SE ratio 0.9552 to 1.0280, empirical efficiency ratio 0.9729 to 1.0461, reported efficiency ratio 0.9967 to 1.0025</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dynamic__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>dynamic plan: one efficiency-bound unit of independent noise is added to each estimate</p></td>
+<td><p>the empirical efficiency ratio must rise above the band</p></td>
+<td><p>coverage 0.8133 to 0.8529, SE ratio 0.6883 to 0.7404, empirical efficiency ratio 1.3502 to 1.4513, reported efficiency ratio 0.9967 to 1.0025</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dynamic__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>dynamic plan: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8068 to 0.8469, SE ratio 0.6689 to 0.7186, empirical efficiency ratio 0.9737 to 1.0457, reported efficiency ratio 0.6976 to 0.7018</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">static__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>static plan: both nuisances are correctly specified with an independently computed efficiency bound</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands, with both efficiency-ratio intervals inside their bands</p></td>
+<td><p>coverage 0.9397 to 0.9626, SE ratio 0.9671 to 1.0399, empirical efficiency ratio 0.9591 to 1.0307, reported efficiency ratio 0.9942 to 1.0001</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">static__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>static plan: one efficiency-bound unit of independent noise is added to each estimate</p></td>
+<td><p>the empirical efficiency ratio must rise above the band</p></td>
+<td><p>coverage 0.8168 to 0.8560, SE ratio 0.6838 to 0.7375, empirical efficiency ratio 1.3532 to 1.4573, reported efficiency ratio 0.9943 to 1.0000</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">static__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>static plan: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8068 to 0.8469, SE ratio 0.6779 to 0.7281, empirical efficiency ratio 0.9590 to 1.0298, reported efficiency ratio 0.6960 to 0.7000</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">power</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">static__alternative</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>static plan: the same test applied to a law with a real effect</p></td>
+<td><p>rejection lower bound clears the minimum power</p></td>
+<td><p>rejection 0.9700, 0.9508 to 0.9833</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_and_efficiency</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dynamic__n_2000</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>dynamic plan: bias, coverage and SE calibration at n = 2,000</p></td>
+<td><p>bias inside the margin, coverage clears the floor, SE ratio inside the sanity band</p></td>
+<td><p>bias -0.000406, coverage 0.9282 to 0.9688, SE ratio 0.9811</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_and_efficiency</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dynamic__n_500</span></code></p></td>
+<td><p>control</p></td>
+<td><p>dynamic plan: bias, coverage and SE calibration at n = 500</p></td>
+<td><p>coverage interval lies below nominal or clears the declared floor</p></td>
+<td><p>bias -0.0020, coverage 0.8822 to 0.9353, SE ratio 0.8963</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_and_efficiency</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dynamic__n_8000</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>dynamic plan: bias, coverage and SE calibration at n = 8,000</p></td>
+<td><p>bias inside the margin, coverage clears the floor, SE ratio inside the sanity band</p></td>
+<td><p>bias 0.000337, coverage 0.9326 to 0.9717, SE ratio 1.0063</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_and_efficiency</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">static__n_2000</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>static plan: bias, coverage and SE calibration at n = 2,000</p></td>
+<td><p>bias inside the margin, coverage clears the floor, SE ratio inside the sanity band</p></td>
+<td><p>bias -0.000474, coverage 0.9020 to 0.9502, SE ratio 0.9707</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_and_efficiency</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">static__n_500</span></code></p></td>
+<td><p>control</p></td>
+<td><p>static plan: bias, coverage and SE calibration at n = 500</p></td>
+<td><p>coverage interval lies below nominal or clears the declared floor</p></td>
+<td><p>bias -0.0011, coverage 0.8682 to 0.9244, SE ratio 0.8792</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_and_efficiency</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">static__n_8000</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>static plan: bias, coverage and SE calibration at n = 8,000</p></td>
+<td><p>bias inside the margin, coverage clears the floor, SE ratio inside the sanity band</p></td>
+<td><p>bias 0.000085, coverage 0.9208 to 0.9637, SE ratio 0.9884</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_rate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dynamic__empirical_sd</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>dynamic plan: log empirical spread of the estimates regressed on log n across three sizes</p></td>
+<td><p>slope interval inside the root-n band and excluding -1/4</p></td>
+<td><p>slope -0.5581 to -0.4904</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_rate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dynamic__reported_se</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>dynamic plan: the same regression applied to the mean reported standard error</p></td>
+<td><p>slope interval inside the root-n band and excluding -1/4</p></td>
+<td><p>slope -0.4857 to -0.4776</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_rate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">static__empirical_sd</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>static plan: log empirical spread of the estimates regressed on log n across three sizes</p></td>
+<td><p>slope interval inside the root-n band and excluding -1/4</p></td>
+<td><p>slope -0.5482 to -0.4841</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">root_n_rate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">static__reported_se</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>static plan: the same regression applied to the mean reported standard error</p></td>
+<td><p>slope interval inside the root-n band and excluding -1/4</p></td>
+<td><p>slope -0.4786 to -0.4694</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">regimens__pointwise_joint_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>the three regimen means and their two contrasts: the pointwise 95% intervals of the same fits, read jointly</p></td>
+<td><p>joint coverage upper endpoint must fall below the nominal rate</p></td>
+<td><p>joint coverage 0.7912 to 0.8326</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">regimens__simultaneous_band</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the three regimen means and their two contrasts: the max-t multiplier band over every estimand the law reports, from the same-row centered influence curves</p></td>
+<td><p>joint coverage interval inside the calibration coverage band</p></td>
+<td><p>joint coverage 0.9319 to 0.9563</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">targeting_necessity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dynamic__targeted</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>dynamic plan: the estimator fluctuates a misspecified outcome model, so targeting does all the adjusting</p></td>
+<td><p>bias interval inside the equivalence margin</p></td>
+<td><p>bias -0.0014 to 0.0023, margin 0.0063</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">targeting_necessity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dynamic__untargeted</span></code></p></td>
+<td><p>control</p></td>
+<td><p>dynamic plan: the identical fit with every fluctuation step removed</p></td>
+<td><p>bias interval must fall entirely outside the margin</p></td>
+<td><p>bias 0.0239 to 0.0282, margin 0.0073</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">targeting_necessity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">static__targeted</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>static plan: the estimator fluctuates a misspecified outcome model, so targeting does all the adjusting</p></td>
+<td><p>bias interval inside the equivalence margin</p></td>
+<td><p>bias -0.0018 to 0.0068, margin 0.0143</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">targeting_necessity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">static__untargeted</span></code></p></td>
+<td><p>control</p></td>
+<td><p>static plan: the identical fit with every fluctuation step removed</p></td>
+<td><p>bias interval must fall entirely outside the margin</p></td>
+<td><p>bias -0.0242 to -0.0156, margin 0.0144</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type_i_error</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">static__sharp_null</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>static plan: a confounded law whose true contrast is exactly zero</p></td>
+<td><p>one-sided rejection bound stays under the declared type-I ceiling</p></td>
+<td><p>rejection 0.0700, 0.0488 to 0.0965</p></td>
+<td><p>pass</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- /generated -->
+<p>The property study samples the exact binary support law rather than the continuous comparison law.
+Its longhand functional supplies exact static and dynamic truths, and its Gateaux derivative
+supplies the efficiency bound without reading either estimator.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">simultaneous_coverage</span></code> family reads the default band of the calibration fits, 2000
+Rademacher draws seeded by <code class="docutils literal notranslate"><span class="pre">random_state=0</span></code>. The band covers the three regimen means and the two
+contrasts. The band draws from its own generator, so every pointwise number of those fits is
+unchanged.</p>
+</section>
+<section id="measured-values">
+<h2>Measured values<a class="headerlink" href="#measured-values" title="Link to this heading">#</a></h2>
+<p>Names beginning <code class="docutils literal notranslate"><span class="pre">margin:</span></code> are thresholds declared before the run. Everything else is measured from
+the committed results and checked at the precision printed.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>quantity</p></th>
+<th class="head"><p>value</p></th>
+<th class="head"><p>source</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">replicates</span></code></p></td>
+<td><p>1600</p></td>
+<td><p>paired replications</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n</span></code></p></td>
+<td><p>2000</p></td>
+<td><p>observations per paired replication</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">independent_tests_total</span></code></p></td>
+<td><p>10</p></td>
+<td><p>implementation-estimand truth tests</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">independent_tests_passed</span></code></p></td>
+<td><p>10</p></td>
+<td><p>truth tests passing</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">paired_tests_total</span></code></p></td>
+<td><p>5</p></td>
+<td><p>paired estimand comparisons</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">paired_tests_passed</span></code></p></td>
+<td><p>5</p></td>
+<td><p>paired comparisons passing</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">property_cells_total</span></code></p></td>
+<td><p>32</p></td>
+<td><p>independent property cells</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">property_cells_passed</span></code></p></td>
+<td><p>32</p></td>
+<td><p>property cells passing</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">properties[simultaneous_coverage/regimens__simultaneous_band]:coverage</span></code></p></td>
+<td><p>0.9450</p></td>
+<td><p>joint coverage of the default band over the five regimen parameters</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">properties[simultaneous_coverage/regimens__pointwise_joint_control]:coverage</span></code></p></td>
+<td><p>0.8125</p></td>
+<td><p>joint coverage of the pointwise intervals of the same fits</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_standardized_bias</span></code></p></td>
+<td><p>0.0180</p></td>
+<td><p>largest primary standardized bias</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min_coverage</span></code></p></td>
+<td><p>0.9387</p></td>
+<td><p>lowest primary coverage</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">min_coverage_ci_lower</span></code></p></td>
+<td><p>0.9216</p></td>
+<td><p>lowest primary coverage lower endpoint</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min_se_ratio_ci_lower</span></code></p></td>
+<td><p>0.9290</p></td>
+<td><p>lowest primary SE-ratio endpoint</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_se_ratio_ci_upper</span></code></p></td>
+<td><p>1.0641</p></td>
+<td><p>highest primary SE-ratio endpoint</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_margin_utilization</span></code></p></td>
+<td><p>4.449e-08</p></td>
+<td><p>largest share of paired similarity margin used</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_rmse_ratio_upper</span></code></p></td>
+<td><p>1.0000</p></td>
+<td><p>largest paired RMSE-ratio bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min_coverage_difference_lower</span></code></p></td>
+<td><p>0</p></td>
+<td><p>smallest paired coverage-difference bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_calibration_excess_upper</span></code></p></td>
+<td><p>1.969e-08</p></td>
+<td><p>largest paired calibration-excess bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">properties[double_robustness/static__both_wrong]:standardized_bias</span></code></p></td>
+<td><p>-0.4195</p></td>
+<td><p>static both-wrong control</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">properties[double_robustness/dynamic__both_wrong]:standardized_bias</span></code></p></td>
+<td><p>0.5944</p></td>
+<td><p>dynamic both-wrong control</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">properties[root_n_and_efficiency/static__n_500]:coverage</span></code></p></td>
+<td><p>0.8988</p></td>
+<td><p>static small-sample control coverage</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">properties[root_n_and_efficiency/dynamic__n_500]:coverage</span></code></p></td>
+<td><p>0.9113</p></td>
+<td><p>dynamic small-sample control coverage</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">properties[interval_calibration/static__correctly_specified]:efficiency_empirical_ratio</span></code></p></td>
+<td><p>0.9948</p></td>
+<td><p>static empirical spread over exact EIF bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">properties[interval_calibration/dynamic__correctly_specified]:efficiency_empirical_ratio</span></code></p></td>
+<td><p>1.0093</p></td>
+<td><p>dynamic empirical spread over exact EIF bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">properties[type_i_error/static__sharp_null]:rejection_rate</span></code></p></td>
+<td><p>0.0700</p></td>
+<td><p>confounded-null rejection rate</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">properties[type_i_error/static__sharp_null]:rejection_ci_upper</span></code></p></td>
+<td><p>0.0965</p></td>
+<td><p>one-sided bound the type-I ceiling is checked against</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">properties[power/static__alternative]:rejection_rate</span></code></p></td>
+<td><p>0.9700</p></td>
+<td><p>alternative rejection rate</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">properties[root_n_and_efficiency/static__n_2000]:coverage_ci_lower</span></code></p></td>
+<td><p>0.9020</p></td>
+<td><p>tightest primary property coverage endpoint</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">properties[targeting_necessity/static__targeted]:standardized_bias</span></code></p></td>
+<td><p>0.0435</p></td>
+<td><p>static contrast as the estimator computes it</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">properties[targeting_necessity/static__untargeted]:standardized_bias</span></code></p></td>
+<td><p>-0.3447</p></td>
+<td><p>the same recursion with no fluctuation</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">properties[targeting_necessity/dynamic__untargeted]:standardized_bias</span></code></p></td>
+<td><p>0.8970</p></td>
+<td><p>dynamic contrast with no fluctuation</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">properties[targeting_necessity/static__targeted]:targeting_displacement</span></code></p></td>
+<td><p>0.3909</p></td>
+<td><p>least-displaced contrast, in targeted standard deviations</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_targeting_displacement</span></code></p></td>
+<td><p>0.0938</p></td>
+<td><p>largest final-fluctuation move, in standard errors</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">median_targeting_displacement</span></code></p></td>
+<td><p>0.0117</p></td>
+<td><p>median final-fluctuation move, in standard errors</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:confidence_level</span></code></p></td>
+<td><p>0.9900</p></td>
+<td><p>Monte Carlo confidence level</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:alpha</span></code></p></td>
+<td><p>0.0500</p></td>
+<td><p>test size</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:nominal_coverage</span></code></p></td>
+<td><p>0.9500</p></td>
+<td><p>nominal interval coverage</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:bootstrap_replicates</span></code></p></td>
+<td><p>10000</p></td>
+<td><p>bootstrap replications</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:standardized_bias</span></code></p></td>
+<td><p>0.2500</p></td>
+<td><p>standardized-bias margin</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:coverage_floor</span></code></p></td>
+<td><p>0.9000</p></td>
+<td><p>primary coverage floor</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:over_coverage_ceiling</span></code></p></td>
+<td><p>0.9900</p></td>
+<td><p>descriptive overcoverage threshold</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:se_ratio_sanity_lower</span></code></p></td>
+<td><p>0.8000</p></td>
+<td><p>primary SE-ratio lower screen</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:se_ratio_sanity_upper</span></code></p></td>
+<td><p>1.2000</p></td>
+<td><p>primary SE-ratio upper screen</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_se_ratio_lower</span></code></p></td>
+<td><p>0.9300</p></td>
+<td><p>calibration SE-ratio lower bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_se_ratio_upper</span></code></p></td>
+<td><p>1.0700</p></td>
+<td><p>calibration SE-ratio upper bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_coverage_lower</span></code></p></td>
+<td><p>0.9200</p></td>
+<td><p>calibration coverage lower bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_coverage_upper</span></code></p></td>
+<td><p>0.9800</p></td>
+<td><p>calibration coverage upper bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:type_i_ceiling</span></code></p></td>
+<td><p>0.1000</p></td>
+<td><p>type-I upper bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:paired_difference</span></code></p></td>
+<td><p>0.1500</p></td>
+<td><p>paired similarity margin in pooled SDs</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:rmse_noninferiority</span></code></p></td>
+<td><p>1.1000</p></td>
+<td><p>RMSE-ratio noninferiority bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:coverage_noninferiority</span></code></p></td>
+<td><p>-0.0250</p></td>
+<td><p>coverage-difference noninferiority bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_noninferiority</span></code></p></td>
+<td><p>0.0500</p></td>
+<td><p>calibration-excess noninferiority bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:minimum_power</span></code></p></td>
+<td><p>0.8000</p></td>
+<td><p>power lower bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:root_n_slope</span></code></p></td>
+<td><p>-0.5000</p></td>
+<td><p>expected root-n slope</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:root_n_slope_lower</span></code></p></td>
+<td><p>-0.6250</p></td>
+<td><p>accepted slope lower bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:root_n_slope_upper</span></code></p></td>
+<td><p>-0.3750</p></td>
+<td><p>accepted slope upper bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:excluded_slope</span></code></p></td>
+<td><p>-0.2500</p></td>
+<td><p>rate the interval must exclude</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:union_model_se_lower</span></code></p></td>
+<td><p>0.1000</p></td>
+<td><p>union-model SE-ratio screen, lower limit</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:union_model_se_upper</span></code></p></td>
+<td><p>10</p></td>
+<td><p>union-model SE-ratio screen, upper limit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:efficiency_ratio_lower</span></code></p></td>
+<td><p>0.9000</p></td>
+<td><p>exact-EIF ratio lower bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:efficiency_ratio_upper</span></code></p></td>
+<td><p>1.1000</p></td>
+<td><p>exact-EIF ratio upper bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:shrunken_se_factor</span></code></p></td>
+<td><p>0.7000</p></td>
+<td><p>deliberate SE mutation factor</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:targeting_displacement</span></code></p></td>
+<td><p>0.2500</p></td>
+<td><p>least the fluctuation must move the estimate</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="limitations">
+<h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>limitation</p></th>
+<th class="head"><p>what it means for use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>The static paired comparisons do not witness targeting</p></td>
+<td><p>A plug-in built from the same two regressions with no fluctuation at either node still clears both acceptance gates on <code class="docutils literal notranslate"><span class="pre">ey_regimen[never]</span></code>, <code class="docutils literal notranslate"><span class="pre">ey_regimen[always]</span></code>, and <code class="docutils literal notranslate"><span class="pre">ate_regimen[always</span> <span class="pre">vs</span> <span class="pre">never]</span></code>. Only the two estimands carrying the dynamic rule separate it. The targeting evidence in this row is the dynamic plan and the <code class="docutils literal notranslate"><span class="pre">targeting_necessity</span></code> cells, not the count of paired comparisons. <code class="docutils literal notranslate"><span class="pre">tests/e2e/test_ltmle_targeting_slow.py</span></code> asserts exactly which estimands survive, so the limitation is measured on every run</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">initial_estimate</span></code> measures the final fluctuation only</p></td>
+<td><p>The earlier node’s regression is of the <em>already targeted</em> later node. R’s <code class="docutils literal notranslate"><span class="pre">fit$Q[[1]]</span></code> regresses the updated <code class="docutils literal notranslate"><span class="pre">Q.kplus1</span></code> and <code class="docutils literal notranslate"><span class="pre">cleverly</span></code>’s first step does the same. So <code class="docutils literal notranslate"><span class="pre">max_targeting_displacement</span></code> and <code class="docutils literal notranslate"><span class="pre">median_targeting_displacement</span></code> measure the last fluctuation rather than the whole targeting step</p></td>
+</tr>
+<tr class="row-even"><td><p>The reference’s truth column is not independent of this codebase</p></td>
+<td><p>The quadrature truth the R rows are scored against comes from <code class="docutils literal notranslate"><span class="pre">cleverly.datasets.longitudinal</span></code>. What makes it usable is that the quadrature is checked separately, against Monte Carlo and by node refinement, in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_datasets_longitudinal.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>The test over-rejects mildly under the harder null</p></td>
+<td><p>The rate is 0.0700 at n=4,000 on 800 replications, about 2.6 Monte Carlo standard errors above nominal, and coverage in the same cell is 0.9300. The one-sided bound of 0.0965 clears the predeclared ceiling of 0.1000, so the cell passes, but with roughly three rejections to spare and a point estimate genuinely above 0.05. The influence-curve standard error is slightly optimistic here, and this is published rather than absorbed</p></td>
+</tr>
+<tr class="row-even"><td><p>The n=500 cells are controls whose inference the row does not claim</p></td>
+<td><p>Each must <em>resolve</em>, placing its exact 99% coverage interval clear of nominal on one side or the other. Below the floor is a published small-sample limitation; at or above it is the estimator turning out to be adequate. Only a straddling interval fails, because it is the one outcome that says nothing</p></td>
+</tr>
+<tr class="row-odd"><td><p>Positivity is comfortable throughout</p></td>
+<td><p>The smallest cumulative mechanism product on the comparison law sits between 0.006 and 0.03, and the property law bounds every conditional into [0.25, 0.75]. No cell here speaks to near-positivity behaviour or to an active bound</p></td>
+</tr>
+<tr class="row-even"><td><p>The row is bounded to ordinary end-of-study estimation</p></td>
+<td><p>Survival has its own row below. This row excludes competing risks, longitudinal MSMs, observation weights, clustering, flexible learning, cross-fitting, active truncation, and R parity for learned mechanisms. Those are different estimators or compositions and require their own studies</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The causal interpretation requires consistency, sequential exchangeability, longitudinal
+positivity, and conditionally independent censoring. Single-correct-nuisance cells establish
+consistency only. Calibrated influence-curve inference is claimed where both nuisance sequences are
+correct.</p>
+</section>
+<section id="reproduction">
+<h2>Reproduction<a class="headerlink" href="#reproduction" title="Link to this heading">#</a></h2>
+<p>The <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/ltmle/README.md">fixture README</a>
+gives the regeneration commands. The
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/ltmle/manifest.json">manifest</a>
+carries the package checksum, R image digest, source commit, formulas, seeds, and artifact hashes.
+The <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/ltmle/replicates.csv.gz">replications</a>,
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/ltmle/equivalence.csv">paired verdicts</a>
+and <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/ltmle/properties.csv">property results</a>
+carry every published row.</p>
+<p>The sharp-null law replaces the outcome probabilities on the cells the contrasted plans traverse
+and nothing else, so it shares this law’s treatment, censoring, and L2 mechanisms exactly. L2 still
+moves the outcome from 0.25 to 0.75, censoring is still informative through it, and the first arm
+still matters. A baseline-only standardisation returns -0.0088 rather than the truth, so the null
+is one an estimator has to work for. Both contrasts are exactly zero under it. Only the static one
+is registered as a cell, because a type-I cell needs a nonzero-effect power control and the dynamic
+contrast’s power at n=4,000 is near 0.43 against a floor of 0.80.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="incremental-propensity-interventions.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Incremental propensity interventions</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="ordinary-weighted-end-of-study-longitudinal-tmle.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Ordinary weighted end-of-study longitudinal TMLE</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-was-compared">What was compared</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accuracy-against-known-truth">Accuracy against known truth</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#agreement-with-the-canonical-implementation">Agreement with the canonical implementation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#theory-properties">Theory properties</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#measured-values">Measured values</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limitations">Limitations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reproduction">Reproduction</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/esbraun/cleverly-tmle/edit/main/docs/technical-reference/method-evidence/ordinary-end-of-study-longitudinal-tmle.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../../_sources/technical-reference/method-evidence/ordinary-end-of-study-longitudinal-tmle.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

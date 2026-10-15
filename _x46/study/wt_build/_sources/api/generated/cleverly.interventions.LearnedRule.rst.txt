@@ -1,0 +1,26 @@
+﻿cleverly.interventions.LearnedRule
+==================================
+
+.. currentmodule:: cleverly.interventions
+
+.. autoclass:: LearnedRule
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: LearnedRule.name
+
+
+

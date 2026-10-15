@@ -1,0 +1,6 @@
+﻿cleverly.datasets.available
+===========================
+
+.. currentmodule:: cleverly.datasets
+
+.. autofunction:: available

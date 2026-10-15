@@ -1,0 +1,36 @@
+﻿cleverly.validation.GaussianNoise
+=================================
+
+.. currentmodule:: cleverly.validation
+
+.. autoclass:: GaussianNoise
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: GaussianNoise.draw
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: GaussianNoise.mean
+
+
+
+
+.. autoattribute:: GaussianNoise.standard_deviation
+
+
+

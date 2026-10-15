@@ -1,0 +1,6 @@
+﻿cleverly.learners.make\_folds
+=============================
+
+.. currentmodule:: cleverly.learners
+
+.. autofunction:: make_folds

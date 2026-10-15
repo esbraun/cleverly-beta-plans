@@ -1,0 +1,862 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Fast tests and validation studies &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'development/testing-strategy';</script>
+    <script src="../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/development/testing-strategy.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Method benchmarking strategy" href="method-benchmarking.html" />
+    <link rel="prev" title="Architecture invariants" href="../architecture-invariants.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pull-requests.html">Pull requests</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="releases.html">Releases</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="release-notes-0.1.3.html">cleverly 0.1.3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-notes-0.1.2.html">cleverly 0.1.2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="example-notebooks.html">Example notebooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release-notes-template.html">Release notes template</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture-invariants.html">Architecture invariants</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Fast tests and validation studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="method-benchmarking.html">Method benchmarking strategy</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Development reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Fast tests and validation studies</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="fast-tests-and-validation-studies">
+<h1>Fast tests and validation studies<a class="headerlink" href="#fast-tests-and-validation-studies" title="Link to this heading">#</a></h1>
+<p>This page separates the checks that run before every pull request from statistical studies that
+run only when a relevant implementation changes. <code class="docutils literal notranslate"><span class="pre">README.md</span></code> gives the fast command.
+<a class="reference internal" href="method-benchmarking.html"><span class="std std-doc">Method benchmarking</span></a> gives the study design and registration rules.</p>
+<section id="the-two-checks">
+<h2>The two checks<a class="headerlink" href="#the-two-checks" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>check</p></th>
+<th class="head"><p>command</p></th>
+<th class="head"><p>what it establishes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>fast tests</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">-q</span> <span class="pre">-n</span> <span class="pre">auto</span> <span class="pre">--dist</span> <span class="pre">loadgroup</span></code></p></td>
+<td><p>unit, integration, end-to-end, documentation, provenance, artifact, and published-verdict behavior</p></td>
+</tr>
+<tr class="row-odd"><td><p>registered validation study</p></td>
+<td><p>the affected study directory’s documented regeneration command</p></td>
+<td><p>repeated-sampling, large-sample, flexible-learner, and reference-implementation claims</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Run the fast tests before every pull request. They recompute every published verdict and negative
+control from committed study artifacts. They do not refit committed study replications.</p>
+<p>Run a registered study only when a result-determining change can affect what that study computes.
+Choose a complete rerun or an audited targeted rerun under the conditions below.
+Both routes retain every declared replication and recompute each affected summary and verdict.</p>
+<p>The repository has no pytest slow tier. Registered studies replace the deprecated repeated-sampling tests.
+An unrecorded partial probe cannot replace published study evidence.</p>
+</section>
+<section id="what-belongs-in-the-fast-suite">
+<h2>What belongs in the fast suite<a class="headerlink" href="#what-belongs-in-the-fast-suite" title="Link to this heading">#</a></h2>
+<p>Use a fast test when one compact sample, an exact law, or a deliberate mutation can observe the
+behavior. This includes these checks:</p>
+<ul class="simple">
+<li><p>public behavior, validation, serialization, and presentation;</p></li>
+<li><p>exact-law, Gateaux, remainder, identity, and mutation instruments;</p></li>
+<li><p>targeting, cross-fitting, nuisance routing, and inference formulas on compact data;</p></li>
+<li><p>artifact hashes, schemas, provenance, generated claims, and verdict recomputation;</p></li>
+<li><p>documentation parsing, links, and executable examples.</p></li>
+</ul>
+<p>Use <code class="docutils literal notranslate"><span class="pre">tests.conftest.FAST_KWARGS</span></code> and explicit parametric learners for estimator tests. Use a
+flexible learner only when flexible learning is the subject.</p>
+<p>Do not add an expensive pytest marker. A claim that needs repeated sampling, large samples, many
+flexible fits, or an external implementation belongs in a registered validation study.</p>
+</section>
+<section id="choose-affected-studies">
+<h2>Choose affected studies<a class="headerlink" href="#choose-affected-studies" title="Link to this heading">#</a></h2>
+<p>A change affects a study when it can move that study’s inputs, fits, or verdicts. Typical examples
+include these changes:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>change</p></th>
+<th class="head"><p>action</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>an estimand, influence curve, variance, clustering, targeting, cross-fitting, nuisance prediction, or randomization path</p></td>
+<td><p>regenerate every registered row that evaluates the path</p></td>
+</tr>
+<tr class="row-odd"><td><p>a study law, margin, cell, seed, learner, estimator argument, schema, package pin, or reference runner</p></td>
+<td><p>regenerate the affected evidence; use a targeted rerun only when its eligibility conditions hold</p></td>
+</tr>
+<tr class="row-even"><td><p>documentation, formatting, comments, type annotations, or presentation that preserves fitted arrays</p></td>
+<td><p>run fast tests only</p></td>
+</tr>
+<tr class="row-odd"><td><p>validation that exits before estimator construction</p></td>
+<td><p>run fast tests only</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Use the <a class="reference internal" href="../technical-reference/method-evidence/validation-grid.html"><span class="std std-doc">implementation validation grid</span></a>
+to find the rows for a method. Read each row’s coverage limits before selecting it. If several rows
+evaluate the changed path, regenerate each one.</p>
+<p>Record the selected study names and commands in the pull request. For regenerated evidence, also
+name the artifacts that moved and those that stayed byte-identical.</p>
+</section>
+<section id="targeted-reruns">
+<h2>Targeted reruns<a class="headerlink" href="#targeted-reruns" title="Link to this heading">#</a></h2>
+<p>Use a targeted rerun when an audit identifies every affected replication before fitting replacement samples.
+A seed collision repair can meet this condition without refitting samples whose seeds stay unchanged.
+When the conditions below hold, the study can reuse unchanged fits.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>condition</p></th>
+<th class="head"><p>required evidence</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>bounded change</p></td>
+<td><p>identify affected replication keys from inputs or code, before reading replacement outcomes</p></td>
+</tr>
+<tr class="row-odd"><td><p>fixed design</p></td>
+<td><p>preserve the laws, learners, sample sizes, budgets, margins, pairing, and reading rules</p></td>
+</tr>
+<tr class="row-even"><td><p>reusable evidence</p></td>
+<td><p>pin the original artifact commit and verify every inherited artifact hash</p></td>
+</tr>
+<tr class="row-odd"><td><p>unchanged path</p></td>
+<td><p>show that inherited samples and fitted quantities retain their result-determining inputs and code</p></td>
+</tr>
+<tr class="row-even"><td><p>independent fits</p></td>
+<td><p>construct fresh estimators and learners for each replication; exclude shared training state and execution-order dependence</p></td>
+</tr>
+<tr class="row-odd"><td><p>runtime</p></td>
+<td><p>match the original runtime for replacement fits; independently investigate any unexplained replay difference</p></td>
+</tr>
+<tr class="row-even"><td><p>complete accounting</p></td>
+<td><p>replace every affected key exactly once; retain every unaffected row and all declared counts</p></td>
+</tr>
+<tr class="row-odd"><td><p>dependent fits</p></td>
+<td><p>rerun both sides of an affected paired comparison and every dependent fit</p></td>
+</tr>
+<tr class="row-even"><td><p>analysis</p></td>
+<td><p>recompute all affected summaries, bootstrap intervals, controls, and verdicts from the complete combined rows</p></td>
+</tr>
+<tr class="row-odd"><td><p>provenance</p></td>
+<td><p>distinguish inherited evidence from replacement fits and recomputed analyses in the manifest</p></td>
+</tr>
+<tr class="row-even"><td><p>verification</p></td>
+<td><p>independently check the selection, preserved evidence, replacement fits, complete analysis, and manifest</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Select replacement seeds from the declared allocation rule. Do not select samples from their fitted results.</p>
+<p>Keep an unchanged replay witness when it can test the claimed reuse boundary.
+A replay witness supports the code audit. It does not establish that every inherited fit is unchanged.
+Declare any numerical replay tolerance before fitting. Require exact agreement for keys, counts, and discrete decisions.
+Passing a tolerance alone does not explain a runtime or source difference.</p>
+<p>Retain primary and reference files as exact bytes when the change cannot affect them.
+Retain unaffected replication rows exactly, even when recompressing their complete file changes its hash.
+Publish failed or unresolved verdicts under the original acceptance rules.
+Do not repair a failed fit by dropping its row or drawing a more favorable sample.</p>
+<p>Use a complete rerun when the audit cannot bound the change or verify the inherited evidence.
+Estimator changes that affect every fit usually require this route.
+Changing a runtime, learner, law, or reference can also invalidate the claimed reuse boundary.</p>
+<p><a class="reference internal" href="method-benchmarking.html#targeted-regeneration-record"><span class="std std-ref">Method benchmarking</span></a> defines the provenance record.
+Record the targeted command, selected keys, baseline, preserved artifacts, and validation in the pull request.</p>
+</section>
+<section id="result-neutral-study-edits">
+<h2>Result-neutral study edits<a class="headerlink" href="#result-neutral-study-edits" title="Link to this heading">#</a></h2>
+<p>A study manifest records the Python modules that produced the run. A Python hash difference does
+not fail the fast tests because a comment or extracted helper can change the bytes without changing
+the result. Regenerate only when the edit changes what the study computes.</p>
+<p>Reference Dockerfiles and R sources follow a stricter rule. The fast suite refuses an undeclared
+hash difference. Regenerate a result-determining reference edit. Record a result-neutral edit in
+<code class="docutils literal notranslate"><span class="pre">tests/canonical/provenance-revisions.md</span></code> without rewriting the recorded manifest hash.</p>
+<p>Read <a class="reference internal" href="method-benchmarking.html#what-makes-a-study-stale"><span class="std std-ref">method benchmarking</span></a> for the complete
+provenance contract.</p>
+</section>
+<section id="resume-a-study-run">
+<h2>Resume a study run<a class="headerlink" href="#resume-a-study-run" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">tests/canonical/regenerate.py</span></code> keeps the scratch of each run outside the repository. An R
+reference stores the result of each group as a checkpoint. A rerun of the same command reuses the
+Python phase, the calibration and each checkpoint. The rerun prints what it reused.</p>
+<p>A failure checkpoint is reused like a result: the rerun does not refit a group whose comparator
+call failed. The Python phase stores each replicate as a checkpoint too, so a rerun refits only
+the replicates that the stopped run did not finish. The
+<a class="reference internal" href="method-benchmarking.html#comparator-fitting-failures"><span class="std std-ref">failure rule</span></a> says which errors stop the
+phase.</p>
+<p>A run shares its cache with a rerun only when the two have one <em>resume key</em>. The key holds the
+declared study without its output path, <code class="docutils literal notranslate"><span class="pre">HEAD</span></code> and the tree state. It also holds the reference
+sources, the R harness, the content of the samples and the truth, n, the replicate count and the
+Python versions. A change to any of these starts a new cache.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>item</p></th>
+<th class="head"><p>location or command</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>host scratch</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">%LOCALAPPDATA%/cleverly/runs/&lt;slug&gt;/&lt;key&gt;/</span></code> on Windows, <code class="docutils literal notranslate"><span class="pre">~/.cache/cleverly/runs/&lt;slug&gt;/&lt;key&gt;/</span></code> elsewhere. <code class="docutils literal notranslate"><span class="pre">--cache</span> <span class="pre">DIR</span></code> replaces it</p></td>
+</tr>
+<tr class="row-odd"><td><p>R checkpoints</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/cache/&lt;slug&gt;/&lt;key&gt;/&lt;runner&gt;__&lt;output&gt;/</span></code> in the Docker volume <code class="docutils literal notranslate"><span class="pre">cleverly-cache</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Python checkpoints</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">checkpoints/&lt;implementation&gt;/&lt;label&gt;/</span></code> in the host scratch</p></td>
+</tr>
+<tr class="row-odd"><td><p>discard the cache of this key</p></td>
+<td><p>add <code class="docutils literal notranslate"><span class="pre">--fresh</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>refit the Python phase</p></td>
+<td><p>add <code class="docutils literal notranslate"><span class="pre">--refresh-python</span></code>. It also discards the Python checkpoints</p></td>
+</tr>
+<tr class="row-odd"><td><p>host lock</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">_lock</span></code> in the host scratch. A second driver on one key refuses and names the holder. The driver removes the lock of a dead process</p></td>
+</tr>
+<tr class="row-even"><td><p>container lock</p></td>
+<td><p>the container name <code class="docutils literal notranslate"><span class="pre">cleverly-&lt;slug&gt;-&lt;key&gt;-&lt;leaf&gt;</span></code>. Docker refuses a second live container of one name</p></td>
+</tr>
+<tr class="row-odd"><td><p>the RM39 smoke</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">tests.canonical.harness_fixture.smoke</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A run that completes deletes its key directory in the volume and its default host scratch. It does
+not delete a <code class="docutils literal notranslate"><span class="pre">--cache</span></code> directory. A declared run keeps both until its pull request merges, for
+audit. The run prints both paths, and the implementer records them in the row’s progress file.
+Delete them after the merge with these commands:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>docker run --rm -v cleverly-cache:/cache alpine rm -rf /cache/&lt;slug&gt;/&lt;key&gt;
+rmdir /s /q "%LOCALAPPDATA%\cleverly\runs\&lt;slug&gt;\&lt;key&gt;"
+</pre></div>
+</div>
+<p>The driver sizes the R workers from measured memory. A calibration run fits the first group of
+each scenario in a fresh fork. It measures the peak and the private memory of each fork.
+The harness then sets the workers to 0.85 of the available memory over 1.25 times the per-worker
+cost.</p>
+<p>A runner can declare <code class="docutils literal notranslate"><span class="pre">Reference(worker_memory_mb=...)</span></code> as a floor, or
+<code class="docutils literal notranslate"><span class="pre">Reference(memory_override=(factor,</span> <span class="pre">share,</span> <span class="pre">reason))</span></code>. At its start, a phase logs the memory, the
+calibration, the plan and its binding reason. Each retry pass logs <code class="docutils literal notranslate"><span class="pre">MemAvailable</span></code> and the workers.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>event</p></th>
+<th class="head"><p>what the run does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>a killed worker</p></td>
+<td><p>the next pass halves the workers and fits the group again, alone</p></td>
+</tr>
+<tr class="row-odd"><td><p>a second kill of one group</p></td>
+<td><p>the phase stops with exit 3 and names the group. A rerun resumes</p></td>
+</tr>
+<tr class="row-even"><td><p>a pass that makes no progress</p></td>
+<td><p>the phase stops with exit 3. A rerun resumes</p></td>
+</tr>
+<tr class="row-odd"><td><p>a container killed whole (exit 137)</p></td>
+<td><p>the driver runs the container once more with <code class="docutils literal notranslate"><span class="pre">CLEVERLY_R_WORKER_CAP</span></code> at half the last workers</p></td>
+</tr>
+<tr class="row-even"><td><p>a second container kill</p></td>
+<td><p>the run stops. A rerun resumes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Give the study machine a memory limit in <code class="docutils literal notranslate"><span class="pre">.wslconfig</span></code>, so a memory overrun kills a container and
+not the host. The log line <code class="docutils literal notranslate"><span class="pre">MemTotal</span> <span class="pre">...</span> <span class="pre">MemAvailable</span> <span class="pre">...</span> <span class="pre">cgroup</span> <span class="pre">limit</span> <span class="pre">...</span></code> shows what the
+container saw.</p>
+<p>Run the RM39 smoke after an edit to <code class="docutils literal notranslate"><span class="pre">tests/canonical/study_harness.R</span></code>, to a fixture runner, or to
+the <code class="docutils literal notranslate"><span class="pre">tmle3</span></code> Dockerfile. The smoke runs in Docker, because CI installs no R. It commits its results
+and <code class="docutils literal notranslate"><span class="pre">tests/canonical/harness_fixture/fixture-manifest.json</span></code>. The fast suite fails until the
+manifest names the current bytes of each of those files.</p>
+</section>
+<section id="notebook-artifacts">
+<h2>Notebook artifacts<a class="headerlink" href="#notebook-artifacts" title="Link to this heading">#</a></h2>
+<p>A committed notebook stores the outputs of a run rather than recomputing them. The fast suite
+checks that its stamp still matches its code cells and stored outputs. This detects an edit after
+stamping, but the unkeyed hashes do not prove that one payload produced the other. Re-execute with
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">scripts/execute_notebook.py</span> <span class="pre">&lt;path&gt;</span></code>. The command needs network access.</p>
+<p>The stamp it writes has two halves. The gated half covers the notebook alone, and the fast suite
+asserts it equal. The recorded half fingerprints the repository context of the run. The fast suite
+asserts only that it is present and well formed. A library edit therefore fails no notebook check.
+<code class="docutils literal notranslate"><span class="pre">tests/notebooks.py</span></code> gives the reason, and it is the reason a study manifest does not gate its
+Python module hashes either.</p>
+<p>A hash comparison cannot see a library change that moved a published number while every cell kept
+its bytes. Run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">scripts/execute_notebook.py</span> <span class="pre">&lt;path&gt;</span> <span class="pre">--check</span></code> to find one. The command
+re-executes the notebook, reports each cell whose printed text moved, and writes nothing.</p>
+</section>
+<section id="add-a-validation-study">
+<h2>Add a validation study<a class="headerlink" href="#add-a-validation-study" title="Link to this heading">#</a></h2>
+<p>Follow <a class="reference internal" href="method-benchmarking.html"><span class="std std-doc">method benchmarking</span></a> to register a new study. Pair each positive
+claim with a control that must fail the same instrument.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../architecture-invariants.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Architecture invariants</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="method-benchmarking.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Method benchmarking strategy</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-two-checks">The two checks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-belongs-in-the-fast-suite">What belongs in the fast suite</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-affected-studies">Choose affected studies</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#targeted-reruns">Targeted reruns</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#result-neutral-study-edits">Result-neutral study edits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resume-a-study-run">Resume a study run</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#notebook-artifacts">Notebook artifacts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-a-validation-study">Add a validation study</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/esbraun/cleverly-tmle/edit/main/docs/development/testing-strategy.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/development/testing-strategy.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

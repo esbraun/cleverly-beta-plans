@@ -1,0 +1,1735 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>cleverly.methods &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/cleverly/methods';</script>
+    <script src="../../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/_modules/cleverly/methods.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">cleverly.methods</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for cleverly.methods</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Typed estimation-method configuration for the causal-workflow API."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">replace</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">Protocol</span><span class="p">,</span> <span class="n">runtime_checkable</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">FluctuationKind</span><span class="p">,</span> <span class="n">FoldStrata</span><span class="p">,</span> <span class="n">GBounds</span><span class="p">,</span> <span class="n">TargetingMethod</span><span class="p">,</span> <span class="n">TargetingScheme</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">MethodConfigurationError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.inference.bootstrap</span><span class="w"> </span><span class="kn">import</span> <span class="n">Resampling</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.inference.multiplier</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiplierKind</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.learners.crossfit</span><span class="w"> </span><span class="kn">import</span> <span class="n">SplitPlan</span><span class="p">,</span> <span class="n">_cross_fit_policy_refusal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.learners.library</span><span class="w"> </span><span class="kn">import</span> <span class="n">_validate_learner</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"DEFAULT_LONGITUDINAL_G_BOUNDS"</span><span class="p">,</span>
+    <span class="s2">"DEFAULT_LONGITUDINAL_MULTIPLIER"</span><span class="p">,</span>
+    <span class="s2">"DEFAULT_POINT_MULTIPLIER"</span><span class="p">,</span>
+    <span class="s2">"IPSI_NO_FLUCTUATION"</span><span class="p">,</span>
+    <span class="s2">"IPSI_POINT_REFUSAL"</span><span class="p">,</span>
+    <span class="s2">"LTMLE_TILT_REFUSAL"</span><span class="p">,</span>
+    <span class="s2">"SDR_NO_FLUCTUATION"</span><span class="p">,</span>
+    <span class="s2">"SDR_POINT_REFUSAL"</span><span class="p">,</span>
+    <span class="s2">"SDR_TILT_REFUSAL"</span><span class="p">,</span>
+    <span class="s2">"SHORTCUTS"</span><span class="p">,</span>
+    <span class="s2">"CollaborativeTMLEMethod"</span><span class="p">,</span>
+    <span class="s2">"CrossFitting"</span><span class="p">,</span>
+    <span class="s2">"DRTMLEMethod"</span><span class="p">,</span>
+    <span class="s2">"EstimationMethod"</span><span class="p">,</span>
+    <span class="s2">"IPSIMethod"</span><span class="p">,</span>
+    <span class="s2">"Inference"</span><span class="p">,</span>
+    <span class="s2">"MethodAvailability"</span><span class="p">,</span>
+    <span class="s2">"ModelSpec"</span><span class="p">,</span>
+    <span class="s2">"Runtime"</span><span class="p">,</span>
+    <span class="s2">"SDRMethod"</span><span class="p">,</span>
+    <span class="s2">"TMLEMethod"</span><span class="p">,</span>
+    <span class="s2">"Targeting"</span><span class="p">,</span>
+<span class="p">]</span>
+
+
+<span class="c1">#: What ``"auto"`` resolves to, per engine.  These restate the engines' own signature defaults</span>
+<span class="c1">#: rather than importing them, because importing ``cleverly.estimators`` here would invert this</span>
+<span class="c1">#: module's place in the dependency order.  A restated default is a default that can drift, so</span>
+<span class="c1">#: ``tests.unit.test_causal_study`` reads both signatures and fails when one of these stops</span>
+<span class="c1">#: matching -- which is what makes the duplication safe rather than merely tidy.</span>
+<span class="n">DEFAULT_POINT_MULTIPLIER</span> <span class="o">=</span> <span class="mi">1000</span>
+<span class="n">DEFAULT_LONGITUDINAL_MULTIPLIER</span> <span class="o">=</span> <span class="mi">2000</span>
+<span class="n">DEFAULT_LONGITUDINAL_G_BOUNDS</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+
+<span class="c1">#: Why the SDR estimator refuses a fluctuation setting, by its engine name.</span>
+<span class="n">SDR_NO_FLUCTUATION</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"the SDR estimator fits no fluctuation, so it has no logistic shrink, iteration limit or "</span>
+    <span class="s2">"score tolerance. LTMLE takes </span><span class="si">{name}</span><span class="s2">="</span>
+<span class="p">)</span>
+<span class="c1">#: Why a point-treatment functional refuses ``method="sdr"`` (R4).</span>
+<span class="n">SDR_POINT_REFUSAL</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"the SDR estimator is the sequential regression of a longitudinal fit; a "</span>
+    <span class="s2">"point-treatment functional fits tmle, drtmle or collaborative_tmle"</span>
+<span class="p">)</span>
+<span class="c1">#: Why ``LTMLE`` refuses an odds tilt with an estimated mechanism (R1 in ``test_ipsi_e2e.py``).</span>
+<span class="n">LTMLE_TILT_REFUSAL</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"an odds tilt reads the estimated treatment mechanism, so its influence function has a "</span>
+    <span class="s2">"mechanism term at every node (Kennedy 2019, Theorem 2), and LTMLE fits no mechanism "</span>
+    <span class="s2">"fluctuation over time. Fit IPSI(regimens=[Incremental(2.0), ...]), which runs Kennedy's "</span>
+    <span class="s2">"cross-fitted estimator. With a known treatment mechanism, LTMLE fits the tilt as a known "</span>
+    <span class="s2">"stochastic policy"</span>
+<span class="p">)</span>
+<span class="c1">#: Why ``SDR`` refuses an odds tilt (R2 in ``test_ipsi_e2e.py``).</span>
+<span class="n">SDR_TILT_REFUSAL</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"the SDR estimator needs a policy that does not depend on the observed-data law (Díaz, "</span>
+    <span class="s2">"Williams, Hoffman and Schenck 2023, Section 4). An odds tilt reads the treatment "</span>
+    <span class="s2">"mechanism, so its estimator is not doubly robust (Kennedy 2019, Section 3.3). Fit "</span>
+    <span class="s2">"IPSI(regimens=[...])"</span>
+<span class="p">)</span>
+<span class="c1">#: Why the IPSI estimator refuses a fluctuation setting (R5 in ``test_ipsi_e2e.py``).</span>
+<span class="n">IPSI_NO_FLUCTUATION</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"IPSI fits no fluctuation: Kennedy's estimator averages the influence function at the "</span>
+    <span class="s2">"fitted nuisances, so it has no logistic shrink, iteration limit, score tolerance or "</span>
+    <span class="s2">"submodel"</span>
+<span class="p">)</span>
+<span class="c1">#: Why a point treatment refuses the IPSI estimator (R8 in ``test_ipsi_e2e.py``).</span>
+<span class="n">IPSI_POINT_REFUSAL</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"IPSI fits a LongitudinalData panel. For a point treatment fit TMLE(incremental=[...]), "</span>
+    <span class="s2">"or pass a one-node panel"</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="MethodAvailability">
+<a class="viewcode-back" href="../../api/generated/cleverly.MethodAvailability.html#cleverly.MethodAvailability">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">MethodAvailability</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Report whether a method can estimate an identified effect.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    name : str</span>
+<span class="sd">        Method name accepted by ``estimate(method=...)``.</span>
+<span class="sd">    available : bool</span>
+<span class="sd">        Whether the method supports the identified functional. The record is per method</span>
+<span class="sd">        name. A configuration of an available method can still refuse before any learner.</span>
+<span class="sd">    reason : str or None</span>
+<span class="sd">        Refusal reason when ``available`` is false.</span>
+<span class="sd">    """</span>
+
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">available</span><span class="p">:</span> <span class="nb">bool</span>
+    <span class="n">reason</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="ModelSpec">
+<a class="viewcode-back" href="../../api/generated/cleverly.ModelSpec.html#cleverly.ModelSpec">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ModelSpec</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Configure nuisance learning for TMLE methods.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    outcome_learner : estimator or None</span>
+<span class="sd">        Outcome-regression learner. ``None`` uses the default library.</span>
+<span class="sd">    treatment_learner : estimator or None</span>
+<span class="sd">        Treatment-mechanism learner.</span>
+<span class="sd">    missingness_learner : estimator or None</span>
+<span class="sd">        Observation learner.  It fits the outcome observation mechanism and, for a declared</span>
+<span class="sd">        missing treatment, the treatment observation mechanism ``P(Delta_A = 1 | W)``.</span>
+<span class="sd">    intermediate_learner : estimator or None</span>
+<span class="sd">        Intermediate-variable learner for controlled direct effects.</span>
+<span class="sd">    pseudo_learner : estimator or None</span>
+<span class="sd">        Sequential pseudo-outcome learner.</span>
+<span class="sd">    censoring_learner : estimator or None</span>
+<span class="sd">        Longitudinal observation-mechanism learner.</span>
+<span class="sd">    density_bins : int or None</span>
+<span class="sd">        Number of bins for a continuous-treatment conditional density.  ``None`` grows the</span>
+<span class="sd">        count with the sample, ``max(20, ceil(2 n^(1/3)))``.  A growing count is necessary for</span>
+<span class="sd">        a consistent density, and the hazard learner must also be consistent.</span>
+<span class="sd">    screen_treatment : bool</span>
+<span class="sd">        Whether to screen treatment-mechanism covariates by correlation.</span>
+<span class="sd">    screen_threshold : float</span>
+<span class="sd">        Absolute correlation threshold used by screening.</span>
+<span class="sd">    min_retain : int or None</span>
+<span class="sd">        Minimum number of covariates retained by screening.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    TMLEMethod : Method configuration this object is the model half of.</span>
+<span class="sd">    cleverly.SuperLearner : Ensemble to pass when one learner is not enough.</span>
+<span class="sd">    CrossFitting : How the learners set here are fitted out of fold.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from cleverly import ModelSpec</span>
+<span class="sd">    &gt;&gt;&gt; from sklearn.linear_model import LinearRegression</span>
+<span class="sd">    &gt;&gt;&gt; models = ModelSpec(outcome_learner=LinearRegression())</span>
+<span class="sd">    &gt;&gt;&gt; type(models.outcome_learner).__name__</span>
+<span class="sd">    'LinearRegression'</span>
+<span class="sd">    """</span>
+
+    <span class="n">outcome_learner</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">treatment_learner</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">missingness_learner</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">intermediate_learner</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">pseudo_learner</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">censoring_learner</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">density_bins</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">screen_treatment</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">screen_threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span>
+    <span class="n">min_retain</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span>
+            <span class="s2">"outcome_learner"</span><span class="p">,</span>
+            <span class="s2">"treatment_learner"</span><span class="p">,</span>
+            <span class="s2">"missingness_learner"</span><span class="p">,</span>
+            <span class="s2">"intermediate_learner"</span><span class="p">,</span>
+            <span class="s2">"pseudo_learner"</span><span class="p">,</span>
+            <span class="s2">"censoring_learner"</span><span class="p">,</span>
+        <span class="p">):</span>
+            <span class="n">_validate_learner</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">),</span> <span class="n">name</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="CrossFitting">
+<a class="viewcode-back" href="../../api/generated/cleverly.CrossFitting.html#cleverly.CrossFitting">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">CrossFitting</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Configure outer and learner-level sample splitting.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    enabled : bool, default=True</span>
+<span class="sd">        Whether to estimate nuisances out of fold.</span>
+<span class="sd">    n_folds : int, default=10</span>
+<span class="sd">        Number of outer folds.</span>
+<span class="sd">    learner_folds : int, default=5</span>
+<span class="sd">        Inner folds used by ensemble learners.</span>
+<span class="sd">    repeats : int, default=1</span>
+<span class="sd">        Independent outer-fold assignments to combine by their median, on a point-treatment</span>
+<span class="sd">        or a longitudinal design. A value above one requires ``enabled=True``.</span>
+<span class="sd">    stratify_by : {"none", "treatment", "treatment+outcome"}, default="none"</span>
+<span class="sd">        Fold-stratification policy. ``"none"`` draws folds that read neither the</span>
+<span class="sd">        treatment nor the outcome, and it is the only value a fit that draws a split</span>
+<span class="sd">        accepts. ``"treatment"`` and ``"treatment+outcome"`` are refused with</span>
+<span class="sd">        ``enabled=True``, and refused at every setting by selector-based</span>
+<span class="sd">        :class:`CollaborativeTMLEMethod` fits, whose search draws selection folds without</span>
+<span class="sd">        cross-fitting. In-sample outcome-adaptive fits draw no such split and accept the</span>
+<span class="sd">        unused declaration. No shipped result covers a partition read off the data the</span>
+<span class="sd">        fit then conditions on.</span>
+<span class="sd">    targeting_scheme : {"pooled", "fold"}, default="pooled"</span>
+<span class="sd">        Pooled or fold-specific targeting scheme.</span>
+<span class="sd">    fold_evaluation : bool, default=False</span>
+<span class="sd">        Whether to retain fold-evaluated CV-TMLE estimates.</span>
+<span class="sd">    split_plan : SplitPlan, optional</span>
+<span class="sd">        Reusable outer-fold assignments in repeat-major order. The plan must record</span>
+<span class="sd">        how :func:`~cleverly.learners.random_partition` drew each repeat, as</span>
+<span class="sd">        ``result.split_plan`` from an unstratified fit does. A plan without that record</span>
+<span class="sd">        is refused here.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    TMLEMethod : Method configuration this object is the splitting half of.</span>
+<span class="sd">    Targeting : Whether the fluctuation is pooled or fitted per fold.</span>
+<span class="sd">    SplitPlan : Reusable outer-fold assignments accepted by this configuration.</span>
+<span class="sd">    cleverly.learners.make_folds : The partition this configuration asks for.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    Fewer folds, combined over three independent splits:</span>
+
+<span class="sd">    &gt;&gt;&gt; from cleverly import CrossFitting</span>
+<span class="sd">    &gt;&gt;&gt; folds = CrossFitting(n_folds=5, repeats=3)</span>
+<span class="sd">    &gt;&gt;&gt; folds.n_folds, folds.repeats</span>
+<span class="sd">    (5, 3)</span>
+
+<span class="sd">    Turn cross-fitting off to fit every nuisance on all the rows:</span>
+
+<span class="sd">    &gt;&gt;&gt; CrossFitting(enabled=False).enabled</span>
+<span class="sd">    False</span>
+<span class="sd">    """</span>
+
+    <span class="n">enabled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">n_folds</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span>
+    <span class="n">learner_folds</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span>
+    <span class="n">repeats</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">stratify_by</span><span class="p">:</span> <span class="n">FoldStrata</span> <span class="o">=</span> <span class="s2">"none"</span>
+    <span class="n">targeting_scheme</span><span class="p">:</span> <span class="n">TargetingScheme</span> <span class="o">=</span> <span class="s2">"pooled"</span>
+    <span class="n">fold_evaluation</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">split_plan</span><span class="p">:</span> <span class="n">SplitPlan</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># One ordered message source, two exception contracts: the engine raises</span>
+        <span class="c1"># ValueError for the same inputs. ``n_bootstrap`` lives on ``Inference``, so</span>
+        <span class="c1"># ``TMLEMethod.__post_init__`` asks the bootstrap question, and whether the</span>
+        <span class="c1"># method is a collaborative one is a fact about the method rather than about</span>
+        <span class="c1"># this group, so ``CollaborativeTMLEMethod`` asks the selection-fold question.</span>
+        <span class="c1"># See ``_cross_fit_policy_refusal``.</span>
+        <span class="n">reason</span> <span class="o">=</span> <span class="n">_cross_fit_policy_refusal</span><span class="p">(</span>
+            <span class="n">cross_fit</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">enabled</span><span class="p">,</span>
+            <span class="n">n_folds</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">n_folds</span><span class="p">,</span>
+            <span class="n">repeats</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">repeats</span><span class="p">,</span>
+            <span class="n">split_plan</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">split_plan</span><span class="p">,</span>
+            <span class="n">stratify_folds</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">stratify_by</span><span class="p">,</span>
+            <span class="n">option_name</span><span class="o">=</span><span class="s2">"enabled"</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">reason</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">MethodConfigurationError</span><span class="p">(</span><span class="n">reason</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="Targeting">
+<a class="viewcode-back" href="../../api/generated/cleverly.Targeting.html#cleverly.Targeting">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Targeting</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Configure fluctuation, nuisance bounds, and solver behavior.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    fluctuation : {"logistic", "linear"}, default="logistic"</span>
+<span class="sd">        Fluctuation submodel family.</span>
+<span class="sd">    algorithm : {"iterative", "one_step"}, default="iterative"</span>
+<span class="sd">        Targeting algorithm.</span>
+<span class="sd">    g_bounds : {"auto"}, float, or tuple of float, default="auto"</span>
+<span class="sd">        Treatment or cumulative-mechanism bounds.</span>
+<span class="sd">    q_bounds : tuple of float or None, default=None</span>
+<span class="sd">        The known support of a continuous outcome. ``None`` widens the observed range by</span>
+<span class="sd">        ten percent, which reads every observed outcome, so a cross-fitted fit of a</span>
+<span class="sd">        continuous outcome requires the support here. Refused on a binary outcome, which</span>
+<span class="sd">        the estimator does not rescale. ``cleverly.datasets.make_nonlinear_bounded`` draws</span>
+<span class="sd">        a proportion, for which ``q_bounds=(0.0, 1.0)`` states a fact about the law.</span>
+<span class="sd">    nuisance_bound : float, default=0.01</span>
+<span class="sd">        Lower bound used by auxiliary nuisance regressions.</span>
+<span class="sd">    submodel_alpha : float, default=0.9995</span>
+<span class="sd">        Logistic-submodel shrink bound.</span>
+<span class="sd">    target_weights : bool, default=False</span>
+<span class="sd">        Whether probability weights enter the targeting score.</span>
+<span class="sd">    step_size : float, default=1e-3</span>
+<span class="sd">        Step size for compatible targeting.</span>
+<span class="sd">    max_iter : int, default=20</span>
+<span class="sd">        Maximum targeting iterations.</span>
+<span class="sd">    tol : float, default=1e-10</span>
+<span class="sd">        Score-equation convergence tolerance.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    TMLEMethod : Method configuration this object is the targeting half of.</span>
+<span class="sd">    Inference : Interval settings, which own ``alpha`` rather than ``submodel_alpha``.</span>
+<span class="sd">    cleverly.sensitivity.truncation_curve : What the estimate does across ``g_bounds``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    Truncate the treatment mechanism at a fixed bound rather than the data-driven one:</span>
+
+<span class="sd">    &gt;&gt;&gt; from cleverly import Targeting</span>
+<span class="sd">    &gt;&gt;&gt; Targeting(g_bounds=0.025).g_bounds</span>
+<span class="sd">    0.025</span>
+
+<span class="sd">    &gt;&gt;&gt; Targeting().g_bounds</span>
+<span class="sd">    'auto'</span>
+<span class="sd">    """</span>
+
+    <span class="n">fluctuation</span><span class="p">:</span> <span class="n">FluctuationKind</span> <span class="o">=</span> <span class="s2">"logistic"</span>
+    <span class="n">algorithm</span><span class="p">:</span> <span class="n">TargetingMethod</span> <span class="o">=</span> <span class="s2">"iterative"</span>
+    <span class="n">g_bounds</span><span class="p">:</span> <span class="n">GBounds</span> <span class="o">=</span> <span class="s2">"auto"</span>
+    <span class="n">q_bounds</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">nuisance_bound</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.01</span>
+    <span class="n">submodel_alpha</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.9995</span>
+    <span class="n">target_weights</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">step_size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-3</span>
+    <span class="n">max_iter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">20</span>
+    <span class="n">tol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-10</span></div>
+
+
+
+<div class="viewcode-block" id="Inference">
+<a class="viewcode-back" href="../../api/generated/cleverly.Inference.html#cleverly.Inference">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Inference</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Configure confidence intervals and resampling.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    alpha : float, default=0.05</span>
+<span class="sd">        Significance level for reported intervals.</span>
+<span class="sd">    n_bootstrap : int, default=0</span>
+<span class="sd">        Bootstrap fits. Zero disables full-refit bootstrap inference.</span>
+<span class="sd">    bootstrap_resampling : {"auto", "iid", "cluster"}, default="auto"</span>
+<span class="sd">        Unit or cluster resampling policy.</span>
+<span class="sd">    simultaneous : bool, default=True</span>
+<span class="sd">        Whether multi-parameter results include simultaneous bands.</span>
+<span class="sd">    n_multiplier : int or {"auto"}, default="auto"</span>
+<span class="sd">        Multiplier draws for simultaneous bands.</span>
+<span class="sd">    multiplier_kind : {"rademacher", "mammen", "normal"}, default="rademacher"</span>
+<span class="sd">        Distribution of multiplier weights.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    TMLEMethod : Method configuration this object is the inference half of.</span>
+<span class="sd">    Targeting : Owns ``submodel_alpha``, which is not a significance level.</span>
+<span class="sd">    cleverly.inference.run_bootstrap : The full-refit bootstrap ``n_bootstrap`` requests.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    Report 99 percent intervals and add a cluster bootstrap:</span>
+
+<span class="sd">    &gt;&gt;&gt; from cleverly import Inference</span>
+<span class="sd">    &gt;&gt;&gt; inference = Inference(alpha=0.01, n_bootstrap=200, bootstrap_resampling="cluster")</span>
+<span class="sd">    &gt;&gt;&gt; inference.alpha, inference.n_bootstrap, inference.bootstrap_resampling</span>
+<span class="sd">    (0.01, 200, 'cluster')</span>
+
+<span class="sd">    ``alpha`` is the significance level. The confidence level is ``1 - alpha``. The</span>
+<span class="sd">    logistic-submodel bound lives on</span>
+<span class="sd">    :class:`Targeting` and is spelled differently for that reason:</span>
+
+<span class="sd">    &gt;&gt;&gt; from cleverly import Targeting</span>
+<span class="sd">    &gt;&gt;&gt; Targeting().submodel_alpha</span>
+<span class="sd">    0.9995</span>
+<span class="sd">    """</span>
+
+    <span class="c1">#: Significance level of the reported intervals, and what the ``alpha=`` shortcut sets.</span>
+    <span class="c1">#: Not to be confused with :attr:`Targeting.submodel_alpha`, which bounds the logistic</span>
+    <span class="c1">#: submodel and is reached as ``submodel_alpha=``.</span>
+    <span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.05</span>
+    <span class="n">n_bootstrap</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">bootstrap_resampling</span><span class="p">:</span> <span class="n">Resampling</span> <span class="o">=</span> <span class="s2">"auto"</span>
+    <span class="n">simultaneous</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="c1">#: Multiplier-bootstrap draws behind the simultaneous bands.  ``"auto"`` is each engine's</span>
+    <span class="c1">#: own default, which is not one number: the point path draws 1000 and the sequential path</span>
+    <span class="c1">#: draws 2000.  A single literal here would silently pick one of them for the other engine</span>
+    <span class="c1">#: -- and it did, halving every study-driven longitudinal fit's draws with nothing to read</span>
+    <span class="c1">#: that said so.  Resolved in :meth:`TMLEMethod.estimator_kwargs`, exactly as ``g_bounds``</span>
+    <span class="c1">#: is; the stored configuration keeps ``"auto"`` so it still says "the engine's default".</span>
+    <span class="n">n_multiplier</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"auto"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"auto"</span>
+    <span class="n">multiplier_kind</span><span class="p">:</span> <span class="n">MultiplierKind</span> <span class="o">=</span> <span class="s2">"rademacher"</span></div>
+
+
+
+<div class="viewcode-block" id="Runtime">
+<a class="viewcode-back" href="../../api/generated/cleverly.Runtime.html#cleverly.Runtime">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Runtime</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Configure reproducibility, provenance, and resources.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    random_state : int or None, default=None</span>
+<span class="sd">        Seed for folds, learners, and resampling.</span>
+<span class="sd">    run_id : str or None, default=None</span>
+<span class="sd">        User-defined identifier stored in provenance.</span>
+<span class="sd">    n_jobs : int, default=1</span>
+<span class="sd">        Maximum parallel jobs requested by the fit.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    TMLEMethod : Method configuration this object is the runtime half of.</span>
+<span class="sd">    cleverly.Provenance : Where ``run_id`` and the fit fingerprints are recorded.</span>
+<span class="sd">    cleverly.learners.set_thread_limit : Native threads per fit, which ``n_jobs`` does not set.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from cleverly import Runtime</span>
+<span class="sd">    &gt;&gt;&gt; runtime = Runtime(random_state=0, run_id="pilot-2026-03", n_jobs=4)</span>
+<span class="sd">    &gt;&gt;&gt; runtime.random_state, runtime.run_id, runtime.n_jobs</span>
+<span class="sd">    (0, 'pilot-2026-03', 4)</span>
+<span class="sd">    """</span>
+
+    <span class="n">random_state</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">run_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">n_jobs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span></div>
+
+
+
+<div class="viewcode-block" id="EstimationMethod">
+<a class="viewcode-back" href="../../api/generated/cleverly.EstimationMethod.html#cleverly.EstimationMethod">[docs]</a>
+<span class="nd">@runtime_checkable</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">EstimationMethod</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Define the contract for an evidenced estimation method.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    *args, **kwargs</span>
+<span class="sd">        Present because :func:`typing.runtime_checkable` gives a protocol a synthetic</span>
+<span class="sd">        constructor. A protocol is implemented, not instantiated.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    name : str</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    TMLEMethod : The analytic point-treatment implementation.</span>
+<span class="sd">    CollaborativeTMLEMethod : Adds collaborative treatment-mechanism selection.</span>
+<span class="sd">    DRTMLEMethod : Adds the reduced-dimension doubly robust correction.</span>
+<span class="sd">    cleverly.IdentifiedEffect : What a method is handed to in order to fit.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    Every shipped method satisfies the protocol, so application code can accept any of</span>
+<span class="sd">    them and read the same members:</span>
+
+<span class="sd">    &gt;&gt;&gt; from cleverly import DRTMLEMethod, EstimationMethod, TMLEMethod</span>
+<span class="sd">    &gt;&gt;&gt; methods = [TMLEMethod(), DRTMLEMethod()]</span>
+<span class="sd">    &gt;&gt;&gt; [method.name for method in methods]</span>
+<span class="sd">    ['tmle', 'drtmle']</span>
+<span class="sd">    &gt;&gt;&gt; all(isinstance(method, EstimationMethod) for method in methods)</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the stable method name."""</span>
+        <span class="o">...</span>
+
+<div class="viewcode-block" id="EstimationMethod.with_overrides">
+<a class="viewcode-back" href="../../api/generated/cleverly.EstimationMethod.html#cleverly.EstimationMethod.with_overrides">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">with_overrides</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">overrides</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">EstimationMethod</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return a normalized copy after applying convenience options.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        **overrides : Any</span>
+<span class="sd">            Supported flat configuration shortcuts.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        EstimationMethod</span>
+<span class="sd">            New immutable method configuration.</span>
+<span class="sd">        """</span></div>
+
+
+<div class="viewcode-block" id="EstimationMethod.estimator_kwargs">
+<a class="viewcode-back" href="../../api/generated/cleverly.EstimationMethod.html#cleverly.EstimationMethod.estimator_kwargs">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">estimator_kwargs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">longitudinal</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Translate public configuration into an engine request.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        longitudinal : bool</span>
+<span class="sd">            Whether to translate for the sequential estimator.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        dict of str to Any</span>
+<span class="sd">            Validated keyword arguments for the implementation engine.</span>
+<span class="sd">        """</span></div>
+</div>
+
+
+
+<span class="c1">#: Flat keyword shortcut to ``(configuration group, field)``, read by</span>
+<span class="c1">#: :meth:`TMLEMethod.with_overrides`.  Module level so the invariant that keeps it honest is</span>
+<span class="c1">#: testable: a shortcut spelled the same as one of the groups' fields must set *that* field.</span>
+<span class="c1">#: ``tests.unit.test_causal_study`` checks it, after ``alpha=`` was found routing to</span>
+<span class="c1">#: :attr:`Targeting.submodel_alpha` while :attr:`Inference.alpha` was the significance level.</span>
+<span class="n">SHORTCUTS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"models"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"outcome_learner"</span><span class="p">:</span> <span class="s2">"outcome_learner"</span><span class="p">,</span>
+        <span class="s2">"treatment_learner"</span><span class="p">:</span> <span class="s2">"treatment_learner"</span><span class="p">,</span>
+        <span class="s2">"missingness_learner"</span><span class="p">:</span> <span class="s2">"missingness_learner"</span><span class="p">,</span>
+        <span class="s2">"intermediate_learner"</span><span class="p">:</span> <span class="s2">"intermediate_learner"</span><span class="p">,</span>
+        <span class="s2">"pseudo_learner"</span><span class="p">:</span> <span class="s2">"pseudo_learner"</span><span class="p">,</span>
+        <span class="s2">"censoring_learner"</span><span class="p">:</span> <span class="s2">"censoring_learner"</span><span class="p">,</span>
+        <span class="s2">"density_bins"</span><span class="p">:</span> <span class="s2">"density_bins"</span><span class="p">,</span>
+        <span class="s2">"screen_treatment"</span><span class="p">:</span> <span class="s2">"screen_treatment"</span><span class="p">,</span>
+        <span class="s2">"screen_threshold"</span><span class="p">:</span> <span class="s2">"screen_threshold"</span><span class="p">,</span>
+        <span class="s2">"min_retain"</span><span class="p">:</span> <span class="s2">"min_retain"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"cross_fitting"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"cross_fit"</span><span class="p">:</span> <span class="s2">"enabled"</span><span class="p">,</span>
+        <span class="s2">"n_folds"</span><span class="p">:</span> <span class="s2">"n_folds"</span><span class="p">,</span>
+        <span class="s2">"learner_folds"</span><span class="p">:</span> <span class="s2">"learner_folds"</span><span class="p">,</span>
+        <span class="s2">"repeats"</span><span class="p">:</span> <span class="s2">"repeats"</span><span class="p">,</span>
+        <span class="s2">"stratify_folds"</span><span class="p">:</span> <span class="s2">"stratify_by"</span><span class="p">,</span>
+        <span class="s2">"targeting_scheme"</span><span class="p">:</span> <span class="s2">"targeting_scheme"</span><span class="p">,</span>
+        <span class="s2">"cv_evaluation"</span><span class="p">:</span> <span class="s2">"fold_evaluation"</span><span class="p">,</span>
+        <span class="s2">"split_plan"</span><span class="p">:</span> <span class="s2">"split_plan"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"targeting"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"fluctuation"</span><span class="p">:</span> <span class="s2">"fluctuation"</span><span class="p">,</span>
+        <span class="s2">"targeting"</span><span class="p">:</span> <span class="s2">"algorithm"</span><span class="p">,</span>
+        <span class="s2">"g_bounds"</span><span class="p">:</span> <span class="s2">"g_bounds"</span><span class="p">,</span>
+        <span class="s2">"q_bounds"</span><span class="p">:</span> <span class="s2">"q_bounds"</span><span class="p">,</span>
+        <span class="s2">"nuisance_bound"</span><span class="p">:</span> <span class="s2">"nuisance_bound"</span><span class="p">,</span>
+        <span class="s2">"submodel_alpha"</span><span class="p">:</span> <span class="s2">"submodel_alpha"</span><span class="p">,</span>
+        <span class="s2">"target_weights"</span><span class="p">:</span> <span class="s2">"target_weights"</span><span class="p">,</span>
+        <span class="s2">"step_size"</span><span class="p">:</span> <span class="s2">"step_size"</span><span class="p">,</span>
+        <span class="s2">"max_iter"</span><span class="p">:</span> <span class="s2">"max_iter"</span><span class="p">,</span>
+        <span class="s2">"tol"</span><span class="p">:</span> <span class="s2">"tol"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"inference"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"alpha"</span><span class="p">:</span> <span class="s2">"alpha"</span><span class="p">,</span>
+        <span class="s2">"n_bootstrap"</span><span class="p">:</span> <span class="s2">"n_bootstrap"</span><span class="p">,</span>
+        <span class="s2">"bootstrap_resampling"</span><span class="p">:</span> <span class="s2">"bootstrap_resampling"</span><span class="p">,</span>
+        <span class="s2">"simultaneous"</span><span class="p">:</span> <span class="s2">"simultaneous"</span><span class="p">,</span>
+        <span class="s2">"n_multiplier"</span><span class="p">:</span> <span class="s2">"n_multiplier"</span><span class="p">,</span>
+        <span class="s2">"multiplier_kind"</span><span class="p">:</span> <span class="s2">"multiplier_kind"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"runtime"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"random_state"</span><span class="p">:</span> <span class="s2">"random_state"</span><span class="p">,</span>
+        <span class="s2">"run_id"</span><span class="p">:</span> <span class="s2">"run_id"</span><span class="p">,</span>
+        <span class="s2">"n_jobs"</span><span class="p">:</span> <span class="s2">"n_jobs"</span><span class="p">,</span>
+    <span class="p">},</span>
+<span class="p">}</span>
+
+
+<span class="c1">#: Point-engine settings with no longitudinal implementation. The public names are kept beside</span>
+<span class="c1">#: their normalized fields so an error names the declaration the caller wrote. ``cross_fit`` is</span>
+<span class="c1">#: deliberately absent: the longitudinal translation supports it by resolving ``False`` to</span>
+<span class="c1">#: ``n_folds=1``. All 15 settings below must either acquire a longitudinal derivation or remain</span>
+<span class="c1">#: explicit refusals; dropping one from the translation is never a supported interpretation.</span>
+<span class="n">_LONGITUDINAL_POINT_ONLY</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="p">(</span><span class="s2">"models"</span><span class="p">,</span> <span class="s2">"missingness_learner"</span><span class="p">,</span> <span class="s2">"missingness_learner"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"models"</span><span class="p">,</span> <span class="s2">"intermediate_learner"</span><span class="p">,</span> <span class="s2">"intermediate_learner"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"models"</span><span class="p">,</span> <span class="s2">"density_bins"</span><span class="p">,</span> <span class="s2">"density_bins"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"models"</span><span class="p">,</span> <span class="s2">"screen_treatment"</span><span class="p">,</span> <span class="s2">"screen_treatment"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"models"</span><span class="p">,</span> <span class="s2">"screen_threshold"</span><span class="p">,</span> <span class="s2">"screen_threshold"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"models"</span><span class="p">,</span> <span class="s2">"min_retain"</span><span class="p">,</span> <span class="s2">"min_retain"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"cross_fitting"</span><span class="p">,</span> <span class="s2">"stratify_by"</span><span class="p">,</span> <span class="s2">"stratify_folds"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"cross_fitting"</span><span class="p">,</span> <span class="s2">"targeting_scheme"</span><span class="p">,</span> <span class="s2">"targeting_scheme"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"cross_fitting"</span><span class="p">,</span> <span class="s2">"fold_evaluation"</span><span class="p">,</span> <span class="s2">"cv_evaluation"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"cross_fitting"</span><span class="p">,</span> <span class="s2">"split_plan"</span><span class="p">,</span> <span class="s2">"split_plan"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"targeting"</span><span class="p">,</span> <span class="s2">"fluctuation"</span><span class="p">,</span> <span class="s2">"fluctuation"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"targeting"</span><span class="p">,</span> <span class="s2">"algorithm"</span><span class="p">,</span> <span class="s2">"targeting"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"targeting"</span><span class="p">,</span> <span class="s2">"nuisance_bound"</span><span class="p">,</span> <span class="s2">"nuisance_bound"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"targeting"</span><span class="p">,</span> <span class="s2">"target_weights"</span><span class="p">,</span> <span class="s2">"target_weights"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"targeting"</span><span class="p">,</span> <span class="s2">"step_size"</span><span class="p">,</span> <span class="s2">"step_size"</span><span class="p">),</span>
+<span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_differs_from_default</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">default</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Compare normalized settings without asking learner objects to compare to ``None``."""</span>
+    <span class="k">if</span> <span class="n">default</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">value</span> <span class="o">!=</span> <span class="n">default</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="TMLEMethod">
+<a class="viewcode-back" href="../../api/generated/cleverly.TMLEMethod.html#cleverly.TMLEMethod">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TMLEMethod</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Normalized configuration for the built-in analytic TMLE method.</span>
+
+<span class="sd">    ``IdentifiedEffect.estimate(method="tmle", ...)`` normalizes keyword shortcuts into</span>
+<span class="sd">    this object before fitting. Passing one directly gives the same computational path.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    models : ModelSpec</span>
+<span class="sd">        Nuisance learners and related model settings.</span>
+<span class="sd">    cross_fitting : CrossFitting</span>
+<span class="sd">        Sample-splitting settings.</span>
+<span class="sd">    targeting : Targeting</span>
+<span class="sd">        Fluctuation and solver settings.</span>
+<span class="sd">    inference : Inference</span>
+<span class="sd">        Interval and resampling settings.</span>
+<span class="sd">    runtime : Runtime</span>
+<span class="sd">        Seed, run identifier, and parallelism.</span>
+<span class="sd">    name : str</span>
+<span class="sd">        Stable method name.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    CollaborativeTMLEMethod : Selects the treatment mechanism against the targeted loss.</span>
+<span class="sd">    DRTMLEMethod : Corrects both nuisances with reduced-dimension regressions.</span>
+<span class="sd">    ModelSpec : The learners this configuration fits with.</span>
+<span class="sd">    cleverly.IdentifiedEffect : What this configuration is passed to.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from cleverly import CrossFitting, TMLEMethod</span>
+<span class="sd">    &gt;&gt;&gt; method = TMLEMethod(cross_fitting=CrossFitting(n_folds=5), name="tmle")</span>
+<span class="sd">    &gt;&gt;&gt; method.cross_fitting.n_folds</span>
+<span class="sd">    5</span>
+
+<span class="sd">    The flat shortcuts route to the same fields, so the two spellings agree:</span>
+
+<span class="sd">    &gt;&gt;&gt; TMLEMethod().with_overrides(n_folds=5) == method</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+
+    <span class="c1">#: Whether this method can draw collaborative selection folds. The fold-policy</span>
+    <span class="c1">#: refusal also checks the strategy: OAT selects nothing and draws none of them.</span>
+    <span class="n">_collaborative</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="n">models</span><span class="p">:</span> <span class="n">ModelSpec</span> <span class="o">=</span> <span class="n">ModelSpec</span><span class="p">()</span>
+    <span class="n">cross_fitting</span><span class="p">:</span> <span class="n">CrossFitting</span> <span class="o">=</span> <span class="n">CrossFitting</span><span class="p">()</span>
+    <span class="n">targeting</span><span class="p">:</span> <span class="n">Targeting</span> <span class="o">=</span> <span class="n">Targeting</span><span class="p">()</span>
+    <span class="n">inference</span><span class="p">:</span> <span class="n">Inference</span> <span class="o">=</span> <span class="n">Inference</span><span class="p">()</span>
+    <span class="n">runtime</span><span class="p">:</span> <span class="n">Runtime</span> <span class="o">=</span> <span class="n">Runtime</span><span class="p">()</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"tmle"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Run the ordered cross-fitting refusal with the bootstrap setting included.</span>
+
+<span class="sd">        The check repeats every rule :class:`CrossFitting` already applied, and adds the one</span>
+<span class="sd">        rule that group cannot apply alone: a supplied ``split_plan`` lives on</span>
+<span class="sd">        :class:`CrossFitting` and ``n_bootstrap`` on :class:`Inference`. A cross-group rule</span>
+<span class="sd">        belongs to the object that holds both groups, and it belongs at construction:</span>
+<span class="sd">        :meth:`estimator_kwargs` is a translation, and a refusal buried in a translation fires</span>
+<span class="sd">        later than the declaration that earned it. ``DRTMLEMethod.__post_init__`` is the</span>
+<span class="sd">        precedent. The reason comes from the same ordered refusal the engine reads, so both</span>
+<span class="sd">        layers name one reason for one input.</span>
+<span class="sd">        """</span>
+        <span class="n">cross</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cross_fitting</span>
+        <span class="n">reason</span> <span class="o">=</span> <span class="n">_cross_fit_policy_refusal</span><span class="p">(</span>
+            <span class="n">cross_fit</span><span class="o">=</span><span class="n">cross</span><span class="o">.</span><span class="n">enabled</span><span class="p">,</span>
+            <span class="n">n_folds</span><span class="o">=</span><span class="n">cross</span><span class="o">.</span><span class="n">n_folds</span><span class="p">,</span>
+            <span class="n">repeats</span><span class="o">=</span><span class="n">cross</span><span class="o">.</span><span class="n">repeats</span><span class="p">,</span>
+            <span class="n">split_plan</span><span class="o">=</span><span class="n">cross</span><span class="o">.</span><span class="n">split_plan</span><span class="p">,</span>
+            <span class="n">n_bootstrap</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">inference</span><span class="o">.</span><span class="n">n_bootstrap</span><span class="p">,</span>
+            <span class="n">stratify_folds</span><span class="o">=</span><span class="n">cross</span><span class="o">.</span><span class="n">stratify_by</span><span class="p">,</span>
+            <span class="n">collaborative</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_collaborative</span> <span class="ow">and</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"strategy"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"oat"</span><span class="p">,</span>
+            <span class="n">option_name</span><span class="o">=</span><span class="s2">"enabled"</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">reason</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">MethodConfigurationError</span><span class="p">(</span><span class="n">reason</span><span class="p">)</span>
+
+<div class="viewcode-block" id="TMLEMethod.with_overrides">
+<a class="viewcode-back" href="../../api/generated/cleverly.TMLEMethod.html#cleverly.TMLEMethod.with_overrides">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">with_overrides</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">overrides</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TMLEMethod</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return a copy with flat shortcuts normalized by concern.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        **overrides : Any</span>
+<span class="sd">            Fields listed in the public shortcut table, such as ``n_folds`` or ``alpha``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        TMLEMethod</span>
+<span class="sd">            New immutable configuration.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        MethodConfigurationError</span>
+<span class="sd">            If an option is not supported by the method.</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        ``alpha=`` sets :attr:`Inference.alpha`, the reported interval's significance</span>
+<span class="sd">        level. Use ``submodel_alpha=`` for :attr:`Targeting.submodel_alpha`, the separate</span>
+<span class="sd">        logistic-submodel bound.</span>
+<span class="sd">        """</span>
+        <span class="n">groups</span> <span class="o">=</span> <span class="n">SHORTCUTS</span>
+        <span class="n">known</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span> <span class="k">for</span> <span class="n">fields</span> <span class="ow">in</span> <span class="n">groups</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">}</span>
+        <span class="n">unknown</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">overrides</span><span class="p">)</span> <span class="o">-</span> <span class="n">known</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">MethodConfigurationError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"unsupported tmle option(s): </span><span class="si">{</span><span class="n">unknown</span><span class="si">}</span><span class="s2">. Study-design roles belong on "</span>
+                <span class="s2">"PointTreatment; advanced method options require a typed method object."</span>
+            <span class="p">)</span>
+        <span class="n">method</span> <span class="o">=</span> <span class="bp">self</span>
+        <span class="k">for</span> <span class="n">group_name</span><span class="p">,</span> <span class="n">fields</span> <span class="ow">in</span> <span class="n">groups</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">changes</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="n">attribute</span><span class="p">:</span> <span class="n">overrides</span><span class="p">[</span><span class="n">shortcut</span><span class="p">]</span>
+                <span class="k">for</span> <span class="n">shortcut</span><span class="p">,</span> <span class="n">attribute</span> <span class="ow">in</span> <span class="n">fields</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">shortcut</span> <span class="ow">in</span> <span class="n">overrides</span>
+            <span class="p">}</span>
+            <span class="k">if</span> <span class="n">changes</span><span class="p">:</span>
+                <span class="n">method</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span>
+                    <span class="n">method</span><span class="p">,</span>
+                    <span class="o">**</span><span class="p">{</span><span class="n">group_name</span><span class="p">:</span> <span class="n">replace</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="n">group_name</span><span class="p">),</span> <span class="o">**</span><span class="n">changes</span><span class="p">)},</span>
+                <span class="p">)</span>
+        <span class="k">return</span> <span class="n">method</span></div>
+
+
+<div class="viewcode-block" id="TMLEMethod.estimator_kwargs">
+<a class="viewcode-back" href="../../api/generated/cleverly.TMLEMethod.html#cleverly.TMLEMethod.estimator_kwargs">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">estimator_kwargs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">longitudinal</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Translate normalized groups into the selected engine API.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        longitudinal : bool</span>
+<span class="sd">            Whether to target the longitudinal engine.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        dict of str to Any</span>
+<span class="sd">            Engine keyword arguments.</span>
+<span class="sd">        """</span>
+        <span class="n">models</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">models</span>
+        <span class="n">cross</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cross_fitting</span>
+        <span class="n">targeting</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">targeting</span>
+        <span class="n">inference</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inference</span>
+        <span class="n">runtime</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">runtime</span>
+        <span class="n">split_plan</span> <span class="o">=</span> <span class="n">cross</span><span class="o">.</span><span class="n">split_plan</span>
+        <span class="n">common</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"outcome_learner"</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">outcome_learner</span><span class="p">,</span>
+            <span class="s2">"n_folds"</span><span class="p">:</span> <span class="n">cross</span><span class="o">.</span><span class="n">n_folds</span><span class="p">,</span>
+            <span class="s2">"learner_folds"</span><span class="p">:</span> <span class="n">cross</span><span class="o">.</span><span class="n">learner_folds</span><span class="p">,</span>
+            <span class="s2">"g_bounds"</span><span class="p">:</span> <span class="n">targeting</span><span class="o">.</span><span class="n">g_bounds</span><span class="p">,</span>
+            <span class="s2">"q_bounds"</span><span class="p">:</span> <span class="n">targeting</span><span class="o">.</span><span class="n">q_bounds</span><span class="p">,</span>
+            <span class="s2">"alpha"</span><span class="p">:</span> <span class="n">targeting</span><span class="o">.</span><span class="n">submodel_alpha</span><span class="p">,</span>
+            <span class="s2">"max_iter"</span><span class="p">:</span> <span class="n">targeting</span><span class="o">.</span><span class="n">max_iter</span><span class="p">,</span>
+            <span class="s2">"tol"</span><span class="p">:</span> <span class="n">targeting</span><span class="o">.</span><span class="n">tol</span><span class="p">,</span>
+            <span class="s2">"alpha_sig"</span><span class="p">:</span> <span class="n">inference</span><span class="o">.</span><span class="n">alpha</span><span class="p">,</span>
+            <span class="s2">"simultaneous"</span><span class="p">:</span> <span class="n">inference</span><span class="o">.</span><span class="n">simultaneous</span><span class="p">,</span>
+            <span class="s2">"n_multiplier"</span><span class="p">:</span> <span class="n">inference</span><span class="o">.</span><span class="n">n_multiplier</span><span class="p">,</span>
+            <span class="s2">"multiplier_kind"</span><span class="p">:</span> <span class="n">inference</span><span class="o">.</span><span class="n">multiplier_kind</span><span class="p">,</span>
+            <span class="s2">"random_state"</span><span class="p">:</span> <span class="n">runtime</span><span class="o">.</span><span class="n">random_state</span><span class="p">,</span>
+            <span class="s2">"run_id"</span><span class="p">:</span> <span class="n">runtime</span><span class="o">.</span><span class="n">run_id</span><span class="p">,</span>
+            <span class="s2">"n_jobs"</span><span class="p">:</span> <span class="n">runtime</span><span class="o">.</span><span class="n">n_jobs</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="n">longitudinal</span><span class="p">:</span>
+            <span class="n">defaults</span> <span class="o">=</span> <span class="n">TMLEMethod</span><span class="p">()</span>
+            <span class="n">refused</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="n">public_name</span>
+                <span class="k">for</span> <span class="n">group_name</span><span class="p">,</span> <span class="n">field_name</span><span class="p">,</span> <span class="n">public_name</span> <span class="ow">in</span> <span class="n">_LONGITUDINAL_POINT_ONLY</span>
+                <span class="k">if</span> <span class="n">_differs_from_default</span><span class="p">(</span>
+                    <span class="nb">getattr</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group_name</span><span class="p">),</span> <span class="n">field_name</span><span class="p">),</span>
+                    <span class="nb">getattr</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">defaults</span><span class="p">,</span> <span class="n">group_name</span><span class="p">),</span> <span class="n">field_name</span><span class="p">),</span>
+                <span class="p">)</span>
+            <span class="p">]</span>
+            <span class="k">if</span> <span class="n">refused</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">MethodConfigurationError</span><span class="p">(</span>
+                    <span class="s2">"longitudinal TMLE cannot apply point-treatment option(s): "</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">refused</span><span class="si">}</span><span class="s2">. Remove them or use a PointTreatment design."</span>
+                <span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">cross</span><span class="o">.</span><span class="n">enabled</span><span class="p">:</span>
+                <span class="n">common</span><span class="p">[</span><span class="s2">"n_folds"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+            <span class="n">common</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"pseudo_learner"</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">pseudo_learner</span><span class="p">,</span>
+                    <span class="s2">"treatment_learner"</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">treatment_learner</span><span class="p">,</span>
+                    <span class="s2">"censoring_learner"</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">censoring_learner</span><span class="p">,</span>
+                    <span class="s2">"n_bootstrap"</span><span class="p">:</span> <span class="n">inference</span><span class="o">.</span><span class="n">n_bootstrap</span><span class="p">,</span>
+                    <span class="s2">"bootstrap_resampling"</span><span class="p">:</span> <span class="n">inference</span><span class="o">.</span><span class="n">bootstrap_resampling</span><span class="p">,</span>
+                    <span class="s2">"repeats"</span><span class="p">:</span> <span class="n">cross</span><span class="o">.</span><span class="n">repeats</span><span class="p">,</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
+            <span class="c1"># Longitudinal cumulative bounds have a fixed-pair contract. ``auto`` is a</span>
+            <span class="c1"># point-treatment policy and has no sequential meaning.</span>
+            <span class="k">if</span> <span class="n">common</span><span class="p">[</span><span class="s2">"g_bounds"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"auto"</span><span class="p">:</span>
+                <span class="n">common</span><span class="p">[</span><span class="s2">"g_bounds"</span><span class="p">]</span> <span class="o">=</span> <span class="n">DEFAULT_LONGITUDINAL_G_BOUNDS</span>
+            <span class="k">if</span> <span class="n">common</span><span class="p">[</span><span class="s2">"n_multiplier"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"auto"</span><span class="p">:</span>
+                <span class="n">common</span><span class="p">[</span><span class="s2">"n_multiplier"</span><span class="p">]</span> <span class="o">=</span> <span class="n">DEFAULT_LONGITUDINAL_MULTIPLIER</span>
+            <span class="k">return</span> <span class="n">common</span>
+        <span class="k">if</span> <span class="n">common</span><span class="p">[</span><span class="s2">"n_multiplier"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"auto"</span><span class="p">:</span>
+            <span class="n">common</span><span class="p">[</span><span class="s2">"n_multiplier"</span><span class="p">]</span> <span class="o">=</span> <span class="n">DEFAULT_POINT_MULTIPLIER</span>
+        <span class="n">common</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"treatment_learner"</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">treatment_learner</span><span class="p">,</span>
+                <span class="s2">"missingness_learner"</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">missingness_learner</span><span class="p">,</span>
+                <span class="s2">"intermediate_learner"</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">intermediate_learner</span><span class="p">,</span>
+                <span class="s2">"density_bins"</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">density_bins</span><span class="p">,</span>
+                <span class="s2">"screen_treatment"</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">screen_treatment</span><span class="p">,</span>
+                <span class="s2">"screen_threshold"</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">screen_threshold</span><span class="p">,</span>
+                <span class="s2">"min_retain"</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">min_retain</span><span class="p">,</span>
+                <span class="s2">"cross_fit"</span><span class="p">:</span> <span class="n">cross</span><span class="o">.</span><span class="n">enabled</span><span class="p">,</span>
+                <span class="s2">"repeats"</span><span class="p">:</span> <span class="n">cross</span><span class="o">.</span><span class="n">repeats</span><span class="p">,</span>
+                <span class="s2">"split_plan"</span><span class="p">:</span> <span class="n">split_plan</span><span class="p">,</span>
+                <span class="s2">"stratify_folds"</span><span class="p">:</span> <span class="n">cross</span><span class="o">.</span><span class="n">stratify_by</span><span class="p">,</span>
+                <span class="s2">"targeting_scheme"</span><span class="p">:</span> <span class="n">cross</span><span class="o">.</span><span class="n">targeting_scheme</span><span class="p">,</span>
+                <span class="s2">"cv_evaluation"</span><span class="p">:</span> <span class="n">cross</span><span class="o">.</span><span class="n">fold_evaluation</span><span class="p">,</span>
+                <span class="s2">"fluctuation"</span><span class="p">:</span> <span class="n">targeting</span><span class="o">.</span><span class="n">fluctuation</span><span class="p">,</span>
+                <span class="s2">"targeting"</span><span class="p">:</span> <span class="n">targeting</span><span class="o">.</span><span class="n">algorithm</span><span class="p">,</span>
+                <span class="s2">"nuisance_bound"</span><span class="p">:</span> <span class="n">targeting</span><span class="o">.</span><span class="n">nuisance_bound</span><span class="p">,</span>
+                <span class="s2">"target_weights"</span><span class="p">:</span> <span class="n">targeting</span><span class="o">.</span><span class="n">target_weights</span><span class="p">,</span>
+                <span class="s2">"step_size"</span><span class="p">:</span> <span class="n">targeting</span><span class="o">.</span><span class="n">step_size</span><span class="p">,</span>
+                <span class="s2">"n_bootstrap"</span><span class="p">:</span> <span class="n">inference</span><span class="o">.</span><span class="n">n_bootstrap</span><span class="p">,</span>
+                <span class="s2">"bootstrap_resampling"</span><span class="p">:</span> <span class="n">inference</span><span class="o">.</span><span class="n">bootstrap_resampling</span><span class="p">,</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">common</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="CollaborativeTMLEMethod">
+<a class="viewcode-back" href="../../api/generated/cleverly.CollaborativeTMLEMethod.html#cleverly.CollaborativeTMLEMethod">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">CollaborativeTMLEMethod</span><span class="p">(</span><span class="n">TMLEMethod</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Configure collaborative treatment-mechanism selection.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    models : ModelSpec</span>
+<span class="sd">        Nuisance learners and related model settings.</span>
+<span class="sd">    cross_fitting : CrossFitting</span>
+<span class="sd">        Sample-splitting settings.</span>
+<span class="sd">    targeting : Targeting</span>
+<span class="sd">        Fluctuation and solver settings.</span>
+<span class="sd">    inference : Inference</span>
+<span class="sd">        Interval and resampling settings.</span>
+<span class="sd">    runtime : Runtime</span>
+<span class="sd">        Seed, run identifier, and parallelism.</span>
+<span class="sd">    name : str</span>
+<span class="sd">        Stable method name.</span>
+<span class="sd">    strategy : {"greedy", "ordered", "discrete", "oat"}, default="greedy"</span>
+<span class="sd">        Collaborative search strategy. ``"greedy"``, ``"ordered"`` and ``"discrete"``</span>
+<span class="sd">        report no confidence interval, no p-value and no standard error, with one</span>
+<span class="sd">        exception that the Notes state. F18 in the roadmap holds the reason. ``"oat"``</span>
+<span class="sd">        reports no interval on either design, for the reason F19 holds.</span>
+<span class="sd">    preorder : {"logistic", "partial_correlation"} or None, default=None</span>
+<span class="sd">        Preordering rule for candidate covariates.</span>
+<span class="sd">    ordering : tuple of str or None, default=None</span>
+<span class="sd">        Explicit covariate order.</span>
+<span class="sd">    candidates : tuple of tuple of str or None, default=None</span>
+<span class="sd">        Explicit nested adjustment candidates.</span>
+<span class="sd">    selection_folds : int, default=5</span>
+<span class="sd">        Outer folds used to select a candidate.</span>
+<span class="sd">    selection_inner_folds : int, default=2</span>
+<span class="sd">        Inner folds used to evaluate learners during selection.</span>
+<span class="sd">    loss : {"auto", "loglik", "squared"}, default="auto"</span>
+<span class="sd">        Candidate-selection loss.</span>
+<span class="sd">    penalty : bool, default=True</span>
+<span class="sd">        Whether to apply the collaborative complexity penalty.</span>
+<span class="sd">    selection_estimand : str, default="ate"</span>
+<span class="sd">        Estimand used by the selector.</span>
+<span class="sd">    oat_design : {"per_arm", "shared"} or None, default=None</span>
+<span class="sd">        The treatment design of ``strategy="oat"``. ``None`` resolves to ``"per_arm"``.</span>
+<span class="sd">        ``"shared"`` fits the one categorical mechanism of ``ctmle3``. Neither reports an</span>
+<span class="sd">        interval, for the reason F19 in the roadmap holds.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    TMLEMethod : The base configuration, without covariate selection.</span>
+<span class="sd">    DRTMLEMethod : Extra score equations against one inconsistent nuisance, valid in the cases its</span>
+<span class="sd">        contract lists.</span>
+<span class="sd">    cleverly.estimators.ctmle : Why selection is made against the targeted loss.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    The default ``"greedy"`` strategy selects a working treatment mechanism, and so do</span>
+<span class="sd">    ``"ordered"`` and ``"discrete"``. No result shows that the reported curve is the</span>
+<span class="sd">    estimator's influence curve at that mechanism. Their estimates therefore raise</span>
+<span class="sd">    :class:`~cleverly.exceptions.CapabilityError` from ``std_error``, ``ci`` and</span>
+<span class="sd">    ``pvalue``. Each estimate keeps ``plugin_std_error`` and ``plugin_interval`` as a</span>
+<span class="sd">    diagnostic, which is not a confidence statement. For an interval, use</span>
+<span class="sd">    :class:`TMLEMethod`. The exception is a ``"discrete"`` fit whose one declared</span>
+<span class="sd">    candidate is the full adjustment set. It selects nothing, equals the ordinary TMLE,</span>
+<span class="sd">    and reports the ordinary interval.</span>
+
+<span class="sd">    ``strategy="oat"`` selects nothing, and it keeps the diagnostic only on either design:</span>
+<span class="sd">    condition (v) of Benkeser, Cai and van der Laan (2020), Theorem 1, fails for an</span>
+<span class="sd">    estimated outcome regression.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from cleverly import CollaborativeTMLEMethod</span>
+<span class="sd">    &gt;&gt;&gt; method = CollaborativeTMLEMethod(strategy="greedy", selection_folds=3)</span>
+<span class="sd">    &gt;&gt;&gt; method.name, method.selection_folds</span>
+<span class="sd">    ('collaborative_tmle', 3)</span>
+
+<span class="sd">    The collaborative fields are additions.  Everything :class:`TMLEMethod` configures is</span>
+<span class="sd">    still configured the same way:</span>
+
+<span class="sd">    &gt;&gt;&gt; from cleverly import CrossFitting</span>
+<span class="sd">    &gt;&gt;&gt; CollaborativeTMLEMethod(cross_fitting=CrossFitting(n_folds=5)).cross_fitting.n_folds</span>
+<span class="sd">    5</span>
+<span class="sd">    """</span>
+
+    <span class="n">_collaborative</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+
+    <span class="n">strategy</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"greedy"</span>
+    <span class="n">preorder</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">ordering</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">candidates</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">selection_folds</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span>
+    <span class="n">selection_inner_folds</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="n">loss</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"auto"</span>
+    <span class="n">penalty</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">selection_estimand</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"ate"</span>
+    <span class="n">oat_design</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"collaborative_tmle"</span>
+
+<div class="viewcode-block" id="CollaborativeTMLEMethod.estimator_kwargs">
+<a class="viewcode-back" href="../../api/generated/cleverly.CollaborativeTMLEMethod.html#cleverly.CollaborativeTMLEMethod.estimator_kwargs">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">estimator_kwargs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">longitudinal</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Translate this configuration for the point-treatment CTMLE engine.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        longitudinal : bool</span>
+<span class="sd">            Must be false because no longitudinal collaborative score is supported.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        dict of str to Any</span>
+<span class="sd">            CTMLE engine keyword arguments.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">longitudinal</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">MethodConfigurationError</span><span class="p">(</span><span class="s2">"collaborative TMLE has no longitudinal derivation"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="o">**</span><span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">estimator_kwargs</span><span class="p">(),</span>
+            <span class="s2">"strategy"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">strategy</span><span class="p">,</span>
+            <span class="s2">"preorder"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">preorder</span><span class="p">,</span>
+            <span class="s2">"ordering"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">ordering</span><span class="p">,</span>
+            <span class="s2">"candidates"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">candidates</span><span class="p">,</span>
+            <span class="s2">"selection_folds"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">selection_folds</span><span class="p">,</span>
+            <span class="s2">"selection_inner_folds"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">selection_inner_folds</span><span class="p">,</span>
+            <span class="s2">"loss"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">loss</span><span class="p">,</span>
+            <span class="s2">"penalty"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">penalty</span><span class="p">,</span>
+            <span class="s2">"ctmle_estimand"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">selection_estimand</span><span class="p">,</span>
+            <span class="s2">"oat_design"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">oat_design</span><span class="p">,</span>
+        <span class="p">}</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="DRTMLEMethod">
+<a class="viewcode-back" href="../../api/generated/cleverly.DRTMLEMethod.html#cleverly.DRTMLEMethod">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DRTMLEMethod</span><span class="p">(</span><span class="n">TMLEMethod</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Configure the reduced-dimension DR-TMLE correction.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    models : ModelSpec</span>
+<span class="sd">        Nuisance learners and related model settings.</span>
+<span class="sd">    cross_fitting : CrossFitting</span>
+<span class="sd">        Sample-splitting settings.</span>
+<span class="sd">    targeting : Targeting</span>
+<span class="sd">        Fluctuation and solver settings.</span>
+<span class="sd">    inference : Inference</span>
+<span class="sd">        Interval and resampling settings.</span>
+<span class="sd">    runtime : Runtime</span>
+<span class="sd">        Seed, run identifier, and parallelism.</span>
+<span class="sd">    name : str</span>
+<span class="sd">        Stable method name.</span>
+<span class="sd">    guard : tuple of {"Q", "g"}, default=("Q", "g")</span>
+<span class="sd">        The extra score equations to solve, named by the nuisance whose misspecification each</span>
+<span class="sd">        one corrects: ``"Q"`` adds equation (9) and ``"g"`` adds equation (10).</span>
+<span class="sd">    reduction : {"univariate", "bivariate"}, default="univariate"</span>
+<span class="sd">        Reduced-regression family.</span>
+<span class="sd">    reduced_outcome_learner : estimator or None, default=None</span>
+<span class="sd">        Learner for the reduced outcome regression.</span>
+<span class="sd">    reduced_treatment_learner : estimator or None, default=None</span>
+<span class="sd">        Learner for the reduced treatment regression.</span>
+<span class="sd">    reduced_crossfit : {"pooled", "nested"}, default="pooled"</span>
+<span class="sd">        Cross-fitting policy for reduced regressions.</span>
+<span class="sd">    update_order : {"drtmle", "benkeser"}, default="drtmle"</span>
+<span class="sd">        Order of reduced targeting updates.</span>
+<span class="sd">    evaluation : dataframe or None, default=None</span>
+<span class="sd">        Optional evaluation data for a companion fit.</span>
+<span class="sd">    randomized : bool, default=False</span>
+<span class="sd">        Whether treatment was randomized, for a fit with missing outcomes.  ``False`` fits an</span>
+<span class="sd">        observational missing outcome with the composite indicator.  Known treatment</span>
+<span class="sd">        probabilities belong to the design:</span>
+<span class="sd">        ``PointTreatment(treatment_probabilities=...)``.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    TMLEMethod : The base configuration, without the reduced-dimension correction.</span>
+<span class="sd">    CollaborativeTMLEMethod : A treatment mechanism selected for the targeted estimate.</span>
+<span class="sd">    ModelSpec : Owns the first-stage learners the reduced regressions correct.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from cleverly import DRTMLEMethod</span>
+<span class="sd">    &gt;&gt;&gt; method = DRTMLEMethod(guard=("Q", "g"))</span>
+<span class="sd">    &gt;&gt;&gt; method.name, method.guard</span>
+<span class="sd">    ('drtmle', ('Q', 'g'))</span>
+
+<span class="sd">    A randomized trial knows its own treatment mechanism, so only the outcome regression</span>
+<span class="sd">    needs guarding:</span>
+
+<span class="sd">    &gt;&gt;&gt; DRTMLEMethod(guard=("Q",), randomized=True).guard</span>
+<span class="sd">    ('Q',)</span>
+<span class="sd">    """</span>
+
+    <span class="n">guard</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"Q"</span><span class="p">,</span> <span class="s2">"g"</span><span class="p">)</span>
+    <span class="n">reduction</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"univariate"</span>
+    <span class="n">reduced_outcome_learner</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">reduced_treatment_learner</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">reduced_crossfit</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"pooled"</span>
+    <span class="n">update_order</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"drtmle"</span>
+    <span class="n">evaluation</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">randomized</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"drtmle"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__post_init__</span><span class="p">()</span>
+        <span class="n">_validate_learner</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">reduced_outcome_learner</span><span class="p">,</span> <span class="s2">"reduced_outcome_learner"</span><span class="p">)</span>
+        <span class="n">_validate_learner</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">reduced_treatment_learner</span><span class="p">,</span> <span class="s2">"reduced_treatment_learner"</span><span class="p">)</span>
+
+<div class="viewcode-block" id="DRTMLEMethod.estimator_kwargs">
+<a class="viewcode-back" href="../../api/generated/cleverly.DRTMLEMethod.html#cleverly.DRTMLEMethod.estimator_kwargs">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">estimator_kwargs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">longitudinal</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Translate this configuration for the point-treatment DR-TMLE engine.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        longitudinal : bool</span>
+<span class="sd">            Must be false because no longitudinal correction is supported.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        dict of str to Any</span>
+<span class="sd">            DR-TMLE engine keyword arguments.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">longitudinal</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">MethodConfigurationError</span><span class="p">(</span><span class="s2">"DR-TMLE has no longitudinal derivation"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="o">**</span><span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">estimator_kwargs</span><span class="p">(),</span>
+            <span class="s2">"guard"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">guard</span><span class="p">,</span>
+            <span class="s2">"reduction"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">reduction</span><span class="p">,</span>
+            <span class="s2">"reduced_outcome_learner"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">reduced_outcome_learner</span><span class="p">,</span>
+            <span class="s2">"reduced_treatment_learner"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">reduced_treatment_learner</span><span class="p">,</span>
+            <span class="s2">"reduced_crossfit"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">reduced_crossfit</span><span class="p">,</span>
+            <span class="s2">"update_order"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">update_order</span><span class="p">,</span>
+            <span class="s2">"evaluation"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">evaluation</span><span class="p">,</span>
+            <span class="s2">"randomized"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">randomized</span><span class="p">,</span>
+        <span class="p">}</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="SDRMethod">
+<a class="viewcode-back" href="../../api/generated/cleverly.SDRMethod.html#cleverly.SDRMethod">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SDRMethod</span><span class="p">(</span><span class="n">TMLEMethod</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Configure the sequentially doubly robust longitudinal estimator.</span>
+
+<span class="sd">    The estimator of Díaz, Williams, Hoffman and Schenck (2023, Section 5.3), fitted by</span>
+<span class="sd">    :class:`cleverly.longitudinal.SDR`.  It runs the sequential regression of a longitudinal</span>
+<span class="sd">    fit and fits no fluctuation, so the fluctuation settings of :class:`Targeting` stay at</span>
+<span class="sd">    their defaults.  ``g_bounds`` bounds each partial path probability.  A point-treatment</span>
+<span class="sd">    functional refuses the method.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    models : ModelSpec</span>
+<span class="sd">        Nuisance learners.  ``pseudo_learner`` fits a real-valued target, and its default is</span>
+<span class="sd">        a regression Super Learner with no clip.</span>
+<span class="sd">    cross_fitting : CrossFitting</span>
+<span class="sd">        Sample-splitting settings.  Above one fold, each fold fits every nuisance on its</span>
+<span class="sd">        training rows.</span>
+<span class="sd">    targeting : Targeting</span>
+<span class="sd">        ``g_bounds`` and ``q_bounds``.  ``submodel_alpha``, ``max_iter`` and ``tol`` are</span>
+<span class="sd">        refused, because the estimator fits no fluctuation.</span>
+<span class="sd">    inference : Inference</span>
+<span class="sd">        Interval and resampling settings.  The bootstrap runs and reports a bootstrap sd,</span>
+<span class="sd">        with no percentile inference.</span>
+<span class="sd">    runtime : Runtime</span>
+<span class="sd">        Seed, run identifier, and parallelism.</span>
+<span class="sd">    name : str</span>
+<span class="sd">        Stable method name.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    TMLEMethod : The targeted estimator of the same longitudinal parameters.</span>
+<span class="sd">    cleverly.longitudinal.SDR : The engine this configuration is translated for.</span>
+<span class="sd">    cleverly.LongitudinalTreatment : The design whose functionals take this method.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from cleverly import CrossFitting, SDRMethod</span>
+<span class="sd">    &gt;&gt;&gt; method = SDRMethod(cross_fitting=CrossFitting(n_folds=5))</span>
+<span class="sd">    &gt;&gt;&gt; method.name, method.cross_fitting.n_folds</span>
+<span class="sd">    ('sdr', 5)</span>
+<span class="sd">    &gt;&gt;&gt; "alpha" in method.estimator_kwargs(longitudinal=True)</span>
+<span class="sd">    False</span>
+<span class="sd">    """</span>
+
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"sdr"</span>
+
+<div class="viewcode-block" id="SDRMethod.estimator_kwargs">
+<a class="viewcode-back" href="../../api/generated/cleverly.SDRMethod.html#cleverly.SDRMethod.estimator_kwargs">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">estimator_kwargs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">longitudinal</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Translate this configuration for the longitudinal SDR engine.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        longitudinal : bool</span>
+<span class="sd">            Must be true, because the estimator is a longitudinal sequential regression.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        dict of str to Any</span>
+<span class="sd">            SDR engine keyword arguments.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        MethodConfigurationError</span>
+<span class="sd">            When ``longitudinal`` is false, or when a fluctuation setting differs from its</span>
+<span class="sd">            default.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">longitudinal</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">MethodConfigurationError</span><span class="p">(</span><span class="n">SDR_POINT_REFUSAL</span><span class="p">)</span>
+        <span class="n">defaults</span> <span class="o">=</span> <span class="n">Targeting</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">field_name</span><span class="p">,</span> <span class="n">engine_name</span> <span class="ow">in</span> <span class="p">(</span>
+            <span class="p">(</span><span class="s2">"submodel_alpha"</span><span class="p">,</span> <span class="s2">"alpha"</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"max_iter"</span><span class="p">,</span> <span class="s2">"max_iter"</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"tol"</span><span class="p">,</span> <span class="s2">"tol"</span><span class="p">),</span>
+        <span class="p">):</span>
+            <span class="k">if</span> <span class="n">_differs_from_default</span><span class="p">(</span>
+                <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">targeting</span><span class="p">,</span> <span class="n">field_name</span><span class="p">),</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">defaults</span><span class="p">,</span> <span class="n">field_name</span><span class="p">)</span>
+            <span class="p">):</span>
+                <span class="k">raise</span> <span class="n">MethodConfigurationError</span><span class="p">(</span><span class="n">SDR_NO_FLUCTUATION</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">engine_name</span><span class="p">))</span>
+        <span class="n">kwargs</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">estimator_kwargs</span><span class="p">(</span><span class="n">longitudinal</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">engine_name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"alpha"</span><span class="p">,</span> <span class="s2">"max_iter"</span><span class="p">,</span> <span class="s2">"tol"</span><span class="p">):</span>
+            <span class="k">del</span> <span class="n">kwargs</span><span class="p">[</span><span class="n">engine_name</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">kwargs</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="IPSIMethod">
+<a class="viewcode-back" href="../../api/generated/cleverly.IPSIMethod.html#cleverly.IPSIMethod">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">IPSIMethod</span><span class="p">(</span><span class="n">TMLEMethod</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Configure Kennedy's estimator of incremental propensity-score interventions.</span>
+
+<span class="sd">    The estimator of Kennedy (2019, Algorithm 1), with the dropout weights of Kim, Kennedy</span>
+<span class="sd">    and Naimi (2021), fitted by :class:`cleverly.longitudinal.IPSI`.  It averages the</span>
+<span class="sd">    influence function at the fitted nuisances and fits no fluctuation, so the fluctuation</span>
+<span class="sd">    settings of :class:`Targeting` stay at their defaults.  ``g_bounds`` bounds the</span>
+<span class="sd">    cumulative censoring factor.  The tilt factor is never bounded.  A point-treatment</span>
+<span class="sd">    functional refuses the method.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    models : ModelSpec</span>
+<span class="sd">        Nuisance learners.  ``pseudo_learner`` fits a real-valued target, and its default is</span>
+<span class="sd">        a regression Super Learner with no clip.</span>
+<span class="sd">    cross_fitting : CrossFitting</span>
+<span class="sd">        Sample-splitting settings.  Above one fold, each fold fits every nuisance on its</span>
+<span class="sd">        training rows.</span>
+<span class="sd">    targeting : Targeting</span>
+<span class="sd">        ``g_bounds`` and ``q_bounds``.  ``submodel_alpha``, ``max_iter`` and ``tol`` are</span>
+<span class="sd">        refused, because the estimator fits no fluctuation.</span>
+<span class="sd">    inference : Inference</span>
+<span class="sd">        Interval and resampling settings.  The bootstrap runs and reports a bootstrap sd,</span>
+<span class="sd">        with no percentile inference.</span>
+<span class="sd">    runtime : Runtime</span>
+<span class="sd">        Seed, run identifier, and parallelism.</span>
+<span class="sd">    name : str</span>
+<span class="sd">        Stable method name.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    SDRMethod : The sequential regression of static, dynamic and known-policy plans.</span>
+<span class="sd">    cleverly.longitudinal.IPSI : The engine this configuration is translated for.</span>
+<span class="sd">    cleverly.IncrementalEffect : The functional that takes this method.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from cleverly import CrossFitting, IPSIMethod</span>
+<span class="sd">    &gt;&gt;&gt; method = IPSIMethod(cross_fitting=CrossFitting(n_folds=5))</span>
+<span class="sd">    &gt;&gt;&gt; method.name, method.cross_fitting.n_folds</span>
+<span class="sd">    ('ipsi', 5)</span>
+<span class="sd">    &gt;&gt;&gt; "alpha" in method.estimator_kwargs(longitudinal=True)</span>
+<span class="sd">    False</span>
+<span class="sd">    """</span>
+
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"ipsi"</span>
+
+<div class="viewcode-block" id="IPSIMethod.estimator_kwargs">
+<a class="viewcode-back" href="../../api/generated/cleverly.IPSIMethod.html#cleverly.IPSIMethod.estimator_kwargs">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">estimator_kwargs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">longitudinal</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Translate this configuration for the longitudinal IPSI engine.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        longitudinal : bool</span>
+<span class="sd">            Must be true, because the estimator fits a longitudinal panel.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        dict of str to Any</span>
+<span class="sd">            IPSI engine keyword arguments.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        MethodConfigurationError</span>
+<span class="sd">            When ``longitudinal`` is false, or when a fluctuation setting differs from its</span>
+<span class="sd">            default.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">longitudinal</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">MethodConfigurationError</span><span class="p">(</span><span class="n">IPSI_POINT_REFUSAL</span><span class="p">)</span>
+        <span class="n">defaults</span> <span class="o">=</span> <span class="n">Targeting</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">field_name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"submodel_alpha"</span><span class="p">,</span> <span class="s2">"max_iter"</span><span class="p">,</span> <span class="s2">"tol"</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">_differs_from_default</span><span class="p">(</span>
+                <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">targeting</span><span class="p">,</span> <span class="n">field_name</span><span class="p">),</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">defaults</span><span class="p">,</span> <span class="n">field_name</span><span class="p">)</span>
+            <span class="p">):</span>
+                <span class="k">raise</span> <span class="n">MethodConfigurationError</span><span class="p">(</span><span class="n">IPSI_NO_FLUCTUATION</span><span class="p">)</span>
+        <span class="n">kwargs</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">estimator_kwargs</span><span class="p">(</span><span class="n">longitudinal</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">engine_name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"alpha"</span><span class="p">,</span> <span class="s2">"max_iter"</span><span class="p">,</span> <span class="s2">"tol"</span><span class="p">):</span>
+            <span class="k">del</span> <span class="n">kwargs</span><span class="p">[</span><span class="n">engine_name</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">kwargs</span></div>
+</div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

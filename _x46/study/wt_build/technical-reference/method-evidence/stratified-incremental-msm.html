@@ -1,0 +1,2729 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Stratified incremental MSM &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'technical-reference/method-evidence/stratified-incremental-msm';</script>
+    <script src="../../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/technical-reference/method-evidence/stratified-incremental-msm.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Stratified identity-link MSM" href="stratified-msm-identity.html" />
+    <link rel="prev" title="Stratified point-treatment TMLE" href="stratified-point-treatment-tmle.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Implementation validation studies</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="validation-grid.html">Implementation validation grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how-to-read.html">How to read these studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="red-cells.html">The red-cell ledger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="canonical-point-treatment-tmle.html">Canonical point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="weighted-point-treatment-tmle.html">Weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learned-weighted-point-treatment-tmle.html">Learned weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-multi-arm-tmle.html">Ordinary multi-arm TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stratified-point-treatment-tmle.html">Stratified point-treatment TMLE</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Stratified incremental MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stratified-msm-identity.html">Stratified identity-link MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stratified-dr-tmle.html">Stratified DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stacked-point-treatment-cv-tmle.html">Stacked point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clustered-point-treatment-cv-tmle.html">Clustered point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clustered-unequal-cv-tmle.html">Clustered point-treatment CV-TMLE at unequal cluster sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clustered-few-cluster-tmle.html">Clustered TMLE intervals on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clustered-cross-fitted-longitudinal-tmle.html">Clustered cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="few-cluster-cross-fitted-longitudinal-tmle.html">Cross-fitted clustered longitudinal TMLE on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fold-evaluated-point-treatment-cv-tmle.html">Fold-evaluated point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fold-targeted-point-treatment-cv-tmle.html">Fold-targeted point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="repeated-cross-fitting.html">Repeated point-treatment cross-fitted TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="repeated-cross-fitted-longitudinal.html">Repeated cross-fitted longitudinal TMLE, SDR and IPSI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="selector-based-point-treatment-c-tmle.html">Selector-based point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="selector-based-multi-arm-c-tmle.html">Selector-based multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome-adaptive-point-treatment-c-tmle.html">Outcome-adaptive point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome-adaptive-multi-arm-c-tmle.html">Outcome-adaptive multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle.html">Outcome-adaptive per-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome-adaptive-per-arm-c-tmle-strata-missing.html">Outcome-adaptive per-arm C-TMLE with strata and missing data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="canonical-dr-tmle.html">Canonical DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multi-arm-dr-tmle.html">Multi-arm DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-missing-outcome-tmle.html">Ordinary missing-outcome TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-missing-outcome-natural-course-tmle.html">Ordinary missing-outcome natural-course TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stacked-missing-outcome-natural-course-cvtmle.html">Stacked missing-outcome natural-course CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stacked-arm-indexed-missing-outcome-cvtmle.html">Stacked arm-indexed missing-outcome CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="missing-outcome-attributable-effects-tmle.html">Missing-outcome attributable-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="controlled-direct-effect-tmle.html">Ordinary controlled direct-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="randomized-missing-outcome-dr-tmle.html">Randomized missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="observational-missing-data-dr-tmle.html">Observational missing-data DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="randomized-multi-arm-missing-outcome-dr-tmle.html">Randomized multi-arm missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-treatment-msm-projection.html">Point-treatment MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deterministic-point-treatment-regimes.html">Deterministic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learned-rule-cvtmle.html">CV-TMLE of the fold-local learned-rule value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learned-rule-cvtmle-boundary.html">CV-TMLE of the fold-local learned-rule value at exceptional and weak-blip laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stochastic-point-treatment-regimes.html">Stochastic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="continuous-modified-treatment-policies.html">Continuous modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-modified-treatment-policies.html">Point modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="incremental-propensity-interventions.html">Incremental propensity interventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-end-of-study-longitudinal-tmle.html">Ordinary end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-weighted-end-of-study-longitudinal-tmle.html">Ordinary weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-categorical-longitudinal-tmle.html">Ordinary categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stochastic-categorical-longitudinal-tmle.html">Stochastic categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="longitudinal-modified-treatment-policies.html">Longitudinal modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sequentially-doubly-robust-estimation.html">Sequentially doubly robust estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-longitudinal-msm-projection.html">Ordinary longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-longitudinal-msm-projection.html">Cross-fitted longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-end-of-study-longitudinal-tmle.html">Cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-weighted-end-of-study-longitudinal-tmle.html">Cross-fitted weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-categorical-longitudinal-tmle.html">Cross-fitted categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-survival-curve-longitudinal-tmle.html">Ordinary survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-survival-curve-longitudinal-tmle.html">Cross-fitted survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordinary-competing-risk-longitudinal-tmle.html">Ordinary competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-competing-risk-longitudinal-tmle.html">Cross-fitted competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-treatment-survival.html">Point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cross-fitted-point-treatment-survival.html">Cross-fitted point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-treatment-survival-policies.html">Point-treatment survival policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-treatment-mechanism.html">TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-mechanism-dr-tmle.html">DR-TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle-one-inconsistent-nuisance.html">DR-TMLE with one inconsistent nuisance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-node-mechanisms-ltmle.html">LTMLE on declared known node mechanisms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="omitted-variable-bound-standard-error.html">Omitted-variable bound standard error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration-slope-warning.html">Calibration-slope warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="default-simultaneous-bands.html">Default simultaneous bands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="full-refit-bootstrap-and-derived-contrasts.html">Full-refit bootstrap and derived contrasts</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence.html">What each estimand’s correctness rests on</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../validation-methods.html">Sensitivity and validation methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../inference.html">How every method reports uncertainty</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../point-treatment-tmle.html">Point-treatment TMLE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cv-tmle.html">CV-TMLE and cross-fitting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../collaborative-tmle.html">Collaborative TMLE</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../dr-tmle/index.html">DR-TMLE</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/supported-estimands.html">Supported estimands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/theorem.html">The theorem-backed contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/targeting.html">Targeting and cross-fitting, as implemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/nuisance-conditions.html">What the nuisances must satisfy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/diagnostics.html">Diagnostics to inspect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dr-tmle/validation-programme.html">What the validation programme established</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../longitudinal-tmle.html">Longitudinal TMLE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../msm-projections.html">Marginal structural model projections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scope-and-refusals.html">Scope and refusals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../natural-extension-verdicts.html">Natural-extension verdicts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hard-stop-review.html">Hard-stop review</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Technical reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Implementation validation studies</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Stratified incremental MSM</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="stratified-incremental-msm">
+<h1>Stratified incremental MSM<a class="headerlink" href="#stratified-incremental-msm" title="Link to this heading">#</a></h1>
+<p>This study validates three stratified targets of ordinary point-treatment TMLE with baseline strata,
+<code class="docutils literal notranslate"><span class="pre">strata=[&quot;V&quot;]</span></code>: incremental propensity-score interventions, marginal structural models (MSMs) with
+a logit link or a continuous dose, and the cross-fitted natural-course mean with a missing
+outcome. A stratum parameter is the marginal parameter of the law inside one of a fixed number of
+baseline strata. The construction is the marginal result applied inside each cell of a finite
+partition, which the <a class="reference internal" href="../natural-extension-verdicts.html"><span class="std std-doc">natural-extension verdicts</span></a> record as part
+(i).</p>
+<p>Each target solves one score block <span class="math notranslate nohighlight">\(I(V=s) H_s / P_n(V=s)\)</span> for each equation of its targeting.
+Each stratum curve is <span class="math notranslate nohighlight">\(I(V=s) D_s / P_n(V=s)\)</span>. The incremental fit alternates outcome blocks and
+treatment-mechanism blocks. The linked MSM fit takes its stratum coefficients from a nested
+fluctuation of the blocks at each stratum’s own coefficients.
+<a class="reference internal" href="../point-treatment-tmle.html#weights-strata-and-clusters"><span class="std std-ref">Point-treatment TMLE</span></a> states each
+construction.</p>
+<section id="what-was-tested">
+<h2>What was tested<a class="headerlink" href="#what-was-tested" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>setting</p></th>
+<th class="head"><p>declaration</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>law L1</p></td>
+<td><p>the <a class="reference internal" href="stratified-point-treatment-tmle.html"><span class="std std-doc">baseline-strata law</span></a>: <span class="math notranslate nohighlight">\(V \in \{0, 1, 2\}\)</span> with probabilities 0.5, 0.3 and 0.2, <span class="math notranslate nohighlight">\(W \in \{0, 1, 2\}\)</span> given <span class="math notranslate nohighlight">\(V\)</span>, a binary treatment and a binary outcome. <code class="docutils literal notranslate"><span class="pre">tests/studies/stratified_alternating_law.py</span></code> computes every truth and every efficient influence function exactly over the 36 support points</p></td>
+</tr>
+<tr class="row-odd"><td><p>law L2</p></td>
+<td><p>L1’s <span class="math notranslate nohighlight">\(V\)</span> and <span class="math notranslate nohighlight">\(W\)</span>, a dose <span class="math notranslate nohighlight">\(A \sim N(0.5 W - 0.4 V, 1)\)</span>, a continuous outcome for the identity link and a binary outcome for the logit link, both with an <span class="math notranslate nohighlight">\(A V\)</span> term</p></td>
+</tr>
+<tr class="row-even"><td><p>L1 with a missing outcome</p></td>
+<td><p>L1, with the outcome observed with probability <span class="math notranslate nohighlight">\(\operatorname{expit}(1.1 - 0.3 A + 0.2 W - 0.25 V)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>primary scenario</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stratified_incremental</span></code>: the incremental means at odds multipliers 1, 2 and 0.5 and their two contrasts, marginal and in each stratum, <span class="math notranslate nohighlight">\(n = 2000\)</span>, 1,600 replications</p></td>
+</tr>
+<tr class="row-even"><td><p>fits</p></td>
+<td><p>in sample, with main-terms logistic regressions on <span class="math notranslate nohighlight">\((A, W, V)\)</span> and <span class="math notranslate nohighlight">\((W, V)\)</span>, which are correct for L1. The natural-course fits are cross-fitted on ten folds</p></td>
+</tr>
+<tr class="row-odd"><td><p>Monte Carlo inference</p></td>
+<td><p>exact 99% intervals around every rate, and 99% intervals around every primary endpoint</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The comparator is R <code class="docutils literal notranslate"><span class="pre">npcausal</span></code> <code class="docutils literal notranslate"><span class="pre">ipsi</span></code> at commit <code class="docutils literal notranslate"><span class="pre">56a5ac1</span></code>. <code class="docutils literal notranslate"><span class="pre">npcausal</span></code> has no stratified
+estimator, so the runner calls <code class="docutils literal notranslate"><span class="pre">ipsi</span></code> once per stratum subset and multiplier, and once per
+multiplier on every row for the marginal means. The two implementations differ in two declared
+ways.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>difference</p></th>
+<th class="head"><p>effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">npcausal</span></code> cross-fits its nuisances over two splits. Its single-split path selects no training rows at <code class="docutils literal notranslate"><span class="pre">56a5ac1</span></code></p></td>
+<td><p>the paired difference scales like <span class="math notranslate nohighlight">\(1/n_s\)</span>, so it is largest in the smallest stratum</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">npcausal</span></code> fits <code class="docutils literal notranslate"><span class="pre">SL.glm.interaction</span></code>. Inside a stratum it is saturated. On every row it has no <span class="math notranslate nohighlight">\(A{:}W{:}V\)</span> term, so it is correct for L1 but not saturated</p></td>
+<td><p>the marginal rows compare two correct but different regressions</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The MSM and natural-course targets have no stratified comparator. The property cells measure them
+against the exact truths.</p>
+</section>
+<section id="accuracy-against-known-truth">
+<h2>Accuracy against known truth<a class="headerlink" href="#accuracy-against-known-truth" title="Link to this heading">#</a></h2>
+<!-- generated: accuracy -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>law</p></th>
+<th class="head"><p>estimand</p></th>
+<th class="head"><p>what was tested</p></th>
+<th class="head"><p>implementation</p></th>
+<th class="head"><p>bias (99% interval)</p></th>
+<th class="head"><p>coverage</p></th>
+<th class="head"><p>SE ratio</p></th>
+<th class="head"><p>result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_ipsi[odds</span> <span class="pre">x0.5</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course]</span></code></p></td>
+<td><p>difference in means under the incremental interventions “multiply the treatment odds by 0.5” against “leave the observed treatment mechanism unchanged”</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> incremental TMLE with baseline strata</p></td>
+<td><p>-0.000095 to 0.000314</p></td>
+<td><p>0.9469</p></td>
+<td><p>0.9790</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_ipsi[odds</span> <span class="pre">x0.5</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course]</span></code></p></td>
+<td><p>difference in means under the incremental interventions “multiply the treatment odds by 0.5” against “leave the observed treatment mechanism unchanged”</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">npcausal</span></code> <code class="docutils literal notranslate"><span class="pre">ipsi</span></code>, once per stratum subset and on every row</p></td>
+<td><p>-0.000405 to 0.000021</p></td>
+<td><p>0.9400</p></td>
+<td><p>0.9529</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_ipsi[odds</span> <span class="pre">x0.5</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course][V=0]</span></code></p></td>
+<td><p>difference in means under the incremental interventions “multiply the treatment odds by 0.5” against “leave the observed treatment mechanism unchanged”, in stratum V=0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> incremental TMLE with baseline strata</p></td>
+<td><p>-0.000276 to 0.000378</p></td>
+<td><p>0.9494</p></td>
+<td><p>0.9891</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_ipsi[odds</span> <span class="pre">x0.5</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course][V=0]</span></code></p></td>
+<td><p>difference in means under the incremental interventions “multiply the treatment odds by 0.5” against “leave the observed treatment mechanism unchanged”, in stratum V=0</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">npcausal</span></code> <code class="docutils literal notranslate"><span class="pre">ipsi</span></code>, once per stratum subset and on every row</p></td>
+<td><p>-0.000614 to 0.000058</p></td>
+<td><p>0.9437</p></td>
+<td><p>0.9734</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_ipsi[odds</span> <span class="pre">x0.5</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course][V=1]</span></code></p></td>
+<td><p>difference in means under the incremental interventions “multiply the treatment odds by 0.5” against “leave the observed treatment mechanism unchanged”, in stratum V=1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> incremental TMLE with baseline strata</p></td>
+<td><p>-0.000137 to 0.000573</p></td>
+<td><p>0.9475</p></td>
+<td><p>0.9686</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_ipsi[odds</span> <span class="pre">x0.5</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course][V=1]</span></code></p></td>
+<td><p>difference in means under the incremental interventions “multiply the treatment odds by 0.5” against “leave the observed treatment mechanism unchanged”, in stratum V=1</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">npcausal</span></code> <code class="docutils literal notranslate"><span class="pre">ipsi</span></code>, once per stratum subset and on every row</p></td>
+<td><p>-0.000475 to 0.000266</p></td>
+<td><p>0.9381</p></td>
+<td><p>0.9439</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_ipsi[odds</span> <span class="pre">x0.5</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course][V=2]</span></code></p></td>
+<td><p>difference in means under the incremental interventions “multiply the treatment odds by 0.5” against “leave the observed treatment mechanism unchanged”, in stratum V=2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> incremental TMLE with baseline strata</p></td>
+<td><p>-0.000182 to 0.000380</p></td>
+<td><p>0.9469</p></td>
+<td><p>0.9787</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_ipsi[odds</span> <span class="pre">x0.5</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course][V=2]</span></code></p></td>
+<td><p>difference in means under the incremental interventions “multiply the treatment odds by 0.5” against “leave the observed treatment mechanism unchanged”, in stratum V=2</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">npcausal</span></code> <code class="docutils literal notranslate"><span class="pre">ipsi</span></code>, once per stratum subset and on every row</p></td>
+<td><p>-0.000385 to 0.000214</p></td>
+<td><p>0.9375</p></td>
+<td><p>0.9453</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_ipsi[odds</span> <span class="pre">x2</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course]</span></code></p></td>
+<td><p>difference in means under the incremental interventions “multiply the treatment odds by two” against “leave the observed treatment mechanism unchanged”</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> incremental TMLE with baseline strata</p></td>
+<td><p>-0.000348 to 0.000071</p></td>
+<td><p>0.9481</p></td>
+<td><p>0.9813</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_ipsi[odds</span> <span class="pre">x2</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course]</span></code></p></td>
+<td><p>difference in means under the incremental interventions “multiply the treatment odds by two” against “leave the observed treatment mechanism unchanged”</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">npcausal</span></code> <code class="docutils literal notranslate"><span class="pre">ipsi</span></code>, once per stratum subset and on every row</p></td>
+<td><p>-0.000004 to 0.000433</p></td>
+<td><p>0.9419</p></td>
+<td><p>0.9551</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_ipsi[odds</span> <span class="pre">x2</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course][V=0]</span></code></p></td>
+<td><p>difference in means under the incremental interventions “multiply the treatment odds by two” against “leave the observed treatment mechanism unchanged”, in stratum V=0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> incremental TMLE with baseline strata</p></td>
+<td><p>-0.000374 to 0.000273</p></td>
+<td><p>0.9487</p></td>
+<td><p>0.9911</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_ipsi[odds</span> <span class="pre">x2</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course][V=0]</span></code></p></td>
+<td><p>difference in means under the incremental interventions “multiply the treatment odds by two” against “leave the observed treatment mechanism unchanged”, in stratum V=0</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">npcausal</span></code> <code class="docutils literal notranslate"><span class="pre">ipsi</span></code>, once per stratum subset and on every row</p></td>
+<td><p>-0.000111 to 0.000551</p></td>
+<td><p>0.9456</p></td>
+<td><p>0.9788</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_ipsi[odds</span> <span class="pre">x2</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course][V=1]</span></code></p></td>
+<td><p>difference in means under the incremental interventions “multiply the treatment odds by two” against “leave the observed treatment mechanism unchanged”, in stratum V=1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> incremental TMLE with baseline strata</p></td>
+<td><p>-0.000638 to 0.000125</p></td>
+<td><p>0.9481</p></td>
+<td><p>0.9676</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_ipsi[odds</span> <span class="pre">x2</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course][V=1]</span></code></p></td>
+<td><p>difference in means under the incremental interventions “multiply the treatment odds by two” against “leave the observed treatment mechanism unchanged”, in stratum V=1</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">npcausal</span></code> <code class="docutils literal notranslate"><span class="pre">ipsi</span></code>, once per stratum subset and on every row</p></td>
+<td><p>-0.000217 to 0.000576</p></td>
+<td><p>0.9356</p></td>
+<td><p>0.9472</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_ipsi[odds</span> <span class="pre">x2</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course][V=2]</span></code></p></td>
+<td><p>difference in means under the incremental interventions “multiply the treatment odds by two” against “leave the observed treatment mechanism unchanged”, in stratum V=2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> incremental TMLE with baseline strata</p></td>
+<td><p>-0.000519 to 0.000140</p></td>
+<td><p>0.9425</p></td>
+<td><p>0.9720</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_ipsi[odds</span> <span class="pre">x2</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course][V=2]</span></code></p></td>
+<td><p>difference in means under the incremental interventions “multiply the treatment odds by two” against “leave the observed treatment mechanism unchanged”, in stratum V=2</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">npcausal</span></code> <code class="docutils literal notranslate"><span class="pre">ipsi</span></code>, once per stratum subset and on every row</p></td>
+<td><p>-0.000113 to 0.000591</p></td>
+<td><p>0.9350</p></td>
+<td><p>0.9377</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[natural</span> <span class="pre">course]</span></code></p></td>
+<td><p>mean under the incremental intervention leave the observed treatment mechanism unchanged</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> incremental TMLE with baseline strata</p></td>
+<td><p>-0.000288 to 0.0011</p></td>
+<td><p>0.9487</p></td>
+<td><p>0.9870</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[natural</span> <span class="pre">course]</span></code></p></td>
+<td><p>mean under the incremental intervention leave the observed treatment mechanism unchanged</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">npcausal</span></code> <code class="docutils literal notranslate"><span class="pre">ipsi</span></code>, once per stratum subset and on every row</p></td>
+<td><p>-0.000288 to 0.0011</p></td>
+<td><p>0.9487</p></td>
+<td><p>0.9870</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[natural</span> <span class="pre">course][V=0]</span></code></p></td>
+<td><p>mean under the incremental intervention leave the observed treatment mechanism unchanged, in stratum V=0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> incremental TMLE with baseline strata</p></td>
+<td><p>-0.000797 to 0.0013</p></td>
+<td><p>0.9450</p></td>
+<td><p>0.9841</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[natural</span> <span class="pre">course][V=0]</span></code></p></td>
+<td><p>mean under the incremental intervention leave the observed treatment mechanism unchanged, in stratum V=0</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">npcausal</span></code> <code class="docutils literal notranslate"><span class="pre">ipsi</span></code>, once per stratum subset and on every row</p></td>
+<td><p>-0.000797 to 0.0013</p></td>
+<td><p>0.9456</p></td>
+<td><p>0.9844</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[natural</span> <span class="pre">course][V=1]</span></code></p></td>
+<td><p>mean under the incremental intervention leave the observed treatment mechanism unchanged, in stratum V=1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> incremental TMLE with baseline strata</p></td>
+<td><p>-0.000558 to 0.0018</p></td>
+<td><p>0.9406</p></td>
+<td><p>0.9712</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[natural</span> <span class="pre">course][V=1]</span></code></p></td>
+<td><p>mean under the incremental intervention leave the observed treatment mechanism unchanged, in stratum V=1</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">npcausal</span></code> <code class="docutils literal notranslate"><span class="pre">ipsi</span></code>, once per stratum subset and on every row</p></td>
+<td><p>-0.000558 to 0.0018</p></td>
+<td><p>0.9406</p></td>
+<td><p>0.9717</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[natural</span> <span class="pre">course][V=2]</span></code></p></td>
+<td><p>mean under the incremental intervention leave the observed treatment mechanism unchanged, in stratum V=2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> incremental TMLE with baseline strata</p></td>
+<td><p>-0.000641 to 0.0014</p></td>
+<td><p>0.9544</p></td>
+<td><p>1.0341</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[natural</span> <span class="pre">course][V=2]</span></code></p></td>
+<td><p>mean under the incremental intervention leave the observed treatment mechanism unchanged, in stratum V=2</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">npcausal</span></code> <code class="docutils literal notranslate"><span class="pre">ipsi</span></code>, once per stratum subset and on every row</p></td>
+<td><p>-0.000641 to 0.0014</p></td>
+<td><p>0.9544</p></td>
+<td><p>1.0352</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[odds</span> <span class="pre">x0.5]</span></code></p></td>
+<td><p>mean under the incremental intervention multiply the treatment odds by 0.5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> incremental TMLE with baseline strata</p></td>
+<td><p>-0.000223 to 0.0012</p></td>
+<td><p>0.9500</p></td>
+<td><p>0.9923</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[odds</span> <span class="pre">x0.5]</span></code></p></td>
+<td><p>mean under the incremental intervention multiply the treatment odds by 0.5</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">npcausal</span></code> <code class="docutils literal notranslate"><span class="pre">ipsi</span></code>, once per stratum subset and on every row</p></td>
+<td><p>-0.000529 to 0.000953</p></td>
+<td><p>0.9500</p></td>
+<td><p>0.9887</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[odds</span> <span class="pre">x0.5][V=0]</span></code></p></td>
+<td><p>mean under the incremental intervention multiply the treatment odds by 0.5, in stratum V=0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> incremental TMLE with baseline strata</p></td>
+<td><p>-0.000793 to 0.0014</p></td>
+<td><p>0.9444</p></td>
+<td><p>0.9889</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[odds</span> <span class="pre">x0.5][V=0]</span></code></p></td>
+<td><p>mean under the incremental intervention multiply the treatment odds by 0.5, in stratum V=0</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">npcausal</span></code> <code class="docutils literal notranslate"><span class="pre">ipsi</span></code>, once per stratum subset and on every row</p></td>
+<td><p>-0.0011 to 0.0010</p></td>
+<td><p>0.9437</p></td>
+<td><p>0.9880</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[odds</span> <span class="pre">x0.5][V=1]</span></code></p></td>
+<td><p>mean under the incremental intervention multiply the treatment odds by 0.5, in stratum V=1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> incremental TMLE with baseline strata</p></td>
+<td><p>-0.000448 to 0.0022</p></td>
+<td><p>0.9413</p></td>
+<td><p>0.9777</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[odds</span> <span class="pre">x0.5][V=1]</span></code></p></td>
+<td><p>mean under the incremental intervention multiply the treatment odds by 0.5, in stratum V=1</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">npcausal</span></code> <code class="docutils literal notranslate"><span class="pre">ipsi</span></code>, once per stratum subset and on every row</p></td>
+<td><p>-0.000775 to 0.0018</p></td>
+<td><p>0.9413</p></td>
+<td><p>0.9772</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[odds</span> <span class="pre">x0.5][V=2]</span></code></p></td>
+<td><p>mean under the incremental intervention multiply the treatment odds by 0.5, in stratum V=2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> incremental TMLE with baseline strata</p></td>
+<td><p>-0.000664 to 0.0016</p></td>
+<td><p>0.9513</p></td>
+<td><p>1.0259</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[odds</span> <span class="pre">x0.5][V=2]</span></code></p></td>
+<td><p>mean under the incremental intervention multiply the treatment odds by 0.5, in stratum V=2</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">npcausal</span></code> <code class="docutils literal notranslate"><span class="pre">ipsi</span></code>, once per stratum subset and on every row</p></td>
+<td><p>-0.000852 to 0.0014</p></td>
+<td><p>0.9494</p></td>
+<td><p>1.0270</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[odds</span> <span class="pre">x2]</span></code></p></td>
+<td><p>mean under the incremental intervention multiply the treatment odds by two</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> incremental TMLE with baseline strata</p></td>
+<td><p>-0.000435 to 0.000964</p></td>
+<td><p>0.9469</p></td>
+<td><p>0.9808</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[odds</span> <span class="pre">x2]</span></code></p></td>
+<td><p>mean under the incremental intervention multiply the treatment odds by two</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">npcausal</span></code> <code class="docutils literal notranslate"><span class="pre">ipsi</span></code>, once per stratum subset and on every row</p></td>
+<td><p>-0.000082 to 0.0013</p></td>
+<td><p>0.9450</p></td>
+<td><p>0.9822</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[odds</span> <span class="pre">x2][V=0]</span></code></p></td>
+<td><p>mean under the incremental intervention multiply the treatment odds by two, in stratum V=0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> incremental TMLE with baseline strata</p></td>
+<td><p>-0.000890 to 0.0013</p></td>
+<td><p>0.9506</p></td>
+<td><p>0.9804</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[odds</span> <span class="pre">x2][V=0]</span></code></p></td>
+<td><p>mean under the incremental intervention multiply the treatment odds by two, in stratum V=0</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">npcausal</span></code> <code class="docutils literal notranslate"><span class="pre">ipsi</span></code>, once per stratum subset and on every row</p></td>
+<td><p>-0.000621 to 0.0015</p></td>
+<td><p>0.9487</p></td>
+<td><p>0.9803</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[odds</span> <span class="pre">x2][V=1]</span></code></p></td>
+<td><p>mean under the incremental intervention multiply the treatment odds by two, in stratum V=1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> incremental TMLE with baseline strata</p></td>
+<td><p>-0.000801 to 0.0016</p></td>
+<td><p>0.9456</p></td>
+<td><p>0.9615</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[odds</span> <span class="pre">x2][V=1]</span></code></p></td>
+<td><p>mean under the incremental intervention multiply the treatment odds by two, in stratum V=1</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">npcausal</span></code> <code class="docutils literal notranslate"><span class="pre">ipsi</span></code>, once per stratum subset and on every row</p></td>
+<td><p>-0.000368 to 0.0020</p></td>
+<td><p>0.9463</p></td>
+<td><p>0.9622</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[odds</span> <span class="pre">x2][V=2]</span></code></p></td>
+<td><p>mean under the incremental intervention multiply the treatment odds by two, in stratum V=2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> incremental TMLE with baseline strata</p></td>
+<td><p>-0.000773 to 0.0011</p></td>
+<td><p>0.9513</p></td>
+<td><p>1.0324</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[odds</span> <span class="pre">x2][V=2]</span></code></p></td>
+<td><p>mean under the incremental intervention multiply the treatment odds by two, in stratum V=2</p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">npcausal</span></code> <code class="docutils literal notranslate"><span class="pre">ipsi</span></code>, once per stratum subset and on every row</p></td>
+<td><p>-0.000350 to 0.0016</p></td>
+<td><p>0.9463</p></td>
+<td><p>1.0316</p></td>
+<td><p>pass</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- /generated -->
+</section>
+<section id="agreement-with-the-canonical-implementation">
+<h2>Agreement with the canonical implementation<a class="headerlink" href="#agreement-with-the-canonical-implementation" title="Link to this heading">#</a></h2>
+<!-- generated: agreement -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>law</p></th>
+<th class="head"><p>estimand</p></th>
+<th class="head"><p>what was compared</p></th>
+<th class="head"><p>paired difference</p></th>
+<th class="head"><p>share of margin used</p></th>
+<th class="head"><p>RMSE ratio bound</p></th>
+<th class="head"><p>coverage difference</p></th>
+<th class="head"><p>calibration resolution</p></th>
+<th class="head"><p>result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_ipsi[odds</span> <span class="pre">x0.5</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course]</span></code></p></td>
+<td><p>difference in means under the incremental interventions “multiply the treatment odds by 0.5” against “leave the observed treatment mechanism unchanged”</p></td>
+<td><p>0.000302</p></td>
+<td><p>0.6214</p></td>
+<td><p>0.9714</p></td>
+<td><p>0.0069</p></td>
+<td><p>0.0394 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_ipsi[odds</span> <span class="pre">x0.5</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course][V=0]</span></code></p></td>
+<td><p>difference in means under the incremental interventions “multiply the treatment odds by 0.5” against “leave the observed treatment mechanism unchanged”, in stratum V=0</p></td>
+<td><p>0.000329</p></td>
+<td><p>0.4264</p></td>
+<td><p>0.9835</p></td>
+<td><p>0.0056</p></td>
+<td><p>0.0358 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_ipsi[odds</span> <span class="pre">x0.5</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course][V=1]</span></code></p></td>
+<td><p>difference in means under the incremental interventions “multiply the treatment odds by 0.5” against “leave the observed treatment mechanism unchanged”, in stratum V=1</p></td>
+<td><p>0.000322</p></td>
+<td><p>0.3818</p></td>
+<td><p>0.9715</p></td>
+<td><p>0.0094</p></td>
+<td><p>0.0180 vs 0.0500</p></td>
+<td><p>superior</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_ipsi[odds</span> <span class="pre">x0.5</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course][V=2]</span></code></p></td>
+<td><p>difference in means under the incremental interventions “multiply the treatment odds by 0.5” against “leave the observed treatment mechanism unchanged”, in stratum V=2</p></td>
+<td><p>0.000184</p></td>
+<td><p>0.2724</p></td>
+<td><p>0.9574</p></td>
+<td><p>0.0094</p></td>
+<td><p>0.0376 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_ipsi[odds</span> <span class="pre">x2</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course]</span></code></p></td>
+<td><p>difference in means under the incremental interventions “multiply the treatment odds by two” against “leave the observed treatment mechanism unchanged”</p></td>
+<td><p>-0.000353</p></td>
+<td><p>0.7097</p></td>
+<td><p>0.9722</p></td>
+<td><p>0.0062</p></td>
+<td><p>0.0444 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_ipsi[odds</span> <span class="pre">x2</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course][V=0]</span></code></p></td>
+<td><p>difference in means under the incremental interventions “multiply the treatment odds by two” against “leave the observed treatment mechanism unchanged”, in stratum V=0</p></td>
+<td><p>-0.000271</p></td>
+<td><p>0.3558</p></td>
+<td><p>0.9881</p></td>
+<td><p>0.0031</p></td>
+<td><p>0.0309 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_ipsi[odds</span> <span class="pre">x2</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course][V=1]</span></code></p></td>
+<td><p>difference in means under the incremental interventions “multiply the treatment odds by two” against “leave the observed treatment mechanism unchanged”, in stratum V=1</p></td>
+<td><p>-0.000436</p></td>
+<td><p>0.4810</p></td>
+<td><p>0.9759</p></td>
+<td><p>0.0125</p></td>
+<td><p>0.0171 vs 0.0500</p></td>
+<td><p>superior</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ate_ipsi[odds</span> <span class="pre">x2</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course][V=2]</span></code></p></td>
+<td><p>difference in means under the incremental interventions “multiply the treatment odds by two” against “leave the observed treatment mechanism unchanged”, in stratum V=2</p></td>
+<td><p>-0.000428</p></td>
+<td><p>0.5397</p></td>
+<td><p>0.9523</p></td>
+<td><p>0.0075</p></td>
+<td><p>0.0243 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[natural</span> <span class="pre">course]</span></code></p></td>
+<td><p>mean under the incremental intervention leave the observed treatment mechanism unchanged</p></td>
+<td><p>-5.990e-15</p></td>
+<td><p>3.723e-12</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>1.196e-13 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[natural</span> <span class="pre">course][V=0]</span></code></p></td>
+<td><p>mean under the incremental intervention leave the observed treatment mechanism unchanged, in stratum V=0</p></td>
+<td><p>-3.209e-17</p></td>
+<td><p>1.334e-14</p></td>
+<td><p>1.0000</p></td>
+<td><p>-0.000625</p></td>
+<td><p>0.000004 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[natural</span> <span class="pre">course][V=1]</span></code></p></td>
+<td><p>mean under the incremental intervention leave the observed treatment mechanism unchanged, in stratum V=1</p></td>
+<td><p>-2.741e-17</p></td>
+<td><p>9.874e-15</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>0.000016 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[natural</span> <span class="pre">course][V=2]</span></code></p></td>
+<td><p>mean under the incremental intervention leave the observed treatment mechanism unchanged, in stratum V=2</p></td>
+<td><p>-3.006e-14</p></td>
+<td><p>1.272e-11</p></td>
+<td><p>1.0000</p></td>
+<td><p>0</p></td>
+<td><p>0.0020 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[odds</span> <span class="pre">x0.5]</span></code></p></td>
+<td><p>mean under the incremental intervention multiply the treatment odds by 0.5</p></td>
+<td><p>0.000302</p></td>
+<td><p>0.1756</p></td>
+<td><p>0.9986</p></td>
+<td><p>0</p></td>
+<td><p>0.0100 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[odds</span> <span class="pre">x0.5][V=0]</span></code></p></td>
+<td><p>mean under the incremental intervention multiply the treatment odds by 0.5, in stratum V=0</p></td>
+<td><p>0.000329</p></td>
+<td><p>0.1305</p></td>
+<td><p>1.0009</p></td>
+<td><p>0.000625</p></td>
+<td><p>0.0046 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[odds</span> <span class="pre">x0.5][V=1]</span></code></p></td>
+<td><p>mean under the incremental intervention multiply the treatment odds by 0.5, in stratum V=1</p></td>
+<td><p>0.000322</p></td>
+<td><p>0.1062</p></td>
+<td><p>1.0005</p></td>
+<td><p>0</p></td>
+<td><p>0.0038 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[odds</span> <span class="pre">x0.5][V=2]</span></code></p></td>
+<td><p>mean under the incremental intervention multiply the treatment odds by 0.5, in stratum V=2</p></td>
+<td><p>0.000184</p></td>
+<td><p>0.0694</p></td>
+<td><p>1.0010</p></td>
+<td><p>0.0019</p></td>
+<td><p>0.0054 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[odds</span> <span class="pre">x2]</span></code></p></td>
+<td><p>mean under the incremental intervention multiply the treatment odds by two</p></td>
+<td><p>-0.000353</p></td>
+<td><p>0.2171</p></td>
+<td><p>1.0020</p></td>
+<td><p>0.0019</p></td>
+<td><p>0.0033 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[odds</span> <span class="pre">x2][V=0]</span></code></p></td>
+<td><p>mean under the incremental intervention multiply the treatment odds by two, in stratum V=0</p></td>
+<td><p>-0.000271</p></td>
+<td><p>0.1081</p></td>
+<td><p>1.0009</p></td>
+<td><p>0.0019</p></td>
+<td><p>0.0029 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-even"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[odds</span> <span class="pre">x2][V=1]</span></code></p></td>
+<td><p>mean under the incremental intervention multiply the treatment odds by two, in stratum V=1</p></td>
+<td><p>-0.000436</p></td>
+<td><p>0.1586</p></td>
+<td><p>1.0008</p></td>
+<td><p>-0.000625</p></td>
+<td><p>0.0038 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+<tr class="row-odd"><td><p>binary law with three unequal baseline strata, three incremental odds multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi[odds</span> <span class="pre">x2][V=2]</span></code></p></td>
+<td><p>mean under the incremental intervention multiply the treatment odds by two, in stratum V=2</p></td>
+<td><p>-0.000428</p></td>
+<td><p>0.1916</p></td>
+<td><p>0.9994</p></td>
+<td><p>0.0050</p></td>
+<td><p>0.0060 vs 0.0500</p></td>
+<td><p>equivalent</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- /generated -->
+</section>
+<section id="repeated-sampling-properties">
+<h2>Repeated-sampling properties<a class="headerlink" href="#repeated-sampling-properties" title="Link to this heading">#</a></h2>
+<!-- generated: properties -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>property</p></th>
+<th class="head"><p>cell</p></th>
+<th class="head"><p>role</p></th>
+<th class="head"><p>what was tested</p></th>
+<th class="head"><p>what must hold</p></th>
+<th class="head"><p>measured</p></th>
+<th class="head"><p>result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">continuous_identity_marginal_a__outcome_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>dose coefficient of the identity-link dose MSM (1, a) over the grid, marginal: only the outcome regression is correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.0027 to 0.0069, margin 0.0209, SE ratio 0.9949</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">continuous_identity_marginal_intercept__outcome_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>intercept coefficient of the identity-link dose MSM (1, a) over the grid, marginal: only the outcome regression is correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.0032 to 0.0019, margin 0.0111, SE ratio 1.1519</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">continuous_identity_v0_a__outcome_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>dose coefficient of the identity-link dose MSM (1, a) over the grid, in stratum V = 0: only the outcome regression is correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.0035 to 0.0066, margin 0.0219, SE ratio 1.3577</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">continuous_identity_v0_intercept__outcome_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>intercept coefficient of the identity-link dose MSM (1, a) over the grid, in stratum V = 0: only the outcome regression is correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.0033 to 0.0025, margin 0.0125, SE ratio 1.4455</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">continuous_identity_v1_a__outcome_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>dose coefficient of the identity-link dose MSM (1, a) over the grid, in stratum V = 1: only the outcome regression is correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.0017 to 0.0156, margin 0.0377, SE ratio 0.9778</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">continuous_identity_v1_intercept__outcome_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>intercept coefficient of the identity-link dose MSM (1, a) over the grid, in stratum V = 1: only the outcome regression is correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.0029 to 0.0060, margin 0.0193, SE ratio 1.1501</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">continuous_identity_v2_a__outcome_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>dose coefficient of the identity-link dose MSM (1, a) over the grid, in stratum V = 2: only the outcome regression is correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.0190 to 0.0140, margin 0.0714, SE ratio 0.6073</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">continuous_identity_v2_intercept__outcome_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>intercept coefficient of the identity-link dose MSM (1, a) over the grid, in stratum V = 2: only the outcome regression is correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.0103 to 0.0058, margin 0.0348, SE ratio 0.7541</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">continuous_logit_marginal_a__outcome_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>dose coefficient of the logit-link dose MSM (1, a) over the grid, marginal: only the outcome regression is correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.0109 to 0.0040, margin 0.0323, SE ratio 1.3104</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">continuous_logit_marginal_intercept__outcome_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>intercept coefficient of the logit-link dose MSM (1, a) over the grid, marginal: only the outcome regression is correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.0035 to 0.0047, margin 0.0178, SE ratio 1.3519</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">continuous_logit_v0_a__outcome_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>dose coefficient of the logit-link dose MSM (1, a) over the grid, in stratum V = 0: only the outcome regression is correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.0142 to 0.0058, margin 0.0435, SE ratio 1.4313</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">continuous_logit_v0_intercept__outcome_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>intercept coefficient of the logit-link dose MSM (1, a) over the grid, in stratum V = 0: only the outcome regression is correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.0052 to 0.0056, margin 0.0234, SE ratio 1.5417</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">continuous_logit_v1_a__outcome_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>dose coefficient of the logit-link dose MSM (1, a) over the grid, in stratum V = 1: only the outcome regression is correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.0202 to 0.0076, margin 0.0602, SE ratio 1.3009</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">continuous_logit_v1_intercept__outcome_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>intercept coefficient of the logit-link dose MSM (1, a) over the grid, in stratum V = 1: only the outcome regression is correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.0064 to 0.0086, margin 0.0325, SE ratio 1.3576</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">continuous_logit_v2_a__outcome_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>dose coefficient of the logit-link dose MSM (1, a) over the grid, in stratum V = 2: only the outcome regression is correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.0576 to -0.0143, margin 0.0939, SE ratio 1.0611</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">continuous_logit_v2_intercept__outcome_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>intercept coefficient of the logit-link dose MSM (1, a) over the grid, in stratum V = 2: only the outcome regression is correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias 0.0033 to 0.0247, margin 0.0464, SE ratio 1.2582</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0_a_arm__both_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>treatment coefficient of the logit MSM (1, a) in stratum V = 0: both the outcome regression and the treatment mechanism are correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.0040 to 0.0154, margin 0.0326, SE ratio 1.0058</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0_a_arm__both_wrong</span></code></p></td>
+<td><p>control</p></td>
+<td><p>treatment coefficient of the logit MSM (1, a) in stratum V = 0: both nuisances are misspecified</p></td>
+<td><p>bias interval must fall entirely outside the margin, with the reported standard error still on the scale of the empirical spread</p></td>
+<td><p>bias 0.1723 to 0.1922, margin 0.0334, SE ratio 0.9974</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0_a_arm__outcome_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>treatment coefficient of the logit MSM (1, a) in stratum V = 0: only the outcome regression is correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.0089 to 0.0106, margin 0.0328, SE ratio 0.9690</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0_a_arm__treatment_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>treatment coefficient of the logit MSM (1, a) in stratum V = 0: only the treatment mechanism is correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.0062 to 0.0136, margin 0.0333, SE ratio 1.0265</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v1_a_arm__both_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>treatment coefficient of the logit MSM (1, a) in stratum V = 1: both the outcome regression and the treatment mechanism are correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.0091 to 0.0215, margin 0.0515, SE ratio 1.0028</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v1_a_arm__both_wrong</span></code></p></td>
+<td><p>control</p></td>
+<td><p>treatment coefficient of the logit MSM (1, a) in stratum V = 1: both nuisances are misspecified</p></td>
+<td><p>bias interval must fall entirely outside the margin, with the reported standard error still on the scale of the empirical spread</p></td>
+<td><p>bias 0.1743 to 0.2053, margin 0.0520, SE ratio 0.9782</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v1_a_arm__outcome_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>treatment coefficient of the logit MSM (1, a) in stratum V = 1: only the outcome regression is correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.0095 to 0.0212, margin 0.0515, SE ratio 0.9373</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v1_a_arm__treatment_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>treatment coefficient of the logit MSM (1, a) in stratum V = 1: only the treatment mechanism is correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias -0.0110 to 0.0216, margin 0.0547, SE ratio 0.9703</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v2_a_arm__both_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>treatment coefficient of the logit MSM (1, a) in stratum V = 2: both the outcome regression and the treatment mechanism are correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias 0.0066 to 0.0698, margin 0.1061, SE ratio 0.9559</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v2_a_arm__both_wrong</span></code></p></td>
+<td><p>control</p></td>
+<td><p>treatment coefficient of the logit MSM (1, a) in stratum V = 2: both nuisances are misspecified</p></td>
+<td><p>bias interval must fall entirely outside the margin, with the reported standard error still on the scale of the empirical spread</p></td>
+<td><p>bias 0.1858 to 0.2450, margin 0.0994, SE ratio 0.9047</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v2_a_arm__outcome_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>treatment coefficient of the logit MSM (1, a) in stratum V = 2: only the outcome regression is correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias 0.0371 to 0.0985, margin 0.1031, SE ratio 0.8261</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v2_a_arm__treatment_correct</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>treatment coefficient of the logit MSM (1, a) in stratum V = 2: only the treatment mechanism is correctly specified</p></td>
+<td><p>bias interval inside the equivalence margin, with the reported standard error on the scale of the empirical spread</p></td>
+<td><p>bias 0.0309 to 0.0989, margin 0.1141, SE ratio 0.9176</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_marginal_a__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>treatment coefficient of the logit MSM (1, a, W), marginal: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9389 to 0.9639, SE ratio 0.9613 to 1.0427</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_marginal_a__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>treatment coefficient of the logit MSM (1, a, W), marginal: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8131 to 0.8563, SE ratio 0.6819 to 0.7412</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_marginal_a__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>treatment coefficient of the logit MSM (1, a, W), marginal: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8073 to 0.8511, SE ratio 0.6729 to 0.7287</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_marginal_intercept__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>intercept coefficient of the logit MSM (1, a, W), marginal: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9445 to 0.9683, SE ratio 0.9750 to 1.0572</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_marginal_intercept__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>intercept coefficient of the logit MSM (1, a, W), marginal: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8089 to 0.8525, SE ratio 0.6854 to 0.7432</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_marginal_intercept__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>intercept coefficient of the logit MSM (1, a, W), marginal: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8220 to 0.8643, SE ratio 0.6827 to 0.7399</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_marginal_w__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>baseline-covariate coefficient of the logit MSM (1, a, W), marginal: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9361 to 0.9617, SE ratio 0.9530 to 1.0295</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_marginal_w__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>baseline-covariate coefficient of the logit MSM (1, a, W), marginal: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8073 to 0.8511, SE ratio 0.6821 to 0.7355</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_marginal_w__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>baseline-covariate coefficient of the logit MSM (1, a, W), marginal: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8005 to 0.8449, SE ratio 0.6658 to 0.7212</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_v0_a__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>treatment coefficient of the logit MSM (1, a, W), in stratum V = 0: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9300 to 0.9569, SE ratio 0.9644 to 1.0471</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_v0_a__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>treatment coefficient of the logit MSM (1, a, W), in stratum V = 0: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8236 to 0.8657, SE ratio 0.6841 to 0.7426</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_v0_a__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>treatment coefficient of the logit MSM (1, a, W), in stratum V = 0: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8136 to 0.8568, SE ratio 0.6752 to 0.7336</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_v0_intercept__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>intercept coefficient of the logit MSM (1, a, W), in stratum V = 0: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9394 to 0.9643, SE ratio 0.9689 to 1.0521</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_v0_intercept__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>intercept coefficient of the logit MSM (1, a, W), in stratum V = 0: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8047 to 0.8487, SE ratio 0.6760 to 0.7329</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_v0_intercept__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>intercept coefficient of the logit MSM (1, a, W), in stratum V = 0: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8194 to 0.8619, SE ratio 0.6790 to 0.7364</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_v0_w__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>baseline-covariate coefficient of the logit MSM (1, a, W), in stratum V = 0: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9322 to 0.9586, SE ratio 0.9534 to 1.0308</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_v0_w__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>baseline-covariate coefficient of the logit MSM (1, a, W), in stratum V = 0: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8121 to 0.8553, SE ratio 0.6788 to 0.7360</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_v0_w__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>baseline-covariate coefficient of the logit MSM (1, a, W), in stratum V = 0: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8037 to 0.8478, SE ratio 0.6675 to 0.7207</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_v1_a__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>treatment coefficient of the logit MSM (1, a, W), in stratum V = 1: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9283 to 0.9555, SE ratio 0.9273 to 1.0105</p></td>
+<td><p><strong>fail</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_v1_a__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>treatment coefficient of the logit MSM (1, a, W), in stratum V = 1: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8162 to 0.8591, SE ratio 0.6753 to 0.7359</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_v1_a__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>treatment coefficient of the logit MSM (1, a, W), in stratum V = 1: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8037 to 0.8478, SE ratio 0.6498 to 0.7065</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_v1_intercept__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>intercept coefficient of the logit MSM (1, a, W), in stratum V = 1: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9311 to 0.9578, SE ratio 0.9564 to 1.0350</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_v1_intercept__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>intercept coefficient of the logit MSM (1, a, W), in stratum V = 1: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8162 to 0.8591, SE ratio 0.7015 to 0.7588</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_v1_intercept__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>intercept coefficient of the logit MSM (1, a, W), in stratum V = 1: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.7974 to 0.8421, SE ratio 0.6679 to 0.7242</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_v1_w__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>baseline-covariate coefficient of the logit MSM (1, a, W), in stratum V = 1: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9417 to 0.9661, SE ratio 0.9498 to 1.0300</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_v1_w__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>baseline-covariate coefficient of the logit MSM (1, a, W), in stratum V = 1: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8210 to 0.8634, SE ratio 0.6847 to 0.7474</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_v1_w__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>baseline-covariate coefficient of the logit MSM (1, a, W), in stratum V = 1: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8058 to 0.8497, SE ratio 0.6649 to 0.7203</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_v2_a__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>treatment coefficient of the logit MSM (1, a, W), in stratum V = 2: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9289 to 0.9560, SE ratio 0.7818 to 0.9387</p></td>
+<td><p><strong>fail</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_v2_a__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>treatment coefficient of the logit MSM (1, a, W), in stratum V = 2: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8037 to 0.8478, SE ratio 0.6035 to 0.6936</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_v2_a__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>treatment coefficient of the logit MSM (1, a, W), in stratum V = 2: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8047 to 0.8487, SE ratio 0.5488 to 0.6571</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_v2_intercept__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>intercept coefficient of the logit MSM (1, a, W), in stratum V = 2: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9389 to 0.9639, SE ratio 0.9592 to 1.0452</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_v2_intercept__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>intercept coefficient of the logit MSM (1, a, W), in stratum V = 2: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8115 to 0.8549, SE ratio 0.6764 to 0.7334</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_v2_intercept__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>intercept coefficient of the logit MSM (1, a, W), in stratum V = 2: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8126 to 0.8558, SE ratio 0.6714 to 0.7321</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_v2_w__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>baseline-covariate coefficient of the logit MSM (1, a, W), in stratum V = 2: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9541 to 0.9756, SE ratio 0.9623 to 1.0514</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_v2_w__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>baseline-covariate coefficient of the logit MSM (1, a, W), in stratum V = 2: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8368 to 0.8775, SE ratio 0.7041 to 0.7630</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit_v2_w__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>baseline-covariate coefficient of the logit MSM (1, a, W), in stratum V = 2: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8373 to 0.8779, SE ratio 0.6741 to 0.7351</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">natural_marginal__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>cross-fitted natural-course mean with a missing outcome, marginal: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9389 to 0.9639, SE ratio 0.9734 to 1.0577</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">natural_marginal__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>cross-fitted natural-course mean with a missing outcome, marginal: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8136 to 0.8568, SE ratio 0.6957 to 0.7510</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">natural_marginal__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>cross-fitted natural-course mean with a missing outcome, marginal: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8162 to 0.8591, SE ratio 0.6819 to 0.7395</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">natural_v0__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>cross-fitted natural-course mean with a missing outcome, in stratum V = 0: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9355 to 0.9613, SE ratio 0.9672 to 1.0473</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">natural_v0__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>cross-fitted natural-course mean with a missing outcome, in stratum V = 0: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8110 to 0.8544, SE ratio 0.6733 to 0.7317</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">natural_v0__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>cross-fitted natural-course mean with a missing outcome, in stratum V = 0: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8141 to 0.8572, SE ratio 0.6781 to 0.7340</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">natural_v1__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>cross-fitted natural-course mean with a missing outcome, in stratum V = 1: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9350 to 0.9608, SE ratio 0.9608 to 1.0439</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">natural_v1__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>cross-fitted natural-course mean with a missing outcome, in stratum V = 1: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8100 to 0.8534, SE ratio 0.6745 to 0.7343</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">natural_v1__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>cross-fitted natural-course mean with a missing outcome, in stratum V = 1: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8152 to 0.8582, SE ratio 0.6716 to 0.7288</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">natural_v2__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>cross-fitted natural-course mean with a missing outcome, in stratum V = 2: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9294 to 0.9564, SE ratio 0.9752 to 1.0604</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">natural_v2__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>cross-fitted natural-course mean with a missing outcome, in stratum V = 2: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8115 to 0.8549, SE ratio 0.6809 to 0.7391</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">natural_v2__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>cross-fitted natural-course mean with a missing outcome, in stratum V = 2: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8094 to 0.8530, SE ratio 0.6826 to 0.7426</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0_ate_x05__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>incremental contrast of multiplier 0.5 against 1 in stratum V = 0: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9222 to 0.9506, SE ratio 0.9342 to 1.0155</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0_ate_x05__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental contrast of multiplier 0.5 against 1 in stratum V = 0: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8126 to 0.8558, SE ratio 0.6766 to 0.7363</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0_ate_x05__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental contrast of multiplier 0.5 against 1 in stratum V = 0: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.7969 to 0.8416, SE ratio 0.6540 to 0.7123</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0_ate_x2__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>incremental contrast of multiplier 2 against 1 in stratum V = 0: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9233 to 0.9515, SE ratio 0.9317 to 1.0145</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0_ate_x2__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental contrast of multiplier 2 against 1 in stratum V = 0: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8126 to 0.8558, SE ratio 0.6698 to 0.7249</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0_ate_x2__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental contrast of multiplier 2 against 1 in stratum V = 0: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.7916 to 0.8368, SE ratio 0.6517 to 0.7081</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0_ey_natural__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>incremental mean at odds multiplier 1 in stratum V = 0: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9451 to 0.9687, SE ratio 0.9786 to 1.0607</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0_ey_natural__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental mean at odds multiplier 1 in stratum V = 0: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8178 to 0.8605, SE ratio 0.6880 to 0.7479</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0_ey_natural__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental mean at odds multiplier 1 in stratum V = 0: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8110 to 0.8544, SE ratio 0.6853 to 0.7413</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0_ey_x05__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>incremental mean at odds multiplier 0.5 in stratum V = 0: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9411 to 0.9657, SE ratio 0.9699 to 1.0504</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0_ey_x05__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental mean at odds multiplier 0.5 in stratum V = 0: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8136 to 0.8568, SE ratio 0.6763 to 0.7330</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0_ey_x05__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental mean at odds multiplier 0.5 in stratum V = 0: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8089 to 0.8525, SE ratio 0.6789 to 0.7346</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0_ey_x2__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>incremental mean at odds multiplier 2 in stratum V = 0: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9428 to 0.9670, SE ratio 0.9793 to 1.0618</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0_ey_x2__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental mean at odds multiplier 2 in stratum V = 0: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8241 to 0.8662, SE ratio 0.6955 to 0.7533</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0_ey_x2__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental mean at odds multiplier 2 in stratum V = 0: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8157 to 0.8586, SE ratio 0.6852 to 0.7441</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v1_ate_x05__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>incremental contrast of multiplier 0.5 against 1 in stratum V = 1: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9400 to 0.9648, SE ratio 0.9681 to 1.0462</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v1_ate_x05__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental contrast of multiplier 0.5 against 1 in stratum V = 1: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8110 to 0.8544, SE ratio 0.6885 to 0.7460</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v1_ate_x05__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental contrast of multiplier 0.5 against 1 in stratum V = 1: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8052 to 0.8492, SE ratio 0.6785 to 0.7334</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v1_ate_x2__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>incremental contrast of multiplier 2 against 1 in stratum V = 1: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9394 to 0.9643, SE ratio 0.9718 to 1.0513</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v1_ate_x2__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental contrast of multiplier 2 against 1 in stratum V = 1: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8178 to 0.8605, SE ratio 0.6865 to 0.7453</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v1_ate_x2__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental contrast of multiplier 2 against 1 in stratum V = 1: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8063 to 0.8501, SE ratio 0.6801 to 0.7361</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v1_ey_natural__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>incremental mean at odds multiplier 1 in stratum V = 1: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9389 to 0.9639, SE ratio 0.9570 to 1.0380</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v1_ey_natural__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental mean at odds multiplier 1 in stratum V = 1: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.7990 to 0.8435, SE ratio 0.6673 to 0.7239</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v1_ey_natural__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental mean at odds multiplier 1 in stratum V = 1: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8084 to 0.8520, SE ratio 0.6703 to 0.7262</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v1_ey_x05__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>incremental mean at odds multiplier 0.5 in stratum V = 1: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9350 to 0.9608, SE ratio 0.9653 to 1.0474</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v1_ey_x05__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental mean at odds multiplier 0.5 in stratum V = 1: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8262 to 0.8681, SE ratio 0.7051 to 0.7668</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v1_ey_x05__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental mean at odds multiplier 0.5 in stratum V = 1: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8094 to 0.8530, SE ratio 0.6760 to 0.7327</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v1_ey_x2__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>incremental mean at odds multiplier 2 in stratum V = 1: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9339 to 0.9600, SE ratio 0.9453 to 1.0272</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v1_ey_x2__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental mean at odds multiplier 2 in stratum V = 1: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.7901 to 0.8354, SE ratio 0.6583 to 0.7127</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v1_ey_x2__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental mean at odds multiplier 2 in stratum V = 1: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8105 to 0.8539, SE ratio 0.6622 to 0.7208</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v2_ate_x05__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>incremental contrast of multiplier 0.5 against 1 in stratum V = 2: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9344 to 0.9604, SE ratio 0.9546 to 1.0359</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v2_ate_x05__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental contrast of multiplier 0.5 against 1 in stratum V = 2: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8084 to 0.8520, SE ratio 0.6716 to 0.7303</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v2_ate_x05__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental contrast of multiplier 0.5 against 1 in stratum V = 2: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8031 to 0.8473, SE ratio 0.6670 to 0.7256</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v2_ate_x2__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>incremental contrast of multiplier 2 against 1 in stratum V = 2: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9305 to 0.9573, SE ratio 0.9518 to 1.0334</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v2_ate_x2__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental contrast of multiplier 2 against 1 in stratum V = 2: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8089 to 0.8525, SE ratio 0.6656 to 0.7232</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v2_ate_x2__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental contrast of multiplier 2 against 1 in stratum V = 2: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8026 to 0.8468, SE ratio 0.6652 to 0.7231</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v2_ey_natural__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>incremental mean at odds multiplier 1 in stratum V = 2: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9322 to 0.9586, SE ratio 0.9700 to 1.0550</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v2_ey_natural__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental mean at odds multiplier 1 in stratum V = 2: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8026 to 0.8468, SE ratio 0.6595 to 0.7196</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v2_ey_natural__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental mean at odds multiplier 1 in stratum V = 2: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8084 to 0.8520, SE ratio 0.6783 to 0.7381</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v2_ey_x05__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>incremental mean at odds multiplier 0.5 in stratum V = 2: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9311 to 0.9578, SE ratio 0.9665 to 1.0532</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v2_ey_x05__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental mean at odds multiplier 0.5 in stratum V = 2: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.7974 to 0.8421, SE ratio 0.6692 to 0.7266</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v2_ey_x05__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental mean at odds multiplier 0.5 in stratum V = 2: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8147 to 0.8577, SE ratio 0.6761 to 0.7367</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v2_ey_x2__correctly_specified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>incremental mean at odds multiplier 2 in stratum V = 2: both nuisances are correctly specified</p></td>
+<td><p>SE ratio and coverage intervals both inside their calibration bands</p></td>
+<td><p>coverage 0.9300 to 0.9569, SE ratio 0.9671 to 1.0518</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v2_ey_x2__noise_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental mean at odds multiplier 2 in stratum V = 2: a declared scale of independent noise is added to each estimate</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8247 to 0.8667, SE ratio 0.6905 to 0.7493</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v2_ey_x2__shrunken_se_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental mean at odds multiplier 2 in stratum V = 2: the reported standard errors are multiplied by a declared factor below one</p></td>
+<td><p>the SE-ratio interval must fall below the calibration band</p></td>
+<td><p>coverage 0.8094 to 0.8530, SE ratio 0.6781 to 0.7364</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ipsi_strata__pointwise_joint_control</span></code></p></td>
+<td><p>control</p></td>
+<td><p>the five marginal and fifteen stratum incremental parameters of one fit: the pointwise 95% intervals of the same fits, read jointly</p></td>
+<td><p>joint coverage upper endpoint must fall below the nominal rate</p></td>
+<td><p>joint coverage 0.6057 to 0.6616</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ipsi_strata__simultaneous_band</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>the five marginal and fifteen stratum incremental parameters of one fit: the max-t multiplier band over every estimand the law reports, from the same-row centered influence curves</p></td>
+<td><p>joint coverage interval inside the calibration coverage band</p></td>
+<td><p>joint coverage 0.9261 to 0.9538</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stratum_targeting_necessity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0_ey_x2__marginal_fluctuation</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental mean at odds multiplier 2 in stratum V = 0: the same outcome regression in the unstratified incremental fit, its targeted mixture averaged inside the stratum</p></td>
+<td><p>bias interval must fall entirely outside the margin</p></td>
+<td><p>bias 0.0998 to 0.1017, margin 0.0031</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stratum_targeting_necessity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0_ey_x2__stratified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>incremental mean at odds multiplier 2 in stratum V = 0: the stratified fit with an outcome regression that omits the stratum, so the per-stratum score blocks do all the adjusting</p></td>
+<td><p>bias interval inside the equivalence margin</p></td>
+<td><p>bias -0.0011 to 0.0014, margin 0.0042</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stratum_targeting_necessity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v2_ey_x2__marginal_fluctuation</span></code></p></td>
+<td><p>control</p></td>
+<td><p>incremental mean at odds multiplier 2 in stratum V = 2: the same outcome regression in the unstratified incremental fit, its targeted mixture averaged inside the stratum</p></td>
+<td><p>bias interval must fall entirely outside the margin</p></td>
+<td><p>bias -0.1583 to -0.1565, margin 0.0030</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stratum_targeting_necessity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v2_ey_x2__stratified</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>incremental mean at odds multiplier 2 in stratum V = 2: the stratified fit with an outcome regression that omits the stratum, so the per-stratum score blocks do all the adjusting</p></td>
+<td><p>bias interval inside the equivalence margin</p></td>
+<td><p>bias -0.0015 to 0.000807, margin 0.0039</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">targeting_necessity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0_a__targeted</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>treatment coefficient of the logit MSM (1, a, W) in stratum V = 0: the estimator fluctuates a misspecified outcome model, so targeting does all the adjusting</p></td>
+<td><p>bias interval inside the equivalence margin</p></td>
+<td><p>bias -0.0062 to 0.0141, margin 0.0342</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">targeting_necessity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0_a__untargeted</span></code></p></td>
+<td><p>control</p></td>
+<td><p>treatment coefficient of the logit MSM (1, a, W) in stratum V = 0: the identical fit with every fluctuation step removed</p></td>
+<td><p>bias interval must fall entirely outside the margin</p></td>
+<td><p>bias -0.2498 to -0.2345, margin 0.0257</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">targeting_necessity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v1_a__targeted</span></code></p></td>
+<td><p>positive</p></td>
+<td><p>treatment coefficient of the logit MSM (1, a, W) in stratum V = 1: the estimator fluctuates a misspecified outcome model, so targeting does all the adjusting</p></td>
+<td><p>bias interval inside the equivalence margin</p></td>
+<td><p>bias -0.0021 to 0.0305, margin 0.0546</p></td>
+<td><p>pass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">targeting_necessity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v1_a__untargeted</span></code></p></td>
+<td><p>control</p></td>
+<td><p>treatment coefficient of the logit MSM (1, a, W) in stratum V = 1: the identical fit with every fluctuation step removed</p></td>
+<td><p>bias interval must fall entirely outside the margin</p></td>
+<td><p>bias -0.2498 to -0.2345, margin 0.0257</p></td>
+<td><p>pass</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- /generated -->
+<p>The property grid has six families.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>family</p></th>
+<th class="head"><p>what it measures</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval_calibration</span></code></p></td>
+<td><p>the fifteen stratum incremental parameters; the logit MSM <span class="math notranslate nohighlight">\((1, a, W)\)</span>, marginal and in each stratum; and the cross-fitted natural-course mean, marginal and in each stratum. Each cell has a shrunken-SE control and a noise control</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">simultaneous_coverage</span></code></p></td>
+<td><p>the band over the twenty incremental parameters of one fit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stratum_targeting_necessity</span></code></p></td>
+<td><p>the stratified incremental fit against the unstratified fit’s mixture inside a stratum, with an outcome regression that omits <span class="math notranslate nohighlight">\(V\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">targeting_necessity</span></code></p></td>
+<td><p>the stratified logit-MSM slope against the untargeted stratum projection of the same initial regression</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">double_robustness</span></code></p></td>
+<td><p>the logit MSM <span class="math notranslate nohighlight">\((1, a)\)</span> in each stratum under four nuisance configurations, and the dose MSM coefficients with a correct outcome regression</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The robustness family fits <span class="math notranslate nohighlight">\((1, a)\)</span>, not <span class="math notranslate nohighlight">\((1, a, W)\)</span>. Inside a stratum the logit model
+<span class="math notranslate nohighlight">\((1, a, W)\)</span> contains the outcome regression, so a fit with both nuisances wrong stays within
+0.5 SD of the truth, and its control could not fail. The dose cells are robustness cells and not
+calibration cells. The package fits the dose density with bins, which is not the law’s density,
+so no result predicts a calibrated standard error.</p>
+<p>Two positive cells are red, and both measure the logit-MSM slope:
+<code class="docutils literal notranslate"><span class="pre">interval_calibration/logit_v1_a__correctly_specified</span></code> and <code class="docutils literal notranslate"><span class="pre">logit_v2_a__correctly_specified</span></code>.
+Their SE ratios are 0.967 and 0.862, and the lower ends of their intervals are 0.927 and
+0.782 against a floor of 0.93. Both cover nominally. Stratum 1 holds about 600 of the 2,000 rows,
+and stratum 2 about 400.</p>
+<p>The owner <code class="docutils literal notranslate"><span class="pre">X8-logit-small-stratum</span></code> in the <a class="reference internal" href="../../roadmap.html#red-cell-owners"><span class="std std-ref">roadmap</span></a> records the
+diagnosis. A declared diagnostic read stratum 2 only. It fitted the shipped unstratified logit MSM
+on samples of stratum 2’s size from the law given <span class="math notranslate nohighlight">\(V = 2\)</span>. That fit under-reports as well: 0.896,
+against the stratified fit’s 0.867 on fresh draws. At four times the size the two read 0.997 and
+1.006.</p>
+<p>No diagnostic reads stratum 1, whose interval misses the floor by 0.003. The study declared
+<code class="docutils literal notranslate"><span class="pre">gated</span></code> and moved to <code class="docutils literal notranslate"><span class="pre">reporting</span></code> before a re-run at the same seeds, which its declaration allows
+for a finite-sample red with no defect.</p>
+</section>
+<section id="measured-values-and-declared-margins">
+<h2>Measured values and declared margins<a class="headerlink" href="#measured-values-and-declared-margins" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>quantity</p></th>
+<th class="head"><p>value</p></th>
+<th class="head"><p>source</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">replicates</span></code></p></td>
+<td><p>1600</p></td>
+<td><p>paired replications</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n</span></code></p></td>
+<td><p>2000</p></td>
+<td><p>observations per primary replication</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">independent_tests_passed</span></code></p></td>
+<td><p>40</p></td>
+<td><p>truth tests passing</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">independent_tests_total</span></code></p></td>
+<td><p>40</p></td>
+<td><p>truth tests reported</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">paired_tests_passed</span></code></p></td>
+<td><p>20</p></td>
+<td><p>paired comparisons passing</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">paired_tests_total</span></code></p></td>
+<td><p>20</p></td>
+<td><p>paired comparisons reported</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">property_cells_passed</span></code></p></td>
+<td><p>129</p></td>
+<td><p>property cells passing</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">property_cells_total</span></code></p></td>
+<td><p>131</p></td>
+<td><p>property cells reported</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_standardized_bias</span></code></p></td>
+<td><p>0.0634</p></td>
+<td><p>largest primary standardized bias</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min_coverage</span></code></p></td>
+<td><p>0.9350</p></td>
+<td><p>lowest primary coverage</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_margin_utilization</span></code></p></td>
+<td><p>0.7097</p></td>
+<td><p>largest paired similarity-margin share</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:confidence_level</span></code></p></td>
+<td><p>0.9900</p></td>
+<td><p>Monte Carlo confidence level</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:alpha</span></code></p></td>
+<td><p>0.0500</p></td>
+<td><p>nominal test size</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:nominal_coverage</span></code></p></td>
+<td><p>0.9500</p></td>
+<td><p>nominal interval coverage</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:bootstrap_replicates</span></code></p></td>
+<td><p>10000</p></td>
+<td><p>bootstrap replications</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:targeting_displacement</span></code></p></td>
+<td><p>0.2500</p></td>
+<td><p>necessity displacement threshold in standardized units</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:standardized_bias</span></code></p></td>
+<td><p>0.2500</p></td>
+<td><p>standardized-bias margin</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:union_model_se_lower</span></code></p></td>
+<td><p>0.1000</p></td>
+<td><p>union-model SE-ratio screen, lower limit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:union_model_se_upper</span></code></p></td>
+<td><p>10</p></td>
+<td><p>union-model SE-ratio screen, upper limit</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:coverage_floor</span></code></p></td>
+<td><p>0.9000</p></td>
+<td><p>primary coverage floor</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:over_coverage_ceiling</span></code></p></td>
+<td><p>0.9900</p></td>
+<td><p>descriptive overcoverage threshold</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:se_ratio_sanity_lower</span></code></p></td>
+<td><p>0.8000</p></td>
+<td><p>primary SE-ratio lower screen</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:se_ratio_sanity_upper</span></code></p></td>
+<td><p>1.2000</p></td>
+<td><p>primary SE-ratio upper screen</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_se_ratio_lower</span></code></p></td>
+<td><p>0.9300</p></td>
+<td><p>calibration SE-ratio lower bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_se_ratio_upper</span></code></p></td>
+<td><p>1.0700</p></td>
+<td><p>calibration SE-ratio upper bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_coverage_lower</span></code></p></td>
+<td><p>0.9200</p></td>
+<td><p>calibration coverage lower bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_coverage_upper</span></code></p></td>
+<td><p>0.9800</p></td>
+<td><p>calibration coverage upper bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:type_i_ceiling</span></code></p></td>
+<td><p>0.1000</p></td>
+<td><p>type-I upper bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:paired_difference</span></code></p></td>
+<td><p>0.1500</p></td>
+<td><p>paired similarity margin in pooled SDs</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:rmse_noninferiority</span></code></p></td>
+<td><p>1.1000</p></td>
+<td><p>RMSE-ratio noninferiority bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:coverage_noninferiority</span></code></p></td>
+<td><p>-0.0250</p></td>
+<td><p>coverage-difference noninferiority bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:calibration_noninferiority</span></code></p></td>
+<td><p>0.0500</p></td>
+<td><p>calibration-excess noninferiority bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:minimum_power</span></code></p></td>
+<td><p>0.8000</p></td>
+<td><p>minimum power lower bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:root_n_slope</span></code></p></td>
+<td><p>-0.5000</p></td>
+<td><p>expected root-n slope</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:root_n_slope_lower</span></code></p></td>
+<td><p>-0.6250</p></td>
+<td><p>root-n slope lower bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:root_n_slope_upper</span></code></p></td>
+<td><p>-0.3750</p></td>
+<td><p>root-n slope upper bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin:excluded_slope</span></code></p></td>
+<td><p>-0.2500</p></td>
+<td><p>slower rate the interval must exclude</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">margin:shrunken_se_factor</span></code></p></td>
+<td><p>0.7000</p></td>
+<td><p>negative-control SE multiplier</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bound:ate_ipsi[odds</span> <span class="pre">x0.5</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course][V=0]_standard_error</span></code></p></td>
+<td><p>0.0050</p></td>
+<td><p>exact L1 efficiency-bound standard error at primary n</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bound:ate_ipsi[odds</span> <span class="pre">x0.5</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course][V=1]_standard_error</span></code></p></td>
+<td><p>0.0053</p></td>
+<td><p>exact L1 efficiency-bound standard error at primary n</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bound:ate_ipsi[odds</span> <span class="pre">x0.5</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course][V=2]_standard_error</span></code></p></td>
+<td><p>0.0043</p></td>
+<td><p>exact L1 efficiency-bound standard error at primary n</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bound:ate_ipsi[odds</span> <span class="pre">x0.5</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course]_standard_error</span></code></p></td>
+<td><p>0.0031</p></td>
+<td><p>exact L1 efficiency-bound standard error at primary n</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bound:ate_ipsi[odds</span> <span class="pre">x2</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course][V=0]_standard_error</span></code></p></td>
+<td><p>0.0050</p></td>
+<td><p>exact L1 efficiency-bound standard error at primary n</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bound:ate_ipsi[odds</span> <span class="pre">x2</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course][V=1]_standard_error</span></code></p></td>
+<td><p>0.0058</p></td>
+<td><p>exact L1 efficiency-bound standard error at primary n</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bound:ate_ipsi[odds</span> <span class="pre">x2</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course][V=2]_standard_error</span></code></p></td>
+<td><p>0.0050</p></td>
+<td><p>exact L1 efficiency-bound standard error at primary n</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bound:ate_ipsi[odds</span> <span class="pre">x2</span> <span class="pre">vs</span> <span class="pre">natural</span> <span class="pre">course]_standard_error</span></code></p></td>
+<td><p>0.0032</p></td>
+<td><p>exact L1 efficiency-bound standard error at primary n</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bound:ey_ipsi[natural</span> <span class="pre">course][V=0]_standard_error</span></code></p></td>
+<td><p>0.0158</p></td>
+<td><p>exact L1 efficiency-bound standard error at primary n</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bound:ey_ipsi[natural</span> <span class="pre">course][V=1]_standard_error</span></code></p></td>
+<td><p>0.0180</p></td>
+<td><p>exact L1 efficiency-bound standard error at primary n</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bound:ey_ipsi[natural</span> <span class="pre">course][V=2]_standard_error</span></code></p></td>
+<td><p>0.0163</p></td>
+<td><p>exact L1 efficiency-bound standard error at primary n</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bound:ey_ipsi[natural</span> <span class="pre">course]_standard_error</span></code></p></td>
+<td><p>0.0106</p></td>
+<td><p>exact L1 efficiency-bound standard error at primary n</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bound:ey_ipsi[odds</span> <span class="pre">x0.5][V=0]_standard_error</span></code></p></td>
+<td><p>0.0166</p></td>
+<td><p>exact L1 efficiency-bound standard error at primary n</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bound:ey_ipsi[odds</span> <span class="pre">x0.5][V=1]_standard_error</span></code></p></td>
+<td><p>0.0198</p></td>
+<td><p>exact L1 efficiency-bound standard error at primary n</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bound:ey_ipsi[odds</span> <span class="pre">x0.5][V=2]_standard_error</span></code></p></td>
+<td><p>0.0182</p></td>
+<td><p>exact L1 efficiency-bound standard error at primary n</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bound:ey_ipsi[odds</span> <span class="pre">x0.5]_standard_error</span></code></p></td>
+<td><p>0.0113</p></td>
+<td><p>exact L1 efficiency-bound standard error at primary n</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bound:ey_ipsi[odds</span> <span class="pre">x2][V=0]_standard_error</span></code></p></td>
+<td><p>0.0164</p></td>
+<td><p>exact L1 efficiency-bound standard error at primary n</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bound:ey_ipsi[odds</span> <span class="pre">x2][V=1]_standard_error</span></code></p></td>
+<td><p>0.0176</p></td>
+<td><p>exact L1 efficiency-bound standard error at primary n</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bound:ey_ipsi[odds</span> <span class="pre">x2][V=2]_standard_error</span></code></p></td>
+<td><p>0.0154</p></td>
+<td><p>exact L1 efficiency-bound standard error at primary n</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bound:ey_ipsi[odds</span> <span class="pre">x2]_standard_error</span></code></p></td>
+<td><p>0.0106</p></td>
+<td><p>exact L1 efficiency-bound standard error at primary n</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="limits">
+<h2>Limits<a class="headerlink" href="#limits" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>The study covers two finite-support laws with one three-level stratum, and one continuous-dose
+law with the same strata.</p></li>
+<li><p>The incremental and MSM fits are in sample. The cross-fitted forms of these targets are not
+measured here.</p></li>
+<li><p>The dose fits use the package’s binned density on six bins. They publish no calibration cell
+and no band.</p></li>
+<li><p>The MSM and natural-course targets have no stratified comparator, so only the truth measures
+them.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">targeting_scheme=&quot;fold&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">cv_evaluation=True</span></code> refuse strata, so neither is measured.</p></li>
+</ul>
+</section>
+<section id="reproduction">
+<h2>Reproduction<a class="headerlink" href="#reproduction" title="Link to this heading">#</a></h2>
+<p>The <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/npcausal_stratified_incremental/README.md">fixture README</a>,
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/npcausal_stratified_incremental/manifest.json">manifest</a>,
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/npcausal_stratified_incremental/replicates.csv.gz">replications</a>,
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/npcausal_stratified_incremental/equivalence.csv">paired decisions</a>,
+and <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/npcausal_stratified_incremental/properties.csv">property results</a>
+carry the protocol, provenance, and every published row.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="stratified-point-treatment-tmle.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Stratified point-treatment TMLE</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="stratified-msm-identity.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Stratified identity-link MSM</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-was-tested">What was tested</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accuracy-against-known-truth">Accuracy against known truth</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#agreement-with-the-canonical-implementation">Agreement with the canonical implementation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#repeated-sampling-properties">Repeated-sampling properties</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#measured-values-and-declared-margins">Measured values and declared margins</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limits">Limits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reproduction">Reproduction</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/esbraun/cleverly-tmle/edit/main/docs/technical-reference/method-evidence/stratified-incremental-msm.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../../_sources/technical-reference/method-evidence/stratified-incremental-msm.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

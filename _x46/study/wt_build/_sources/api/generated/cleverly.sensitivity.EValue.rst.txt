@@ -1,0 +1,81 @@
+﻿cleverly.sensitivity.EValue
+===========================
+
+.. currentmodule:: cleverly.sensitivity
+
+.. autoclass:: EValue
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: EValue.summary
+
+
+
+
+.. automethod:: EValue.to_dict
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: EValue.note
+
+
+
+
+.. autoattribute:: EValue.source_estimand
+
+
+
+
+.. autoattribute:: EValue.truncated_bound
+
+
+
+
+.. autoattribute:: EValue.estimand
+
+
+
+
+.. autoattribute:: EValue.scale
+
+
+
+
+.. autoattribute:: EValue.risk_ratio
+
+
+
+
+.. autoattribute:: EValue.risk_ratio_ci
+
+
+
+
+.. autoattribute:: EValue.point
+
+
+
+
+.. autoattribute:: EValue.limit
+
+
+
+
+.. autoattribute:: EValue.approximate
+
+
+

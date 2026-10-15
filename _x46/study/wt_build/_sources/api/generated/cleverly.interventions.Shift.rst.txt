@@ -1,0 +1,41 @@
+﻿cleverly.interventions.Shift
+============================
+
+.. currentmodule:: cleverly.interventions
+
+.. autoclass:: Shift
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: Shift.apply
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: Shift.name
+
+
+
+
+.. autoattribute:: Shift.delta
+
+
+
+
+.. autoattribute:: Shift.cap
+
+
+

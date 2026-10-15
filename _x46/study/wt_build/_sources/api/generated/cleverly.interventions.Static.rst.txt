@@ -1,0 +1,41 @@
+﻿cleverly.interventions.Static
+=============================
+
+.. currentmodule:: cleverly.interventions
+
+.. autoclass:: Static
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: Static.density
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: Static.density_kind
+
+
+
+
+.. autoattribute:: Static.name
+
+
+
+
+.. autoattribute:: Static.level
+
+
+

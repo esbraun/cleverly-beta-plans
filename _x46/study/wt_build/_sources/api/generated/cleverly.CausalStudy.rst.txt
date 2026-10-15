@@ -1,0 +1,46 @@
+﻿cleverly.CausalStudy
+====================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: CausalStudy
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: CausalStudy.estimate
+
+
+
+
+.. automethod:: CausalStudy.identify
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: CausalStudy.data
+
+
+
+
+.. autoattribute:: CausalStudy.design
+
+
+
+
+.. autoattribute:: CausalStudy.protocol
+
+
+

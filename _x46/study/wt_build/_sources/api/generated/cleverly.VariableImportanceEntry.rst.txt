@@ -1,0 +1,46 @@
+﻿cleverly.VariableImportanceEntry
+================================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: VariableImportanceEntry
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: VariableImportanceEntry.candidate
+
+
+
+
+.. autoattribute:: VariableImportanceEntry.parameter
+
+
+
+
+.. autoattribute:: VariableImportanceEntry.adjustment_set
+
+
+
+
+.. autoattribute:: VariableImportanceEntry.estimate
+
+
+
+
+.. autoattribute:: VariableImportanceEntry.adjusted_pvalue
+
+
+

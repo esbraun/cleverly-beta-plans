@@ -1,0 +1,887 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Contributing &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'development/contributing';</script>
+    <script src="../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/development/contributing.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Pull requests" href="pull-requests.html" />
+    <link rel="prev" title="Development reference" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pull-requests.html">Pull requests</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="releases.html">Releases</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="release-notes-0.1.3.html">cleverly 0.1.3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-notes-0.1.2.html">cleverly 0.1.2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="example-notebooks.html">Example notebooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release-notes-template.html">Release notes template</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture-invariants.html">Architecture invariants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing-strategy.html">Fast tests and validation studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="method-benchmarking.html">Method benchmarking strategy</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Development reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Contributing</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="contributing">
+<h1>Contributing<a class="headerlink" href="#contributing" title="Link to this heading">#</a></h1>
+<p>This page tells you how to set up <code class="docutils literal notranslate"><span class="pre">cleverly</span></code>, which checks your change has to pass, and where each
+working rule is written down. Read <a class="reference internal" href="pull-requests.html"><span class="std std-doc">pull requests</span></a> before you open one. That page
+gives the commit style, the pull request body, and what each CI job checks.</p>
+<section id="what-to-expect">
+<h2>What to expect<a class="headerlink" href="#what-to-expect" title="Link to this heading">#</a></h2>
+<p>One person maintains <code class="docutils literal notranslate"><span class="pre">cleverly</span></code>, so a review can take several days. Open an issue before you start
+a large change. An early conversation is cheaper than a rejected branch.</p>
+<p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> is alpha software. The public API can change between <code class="docutils literal notranslate"><span class="pre">0.1.N</span></code> releases. A result that one
+release saves loads in another release with a <code class="docutils literal notranslate"><span class="pre">VersionMismatchWarning</span></code>, and the load does not
+migrate it. Do not add compatibility code for an earlier release. The “Compatibility” section of
+<code class="docutils literal notranslate"><span class="pre">CLAUDE.md</span></code> states the rule.</p>
+<p>The <a class="reference internal" href="../roadmap.html"><span class="std std-doc">roadmap</span></a> is the single planning contract. It orders open work by beta
+milestone. It keeps work that needs new fundamental theory in a separate future grid. Read its
+<a class="reference internal" href="../roadmap.html#eligibility"><span class="std std-ref">eligibility rule</span></a> before you propose a new method. <code class="docutils literal notranslate"><span class="pre">cleverly</span></code>
+accepts established methods and natural extensions of established theory.</p>
+<p>The eligibility rule names three acceptance routes: an established method, an acceptable
+implementation comparison, and a natural extension. A missing comparator never blocks a method,
+as <a class="reference internal" href="../architecture-invariants.html#theory-and-comparators"><span class="std std-ref">theory and comparators</span></a> states. A
+comparator run that has not finished does not block a method either. The method merges when its
+Python studies pass, and a later change registers the comparator results.</p>
+</section>
+<section id="set-up-your-environment">
+<h2>Set up your environment<a class="headerlink" href="#set-up-your-environment" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/esbraun/cleverly-tmle.git
+<span class="nb">cd</span><span class="w"> </span>cleverly-tmle
+uv<span class="w"> </span>venv
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev,docs]"</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">dev</span></code> extra pins Ruff and mypy to exact versions, and <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code> resolves them. CI and <code class="docutils literal notranslate"><span class="pre">nox</span></code>
+install the same extra. Do not restate a tool version anywhere else.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">docs</span></code> extra adds Sphinx. Install it so you can run the documentation build directly, which is
+faster than the isolated <code class="docutils literal notranslate"><span class="pre">nox</span></code> session.</p>
+<p>If an editable install points at another worktree, the test suite refuses to run and names both
+paths. Reinstall the current checkout to fix that.</p>
+</section>
+<section id="pick-a-branch-name">
+<h2>Pick a branch name<a class="headerlink" href="#pick-a-branch-name" title="Link to this heading">#</a></h2>
+<p>Branch from <code class="docutils literal notranslate"><span class="pre">main</span></code>. Use a lowercase prefix and a hyphenated topic.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>prefix</p></th>
+<th class="head"><p>use it for</p></th>
+<th class="head"><p>example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">agent/</span></code></p></td>
+<td><p>a change to the library or to the tests</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">agent/ltmle-crossfit-evidence</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">docs/</span></code></p></td>
+<td><p>a change to documentation only</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">docs/simplify-navigation-and-structure</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">evidence/</span></code></p></td>
+<td><p>a new registered validation study</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">evidence/msm-studies</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The remote holds <code class="docutils literal notranslate"><span class="pre">main</span></code> alone. Delete your branch after it merges.</p>
+</section>
+<section id="run-the-checks">
+<h2>Run the checks<a class="headerlink" href="#run-the-checks" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>command</p></th>
+<th class="head"><p>what it gates</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ruff</span> <span class="pre">check</span> <span class="pre">.</span></code></p></td>
+<td><p>the lint rules in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ruff</span> <span class="pre">format</span> <span class="pre">--check</span> <span class="pre">.</span></code></p></td>
+<td><p>formatting, including every Python fence in a Markdown file</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mypy</span></code></p></td>
+<td><p>types in <code class="docutils literal notranslate"><span class="pre">src/cleverly</span></code> and in <code class="docutils literal notranslate"><span class="pre">scripts</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">-q</span> <span class="pre">-n</span> <span class="pre">auto</span> <span class="pre">--dist</span> <span class="pre">loadgroup</span></code></p></td>
+<td><p>the fast suite, which is the default handoff gate</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">tests.prose</span></code></p></td>
+<td><p>a report on the reader-facing prose. It changes nothing and fails nothing</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nox</span> <span class="pre">-s</span> <span class="pre">docs</span></code></p></td>
+<td><p>the documentation build, with every Sphinx warning as an error</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">build</span></code>, then package checks</p></td>
+<td><p>distribution metadata, contents, and clean installs</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">nox</span></code> with no argument runs the <code class="docutils literal notranslate"><span class="pre">lint</span></code>, <code class="docutils literal notranslate"><span class="pre">typecheck</span></code>, <code class="docutils literal notranslate"><span class="pre">docs</span></code>, and <code class="docutils literal notranslate"><span class="pre">tests</span></code> sessions. Those sessions
+mirror the CI jobs, so a green <code class="docutils literal notranslate"><span class="pre">nox</span></code> run predicts a green pull request.</p>
+<p>Do not run a study regeneration beside the fast suite. Each process expects the machine’s cores.
+<a class="reference internal" href="testing-strategy.html"><span class="std std-doc">Fast tests and validation studies</span></a> explains the design behind the commands.</p>
+<p>Read <a class="reference internal" href="releases.html"><span class="std std-doc">releases</span></a> before you change <code class="docutils literal notranslate"><span class="pre">src/cleverly/_version.py</span></code> or create a tag.</p>
+</section>
+<section id="choose-the-checks-your-change-needs">
+<h2>Choose the checks your change needs<a class="headerlink" href="#choose-the-checks-your-change-needs" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>your change</p></th>
+<th class="head"><p>run</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>documentation, or a docstring</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ruff</span> <span class="pre">format</span> <span class="pre">--check</span> <span class="pre">.</span></code>, <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">tests.prose</span></code>, <code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">-q</span> <span class="pre">-n</span> <span class="pre">auto</span> <span class="pre">--dist</span> <span class="pre">loadgroup</span></code>, <code class="docutils literal notranslate"><span class="pre">nox</span> <span class="pre">-s</span> <span class="pre">docs</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>library code, or a test</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ruff</span> <span class="pre">check</span> <span class="pre">.</span></code>, <code class="docutils literal notranslate"><span class="pre">ruff</span> <span class="pre">format</span> <span class="pre">--check</span> <span class="pre">.</span></code>, <code class="docutils literal notranslate"><span class="pre">mypy</span></code>, <code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">-q</span> <span class="pre">-n</span> <span class="pre">auto</span> <span class="pre">--dist</span> <span class="pre">loadgroup</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>a regenerated evidence artifact</p></td>
+<td><p>the row above. The fast suite recomputes each study’s verdicts from the artifacts you commit</p></td>
+</tr>
+<tr class="row-odd"><td><p>a notebook artifact</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">scripts/execute_notebook.py</span> <span class="pre">&lt;path&gt;</span></code>, then the documentation row above</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The fast suite is the handoff gate for every row. It recomputes registered-study verdicts from
+committed artifacts, so the statistical evidence is checked in minutes rather than hours.</p>
+<p>The notebook command executes every cell and replaces the stored outputs. The TWINS notebook needs
+network access, because it downloads a pinned dataset. The tutorial notebooks run offline. The
+command then writes a stamp with two halves, and only one half can fail the fast suite.
+<a class="reference internal" href="example-notebooks.html"><span class="std std-doc">Example notebooks</span></a> gives the cell outline, the rules, and the procedure for
+a tutorial notebook.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>stamp half</p></th>
+<th class="head"><p>covers</p></th>
+<th class="head"><p>the fast suite</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>gated</p></td>
+<td><p>the notebook’s own code cells and stored outputs, its schema, and the repair command</p></td>
+<td><p>asserts it equal</p></td>
+</tr>
+<tr class="row-odd"><td><p>recorded</p></td>
+<td><p>the shipped package source, the dependency lock, and the generator</p></td>
+<td><p>asserts it present and well formed</p></td>
+</tr>
+<tr class="row-even"><td><p>recorded</p></td>
+<td><p>the commit, the version, and the generator’s file list</p></td>
+<td><p>asserts the file list matches this checkout</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Edit a code cell and the gated half fails until you run the command again. Rename a notebook and
+the recorded command fails for the same reason. Edit library code and no notebook gate fails. The
+recorded half fingerprints the run’s repository context. It does not reconstruct a dirty tree or
+constrain the tree you work in. <code class="docutils literal notranslate"><span class="pre">tests/notebooks.py</span></code> gives the reason for the split.</p>
+<p>A hash comparison cannot see a library change that moved a published number while every cell kept
+its bytes. Run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">scripts/execute_notebook.py</span> <span class="pre">&lt;path&gt;</span> <span class="pre">--check</span></code> to find one. The command
+re-executes the notebook and reports each cell whose printed text moved. It writes nothing.</p>
+<p>Regenerate every registered study that evaluates a result-determining implementation change. Read
+<a class="reference internal" href="testing-strategy.html"><span class="std std-doc">fast tests and validation studies</span></a> to select the affected rows.</p>
+</section>
+<section id="write-documentation">
+<h2>Write documentation<a class="headerlink" href="#write-documentation" title="Link to this heading">#</a></h2>
+<p>The root <code class="docutils literal notranslate"><span class="pre">README.md</span></code> and reader-facing documents under <code class="docutils literal notranslate"><span class="pre">docs/</span></code> align with Issue 9 of
+ASD-STE100 Simplified Technical English. <code class="docutils literal notranslate"><span class="pre">CLAUDE.md</span></code> states the rules and their limits in full.
+Use one idea per sentence, the active voice, the present tense, and a named actor.
+Use a table wherever the content is parallel.</p>
+<p><code class="docutils literal notranslate"><span class="pre">docs/README.md</span></code> is the source map. It states which document holds which record. It also states the
+examples contract: a new method entry needs a new tutorial, and the two link to each other in both
+directions.</p>
+<p>Follow these steps when you change a document.</p>
+<ol class="arabic simple">
+<li><p>Rewrite the text your change touches. Do not sweep unrelated pages.</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">tests.prose</span></code> and read every finding it reports. Use <code class="docutils literal notranslate"><span class="pre">--path</span> <span class="pre">&lt;file&gt;</span></code> for a report
+on one file.</p></li>
+<li><p>Fix each sentence where the change improves its meaning or clarity.</p></li>
+<li><p>After edits, run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">tests.prose</span> <span class="pre">--update</span></code> to refresh the whole ledger. Do not combine
+<code class="docutils literal notranslate"><span class="pre">--update</span></code> with <code class="docutils literal notranslate"><span class="pre">--path</span></code>.</p></li>
+<li><p>For each retained finding, record <code class="docutils literal notranslate"><span class="pre">accepted:</span> <span class="pre">&lt;reason&gt;</span></code> in the last column of
+<code class="docutils literal notranslate"><span class="pre">tests/prose-report.md</span></code>. Keep an existing reason if it still applies.</p></li>
+</ol>
+<p>The fast tier rejects findings without an accepted reason and stale ledger rows. Refresh the
+ledger even when you fix every finding. A mechanical edit that breaks a sentence defeats the
+report’s purpose. Keep the sentence whole and record why you accept the finding.</p>
+</section>
+<section id="write-docstrings">
+<h2>Write docstrings<a class="headerlink" href="#write-docstrings" title="Link to this heading">#</a></h2>
+<p>Docstrings are numpydoc, and <code class="docutils literal notranslate"><span class="pre">sphinx.ext.napoleon</span></code> is not installed. Write <code class="docutils literal notranslate"><span class="pre">name</span> <span class="pre">:</span> <span class="pre">type</span></code> always,
+and give one entry for each parameter. The documentation job builds with <code class="docutils literal notranslate"><span class="pre">-W</span></code>, so a malformed
+docstring breaks the published site.</p>
+<p>An example runs in the fast tier. Pass explicit learners to every fit, because the default learner
+library costs 30 to 120 seconds per fit. <code class="docutils literal notranslate"><span class="pre">CLAUDE.md</span></code> gives the complete docstring rules.</p>
+</section>
+<section id="add-a-method-or-a-validation-study">
+<h2>Add a method, or a validation study<a class="headerlink" href="#add-a-method-or-a-validation-study" title="Link to this heading">#</a></h2>
+<p>Read <a class="reference internal" href="method-benchmarking.html"><span class="std std-doc">method benchmarking strategy</span></a> first. Its governing rule is that a row
+is not written. It is earned by registering a study.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>step</p></th>
+<th class="head"><p>where</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>confirm the method is eligible</p></td>
+<td><p><a class="reference internal" href="../roadmap.html#eligibility"><span class="std std-ref">eligibility</span></a> in the roadmap, and <a class="reference internal" href="../architecture-invariants.html#theory-and-comparators"><span class="std std-ref">theory and comparators</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>register the study, with margins declared before the run</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/studies/evidence/registry.py</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>name every key the study reports</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/studies/evidence/descriptions.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>generate the published tables</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">tests.studies.evidence.document</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Pair each positive claim with a control that fails. A double-robustness claim needs a both-wrong
+nuisance control. A type-I error claim needs a nonzero-effect power control.</p>
+<p>Quote no measured number by hand. The generator writes each table between its generated sentinels,
+and a fast test checks the result against the committed artifacts.</p>
+</section>
+<section id="add-an-optional-dependency">
+<h2>Add an optional dependency<a class="headerlink" href="#add-an-optional-dependency" title="Link to this heading">#</a></h2>
+<p>Put a new extra inside the <code class="docutils literal notranslate"><span class="pre">dev</span></code> extra, or give it a CI job that installs it and runs its tests. An
+extra that no session installs makes its tests skip, and a skipped correctness check reads exactly
+like a passing one.</p>
+</section>
+<section id="ai-assisted-contributions">
+<h2>AI-assisted contributions<a class="headerlink" href="#ai-assisted-contributions" title="Link to this heading">#</a></h2>
+<p>AI-assisted work is welcome, and this project uses it. You own the correctness of what you submit,
+and you answer each review finding yourself.</p>
+<ul class="simple">
+<li><p>Add a <code class="docutils literal notranslate"><span class="pre">Co-Authored-By:</span></code> trailer when a tool wrote part of the change. That is the convention here.</p></li>
+<li><p>Check every citation against the source, and every measured number against the artifact that
+produced it.</p></li>
+<li><p>A generated statistical claim clears the same evidence gate as any other claim.</p></li>
+<li><p>Add a nonzero witness or a deliberate-mutation control wherever a sign, mask, guard, or
+counterfactual block can vanish at the truth. An exact-law check is blind to a term that
+disappears at the truth.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">CLAUDE.md</span></code> holds the working agreements a coding agent needs, and <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> points at it.</p>
+</section>
+<section id="report-a-bug">
+<h2>Report a bug<a class="headerlink" href="#report-a-bug" title="Link to this heading">#</a></h2>
+<p>The project has no issue templates yet. Include these items in the issue.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>item</p></th>
+<th class="head"><p>why it is needed</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the <code class="docutils literal notranslate"><span class="pre">cleverly</span></code> version and commit hash</p></td>
+<td><p>alpha releases can differ from later Git snapshots</p></td>
+</tr>
+<tr class="row-odd"><td><p>your Python version</p></td>
+<td><p>the supported versions are 3.11, 3.12, and 3.13</p></td>
+</tr>
+<tr class="row-even"><td><p>your dataframe backend</p></td>
+<td><p>some code paths differ between pandas and polars</p></td>
+</tr>
+<tr class="row-odd"><td><p>the learners you passed</p></td>
+<td><p>estimator behaviour depends on the learner, not on <code class="docutils literal notranslate"><span class="pre">cleverly</span></code> alone</p></td>
+</tr>
+<tr class="row-even"><td><p>a runnable script, with compact data</p></td>
+<td><p>a reproducer that runs in seconds gets a faster answer</p></td>
+</tr>
+<tr class="row-odd"><td><p>the full traceback</p></td>
+<td><p>the message alone rarely names the failing module</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="license">
+<h2>License<a class="headerlink" href="#license" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> is under the MIT License. Your contribution to the project is licensed under the
+same terms.</p>
+<p>One directory differs. <code class="docutils literal notranslate"><span class="pre">tests/canonical/</span></code> is under the GNU General Public License v3.0,
+because its R runners call reference packages in the same process. A contribution to that
+directory is licensed under the GPL. No published distribution carries it.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Development reference</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="pull-requests.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Pull requests</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-expect">What to expect</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#set-up-your-environment">Set up your environment</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pick-a-branch-name">Pick a branch name</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-the-checks">Run the checks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-the-checks-your-change-needs">Choose the checks your change needs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#write-documentation">Write documentation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#write-docstrings">Write docstrings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-a-method-or-a-validation-study">Add a method, or a validation study</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-an-optional-dependency">Add an optional dependency</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-assisted-contributions">AI-assisted contributions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#report-a-bug">Report a bug</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#license">License</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/esbraun/cleverly-tmle/edit/main/docs/development/contributing.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/development/contributing.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

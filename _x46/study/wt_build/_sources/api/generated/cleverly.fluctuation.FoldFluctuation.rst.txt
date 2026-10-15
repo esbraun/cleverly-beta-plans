@@ -1,0 +1,71 @@
+﻿cleverly.fluctuation.FoldFluctuation
+====================================
+
+.. currentmodule:: cleverly.fluctuation
+
+.. autoclass:: FoldFluctuation
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: FoldFluctuation.n
+
+
+
+
+.. autoattribute:: FoldFluctuation.relative_score_norm
+
+
+
+
+.. autoattribute:: FoldFluctuation.score_norm
+
+
+
+
+.. autoattribute:: FoldFluctuation.score_scale
+
+
+
+
+.. autoattribute:: FoldFluctuation.trace
+
+
+
+
+.. autoattribute:: FoldFluctuation.index
+
+
+
+
+.. autoattribute:: FoldFluctuation.epsilon
+
+
+
+
+.. autoattribute:: FoldFluctuation.score
+
+
+
+
+.. autoattribute:: FoldFluctuation.converged
+
+
+
+
+.. autoattribute:: FoldFluctuation.n_iter
+
+
+

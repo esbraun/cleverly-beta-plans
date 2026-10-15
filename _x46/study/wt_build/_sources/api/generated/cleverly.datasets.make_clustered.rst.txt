@@ -1,0 +1,6 @@
+﻿cleverly.datasets.make\_clustered
+=================================
+
+.. currentmodule:: cleverly.datasets
+
+.. autofunction:: make_clustered

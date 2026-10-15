@@ -1,0 +1,61 @@
+﻿cleverly.TMLEMethod
+===================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: TMLEMethod
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: TMLEMethod.estimator_kwargs
+
+
+
+
+.. automethod:: TMLEMethod.with_overrides
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: TMLEMethod.cross_fitting
+
+
+
+
+.. autoattribute:: TMLEMethod.inference
+
+
+
+
+.. autoattribute:: TMLEMethod.models
+
+
+
+
+.. autoattribute:: TMLEMethod.name
+
+
+
+
+.. autoattribute:: TMLEMethod.runtime
+
+
+
+
+.. autoattribute:: TMLEMethod.targeting
+
+
+

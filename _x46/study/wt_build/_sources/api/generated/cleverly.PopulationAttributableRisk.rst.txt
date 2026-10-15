@@ -1,0 +1,36 @@
+﻿cleverly.PopulationAttributableRisk
+===================================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: PopulationAttributableRisk
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: PopulationAttributableRisk.definition
+
+
+
+
+.. autoattribute:: PopulationAttributableRisk.name
+
+
+
+
+.. autoattribute:: PopulationAttributableRisk.reference
+
+
+

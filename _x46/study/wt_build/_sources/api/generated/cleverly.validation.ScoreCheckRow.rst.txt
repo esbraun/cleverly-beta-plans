@@ -1,0 +1,96 @@
+﻿cleverly.validation.ScoreCheckRow
+=================================
+
+.. currentmodule:: cleverly.validation
+
+.. autoclass:: ScoreCheckRow
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: ScoreCheckRow.failure
+
+
+
+
+.. autoattribute:: ScoreCheckRow.folds_converged
+
+
+
+
+.. autoattribute:: ScoreCheckRow.hessian_condition
+
+
+
+
+.. autoattribute:: ScoreCheckRow.ratio
+
+
+
+
+.. autoattribute:: ScoreCheckRow.reduction
+
+
+
+
+.. autoattribute:: ScoreCheckRow.score_initial
+
+
+
+
+.. autoattribute:: ScoreCheckRow.name
+
+
+
+
+.. autoattribute:: ScoreCheckRow.kind
+
+
+
+
+.. autoattribute:: ScoreCheckRow.score
+
+
+
+
+.. autoattribute:: ScoreCheckRow.threshold
+
+
+
+
+.. autoattribute:: ScoreCheckRow.std_error
+
+
+
+
+.. autoattribute:: ScoreCheckRow.passed
+
+
+
+
+.. autoattribute:: ScoreCheckRow.converged
+
+
+
+
+.. autoattribute:: ScoreCheckRow.n_iter
+
+
+
+
+.. autoattribute:: ScoreCheckRow.method
+
+
+

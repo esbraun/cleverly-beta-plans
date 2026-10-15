@@ -1,0 +1,6 @@
+﻿cleverly.datasets.make\_missing\_outcome
+========================================
+
+.. currentmodule:: cleverly.datasets
+
+.. autofunction:: make_missing_outcome

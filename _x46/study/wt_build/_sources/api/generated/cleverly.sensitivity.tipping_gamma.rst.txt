@@ -1,0 +1,6 @@
+﻿cleverly.sensitivity.tipping\_gamma
+===================================
+
+.. currentmodule:: cleverly.sensitivity
+
+.. autofunction:: tipping_gamma

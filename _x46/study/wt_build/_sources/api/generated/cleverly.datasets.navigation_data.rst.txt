@@ -1,0 +1,6 @@
+﻿cleverly.datasets.navigation\_data
+==================================
+
+.. currentmodule:: cleverly.datasets
+
+.. autofunction:: navigation_data

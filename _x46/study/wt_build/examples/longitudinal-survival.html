@@ -1,0 +1,2242 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Time-to-event TMLE: plan exit, readmission, and death under repeated navigation &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'examples/longitudinal-survival';</script>
+    <script src="../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/examples/longitudinal-survival.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="MSM projections: three navigation cadences read as one trend" href="msm-projections.html" />
+    <link rel="prev" title="Longitudinal TMLE: navigation at two decisions" href="longitudinal-tmle.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="point-treatment-tmle.html">Point-treatment TMLE: did transition navigation improve the experience score?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cross-fitting.html">CV-TMLE: cross-fitting and navigator teams</a></li>
+<li class="toctree-l1"><a class="reference internal" href="collaborative-tmle.html">Collaborative TMLE: which baseline variables belong in the assignment model?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dr-tmle.html">DR-TMLE: two extra score equations, and what they establish</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interventions.html">Intervention axes: three navigation policies, three estimands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="survey-nonresponse.html">Survey non-response: the patients who never answered</a></li>
+<li class="toctree-l1"><a class="reference internal" href="longitudinal-tmle.html">Longitudinal TMLE: navigation at two decisions</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Time-to-event TMLE: plan exit, readmission, and death under repeated navigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="msm-projections.html">MSM projections: three navigation cadences read as one trend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="twins-causal-inference.html">From association to TMLE with the TWINS data</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Examples</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Time-to-event TMLE: plan exit, readmission, and death under repeated navigation</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="time-to-event-tmle-plan-exit-readmission-and-death-under-repeated-navigation">
+<h1>Time-to-event TMLE: plan exit, readmission, and death under repeated navigation<a class="headerlink" href="#time-to-event-tmle-plan-exit-readmission-and-death-under-repeated-navigation" title="Link to this heading">#</a></h1>
+<p>This notebook estimates the risk of an event at two horizons with longitudinal targeted maximum
+likelihood estimation (TMLE). Each step shows its code, its output, and what the output tells you.
+The <a class="reference internal" href="../technical-reference/longitudinal-tmle.html#survival-and-competing-risks"><span class="std std-ref">technical entry</span></a>
+gives the event-process recursion.</p>
+<section id="the-applied-question">
+<h2>The applied question<a class="headerlink" href="#the-applied-question" title="Link to this heading">#</a></h2>
+<p>A patient who leaves the plan is not a patient with a missing outcome. The plan’s retention team
+asks two questions about repeated navigation.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>question</p></th>
+<th class="head"><p>the outcome</p></th>
+<th class="head"><p>the step that answers it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>does navigation in each period lower the risk of plan exit at 30 and 60 days?</p></td>
+<td><p>plan exit for any reason, including death</p></td>
+<td><p>Steps 6 and 7</p></td>
+</tr>
+<tr class="row-odd"><td><p>how does navigation change readmission, when death can end the time at risk first?</p></td>
+<td><p>readmission and death as competing events, with disenrollment as censoring</p></td>
+<td><p>Steps 8 and 9</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The first outcome counts death as plan exit. A lower exit risk can therefore come from fewer deaths
+alone, because this outcome does not separate death from disenrollment. The second question
+separates readmission from death.</p>
+<p>Time zero is hospital discharge, and each period is 30 days. The program offers navigation at the
+start of each period. The second decision is therefore on day 31, not on day seven. This page
+reuses the design vocabulary of <a class="reference internal" href="longitudinal-tmle.html"><span class="std std-doc">longitudinal TMLE</span></a>, which introduces the
+sequential regression.</p>
+</section>
+<section id="what-you-will-learn">
+<h2>What you will learn<a class="headerlink" href="#what-you-will-learn" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>after this notebook you can</p></th>
+<th class="head"><p>the step that shows it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>say why a comparison of plan followers is not a causal effect</p></td>
+<td><p>Step 3</p></td>
+</tr>
+<tr class="row-odd"><td><p>write a protocol for an event outcome</p></td>
+<td><p>Step 4</p></td>
+</tr>
+<tr class="row-even"><td><p>declare an absorbing event, loss of tracking, and navigator teams</p></td>
+<td><p>Step 5</p></td>
+</tr>
+<tr class="row-odd"><td><p>read one cumulative risk per plan per horizon</p></td>
+<td><p>Step 6</p></td>
+</tr>
+<tr class="row-even"><td><p>compare two plans from one fit, and read the survival view</p></td>
+<td><p>Step 7</p></td>
+</tr>
+<tr class="row-odd"><td><p>declare two competing events and disenrollment as censoring, and read each cause’s incidence</p></td>
+<td><p>Steps 8 and 9</p></td>
+</tr>
+<tr class="row-even"><td><p>see why death coded as censoring answers a different question</p></td>
+<td><p>Step 10</p></td>
+</tr>
+<tr class="row-odd"><td><p>read what the assessment reports for a longitudinal fit</p></td>
+<td><p>Step 11</p></td>
+</tr>
+<tr class="row-even"><td><p>measure how far the estimate moves without each recorded covariate</p></td>
+<td><p>Step 12</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="why-this-method">
+<h2>Why this method<a class="headerlink" href="#why-this-method" title="Link to this heading">#</a></h2>
+<p>After a patient exits, the later navigation offer and needs measurement do not exist. A plan can
+therefore intervene only on patients who are still at risk. Each horizon is its own parameter, and
+each node’s regression uses the patients at risk entering that node.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>your situation</p></th>
+<th class="head"><p>what this method buys</p></th>
+<th class="head"><p>what it costs</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the outcome is an event that can happen at more than one time</p></td>
+<td><p>one cumulative risk per horizon, each on its own risk set</p></td>
+<td><p>one regression per node per horizon</p></td>
+</tr>
+<tr class="row-odd"><td><p>patients can experience one of two competing events</p></td>
+<td><p>a cause-specific cumulative incidence, with the competing cause left in the history</p></td>
+<td><p>one backward pass per cause. The estimated incidences are not constrained to sum to the all-cause risk</p></td>
+</tr>
+<tr class="row-even"><td><p>you want the retention scale rather than the risk scale</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">curve(scale=&quot;survival&quot;)</span></code>, which mirrors each level and its interval</p></td>
+<td><p>nothing. It is the same fit read the other way</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The table below defines the terms this notebook uses most. Each step links to the full definition
+where the term first matters.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>term</p></th>
+<th class="head"><p>plain meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>node</p></td>
+<td><p>one time in the sequence at which a column is recorded, such as the day-31 offer</p></td>
+</tr>
+<tr class="row-odd"><td><p>cumulative risk</p></td>
+<td><p>the probability that the event has happened by a horizon, under a plan</p></td>
+</tr>
+<tr class="row-even"><td><p>absorbing event</p></td>
+<td><p>an event after which the patient stays in that state, such as plan exit</p></td>
+</tr>
+<tr class="row-odd"><td><p>risk set</p></td>
+<td><p>the patients who have not had the event and are still tracked when a node starts</p></td>
+</tr>
+<tr class="row-even"><td><p>censoring</p></td>
+<td><p>the plan loses track of a patient before it can see whether the event happened</p></td>
+</tr>
+<tr class="row-odd"><td><p>competing event</p></td>
+<td><p>an event that makes the event of interest impossible afterwards, such as death before readmission</p></td>
+</tr>
+<tr class="row-even"><td><p>cause-specific cumulative incidence</p></td>
+<td><p>the probability that one cause has ended the time at risk by a horizon</p></td>
+</tr>
+<tr class="row-odd"><td><p>influence curve</p></td>
+<td><p>how much each row moves the estimate. Its variance gives the standard error</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="step-1-set-up">
+<h2>Step 1: set up<a class="headerlink" href="#step-1-set-up" title="Link to this heading">#</a></h2>
+<p>The setup imports the learners and prints the installed <code class="docutils literal notranslate"><span class="pre">cleverly</span></code> version. Every fit below passes
+its learners and random seed explicitly, so a rerun reproduces the stored outputs.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearRegression</span><span class="p">,</span> <span class="n">LogisticRegression</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">cleverly</span>
+
+<span class="n">pd</span><span class="o">.</span><span class="n">set_option</span><span class="p">(</span><span class="s2">"display.width"</span><span class="p">,</span> <span class="mi">160</span><span class="p">)</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">set_option</span><span class="p">(</span><span class="s2">"display.max_columns"</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"cleverly"</span><span class="p">,</span> <span class="n">cleverly</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cleverly 0.1.2
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> The stored outputs in this notebook came from the version named
+above. A different version can print different numbers.</p>
+</section>
+<section id="step-2-the-data">
+<h2>Step 2: the data<a class="headerlink" href="#step-2-the-data" title="Link to this heading">#</a></h2>
+<p>The data come from a synthetic law with a known answer. The code renames the generator’s columns
+to the program’s names. It prints the first rows, counts the patients who leave each risk set, and
+prints the true risks of the law.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cleverly.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_longitudinal_survival</span>
+
+<span class="n">exit_frame</span><span class="p">,</span> <span class="n">exit_truth</span> <span class="o">=</span> <span class="n">make_longitudinal_survival</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">4_000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">52</span><span class="p">,</span> <span class="n">cluster_size</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="n">exit_frame</span> <span class="o">=</span> <span class="n">exit_frame</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span>
+    <span class="n">columns</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"W1"</span><span class="p">:</span> <span class="s2">"age"</span><span class="p">,</span>
+        <span class="s2">"W2"</span><span class="p">:</span> <span class="s2">"baseline_readiness"</span><span class="p">,</span>
+        <span class="s2">"A1"</span><span class="p">:</span> <span class="s2">"navigation_p1"</span><span class="p">,</span>
+        <span class="s2">"C1"</span><span class="p">:</span> <span class="s2">"tracked_p1"</span><span class="p">,</span>
+        <span class="s2">"Y1"</span><span class="p">:</span> <span class="s2">"plan_exit_p1"</span><span class="p">,</span>
+        <span class="s2">"L2"</span><span class="p">:</span> <span class="s2">"identified_needs"</span><span class="p">,</span>
+        <span class="s2">"A2"</span><span class="p">:</span> <span class="s2">"navigation_p2"</span><span class="p">,</span>
+        <span class="s2">"C2"</span><span class="p">:</span> <span class="s2">"tracked_p2"</span><span class="p">,</span>
+        <span class="s2">"Y2"</span><span class="p">:</span> <span class="s2">"plan_exit_p2"</span><span class="p">,</span>
+        <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"navigator_team"</span><span class="p">,</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"rows and columns:"</span><span class="p">,</span> <span class="n">exit_frame</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">exit_frame</span><span class="o">.</span><span class="n">head</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"navigator teams:              "</span><span class="p">,</span> <span class="n">exit_frame</span><span class="p">[</span><span class="s2">"navigator_team"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"lost to tracking in period 1: "</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">exit_frame</span><span class="p">[</span><span class="s2">"tracked_p1"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"exited in period 1:           "</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">exit_frame</span><span class="p">[</span><span class="s2">"plan_exit_p1"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"at risk entering period 2:    "</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">exit_frame</span><span class="p">[</span><span class="s2">"plan_exit_p1"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"lost to tracking in period 2: "</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">exit_frame</span><span class="p">[</span><span class="s2">"tracked_p2"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"known values of the synthetic law, cumulative risk of plan exit:"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span>
+    <span class="s2">"risk_regimen[never @ t=1]"</span><span class="p">,</span>
+    <span class="s2">"risk_regimen[never @ t=2]"</span><span class="p">,</span>
+    <span class="s2">"risk_regimen[always @ t=1]"</span><span class="p">,</span>
+    <span class="s2">"risk_regimen[always @ t=2]"</span><span class="p">,</span>
+    <span class="s2">"ate_regimen[always vs never @ t=1]"</span><span class="p">,</span>
+    <span class="s2">"ate_regimen[always vs never @ t=2]"</span><span class="p">,</span>
+<span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">key</span><span class="si">:</span><span class="s2">36s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">exit_truth</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>rows and columns: (4000, 10)
+     age  baseline_readiness  navigation_p1  tracked_p1  plan_exit_p1  identified_needs  navigation_p2  tracked_p2  plan_exit_p2  navigator_team
+0 -0.826               0.743            0.0         1.0           1.0               NaN            NaN         NaN           1.0             0.0
+1  0.243               1.038            0.0         1.0           1.0               NaN            NaN         NaN           1.0             0.0
+2 -0.064              -0.118            0.0         1.0           0.0             1.003            0.0         1.0           0.0             0.0
+3 -0.094               0.063            1.0         1.0           0.0             2.693            1.0         1.0           0.0             0.0
+4  0.323              -1.698            0.0         1.0           1.0               NaN            NaN         NaN           1.0             0.0
+
+navigator teams:               200
+lost to tracking in period 1:  463
+exited in period 1:            739
+at risk entering period 2:     2798
+lost to tracking in period 2:  210
+
+known values of the synthetic law, cumulative risk of plan exit:
+  risk_regimen[never @ t=1]            0.2579
+  risk_regimen[never @ t=2]            0.4552
+  risk_regimen[always @ t=1]           0.1497
+  risk_regimen[always @ t=2]           0.3172
+  ate_regimen[always vs never @ t=1]   -0.1082
+  ate_regimen[always vs never @ t=2]   -0.1380
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> Each row is one patient, and 20 patients share each of the 200
+navigator teams. The generator is <code class="docutils literal notranslate"><span class="pre">make_longitudinal_survival</span></code>. The columns are in time order.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>column</p></th>
+<th class="head"><p>node</p></th>
+<th class="head"><p>role</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">age</span></code>, <code class="docutils literal notranslate"><span class="pre">baseline_readiness</span></code></p></td>
+<td><p>before discharge</p></td>
+<td><p>baseline covariates, independent standard-normal draws</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">navigation_p1</span></code>, <code class="docutils literal notranslate"><span class="pre">navigation_p2</span></code></p></td>
+<td><p>start of each period</p></td>
+<td><p>the navigation offer</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tracked_p1</span></code>, <code class="docutils literal notranslate"><span class="pre">tracked_p2</span></code></p></td>
+<td><p>during each period</p></td>
+<td><p>1 if the plan can observe exit in that period</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plan_exit_p1</span></code>, <code class="docutils literal notranslate"><span class="pre">plan_exit_p2</span></code></p></td>
+<td><p>end of each period</p></td>
+<td><p>the absorbing event, carried forward after exit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">identified_needs</span></code></p></td>
+<td><p>end of period 1, among patients at risk</p></td>
+<td><p>raised by navigation, raises day-31 navigation and the exit hazard</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">navigator_team</span></code></p></td>
+<td><p>fixed</p></td>
+<td><p>the cluster</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The plan learns of an exit from the monthly eligibility files that employer groups send. When a
+group stops sending its file, the plan cannot see whether those members left. Such a patient is
+lost to tracking.</p>
+<p>Rows 0, 1, and 4 exited in period 1. Their period-2 nodes are <code class="docutils literal notranslate"><span class="pre">NaN</span></code> because those nodes do not
+exist, and <code class="docutils literal notranslate"><span class="pre">plan_exit_p2</span></code> carries the 1 forward. The counts show the two ways to leave the first
+risk set: 463 patients were lost to tracking and 739 exited. That leaves 2798 patients at risk
+entering period 2.</p>
+<p>In this synthetic law, 26% of patients would exit within 30 days and 46% within 60 days under no
+navigation. The true risk differences of always against never are -0.1082 and -0.1380. The law
+sets high exit rates, so each fit has many events to model. A real program has no <code class="docutils literal notranslate"><span class="pre">truth</span></code>, and
+every comparison against it below is a teaching device.</p>
+</section>
+<section id="step-3-association-first">
+<h2>Step 3: association first<a class="headerlink" href="#step-3-association-first" title="Link to this heading">#</a></h2>
+<p>A confounder changes both who receives navigation and the outcome. Here confounding happens at
+both decisions. The code compares the groups at each decision. It then compares the observed exit
+share of patients whose recorded offers followed each plan.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"baseline means by the discharge offer:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">exit_frame</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"navigation_p1"</span><span class="p">)[[</span><span class="s2">"age"</span><span class="p">,</span> <span class="s2">"baseline_readiness"</span><span class="p">]]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="n">at_risk_p2</span> <span class="o">=</span> <span class="n">exit_frame</span><span class="p">[</span><span class="s2">"plan_exit_p1"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">needs</span> <span class="o">=</span> <span class="n">exit_frame</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">at_risk_p2</span><span class="p">]</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"navigation_p2"</span><span class="p">)[</span><span class="s2">"identified_needs"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"mean identified_needs by the day-31 offer, among patients at risk:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">needs</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="c1"># A follower's recorded offers match the plan in every period the patient was at risk.</span>
+<span class="n">first</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"always"</span><span class="p">:</span> <span class="n">exit_frame</span><span class="p">[</span><span class="s2">"navigation_p1"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span>
+    <span class="s2">"never"</span><span class="p">:</span> <span class="n">exit_frame</span><span class="p">[</span><span class="s2">"navigation_p1"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
+<span class="p">}</span>
+<span class="n">second</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"always"</span><span class="p">:</span> <span class="o">~</span><span class="n">exit_frame</span><span class="p">[</span><span class="s2">"navigation_p2"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
+    <span class="s2">"never"</span><span class="p">:</span> <span class="o">~</span><span class="n">exit_frame</span><span class="p">[</span><span class="s2">"navigation_p2"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span>
+<span class="p">}</span>
+<span class="n">followers</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="n">first</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="p">{</span><span class="n">plan</span><span class="p">:</span> <span class="n">first</span><span class="p">[</span><span class="n">plan</span><span class="p">]</span> <span class="o">&amp;</span> <span class="n">second</span><span class="p">[</span><span class="n">plan</span><span class="p">]</span> <span class="k">for</span> <span class="n">plan</span> <span class="ow">in</span> <span class="n">first</span><span class="p">}}</span>
+<span class="n">naive_differences</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"observed exit share among tracked plan followers:"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">horizon</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+    <span class="n">outcome</span> <span class="o">=</span> <span class="n">exit_frame</span><span class="p">[</span><span class="sa">f</span><span class="s2">"plan_exit_p</span><span class="si">{</span><span class="n">horizon</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span>
+    <span class="n">shares</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">plan</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">outcome</span><span class="p">[</span><span class="n">rows</span> <span class="o">&amp;</span> <span class="n">outcome</span><span class="o">.</span><span class="n">notna</span><span class="p">()]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+        <span class="k">for</span> <span class="n">plan</span><span class="p">,</span> <span class="n">rows</span> <span class="ow">in</span> <span class="n">followers</span><span class="p">[</span><span class="n">horizon</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+    <span class="p">}</span>
+    <span class="n">naive_differences</span><span class="p">[</span><span class="n">horizon</span><span class="p">]</span> <span class="o">=</span> <span class="n">shares</span><span class="p">[</span><span class="s2">"always"</span><span class="p">]</span> <span class="o">-</span> <span class="n">shares</span><span class="p">[</span><span class="s2">"never"</span><span class="p">]</span>
+    <span class="n">population</span> <span class="o">=</span> <span class="n">exit_truth</span><span class="p">[</span><span class="sa">f</span><span class="s2">"ate_regimen[always vs never @ t=</span><span class="si">{</span><span class="n">horizon</span><span class="si">}</span><span class="s2">]"</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"  t=</span><span class="si">{</span><span class="n">horizon</span><span class="si">}</span><span class="s2">: always </span><span class="si">{</span><span class="n">shares</span><span class="p">[</span><span class="s1">'always'</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, never </span><span class="si">{</span><span class="n">shares</span><span class="p">[</span><span class="s1">'never'</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, "</span>
+        <span class="sa">f</span><span class="s2">"difference </span><span class="si">{</span><span class="n">naive_differences</span><span class="p">[</span><span class="n">horizon</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, population </span><span class="si">{</span><span class="n">population</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>baseline means by the discharge offer:
+                 age  baseline_readiness
+navigation_p1                           
+0.0           -0.143               0.202
+1.0            0.151              -0.206
+
+mean identified_needs by the day-31 offer, among patients at risk:
+navigation_p2
+0.0   -0.059
+1.0    0.825
+Name: identified_needs, dtype: float64
+
+observed exit share among tracked plan followers:
+  t=1: always 0.1696, never 0.2489, difference -0.0793, population -0.1082
+  t=2: always 0.4232, never 0.5483, difference -0.1251, population -0.1380
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> The groups differ before each offer.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>comparison</p></th>
+<th class="head"><p>offered</p></th>
+<th class="head"><p>not offered</p></th>
+<th class="head"><p>what it means</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>mean <code class="docutils literal notranslate"><span class="pre">age</span></code> at the discharge offer</p></td>
+<td><p>0.151</p></td>
+<td><p>-0.143</p></td>
+<td><p>offered patients are older</p></td>
+</tr>
+<tr class="row-odd"><td><p>mean <code class="docutils literal notranslate"><span class="pre">baseline_readiness</span></code> at the discharge offer</p></td>
+<td><p>-0.206</p></td>
+<td><p>0.202</p></td>
+<td><p>offered patients are less ready</p></td>
+</tr>
+<tr class="row-even"><td><p>mean <code class="docutils literal notranslate"><span class="pre">identified_needs</span></code> at the day-31 offer</p></td>
+<td><p>0.825</p></td>
+<td><p>-0.059</p></td>
+<td><p>the day-31 offer goes to patients with more needs</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In this law, older age, lower readiness, and more identified needs all raise the exit hazard. The
+offered patients therefore start at higher risk. The follower comparison gives -0.0793 at 30 days
+and -0.1251 at 60 days. The true differences are -0.1082 and -0.1380, so the naive comparison
+understates the benefit on this draw. It also drops every patient the plan lost track of.</p>
+<p><code class="docutils literal notranslate"><span class="pre">identified_needs</span></code> is a time-varying confounder. Navigation raises it, and it drives the next
+offer. <a class="reference internal" href="longitudinal-tmle.html#step-7-the-failure-mode-a-point-treatment-analysis-of-the-same-data"><span class="std std-ref">Longitudinal TMLE</span></a>
+shows why one regression cannot adjust for it. The next steps state the question, and the
+assumptions that make a causal comparison possible.</p>
+</section>
+<section id="step-4-write-the-protocol">
+<h2>Step 4: write the protocol<a class="headerlink" href="#step-4-write-the-protocol" title="Link to this heading">#</a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">StudyProtocol</span></code> records the scientific design before any model runs.
+<a class="reference internal" href="point-treatment-tmle.html#step-4-write-the-protocol"><span class="std std-ref">Point-treatment TMLE</span></a> introduces its
+fields and its fingerprint. The code starts from <code class="docutils literal notranslate"><span class="pre">longitudinal_navigation_protocol()</span></code>, the
+two-decision program of the <a class="reference internal" href="index.html#the-shared-study-design"><span class="std std-ref">shared study design</span></a>. It then
+replaces only the fields that an event outcome with 30-day periods changes.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">replace</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">cleverly.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">longitudinal_navigation_protocol</span>
+
+<span class="n">program</span> <span class="o">=</span> <span class="n">longitudinal_navigation_protocol</span><span class="p">()</span>
+<span class="n">exit_protocol</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span>
+    <span class="n">program</span><span class="p">,</span>
+    <span class="n">eligibility</span><span class="o">=</span><span class="p">(</span><span class="o">*</span><span class="n">program</span><span class="o">.</span><span class="n">eligibility</span><span class="p">,</span> <span class="s2">"Enrolled in the health plan at discharge"</span><span class="p">),</span>
+    <span class="n">treatment_strategies</span><span class="o">=</span><span class="p">(</span>
+        <span class="s2">"Offer navigation at the start of each 30-day period while enrolled"</span><span class="p">,</span>
+        <span class="n">program</span><span class="o">.</span><span class="n">treatment_strategies</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+    <span class="p">),</span>
+    <span class="n">treatment_versions</span><span class="o">=</span><span class="p">(</span>
+        <span class="s2">"The declared navigation contacts at discharge and on day 31"</span><span class="p">,</span>
+        <span class="n">program</span><span class="o">.</span><span class="n">treatment_versions</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+    <span class="p">),</span>
+    <span class="n">outcome</span><span class="o">=</span><span class="s2">"Plan exit for any reason, recorded at the end of each 30-day period"</span><span class="p">,</span>
+    <span class="n">horizon</span><span class="o">=</span><span class="s2">"30 and 60 days after discharge"</span><span class="p">,</span>
+    <span class="n">intercurrent_event_handling</span><span class="o">=</span><span class="p">(</span>
+        <span class="s2">"Count death as plan exit (composite strategy)"</span><span class="p">,</span>
+        <span class="s2">"Make no navigation decision after plan exit"</span><span class="p">,</span>
+        <span class="n">program</span><span class="o">.</span><span class="n">intercurrent_event_handling</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+    <span class="p">),</span>
+    <span class="n">assumption_rationale</span><span class="o">=</span><span class="p">(</span>
+        <span class="s2">"Recorded history covers the measured common causes of navigation, loss of "</span>
+        <span class="s2">"tracking, and plan exit in each period"</span><span class="p">,</span>
+        <span class="o">*</span><span class="n">program</span><span class="o">.</span><span class="n">assumption_rationale</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">exit_protocol</span><span class="o">.</span><span class="n">summary_lines</span><span class="p">()))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>causal study protocol: schema 1; 67439090fc4bcdb0
+target population: Adults discharged home from a participating hospital during the enrollment period
+eligibility: ['Age 18 years or older', 'Discharged alive', 'Discharged home from a participating hospital', 'Enrolled in the health plan at discharge']
+time zero: Hospital discharge, after baseline measurement and before first assignment
+treatment strategies: ['Offer navigation at the start of each 30-day period while enrolled', 'Offer no navigation at either decision']
+treatment versions: ['The declared navigation contacts at discharge and on day 31', 'Usual discharge support without navigation contacts']
+outcome: Plan exit for any reason, recorded at the end of each 30-day period
+horizon: 30 and 60 days after discharge
+intercurrent-event handling: ['Count death as plan exit (composite strategy)', 'Make no navigation decision after plan exit', 'Analyze each navigation offer regardless of completed contacts']
+interference unit: Individual patient
+assumption rationale: ['Recorded history covers the measured common causes of navigation, loss of tracking, and plan exit in each period', 'Version records support consistency at both navigation decisions', 'Reserved navigator capacity supports no interference between patients']
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> The first line gives the schema version and the fingerprint
+<code class="docutils literal notranslate"><span class="pre">67439090fc4bcdb0</span></code>. The other lines repeat each field. The code changes seven fields of the
+program protocol and keeps three.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>protocol field</p></th>
+<th class="head"><p>what this page writes, and why</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>target population, time zero, interference unit</p></td>
+<td><p>unchanged. Discharge aligns eligibility, the first offer, and follow-up</p></td>
+</tr>
+<tr class="row-odd"><td><p>eligibility</p></td>
+<td><p>adds enrollment in the health plan at discharge, because only an enrolled patient can exit</p></td>
+</tr>
+<tr class="row-even"><td><p>treatment strategies and versions</p></td>
+<td><p>“always” offers navigation at the start of each 30-day period while the patient stays enrolled. The second offer is on day 31</p></td>
+</tr>
+<tr class="row-odd"><td><p>outcome and horizon</p></td>
+<td><p>plan exit at the end of each 30-day period, read at 30 and 60 days</p></td>
+</tr>
+<tr class="row-even"><td><p>intercurrent-event handling</p></td>
+<td><p>death counts as plan exit, and no decision exists after exit</p></td>
+</tr>
+<tr class="row-odd"><td><p>assumption rationale</p></td>
+<td><p>the first entry names loss of tracking and plan exit in each period</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Three design choices have no protocol field. The <code class="docutils literal notranslate"><span class="pre">censoring=</span></code> role in the next step declares loss
+of tracking. The <code class="docutils literal notranslate"><span class="pre">cluster=</span></code> role declares the navigator teams, which are dependence, not
+interference. The typed estimand declares the plans and the horizons.</p>
+</section>
+<section id="step-5-design-and-identification">
+<h2>Step 5: design and identification<a class="headerlink" href="#step-5-design-and-identification" title="Link to this heading">#</a></h2>
+<p>The design places every column at its node. The <code class="docutils literal notranslate"><span class="pre">outcome=</span></code> role carries the event. One outcome
+column per time point declares an absorbing event. The <code class="docutils literal notranslate"><span class="pre">censoring=</span></code> role carries whether the plan
+could observe the patient in that period. A patient the plan lost track of is censored. A patient
+who left the plan had the event.</p>
+<p>The code keeps the treatment and history nodes in <code class="docutils literal notranslate"><span class="pre">navigation_nodes</span></code>, because every design on this
+page reuses them. <code class="docutils literal notranslate"><span class="pre">RegimeMean</span></code> asks for the cumulative risk under each plan. The
+<a class="reference internal" href="../user-guide/estimands.html"><span class="std std-doc">estimands guide</span></a> defines an estimand: the number the question asks
+for, written before any model is chosen.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cleverly</span><span class="w"> </span><span class="kn">import</span> <span class="n">CausalStudy</span><span class="p">,</span> <span class="n">LongitudinalTreatment</span><span class="p">,</span> <span class="n">RegimeMean</span>
+
+<span class="c1"># Every design on this page declares the same navigation offers and the same history.</span>
+<span class="n">navigation_nodes</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"treatment"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"navigation_p1"</span><span class="p">,</span> <span class="s2">"navigation_p2"</span><span class="p">),</span>
+    <span class="s2">"baseline"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"age"</span><span class="p">,</span> <span class="s2">"baseline_readiness"</span><span class="p">),</span>
+    <span class="s2">"time_varying"</span><span class="p">:</span> <span class="p">((),</span> <span class="p">(</span><span class="s2">"identified_needs"</span><span class="p">,)),</span>
+<span class="p">}</span>
+<span class="n">plans</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"always"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"never"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+<span class="n">levels_by_plan</span> <span class="o">=</span> <span class="n">RegimeMean</span><span class="p">(</span><span class="n">plans</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="s2">"never"</span><span class="p">,</span> <span class="n">horizons</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="n">exit_study</span> <span class="o">=</span> <span class="n">CausalStudy</span><span class="p">(</span>
+    <span class="n">exit_frame</span><span class="p">,</span>
+    <span class="n">design</span><span class="o">=</span><span class="n">LongitudinalTreatment</span><span class="p">(</span>
+        <span class="n">outcome</span><span class="o">=</span><span class="p">(</span><span class="s2">"plan_exit_p1"</span><span class="p">,</span> <span class="s2">"plan_exit_p2"</span><span class="p">),</span>
+        <span class="n">censoring</span><span class="o">=</span><span class="p">(</span><span class="s2">"tracked_p1"</span><span class="p">,</span> <span class="s2">"tracked_p2"</span><span class="p">),</span>
+        <span class="n">cluster</span><span class="o">=</span><span class="s2">"navigator_team"</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">navigation_nodes</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="n">protocol</span><span class="o">=</span><span class="n">exit_protocol</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">exit_effect</span> <span class="o">=</span> <span class="n">exit_study</span><span class="o">.</span><span class="n">identify</span><span class="p">(</span><span class="n">levels_by_plan</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">exit_effect</span><span class="o">.</span><span class="n">summary</span><span class="p">(</span><span class="n">protocol</span><span class="o">=</span><span class="s2">"fingerprint"</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>mean outcome under each declared regime
+identified by explicit-adjustment: sequential g-formula under the declared treatment regimen
+history at navigation_p1: ['age', 'baseline_readiness']
+history at navigation_p2: ['age', 'baseline_readiness', 'identified_needs', 'navigation_p1']
+required nuisances: ['sequential_outcome_regressions', 'treatment_and_censoring_mechanisms']
+assumptions:
+  - consistency: each observed history equals the potential history under its realized regimen
+  - no interference: one unit's potential history does not depend on other units' regimens
+  - sequential exchangeability given the recorded history at every node
+  - sequential positivity for treatment and remaining under observation
+causal study protocol: schema 1; 67439090fc4bcdb0
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> The first lines name the estimand and its identification, the
+sequential g-formula. The summary then prints the fingerprint of the stored protocol.</p>
+<p>The two <code class="docutils literal notranslate"><span class="pre">history</span> <span class="pre">at</span></code> lines give the history at each navigation node. Each line lists the
+covariates first and the earlier offers last. The second node adds <code class="docutils literal notranslate"><span class="pre">identified_needs</span></code>, which
+<code class="docutils literal notranslate"><span class="pre">time_varying=</span></code> places before that node, and the first offer.</p>
+<p>The required nuisances are the sequential outcome regressions and the treatment-and-censoring
+mechanisms. A nuisance is a model the estimate needs but the question does not ask about.
+<a class="reference internal" href="../technical-reference/point-treatment-tmle.html"><span class="std std-doc">Point-treatment TMLE</span></a> introduces the term.</p>
+<p>The four assumptions change shape for an event outcome.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>assumption</p></th>
+<th class="head"><p>what it becomes here</p></th>
+<th class="head"><p>can the data check it?</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>exchangeability</p></td>
+<td><p>sequential. At every node, navigation and remaining tracked are independent of the potential outcomes, given the recorded history</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-odd"><td><p>positivity</p></td>
+<td><p>sequential, and per horizon. A later horizon passes through every earlier node, so its cumulative product has more factors</p></td>
+<td><p>partly, through the support report</p></td>
+</tr>
+<tr class="row-even"><td><p>consistency</p></td>
+<td><p>each period uses the declared protocol version, and the recorded event is the event under that protocol</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-odd"><td><p>no interference</p></td>
+<td><p>one patient’s assignments do not change another patient’s protocol or outcome</p></td>
+<td><p>no</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Positivity means that every kind of patient has some chance of following each plan.
+<a class="reference internal" href="../user-guide/results-assessment.html#diagnostics"><span class="std std-ref">Diagnostics</span></a> describes what the support report
+can show about it.</p>
+</section>
+<section id="step-6-estimate-the-cumulative-risks">
+<h2>Step 6: estimate the cumulative risks<a class="headerlink" href="#step-6-estimate-the-cumulative-risks" title="Link to this heading">#</a></h2>
+<p>Every fit on this page uses the same parametric learners, fitted on all rows without
+cross-fitting.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>setting</p></th>
+<th class="head"><p>value</p></th>
+<th class="head"><p>what it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outcome_learner</span></code></p></td>
+<td><p>logistic regression</p></td>
+<td><p>fits the regression whose outcome is the recorded event</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pseudo_learner</span></code></p></td>
+<td><p>linear regression</p></td>
+<td><p>fits the intermediate regressions, whose outcome is a bounded prediction</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">treatment_learner</span></code></p></td>
+<td><p>logistic regression</p></td>
+<td><p>fits the probability of each navigation offer</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">censoring_learner</span></code></p></td>
+<td><p>logistic regression</p></td>
+<td><p>fits the probability of remaining tracked</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CrossFitting(enabled=False)</span></code></p></td>
+<td><p>in-sample</p></td>
+<td><p>fits each nuisance on all rows</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Runtime(random_state=41,</span> <span class="pre">n_jobs=1)</span></code></p></td>
+<td><p>fixed seed, one process</p></td>
+<td><p>makes the fit reproducible</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Parametric GLM learners satisfy the Donsker condition. That condition limits how flexible a
+learner can be when it predicts the rows it was fitted on. The in-sample fits therefore keep
+influence-curve inference valid under the
+<a class="reference internal" href="../technical-reference/cv-tmle.html#what-this-solves"><span class="std std-ref">remaining conditions</span></a>. Cross-fitting, where
+each row’s prediction comes from models fit without that row, is the alternative for flexible
+learners.</p>
+<p>Targeting then updates each regression. The clever covariate uses the inverse of the cumulative
+product of the probabilities of following the plan and staying tracked through that node.
+<a class="reference internal" href="../technical-reference/longitudinal-tmle.html#the-algorithm-as-implemented"><span class="std std-ref">The longitudinal algorithm</span></a>
+defines that covariate; <a class="reference internal" href="../user-guide/methods-learners.html#targeting-and-bounds"><span class="std std-ref">targeting and bounds</span></a>
+gives the configuration options.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cleverly</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrossFitting</span><span class="p">,</span> <span class="n">ModelSpec</span><span class="p">,</span> <span class="n">Runtime</span><span class="p">,</span> <span class="n">TMLEMethod</span>
+
+<span class="n">sequential</span> <span class="o">=</span> <span class="n">TMLEMethod</span><span class="p">(</span>
+    <span class="n">models</span><span class="o">=</span><span class="n">ModelSpec</span><span class="p">(</span>
+        <span class="n">outcome_learner</span><span class="o">=</span><span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">41</span><span class="p">),</span>
+        <span class="n">pseudo_learner</span><span class="o">=</span><span class="n">LinearRegression</span><span class="p">(),</span>
+        <span class="n">treatment_learner</span><span class="o">=</span><span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">41</span><span class="p">),</span>
+        <span class="n">censoring_learner</span><span class="o">=</span><span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">41</span><span class="p">),</span>
+    <span class="p">),</span>
+    <span class="n">cross_fitting</span><span class="o">=</span><span class="n">CrossFitting</span><span class="p">(</span><span class="n">enabled</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+    <span class="n">runtime</span><span class="o">=</span><span class="n">Runtime</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">41</span><span class="p">,</span> <span class="n">n_jobs</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="n">exit_result</span> <span class="o">=</span> <span class="n">exit_effect</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="n">sequential</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">exit_result</span><span class="o">.</span><span class="n">summary</span><span class="p">(</span><span class="n">protocol</span><span class="o">=</span><span class="s2">"fingerprint"</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Longitudinal TMLE (2 time points, n = 4000)
+
+parameter                   estimate  std. error  95% CI            p-value
+--------------------------  --------  ----------  ----------------  -------
+risk_regimen[always @ t=1]  0.1526    0.0086      [0.1357, 0.1695]  &lt;1e-4  
+risk_regimen[always @ t=2]  0.3278    0.0135      [0.3013, 0.3544]  &lt;1e-4  
+risk_regimen[never @ t=1]   0.2673    0.0112      [0.2453, 0.2894]  &lt;1e-4  
+risk_regimen[never @ t=2]   0.4854    0.0180      [0.4500, 0.5207]  &lt;1e-4  
+
+  time points: 2
+  outcome: survival, event indicator at plan_exit_p1, plan_exit_p2
+  horizons reported: t = 1, 2
+  outcome family: binomial
+  regimens: always=(1/1), never=(0/0)
+  cross-fitting: none -- nuisances fitted in sample
+  g_bounds: fixed [0.01, 1] on each cumulative treatment-and-censoring probability (package default; R ltmle-compatible heuristic -- inspect truncation diagnostics)
+  confidence level: 95%
+  random_state: 41
+  causal estimand: mean outcome under each declared regime
+  identification: explicit-adjustment; sequential g-formula under the declared treatment regimen
+  required nuisances: sequential_outcome_regressions, treatment_and_censoring_mechanisms
+  identification assumptions: consistency: each observed history equals the potential history under its realized regimen; no interference: one unit's potential history does not depend on other units' regimens; sequential exchangeability given the recorded history at every node; sequential positivity for treatment and remaining under observation
+  causal study protocol: schema 1; 67439090fc4bcdb0
+  clusters = 200 (navigator_team, cluster-robust variance)
+  data 0bbe7c1365fa0af5 | folds 4dc224c385945072 | cleverly 0.1.2 | 2026-10-02T10:38:57+00:00
+  always: 1007 of 4000 units followed it throughout; max weight 22.2, effective n 833; max truncated share 0.0% at t=1
+  never: 608 of 4000 units followed it throughout; max weight 27.4, effective n 473; max truncated share 0.0% at t=1
+
+  simultaneous 95% bands (multiplier bootstrap, critical value 2.424 vs 1.960 pointwise):
+    risk_regimen[always @ t=1]  [0.1318, 0.1735]
+    risk_regimen[always @ t=2]  [0.2950, 0.3607]
+    risk_regimen[never @ t=1]  [0.2401, 0.2946]
+    risk_regimen[never @ t=2]  [0.4417, 0.5291]
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> The table has one row per plan per horizon.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>plan</p></th>
+<th class="head"><p>risk by 30 days</p></th>
+<th class="head"><p>risk by 60 days</p></th>
+<th class="head"><p>population value at 60 days</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>always</p></td>
+<td><p>0.1526</p></td>
+<td><p>0.3278</p></td>
+<td><p>0.3172</p></td>
+</tr>
+<tr class="row-odd"><td><p>never</p></td>
+<td><p>0.2673</p></td>
+<td><p>0.4854</p></td>
+<td><p>0.4552</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The summary below the table is long. These lines matter most for this fit.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>summary line</p></th>
+<th class="head"><p>what it says</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">horizons</span> <span class="pre">reported:</span> <span class="pre">t</span> <span class="pre">=</span> <span class="pre">1,</span> <span class="pre">2</span></code></p></td>
+<td><p>the horizons. Each one is a time point of the fit</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">regimens:</span> <span class="pre">always=(1/1),</span> <span class="pre">never=(0/0)</span></code></p></td>
+<td><p>the arm each plan assigns at the two nodes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cross-fitting:</span> <span class="pre">none</span></code></p></td>
+<td><p>the in-sample construction</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">g_bounds:</span> <span class="pre">fixed</span> <span class="pre">[0.01,</span> <span class="pre">1]</span></code></p></td>
+<td><p>the bound on each cumulative probability of following the plan and staying tracked</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">clusters</span> <span class="pre">=</span> <span class="pre">200</span></code></p></td>
+<td><p>the navigator teams, with a cluster-robust variance</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">always:</span> <span class="pre">1007</span> <span class="pre">of</span> <span class="pre">4000</span> <span class="pre">units</span> <span class="pre">followed</span> <span class="pre">it</span> <span class="pre">throughout</span></code></p></td>
+<td><p>the followers of each plan: 1007 for always and 608 for never. The largest weights are 22.2 and 27.4</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>A horizon is one of the fit’s own time points, not a day.</strong> Here time point 2 ends on day 60.
+The summary prints no <code class="docutils literal notranslate"><span class="pre">reference</span></code> line, because a <code class="docutils literal notranslate"><span class="pre">RegimeMean</span></code> fit reports no contrast. Step 7
+computes the always-minus-never contrasts from this fit.</p>
+<p>The simultaneous bands are built to hold all four parameters at once with 95% probability. Their
+critical value is 2.424 against 1.960, so they are wider than the pointwise intervals.</p>
+<p>The generator includes a nonlinear second-period hazard. These compact learners are therefore not a
+claim that each nuisance regression is correctly specified.</p>
+</section>
+<section id="step-7-the-retention-curve-and-the-plan-difference">
+<h2>Step 7: the retention curve and the plan difference<a class="headerlink" href="#step-7-the-retention-curve-and-the-plan-difference" title="Link to this heading">#</a></h2>
+<p>A retention team reads the share still enrolled, not the share that left. The code reads the same
+fit on the survival scale.</p>
+<p>The code then compares the plans at each horizon with the delta method. That method uses the
+influence curves the fit already holds, which the
+<a class="reference internal" href="../technical-reference/inference.html"><span class="std std-doc">inference entry</span></a> defines.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">survival_curve</span> <span class="o">=</span> <span class="n">exit_result</span><span class="o">.</span><span class="n">curve</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="s2">"survival"</span><span class="p">)</span>
+<span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"estimand"</span><span class="p">,</span> <span class="s2">"parameter"</span><span class="p">,</span> <span class="s2">"time"</span><span class="p">,</span> <span class="s2">"psi"</span><span class="p">,</span> <span class="s2">"ci_lower"</span><span class="p">,</span> <span class="s2">"ci_upper"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">survival_curve</span><span class="p">[</span><span class="n">columns</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">difference</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Delta-method difference of two estimates that one fit already holds."""</span>
+    <span class="k">return</span> <span class="n">result</span><span class="o">.</span><span class="n">contrast</span><span class="p">(</span><span class="k">lambda</span> <span class="n">psi</span><span class="p">:</span> <span class="n">psi</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">psi</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">first</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">second</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="n">exit_differences</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">horizon</span><span class="p">:</span> <span class="n">difference</span><span class="p">(</span>
+        <span class="n">exit_result</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"risk_regimen[always @ t=</span><span class="si">{</span><span class="n">horizon</span><span class="si">}</span><span class="s2">]"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"risk_regimen[never @ t=</span><span class="si">{</span><span class="n">horizon</span><span class="si">}</span><span class="s2">]"</span>
+    <span class="p">)</span>
+    <span class="k">for</span> <span class="n">horizon</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"always minus never, cumulative risk of plan exit:"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">horizon</span><span class="p">,</span> <span class="n">estimate</span> <span class="ow">in</span> <span class="n">exit_differences</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="n">estimate</span><span class="o">.</span><span class="n">ci</span>
+    <span class="n">population</span> <span class="o">=</span> <span class="n">exit_truth</span><span class="p">[</span><span class="sa">f</span><span class="s2">"ate_regimen[always vs never @ t=</span><span class="si">{</span><span class="n">horizon</span><span class="si">}</span><span class="s2">]"</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"  t=</span><span class="si">{</span><span class="n">horizon</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">estimate</span><span class="o">.</span><span class="n">psi</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">  SE=</span><span class="si">{</span><span class="n">estimate</span><span class="o">.</span><span class="n">std_error</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">  "</span>
+        <span class="sa">f</span><span class="s2">"CI=(</span><span class="si">{</span><span class="n">low</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">high</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">)  population </span><span class="si">{</span><span class="n">population</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                      estimand                  parameter  time    psi  ci_lower  ci_upper
+survival_regimen[always @ t=1] risk_regimen[always @ t=1]     1 0.8474    0.8305    0.8643
+survival_regimen[always @ t=2] risk_regimen[always @ t=2]     2 0.6722    0.6456    0.6987
+ survival_regimen[never @ t=1]  risk_regimen[never @ t=1]     1 0.7327    0.7106    0.7547
+ survival_regimen[never @ t=2]  risk_regimen[never @ t=2]     2 0.5146    0.4793    0.5500
+
+always minus never, cumulative risk of plan exit:
+  t=1: -0.1147  SE=0.0140  CI=(-0.1423, -0.0872)  population -0.1082
+  t=2: -0.1576  SE=0.0227  CI=(-0.2020, -0.1131)  population -0.1380
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> <code class="docutils literal notranslate"><span class="pre">curve()</span></code> returns one row per plan per horizon, with a <code class="docutils literal notranslate"><span class="pre">time</span></code>
+column. On the survival scale a level row reports one minus the risk, <span class="math notranslate nohighlight">\(1 - F\)</span>, and its interval
+bounds swap. For example, the always plan keeps 0.6722 of patients enrolled at 60 days, with the
+interval (0.6456, 0.6987). The <code class="docutils literal notranslate"><span class="pre">estimand</span></code> column names the survival quantity, and the <code class="docutils literal notranslate"><span class="pre">parameter</span></code>
+column names the risk estimate behind it.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>horizon</p></th>
+<th class="head"><p>always minus never</p></th>
+<th class="head"><p>95% interval</p></th>
+<th class="head"><p>population value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>30 days</p></td>
+<td><p>-0.1147</p></td>
+<td><p>(-0.1423, -0.0872)</p></td>
+<td><p>-0.1082</p></td>
+</tr>
+<tr class="row-odd"><td><p>60 days</p></td>
+<td><p>-0.1576</p></td>
+<td><p>(-0.2020, -0.1131)</p></td>
+<td><p>-0.1380</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>On this draw both risk differences are negative, and the 60-day reduction is larger. Under the
+always plan, more of the population would remain enrolled at both horizons. The population values
+have the same pattern, and each interval contains its population value. That is one draw, not a
+coverage result.</p>
+<p><code class="docutils literal notranslate"><span class="pre">difference()</span></code> gives the same estimate and standard error as a separate <code class="docutils literal notranslate"><span class="pre">RegimeContrast</span></code> fit,
+without a second backward recursion. The semantic test for this page checks that equality.</p>
+</section>
+<section id="step-8-two-competing-clinical-events-with-disenrollment-as-censoring">
+<h2>Step 8: two competing clinical events, with disenrollment as censoring<a class="headerlink" href="#step-8-two-competing-clinical-events-with-disenrollment-as-censoring" title="Link to this heading">#</a></h2>
+<p>A patient can be readmitted, or can die before readmission. Either event ends the patient’s time at
+risk for the other. The two causes are mutually exclusive and absorbing.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>cause</p></th>
+<th class="head"><p>what it is</p></th>
+<th class="head"><p>can the program move it?</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>readmission</p></td>
+<td><p>the first unplanned readmission after discharge</p></td>
+<td><p>possibly. Navigation can change access and adherence</p></td>
+</tr>
+<tr class="row-odd"><td><p>death</p></td>
+<td><p>death before a recorded readmission</p></td>
+<td><p>possibly. Any claim needs a plausible pathway and the same identification review</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A patient can also leave the plan. The plan then receives no later claims, so it cannot record a
+readmission after that date. Disenrollment is therefore censoring, not a competing event. A
+readmission can still happen after it.</p>
+<p>This step draws a separate synthetic law with its own patients. A mapping of cause to one indicator
+column per time point declares competing risks. The <code class="docutils literal notranslate"><span class="pre">censoring=</span></code> role declares enrollment in each
+period, and the design reuses <code class="docutils literal notranslate"><span class="pre">navigation_nodes</span></code>. The code copies the protocol and prints only the
+fields it replaces.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cleverly.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_longitudinal_competing</span>
+
+<span class="n">event_frame</span><span class="p">,</span> <span class="n">event_truth</span> <span class="o">=</span> <span class="n">make_longitudinal_competing</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">4_000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">53</span><span class="p">,</span> <span class="n">censoring</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">event_frame</span> <span class="o">=</span> <span class="n">event_frame</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span>
+    <span class="n">columns</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"W1"</span><span class="p">:</span> <span class="s2">"age"</span><span class="p">,</span>
+        <span class="s2">"W2"</span><span class="p">:</span> <span class="s2">"baseline_readiness"</span><span class="p">,</span>
+        <span class="s2">"A1"</span><span class="p">:</span> <span class="s2">"navigation_p1"</span><span class="p">,</span>
+        <span class="s2">"C1"</span><span class="p">:</span> <span class="s2">"enrolled_p1"</span><span class="p">,</span>
+        <span class="s2">"L2"</span><span class="p">:</span> <span class="s2">"identified_needs"</span><span class="p">,</span>
+        <span class="s2">"A2"</span><span class="p">:</span> <span class="s2">"navigation_p2"</span><span class="p">,</span>
+        <span class="s2">"C2"</span><span class="p">:</span> <span class="s2">"enrolled_p2"</span><span class="p">,</span>
+        <span class="s2">"D1"</span><span class="p">:</span> <span class="s2">"death_p1"</span><span class="p">,</span>
+        <span class="s2">"D2"</span><span class="p">:</span> <span class="s2">"death_p2"</span><span class="p">,</span>
+        <span class="s2">"R1"</span><span class="p">:</span> <span class="s2">"readmission_p1"</span><span class="p">,</span>
+        <span class="s2">"R2"</span><span class="p">:</span> <span class="s2">"readmission_p2"</span><span class="p">,</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="n">event_protocol</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span>
+    <span class="n">exit_protocol</span><span class="p">,</span>
+    <span class="n">treatment_strategies</span><span class="o">=</span><span class="p">(</span>
+        <span class="s2">"Offer navigation at the start of each 30-day period until readmission or death"</span><span class="p">,</span>
+        <span class="n">exit_protocol</span><span class="o">.</span><span class="n">treatment_strategies</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+    <span class="p">),</span>
+    <span class="n">outcome</span><span class="o">=</span><span class="p">(</span>
+        <span class="s2">"First unplanned readmission, and death before a recorded readmission, "</span>
+        <span class="s2">"recorded at the end of each 30-day period"</span>
+    <span class="p">),</span>
+    <span class="n">intercurrent_event_handling</span><span class="o">=</span><span class="p">(</span>
+        <span class="s2">"Treat death before readmission as a competing event that stays in the history"</span><span class="p">,</span>
+        <span class="s2">"Treat disenrollment before readmission or death as censoring, so the target is the "</span>
+        <span class="s2">"incidence had every patient stayed enrolled (hypothetical strategy)"</span><span class="p">,</span>
+        <span class="s2">"Make no navigation decision after either event"</span><span class="p">,</span>
+        <span class="n">exit_protocol</span><span class="o">.</span><span class="n">intercurrent_event_handling</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+    <span class="p">),</span>
+    <span class="n">assumption_rationale</span><span class="o">=</span><span class="p">(</span>
+        <span class="s2">"Recorded history covers the measured common causes of navigation, disenrollment, "</span>
+        <span class="s2">"readmission, and death in each period"</span><span class="p">,</span>
+        <span class="o">*</span><span class="n">exit_protocol</span><span class="o">.</span><span class="n">assumption_rationale</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+<span class="n">event_study</span> <span class="o">=</span> <span class="n">CausalStudy</span><span class="p">(</span>
+    <span class="n">event_frame</span><span class="p">,</span>
+    <span class="n">design</span><span class="o">=</span><span class="n">LongitudinalTreatment</span><span class="p">(</span>
+        <span class="n">outcome</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"readmission"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"readmission_p1"</span><span class="p">,</span> <span class="s2">"readmission_p2"</span><span class="p">),</span>
+            <span class="s2">"death"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"death_p1"</span><span class="p">,</span> <span class="s2">"death_p2"</span><span class="p">),</span>
+        <span class="p">},</span>
+        <span class="n">censoring</span><span class="o">=</span><span class="p">(</span><span class="s2">"enrolled_p1"</span><span class="p">,</span> <span class="s2">"enrolled_p2"</span><span class="p">),</span>
+        <span class="o">**</span><span class="n">navigation_nodes</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="n">protocol</span><span class="o">=</span><span class="n">event_protocol</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">event_effect</span> <span class="o">=</span> <span class="n">event_study</span><span class="o">.</span><span class="n">identify</span><span class="p">(</span><span class="n">levels_by_plan</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"rows and columns:"</span><span class="p">,</span> <span class="n">event_frame</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"disenrolled in period 1:   "</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">event_frame</span><span class="p">[</span><span class="s2">"enrolled_p1"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"readmitted in period 1:    "</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">event_frame</span><span class="p">[</span><span class="s2">"readmission_p1"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"died in period 1:          "</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">event_frame</span><span class="p">[</span><span class="s2">"death_p1"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"at risk entering period 2: "</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">event_frame</span><span class="p">[</span><span class="s2">"navigation_p2"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"disenrolled in period 2:   "</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">event_frame</span><span class="p">[</span><span class="s2">"enrolled_p2"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">event_effect</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()[:</span><span class="mi">2</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"causal study protocol:"</span><span class="p">,</span> <span class="n">event_protocol</span><span class="o">.</span><span class="n">fingerprint</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="p">(</span>
+    <span class="s2">"treatment_strategies"</span><span class="p">,</span>
+    <span class="s2">"outcome"</span><span class="p">,</span>
+    <span class="s2">"intercurrent_event_handling"</span><span class="p">,</span>
+    <span class="s2">"assumption_rationale"</span><span class="p">,</span>
+<span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">field</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">getattr</span><span class="p">(</span><span class="n">event_protocol</span><span class="p">,</span><span class="w"> </span><span class="n">field</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"known values of the synthetic law, cumulative incidence of death:"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"cif_regimen[never, death @ t=2]"</span><span class="p">,</span> <span class="s2">"cif_regimen[always, death @ t=2]"</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">key</span><span class="si">:</span><span class="s2">34s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">event_truth</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>rows and columns: (4000, 11)
+disenrolled in period 1:    451
+readmitted in period 1:     457
+died in period 1:           253
+at risk entering period 2:  2839
+disenrolled in period 2:    233
+
+mean outcome under each declared regime
+identified by explicit-adjustment: sequential g-formula under the declared treatment regimen
+
+causal study protocol: 9b9cb1dda3683cf0
+treatment_strategies: ('Offer navigation at the start of each 30-day period until readmission or death', 'Offer no navigation at either decision')
+outcome: First unplanned readmission, and death before a recorded readmission, recorded at the end of each 30-day period
+intercurrent_event_handling: ('Treat death before readmission as a competing event that stays in the history', 'Treat disenrollment before readmission or death as censoring, so the target is the incidence had every patient stayed enrolled (hypothetical strategy)', 'Make no navigation decision after either event', 'Analyze each navigation offer regardless of completed contacts')
+assumption_rationale: ('Recorded history covers the measured common causes of navigation, disenrollment, readmission, and death in each period', 'Version records support consistency at both navigation decisions', 'Reserved navigator capacity supports no interference between patients')
+
+known values of the synthetic law, cumulative incidence of death:
+  cif_regimen[never, death @ t=2]    0.2109
+  cif_regimen[always, death @ t=2]   0.0705
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> The counts show the ways to leave the first risk set.
+In period 1, 451 patients left the plan, 457 were readmitted, and 253 died. That leaves 2839 patients at risk
+entering period 2. Of these, 233 left the plan in period 2.</p>
+<p>The identification is the same sequential g-formula. The protocol now has the fingerprint
+<code class="docutils literal notranslate"><span class="pre">9b9cb1dda3683cf0</span></code>. Four fields changed: the treatment strategies, the outcome, the
+intercurrent-event handling, and the assumption rationale.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>event after time zero</p></th>
+<th class="head"><p>the protocol’s rule</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>death before readmission</p></td>
+<td><p>a competing event that stays in the history</p></td>
+</tr>
+<tr class="row-odd"><td><p>disenrollment before readmission or death</p></td>
+<td><p>censoring. The target is the incidence had every patient stayed enrolled</p></td>
+</tr>
+<tr class="row-even"><td><p>readmission or death</p></td>
+<td><p>no later navigation decision</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The hypothetical target of continued enrollment needs the two assumptions of Step 5, now for disenrollment.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>assumption</p></th>
+<th class="head"><p>what it says here</p></th>
+<th class="head"><p>can the data check it?</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>independent censoring</p></td>
+<td><p>given the recorded history, leaving the plan in a period is independent of the later readmission and death risks</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-odd"><td><p>positivity for staying enrolled</p></td>
+<td><p>every kind of patient on each plan has some chance of staying enrolled through each period</p></td>
+<td><p>partly, through the support report</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The generator is <code class="docutils literal notranslate"><span class="pre">make_longitudinal_competing</span></code>. It has no cluster option, so this study declares no
+navigator teams. In this synthetic law, 60-day death risk is 21% under no navigation and 7% under
+navigation at both periods.</p>
+<p>Steps 2 and 8 use two separate synthetic laws. The competing law reuses the event hazards of the
+plan-exit law, and it then draws which cause occurred. Its readmission and death incidences
+therefore add up to the plan-exit risk of Step 2. In a real plan, readmission does not end
+enrollment, so the two outcomes differ.</p>
+</section>
+<section id="step-9-estimate-the-cause-specific-incidences">
+<h2>Step 9: estimate the cause-specific incidences<a class="headerlink" href="#step-9-estimate-the-cause-specific-incidences" title="Link to this heading">#</a></h2>
+<p>The fit reuses the method from Step 6. It reports one cumulative incidence per plan, per cause, per
+horizon. The first table puts each estimate beside its population value. Its <code class="docutils literal notranslate"><span class="pre">distance_in_se</span></code>
+column is the gap between the two, in standard errors. The code then compares the plans for each
+cause and sums the causes. Event-free survival is one minus that sum, so the code computes it from
+the sum.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">norm</span>
+
+<span class="n">event_levels</span> <span class="o">=</span> <span class="n">event_effect</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="n">sequential</span><span class="p">)</span>
+
+<span class="c1"># The generator names readmission "relapse", so its truth keys use that word.</span>
+<span class="n">generator_cause</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"readmission"</span><span class="p">:</span> <span class="s2">"relapse"</span><span class="p">,</span> <span class="s2">"death"</span><span class="p">:</span> <span class="s2">"death"</span><span class="p">}</span>
+<span class="n">level_columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"estimand"</span><span class="p">,</span> <span class="s2">"psi"</span><span class="p">,</span> <span class="s2">"std_err"</span><span class="p">,</span> <span class="s2">"ci_lower"</span><span class="p">,</span> <span class="s2">"ci_upper"</span><span class="p">]</span>
+<span class="n">level_table</span> <span class="o">=</span> <span class="n">event_levels</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()[</span><span class="n">level_columns</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">level_table</span><span class="p">[</span><span class="s2">"population"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">event_truth</span><span class="p">[</span><span class="n">name</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"readmission"</span><span class="p">,</span> <span class="s2">"relapse"</span><span class="p">)]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">level_table</span><span class="p">[</span><span class="s2">"estimand"</span><span class="p">]</span>
+<span class="p">]</span>
+<span class="n">level_table</span><span class="p">[</span><span class="s2">"distance_in_se"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">level_table</span><span class="p">[</span><span class="s2">"psi"</span><span class="p">]</span> <span class="o">-</span> <span class="n">level_table</span><span class="p">[</span><span class="s2">"population"</span><span class="p">])</span> <span class="o">/</span> <span class="n">level_table</span><span class="p">[</span>
+    <span class="s2">"std_err"</span>
+<span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">level_table</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">({</span><span class="s2">"distance_in_se"</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="n">event_differences</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"always minus never, cause-specific cumulative incidence:"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">cause</span><span class="p">,</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">generator_cause</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="k">for</span> <span class="n">horizon</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+        <span class="n">estimate</span> <span class="o">=</span> <span class="n">difference</span><span class="p">(</span>
+            <span class="n">event_levels</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"cif_regimen[always, </span><span class="si">{</span><span class="n">cause</span><span class="si">}</span><span class="s2"> @ t=</span><span class="si">{</span><span class="n">horizon</span><span class="si">}</span><span class="s2">]"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"cif_regimen[never, </span><span class="si">{</span><span class="n">cause</span><span class="si">}</span><span class="s2"> @ t=</span><span class="si">{</span><span class="n">horizon</span><span class="si">}</span><span class="s2">]"</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">event_differences</span><span class="p">[</span><span class="n">cause</span><span class="p">,</span> <span class="n">horizon</span><span class="p">]</span> <span class="o">=</span> <span class="n">estimate</span>
+        <span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="n">estimate</span><span class="o">.</span><span class="n">ci</span>
+        <span class="n">population</span> <span class="o">=</span> <span class="n">event_truth</span><span class="p">[</span><span class="sa">f</span><span class="s2">"ate_regimen[always vs never, </span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2"> @ t=</span><span class="si">{</span><span class="n">horizon</span><span class="si">}</span><span class="s2">]"</span><span class="p">]</span>
+        <span class="n">distance</span> <span class="o">=</span> <span class="p">(</span><span class="n">estimate</span><span class="o">.</span><span class="n">psi</span> <span class="o">-</span> <span class="n">population</span><span class="p">)</span> <span class="o">/</span> <span class="n">estimate</span><span class="o">.</span><span class="n">std_error</span>
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">cause</span><span class="si">:</span><span class="s2">11s</span><span class="si">}</span><span class="s2"> t=</span><span class="si">{</span><span class="n">horizon</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">estimate</span><span class="o">.</span><span class="n">psi</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">  SE=</span><span class="si">{</span><span class="n">estimate</span><span class="o">.</span><span class="n">std_error</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">  "</span>
+            <span class="sa">f</span><span class="s2">"CI=(</span><span class="si">{</span><span class="n">low</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">high</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">)  population </span><span class="si">{</span><span class="n">population</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">  "</span>
+            <span class="sa">f</span><span class="s2">"distance </span><span class="si">{</span><span class="n">distance</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> SE"</span>
+        <span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="n">incidence_totals</span> <span class="o">=</span> <span class="n">event_levels</span><span class="o">.</span><span class="n">incidence_total</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">incidence_totals</span><span class="p">[[</span><span class="s2">"regimen"</span><span class="p">,</span> <span class="s2">"time"</span><span class="p">,</span> <span class="s2">"total"</span><span class="p">,</span> <span class="s2">"std_err"</span><span class="p">,</span> <span class="s2">"excess"</span><span class="p">]]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="c1"># Event-free survival is one minus the sum of the causes, with the same standard error.</span>
+<span class="n">critical</span> <span class="o">=</span> <span class="n">norm</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.975</span><span class="p">)</span>
+<span class="n">event_free</span> <span class="o">=</span> <span class="n">incidence_totals</span><span class="p">[[</span><span class="s2">"regimen"</span><span class="p">,</span> <span class="s2">"time"</span><span class="p">]]</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span>
+    <span class="n">event_free</span><span class="o">=</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">incidence_totals</span><span class="p">[</span><span class="s2">"total"</span><span class="p">],</span> <span class="n">std_err</span><span class="o">=</span><span class="n">incidence_totals</span><span class="p">[</span><span class="s2">"std_err"</span><span class="p">]</span>
+<span class="p">)</span>
+<span class="n">event_free</span><span class="p">[</span><span class="s2">"ci_lower"</span><span class="p">]</span> <span class="o">=</span> <span class="n">event_free</span><span class="p">[</span><span class="s2">"event_free"</span><span class="p">]</span> <span class="o">-</span> <span class="n">critical</span> <span class="o">*</span> <span class="n">event_free</span><span class="p">[</span><span class="s2">"std_err"</span><span class="p">]</span>
+<span class="n">event_free</span><span class="p">[</span><span class="s2">"ci_upper"</span><span class="p">]</span> <span class="o">=</span> <span class="n">event_free</span><span class="p">[</span><span class="s2">"event_free"</span><span class="p">]</span> <span class="o">+</span> <span class="n">critical</span> <span class="o">*</span> <span class="n">event_free</span><span class="p">[</span><span class="s2">"std_err"</span><span class="p">]</span>
+<span class="n">event_free</span><span class="p">[</span><span class="s2">"population"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="mf">1.0</span>
+    <span class="o">-</span> <span class="n">event_truth</span><span class="p">[</span><span class="sa">f</span><span class="s2">"cif_regimen[</span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">regimen</span><span class="si">}</span><span class="s2">, relapse @ t=</span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">time</span><span class="si">}</span><span class="s2">]"</span><span class="p">]</span>
+    <span class="o">-</span> <span class="n">event_truth</span><span class="p">[</span><span class="sa">f</span><span class="s2">"cif_regimen[</span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">regimen</span><span class="si">}</span><span class="s2">, death @ t=</span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">time</span><span class="si">}</span><span class="s2">]"</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">event_free</span><span class="o">.</span><span class="n">itertuples</span><span class="p">()</span>
+<span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"event-free survival, one minus the incidence total:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">event_free</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                              estimand    psi  std_err  ci_lower  ci_upper  population  distance_in_se
+cif_regimen[always, readmission @ t=1] 0.1192   0.0076    0.1042    0.1341      0.1187             0.1
+cif_regimen[always, readmission @ t=2] 0.2508   0.0116    0.2281    0.2735      0.2467             0.4
+      cif_regimen[always, death @ t=1] 0.0303   0.0042    0.0220    0.0385      0.0310            -0.2
+      cif_regimen[always, death @ t=2] 0.0722   0.0070    0.0585    0.0859      0.0705             0.3
+ cif_regimen[never, readmission @ t=1] 0.1364   0.0084    0.1200    0.1529      0.1452            -1.0
+ cif_regimen[never, readmission @ t=2] 0.2285   0.0141    0.2008    0.2561      0.2443            -1.1
+       cif_regimen[never, death @ t=1] 0.1113   0.0076    0.0965    0.1262      0.1127            -0.2
+       cif_regimen[never, death @ t=2] 0.2098   0.0140    0.1824    0.2373      0.2109            -0.1
+
+always minus never, cause-specific cumulative incidence:
+  readmission t=1: -0.0172  SE=0.0113  CI=(-0.0393, 0.0048)  population -0.0265  distance 0.8 SE
+  readmission t=2: 0.0223  SE=0.0181  CI=(-0.0132, 0.0578)  population 0.0024  distance 1.1 SE
+  death       t=1: -0.0811  SE=0.0087  CI=(-0.0980, -0.0641)  population -0.0817  distance 0.1 SE
+  death       t=2: -0.1376  SE=0.0156  CI=(-0.1682, -0.1070)  population -0.1404  distance 0.2 SE
+
+  regimen  time   total  std_err  excess
+0  always     1  0.1494   0.0085     0.0
+1  always     2  0.3230   0.0126     0.0
+2   never     1  0.2478   0.0103     0.0
+3   never     2  0.4383   0.0167     0.0
+
+event-free survival, one minus the incidence total:
+regimen  time  event_free  std_err  ci_lower  ci_upper  population
+ always     1      0.8506   0.0085    0.8339    0.8672      0.8503
+ always     2      0.6770   0.0126    0.6523    0.7017      0.6828
+  never     1      0.7522   0.0103    0.7320    0.7725      0.7421
+  never     2      0.5617   0.0167    0.5290    0.5944      0.5448
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> Read the differences first.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>cause</p></th>
+<th class="head"><p>30 days</p></th>
+<th class="head"><p>60 days</p></th>
+<th class="head"><p>population values</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>readmission</p></td>
+<td><p>-0.0172</p></td>
+<td><p>0.0223</p></td>
+<td><p>-0.0265 and 0.0024</p></td>
+</tr>
+<tr class="row-odd"><td><p>death</p></td>
+<td><p>-0.0811</p></td>
+<td><p>-0.1376</p></td>
+<td><p>-0.0817 and -0.1404</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>On this draw the readmission difference is negative at 30 days and positive at 60 days. The
+population readmission difference also crosses zero between the two horizons. The death difference
+is negative at both horizons, and the reduction is larger at 60 days.</p>
+<p>Each of the 12 intervals contains its population value on this draw. The largest distance is 1.1
+standard errors. Over the 800 draws of the review probe in the trust section, the 12 intervals
+missed 0.64 times per draw. Twelve intervals that each cover 95% of draws miss 0.60 times per draw
+on average.</p>
+<p>The page’s treatment and disenrollment learners have the form of the law’s mechanisms: logistic
+models with main terms of the recorded history. The outcome regressions do not match the law,
+which multiplies an event hazard by a cause share and has a <code class="docutils literal notranslate"><span class="pre">tanh</span></code> term. TMLE is then consistent
+although the outcome regressions are misspecified. The
+<a class="reference internal" href="../technical-reference/method-evidence/ordinary-competing-risk-longitudinal-tmle.html"><span class="std std-doc">competing-risk study</span></a>
+measures that property with the true mechanism supplied. No competing-risk study cell fits a correct
+mechanism from data, as this page does. The survival calibration cell in the trust section does, on
+another law.</p>
+<p>Navigation lowers death risk in this law, so more navigated patients remain at risk of readmission.
+The readmission difference therefore includes a pathway through death. It is not a negative
+control.</p>
+<p>The two laws share their event hazards. The 60-day plan-exit difference of Step 2, -0.1380,
+therefore equals the death difference, -0.1404, plus the readmission difference, 0.0024. In these
+laws, the plan-exit risk of Steps 6 and 7 falls because fewer patients die.</p>
+<p><code class="docutils literal notranslate"><span class="pre">incidence_total()</span></code> sums the causes per plan per horizon. It does not renormalize them, because
+each cause solves its own score equation. At 60 days the totals are 0.3230 for always and 0.4383
+for never. The <code class="docutils literal notranslate"><span class="pre">excess</span></code> column is how far a total rises above one, and it is 0.0 in every row.</p>
+<p>Event-free survival is one minus that <strong>sum</strong>, with the same standard error. One minus one cause’s
+incidence is not event-free survival. At 60 days, event-free survival is 0.6770 under always and
+0.5617 under never. Each event-free interval contains its population value on this draw.</p>
+</section>
+<section id="step-10-the-failure-mode-coding-death-as-censoring">
+<h2>Step 10: the failure mode, coding death as censoring<a class="headerlink" href="#step-10-the-failure-mode-coding-death-as-censoring" title="Link to this heading">#</a></h2>
+<p>The estimates above are total effects in the sense of Young and colleagues (2020). Each readmission
+incidence counts every pathway from navigation, including the pathway through death.</p>
+<p>A common shortcut codes death as a censoring event. The fit then runs, but it targets a different
+estimand. The code builds a new censoring indicator, <span class="math notranslate nohighlight">\(K_k = C_k (1 - D_k)\)</span>. A patient stays in the
+readmission risk set only while enrolled and alive. The code then fits the shortcut and writes the
+protocol it implies.</p>
+<p>The generator returns no value for the estimand of the shortcut. The code therefore writes that
+value as a constant. The review probe of the trust section computes it by quadrature from the
+generator’s structural equations.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># A patient leaves the readmission risk set at disenrollment or at death, whichever is first:</span>
+<span class="c1"># the new censoring indicator is K_k = C_k (1 - D_k).</span>
+<span class="n">kept_p1</span> <span class="o">=</span> <span class="n">event_frame</span><span class="p">[</span><span class="s2">"enrolled_p1"</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">event_frame</span><span class="p">[</span><span class="s2">"death_p1"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+<span class="n">through_p1</span> <span class="o">=</span> <span class="n">kept_p1</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">event_frame</span><span class="p">[</span><span class="s2">"readmission_p1"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">kept_p2</span> <span class="o">=</span> <span class="p">(</span><span class="n">event_frame</span><span class="p">[</span><span class="s2">"enrolled_p2"</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">event_frame</span><span class="p">[</span><span class="s2">"death_p2"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)))</span><span class="o">.</span><span class="n">where</span><span class="p">(</span>
+    <span class="n">through_p1</span>
+<span class="p">)</span>
+<span class="n">death_as_censoring</span> <span class="o">=</span> <span class="n">event_frame</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span>
+    <span class="n">enrolled_alive_p1</span><span class="o">=</span><span class="n">kept_p1</span><span class="p">,</span>
+    <span class="n">enrolled_alive_p2</span><span class="o">=</span><span class="n">kept_p2</span><span class="p">,</span>
+    <span class="n">readmission_p1</span><span class="o">=</span><span class="n">event_frame</span><span class="p">[</span><span class="s2">"readmission_p1"</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">kept_p1</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span>
+    <span class="n">readmission_p2</span><span class="o">=</span><span class="n">event_frame</span><span class="p">[</span><span class="s2">"readmission_p2"</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">(</span>
+        <span class="n">kept_p2</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">|</span> <span class="n">event_frame</span><span class="p">[</span><span class="s2">"readmission_p1"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+<span class="n">eliminated_protocol</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span>
+    <span class="n">event_protocol</span><span class="p">,</span>
+    <span class="n">outcome</span><span class="o">=</span><span class="s2">"First unplanned readmission, recorded at the end of each 30-day period"</span><span class="p">,</span>
+    <span class="n">intercurrent_event_handling</span><span class="o">=</span><span class="p">(</span>
+        <span class="s2">"Treat death as censoring, so the target is readmission risk if death were "</span>
+        <span class="s2">"prevented (hypothetical strategy)"</span><span class="p">,</span>
+        <span class="n">event_protocol</span><span class="o">.</span><span class="n">intercurrent_event_handling</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+        <span class="s2">"Make no navigation decision after readmission or death"</span><span class="p">,</span>
+        <span class="n">event_protocol</span><span class="o">.</span><span class="n">intercurrent_event_handling</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span>
+    <span class="p">),</span>
+    <span class="n">assumption_rationale</span><span class="o">=</span><span class="p">(</span>
+        <span class="s2">"Recorded history covers the measured common causes of navigation, disenrollment, "</span>
+        <span class="s2">"readmission, and death in each period, including every common cause of death and "</span>
+        <span class="s2">"readmission"</span><span class="p">,</span>
+        <span class="o">*</span><span class="n">event_protocol</span><span class="o">.</span><span class="n">assumption_rationale</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+<span class="n">eliminated</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">CausalStudy</span><span class="p">(</span>
+        <span class="n">death_as_censoring</span><span class="p">,</span>
+        <span class="n">design</span><span class="o">=</span><span class="n">LongitudinalTreatment</span><span class="p">(</span>
+            <span class="n">outcome</span><span class="o">=</span><span class="p">(</span><span class="s2">"readmission_p1"</span><span class="p">,</span> <span class="s2">"readmission_p2"</span><span class="p">),</span>
+            <span class="n">censoring</span><span class="o">=</span><span class="p">(</span><span class="s2">"enrolled_alive_p1"</span><span class="p">,</span> <span class="s2">"enrolled_alive_p2"</span><span class="p">),</span>
+            <span class="o">**</span><span class="n">navigation_nodes</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">protocol</span><span class="o">=</span><span class="n">eliminated_protocol</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="o">.</span><span class="n">identify</span><span class="p">(</span><span class="n">levels_by_plan</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">estimate</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="n">sequential</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">eliminated_t2</span> <span class="o">=</span> <span class="n">difference</span><span class="p">(</span><span class="n">eliminated</span><span class="p">,</span> <span class="s2">"risk_regimen[always @ t=2]"</span><span class="p">,</span> <span class="s2">"risk_regimen[never @ t=2]"</span><span class="p">)</span>
+
+<span class="c1"># The generator returns no value for the death-as-censoring functional. These are its values</span>
+<span class="c1"># in this law, by quadrature over the generator's structural equations, with death before</span>
+<span class="c1"># readmission in each period.</span>
+<span class="n">functional</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"never"</span><span class="p">:</span> <span class="mf">0.304906</span><span class="p">,</span> <span class="s2">"always"</span><span class="p">:</span> <span class="mf">0.264627</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"protocol fingerprint, death as a competing event:"</span><span class="p">,</span> <span class="n">event_protocol</span><span class="o">.</span><span class="n">fingerprint</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"protocol fingerprint, death as censoring:        "</span><span class="p">,</span> <span class="n">eliminated_protocol</span><span class="o">.</span><span class="n">fingerprint</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"readmission risk at t=2      never   always  always - never  SE      population"</span><span class="p">)</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="p">(</span>
+        <span class="s2">"death as a competing event"</span><span class="p">,</span>
+        <span class="n">event_levels</span><span class="p">[</span><span class="s2">"cif_regimen[never, readmission @ t=2]"</span><span class="p">]</span><span class="o">.</span><span class="n">psi</span><span class="p">,</span>
+        <span class="n">event_levels</span><span class="p">[</span><span class="s2">"cif_regimen[always, readmission @ t=2]"</span><span class="p">]</span><span class="o">.</span><span class="n">psi</span><span class="p">,</span>
+        <span class="n">event_differences</span><span class="p">[</span><span class="s2">"readmission"</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
+        <span class="n">event_truth</span><span class="p">[</span><span class="s2">"ate_regimen[always vs never, relapse @ t=2]"</span><span class="p">],</span>
+    <span class="p">),</span>
+    <span class="p">(</span>
+        <span class="s2">"death as censoring"</span><span class="p">,</span>
+        <span class="n">eliminated</span><span class="p">[</span><span class="s2">"risk_regimen[never @ t=2]"</span><span class="p">]</span><span class="o">.</span><span class="n">psi</span><span class="p">,</span>
+        <span class="n">eliminated</span><span class="p">[</span><span class="s2">"risk_regimen[always @ t=2]"</span><span class="p">]</span><span class="o">.</span><span class="n">psi</span><span class="p">,</span>
+        <span class="n">eliminated_t2</span><span class="p">,</span>
+        <span class="n">functional</span><span class="p">[</span><span class="s2">"always"</span><span class="p">]</span> <span class="o">-</span> <span class="n">functional</span><span class="p">[</span><span class="s2">"never"</span><span class="p">],</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">never</span><span class="p">,</span> <span class="n">always</span><span class="p">,</span> <span class="n">contrast</span><span class="p">,</span> <span class="n">population</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">:</span><span class="s2">28s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">never</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">always</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">contrast</span><span class="o">.</span><span class="n">psi</span><span class="si">:</span><span class="s2">7.4f</span><span class="si">}</span><span class="s2">         "</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">contrast</span><span class="o">.</span><span class="n">std_error</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">population</span><span class="si">:</span><span class="s2">7.4f</span><span class="si">}</span><span class="s2">"</span>
+    <span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"death as censoring, 95% CI of the difference:"</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">eliminated_t2</span><span class="o">.</span><span class="n">ci</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>protocol fingerprint, death as a competing event:
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 9b9cb1dda3683cf0
+protocol fingerprint, death as censoring:         cd5958d44e088c86
+
+readmission risk at t=2      never   always  always - never  SE      population
+death as a competing event   0.2285  0.2508   0.0223         0.0181   0.0024
+death as censoring           0.2879  0.2698  -0.0180         0.0210  -0.0403
+
+death as censoring, 95% CI of the difference: (-0.0592, 0.0231)
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> The two analyses carry different protocol fingerprints,
+<code class="docutils literal notranslate"><span class="pre">9b9cb1dda3683cf0</span></code> and <code class="docutils literal notranslate"><span class="pre">cd5958d44e088c86</span></code>. The death-as-censoring protocol changes three fields:
+the outcome, the intercurrent-event handling, and the assumption rationale. Both designs run, and
+only the protocol records that the question changed.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>analysis</p></th>
+<th class="head"><p>estimand</p></th>
+<th class="head"><p>60-day difference (SE)</p></th>
+<th class="head"><p>population value</p></th>
+<th class="head"><p>what it needs</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>death as a competing event</p></td>
+<td><p>the total effect on the cumulative incidence of readmission</p></td>
+<td><p>0.0223 (0.0181)</p></td>
+<td><p>0.0024</p></td>
+<td><p>the assumptions of Steps 5 and 8</p></td>
+</tr>
+<tr class="row-odd"><td><p>death as censoring</p></td>
+<td><p>the death-as-censoring g-formula functional, which is a controlled direct effect only under exchangeability for death</p></td>
+<td><p>-0.0180 (0.0210)</p></td>
+<td><p>-0.0403</p></td>
+<td><p>also exchangeability and positivity for death as an intervened node, and a well-defined intervention that prevents death</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>On this draw the censored analysis reports a reduction in readmission, and the competing-event
+analysis reports an increase. More patients die under the never plan. Censoring at death treats
+those patients as if they stayed at risk, which raises readmission risk most under that plan. Here
+the never-plan risk rises from 0.2285 to 0.2879, and the always-plan risk rises from 0.2508 to
+0.2698.</p>
+<p>The interval of the censored difference, (-0.0592, 0.0231), contains both population values on
+this draw. One draw cannot separate the two questions. Over the 800 draws of the review probe, the
+censored difference was below the competing-event difference on every draw. Its interval contained
+the functional on 742 draws and the total effect on 385 draws.</p>
+<p>Do not read -0.0180 as a controlled direct effect. This synthetic law draws one event and then
+names its cause, so it has no world in which death is prevented. The functional also depends on an
+order that the analyst chooses. With death before readmission in each period, as the recoding
+assumes, its value is -0.0403. With readmission first, its value is -0.0093.</p>
+<p>No registered study covers this construction. <a class="reference external" href="https://doi.org/10.1002/sim.8471">Young et al. (2020)</a> define both
+estimands and their identifying conditions.</p>
+</section>
+<section id="step-11-diagnostics-what-the-fit-can-check">
+<h2>Step 11: diagnostics, what the fit can check<a class="headerlink" href="#step-11-diagnostics-what-the-fit-can-check" title="Link to this heading">#</a></h2>
+<p>Assess the retention and competing-risk fits separately, because their risk sets have different
+shapes. The code prints the operations that ran on the retention fit, and both support reports.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">exit_assessment</span> <span class="o">=</span> <span class="n">exit_result</span><span class="o">.</span><span class="n">assess</span><span class="p">()</span>
+<span class="n">event_assessment</span> <span class="o">=</span> <span class="n">event_levels</span><span class="o">.</span><span class="n">assess</span><span class="p">()</span>
+<span class="n">ledger</span> <span class="o">=</span> <span class="n">exit_assessment</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
+<span class="n">ran</span> <span class="o">=</span> <span class="n">ledger</span><span class="p">[</span><span class="n">ledger</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s2">"passed"</span><span class="p">,</span> <span class="s2">"completed"</span><span class="p">])]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ran</span><span class="p">[[</span><span class="s2">"surface"</span><span class="p">,</span> <span class="s2">"check"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">]]</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"needs attention, retention fit:"</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">exit_assessment</span><span class="o">.</span><span class="n">attention</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"needs attention, competing fit:"</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">event_assessment</span><span class="o">.</span><span class="n">attention</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="n">exit_support</span> <span class="o">=</span> <span class="n">exit_assessment</span><span class="o">.</span><span class="n">report</span><span class="p">(</span><span class="s2">"support"</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"retention support:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">exit_support</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="n">kish_ratio</span> <span class="o">=</span> <span class="p">(</span><span class="n">exit_support</span><span class="p">[</span><span class="s2">"effective_n"</span><span class="p">]</span> <span class="o">/</span> <span class="n">exit_support</span><span class="p">[</span><span class="s2">"n_followed"</span><span class="p">])</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"minimum effective-sample-size ratio: </span><span class="si">{</span><span class="n">kish_ratio</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"competing-event support:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">event_assessment</span><span class="o">.</span><span class="n">report</span><span class="p">(</span><span class="s2">"support"</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   surface           check    status
+validation score_equations    passed
+validation         support completed
+validation nuisance_models completed
+needs attention, retention fit: ()
+needs attention, competing fit: ()
+
+retention support:
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>regimen  horizon  time  n_followed  share_assigned_1  max_weight  effective_n  share_truncated  epsilon  converged
+ always        1     1        1781               1.0      8.7247    1628.0127              0.0   0.0003       True
+ always        2     1        1781               1.0      8.7247    1628.0127              0.0   0.0075       True
+ always        2     2        1007               1.0     22.1663     833.3060              0.0  -0.0058       True
+  never        1     1        1756               0.0      6.2591    1646.9331              0.0  -0.0017       True
+  never        2     1        1756               0.0      6.2591    1646.9331              0.0   0.0013       True
+  never        2     2         608               0.0     27.3928     472.9593              0.0   0.0393       True
+minimum effective-sample-size ratio: 77.8%
+
+competing-event support:
+regimen       cause  horizon  time  n_followed  share_assigned_1  max_weight  effective_n  share_truncated  epsilon  converged
+ always readmission        1     1        1688               1.0      7.0535    1564.5728              0.0  -0.0041       True
+ always readmission        2     1        1688               1.0      7.0535    1564.5728              0.0   0.0029       True
+ always readmission        2     2         938               1.0     14.5333     786.2736              0.0  -0.0049       True
+ always       death        1     1        1688               1.0      7.0535    1564.5728              0.0  -0.0126       True
+ always       death        2     1        1688               1.0      7.0535    1564.5728              0.0  -0.0016       True
+ always       death        2     2         938               1.0     14.5333     786.2736              0.0  -0.0090       True
+  never readmission        1     1        1861               0.0      6.1974    1764.7557              0.0   0.0054       True
+  never readmission        2     1        1861               0.0      6.1974    1764.7557              0.0   0.0054       True
+  never readmission        2     2         671               0.0     28.7198     529.0079              0.0  -0.0679       True
+  never       death        1     1        1861               0.0      6.1974    1764.7557              0.0  -0.0053       True
+  never       death        2     1        1861               0.0      6.1974    1764.7557              0.0  -0.0028       True
+  never       death        2     2         671               0.0     28.7198     529.0079              0.0  -0.0071       True
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> The first table lists the three operations that ran on
+the retention fit. The score-equation check <code class="docutils literal notranslate"><span class="pre">passed</span></code>. The support and nuisance reports are
+<code class="docutils literal notranslate"><span class="pre">completed</span></code>. A completed result means the calculation ran. It is not a pass. Neither fit has a row
+that needs attention.</p>
+<p>The minimum effective-sample-size ratio is 77.8%. That is the never plan at the second node: an
+effective sample of about 473 from 608 followers.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>support column</p></th>
+<th class="head"><p>what it shows on this draw</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">horizon</span></code> and <code class="docutils literal notranslate"><span class="pre">time</span></code></p></td>
+<td><p>the parameter’s horizon, and the node whose weights the row describes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_followed</span></code></p></td>
+<td><p>the patients whose offers match the plan and who stay observed through that node. The never plan keeps 608 at the second node of the retention fit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_weight</span></code> and <code class="docutils literal notranslate"><span class="pre">effective_n</span></code></p></td>
+<td><p>the largest weight, 27.4 for never at the second node, and an effective sample of about 473</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">share_truncated</span></code></p></td>
+<td><p>no row reached the bound on either fit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">epsilon</span></code></p></td>
+<td><p>the targeting coefficient. On the competing fit the largest, -0.0679, is on the never-plan readmission row at the second node</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">converged</span></code></p></td>
+<td><p>targeting converged for every row</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The competing-event table adds a <code class="docutils literal notranslate"><span class="pre">cause</span></code> column, which names the cause each row targets. Its
+weights include the probability of staying enrolled. The
+<a class="reference internal" href="longitudinal-tmle.html#step-9-diagnostics-what-the-fit-can-check"><span class="std std-ref">longitudinal TMLE tutorial</span></a>
+explains the support columns and shows the truncation curve.</p>
+<p>These reports describe weights and fitted equations. They do not establish sequential
+exchangeability, independent censoring, or correct nuisance models.</p>
+</section>
+<section id="step-12-how-much-a-recorded-cause-moves-the-estimate">
+<h2>Step 12: how much a recorded cause moves the estimate<a class="headerlink" href="#step-12-how-much-a-recorded-cause-moves-the-estimate" title="Link to this heading">#</a></h2>
+<p>A sensitivity analysis asks how strong an unmeasured confounder would need to be to change the
+conclusion. The <a class="reference internal" href="../user-guide/results-assessment.html#sensitivity-analysis"><span class="std std-ref">sensitivity guide</span></a>
+describes the operations. No omitted-variable bound is implemented for a longitudinal fit, so this
+step uses a benchmark. The code refits the 60-day difference of Step 7 without one recorded
+covariate at a time. Each refit uses the same data, method, plans, and protocol.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">full_design</span> <span class="o">=</span> <span class="n">exit_study</span><span class="o">.</span><span class="n">design</span>
+<span class="n">exit_t2</span> <span class="o">=</span> <span class="n">exit_differences</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+<span class="n">benchmarks</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">dropped</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"age"</span><span class="p">,</span> <span class="s2">"baseline_readiness"</span><span class="p">,</span> <span class="s2">"identified_needs"</span><span class="p">):</span>
+    <span class="n">reduced</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span>
+        <span class="n">full_design</span><span class="p">,</span>
+        <span class="n">baseline</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">full_design</span><span class="o">.</span><span class="n">baseline</span> <span class="k">if</span> <span class="n">name</span> <span class="o">!=</span> <span class="n">dropped</span><span class="p">),</span>
+        <span class="n">time_varying</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span>
+            <span class="nb">tuple</span><span class="p">(</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">node</span> <span class="k">if</span> <span class="n">name</span> <span class="o">!=</span> <span class="n">dropped</span><span class="p">)</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">full_design</span><span class="o">.</span><span class="n">time_varying</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">refit_levels</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">CausalStudy</span><span class="p">(</span><span class="n">exit_frame</span><span class="p">,</span> <span class="n">design</span><span class="o">=</span><span class="n">reduced</span><span class="p">,</span> <span class="n">protocol</span><span class="o">=</span><span class="n">exit_protocol</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">identify</span><span class="p">(</span><span class="n">levels_by_plan</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">estimate</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="n">sequential</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">refit</span> <span class="o">=</span> <span class="n">difference</span><span class="p">(</span><span class="n">refit_levels</span><span class="p">,</span> <span class="s2">"risk_regimen[always @ t=2]"</span><span class="p">,</span> <span class="s2">"risk_regimen[never @ t=2]"</span><span class="p">)</span>
+    <span class="n">move</span> <span class="o">=</span> <span class="n">refit</span><span class="o">.</span><span class="n">psi</span> <span class="o">-</span> <span class="n">exit_t2</span><span class="o">.</span><span class="n">psi</span>
+    <span class="n">benchmarks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"dropped"</span><span class="p">:</span> <span class="n">dropped</span><span class="p">,</span>
+            <span class="s2">"psi"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">refit</span><span class="o">.</span><span class="n">psi</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+            <span class="s2">"move"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">move</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+            <span class="s2">"move_in_se"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">move</span> <span class="o">/</span> <span class="n">exit_t2</span><span class="o">.</span><span class="n">std_error</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+        <span class="p">}</span>
+    <span class="p">)</span>
+<span class="n">benchmark</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">benchmarks</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"full history, always minus never at t=2: psi </span><span class="si">{</span><span class="n">exit_t2</span><span class="o">.</span><span class="n">psi</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, "</span>
+    <span class="sa">f</span><span class="s2">"standard error </span><span class="si">{</span><span class="n">exit_t2</span><span class="o">.</span><span class="n">std_error</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">benchmark</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>full history, always minus never at t=2: psi -0.1576, standard error 0.0227
+           dropped     psi   move  move_in_se
+               age -0.1148 0.0427        1.89
+baseline_readiness -0.1269 0.0307        1.35
+  identified_needs -0.1245 0.0331        1.46
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> The full history gives a 60-day difference of
+-0.1576 with a standard error of 0.0227. Each row drops one recorded covariate, refits, and divides
+the move by that standard error.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>dropped covariate</p></th>
+<th class="head"><p>estimate</p></th>
+<th class="head"><p>move in standard errors</p></th>
+<th class="head"><p>its role in the law</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">age</span></code></p></td>
+<td><p>-0.1148</p></td>
+<td><p>1.89</p></td>
+<td><p>raises the discharge offer, <code class="docutils literal notranslate"><span class="pre">identified_needs</span></code>, and the exit hazard</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">baseline_readiness</span></code></p></td>
+<td><p>-0.1269</p></td>
+<td><p>1.35</p></td>
+<td><p>lowers both offers and the exit hazard</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">identified_needs</span></code></p></td>
+<td><p>-0.1245</p></td>
+<td><p>1.46</p></td>
+<td><p>raises the day-31 offer and the second-period exit hazard</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Read the table as a benchmark, not as a bound. Each move is signed, and all three are positive
+here. Each covariate sends the offers toward patients with a higher exit hazard. Without it,
+navigation looks less protective, and the estimate moves toward zero.</p>
+<p>The full-history difference is about seven standard errors below zero. A move of 1.89 standard
+errors changes its size, not its sign. An unrecorded cause that acts like these covariates would
+make the true reduction larger than the estimate. A move describes the dropped covariate only. An
+unrecorded cause can act through other paths, and its move can be larger or have the other sign.</p>
+<p>In the review probe of the trust section, all three moves were positive on 800 of 800 draws.</p>
+</section>
+<section id="how-far-to-trust-this">
+<h2>How far to trust this<a class="headerlink" href="#how-far-to-trust-this" title="Link to this heading">#</a></h2>
+<p>A review probe, <code class="docutils literal notranslate"><span class="pre">reviews/notebook-review/probes/longitudinal-survival-final/sweep.py</span></code>, repeats the
+fits of this page on 800 draws of its two laws. It is not a registered study. The script <code class="docutils literal notranslate"><span class="pre">truth.py</span></code>
+in the same directory recomputes each population value of this page from the structural equations.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>fit</p></th>
+<th class="head"><p>what the review probe measured over 800 draws</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>retention, 60-day difference (Step 7)</p></td>
+<td><p>the interval covered the population value on 763 draws. The standard error averaged 1.03 of the empirical spread</p></td>
+</tr>
+<tr class="row-odd"><td><p>competing risks with disenrollment as censoring (Step 9)</p></td>
+<td><p>each of the 12 intervals covered its population value on 0.935 to 0.961 of the draws</p></td>
+</tr>
+<tr class="row-even"><td><p>death as censoring (Step 10)</p></td>
+<td><p>the interval covered the functional on 742 draws (0.927). The standard error averaged 0.94 of the empirical spread</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>layer</p></th>
+<th class="head"><p>establishes</p></th>
+<th class="head"><p>does not establish</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>assessment overview</p></td>
+<td><p>which stored checks need attention, and which operations ran</p></td>
+<td><p>the detail needed to interpret each retained report</p></td>
+</tr>
+<tr class="row-odd"><td><p>retained diagnostics</p></td>
+<td><p>that targeting converged, and how concentrated the fitted weights are</p></td>
+<td><p>that the nuisance models are right</p></td>
+</tr>
+<tr class="row-even"><td><p>the covariate benchmark</p></td>
+<td><p>how far the estimate moves when one recorded covariate leaves the history</p></td>
+<td><p>a bound, or the strength of an unrecorded cause</p></td>
+</tr>
+<tr class="row-odd"><td><p>the review probe</p></td>
+<td><p>the coverage of this page’s intervals over 800 draws of its laws with these learners</p></td>
+<td><p>a registered result, or the behavior on another law</p></td>
+</tr>
+<tr class="row-even"><td><p>the registered studies</p></td>
+<td><p>the implementation recovers known truths and matches the R reference under their declared conditions</p></td>
+<td><p>that your identification assumptions hold on your data</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Two registered studies cover parts of the constructions on this page. The
+<a class="reference internal" href="../technical-reference/method-evidence/ordinary-survival-curve-longitudinal-tmle.html"><span class="std std-doc">ordinary survival-curve study</span></a>
+compares the retention construction against R <code class="docutils literal notranslate"><span class="pre">ltmle</span></code>. The
+<a class="reference internal" href="../technical-reference/method-evidence/ordinary-competing-risk-longitudinal-tmle.html"><span class="std std-doc">ordinary competing-risk study</span></a>
+compares the competing-event construction against R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>cited cell</p></th>
+<th class="head"><p>law</p></th>
+<th class="head"><p>nuisance construction</p></th>
+<th class="head"><p>outcome type</p></th>
+<th class="head"><p>fold layer</p></th>
+<th class="head"><p>role</p></th>
+<th class="head"><p>result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>survival accuracy row <code class="docutils literal notranslate"><span class="pre">ate_regimen[always</span> <span class="pre">vs</span> <span class="pre">never</span> <span class="pre">&#64;</span> <span class="pre">t=2]</span></code></p></td>
+<td><p>the plan-exit law of this page without teams, n = 2,000, 1,600 draws</p></td>
+<td><p>mechanisms supplied exactly; main-term quasibinomial sequential regressions fitted</p></td>
+<td><p>time to event</p></td>
+<td><p>in sample</p></td>
+<td><p>positive</p></td>
+<td><p>coverage 0.9406, SE ratio 0.9938</p></td>
+</tr>
+<tr class="row-odd"><td><p>survival <code class="docutils literal notranslate"><span class="pre">interval_calibration/static_t2__correctly_specified</span></code></p></td>
+<td><p>another law: a finite-support binary survival law, n = 2,000, 9,600 draws</p></td>
+<td><p>every nuisance fitted by saturated cell means, which are correct</p></td>
+<td><p>time to event</p></td>
+<td><p>in sample</p></td>
+<td><p>positive</p></td>
+<td><p>coverage 0.9276 to 0.9407, SE ratio 0.9411 to 0.9774</p></td>
+</tr>
+<tr class="row-even"><td><p>competing accuracy row <code class="docutils literal notranslate"><span class="pre">ate_regimen[always</span> <span class="pre">vs</span> <span class="pre">never,</span> <span class="pre">death</span> <span class="pre">&#64;</span> <span class="pre">t=2]</span></code></p></td>
+<td><p>another law: a finite-support two-cause law with monotone censoring, n = 4,000, 1,600 draws</p></td>
+<td><p>mechanisms supplied exactly; constant outcome regressions fitted</p></td>
+<td><p>time to event, two causes</p></td>
+<td><p>in sample</p></td>
+<td><p>positive</p></td>
+<td><p>coverage 0.9519, SE ratio 0.9833</p></td>
+</tr>
+<tr class="row-odd"><td><p>competing <code class="docutils literal notranslate"><span class="pre">double_robustness/death_static_t2__mechanism_correct</span></code></p></td>
+<td><p>the same two-cause law, n = 4,000, 1,200 draws</p></td>
+<td><p>mechanisms supplied exactly; constant outcome regressions, which are wrong</p></td>
+<td><p>time to event, two causes</p></td>
+<td><p>in sample</p></td>
+<td><p>positive</p></td>
+<td><p>bias -0.0026 to 0.0022, inside the margin of 0.0080; SE ratio 0.9778</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The values come from each study’s <code class="docutils literal notranslate"><span class="pre">summary.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">properties.csv</span></code>.</p>
+<p>The calibration cell measures a horizon-two standard error a few percent below the sampling
+spread. That finding holds for its own law at n = 2,000, with saturated fitted nuisances. No
+registered study measures the horizon-two calibration of this page’s laws and learners.</p>
+<p>Each study page lists its limits. The competing-risk study excludes clustering and eliminated
+competing events. The survival study validates pointwise inference only, so it does not cover the
+simultaneous bands. Its page does not describe clustered data. No registered study covers the
+learned mechanisms of this page, or the death-as-censoring fit of Step 10.</p>
+<p>The <a class="reference internal" href="../technical-reference/longitudinal-tmle.html#validation-issues-special-to-this-method"><span class="std std-ref">technical entry</span></a>
+lists the survival and competing-risk evidence and its limits. Nothing in this list validates the
+causal reading. That rests on consistency, sequential exchangeability, independent censoring, and
+no interference. These are arguments about the program rather than about the fit.</p>
+</section>
+<section id="where-to-go-next">
+<h2>Where to go next<a class="headerlink" href="#where-to-go-next" title="Link to this heading">#</a></h2>
+<p>This page reported one parameter per plan per horizon, and then one per cause as well. A program
+comparing many navigation plans wants a summary instead. That is
+<a class="reference internal" href="msm-projections.html"><span class="std std-doc">MSM projections</span></a>, and the same projection works over regimens and horizons.</p>
+<p>The <a class="reference internal" href="index.html#the-program"><span class="std std-ref">examples index</span></a> lists every tutorial in the program.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="longitudinal-tmle.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Longitudinal TMLE: navigation at two decisions</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="msm-projections.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">MSM projections: three navigation cadences read as one trend</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-applied-question">The applied question</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-you-will-learn">What you will learn</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-this-method">Why this method</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-set-up">Step 1: set up</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-the-data">Step 2: the data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-association-first">Step 3: association first</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-write-the-protocol">Step 4: write the protocol</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-design-and-identification">Step 5: design and identification</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-estimate-the-cumulative-risks">Step 6: estimate the cumulative risks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-the-retention-curve-and-the-plan-difference">Step 7: the retention curve and the plan difference</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-two-competing-clinical-events-with-disenrollment-as-censoring">Step 8: two competing clinical events, with disenrollment as censoring</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-9-estimate-the-cause-specific-incidences">Step 9: estimate the cause-specific incidences</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-10-the-failure-mode-coding-death-as-censoring">Step 10: the failure mode, coding death as censoring</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-11-diagnostics-what-the-fit-can-check">Step 11: diagnostics, what the fit can check</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-12-how-much-a-recorded-cause-moves-the-estimate">Step 12: how much a recorded cause moves the estimate</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-far-to-trust-this">How far to trust this</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-to-go-next">Where to go next</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/esbraun/cleverly-tmle/edit/main/docs/examples/longitudinal-survival.ipynb">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/examples/longitudinal-survival.ipynb.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

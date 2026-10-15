@@ -1,0 +1,1068 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>cleverly.interventions.learned &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/cleverly/interventions/learned';</script>
+    <script src="../../../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/_modules/cleverly/interventions/learned.html" />
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">cleverly.interventions.learned</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for cleverly.interventions.learned</h1><div class="highlight"><pre>
+<span></span><span class="sa">r</span><span class="sd">"""The value of a treatment rule learned inside each training fold.</span>
+
+<span class="sd">A :class:`~cleverly.interventions.Rule` is a *known* function of the covariates, and a rule</span>
+<span class="sd">learned from the analysis sample is refused there.  This module holds</span>
+<span class="sd">the one learned-rule target the package estimates instead.  The target is data-adaptive:</span>
+
+<span class="sd">.. math::</span>
+
+<span class="sd">    \tilde\psi_{0n} = \frac1V \sum_{v=1}^V \Psi_{d_{nv}}(P_0), \qquad</span>
+<span class="sd">    d_{nv}(w) = \mathbb 1\{\bar Q_{nv}(1, w) - \bar Q_{nv}(0, w) &gt; 0\},</span>
+
+<span class="sd">where :math:`\bar Q_{nv}` is the outcome regression fitted on the training rows of outer</span>
+<span class="sd">fold :math:`v`.  Van der Laan and Luedtke (2015), Section 7 and Appendix B, define the</span>
+<span class="sd">target and its cross-validated TMLE.  The estimator reuses the regime fluctuation with one</span>
+<span class="sd">pooled :math:`\varepsilon`, the fold-evaluated report and the cross-validated variance</span>
+<span class="sd">(``TMLE(cv_evaluation=True)``).  This module adds the fold-local rule, the result record and</span>
+<span class="sd">the refusals.  No new submodel, fluctuation, influence curve, variance or learner protocol</span>
+<span class="sd">enters.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">..exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">CapabilityError</span><span class="p">,</span> <span class="n">DataError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">RegimeSet</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>  <span class="c1"># pragma: no cover - typing only</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..data.causal_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">CausalData</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..estimators._nuisance</span><span class="w"> </span><span class="kn">import</span> <span class="n">NuisanceEstimates</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"BLIP_QUANTILE_LEVELS"</span><span class="p">,</span>
+    <span class="s2">"LEARNED_RULE_BOUND_REFUSAL"</span><span class="p">,</span>
+    <span class="s2">"LEARNED_RULE_CONFIGURATION"</span><span class="p">,</span>
+    <span class="s2">"LEARNED_RULE_EVALUE_REFUSAL"</span><span class="p">,</span>
+    <span class="s2">"LEARNED_RULE_REFIT_REFUSAL"</span><span class="p">,</span>
+    <span class="s2">"LEARNED_RULE_REMEDY"</span><span class="p">,</span>
+    <span class="s2">"LEARNED_RULE_REPLAY_REFUSAL"</span><span class="p">,</span>
+    <span class="s2">"LEARNED_RULE_TILT_REFUSAL"</span><span class="p">,</span>
+    <span class="s2">"RULE_CLASS"</span><span class="p">,</span>
+    <span class="s2">"TARGET_KIND"</span><span class="p">,</span>
+    <span class="s2">"LearnedRule"</span><span class="p">,</span>
+    <span class="s2">"LearnedRuleRecord"</span><span class="p">,</span>
+    <span class="s2">"learned_rule_configuration_refusal"</span><span class="p">,</span>
+    <span class="s2">"learned_rule_record"</span><span class="p">,</span>
+    <span class="s2">"learned_rule_scheme_refusal"</span><span class="p">,</span>
+    <span class="s2">"refuse_learned_rule_composition"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="c1">#: The rule class of version one, in words.  The record quotes it.  ``1`` and ``0`` stand</span>
+<span class="c1">#: for the higher and the lower of the two sorted arm codes.</span>
+<span class="n">RULE_CLASS</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"the plug-in rule 1{Qbar_v(1, W) - Qbar_v(0, W) &gt; 0} of the outcome regression fitted "</span>
+    <span class="s2">"on the training rows of each outer fold, where 1 is the higher arm code and 0 the "</span>
+    <span class="s2">"lower; a tie assigns the lower arm code"</span>
+<span class="p">)</span>
+
+<span class="c1">#: What the reported value is.  The record and the summary quote it.</span>
+<span class="n">TARGET_KIND</span> <span class="o">=</span> <span class="s2">"fold-average data-adaptive value"</span>
+
+<span class="c1">#: The quantile levels of the estimated blip that the record keeps for each fold.</span>
+<span class="n">BLIP_QUANTILE_LEVELS</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+
+<span class="c1">#: The configuration that fits the learned-rule value.  Every refusal whose remedy is a</span>
+<span class="c1">#: configuration names it, and ``tests/unit/test_learned_rule_refusals.py`` fits it.</span>
+<span class="n">LEARNED_RULE_CONFIGURATION</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"cross_fit=True, cv_evaluation=True on the engine, or "</span>
+    <span class="s2">"CrossFitting(enabled=True, fold_evaluation=True) on the method, with n_folds of at least "</span>
+    <span class="s2">"2, repeats=1, targeting_scheme='pooled' and n_bootstrap=0 (Inference(n_bootstrap=0) on "</span>
+    <span class="s2">"the method)"</span>
+<span class="p">)</span>
+
+<span class="c1">#: The way out of a shared refusal that a drawn split raises.  The learned-rule value has</span>
+<span class="c1">#: no in-sample fit (X11 (a)), so the in-sample remedy of those refusals does not apply.</span>
+<span class="n">LEARNED_RULE_REMEDY</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"fit the learned-rule value on a larger sample, because it has no in-sample fit "</span>
+    <span class="s2">"(X11 (a) in docs/roadmap.md)"</span>
+<span class="p">)</span>
+
+<span class="c1">#: The reason every sensitivity analysis of a learned-rule fit shares.  Each analysis</span>
+<span class="c1">#: appends the roadmap row that holds its own missing work.</span>
+<span class="n">_LEARNED_RULE_TARGET</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"no sensitivity analysis of the learned-rule value is implemented. The target averages "</span>
+    <span class="s2">"the values of rules learned inside each training fold, and a refit relearns those "</span>
+    <span class="s2">"rules, so a refitted or perturbed fit estimates a different target"</span>
+<span class="p">)</span>
+
+<span class="c1">#: Why the omitted-variable bound refuses a learned-rule fit.  With the fold rules frozen,</span>
+<span class="c1">#: the value is a linear functional, and the bound of a known regime is X9's open work.</span>
+<span class="n">LEARNED_RULE_BOUND_REFUSAL</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_LEARNED_RULE_TARGET</span><span class="si">}</span><span class="s2">. X11 (n) in docs/roadmap.md tracks the bound of the frozen "</span>
+    <span class="s2">"fold rules, after X9 covers a known regime"</span>
+<span class="p">)</span>
+
+<span class="c1">#: Why simulated confounding refuses a learned-rule fit.</span>
+<span class="n">LEARNED_RULE_REPLAY_REFUSAL</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_LEARNED_RULE_TARGET</span><span class="si">}</span><span class="s2">. X11 (o) in docs/roadmap.md tracks a replay that freezes the "</span>
+    <span class="s2">"fold rules"</span>
+<span class="p">)</span>
+
+<span class="c1">#: Why the E-value refuses a learned-rule fit.  No E-value of a regime contrast ships.</span>
+<span class="n">LEARNED_RULE_EVALUE_REFUSAL</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_LEARNED_RULE_TARGET</span><span class="si">}</span><span class="s2">. An E-value reads an arm contrast, and no bound maps a "</span>
+    <span class="s2">"learned-rule contrast to one (F27 in docs/roadmap.md)"</span>
+<span class="p">)</span>
+
+<span class="c1">#: Why the missingness tilt refuses a learned-rule fit, which refuses missing outcomes.</span>
+<span class="n">LEARNED_RULE_TILT_REFUSAL</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_LEARNED_RULE_TARGET</span><span class="si">}</span><span class="s2">. A learned-rule fit refuses missing outcomes before any "</span>
+    <span class="s2">"learner, so it has no observation mechanism to tilt (F27 in docs/roadmap.md)"</span>
+<span class="p">)</span>
+
+<span class="c1">#: Why a refutation refuses a learned-rule fit.</span>
+<span class="n">LEARNED_RULE_REFIT_REFUSAL</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"a refutation refits the learned-rule value, and a refit relearns the rule inside each "</span>
+    <span class="s2">"training fold. The refitted estimate therefore has a different target, and its "</span>
+    <span class="s2">"comparison with the reported estimate is not defined. X11 (o) in docs/roadmap.md "</span>
+    <span class="s2">"tracks a refutation that freezes the fold rules"</span>
+<span class="p">)</span>
+
+<span class="n">_X11</span> <span class="o">=</span> <span class="s2">"X11 (</span><span class="si">{part}</span><span class="s2">) in docs/roadmap.md"</span>
+<span class="n">_F27</span> <span class="o">=</span> <span class="s2">"F27 in docs/roadmap.md"</span>
+
+
+<div class="viewcode-block" id="LearnedRule">
+<a class="viewcode-back" href="../../../api/generated/cleverly.interventions.LearnedRule.html#cleverly.interventions.LearnedRule">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LearnedRule</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Declare the rule whose fold-average value a fit estimates.</span>
+
+<span class="sd">    The rule is learned inside each outer training fold.  Version one has one rule class:</span>
+<span class="sd">    the plug-in rule of the fit's own outcome regression,</span>
+<span class="sd">    ``d_v(w) = 1{Qbar_v(1, w) - Qbar_v(0, w) &gt; 0}``, where ``Qbar_v`` is fitted on the</span>
+<span class="sd">    training rows of fold ``v``.  ``1`` and ``0`` stand for the higher and the lower of</span>
+<span class="sd">    the two sorted arm codes, so a tie assigns the lower arm code.  The rule needs no</span>
+<span class="sd">    learner beyond the outcome regression, and no fit beyond the cross-fitted</span>
+<span class="sd">    nuisances.</span>
+
+<span class="sd">    The object has no ``density`` method, so it never enters ``interventions=`` as a known</span>
+<span class="sd">    regime.  Pass it as ``TMLE(learned_rule=LearnedRule())`` or</span>
+<span class="sd">    ``LearnedRuleValue(rule=LearnedRule())``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    name : str</span>
+<span class="sd">        The label that the reported parameter carries, as in</span>
+<span class="sd">        ``ey_learned_rule[learned rule]``.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    cleverly.LearnedRuleValue : The typed estimand that holds this rule.</span>
+<span class="sd">    cleverly.interventions.Rule : A known rule, fixed before the fit.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from cleverly.interventions import LearnedRule</span>
+<span class="sd">    &gt;&gt;&gt; LearnedRule().name</span>
+<span class="sd">    'learned rule'</span>
+<span class="sd">    """</span>
+
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"learned rule"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"LearnedRule name= must be a non-empty string; got </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="LearnedRuleRecord">
+<a class="viewcode-back" href="../../../api/generated/cleverly.interventions.LearnedRuleRecord.html#cleverly.interventions.LearnedRuleRecord">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LearnedRuleRecord</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Record what a learned-rule fit estimated, under ``result.extra["learned_rule"]``.</span>
+
+<span class="sd">    The fitted fold models are not kept.  The realized rule of each row is</span>
+<span class="sd">    ``result.nuisance.regimes.values[:, 1, 0]``, and the folds, the learner templates and</span>
+<span class="sd">    the seeds replay the fit.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    name : str</span>
+<span class="sd">        The label of the rule.</span>
+<span class="sd">    fold_sizes : tuple of int</span>
+<span class="sd">        The validation rows of each outer fold.</span>
+<span class="sd">    fold_estimates : tuple of float</span>
+<span class="sd">        The targeted plug-in value of each fold on its own validation rows.</span>
+<span class="sd">    treated_shares : tuple of float</span>
+<span class="sd">        The share of each fold's validation rows that its rule assigns to the higher</span>
+<span class="sd">        arm code.</span>
+<span class="sd">    blip_quantiles : tuple of tuple of float</span>
+<span class="sd">        For each fold, quantiles of the estimated blip ``Qbar_v(1, W) - Qbar_v(0, W)`` on</span>
+<span class="sd">        its validation rows, at :attr:`quantile_levels`, on the scale the outcome</span>
+<span class="sd">        regression is fitted on.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    n_folds : int</span>
+<span class="sd">    fold_weights : tuple of float</span>
+<span class="sd">    rule : str</span>
+<span class="sd">    target : str</span>
+<span class="sd">    quantile_levels : tuple of float</span>
+<span class="sd">    """</span>
+
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">fold_sizes</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">fold_estimates</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">treated_shares</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">blip_quantiles</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">n_folds</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the number of outer folds."""</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fold_sizes</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fold_weights</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return the weight of each fold in the reported average, ``1/V`` for every fold."""</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_folds</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">fold_sizes</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rule</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the rule class, in words (:data:`RULE_CLASS`)."""</span>
+        <span class="k">return</span> <span class="n">RULE_CLASS</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">target</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return what the reported value is (:data:`TARGET_KIND`)."""</span>
+        <span class="k">return</span> <span class="n">TARGET_KIND</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">quantile_levels</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return the levels of ``blip_quantiles`` (:data:`BLIP_QUANTILE_LEVELS`)."""</span>
+        <span class="k">return</span> <span class="n">BLIP_QUANTILE_LEVELS</span>
+
+<div class="viewcode-block" id="LearnedRuleRecord.describe">
+<a class="viewcode-back" href="../../../api/generated/cleverly.interventions.LearnedRuleRecord.html#cleverly.interventions.LearnedRuleRecord.describe">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the line that :meth:`~cleverly.TMLEResult.summary` prints for this fit.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        str</span>
+<span class="sd">            The target, the fold count, the source of the definition, and the range of the</span>
+<span class="sd">            treated share over the folds.</span>
+<span class="sd">        """</span>
+        <span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">treated_shares</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">treated_shares</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"target: average over </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">n_folds</span><span class="si">}</span><span class="s2"> training-fold rules of each rule's value "</span>
+            <span class="s2">"(data-adaptive; van der Laan and Luedtke 2015, Section 7); "</span>
+            <span class="sa">f</span><span class="s2">"treated share by fold </span><span class="si">{</span><span class="n">low</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">high</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_blip</span><span class="p">(</span><span class="n">nuisance</span><span class="p">:</span> <span class="n">NuisanceEstimates</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The out-of-fold blip ``Qbar_v(1, W_i) - Qbar_v(0, W_i)`` at every row.</span>
+
+<span class="sd">    Row ``i`` of fold ``v`` carries the prediction of the outcome regression fitted on the</span>
+<span class="sd">    training complement of ``v``, so the blip at a row never reads that row.  Row 4 of</span>
+<span class="sd">    the refusal table refuses a treatment with more than two arms first.</span>
+<span class="sd">    """</span>
+    <span class="n">control</span><span class="p">,</span> <span class="n">treated</span> <span class="o">=</span> <span class="n">nuisance</span><span class="o">.</span><span class="n">outcome</span><span class="o">.</span><span class="n">levels</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">nuisance</span><span class="o">.</span><span class="n">outcome</span><span class="o">.</span><span class="n">arms</span><span class="p">[</span><span class="n">treated</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
+        <span class="n">nuisance</span><span class="o">.</span><span class="n">outcome</span><span class="o">.</span><span class="n">arms</span><span class="p">[</span><span class="n">control</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_learned_rule_regimes</span><span class="p">(</span><span class="n">nuisance</span><span class="p">:</span> <span class="n">NuisanceEstimates</span><span class="p">,</span> <span class="n">rule</span><span class="p">:</span> <span class="n">LearnedRule</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RegimeSet</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The fold-local plug-in rule of every row, as a one-regime :class:`RegimeSet`.</span>
+
+<span class="sd">    The density is one-hot: ``values[i, 1, 0]`` is ``1`` when the rule of row ``i``'s fold</span>
+<span class="sd">    assigns it the higher arm code, and ``values[i, 0, 0]`` is ``1`` otherwise.  A tie</span>
+<span class="sd">    assigns the lower arm code.  The set</span>
+<span class="sd">    is built directly, so no regime declaration is checked: the rule is learned, and the</span>
+<span class="sd">    target that reads it is the learned-rule value, not a regime mean.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    nuisance : NuisanceEstimates</span>
+<span class="sd">        The cross-fitted nuisances of the fit.</span>
+<span class="sd">    rule : LearnedRule</span>
+<span class="sd">        The declared rule, which names the regime.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    RegimeSet</span>
+<span class="sd">        One regime, named ``rule.name``, over the two arms.</span>
+<span class="sd">    """</span>
+    <span class="n">treat</span> <span class="o">=</span> <span class="n">_blip</span><span class="p">(</span><span class="n">nuisance</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.0</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">treat</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">values</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">treat</span>
+    <span class="n">values</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="o">~</span><span class="n">treat</span>
+    <span class="k">return</span> <span class="n">RegimeSet</span><span class="p">((</span><span class="n">rule</span><span class="o">.</span><span class="n">name</span><span class="p">,),</span> <span class="n">values</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">learned_rule_record</span><span class="p">(</span>
+    <span class="n">rule</span><span class="p">:</span> <span class="n">LearnedRule</span><span class="p">,</span> <span class="n">nuisance</span><span class="p">:</span> <span class="n">NuisanceEstimates</span><span class="p">,</span> <span class="n">fold_estimates</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LearnedRuleRecord</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Build the record of a learned-rule fit from its nuisances and its fold estimates.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    rule : LearnedRule</span>
+<span class="sd">        The declared rule.</span>
+<span class="sd">    nuisance : NuisanceEstimates</span>
+<span class="sd">        The cross-fitted nuisances, whose folds and regimes the record reads.</span>
+<span class="sd">    fold_estimates : sequence of float</span>
+<span class="sd">        The fold plug-in values, in the order of ``nuisance.folds``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    LearnedRuleRecord</span>
+<span class="sd">        The per-fold summaries of the fit.</span>
+<span class="sd">    """</span>
+    <span class="n">blip</span> <span class="o">=</span> <span class="n">_blip</span><span class="p">(</span><span class="n">nuisance</span><span class="p">)</span>
+    <span class="n">treat</span> <span class="o">=</span> <span class="n">blip</span> <span class="o">&gt;</span> <span class="mf">0.0</span>
+    <span class="n">tests</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">test</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">test</span> <span class="ow">in</span> <span class="n">nuisance</span><span class="o">.</span><span class="n">folds</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">LearnedRuleRecord</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="n">rule</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+        <span class="n">fold_sizes</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">test</span><span class="o">.</span><span class="n">size</span><span class="p">)</span> <span class="k">for</span> <span class="n">test</span> <span class="ow">in</span> <span class="n">tests</span><span class="p">),</span>
+        <span class="n">fold_estimates</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">fold_estimates</span><span class="p">),</span>
+        <span class="n">treated_shares</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">treat</span><span class="p">[</span><span class="n">test</span><span class="p">]))</span> <span class="k">for</span> <span class="n">test</span> <span class="ow">in</span> <span class="n">tests</span><span class="p">),</span>
+        <span class="n">blip_quantiles</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span>
+            <span class="nb">tuple</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">blip</span><span class="p">[</span><span class="n">test</span><span class="p">],</span> <span class="n">BLIP_QUANTILE_LEVELS</span><span class="p">))</span>
+            <span class="k">for</span> <span class="n">test</span> <span class="ow">in</span> <span class="n">tests</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_arm_estimands</span><span class="p">(</span><span class="n">estimands</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""The requested estimand names that belong to another parameter axis."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..targets</span><span class="w"> </span><span class="kn">import</span> <span class="n">TARGETS</span>
+
+    <span class="k">if</span> <span class="n">estimands</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">estimands</span> <span class="o">==</span> <span class="s2">"all"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">()</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="p">(</span><span class="n">estimands</span><span class="p">,)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">estimands</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">estimands</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span>
+        <span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">TARGETS</span> <span class="ow">and</span> <span class="n">TARGETS</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">parameter_axis</span> <span class="o">!=</span> <span class="s2">"learned_rule"</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">learned_rule_configuration_refusal</span><span class="p">(</span><span class="n">estimator</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return the refusal of a learned-rule estimator that no data can change, or ``None``.</span>
+
+<span class="sd">    Rows 1 and 2 of the learned-rule refusal table in</span>
+<span class="sd">    ``docs/technical-reference/point-treatment-tmle.md``: a collaborative or doubly robust</span>
+<span class="sd">    estimator, and ``learned_rule=`` beside another axis keyword, ``reference=`` or an arm</span>
+<span class="sd">    estimand.  The engine asks it at construction and again first in its preflight.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    estimator : TMLE</span>
+<span class="sd">        The estimator, with ``learned_rule`` set.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str or None</span>
+<span class="sd">        The refusal, or ``None``.</span>
+<span class="sd">    """</span>
+    <span class="n">method</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">estimator</span><span class="p">,</span> <span class="s2">"_assessment_method"</span><span class="p">,</span> <span class="s2">"tmle"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="o">!=</span> <span class="s2">"tmle"</span><span class="p">:</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"collaborative_tmle"</span><span class="p">:</span> <span class="s2">"CTMLE"</span><span class="p">,</span> <span class="s2">"drtmle"</span><span class="p">:</span> <span class="s2">"DRTMLE"</span><span class="p">}[</span><span class="n">method</span><span class="p">]</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> does not estimate the learned-rule value. No collaborative or doubly "</span>
+            <span class="sa">f</span><span class="s2">"robust learned-rule result was reviewed (</span><span class="si">{</span><span class="n">_F27</span><span class="si">}</span><span class="s2">). Fit the ordinary TMLE with "</span>
+            <span class="sa">f</span><span class="s2">"learned_rule= and </span><span class="si">{</span><span class="n">LEARNED_RULE_CONFIGURATION</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+    <span class="n">contrasts</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">keyword</span>
+        <span class="k">for</span> <span class="n">keyword</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">(</span>
+            <span class="p">(</span><span class="s2">"interventions="</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">estimator</span><span class="p">,</span> <span class="s2">"interventions"</span><span class="p">,</span> <span class="p">())),</span>
+            <span class="p">(</span><span class="s2">"reference="</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">estimator</span><span class="p">,</span> <span class="s2">"reference"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">value</span>
+    <span class="p">]</span>
+    <span class="n">axes</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">keyword</span>
+        <span class="k">for</span> <span class="n">keyword</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">(</span>
+            <span class="p">(</span><span class="s2">"policies="</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">estimator</span><span class="p">,</span> <span class="s2">"policies"</span><span class="p">,</span> <span class="p">())),</span>
+            <span class="p">(</span><span class="s2">"incremental="</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">estimator</span><span class="p">,</span> <span class="s2">"incremental"</span><span class="p">,</span> <span class="p">())),</span>
+            <span class="p">(</span><span class="s2">"msm="</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">estimator</span><span class="p">,</span> <span class="s2">"msm"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">value</span>
+    <span class="p">]</span>
+    <span class="n">arm</span> <span class="o">=</span> <span class="n">_arm_estimands</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">estimator</span><span class="p">,</span> <span class="s2">"estimands"</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">contrasts</span> <span class="ow">or</span> <span class="n">axes</span> <span class="ow">or</span> <span class="n">arm</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">reasons</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">contrasts</span> <span class="ow">or</span> <span class="n">arm</span><span class="p">:</span>
+        <span class="n">named</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="n">contrasts</span><span class="p">,</span> <span class="o">*</span><span class="p">([</span><span class="sa">f</span><span class="s2">"estimands=</span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">arm</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="k">if</span> <span class="n">arm</span> <span class="k">else</span> <span class="p">[])]</span>
+        <span class="n">reasons</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"A contrast with a known regime or an arm (</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">named</span><span class="p">)</span><span class="si">}</span><span class="s2">) follows by "</span>
+            <span class="sa">f</span><span class="s2">"linearity of the fold-local curves, and </span><span class="si">{</span><span class="n">_X11</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">part</span><span class="o">=</span><span class="s1">'c'</span><span class="p">)</span><span class="si">}</span><span class="s2"> holds it"</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">axes</span><span class="p">:</span>
+        <span class="n">reasons</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Another parameter axis (</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">axes</span><span class="p">)</span><span class="si">}</span><span class="s2">) needs a fit of its own, because one "</span>
+            <span class="s2">"fluctuation cannot solve the score equations of two axes, and "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_X11</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">part</span><span class="o">=</span><span class="s1">'c'</span><span class="p">)</span><span class="si">}</span><span class="s2"> holds the joint fit"</span>
+        <span class="p">)</span>
+    <span class="c1"># The remedy names what the caller declared: the keywords to drop, estimands=None for</span>
+    <span class="c1"># an arm estimand, and a fit of its own for another target.  reference= names no target.</span>
+    <span class="n">steps</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="o">*</span><span class="p">([</span><span class="sa">f</span><span class="s2">"without </span><span class="si">{</span><span class="s1">' or '</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="o">*</span><span class="n">contrasts</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">axes</span><span class="p">])</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="k">if</span> <span class="n">contrasts</span> <span class="ow">or</span> <span class="n">axes</span> <span class="k">else</span> <span class="p">[]),</span>
+        <span class="o">*</span><span class="p">([</span><span class="s2">"with estimands=None"</span><span class="p">]</span> <span class="k">if</span> <span class="n">arm</span> <span class="k">else</span> <span class="p">[]),</span>
+    <span class="p">]</span>
+    <span class="n">other</span> <span class="o">=</span> <span class="p">[</span><span class="n">keyword</span> <span class="k">for</span> <span class="n">keyword</span> <span class="ow">in</span> <span class="p">[</span><span class="o">*</span><span class="n">contrasts</span><span class="p">,</span> <span class="o">*</span><span class="n">axes</span><span class="p">]</span> <span class="k">if</span> <span class="n">keyword</span> <span class="o">!=</span> <span class="s2">"reference="</span><span class="p">]</span> <span class="ow">or</span> <span class="n">arm</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="s2">"learned_rule= estimates one data-adaptive value, the fold average of the values of "</span>
+        <span class="sa">f</span><span class="s2">"rules learned inside each training fold. </span><span class="si">{</span><span class="s1">'. '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">reasons</span><span class="p">)</span><span class="si">}</span><span class="s2">. Fit the "</span>
+        <span class="sa">f</span><span class="s2">"learned-rule value alone, </span><span class="si">{</span><span class="s1">' and '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">steps</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+        <span class="o">+</span> <span class="p">(</span><span class="s2">", and fit the other target in a fit of its own"</span> <span class="k">if</span> <span class="n">other</span> <span class="k">else</span> <span class="s2">""</span><span class="p">)</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_data_refusal</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">CausalData</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Rows 3 to 9 of the learned-rule refusal table: the data declarations no setting repairs.</span>
+
+<span class="sd">    ``docs/technical-reference/point-treatment-tmle.md``, "Learned rules", holds the table.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">is_continuous_treatment</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="s2">"a learned rule over a continuous treatment is refused. No reviewed source "</span>
+            <span class="sa">f</span><span class="s2">"defines a learned rule over a dose for the learned-rule value (</span><span class="si">{</span><span class="n">_F27</span><span class="si">}</span><span class="s2">). The "</span>
+            <span class="s2">"learned-rule value needs a binary treatment"</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">data</span><span class="o">.</span><span class="n">is_binary_treatment</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"a learned rule over a treatment with </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">n_arms</span><span class="si">}</span><span class="s2"> arms is refused. Van der "</span>
+            <span class="s2">"Laan and Luedtke (2015) derive the learned-rule value for a binary treatment, "</span>
+            <span class="sa">f</span><span class="s2">"and </span><span class="si">{</span><span class="n">_X11</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">part</span><span class="o">=</span><span class="s1">'d'</span><span class="p">)</span><span class="si">}</span><span class="s2"> holds categorical treatments"</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">has_missing_outcome</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="s2">"a learned rule with missing outcomes (delta=) is refused. Van der Laan and "</span>
+            <span class="s2">"Luedtke (2015) treat complete outcomes, and no audited result covers a "</span>
+            <span class="sa">f</span><span class="s2">"cross-fitted learned-rule fit with missing outcomes (</span><span class="si">{</span><span class="n">_F27</span><span class="si">}</span><span class="s2">). "</span>
+            <span class="s2">"The learned-rule value needs every outcome observed"</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">has_intermediate</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="s2">"a learned rule with intermediate= is refused. A learned rule at the treatment and "</span>
+            <span class="s2">"the static Z = z at the intermediate form a two-time-point rule pair, which is "</span>
+            <span class="sa">f</span><span class="s2">"not implemented (</span><span class="si">{</span><span class="n">_X11</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">part</span><span class="o">=</span><span class="s1">'j'</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">weights_name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">data</span><span class="o">.</span><span class="n">is_weighted</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="s2">"a learned rule with observation weights (weights=) is refused. Van der Laan "</span>
+            <span class="s2">"and Luedtke (2015) treat unweighted iid rows, and the chain rule with a known "</span>
+            <span class="sa">f</span><span class="s2">"weight is not implemented (</span><span class="si">{</span><span class="n">_X11</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">part</span><span class="o">=</span><span class="s1">'k'</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">cluster</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="s2">"a learned rule with clusters (id=) is refused. Van der Laan and Luedtke (2015) "</span>
+            <span class="s2">"treat iid rows, and a cluster as the unit with whole-cluster folds is not "</span>
+            <span class="sa">f</span><span class="s2">"implemented (</span><span class="si">{</span><span class="n">_X11</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">part</span><span class="o">=</span><span class="s1">'l'</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">has_strata</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="s2">"a learned rule with baseline strata (strata=) is refused. The value inside each "</span>
+            <span class="s2">"of a fixed number of strata needs fold evaluation with strata, which X28 holds "</span>
+            <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">_X11</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">part</span><span class="o">=</span><span class="s1">'m'</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">learned_rule_scheme_refusal</span><span class="p">(</span><span class="n">estimator</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return the refusal of a learned-rule fit whose remedy is a configuration, or ``None``.</span>
+
+<span class="sd">    Rows 10 to 14 of the learned-rule refusal table in</span>
+<span class="sd">    ``docs/technical-reference/point-treatment-tmle.md``.  Each one names the configuration</span>
+<span class="sd">    that fits, :data:`LEARNED_RULE_CONFIGURATION`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    estimator : TMLE</span>
+<span class="sd">        The estimator, with ``learned_rule`` set.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str or None</span>
+<span class="sd">        The refusal, or ``None``.</span>
+<span class="sd">    """</span>
+    <span class="n">remedy</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"To estimate the learned-rule value, fit it with </span><span class="si">{</span><span class="n">LEARNED_RULE_CONFIGURATION</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">estimator</span><span class="o">.</span><span class="n">cross_fit</span> <span class="ow">or</span> <span class="n">estimator</span><span class="o">.</span><span class="n">n_folds</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="s2">"the learned-rule value needs cross-fitting with at least two outer folds. A "</span>
+            <span class="s2">"rule learned on every row is evaluated on the rows it was learned on, and the "</span>
+            <span class="s2">"value of that full-sample rule is a different target "</span>
+            <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">_X11</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">part</span><span class="o">=</span><span class="s1">'a'</span><span class="p">)</span><span class="si">}</span><span class="s2">). </span><span class="si">{</span><span class="n">remedy</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">estimator</span><span class="o">.</span><span class="n">cv_evaluation</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="s2">"the learned-rule value needs the fold-evaluated CV-TMLE (cv_evaluation=True). "</span>
+            <span class="s2">"The stacked report weights the folds by n_v / n and centres the curve at the "</span>
+            <span class="s2">"pooled estimate, which is a different construction "</span>
+            <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">_X11</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">part</span><span class="o">=</span><span class="s1">'e'</span><span class="p">)</span><span class="si">}</span><span class="s2">). </span><span class="si">{</span><span class="n">remedy</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">estimator</span><span class="o">.</span><span class="n">targeting_scheme</span> <span class="o">!=</span> <span class="s2">"pooled"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="s2">"the learned-rule value needs one pooled fluctuation (targeting_scheme="</span>
+            <span class="s2">"'pooled'). A fluctuation fitted inside each validation fold is published for "</span>
+            <span class="sa">f</span><span class="s2">"this target and is not implemented (</span><span class="si">{</span><span class="n">_X11</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">part</span><span class="o">=</span><span class="s1">'h'</span><span class="p">)</span><span class="si">}</span><span class="s2">). </span><span class="si">{</span><span class="n">remedy</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">estimator</span><span class="o">.</span><span class="n">repeats</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="s2">"the learned-rule value needs one split (repeats=1). Each split defines a "</span>
+            <span class="s2">"different target. The mean over a fixed number of splits targets the mean of "</span>
+            <span class="sa">f</span><span class="s2">"those targets and is not implemented (</span><span class="si">{</span><span class="n">_X11</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">part</span><span class="o">=</span><span class="s1">'i'</span><span class="p">)</span><span class="si">}</span><span class="s2">), and the median "</span>
+            <span class="sa">f</span><span class="s2">"has no defined target. </span><span class="si">{</span><span class="n">remedy</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">estimator</span><span class="o">.</span><span class="n">n_bootstrap</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="s2">"the learned-rule value refuses the full-refit bootstrap (n_bootstrap=0). Each "</span>
+            <span class="s2">"resample relearns the rules, so each draw has a different target "</span>
+            <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">_F27</span><span class="si">}</span><span class="s2">). </span><span class="si">{</span><span class="n">remedy</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">refuse_learned_rule_composition</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">CausalData</span><span class="p">,</span> <span class="n">estimator</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Refuse a learned-rule request that the learned-rule contract does not cover.</span>
+
+<span class="sd">    The checks follow the refusal table of the learned-rule contract in</span>
+<span class="sd">    ``docs/technical-reference/point-treatment-tmle.md``.  A refusal that no setting repairs comes</span>
+<span class="sd">    before a refusal whose remedy is a setting.  So a caller who follows one remedy never meets an</span>
+<span class="sd">    earlier refusal next.</span>
+
+<span class="sd">    ======  ===================================================  ===================</span>
+<span class="sd">    order   request                                              item</span>
+<span class="sd">    ======  ===================================================  ===================</span>
+<span class="sd">    1       ``CTMLE`` or ``DRTMLE``                              F27</span>
+<span class="sd">    2       another axis keyword, ``reference=``, arm estimands  X11 (c)</span>
+<span class="sd">    3       a continuous treatment                               F27</span>
+<span class="sd">    4       more than two arms                                   X11 (d)</span>
+<span class="sd">    5       missing outcomes, ``delta=``                         F27</span>
+<span class="sd">    6       ``intermediate=``                                    X11 (j)</span>
+<span class="sd">    7       ``weights=``                                         X11 (k)</span>
+<span class="sd">    8       ``id=``                                              X11 (l)</span>
+<span class="sd">    9       ``strata=``                                          X11 (m)</span>
+<span class="sd">    10      ``cross_fit=False``, or one fold                     X11 (a)</span>
+<span class="sd">    11      ``cv_evaluation=False``                              X11 (e)</span>
+<span class="sd">    12      ``targeting_scheme="fold"``                          X11 (h)</span>
+<span class="sd">    13      ``repeats`` above 1                                  X11 (i)</span>
+<span class="sd">    14      ``n_bootstrap`` above 0                              F27</span>
+<span class="sd">    ======  ===================================================  ===================</span>
+
+<span class="sd">    ``TMLE`` runs it first in its preflight, before any learner.</span>
+<span class="sd">    ``CausalStudy.identify`` runs it with no estimator, so rows 3 to 9 refuse there.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    data : CausalData</span>
+<span class="sd">        The prepared data of the fit.</span>
+<span class="sd">    estimator : TMLE or None</span>
+<span class="sd">        The estimator, or ``None`` for the checks that read the data alone.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    CapabilityError</span>
+<span class="sd">        If the request meets a row of the table.</span>
+<span class="sd">    """</span>
+    <span class="n">reason</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">estimator</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">learned_rule_configuration_refusal</span><span class="p">(</span><span class="n">estimator</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">reason</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">reason</span> <span class="o">=</span> <span class="n">_data_refusal</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">reason</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">estimator</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">reason</span> <span class="o">=</span> <span class="n">learned_rule_scheme_refusal</span><span class="p">(</span><span class="n">estimator</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">reason</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">CapabilityError</span><span class="p">(</span><span class="n">reason</span><span class="p">)</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

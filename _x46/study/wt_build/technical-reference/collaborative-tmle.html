@@ -1,0 +1,1375 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Collaborative TMLE &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'technical-reference/collaborative-tmle';</script>
+    <script src="../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/technical-reference/collaborative-tmle.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="DR-TMLE" href="dr-tmle/index.html" />
+    <link rel="prev" title="CV-TMLE and cross-fitting" href="cv-tmle.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="method-evidence/index.html">Implementation validation studies</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/validation-grid.html">Implementation validation grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/how-to-read.html">How to read these studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/red-cells.html">The red-cell ledger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/canonical-point-treatment-tmle.html">Canonical point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/weighted-point-treatment-tmle.html">Weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/learned-weighted-point-treatment-tmle.html">Learned weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-multi-arm-tmle.html">Ordinary multi-arm TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stratified-point-treatment-tmle.html">Stratified point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stratified-incremental-msm.html">Stratified incremental MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stratified-msm-identity.html">Stratified identity-link MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stratified-dr-tmle.html">Stratified DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stacked-point-treatment-cv-tmle.html">Stacked point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/clustered-point-treatment-cv-tmle.html">Clustered point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/clustered-unequal-cv-tmle.html">Clustered point-treatment CV-TMLE at unequal cluster sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/clustered-few-cluster-tmle.html">Clustered TMLE intervals on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/clustered-cross-fitted-longitudinal-tmle.html">Clustered cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/few-cluster-cross-fitted-longitudinal-tmle.html">Cross-fitted clustered longitudinal TMLE on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/fold-evaluated-point-treatment-cv-tmle.html">Fold-evaluated point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/fold-targeted-point-treatment-cv-tmle.html">Fold-targeted point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/repeated-cross-fitting.html">Repeated point-treatment cross-fitted TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/repeated-cross-fitted-longitudinal.html">Repeated cross-fitted longitudinal TMLE, SDR and IPSI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/selector-based-point-treatment-c-tmle.html">Selector-based point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/selector-based-multi-arm-c-tmle.html">Selector-based multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/outcome-adaptive-point-treatment-c-tmle.html">Outcome-adaptive point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/outcome-adaptive-multi-arm-c-tmle.html">Outcome-adaptive multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/outcome-adaptive-per-arm-c-tmle.html">Outcome-adaptive per-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/outcome-adaptive-per-arm-c-tmle-strata-missing.html">Outcome-adaptive per-arm C-TMLE with strata and missing data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/canonical-dr-tmle.html">Canonical DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/multi-arm-dr-tmle.html">Multi-arm DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-missing-outcome-tmle.html">Ordinary missing-outcome TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-missing-outcome-natural-course-tmle.html">Ordinary missing-outcome natural-course TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stacked-missing-outcome-natural-course-cvtmle.html">Stacked missing-outcome natural-course CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stacked-arm-indexed-missing-outcome-cvtmle.html">Stacked arm-indexed missing-outcome CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/missing-outcome-attributable-effects-tmle.html">Missing-outcome attributable-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/controlled-direct-effect-tmle.html">Ordinary controlled direct-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/randomized-missing-outcome-dr-tmle.html">Randomized missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/observational-missing-data-dr-tmle.html">Observational missing-data DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/randomized-multi-arm-missing-outcome-dr-tmle.html">Randomized multi-arm missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/point-treatment-msm-projection.html">Point-treatment MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/deterministic-point-treatment-regimes.html">Deterministic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/learned-rule-cvtmle.html">CV-TMLE of the fold-local learned-rule value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/learned-rule-cvtmle-boundary.html">CV-TMLE of the fold-local learned-rule value at exceptional and weak-blip laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stochastic-point-treatment-regimes.html">Stochastic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/continuous-modified-treatment-policies.html">Continuous modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/point-modified-treatment-policies.html">Point modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/incremental-propensity-interventions.html">Incremental propensity interventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-end-of-study-longitudinal-tmle.html">Ordinary end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-weighted-end-of-study-longitudinal-tmle.html">Ordinary weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-categorical-longitudinal-tmle.html">Ordinary categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stochastic-categorical-longitudinal-tmle.html">Stochastic categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/longitudinal-modified-treatment-policies.html">Longitudinal modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/sequentially-doubly-robust-estimation.html">Sequentially doubly robust estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-longitudinal-msm-projection.html">Ordinary longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-longitudinal-msm-projection.html">Cross-fitted longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-end-of-study-longitudinal-tmle.html">Cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-weighted-end-of-study-longitudinal-tmle.html">Cross-fitted weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-categorical-longitudinal-tmle.html">Cross-fitted categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-survival-curve-longitudinal-tmle.html">Ordinary survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-survival-curve-longitudinal-tmle.html">Cross-fitted survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-competing-risk-longitudinal-tmle.html">Ordinary competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-competing-risk-longitudinal-tmle.html">Cross-fitted competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/point-treatment-survival.html">Point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-point-treatment-survival.html">Cross-fitted point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/point-treatment-survival-policies.html">Point-treatment survival policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/known-treatment-mechanism.html">TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/known-mechanism-dr-tmle.html">DR-TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/dr-tmle-one-inconsistent-nuisance.html">DR-TMLE with one inconsistent nuisance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/known-node-mechanisms-ltmle.html">LTMLE on declared known node mechanisms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/omitted-variable-bound-standard-error.html">Omitted-variable bound standard error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/calibration-slope-warning.html">Calibration-slope warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/default-simultaneous-bands.html">Default simultaneous bands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/full-refit-bootstrap-and-derived-contrasts.html">Full-refit bootstrap and derived contrasts</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="evidence.html">What each estimand’s correctness rests on</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation-methods.html">Sensitivity and validation methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="inference.html">How every method reports uncertainty</a></li>
+<li class="toctree-l1"><a class="reference internal" href="point-treatment-tmle.html">Point-treatment TMLE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cv-tmle.html">CV-TMLE and cross-fitting</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Collaborative TMLE</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="dr-tmle/index.html">DR-TMLE</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/supported-estimands.html">Supported estimands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/theorem.html">The theorem-backed contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/targeting.html">Targeting and cross-fitting, as implemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/nuisance-conditions.html">What the nuisances must satisfy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/diagnostics.html">Diagnostics to inspect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/validation-programme.html">What the validation programme established</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="longitudinal-tmle.html">Longitudinal TMLE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="msm-projections.html">Marginal structural model projections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scope-and-refusals.html">Scope and refusals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="natural-extension-verdicts.html">Natural-extension verdicts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hard-stop-review.html">Hard-stop review</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Technical reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Collaborative TMLE</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="collaborative-tmle">
+<h1>Collaborative TMLE<a class="headerlink" href="#collaborative-tmle" title="Link to this heading">#</a></h1>
+<section id="what-this-solves">
+<h2>What this solves<a class="headerlink" href="#what-this-solves" title="Link to this heading">#</a></h2>
+<p>You have many measured covariates and you do not know which ones matter. Some are confounders. Some
+are instruments: they predict the treatment strongly and do not affect the outcome. Putting an
+instrument into the propensity model is not a neutral act. It makes the propensity extreme, which
+makes the clever covariate large, which inflates the variance without removing any bias.</p>
+<p>A propensity model chosen by predictive loss will happily include an instrument, because an
+instrument is exactly what predicts treatment best. Collaborative TMLE chooses the treatment
+mechanism against the <em>target parameter</em> instead.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>your situation</p></th>
+<th class="head"><p>what this method buys</p></th>
+<th class="head"><p>what it costs</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>a large adjustment set with unknown structure</p></td>
+<td><p>a treatment mechanism selected by cross-validated loss on the targeted estimate, so an instrument is left out</p></td>
+<td><p>one nuisance fit per candidate along the selection path, on top of cross-fitting</p></td>
+</tr>
+<tr class="row-odd"><td><p>near-positivity failure driven by strong treatment predictors</p></td>
+<td><p>a less adaptive mechanism when the data says a less adaptive one estimates better</p></td>
+<td><p>selection is data-dependent, and post-selection coverage has not been established</p></td>
+</tr>
+<tr class="row-even"><td><p>the outcome regression is already good</p></td>
+<td><p>the <em>empty</em> propensity model is a legitimate choice, and the selector will make it</p></td>
+<td><p>that is not evidence the search discriminates. See the validation section</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Reach for a different entry when your worry is the <em>inference</em> rather than the <em>selection</em>
+(<a class="reference internal" href="dr-tmle/index.html"><span class="std std-doc">DR-TMLE</span></a>), or when the adjustment set is small and you would include all of it
+(<a class="reference internal" href="point-treatment-tmle.html"><span class="std std-doc">point-treatment TMLE</span></a>).</p>
+<p>Collaborative TMLE is available for point-treatment, arm-axis fits whose target is <code class="docutils literal notranslate"><span class="pre">ate</span></code>, <code class="docutils literal notranslate"><span class="pre">ey</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ey1</span></code>, <code class="docutils literal notranslate"><span class="pre">ey0</span></code>, <code class="docutils literal notranslate"><span class="pre">rr</span></code>, or <code class="docutils literal notranslate"><span class="pre">or</span></code>. It has no longitudinal derivation, and <code class="docutils literal notranslate"><span class="pre">available_methods()</span></code> says so
+before any model is fitted.</p>
+<p>A worked applied analysis is in the
+<a class="reference internal" href="../examples/collaborative-tmle.html"><span class="std std-doc">collaborative TMLE tutorial</span></a>. It shows both the
+comparison that discriminates and the one that does not.</p>
+<p>The selector does not identify a causal adjustment set. Establish the eligible baseline set from
+the study design before the selector chooses an assignment nuisance model.</p>
+</section>
+<section id="the-algorithm-as-implemented">
+<h2>The algorithm as implemented<a class="headerlink" href="#the-algorithm-as-implemented" title="Link to this heading">#</a></h2>
+<p>The implementation follows the published pooled construction step by step.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>paper operation</p></th>
+<th class="head"><p>implementation invariant</p></th>
+<th class="head"><p>how it is validated</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>build increasingly adaptive candidates</p></td>
+<td><p>the greedy, preordered, and discrete paths retain nested candidate state</p></td>
+<td><p>exact path and treatment-risk tests</p></td>
+</tr>
+<tr class="row-odd"><td><p>target the outcome regression with each candidate</p></td>
+<td><p>every candidate carries its complete targeted regression, its fluctuation, and its influence curve</p></td>
+<td><p>longhand loss, penalty, and score equations</p></td>
+</tr>
+<tr class="row-even"><td><p>cross-validate the stopping index</p></td>
+<td><p>every selection fold refits the outcome regression, the auxiliary mechanisms, and every candidate. Training-row predictions are inner-fold out of fold, and validation-row predictions come from the full selection-training fit</p></td>
+<td><p>row-identity spy learners, and the two-fold degeneracy case</p></td>
+</tr>
+<tr class="row-odd"><td><p>select the candidate estimator</p></td>
+<td><p>the final fit persists both the selected mechanism and the selected targeted regression</p></td>
+<td><p>a mutation test in which discarding the targeted regression fails</p></td>
+</tr>
+<tr class="row-even"><td><p>report and retarget</p></td>
+<td><p>pooled targeting continues from the selected state, and the continuation score is numerically zero</p></td>
+<td><p>score, sensitivity, and serialization round trips</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Selection folds are separate from nuisance cross-fitting.</strong> Inside each selection-training set, a
+dedicated inner split produces out-of-fold predictions for its training rows, and one additional
+model trained on the whole set predicts the selection-validation rows. Matching fold counts or
+seeds is never relied on for independence. A selection-validation observation contributes to no
+nuisance fit used to score it, and no training row contributes to the model that predicts that row.
+The outcome support transform is fixed from the outer fit, so every fold’s loss and influence curve
+stay in the same unit.</p>
+<p><strong>Selector-based searches draw folds at every setting, so the fold rules bind in sample.</strong> Both the
+selection split and the nested split come from <code class="docutils literal notranslate"><span class="pre">random_partition</span></code>, which reads the row count and
+the seed and no column. <code class="docutils literal notranslate"><span class="pre">cross_fit=False</span></code> removes the outer split, and it leaves these two. A
+selector-based fit therefore refuses <code class="docutils literal notranslate"><span class="pre">stratify_by=&quot;treatment&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">stratify_by=&quot;treatment+outcome&quot;</span></code>
+at every <code class="docutils literal notranslate"><span class="pre">cross_fit</span></code> setting. The message says so: “A collaborative fit draws those folds whether
+or not cross_fit is set, so cross_fit=False does not make this policy available.” This is the one
+fit whose fold policy is refused in sample. Outcome-adaptive C-TMLE selects nothing and draws no
+selection folds. Its in-sample fit accepts an unused policy. The
+<a class="reference internal" href="cv-tmle.html#fold-and-outcome-scale-rules"><span class="std std-ref">fold and outcome-scale rules</span></a> give the audit behind it.</p>
+<p><strong>The selection split gets its own preflight.</strong> <code class="docutils literal notranslate"><span class="pre">CTMLE._preflight_selection_folds</span></code> asks the
+realized selection partition the same support questions the outer split answers, before the first
+learner. A selection fold whose training rows lack an arm makes the candidate’s propensity
+unfittable inside the search, and the fit refuses it up front instead.</p>
+<p><strong>Selection is joint across arms.</strong> With <code class="docutils literal notranslate"><span class="pre">K</span></code> arms, every candidate is one <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">x</span> <span class="pre">K</span></code> categorical
+mechanism, and the mean fluctuation solves all <code class="docutils literal notranslate"><span class="pre">K</span></code> arm equations. For curve matrix <code class="docutils literal notranslate"><span class="pre">D</span></code> the penalty
+is</p>
+<div class="math notranslate nohighlight">
+\[
+\operatorname{trace}(\operatorname{cov}(D)) + n \lVert \operatorname{mean}(D) \rVert^2 ,
+\]</div>
+<p>so no contrast is privileged by its position. <code class="docutils literal notranslate"><span class="pre">ey</span></code> contributes all <code class="docutils literal notranslate"><span class="pre">K</span></code> arm curves. <code class="docutils literal notranslate"><span class="pre">ate</span></code>, <code class="docutils literal notranslate"><span class="pre">rr</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">or</span></code> contribute all <code class="docutils literal notranslate"><span class="pre">K</span> <span class="pre">-</span> <span class="pre">1</span></code> curves against the reference. <code class="docutils literal notranslate"><span class="pre">CTMLESelection.target_names</span></code> records the
+exact vector that was optimized.</p>
+<p>Theory: van der Laan and Gruber (2010), Gruber and van der Laan (2010), and Ju et al. (2019); see
+<a class="reference internal" href="../references.html#collaborative-tmle"><span class="std std-ref">collaborative TMLE</span></a>. Implementation:
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/estimators/ctmle.py"><code class="docutils literal notranslate"><span class="pre">estimators/ctmle.py</span></code></a>.</p>
+</section>
+<section id="variations">
+<h2>Variations<a class="headerlink" href="#variations" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>option</p></th>
+<th class="head"><p>what it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">strategy=&quot;greedy&quot;</span></code></p></td>
+<td><p>the package’s scalable candidate path. The default</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">strategy=&quot;ordered&quot;</span></code></p></td>
+<td><p>both scalable preorders from Ju et al. (2019). <code class="docutils literal notranslate"><span class="pre">preorder=&quot;logistic&quot;</span></code> uses one-variable targeting loss and is the default. <code class="docutils literal notranslate"><span class="pre">preorder=&quot;partial_correlation&quot;</span></code> conditions the residual-covariate correlation on one-hot treatment indicators rather than on numeric arm codes. Marginal correlation with the outcome is not a published preorder and is not used</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">strategy=&quot;discrete&quot;</span></code></p></td>
+<td><p>selection among explicitly supplied candidate covariate sets</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">strategy=&quot;oat&quot;</span></code></p></td>
+<td><p>the outcome-adaptive mechanism, fitted on the arm-specific outcome predictions. It has no candidate path and no parameter-specific selector</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">oat_design=</span></code></p></td>
+<td><p>the design of <code class="docutils literal notranslate"><span class="pre">strategy=&quot;oat&quot;</span></code>. <code class="docutils literal notranslate"><span class="pre">&quot;per_arm&quot;</span></code> (the default) fits one binary mechanism per arm on that arm’s own prediction. <code class="docutils literal notranslate"><span class="pre">&quot;shared&quot;</span></code> fits the one categorical mechanism of the archived <code class="docutils literal notranslate"><span class="pre">ctmle3</span></code>. See <a class="reference internal" href="#the-per-arm-outcome-adaptive-design">the per-arm outcome-adaptive design</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">candidates=</span></code>, <code class="docutils literal notranslate"><span class="pre">ordering=</span></code></p></td>
+<td><p>supply the candidate sets or the preorder explicitly. A refit that adds a covariate, such as the <code class="docutils literal notranslate"><span class="pre">random_common_cause</span></code> refutation, places it after the declared ordering. Independent noise has no prior relevance, so it ranks last</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">selection_folds=</span></code></p></td>
+<td><p>folds for the stopping-index cross-validation. Default 5. The draw is unstratified, and it reads the row count and the seed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">selection_inner_folds=</span></code></p></td>
+<td><p>the explicit cost control. Default 2, so a selection path uses three fits per nuisance or candidate rather than silently borrowing the outer nuisance fold count. This draw is unstratified as well</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">loss=</span></code>, <code class="docutils literal notranslate"><span class="pre">penalty=</span></code></p></td>
+<td><p>the selection loss, and whether the variance-plus-squared-mean penalty is applied</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">selection_estimand=</span></code></p></td>
+<td><p>which parameter vector the selection optimizes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Only the pooled collaborative estimator is exposed.</strong> <code class="docutils literal notranslate"><span class="pre">targeting_scheme=&quot;fold&quot;</span></code> and
+<code class="docutils literal notranslate"><span class="pre">cv_evaluation=True</span></code> are refused. Composing collaborative model selection with fold-targeted or
+canonical CV-TMLE changes the estimator and needs a separate derivation.</p>
+<p><strong>Two other refusals reach every collaborative fit.</strong> The first is <code class="docutils literal notranslate"><span class="pre">id=</span></code>: C-TMLE has no clustered
+result. No reviewed result covers clustered inference for the outcome-adaptive mechanism.
+Selector-based fits also lack a result for grouped selection and nested folds or candidate-selection
+variance. <a class="reference internal" href="../roadmap.html#x51-c-tmle-point-estimates-for-further-targets"><span class="std std-ref">X51</span></a> part (e) holds the
+clustered point estimates, and <a class="reference internal" href="../roadmap.html#f22-grouped-cross-fitting-beyond-point-treatment-tmle"><span class="std std-ref">F22</span></a>
+the clustered intervals. The message names two ways out: “Drop id= from fit (PointTreatment(cluster=None)), or use
+the ordinary TMLE (TMLE, or TMLEMethod), which has a clustered result.” <code class="docutils literal notranslate"><span class="pre">available_methods</span></code> reports
+<code class="docutils literal notranslate"><span class="pre">collaborative_tmle</span></code> as unavailable with the same reason when the design declares <code class="docutils literal notranslate"><span class="pre">cluster=</span></code>, so a
+study reader sees it before anyone fits. The second is inherited from ordinary TMLE: a cross-fitted
+continuous outcome needs a declared <code class="docutils literal notranslate"><span class="pre">q_bounds</span></code>.</p>
+<p><strong>Retargeting holds the selection fixed.</strong> A sensitivity analysis begins each perturbed targeting
+step from the selected candidate’s own targeted regression, not from the initial one. Both the
+iterative and the one-step sweeps are checked to solve the perturbed score. Rerun the fit to redo
+selection.</p>
+<p><strong>Omitted-variable outputs refuse a collaborative fit.</strong> The robustness value, the bounds, and
+<code class="docutils literal notranslate"><span class="pre">elements()</span></code> raise <code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code> on every strategy. The working mechanism conditions on a
+function <span class="math notranslate nohighlight">\(V\)</span> of <span class="math notranslate nohighlight">\(W\)</span>: the selected set <span class="math notranslate nohighlight">\(W_S\)</span> on the selector paths, and the fitted outcome
+regression under <code class="docutils literal notranslate"><span class="pre">oat</span></code>. Where the working mechanism is <span class="math notranslate nohighlight">\(P(A \mid V)\)</span> in the limit, the
+representer is <span class="math notranslate nohighlight">\(E[\alpha_W \mid A, V]\)</span>. That representer averages the full representer <span class="math notranslate nohighlight">\(\alpha_W\)</span>
+within each arm and each value of <span class="math notranslate nohighlight">\(V\)</span>. Its <span class="math notranslate nohighlight">\(\nu^2\)</span> is therefore never larger, and a collaborative robustness value would overstate robustness for the declared
+adjustment set. The constant <code class="docutils literal notranslate"><span class="pre">_CTMLE_BOUND_REFUSAL</span></code> in <code class="docutils literal notranslate"><span class="pre">cleverly.sensitivity.omitted_variable</span></code>
+gives the full reason, and
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/4ce96cda2bda93ba9233026977e3ff63ea3e0003/docs/roadmap.md#rm11-sensitivity-bounds-outside-their-derivation">RM11</a> records the refusal.</p>
+<p><strong>A simulated common-cause surface reruns selection.</strong> Binary complete-outcome fits accept fixed
+probability weights for this operation. The operation refuses estimated weights. Its clustered
+refusal is now unreachable through C-TMLE, because the fit itself refuses <code class="docutils literal notranslate"><span class="pre">id=</span></code>.</p>
+<p>Each cell keeps the weight with its observed row and refits the complete collaborative estimator.
+Selector strategies use the normalized weights in their nuisance fits, losses, penalties,
+cross-validated risks, targeting, and plug-in. The outcome-adaptive strategy uses them in its
+outcome and mechanism fits, targeting, and plug-in. See the
+<a class="reference internal" href="validation-methods.html#simulated-common-cause-stress-surface"><span class="std std-ref">simulated common-cause contract</span></a>.</p>
+<p>The canonical R <code class="docutils literal notranslate"><span class="pre">ctmle</span></code> and archived <code class="docutils literal notranslate"><span class="pre">ctmle3</span></code> implementations provide no weighted comparator.
+This fixed-weight surface claims no numerical parity with either implementation.</p>
+<p><strong><code class="docutils literal notranslate"><span class="pre">CTMLE</span></code> on an <code class="docutils literal notranslate"><span class="pre">incremental=</span></code> fit is wrong by construction</strong>, not a gap. Each candidate mechanism
+defines a different estimand, so the search would select between estimands rather than between
+estimators.</p>
+</section>
+<section id="validation-issues-special-to-this-method">
+<h2>Validation issues special to this method<a class="headerlink" href="#validation-issues-special-to-this-method" title="Link to this heading">#</a></h2>
+<p><strong>A favourable comparison against plain TMLE can be won by a selector that selects nothing.</strong> When
+the outcome regression is correctly specified, the <em>empty</em> propensity model is a legitimate
+mean-squared-error-minimising choice, and the ordered selector makes it on all five fixed
+<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">700</span></code> unit-test seeds. That is right rather than a defect. It also means such a comparison is
+not evidence that the search discriminates between covariates.</p>
+<p>The claim that it does discriminate is therefore tested where selecting nothing is <em>wrong</em>. With
+the outcome model reduced to a constant, the e2e test fits three seeds at <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">1,500</span></code>. The search
+includes the confounder on each seed, and the test allows the instrument on at most one. A
+do-nothing selector has mean absolute error 0.695 there, against 0.036
+(<code class="docutils literal notranslate"><span class="pre">tests/e2e/test_ctmle.py::TestSelectionIsForcedWhenTheOutcomeModelCannotHelp</span></code>).</p>
+<p><strong>No R package implements the same complete selector.</strong> <code class="docutils literal notranslate"><span class="pre">tmle3</span></code> is a design reference for the
+shared out-of-fold-nuisance and pooled-fluctuation architecture, and it localises the convention
+that training rows use fold fits while new rows use a full-training refit. It does not implement
+C-TMLE selection. The candidate search is therefore accepted on the paper equations, the exact
+identities, the row-membership audits, the mutation controls, the score checks, and the registered
+studies. It is not accepted on numerical R parity.</p>
+<p><strong>Scoring only one contrast is a load-bearing mutation.</strong> The multi-arm selector’s joint penalty is
+checked by a mutation that scores only the first contrast. It changes the penalty by more than 100.</p>
+<p><strong>The selector paths publish no inference.</strong> The greedy, ordered, and discrete paths refuse
+<code class="docutils literal notranslate"><span class="pre">ci</span></code>, <code class="docutils literal notranslate"><span class="pre">pvalue</span></code>, and <code class="docutils literal notranslate"><span class="pre">std_error</span></code>. Each accessor raises <code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code>. One <code class="docutils literal notranslate"><span class="pre">discrete</span></code> fit is the
+exception, and the paragraph on a declared full candidate below states it. The refusal says that the
+reported curve is the ordinary efficient influence curve at the candidate the search stopped at,
+and that no result shows it is this estimator’s influence curve when that working mechanism is not
+consistent for the treatment law.</p>
+<p>The point estimate, the selection path, and the curve remain. Two accessors report the retained
+diagnostic. <code class="docutils literal notranslate"><span class="pre">plugin_std_error</span></code> gives the plug-in standard error of that curve. <code class="docutils literal notranslate"><span class="pre">plugin_interval</span></code>
+gives its Wald interval. Both are a diagnostic. Neither is a confidence statement.</p>
+<p>The reports follow the accessors. <code class="docutils literal notranslate"><span class="pre">summary()</span></code> prints the diagnostic in a <code class="docutils literal notranslate"><span class="pre">working-mechanism</span> <span class="pre">se</span></code>
+column, and prints no interval column. <code class="docutils literal notranslate"><span class="pre">to_frame()</span></code> emits <code class="docutils literal notranslate"><span class="pre">inference</span></code>, <code class="docutils literal notranslate"><span class="pre">plugin_std_err</span></code>,
+<code class="docutils literal notranslate"><span class="pre">plugin_interval_lower</span></code>, and <code class="docutils literal notranslate"><span class="pre">plugin_interval_upper</span></code> in place of <code class="docutils literal notranslate"><span class="pre">std_err</span></code>, <code class="docutils literal notranslate"><span class="pre">ci_lower</span></code>, <code class="docutils literal notranslate"><span class="pre">ci_upper</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">p_value</span></code>.</p>
+<p>Five derived operations refuse for the same reason. A contrast of two refused estimates is itself
+refused. A simultaneous band is a joint confidence statement, so a selector fit builds none. An
+explicit <code class="docutils literal notranslate"><span class="pre">simultaneous=True</span></code> also builds no band and emits no warning. The default is <code class="docutils literal notranslate"><span class="pre">True</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">summary()</span></code> names the omission when the fit reports more than one estimate.</p>
+<p>An E-value reads the estimate and its interval, so every E-value branch reports <code class="docutils literal notranslate"><span class="pre">unavailable</span></code> on these
+paths. <code class="docutils literal notranslate"><span class="pre">variable_importance()</span></code> adjusts one p-value per candidate, so it refuses at its entry point
+rather than after it has fitted one model per candidate. <code class="docutils literal notranslate"><span class="pre">tipping_gamma(use_ci=True)</span></code> follows a
+confidence limit to the null, and it returns one float that cannot name the limit a diagnostic.</p>
+<p>Two sweeps keep running, and each renames three columns. <code class="docutils literal notranslate"><span class="pre">truncation_curve()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">missingness_tilt()</span></code> report one point estimate per grid point, which needs no influence curve. Each
+one emits <code class="docutils literal notranslate"><span class="pre">plugin_std_err</span></code>, <code class="docutils literal notranslate"><span class="pre">plugin_interval_lower</span></code>, and <code class="docutils literal notranslate"><span class="pre">plugin_interval_upper</span></code> in place of
+<code class="docutils literal notranslate"><span class="pre">std_err</span></code>, <code class="docutils literal notranslate"><span class="pre">ci_lower</span></code>, and <code class="docutils literal notranslate"><span class="pre">ci_upper</span></code>. <code class="docutils literal notranslate"><span class="pre">tipping_gamma()</span></code> keeps its default <code class="docutils literal notranslate"><span class="pre">use_ci=False</span></code> search of
+the point estimate, and it answers for these paths.</p>
+<p><a class="reference internal" href="../roadmap.html#f18-selector-path-c-tmle-inference"><span class="std std-ref">F18</span></a> is the condition that reopens this. It
+reopens when it supplies the estimator’s influence curve.</p>
+<p><strong>A declared full candidate is the ordinary TMLE.</strong> A <code class="docutils literal notranslate"><span class="pre">discrete</span></code> fit whose declared list holds one
+candidate, equal to the full adjustment set, takes the ordinary TMLE status. It reports <code class="docutils literal notranslate"><span class="pre">ci</span></code>,
+<code class="docutils literal notranslate"><span class="pre">pvalue</span></code>, <code class="docutils literal notranslate"><span class="pre">std_error</span></code>, a simultaneous band, and every derived operation that the TMLE fit reports.
+The <a class="reference internal" href="natural-extension-verdicts.html"><span class="std std-doc">natural-extension verdicts</span></a> record this as part (j).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>item</p></th>
+<th class="head"><p>content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>base result</p></td>
+<td><p>the TMLE interval result that <a class="reference internal" href="point-treatment-tmle.html"><span class="std std-doc">point-treatment TMLE</span></a> cites</p></td>
+</tr>
+<tr class="row-odd"><td><p>argument</p></td>
+<td><p>the search has one candidate, so it selects nothing. The candidate is the full set, so the mechanism is the TMLE mechanism, and the estimator is the TMLE estimator</p></td>
+</tr>
+<tr class="row-even"><td><p>key</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">declares_full_adjustment_only</span></code> in <code class="docutils literal notranslate"><span class="pre">src/cleverly/estimators/ctmle.py</span></code>. It reads the strategy, the declared list, and the prepared covariate names. It never reads the fitted path</p></td>
+</tr>
+<tr class="row-odd"><td><p>match rule</p></td>
+<td><p>one candidate that holds each prepared covariate name once, in any order. A repeated candidate counts as two candidates. A repeated name is not the full set</p></td>
+</tr>
+<tr class="row-even"><td><p>admitted configurations</p></td>
+<td><p>every configuration that <code class="docutils literal notranslate"><span class="pre">CTMLE</span></code> accepts: in sample and cross-fitted, two or more arms, fixed weights, <code class="docutils literal notranslate"><span class="pre">delta=</span></code> in sample, <code class="docutils literal notranslate"><span class="pre">ey</span></code>, <code class="docutils literal notranslate"><span class="pre">ate</span></code>, <code class="docutils literal notranslate"><span class="pre">rr</span></code>, <code class="docutils literal notranslate"><span class="pre">or</span></code>, a simultaneous band, <code class="docutils literal notranslate"><span class="pre">repeats</span></code>, and <code class="docutils literal notranslate"><span class="pre">n_bootstrap</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>refit rule</p></td>
+<td><p>a refit appends each covariate that <code class="docutils literal notranslate"><span class="pre">CausalData.with_extra_covariate</span></code> recorded to every candidate. So the <code class="docutils literal notranslate"><span class="pre">random_common_cause</span></code> refit of an admitted fit is the TMLE refit, and it keeps the status</p></td>
+</tr>
+<tr class="row-even"><td><p>still refused</p></td>
+<td><p>the omitted-variable bound. It keys on the fitted method, and its sentence tells the caller to fit <code class="docutils literal notranslate"><span class="pre">TMLE</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>evidence</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_ctmle.py::TestEquivalenceWithPlainTmle</span></code> pins point, curve, standard error, interval, p-value, band, and bootstrap draws against <code class="docutils literal notranslate"><span class="pre">TMLE</span></code> to <code class="docutils literal notranslate"><span class="pre">1e-12</span></code> on ten configurations. The registered <code class="docutils literal notranslate"><span class="pre">TMLE</span></code> studies cover the identical estimator</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The key reads the declaration, so a caller knows the status before the fit. A key on the fitted path
+would admit a fit whose candidate list happened to stop at the full set. The caller cannot predict
+that stop. <code class="docutils literal notranslate"><span class="pre">TestOnlyTheDeclaredFullCandidateIsAdmitted</span></code> holds the controls. A single partial
+candidate, a two-candidate path that stops at the full set, and <code class="docutils literal notranslate"><span class="pre">[full,</span> <span class="pre">full]</span></code> all refuse. A
+mutation that keys on the fitted path admits the stopping control, and so fails it.</p>
+<p>Van der Laan and Gruber (2010), Theorem 2, establishes the population mean-zero identity that
+supports collaborative consistency when the outcome regression is correct. It does not establish
+the variance of an estimator using an estimated outcome regression and an inconsistent working
+mechanism. Theorem 4 assumes the needed mean-zero rate and adaptive-mechanism expansion rather
+than proving them for the selector. The pinned R <code class="docutils literal notranslate"><span class="pre">ctmle</span></code> computes a binary parametric term for each
+candidate, then uses the selected candidate’s variance. Neither source derives the influence
+function of the package’s nested stopping-index procedure. The cross-validation oracle inequality
+does not close that gap either, because it bounds risk and states no limit law.</p>
+<p><a class="reference internal" href="../roadmap.html#f18-selector-path-c-tmle-inference"><span class="std std-ref">F18</span></a> records the gap. Adaptive debiased machine
+learning and selective inference for cross-validation are candidate frameworks, but their fixed
+oracle-model, Gaussian quadratic-selection, and joint-Gaussian-selection conditions have not been
+established for this selector.</p>
+<p>The pinned R <code class="docutils literal notranslate"><span class="pre">ctmle</span></code> computes a binary parametric term for each candidate and uses the selected
+candidate’s variance, as the paragraph above states. The table separates the two intervals.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>interval</p></th>
+<th class="head"><p>what it is</p></th>
+<th class="head"><p>R <code class="docutils literal notranslate"><span class="pre">ctmle</span></code> 0.1.2 at <code class="docutils literal notranslate"><span class="pre">18de559</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plugin_interval</span></code></p></td>
+<td><p>the Wald interval of the plug-in variance of <span class="math notranslate nohighlight">\(D^*\)</span> at the bounded <span class="math notranslate nohighlight">\(g\)</span></p></td>
+<td><p>the first value <code class="docutils literal notranslate"><span class="pre">calc_varIC</span></code> returns. <code class="docutils literal notranslate"><span class="pre">ctmleDiscrete</span></code> does not report it</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">logistic_plugin(result)[&quot;ate&quot;].plugin_logistic_interval</span></code></p></td>
+<td><p>the Wald interval of <span class="math notranslate nohighlight">\(D^* + \text{term1}\,I^{-1}(A - g)\tilde W\)</span>, with <span class="math notranslate nohighlight">\(\tilde W\)</span> the selected covariates and an intercept</p></td>
+<td><p>the second value of <code class="docutils literal notranslate"><span class="pre">calc_varIC(...,</span> <span class="pre">ICg</span> <span class="pre">=</span> <span class="pre">TRUE)</span></code>, which <code class="docutils literal notranslate"><span class="pre">ctmleDiscrete</span></code> reports as <code class="docutils literal notranslate"><span class="pre">var.psi</span></code> and <code class="docutils literal notranslate"><span class="pre">CI</span></code> (<code class="docutils literal notranslate"><span class="pre">R/functions_discrete.R</span></code>, lines 200 and 201, and <code class="docutils literal notranslate"><span class="pre">R/ctmle_discrete.R</span></code>, lines 181 to 196)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">logistic_plugin</span></code> covers <code class="docutils literal notranslate"><span class="pre">ate</span></code>, <code class="docutils literal notranslate"><span class="pre">ey1</span></code> and <code class="docutils literal notranslate"><span class="pre">ey0</span></code> of a greedy, ordered or discrete fit of a binary
+treatment, fitted in sample without weights, missing outcomes or <code class="docutils literal notranslate"><span class="pre">intermediate=</span></code>. The term is a
+parametric-estimation correction only for an unpenalized main-terms logistic treatment learner.
+For any other learner it is R’s formula at that learner’s prediction. Neither interval carries a
+coverage claim, and the <code class="docutils literal notranslate"><span class="pre">working_mechanism_plugin</span></code> status does not change. At a correctly specified
+outcome regression the term is close to zero.
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_ctmle_logistic_plugin.py</span></code> compares the diagnostic with R’s own <code class="docutils literal notranslate"><span class="pre">calc_varIC</span></code> on the
+inputs of one fit, and with a misspecified-outcome witness where the term is not zero.</p>
+<p>Leeb and Pötscher (2006) supply a nonuniformity warning in a finite-dimensional regression
+subset-selection model; their theorem has not been transferred here. A working-mechanism plug-in
+standard error makes no conditional-coverage claim and is not inferential output. The package now
+enforces that sentence rather than only asserting it: the number is reachable under
+<code class="docutils literal notranslate"><span class="pre">plugin_std_error</span></code> and <code class="docutils literal notranslate"><span class="pre">plugin_interval</span></code>, and under no inferential name. Near-ties are an
+especially important unresolved regime.</p>
+<section id="the-per-arm-outcome-adaptive-design">
+<h3>The per-arm outcome-adaptive design<a class="headerlink" href="#the-per-arm-outcome-adaptive-design" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">strategy=&quot;oat&quot;</span></code> has two treatment designs. The <code class="docutils literal notranslate"><span class="pre">oat_design=</span></code> setting selects one.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>design</p></th>
+<th class="head"><p>treatment mechanism</p></th>
+<th class="head"><p>status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;per_arm&quot;</span></code>, the default</p></td>
+<td><p>for each arm <span class="math notranslate nohighlight">\(a\)</span>, a binary regression of <span class="math notranslate nohighlight">\(1\{A = a\}\)</span> on the one column <span class="math notranslate nohighlight">\(\bar Q_n(a, W)\)</span>. Column <span class="math notranslate nohighlight">\(a\)</span> holds <span class="math notranslate nohighlight">\(P(A = a \mid \bar Q_n(a, W))\)</span>, so the rows are not a distribution over the arms</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;generated_design_plugin&quot;</span></code> on every fit. See <a class="reference internal" href="#the-applied-revert">the applied revert</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;shared&quot;</span></code></p></td>
+<td><p>one categorical regression of <span class="math notranslate nohighlight">\(A\)</span> on the vector <span class="math notranslate nohighlight">\([\bar Q_n(a, W) : a]\)</span>, as the archived <code class="docutils literal notranslate"><span class="pre">ctmle3</span></code> <code class="docutils literal notranslate"><span class="pre">LF_oat</span></code> fits it</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;generated_design_plugin&quot;</span></code> on every fit</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Both designs use the ordinary <span class="math notranslate nohighlight">\(K\)</span>-column mean fluctuation. Its columns <span class="math notranslate nohighlight">\(1\{A = a\}/g_a\)</span> have
+disjoint supports, so under the per-arm design each arm keeps its own coefficient. At
+convergence, each coefficient equals the scalar fluctuation on that arm’s column alone.
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_outcome_adaptive_per_arm.py</span></code> checks this to <code class="docutils literal notranslate"><span class="pre">1e-9</span></code>.</p>
+<p>The source is Benkeser, Cai and van der Laan (2020), <em>Statistical Science</em> 35(3), 484-495,
+doi:10.1214/19-STS735. The published article and its supplement were not readable here, so the
+locators below are those of the preprint, arXiv:1901.05056v1. The preprint numbers its
+appendices inconsistently: the text cites “Appendix G” for the conditions, which are in
+Appendix F, and the Remark cites “Appendix F” for the direct ATE estimator, which is in
+Appendix D.</p>
+<p>The table states the construction of the per-arm curve. <code class="docutils literal notranslate"><span class="pre">plugin_std_error</span></code> and
+<code class="docutils literal notranslate"><span class="pre">plugin_interval</span></code> report it as a diagnostic. No fit reports it as an interval, because condition
+(v) fails for an estimated outcome regression.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>item</p></th>
+<th class="head"><p>content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>base result</p></td>
+<td><p>Theorem 1 (preprint p. 9) and its construction, Section 3, steps 1-7 (pp. 8-9). Conditions (i)-(vi) and the proof are in Appendix F, “Details for Theorem 1” (pp. 28-33)</p></td>
+</tr>
+<tr class="row-odd"><td><p>the diagnostic curve</p></td>
+<td><p><span class="math notranslate nohighlight">\(D(O \mid \bar Q_0, Q_{0,W}, G_0(\cdot \mid \bar Q_0))\)</span>, the influence function of Theorem 1, with <span class="math notranslate nohighlight">\(G_0(a \mid \bar Q_0) = P(A = a \mid \bar Q_0(a, W))\)</span>. It is not the efficient influence function. Its variance is at most the efficient variance</p></td>
+</tr>
+<tr class="row-even"><td><p>the generated-design term</p></td>
+<td><p>the proof writes the remainder as <span class="math notranslate nohighlight">\(R_{21} + R_{22} + R_{23} + R_{24}\)</span> (pp. 30-31). <span class="math notranslate nohighlight">\(R_{24}\)</span> is the effect of the generated regressor. Lemma 1 and condition (v) bound it by <span class="math notranslate nohighlight">\(\lVert \bar Q_n - \bar Q_0 \rVert\)</span>, and condition (ii) makes the product second order. <span class="math notranslate nohighlight">\(R_{22}\)</span> is condition (vi) and <span class="math notranslate nohighlight">\(R_{23}\)</span> is condition (iii). Condition (v) fails for an estimated outcome regression, so <span class="math notranslate nohighlight">\(R_{24}\)</span> is first order. See <a class="reference internal" href="#the-applied-revert">the applied revert</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>the measurability step</p></td>
+<td><p>the proof replaces <span class="math notranslate nohighlight">\(A\)</span> by <span class="math notranslate nohighlight">\(G_0(\cdot \mid \bar Q_n, \bar Q_0)\)</span> inside <span class="math notranslate nohighlight">\(P_0[(G_n - A) f]\)</span>. That step needs <span class="math notranslate nohighlight">\(f\)</span> to be a function of <span class="math notranslate nohighlight">\((\bar Q_n(W), \bar Q_0(W))\)</span>. In <code class="docutils literal notranslate"><span class="pre">cleverly</span></code>, <span class="math notranslate nohighlight">\(Q^*(a, W) = \operatorname{expit}(\operatorname{logit} \bar Q_n(a, W) + \epsilon_a / g_a(\bar Q_n(a, W)))\)</span>, and the fluctuation reads column <span class="math notranslate nohighlight">\(a\)</span> only. So <span class="math notranslate nohighlight">\(Q^*(a, \cdot)\)</span> is a function of <span class="math notranslate nohighlight">\(\bar Q_n(a, W)\)</span>, in sample and in each fold</p></td>
+</tr>
+<tr class="row-even"><td><p>(a) one arm mean</p></td>
+<td><p>Theorem 1 directly. The design is the arm’s own initial prediction</p></td>
+</tr>
+<tr class="row-odd"><td><p>(b) every arm</p></td>
+<td><p>an indicator reduction to <span class="math notranslate nohighlight">\(1\{A = a\}\)</span> for each arm, as the Remark on p. 10 states: “repeating the entire procedure but switching the labeling of the treatment”. Then a fixed-dimension stack of the <span class="math notranslate nohighlight">\(K\)</span> curves on the same rows. The joint covariance comes from the stacked curves</p></td>
+</tr>
+<tr class="row-even"><td><p>(c) contrasts</p></td>
+<td><p>linearity for <code class="docutils literal notranslate"><span class="pre">ate</span></code> and <code class="docutils literal notranslate"><span class="pre">par</span></code>. The delta method for <code class="docutils literal notranslate"><span class="pre">rr</span></code>, <code class="docutils literal notranslate"><span class="pre">or</span></code> and <code class="docutils literal notranslate"><span class="pre">paf</span></code>, with <code class="docutils literal notranslate"><span class="pre">rr</span></code> and <code class="docutils literal notranslate"><span class="pre">or</span></code> on the log scale. <code class="docutils literal notranslate"><span class="pre">ey_obs</span></code> has the curve <span class="math notranslate nohighlight">\(Y - E[Y]\)</span>. The default band is the multiplier band of the stack</p></td>
+</tr>
+<tr class="row-odd"><td><p>(d) cross-fitted</p></td>
+<td><p>Appendix D, “Cross-validated CTMLE” (p. 26): fold-trained <span class="math notranslate nohighlight">\(\bar Q_{n,v}\)</span> and <span class="math notranslate nohighlight">\(G_{n,v}(\cdot \mid \bar Q_{n,v})\)</span>, and one coefficient pooled over the validation rows. Sample splitting replaces the Donsker part of condition (iv). The fit pools one coefficient per arm and has no fold-local update. The plug-in is the stacked whole-sample mean, not the mean of fold means. Near-equal folds make the difference <span class="math notranslate nohighlight">\(O(V/n)\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>(e) fixed weights</p></td>
+<td><p>Theorem 1 under the weight-tilted law. The weighted projection gives the same identity, and the weight is a known bounded factor. Weights declared estimated take the <code class="docutils literal notranslate"><span class="pre">&quot;estimated_weight_plugin&quot;</span></code> status. The argument that an interval conditions on the weights concerns the efficient curve, and this curve is Theorem 1’s. No cell of the registered study measures estimated weights</p></td>
+</tr>
+<tr class="row-odd"><td><p>(f) repeated splits</p></td>
+<td><p>each draw is asymptotically linear with the same split-free curve, so the median estimate is the estimator of Chernozhukov et al. (2018), equation (3.14). A default band beside <code class="docutils literal notranslate"><span class="pre">repeats</span> <span class="pre">&gt;</span> <span class="pre">1</span></code> is refused, as for <code class="docutils literal notranslate"><span class="pre">TMLE</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>variance</p></td>
+<td><p>in sample, the empirical variance of the reported curve. Cross-fitted, the variance of the stacked out-of-fold curve</p></td>
+</tr>
+<tr class="row-odd"><td><p>conditions</p></td>
+<td><p>(i) the curve equation is solved to <span class="math notranslate nohighlight">\(o_P(n^{-1/2})\)</span>. (ii) <span class="math notranslate nohighlight">\(\bar Q_n\)</span> and <span class="math notranslate nohighlight">\(Q^*_n\)</span> converge at <span class="math notranslate nohighlight">\(o_P(n^{-1/4})\)</span> in <span class="math notranslate nohighlight">\(L_2(P_0)\)</span>. (iii) the treatment learner is consistent for <span class="math notranslate nohighlight">\(P(A = a \mid \bar Q_n(a, W))\)</span> at <span class="math notranslate nohighlight">\(o_P(n^{-1/4})\)</span>. A misspecified learner makes <span class="math notranslate nohighlight">\(R_{23}\)</span> first order whenever <span class="math notranslate nohighlight">\(Q^*_n - \bar Q_0 = O_P(n^{-1/2})\)</span>, which includes every correctly specified parametric outcome model. (iv) the curve converges in <span class="math notranslate nohighlight">\(L_2\)</span>, and in sample its class is Donsker. (v) <span class="math notranslate nohighlight">\(G_0(\cdot \mid \bar Q_n, \bar Q_0)\)</span> is differentiable in <span class="math notranslate nohighlight">\(\bar Q_0\)</span> with a bounded derivative. This condition fails for a root-<span class="math notranslate nohighlight">\(n\)</span> outcome regression on a continuous <span class="math notranslate nohighlight">\(W\)</span>, as the next section states. (vi) the term from fitting <span class="math notranslate nohighlight">\(G\)</span> on the initial <span class="math notranslate nohighlight">\(\bar Q_n\)</span> is negligible. Positivity: the projection <span class="math notranslate nohighlight">\(P(A = a \mid \bar Q_0(a, W))\)</span> lies inside <code class="docutils literal notranslate"><span class="pre">g_bounds</span></code>. Also iid rows, or fixed known weights, and a consistent outcome regression. A correct <span class="math notranslate nohighlight">\(g\)</span> alone does not give consistency</p></td>
+</tr>
+<tr class="row-even"><td><p>the source’s warnings</p></td>
+<td><p>Section 4.1 (p. 12): “the estimated standard errors of CTMLE had poor performance, often underestimating the true variability of the estimator”. The Discussion (pp. 17-18) calls the CTMLE “an irregular estimator, it may perform poorly for certain data generating distributions”, and notes “the poor behavior of the confidence intervals in both simulations”. The limit is pointwise at a fixed law. It is not locally uniform</p></td>
+</tr>
+<tr class="row-odd"><td><p>the key’s cases</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">strategy=&quot;oat&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">oat_design=&quot;per_arm&quot;</span></code>, complete outcomes and treatment, no <code class="docutils literal notranslate"><span class="pre">strata=</span></code>, no weights or fixed weights, and <code class="docutils literal notranslate"><span class="pre">repeats</span> <span class="pre">&gt;=</span> <span class="pre">1</span></code>. In sample and cross-fitted, at any arm count. Estimands <code class="docutils literal notranslate"><span class="pre">ey</span></code>, <code class="docutils literal notranslate"><span class="pre">ey1</span></code>, <code class="docutils literal notranslate"><span class="pre">ey0</span></code>, <code class="docutils literal notranslate"><span class="pre">ate</span></code>, <code class="docutils literal notranslate"><span class="pre">rr</span></code>, <code class="docutils literal notranslate"><span class="pre">or</span></code>, <code class="docutils literal notranslate"><span class="pre">ey_obs</span></code>, <code class="docutils literal notranslate"><span class="pre">par</span></code> and <code class="docutils literal notranslate"><span class="pre">paf</span></code>. These fits withhold their interval while the revert flag is <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>withheld</p></td>
+<td><p>every <code class="docutils literal notranslate"><span class="pre">strategy=&quot;oat&quot;</span></code> fit, of either design. <a class="reference internal" href="../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref">F19</span></a> holds the generated-design term of both designs. A per-arm fit with <code class="docutils literal notranslate"><span class="pre">strata=</span></code>, <code class="docutils literal notranslate"><span class="pre">delta=</span></code> or <code class="docutils literal notranslate"><span class="pre">treatment_delta=</span></code> reports a point estimate under <a class="reference internal" href="#baseline-strata-and-missing-data-in-the-per-arm-design">the contract below</a>, and the key excludes it even with the flag set</p></td>
+</tr>
+<tr class="row-odd"><td><p>bootstrap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">n_bootstrap=</span></code> is a diagnostic on every <code class="docutils literal notranslate"><span class="pre">oat</span></code> fit. Theorem 1 does not cover the bootstrap of a superefficient estimator</p></td>
+</tr>
+<tr class="row-even"><td><p>key</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">per_arm_design_admits(estimator,</span> <span class="pre">data)</span></code> in <code class="docutils literal notranslate"><span class="pre">cleverly.estimators.ctmle</span></code>. It reads the strategy, the design, the missing outcomes and treatment, the strata and the revert flag, and never a fitted array</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>The shared design publishes no inference.</strong> It fits one categorical mechanism on the outcome
+predictions of every arm. Theorem 1 covers one scalar design, and no reviewed result supplies the
+vector influence function or the covariance of the shared construction. Cramér–Wold combines
+scalar expansions that are already established. It cannot establish the missing ones. DOPE and
+outcome-adapted AutoDML prove sample-split results with a representation learned on an
+independent sample.</p>
+<p>Every <code class="docutils literal notranslate"><span class="pre">oat_design=&quot;shared&quot;</span></code> fit takes the <code class="docutils literal notranslate"><span class="pre">&quot;generated_design_plugin&quot;</span></code> status.
+<code class="docutils literal notranslate"><span class="pre">ci</span></code>, <code class="docutils literal notranslate"><span class="pre">pvalue</span></code> and <code class="docutils literal notranslate"><span class="pre">std_error</span></code> raise <code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code> with the reason of the status, and the
+<code class="docutils literal notranslate"><span class="pre">summary()</span></code> column is <code class="docutils literal notranslate"><span class="pre">generated-design</span> <span class="pre">se</span></code>.</p>
+<p>At <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">1,000</span></code>, the registered point-treatment pair
+resolves a finite-sample deficit in the standard-error ratio without invalid coverage. The
+multi-arm pair resolves no deficit. Neither measurement identifies a first-order term. The
+per-arm measurement does, because its study pins the design to the truth in a paired cell.
+<a class="reference internal" href="../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref">F19</span></a> records the shared
+design, the generated-design term and uniformity for both designs.
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/4ce96cda2bda93ba9233026977e3ff63ea3e0003/docs/roadmap.md#rm20-intervals-outside-every-claimed-contract">RM20</a> records the first decision.</p>
+<p>The selector paths report no interval. Each one reports the spread of the ordinary plug-in curve
+as a diagnostic. Ordinary TMLE conditions alone do not establish validity after selection, and
+<code class="docutils literal notranslate"><span class="pre">cleverly</span></code> claims neither conditional selector coverage nor collaborative-double-robust coverage.</p>
+<p>The full-refit bootstrap reruns each adaptive construction. No reviewed theorem validates it for a
+selector path or for either outcome-adaptive design. On those paths, <code class="docutils literal notranslate"><span class="pre">summary()</span></code> therefore prints
+the standard deviation of the replicate estimates as <code class="docutils literal notranslate"><span class="pre">bootstrap</span> <span class="pre">sd</span></code>, and a <code class="docutils literal notranslate"><span class="pre">percentile</span> <span class="pre">range</span></code>,
+under the diagnostic framing. It prints no percentile confidence interval. <code class="docutils literal notranslate"><span class="pre">to_frame()</span></code> emits
+<code class="docutils literal notranslate"><span class="pre">bootstrap_sd</span></code>, <code class="docutils literal notranslate"><span class="pre">bootstrap_range_lower</span></code> and <code class="docutils literal notranslate"><span class="pre">bootstrap_range_upper</span></code> in place of
+<code class="docutils literal notranslate"><span class="pre">bootstrap_std_err</span></code>, <code class="docutils literal notranslate"><span class="pre">bootstrap_ci_lower</span></code> and <code class="docutils literal notranslate"><span class="pre">bootstrap_ci_upper</span></code>. The targeted-HAL bootstrap
+result cited in the audit fixes its data-adaptive complexity bound rather than reselecting it.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>where to read the evidence</p></th>
+<th class="head"><p>what is there</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="method-evidence/selector-based-point-treatment-c-tmle.html"><span class="std std-doc">selector-based point-treatment C-TMLE</span></a></p></td>
+<td><p>greedy, ordered, and discrete selectors against R <code class="docutils literal notranslate"><span class="pre">ctmle</span></code> 0.1.2, with a forced-selection versus empty-path control. Parity is unpenalized, non-cross-fitted, and binary-ATE only</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="method-evidence/outcome-adaptive-point-treatment-c-tmle.html"><span class="std std-doc">outcome-adaptive point-treatment C-TMLE</span></a></p></td>
+<td><p>the shared design against the archived <code class="docutils literal notranslate"><span class="pre">ctmle3</span></code>, including a pinned-versus-estimated design pair that measures the finite-sample cost of estimating the design</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="method-evidence/outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a></p></td>
+<td><p>the per-arm design against R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> 1.1.2 with <code class="docutils literal notranslate"><span class="pre">adapt_g</span> <span class="pre">=</span> <span class="pre">TRUE</span></code>, by a binary recode per arm, on two laws with an arm-specific outcome index and an instrument. Its declared revert cells are red, so every per-arm fit withholds its interval. <a class="reference internal" href="#the-applied-revert">The applied revert</a> gives the cells</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tests/diagnostics/x17_generated_design/</span></code></p></td>
+<td><p>the generated-design term <span class="math notranslate nohighlight">\(c^\top \mathrm{IF}_\beta\)</span> restores the standard-error ratio on the binary law</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_outcome_adaptive_per_arm.py</span></code></p></td>
+<td><p>an exact law on which the two designs differ, the curve of Theorem 1 row by row, in-sample and cross-fitted longhands to <code class="docutils literal notranslate"><span class="pre">1e-8</span></code>, the joint covariance, and fixed weights against duplicated rows. Its class <code class="docutils literal notranslate"><span class="pre">TestEachMutationFailsItsCheck</span></code> applies 13 mutations by <code class="docutils literal notranslate"><span class="pre">monkeypatch</span></code>, and each one fails its check</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_shared_oat_replay.py</span></code></p></td>
+<td><p>the shared design refits replication 0 of each registered <code class="docutils literal notranslate"><span class="pre">ctmle3</span></code> study to its committed rows</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="evidence.html#estimator-variants-over-registered-targets"><span class="std std-ref">estimator variants over registered targets</span></a></p></td>
+<td><p>the candidate-path identities, the selection mutations, and the outcome-adaptive design witnesses</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="the-applied-revert">
+<h3>The applied revert<a class="headerlink" href="#the-applied-revert" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">OAT_PER_ARM_INFERENTIAL</span></code> in <code class="docutils literal notranslate"><span class="pre">cleverly.estimators.ctmle</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>. Every per-arm fit takes
+<code class="docutils literal notranslate"><span class="pre">&quot;generated_design_plugin&quot;</span></code>, and the reason names condition (v) and the registered study.</p>
+<p>The study <code class="docutils literal notranslate"><span class="pre">ctmle-oat-per-arm</span></code> declared its positive coverage and calibration cells as the cells
+that the flag reads. Before the run, it declared that a red cell with no defect sets the flag to
+<code class="docutils literal notranslate"><span class="pre">False</span></code>. The table gives the run at the declared budgets.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>cells</p></th>
+<th class="head"><p>standard-error ratio</p></th>
+<th class="head"><p>coverage</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>primary, binary law, seven estimands</p></td>
+<td><p>0.78 to 0.85</p></td>
+<td><p>0.888 to 0.916</p></td>
+</tr>
+<tr class="row-odd"><td><p>primary, three-arm law, nine estimands</p></td>
+<td><p>0.76 to 0.92</p></td>
+<td><p>0.859 to 0.936</p></td>
+</tr>
+<tr class="row-even"><td><p>calibration, binary, three-arm, weighted and repeated fits</p></td>
+<td><p>0.84 to 0.89</p></td>
+<td><p>0.900 to 0.911</p></td>
+</tr>
+<tr class="row-odd"><td><p>generated design, estimated <span class="math notranslate nohighlight">\(\bar Q_n\)</span></p></td>
+<td><p>0.84 and 0.89</p></td>
+<td><p>0.901 and 0.919</p></td>
+</tr>
+<tr class="row-even"><td><p>generated design, <span class="math notranslate nohighlight">\(\bar Q_n\)</span> pinned to the truth</p></td>
+<td><p>0.997 and 1.009</p></td>
+<td><p>0.946 and 0.950</p></td>
+</tr>
+<tr class="row-odd"><td><p>the <span class="math notranslate nohighlight">\(n\)</span> ladder, <span class="math notranslate nohighlight">\(n\)</span> = 500, 2,000 and 8,000</p></td>
+<td><p>0.83, 0.86 and 0.86</p></td>
+<td><p>0.90 to 0.92</p></td>
+</tr>
+<tr class="row-even"><td><p>type I error at the sharp null</p></td>
+<td><p>0.88</p></td>
+<td><p>0.904</p></td>
+</tr>
+<tr class="row-odd"><td><p>the default band over the three-arm family</p></td>
+<td><p>not applicable</p></td>
+<td><p>0.871 joint coverage</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The shipped fit builds no band. The study’s band cell sets the flag for its own fit only, so it
+measures the band that the per-arm design would build from its stacked curves.</p>
+<p>The deficit does not shrink with <span class="math notranslate nohighlight">\(n\)</span>. R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> 1.1.2, with <code class="docutils literal notranslate"><span class="pre">adapt_g</span> <span class="pre">=</span> <span class="pre">TRUE</span></code>, agrees with
+<code class="docutils literal notranslate"><span class="pre">cleverly</span></code> to <code class="docutils literal notranslate"><span class="pre">1e-8</span></code> in each estimate and standard error. The bias is equivalent to zero in each
+cell. So the code computes the curve that the paper states, and that curve omits a term.</p>
+<p>The cause is condition (v). For a root-<span class="math notranslate nohighlight">\(n\)</span> outcome regression on a continuous <span class="math notranslate nohighlight">\(W\)</span>, the
+derivative in that condition grows like <span class="math notranslate nohighlight">\(n^{1/2}\)</span>, so <span class="math notranslate nohighlight">\(R_{24}\)</span> is first order. The remainder is
+linear in <span class="math notranslate nohighlight">\(\bar Q_n - \bar Q_0\)</span>, with the factor <span class="math notranslate nohighlight">\(1 - g_0 / G\)</span>. For a parametric outcome
+model, the omitted term is <span class="math notranslate nohighlight">\(c^\top \mathrm{IF}_\beta\)</span>, with
+<span class="math notranslate nohighlight">\(c = E[(1 - g_0 / G)\, \partial \bar Q / \partial \beta]\)</span>. The paper reports the same
+symptom: its Section 4.1 (p. 12) and its Discussion (pp. 17-18) state that the standard errors
+underestimate the variability.</p>
+<p><code class="docutils literal notranslate"><span class="pre">tests/diagnostics/x17_generated_design/run.py</span></code> adds <span class="math notranslate nohighlight">\(c^\top \mathrm{IF}_\beta\)</span> to the
+reported curve, with the true <span class="math notranslate nohighlight">\(g_0\)</span>, on the binary law. Its <code class="docutils literal notranslate"><span class="pre">reading.txt</span></code> gives the result over
+400 draws.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>fit</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(n\)</span> = 1,500: ratio, coverage</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(n\)</span> = 6,000: ratio, coverage</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>per-arm, estimated <span class="math notranslate nohighlight">\(\bar Q_n\)</span></p></td>
+<td><p>0.876, 0.900</p></td>
+<td><p>0.831, 0.905</p></td>
+</tr>
+<tr class="row-odd"><td><p>the same curve with <span class="math notranslate nohighlight">\(c^\top \mathrm{IF}_\beta\)</span></p></td>
+<td><p>1.034, 0.960</p></td>
+<td><p>0.983, 0.950</p></td>
+</tr>
+<tr class="row-even"><td><p>per-arm, <span class="math notranslate nohighlight">\(\bar Q_n\)</span> pinned to the truth</p></td>
+<td><p>0.997, 0.938</p></td>
+<td><p>0.988, 0.950</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The term needs the full mechanism <span class="math notranslate nohighlight">\(g_0\)</span> and the influence function of the outcome learner. The
+per-arm design exists to avoid the first, and no source read here gives it for a flexible learner.
+<a class="reference internal" href="../roadmap.html#f19-outcome-adaptive-c-tmle-generated-design-inference"><span class="std std-ref">F19</span></a> holds it.
+<a class="reference internal" href="../roadmap.html#x58-per-arm-outcome-adaptive-c-tmle-intervals-with-a-parametric-outcome"><span class="std std-ref">X58</span></a> plans a
+corrected interval for a regular parametric outcome model. Until it ships, and outside its support
+predicate afterward, a per-arm fit withholds its interval. The point estimate stands, so the per-arm
+design stays the default.</p>
+</section>
+<section id="baseline-strata-and-missing-data-in-the-per-arm-design">
+<h3>Baseline strata and missing data in the per-arm design<a class="headerlink" href="#baseline-strata-and-missing-data-in-the-per-arm-design" title="Link to this heading">#</a></h3>
+<p>The per-arm design accepts <code class="docutils literal notranslate"><span class="pre">strata=</span></code>, <code class="docutils literal notranslate"><span class="pre">delta=</span></code> and, in sample, <code class="docutils literal notranslate"><span class="pre">treatment_delta=</span></code>. These fits
+report point estimates and the <code class="docutils literal notranslate"><span class="pre">plugin_std_error</span></code> diagnostic. They report no interval, p-value or
+standard error.</p>
+<p>For arm <span class="math notranslate nohighlight">\(a\)</span>, with <span class="math notranslate nohighlight">\(q_a = \bar Q_n(a, W)\)</span>, the fit regresses each factor on the one column <span class="math notranslate nohighlight">\(q_a\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>factor</p></th>
+<th class="head"><p>regression</p></th>
+<th class="head"><p>rows it is fitted on</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>treatment observation, with <code class="docutils literal notranslate"><span class="pre">treatment_delta=</span></code> only</p></td>
+<td><p><span class="math notranslate nohighlight">\(\Delta_A\)</span> on <span class="math notranslate nohighlight">\(q_a\)</span></p></td>
+<td><p>every row</p></td>
+</tr>
+<tr class="row-odd"><td><p>treatment</p></td>
+<td><p><span class="math notranslate nohighlight">\(1\{A = a\}\)</span> on <span class="math notranslate nohighlight">\(q_a\)</span></p></td>
+<td><p>the rows with a recorded treatment</p></td>
+</tr>
+<tr class="row-even"><td><p>outcome observation, with <code class="docutils literal notranslate"><span class="pre">delta=</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\Delta\)</span> on <span class="math notranslate nohighlight">\(q_a\)</span></p></td>
+<td><p>the recorded rows of arm <span class="math notranslate nohighlight">\(a\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>With <code class="docutils literal notranslate"><span class="pre">strata=</span></code>, the fit regresses each factor inside each stratum. By the chain rule, the
+product is <span class="math notranslate nohighlight">\(P(C_a = 1 \mid q_a)\)</span>, or <span class="math notranslate nohighlight">\(P(C_a = 1 \mid q_a, S)\)</span>, for
+<span class="math notranslate nohighlight">\(C_a = \Delta_A \Delta 1\{A = a\}\)</span>. This is the composite indicator of
+<a class="reference internal" href="dr-tmle/theorem.html"><span class="std std-doc">the DR-TMLE missing-data construction</span></a>, regressed on the design and not on
+<span class="math notranslate nohighlight">\(W\)</span>. A factor whose target has one value on its rows predicts that value and fits no learner. The
+fit uses the treatment learner for every factor.</p>
+<p>The positivity report names the design as the condition of the product row, for example
+<code class="docutils literal notranslate"><span class="pre">P(A=a,Delta=1|Qbar(a,W))</span></code>. With strata, the condition is <code class="docutils literal notranslate"><span class="pre">Qbar(a,W),S</span></code>.</p>
+<p><strong>Small strata.</strong> Count the rows of each stratum, arm and fold cell before you read
+<code class="docutils literal notranslate"><span class="pre">plugin_std_error</span></code>. The fit regresses each factor on the rows of one stratum and one arm. A
+cross-fitted fit uses only the training complement of each fold. With few rows, a flexible or
+unpenalized treatment learner can extrapolate the design toward zero. The term of one row then
+dominates <code class="docutils literal notranslate"><span class="pre">plugin_std_error</span></code>. The point estimate does not move.</p>
+<p>The <a class="reference internal" href="method-evidence/outcome-adaptive-per-arm-c-tmle-strata-missing.html#the-re-declared-ladder"><span class="std std-ref">strata and missing-data study</span></a>
+measured this effect with an unpenalized cubic learner in <span class="math notranslate nohighlight">\(\operatorname{logit} q_a\)</span> and five
+folds. Each row of the table is 800 fits of the <code class="docutils literal notranslate"><span class="pre">strata_missing</span></code> law at its n.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>n</p></th>
+<th class="head"><p>expected rows in the smallest cell</p></th>
+<th class="head"><p>fits with <code class="docutils literal notranslate"><span class="pre">plugin_std_error</span></code> above twice the empirical SD</p></th>
+<th class="head"><p>mean <code class="docutils literal notranslate"><span class="pre">plugin_std_error</span></code> over the empirical SD</p></th>
+<th class="head"><p>median <code class="docutils literal notranslate"><span class="pre">plugin_std_error</span></code> over the empirical SD</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>500</p></td>
+<td><p>29</p></td>
+<td><p>40</p></td>
+<td><p>1.575</p></td>
+<td><p>1.00</p></td>
+</tr>
+<tr class="row-odd"><td><p>2,000</p></td>
+<td><p>117</p></td>
+<td><p>3</p></td>
+<td><p>0.929</p></td>
+<td><p>0.898</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>item</p></th>
+<th class="head"><p>content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>base construction</p></td>
+<td><p>Benkeser, Cai and van der Laan (2020), Section 3, steps 1-7, for each arm, as the per-arm table above states it</p></td>
+</tr>
+<tr class="row-odd"><td><p>what the point claims</p></td>
+<td><p>consistency for each arm mean when <span class="math notranslate nohighlight">\(\bar Q_n(a, \cdot)\)</span> is consistent for <span class="math notranslate nohighlight">\(\bar Q_0(a, \cdot)\)</span> in <span class="math notranslate nohighlight">\(L_2(P_0)\)</span>. With <span class="math notranslate nohighlight">\(D(Q, G) = C_a / G\,(Y - Q) + Q - \Psi(Q)\)</span> and <span class="math notranslate nohighlight">\(P_n D(Q^*_n, G_n) = 0\)</span>, the expansion is <span class="math notranslate nohighlight">\(\psi_n - \psi_0 = (P_n - P_0) D(Q^*_n, G_n) + R_2\)</span>, with <span class="math notranslate nohighlight">\(R_2 = P_0[(P(C_a = 1 \mid W) - G_n) / G_n\,(\bar Q_0 - Q^*_n)]\)</span>. The bounds <code class="docutils literal notranslate"><span class="pre">g_bounds</span></code> and <code class="docutils literal notranslate"><span class="pre">nuisance_bound</span></code> bound each factor below, so <span class="math notranslate nohighlight">\(R_2 \to 0\)</span> by Cauchy-Schwarz. The empirical-process term vanishes for a Glivenko-Cantelli class in sample, and for bounded functions when cross-fitted. The one-step and linear variants are consistent through their plug-in form. <code class="docutils literal notranslate"><span class="pre">rr</span></code>, <code class="docutils literal notranslate"><span class="pre">or</span></code>, <code class="docutils literal notranslate"><span class="pre">par</span></code> and <code class="docutils literal notranslate"><span class="pre">paf</span></code> follow by the continuous mapping, strata by a finite partition, and <code class="docutils literal notranslate"><span class="pre">repeats</span> <span class="pre">&gt;</span> <span class="pre">1</span></code> as a median of consistent points</p></td>
+</tr>
+<tr class="row-even"><td><p>what the point does not claim</p></td>
+<td><p>asymptotic linearity, a rate or an interval. Condition (v) fails for an estimated outcome regression, as <a class="reference internal" href="#the-applied-revert">the applied revert</a> states, and these fits inherit that failure. With <span class="math notranslate nohighlight">\(\bar Q_n\)</span> inconsistent, the estimator has neither leg</p></td>
+</tr>
+<tr class="row-odd"><td><p>baseline strata</p></td>
+<td><p>a fixed finite partition with <span class="math notranslate nohighlight">\(P(S = s) &gt; 0\)</span>. A stratum parameter is the parameter of the law given <span class="math notranslate nohighlight">\(S = s\)</span>. The update is a function of <span class="math notranslate nohighlight">\((q_a, S)\)</span>. The marginal point is the <span class="math notranslate nohighlight">\(P_n(S = s)\)</span> mixture. The marginal design conditions on <span class="math notranslate nohighlight">\((q_a, S)\)</span>, so the marginal point differs from an unstratified fit. Stratified DR-TMLE uses the same convention</p></td>
+</tr>
+<tr class="row-even"><td><p>missing outcome</p></td>
+<td><p>an indicator reduction to <span class="math notranslate nohighlight">\(O'_a = (W, C_a, C_a Y)\)</span>, with <span class="math notranslate nohighlight">\(\bar Q_0(W) = E[Y \mid C_a = 1, W]\)</span>. <span class="math notranslate nohighlight">\(E[C_a (Y - \bar Q_0(W)) \mid W] = 0\)</span>, so <span class="math notranslate nohighlight">\(P_0 D(\bar Q_0, G) = 0\)</span> for every design <span class="math notranslate nohighlight">\(G\)</span>. Missingness at random enters through <span class="math notranslate nohighlight">\(\bar Q\)</span> only</p></td>
+</tr>
+<tr class="row-odd"><td><p>missing treatment</p></td>
+<td><p>the same reduction with three factors. In sample only. The identification conditions are those of the DR-TMLE composite construction</p></td>
+</tr>
+<tr class="row-even"><td><p>natural course with a missing outcome</p></td>
+<td><p>the construction with <span class="math notranslate nohighlight">\(\Delta\)</span> as the treatment and the design <span class="math notranslate nohighlight">\((A, \bar Q_n(A, W))\)</span>. The fit reads the outcome observation factor at the realised arm. <code class="docutils literal notranslate"><span class="pre">par</span></code> follows by linearity, and <code class="docutils literal notranslate"><span class="pre">paf</span></code> by the delta method on the stack with the arm means. With strata, the stratum step applies on top</p></td>
+</tr>
+<tr class="row-odd"><td><p>identification</p></td>
+<td><p><span class="math notranslate nohighlight">\(Y(a) \perp A \mid W\)</span>; <span class="math notranslate nohighlight">\(Y(a) \perp \Delta_A \mid A, W\)</span>; <span class="math notranslate nohighlight">\(Y \perp \Delta \mid A, \Delta_A = 1, W\)</span>; <span class="math notranslate nohighlight">\(W\)</span> recorded on every row; positivity <span class="math notranslate nohighlight">\(P(C_a = 1 \mid W) &gt; 0\)</span> almost surely, per stratum with strata. The design bounds do not imply positivity</p></td>
+</tr>
+<tr class="row-even"><td><p>the missingness tilt</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">missingness_tilt</span></code> and <code class="docutils literal notranslate"><span class="pre">tipping_gamma</span></code> read the full-covariate model <span class="math notranslate nohighlight">\(P(\Delta = 1 \mid A, W)\)</span>, which the fit stores as <code class="docutils literal notranslate"><span class="pre">nuisance.tilt_missingness</span></code>. No targeting step reads it</p></td>
+</tr>
+<tr class="row-odd"><td><p>refused</p></td>
+<td><p>a cross-fitted fit with a missing treatment, as for every estimator (<a class="reference internal" href="../roadmap.html#x53-missing-outcome-cv-tmle-variants"><span class="std std-ref">X53</span></a> part (c)); <code class="docutils literal notranslate"><span class="pre">ey_obs</span></code>, <code class="docutils literal notranslate"><span class="pre">par</span></code> and <code class="docutils literal notranslate"><span class="pre">paf</span></code> with a missing treatment, which are not identified; a stratum or a training complement in which a factor has no row to fit; with <code class="docutils literal notranslate"><span class="pre">delta=</span></code>, a training complement with no nonrespondent among its recorded rows, because the full-covariate response model of the tilt needs one; and, when the treatment learner is a package classification <code class="docutils literal notranslate"><span class="pre">SuperLearner</span></code>, a factor target with fewer than two rows of a class in a training complement. Each refusal reads the data and every drawn split before any learner. The selector strategies and the shared design keep their refusals</p></td>
+</tr>
+<tr class="row-even"><td><p>evidence</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_outcome_adaptive_per_arm_extensions.py</span></code>: in-sample and cross-fitted longhands of the factors and the targeting to <code class="docutils literal notranslate"><span class="pre">1e-8</span></code>, a longhand of <code class="docutils literal notranslate"><span class="pre">target_weights=True</span></code>, each stratum point against a fit on the stratum’s rows, the marginal mixture and its mass term, the solved scores, the natural course, the route identity, an exact law on which the factor product is the cell share of <span class="math notranslate nohighlight">\(C_a = 1\)</span> and the oracle <span class="math notranslate nohighlight">\(\bar Q\)</span> gives the truth, fold-local nesting, fixed weights against duplicated rows, the tilt, the status matrix, and 14 mutation controls. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_capability_row_sweep.py</span></code> sweeps the capability rows of a per-arm fit with missing outcomes. The registered study <a class="reference internal" href="method-evidence/outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ctmle-oat-per-arm-strata-missing</span></code></span></a> pairs all 31 rows with R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> and passes every <code class="docutils literal notranslate"><span class="pre">robustness_contract</span></code> cell. F19 owns its short-SE truth rows. The study re-declared its ladder at n = 2,000, 4,000 and 8,000 after the first run. F19 owns the three rungs, which have an equivalent bias and a short standard error</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="cv-tmle.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">CV-TMLE and cross-fitting</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="dr-tmle/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">DR-TMLE</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-this-solves">What this solves</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-algorithm-as-implemented">The algorithm as implemented</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variations">Variations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validation-issues-special-to-this-method">Validation issues special to this method</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-per-arm-outcome-adaptive-design">The per-arm outcome-adaptive design</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-applied-revert">The applied revert</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#baseline-strata-and-missing-data-in-the-per-arm-design">Baseline strata and missing data in the per-arm design</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/esbraun/cleverly-tmle/edit/main/docs/technical-reference/collaborative-tmle.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/technical-reference/collaborative-tmle.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

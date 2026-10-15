@@ -1,0 +1,6 @@
+﻿cleverly.datasets.make\_linear\_ate
+===================================
+
+.. currentmodule:: cleverly.datasets
+
+.. autofunction:: make_linear_ate

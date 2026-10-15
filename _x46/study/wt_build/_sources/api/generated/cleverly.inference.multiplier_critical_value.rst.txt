@@ -1,0 +1,6 @@
+﻿cleverly.inference.multiplier\_critical\_value
+==============================================
+
+.. currentmodule:: cleverly.inference
+
+.. autofunction:: multiplier_critical_value

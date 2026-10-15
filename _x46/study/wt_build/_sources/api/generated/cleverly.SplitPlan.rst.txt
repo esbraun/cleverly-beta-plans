@@ -1,0 +1,81 @@
+﻿cleverly.SplitPlan
+==================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: SplitPlan
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: SplitPlan.from_folds
+
+
+
+
+.. automethod:: SplitPlan.to_folds
+
+
+
+
+.. automethod:: SplitPlan.unbound
+
+
+
+
+.. automethod:: SplitPlan.validate
+
+
+
+
+.. automethod:: SplitPlan.verify
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: SplitPlan.fingerprint
+
+
+
+
+.. autoattribute:: SplitPlan.n
+
+
+
+
+.. autoattribute:: SplitPlan.n_folds
+
+
+
+
+.. autoattribute:: SplitPlan.n_repeats
+
+
+
+
+.. autoattribute:: SplitPlan.provenance
+
+
+
+
+.. autoattribute:: SplitPlan.source_fingerprint
+
+
+
+
+.. autoattribute:: SplitPlan.assignments
+
+
+

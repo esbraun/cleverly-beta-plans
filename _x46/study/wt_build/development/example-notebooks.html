@@ -1,0 +1,1274 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Example notebooks &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'development/example-notebooks';</script>
+    <script src="../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/development/example-notebooks.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Release notes template" href="release-notes-template.html" />
+    <link rel="prev" title="cleverly 0.1.2" href="release-notes-0.1.2.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pull-requests.html">Pull requests</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="releases.html">Releases</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="release-notes-0.1.3.html">cleverly 0.1.3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-notes-0.1.2.html">cleverly 0.1.2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Example notebooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release-notes-template.html">Release notes template</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture-invariants.html">Architecture invariants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing-strategy.html">Fast tests and validation studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="method-benchmarking.html">Method benchmarking strategy</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Development reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Example notebooks</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="example-notebooks">
+<h1>Example notebooks<a class="headerlink" href="#example-notebooks" title="Link to this heading">#</a></h1>
+<p>This page tells you how to write a tutorial under <code class="docutils literal notranslate"><span class="pre">docs/examples/</span></code> as an executed notebook. Each
+step of a tutorial notebook shows its code, its output, and a plain reading of that output. The
+reader is a practitioner who is new to TMLE and new to <code class="docutils literal notranslate"><span class="pre">cleverly</span></code>.</p>
+<p>Use <a class="reference internal" href="../examples/point-treatment-tmle.html"><span class="std std-doc">point-treatment TMLE</span></a> as the reference. It follows
+every rule on this page. The <a class="reference internal" href="../examples/twins-causal-inference.html"><span class="std std-doc">TWINS notebook</span></a> analyzes
+public data, and it is not a program tutorial.</p>
+<section id="what-a-tutorial-notebook-consists-of">
+<h2>What a tutorial notebook consists of<a class="headerlink" href="#what-a-tutorial-notebook-consists-of" title="Link to this heading">#</a></h2>
+<p>A tutorial has one stem, such as <code class="docutils literal notranslate"><span class="pre">cross-fitting</span></code>. The stem names both files you own.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>file</p></th>
+<th class="head"><p>what it holds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">docs/examples/&lt;stem&gt;.ipynb</span></code></p></td>
+<td><p>the notebook, with its stored outputs and the execution stamp</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/tutorial_semantics/&lt;module&gt;.py</span></code></p></td>
+<td><p>the reviewed callback. <code class="docutils literal notranslate"><span class="pre">&lt;module&gt;</span></code> is the stem with each hyphen replaced by an underscore</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The callback module defines <code class="docutils literal notranslate"><span class="pre">check(namespace)</span></code>. The fast tier runs every code cell of the notebook,
+in order, in one namespace, and passes that namespace to <code class="docutils literal notranslate"><span class="pre">check</span></code>. The module can also define
+<code class="docutils literal notranslate"><span class="pre">UNPRINTED_DECIMALS</span></code>, a mapping from a decimal the prose writes to the reason no output prints it.
+The package docstring in <code class="docutils literal notranslate"><span class="pre">tests/unit/tutorial_semantics/__init__.py</span></code> states the convention.</p>
+<p>The TWINS notebook downloads its data, so the offline fast tier does not execute it. Its module
+<code class="docutils literal notranslate"><span class="pre">tests/unit/tutorial_semantics/twins_causal_inference.py</span></code> defines no <code class="docutils literal notranslate"><span class="pre">check</span></code>. It defines
+<code class="docutils literal notranslate"><span class="pre">UNPRINTED_DECIMALS</span></code> and <code class="docutils literal notranslate"><span class="pre">check_stored()</span></code>, which read committed outputs only.</p>
+<p>These fast tests read your notebook. Each one takes the notebook path as its test id, so the
+selection <code class="docutils literal notranslate"><span class="pre">-k</span> <span class="pre">&lt;stem&gt;</span></code> runs all of them.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>test in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_documentation_runtime.py</span></code></p></th>
+<th class="head"><p>what fails it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test_every_notebook_has_an_internally_consistent_execution_artifact</span></code></p></td>
+<td><p>a code cell or an output that changed after the stamp, an error output, or non-contiguous execution counts</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test_every_notebook_records_its_repository_context</span></code></p></td>
+<td><p>a missing or malformed recorded half of the stamp</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test_every_published_figure_has_a_non_image_companion</span></code></p></td>
+<td><p>a figure with no printed values beside it</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test_tutorial_semantics_at_documented_size</span></code></p></td>
+<td><p>a cell that raises offline, or a claim in <code class="docutils literal notranslate"><span class="pre">check</span></code> that no longer holds</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test_every_narrated_decimal_matches_a_stored_output</span></code></p></td>
+<td><p>a decimal in the prose that no stored output prints at that precision. This test also reads the TWINS notebook</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test_every_static_only_notebook_keeps_its_pinned_outputs</span></code></p></td>
+<td><p>TWINS only: a stored output that <code class="docutils literal notranslate"><span class="pre">check_stored()</span></code> requires</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The link test <code class="docutils literal notranslate"><span class="pre">tests/unit/test_documentation_links.py</span></code> also reads the markdown cells. Every relative
+link and every heading anchor in them must resolve.</p>
+</section>
+<section id="the-cell-outline">
+<h2>The cell outline<a class="headerlink" href="#the-cell-outline" title="Link to this heading">#</a></h2>
+<p>Every tutorial notebook follows this order. Use the cell ids in the table where the step applies.
+Each code cell is followed by a markdown cell that starts with <code class="docutils literal notranslate"><span class="pre">**What</span> <span class="pre">this</span> <span class="pre">output</span> <span class="pre">tells</span> <span class="pre">you.**</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>order</p></th>
+<th class="head"><p>cell id</p></th>
+<th class="head"><p>type</p></th>
+<th class="head"><p>contents</p></th>
+<th class="head"><p>the output it shows</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">title</span></code></p></td>
+<td><p>markdown</p></td>
+<td><p>the title as the only level-one heading, the applied question, who asks it, and a “What you will learn” table</p></td>
+<td><p>none</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">plan</span></code></p></td>
+<td><p>markdown</p></td>
+<td><p>“Why this method”, and a table of the terms the page uses most</p></td>
+<td><p>none</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">setup</span></code></p></td>
+<td><p>code</p></td>
+<td><p>the imports and the installed <code class="docutils literal notranslate"><span class="pre">cleverly</span></code> version</p></td>
+<td><p>the version</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">data</span></code></p></td>
+<td><p>code</p></td>
+<td><p>the data under the program’s column names, as <a class="reference internal" href="#the-data-step">the data step</a> describes</p></td>
+<td><p>the shape, the column names, the first rows, and the known truth of the synthetic law</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">association</span></code></p></td>
+<td><p>code</p></td>
+<td><p>an unadjusted comparison, where confounding is part of the lesson</p></td>
+<td><p>the naive contrast beside the truth</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">protocol</span></code></p></td>
+<td><p>code</p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">StudyProtocol</span></code> for the question</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">protocol.summary_lines()</span></code>, including the fingerprint</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">identify</span></code></p></td>
+<td><p>code</p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">CausalStudy</span></code>, the design, and <code class="docutils literal notranslate"><span class="pre">study.identify(...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">effect.summary(protocol=&quot;fingerprint&quot;)</span></code>: the formula, the nuisances, the assumptions, and the protocol fingerprint</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>one id per fit</p></td>
+<td><p>code</p></td>
+<td><p>each fit, with its method written out in full</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">result.summary(protocol=&quot;fingerprint&quot;)</span></code> and the numbers the prose quotes</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">failure-mode</span></code></p></td>
+<td><p>code</p></td>
+<td><p>the failure mode the <a class="reference internal" href="../examples/index.html#the-program"><span class="std std-ref">examples index</span></a> names for this tutorial</p></td>
+<td><p>the numbers that show the failure</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">assessment</span></code></p></td>
+<td><p>code</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">result.assess()</span></code> and the retained reports the page reads</p></td>
+<td><p>the assessment summary and each report summary</p></td>
+</tr>
+<tr class="row-even"><td><p>11</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sensitivity</span></code></p></td>
+<td><p>code</p></td>
+<td><p>the sensitivity analysis that is derived for the fitted estimator and runs on this fit. <a class="reference internal" href="#sensitivity-analysis-for-each-kind-of-fit">The sensitivity table</a> names one for each kind of fit</p></td>
+<td><p>the robustness value and the bounds, the E-value, the stress surface, the tipping point, or the benchmark refits</p></td>
+</tr>
+<tr class="row-odd"><td><p>12</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">trust</span></code></p></td>
+<td><p>markdown</p></td>
+<td><p>“How far to trust this”: the layer table and the registered study that covers the construction. <a class="reference internal" href="#the-trust-step">The trust step</a> lists what each cited study row names</p></td>
+<td><p>none</p></td>
+</tr>
+<tr class="row-even"><td><p>13</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">where-next</span></code></p></td>
+<td><p>markdown</p></td>
+<td><p>the next tutorial and the related reference entries</p></td>
+<td><p>none</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A tutorial can add steps between rows 8 and 11, such as a second population or a truncation curve.
+Give each added step a heading, a code cell, and its reading. Keep every scientific claim of the
+Markdown tutorial. A claim the output cannot show moves into the reading as a stated condition.</p>
+<p>A tutorial notebook is an end-to-end example that works. Do not show a refusal as a lesson.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>step</p></th>
+<th class="head"><p>what to do</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>a step that would print a <code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code>, a <code class="docutils literal notranslate"><span class="pre">DataError</span></code>, or a refusal message</p></td>
+<td><p>change it to an analysis that <code class="docutils literal notranslate"><span class="pre">cleverly</span></code> supports, or remove it</p></td>
+</tr>
+<tr class="row-odd"><td><p>a step that prints a capability list with unavailable rows</p></td>
+<td><p>print only the rows that run</p></td>
+</tr>
+<tr class="row-even"><td><p>a statistical failure mode that runs and prints numbers, such as an interval that misses</p></td>
+<td><p>keep it. Row 9 of the outline is for this step</p></td>
+</tr>
+<tr class="row-odd"><td><p>a limit that the reading must name</p></td>
+<td><p>write the requirement in one sentence, such as “Declare <code class="docutils literal notranslate"><span class="pre">q_bounds</span></code> for a cross-fitted continuous outcome”</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="the-data-step">
+<h3>The data step<a class="headerlink" href="#the-data-step" title="Link to this heading">#</a></h3>
+<p>Take the program’s column names from one place, so every page uses the same names.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>generator</p></th>
+<th class="head"><p>what to write</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make_nonlinear_bounded</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">frame,</span> <span class="pre">truth</span> <span class="pre">=</span> <span class="pre">navigation_data(n=...,</span> <span class="pre">seed=...)</span></code>, imported from <code class="docutils literal notranslate"><span class="pre">cleverly.datasets</span></code>. Do not rename its columns in the notebook</p></td>
+</tr>
+<tr class="row-odd"><td><p>another generator</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">frame.rename(columns=...)</span></code> with that generator’s mapping. Each generator gives its <code class="docutils literal notranslate"><span class="pre">W</span></code> columns other meanings, so no shared mapping fits them</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Print the column names in the data step, such as <code class="docutils literal notranslate"><span class="pre">print(list(frame.columns))</span></code>. The printed names
+show the reader which columns the page uses. Name the generator in the reading.</p>
+</section>
+<section id="the-protocol-step">
+<h3>The protocol step<a class="headerlink" href="#the-protocol-step" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">StudyProtocol</span></code> in <code class="docutils literal notranslate"><span class="pre">src/cleverly/protocol.py</span></code> records the scientific design. Every result fitted
+from a study that carries it stores its fingerprint. Fill each field for the tutorial’s question.
+Then check each field and each unit name against the structural equations of the generator. For
+example, do not call an outcome “standardized” when the generator draws it on its own scale.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>field</p></th>
+<th class="head"><p>what to write</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">target_population</span></code></p></td>
+<td><p>the population to which the causal question applies</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">eligibility</span></code></p></td>
+<td><p>the inclusion and exclusion criteria, one entry each</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">time_zero</span></code></p></td>
+<td><p>the event that aligns eligibility, treatment assignment, and follow-up</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">treatment_strategies</span></code></p></td>
+<td><p>the strategies under comparison, one entry each</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">treatment_versions</span></code></p></td>
+<td><p>the version of each strategy, in the same order</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">outcome</span></code></p></td>
+<td><p>the outcome definition and how it is measured</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">horizon</span></code></p></td>
+<td><p>the follow-up horizon</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">intercurrent_event_handling</span></code></p></td>
+<td><p>the rule for each event after time zero that changes the outcome’s meaning</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interference_unit</span></code></p></td>
+<td><p>the unit within which one assignment can affect another outcome</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">assumption_rationale</span></code></p></td>
+<td><p>why the design supports each identification assumption</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The protocol does not store the contrast or the analysis. The typed estimand owns the contrast, and
+the method owns the analysis configuration. The
+<a class="reference internal" href="../examples/index.html#the-shared-study-design"><span class="std std-ref">shared study design</span></a> gives the program values.</p>
+<p>Do not copy the program values into a notebook. Start from the helper in <code class="docutils literal notranslate"><span class="pre">cleverly.datasets</span></code> that
+matches the design.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>design</p></th>
+<th class="head"><p>helper</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>one navigation decision at the discharge-home order</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">navigation_protocol()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>navigation decisions at discharge and later, with time zero at discharge</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">longitudinal_navigation_protocol()</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Pass the helper’s result to <code class="docutils literal notranslate"><span class="pre">dataclasses.replace</span></code>, and give only the fields your question changes.
+Reuse an unchanged entry of a sequence field by index, such as <code class="docutils literal notranslate"><span class="pre">*program.assumption_rationale[1:]</span></code>.
+To add a strategy, such as a dynamic rule, append it and its version:
+<code class="docutils literal notranslate"><span class="pre">treatment_strategies=(*program.treatment_strategies,</span> <span class="pre">&quot;&lt;the</span> <span class="pre">rule&gt;&quot;)</span></code>. Write a new <code class="docutils literal notranslate"><span class="pre">StudyProtocol</span></code>
+only when neither helper fits the design.</p>
+<p>Print each protocol record once on the page. The table gives where each notebook prints it.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>record</p></th>
+<th class="head"><p>where the notebook prints it</p></th>
+<th class="head"><p>later summaries of its study</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the record of the protocol step</p></td>
+<td><p>the protocol step, with <code class="docutils literal notranslate"><span class="pre">&quot;\n&quot;.join(protocol.summary_lines())</span></code></p></td>
+<td><p>pass <code class="docutils literal notranslate"><span class="pre">protocol=&quot;fingerprint&quot;</span></code>, which prints only the fingerprint line</p></td>
+</tr>
+<tr class="row-odd"><td><p>a record that a later step declares</p></td>
+<td><p>the first summary of its study, with the default <code class="docutils literal notranslate"><span class="pre">protocol=&quot;full&quot;</span></code>. A step can instead print the fingerprint and the fields that it changed</p></td>
+<td><p>pass <code class="docutils literal notranslate"><span class="pre">protocol=&quot;fingerprint&quot;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>no record</p></td>
+<td><p>nothing to print. The summaries state <code class="docutils literal notranslate"><span class="pre">causal</span> <span class="pre">study</span> <span class="pre">protocol:</span> <span class="pre">absent</span></code></p></td>
+<td><p>keep the default</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Every protocol that a notebook derives with <code class="docutils literal notranslate"><span class="pre">dataclasses.replace</span></code> needs two records. The reading
+names the changed fields. The callback asserts the exact set with <code class="docutils literal notranslate"><span class="pre">changed_fields(protocol,</span> <span class="pre">base)</span></code>,
+where <code class="docutils literal notranslate"><span class="pre">base</span></code> is the protocol that <code class="docutils literal notranslate"><span class="pre">replace</span></code> received.</p>
+</section>
+</section>
+<section id="rules-for-code-cells">
+<h2>Rules for code cells<a class="headerlink" href="#rules-for-code-cells" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>rule</p></th>
+<th class="head"><p>reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Give every code cell visible output. Print text rather than rely on a bare last expression</p></td>
+<td><p>the reading needs an output to interpret, and <code class="docutils literal notranslate"><span class="pre">--check</span></code> compares text</p></td>
+</tr>
+<tr class="row-odd"><td><p>Print each number the prose quotes, rounded the way the prose writes it</p></td>
+<td><p>the narration test compares prose decimals with stored outputs</p></td>
+</tr>
+<tr class="row-even"><td><p>Pass explicit, cheap learners to every fit. Prefer linear and logistic models where the lesson allows</p></td>
+<td><p>the default learner library costs 30 to 120 seconds per fit</p></td>
+</tr>
+<tr class="row-odd"><td><p>Do not pass a bare <code class="docutils literal notranslate"><span class="pre">HistGradientBoostingClassifier</span></code> as a treatment learner below 10,000 rows. Use a regularized or early-stopped booster, or a flexible parametric model, and check its calibration</p></td>
+<td><p>scikit-learn stops the booster early only above 10,000 rows. Below that size, its default settings overfit the treatment model. The fitted propensities are then too extreme, so the standard error is too large and the default <span class="math notranslate nohighlight">\(\nu^2\)</span> estimate can be negative</p></td>
+</tr>
+<tr class="row-even"><td><p>Print a score check as pass or fail and the rounded ratio to its threshold. Never print a raw residual below 1e-8</p></td>
+<td><p>a residual below 1e-8 is machine noise. It changes between machines, and <code class="docutils literal notranslate"><span class="pre">--check</span></code> then fails</p></td>
+</tr>
+<tr class="row-odd"><td><p>Set every effective seed: the generator seed, <code class="docutils literal notranslate"><span class="pre">Runtime(random_state=...)</span></code>, and each learner’s active <code class="docutils literal notranslate"><span class="pre">random_state</span></code></p></td>
+<td><p>a rerun must reproduce the stored outputs</p></td>
+</tr>
+<tr class="row-even"><td><p>Set <code class="docutils literal notranslate"><span class="pre">n_jobs=1</span></code> in <code class="docutils literal notranslate"><span class="pre">Runtime</span></code> and where a learner still uses that parameter. Do not pass a deprecated parameter that the installed learner ignores</p></td>
+<td><p>several notebooks execute on one machine at once, and deprecated settings add warning noise without limiting work</p></td>
+</tr>
+<tr class="row-odd"><td><p>Fit every learner through <code class="docutils literal notranslate"><span class="pre">cleverly</span></code>, and do not call <code class="docutils literal notranslate"><span class="pre">set_thread_limit</span></code>. Wrap any other fit in <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">thread_limit():</span></code> from <code class="docutils literal notranslate"><span class="pre">cleverly.learners</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">HistGradientBoosting*</span></code> has no <code class="docutils literal notranslate"><span class="pre">n_jobs</span></code>, and its OpenMP pool uses every core. <code class="docutils literal notranslate"><span class="pre">cleverly</span></code> fits each learner under <code class="docutils literal notranslate"><span class="pre">thread_limit()</span></code>, which holds OpenMP and BLAS to one thread by default</p></td>
+</tr>
+<tr class="row-even"><td><p>Keep the whole notebook under 60 seconds with <code class="docutils literal notranslate"><span class="pre">scripts/execute_notebook.py</span></code></p></td>
+<td><p>the fast tier runs every tutorial. The stored cell timestamps of the reference notebook span about 11 seconds</p></td>
+</tr>
+<tr class="row-odd"><td><p>Give each code cell a short, stable, kebab-case id. Never rename an id that a callback reads</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stored_output(path,</span> <span class="pre">cell_id)</span></code> finds a cell by its id</p></td>
+</tr>
+<tr class="row-even"><td><p>Pair every figure with printed values</p></td>
+<td><p>an image cannot enter the <code class="docutils literal notranslate"><span class="pre">--check</span></code> comparison</p></td>
+</tr>
+<tr class="row-odd"><td><p>Use no network, and write files only inside a <code class="docutils literal notranslate"><span class="pre">TemporaryDirectory</span></code></p></td>
+<td><p>the offline gate refuses a connection, and the kernel runs from the repository root</p></td>
+</tr>
+<tr class="row-even"><td><p>Write plain Python. Do not use IPython magics or shell escapes. <code class="docutils literal notranslate"><span class="pre">display(...)</span></code> is allowed</p></td>
+<td><p>the fast tier runs the cells without a kernel</p></td>
+</tr>
+<tr class="row-odd"><td><p>Run <code class="docutils literal notranslate"><span class="pre">ruff</span> <span class="pre">format</span></code> and <code class="docutils literal notranslate"><span class="pre">ruff</span> <span class="pre">check</span></code> on the notebook before you execute it</p></td>
+<td><p>the formatter rewrites code cells, and a rewritten cell breaks the stamp</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="rules-for-markdown-cells">
+<h2>Rules for markdown cells<a class="headerlink" href="#rules-for-markdown-cells" title="Link to this heading">#</a></h2>
+<p>The prose rules in <code class="docutils literal notranslate"><span class="pre">CLAUDE.md</span></code> apply to every markdown cell. Write one idea per sentence, and use a
+table where the content is parallel. <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">tests.prose</span> <span class="pre">--path</span> <span class="pre">&lt;notebook&gt;</span></code> reports the findings.</p>
+<p>Start each reading with <code class="docutils literal notranslate"><span class="pre">**What</span> <span class="pre">this</span> <span class="pre">output</span> <span class="pre">tells</span> <span class="pre">you.**</span></code>. Then name the part of the output you
+read, give its value, and say what it means for the program. Quote a number only when a stored
+output prints it.</p>
+<p>Each reading also follows these rules.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>rule</p></th>
+<th class="head"><p>reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Put a status word, a label, or a column name in backticks only when a stored output prints it. The assessment summary prints <code class="docutils literal notranslate"><span class="pre">Returned</span> <span class="pre">results</span></code>, not <code class="docutils literal notranslate"><span class="pre">completed</span></code></p></td>
+<td><p>the reader searches the output for the quoted token. No test catches this, because each program protocol prints “regardless of completed contacts”</p></td>
+</tr>
+<tr class="row-odd"><td><p>Do not write that one seeded draw shows or establishes a property of the method. Cite a registered study for the property</p></td>
+<td><p>one draw is one sample. The callback pins it as a relation, and a relation certifies no method</p></td>
+</tr>
+<tr class="row-even"><td><p>Before you call an interval that misses the true value sampling variation, run a seed sweep of the shown configuration with at least 60 draws. Use that explanation only when the sweep covers near the nominal level. Otherwise name the measured bias or under-coverage and the cause that a probe shows</p></td>
+<td><p>a 95% interval misses on about one draw in 20 only when the configuration covers at the nominal level. A configuration with a bias can miss on most draws</p></td>
+</tr>
+<tr class="row-odd"><td><p>A sentence that holds on fewer than 90% of the swept draws says “on this draw”. Alternatively, quote the printed numbers without a multiplier such as “about three times”</p></td>
+<td><p>a relation of one seeded draw is a property of that draw. A multiplier reads as a property of the method</p></td>
+</tr>
+<tr class="row-even"><td><p>Name the source of each repeated-draw number that a reading quotes: a committed probe script or a registered study. List the number in the callback’s <code class="docutils literal notranslate"><span class="pre">UNPRINTED_DECIMALS</span></code> with that source</p></td>
+<td><p>no stored output prints a sweep number, so the narration test needs the entry. The entry also tells the next author where to recompute it</p></td>
+</tr>
+<tr class="row-odd"><td><p>A support or calibration reading names the fitted model that it comes from. It also says what that model cannot see</p></td>
+<td><p>a support report of a wrong treatment model describes that model, not the population. An in-sample calibration slope near 1 does not show that a model is correct</p></td>
+</tr>
+<tr class="row-even"><td><p>Compare two estimates from one fit with <code class="docutils literal notranslate"><span class="pre">result.contrast(...)</span></code>, and read its interval. Do not compare their difference with the larger standard error</p></td>
+<td><p>the two estimates share rows. <code class="docutils literal notranslate"><span class="pre">contrast</span></code> uses the joint influence curve, so it includes their correlation</p></td>
+</tr>
+<tr class="row-odd"><td><p>Read a sensitivity output as robustness only when the technical reference derives it for the fitted estimator. Run the analysis that <a class="reference internal" href="#sensitivity-analysis-for-each-kind-of-fit">the sensitivity table</a> names for the fit</p></td>
+<td><p>an underived bound can be too narrow</p></td>
+</tr>
+<tr class="row-even"><td><p>Say that a quantity does not exist only when a source shows it</p></td>
+<td><p>“not implemented” and “not defined” are two claims</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Introduce each TMLE concept the first time the page uses it. Write one plain sentence, then link
+to the reference. The table gives a starting sentence and a link for the common concepts.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>concept</p></th>
+<th class="head"><p>one plain sentence</p></th>
+<th class="head"><p>link</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>estimand</p></td>
+<td><p>the number the question asks for, written before any model is chosen</p></td>
+<td><p><a class="reference internal" href="../user-guide/estimands.html"><span class="std std-doc">estimands</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>nuisance</p></td>
+<td><p>a model the estimate needs but the question does not ask about, such as Q or g</p></td>
+<td><p><a class="reference internal" href="../technical-reference/point-treatment-tmle.html"><span class="std std-doc">point-treatment TMLE</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>targeting</p></td>
+<td><p>a small update to the outcome model, weighted by the treatment model, that removes first-order bias</p></td>
+<td><p><a class="reference internal" href="../user-guide/methods-learners.html#targeting-and-bounds"><span class="std std-ref">targeting and bounds</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>influence curve</p></td>
+<td><p>how much each row moves the estimate. Its variance gives the standard error</p></td>
+<td><p><a class="reference internal" href="../technical-reference/inference.html"><span class="std std-doc">inference</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>cross-fitting</p></td>
+<td><p>each row’s nuisance prediction comes from models fit without that row</p></td>
+<td><p><a class="reference internal" href="../technical-reference/cv-tmle.html"><span class="std std-doc">CV-TMLE</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>positivity</p></td>
+<td><p>every kind of patient has some chance of each arm</p></td>
+<td><p><a class="reference internal" href="../user-guide/results-assessment.html#diagnostics"><span class="std std-ref">diagnostics</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>double robustness</p></td>
+<td><p>the point estimate stays consistent when either nuisance model is consistent</p></td>
+<td><p><a class="reference internal" href="../technical-reference/point-treatment-tmle.html"><span class="std std-doc">point-treatment TMLE</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>sensitivity analysis</p></td>
+<td><p>how strong an unmeasured confounder would need to be to change the conclusion</p></td>
+<td><p><a class="reference internal" href="../user-guide/results-assessment.html#sensitivity-analysis"><span class="std std-ref">sensitivity analysis</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Link to a sibling tutorial by its notebook file name, such as <code class="docutils literal notranslate"><span class="pre">cross-fitting.ipynb</span></code>. A heading
+anchor in a notebook includes its step number, such as <code class="docutils literal notranslate"><span class="pre">#step-9-reuse-the-same-outer-split</span></code>.</p>
+<section id="sensitivity-analysis-for-each-kind-of-fit">
+<h3>Sensitivity analysis for each kind of fit<a class="headerlink" href="#sensitivity-analysis-for-each-kind-of-fit" title="Link to this heading">#</a></h3>
+<p>Run the sensitivity analysis that the table gives for the fit of the page. Each analysis runs on
+that fit and returns numbers. The
+<a class="reference internal" href="../technical-reference/validation-methods.html#sensitivity-to-untestable-assumptions"><span class="std std-ref">sensitivity section</span></a>
+of the technical reference describes each one and says which of them is a bound.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>kind of fit</p></th>
+<th class="head"><p>the sensitivity analysis to run</p></th>
+<th class="head"><p>how to read it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>point-treatment TMLE or CV-TMLE, on a law whose true propensity stays away from 0 and 1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">robustness_value()</span></code>, <code class="docutils literal notranslate"><span class="pre">benchmark()</span></code>, and <code class="docutils literal notranslate"><span class="pre">omitted_confounding()</span></code>, with the default <span class="math notranslate nohighlight">\(\nu^2\)</span> estimator</p></td>
+<td><p>a bound. <span class="math notranslate nohighlight">\(\nu^2\)</span> is the second moment of the Riesz representer, and it is finite only when <span class="math notranslate nohighlight">\(1/g\)</span> and <span class="math notranslate nohighlight">\(1/(1 - g)\)</span> both have finite means</p></td>
+</tr>
+<tr class="row-odd"><td><p>DR-TMLE</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">evalue()</span></code></p></td>
+<td><p>an approximate E-value. The output prints its chain: the standardized mean difference, Chinn’s step to an odds ratio, and the common-outcome square root to a risk ratio. The E-value reads only the estimate and its interval, so it does not test the doubted assignment model</p></td>
+</tr>
+<tr class="row-even"><td><p>C-TMLE</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">simulated_confounding()</span></code> on the collaborative fit. Read the omitted-variable bound and the interval on the plain TMLE fit of the declared adjustment set</p></td>
+<td><p>the surface shows movement under one latent cause. It is not a bound</p></td>
+</tr>
+<tr class="row-odd"><td><p>MSM projection</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">robustness_value(estimand=&quot;ate[medium</span> <span class="pre">vs</span> <span class="pre">low]&quot;)</span></code> and its sibling on the multi-arm <code class="docutils literal notranslate"><span class="pre">ATE(reference=&quot;low&quot;)</span></code> fit, whose contrasts share the influence curves of the saturated MSM coefficients</p></td>
+<td><p>a bound on each arm contrast, not on the MSM coefficient. The <code class="docutils literal notranslate"><span class="pre">msm</span></code> axis itself is refused</p></td>
+</tr>
+<tr class="row-even"><td><p>a fit with missing outcomes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">missingness()</span></code> and <code class="docutils literal notranslate"><span class="pre">tipping_gamma()</span></code></p></td>
+<td><p>the tilt of the unobserved outcomes at which the estimate reaches its null</p></td>
+</tr>
+<tr class="row-odd"><td><p>longitudinal TMLE, with or without a time-to-event outcome</p></td>
+<td><p>refit without one recorded covariate at a time, and print each move in standard errors</p></td>
+<td><p>a benchmark, not a bound. Each move is signed and specific to the dropped covariate</p></td>
+</tr>
+<tr class="row-even"><td><p>a regime, shift, or incremental intervention</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">simulated_confounding()</span></code> with a treatment-only grid, such as <code class="docutils literal notranslate"><span class="pre">ConfounderStrengthGrid(treatment=(0.0,</span> <span class="pre">0.1),</span> <span class="pre">outcome=(0.0,))</span></code></p></td>
+<td><p>the surface shows movement under one latent cause. It is not a bound. A fit that declares <code class="docutils literal notranslate"><span class="pre">q_bounds</span></code> needs the treatment-only grid</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="the-trust-step">
+<h3>The trust step<a class="headerlink" href="#the-trust-step" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">trust</span></code> cell cites the registered studies that cover the construction of the page. Each cited
+study row names the five items of the next table. A review sweep is not a registered study. Cite
+it as “a review probe”, with its committed script.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>item</p></th>
+<th class="head"><p>the values to name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the law of the study</p></td>
+<td><p>the law of the page, or another law</p></td>
+</tr>
+<tr class="row-odd"><td><p>the nuisance construction</p></td>
+<td><p>supplied, oracle, or fitted</p></td>
+</tr>
+<tr class="row-even"><td><p>the outcome type</p></td>
+<td><p>binary, continuous, or time to event</p></td>
+</tr>
+<tr class="row-odd"><td><p>the fold layer</p></td>
+<td><p>in sample or cross-fitted</p></td>
+</tr>
+<tr class="row-even"><td><p>the role of the cited cell</p></td>
+<td><p>a positive cell or a control</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="write-the-callback">
+<h2>Write the callback<a class="headerlink" href="#write-the-callback" title="Link to this heading">#</a></h2>
+<p>Start from the tutorial’s existing module in <code class="docutils literal notranslate"><span class="pre">tests/unit/tutorial_semantics/</span></code>. Keep each assertion
+that still describes the page. Rename a namespace key only when the notebook renames the variable.</p>
+<p>Add an assertion for each seeded relation the new readings narrate. An example is “the interval
+contains the true value”. A relation is a claim about this draw, so it certifies no method. Use
+<code class="docutils literal notranslate"><span class="pre">stored_output(NOTEBOOK,</span> <span class="pre">&quot;&lt;cell</span> <span class="pre">id&gt;&quot;)</span></code> to check a stored output that must stay present.</p>
+<p>Use the shared helpers in <code class="docutils literal notranslate"><span class="pre">tests/unit/tutorial_semantics/__init__.py</span></code>. Do not define a local copy.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>helper</p></th>
+<th class="head"><p>what it checks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">covers(estimate,</span> <span class="pre">value)</span></code></p></td>
+<td><p>the estimate’s interval, or a <code class="docutils literal notranslate"><span class="pre">(low,</span> <span class="pre">high)</span></code> pair, contains the value</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">assert_protocol_recorded(NOTEBOOK,</span> <span class="pre">&quot;&lt;cell</span> <span class="pre">id&gt;&quot;,</span> <span class="pre">protocol,</span> <span class="pre">*results)</span></code></p></td>
+<td><p>the cell prints the protocol fingerprint, and each result carries it</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">changed_fields(protocol,</span> <span class="pre">base)</span></code></p></td>
+<td><p>the set of fields in which <code class="docutils literal notranslate"><span class="pre">protocol</span></code> differs from the protocol it was derived from. Assert the exact set the reading names</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Do not loosen a tolerance to make a relation pass. A relation that moves under a supported change is
+a sampling claim, and it belongs in a registered study.</p>
+</section>
+<section id="convert-a-tutorial">
+<h2>Convert a tutorial<a class="headerlink" href="#convert-a-tutorial" title="Link to this heading">#</a></h2>
+<p>Do these steps in order. Run each command from the repository root.</p>
+<ol class="arabic">
+<li><p>Read the Markdown tutorial, its callback module, and the reference notebook.</p></li>
+<li><p>Write <code class="docutils literal notranslate"><span class="pre">docs/examples/&lt;stem&gt;.ipynb</span></code> with the cell outline above. Leave the readings short for now.</p></li>
+<li><p>Format and lint the code cells.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ruff<span class="w"> </span>format<span class="w"> </span>docs/examples/&lt;stem&gt;.ipynb
+ruff<span class="w"> </span>check<span class="w"> </span>docs/examples/&lt;stem&gt;.ipynb
+</pre></div>
+</div>
+</li>
+<li><p>Execute the notebook and write its stamp. Send the log to a file, and check the exit status.
+Do not pipe the run into <code class="docutils literal notranslate"><span class="pre">tail</span></code> or <code class="docutils literal notranslate"><span class="pre">head</span></code>, because the pipe hides the exit status.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts/execute_notebook.py<span class="w"> </span>docs/examples/&lt;stem&gt;.ipynb<span class="w"> </span>&gt;<span class="w"> </span>execute.log<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"exit status </span><span class="nv">$?</span><span class="s2">"</span>
+</pre></div>
+</div>
+</li>
+<li><p>Read every stored output. Write each reading from those outputs.</p></li>
+<li><p>Delete the Markdown source with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rm</span> <span class="pre">docs/examples/&lt;stem&gt;.md</span></code>.</p></li>
+<li><p>Update the callback module, as the previous section describes.</p></li>
+<li><p>Confirm that a fresh run reproduces the stored outputs. The command writes nothing.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts/execute_notebook.py<span class="w"> </span>docs/examples/&lt;stem&gt;.ipynb<span class="w"> </span>--check<span class="w"> </span>&gt;<span class="w"> </span>check.log<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"exit status </span><span class="nv">$?</span><span class="s2">"</span>
+</pre></div>
+</div>
+</li>
+<li><p>Confirm that the notebook has line-feed endings. The command prints <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import sys; print(bytes([13, 10]) in open(sys.argv[1], 'rb').read())"</span><span class="w"> </span>docs/examples/&lt;stem&gt;.ipynb
+</pre></div>
+</div>
+</li>
+<li><p>Run the targeted checks, and read every finding.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ruff<span class="w"> </span>format<span class="w"> </span>--check<span class="w"> </span>docs/examples/&lt;stem&gt;.ipynb
+python<span class="w"> </span>-m<span class="w"> </span>tests.prose<span class="w"> </span>--path<span class="w"> </span>docs/examples/&lt;stem&gt;.ipynb
+pytest<span class="w"> </span>-q<span class="w"> </span>-p<span class="w"> </span>no:cacheprovider<span class="w"> </span>tests/unit/test_documentation_runtime.py<span class="w"> </span>-k<span class="w"> </span>&lt;module&gt;
+pytest<span class="w"> </span>-q<span class="w"> </span>-p<span class="w"> </span>no:cacheprovider<span class="w"> </span>tests/unit/test_documentation_links.py<span class="w"> </span>-k<span class="w"> </span>&lt;module&gt;
+</pre></div>
+</div>
+</li>
+</ol>
+<p>Use the callback module name for <code class="docutils literal notranslate"><span class="pre">&lt;module&gt;</span></code>. It replaces hyphens with underscores, so the
+selection is valid in a pytest expression.</p>
+<ol class="arabic simple" start="11">
+<li><p>Report to the orchestrator. The report is in the last section.</p></li>
+</ol>
+<p>A markdown edit does not change the stamp, so it needs no new execution. A code edit does. After a
+code edit, go back to step 3. A new execution can move a number, and the narration test then names
+each reading to correct.</p>
+<p>Remove <code class="docutils literal notranslate"><span class="pre">execute.log</span></code> and <code class="docutils literal notranslate"><span class="pre">check.log</span></code> before you hand off.</p>
+</section>
+<section id="share-one-machine">
+<h2>Share one machine<a class="headerlink" href="#share-one-machine" title="Link to this heading">#</a></h2>
+<p>Several authors execute notebooks at the same time on one machine. Follow these limits.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>limit</p></th>
+<th class="head"><p>reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Run <code class="docutils literal notranslate"><span class="pre">pytest</span></code> without <code class="docutils literal notranslate"><span class="pre">-n</span></code>, and never with <code class="docutils literal notranslate"><span class="pre">-n</span> <span class="pre">auto</span></code></p></td>
+<td><p>a worker pool per author makes the authors contend for the same cores</p></td>
+</tr>
+<tr class="row-odd"><td><p>Run only the targeted checks above. Do not run the full suite or <code class="docutils literal notranslate"><span class="pre">nox</span> <span class="pre">-s</span> <span class="pre">docs</span></code></p></td>
+<td><p>the orchestrator runs both once, after the conversions</p></td>
+</tr>
+<tr class="row-even"><td><p>Execute one notebook at a time</p></td>
+<td><p>each execution starts its own kernel</p></td>
+</tr>
+<tr class="row-odd"><td><p>Set <code class="docutils literal notranslate"><span class="pre">n_jobs=1</span></code> everywhere</p></td>
+<td><p>a parallel learner competes with the other authors</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="do-not-edit-shared-files">
+<h2>Do not edit shared files<a class="headerlink" href="#do-not-edit-shared-files" title="Link to this heading">#</a></h2>
+<p>Edit only your notebook, your callback module, and the deletion of your Markdown source. Report any
+other change the conversion needs. The orchestrator applies shared edits one at a time, so parallel
+authors do not collide on one file.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>shared file</p></th>
+<th class="head"><p>what to report instead</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tests/prose-report.md</span></code></p></td>
+<td><p>the finding id, the sentence, and the <code class="docutils literal notranslate"><span class="pre">accepted:</span> <span class="pre">&lt;reason&gt;</span></code> you propose</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">docs/examples/index.md</span></code>, another tutorial, or any page that links to your <code class="docutils literal notranslate"><span class="pre">.md</span></code> file</p></td>
+<td><p>each link to rewrite. <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">grep</span> <span class="pre">-n</span> <span class="pre">&quot;&lt;stem&gt;.md&quot;</span></code> lists them</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_documentation_runtime.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/tutorial_semantics/__init__.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/documents.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/notebooks.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/conftest.py</span></code></p></td>
+<td><p>the change and the failure it repairs</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scripts/execute_notebook.py</span></code>, <code class="docutils literal notranslate"><span class="pre">docs/conf.py</span></code>, <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>, <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code></p></td>
+<td><p>the change and the failure it repairs</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The report also gives the notebook’s execution time, the exit status of each command in step 10,
+and every claim of the Markdown tutorial that the notebook changed or removed.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="release-notes-0.1.2.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">cleverly 0.1.2</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="release-notes-template.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Release notes template</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-a-tutorial-notebook-consists-of">What a tutorial notebook consists of</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-cell-outline">The cell outline</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-data-step">The data step</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-protocol-step">The protocol step</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rules-for-code-cells">Rules for code cells</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rules-for-markdown-cells">Rules for markdown cells</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sensitivity-analysis-for-each-kind-of-fit">Sensitivity analysis for each kind of fit</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-trust-step">The trust step</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#write-the-callback">Write the callback</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#convert-a-tutorial">Convert a tutorial</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#share-one-machine">Share one machine</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-not-edit-shared-files">Do not edit shared files</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/esbraun/cleverly-tmle/edit/main/docs/development/example-notebooks.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/development/example-notebooks.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

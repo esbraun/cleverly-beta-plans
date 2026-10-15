@@ -1,0 +1,1181 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>cleverly.inference.cluster &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/cleverly/inference/cluster';</script>
+    <script src="../../../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/_modules/cleverly/inference/cluster.html" />
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">cleverly.inference.cluster</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for cleverly.inference.cluster</h1><div class="highlight"><pre>
+<span></span><span class="sa">r</span><span class="sd">"""Influence-curve variance, with optional clustering.</span>
+
+<span class="sd">For an asymptotically linear estimator, :math:`\hat\psi - \psi_0 \approx</span>
+<span class="sd">\frac{1}{n}\sum_i \mathrm{IC}_i`, so the variance estimate is</span>
+<span class="sd">:math:`\widehat{\mathrm{Var}}(\hat\psi) = \widehat{\mathrm{Var}}(\mathrm{IC}) / n`.</span>
+
+<span class="sd">When observations are grouped -- repeated measures, households, clinics -- the</span>
+<span class="sd">:math:`\mathrm{IC}_i` are not independent and that formula understates the</span>
+<span class="sd">variance.  Summing the influence curve within each cluster restores</span>
+<span class="sd">independence across the resulting :math:`n_c` terms:</span>
+
+<span class="sd">.. math::</span>
+
+<span class="sd">    \hat\psi - \psi_0 \approx \frac{1}{n}\sum_{c=1}^{n_c} S_c,</span>
+<span class="sd">    \qquad S_c = \sum_{i \in c} \mathrm{IC}_i,</span>
+<span class="sd">    \qquad</span>
+<span class="sd">    \widehat{\mathrm{Var}}(\hat\psi) = \frac{n_c\,\widehat{\mathrm{Var}}(S_c)}{n^2}.</span>
+
+<span class="sd">With singleton clusters :math:`S_c = \mathrm{IC}_c` and :math:`n_c = n`, so the</span>
+<span class="sd">expression collapses to the independent case -- a property the tests assert</span>
+<span class="sd">directly.</span>
+
+<span class="sd">:func:`cross_validated_variance` is the CV-TMLE counterpart: the same quantity</span>
+<span class="sd">averaged over validation folds rather than pooled, which is the variance estimator</span>
+<span class="sd">Zheng &amp; van der Laan pair with the cross-validated targeting step.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Final</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._inference_status</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">FEW_CLUSTER_THRESHOLD</span><span class="p">,</span>
+    <span class="n">MINIMUM_INTERVAL_CLUSTERS</span><span class="p">,</span>
+    <span class="n">InferenceStatus</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">BoolArray</span><span class="p">,</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">IntArray</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"WEIGHT_MASS_RTOL"</span><span class="p">,</span>
+    <span class="s2">"cluster_inference_status"</span><span class="p">,</span>
+    <span class="s2">"cluster_reference_df"</span><span class="p">,</span>
+    <span class="s2">"cluster_sizes"</span><span class="p">,</span>
+    <span class="s2">"cluster_sums"</span><span class="p">,</span>
+    <span class="s2">"cluster_weight_mass"</span><span class="p">,</span>
+    <span class="s2">"cross_validated_variance"</span><span class="p">,</span>
+    <span class="s2">"fewest_clusters"</span><span class="p">,</span>
+    <span class="s2">"influence_variance"</span><span class="p">,</span>
+    <span class="s2">"positive_mass_clause"</span><span class="p">,</span>
+    <span class="s2">"stacked_second_moment_covariance"</span><span class="p">,</span>
+    <span class="s2">"stacked_second_moment_variance"</span><span class="p">,</span>
+    <span class="s2">"unequal_cluster_sizes"</span><span class="p">,</span>
+<span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_contiguous_codes</span><span class="p">(</span><span class="n">codes</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``C`` if ``codes`` is already ``0..C-1`` with every code used, else ``None``.</span>
+
+<span class="sd">    Worth checking because it usually is.  :func:`cleverly.data.validate.encode_clusters`</span>
+<span class="sd">    densifies the identifiers **once**, when the container is built, and</span>
+<span class="sd">    :meth:`CausalData.subset` re-derives them; so every call from inside the package hands</span>
+<span class="sd">    this function contiguous codes, and the ``np.unique`` that used to run here was</span>
+<span class="sd">    re-deriving an encoding it had already been given.  That sort is the majority of the</span>
+<span class="sd">    cost at a small estimand count: at ``n = 1e6``, ``m = 5`` it is 44 ms of a 78 ms call.</span>
+
+<span class="sd">    The check is three linear passes against that sort's ``O(n log n)`` -- measured at</span>
+<span class="sd">    about a twentieth of what it saves -- and it is exact rather than optimistic. Codes</span>
+<span class="sd">    that skip a value are *not* contiguous in the sense that matters: ``np.unique`` would</span>
+<span class="sd">    return one row per *observed* label, where ``np.bincount`` returns one per slot, and</span>
+<span class="sd">    the empty row would go on to change a variance.  Every caller therefore gets the same</span>
+<span class="sd">    answer it did, including one passing arbitrary labels.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">issubdtype</span><span class="p">(</span><span class="n">codes</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">)</span> <span class="ow">or</span> <span class="n">codes</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">high</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">codes</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+    <span class="c1"># A contiguous encoding has at most one code per row, so this also bounds the count</span>
+    <span class="c1"># array below -- an ``id`` column of raw integers would otherwise allocate by its</span>
+    <span class="c1"># largest value rather than by its cardinality.</span>
+    <span class="k">if</span> <span class="n">high</span> <span class="o">&gt;=</span> <span class="n">codes</span><span class="o">.</span><span class="n">size</span> <span class="ow">or</span> <span class="nb">int</span><span class="p">(</span><span class="n">codes</span><span class="o">.</span><span class="n">min</span><span class="p">())</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">codes</span><span class="p">,</span> <span class="n">minlength</span><span class="o">=</span><span class="n">high</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">high</span> <span class="o">+</span> <span class="mi">1</span> <span class="k">if</span> <span class="nb">bool</span><span class="p">(</span><span class="n">counts</span><span class="o">.</span><span class="n">all</span><span class="p">())</span> <span class="k">else</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">cluster_sums</span><span class="p">(</span><span class="n">influence_curve</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">cluster</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Sum the influence curve within each cluster.</span>
+
+<span class="sd">    Works for a 1-d influence curve or an ``(n, m)`` matrix of several estimands'</span>
+<span class="sd">    curves, in which case each column is summed independently.</span>
+
+<span class="sd">    Rows come back in sorted cluster-label order, which is what every caller assumes and</span>
+<span class="sd">    what :func:`_contiguous_codes` exists to preserve while skipping the sort that used to</span>
+<span class="sd">    establish it.</span>
+<span class="sd">    """</span>
+    <span class="n">ic</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">influence_curve</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">codes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">cluster</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ic</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">codes</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"influence curve has </span><span class="si">{</span><span class="n">ic</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> rows but cluster has </span><span class="si">{</span><span class="n">codes</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> entries"</span>
+        <span class="p">)</span>
+    <span class="n">n_clusters</span> <span class="o">=</span> <span class="n">_contiguous_codes</span><span class="p">(</span><span class="n">codes</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">n_clusters</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">unique</span><span class="p">,</span> <span class="n">inverse</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">codes</span><span class="p">,</span> <span class="n">return_inverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">codes</span> <span class="o">=</span> <span class="n">inverse</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">n_clusters</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">unique</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+    <span class="c1"># np.bincount rather than np.add.at: the latter is unbuffered and measures about</span>
+    <span class="c1"># twice as slow here, and this runs on every estimate and every multiplier draw.</span>
+    <span class="k">if</span> <span class="n">ic</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">codes</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">ic</span><span class="p">,</span> <span class="n">minlength</span><span class="o">=</span><span class="n">n_clusters</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="c1"># One pass per estimand over the same index vector.  A single ``bincount`` over a</span>
+    <span class="c1"># flattened ``(row, column)`` index does fuse them, and was measured: 2.3x at</span>
+    <span class="c1"># ``m = 20, n = 1e5`` and **0.5x** at ``n = 1e6``, where its ``8nm``-byte index array</span>
+    <span class="c1"># stops fitting anywhere useful.  One code path, at the size that matters.</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">(</span>
+            <span class="p">[</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">codes</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">ic</span><span class="p">[:,</span> <span class="n">column</span><span class="p">],</span> <span class="n">minlength</span><span class="o">=</span><span class="n">n_clusters</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">ic</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+            <span class="p">]</span>
+        <span class="p">),</span>
+        <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<div class="viewcode-block" id="influence_variance">
+<a class="viewcode-back" href="../../../api/generated/cleverly.inference.influence_variance.html#cleverly.inference.influence_variance">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">influence_variance</span><span class="p">(</span>
+    <span class="n">influence_curve</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span>
+    <span class="n">cluster</span><span class="p">:</span> <span class="n">IntArray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Variance of an estimator from its influence curve.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    influence_curve : ndarray</span>
+<span class="sd">        ``(n,)`` influence curve.</span>
+<span class="sd">    cluster : ndarray or None</span>
+<span class="sd">        ``(n,)`` cluster codes. ``None`` treats the rows as independent.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float</span>
+<span class="sd">        Variance of the estimator on the inference scale.</span>
+<span class="sd">    """</span>
+    <span class="n">ic</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">influence_curve</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">ic</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"need at least 2 observations to estimate a variance"</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">cluster</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">ic</span><span class="p">,</span> <span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span><span class="p">)</span>
+
+    <span class="n">sums</span> <span class="o">=</span> <span class="n">cluster_sums</span><span class="p">(</span><span class="n">ic</span><span class="p">,</span> <span class="n">cluster</span><span class="p">)</span>
+    <span class="n">n_clusters</span> <span class="o">=</span> <span class="n">sums</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">n_clusters</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"need at least 2 clusters to estimate a cluster-robust variance"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">n_clusters</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">sums</span><span class="p">,</span> <span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">cross_validated_variance</span><span class="p">(</span>
+    <span class="n">influence_curve</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span>
+    <span class="n">folds</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">IntArray</span><span class="p">],</span>
+    <span class="n">cluster</span><span class="p">:</span> <span class="n">IntArray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Variance of a CV-TMLE estimator, averaged over validation folds.</span>
+
+<span class="sd">    Zheng &amp; van der Laan pair the cross-validated targeting step with a</span>
+<span class="sd">    cross-validated variance: each fold contributes the second moment of *its own*</span>
+<span class="sd">    influence curve, computed from nuisance fits that never saw those rows, and the</span>
+<span class="sd">    folds are then averaged.</span>
+
+<span class="sd">    For the equally weighted fold estimator</span>
+<span class="sd">    :math:`\hat\psi_{CV}=V^{-1}\sum_v\hat\psi_v`, the finite-sample scaling is</span>
+
+<span class="sd">    .. math::</span>
+
+<span class="sd">        \widehat{\mathrm{Var}}(\hat\psi_{CV}) =</span>
+<span class="sd">        \frac{1}{V^2}\sum_{v=1}^{V}\frac{1}{n_v^2}</span>
+<span class="sd">        \sum_{i \in \mathcal V_v} \mathrm{IC}_{v,i}^2.</span>
+
+<span class="sd">    The second moment rather than a fold-centred variance is deliberate.  Canonical</span>
+<span class="sd">    CV-TMLE uses one common fluctuation coefficient, so a validation fold's efficient</span>
+<span class="sd">    influence curve need not have empirical mean zero by itself; the fold scores cancel</span>
+<span class="sd">    only after the validation risks are aggregated.  Recentring within folds would erase</span>
+<span class="sd">    that real component.</span>
+
+<span class="sd">    At equal fold sizes this reduces exactly to ``mean(IC**2) / n``.  Keeping the</span>
+<span class="sd">    :math:`n_v^{-2}` factors is essential when a partition is not exactly balanced:</span>
+<span class="sd">    dividing a fold-averaged second moment by the total ``n`` instead estimates a</span>
+<span class="sd">    different, row-weighted aggregation.</span>
+
+<span class="sd">    Folds are weighted equally, at ``1/V``.  The point estimate they go with is averaged</span>
+<span class="sd">    the same way, so the two stay consistent without a weighting argument.</span>
+
+<span class="sd">    With ``cluster``, each fold contributes the cluster-robust variance of its own rows,</span>
+<span class="sd">    :math:`J_v\,\widehat{\mathrm{var}}(S_{vj};\,\mathrm{ddof}=1)/n_v^2`, where</span>
+<span class="sd">    :math:`S_{vj}` sums the curve over the rows of cluster :math:`j` in fold :math:`v`</span>
+<span class="sd">    and :math:`J_v` counts the clusters of the fold. That is</span>
+<span class="sd">    :func:`influence_variance` applied to the fold rows. The fold curve is centred at the</span>
+<span class="sd">    fold's own plug-in :math:`\hat\psi_v`, so its plug-in part sums to zero inside the</span>
+<span class="sd">    fold. An uncentred second moment of the :math:`J_v` cluster sums therefore keeps only</span>
+<span class="sd">    :math:`(J_v-1)/J_v` of the between-cluster variance of that part, and a fold of four</span>
+<span class="sd">    clusters loses a quarter of it. The centred ``ddof=1`` variance restores that share.</span>
+<span class="sd">    It also removes the fold mean of the residual part, whose expectation is zero under</span>
+<span class="sd">    the pooled fluctuation, so it is unbiased for both parts. Rows as units keep the</span>
+<span class="sd">    uncentred second moment above: there :math:`J_v=n_v`, the loss is :math:`1/n_v`, and</span>
+<span class="sd">    the construction is Zheng and van der Laan's. Each validation fold must hold at least</span>
+<span class="sd">    two clusters.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    influence_curve : ndarray</span>
+<span class="sd">        ``(n,)`` fold-specific influence curve. Entry ``i`` is the curve of the fold that</span>
+<span class="sd">        holds row ``i`` out.</span>
+<span class="sd">    folds : iterable of ndarray</span>
+<span class="sd">        Validation index arrays, one per fold -- ``[test for _, test in folds]`` for a</span>
+<span class="sd">        :class:`~cleverly.learners.crossfit.Folds`.  They must partition the sample.</span>
+<span class="sd">    cluster : ndarray or None, default=None</span>
+<span class="sd">        ``(n,)`` cluster codes. Each cluster must lie whole in one fold. ``None`` treats</span>
+<span class="sd">        the rows as independent.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float</span>
+<span class="sd">        Variance of the equally weighted fold estimator.</span>
+<span class="sd">    """</span>
+    <span class="n">ic</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">influence_curve</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">ic</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"need at least 2 observations to estimate a variance"</span><span class="p">)</span>
+
+    <span class="n">raw_partition</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">index</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">folds</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">issubdtype</span><span class="p">(</span><span class="n">index</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">)</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">raw_partition</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"validation-fold indices must be integers"</span><span class="p">)</span>
+    <span class="n">partition</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">IntArray</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">index</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">raw_partition</span><span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">partition</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"need at least one validation fold"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">index</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">partition</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"validation folds must not be empty"</span><span class="p">)</span>
+    <span class="n">covered</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">partition</span><span class="p">)</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">partition</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">partition</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">covered</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">covered</span> <span class="o">&gt;=</span> <span class="n">n</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"validation-fold indices must lie in [0, </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">); got </span><span class="si">{</span><span class="n">covered</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">covered</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">n</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">covered</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">n</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"validation folds must partition the </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> observations; "</span>
+            <span class="sa">f</span><span class="s2">"got </span><span class="si">{</span><span class="n">covered</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> index/indices covering "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">covered</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> distinct rows"</span>
+        <span class="p">)</span>
+
+    <span class="n">nonempty</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">partition</span><span class="p">)</span>
+    <span class="n">n_folds</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">nonempty</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">cluster</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span>
+            <span class="nb">sum</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">ic</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))</span> <span class="o">/</span> <span class="n">index</span><span class="o">.</span><span class="n">size</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">nonempty</span><span class="p">)</span> <span class="o">/</span> <span class="n">n_folds</span><span class="o">**</span><span class="mi">2</span>
+        <span class="p">)</span>
+
+    <span class="n">codes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">cluster</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">codes</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">n</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"cluster has </span><span class="si">{</span><span class="n">codes</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> entries but influence curve has </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> rows"</span><span class="p">)</span>
+    <span class="n">cluster_folds</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">contributions</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">fold_number</span><span class="p">,</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">nonempty</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">code</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">codes</span><span class="p">[</span><span class="n">index</span><span class="p">]):</span>
+            <span class="n">key</span> <span class="o">=</span> <span class="n">code</span><span class="o">.</span><span class="n">item</span><span class="p">()</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">code</span><span class="p">,</span> <span class="s2">"item"</span><span class="p">)</span> <span class="k">else</span> <span class="n">code</span>
+            <span class="n">previous</span> <span class="o">=</span> <span class="n">cluster_folds</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">fold_number</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">previous</span> <span class="o">!=</span> <span class="n">fold_number</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"cluster </span><span class="si">{</span><span class="n">key</span><span class="si">!r}</span><span class="s2"> appears in validation folds </span><span class="si">{</span><span class="n">previous</span><span class="si">}</span><span class="s2"> and "</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">fold_number</span><span class="si">}</span><span class="s2">; clusters must be assigned whole to one fold"</span>
+                <span class="p">)</span>
+        <span class="n">fold_clusters</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">codes</span><span class="p">[</span><span class="n">index</span><span class="p">])</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">fold_clusters</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"validation fold </span><span class="si">{</span><span class="n">fold_number</span><span class="si">}</span><span class="s2"> holds </span><span class="si">{</span><span class="n">fold_clusters</span><span class="si">}</span><span class="s2"> cluster; the "</span>
+                <span class="s2">"fold-evaluated variance compares cluster totals inside each fold, so every "</span>
+                <span class="s2">"validation fold needs at least 2 clusters"</span>
+            <span class="p">)</span>
+        <span class="n">contributions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">influence_variance</span><span class="p">(</span><span class="n">ic</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="n">codes</span><span class="p">[</span><span class="n">index</span><span class="p">]))</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">contributions</span><span class="p">)</span> <span class="o">/</span> <span class="n">n_folds</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">stacked_second_moment_variance</span><span class="p">(</span><span class="n">influence_curve</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Variance of a stacked CV-TMLE estimate from the raw second moment of its curve.</span>
+
+<span class="sd">    .. math::</span>
+
+<span class="sd">        \widehat{\mathrm{Var}}(\hat\psi) = \frac{1}{n^2}\sum_{i=1}^{n} \mathrm{IC}_i^2.</span>
+
+<span class="sd">    The stacked cross-fitted natural-course mean (its stacked contract) evaluates its point</span>
+<span class="sd">    and curve on all held-out rows at once, with one pooled fluctuation.  That fluctuation</span>
+<span class="sd">    solves the stacked score, and the point is the row mean of the targeted predictions,</span>
+<span class="sd">    so the curve has empirical mean zero to targeting tolerance.  This rule therefore</span>
+<span class="sd">    equals the centered-rule variance</span>
+<span class="sd">    :math:`\{n(n-1)\}^{-1}\sum_i(\mathrm{IC}_i-\overline{\mathrm{IC}})^2` times</span>
+<span class="sd">    ``(n - 1) / n``, and</span>
+<span class="sd">    ``tests/unit/test_natural_course_crossfit.py`` checks that identity.  The rows are</span>
+<span class="sd">    weighted equally at ``1/n`` because the point estimate is the row-weighted mean of the</span>
+<span class="sd">    stacked predictions.  :func:`cross_validated_variance` is the equal-fold-weight</span>
+<span class="sd">    counterpart, and differs from this whenever the folds are unequal.</span>
+
+<span class="sd">    The arithmetic is ``mean(IC**2) / n`` in that association.  The committed stacked study</span>
+<span class="sd">    artifacts were generated from it, and a different association moves their last bits.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    influence_curve : ndarray</span>
+<span class="sd">        ``(n,)`` stacked influence curve, one entry per held-out row.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float</span>
+<span class="sd">        Variance of the estimator.</span>
+<span class="sd">    """</span>
+    <span class="n">ic</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">influence_curve</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">ic</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"need at least 2 observations to estimate a variance"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">square</span><span class="p">(</span><span class="n">ic</span><span class="p">))</span> <span class="o">/</span> <span class="n">n</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">stacked_second_moment_covariance</span><span class="p">(</span><span class="n">influence_curves</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Joint raw second-moment covariance of several stacked CV-TMLE curves.</span>
+
+<span class="sd">    Entry :math:`(j, k)` is :math:`n^{-2}\sum_i \mathrm{IC}_{ij}\mathrm{IC}_{ik}`.  The</span>
+<span class="sd">    diagonal comes from :func:`stacked_second_moment_variance`, so a one-estimate</span>
+<span class="sd">    selection returns exactly the stored variance.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    influence_curves : ndarray</span>
+<span class="sd">        ``(n, k)`` influence curves, one column per estimand.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ndarray</span>
+<span class="sd">        ``(k, k)`` covariance matrix of the estimators.</span>
+<span class="sd">    """</span>
+    <span class="n">ic</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">influence_curves</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ic</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"expected an (n, m) matrix of influence curves; got shape </span><span class="si">{</span><span class="n">ic</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">n</span><span class="p">,</span> <span class="n">k</span> <span class="o">=</span> <span class="n">ic</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">covariance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">k</span><span class="p">,</span> <span class="n">k</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">k</span><span class="p">):</span>
+        <span class="n">covariance</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="n">row</span><span class="p">]</span> <span class="o">=</span> <span class="n">stacked_second_moment_variance</span><span class="p">(</span><span class="n">ic</span><span class="p">[:,</span> <span class="n">row</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">row</span><span class="p">):</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">ic</span><span class="p">[:,</span> <span class="n">row</span><span class="p">]</span> <span class="o">*</span> <span class="n">ic</span><span class="p">[:,</span> <span class="n">column</span><span class="p">])</span> <span class="o">/</span> <span class="n">n</span><span class="p">)</span>
+            <span class="n">covariance</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="n">column</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+            <span class="n">covariance</span><span class="p">[</span><span class="n">column</span><span class="p">,</span> <span class="n">row</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+    <span class="k">return</span> <span class="n">covariance</span>
+
+
+<div class="viewcode-block" id="influence_covariance">
+<a class="viewcode-back" href="../../../api/generated/cleverly.inference.influence_covariance.html#cleverly.inference.influence_covariance">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">influence_covariance</span><span class="p">(</span>
+    <span class="n">influence_curves</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span>
+    <span class="n">cluster</span><span class="p">:</span> <span class="n">IntArray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Covariance matrix across several estimands' influence curves.</span>
+
+<span class="sd">    Needed for the delta method on a function of estimands and for simultaneous</span>
+<span class="sd">    confidence bands, both of which depend on how the estimands covary rather</span>
+<span class="sd">    than only on their individual variances.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    influence_curves : ndarray</span>
+<span class="sd">        ``(n, k)`` influence curves, one column per estimand.</span>
+<span class="sd">    cluster : ndarray or None</span>
+<span class="sd">        ``(n,)`` cluster codes. ``None`` treats the rows as independent.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ndarray</span>
+<span class="sd">        ``(k, k)`` covariance matrix of the estimators.</span>
+<span class="sd">    """</span>
+    <span class="n">ic</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">influence_curves</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ic</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"expected an (n, m) matrix of influence curves; got shape </span><span class="si">{</span><span class="n">ic</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">ic</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">cluster</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">cov</span><span class="p">(</span><span class="n">ic</span><span class="p">,</span> <span class="n">rowvar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span>
+            <span class="n">ic</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">ic</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="p">)</span>
+    <span class="n">sums</span> <span class="o">=</span> <span class="n">cluster_sums</span><span class="p">(</span><span class="n">ic</span><span class="p">,</span> <span class="n">cluster</span><span class="p">)</span>
+    <span class="n">n_clusters</span> <span class="o">=</span> <span class="n">sums</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">covariance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cov</span><span class="p">(</span><span class="n">sums</span><span class="p">,</span> <span class="n">rowvar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">ic</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">ic</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">n_clusters</span> <span class="o">*</span> <span class="n">covariance</span> <span class="o">/</span> <span class="n">n</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">cluster_sizes</span><span class="p">(</span><span class="n">cluster</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IntArray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The number of rows in each distinct cluster, in sorted label order.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    cluster : ndarray of int</span>
+<span class="sd">        The cluster label of each row.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ndarray of int</span>
+<span class="sd">        One row count per distinct label.</span>
+<span class="sd">    """</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">counts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">cluster</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">return_counts</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">counts</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+
+
+<span class="c1">#: Two cluster weight masses count as equal when they differ by at most this share of the</span>
+<span class="c1">#: largest one. Weights are normalised to mean one, so the same weights summed in another</span>
+<span class="c1">#: order differ by a few units in the last place, far below this, and a design that</span>
+<span class="c1">#: gives clusters different mass differs far above it.</span>
+<span class="n">WEIGHT_MASS_RTOL</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1e-9</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">cluster_weight_mass</span><span class="p">(</span><span class="n">cluster</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">,</span> <span class="n">weights</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The summed observation weight of each distinct cluster, in sorted label order.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    cluster : ndarray of int</span>
+<span class="sd">        The cluster label of each row.</span>
+<span class="sd">    weights : ndarray of float</span>
+<span class="sd">        The observation weight of each row.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ndarray of float</span>
+<span class="sd">        One weight sum per distinct label, in the order of :func:`cluster_sizes`.</span>
+<span class="sd">    """</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">inverse</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">cluster</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">return_inverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">inverse</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">weights</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)),</span>
+        <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">unequal_cluster_sizes</span><span class="p">(</span><span class="n">cluster</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">,</span> <span class="n">weights</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Whether the clusters differ in size: in row count, or in weight mass when weighted.</span>
+
+<span class="sd">    Equal weight mass makes the weight-weighted and equal-cluster means coincide for</span>
+<span class="sd">    every possible outcome. Equal row counts do not ensure equal mass, so a weighted</span>
+<span class="sd">    fit reads both. Two masses count as equal within</span>
+<span class="sd">    :data:`WEIGHT_MASS_RTOL` of the largest.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    cluster : ndarray of int</span>
+<span class="sd">        The cluster label of each row.</span>
+<span class="sd">    weights : ndarray of float or None, default None</span>
+<span class="sd">        The observation weight of each row, or ``None`` for an unweighted fit.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    bool</span>
+<span class="sd">        ``True`` when two clusters hold different numbers of rows, or different weight</span>
+<span class="sd">        mass beyond the tolerance.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">    &gt;&gt;&gt; from cleverly.inference.cluster import unequal_cluster_sizes</span>
+<span class="sd">    &gt;&gt;&gt; cluster = np.repeat(np.arange(4), 3)</span>
+<span class="sd">    &gt;&gt;&gt; unequal_cluster_sizes(cluster)</span>
+<span class="sd">    False</span>
+<span class="sd">    &gt;&gt;&gt; unequal_cluster_sizes(cluster, weights=np.where(cluster % 2 == 0, 0.5, 2.0))</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="n">cluster_sizes</span><span class="p">(</span><span class="n">cluster</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">counts</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">counts</span><span class="o">.</span><span class="n">min</span><span class="p">())</span> <span class="o">!=</span> <span class="nb">int</span><span class="p">(</span><span class="n">counts</span><span class="o">.</span><span class="n">max</span><span class="p">()):</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">if</span> <span class="n">weights</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="n">mass</span> <span class="o">=</span> <span class="n">cluster_weight_mass</span><span class="p">(</span><span class="n">cluster</span><span class="p">,</span> <span class="n">weights</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ptp</span><span class="p">(</span><span class="n">mass</span><span class="p">))</span> <span class="o">&gt;</span> <span class="n">WEIGHT_MASS_RTOL</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">mass</span><span class="p">))))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fewest_clusters</span><span class="p">(</span>
+    <span class="n">cluster</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">,</span>
+    <span class="n">strata</span><span class="p">:</span> <span class="n">IntArray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">weights</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The fewest clusters with positive weight mass that one estimate reads.</span>
+
+<span class="sd">    A fit without strata reads every positive-mass cluster. A fit with baseline strata also reports</span>
+<span class="sd">    one estimate per stratum. A cluster with zero weight mass contributes nothing to</span>
+<span class="sd">    that estimate, so it does not count, including inside a stratum.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    cluster : ndarray of int</span>
+<span class="sd">        The cluster label of each row.</span>
+<span class="sd">    strata : ndarray of int or None, default None</span>
+<span class="sd">        The baseline stratum code of each row, or ``None`` for a fit without strata.</span>
+<span class="sd">    weights : ndarray of float or None, default None</span>
+<span class="sd">        The observation weight of each row. ``None`` counts every cluster.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    int</span>
+<span class="sd">        The distinct positive-mass cluster count of the whole fit, or the smallest</span>
+<span class="sd">        positive-mass count within one reported stratum when that is smaller.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">    &gt;&gt;&gt; from cleverly.inference.cluster import fewest_clusters</span>
+<span class="sd">    &gt;&gt;&gt; cluster = np.repeat(np.arange(50), 2)</span>
+<span class="sd">    &gt;&gt;&gt; fewest_clusters(cluster)</span>
+<span class="sd">    50</span>
+<span class="sd">    &gt;&gt;&gt; fewest_clusters(cluster, strata=(cluster &lt; 6).astype(int))</span>
+<span class="sd">    6</span>
+<span class="sd">    """</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">cluster</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">positive</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">labels</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">weights</span> <span class="ow">is</span> <span class="kc">None</span>
+        <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.0</span>
+    <span class="p">)</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">labels</span><span class="p">[</span><span class="n">positive</span><span class="p">])</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">strata</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">count</span>
+    <span class="n">levels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">strata</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">min</span><span class="p">(</span>
+        <span class="n">count</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">labels</span><span class="p">[</span><span class="n">positive</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">levels</span> <span class="o">==</span> <span class="n">level</span><span class="p">)])</span><span class="o">.</span><span class="n">size</span><span class="p">)</span> <span class="k">for</span> <span class="n">level</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">levels</span><span class="p">)),</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">positive_mass_clause</span><span class="p">(</span><span class="n">cluster</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">,</span> <span class="n">weights</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The summary clause that counts the clusters with positive weight mass.</span>
+
+<span class="sd">    A cluster with zero weight mass contributes nothing to any estimate, so the few-cluster</span>
+<span class="sd">    rule does not count it. A summary prints this clause after the cluster count when the</span>
+<span class="sd">    two counts differ, so the reader sees the count that the status reads.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    cluster : ndarray of int</span>
+<span class="sd">        The cluster label of each row.</span>
+<span class="sd">    weights : ndarray of float or None</span>
+<span class="sd">        The observation weight of each row, or ``None`` for an unweighted fit.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str</span>
+<span class="sd">        ``", positive weight mass in N"`` when fewer than all clusters have positive</span>
+<span class="sd">        weight mass, and the empty string otherwise.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">    &gt;&gt;&gt; from cleverly.inference.cluster import positive_mass_clause</span>
+<span class="sd">    &gt;&gt;&gt; cluster = np.repeat(np.arange(4), 2)</span>
+<span class="sd">    &gt;&gt;&gt; positive_mass_clause(cluster, np.where(cluster == 0, 0.0, 1.0))</span>
+<span class="sd">    ', positive weight mass in 3'</span>
+<span class="sd">    &gt;&gt;&gt; positive_mass_clause(cluster, None)</span>
+<span class="sd">    ''</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">weights</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">""</span>
+    <span class="n">active</span> <span class="o">=</span> <span class="n">fewest_clusters</span><span class="p">(</span><span class="n">cluster</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">weights</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">active</span> <span class="o">&lt;</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">cluster</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">", positive weight mass in </span><span class="si">{</span><span class="n">active</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">return</span> <span class="s2">""</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">cluster_inference_status</span><span class="p">(</span>
+    <span class="n">cluster</span><span class="p">:</span> <span class="n">IntArray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">strata</span><span class="p">:</span> <span class="n">IntArray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">weights</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">minimum</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">InferenceStatus</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""The inference status the fit's cluster labels, strata, and weights determine.</span>
+
+<span class="sd">    ``"few_cluster_plugin"`` when one reported estimate reads fewer distinct clusters with</span>
+<span class="sd">    positive weight mass than</span>
+<span class="sd">    :data:`~cleverly._inference_status.MINIMUM_INTERVAL_CLUSTERS`. That is the whole fit,</span>
+<span class="sd">    or, with baseline strata, any one stratum: :func:`fewest_clusters` gives the count.</span>
+<span class="sd">    The fit takes one status, so a stratum with too few clusters withholds the interval of</span>
+<span class="sd">    every estimate. Otherwise ``"influence_curve"``, in sample or cross-fitted, at equal or</span>
+<span class="sd">    unequal cluster sizes. Below</span>
+<span class="sd">    :data:`~cleverly._inference_status.FEW_CLUSTER_THRESHOLD` clusters an estimate takes a</span>
+<span class="sd">    Student t reference, which :func:`cluster_reference_df` gives.</span>
+
+<span class="sd">    The cluster sizes do not enter. The variance sums the curve within each cluster, and</span>
+<span class="sd">    the curve already holds the term :math:`-\hat\psi` on every row. The cluster total is</span>
+<span class="sd">    then :math:`A_j - N_j\hat\psi`, the delta-method curve of the ratio of the mean</span>
+<span class="sd">    cluster total to the mean cluster size, which is the row-weighted mean.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    cluster : ndarray of int or None</span>
+<span class="sd">        The cluster label of each row, or ``None`` for an unclustered fit.</span>
+<span class="sd">    strata : ndarray of int or None, default None</span>
+<span class="sd">        The baseline stratum code of each row, or ``None`` for a fit without strata.</span>
+<span class="sd">    weights : ndarray of float or None, default None</span>
+<span class="sd">        The observation weight of each row, or ``None`` for an unweighted fit.</span>
+<span class="sd">    minimum : int or None, default None</span>
+<span class="sd">        The floor. ``None`` reads</span>
+<span class="sd">        :data:`~cleverly._inference_status.MINIMUM_INTERVAL_CLUSTERS`. ``LTMLE`` passes</span>
+<span class="sd">        :data:`~cleverly._inference_status.MINIMUM_LONGITUDINAL_INTERVAL_CLUSTERS`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str</span>
+<span class="sd">        One of :data:`~cleverly.inference.influence.InferenceStatus`.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">    &gt;&gt;&gt; from cleverly.inference.cluster import cluster_inference_status</span>
+<span class="sd">    &gt;&gt;&gt; cluster_inference_status(np.repeat(np.arange(10), 3))</span>
+<span class="sd">    'influence_curve'</span>
+<span class="sd">    &gt;&gt;&gt; cluster_inference_status(np.repeat(np.arange(9), 3))</span>
+<span class="sd">    'few_cluster_plugin'</span>
+<span class="sd">    &gt;&gt;&gt; equal = np.repeat(np.arange(40), 10)</span>
+<span class="sd">    &gt;&gt;&gt; cluster_inference_status(equal, strata=(equal &lt; 3).astype(int))</span>
+<span class="sd">    'few_cluster_plugin'</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">cluster</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"influence_curve"</span>
+    <span class="n">floor</span> <span class="o">=</span> <span class="n">MINIMUM_INTERVAL_CLUSTERS</span> <span class="k">if</span> <span class="n">minimum</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">minimum</span>
+    <span class="k">if</span> <span class="n">fewest_clusters</span><span class="p">(</span><span class="n">cluster</span><span class="p">,</span> <span class="n">strata</span><span class="p">,</span> <span class="n">weights</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">floor</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"few_cluster_plugin"</span>
+    <span class="k">return</span> <span class="s2">"influence_curve"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">cluster_reference_df</span><span class="p">(</span>
+    <span class="n">cluster</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">,</span>
+    <span class="n">weights</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">rows</span><span class="p">:</span> <span class="n">BoolArray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The degrees of freedom of the Student t reference of one clustered estimate.</span>
+
+<span class="sd">    ``J - 2``, where ``J`` counts the clusters with positive weight mass among ``rows``,</span>
+<span class="sd">    when ``J`` is below :data:`~cleverly._inference_status.FEW_CLUSTER_THRESHOLD`.</span>
+<span class="sd">    ``None``, the normal reference, at that count and above. Nugent et al. (2024),</span>
+<span class="sd">    Section 2.2, last paragraph, give the rule. Only an inferential fit reads it, and its</span>
+<span class="sd">    status guarantees ``J`` of at least</span>
+<span class="sd">    :data:`~cleverly._inference_status.MINIMUM_INTERVAL_CLUSTERS`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    cluster : ndarray of int</span>
+<span class="sd">        The cluster label of each row.</span>
+<span class="sd">    weights : ndarray of float or None, default None</span>
+<span class="sd">        The observation weight of each row. ``None`` counts every cluster.</span>
+<span class="sd">    rows : ndarray of bool or None, default None</span>
+<span class="sd">        The rows the estimate reads, such as one baseline stratum. ``None`` reads all.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    int or None</span>
+<span class="sd">        The degrees of freedom, or ``None`` for the normal reference.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">    &gt;&gt;&gt; from cleverly.inference.cluster import cluster_reference_df</span>
+<span class="sd">    &gt;&gt;&gt; cluster = np.repeat(np.arange(12), 3)</span>
+<span class="sd">    &gt;&gt;&gt; cluster_reference_df(cluster)</span>
+<span class="sd">    10</span>
+<span class="sd">    &gt;&gt;&gt; cluster_reference_df(cluster, rows=cluster &lt; 10)</span>
+<span class="sd">    8</span>
+<span class="sd">    &gt;&gt;&gt; cluster_reference_df(np.repeat(np.arange(40), 3)) is None</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">cluster</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">keep</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">labels</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span> <span class="k">if</span> <span class="n">rows</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">weights</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">keep</span> <span class="o">=</span> <span class="n">keep</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">labels</span><span class="p">[</span><span class="n">keep</span><span class="p">])</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">count</span> <span class="o">&gt;=</span> <span class="n">FEW_CLUSTER_THRESHOLD</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">count</span> <span class="o">&lt;</span> <span class="n">MINIMUM_INTERVAL_CLUSTERS</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"a Student t reference needs at least </span><span class="si">{</span><span class="n">MINIMUM_INTERVAL_CLUSTERS</span><span class="si">}</span><span class="s2"> clusters with "</span>
+            <span class="sa">f</span><span class="s2">"positive weight mass; these rows hold </span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2">. Only a fit whose status supplies "</span>
+            <span class="s2">"inference reads the reference"</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">count</span> <span class="o">-</span> <span class="mi">2</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

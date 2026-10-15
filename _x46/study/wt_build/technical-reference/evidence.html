@@ -1,0 +1,1563 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>What each estimand’s correctness rests on &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'technical-reference/evidence';</script>
+    <script src="../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/technical-reference/evidence.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Sensitivity and validation methods" href="validation-methods.html" />
+    <link rel="prev" title="Full-refit bootstrap and derived contrasts" href="method-evidence/full-refit-bootstrap-and-derived-contrasts.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="method-evidence/index.html">Implementation validation studies</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/validation-grid.html">Implementation validation grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/how-to-read.html">How to read these studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/red-cells.html">The red-cell ledger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/canonical-point-treatment-tmle.html">Canonical point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/weighted-point-treatment-tmle.html">Weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/learned-weighted-point-treatment-tmle.html">Learned weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-multi-arm-tmle.html">Ordinary multi-arm TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stratified-point-treatment-tmle.html">Stratified point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stratified-incremental-msm.html">Stratified incremental MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stratified-msm-identity.html">Stratified identity-link MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stratified-dr-tmle.html">Stratified DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stacked-point-treatment-cv-tmle.html">Stacked point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/clustered-point-treatment-cv-tmle.html">Clustered point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/clustered-unequal-cv-tmle.html">Clustered point-treatment CV-TMLE at unequal cluster sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/clustered-few-cluster-tmle.html">Clustered TMLE intervals on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/clustered-cross-fitted-longitudinal-tmle.html">Clustered cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/few-cluster-cross-fitted-longitudinal-tmle.html">Cross-fitted clustered longitudinal TMLE on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/fold-evaluated-point-treatment-cv-tmle.html">Fold-evaluated point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/fold-targeted-point-treatment-cv-tmle.html">Fold-targeted point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/repeated-cross-fitting.html">Repeated point-treatment cross-fitted TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/repeated-cross-fitted-longitudinal.html">Repeated cross-fitted longitudinal TMLE, SDR and IPSI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/selector-based-point-treatment-c-tmle.html">Selector-based point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/selector-based-multi-arm-c-tmle.html">Selector-based multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/outcome-adaptive-point-treatment-c-tmle.html">Outcome-adaptive point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/outcome-adaptive-multi-arm-c-tmle.html">Outcome-adaptive multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/outcome-adaptive-per-arm-c-tmle.html">Outcome-adaptive per-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/outcome-adaptive-per-arm-c-tmle-strata-missing.html">Outcome-adaptive per-arm C-TMLE with strata and missing data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/canonical-dr-tmle.html">Canonical DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/multi-arm-dr-tmle.html">Multi-arm DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-missing-outcome-tmle.html">Ordinary missing-outcome TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-missing-outcome-natural-course-tmle.html">Ordinary missing-outcome natural-course TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stacked-missing-outcome-natural-course-cvtmle.html">Stacked missing-outcome natural-course CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stacked-arm-indexed-missing-outcome-cvtmle.html">Stacked arm-indexed missing-outcome CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/missing-outcome-attributable-effects-tmle.html">Missing-outcome attributable-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/controlled-direct-effect-tmle.html">Ordinary controlled direct-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/randomized-missing-outcome-dr-tmle.html">Randomized missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/observational-missing-data-dr-tmle.html">Observational missing-data DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/randomized-multi-arm-missing-outcome-dr-tmle.html">Randomized multi-arm missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/point-treatment-msm-projection.html">Point-treatment MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/deterministic-point-treatment-regimes.html">Deterministic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/learned-rule-cvtmle.html">CV-TMLE of the fold-local learned-rule value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/learned-rule-cvtmle-boundary.html">CV-TMLE of the fold-local learned-rule value at exceptional and weak-blip laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stochastic-point-treatment-regimes.html">Stochastic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/continuous-modified-treatment-policies.html">Continuous modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/point-modified-treatment-policies.html">Point modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/incremental-propensity-interventions.html">Incremental propensity interventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-end-of-study-longitudinal-tmle.html">Ordinary end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-weighted-end-of-study-longitudinal-tmle.html">Ordinary weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-categorical-longitudinal-tmle.html">Ordinary categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stochastic-categorical-longitudinal-tmle.html">Stochastic categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/longitudinal-modified-treatment-policies.html">Longitudinal modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/sequentially-doubly-robust-estimation.html">Sequentially doubly robust estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-longitudinal-msm-projection.html">Ordinary longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-longitudinal-msm-projection.html">Cross-fitted longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-end-of-study-longitudinal-tmle.html">Cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-weighted-end-of-study-longitudinal-tmle.html">Cross-fitted weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-categorical-longitudinal-tmle.html">Cross-fitted categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-survival-curve-longitudinal-tmle.html">Ordinary survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-survival-curve-longitudinal-tmle.html">Cross-fitted survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-competing-risk-longitudinal-tmle.html">Ordinary competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-competing-risk-longitudinal-tmle.html">Cross-fitted competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/point-treatment-survival.html">Point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-point-treatment-survival.html">Cross-fitted point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/point-treatment-survival-policies.html">Point-treatment survival policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/known-treatment-mechanism.html">TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/known-mechanism-dr-tmle.html">DR-TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/dr-tmle-one-inconsistent-nuisance.html">DR-TMLE with one inconsistent nuisance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/known-node-mechanisms-ltmle.html">LTMLE on declared known node mechanisms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/omitted-variable-bound-standard-error.html">Omitted-variable bound standard error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/calibration-slope-warning.html">Calibration-slope warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/default-simultaneous-bands.html">Default simultaneous bands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/full-refit-bootstrap-and-derived-contrasts.html">Full-refit bootstrap and derived contrasts</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">What each estimand’s correctness rests on</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation-methods.html">Sensitivity and validation methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="inference.html">How every method reports uncertainty</a></li>
+<li class="toctree-l1"><a class="reference internal" href="point-treatment-tmle.html">Point-treatment TMLE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cv-tmle.html">CV-TMLE and cross-fitting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="collaborative-tmle.html">Collaborative TMLE</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="dr-tmle/index.html">DR-TMLE</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/supported-estimands.html">Supported estimands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/theorem.html">The theorem-backed contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/targeting.html">Targeting and cross-fitting, as implemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/nuisance-conditions.html">What the nuisances must satisfy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/diagnostics.html">Diagnostics to inspect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/validation-programme.html">What the validation programme established</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="longitudinal-tmle.html">Longitudinal TMLE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="msm-projections.html">Marginal structural model projections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scope-and-refusals.html">Scope and refusals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="natural-extension-verdicts.html">Natural-extension verdicts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hard-stop-review.html">Hard-stop review</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Technical reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">What each estimand’s correctness rests on</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="what-each-estimand-s-correctness-rests-on">
+<h1>What each estimand’s correctness rests on<a class="headerlink" href="#what-each-estimand-s-correctness-rests-on" title="Link to this heading">#</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_registry.py</span></code>’s <code class="docutils literal notranslate"><span class="pre">test_every_target_has_an_oracle</span></code> answers one question:
+<em>does this target have a branch in an oracle law?</em> The answer is yes or no. That gate is
+what stops an estimand shipping “on the strength of its author’s arithmetic alone”, and it
+is not what this page is for.</p>
+<p><strong>This page is the other half: which instruments a target actually has, and which it does
+not.</strong> The distinction matters because the instruments go blind in different places, and
+<a class="reference internal" href="scope-and-refusals.html#how-to-read-a-refusal"><span class="std std-ref"><em>How to read a
+refusal</em></span></a> is not the only information to record.
+How to read a <em>pass</em> is also important. The trap that survives a green suite is:</p>
+<blockquote>
+<div><p>an exact-law instrument goes blind wherever a quantity vanishes at the truth, which is
+where a parity check is blind too. At correct nuisances <code class="docutils literal notranslate"><span class="pre">Q_r</span></code> and <code class="docutils literal notranslate"><span class="pre">g_{r,2}</span></code> are zero row
+by row, so every <code class="docutils literal notranslate"><span class="pre">test_influence_gateaux*</span></code> module passes against a flipped sign.</p>
+</div></blockquote>
+<p>A row whose only evidence is a Gateaux comparison is therefore <em>not</em> the same claim as a row
+that also carries a remainder rate and an exact identity. A reader deciding how far to trust a
+number should be able to see which row they are looking at, without opening five test modules.
+That is the whole of what this table is.</p>
+<p><strong>It is a gate, not a note.</strong> <code class="docutils literal notranslate"><span class="pre">tests/unit/test_registry.py::TestEvidenceManifest</span></code> checks it
+in both directions against <code class="docutils literal notranslate"><span class="pre">TARGETS</span></code>, and checks that every module named here exists. The part
+that makes it more than a document is the third check: the <em>oracle law</em> column must agree with
+the law whose <code class="docutils literal notranslate"><span class="pre">functional</span></code> really has the branch, read through the same <code class="docutils literal notranslate"><span class="pre">oracle_for</span></code> the coverage
+gate uses. A row cannot claim an oracle the laws do not provide.</p>
+<section id="the-instruments">
+<h2>The instruments<a class="headerlink" href="#the-instruments" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>kind</p></th>
+<th class="head"><p>what it is</p></th>
+<th class="head"><p>what it cannot see</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>oracle law</strong></p></td>
+<td><p>the parameter written down longhand on an exactly representable discrete law, sharing no code with <code class="docutils literal notranslate"><span class="pre">src/</span></code></p></td>
+<td><p>nothing about a term that is zero at the truth</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Gateaux</strong></p></td>
+<td><p>the reported influence curve against a complex-step derivative of that functional, to ~1e-14 absolute with <code class="docutils literal notranslate"><span class="pre">rtol=0</span></code></p></td>
+<td><p>a sign on any block that vanishes at correct nuisances; a counterfactual block, at <code class="docutils literal notranslate"><span class="pre">epsilon</span> <span class="pre">=</span> <span class="pre">0</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>remainder</strong></p></td>
+<td><p>the von Mises expansion’s second-order term, measured as a rate under one wrong nuisance</p></td>
+<td><p>a first-order error that cancels inside the remainder</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>exact identity</strong></p></td>
+<td><p>an algebraic relation that holds by definition and so must hold bit-for-bit</p></td>
+<td><p>anything symmetric in whatever the identity is symmetric in</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>theorem</strong></p></td>
+<td><p>a check against the source’s own theorem, <em>at values where the quantity does not vanish</em></p></td>
+<td><p>this is the anchor the other checks need</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>bounded implementation witness</strong></p></td>
+<td><p>a frozen comparison with an independently maintained implementation, scoped to a named finite-sample choice that the scientific oracles cannot exercise</p></td>
+<td><p>the estimand’s derivation; any behavior outside the deliberately matched nuisance, bound, and targeting settings</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="the-table">
+<h2>The table<a class="headerlink" href="#the-table" title="Link to this heading">#</a></h2>
+<p>One row per registered target. <code class="docutils literal notranslate"><span class="pre">none</span></code> in a cell means there is no such instrument for this
+target, which is a statement rather than an omission; the <strong>not covered</strong> column says what
+follows from it.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>target</p></th>
+<th class="head"><p>oracle law</p></th>
+<th class="head"><p>Gateaux</p></th>
+<th class="head"><p>remainder</p></th>
+<th class="head"><p>exact identity</p></th>
+<th class="head"><p>not covered</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/discrete_law.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_multi.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_multi_collaborative.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_remainder.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_remainder_multi.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">IC_ate</span> <span class="pre">==</span> <span class="pre">IC_ey1</span> <span class="pre">-</span> <span class="pre">IC_ey0</span></code>, and a null outcome model gives zero in every population (<code class="docutils literal notranslate"><span class="pre">tests/unit/test_invariants.py</span></code>)</p></td>
+<td><p>no theorem anchor; the derivation is checked only where the oracle law can represent it</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">att</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/discrete_law.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_multi.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_remainder.py</span></code></p></td>
+<td><p>relabelling the arms gives <code class="docutils literal notranslate"><span class="pre">ATT'</span> <span class="pre">==</span> <span class="pre">-ATC</span></code> (<code class="docutils literal notranslate"><span class="pre">tests/unit/test_invariants.py</span></code>)</p></td>
+<td><p>swapping the two conditioning populations outright is symmetric in the arms, so the symmetry test cannot see it; the closed-form comparison catches it</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">atc</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/discrete_law.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_multi.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_remainder.py</span></code></p></td>
+<td><p>relabelling the arms gives <code class="docutils literal notranslate"><span class="pre">ATC'</span> <span class="pre">==</span> <span class="pre">-ATT</span></code> (<code class="docutils literal notranslate"><span class="pre">tests/unit/test_invariants.py</span></code>)</p></td>
+<td><p>as <code class="docutils literal notranslate"><span class="pre">att</span></code>, and for the same reason</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ey</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/discrete_law.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_multi.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_multi_collaborative.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_remainder.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_remainder_multi.py</span></code></p></td>
+<td><p>none</p></td>
+<td><p>no identity of its own; it is the per-arm level the contrasts are built from, so its errors surface in them</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ey1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/discrete_law.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_remainder.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">IC_ate</span> <span class="pre">==</span> <span class="pre">IC_ey1</span> <span class="pre">-</span> <span class="pre">IC_ey0</span></code> (<code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux.py</span></code>)</p></td>
+<td><p>binary-only by declaration; the multi-arm path reports <code class="docutils literal notranslate"><span class="pre">ey</span></code> instead</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ey0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/discrete_law.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_remainder.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">IC_ate</span> <span class="pre">==</span> <span class="pre">IC_ey1</span> <span class="pre">-</span> <span class="pre">IC_ey0</span></code> (<code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux.py</span></code>)</p></td>
+<td><p>binary-only by declaration, as <code class="docutils literal notranslate"><span class="pre">ey1</span></code>; and the identity it shares with <code class="docutils literal notranslate"><span class="pre">ey1</span></code> is symmetric in the two arms, so a defect that swaps them survives it</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ey_obs</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/discrete_law.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/discrete_law_mar.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_natural_course_mar.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_natural_course_crossfit.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_remainder_natural_course_mar.py</span></code> for ordinary missing outcomes; <code class="docutils literal notranslate"><span class="pre">tests/unit/test_natural_course_crossfit.py</span></code> for the signed fold-specific remainder</p></td>
+<td><p>the complete-data curve is <code class="docutils literal notranslate"><span class="pre">w(Y</span> <span class="pre">-</span> <span class="pre">E_w[Y])</span></code>; at <code class="docutils literal notranslate"><span class="pre">pi</span> <span class="pre">==</span> <span class="pre">1</span></code> the natural-course construction itself returns that estimate and curve. Respondent-mask, all-row plug-in, response-score, fold-rotation, removed-response, independent leakage, and fail-if-fit treatment-learner controls distinguish the MAR paths</p></td>
+<td><p>the MAR intervals cover the ordinary-TMLE fit, with fixed weights and clusters, and one binary, one-repeat stacked CV-TMLE configuration on unweighted iid rows. <code class="docutils literal notranslate"><span class="pre">intermediate=</span></code> and bootstrap remain refused. The in-sample fit admits strata (<code class="docutils literal notranslate"><span class="pre">tests/unit/test_stratified_natural_course_exact.py</span></code>). The stacked fit also refuses strata, bounded-continuous outcomes, supplied folds, fold targeting, fold evaluation, and repeated splits. A joint fit’s <code class="docutils literal notranslate"><span class="pre">ey_obs</span></code> equals the scalar fit bit for bit (<code class="docutils literal notranslate"><span class="pre">tests/unit/test_attributable_mar_stack.py</span></code>), so the scalar evidence covers it</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">par</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/discrete_law.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/discrete_law_mar.py</span></code> (<code class="docutils literal notranslate"><span class="pre">par</span></code> in its functional; this law is outside the registry walk)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_attributable_mar.py</span></code> (all 18 MAR support points, also under two fixed weight functions)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_remainder_attributable_mar.py</span></code>: the remainder is <span class="math notranslate nohighlight">\(R_{\mathrm{nc}}-R_{a_0}\)</span> to <span class="math notranslate nohighlight">\(10^{-12}\)</span>, including the product-only case</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">IC_par</span> <span class="pre">==</span> <span class="pre">IC_ey_obs</span> <span class="pre">-</span> <span class="pre">IC_ey0</span></code>; nonzero response-score witnesses on both paths; the variance reads the cross-covariance (dropping it moves the SE by 1.951); the cross-covariance witness <code class="docutils literal notranslate"><span class="pre">test_dropping_the_cross_covariance_moves_the_standard_error</span></code>, the response-score witnesses <code class="docutils literal notranslate"><span class="pre">test_w1_...</span></code> and <code class="docutils literal notranslate"><span class="pre">test_w2_...</span></code>, and the path, reference and no-copy witnesses in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_attributable_mar_stack.py</span></code></p></td>
+<td><p>controlled intermediates and stacked missing-outcome strata are refused. The pointwise curve check sees each residual term at the truth, but the point and remainder checks at the truth do not, so the mutations run away from the truth</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">paf</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/discrete_law.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/discrete_law_mar.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_attributable_mar.py</span></code></p></td>
+<td><p>the delta-method identity in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_remainder_attributable_mar.py</span></code>, exact to <span class="math notranslate nohighlight">\(10^{-12}\)</span></p></td>
+<td><p>its curve is the delta-method transform of <code class="docutils literal notranslate"><span class="pre">ey_obs</span></code> and the reference-arm mean; dropping the cross-covariance moves the SE by 1.715</p></td>
+<td><p>defined only for a binary outcome with positive observed risk; small-sample coverage near zero risk is not established</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rr</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/discrete_law.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_remainder.py</span></code></p></td>
+<td><p>the ratio’s curve is the delta-method transform of the levels’ (<code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux.py</span></code>)</p></td>
+<td><p>the log-scale interval’s small-sample coverage is a simulation claim, not an identity</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">or</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/discrete_law.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_remainder.py</span></code></p></td>
+<td><p>the odds ratio’s curve is the delta-method transform of the levels’ (<code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux.py</span></code>)</p></td>
+<td><p>as with <code class="docutils literal notranslate"><span class="pre">rr</span></code>, the log-scale interval’s small-sample coverage is a simulation claim rather than an identity; and nothing here pins the odds ratio apart from the risk ratio at values where the two are close</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ey_regime</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/discrete_law.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_regime.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_remainder_regime.py</span></code></p></td>
+<td><p>a degenerate regime equals the static arm it puts all its mass on (<code class="docutils literal notranslate"><span class="pre">tests/unit/test_regimes.py</span></code>); <code class="docutils literal notranslate"><span class="pre">tests/unit/test_stochastic_regime_densities.py</span></code> fits the odds tilt of the sample mechanism declared <code class="docutils literal notranslate"><span class="pre">&quot;known&quot;</span></code>. Its curve is the fixed-density curve, and its standard error at <code class="docutils literal notranslate"><span class="pre">delta</span> <span class="pre">=</span> <span class="pre">2</span></code> is 0.623 of the estimated-density one. That gap is why <code class="docutils literal notranslate"><span class="pre">density_kind=&quot;estimated&quot;</span></code> is refused. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_rule_and_intervention_declarations.py</span></code> repeats that witness on a user-written class declared <code class="docutils literal notranslate"><span class="pre">&quot;known&quot;</span></code>. It also fits a <code class="docutils literal notranslate"><span class="pre">Rule</span></code> with a threshold at the sample mean of a continuous covariate, declared <code class="docutils literal notranslate"><span class="pre">&quot;known&quot;</span></code>. Its standard error is 0.728 of the exact one, which is why <code class="docutils literal notranslate"><span class="pre">rule_kind=&quot;estimated&quot;</span></code> is refused</p></td>
+<td><p>a rule that is not deterministic; the density is evaluated once at fit time and the fit answers for that evaluation. No check detects a density, a rule, or a user-written class that reads the sample and is declared <code class="docutils literal notranslate"><span class="pre">&quot;known&quot;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ate_regime</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/discrete_law.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_regime.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_remainder_regime.py</span></code></p></td>
+<td><p>the contrast is the difference of the means (<code class="docutils literal notranslate"><span class="pre">tests/unit/test_regimes.py</span></code>)</p></td>
+<td><p>a rule that is not deterministic, as for <code class="docutils literal notranslate"><span class="pre">ey_regime</span></code>; and the contrast’s identity is a relation between two reported numbers, so a defect common to both means survives it</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ey_learned_rule</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/discrete_law.py</span></code>, at one fixed rule, conditional on training</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_learned_rule.py</span></code>, fold by fold, at each fold’s own law and a nonzero pooled fluctuation</p></td>
+<td><p>none</p></td>
+<td><p>the rule of each row comes from a fit that never saw the row (<code class="docutils literal notranslate"><span class="pre">tests/unit/test_learned_rule_fold_locality.py</span></code>); the weighted pooled score is zero and the estimate is the <code class="docutils literal notranslate"><span class="pre">1/V</span></code> fold average (<code class="docutils literal notranslate"><span class="pre">tests/unit/test_learned_rule_targeting.py</span></code>); the curve is the fold-centred longhand curve (<code class="docutils literal notranslate"><span class="pre">tests/unit/test_learned_rule_influence.py</span></code>); the variance is the cross-validated form at unequal folds (<code class="docutils literal notranslate"><span class="pre">tests/unit/test_learned_rule_variance.py</span></code>)</p></td>
+<td><p>the learning step: the oracle and the Gateaux check hold each fold’s rule fixed, so they cannot see how the rule was learned. The limiting-rule condition C3, the exceptional laws where it fails, the remainder along the fold rules and the quality of the rule are not covered here. The <a class="reference internal" href="method-evidence/learned-rule-cvtmle.html"><span class="std std-doc">gated study</span></a> measures coverage at two laws that meet C3. The interval under-covers at the exceptional and weak-blip laws that the <a class="reference internal" href="method-evidence/learned-rule-cvtmle-boundary.html"><span class="std std-doc">boundary study</span></a> reads</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ey_ipsi</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/discrete_law.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/discrete_law_mar.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_ipsi.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_ipsi_mar.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_remainder_ipsi.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_remainder_ipsi_mar.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">psi(delta=1)</span></code> equals <code class="docutils literal notranslate"><span class="pre">mean(Y)</span></code> row by row whatever the nuisances are (<code class="docutils literal notranslate"><span class="pre">tests/unit/test_ipsi_fit.py</span></code>); this detects an alternation that exits with one equation open</p></td>
+<td><p>this is the one estimand that is <strong>not</strong> doubly robust: every remainder term carries <code class="docutils literal notranslate"><span class="pre">(ghat</span> <span class="pre">-</span> <span class="pre">g0)</span></code>, so a consistent <code class="docutils literal notranslate"><span class="pre">Qbar</span></code> cannot substitute for a consistent mechanism. The alternation’s linear rate is measured, not bounded</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ate_ipsi</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/discrete_law.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/discrete_law_mar.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_ipsi.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_ipsi_mar.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_remainder_ipsi.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_remainder_ipsi_mar.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">psi(delta=1)</span></code> equals <code class="docutils literal notranslate"><span class="pre">mean(Y)</span></code>, and the contrast of two tilts at <code class="docutils literal notranslate"><span class="pre">delta=1</span></code> is zero (<code class="docutils literal notranslate"><span class="pre">tests/unit/test_ipsi_fit.py</span></code>)</p></td>
+<td><p>not doubly robust, as for <code class="docutils literal notranslate"><span class="pre">ey_ipsi</span></code>; with <code class="docutils literal notranslate"><span class="pre">delta=</span></code> present the <code class="docutils literal notranslate"><span class="pre">psi(1)</span></code> check changes meaning. It is then the MAR-identified <code class="docutils literal notranslate"><span class="pre">E[Y]</span></code> and the complete-case mean is the wrong answer, so the check must not be read across that case</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ey_policy</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/discrete_law_shift.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_shift.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_shift_cde.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_policy_point_exact.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_longitudinal_mtp.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_remainder_shift_cde.py</span></code></p></td>
+<td><p>the negative control: a shift’s mean equals the induced stochastic regime’s, and its <strong>curve does not</strong> (<code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_shift.py</span></code>)</p></td>
+<td><p>there is no plain-shift remainder module. The rate is measured only with a third nuisance (<code class="docutils literal notranslate"><span class="pre">_shift_cde</span></code>). A Gateaux check on an exact law cannot see a counterfactual block, so <code class="docutils literal notranslate"><span class="pre">tests/unit/test_shift_submodel.py</span></code> and <code class="docutils literal notranslate"><span class="pre">tests/unit/test_shift_fit.py</span></code> pin those structurally and at <code class="docutils literal notranslate"><span class="pre">epsilon</span> <span class="pre">!=</span> <span class="pre">0</span></code> instead</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ate_policy</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/discrete_law_shift.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_shift.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_shift_cde.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_policy_point_exact.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_remainder_shift_cde.py</span></code></p></td>
+<td><p>the same negative control as <code class="docutils literal notranslate"><span class="pre">ey_policy</span></code>, taken on the contrast (<code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_shift.py</span></code>)</p></td>
+<td><p>no plain-shift remainder module, as for <code class="docutils literal notranslate"><span class="pre">ey_policy</span></code>; and the MNAR tilt is refused on this axis by name, so nothing here measures sensitivity to it</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ey_rr_tilt</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/discrete_law.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_rr_tilt.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_policy_point_exact.py</span></code></p></td>
+<td><p>none</p></td>
+<td><p>the curve carries a mechanism term: freezing <code class="docutils literal notranslate"><span class="pre">g</span></code> in the functional moves the Gateaux derivative by more than 1e-3 (<code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_rr_tilt.py</span></code>)</p></td>
+<td><p>no remainder module and no registered study. The tilt is refused by <code class="docutils literal notranslate"><span class="pre">simulated_confounding</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ate_rr_tilt</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/discrete_law.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_rr_tilt.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_policy_point_exact.py</span></code></p></td>
+<td><p>none</p></td>
+<td><p>the contrasts are checked on each side of one, where the tilt takes different branches (<code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_rr_tilt.py</span></code>)</p></td>
+<td><p>no remainder module and no registered study, as for <code class="docutils literal notranslate"><span class="pre">ey_rr_tilt</span></code>. An exact law cannot see a contrast error that cancels between the two tilts</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">msm</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/discrete_law.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_msm.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_remainder_msm.py</span></code></p></td>
+<td><p>a <strong>saturated</strong> working model reproduces the per-arm report exactly, at the covariate and at the estimate (<code class="docutils literal notranslate"><span class="pre">tests/unit/test_msm_submodel.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/e2e/test_msm.py</span></code>); continuous-dose quadrature and its nonzero density-ratio score are pinned in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_msm.py</span></code> and <code class="docutils literal notranslate"><span class="pre">tests/unit/test_continuous_msm.py</span></code>; the registered point study adds an unsaturated, nonuniform projection and uniform-weight mutation; <code class="docutils literal notranslate"><span class="pre">tests/unit/test_msm_projection_weights.py</span></code> fits an arm-share weight declared <code class="docutils literal notranslate"><span class="pre">&quot;known&quot;</span></code>. Its curve is the fixed-weight curve, and its <code class="docutils literal notranslate"><span class="pre">msm[W]</span></code> standard error is 0.742 of the estimated-weight one. That gap is why <code class="docutils literal notranslate"><span class="pre">weights_kind=&quot;estimated&quot;</span></code> is refused. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_msm_design_declaration.py</span></code> fits a design centred at the sample mean of <code class="docutils literal notranslate"><span class="pre">W</span></code> and declared <code class="docutils literal notranslate"><span class="pre">&quot;known&quot;</span></code>. Its curve is the fixed-centre curve, and its intercept standard error is 0.893 of the estimated-centre one. That gap is why <code class="docutils literal notranslate"><span class="pre">design_kind=&quot;estimated&quot;</span></code> is refused</p></td>
+<td><p>the registered row is identity-link, ordinary, fixed-weight, two-arm evidence. A weight or a design computed from the sample and declared <code class="docutils literal notranslate"><span class="pre">&quot;known&quot;</span></code> is not detected. The saturated identity remains blind to the curvature term, the alternation’s restart, and the loss of exact double robustness. The continuous test uses a linear truth; a nonlinear continuous-dose Gateaux oracle remains absent</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="where-the-repeated-sampling-evidence-lives">
+<h2>Where the repeated-sampling evidence lives<a class="headerlink" href="#where-the-repeated-sampling-evidence-lives" title="Link to this heading">#</a></h2>
+<p>The table above asks whether each parameter is implemented correctly. The registered studies ask
+the complementary question. Apply a complete estimator to samples from a known law, and does its
+bias and uncertainty behave as its source theory predicts?</p>
+<p>Those studies are summarised in the
+<a class="reference internal" href="method-evidence/validation-grid.html"><span class="std std-doc">implementation validation grid</span></a>. Their test-by-test
+results are the <a class="reference internal" href="method-evidence/index.html"><span class="std std-doc">implementation validation studies</span></a>. The two halves are
+different instruments and neither one substitutes for the other.</p>
+<p>Fixed observation weights are an estimator variant over the same registered point-treatment
+targets. Their registered <a class="reference internal" href="method-evidence/weighted-point-treatment-tmle.html"><span class="std std-doc">weighted point-treatment study</span></a>
+tests the tilted population target, exact weighted influence-curve efficiency, and the consequence
+of omitting the weights on identical selected samples. The separate
+<a class="reference internal" href="method-evidence/learned-weighted-point-treatment-tmle.html"><span class="std std-doc">learned-nuisance weighted study</span></a> sends
+the weights through both regressions. Its learner-only control moves the untargeted plug-in to the
+selected target, while a correct treatment mechanism repairs the targeted estimate.</p>
+<p>The registered <a class="reference internal" href="method-evidence/ordinary-weighted-end-of-study-longitudinal-tmle.html"><span class="std std-doc">ordinary weighted longitudinal
+study</span></a> and <a class="reference internal" href="method-evidence/cross-fitted-weighted-end-of-study-longitudinal-tmle.html"><span class="std std-doc">cross-fitted
+weighted longitudinal
+study</span></a> extend that
+instrument to two treatment nodes, censoring, static and dynamic plans, and correlated contrasts.
+Both use exact-size selected samples and fixed inverse-selection weights. Their independent
+property laws include separate controls for omitting weights from the full estimator and from the
+nuisance learners alone. These are reporting rows: their committed red cells remain limitations,
+not hidden successes.</p>
+</section>
+<section id="estimator-variants-over-registered-targets">
+<h2>Estimator variants over registered targets<a class="headerlink" href="#estimator-variants-over-registered-targets" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">CTMLE</span></code> and <code class="docutils literal notranslate"><span class="pre">DRTMLE</span></code> estimate the same registered <code class="docutils literal notranslate"><span class="pre">ey</span></code> and <code class="docutils literal notranslate"><span class="pre">ate</span></code> targets as <code class="docutils literal notranslate"><span class="pre">TMLE</span></code>, so they
+do not add target-registry rows. Their multi-arm estimator constructions now have separate
+registered repeated-sampling records for <a class="reference internal" href="method-evidence/ordinary-multi-arm-tmle.html"><span class="std std-doc">ordinary TMLE</span></a>,
+<a class="reference internal" href="method-evidence/multi-arm-dr-tmle.html"><span class="std std-doc">DR-TMLE</span></a>,
+<a class="reference internal" href="method-evidence/outcome-adaptive-multi-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive C-TMLE</span></a>, and
+<a class="reference internal" href="method-evidence/selector-based-multi-arm-c-tmle.html"><span class="std std-doc">selector C-TMLE</span></a>. The per-arm
+outcome-adaptive design has its own record,
+<a class="reference internal" href="method-evidence/outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">outcome-adaptive per-arm C-TMLE</span></a>, for the
+point estimate only. Its fits with strata and missing data have a second record,
+<a class="reference internal" href="method-evidence/outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">per-arm C-TMLE with strata and missing data</span></a>. Binary compatibility
+remains covered by the existing C-TMLE and DR-TMLE rows, which continue down their original
+branches.</p>
+<p>A complete-data or randomized missing-outcome <code class="docutils literal notranslate"><span class="pre">DRTMLE</span></code> fit with one inconsistent nuisance
+estimates the same targets. The <a class="reference internal" href="dr-tmle/theorem.html#the-conditioning-terms-are-linear-in-one-error"><span class="std std-ref">case table</span></a>
+states when its interval holds. The table gives its instruments and what each one cannot see.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>instrument</p></th>
+<th class="head"><p>what it checks</p></th>
+<th class="head"><p>what it cannot see</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_conditioning_remainder_drtmle.py</span></code></p></td>
+<td><p>on an exact law, a tie-splitting mechanism estimate gives a nonzero conditioning term that is linear in the split. Controls make it vanish</p></td>
+<td><p>the size of the term at a fitted nuisance</p></td>
+</tr>
+<tr class="row-odd"><td><p>the registered <a class="reference internal" href="method-evidence/dr-tmle-one-inconsistent-nuisance.html"><span class="std std-doc">one-inconsistent-nuisance study</span></a></p></td>
+<td><p>valid intervals on a declared mechanism, conservative intervals with a correctly specified parametric mechanism, and a bias of the predicted sign that grows with n for a slow nuisance error, on law L, and a bias of the predicted sign on law M. Neither term vanishes on either law</p></td>
+<td><p>a flexible learner, the bivariate reduction, strata, clusters, weights and more arms</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A <code class="docutils literal notranslate"><span class="pre">discrete</span></code> C-TMLE fit with one declared candidate, equal to the full adjustment set, is the
+ordinary TMLE. The <code class="docutils literal notranslate"><span class="pre">TMLE</span></code> studies are its evidence, and
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_ctmle.py::TestEquivalenceWithPlainTmle</span></code> pins the identity to <code class="docutils literal notranslate"><span class="pre">1e-12</span></code>.</p>
+<p>Complete-outcome cross-validated DR-TMLE is a construction over the same targets, not a registry
+addition. Its source audit maps the pinned R <code class="docutils literal notranslate"><span class="pre">cvFolds</span></code> path to
+<code class="docutils literal notranslate"><span class="pre">cross_fit=True,</span> <span class="pre">reduced_crossfit=&quot;pooled&quot;,</span> <span class="pre">targeting_scheme=&quot;pooled&quot;,</span> <span class="pre">cv_evaluation=False</span></code>.
+Primary and reduced predictions are out of fold. One global alternation follows, then a
+whole-sample plug-in mean, then <code class="docutils literal notranslate"><span class="pre">cov(IC)</span> <span class="pre">/</span> <span class="pre">n</span></code> from the rowwise corrected curve.</p>
+<p>A stratum-conditional parameter of <code class="docutils literal notranslate"><span class="pre">strata=</span></code> is the registered marginal parameter of the law
+inside one baseline stratum. <code class="docutils literal notranslate"><span class="pre">stratum_alias</span></code> names it, so it adds no registry stem. The table gives
+its instruments and what each one cannot see.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>instrument</p></th>
+<th class="head"><p>what it checks</p></th>
+<th class="head"><p>what it cannot see</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_stratified_influence_exact.py</span></code></p></td>
+<td><p>each stratum curve equals <span class="math notranslate nohighlight">\(I(V=s) D_s / P_n(V=s)\)</span> at targeted predictions that moved, with within-stratum arm shares for the ATT and the ATC. Two mutations fail it: the marginal arm share, and a stratum mass of 1</p></td>
+<td><p>the truth, because it checks an identity at fitted values</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_stratified_targets.py</span></code></p></td>
+<td><p>the joint score blocks, the weighted stratum masses, and the refusals of a stratum parameter in a sensitivity analysis</p></td>
+<td><p>coverage</p></td>
+</tr>
+<tr class="row-even"><td><p>the <a class="reference internal" href="method-evidence/stratified-point-treatment-tmle.html"><span class="std std-doc">baseline-strata study</span></a></p></td>
+<td><p>bias, coverage, SE calibration and efficiency of each stratum parameter against an exact law, the band across strata, double robustness, and a stratum-targeting control. It pairs the arm means and the ATE with R <code class="docutils literal notranslate"><span class="pre">tmle3</span></code> <code class="docutils literal notranslate"><span class="pre">tmle_stratified</span></code></p></td>
+<td><p>ATT, ATC and PAR against a comparator, weights, clusters, missing outcomes, multi-arm treatment, and flexible learners</p></td>
+</tr>
+<tr class="row-odd"><td><p>the <a class="reference internal" href="method-evidence/stratified-incremental-msm.html"><span class="std std-doc">stratified incremental MSM study</span></a></p></td>
+<td><p>bias, coverage and SE calibration of the stratified incremental, logit-MSM and stacked natural-course targets against exact laws, the incremental band, both targeting-necessity pairs, the robustness of the stratum MSM, and agreement with R <code class="docutils literal notranslate"><span class="pre">npcausal</span></code> on each stratum subset</p></td>
+<td><p>cross-fitted incremental and MSM fits, and a calibrated dose MSM</p></td>
+</tr>
+<tr class="row-even"><td><p>the <a class="reference internal" href="method-evidence/stratified-msm-identity.html"><span class="std std-doc">stratified identity-link MSM study</span></a></p></td>
+<td><p>bias, coverage, SE calibration and efficiency of each stratum coefficient against an exact bounded-outcome law, and agreement with R <code class="docutils literal notranslate"><span class="pre">tmle3</span></code> <code class="docutils literal notranslate"><span class="pre">Param_MSM</span></code> on each stratum subset</p></td>
+<td><p>cross-fitted fits and linked MSMs</p></td>
+</tr>
+<tr class="row-odd"><td><p>the <a class="reference internal" href="method-evidence/stratified-dr-tmle.html"><span class="std std-doc">stratified DR-TMLE study</span></a></p></td>
+<td><p>bias, coverage, SE calibration and efficiency of the marginal and stratum ATEs against exact quadrature truths, double robustness under four nuisance configurations, and agreement with R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> on each stratum subset</p></td>
+<td><p>other guards, reductions and missing-data routes, which the exact-law tests cover</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_stratified_incremental_exact.py</span></code></p></td>
+<td><p>each stratum’s outcome and mechanism blocks are zero, and each stratum curve is Kennedy’s Theorem 2 curve at the targeted pair; the pooled fit equals the subset fits. Four replacement mutations fail it: a marginal mechanism column, a marginal outcome column, no mass in the un-scaling, and no mass in the embedding</p></td>
+<td><p>the truth; a stratum curve away from the targeted pair</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_stratified_msm_exact.py</span></code></p></td>
+<td><p>linked stratum coefficients and curves equal the expanded-design MSM, the curve equals a complex-step Gateaux derivative of <span class="math notranslate nohighlight">\(\beta_s\)</span>, the marginal record equals the unstratified fit bit for bit, and the stratum rank rule refuses before any learner. Two mutations fail it: blocks at the marginal coefficients, and the marginal fluctuation’s regression in the stratum estimates</p></td>
+<td><p>coverage; a nonuniform projection weight with strata</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_stratified_continuous_msm_exact.py</span></code></p></td>
+<td><p>identity and logit dose coefficients equal the expanded-design dose MSM; a marginal column fails it</p></td>
+<td><p>the dose truth, because the oracle is the shipped path</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_stratified_natural_course_exact.py</span></code></p></td>
+<td><p>the in-sample and stacked natural-course blocks are zero, each curve is the analytic one, each stratum equals its subset fit, each stacked standard error is the raw second moment of its curve, and the joint route’s PAR is the difference of its stratum curves</p></td>
+<td><p>the stacked arm-indexed targets, which refuse strata</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_stratified_drtmle_exact.py</span></code></p></td>
+<td><p>on every route and guard, each stratum estimate and curve equal a subset fit, and the marginal is the mixture. Reductions pooled across strata fail it</p></td>
+<td><p>the truth; more than one alternation round, whose global stop rule ends the strata together</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_simulated_confounding_strata.py</span></code></p></td>
+<td><p>the replay of a stratum alias for each new composition</p></td>
+<td><p>interval validity of the replay</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A fit on data with a declared treatment mechanism estimates the registered targets. The
+declaration replaces the fitted mechanism, so the fit adds no registry stem. The table gives its
+instruments and what each one cannot see.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>instrument</p></th>
+<th class="head"><p>what it checks</p></th>
+<th class="head"><p>what it cannot see</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_known_treatment_mechanism.py</span></code>, exact laws</p></td>
+<td><p>on a finite law whose empirical law is the law, a wrong outcome regression with the declared mechanism returns the truth for the arm means, ATE, RR, OR, ATT and ATC at two and three arms, in every declaration form, under each CV-TMLE shape on replica folds, with population weights, and for complete-data <code class="docutils literal notranslate"><span class="pre">DRTMLE</span></code> at each guard and reduction</p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">&quot;Q&quot;</span></code> guards of <code class="docutils literal notranslate"><span class="pre">DRTMLE</span></code>, whose correction is zero at the exact law before any fluctuation</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_known_treatment_mechanism.py</span></code>, witnesses</p></td>
+<td><p>the declaration and a learner that returns it give the same fit, also nested, bootstrapped, at three arms and for a discrete modified treatment policy; the curve is <span class="math notranslate nohighlight">\(D^*(\bar Q^*, g_0)\)</span> written out; the incremental fit is the known stochastic regime; the declared values move the curve; the <code class="docutils literal notranslate"><span class="pre">&quot;Q&quot;</span></code> guard moves <code class="docutils literal notranslate"><span class="pre">g*</span></code> off <span class="math notranslate nohighlight">\(g_0\)</span> on a finite sample; the bound rule fires; <code class="docutils literal notranslate"><span class="pre">subset</span></code> carries and <code class="docutils literal notranslate"><span class="pre">with_treatment</span></code> drops the declaration; each simulated-confounding cell declares the flipped mechanism and fits no treatment learner</p></td>
+<td><p>coverage</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_known_node_mechanisms.py</span></code></p></td>
+<td><p>a two-node SMART exact law returns the truth with every factor declared, with and without declared censoring, in both forms; a perturbed node moves the clever covariate from that node on; a dropped censoring declaration moves the estimate; a declared factor and a learner that returns it give one fit for a modified treatment policy, a held survival design, competing risks and a time-to-event container; a regimen that a declared zero leaves unidentified and the other refusals fire before any learner</p></td>
+<td><p>coverage</p></td>
+</tr>
+<tr class="row-odd"><td><p>the registered <a class="reference internal" href="method-evidence/known-treatment-mechanism.html"><span class="std std-doc">TMLE</span></a>, <a class="reference internal" href="method-evidence/known-mechanism-dr-tmle.html"><span class="std std-doc">DR-TMLE</span></a> and <a class="reference internal" href="method-evidence/known-node-mechanisms-ltmle.html"><span class="std std-doc">LTMLE</span></a> studies on declared mechanisms. Every gate passes</p></td>
+<td><p>accuracy, coverage and calibration at a wrong outcome regression, an estimated-mechanism control, the bootstrap, the variance direction and the rate, paired with R <code class="docutils literal notranslate"><span class="pre">tmle</span></code>, R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> and R <code class="docutils literal notranslate"><span class="pre">ltmle</span></code> on the same samples</p></td>
+<td><p>flexible learners; the ATT and ATC against R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> at a wrong outcome regression, where R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> runs a different construction</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A cross-fitted clustered <code class="docutils literal notranslate"><span class="pre">LTMLE</span></code> fit estimates the registered longitudinal targets with the
+cluster as the unit, so it adds no registry stem.
+<a class="reference internal" href="longitudinal-tmle.html#clusters"><span class="std std-ref">Longitudinal clusters</span></a> states the step. The table gives its
+instruments and what each one cannot see.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>instrument</p></th>
+<th class="head"><p>what it checks</p></th>
+<th class="head"><p>what it cannot see</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_clustered_cross_fitted_ltmle.py</span></code></p></td>
+<td><p>whole-cluster folds, grouped inner folds, a held-out cluster unseen by a site-memorizing learner, the cluster-summed variance of every reported and derived estimate, the size term, the <span class="math notranslate nohighlight">\(t\)</span> reference, the band and the bootstrap kind. Each check has a mutation control that fails it</p></td>
+<td><p>coverage, and clustering of a competing-risk fit beyond the exact variance identity</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_clustered_longitudinal_laws.py</span></code></p></td>
+<td><p>the study law keeps the unclustered truths exactly and carries a within-cluster correlation</p></td>
+<td><p>an informative cluster size, which the law does not carry</p></td>
+</tr>
+<tr class="row-even"><td><p>the <code class="docutils literal notranslate"><span class="pre">clustered-cross-fitted-ltmle</span></code> and <code class="docutils literal notranslate"><span class="pre">few-cluster-cross-fitted-ltmle</span></code> studies</p></td>
+<td><p>coverage, SE calibration and an IID control at 100 clusters, paired with R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code>, and the <span class="math notranslate nohighlight">\(t\)</span> reference at 20 and 30 clusters</p></td>
+<td><p>an informative cluster size, a competing-risk fit, and 4 to 19 clusters</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Repeated stacked point-treatment CV-TMLE likewise has a separate registered
+<a class="reference internal" href="method-evidence/repeated-cross-fitting.html"><span class="std std-doc">reporting-policy study</span></a>. It reuses the shared CV-TMLE
+laws and structural checks under the median report. The point estimate is the median over complete
+fold draws. Its variance is the median of each draw’s variance plus squared displacement from that
+point. zEpid independently implements the same aggregation formula. Its fold training and targeting
+construct a different estimator, so the registered full-method equivalence artifact remains empty.</p>
+<p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_drtmle_crossfit.py::TestTheCanonicalSourceCVContract</span></code> pins the last three choices
+on 101 rows over folds of sizes 34, 34, and 33; both the equal-fold plug-in and cross-validated
+variance are nonzero mutations there. The same module’s training-row and longhand cell-mean tests
+pin the first choice for both pooled and nested reduced fits. This is structural implementation
+provenance rather than R numerical parity. It does not establish a published cross-fitted theorem,
+and it supplies no corrected fold-aggregation result for <code class="docutils literal notranslate"><span class="pre">targeting_scheme=&quot;fold&quot;</span></code> or
+<code class="docutils literal notranslate"><span class="pre">cv_evaluation=True</span></code>; both refusals remain pinned in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_drtmle_fit.py</span></code>.</p>
+<p>The complete-outcome alternation defaults to <code class="docutils literal notranslate"><span class="pre">update_order=&quot;drtmle&quot;</span></code>, the canonical R-package
+sequence; <code class="docutils literal notranslate"><span class="pre">&quot;benkeser&quot;</span></code> names the published six-step recursion. The canonical round refits only
+<code class="docutils literal notranslate"><span class="pre">gr1</span></code>/<code class="docutils literal notranslate"><span class="pre">gr2</span></code> after equation (9) and only <code class="docutils literal notranslate"><span class="pre">qr</span></code> after equation (8). The fit-count mutation in
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_reduction_alternation.py</span></code> requires six reduced-column fits per two-arm univariate
+round rather than the former twelve, while the theorem, Gateaux, remainder, score, and correction
+gates establish that the returned collection still satisfies the estimator identities. The same
+module pins both source-specific solve orders. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_drtmle_fit.py</span></code> separately requires
+<code class="docutils literal notranslate"><span class="pre">validate()</span></code> to warn, and to preserve that warning through serialization, when equation (10)’s
+historical <code class="docutils literal notranslate"><span class="pre">ill_conditioned</span></code> counter is positive despite a passing final score check.</p>
+<p>The bivariate alternative is also a construction over these targets. Its acceptance chain
+starts at the bivariate remainder representation of Benkeser, Carone, van der Laan and Gilbert
+(2017), Appendix A, for the construction that their Section 3.1 cites as Theorem 3 of van der
+Laan (2014), and then separately pins the
+pinned R source’s two-column reduced probability and <code class="docutils literal notranslate"><span class="pre">(gr-g)/(g*gr)</span></code> outcome direction.
+Three modules carry it. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_reduced_regressions.py</span></code> uses a finite-support
+joint-conditioning tie that fails if either generated design column is replaced by <code class="docutils literal notranslate"><span class="pre">W</span></code>.
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_reduced_submodel.py</span></code> keeps a nonzero deliberate mutation omitting <code class="docutils literal notranslate"><span class="pre">1/g</span></code>.
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_oracle_reductions.py</span></code> injects the exact bivariate conditional expectations with
+both primary nuisances wrong, recovers <code class="docutils literal notranslate"><span class="pre">ey1</span></code>, <code class="docutils literal notranslate"><span class="pre">ey0</span></code>, and <code class="docutils literal notranslate"><span class="pre">ate</span></code>, and requires every score and
+correction identity to pass. The production cross-fitted fit
+and serialization round trip are pinned in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_drtmle_fit.py</span></code>. <code class="docutils literal notranslate"><span class="pre">gr2</span></code> is <code class="docutils literal notranslate"><span class="pre">NaN</span></code> on this
+path by design, so accidental use of the absent univariate-only regression cannot silently return
+zero. For multiple treatment levels, the pinned R source applies those same branches once per
+requested arm. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_reduced_regressions.py</span></code> checks the three arm-specific joint
+conditional probabilities against an exact finite-support law, and
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_multi_arm_collaborative.py</span></code> carries a misspecified, nonzero end-to-end witness:
+all armwise corrections are present and the score and correction gates pass. This is evidence for
+the source’s armwise extension; it does not rewrite van der Laan’s binary theorem as a multi-arm
+one.</p>
+<p>Controlled direct effects now add registered repeated-sampling evidence to their exact-law,
+Gateaux, remainder, and mutation chain. The
+<a class="reference internal" href="method-evidence/controlled-direct-effect-tmle.html"><span class="std std-doc">controlled direct-effect study</span></a> fits both
+intermediate levels, distinguishes the outcome-regression half of robustness from the joint
+treatment-intermediate-observation mechanism half, and includes one nonzero control for each
+mechanism. Its pinned R comparison recodes each requested level to <code class="docutils literal notranslate"><span class="pre">tmle</span></code>’s first result; a frozen
+fixture separately records why the native second result is not a valid exact-nuisance comparator.</p>
+<p>The stacked CV-TMLE of arm-indexed means and contrasts with missing outcomes is also an estimator
+variant over registered targets. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_arm_indexed_stacked_mar.py</span></code> holds its nonzero
+witnesses. Each witness builds its value by hand, and a deliberate mutation makes it fail. The
+mutations cover the clever covariate, the respondent mask, both inverse factors, the contrast
+pairing, the same-row covariance, the band, and the held-out scale. The registered
+<a class="reference internal" href="method-evidence/stacked-arm-indexed-missing-outcome-cvtmle.html"><span class="std std-doc">stacked arm-indexed missing-outcome study</span></a>
+adds repeated-sampling evidence. It also compares R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> 2.1.1 with the same stitched nuisance
+predictions.</p>
+<p>The randomized missing-outcome DR-TMLE surface is likewise an estimator variant over those
+registered targets. Its acceptance evidence is Díaz &amp; van der Laan (2017), §2.1, equation (6),
+Theorems 1–2, and equations (11)–(13), plus <code class="docutils literal notranslate"><span class="pre">tests/unit/test_drtmle_missing.py</span></code>. That module keeps
+all five reduced regressions and the separate <code class="docutils literal notranslate"><span class="pre">D_A</span></code>, <code class="docutils literal notranslate"><span class="pre">D_Delta</span></code>, and <code class="docutils literal notranslate"><span class="pre">D_Y</span></code> corrections, with a
+nonzero finite-array witness that fails if the treatment correction is silently absorbed into
+the observation correction. End-to-end fits require all three correction rows to agree with the
+scores actually solved, exercise learned and known-randomization paths, refuse partial guards,
+and round-trip the five reductions plus the targeted observation mechanism. A rowwise clever-
+covariate identity verifies that treatment and observation are bounded separately before their
+product is formed.</p>
+<p>The registered
+<a class="reference internal" href="method-evidence/randomized-missing-outcome-dr-tmle.html"><span class="std std-doc">randomized missing-outcome DR-TMLE study</span></a>
+keeps the outcome-wrong cell as repeated-sampling evidence beyond score identities. Its
+observation mechanism is the exact law table, so the conditioning term is zero by construction.
+The cell measures the targeting, not one-wrong inference with an estimated mechanism.</p>
+<p>The study
+also contrasts the empirical correction scores before and after the five-reduction cycle. Its R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> comparison is limited
+to the shared both-correct limit because the package exposes one joint treatment-response
+mechanism; numeric agreement is not an acceptance gate for the separate reductions.
+Above two arms, the same construction runs once per arm indicator, and the arm estimators are
+stacked. The instruments are in the table. The column at the right says what each one cannot see.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>instrument</p></th>
+<th class="head"><p>what it checks</p></th>
+<th class="head"><p>what it cannot see</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>exact three-arm law, <code class="docutils literal notranslate"><span class="pre">tests/discrete_law_mar_multi.py</span></code></p></td>
+<td><p>the oracle estimate equals the truth and the curve equals the EIF, to <code class="docutils literal notranslate"><span class="pre">1e-12</span></code></p></td>
+<td><p>the three correction blocks, which vanish at the truth</p></td>
+</tr>
+<tr class="row-odd"><td><p>outcome and observation drifts on that law</p></td>
+<td><p>each block is nonzero at every arm, the estimate stays exact, and the stored scores equal the reported corrections</p></td>
+<td><p>a mutation on the treatment side, because the oracle <code class="docutils literal notranslate"><span class="pre">g</span></code> solves every <code class="docutils literal notranslate"><span class="pre">W</span></code>-measurable treatment equation</p></td>
+</tr>
+<tr class="row-even"><td><p>mutation controls on a finite-sample fit</p></td>
+<td><p>a rolled arm mechanism, a swapped response, and rolled observation and outcome-drift columns each fail the correction check</p></td>
+<td><p>a sign error in the curve, because a solved block has mean zero either way</p></td>
+</tr>
+<tr class="row-odd"><td><p>independent one-indicator reference</p></td>
+<td><p>each arm’s estimate and curve equal a test-local implementation of Steps 1 to 5, under live drift</p></td>
+<td><p>the two-arm route, which takes one shared tilt</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="method-evidence/randomized-multi-arm-missing-outcome-dr-tmle.html"><span class="std std-doc">multi-arm missing-outcome study</span></a></p></td>
+<td><p>repeated-sampling coverage, size, power and the simultaneous band at three arms</p></td>
+<td><p>the five-reduction construction in the R pairing, which uses the composite mechanism of Díaz and van der Laan’s page 25; and the estimated-mechanism route <code class="docutils literal notranslate"><span class="pre">randomized=True</span></code>, because every study fit passes known probabilities. The unit tests cover that route</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All of these are in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_drtmle_missing_multi_arm.py</span></code> except the study. The R pairing
+covers the both-correct limit only.</p>
+<p><strong>The composite indicator.</strong> An observational missing outcome and a declared missing treatment take
+the <a class="reference internal" href="dr-tmle/theorem.html#observational-missing-data-the-composite-indicator"><span class="std std-ref">composite construction</span></a>,
+for the DR-TMLE variants and for the ordinary TMLE. It is an estimator variant over the
+registered arm means and contrasts, and adds no target. The instruments are in the table.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>instrument</p></th>
+<th class="head"><p>what it checks</p></th>
+<th class="head"><p>what it cannot see</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>two exact laws, <code class="docutils literal notranslate"><span class="pre">tests/discrete_law_composite.py</span></code>, at two and three arms</p></td>
+<td><p>at the oracle factors the estimate equals the truth and the curve equals the EIF to <code class="docutils literal notranslate"><span class="pre">1e-12</span></code>, at every guard, both reductions, and with a <code class="docutils literal notranslate"><span class="pre">W</span></code>-dependent weight. Each witness limit is computed and checked at import</p></td>
+<td><p>the corrections, which vanish at the truth</p></td>
+</tr>
+<tr class="row-odd"><td><p>outcome and mechanism drifts on those laws</p></td>
+<td><p>the estimate stays exact, <code class="docutils literal notranslate"><span class="pre">D*_g</span></code> is live under the outcome drift and <code class="docutils literal notranslate"><span class="pre">D*_Q</span></code> under the mechanism drift, and the stored scores equal the reported corrections; both drifts together miss</p></td>
+<td><p>a defect that is exact on a saturated law</p></td>
+</tr>
+<tr class="row-even"><td><p>nonzero witnesses and mutation controls (E5 to E12, E19)</p></td>
+<td><p>an omitted treatment or outcome observation factor, a renormalized or rolled composite, the two-arm complement form, a treatment factor fitted on every row, a view that masks by <code class="docutils literal notranslate"><span class="pre">Delta</span></code> alone, and a reader of the raw treatment each move the estimate to its computed limit or fail an identity</p></td>
+<td><p>a defect the mutation list does not name</p></td>
+</tr>
+<tr class="row-odd"><td><p>exact reductions (E13, E14)</p></td>
+<td><p>on complete data at three arms the composite route is the shipped DR-TMLE bit for bit; with <code class="docutils literal notranslate"><span class="pre">delta=</span></code> alone its covariate and its whole TMLE are the shipped missing-outcome ones bit for bit</p></td>
+<td><p>the two-arm composite, which is armwise where the complete-data route is not; the per-arm reference covers it</p></td>
+</tr>
+<tr class="row-even"><td><p>independent per-arm reference (E18)</p></td>
+<td><p>each arm’s estimate and curve equal a test-local implementation of Benkeser et al.’s steps on <code class="docutils literal notranslate"><span class="pre">(W,</span> <span class="pre">C_a,</span> <span class="pre">C_a</span> <span class="pre">Y)</span></code> under live drift, and a sign mutation in the curve fails it</p></td>
+<td><p>each arm under both guards together under the outcome drift, where equation (10) has a near-zero covariate and its fixed point is not numerically identified</p></td>
+</tr>
+<tr class="row-odd"><td><p>the <a class="reference internal" href="method-evidence/observational-missing-data-dr-tmle.html"><span class="std std-doc">observational missing-data study</span></a>, <code class="docutils literal notranslate"><span class="pre">composite-missing-drtmle</span></code></p></td>
+<td><p>repeated-sampling coverage, drift robustness, the rate, calibration, size, power, the simultaneous band, the correction cycle, and a complete-case control, at two and three arms; a regime mean and an arm MSM slope on the composite TMLE; R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> 1.1.2 runs the same construction. The three-arm <code class="docutils literal notranslate"><span class="pre">low</span></code> contrast’s both-wrong control uses a drift of its own</p></td>
+<td><p>partial guards, the bivariate reduction, weights and clusters, which have no coverage cell; the exact laws and the parent studies cover them</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>No instrument can detect a violation of the treatment condition, <code class="docutils literal notranslate"><span class="pre">Y(a)</span></code> independent of <code class="docutils literal notranslate"><span class="pre">Delta_A</span></code>
+given <code class="docutils literal notranslate"><span class="pre">(A,</span> <span class="pre">W)</span></code>. No observed-data check can, because the data hold no outcome of a row whose
+treatment is unrecorded under the other arm.</p>
+<p>Cross-validated DR-TMLE missing-data compositions are not covered. The data carry a declared
+known mechanism, so the bootstrap reads the declared values of each replicate’s own rows.
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_drtmle_missing.py</span></code> checks that no replicate fits the treatment learner. An
+unguarded <code class="docutils literal notranslate"><span class="pre">delta=</span></code> fit with known probabilities and <code class="docutils literal notranslate"><span class="pre">cross_fit=False</span></code> is a plain TMLE and is
+accepted as one. <code class="docutils literal notranslate"><span class="pre">_FailIfFit</span></code> is the witness that the declaration reaches the fit. With
+<code class="docutils literal notranslate"><span class="pre">cross_fit=True</span></code>, the same fit is refused at every <code class="docutils literal notranslate"><span class="pre">guard=</span></code>, including <code class="docutils literal notranslate"><span class="pre">guard=()</span></code>.</p>
+<p><strong>Bounding the two mechanisms separately is what the scope label had to learn.</strong> <code class="docutils literal notranslate"><span class="pre">contract</span></code>
+measured its truncation witnesses on the treatment mechanism alone. That is blind in exactly the
+regime this construction is for. A randomized trial’s <code class="docutils literal notranslate"><span class="pre">g</span></code> is flat by design and cannot clip, so a
+fit whose <code class="docutils literal notranslate"><span class="pre">P(Delta=1|A,W)</span></code> was pinned on a fifth of its rows was certified <code class="docutils literal notranslate"><span class="pre">&quot;theorem&quot;</span></code>.
+<code class="docutils literal notranslate"><span class="pre">TestTheContractSeesTheObservationTruncations</span></code> is now a pair of fits.</p>
+<p>One is well-behaved. The second has its observation mechanism pinched while its treatment
+mechanism demonstrably is not. It is asserted to leave every pre-existing column inactive, so a
+bound-active verdict there can come only from the two new witnesses. The same fixture carries the positivity
+report’s derived <code class="docutils literal notranslate"><span class="pre">P(A=a,Delta=1|W)</span></code> row, which counted its truncation against a product of floors
+the estimator never applies: 1.1% reported against 20.1% actual, with the old rule kept beside it
+as the control.</p>
+<p><strong>The exact law alone is not evidence for either construction, and this is worth writing
+down rather than leaving to be rediscovered.</strong> Handed the oracle nuisances,
+<code class="docutils literal notranslate"><span class="pre">tests/discrete_law_multi.py</span></code> makes every new term vanish: <code class="docutils literal notranslate"><span class="pre">max|Qr|</span> <span class="pre">=</span> <span class="pre">1.9e-17</span></code>, <code class="docutils literal notranslate"><span class="pre">gr2</span> <span class="pre">=</span> <span class="pre">0</span></code>
+exactly, the mechanism’s <code class="docutils literal notranslate"><span class="pre">epsilon</span></code> is <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">0]</span></code> and the targeted mechanism equals the
+initial one to <code class="docutils literal notranslate"><span class="pre">2.8e-17</span></code>. A fit that recovers all five parameters to <code class="docutils literal notranslate"><span class="pre">2e-15</span></code> there has
+therefore said nothing about equation (9), the corrections, or the outcome-adaptive design.
+Reversing the columns of the targeted mechanism leaves the exact-law assertions,
+<code class="docutils literal notranslate"><span class="pre">score_check()</span></code> and <code class="docutils literal notranslate"><span class="pre">correction_check()</span></code> all passing. So each construction carries its own
+nonzero instrument:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>construction</p></th>
+<th class="head"><p>instrument</p></th>
+<th class="head"><p>what fails without it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>armwise equation (9)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_armwise_mechanism_matches_an_independent_glm_solve</span></code>; <code class="docutils literal notranslate"><span class="pre">brentq</span></code> solves <code class="docutils literal notranslate"><span class="pre">drtmle</span></code>’s own <code class="docutils literal notranslate"><span class="pre">fluctuateG</span></code> score equation, arm by arm, sharing no code with the solver</p></td>
+<td><p>any change to the response, offset, covariate or arm alignment; agreement is to <code class="docutils literal notranslate"><span class="pre">1e-13</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>the reported corrections</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_drtmle_corrections_are_nonzero_and_solved_under_misspecification</span></code>; glm nuisances give `max</p></td>
+<td><p>Qr</p></td>
+</tr>
+<tr class="row-even"><td><p>arm alignment of the exit state</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_multi_arm_exit_state_solves_each_arms_equation</span></code>; it recomputes equation (9) and asserts that a column permutation does <strong>not</strong> solve it</p></td>
+<td><p>a per-arm quantity read at the wrong arm, which is invisible to any symmetric check</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reduced_mechanism_covariate</span></code> at <code class="docutils literal notranslate"><span class="pre">K</span></code> arms</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_multi_arm_reduced_mechanism_covariate_has_the_r_formula</span></code> on a nonzero <code class="docutils literal notranslate"><span class="pre">Qr</span></code></p></td>
+<td><p>the binary sign convention carried over, which the exact law cannot see</p></td>
+</tr>
+<tr class="row-even"><td><p>the shared <code class="docutils literal notranslate"><span class="pre">oat</span></code> design</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_oat_fits_the_treatment_model_on_the_arm_specific_qbar_matrix</span></code> and <code class="docutils literal notranslate"><span class="pre">test_oat_recovers_a_mechanism_generated_by_qbar</span></code>; a saturated learner on a law where <code class="docutils literal notranslate"><span class="pre">Qbar(·,</span> <span class="pre">W)</span></code> is a bijection of <code class="docutils literal notranslate"><span class="pre">W</span></code>, so the fitted <code class="docutils literal notranslate"><span class="pre">g</span></code> must equal <code class="docutils literal notranslate"><span class="pre">g_0</span></code> exactly</p></td>
+<td><p>zeroing, permuting or substituting the design, none of which any exact-law or field-name assertion detects</p></td>
+</tr>
+<tr class="row-odd"><td><p>the per-arm <code class="docutils literal notranslate"><span class="pre">oat</span></code> design</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_outcome_adaptive_per_arm.py</span></code> on <code class="docutils literal notranslate"><span class="pre">tests/discrete_law_oat.py</span></code>, where the per-arm design of arm 0 ties two covariate values that the shared design separates. The tied rows take the pooled projection, the curve equals Theorem 1’s row by row and differs from the efficient influence function by more than <code class="docutils literal notranslate"><span class="pre">1e-3</span></code> there. A longhand of the in-sample construction and one of the cross-fitted construction with fixed weights agree to <code class="docutils literal notranslate"><span class="pre">1e-8</span></code></p></td>
+<td><p>a design column fed to the wrong arm, a complement taken off the simplex, the observed-arm prediction as the design, one shared coefficient, a block-diagonal covariance, the efficient curve reported in place of Theorem 1’s, dropped weights, and in each fold the wrong column, the first column, dropped weights or a stitched out-of-fold design. <code class="docutils literal notranslate"><span class="pre">TestEachMutationFailsItsCheck</span></code> applies each of these 13 mutations by <code class="docutils literal notranslate"><span class="pre">monkeypatch</span></code> and requires its check to fail</p></td>
+</tr>
+<tr class="row-even"><td><p>the per-arm <code class="docutils literal notranslate"><span class="pre">oat</span></code> design with strata and missing data</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_outcome_adaptive_per_arm_extensions.py</span></code>. In-sample and cross-fitted longhands of the factors and the targeting agree to <code class="docutils literal notranslate"><span class="pre">1e-8</span></code>, and so does a longhand of <code class="docutils literal notranslate"><span class="pre">target_weights=True</span></code>. Each stratum point equals a fit on the stratum’s rows. The marginal point is the stratum mixture, and its curve is the mixture of the stratum curves plus the mass term. Every arm-and-stratum score is below <code class="docutils literal notranslate"><span class="pre">1e-8</span></code> under the iterative, linear, one-step and weighted fluctuations. On an exact law, the factor product is the cell share of <span class="math notranslate nohighlight">\(C_a = 1\)</span> given <span class="math notranslate nohighlight">\(q_a\)</span> to <code class="docutils literal notranslate"><span class="pre">1e-12</span></code>. The oracle outcome regression gives the truth and the paper’s curve for the arm means and the natural course. The missing-outcome route’s covariate equals the composite construction’s to <code class="docutils literal notranslate"><span class="pre">rtol=1e-12</span></code></p></td>
+<td><p>factors pooled over strata, a dropped observation factor, an observation factor fitted on every recorded row, the full-covariate <span class="math notranslate nohighlight">\(\pi(a, W)\)</span> as the observation factor, observation factors fitted on the stitched out-of-fold <span class="math notranslate nohighlight">\(\bar Q\)</span>, a treatment factor fitted on every row, the recording broadcast from arm 0, arm 0’s observation factor broadcast to every arm (which the natural course then reads), a marginal curve without the mass term, a learner fitted on a constant target, dropped weights, the tilt read from the design factor, the shared design treated as per-arm, and a status key that admits these fits. <code class="docutils literal notranslate"><span class="pre">TestEachMutationFailsItsCheck</span></code> applies each of these 14 mutations by <code class="docutils literal notranslate"><span class="pre">monkeypatch</span></code> and requires an assertion of its check to fail</p></td>
+</tr>
+<tr class="row-odd"><td><p>selector joint target</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_ctmle_multi_arm_selector.py</span></code>; categorical paths for every selector, explicit component names, and the trace-plus-vector-bias identity</p></td>
+<td><p>scoring only the first contrast: the nonzero mutation changes the penalty by more than 100</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The selector uses one shared categorical path. <code class="docutils literal notranslate"><span class="pre">ey</span></code> contributes all <code class="docutils literal notranslate"><span class="pre">K</span></code> arm curves; <code class="docutils literal notranslate"><span class="pre">ate</span></code>,
+<code class="docutils literal notranslate"><span class="pre">rr</span></code>, and <code class="docutils literal notranslate"><span class="pre">or</span></code> contribute all <code class="docutils literal notranslate"><span class="pre">K</span> <span class="pre">-</span> <span class="pre">1</span></code> reference contrasts. Its pooled cross-validation array
+therefore has shape <code class="docutils literal notranslate"><span class="pre">(candidate,</span> <span class="pre">row,</span> <span class="pre">component)</span></code>, and the penalty sums every component’s
+variance and squared mean. The finite-support armwise remainder identities in
+<code class="docutils literal notranslate"><span class="pre">test_remainder_multi.py</span></code> cover the underlying mean vector and its reference-contrast map;
+the ratio targets use the same independently tested delta-method curves as the final report.</p>
+<p>The nonzero scientific instruments are now completed by
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_remainder_multi.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_multi_collaborative.py</span></code>.</p>
+<p>The former evaluates every arm’s remainder at nuisances that are wrong on purpose,
+and takes both DR-TMLE projections from the shipped <code class="docutils literal notranslate"><span class="pre">reduced_correction_parts</span></code> rather than
+rebuilding them, against an exactly saturated <code class="docutils literal notranslate"><span class="pre">ReducedSet</span></code> this finite law admits. Its
+longhand derivation is kept beside them as an independent oracle, and
+<code class="docutils literal notranslate"><span class="pre">test_the_library_corrections_are_the_longhand_ones</span></code> is the assertion that reaches the
+library: flipping the sign of either <code class="docutils literal notranslate"><span class="pre">d_g</span></code> or <code class="docutils literal notranslate"><span class="pre">d_q</span></code>, or zeroing one of them, fails the
+module. Its OAT entry is a <em>design-level</em> boundary. It uses a coarsened <code class="docutils literal notranslate"><span class="pre">Qbar</span></code> whose generated
+mechanism cannot be repaired independently of <code class="docutils literal notranslate"><span class="pre">W</span></code>. It is not a check on the shipped OAT
+code, which is pinned by <code class="docutils literal notranslate"><span class="pre">test_oat_fits_the_treatment_model_on_the_arm_specific_qbar_matrix</span></code>
+in the table above and by the OAT curve check named next.</p>
+<p>The latter checks both multi-arm DR-TMLE union-model cells against the complex-step
+derivative through real <code class="docutils literal notranslate"><span class="pre">DRTMLE</span></code> fits, and exercises <code class="docutils literal notranslate"><span class="pre">CTMLE(strategy=&quot;oat&quot;)</span></code> on the regular
+exact law where its generated design identifies <code class="docutils literal notranslate"><span class="pre">W</span></code>.</p>
+<p>The four registered rows publish replication accounting, truth and comparison verdicts, and
+nuisance-regime properties. They also cover root-n ladders and each selector path against one
+forced empty path. The reporting-policy rows keep red cells where the evidence does not
+support a stronger claim. Registration does not turn an observed limitation into an inherited
+binary theorem.</p>
+</section>
+<section id="longitudinal-estimands-outside-the-target-registry">
+<h2>Longitudinal estimands outside the target registry<a class="headerlink" href="#longitudinal-estimands-outside-the-target-registry" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">LTMLE</span></code> parameters are indexed by regimen, horizon, and sometimes cause rather than by a
+<code class="docutils literal notranslate"><span class="pre">Target</span></code>, so they do not belong in the registry-gated table above. They have their own
+bidirectional oracle gates in the named Gateaux modules; this table makes the parallel
+evidence structure explicit.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>longitudinal variant</p></th>
+<th class="head"><p>parameter and EIF oracle</p></th>
+<th class="head"><p>nonzero or mutation witness</p></th>
+<th class="head"><p>canonical implementation witness</p></th>
+<th class="head"><p>not covered</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>end-of-study, static and dynamic regimens</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/discrete_law_longitudinal.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_longitudinal.py</span></code></p></td>
+<td><p>dynamic-rule arm evaluation and dropped-censoring mutations in the Gateaux module; exact-fold and held-out-prediction checks; the pooled cross-fitted targeting longhand and its four mutations in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_pooled_longitudinal_targeting.py</span></code>; loss/design decomposition in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_longitudinal_msm_submodel.py</span></code>; the node-threshold witness in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_regimen_rule_declarations.py</span></code>, where a threshold at the sample mean of a continuous covariate reports 0.775 of the exact standard error</p></td>
+<td><p>registered ordinary R <code class="docutils literal notranslate"><span class="pre">ltmle</span></code> 1.3-0 study, and a separate registered cross-fitted study against pinned R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> 1.5.4 with the mechanism supplied to both. That version fits a training-fold fluctuation, so the cross-fitted paired verdicts compare two constructions</p></td>
+<td><p>no observation weights or time-respecting splits, and <code class="docutils literal notranslate"><span class="pre">variance.method=&quot;ic&quot;</span></code>; cleverly’s IC-only standard errors do not implement R’s default robust truncation-aware variance; a learned rule, refused</p></td>
+</tr>
+<tr class="row-odd"><td><p>categorical treatment nodes, static and dynamic regimens</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/discrete_law_longitudinal_multivalue.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_longitudinal_multivalue.py</span></code></p></td>
+<td><p>nonzero quadratic remainder, third-arm probability and dynamic-rule mutations, exact-fold support checks, and the arm-encoding witness in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_sequential_design.py</span></code>; exact-mechanism, design-column, and comparator-transcription gates in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_categorical_ltmle_method_study.py</span></code>; string-label end outcome, censoring, MSM, survival, and competing-risk fits in <code class="docutils literal notranslate"><span class="pre">tests/e2e/test_ltmle_multivalue.py</span></code>; the pooled-targeting longhand on a categorical dynamic-rule fit in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_pooled_longitudinal_targeting.py</span></code></p></td>
+<td><p>registered ordinary and five-fold studies against pinned R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> 1.5.4; both receive exact assigned-arm probabilities, and the cross-fitted row receives identical rowwise folds</p></td>
+<td><p>deterministic categorical regimens only; no censoring, missingness, continuous dose, weights, clusters, fold repeats, survival, or competing risks. The default band of each registered fit is red in the <a class="reference internal" href="method-evidence/default-simultaneous-bands.html"><span class="std std-doc">default-band study</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>known stochastic categorical policies</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/discrete_law_longitudinal_policy.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_longitudinal_policy.py</span></code>, on mixed plans, a partial-support policy, and the survival, competing-risk and weighted laws</p></td>
+<td><p>the policy witnesses and mutations M1 to M9 in the Gateaux module, including the targeting witness under a misspecified initial fit, the one-hot bit identity and the recorded-randomizer projection; the pooled cross-fitted longhand in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_pooled_longitudinal_policy_targeting.py</span></code>, with a per-fold fluctuation, an observed-arm fold carry and moved per-level blocks as its mutations; refusals and replay in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_longitudinal_policy_plumbing.py</span></code></p></td>
+<td><p>the registered study <code class="docutils literal notranslate"><span class="pre">stochastic-categorical-ltmle</span></code> pairs the in-sample fit with pinned R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> 1.5.4 through <code class="docutils literal notranslate"><span class="pre">tests/canonical/lmtp_policy_adapter.R</span></code>, which replicates each unit four times. <a class="reference internal" href="method-evidence/stochastic-categorical-longitudinal-tmle.html"><span class="std std-doc">The study</span></a> passes 10/10 truth tests, 5/5 paired tests and 29/30 cells. The power cell is underpowered at its declared size: its n = 4,000 was copied from the categorical study, and its exact power is 0.5365</p></td>
+<td><p>a false <code class="docutils literal notranslate"><span class="pre">&quot;known&quot;</span></code> declaration, which no code can see; a policy that reads the natural value <span class="math notranslate nohighlight">\(A_t\)</span> or depends on <span class="math notranslate nohighlight">\(P\)</span>; no repeated-sampling cell for weights, clusters, competing risks or a continuous outcome</p></td>
+</tr>
+<tr class="row-odd"><td><p>absorbing survival curve</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/discrete_law_survival.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_survival.py</span></code></p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">t-1</span></code> risk-set mutation and end-of-study reduction in <code class="docutils literal notranslate"><span class="pre">tests/e2e/test_ltmle.py</span></code>; exact-fold, held-out-prediction, and registered survivor-only controls; the pooled-targeting longhand on a survival fit in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_pooled_longitudinal_targeting.py</span></code></p></td>
+<td><p>registered ordinary R <code class="docutils literal notranslate"><span class="pre">ltmle</span></code> 1.3-0 study across both horizons, and a separate registered cross-fitted study against pinned R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> 1.5.4</p></td>
+<td><p>no time-respecting splits, active truncation, observation weights, or competing events. The one-plan curve band passes, and the band over all ten parameters is red under <code class="docutils literal notranslate"><span class="pre">band-finite-sample</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>competing-risks cumulative incidence</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/discrete_law_competing.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_competing.py</span></code></p></td>
+<td><p>mutation from all-cause to cause-specific survival in the Gateaux module; a separate finite-sample all-cause risk-set control; one-cause reduction in <code class="docutils literal notranslate"><span class="pre">tests/e2e/test_ltmle.py</span></code>; the pooled-targeting longhand on a competing-risk fit in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_pooled_longitudinal_targeting.py</span></code></p></td>
+<td><p>registered ordinary and five-fold studies against pinned R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> 1.5.4; both use misspecified outcome regressions, exact mechanisms, and a nonzero targeting witness</p></td>
+<td><p>two causes, two nodes, and one fixed split; no active truncation, learned-mechanism parity, weights, clustering, or eliminated competing event</p></td>
+</tr>
+<tr class="row-odd"><td><p>one baseline treatment held over survival nodes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/discrete_law_point_survival.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_point_survival_law.py</span></code>, on one cause, two causes and an <code class="docutils literal notranslate"><span class="pre">L2</span></code> node, with three arms</p></td>
+<td><p>the held = copied-column identity at one fold, and a penalized learner whose copied factor is not one, in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_point_survival_mutations.py</span></code>; per-node rule re-evaluation, a swapped cause map and a shrunk third arm as mutations; the time-to-event converter against the wide held fit, with floor binning and the censor-first map as mutations, in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_time_to_event_input.py</span></code></p></td>
+<td><p>the registered study <code class="docutils literal notranslate"><span class="pre">point-treatment-survival</span></code> pairs the fit with pinned R <code class="docutils literal notranslate"><span class="pre">survtmle</span></code> 1.1.1 on a survival and a competing-risk law; <code class="docutils literal notranslate"><span class="pre">point-treatment-survival-crossfit</span></code> measures the five-fold fit with no comparator. Both publish under <code class="docutils literal notranslate"><span class="pre">reporting</span></code>, each with one calibration cell red under <code class="docutils literal notranslate"><span class="pre">X13-finite-sample</span></code></p></td>
+<td><p>a continuous time model, hazard-based or monotone targeting (<a class="reference internal" href="../roadmap.html#x14-hazard-based-and-monotone-survival-curves"><span class="std std-ref">X14</span></a>), and <code class="docutils literal notranslate"><span class="pre">survtmle</span></code>’s <code class="docutils literal notranslate"><span class="pre">bounds=</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>held end-of-study outcome after several censoring nodes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_point_end_of_study_law.py</span></code> on the end-of-study law of <code class="docutils literal notranslate"><span class="pre">tests/discrete_law_point_survival.py</span></code>, with and without <code class="docutils literal notranslate"><span class="pre">L2</span></code></p></td>
+<td><p>the held = copied-column identity; the identity with point TMLE with <code class="docutils literal notranslate"><span class="pre">delta=</span></code> and <span class="math notranslate nohighlight">\(\Delta = C_1 C_2\)</span> to <span class="math notranslate nohighlight">\(10^{-12}\)</span> in estimate and curve; and an event only at the last node reproduces the held mean</p></td>
+<td><p>the identities above carry the shipped end-of-study evidence; the <code class="docutils literal notranslate"><span class="pre">end_of_study</span></code> calibration cell of <code class="docutils literal notranslate"><span class="pre">point-treatment-survival</span></code> adds repeated sampling</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">msm=</span></code> on a held design has the saturated identity of <code class="docutils literal notranslate"><span class="pre">tests/unit/test_point_survival_law.py</span></code> and no repeated-sampling cell</p></td>
+</tr>
+<tr class="row-odd"><td><p>a known stochastic policy or a modified treatment policy at a held node 1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_point_policy_mtp.py</span></code> on <code class="docutils literal notranslate"><span class="pre">tests/discrete_law_point_survival.py</span></code> with censoring</p></td>
+<td><p>the one-hot policy equals its rule bit for bit; the MTP equals identity policies on copied columns; a mutation that makes the identity nodes policy nodes fails the Gateaux check</p></td>
+<td><p>the registered study <code class="docutils literal notranslate"><span class="pre">point-treatment-survival-policies</span></code> pairs both with pinned R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> 1.5.4, through copied treatment columns with identity policies after node 1. Every gate passes</p></td>
+<td><p>a continuous dose at a held node has fast-tier evidence only. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_point_policy_mtp.py</span></code> equates a held <code class="docutils literal notranslate"><span class="pre">Shift</span></code> with <code class="docutils literal notranslate"><span class="pre">Shift(0)</span></code> at copied nodes, and <code class="docutils literal notranslate"><span class="pre">tests/unit/test_time_to_event_input.py</span></code> equates the long and wide continuous fits</p></td>
+</tr>
+<tr class="row-even"><td><p>the sequentially doubly robust estimator (<code class="docutils literal notranslate"><span class="pre">SDR</span></code>)</p></td>
+<td><p>every exact longitudinal law through the sibling LTMLE fit helpers, with the engine swapped, in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_sdr_exact_laws.py</span></code> and <code class="docutils literal notranslate"><span class="pre">tests/unit/test_sdr_known_mechanisms.py</span></code></p></td>
+<td><p>patterns P_A to P_D and the node-2 control on the exact two-node law in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_sdr_double_robustness.py</span></code>; the numpy longhand recursion to 1e-12, with the stitched Step 2 (M7a) and the out-of-fold training mechanism (M7b) as mutations, in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_sdr_construction.py</span></code>; the unclipped transform (M8) and the bound on partial path probabilities (M10) in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_sdr_bounds_and_clipping.py</span></code>; refusals and compositions in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_sdr_e2e.py</span></code></p></td>
+<td><p>the registered study <code class="docutils literal notranslate"><span class="pre">longitudinal-sdr</span></code> pairs the fit with pinned R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> 1.5.4 <code class="docutils literal notranslate"><span class="pre">cf_sdr</span></code>. <a class="reference internal" href="method-evidence/sequentially-doubly-robust-estimation.html"><span class="std std-doc">The study</span></a> passes 60/60 truth tests, 30/30 paired tests and 54/56 cells. Two cells are red under <code class="docutils literal notranslate"><span class="pre">X4-finite-sample</span></code> and <code class="docutils literal notranslate"><span class="pre">band-finite-sample</span></code></p></td>
+<td><p>no multiply robust interval; a one-correct pattern reports its coverage only, because Theorem 4 needs the rate product</p></td>
+</tr>
+<tr class="row-odd"><td><p>working model over regimen/horizon cells</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/discrete_law_longitudinal.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_longitudinal_msm.py</span></code></p></td>
+<td><p>non-saturated, nonuniform projection law plus exact pooled-design/loss-weight checks in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_longitudinal_msm_submodel.py</span></code>; a projection over policy cells, the policy-cell carry, and logit and survival reductions at one and five folds in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_longitudinal_policy_msm.py</span></code>; the registered study adds untargeted and uniform-weight controls; at five folds, the saturated reductions, the stacked delta-method curve and eight mutations, including a fold-local fluctuation, in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_cross_fitted_longitudinal_msm.py</span></code></p></td>
+<td><p>registered ordinary study against a fixed projection of four correlated R <code class="docutils literal notranslate"><span class="pre">ltmle</span></code> 1.3-0 regimen fits. The registered <a class="reference internal" href="method-evidence/cross-fitted-longitudinal-msm-projection.html"><span class="std std-doc">cross-fitted study</span></a> pairs the five-fold fit with a fixed projection of four cross-fitted R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> 1.5.4 regimen fits, which compares two constructions</p></td>
+<td><p>survival, competing-risk, weighted and clustered projections have fast-tier exact identities only. R <code class="docutils literal notranslate"><span class="pre">ltmleMSM</span></code> uses a quasibinomial projection, so raw coefficient parity would compare different estimands</p></td>
+</tr>
+<tr class="row-even"><td><p>the median over repeated fold draws (<code class="docutils literal notranslate"><span class="pre">repeats</span></code> above 1 on <code class="docutils literal notranslate"><span class="pre">LTMLE</span></code>, <code class="docutils literal notranslate"><span class="pre">SDR</span></code> and <code class="docutils literal notranslate"><span class="pre">IPSI</span></code>)</p></td>
+<td><p>the target of each single-draw row above, unchanged</p></td>
+<td><p>a nonzero witness for each combination rule, and 16 source mutations, each of which turns a named test red, in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_longitudinal_repeats.py</span></code>: the paired contrast, the log-scale ratio and the logit-scale contrast at an even draw count, the displacement term, the matrix rule of <code class="docutils literal notranslate"><span class="pre">covariance()</span></code>, the status precedence, the median band and the per-draw truncation replay</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">repeats=1</span></code> equals a record captured before the change, and each draw of twelve designs equals a single-draw fit, in the same file. The single-draw rows above carry the canonical comparisons</p></td>
+<td><p>no registered study measures the coverage of the median over draws. The displacement share of the variance is not gated, and <code class="docutils literal notranslate"><span class="pre">covariance()</span></code> has unit witnesses only</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="descriptive-longitudinal-truncation-replay">
+<h3>Descriptive longitudinal truncation replay<a class="headerlink" href="#descriptive-longitudinal-truncation-replay" title="Link to this heading">#</a></h3>
+<p>The truncation grid adds no new parameter or influence-curve claim, so it has no registry row or
+coverage study. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_longitudinal_truncation_refit.py</span></code> is its fast implementation
+instrument. It checks exact fitted-bound replay, active-bound movement, complete backward
+recursion, the out-of-fold mechanism count, parameter-specific counts, replay omissions, persistence,
+parallelism, dataframe backends, and combined-report gates. Separate active witnesses cover
+end-of-study, survival, competing-risk, and MSM results. The composition cases include dynamic
+categorical plans, weights, clusters, and an audit of the random state inside a nested Super
+Learner.</p>
+<p>Those tests do not establish interval coverage, a preferred bound, positivity clearance, or
+external implementation parity under active truncation. The registered rows above remain evidence
+for their fixed-bound point estimates and stated inference regimes only.</p>
+</section>
+</section>
+<section id="post-fit-functionals-of-reported-estimates">
+<h2>Post-fit functionals of reported estimates<a class="headerlink" href="#post-fit-functionals-of-reported-estimates" title="Link to this heading">#</a></h2>
+<p>These outputs are computed from the influence curves of a fitted result. None is a <code class="docutils literal notranslate"><span class="pre">Target</span></code>, so
+none enters the registry-gated table. Each is an exact delta-method or linear-functional
+computation, and each row names the instruments that check it.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>functional</p></th>
+<th class="head"><p>built from</p></th>
+<th class="head"><p>instruments</p></th>
+<th class="head"><p>nonzero or mutation witness</p></th>
+<th class="head"><p>not covered</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ratio contrasts, point treatment: <code class="docutils literal notranslate"><span class="pre">ratio</span></code>, and <code class="docutils literal notranslate"><span class="pre">contrast(scale=&quot;ratio&quot;)</span></code></p></td>
+<td><p>two level estimates of a <code class="docutils literal notranslate"><span class="pre">TMLEResult</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_contrast_conveniences.py</span></code>: bit identity with the registered <code class="docutils literal notranslate"><span class="pre">rr</span></code> and <code class="docutils literal notranslate"><span class="pre">or</span></code> on the exact binary and three-arm laws</p></td>
+<td><p>swapped arms give <span class="math notranslate nohighlight">\(1/\psi\)</span> and <span class="math notranslate nohighlight">\(-IC\)</span>; an odds ratio built with the risk-ratio derivative fails; dropping the <span class="math notranslate nohighlight">\(1/v\)</span> factor of the ratio-scale contrast fails</p></td>
+<td><p>a ratio of two contrasts, and a numeric reference</p></td>
+</tr>
+<tr class="row-odd"><td><p>ratio contrasts, longitudinal: <code class="docutils literal notranslate"><span class="pre">LongitudinalResult.ratio</span></code></p></td>
+<td><p>two <code class="docutils literal notranslate"><span class="pre">ey_regimen</span></code>, <code class="docutils literal notranslate"><span class="pre">risk_regimen</span></code> or <code class="docutils literal notranslate"><span class="pre">cif_regimen</span></code> levels</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_contrast_conveniences.py</span></code> on the end-of-study, survival and competing exact laws; the ratio cells of the <a class="reference internal" href="method-evidence/full-refit-bootstrap-and-derived-contrasts.html"><span class="std std-doc">full-refit bootstrap study</span></a></p></td>
+<td><p>a survival view that forgot the complement; a cause swap; the survival odds ratio as the reciprocal of the risk odds ratio</p></td>
+<td><p>a ratio as a fit-time estimand, and bands over derived ratios</p></td>
+</tr>
+<tr class="row-even"><td><p>Wald test at a declared null: <code class="docutils literal notranslate"><span class="pre">wald_test</span></code></p></td>
+<td><p>one estimate and its standard error</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_contrast_conveniences.py</span></code> against the longhand statistic on every scale; <code class="docutils literal notranslate"><span class="pre">wald_test().pvalue</span> <span class="pre">==</span> <span class="pre">pvalue</span></code> on every estimate</p></td>
+<td><p>a ratio-scale test that does not log the null</p></td>
+<td><p>one-sided tests, and a joint chi-square test</p></td>
+</tr>
+<tr class="row-odd"><td><p>transformed contrast: <code class="docutils literal notranslate"><span class="pre">contrast(transform=)</span></code></p></td>
+<td><p>a smooth function of estimates and a monotone map</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_contrast_conveniences.py</span></code> against the <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> 1.1.2 list-contrast arithmetic, and bit identity of <code class="docutils literal notranslate"><span class="pre">Transform.log()</span></code> with <code class="docutils literal notranslate"><span class="pre">scale=&quot;ratio&quot;</span></code></p></td>
+<td><p>a dropped slope; an interval mapped back with the forward map; a decreasing map without the sort; a band without the inverse map</p></td>
+<td><p>the coverage of a user transform. The user’s transform defines that estimand</p></td>
+</tr>
+<tr class="row-even"><td><p>RMST and RMTL: <code class="docutils literal notranslate"><span class="pre">rmst</span></code>, <code class="docutils literal notranslate"><span class="pre">rmtl</span></code></p></td>
+<td><p>the risks or cause-specific incidences below the horizon</p></td>
+<td><p>the enumeration truth of <code class="docutils literal notranslate"><span class="pre">tests/studies/survival_grid_law.py</span></code> on its weighted support, and the two-node survival and competing laws, in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_contrast_conveniences.py</span></code>; the RMST cells of the <a class="reference internal" href="method-evidence/full-refit-bootstrap-and-derived-contrasts.html"><span class="std std-doc">full-refit bootstrap study</span></a></p></td>
+<td><p>off-by-one horizon ranges; a dropped cause in the competing RMST; unit spacing on an unequal grid, in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_time_to_event_input.py</span></code></p></td>
+<td><p>the RMST of a continuous event time on a grid, which is the RMST of its grid ceiling</p></td>
+</tr>
+<tr class="row-odd"><td><p>C-TMLE logistic plug-in diagnostic: <code class="docutils literal notranslate"><span class="pre">logistic_plugin</span></code></p></td>
+<td><p>a selector <code class="docutils literal notranslate"><span class="pre">CTMLE</span></code> fit</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_ctmle_logistic_plugin.py</span></code>: a numpy transcription of <code class="docutils literal notranslate"><span class="pre">calc_varIC</span></code>, and R <code class="docutils literal notranslate"><span class="pre">ctmle</span></code>’s own <code class="docutils literal notranslate"><span class="pre">calc_varIC</span></code> on one fit’s inputs in <code class="docutils literal notranslate"><span class="pre">tests/canonical/ctmle_logistic_plugin</span></code></p></td>
+<td><p>the term at a constant-outcome fit against the complex-step derivative; a flipped sign, a dropped inverse and a dropped intercept</p></td>
+<td><p>a coverage claim. The status stays <code class="docutils literal notranslate"><span class="pre">working_mechanism_plugin</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LTMLE</span></code> full-refit bootstrap: <code class="docutils literal notranslate"><span class="pre">n_bootstrap=</span></code></p></td>
+<td><p>a full refit of the estimator per resample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_ltmle_bootstrap.py</span></code>: the subset round trip by field name, a replicate as a plain fit on its resample, a committed <code class="docutils literal notranslate"><span class="pre">canonical-ltmle</span></code> row refitted at <code class="docutils literal notranslate"><span class="pre">n_bootstrap=0</span></code> and 2, the per-kind licence, and the replicate draws of <code class="docutils literal notranslate"><span class="pre">ratio</span></code>, <code class="docutils literal notranslate"><span class="pre">rmst</span></code> and <code class="docutils literal notranslate"><span class="pre">contrast</span></code>; the bootstrap cells of the <a class="reference internal" href="method-evidence/full-refit-bootstrap-and-derived-contrasts.html"><span class="std std-doc">full-refit bootstrap study</span></a></p></td>
+<td><p>a refit-count witness that fails when a replicate reuses the fit’s mechanism; a shrunken percentile interval that the study’s control must fail</p></td>
+<td><p>a data-adaptive nuisance, and any law or size the study does not run</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="a-simulated-law-is-an-instrument-too-and-it-can-be-wrong-the-same-way">
+<h2>A simulated law is an instrument too, and it can be wrong the same way<a class="headerlink" href="#a-simulated-law-is-an-instrument-too-and-it-can-be-wrong-the-same-way" title="Link to this heading">#</a></h2>
+<p>A coverage study is only evidence if the number it calls the truth is the number an adjusted
+fit is estimating. Two of the generators shipped for clustered inference failed that: the
+per-cluster latent drove the treatment mechanism as well as the outcome and was not emitted
+as a covariate, so the declared ATE of <code class="docutils literal notranslate"><span class="pre">1.0</span></code> was not identified. The identified value was
+<code class="docutils literal notranslate"><span class="pre">1.83</span></code>, and every interval missed by six to ten standard errors while the docstring claimed the
+counterfactual means were unchanged. The longitudinal generator failed it twice, since its
+shared effect also tilted the outcome on the logit scale, where
+<code class="docutils literal notranslate"><span class="pre">E_S[expit(eta</span> <span class="pre">+</span> <span class="pre">gamma</span> <span class="pre">S)]</span> <span class="pre">!=</span> <span class="pre">expit(eta)</span></code> moves the means whatever the mechanism does.</p>
+<p>Both now put the sharing where it does not confound, and both assert it. <code class="docutils literal notranslate"><span class="pre">clustered_dgp</span></code> makes
+the latent an <strong>effect modifier</strong> independent of treatment. The longitudinal generators share part
+of <code class="docutils literal notranslate"><span class="pre">L2</span></code>’s own noise, and preserve its conditional law exactly, so a clustered draw’s <code class="docutils literal notranslate"><span class="pre">truth</span></code> is the
+<em>same number</em> as an unclustered one’s. See <code class="docutils literal notranslate"><span class="pre">tests/unit/test_datasets.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_datasets_longitudinal.py</span></code>.</p>
+<p>The second half is the part that is easy to lose. Removing the confounding <em>also removes the
+clustering</em>, because a shared additive residual reaches the influence curve only through
+<code class="docutils literal notranslate"><span class="pre">E[H</span> <span class="pre">|</span> <span class="pre">W]</span></code>, which is zero for a well-specified <code class="docutils literal notranslate"><span class="pre">g</span></code>. An additive shared residual measures a design
+effect of 1.00. The arm-interacted form <code class="docutils literal notranslate"><span class="pre">clustered_dgp</span></code> ships measures about 1.95 at ten rows per
+cluster, which its docstring records. So each generator carries a nonzero within-cluster witness
+beside its identification test; without one, a correct-looking fix leaves the study measuring
+nothing.</p>
+<p>The registered <a class="reference internal" href="method-evidence/clustered-point-treatment-cv-tmle.html"><span class="std std-doc">clustered point-treatment study</span></a>
+adds repeated-sampling evidence for that witness. It runs on the <strong>binary</strong> law
+<code class="docutils literal notranslate"><span class="pre">clustered_dgp(family=&quot;binomial&quot;)</span></code>, whose quadrature truths are <code class="docutils literal notranslate"><span class="pre">ate</span> <span class="pre">=</span> <span class="pre">0.10405</span></code> and <code class="docutils literal notranslate"><span class="pre">rr</span> <span class="pre">=</span> <span class="pre">1.2513</span></code>,
+and not on the Gaussian law above. The move is the outcome-scale rule: a cross-fitted continuous
+outcome needs a declared support, and this law has none.</p>
+<p>The study compares five-fold clustered TMLE against pinned R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> on one grouped partition that
+<code class="docutils literal notranslate"><span class="pre">cleverly</span></code> draws and the R adapter retains. The partition balances nothing. Its IID control reuses
+the same rows, estimates, and influence curves. Only cluster aggregation changes.</p>
+<p>Two reporting-policy studies extend the clustered evidence. The
+<a class="reference internal" href="method-evidence/clustered-unequal-cv-tmle.html"><span class="std std-doc">unequal-size study</span></a> draws 200 clusters of size
+uniform on 2 to 18, with the size in the outcome. It measures the row-weighted and the
+cluster-average estimands, the fold-evaluated and DR-TMLE pairs, and the cluster-mean rule of R
+<code class="docutils literal notranslate"><span class="pre">tmle</span></code>. The <a class="reference internal" href="method-evidence/clustered-few-cluster-tmle.html"><span class="std std-doc">few-cluster study</span></a> measures the
+<span class="math notranslate nohighlight">\(t\)</span> reference at 10, 20 and 30 clusters on five fits (in-sample <code class="docutils literal notranslate"><span class="pre">LTMLE</span></code> from 20), and pairs in-sample <code class="docutils literal notranslate"><span class="pre">LTMLE</span></code> with R <code class="docutils literal notranslate"><span class="pre">ltmle</span></code>
+1.3-0 at 20 clusters.</p>
+</section>
+<section id="what-this-table-says-is-missing">
+<h2>What this table says is missing<a class="headerlink" href="#what-this-table-says-is-missing" title="Link to this heading">#</a></h2>
+<p>Read down the <strong>not covered</strong> column and one thing recurs: the <strong>theorem</strong> column is empty
+for every row. The tree contains one such instrument: <code class="docutils literal notranslate"><span class="pre">tests/unit/test_theorem_drtmle.py</span></code>,
+which checks <code class="docutils literal notranslate"><span class="pre">DRTMLE</span></code> against Benkeser et al.’s Theorem 1 at values where the correction
+does not vanish. This instrument exists because that variant’s corrections are zero row by row at
+correct nuisances, so the exact-law instruments were blind exactly where it mattered.</p>
+<p>The arm, regime, shift, tilt and MSM axes are not in that position: their influence curves
+do <strong>not</strong> vanish at the truth, so the Gateaux comparison is anchored where the quantity
+lives rather than where it disappears. That is the argument for the empty column, and it is
+an argument rather than a measurement. That is why it is written here, where the next
+person to add an estimand will read it, instead of being left to be re-derived.</p>
+<p><strong>The condition that would fill the column</strong> is a target whose curve contains a block that
+is zero at the truth. Registering one means the row above is no longer available, and the
+new row needs a check against its source’s own theorem, at a value where its block does not
+vanish, before the estimand is reported.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="method-evidence/full-refit-bootstrap-and-derived-contrasts.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Full-refit bootstrap and derived contrasts</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="validation-methods.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Sensitivity and validation methods</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-instruments">The instruments</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-table">The table</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-the-repeated-sampling-evidence-lives">Where the repeated-sampling evidence lives</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#estimator-variants-over-registered-targets">Estimator variants over registered targets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#longitudinal-estimands-outside-the-target-registry">Longitudinal estimands outside the target registry</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#descriptive-longitudinal-truncation-replay">Descriptive longitudinal truncation replay</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#post-fit-functionals-of-reported-estimates">Post-fit functionals of reported estimates</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-simulated-law-is-an-instrument-too-and-it-can-be-wrong-the-same-way">A simulated law is an instrument too, and it can be wrong the same way</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-this-table-says-is-missing">What this table says is missing</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/esbraun/cleverly-tmle/edit/main/docs/technical-reference/evidence.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/technical-reference/evidence.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

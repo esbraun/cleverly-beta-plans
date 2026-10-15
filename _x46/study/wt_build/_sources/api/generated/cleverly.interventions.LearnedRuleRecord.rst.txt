@@ -1,0 +1,76 @@
+﻿cleverly.interventions.LearnedRuleRecord
+========================================
+
+.. currentmodule:: cleverly.interventions
+
+.. autoclass:: LearnedRuleRecord
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: LearnedRuleRecord.describe
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: LearnedRuleRecord.fold_weights
+
+
+
+
+.. autoattribute:: LearnedRuleRecord.n_folds
+
+
+
+
+.. autoattribute:: LearnedRuleRecord.quantile_levels
+
+
+
+
+.. autoattribute:: LearnedRuleRecord.rule
+
+
+
+
+.. autoattribute:: LearnedRuleRecord.target
+
+
+
+
+.. autoattribute:: LearnedRuleRecord.name
+
+
+
+
+.. autoattribute:: LearnedRuleRecord.fold_sizes
+
+
+
+
+.. autoattribute:: LearnedRuleRecord.fold_estimates
+
+
+
+
+.. autoattribute:: LearnedRuleRecord.treated_shares
+
+
+
+
+.. autoattribute:: LearnedRuleRecord.blip_quantiles
+
+
+

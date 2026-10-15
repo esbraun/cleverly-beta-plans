@@ -1,0 +1,6 @@
+﻿cleverly.inference.simultaneous\_bands
+======================================
+
+.. currentmodule:: cleverly.inference
+
+.. autofunction:: simultaneous_bands

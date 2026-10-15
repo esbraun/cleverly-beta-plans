@@ -1,0 +1,6 @@
+﻿cleverly.sensitivity.benchmark
+==============================
+
+.. currentmodule:: cleverly.sensitivity
+
+.. autofunction:: benchmark

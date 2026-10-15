@@ -1,0 +1,46 @@
+﻿cleverly.RegimeMean
+===================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: RegimeMean
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: RegimeMean.definition
+
+
+
+
+.. autoattribute:: RegimeMean.horizons
+
+
+
+
+.. autoattribute:: RegimeMean.name
+
+
+
+
+.. autoattribute:: RegimeMean.reference
+
+
+
+
+.. autoattribute:: RegimeMean.regimens
+
+
+

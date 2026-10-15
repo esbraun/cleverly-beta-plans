@@ -1,0 +1,46 @@
+﻿cleverly.validation.ReplicationFailure
+======================================
+
+.. currentmodule:: cleverly.validation
+
+.. autoclass:: ReplicationFailure
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: ReplicationFailure.call
+
+
+
+
+.. autoattribute:: ReplicationFailure.replicate
+
+
+
+
+.. autoattribute:: ReplicationFailure.seed
+
+
+
+
+.. autoattribute:: ReplicationFailure.error_type
+
+
+
+
+.. autoattribute:: ReplicationFailure.message
+
+
+

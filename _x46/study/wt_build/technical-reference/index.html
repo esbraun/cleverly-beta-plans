@@ -1,0 +1,1016 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Technical reference &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'technical-reference/index';</script>
+    <script src="../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/technical-reference/index.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Implementation validation studies" href="method-evidence/index.html" />
+    <link rel="prev" title="Capabilities and refusals" href="../user-guide/capabilities.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="method-evidence/index.html">Implementation validation studies</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/validation-grid.html">Implementation validation grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/how-to-read.html">How to read these studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/red-cells.html">The red-cell ledger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/canonical-point-treatment-tmle.html">Canonical point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/weighted-point-treatment-tmle.html">Weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/learned-weighted-point-treatment-tmle.html">Learned weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-multi-arm-tmle.html">Ordinary multi-arm TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stratified-point-treatment-tmle.html">Stratified point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stratified-incremental-msm.html">Stratified incremental MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stratified-msm-identity.html">Stratified identity-link MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stratified-dr-tmle.html">Stratified DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stacked-point-treatment-cv-tmle.html">Stacked point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/clustered-point-treatment-cv-tmle.html">Clustered point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/clustered-unequal-cv-tmle.html">Clustered point-treatment CV-TMLE at unequal cluster sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/clustered-few-cluster-tmle.html">Clustered TMLE intervals on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/clustered-cross-fitted-longitudinal-tmle.html">Clustered cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/few-cluster-cross-fitted-longitudinal-tmle.html">Cross-fitted clustered longitudinal TMLE on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/fold-evaluated-point-treatment-cv-tmle.html">Fold-evaluated point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/fold-targeted-point-treatment-cv-tmle.html">Fold-targeted point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/repeated-cross-fitting.html">Repeated point-treatment cross-fitted TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/repeated-cross-fitted-longitudinal.html">Repeated cross-fitted longitudinal TMLE, SDR and IPSI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/selector-based-point-treatment-c-tmle.html">Selector-based point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/selector-based-multi-arm-c-tmle.html">Selector-based multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/outcome-adaptive-point-treatment-c-tmle.html">Outcome-adaptive point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/outcome-adaptive-multi-arm-c-tmle.html">Outcome-adaptive multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/outcome-adaptive-per-arm-c-tmle.html">Outcome-adaptive per-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/outcome-adaptive-per-arm-c-tmle-strata-missing.html">Outcome-adaptive per-arm C-TMLE with strata and missing data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/canonical-dr-tmle.html">Canonical DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/multi-arm-dr-tmle.html">Multi-arm DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-missing-outcome-tmle.html">Ordinary missing-outcome TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-missing-outcome-natural-course-tmle.html">Ordinary missing-outcome natural-course TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stacked-missing-outcome-natural-course-cvtmle.html">Stacked missing-outcome natural-course CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stacked-arm-indexed-missing-outcome-cvtmle.html">Stacked arm-indexed missing-outcome CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/missing-outcome-attributable-effects-tmle.html">Missing-outcome attributable-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/controlled-direct-effect-tmle.html">Ordinary controlled direct-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/randomized-missing-outcome-dr-tmle.html">Randomized missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/observational-missing-data-dr-tmle.html">Observational missing-data DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/randomized-multi-arm-missing-outcome-dr-tmle.html">Randomized multi-arm missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/point-treatment-msm-projection.html">Point-treatment MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/deterministic-point-treatment-regimes.html">Deterministic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/learned-rule-cvtmle.html">CV-TMLE of the fold-local learned-rule value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/learned-rule-cvtmle-boundary.html">CV-TMLE of the fold-local learned-rule value at exceptional and weak-blip laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stochastic-point-treatment-regimes.html">Stochastic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/continuous-modified-treatment-policies.html">Continuous modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/point-modified-treatment-policies.html">Point modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/incremental-propensity-interventions.html">Incremental propensity interventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-end-of-study-longitudinal-tmle.html">Ordinary end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-weighted-end-of-study-longitudinal-tmle.html">Ordinary weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-categorical-longitudinal-tmle.html">Ordinary categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stochastic-categorical-longitudinal-tmle.html">Stochastic categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/longitudinal-modified-treatment-policies.html">Longitudinal modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/sequentially-doubly-robust-estimation.html">Sequentially doubly robust estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-longitudinal-msm-projection.html">Ordinary longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-longitudinal-msm-projection.html">Cross-fitted longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-end-of-study-longitudinal-tmle.html">Cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-weighted-end-of-study-longitudinal-tmle.html">Cross-fitted weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-categorical-longitudinal-tmle.html">Cross-fitted categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-survival-curve-longitudinal-tmle.html">Ordinary survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-survival-curve-longitudinal-tmle.html">Cross-fitted survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-competing-risk-longitudinal-tmle.html">Ordinary competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-competing-risk-longitudinal-tmle.html">Cross-fitted competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/point-treatment-survival.html">Point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-point-treatment-survival.html">Cross-fitted point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/point-treatment-survival-policies.html">Point-treatment survival policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/known-treatment-mechanism.html">TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/known-mechanism-dr-tmle.html">DR-TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/dr-tmle-one-inconsistent-nuisance.html">DR-TMLE with one inconsistent nuisance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/known-node-mechanisms-ltmle.html">LTMLE on declared known node mechanisms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/omitted-variable-bound-standard-error.html">Omitted-variable bound standard error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/calibration-slope-warning.html">Calibration-slope warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/default-simultaneous-bands.html">Default simultaneous bands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/full-refit-bootstrap-and-derived-contrasts.html">Full-refit bootstrap and derived contrasts</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="evidence.html">What each estimand’s correctness rests on</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation-methods.html">Sensitivity and validation methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="inference.html">How every method reports uncertainty</a></li>
+<li class="toctree-l1"><a class="reference internal" href="point-treatment-tmle.html">Point-treatment TMLE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cv-tmle.html">CV-TMLE and cross-fitting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="collaborative-tmle.html">Collaborative TMLE</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="dr-tmle/index.html">DR-TMLE</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/supported-estimands.html">Supported estimands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/theorem.html">The theorem-backed contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/targeting.html">Targeting and cross-fitting, as implemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/nuisance-conditions.html">What the nuisances must satisfy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/diagnostics.html">Diagnostics to inspect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/validation-programme.html">What the validation programme established</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="longitudinal-tmle.html">Longitudinal TMLE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="msm-projections.html">Marginal structural model projections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scope-and-refusals.html">Scope and refusals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="natural-extension-verdicts.html">Natural-extension verdicts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hard-stop-review.html">Hard-stop review</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Technical reference</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="technical-reference">
+<h1>Technical reference<a class="headerlink" href="#technical-reference" title="Link to this heading">#</a></h1>
+<p>This reference accounts for every statistical method <code class="docutils literal notranslate"><span class="pre">cleverly</span></code> ships, and for the evidence that
+each one is implemented correctly.</p>
+<p>The project validates a method in two independent ways. It compares <code class="docutils literal notranslate"><span class="pre">cleverly</span></code> against a canonical
+implementation, where a maintained one exists. It also measures <code class="docutils literal notranslate"><span class="pre">cleverly</span></code> against the
+repeated-sampling properties the method’s own source theory predicts. Neither one replaces the
+scientific instruments that check the derivation itself: the exact-law, Gateaux, remainder,
+identity, and deliberate-mutation checks recorded in the <a class="reference internal" href="evidence.html"><span class="std std-doc">evidence manifest</span></a>.</p>
+<section id="implementation-matrix">
+<h2>Implementation matrix<a class="headerlink" href="#implementation-matrix" title="Link to this heading">#</a></h2>
+<p>The <a class="reference internal" href="method-evidence/validation-grid.html"><span class="std std-doc">implementation validation grid</span></a> covers the methods with a
+registered validation study, which has property cells. This matrix covers every implementation
+family <code class="docutils literal notranslate"><span class="pre">cleverly</span></code> ships, and names the correctness evidence for each.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>implementation family</p></th>
+<th class="head"><p>theory and citation</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> implementation</p></th>
+<th class="head"><p>external provenance</p></th>
+<th class="head"><p>correctness evidence</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Counterfactual means; ATE; risk and odds ratios; multi-arm contrasts</p></td>
+<td><p><a class="reference internal" href="point-treatment-tmle.html#counterfactual-means-and-arm-contrasts"><span class="std std-ref">Point-treatment TMLE</span></a>; van der Laan &amp; Rubin (2006)</p></td>
+<td><p><a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/estimators/tmle.py"><code class="docutils literal notranslate"><span class="pre">estimators/tmle.py</span></code></a>, <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/targets/builtin.py"><code class="docutils literal notranslate"><span class="pre">targets/builtin.py</span></code></a></p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code>; pinned <code class="docutils literal notranslate"><span class="pre">tmle3</span></code> parameter/update source</p></td>
+<td><p><a class="reference internal" href="evidence.html#the-table"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ate</span></code>, <code class="docutils literal notranslate"><span class="pre">ey1</span></code>, <code class="docutils literal notranslate"><span class="pre">ey0</span></code>, <code class="docutils literal notranslate"><span class="pre">rr</span></code>, <code class="docutils literal notranslate"><span class="pre">or</span></code></span></a> oracle, Gateaux, remainder, and identity rows; gated <a class="reference internal" href="method-evidence/weighted-point-treatment-tmle.html"><span class="std std-doc">fixed-weight</span></a> and <a class="reference internal" href="method-evidence/learned-weighted-point-treatment-tmle.html"><span class="std std-doc">learned-nuisance weighted</span></a> studies</p></td>
+</tr>
+<tr class="row-odd"><td><p>ATT and ATC</p></td>
+<td><p><a class="reference internal" href="point-treatment-tmle.html#conditional-population-effects"><span class="std std-ref">Conditional-population effects</span></a>; van der Laan (2010)</p></td>
+<td><p><a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/inference/influence.py"><code class="docutils literal notranslate"><span class="pre">inference/influence.py</span></code></a></p></td>
+<td><p>no numeric external oracle claimed</p></td>
+<td><p><a class="reference internal" href="evidence.html#the-table"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">att</span></code>, <code class="docutils literal notranslate"><span class="pre">atc</span></code></span></a>, including conditioning-event influence terms</p></td>
+</tr>
+<tr class="row-even"><td><p>Known treatment mechanism</p></td>
+<td><p><a class="reference internal" href="point-treatment-tmle.html#known-treatment-mechanism"><span class="std std-ref">Known treatment mechanism</span></a>, <a class="reference internal" href="longitudinal-tmle.html#known-node-mechanisms"><span class="std std-ref">known node mechanisms</span></a> and the <a class="reference internal" href="dr-tmle/theorem.html#a-known-treatment-mechanism"><span class="std std-ref">DR-TMLE contract</span></a>; Moore &amp; van der Laan (2009), van der Laan &amp; Gruber (2012), Benkeser et al. (2017)</p></td>
+<td><p><a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/data/known_mechanism.py"><code class="docutils literal notranslate"><span class="pre">data/known_mechanism.py</span></code></a>, <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/estimators/_nuisance.py"><code class="docutils literal notranslate"><span class="pre">estimators/_nuisance.py</span></code></a>, <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/longitudinal/sequential.py"><code class="docutils literal notranslate"><span class="pre">longitudinal/sequential.py</span></code></a></p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> 2.1.1 with <code class="docutils literal notranslate"><span class="pre">g1W</span></code>, R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> 1.1.2 with <code class="docutils literal notranslate"><span class="pre">gn</span></code>, and R <code class="docutils literal notranslate"><span class="pre">ltmle</span></code> 1.3-0 with a numeric <code class="docutils literal notranslate"><span class="pre">gform</span></code></p></td>
+<td><p>reporting-policy <a class="reference internal" href="method-evidence/known-treatment-mechanism.html"><span class="std std-doc">TMLE study</span></a>, <a class="reference internal" href="method-evidence/known-mechanism-dr-tmle.html"><span class="std std-doc">DR-TMLE study</span></a> and <a class="reference internal" href="method-evidence/known-node-mechanisms-ltmle.html"><span class="std std-doc">LTMLE study</span></a>; exact laws, witnesses, and mutations remain in <a class="reference internal" href="evidence.html#estimator-variants-over-registered-targets"><span class="std std-ref">estimator variants evidence</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Natural-course mean, PAR, and PAF</p></td>
+<td><p><a class="reference internal" href="point-treatment-tmle.html#population-interventions"><span class="std std-ref">Population interventions</span></a>; Díaz Muñoz &amp; van der Laan (2012) for complete outcomes; Díaz, Carone &amp; van der Laan (2016) for the MAR mean; Zheng &amp; van der Laan (2011) and Levy (2018) for its stacked CV-TMLE; the <a class="reference internal" href="point-treatment-tmle.html#par-and-paf-with-missing-outcomes"><span class="std std-ref">MAR stack</span></a> for PAR and PAF</p></td>
+<td><p><a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/targets/builtin.py"><code class="docutils literal notranslate"><span class="pre">targets/builtin.py</span></code></a>, <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/estimators/tmle.py"><code class="docutils literal notranslate"><span class="pre">estimators/tmle.py</span></code></a></p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> 2.1.1 population-mean path with supplied predictions for the ordinary and stacked MAR targets, composed per arm for PAR and PAF; stochastic-intervention literature</p></td>
+<td><p><a class="reference internal" href="evidence.html#the-table"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ey_obs</span></code>, <code class="docutils literal notranslate"><span class="pre">par</span></code>, <code class="docutils literal notranslate"><span class="pre">paf</span></code></span></a> exact-law and transformation checks; gated <a class="reference internal" href="method-evidence/ordinary-missing-outcome-natural-course-tmle.html"><span class="std std-doc">ordinary</span></a> and <a class="reference internal" href="method-evidence/stacked-missing-outcome-natural-course-cvtmle.html"><span class="std std-doc">stacked</span></a> missing-outcome natural-course studies, and the gated <a class="reference internal" href="method-evidence/missing-outcome-attributable-effects-tmle.html"><span class="std std-doc">missing-outcome attributable-effect study</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Missing outcomes and controlled direct effects</p></td>
+<td><p><a class="reference internal" href="point-treatment-tmle.html#missing-outcomes-and-controlled-direct-effects"><span class="std std-ref">Observed-data extensions</span></a>; Díaz &amp; van der Laan (2017) for the randomized arm-indexed missing-outcome construction</p></td>
+<td><p><a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/estimators/direct_effect.py"><code class="docutils literal notranslate"><span class="pre">estimators/direct_effect.py</span></code></a>, <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/estimators/tmle.py"><code class="docutils literal notranslate"><span class="pre">estimators/tmle.py</span></code></a></p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> 2.1.1 for ordinary and stacked arm-indexed MAR and controlled direct effects; pinned R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> 1.1.2 for the randomized both-correct limit</p></td>
+<td><p>gated <a class="reference internal" href="method-evidence/ordinary-missing-outcome-tmle.html"><span class="std std-doc">ordinary arm-indexed MAR</span></a>, <a class="reference internal" href="method-evidence/stacked-arm-indexed-missing-outcome-cvtmle.html"><span class="std std-doc">stacked arm-indexed MAR</span></a>, <a class="reference internal" href="method-evidence/controlled-direct-effect-tmle.html"><span class="std std-doc">controlled direct-effect</span></a>, and <a class="reference internal" href="method-evidence/randomized-missing-outcome-dr-tmle.html"><span class="std std-doc">randomized DR-TMLE</span></a> studies, plus the exact MAR and CDE laws, Gateaux checks, remainder identities, and deliberate mutations</p></td>
+</tr>
+<tr class="row-odd"><td><p>Deterministic and dynamic regimes</p></td>
+<td><p><a class="reference internal" href="point-treatment-tmle.html#known-regimes"><span class="std std-ref">Known regimes</span></a>; Robins (2004), Díaz Muñoz &amp; van der Laan (2012)</p></td>
+<td><p><a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/interventions/base.py"><code class="docutils literal notranslate"><span class="pre">interventions/base.py</span></code></a>, <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/estimators/tmle.py"><code class="docutils literal notranslate"><span class="pre">estimators/tmle.py</span></code></a></p></td>
+<td><p>pinned R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> 1.5.4 at <code class="docutils literal notranslate"><span class="pre">f04a2b4</span></code></p></td>
+<td><p>gated <a class="reference internal" href="method-evidence/deterministic-point-treatment-regimes.html"><span class="std std-doc">deterministic-regime study</span></a>, plus <a class="reference internal" href="evidence.html#the-table"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ey_regime</span></code>, <code class="docutils literal notranslate"><span class="pre">ate_regime</span></code></span></a>, dynamic-rule and support mutations</p></td>
+</tr>
+<tr class="row-even"><td><p>Known stochastic regimes</p></td>
+<td><p><a class="reference internal" href="point-treatment-tmle.html#known-regimes"><span class="std std-ref">Known regimes</span></a>; Díaz &amp; van der Laan (2013)</p></td>
+<td><p><a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/interventions/base.py"><code class="docutils literal notranslate"><span class="pre">interventions/base.py</span></code></a>, <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/estimators/tmle.py"><code class="docutils literal notranslate"><span class="pre">estimators/tmle.py</span></code></a></p></td>
+<td><p>pinned R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> 1.5.4 at <code class="docutils literal notranslate"><span class="pre">f04a2b4</span></code>, reached through the point adapter</p></td>
+<td><p>gated <a class="reference internal" href="method-evidence/stochastic-point-treatment-regimes.html"><span class="std std-doc">stochastic-regime study</span></a>, including density replacement and targeting controls</p></td>
+</tr>
+<tr class="row-odd"><td><p>Value of a learned treatment rule</p></td>
+<td><p><a class="reference internal" href="point-treatment-tmle.html#learned-rules"><span class="std std-ref">Learned rules</span></a>; van der Laan &amp; Luedtke (2015), Section 7 and Appendix B; Montoya, van der Laan, Skeem &amp; Petersen (2023)</p></td>
+<td><p><a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/interventions/learned.py"><code class="docutils literal notranslate"><span class="pre">interventions/learned.py</span></code></a>, <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/estimators/tmle.py"><code class="docutils literal notranslate"><span class="pre">estimators/tmle.py</span></code></a></p></td>
+<td><p>no numeric external oracle claimed. R <code class="docutils literal notranslate"><span class="pre">tmle3mopttx</span></code> weights the folds by their size and centres the curve at the pooled estimate</p></td>
+<td><p>gated <a class="reference internal" href="method-evidence/learned-rule-cvtmle.html"><span class="std std-doc">learned-rule study</span></a> at two laws that meet the limiting-rule condition, with the declared logistic outcome learner, and a reporting <a class="reference internal" href="method-evidence/learned-rule-cvtmle-boundary.html"><span class="std std-doc">boundary study</span></a>: the interval under-covers at the exceptional and weak-blip laws that it reads; plus the <a class="reference internal" href="evidence.html#the-table"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ey_learned_rule</span></code></span></a> oracle, Gateaux and identity rows</p></td>
+</tr>
+<tr class="row-even"><td><p>Continuous modified treatment policies</p></td>
+<td><p><a class="reference internal" href="point-treatment-tmle.html#modified-treatment-policies"><span class="std std-ref">Modified treatment policies</span></a>; Díaz Muñoz &amp; van der Laan (2012), Haneuse &amp; Rotnitzky (2013), Díaz et al. (2023)</p></td>
+<td><p><a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/interventions/policy.py"><code class="docutils literal notranslate"><span class="pre">interventions/policy.py</span></code></a>, <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/estimators/tmle.py"><code class="docutils literal notranslate"><span class="pre">estimators/tmle.py</span></code></a></p></td>
+<td><p>pinned R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> 1.5.4 at <code class="docutils literal notranslate"><span class="pre">f04a2b4</span></code></p></td>
+<td><p>reporting-policy <a class="reference internal" href="method-evidence/continuous-modified-treatment-policies.html"><span class="std std-doc">continuous-policy study</span></a> and <a class="reference internal" href="method-evidence/point-modified-treatment-policies.html"><span class="std std-doc">point-policy study</span></a>, plus <a class="reference internal" href="evidence.html#the-table"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ey_policy</span></code>, <code class="docutils literal notranslate"><span class="pre">ate_policy</span></code></span></a>, continuous-law Gateaux and remainder checks</p></td>
+</tr>
+<tr class="row-odd"><td><p>Incremental propensity-score interventions</p></td>
+<td><p><a class="reference internal" href="point-treatment-tmle.html#incremental-propensity-score-interventions"><span class="std std-ref">Incremental interventions</span></a>; Kennedy (2019)</p></td>
+<td><p><a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/interventions/incremental.py"><code class="docutils literal notranslate"><span class="pre">interventions/incremental.py</span></code></a>, <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/estimators/tmle.py"><code class="docutils literal notranslate"><span class="pre">estimators/tmle.py</span></code></a></p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">npcausal</span></code> at <code class="docutils literal notranslate"><span class="pre">56a5ac1</span></code>, the implementation Kennedy (2019) publishes</p></td>
+<td><p>gated <a class="reference internal" href="method-evidence/incremental-propensity-interventions.html"><span class="std std-doc">incremental-intervention study</span></a>, plus <a class="reference internal" href="evidence.html#the-table"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ey_ipsi</span></code>, <code class="docutils literal notranslate"><span class="pre">ate_ipsi</span></code></span></a>, including nonzero treatment-score and one-sided remainder witnesses</p></td>
+</tr>
+<tr class="row-even"><td><p>Point and longitudinal MSM projections</p></td>
+<td><p><a class="reference internal" href="msm-projections.html"><span class="std std-doc">Marginal structural models</span></a>; Neugebauer &amp; van der Laan (2007), Rosenblum &amp; van der Laan (2010), Petersen et al. (2014)</p></td>
+<td><p><a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/msm.py"><code class="docutils literal notranslate"><span class="pre">msm.py</span></code></a>, <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/longitudinal/msm.py"><code class="docutils literal notranslate"><span class="pre">longitudinal/msm.py</span></code></a></p></td>
+<td><p>pinned <code class="docutils literal notranslate"><span class="pre">tmle3</span></code> <code class="docutils literal notranslate"><span class="pre">Param_MSM</span></code>; projected ordinary R <code class="docutils literal notranslate"><span class="pre">ltmle</span></code> and cross-fitted R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> regimen fits; raw R <code class="docutils literal notranslate"><span class="pre">ltmleMSM</span></code> differs in projection scale</p></td>
+<td><p>gated <a class="reference internal" href="method-evidence/point-treatment-msm-projection.html"><span class="std std-doc">point</span></a>, <a class="reference internal" href="method-evidence/ordinary-longitudinal-msm-projection.html"><span class="std std-doc">ordinary longitudinal</span></a> and <a class="reference internal" href="method-evidence/cross-fitted-longitudinal-msm-projection.html"><span class="std std-doc">cross-fitted longitudinal</span></a> studies, plus the point <a class="reference internal" href="evidence.html#the-table"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">msm</span></code></span></a> and <a class="reference internal" href="evidence.html#longitudinal-estimands-outside-the-target-registry"><span class="std std-ref">longitudinal MSM</span></a> oracle rows</p></td>
+</tr>
+<tr class="row-odd"><td><p>Longitudinal end-of-study TMLE</p></td>
+<td><p><a class="reference internal" href="longitudinal-tmle.html#end-of-study-regimen-means"><span class="std std-ref">Sequential regression</span></a>; Bang &amp; Robins (2005), van der Laan &amp; Gruber (2012); <a class="reference internal" href="longitudinal-tmle.html#cross-fitting-the-recursion"><span class="std std-ref">cross-fitting</span></a>, Díaz et al. (2023)</p></td>
+<td><p><a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/longitudinal/estimator.py"><code class="docutils literal notranslate"><span class="pre">longitudinal/estimator.py</span></code></a>, <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/longitudinal/sequential.py"><code class="docutils literal notranslate"><span class="pre">longitudinal/sequential.py</span></code></a></p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">ltmle</span></code> 1.3-0 for ordinary binary fitting; pinned <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> 1.5.4 for cross-fitting and categorical treatment</p></td>
+<td><p>a gated <a class="reference internal" href="method-evidence/ordinary-end-of-study-longitudinal-tmle.html"><span class="std std-doc">ordinary</span></a> and a reporting <a class="reference internal" href="method-evidence/cross-fitted-end-of-study-longitudinal-tmle.html"><span class="std std-doc">cross-fitted</span></a> binary study, plus gated <a class="reference internal" href="method-evidence/ordinary-categorical-longitudinal-tmle.html"><span class="std std-doc">ordinary</span></a> and <a class="reference internal" href="method-evidence/cross-fitted-categorical-longitudinal-tmle.html"><span class="std std-doc">cross-fitted</span></a> categorical studies, a reporting <a class="reference internal" href="method-evidence/stochastic-categorical-longitudinal-tmle.html"><span class="std std-doc">known-policy</span></a> study, and a reporting <a class="reference internal" href="method-evidence/longitudinal-modified-treatment-policies.html"><span class="std std-doc">modified-treatment-policy</span></a> study; exact laws, Gateaux checks, and mutations remain in <a class="reference internal" href="evidence.html#longitudinal-estimands-outside-the-target-registry"><span class="std std-ref">longitudinal evidence</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Sequentially doubly robust longitudinal estimation</p></td>
+<td><p><a class="reference internal" href="longitudinal-tmle.html#the-sequentially-doubly-robust-estimator"><span class="std std-ref">The sequentially doubly robust estimator</span></a>; Díaz, Williams, Hoffman &amp; Schenck (2023), Equation (4) and Section 5.3</p></td>
+<td><p><a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/longitudinal/sdr.py"><code class="docutils literal notranslate"><span class="pre">longitudinal/sdr.py</span></code></a></p></td>
+<td><p>pinned R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> 1.5.4 at <code class="docutils literal notranslate"><span class="pre">f04a2b4</span></code>, <code class="docutils literal notranslate"><span class="pre">cf_sdr</span></code></p></td>
+<td><p>a reporting <a class="reference internal" href="method-evidence/sequentially-doubly-robust-estimation.html"><span class="std std-doc">SDR study</span></a>; exact laws, the longhand recursion and mutations remain in <a class="reference internal" href="evidence.html#longitudinal-estimands-outside-the-target-registry"><span class="std std-ref">longitudinal evidence</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Longitudinal survival and competing risks</p></td>
+<td><p><a class="reference internal" href="longitudinal-tmle.html#survival-and-competing-risks"><span class="std std-ref">Event-process TMLE</span></a>; Stitelman et al. (2012)</p></td>
+<td><p><a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/longitudinal/estimator.py"><code class="docutils literal notranslate"><span class="pre">longitudinal/estimator.py</span></code></a></p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">ltmle</span></code> 1.3-0 for ordinary survival; pinned <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> 1.5.4 for cross-fitted survival and both competing-risk rows</p></td>
+<td><p>a reporting ordinary <a class="reference internal" href="method-evidence/ordinary-survival-curve-longitudinal-tmle.html"><span class="std std-doc">survival</span></a> study, and gated cross-fitted survival and ordinary and cross-fitted <a class="reference internal" href="method-evidence/ordinary-competing-risk-longitudinal-tmle.html"><span class="std std-doc">competing-risk</span></a> studies, with a separate cross-fitted page for each; exact laws, Gateaux checks, and deliberate mutations remain in <a class="reference internal" href="evidence.html#longitudinal-estimands-outside-the-target-registry"><span class="std std-ref">longitudinal evidence</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Point-treatment survival</p></td>
+<td><p><a class="reference internal" href="longitudinal-tmle.html#one-baseline-treatment-held-over-the-nodes"><span class="std std-ref">One baseline treatment held over the nodes</span></a> and <a class="reference internal" href="longitudinal-tmle.html#time-to-event-input"><span class="std std-ref">time-to-event input</span></a>; Benkeser, Carone &amp; Gilbert (2018)</p></td>
+<td><p><a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/longitudinal/data.py"><code class="docutils literal notranslate"><span class="pre">longitudinal/data.py</span></code></a>, <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/longitudinal/sequential.py"><code class="docutils literal notranslate"><span class="pre">longitudinal/sequential.py</span></code></a></p></td>
+<td><p>R <code class="docutils literal notranslate"><span class="pre">survtmle</span></code> 1.1.1 for the arm risks and incidences; pinned <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> 1.5.4 for a policy at baseline</p></td>
+<td><p>reporting-policy <a class="reference internal" href="method-evidence/point-treatment-survival.html"><span class="std std-doc">survival study</span></a>, <a class="reference internal" href="method-evidence/cross-fitted-point-treatment-survival.html"><span class="std std-doc">cross-fitted survival study</span></a> and <a class="reference internal" href="method-evidence/point-treatment-survival-policies.html"><span class="std std-doc">policy study</span></a>; exact laws, Gateaux checks, and mutations remain in <a class="reference internal" href="evidence.html#longitudinal-estimands-outside-the-target-registry"><span class="std std-ref">longitudinal evidence</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Collaborative TMLE</p></td>
+<td><p><a class="reference internal" href="collaborative-tmle.html"><span class="std std-doc">Collaborative selection</span></a>; van der Laan &amp; Gruber (2010), Ju, Gruber et al. (2019) for the selector paths; Benkeser, Cai &amp; van der Laan (2020), Theorem 1, arm by arm, for the per-arm outcome-adaptive design</p></td>
+<td><p><a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/estimators/ctmle.py"><code class="docutils literal notranslate"><span class="pre">estimators/ctmle.py</span></code></a></p></td>
+<td><p>pinned <code class="docutils literal notranslate"><span class="pre">ctmle3</span></code> outcome-adaptive source; pinned <code class="docutils literal notranslate"><span class="pre">tmle3</span></code> / <code class="docutils literal notranslate"><span class="pre">sl3</span></code> fold semantics. Neither <code class="docutils literal notranslate"><span class="pre">ctmle</span></code> nor <code class="docutils literal notranslate"><span class="pre">ctmle3</span></code> supplies weighted parity</p></td>
+<td><p><a class="reference internal" href="evidence.html#estimator-variants-over-registered-targets"><span class="std std-ref">C-TMLE estimator-variant evidence</span></a>, the reporting-policy <a class="reference internal" href="method-evidence/selector-based-point-treatment-c-tmle.html"><span class="std std-doc">selector</span></a> and <a class="reference internal" href="method-evidence/outcome-adaptive-point-treatment-c-tmle.html"><span class="std std-doc">outcome-adaptive</span></a> studies, the <a class="reference internal" href="method-evidence/outcome-adaptive-per-arm-c-tmle.html"><span class="std std-doc">per-arm outcome-adaptive</span></a> study and its <a class="reference internal" href="method-evidence/outcome-adaptive-per-arm-c-tmle-strata-missing.html"><span class="std std-doc">strata and missing-data</span></a> study, selector mutations, support path tests, and the fixed-weight refit controls in the simulated common-cause surface</p></td>
+</tr>
+<tr class="row-even"><td><p>DR-TMLE</p></td>
+<td><p><a class="reference internal" href="dr-tmle/index.html"><span class="std std-doc">Doubly-robust inference</span></a>; van der Laan (2014), Benkeser et al. (2016/2017), Benkeser &amp; Hejazi (2023)</p></td>
+<td><p><a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/estimators/drtmle.py"><code class="docutils literal notranslate"><span class="pre">estimators/drtmle.py</span></code></a>, <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/estimators/reduced.py"><code class="docutils literal notranslate"><span class="pre">estimators/reduced.py</span></code></a></p></td>
+<td><p>pinned R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> 1.1.2 source and bounded numerical comparators for complete outcomes, the randomized MAR both-correct limit, and the observational composite indicator</p></td>
+<td><p>reporting-policy <a class="reference internal" href="method-evidence/canonical-dr-tmle.html"><span class="std std-doc">complete-outcome</span></a>, <a class="reference internal" href="method-evidence/randomized-multi-arm-missing-outcome-dr-tmle.html"><span class="std std-doc">three-arm missing-outcome</span></a> and <a class="reference internal" href="method-evidence/observational-missing-data-dr-tmle.html"><span class="std std-doc">composite missing-data</span></a> studies, a gated <a class="reference internal" href="method-evidence/randomized-missing-outcome-dr-tmle.html"><span class="std std-doc">randomized missing-outcome</span></a> study, a reporting <a class="reference internal" href="method-evidence/dr-tmle-one-inconsistent-nuisance.html"><span class="std std-doc">one-inconsistent-nuisance</span></a> witness study, <a class="reference internal" href="dr-tmle/index.html"><span class="std std-doc">DR-TMLE contract</span></a>, theorem identity, Gateaux, remainder, score, cross-fit, and missing-data mutations</p></td>
+</tr>
+<tr class="row-odd"><td><p>Cross-fitting and CV-TMLE</p></td>
+<td><p><a class="reference internal" href="cv-tmle.html"><span class="std std-doc">CV-TMLE and cross-fitting</span></a>; Zheng &amp; van der Laan (2011), Levy (2018), Chernozhukov et al. (2018)</p></td>
+<td><p><a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/learners/crossfit.py"><code class="docutils literal notranslate"><span class="pre">learners/crossfit.py</span></code></a></p></td>
+<td><p>pinned <code class="docutils literal notranslate"><span class="pre">tmle3</span></code> stacked validation likelihood; pinned <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> and pinned <code class="docutils literal notranslate"><span class="pre">ife</span></code> for cluster-robust inference on the package’s own grouped fold draw; R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> 2.1.1 population mean with supplied stitched nuisances; no parity implementation for the complete repeat rule</p></td>
+<td><p>gated <a class="reference internal" href="method-evidence/stacked-point-treatment-cv-tmle.html"><span class="std std-doc">stacked CV-TMLE</span></a>, <a class="reference internal" href="method-evidence/fold-evaluated-point-treatment-cv-tmle.html"><span class="std std-doc">fold-evaluated CV-TMLE</span></a>, <a class="reference internal" href="method-evidence/fold-targeted-point-treatment-cv-tmle.html"><span class="std std-doc">fold-targeted CV-TMLE</span></a>, and binary-outcome <a class="reference internal" href="method-evidence/clustered-point-treatment-cv-tmle.html"><span class="std std-doc">clustered CV-TMLE</span></a> rows; reporting-policy <a class="reference internal" href="method-evidence/clustered-unequal-cv-tmle.html"><span class="std std-doc">unequal-size clustered CV-TMLE</span></a> and <a class="reference internal" href="method-evidence/clustered-few-cluster-tmle.html"><span class="std std-doc">few-cluster t reference</span></a> rows; the <a class="reference internal" href="cv-tmle.html#fold-and-outcome-scale-rules"><span class="std std-ref">fold and outcome-scale rules</span></a> with their witnesses; gated <a class="reference internal" href="method-evidence/stacked-missing-outcome-natural-course-cvtmle.html"><span class="std std-doc">missing-outcome natural-course CV-TMLE</span></a> and <a class="reference internal" href="method-evidence/stacked-arm-indexed-missing-outcome-cvtmle.html"><span class="std std-doc">arm-indexed missing-outcome CV-TMLE</span></a>; reporting-policy <a class="reference internal" href="method-evidence/repeated-cross-fitting.html"><span class="std std-doc">repeated CV-TMLE</span></a> and <a class="reference internal" href="method-evidence/repeated-cross-fitted-longitudinal.html"><span class="std std-doc">repeated longitudinal TMLE, SDR and IPSI</span></a>; leakage and repeated-fold mutations</p></td>
+</tr>
+<tr class="row-even"><td><p>Inference, diagnostics, and sensitivity</p></td>
+<td><p><a class="reference internal" href="inference.html"><span class="std std-doc">How every method reports uncertainty</span></a> and <a class="reference internal" href="validation-methods.html"><span class="std std-doc">sensitivity and validation methods</span></a>; <a class="reference internal" href="../references.html#sensitivity-analysis"><span class="std std-ref">sensitivity references</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/esbraun/cleverly-tmle/tree/main/src/cleverly/inference"><code class="docutils literal notranslate"><span class="pre">inference/</span></code></a>, <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/tree/main/src/cleverly/sensitivity"><code class="docutils literal notranslate"><span class="pre">sensitivity/</span></code></a>, <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/tree/main/src/cleverly/validation"><code class="docutils literal notranslate"><span class="pre">validation/</span></code></a>, <a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/assessment.py"><code class="docutils literal notranslate"><span class="pre">assessment.py</span></code></a></p></td>
+<td><p>no external implementation used as acceptance evidence; three pinned DoWhy sources at revision <code class="docutils literal notranslate"><span class="pre">2116d5c</span></code> supply secondary control-flow evidence: the <a class="reference external" href="https://github.com/py-why/dowhy/blob/2116d5cbace5a057937e03b2efba95c13140cc4c/dowhy/causal_refuters/dummy_outcome_refuter.py">dummy outcome refuter</a>, <a class="reference external" href="https://github.com/py-why/dowhy/blob/2116d5cbace5a057937e03b2efba95c13140cc4c/dowhy/causal_refuters/bootstrap_refuter.py">bootstrap refuter</a>, and <a class="reference external" href="https://github.com/py-why/dowhy/blob/2116d5cbace5a057937e03b2efba95c13140cc4c/dowhy/causal_refuters/add_unobserved_common_cause.py">simulated common-cause refuter</a></p></td>
+<td><p>inference, assessment, sensitivity, and serialization mutations</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>“Existing implementation” has two meanings in this matrix. One is the local module that executes
+the method. The other is a pinned external implementation, where the source was audited. External
+parity is acceptance evidence for the claims it covers. It is never the derivation, and it is
+never a required gate.</p>
+<p>The <a class="reference internal" href="natural-extension-verdicts.html"><span class="std std-doc">natural-extension verdicts</span></a> record which refused compositions
+qualify for implementation as natural extensions, and the roadmap row that owns each one. The
+<a class="reference internal" href="hard-stop-review.html"><span class="std std-doc">hard-stop review</span></a> records the verdict on each inherited hard stop of the
+roadmap, and the row that now owns each part.</p>
+</section>
+<section id="how-to-read-the-evidence-column">
+<h2>How to read the evidence column<a class="headerlink" href="#how-to-read-the-evidence-column" title="Link to this heading">#</a></h2>
+<p>The <a class="reference internal" href="evidence.html"><span class="std std-doc">evidence manifest</span></a> distinguishes independent scientific checks from bounded
+implementation witnesses. An exact finite-support law can verify a complete functional but miss a
+term that vanishes at the truth. A Gateaux comparison can verify the influence curve but share a
+mistake with the law. Remainder-rate and deliberate-mutation tests make those blind spots visible.
+An external comparison does not substitute for these checks on a changed term.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="method-evidence/index.html">Implementation validation studies</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/validation-grid.html">Implementation validation grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/how-to-read.html">How to read these studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/red-cells.html">The red-cell ledger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/canonical-point-treatment-tmle.html">Canonical point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/weighted-point-treatment-tmle.html">Weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/learned-weighted-point-treatment-tmle.html">Learned weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-multi-arm-tmle.html">Ordinary multi-arm TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stratified-point-treatment-tmle.html">Stratified point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stratified-incremental-msm.html">Stratified incremental MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stratified-msm-identity.html">Stratified identity-link MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stratified-dr-tmle.html">Stratified DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stacked-point-treatment-cv-tmle.html">Stacked point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/clustered-point-treatment-cv-tmle.html">Clustered point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/clustered-unequal-cv-tmle.html">Clustered point-treatment CV-TMLE at unequal cluster sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/clustered-few-cluster-tmle.html">Clustered TMLE intervals on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/clustered-cross-fitted-longitudinal-tmle.html">Clustered cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/few-cluster-cross-fitted-longitudinal-tmle.html">Cross-fitted clustered longitudinal TMLE on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/fold-evaluated-point-treatment-cv-tmle.html">Fold-evaluated point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/fold-targeted-point-treatment-cv-tmle.html">Fold-targeted point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/repeated-cross-fitting.html">Repeated point-treatment cross-fitted TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/repeated-cross-fitted-longitudinal.html">Repeated cross-fitted longitudinal TMLE, SDR and IPSI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/selector-based-point-treatment-c-tmle.html">Selector-based point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/selector-based-multi-arm-c-tmle.html">Selector-based multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/outcome-adaptive-point-treatment-c-tmle.html">Outcome-adaptive point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/outcome-adaptive-multi-arm-c-tmle.html">Outcome-adaptive multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/outcome-adaptive-per-arm-c-tmle.html">Outcome-adaptive per-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/outcome-adaptive-per-arm-c-tmle-strata-missing.html">Outcome-adaptive per-arm C-TMLE with strata and missing data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/canonical-dr-tmle.html">Canonical DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/multi-arm-dr-tmle.html">Multi-arm DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-missing-outcome-tmle.html">Ordinary missing-outcome TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-missing-outcome-natural-course-tmle.html">Ordinary missing-outcome natural-course TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stacked-missing-outcome-natural-course-cvtmle.html">Stacked missing-outcome natural-course CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stacked-arm-indexed-missing-outcome-cvtmle.html">Stacked arm-indexed missing-outcome CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/missing-outcome-attributable-effects-tmle.html">Missing-outcome attributable-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/controlled-direct-effect-tmle.html">Ordinary controlled direct-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/randomized-missing-outcome-dr-tmle.html">Randomized missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/observational-missing-data-dr-tmle.html">Observational missing-data DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/randomized-multi-arm-missing-outcome-dr-tmle.html">Randomized multi-arm missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/point-treatment-msm-projection.html">Point-treatment MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/deterministic-point-treatment-regimes.html">Deterministic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/learned-rule-cvtmle.html">CV-TMLE of the fold-local learned-rule value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/learned-rule-cvtmle-boundary.html">CV-TMLE of the fold-local learned-rule value at exceptional and weak-blip laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stochastic-point-treatment-regimes.html">Stochastic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/continuous-modified-treatment-policies.html">Continuous modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/point-modified-treatment-policies.html">Point modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/incremental-propensity-interventions.html">Incremental propensity interventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-end-of-study-longitudinal-tmle.html">Ordinary end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-weighted-end-of-study-longitudinal-tmle.html">Ordinary weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-categorical-longitudinal-tmle.html">Ordinary categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stochastic-categorical-longitudinal-tmle.html">Stochastic categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/longitudinal-modified-treatment-policies.html">Longitudinal modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/sequentially-doubly-robust-estimation.html">Sequentially doubly robust estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-longitudinal-msm-projection.html">Ordinary longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-longitudinal-msm-projection.html">Cross-fitted longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-end-of-study-longitudinal-tmle.html">Cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-weighted-end-of-study-longitudinal-tmle.html">Cross-fitted weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-categorical-longitudinal-tmle.html">Cross-fitted categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-survival-curve-longitudinal-tmle.html">Ordinary survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-survival-curve-longitudinal-tmle.html">Cross-fitted survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-competing-risk-longitudinal-tmle.html">Ordinary competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-competing-risk-longitudinal-tmle.html">Cross-fitted competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/point-treatment-survival.html">Point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-point-treatment-survival.html">Cross-fitted point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/point-treatment-survival-policies.html">Point-treatment survival policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/known-treatment-mechanism.html">TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/known-mechanism-dr-tmle.html">DR-TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/dr-tmle-one-inconsistent-nuisance.html">DR-TMLE with one inconsistent nuisance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/known-node-mechanisms-ltmle.html">LTMLE on declared known node mechanisms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/omitted-variable-bound-standard-error.html">Omitted-variable bound standard error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/calibration-slope-warning.html">Calibration-slope warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/default-simultaneous-bands.html">Default simultaneous bands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/full-refit-bootstrap-and-derived-contrasts.html">Full-refit bootstrap and derived contrasts</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="evidence.html">What each estimand’s correctness rests on</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="evidence.html#the-instruments">The instruments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="evidence.html#the-table">The table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="evidence.html#where-the-repeated-sampling-evidence-lives">Where the repeated-sampling evidence lives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="evidence.html#estimator-variants-over-registered-targets">Estimator variants over registered targets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="evidence.html#longitudinal-estimands-outside-the-target-registry">Longitudinal estimands outside the target registry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="evidence.html#post-fit-functionals-of-reported-estimates">Post-fit functionals of reported estimates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="evidence.html#a-simulated-law-is-an-instrument-too-and-it-can-be-wrong-the-same-way">A simulated law is an instrument too, and it can be wrong the same way</a></li>
+<li class="toctree-l2"><a class="reference internal" href="evidence.html#what-this-table-says-is-missing">What this table says is missing</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="validation-methods.html">Sensitivity and validation methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="validation-methods.html#diagnostics-on-the-fit-you-have">Diagnostics on the fit you have</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation-methods.html#sensitivity-to-untestable-assumptions">Sensitivity to untestable assumptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation-methods.html#refutation-and-simulation-you-run">Refutation and simulation you run</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation-methods.html#how-the-library-certifies-itself">How the library certifies itself</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="inference.html">How every method reports uncertainty</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="inference.html#influence-curve-variance">Influence-curve variance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inference.html#covariance-rules">Covariance rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inference.html#inference-status">Inference status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inference.html#clusters">Clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inference.html#transformed-parameters">Transformed parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inference.html#simultaneous-bands">Simultaneous bands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inference.html#reporting-a-subset-of-a-family">Reporting a subset of a family</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inference.html#what-is-not-on-this-page">What is not on this page</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="point-treatment-tmle.html">Point-treatment TMLE</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="point-treatment-tmle.html#what-this-solves">What this solves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-treatment-tmle.html#the-algorithm-as-implemented">The algorithm as implemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-treatment-tmle.html#variations">Variations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point-treatment-tmle.html#validation-issues-special-to-this-method">Validation issues special to this method</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cv-tmle.html">CV-TMLE and cross-fitting</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="cv-tmle.html#what-this-solves">What this solves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cv-tmle.html#the-algorithm-as-implemented">The algorithm as implemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cv-tmle.html#variations">Variations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cv-tmle.html#fold-and-outcome-scale-rules">Fold and outcome-scale rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cv-tmle.html#reusable-outer-split-plans">Reusable outer split plans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cv-tmle.html#validation-issues-special-to-this-method">Validation issues special to this method</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="collaborative-tmle.html">Collaborative TMLE</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="collaborative-tmle.html#what-this-solves">What this solves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="collaborative-tmle.html#the-algorithm-as-implemented">The algorithm as implemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="collaborative-tmle.html#variations">Variations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="collaborative-tmle.html#validation-issues-special-to-this-method">Validation issues special to this method</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="dr-tmle/index.html">DR-TMLE</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/index.html#the-release-claim-in-brief">The release claim, in brief</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/index.html#what-this-solves">What this solves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/index.html#the-algorithm-as-implemented">The algorithm as implemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/index.html#variations">Variations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/index.html#validation-issues-special-to-this-method">Validation issues special to this method</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="longitudinal-tmle.html">Longitudinal TMLE</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="longitudinal-tmle.html#what-this-solves">What this solves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="longitudinal-tmle.html#the-algorithm-as-implemented">The algorithm as implemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="longitudinal-tmle.html#functionals-of-a-fitted-result">Functionals of a fitted result</a></li>
+<li class="toctree-l2"><a class="reference internal" href="longitudinal-tmle.html#variations">Variations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="longitudinal-tmle.html#the-sequentially-doubly-robust-estimator">The sequentially doubly robust estimator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="longitudinal-tmle.html#incremental-interventions-over-time">Incremental interventions over time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="longitudinal-tmle.html#validation-issues-special-to-this-method">Validation issues special to this method</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="msm-projections.html">Marginal structural model projections</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="msm-projections.html#what-this-solves">What this solves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="msm-projections.html#the-algorithm-as-implemented">The algorithm as implemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="msm-projections.html#variations">Variations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="msm-projections.html#validation-issues-special-to-this-method">Validation issues special to this method</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="scope-and-refusals.html">Scope and refusals</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="scope-and-refusals.html#how-to-read-a-refusal">How to read a refusal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scope-and-refusals.html#where-a-multi-valued-treatment-is-supported">Where a multi-valued treatment is supported</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="natural-extension-verdicts.html">Natural-extension verdicts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="natural-extension-verdicts.html#the-terms">The terms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="natural-extension-verdicts.html#the-verdicts">The verdicts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="natural-extension-verdicts.html#the-conditions-each-part-inherits">The conditions each part inherits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="hard-stop-review.html">Hard-stop review</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="hard-stop-review.html#the-terms">The terms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hard-stop-review.html#the-verdicts">The verdicts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hard-stop-review.html#the-conditions-each-moved-part-inherits">The conditions each moved part inherits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hard-stop-review.html#abstract-only-sources">Abstract-only sources</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#targeted-learning-in-general">Targeted learning, in general</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#point-treatment-and-stochastic-interventions">Point treatment and stochastic interventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#known-treatment-mechanisms">Known treatment mechanisms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#grouped-folds-and-clustered-cross-fitting">Grouped folds and clustered cross-fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#collaborative-tmle">Collaborative TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#longitudinal-survival-and-marginal-structural-models">Longitudinal, survival and marginal structural models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#incremental-interventions">Incremental interventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#riesz-representation-and-nested-targeted-learning">Riesz representation and nested targeted learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#sensitivity-analysis">Sensitivity analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#negative-controls">Negative controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#refutation">Refutation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#simulation-studies">Simulation studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#multiple-testing">Multiple testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#calibration-of-prediction-models">Calibration of prediction models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#doubly-robust-inference-drtmle">Doubly-robust inference (<code class="docutils literal notranslate"><span class="pre">DRTMLE</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#the-twins-example">The TWINS example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#proposed-methods-on-the-roadmap">Proposed methods on the roadmap</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../user-guide/capabilities.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Capabilities and refusals</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="method-evidence/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Implementation validation studies</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implementation-matrix">Implementation matrix</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-read-the-evidence-column">How to read the evidence column</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/esbraun/cleverly-tmle/edit/main/docs/technical-reference/index.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/technical-reference/index.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

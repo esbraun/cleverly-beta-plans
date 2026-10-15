@@ -1,0 +1,6 @@
+﻿cleverly.CleverlyError
+======================
+
+.. currentmodule:: cleverly
+
+.. autoexception:: CleverlyError

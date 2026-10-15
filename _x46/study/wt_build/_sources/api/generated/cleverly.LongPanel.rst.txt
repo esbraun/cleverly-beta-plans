@@ -1,0 +1,116 @@
+﻿cleverly.LongPanel
+==================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: LongPanel
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: LongPanel.prepare
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: LongPanel.censoring
+
+
+
+
+.. autoattribute:: LongPanel.censoring_probabilities
+
+
+
+
+.. autoattribute:: LongPanel.cluster
+
+
+
+
+.. autoattribute:: LongPanel.continuous_treatment
+
+
+
+
+.. autoattribute:: LongPanel.event
+
+
+
+
+.. autoattribute:: LongPanel.outcome
+
+
+
+
+.. autoattribute:: LongPanel.outcome_family
+
+
+
+
+.. autoattribute:: LongPanel.outcome_role
+
+
+
+
+.. autoattribute:: LongPanel.time_varying
+
+
+
+
+.. autoattribute:: LongPanel.times
+
+
+
+
+.. autoattribute:: LongPanel.treatment_probabilities
+
+
+
+
+.. autoattribute:: LongPanel.weights
+
+
+
+
+.. autoattribute:: LongPanel.weights_estimated
+
+
+
+
+.. autoattribute:: LongPanel.weights_type
+
+
+
+
+.. autoattribute:: LongPanel.unit
+
+
+
+
+.. autoattribute:: LongPanel.time
+
+
+
+
+.. autoattribute:: LongPanel.treatment
+
+
+
+
+.. autoattribute:: LongPanel.baseline
+
+
+

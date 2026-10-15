@@ -1,0 +1,1113 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>cleverly.fluctuation.Fluctuation &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/cleverly.fluctuation.Fluctuation';</script>
+    <script src="../../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/api/generated/cleverly.fluctuation.Fluctuation.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="cleverly.fluctuation.FoldFluctuation" href="cleverly.fluctuation.FoldFluctuation.html" />
+    <link rel="prev" title="cleverly.longitudinal.LongitudinalRepeat" href="cleverly.longitudinal.LongitudinalRepeat.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../study-design.html">Study design and identification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../estimands.html">Estimands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../methods.html">Estimation methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../results-assessment.html">Results and assessment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../learners.html">Learners</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../interventions.html">Interventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sensitivity-validation.html">Sensitivity and validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Synthetic datasets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exceptions.html">Exceptions and warnings</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../object-index.html">Object index</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="cleverly.CausalStudy.html">cleverly.CausalStudy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.StudyProtocol.html">cleverly.StudyProtocol</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.PointTreatment.html">cleverly.PointTreatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.LongitudinalTreatment.html">cleverly.LongitudinalTreatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.TimeToEvent.html">cleverly.TimeToEvent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.LongPanel.html">cleverly.LongPanel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.longitudinal.PanelLayout.html">cleverly.longitudinal.PanelLayout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.longitudinal.LongitudinalData.from_long_panel.html">cleverly.longitudinal.LongitudinalData.from_long_panel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.longitudinal.LongitudinalData.to_long_panel.html">cleverly.longitudinal.LongitudinalData.to_long_panel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.Estimand.html">cleverly.Estimand</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.IdentificationProvider.html">cleverly.IdentificationProvider</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.ExplicitAdjustmentProvider.html">cleverly.ExplicitAdjustmentProvider</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.IdentifiedEffect.html">cleverly.IdentifiedEffect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.CausalResult.html">cleverly.CausalResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.estimators.TMLEResult.html">cleverly.estimators.TMLEResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.longitudinal.LongitudinalResult.html">cleverly.longitudinal.LongitudinalResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.longitudinal.LongitudinalRepeat.html">cleverly.longitudinal.LongitudinalRepeat</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">cleverly.fluctuation.Fluctuation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.fluctuation.FoldFluctuation.html">cleverly.fluctuation.FoldFluctuation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.ParameterKey.html">cleverly.ParameterKey</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.Provenance.html">cleverly.Provenance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.ATE.html">cleverly.ATE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.ATT.html">cleverly.ATT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.ATC.html">cleverly.ATC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.BackdoorMeanContrast.html">cleverly.BackdoorMeanContrast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.CounterfactualMean.html">cleverly.CounterfactualMean</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.NaturalCourseMean.html">cleverly.NaturalCourseMean</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.PopulationAttributableRisk.html">cleverly.PopulationAttributableRisk</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.PopulationAttributableFraction.html">cleverly.PopulationAttributableFraction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.RiskRatio.html">cleverly.RiskRatio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.OddsRatio.html">cleverly.OddsRatio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.RegimeMean.html">cleverly.RegimeMean</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.RegimeContrast.html">cleverly.RegimeContrast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.LearnedRuleValue.html">cleverly.LearnedRuleValue</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.ModifiedTreatmentPolicy.html">cleverly.ModifiedTreatmentPolicy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.ModifiedTreatmentPolicyEffect.html">cleverly.ModifiedTreatmentPolicyEffect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.IncrementalMean.html">cleverly.IncrementalMean</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.IncrementalEffect.html">cleverly.IncrementalEffect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.MSMProjection.html">cleverly.MSMProjection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.ControlledDirectEffect.html">cleverly.ControlledDirectEffect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.EstimationMethod.html">cleverly.EstimationMethod</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.TMLEMethod.html">cleverly.TMLEMethod</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.CollaborativeTMLEMethod.html">cleverly.CollaborativeTMLEMethod</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.DRTMLEMethod.html">cleverly.DRTMLEMethod</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.SDRMethod.html">cleverly.SDRMethod</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.IPSIMethod.html">cleverly.IPSIMethod</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.ModelSpec.html">cleverly.ModelSpec</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.CrossFitting.html">cleverly.CrossFitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.SplitPlan.html">cleverly.SplitPlan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.Targeting.html">cleverly.Targeting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.Inference.html">cleverly.Inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.Runtime.html">cleverly.Runtime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.MethodAvailability.html">cleverly.MethodAvailability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.ParameterEstimate.html">cleverly.ParameterEstimate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.AssessmentCapability.html">cleverly.AssessmentCapability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.AssessmentReport.html">cleverly.AssessmentReport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.AssessmentStatus.html">cleverly.AssessmentStatus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.DiagnosticReport.html">cleverly.DiagnosticReport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.ValidationReport.html">cleverly.ValidationReport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.Replayability.html">cleverly.Replayability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.VariableImportanceEntry.html">cleverly.VariableImportanceEntry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.VariableImportanceResult.html">cleverly.VariableImportanceResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.variable_importance.html">cleverly.variable_importance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.load.html">cleverly.load</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.SuperLearner.html">cleverly.SuperLearner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.CleverlyError.html">cleverly.CleverlyError</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.CapabilityError.html">cleverly.CapabilityError</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.DataError.html">cleverly.DataError</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.MethodConfigurationError.html">cleverly.MethodConfigurationError</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.NotFittedError.html">cleverly.NotFittedError</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.ConvergenceWarning.html">cleverly.ConvergenceWarning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.ParameterSpaceWarning.html">cleverly.ParameterSpaceWarning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.PositivityWarning.html">cleverly.PositivityWarning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.VersionMismatchWarning.html">cleverly.VersionMismatchWarning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.WeightingWarning.html">cleverly.WeightingWarning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.learners.SuperLearnerDiagnostics.html">cleverly.learners.SuperLearnerDiagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.learners.CorrelationScreener.html">cleverly.learners.CorrelationScreener</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.learners.CrossFitPlan.html">cleverly.learners.CrossFitPlan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.learners.Folds.html">cleverly.learners.Folds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.learners.FoldOrigin.html">cleverly.learners.FoldOrigin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.learners.ConditionalDensity.html">cleverly.learners.ConditionalDensity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.learners.DensityDiagnostics.html">cleverly.learners.DensityDiagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.learners.default_library.html">cleverly.learners.default_library</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.learners.make_folds.html">cleverly.learners.make_folds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.learners.random_partition.html">cleverly.learners.random_partition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.learners.thread_limit.html">cleverly.learners.thread_limit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.learners.set_thread_limit.html">cleverly.learners.set_thread_limit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.learners.get_thread_limit.html">cleverly.learners.get_thread_limit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.Intervention.html">cleverly.interventions.Intervention</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.Static.html">cleverly.interventions.Static</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.Rule.html">cleverly.interventions.Rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.Stochastic.html">cleverly.interventions.Stochastic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.longitudinal.DynamicRegimen.html">cleverly.longitudinal.DynamicRegimen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.longitudinal.each_node.html">cleverly.longitudinal.each_node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.longitudinal.NodeRule.html">cleverly.longitudinal.NodeRule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.LearnedRule.html">cleverly.interventions.LearnedRule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.LearnedRuleRecord.html">cleverly.interventions.LearnedRuleRecord</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.RegimeSet.html">cleverly.interventions.RegimeSet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.Incremental.html">cleverly.interventions.Incremental</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.IPSISet.html">cleverly.interventions.IPSISet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.Shift.html">cleverly.interventions.Shift</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.Scale.html">cleverly.interventions.Scale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.Piecewise.html">cleverly.interventions.Piecewise</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.Piece.html">cleverly.interventions.Piece</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.ModifiedPolicy.html">cleverly.interventions.ModifiedPolicy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.Randomizer.html">cleverly.interventions.Randomizer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.RiskRatioTilt.html">cleverly.interventions.RiskRatioTilt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.PolicySet.html">cleverly.interventions.PolicySet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.SupportReport.html">cleverly.interventions.SupportReport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.RegimeSupport.html">cleverly.interventions.RegimeSupport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.IncrementalSupport.html">cleverly.interventions.IncrementalSupport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.PolicySupport.html">cleverly.interventions.PolicySupport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.check_support.html">cleverly.interventions.check_support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.check_incremental_support.html">cleverly.interventions.check_incremental_support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.interventions.check_policy_support.html">cleverly.interventions.check_policy_support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.assessment.SensitivityFacade.html">cleverly.assessment.SensitivityFacade</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.PositivityReport.html">cleverly.sensitivity.PositivityReport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.SensitivityBounds.html">cleverly.sensitivity.SensitivityBounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.SensitivityElements.html">cleverly.sensitivity.SensitivityElements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.BenchmarkResult.html">cleverly.sensitivity.BenchmarkResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.ConfounderStrengthGrid.html">cleverly.sensitivity.ConfounderStrengthGrid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.ObservedConfounderCalibration.html">cleverly.sensitivity.ObservedConfounderCalibration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.SimulatedConfoundingCell.html">cleverly.sensitivity.SimulatedConfoundingCell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.SimulatedConfoundingResult.html">cleverly.sensitivity.SimulatedConfoundingResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.EValue.html">cleverly.sensitivity.EValue</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.positivity_report.html">cleverly.sensitivity.positivity_report</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.truncation_curve.html">cleverly.sensitivity.truncation_curve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.omitted_variable_bounds.html">cleverly.sensitivity.omitted_variable_bounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.robustness_value.html">cleverly.sensitivity.robustness_value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.benchmark.html">cleverly.sensitivity.benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.evalue.evalue.html">cleverly.sensitivity.evalue.evalue</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.missingness_tilt.html">cleverly.sensitivity.missingness_tilt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.tipping_gamma.html">cleverly.sensitivity.tipping_gamma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.sensitivity.simulated_confounding.html">cleverly.sensitivity.simulated_confounding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.assessment.DiagnosticsFacade.html">cleverly.assessment.DiagnosticsFacade</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.ScoreCheck.html">cleverly.validation.ScoreCheck</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.ScoreCheckRow.html">cleverly.validation.ScoreCheckRow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.NuisanceDiagnostics.html">cleverly.validation.NuisanceDiagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.NuisanceModelReport.html">cleverly.validation.NuisanceModelReport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.RepeatSpreadRow.html">cleverly.validation.RepeatSpreadRow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.GaussianNoise.html">cleverly.validation.GaussianNoise</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.GaussianIndependentOutcome.html">cleverly.validation.GaussianIndependentOutcome</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.GaussianAdjustmentOutcome.html">cleverly.validation.GaussianAdjustmentOutcome</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.RelativeGaussianNoise.html">cleverly.validation.RelativeGaussianNoise</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.BootstrapMeasurementError.html">cleverly.validation.BootstrapMeasurementError</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.EmpiricalInclusionRule.html">cleverly.validation.EmpiricalInclusionRule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.EmpiricalRefitRecord.html">cleverly.validation.EmpiricalRefitRecord</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.RefutationTest.html">cleverly.validation.RefutationTest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.RefutationResult.html">cleverly.validation.RefutationResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.CoverageStudy.html">cleverly.validation.CoverageStudy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.StudyResult.html">cleverly.validation.StudyResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.ReplicationRecord.html">cleverly.validation.ReplicationRecord</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.ReplicationFailure.html">cleverly.validation.ReplicationFailure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.ReplicationCheckpoint.html">cleverly.validation.ReplicationCheckpoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.DirectoryCheckpoint.html">cleverly.validation.DirectoryCheckpoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.score_check.html">cleverly.validation.score_check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.nuisance_diagnostics.html">cleverly.validation.nuisance_diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.validation.refute.html">cleverly.validation.refute</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.inference.BootstrapResult.html">cleverly.inference.BootstrapResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.inference.SimultaneousBands.html">cleverly.inference.SimultaneousBands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.inference.delta_method.html">cleverly.inference.delta_method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.inference.influence_covariance.html">cleverly.inference.influence_covariance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.inference.influence_variance.html">cleverly.inference.influence_variance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.inference.multiplier_critical_value.html">cleverly.inference.multiplier_critical_value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.inference.simultaneous_bands.html">cleverly.inference.simultaneous_bands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.inference.run_bootstrap.html">cleverly.inference.run_bootstrap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.available.html">cleverly.datasets.available</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_linear_ate.html">cleverly.datasets.make_linear_ate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_nonlinear_ate.html">cleverly.datasets.make_nonlinear_ate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_nonlinear_bounded.html">cleverly.datasets.make_nonlinear_bounded</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_binary_outcome.html">cleverly.datasets.make_binary_outcome</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_multi_arm.html">cleverly.datasets.make_multi_arm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_heterogeneous.html">cleverly.datasets.make_heterogeneous</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_instrument.html">cleverly.datasets.make_instrument</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_shift_dose.html">cleverly.datasets.make_shift_dose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_missing_outcome.html">cleverly.datasets.make_missing_outcome</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_missing_outcome_binary.html">cleverly.datasets.make_missing_outcome_binary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_cde.html">cleverly.datasets.make_cde</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_clustered.html">cleverly.datasets.make_clustered</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_biased_sample.html">cleverly.datasets.make_biased_sample</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_weak_overlap.html">cleverly.datasets.make_weak_overlap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_longitudinal.html">cleverly.datasets.make_longitudinal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_longitudinal_survival.html">cleverly.datasets.make_longitudinal_survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_longitudinal_competing.html">cleverly.datasets.make_longitudinal_competing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_longitudinal_weighted.html">cleverly.datasets.make_longitudinal_weighted</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.make_point_survival.html">cleverly.datasets.make_point_survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.point_survival_truth.html">cleverly.datasets.point_survival_truth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.navigation_data.html">cleverly.datasets.navigation_data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.navigation_protocol.html">cleverly.datasets.navigation_protocol</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cleverly.datasets.longitudinal_navigation_protocol.html">cleverly.datasets.longitudinal_navigation_protocol</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Python API</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../object-index.html" class="nav-link">Object index</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">cleverly.fluctuation.Fluctuation</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="cleverly-fluctuation-fluctuation">
+<h1>cleverly.fluctuation.Fluctuation<a class="headerlink" href="#cleverly-fluctuation-fluctuation" title="Link to this heading">#</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="cleverly.fluctuation.Fluctuation">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cleverly.fluctuation.</span></span><span class="sig-name descname"><span class="pre">Fluctuation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">epsilon</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">targeted</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">InitialFit</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">score</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">converged</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_iter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'iterative'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'one_step'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'linear'</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">carried</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">InitialFit</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">score_scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">folds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="cleverly.fluctuation.FoldFluctuation.html#cleverly.fluctuation.FoldFluctuation" title="cleverly.fluctuation.iterative.FoldFluctuation"><span class="pre">FoldFluctuation</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">score_initial</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_solver_calls</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">failure</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'singular_hessian'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'line_search_exhausted'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'nonfinite_step'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'separation_suspected'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'bounds_pinned'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'max_iter_reached'</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hessian_condition</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">nan</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon_std_error</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loglik</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">nan</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mechanism</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">projection</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reduction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">absolute_score_weights</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stratified</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#cleverly.fluctuation.Fluctuation" title="cleverly.fluctuation.iterative.Fluctuation"><span class="pre">Fluctuation</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/cleverly/fluctuation/iterative.html#Fluctuation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cleverly.fluctuation.Fluctuation" title="Link to this definition">#</a></dt>
+<dd><p>The result of a targeting step.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>epsilon</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ndarray</span></code></span></dt><dd><p>Fitted fluctuation coefficients, one per clever-covariate column.</p>
+</dd>
+<dt><strong>targeted</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">InitialFit</span></code></span></dt><dd><p>Targeted predictions at the observed treatment, and at <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">=</span> <span class="pre">1</span></code> / <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">=</span> <span class="pre">0</span></code>.</p>
+</dd>
+<dt><strong>score</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ndarray</span></code></span></dt><dd><p>Mean of <code class="docutils literal notranslate"><span class="pre">w</span> <span class="pre">*</span> <span class="pre">h</span> <span class="pre">*</span> <span class="pre">(Y</span> <span class="pre">-</span> <span class="pre">Q*)</span></code> per column – the estimating equation the
+targeting step is meant to zero out.  Reported rather than asserted so
+<code class="xref py py-mod docutils literal notranslate"><span class="pre">cleverly.validation.score</span></code> can check it against the standard error.</p>
+</dd>
+<dt><strong>converged</strong><span class="classifier"><span class="xref std std-ref">bool</span></span></dt><dd><p>Whether the <em>relative</em> score norm reached <code class="docutils literal notranslate"><span class="pre">tol</span></code>.</p>
+</dd>
+<dt><strong>n_iter</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">python:int</span></code></span></dt><dd><p>Outer iterations of the solver: Newton steps for <code class="docutils literal notranslate"><span class="pre">&quot;iterative&quot;</span></code>, walk steps
+for <code class="docutils literal notranslate"><span class="pre">&quot;one_step&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">1</span></code> for <code class="docutils literal notranslate"><span class="pre">&quot;linear&quot;</span></code>.</p>
+</dd>
+<dt><strong>trace</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">python:tuple</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <code class="xref py py-class docutils literal notranslate"><span class="pre">python:float</span></code></span></dt><dd><p>Relative score norm through one solve.  <code class="docutils literal notranslate"><span class="pre">trace[0]</span></code> is always the score at
+<code class="docutils literal notranslate"><span class="pre">epsilon</span> <span class="pre">=</span> <span class="pre">0</span></code>, whichever solver ran.  Empty when this object aggregates several
+independent fold solves; their complete trajectories are in <code class="docutils literal notranslate"><span class="pre">folds</span></code>.</p>
+</dd>
+<dt><strong>method</strong><span class="classifier">{“iterative”, “one_step”, “linear”}</span></dt><dd><p>Which solver produced this step.</p>
+</dd>
+<dt><strong>names</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">python:tuple</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <code class="xref py py-class docutils literal notranslate"><span class="pre">python:str</span></code></span></dt><dd><p>Name of each clever-covariate column, in the order <code class="docutils literal notranslate"><span class="pre">epsilon</span></code> reports them.</p>
+</dd>
+<dt><strong>carried</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">python:tuple</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">InitialFit</span></code></span></dt><dd><p>Further initial fits moved along the <strong>same</strong> submodel by the <strong>same</strong> steps, in
+the order they were passed as <code class="docutils literal notranslate"><span class="pre">carry</span></code>.  Empty on every fit that did not ask for
+one, which is every fit but a
+<code class="xref py py-class docutils literal notranslate"><span class="pre">DRTMLE</span></code> with <code class="docutils literal notranslate"><span class="pre">reduced_crossfit=&quot;nested&quot;</span></code>.</p>
+<p>It exists because a step sequence cannot be reconstructed from its endpoint.  The
+solve applies <code class="xref py py-func docutils literal notranslate"><span class="pre">apply_logistic()</span></code> once per Newton step and shrinks after each,
+so a caller holding <code class="docutils literal notranslate"><span class="pre">(initial,</span> <span class="pre">epsilon)</span></code> recovers <code class="docutils literal notranslate"><span class="pre">targeted</span></code> only when no
+intermediate iterate touched the shrinkage bound – and the fits that reach it are
+exactly the weak-overlap ones a reference construction is compared on.  Carrying the
+arrays <em>through</em> the solver is the only way to move them by the transformation that
+was actually applied rather than by one that usually equals it.</p>
+</dd>
+<dt><strong>score_scale</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ndarray</span></code> or <code class="xref py py-data docutils literal notranslate"><span class="pre">python:None</span></code></span></dt><dd><p>Per-column <code class="docutils literal notranslate"><span class="pre">mean(|w</span> <span class="pre">*</span> <span class="pre">h|)</span></code>, the largest the score could possibly be given
+that the residual is bounded by one on the <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code> outcome scale.  Dividing
+by it turns the score into a dimensionless quantity, which is what makes a
+single default tolerance meaningful across problems whose clever covariates
+differ by orders of magnitude.</p>
+</dd>
+<dt><strong>folds</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">python:tuple</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <a class="reference internal" href="cleverly.fluctuation.FoldFluctuation.html#cleverly.fluctuation.FoldFluctuation" title="cleverly.fluctuation.FoldFluctuation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FoldFluctuation</span></code></a></span></dt><dd><p>Per-fold detail, populated only by the cross-validated (<code class="docutils literal notranslate"><span class="pre">targeting_scheme=</span>
+<span class="pre">&quot;fold&quot;</span></code>) targeting step and empty otherwise.</p>
+</dd>
+<dt><strong>score_initial</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ndarray</span></code> or <code class="xref py py-data docutils literal notranslate"><span class="pre">python:None</span></code></span></dt><dd><p>The score <em>before</em> targeting.  Reported so the reader can see how far
+the step actually moved: a score that started near zero means the initial fit
+already solved the equation and targeting had nothing to do, which is a
+different situation from one that started large and was driven down.</p>
+</dd>
+<dt><strong>n_solver_calls</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">python:int</span></code></span></dt><dd><p>How many times a solver was invoked – <code class="docutils literal notranslate"><span class="pre">1</span></code> for a pooled fit, and one per
+fold for a fold-targeted one, where <code class="docutils literal notranslate"><span class="pre">n_iter</span></code> is the sum across folds and on
+its own would be indistinguishable from a single long solve.</p>
+</dd>
+<dt><strong>failure</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">python:str</span></code> or <code class="xref py py-data docutils literal notranslate"><span class="pre">python:None</span></code></span></dt><dd><p>Why the step stopped, when it did not converge.  <code class="docutils literal notranslate"><span class="pre">None</span></code> when it converged.</p>
+</dd>
+<dt><strong>hessian_condition</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">python:float</span></code></span></dt><dd><p>Condition number of the last Newton Hessian.  Large means the clever
+covariate columns are nearly collinear and <code class="docutils literal notranslate"><span class="pre">epsilon</span></code> is barely identified.</p>
+</dd>
+<dt><strong>epsilon_std_error</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ndarray</span></code> or <code class="xref py py-data docutils literal notranslate"><span class="pre">python:None</span></code></span></dt><dd><p>Standard errors of the fluctuation coefficients from the inverse Hessian.
+A diagnostic only: the parameter’s inference comes from the influence curve,
+not from <code class="docutils literal notranslate"><span class="pre">epsilon</span></code>.</p>
+</dd>
+<dt><strong>loglik</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">python:float</span></code></span></dt><dd><p>Quasi-log-likelihood at the fitted <code class="docutils literal notranslate"><span class="pre">epsilon</span></code>.  The submodel is fit by
+maximising it, so it must not decrease along the path.</p>
+</dd>
+<dt><strong>mechanism</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">object</span></code> or <code class="xref py py-data docutils literal notranslate"><span class="pre">python:None</span></code></span></dt><dd><p>The treatment-mechanism half of the targeting, for a group whose parameter is
+defined through the mechanism.</p>
+</dd>
+<dt><strong>projection</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">object</span></code> or <code class="xref py py-data docutils literal notranslate"><span class="pre">python:None</span></code></span></dt><dd><p>The working model’s coefficients for an <code class="docutils literal notranslate"><span class="pre">msm</span></code> group whose link makes the
+clever covariate depend on them.</p>
+</dd>
+<dt><strong>reduction</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">object</span></code> or <code class="xref py py-data docutils literal notranslate"><span class="pre">python:None</span></code></span></dt><dd><p>Equation (10)’s fluctuation and the reduced regressions it was solved against,
+for a <code class="xref py py-class docutils literal notranslate"><span class="pre">DRTMLE</span></code> fit.</p>
+</dd>
+<dt><strong>absolute_score_weights</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ndarray</span></code> or <code class="xref py py-data docutils literal notranslate"><span class="pre">python:None</span></code></span></dt><dd><p><code class="docutils literal notranslate"><span class="pre">abs(w_i</span> <span class="pre">*</span> <span class="pre">h_ij)</span></code> on the rows this outcome-score solve used. <code class="docutils literal notranslate"><span class="pre">None</span></code> only on a
+fluctuation built by hand.</p>
+</dd>
+<dt><strong>stratified</strong><span class="classifier"><a class="reference internal" href="#cleverly.fluctuation.Fluctuation" title="cleverly.fluctuation.Fluctuation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Fluctuation</span></code></a> or <code class="xref py py-data docutils literal notranslate"><span class="pre">python:None</span></code></span></dt><dd><p>The stratum fluctuation of an <code class="docutils literal notranslate"><span class="pre">msm</span></code> group with baseline strata whose link makes
+the clever covariate depend on the coefficients.  It solves one score block per
+stratum at that stratum’s coefficients, and the stratum estimates read it.  This
+fluctuation then holds the marginal solve.  <code class="docutils literal notranslate"><span class="pre">None</span></code> for every other fit.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Attributes<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><a class="reference internal" href="#cleverly.fluctuation.Fluctuation.score_norm" title="cleverly.fluctuation.Fluctuation.score_norm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">score_norm</span></code></a><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">python:float</span></code></span></dt><dd><p>Largest absolute score component, in the outcome’s own units.</p>
+</dd>
+<dt><a class="reference internal" href="#cleverly.fluctuation.Fluctuation.relative_score_norm" title="cleverly.fluctuation.Fluctuation.relative_score_norm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">relative_score_norm</span></code></a><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">python:float</span></code></span></dt><dd><p>Largest score component relative to its maximum possible magnitude.</p>
+</dd>
+<dt><a class="reference internal" href="#cleverly.fluctuation.Fluctuation.initial_score_norm" title="cleverly.fluctuation.Fluctuation.initial_score_norm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">initial_score_norm</span></code></a><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">python:float</span></code></span></dt><dd><p>Largest absolute score component before targeting.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="cleverly.fluctuation.FoldFluctuation.html#cleverly.fluctuation.FoldFluctuation" title="cleverly.fluctuation.FoldFluctuation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cleverly.fluctuation.FoldFluctuation</span></code></a></dt><dd><p>One validation fold’s own solve.</p>
+</dd>
+<dt><a class="reference internal" href="cleverly.estimators.TMLEResult.html#cleverly.estimators.TMLEResult" title="cleverly.estimators.TMLEResult"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cleverly.estimators.TMLEResult</span></code></a></dt><dd><p>The fit these are read out of.</p>
+</dd>
+</dl>
+</div>
+</dd></dl>
+
+<section id="methods">
+<h2>Methods<a class="headerlink" href="#methods" title="Link to this heading">#</a></h2>
+<dl class="py method">
+<dt class="sig sig-object py" id="cleverly.fluctuation.Fluctuation.coefficients">
+<span class="sig-prename descclassname"><span class="pre">Fluctuation.</span></span><span class="sig-name descname"><span class="pre">coefficients</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../_modules/cleverly/fluctuation/iterative.html#Fluctuation.coefficients"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cleverly.fluctuation.Fluctuation.coefficients" title="Link to this definition">#</a></dt>
+<dd><p>Return the fitted <code class="docutils literal notranslate"><span class="pre">epsilon</span></code>, keyed by clever-covariate column name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">python:dict</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <code class="xref py py-class docutils literal notranslate"><span class="pre">python:str</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">to</span></code> <code class="xref py py-class docutils literal notranslate"><span class="pre">python:float</span></code></dt><dd><p>One coefficient for each column named in <code class="docutils literal notranslate"><span class="pre">names</span></code>, in that order.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cleverly.fluctuation.Fluctuation.describe_failure">
+<span class="sig-prename descclassname"><span class="pre">Fluctuation.</span></span><span class="sig-name descname"><span class="pre">describe_failure</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../_modules/cleverly/fluctuation/iterative.html#Fluctuation.describe_failure"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cleverly.fluctuation.Fluctuation.describe_failure" title="Link to this definition">#</a></dt>
+<dd><p>One sentence naming the failure and what usually causes it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">python:str</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">&quot;converged&quot;</span></code> when the step converged, and the explanation otherwise.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="attributes">
+<h2>Attributes<a class="headerlink" href="#attributes" title="Link to this heading">#</a></h2>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.fluctuation.Fluctuation.absolute_score_weights">
+<span class="sig-prename descclassname"><span class="pre">Fluctuation.</span></span><span class="sig-name descname"><span class="pre">absolute_score_weights</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#cleverly.fluctuation.Fluctuation.absolute_score_weights" title="Link to this definition">#</a></dt>
+<dd><p>Absolute per-row score weights, <code class="docutils literal notranslate"><span class="pre">abs(w_i</span> <span class="pre">*</span> <span class="pre">h_ij)</span></code>, on exactly the rows used by
+this outcome-score solve.  Stored because stratified, fold-evaluated, fold-targeted,
+linked-MSM, and doubly-robust fits can use a covariate or scoring measure that
+cannot be reconstructed from <code class="docutils literal notranslate"><span class="pre">result.nuisance</span></code>.  <code class="docutils literal notranslate"><span class="pre">None</span></code> only on a fluctuation
+built by hand.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.fluctuation.Fluctuation.carried">
+<span class="sig-prename descclassname"><span class="pre">Fluctuation.</span></span><span class="sig-name descname"><span class="pre">carried</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">InitialFit</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">()</span></em><a class="headerlink" href="#cleverly.fluctuation.Fluctuation.carried" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.fluctuation.Fluctuation.epsilon_std_error">
+<span class="sig-prename descclassname"><span class="pre">Fluctuation.</span></span><span class="sig-name descname"><span class="pre">epsilon_std_error</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#cleverly.fluctuation.Fluctuation.epsilon_std_error" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.fluctuation.Fluctuation.failure">
+<span class="sig-prename descclassname"><span class="pre">Fluctuation.</span></span><span class="sig-name descname"><span class="pre">failure</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'singular_hessian'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'line_search_exhausted'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'nonfinite_step'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'separation_suspected'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'bounds_pinned'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'max_iter_reached'</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#cleverly.fluctuation.Fluctuation.failure" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.fluctuation.Fluctuation.folds">
+<span class="sig-prename descclassname"><span class="pre">Fluctuation.</span></span><span class="sig-name descname"><span class="pre">folds</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="cleverly.fluctuation.FoldFluctuation.html#cleverly.fluctuation.FoldFluctuation" title="cleverly.fluctuation.iterative.FoldFluctuation"><span class="pre">FoldFluctuation</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">()</span></em><a class="headerlink" href="#cleverly.fluctuation.Fluctuation.folds" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.fluctuation.Fluctuation.hessian_condition">
+<span class="sig-prename descclassname"><span class="pre">Fluctuation.</span></span><span class="sig-name descname"><span class="pre">hessian_condition</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">nan</span></em><a class="headerlink" href="#cleverly.fluctuation.Fluctuation.hessian_condition" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.fluctuation.Fluctuation.initial_score_norm">
+<span class="sig-prename descclassname"><span class="pre">Fluctuation.</span></span><span class="sig-name descname"><span class="pre">initial_score_norm</span></span><a class="headerlink" href="#cleverly.fluctuation.Fluctuation.initial_score_norm" title="Link to this definition">#</a></dt>
+<dd><p>Largest absolute score component before targeting.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.fluctuation.Fluctuation.loglik">
+<span class="sig-prename descclassname"><span class="pre">Fluctuation.</span></span><span class="sig-name descname"><span class="pre">loglik</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">nan</span></em><a class="headerlink" href="#cleverly.fluctuation.Fluctuation.loglik" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.fluctuation.Fluctuation.mechanism">
+<span class="sig-prename descclassname"><span class="pre">Fluctuation.</span></span><span class="sig-name descname"><span class="pre">mechanism</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#cleverly.fluctuation.Fluctuation.mechanism" title="Link to this definition">#</a></dt>
+<dd><p>The treatment-mechanism half of the targeting, for a group whose parameter is
+defined through the mechanism (today only <code class="docutils literal notranslate"><span class="pre">ipsi</span></code>); <code class="docutils literal notranslate"><span class="pre">None</span></code> for every other
+group, whose targeting is finished when this fluctuation converges.  Carried
+here rather than on the nuisances so that <code class="docutils literal notranslate"><span class="pre">result.nuisance.propensity</span></code> stays
+the initial cross-fitted mechanism, exactly as <code class="docutils literal notranslate"><span class="pre">outcome</span></code> stays the initial
+regression – see <code class="xref py py-mod docutils literal notranslate"><span class="pre">cleverly.fluctuation.mechanism</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.fluctuation.Fluctuation.n_solver_calls">
+<span class="sig-prename descclassname"><span class="pre">Fluctuation.</span></span><span class="sig-name descname"><span class="pre">n_solver_calls</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em><a class="headerlink" href="#cleverly.fluctuation.Fluctuation.n_solver_calls" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.fluctuation.Fluctuation.projection">
+<span class="sig-prename descclassname"><span class="pre">Fluctuation.</span></span><span class="sig-name descname"><span class="pre">projection</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#cleverly.fluctuation.Fluctuation.projection" title="Link to this definition">#</a></dt>
+<dd><p>The working model’s coefficients and how the alternation that found them went, for
+an <code class="docutils literal notranslate"><span class="pre">msm</span></code> group whose link makes the clever covariate depend on them; <code class="docutils literal notranslate"><span class="pre">None</span></code> for
+the identity link and for every other group.  A sibling of <code class="docutils literal notranslate"><span class="pre">mechanism</span></code> above and
+carried for the same reason – it is the other half of a targeting step that has
+two – but <em>not</em> the same kind of object: the mechanism is a nuisance that was
+tilted, while this is the reported parameter, solved for rather than fluctuated.
+See <code class="xref py py-func docutils literal notranslate"><span class="pre">solve_with_projection()</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.fluctuation.Fluctuation.reduction">
+<span class="sig-prename descclassname"><span class="pre">Fluctuation.</span></span><span class="sig-name descname"><span class="pre">reduction</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#cleverly.fluctuation.Fluctuation.reduction" title="Link to this definition">#</a></dt>
+<dd><p>The extra half of a doubly-robust fit: equation (10)’s fluctuation, the reduced
+regressions it was solved against, and the mechanism tilt of equation (9).  <code class="docutils literal notranslate"><span class="pre">None</span></code>
+for every fit that is not a <code class="xref py py-class docutils literal notranslate"><span class="pre">DRTMLE</span></code>.  A third sibling of the two
+above, carried here for the same reason and with the same consequence – neither the
+targeted mechanism nor the refitted reductions are written back onto the nuisances,
+so <code class="docutils literal notranslate"><span class="pre">result.nuisance</span></code> keeps describing the models that were actually fitted.
+See <code class="xref py py-func docutils literal notranslate"><span class="pre">solve_with_reduction()</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.fluctuation.Fluctuation.relative_score_norm">
+<span class="sig-prename descclassname"><span class="pre">Fluctuation.</span></span><span class="sig-name descname"><span class="pre">relative_score_norm</span></span><a class="headerlink" href="#cleverly.fluctuation.Fluctuation.relative_score_norm" title="Link to this definition">#</a></dt>
+<dd><p>Largest score component relative to its maximum possible magnitude.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.fluctuation.Fluctuation.score_initial">
+<span class="sig-prename descclassname"><span class="pre">Fluctuation.</span></span><span class="sig-name descname"><span class="pre">score_initial</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#cleverly.fluctuation.Fluctuation.score_initial" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.fluctuation.Fluctuation.score_norm">
+<span class="sig-prename descclassname"><span class="pre">Fluctuation.</span></span><span class="sig-name descname"><span class="pre">score_norm</span></span><a class="headerlink" href="#cleverly.fluctuation.Fluctuation.score_norm" title="Link to this definition">#</a></dt>
+<dd><p>Largest absolute score component, in the outcome’s own units.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.fluctuation.Fluctuation.score_scale">
+<span class="sig-prename descclassname"><span class="pre">Fluctuation.</span></span><span class="sig-name descname"><span class="pre">score_scale</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#cleverly.fluctuation.Fluctuation.score_scale" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.fluctuation.Fluctuation.stratified">
+<span class="sig-prename descclassname"><span class="pre">Fluctuation.</span></span><span class="sig-name descname"><span class="pre">stratified</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#cleverly.fluctuation.Fluctuation" title="cleverly.fluctuation.iterative.Fluctuation"><span class="pre">Fluctuation</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#cleverly.fluctuation.Fluctuation.stratified" title="Link to this definition">#</a></dt>
+<dd><p>The stratum half of a linked working model with baseline strata.  The marginal
+coefficients come from this fluctuation, which is the shipped unstratified solve, and
+the stratum coefficients from this nested one, whose covariate holds one block
+<code class="docutils literal notranslate"><span class="pre">I(S</span> <span class="pre">=</span> <span class="pre">s)</span> <span class="pre">H(beta_s)</span> <span class="pre">/</span> <span class="pre">P_n(S</span> <span class="pre">=</span> <span class="pre">s)</span></code> per stratum.  Each stratum block reads its own
+coefficients, so one fluctuation cannot solve both.  <code class="docutils literal notranslate"><span class="pre">None</span></code> for every other fit.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.fluctuation.Fluctuation.epsilon">
+<span class="sig-prename descclassname"><span class="pre">Fluctuation.</span></span><span class="sig-name descname"><span class="pre">epsilon</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#cleverly.fluctuation.Fluctuation.epsilon" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.fluctuation.Fluctuation.targeted">
+<span class="sig-prename descclassname"><span class="pre">Fluctuation.</span></span><span class="sig-name descname"><span class="pre">targeted</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">InitialFit</span></em><a class="headerlink" href="#cleverly.fluctuation.Fluctuation.targeted" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.fluctuation.Fluctuation.score">
+<span class="sig-prename descclassname"><span class="pre">Fluctuation.</span></span><span class="sig-name descname"><span class="pre">score</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#cleverly.fluctuation.Fluctuation.score" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.fluctuation.Fluctuation.converged">
+<span class="sig-prename descclassname"><span class="pre">Fluctuation.</span></span><span class="sig-name descname"><span class="pre">converged</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><a class="headerlink" href="#cleverly.fluctuation.Fluctuation.converged" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.fluctuation.Fluctuation.n_iter">
+<span class="sig-prename descclassname"><span class="pre">Fluctuation.</span></span><span class="sig-name descname"><span class="pre">n_iter</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#cleverly.fluctuation.Fluctuation.n_iter" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.fluctuation.Fluctuation.trace">
+<span class="sig-prename descclassname"><span class="pre">Fluctuation.</span></span><span class="sig-name descname"><span class="pre">trace</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#cleverly.fluctuation.Fluctuation.trace" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.fluctuation.Fluctuation.method">
+<span class="sig-prename descclassname"><span class="pre">Fluctuation.</span></span><span class="sig-name descname"><span class="pre">method</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'iterative'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'one_step'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'linear'</span></span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#cleverly.fluctuation.Fluctuation.method" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cleverly.fluctuation.Fluctuation.names">
+<span class="sig-prename descclassname"><span class="pre">Fluctuation.</span></span><span class="sig-name descname"><span class="pre">names</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#cleverly.fluctuation.Fluctuation.names" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="cleverly.longitudinal.LongitudinalRepeat.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">cleverly.longitudinal.LongitudinalRepeat</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="cleverly.fluctuation.FoldFluctuation.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">cleverly.fluctuation.FoldFluctuation</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.fluctuation.Fluctuation"><code class="docutils literal notranslate"><span class="pre">Fluctuation</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#methods">Methods</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.fluctuation.Fluctuation.coefficients"><code class="docutils literal notranslate"><span class="pre">Fluctuation.coefficients()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.fluctuation.Fluctuation.describe_failure"><code class="docutils literal notranslate"><span class="pre">Fluctuation.describe_failure()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#attributes">Attributes</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.fluctuation.Fluctuation.absolute_score_weights"><code class="docutils literal notranslate"><span class="pre">Fluctuation.absolute_score_weights</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.fluctuation.Fluctuation.carried"><code class="docutils literal notranslate"><span class="pre">Fluctuation.carried</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.fluctuation.Fluctuation.epsilon_std_error"><code class="docutils literal notranslate"><span class="pre">Fluctuation.epsilon_std_error</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.fluctuation.Fluctuation.failure"><code class="docutils literal notranslate"><span class="pre">Fluctuation.failure</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.fluctuation.Fluctuation.folds"><code class="docutils literal notranslate"><span class="pre">Fluctuation.folds</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.fluctuation.Fluctuation.hessian_condition"><code class="docutils literal notranslate"><span class="pre">Fluctuation.hessian_condition</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.fluctuation.Fluctuation.initial_score_norm"><code class="docutils literal notranslate"><span class="pre">Fluctuation.initial_score_norm</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.fluctuation.Fluctuation.loglik"><code class="docutils literal notranslate"><span class="pre">Fluctuation.loglik</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.fluctuation.Fluctuation.mechanism"><code class="docutils literal notranslate"><span class="pre">Fluctuation.mechanism</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.fluctuation.Fluctuation.n_solver_calls"><code class="docutils literal notranslate"><span class="pre">Fluctuation.n_solver_calls</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.fluctuation.Fluctuation.projection"><code class="docutils literal notranslate"><span class="pre">Fluctuation.projection</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.fluctuation.Fluctuation.reduction"><code class="docutils literal notranslate"><span class="pre">Fluctuation.reduction</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.fluctuation.Fluctuation.relative_score_norm"><code class="docutils literal notranslate"><span class="pre">Fluctuation.relative_score_norm</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.fluctuation.Fluctuation.score_initial"><code class="docutils literal notranslate"><span class="pre">Fluctuation.score_initial</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.fluctuation.Fluctuation.score_norm"><code class="docutils literal notranslate"><span class="pre">Fluctuation.score_norm</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.fluctuation.Fluctuation.score_scale"><code class="docutils literal notranslate"><span class="pre">Fluctuation.score_scale</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.fluctuation.Fluctuation.stratified"><code class="docutils literal notranslate"><span class="pre">Fluctuation.stratified</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.fluctuation.Fluctuation.epsilon"><code class="docutils literal notranslate"><span class="pre">Fluctuation.epsilon</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.fluctuation.Fluctuation.targeted"><code class="docutils literal notranslate"><span class="pre">Fluctuation.targeted</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.fluctuation.Fluctuation.score"><code class="docutils literal notranslate"><span class="pre">Fluctuation.score</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.fluctuation.Fluctuation.converged"><code class="docutils literal notranslate"><span class="pre">Fluctuation.converged</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.fluctuation.Fluctuation.n_iter"><code class="docutils literal notranslate"><span class="pre">Fluctuation.n_iter</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.fluctuation.Fluctuation.trace"><code class="docutils literal notranslate"><span class="pre">Fluctuation.trace</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.fluctuation.Fluctuation.method"><code class="docutils literal notranslate"><span class="pre">Fluctuation.method</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleverly.fluctuation.Fluctuation.names"><code class="docutils literal notranslate"><span class="pre">Fluctuation.names</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/esbraun/cleverly-tmle/edit/main/docs/api/generated/cleverly.fluctuation.Fluctuation.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../../_sources/api/generated/cleverly.fluctuation.Fluctuation.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

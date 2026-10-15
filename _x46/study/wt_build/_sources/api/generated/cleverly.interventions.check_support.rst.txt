@@ -1,0 +1,6 @@
+﻿cleverly.interventions.check\_support
+=====================================
+
+.. currentmodule:: cleverly.interventions
+
+.. autofunction:: check_support

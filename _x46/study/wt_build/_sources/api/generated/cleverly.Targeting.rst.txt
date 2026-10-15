@@ -1,0 +1,71 @@
+﻿cleverly.Targeting
+==================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: Targeting
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: Targeting.algorithm
+
+
+
+
+.. autoattribute:: Targeting.fluctuation
+
+
+
+
+.. autoattribute:: Targeting.g_bounds
+
+
+
+
+.. autoattribute:: Targeting.max_iter
+
+
+
+
+.. autoattribute:: Targeting.nuisance_bound
+
+
+
+
+.. autoattribute:: Targeting.q_bounds
+
+
+
+
+.. autoattribute:: Targeting.step_size
+
+
+
+
+.. autoattribute:: Targeting.submodel_alpha
+
+
+
+
+.. autoattribute:: Targeting.target_weights
+
+
+
+
+.. autoattribute:: Targeting.tol
+
+
+

@@ -1,0 +1,6 @@
+﻿cleverly.datasets.make\_heterogeneous
+=====================================
+
+.. currentmodule:: cleverly.datasets
+
+.. autofunction:: make_heterogeneous

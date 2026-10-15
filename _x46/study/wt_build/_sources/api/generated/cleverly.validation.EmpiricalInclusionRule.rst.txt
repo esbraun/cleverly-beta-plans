@@ -1,0 +1,51 @@
+﻿cleverly.validation.EmpiricalInclusionRule
+==========================================
+
+.. currentmodule:: cleverly.validation
+
+.. autoclass:: EmpiricalInclusionRule
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: EmpiricalInclusionRule.evaluate
+
+
+
+
+.. automethod:: EmpiricalInclusionRule.pvalue
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: EmpiricalInclusionRule.alpha
+
+
+
+
+.. autoattribute:: EmpiricalInclusionRule.failure_policy
+
+
+
+
+.. autoattribute:: EmpiricalInclusionRule.minimum_draw_count
+
+
+
+
+.. autoattribute:: EmpiricalInclusionRule.minimum_draws
+
+
+

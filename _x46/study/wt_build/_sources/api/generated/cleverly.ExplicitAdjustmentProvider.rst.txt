@@ -1,0 +1,31 @@
+﻿cleverly.ExplicitAdjustmentProvider
+===================================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: ExplicitAdjustmentProvider
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: ExplicitAdjustmentProvider.identify
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: ExplicitAdjustmentProvider.name
+
+
+

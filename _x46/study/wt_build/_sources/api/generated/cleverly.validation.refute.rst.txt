@@ -1,0 +1,6 @@
+﻿cleverly.validation.refute
+==========================
+
+.. currentmodule:: cleverly.validation
+
+.. autofunction:: refute

@@ -1,0 +1,31 @@
+﻿cleverly.longitudinal.NodeRule
+==============================
+
+.. currentmodule:: cleverly.longitudinal
+
+.. autoclass:: NodeRule
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: NodeRule.rule
+
+
+
+
+.. autoattribute:: NodeRule.time
+
+
+

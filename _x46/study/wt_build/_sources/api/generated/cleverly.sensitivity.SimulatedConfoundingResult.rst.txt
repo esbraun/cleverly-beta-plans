@@ -1,0 +1,186 @@
+﻿cleverly.sensitivity.SimulatedConfoundingResult
+===============================================
+
+.. currentmodule:: cleverly.sensitivity
+
+.. autoclass:: SimulatedConfoundingResult
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: SimulatedConfoundingResult.calibration_frame
+
+
+
+
+.. automethod:: SimulatedConfoundingResult.population_lines
+
+
+
+
+.. automethod:: SimulatedConfoundingResult.summary
+
+
+
+
+.. automethod:: SimulatedConfoundingResult.to_frame
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.association_population
+
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.backend
+
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.calibration_population
+
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.complete
+
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.conditioning_arm
+
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.failures
+
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.known_mechanism_carried
+
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.population
+
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.refit_population
+
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.strata_names
+
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.stratum
+
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.successful_cells
+
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.target_measure
+
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.estimand
+
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.original_estimate
+
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.movement_scale
+
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.grid
+
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.cells
+
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.calibrations
+
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.root_seed
+
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.latent_seed
+
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.refit_seed
+
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.n_repeats
+
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.repeat_aggregation
+
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.treatment_family
+
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.outcome_family
+
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.treatment_law
+
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.outcome_law
+
+
+
+
+.. autoattribute:: SimulatedConfoundingResult.weight_report
+
+
+

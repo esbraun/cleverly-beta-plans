@@ -1,0 +1,1378 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Architecture invariants &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="_static/documentation_options.js?v=360bc84d"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=e3c9e563"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'architecture-invariants';</script>
+    <script src="_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/architecture-invariants.html" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Fast tests and validation studies" href="development/testing-strategy.html" />
+    <link rel="prev" title="Roadmap" href="roadmap.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="development/contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development/pull-requests.html">Pull requests</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="development/releases.html">Releases</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="development/release-notes-0.1.3.html">cleverly 0.1.3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="development/release-notes-0.1.2.html">cleverly 0.1.2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="development/example-notebooks.html">Example notebooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development/release-notes-template.html">Release notes template</a></li>
+<li class="toctree-l1"><a class="reference internal" href="roadmap.html">Roadmap</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Architecture invariants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development/testing-strategy.html">Fast tests and validation studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development/method-benchmarking.html">Method benchmarking strategy</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="development/index.html" class="nav-link">Development reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Architecture invariants</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="architecture-invariants">
+<h1>Architecture invariants<a class="headerlink" href="#architecture-invariants" title="Link to this heading">#</a></h1>
+<p>These are stable constraints and standing decisions that are easy to violate across module
+boundaries and are not fully recoverable from any one implementation. The current architecture
+remains provisional, and none of these is permanent: each holds until its stated <strong>reconsider
+when</strong> condition is met, and a change to one must be intentional, documented, and backed by
+evidence. When a condition is met, update the implementation, its independent evidence, and this
+document in the same change. Superseded rationale belongs in Git history.</p>
+<section id="validation-and-evidence">
+<h2>Validation and evidence<a class="headerlink" href="#validation-and-evidence" title="Link to this heading">#</a></h2>
+<p>Validate each derivation independently. A comparison against a canonical implementation is
+acceptance evidence for the numerical and repeated-sampling claims it covers.
+<a class="reference internal" href="roadmap.html#rm42-acceptance-status-and-refusal-reasons"><span class="std std-ref">RM42</span></a> part (e) adds the comparator-backed
+label to those claims on the evidence pages.</p>
+<p>A comparison does not replace an independent check of a changed term. Implementations descended
+from one source share transcription errors. Derivative, exact-law, remainder, mutation, and score
+checks fail against distinct error classes. So each changed mathematical term keeps its
+independent check, whether or not a comparison covers it.</p>
+<p>The <a class="reference internal" href="technical-reference/evidence.html"><span class="std std-doc">evidence manifest</span></a> records which instrument covers which
+estimand, in both directions. The <code class="docutils literal notranslate"><span class="pre">LTMLE</span></code> fixture is an example of a comparison that reaches a
+blind spot. It pins cumulative-bound placement and a nonzero finite-sample targeting path that
+exact laws at <code class="docutils literal notranslate"><span class="pre">epsilon=0</span></code> cannot see. <em>Reconsider when</em> the project owner changes the acceptance
+policy in <a class="reference internal" href="#theory-and-comparators">Theory and comparators</a>.</p>
+<p>Keep feature selection separate from statistical certification. Evaluating a configuration on the
+draws that selected it makes the reported result selection-dependent, so a study that selects must
+certify on draws that did not do the selecting. <em>Reconsider when</em> a study performs no
+data-dependent selection, or uses disjoint selection and certification cohorts.</p>
+<section id="theory-and-comparators">
+<h3>Theory and comparators<a class="headerlink" href="#theory-and-comparators" title="Link to this heading">#</a></h3>
+<p>This rule is the repository standard for every method, extension, validation study, and release
+decision. Other documents link here. Assess theory and comparator
+availability separately.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>question</p></th>
+<th class="head"><p>rule</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>No comparator exists, exact or related</p></td>
+<td><p>This does not block implementation, study registration, or release. Use established theory or a documented natural extension, and validate each supported claim independently</p></td>
+</tr>
+<tr class="row-odd"><td><p>A comparator exists</p></td>
+<td><p>Use it where it is informative. Its agreement is acceptance evidence for the claims it covers. Label each such claim as comparator-backed, and state what the comparison establishes and what differences remain. Each changed term keeps its independent check</p></td>
+</tr>
+<tr class="row-even"><td><p>Fundamental theory is missing</p></td>
+<td><p>This blocks the affected claim when the gap needs a new identification, regularity, or asymptotic argument. Scope the block to that method, configuration, or inference claim</p></td>
+</tr>
+<tr class="row-odd"><td><p>A comparator and missing theory</p></td>
+<td><p>A comparator cannot replace missing fundamental theory. The absence of a comparator does not create a theoretical gap</p></td>
+</tr>
+<tr class="row-even"><td><p>A planned comparator study has not run</p></td>
+<td><p>This does not block a merge or a release when the method’s Python studies pass with their expected properties. Label the evidence “comparator runs pending” beside its property evidence. When the comparator runs, register its results and act on its findings</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A study without a comparator records that absence and names the independent evidence that replaces
+it. Do not invent a reference implementation, and do not claim parity to fill an evidence table.
+The independent evidence still checks the target, each changed mathematical term, and each claimed
+statistical property. The <a class="reference internal" href="roadmap.html#eligibility"><span class="std std-ref">roadmap’s eligibility rules</span></a> apply this
+standard to method entry. <em>Reconsider when</em> the project owner changes the acceptance policy.</p>
+</section>
+</section>
+<section id="dataframes-and-labels">
+<h2>Dataframes and labels<a class="headerlink" href="#dataframes-and-labels" title="Link to this heading">#</a></h2>
+<p>User-facing frames go through narwhals and results return in the caller’s dataframe library. Keep
+backend names, not whole input frames, in data and report objects so results remain serializable
+and do not pin input memory. Cast numeric roles through narwhals before conversion; preserve the
+treatment’s logical type until treatment encoding. Detect null labels through the logical column
+type, never by branching on pandas or polars.</p>
+<p>Per-arm arrays are keyed by treatment level. Use shared arm-mapping helpers and carry original arm
+labels into parameter names, tables, and errors. Do not parse user-visible names to recover arms;
+compose the known names forward and retain a structured index.</p>
+<p>The binary path is a bit-for-bit regression surface for generalized treatment support. A
+multi-arm change must leave binary results unchanged unless a documented compatibility change is
+intended.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">K</span></code>-level arm enters a design matrix as <code class="docutils literal notranslate"><span class="pre">K</span> <span class="pre">-</span> <span class="pre">1</span></code> drop-first indicators, through the shared
+<code class="docutils literal notranslate"><span class="pre">data.validate.arm_indicators</span></code>. At <code class="docutils literal notranslate"><span class="pre">K</span> <span class="pre">=</span> <span class="pre">2</span></code> that rule is the single 0/1 code column itself, which is
+what delivers the bit-for-bit guarantee above rather than a separate compatibility branch. Both
+<code class="docutils literal notranslate"><span class="pre">CausalData.treatment_block</span></code> and <code class="docutils literal notranslate"><span class="pre">LongitudinalData.history_design</span></code> call it, so a design that
+conditions on an arm is coded the same way wherever it is built, and a longitudinal node’s block is
+sized by <em>that node’s</em> level count rather than by a panel-wide one. One ordinal column is not an
+acceptable simplification: it constrains any learner linear in its design to an ordered response in
+the arm, which is a restriction on <code class="docutils literal notranslate"><span class="pre">Q</span></code> or on <code class="docutils literal notranslate"><span class="pre">g</span></code> that the estimand does not ask for. <em>Reconsider
+when</em> an estimand is added whose treatment is genuinely ordered and whose derivation uses that
+ordering. An ordinal coding would then be a modelling choice to declare, not a default to inherit.
+Note that no exact-law test can see this choice, since a saturated learner partitions by distinct
+design row and the two encodings are a bijection; the witness is
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_sequential_design.py::TestAThreeLevelArmEntersAsIndicators</span></code>, a <code class="docutils literal notranslate"><span class="pre">glm</span></code> mechanism on a
+non-monotone truth.</p>
+<p>Internal tabular arithmetic stays in NumPy. The dataframe boundary is a negligible share of a fit,
+supported learners consume NumPy arrays, and the public dataframe contract is already isolated
+through narwhals, so a columnar engine has no share here to win. <em>Reconsider when</em> a supported
+workload becomes dominated by joins, grouping, IO, or conversion rather than estimation.</p>
+</section>
+<section id="public-causal-workflow">
+<h2>Public causal workflow<a class="headerlink" href="#public-causal-workflow" title="Link to this heading">#</a></h2>
+<p>The beginner-facing computational path is <code class="docutils literal notranslate"><span class="pre">CausalStudy</span> <span class="pre">-&gt;</span> <span class="pre">identify</span> <span class="pre">-&gt;</span> <span class="pre">estimate</span></code>. <code class="docutils literal notranslate"><span class="pre">StudyProtocol</span></code>
+owns the study context and assumption rationale. A design owns observed column roles. A typed
+estimand owns the mathematical contrast and intervention metadata.</p>
+<p>An <code class="docutils literal notranslate"><span class="pre">IdentifiedEffect</span></code> owns the observed-data functional and assumptions. A typed method owns
+learning and runtime configuration.
+The protocol can describe strategies in study language, but it cannot override another object’s
+contract. Do not reintroduce root engine constructors or a parallel string-driven convenience path.</p>
+<p>One public question must normalize to one evidenced engine request. <em>Reconsider when</em> a distinct
+audience has a workflow that cannot use these contracts without losing information. The
+alternative must still converge to the same structured identification and result records.</p>
+<p>An estimation method is named, never selected from the data. <code class="docutils literal notranslate"><span class="pre">estimate(method=...)</span></code> carries a
+fixed default preset, which is a declaration rather than a choice. What is excluded is picking an
+estimator by scanning <code class="docutils literal notranslate"><span class="pre">available_methods()</span></code>, or by comparing fits on the rows being estimated. The
+temptation grows with the catalog. <code class="docutils literal notranslate"><span class="pre">riesz_tmle</span></code> and <code class="docutils literal notranslate"><span class="pre">ep</span></code> already appear there as
+unavailable-with-reason, so a “use the best available method” convenience is one short function
+away. It would report an interval whose post-selection coverage nothing certified and for which no
+selection contribution, common-influence-curve reduction, or stable-oracle reduction had been
+derived. <em>Reconsider when</em> a published selector supplies selection-aware inference and certifies
+on draws that did not do the selecting.</p>
+<p>Identification is complete before nuisance fitting. Unsupported estimand/design/provider/method
+combinations fail at that boundary with a capability reason; a placeholder may not produce an
+estimate for graph, Riesz, EP, front-door, IV, mediation, or transport behavior that has not been
+implemented and evidenced. <em>Reconsider when</em> the corresponding work package supplies its
+functional, method artifacts, persistence, and independent evidence.</p>
+<p>A design and a prepared data container must agree on every role before either is used. Both
+<code class="docutils literal notranslate"><span class="pre">CausalStudy</span></code> and the containers accept the same roles, and neither module alone can see a
+disagreement: the container holds arrays that no longer name their source, while the design is
+what <code class="docutils literal notranslate"><span class="pre">IdentifiedEffect.functional</span></code> records, <code class="docutils literal notranslate"><span class="pre">summary()</span></code> prints, and persistence writes. Adopting
+a container without reconciling it therefore reports an adjustment set no estimate came from,
+and saves it. <em>Reconsider when</em> a container carries its own identification record, so the design
+has nothing left to contradict.</p>
+<p>Reported inference always belongs to the reported subset.
+<a class="reference internal" href="technical-reference/inference.html#reporting-a-subset-of-a-family"><span class="std std-ref">Reporting a subset of a family</span></a>
+states the rule and what is recomputed. The decision recorded here is that the public layer
+recomputes rather than reusing the wider family’s critical value. <em>Reconsider when</em> an engine can
+be asked for the narrowed family directly, and the public layer stops selecting after the fact.</p>
+<p>A point-treatment estimator stamps the inference status in <code class="docutils literal notranslate"><span class="pre">TMLE._retarget_detailed</span></code>, from its
+<code class="docutils literal notranslate"><span class="pre">_inference_status(data)</span></code> hook. The hook reads the estimator configuration and the prepared
+<code class="docutils literal notranslate"><span class="pre">CausalData</span></code>, and nothing fitted. The status can be determined before learner runs, though
+<code class="docutils literal notranslate"><span class="pre">_retarget_detailed</span></code> stamps estimates after nuisance fitting.
+<code class="docutils literal notranslate"><span class="pre">fit</span></code>, <code class="docutils literal notranslate"><span class="pre">retarget</span></code>, and each sensitivity sweep get their estimates from that method, so no sweep
+builds an interval that the fit refuses. The same method stamps both fold-level reports, and
+<code class="docutils literal notranslate"><span class="pre">CVTargeting.inference</span></code> reads the status from those reports rather than store it.</p>
+<p>The longitudinal estimator decides its fit status in <code class="docutils literal notranslate"><span class="pre">_inference_status(data,</span> <span class="pre">folds)</span></code>, in
+<code class="docutils literal notranslate"><span class="pre">cleverly.longitudinal.estimator</span></code>. That function calls <code class="docutils literal notranslate"><span class="pre">cluster_inference_status</span></code> on the prepared
+cluster labels and weights, and it reads nothing fitted. <code class="docutils literal notranslate"><span class="pre">LTMLE.fit</span></code> and the truncation-curve
+replay <code class="docutils literal notranslate"><span class="pre">_refit_bound</span></code> pass the fit status to <code class="docutils literal notranslate"><span class="pre">_estimates</span></code> and <code class="docutils literal notranslate"><span class="pre">_msm_estimates</span></code>. Those two builders
+stamp it on each estimate. The replay must equal the fit field for field, so a stamp in <code class="docutils literal notranslate"><span class="pre">fit</span></code>
+alone would make <code class="docutils literal notranslate"><span class="pre">truncation_curve()</span></code> refuse.</p>
+<p>A parameter status sits beside the fit status. <code class="docutils literal notranslate"><span class="pre">PARAMETER_STATUSES</span></code> in
+<code class="docutils literal notranslate"><span class="pre">src/cleverly/_inference_status.py</span></code> names the statuses that one parameter takes, and today it
+holds <code class="docutils literal notranslate"><span class="pre">constant_node_plugin</span></code> only. <code class="docutils literal notranslate"><span class="pre">_estimates</span></code> stamps it through <code class="docutils literal notranslate"><span class="pre">_parameter_status</span></code>, in the fit
+and in <code class="docutils literal notranslate"><span class="pre">_refit_bound</span></code> alike. <code class="docutils literal notranslate"><span class="pre">_parameter_status</span></code> reads one fitted quantity, <code class="docutils literal notranslate"><span class="pre">constant_nodes(fit)</span></code>:
+the nodes whose regression read a constant 0 or 1 over the whole sample. A level takes the status
+when its own fit has such a node, and a contrast when its fit or its reference fit has one. A fit
+status that withholds inference comes first in <code class="docutils literal notranslate"><span class="pre">NON_INFERENTIAL</span></code>, so it stays.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>path</p></th>
+<th class="head"><p>status it sets</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">smooth_contrast</span></code></p></td>
+<td><p>the status of its inputs, through <code class="docutils literal notranslate"><span class="pre">inference_status</span></code>. A mix of two fit statuses raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>. A mix of a fit status and a parameter status takes the earlier one in <code class="docutils literal notranslate"><span class="pre">NON_INFERENTIAL</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">median_estimates</span></code></p></td>
+<td><p>the status of its repeats. Any mix raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>, a parameter status included, because a median would report one draw’s refusal under another draw’s name</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">variable_importance</span></code></p></td>
+<td><p>none. It raises the fold-policy refusal first. On each candidate’s prepared data it raises the outcome-scale refusal, then asks the hook. It refuses before the first fit. A cross-fitted run of a continuous outcome with no <code class="docutils literal notranslate"><span class="pre">q_bounds</span></code> meets the scale refusal first in two cases. With <code class="docutils literal notranslate"><span class="pre">delta=</span></code>, its fit would raise the arm-indexed refusal first. With a <code class="docutils literal notranslate"><span class="pre">CTMLE</span></code> template, the hook would give its collaborative status</p></td>
+</tr>
+<tr class="row-odd"><td><p>a longitudinal estimator</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cluster_inference_status</span></code> on the prepared cluster labels and weights. The fit and the truncation-curve replay pass it through <code class="docutils literal notranslate"><span class="pre">_estimates</span></code> and <code class="docutils literal notranslate"><span class="pre">_msm_estimates</span></code> to each <code class="docutils literal notranslate"><span class="pre">make_estimate</span></code> call. The replay computes the status again from the data and folds of each draw, so the replay of each draw at the fitted bound equals that draw in every field that <code class="docutils literal notranslate"><span class="pre">_fitted_replay_matches</span></code> compares</p></td>
+</tr>
+<tr class="row-even"><td><p>a longitudinal parameter</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">_parameter_status</span></code> in <code class="docutils literal notranslate"><span class="pre">_estimates</span></code>: <code class="docutils literal notranslate"><span class="pre">constant_node_plugin</span></code> when <code class="docutils literal notranslate"><span class="pre">constant_nodes</span></code> of its fit, or of its reference fit for a contrast, is not empty. <code class="docutils literal notranslate"><span class="pre">_msm_estimates</span></code> never meets it, because <code class="docutils literal notranslate"><span class="pre">msm=</span></code> refuses a constant cell in the backward pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>a longitudinal parameter under <code class="docutils literal notranslate"><span class="pre">repeats</span></code> above 1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">with_precedent_status</span></code> over the draws, then <code class="docutils literal notranslate"><span class="pre">median_estimates</span></code>. Each draw’s estimate of a name takes <code class="docutils literal notranslate"><span class="pre">precedent_status</span></code> of that name’s draws, so a <code class="docutils literal notranslate"><span class="pre">constant_node_plugin</span></code> in one draw reaches the report. <code class="docutils literal notranslate"><span class="pre">median_derived</span></code>, <code class="docutils literal notranslate"><span class="pre">median_covariance</span></code> and <code class="docutils literal notranslate"><span class="pre">median_bands</span></code> apply the same stamp before they combine draws. <code class="docutils literal notranslate"><span class="pre">result.repeats[r].estimates</span></code> keep their own statuses</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">incidence_total()</span></code></p></td>
+<td><p>each total’s own status, through <code class="docutils literal notranslate"><span class="pre">inference_status</span></code> over the incidences it sums</p></td>
+</tr>
+<tr class="row-odd"><td><p>a band</p></td>
+<td><p>none. <code class="docutils literal notranslate"><span class="pre">LTMLE._bands</span></code> and <code class="docutils literal notranslate"><span class="pre">CausalStudy</span></code>’s <code class="docutils literal notranslate"><span class="pre">_narrow_bands</span></code> build the band over the estimates that supply inference, and below two of them they build none. Under <code class="docutils literal notranslate"><span class="pre">repeats</span></code> above 1 both use <code class="docutils literal notranslate"><span class="pre">median_bands</span></code>, which stamps each draw with the precedent status first</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The same stamp sets the Student <span class="math notranslate nohighlight">\(t\)</span> reference of a clustered fit. A builder records the rows an
+estimate reads, and not its degrees of freedom: <code class="docutils literal notranslate"><span class="pre">_stratum_estimates</span></code> returns the stratum code of
+each stratum estimate. <code class="docutils literal notranslate"><span class="pre">stamp_inference</span></code> turns that record into <code class="docutils literal notranslate"><span class="pre">reference_df</span></code>, and it does so
+only when the fit’s status supplies inference. A fit at <code class="docutils literal notranslate"><span class="pre">&quot;few_cluster_plugin&quot;</span></code> therefore keeps
+<code class="docutils literal notranslate"><span class="pre">reference_df=None</span></code> on every estimate, and no stratum count below the floor reaches
+<code class="docutils literal notranslate"><span class="pre">cluster_reference_df</span></code>.</p>
+<p>A derived estimate takes the smallest <code class="docutils literal notranslate"><span class="pre">reference_df</span></code> of its inputs at its own <code class="docutils literal notranslate"><span class="pre">make_estimate</span></code>
+call. Every interval, p-value and sensitivity limit reads the reference
+through <code class="docutils literal notranslate"><span class="pre">wald_ci</span></code>, <code class="docutils literal notranslate"><span class="pre">wald_statistic</span></code>, <code class="docutils literal notranslate"><span class="pre">reference_quantile</span></code> or <code class="docutils literal notranslate"><span class="pre">one_sided_quantile</span></code> in
+<code class="docutils literal notranslate"><span class="pre">cleverly.inference.delta</span></code>, and <code class="docutils literal notranslate"><span class="pre">tests/unit/test_few_cluster_reference.py</span></code> scans the package for
+a second normal quantile. A future fold-evaluated report with baseline strata must carry each
+stratum’s row set into <code class="docutils literal notranslate"><span class="pre">_average_over_folds</span></code>, or its stratum estimates read the fit’s cluster count.
+<em>Reconsider when</em> a source gives a reference that is not a function of the cluster count.</p>
+<p>One fit has one fit status. When more than one non-inferential fit status applies, the fit takes
+the first one in <code class="docutils literal notranslate"><span class="pre">NON_INFERENTIAL</span></code> (<code class="docutils literal notranslate"><span class="pre">src/cleverly/_inference_status.py</span></code>). An override that finds
+more than one status passes them to <code class="docutils literal notranslate"><span class="pre">precedent_status</span></code>, so the order lives in the table. A
+parameter status can sit beside it on some estimates. The result’s <code class="docutils literal notranslate"><span class="pre">inference_status</span></code>, through
+<code class="docutils literal notranslate"><span class="pre">reported_status</span></code>, is the fit status: it leaves parameter statuses out unless every estimate holds
+one.</p>
+<p>A reader of <code class="docutils literal notranslate"><span class="pre">std_error</span></code>, <code class="docutils literal notranslate"><span class="pre">ci</span></code>, or <code class="docutils literal notranslate"><span class="pre">pvalue</span></code> must branch on each estimate’s <code class="docutils literal notranslate"><span class="pre">supplies_inference</span></code>.
+The <code class="docutils literal notranslate"><span class="pre">inference_status</span></code> of a result is the fit status, so it alone does not say that every
+estimate supplies inference. A reader that decides columns from it must also handle the estimates
+that do not: <code class="docutils literal notranslate"><span class="pre">summary()</span></code> stars them, <code class="docutils literal notranslate"><span class="pre">curve()</span></code> and <code class="docutils literal notranslate"><span class="pre">incidence_total()</span></code> add an <code class="docutils literal notranslate"><span class="pre">inference</span></code> column
+and the plug-in columns, and <code class="docutils literal notranslate"><span class="pre">to_frame()</span></code> holds the union of the columns.</p>
+<p>A frame or label that
+publishes a spread must take its names from <code class="docutils literal notranslate"><span class="pre">spread_columns()</span></code> or <code class="docutils literal notranslate"><span class="pre">spread_name</span></code>, which raises
+<code class="docutils literal notranslate"><span class="pre">KeyError</span></code> for an inferential name with no diagnostic entry. A text that names a status must read
+it from <code class="docutils literal notranslate"><span class="pre">NON_INFERENTIAL</span></code>. The estimator that stamps a parameter status names it through
+<code class="docutils literal notranslate"><span class="pre">CONSTANT_NODE_STATUS</span></code>. <a class="reference internal" href="technical-reference/inference.html#inference-status"><span class="std std-ref">Inference status</span></a>
+gives the public contract. <em>Reconsider when</em> <a class="reference internal" href="roadmap.html#f18-selector-path-c-tmle-inference"><span class="std std-ref">F18</span></a>
+supplies the selector paths’ influence curve, when a second parameter status is added, or when
+<a class="reference internal" href="roadmap.html#x54-small-sample-evidence-for-clustered-intervals-and-boundary-nodes"><span class="std std-ref">X54</span></a> part (i) supplies an interval at a boundary
+node, which would remove the one status that reads a fitted quantity.</p>
+<p>Where a configuration group serves more than one engine, a default that differs between them is
+a sentinel resolved per engine, never a literal that silently picks one engine’s answer for the
+other. <code class="docutils literal notranslate"><span class="pre">g_bounds=&quot;auto&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">n_multiplier=&quot;auto&quot;</span></code> are the two current cases. A restated engine
+default is pinned against that engine’s signature by a test, because a restatement that nothing
+compares is free to drift. <em>Reconsider when</em> the engines agree, at which point the sentinel
+should be deleted rather than kept.</p>
+<p>Configuration groups are immutable and normalized before engine construction. Convenience
+keywords may map into <code class="docutils literal notranslate"><span class="pre">ModelSpec</span></code>, <code class="docutils literal notranslate"><span class="pre">CrossFitting</span></code>, <code class="docutils literal notranslate"><span class="pre">Targeting</span></code>, <code class="docutils literal notranslate"><span class="pre">Inference</span></code>, and <code class="docutils literal notranslate"><span class="pre">Runtime</span></code>, but may
+not bypass them or reassign design roles. A shortcut whose name is a configuration field sets that
+field; in particular <code class="docutils literal notranslate"><span class="pre">alpha</span></code> is the interval significance level and <code class="docutils literal notranslate"><span class="pre">submodel_alpha</span></code> is the
+logistic-submodel bound.</p>
+<p>A supplied <code class="docutils literal notranslate"><span class="pre">SplitPlan</span></code> fixes outer validation assignments by input row position, and a plan read
+off a result binds to that fit’s data fingerprint. It does not fix inner learner or
+collaborative-selection folds. Validate every repeat against that fingerprint before nuisance
+fitting, including cluster integrity. Results derive the public plan from
+retained folds, and provenance fingerprints those same assignments. The full-refit bootstrap,
+longitudinal fits, and any refutation that changes the row set refuse a supplied plan until they
+define their own row-mapping and validation contracts.</p>
+<p>A fit accepts a supplied plan only when the plan records how <code class="docutils literal notranslate"><span class="pre">random_partition</span></code> drew each repeat.
+Draw each repeat again from that record before nuisance fitting, and refuse labels the record does
+not produce. Labels no recorded draw produces could have been chosen by reading the outcome, which
+is the leak cross-fitting prevents. A result carries the record of every retained draw, and a
+refit keeps the record and drops the fingerprint binding. <code class="docutils literal notranslate"><span class="pre">SplitPlan</span></code> stays constructible from
+labels alone, and every layer that accepts a plan refuses one with no record.
+<em>Reconsider when</em> another generator records enough identity to be drawn again from its record.</p>
+<p>An outer split reads the row count, the cluster labels and a seed, and it reads no treatment,
+outcome or covariate value. No fit draws a partition that balances the data it then conditions on.
+The declaration layer refuses a balancing policy before any split exists, and the fit layer refuses
+it again, because a copied or modified estimator can carry a policy that the package does not draw
+under. A selector-based collaborative fit draws selection folds without cross-fitting, so the
+refusal reaches it at every setting. Outcome-adaptive C-TMLE draws no selection folds, so its
+in-sample fit accepts an unused policy. <em>Reconsider when</em> a reviewed result covers a partition read off the analysed
+data for a shipped estimator.</p>
+<p>A cross-fitted fit of a continuous outcome works on a scale the caller declared, and never on one
+the sample supplied. Refuse <code class="docutils literal notranslate"><span class="pre">q_bounds=None</span></code> before nuisance fitting, in every engine that
+cross-fits. No package or study code derives an outcome support from a realized sample. The package
+checks only that a declared interval contains the observed outcomes. <em>Reconsider when</em> a reviewed
+result covers a cross-fitted transform whose endpoints the held-out rows helped choose.</p>
+<p>What stratification used to guarantee is now checked on the realized draw, before the first
+learner. Each treatment arm, and each class of a binary outcome, must reach two independent units.
+Each training complement must carry every arm, a row whose outcome was observed, and every class a
+learner’s inner split needs. The independent unit is the row, and
+it is the cluster where <code class="docutils literal notranslate"><span class="pre">id=</span></code> declares one. A refusal raised after a draw names no redraw, no seed
+and no fold count, because a split that happens to fit was chosen by reading the values the draw
+must not read. <em>Reconsider when</em> a split law that reads the treatment acquires a reviewed result.</p>
+<p>A composition the package cannot support is refused by name before it costs a learner. Collaborative
+TMLE refuses declared clusters at every setting, because no reviewed result covers a grouped draw
+of its selection splits. <em>Reconsider when</em> a cluster-level result covers the selection path. Every
+outer split of a clustered fit, point treatment or longitudinal, is whole-cluster. <code class="docutils literal notranslate"><span class="pre">make_folds</span></code>
+checks it for point treatment, and <code class="docutils literal notranslate"><span class="pre">LTMLE.fit</span></code> checks it with <code class="docutils literal notranslate"><span class="pre">check_integrity</span></code> after the draw.</p>
+<p>An MSM projection weight, an MSM design, and a <code class="docutils literal notranslate"><span class="pre">Stochastic</span></code> density are user-supplied functions
+that the reported influence curve treats as fixed. Each carries a declaration with <code class="docutils literal notranslate"><span class="pre">&quot;known&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;estimated&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code>, and only <code class="docutils literal notranslate"><span class="pre">&quot;known&quot;</span></code> fits. A callable can close over an estimate, and code
+cannot inspect that closure. <code class="docutils literal notranslate"><span class="pre">MSM.linear</span></code> leaves <code class="docutils literal notranslate"><span class="pre">design_kind</span></code> as <code class="docutils literal notranslate"><span class="pre">None</span></code>, because the design it
+builds is known by construction. An MSM with no design declaration reads as <code class="docutils literal notranslate"><span class="pre">&quot;known&quot;</span></code> only when its
+design has the exact type that <code class="docutils literal notranslate"><span class="pre">MSM.linear</span></code> builds.</p>
+<p>The MSM and <code class="docutils literal notranslate"><span class="pre">Stochastic</span></code> objects refuse undeclared and estimated functions at construction. Their
+estimator paths check again before a fit or a result recomputation, because a copied or modified
+object can carry an invalid declaration. The <code class="docutils literal notranslate"><span class="pre">TMLE</span></code> fit checks before each refusal of the fit
+configuration, because no remedy that those refusals name lets an undeclared function fit. The
+public evaluators <code class="docutils literal notranslate"><span class="pre">MSMSet.evaluate</span></code>, <code class="docutils literal notranslate"><span class="pre">evaluate_regimen_msm</span></code>, <code class="docutils literal notranslate"><span class="pre">RegimeSet.evaluate</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">Stochastic.density</span></code> check before they run a user function. The simulated-confounding replay
+evaluates through them. Its replay model reads each MSM declaration from the source model, under the
+same rules as the fit.</p>
+<p>A treatment rule and the density of a user-written <code class="docutils literal notranslate"><span class="pre">Intervention</span></code> carry the same three-state
+declaration. The table gives where each one refuses <code class="docutils literal notranslate"><span class="pre">None</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;estimated&quot;</span></code>. Each refusal comes
+before any learner and before the function runs.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>function</p></th>
+<th class="head"><p>declaration</p></th>
+<th class="head"><p>refused at</p></th>
+<th class="head"><p>checked again by</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Rule.rule</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rule_kind</span></code></p></td>
+<td><p>construction, and the <code class="docutils literal notranslate"><span class="pre">TMLE</span></code> fit</p></td>
+<td><p>each retarget, <code class="docutils literal notranslate"><span class="pre">Rule.density</span></code>, and <code class="docutils literal notranslate"><span class="pre">RegimeSet.evaluate</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>the callable nodes of a <code class="docutils literal notranslate"><span class="pre">DynamicRegimen</span></code></p></td>
+<td><p>one <code class="docutils literal notranslate"><span class="pre">rule_kind</span></code> for the plan</p></td>
+<td><p>construction, and <code class="docutils literal notranslate"><span class="pre">LTMLE.fit</span></code> on the raw <code class="docutils literal notranslate"><span class="pre">regimens=</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DynamicRegimen.assignment</span></code> and <code class="docutils literal notranslate"><span class="pre">longitudinal_truncation_curve</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>the <code class="docutils literal notranslate"><span class="pre">Stochastic</span></code> nodes of a <code class="docutils literal notranslate"><span class="pre">DynamicRegimen</span></code></p></td>
+<td><p>each node’s <code class="docutils literal notranslate"><span class="pre">density_kind</span></code></p></td>
+<td><p>construction, and <code class="docutils literal notranslate"><span class="pre">LTMLE.fit</span></code> on the raw <code class="docutils literal notranslate"><span class="pre">regimens=</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">resolve_plans</span></code> and <code class="docutils literal notranslate"><span class="pre">longitudinal_truncation_curve</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">density</span></code> of a user-written <code class="docutils literal notranslate"><span class="pre">Intervention</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">density_kind</span></code> attribute, <code class="docutils literal notranslate"><span class="pre">None</span></code> when absent</p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">TMLE</span></code> fit</p></td>
+<td><p>each retarget and <code class="docutils literal notranslate"><span class="pre">RegimeSet.evaluate</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A plan of labels alone needs no declaration. A callable written inline in <code class="docutils literal notranslate"><span class="pre">regimens=</span></code> carries none,
+so <code class="docutils literal notranslate"><span class="pre">LTMLE.fit</span></code> refuses it. <code class="docutils literal notranslate"><span class="pre">cleverly._declarations.FunctionDeclaration</span></code> shares the check and the
+refusal texts of every declaration. <code class="docutils literal notranslate"><span class="pre">Rule</span></code> and <code class="docutils literal notranslate"><span class="pre">DynamicRegimen</span></code> share one rule declaration. The
+simulated-confounding replay freezes each regime with the <code class="docutils literal notranslate"><span class="pre">density_kind</span></code> of its source, and never
+with a literal <code class="docutils literal notranslate"><span class="pre">&quot;known&quot;</span></code>.</p>
+<p>A longitudinal MSM keeps evaluated arrays and a <code class="docutils literal notranslate"><span class="pre">functions_kind</span></code> marker. Its evaluator writes
+<code class="docutils literal notranslate"><span class="pre">&quot;known&quot;</span></code> only after the source design and weight declarations pass. A projection built by hand
+has no marker, and it refuses truncation replay.
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/4ce96cda2bda93ba9233026977e3ff63ea3e0003/docs/roadmap.md#rm28-declared-densities-of-user-written-interventions">RM28</a> records the rule.</p>
+<p>A learned rule is not a declared rule. <code class="docutils literal notranslate"><span class="pre">TMLE(learned_rule=LearnedRule())</span></code> and <code class="docutils literal notranslate"><span class="pre">LearnedRuleValue</span></code>
+estimate its fold-average value on a parameter axis of their own, <code class="docutils literal notranslate"><span class="pre">&quot;learned_rule&quot;</span></code>, which every
+axis-keyed consumer decides explicitly. The table gives the rules the fit keeps.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>rule</p></th>
+<th class="head"><p>how the fit keeps it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the rule of a row comes from a fit that never saw the row</p></td>
+<td><p>the rule reads the out-of-fold outcome regression of the row’s fold</p></td>
+</tr>
+<tr class="row-odd"><td><p>one pooled fluctuation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cv_evaluation=True</span></code> with <code class="docutils literal notranslate"><span class="pre">targeting_scheme=&quot;pooled&quot;</span></code>; every other scheme refuses before any learner</p></td>
+</tr>
+<tr class="row-even"><td><p>the estimate is the <code class="docutils literal notranslate"><span class="pre">1/V</span></code> average of the fold plug-ins</p></td>
+<td><p>the fold-evaluated report, with each fold’s curve centred at its own estimate</p></td>
+</tr>
+<tr class="row-odd"><td><p>no row is refitted</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">refute</span></code>, the full-refit bootstrap and <code class="docutils literal notranslate"><span class="pre">repeats</span></code> above 1 refuse, because a refit relearns the rules. Every sensitivity analysis refuses too, because no derivation for this target was reviewed</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference internal" href="technical-reference/point-treatment-tmle.html#learned-rules"><span class="std std-ref">Learned rules</span></a> states the contract, and
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/4ce96cda2bda93ba9233026977e3ff63ea3e0003/docs/roadmap.md#rm30-learned-policy-value-evaluation">RM30</a> records its delivery. <em>Reconsider when</em> the
+package adds another learned-policy target
+(<a class="reference internal" href="roadmap.html#x11-learned-policy-follow-ups"><span class="std std-ref">X11</span></a>) or a population-law-dependent intervention
+function.</p>
+<p>A normalized method declaration either changes the selected engine request or fails before that
+engine is constructed. Shared configuration groups do not imply shared implementation: every
+non-default point-only setting is refused on a longitudinal design, while supported semantic
+translations such as <code class="docutils literal notranslate"><span class="pre">cross_fit=False</span></code> to <code class="docutils literal notranslate"><span class="pre">n_folds=1</span></code> remain explicit. Method-configuration
+failures derive from <code class="docutils literal notranslate"><span class="pre">CleverlyError</span></code>, so callers never have to catch implementation-language
+<code class="docutils literal notranslate"><span class="pre">TypeError</span></code> or <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> separately. <em>Reconsider when</em> an independently evidenced longitudinal
+derivation makes a currently point-only setting operational.</p>
+<p>Every causal result carries its <code class="docutils literal notranslate"><span class="pre">IdentifiedEffect</span></code>, normalized method, and structured
+<code class="docutils literal notranslate"><span class="pre">ParameterKey</span></code> mapping. Persistence round-trips the complete result graph with cloudpickle inside a
+joblib-readable gzip stream, including the fitted arrays, estimator configuration, analysis data,
+nuisance-estimator templates, and the rules and policy densities of each regimen. Importable
+objects are saved by reference. Lambdas, closures, and objects defined in <code class="docutils literal notranslate"><span class="pre">__main__</span></code> are saved by
+value, and they load only under the Python minor version that saved them.
+Loading therefore has pickle’s arbitrary-code-execution risk and is restricted to trusted
+artifacts in compatible dependency environments. <em>Reconsider when</em> a safe, estimator-agnostic
+format can represent arbitrary third-party sklearn-compatible models without weakening replay.</p>
+<p>Only the version that wrote a saved artifact supports it. <code class="docutils literal notranslate"><span class="pre">result.save()</span></code> writes one gzip stream
+that holds a header pickle and then the result pickle. The header records <code class="docutils literal notranslate"><span class="pre">cleverly.__version__</span></code>.
+On a different version, <code class="docutils literal notranslate"><span class="pre">cleverly.load()</span></code> reads the header and warns with <code class="docutils literal notranslate"><span class="pre">VersionMismatchWarning</span></code>
+before it unpickles the result. It then loads the artifact as saved, and it runs no migration,
+backfill, or re-stamp.</p>
+<p>The load reads the stream to its end, so gzip checks the CRC and the length. The load refuses a
+stream with data after the result. <code class="docutils literal notranslate"><span class="pre">result.save()</span></code> writes a temporary file beside the destination and
+renames it, so a failed save keeps an earlier artifact at that path.</p>
+<p>Development snapshots between two releases share one version string, so the check does not see a
+change between them. <code class="docutils literal notranslate"><span class="pre">cleverly._saved_version</span></code> holds the rule, and
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_serialization.py</span></code> checks it. <em>Reconsider when</em> the project leaves alpha.</p>
+<p>A saved object round-trips the records it holds, and never a value it derived from them. Both
+<code class="docutils literal notranslate"><span class="pre">TMLEResult</span></code> and each assessment facade drop every memoized value before joblib writes the artifact.
+The shared filter <code class="docutils literal notranslate"><span class="pre">without_memos</span></code> reads the <code class="docutils literal notranslate"><span class="pre">cached_property</span></code> descriptors on the owning class, and
+each <code class="docutils literal notranslate"><span class="pre">__getstate__</span></code> applies it. A stored memo records a conclusion and not the question that
+produced it, so no reader can check the memo after a load. <em>Reconsider when</em> a derived value costs
+more to recompute than a load may spend.</p>
+<p>Scalar result algebra is composed once in <code class="docutils literal notranslate"><span class="pre">inference.results</span></code>: sole-estimate selection, ordered
+name validation, influence-curve extraction, joint covariance, and smooth delta-method contrasts.
+Point and longitudinal result types delegate those operations and retain only method-specific
+artifacts and reports. Scientific formulas that differ by method stay separate; identical result
+algebra must not be copied into another result class.</p>
+<p>Assessment is routed by declared fitted artifacts, not result-class names or parsed parameter
+aliases. Every public result family has an explicit fit-wide supported, <code class="docutils literal notranslate"><span class="pre">deferred</span></code>,
+<code class="docutils literal notranslate"><span class="pre">not_applicable</span></code>, or <code class="docutils literal notranslate"><span class="pre">unavailable</span></code> answer for every public diagnostic. A <code class="docutils literal notranslate"><span class="pre">deferred</span></code> capability
+reports <code class="docutils literal notranslate"><span class="pre">available:</span> <span class="pre">False</span></code> and names the argument that makes the operation run. A cost opt-in stays
+request state, because it changes no capability answer. Sensitivity selects parameters through
+<code class="docutils literal notranslate"><span class="pre">ParameterKey</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">validate()</span></code> summarizes only stored state and never refits, while refutation and benchmarking are
+explicit expensive operations. Assessment caching is keyed by operation plus normalized arguments,
+is persisted separately from estimates, and may not mutate the headline estimate or its summary.
+A facade drops its memoized capability verdicts before it enters an artifact. The persistence
+invariant above states that rule for every saved object.
+<em>Reconsider when</em> an assessment needs stochastic state that cannot be normalized or serialized;
+that operation must then declare itself non-deterministic from a saved result rather than entering
+the persistent cache silently.</p>
+<p>Both assessment facades route through one base. Lookup, refusal, and the combined report are
+written once. A refusal therefore always carries the reason its own capability row declares, and a
+combined report reads that declaration the same way on both facades. Sensitivity
+implementations are reached through <code class="docutils literal notranslate"><span class="pre">SENSITIVITY_ROUTES</span></code>, which also declares whether the target
+takes an estimand as its second positional argument; that table and the declared capabilities are
+checked against each other in both directions. Whether an operation takes an estimand at all is
+read from the routed signature, not from that flag, because an operation can take the same
+ambiguous default by keyword. A facade may not fill in an estimand a fit leaves ambiguous:
+substitution is for the case where exactly one reported parameter fits, and otherwise the analysis
+refuses by name.</p>
+<p><code class="docutils literal notranslate"><span class="pre">run_all</span></code> sorts each included capability row into one of three execution classes.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">summarize</span></code> row reads stored state and always runs. A <code class="docutils literal notranslate"><span class="pre">refit</span></code> row refits nuisances and runs only
+under <code class="docutils literal notranslate"><span class="pre">include_refits</span></code>. A <code class="docutils literal notranslate"><span class="pre">retarget</span></code> row retargets cached nuisances and runs under
+<code class="docutils literal notranslate"><span class="pre">include_retargets</span></code>, unless its own row declares <code class="docutils literal notranslate"><span class="pre">cost</span></code> as <code class="docutils literal notranslate"><span class="pre">cheap</span></code>. A cheap retarget runs by
+default, which is how an eligible ordinary TMLE fit reports its derived E-value without refitting a
+nuisance model.</p>
+<p>The two flags stay separate because the two costs are disjoint. Refutation and benchmarking refit
+nuisances. Point-treatment truncation curves usually retarget cached nuisances. Longitudinal
+truncation curves refit the complete backward recursion while holding the mechanism predictions
+fixed. One flag made whichever class it did not name run under the other’s permission.</p>
+<p>A row’s execution class is a fact about the fitted result, not only about the operation.
+<code class="docutils literal notranslate"><span class="pre">assessment_capabilities</span></code> resolves it per result. Guarded DR-TMLE refits the reduced regressions
+inside its targeting alternation. Longitudinal TMLE refits every bound-dependent outcome and
+pseudo-outcome regression and every targeting update. Both truncation curves therefore belong in
+the <code class="docutils literal notranslate"><span class="pre">refit</span></code> class. A family still declares each operation exactly once, and the contract test
+enforces that.</p>
+<p>A longitudinal fit builds its truncation replay recipe before the first backward pass. The recipe
+stores resolved plans, unfitted outcome and pseudo-outcome learner clones, and recursive solver
+settings. It stores no fitted outcome model. The fitted result supplies the realized folds,
+scaler, raw mechanism predictions, data, weights, clusters, and parameter structure. Replay
+availability requires cloneable learners, and an explicit integer <code class="docutils literal notranslate"><span class="pre">random_state</span></code> wherever a learner
+or a nested library member declares that parameter.
+<a class="reference internal" href="technical-reference/scope-and-refusals.html#replay-only-unavailability"><span class="std std-ref">Replay-only unavailability</span></a>
+states that rule and lists every omission code.</p>
+<p>Every requested longitudinal grid starts with an exact fitted-bound replay. It compares all
+retained estimates, regimen fits, and MSM fits, even when the grid omits the fitted pair.</p>
+<p><code class="docutils literal notranslate"><span class="pre">run_all</span></code> applies its gates in one order: caller deferral, then availability, then required
+arguments, then cost. Every gate above the cost gate refuses for a reason no flag pays off. A
+report that named the cost first told the caller to pass <code class="docutils literal notranslate"><span class="pre">include_refits=True</span></code> for a row that also
+needs explicit <code class="docutils literal notranslate"><span class="pre">covariates</span></code>.</p>
+<p>A combined run injects its top-level seed before those gates, not after them. A deferred row is a
+request the caller can replay. A non-deterministic operation replays only with the seed the run
+would have used. A row this fit refuses outright records no arguments, and that is the one
+exception. It describes no invocation, so a seed on it names a draw that nothing ever took.</p>
+<p>A row that the request refuses differs from the row that the fit alone gives. It records the
+request’s arguments with the signature defaults bound. It carries no next step, because its
+sentence names the refused value.</p>
+<p>A missing required argument or cost opt-in is <code class="docutils literal notranslate"><span class="pre">deferred</span></code>, because the caller can make the operation
+run. A missing method, derivation, replay artifact, or supported requested variant is <code class="docutils literal notranslate"><span class="pre">unavailable</span></code>.
+An invoked operation that raises a capability refusal is also unavailable.</p>
+<p>The deferral gate reads the capability status, not the supplied argument names. An argument that is
+present with the value <code class="docutils literal notranslate"><span class="pre">None</span></code> defers the same operation as an absent argument. The E-value defers on
+<code class="docutils literal notranslate"><span class="pre">estimand=None</span></code>, which is its public default. On the four rows of the request rule below, a value
+that the call refuses reads <code class="docutils literal notranslate"><span class="pre">unavailable</span></code>.</p>
+<p>An ambiguous default estimand is a deferral on both facades. Several operations default to
+<code class="docutils literal notranslate"><span class="pre">estimand=&quot;ate&quot;</span></code> and answer for one parameter. A fit that reports several eligible parameters and
+no bare <code class="docutils literal notranslate"><span class="pre">ate</span></code> leaves that choice to the caller. A fit that reports no eligible parameter stays
+<code class="docutils literal notranslate"><span class="pre">unavailable</span></code>, because no argument makes a missing derivation run.</p>
+<p>One eligible parameter is the case each facade answers for itself. A facade that substitutes that
+name runs the row under it. A facade that substitutes nothing defers the row, because the
+operation would otherwise run on the ambiguous default and refuse.</p>
+<p>One predicate decides that ambiguity. Both the request-level capability resolution and the facade’s
+own parameter substitution read it. Written twice, the two disagreed: the substitution declined to
+guess between two contrasts while the row beside it still advertised the analysis as runnable. The
+combined report then invoked the operation and published the refusal as <code class="docutils literal notranslate"><span class="pre">unavailable</span></code>, under a next
+step that named no argument.</p>
+<p>A row whose call refuses some values of one argument resolves each request from the predicate that
+the call raises from. The facade’s <code class="docutils literal notranslate"><span class="pre">_gated_map</span></code> holds each row after the method and replay gates,
+before any request. Its <code class="docutils literal notranslate"><span class="pre">_request_gated</span></code> then resolves one request on top of that map, through the
+gate method that the class table <code class="docutils literal notranslate"><span class="pre">_request_gates</span></code> names for the operation. The bare row, a combined
+report, and a direct call each resolve their own arguments. The bare row and a combined report
+apply the estimand gate first. A direct call does not, because it raises its own refusal of the
+default estimand.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>request</p></th>
+<th class="head"><p>row</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the argument is omitted, and the default runs</p></td>
+<td><p>unchanged</p></td>
+</tr>
+<tr class="row-odd"><td><p>the argument is omitted, the default is refused, and another value runs</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">deferred</span></code> on that argument, with the call’s sentence</p></td>
+</tr>
+<tr class="row-even"><td><p>the argument is omitted, and no value runs</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">unavailable</span></code>, with the default’s sentence</p></td>
+</tr>
+<tr class="row-odd"><td><p>the argument has a value that the call refuses</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">unavailable</span></code>, with the call’s sentence</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The helper <code class="docutils literal notranslate"><span class="pre">_argument_resolved</span></code> applies this rule to four rows: <code class="docutils literal notranslate"><span class="pre">truncation_curve</span></code> on <code class="docutils literal notranslate"><span class="pre">mechanism</span></code>,
+<code class="docutils literal notranslate"><span class="pre">refute</span></code> on <code class="docutils literal notranslate"><span class="pre">tests</span></code>, <code class="docutils literal notranslate"><span class="pre">benchmark</span></code> on <code class="docutils literal notranslate"><span class="pre">covariates</span></code>, and <code class="docutils literal notranslate"><span class="pre">simulated_confounding</span></code> on <code class="docutils literal notranslate"><span class="pre">estimand</span></code>. The
+<code class="docutils literal notranslate"><span class="pre">tipping_gamma</span></code> gate refuses <code class="docutils literal notranslate"><span class="pre">use_ci=True</span></code> on a fit that supplies no inference, and it leaves every
+other request unchanged. A fit-wide refusal stays in one ordered table, which the row and every
+entry point read.</p>
+<p>The sweep in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_capability_row_sweep.py</span></code> asks every row of each kind of fit in
+<code class="docutils literal notranslate"><span class="pre">KINDS</span></code>. Each row that a request resolves as available must run, and no row may decline or stay
+deferred. Each committed mutation in <code class="docutils literal notranslate"><span class="pre">MUTATIONS</span></code> makes the sweep fail on the kinds that it names,
+and on no other kind. On each named kind, one problem matches the signature of the mutation. An
+unchanged control, M0, passes.</p>
+<p>Availability is authoritative before execution. Each capability row names the <code class="docutils literal notranslate"><span class="pre">Replayability</span></code> field
+it needs in <code class="docutils literal notranslate"><span class="pre">requires_replay</span></code>, and the shared base applies that gate to every row. A facade may not
+patch one row by name. <code class="docutils literal notranslate"><span class="pre">refute</span></code> read its slot only while running, and so reported <code class="docutils literal notranslate"><span class="pre">available=True</span></code>
+on a result that carries no estimator.</p>
+<p>A replay slot reads the checks that its call runs before any learner. The slot <code class="docutils literal notranslate"><span class="pre">refit_nuisances</span></code>
+reads <code class="docutils literal notranslate"><span class="pre">TMLE._refit_configuration_refusal</span></code>. That method runs <code class="docutils literal notranslate"><span class="pre">_configured_for_refit</span></code> and then
+<code class="docutils literal notranslate"><span class="pre">_preflight_fit_configuration</span></code>, which includes <code class="docutils literal notranslate"><span class="pre">_resolve_estimands_for_data</span></code> with every subclass
+override and the remaining configuration guards. The chain fits nothing, so the method reads
+each <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> of the chain as a refusal. <code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code> and <code class="docutils literal notranslate"><span class="pre">DataError</span></code> are <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>,
+and so is a malformed setting that a copied estimator can carry. Any other exception is a defect
+and propagates.</p>
+<p>A result whose estimator holds a configuration that <code class="docutils literal notranslate"><span class="pre">refit()</span></code> refuses keeps
+<code class="docutils literal notranslate"><span class="pre">retarget_cached_nuisances</span></code> and loses <code class="docutils literal notranslate"><span class="pre">refit_nuisances</span></code>, with the code
+<code class="docutils literal notranslate"><span class="pre">point_replay_refit_configuration</span></code>. Every refit asks
+<code class="docutils literal notranslate"><span class="pre">_configured_for_refit</span></code> for the estimator that it fits, and an override adapts it for an added
+covariate. The override returns a copy, so a refit never changes the fitted estimator.</p>
+<p>Repeated-sampling studies retain one structured <code class="docutils literal notranslate"><span class="pre">ReplicationRecord</span></code> per estimand and a
+<code class="docutils literal notranslate"><span class="pre">ReplicationFailure</span></code> with replicate index, seed, exception type, and message for every failed
+fit. <code class="docutils literal notranslate"><span class="pre">CoverageStudy</span></code> records only the errors that <code class="docutils literal notranslate"><span class="pre">cleverly.validation._failures.recordable</span></code>
+accepts, and any other error stops the study. An error in the data-generating process always
+stops it. Summaries are derived from those records through <code class="docutils literal notranslate"><span class="pre">summarize_replications</span></code>; evidence adapters
+must not reimplement bias, root-n bias, coverage, or standard-error calibration. The study alpha
+comes from the returned <code class="docutils literal notranslate"><span class="pre">ParameterEstimate</span></code>, and all successful records must agree on it.</p>
+</section>
+<section id="targets-interventions-and-variants">
+<h2>Targets, interventions, and variants<a class="headerlink" href="#targets-interventions-and-variants" title="Link to this heading">#</a></h2>
+<p>A new point-treatment estimand is a <code class="docutils literal notranslate"><span class="pre">Target</span></code> registered through <code class="docutils literal notranslate"><span class="pre">targets.register</span></code>. If it needs a
+new score group, register the fluctuation submodel first. Put its influence curve in the shared
+inference layer so covariance, bands, delta methods, and score diagnostics remain reusable.</p>
+<p>A regime is a density over arms and is a parameter axis distinct from arms, shifts, incremental
+interventions, and MSM coefficients. Keep those axes explicit; a fit must not mix incompatible
+definitions of its counterfactual under one result namespace.</p>
+<p>A modified treatment policy is a map of the natural dose, and <code class="docutils literal notranslate"><span class="pre">policies=</span></code> is its axis. Every
+policy class resolves to deterministic branches with known probabilities, through
+<code class="docutils literal notranslate"><span class="pre">policy_branches</span></code> for a continuous dose and <code class="docutils literal notranslate"><span class="pre">discrete_assignments</span></code> for a categorical one. The
+ratio, the support report and the longitudinal node read those branches and nothing else. A new
+class adds a branch type there, not a new axis. <code class="docutils literal notranslate"><span class="pre">RiskRatioTilt</span></code> differs in its report only. It
+reads <code class="docutils literal notranslate"><span class="pre">g</span></code>, so it reports on the <code class="docutils literal notranslate"><span class="pre">rr_tilt</span></code> axis. <code class="docutils literal notranslate"><span class="pre">TMLE</span></code> refuses a tilt beside other policies.</p>
+<p>An estimator variant that only changes which nuisance estimate is targeted should override the
+nuisance hook, return a replaced <code class="docutils literal notranslate"><span class="pre">NuisanceEstimates</span></code> with diagnostics, and inherit targeting and
+result behavior. <code class="docutils literal notranslate"><span class="pre">CTMLE</span></code> is the reference pattern. A method with different data ordering or
+recursion, such as <code class="docutils literal notranslate"><span class="pre">LTMLE</span></code>, should use a separate container and result type and must explicitly
+reuse or refuse each shared subsystem.</p>
+<p>A selector-based <code class="docutils literal notranslate"><span class="pre">CTMLE</span></code> fit chooses one shared categorical treatment mechanism. At <code class="docutils literal notranslate"><span class="pre">K</span></code> arms its
+selection target is one nonredundant vector: all <code class="docutils literal notranslate"><span class="pre">K</span></code> means for <code class="docutils literal notranslate"><span class="pre">ey</span></code>, or the <code class="docutils literal notranslate"><span class="pre">K</span> <span class="pre">-</span> <span class="pre">1</span></code> contrasts
+against the declared reference for <code class="docutils literal notranslate"><span class="pre">ate</span></code>, <code class="docutils literal notranslate"><span class="pre">rr</span></code>, and <code class="docutils literal notranslate"><span class="pre">or</span></code>. Do not fit or select a separate
+mechanism per contrast under one result; that is a collection of estimators with different
+nuisance states, not one joint fit.</p>
+<p><code class="docutils literal notranslate"><span class="pre">TMLE.retarget</span></code> operates on cached point-treatment nuisances. Do not assume this contract for a
+variant whose derived equations require nuisance refits at the targeted state; document and test
+the cost and persistence behavior instead.</p>
+</section>
+<section id="longitudinal-survival-and-competing-risks">
+<h2>Longitudinal, survival, and competing risks<a class="headerlink" href="#longitudinal-survival-and-competing-risks" title="Link to this heading">#</a></h2>
+<p>Resolve dynamic rules and policy densities once, before fitting, into the plan’s assignment matrix
+and policy arrays. A rule receives only the history available at its node, and a policy density
+receives that history and the earlier treatments. Downstream mechanism, support-mask,
+outcome-regression and clever-covariate logic must read the same resolved plan. Outcome designs
+contain covariate history and the arms of earlier policy nodes, not past treatment columns that are
+deterministic under the resolved plan. At a policy node the design also holds the current arm, and
+the node carries the policy-weighted mean of its per-arm predictions. A plan without a policy node
+runs the arrays of a deterministic plan, and <code class="docutils literal notranslate"><span class="pre">tests/unit/test_influence_gateaux_longitudinal_policy.py</span></code>
+pins a one-hot policy to its rule bit for bit.</p>
+<p>A modified treatment policy node reuses the per-arm carry of a policy node. At a categorical node
+its columns are the levels. At a continuous node its columns are the randomizer branches, and the
+node’s treatment factor in the cumulative product is the density ratio. <code class="docutils literal notranslate"><span class="pre">g_bounds</span></code> therefore
+bounds only the censoring and categorical factors. The fit attaches the ratio to the plan after
+the mechanism fit. A frozen plan carries it, so a replay reads the same ratio.</p>
+<p>A cross-fitted per-regimen fit targets after its folds, not inside them. Each fold runs an
+untargeted backward regression sequence on its training rows. One pooled fluctuation per node then
+targets the out-of-fold predictions over every follower, with the out-of-fold cumulative mechanism
+in its loss weight. This is Section 5.2, Steps 1 to 4, of Díaz, Williams, Hoffman and Schenck
+(2023). The proof of their Theorem 3 needs each fold’s fit to be fixed given its training rows.
+So no pooled coefficient returns to a fold regression, and the per-regimen fit divides by the
+out-of-fold mechanism alone. <code class="docutils literal notranslate"><span class="pre">n_folds=1</span></code> keeps the canonical single-fold recursion, which carries
+each targeted prediction back. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_pooled_longitudinal_targeting.py</span></code> holds the
+longhand checks and the mutations. <em>Reconsider when</em> a published result certifies a fold-local
+update for this plug-in estimator.</p>
+<p>The sequentially doubly robust estimator <code class="docutils literal notranslate"><span class="pre">SDR</span></code> shares plan resolution, masks, designs and the
+mechanism fit with LTMLE. Its node regressions fit the Equation (4) transforms of Díaz, Williams,
+Hoffman and Schenck (2023), composed with the node’s event. It fits no fluctuation and clips no
+regression. <code class="docutils literal notranslate"><span class="pre">g_bounds</span></code> bounds each partial path probability, and the estimate is the mean of
+<span class="math notranslate nohighlight">\(\varphi_1\)</span>.</p>
+<p>Both estimators use fold-measurable nuisances. A cross-fitted SDR fold builds its
+training transforms from its own regressions and its own mechanism fit at its training rows. The
+estimate is the mean of <span class="math notranslate nohighlight">\(\varphi_1\)</span> over every row. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_sdr_construction.py</span></code> holds
+the longhand and the two rejected constructions. <em>Reconsider when</em> a published result certifies
+the stitched transform of Section 5.3, Step 2, or the recombined ratio that <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> reads.</p>
+<p>The incremental estimator <code class="docutils literal notranslate"><span class="pre">IPSI</span></code> shares plan resolution, masks, designs and the mechanism fit
+with LTMLE. An odds-tilt node’s factor is computed in the cancelled form
+<span class="math notranslate nohighlight">\((\delta A + 1 - A)/(\delta\pi + 1 - \pi)\)</span>. It is never divided by a bounded mechanism.
+<code class="docutils literal notranslate"><span class="pre">g_bounds</span></code> bounds only the cumulative censoring, label, rule and policy product, and the tilt
+product multiplies in after the bound. The influence function holds a mechanism term exactly at
+each tilt node whose treatment mechanism is estimated.</p>
+<p><code class="docutils literal notranslate"><span class="pre">IPSI</span></code> fits no fluctuation. Its estimate is the pooled mean of <span class="math notranslate nohighlight">\(\varphi\)</span> over every row. A
+cross-fitted fold runs the training-fold recursion that SDR runs.
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_ipsi_exact_laws.py</span></code> and <code class="docutils literal notranslate"><span class="pre">tests/unit/test_ipsi_construction.py</span></code> hold the checks.</p>
+<p>Longitudinal MSMs are projections over regimen/horizon cells. Their fluctuation is pooled and the
+backward recursion proceeds in lockstep over nodes; the horizon belongs in the design and each
+cause receives its own projection while sharing nuisance fits. Under cross-fitting the fold
+recursions run per cell and stay untargeted, and only the pooled update is lockstep. No pooled
+coefficient and no working-model coefficient returns to a fold regression. A policy cell moves its
+per-arm predictions in the same stacked fluctuation, along its own block of the design, and carries
+their policy-weighted mean.</p>
+<p>For survival, a unit experiencing the event at node <code class="docutils literal notranslate"><span class="pre">t</span></code> belongs in node <code class="docutils literal notranslate"><span class="pre">t</span></code>’s event regression.
+The event-free state is part of history, not an intervened mechanism factor. Reports store risk;
+survival is a derived scale, with contrasts transformed by sign rather than by <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">estimate</span></code>.</p>
+<p>For competing risks, use a cause-specific event numerator with the all-cause survival factor.
+Competing events affect the at-risk population but do not add a denominator factor unless a new
+estimand explicitly intervenes on them. Cause-specific estimates need not be renormalized to a
+simplex.</p>
+<p>A held design has one treatment decision, at node 1, held over every node. Each later node is an
+identity node. Its plan value is the observed node-1 value, its factor is exactly one in the ratio
+numerator and denominator, and it fits no model. It is never a policy node or a modified treatment
+policy node, and it adds no block to a mechanism or outcome design: there is one block per
+decision. Regimens resolve on the decisions, so a rule or a policy is evaluated once, on the node-1
+history. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_point_policy_mtp.py</span></code> makes the held nodes policy nodes and sees the
+Gateaux check fail. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_point_survival_mutations.py</span></code> re-evaluates a rule at every node
+and sees the estimate move.</p>
+<p>A censoring node at which no eligible unit is censored has the fixed factor one and fits no
+learner. The eligible rows are the rows at risk before the node with positive weight. A
+cross-fitted training fold with no censored unit predicts one, which is its empirical rate. The
+nuisance report shows an omission in place of a model row. <code class="docutils literal notranslate"><span class="pre">survtmle</span></code> sets <code class="docutils literal notranslate"><span class="pre">G_dC</span> <span class="pre">=</span> <span class="pre">1</span></code> at <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">1</span></code>
+for the same case. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_no_censoring_node.py</span></code> removes the guard and sees the solver
+error return.</p>
+</section>
+<section id="weights-bounds-and-sensitivity">
+<h2>Weights, bounds, and sensitivity<a class="headerlink" href="#weights-bounds-and-sensitivity" title="Link to this heading">#</a></h2>
+<p>Observation weights define the target population and must flow through nuisance loss, score
+equations, influence functions, covariance, and effective-sample-size calculations. Estimand or
+MSM weights answer a different question; do not merge the two.</p>
+<p>Choose mechanism bounds from the clever covariate’s algebra. Conditional-effect groups use
+propensity odds and need their corresponding bound regardless of arm count. A binary-only method
+must declare and validate that restriction rather than indexing two arms by accident.</p>
+<p>Sensitivity analyses operate on one named parameter or contrast. Resolve its arms from structured
+parameter metadata, not string splitting, and preserve the distinction between assumptions shared
+across arms and explicitly arm-specific assumptions.</p>
+</section>
+<section id="parallelism-and-performance">
+<h2>Parallelism and performance<a class="headerlink" href="#parallelism-and-performance" title="Link to this heading">#</a></h2>
+<p>Nuisance fits are single-threaded by default so parallelism occurs across folds and learner
+candidates. Callers can change the process-level limit through the public learner controls. Do not
+add nested native threading without an end-to-end measurement and an oversubscription plan. Nested
+model parallelism oversubscribes small fits, and repeatedly constructing the thread-pool controller
+can itself be a material cost.
+<em>Reconsider when</em> a measured workload benefits from giving one model the machine; callers can
+already opt out with <code class="docutils literal notranslate"><span class="pre">set_thread_limit(None)</span></code>.</p>
+<p>Concurrency is <code class="docutils literal notranslate"><span class="pre">outer</span> <span class="pre">×</span> <span class="pre">inner</span> <span class="pre">×</span> <span class="pre">threads-per-fit</span></code>; the third factor is pinned to one, and the split
+of the first two belongs to the test tier. The fast tier consists of thousands of short tests, so
+xdist balances it and inner <code class="docutils literal notranslate"><span class="pre">n_jobs</span></code> remains one.</p>
+<p>A standalone regeneration script is not a test tier and does not inherit that split. It owns the
+machine, so it sizes its inner pool from <code class="docutils literal notranslate"><span class="pre">tests.parallel.available_cores()</span></code> rather than from the
+measured <code class="docutils literal notranslate"><span class="pre">STUDY_JOBS</span></code> floor. It must still keep its phases <em>sequential</em>. <code class="docutils literal notranslate"><span class="pre">tests/canonical/tmle3/</span></code>
+generates every sample and fits the Python side to completion before it hands the same samples to
+the R container. The two are the same work on the same cores, so overlapping them would leave both
+contending for a machine neither can have. The fast suite leaves inner parallelism alone.</p>
+<p>Documentation examples are not statistical evidence. A unit, integration, or end-to-end test in
+the fast tier must cover the behavior a guide shows, or a registered validation study must cover
+it. A documented example never supplies the evidence for an estimate, an interval, or a diagnostic
+verdict, whatever a runtime gate reads off that example. Evidence manifests such as
+<code class="docutils literal notranslate"><span class="pre">docs/technical-reference/evidence.md</span></code> remain test-enforced source registries.</p>
+<p>A reader-facing example must nonetheless <em>run</em>. <code class="docutils literal notranslate"><span class="pre">tests/unit/test_documentation_runtime.py</span></code>
+executes the registered documents’ fences and the tutorial notebooks’ code cells. It runs three
+gates, and the table states what each one covers.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>gate</p></th>
+<th class="head"><p>documents</p></th>
+<th class="head"><p>sample size</p></th>
+<th class="head"><p>what it asserts</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test_every_nonsemantic_example_runs</span></code></p></td>
+<td><p>entries in <code class="docutils literal notranslate"><span class="pre">PRELUDES</span></code>, none of them tutorials</p></td>
+<td><p>shrunk to <code class="docutils literal notranslate"><span class="pre">SMALL_N</span></code></p></td>
+<td><p>nothing raises</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test_tutorial_semantics_at_documented_size</span></code></p></td>
+<td><p>every tutorial under <code class="docutils literal notranslate"><span class="pre">docs/examples/</span></code>, as Markdown or as a notebook, offline</p></td>
+<td><p>the size the page prints</p></td>
+<td><p>nothing raises, then one reviewed callback checks that page</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test_every_narrated_decimal_matches_a_stored_output</span></code></p></td>
+<td><p>every tutorial notebook</p></td>
+<td><p>none, it reads stored outputs</p></td>
+<td><p>each decimal in the prose rounds from a stored output</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The smoke gate asserts no number. It exists because compiling a fence cannot see a name the
+package does not have. Six shipped examples were broken that way at once: two on a renamed
+attribute, two calling <code class="docutils literal notranslate"><span class="pre">.summary()</span></code> on reports that expose <code class="docutils literal notranslate"><span class="pre">to_frame()</span></code>, one passing a float where
+an assignment density is required, and one stratifying on a column the design does not adjust for.
+Every one of them rendered as ordinary, copyable code. <em>Reconsider when</em> the check stops paying
+for its runtime.</p>
+<p>The semantic gate does assert numbers. It stays inside the rule above because of what it asserts
+them about: each callback checks that a page reports its own output correctly. A callback reads
+identification metadata and summary strings, exact display identities such as
+<code class="docutils literal notranslate"><span class="pre">survival</span> <span class="pre">=</span> <span class="pre">1</span> <span class="pre">-</span> <span class="pre">risk</span></code>, and the direction, ordering, and coverage that the page narrates at the
+page’s own seed. An identity holds in every sample. A seeded relation holds in the one sample the
+reader sees, so the callback detects a page that contradicts itself and certifies no method. A
+method claim still needs an ordinary fast test or a registered study.</p>
+<p>The gate is bounded by review rather than by a heuristic. Each callback lives in its own module
+under <code class="docutils literal notranslate"><span class="pre">tests/unit/tutorial_semantics/</span></code> and not in the document, so a rewritten page cannot grant
+itself a numeric gate. One module per tutorial lets several tutorials change at once without an
+edit to a shared registry. <code class="docutils literal notranslate"><span class="pre">test_every_tutorial_has_one_semantic_assertion</span></code> discovers the
+tutorials and pins the modules to them. The documented-size gate is their only runtime pass, which avoids repeating each
+fit at the smoke size. <em>Reconsider when</em> a callback needs a looser tolerance to keep passing. A
+relation that moves under a supported change is a sampling claim, and it belongs in a registered
+study.</p>
+<p>A reader-facing notebook stores outputs, so its fast check is necessarily narrower. The stamp
+detects a code, output, or stamp-field edit after stamping. It does not prove that the code produced
+the output, because the hashes and payload share one mutable file. The executor disables skipped
+cells and tolerated errors. A result-determining change requires its manual <code class="docutils literal notranslate"><span class="pre">--check</span></code> re-execution.</p>
+<p>All other documentation checks are static and belong in the ordinary fast tier. Links resolve,
+including links that name a repository path. Every <code class="docutils literal notranslate"><span class="pre">python</span></code> fence parses.</p>
+<p>There is deliberately no manual documentation job. These properties are cheap enough to run on
+every change, and a dispatch that re-ran them would read as a gate while adding no coverage. That
+was the removed job’s failure mode: its
+<code class="docutils literal notranslate"><span class="pre">ruff</span> <span class="pre">check</span> <span class="pre">README.md</span> <span class="pre">docs</span></code> validated nothing at all, because the linter does not read Markdown.
+Note the division: the ruff <em>formatter</em> does reach inside <code class="docutils literal notranslate"><span class="pre">python</span></code> fences and is covered by the
+whole-tree <code class="docutils literal notranslate"><span class="pre">ruff</span> <span class="pre">format</span> <span class="pre">--check</span> <span class="pre">.</span></code>, but it skips any block it cannot parse, so syntax is a test’s
+job and not the formatter’s.</p>
+<p><strong>The warning-as-error build runs on every pull request, and that is a different job.</strong> <code class="docutils literal notranslate"><span class="pre">ci.yml</span></code>’s
+<code class="docutils literal notranslate"><span class="pre">docs</span></code> job builds the site with <code class="docutils literal notranslate"><span class="pre">-W</span></code> on Python 3.12, which is the interpreter <code class="docutils literal notranslate"><span class="pre">pages.yml</span></code> deploys
+from. It is not the dispatch ruled out above, because it checks what no fast test reaches:
+numpydoc validation of each rendered docstring, a document that no toctree references, and a
+cross-reference Sphinx cannot resolve. Before it existed, <code class="docutils literal notranslate"><span class="pre">pages.yml</span></code> gave the first <code class="docutils literal notranslate"><span class="pre">-W</span></code> run
+<em>after</em> the merge, so a rejected docstring took the published site down instead of failing a
+request. A docstring must therefore validate on every supported interpreter and not on one:
+<code class="docutils literal notranslate"><span class="pre">AssessmentStatus</span></code> documented the synthetic <code class="docutils literal notranslate"><span class="pre">enum.StrEnum</span></code> constructor that 3.12 exposes, which
+left <code class="docutils literal notranslate"><span class="pre">PR01</span></code> and <code class="docutils literal notranslate"><span class="pre">PR02</span></code> firing on a 3.11 build of the same tree. <em>Reconsider when</em> the build stops
+paying for its runtime on a request.</p>
+<p><strong>Prose is reported, never gated.</strong> <code class="docutils literal notranslate"><span class="pre">tests/prose.py</span></code> reports on reader-facing writing and
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_documentation_prose.py</span></code> fails on a finding carrying no recorded judgment, not on
+the writing. Recording <code class="docutils literal notranslate"><span class="pre">accepted:</span> <span class="pre">&lt;reason&gt;</span></code> in <code class="docutils literal notranslate"><span class="pre">tests/prose-report.md</span></code> is a passing outcome, so
+the decision stays with the writer. <em>Reconsider when</em> a rule is found that is exact enough to
+have no defensible exception. This is a standing decision rather than a preference, and the reason
+is measured. A Vale rule that failed the build on an em dash produced a sweep that stripped dashes
+mechanically, leaving six sentences without a predicate, two enumerations broken mid-list, five
+altered technical claims and four deleted evidence clauses. The rule was correct and the
+enforcement mode did the damage.</p>
+<p>Development-tool versions have one declaration: exact Ruff and mypy pins in the <code class="docutils literal notranslate"><span class="pre">dev</span></code> extra,
+resolved by <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code>. Nox and CI install that extra; they do not restate versions in session or
+workflow files.</p>
+<p>Size every layer from <code class="docutils literal notranslate"><span class="pre">tests/parallel.available_cores()</span></code>, which reads a container’s CPU quota and
+affinity mask through joblib. Neither <code class="docutils literal notranslate"><span class="pre">os.cpu_count()</span></code> nor xdist’s <code class="docutils literal notranslate"><span class="pre">-n</span> <span class="pre">auto</span></code> does. Nesting pools is
+sometimes right and is never assumed: record the configuration used and the measured alternative
+where defaults are set.</p>
+<p>Before adding compiled code, compare against a competent NumPy implementation and include the real
+learner workload. Track compile time, memory, core count, numerical equivalence, and the kernel’s
+share of a fit. Machine-specific output is exploratory evidence, not durable documentation; only
+the resulting cross-module decision and the condition that would reopen it belong here.</p>
+<p>Production code stays pure Python. Prior measurements found nuisance fitting dominant in
+representative workloads and found no material full-workload advantage from compiling the clearest
+package-owned numerical kernels. <em>Reconsider when</em> a competent compiled implementation wins
+materially in a full supported workload, including compilation, memory, data movement, packaging,
+and maintenance cost.</p>
+<p>Choose the algorithm before choosing the compiler. Newton targeting is the default because the
+universal least-favourable one-step walk can dominate a cheap GLM fit, and the Gaussian multiplier
+option avoids the Rademacher resampling matrix where its approximation is appropriate. Neither
+choice removes the need to inspect overlap and influence-curve behavior.</p>
+<p>Scale is constrained by statistical learning and memory before it is constrained by targeting
+arithmetic. The conditional-density learner’s long design is the remaining known superlinear
+allocation. Benchmark with the intended learner and data shape before changing a numerical kernel.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="roadmap.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Roadmap</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="development/testing-strategy.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Fast tests and validation studies</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validation-and-evidence">Validation and evidence</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#theory-and-comparators">Theory and comparators</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dataframes-and-labels">Dataframes and labels</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#public-causal-workflow">Public causal workflow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#targets-interventions-and-variants">Targets, interventions, and variants</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#longitudinal-survival-and-competing-risks">Longitudinal, survival, and competing risks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weights-bounds-and-sensitivity">Weights, bounds, and sensitivity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parallelism-and-performance">Parallelism and performance</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/esbraun/cleverly-tmle/edit/main/docs/architecture-invariants.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/architecture-invariants.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

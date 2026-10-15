@@ -1,0 +1,6 @@
+﻿cleverly.WeightingWarning
+=========================
+
+.. currentmodule:: cleverly
+
+.. autoexception:: WeightingWarning

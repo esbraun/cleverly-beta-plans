@@ -1,0 +1,41 @@
+﻿cleverly.ControlledDirectEffect
+===============================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: ControlledDirectEffect
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: ControlledDirectEffect.definition
+
+
+
+
+.. autoattribute:: ControlledDirectEffect.name
+
+
+
+
+.. autoattribute:: ControlledDirectEffect.intermediate
+
+
+
+
+.. autoattribute:: ControlledDirectEffect.contrast
+
+
+

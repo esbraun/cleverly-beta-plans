@@ -1,0 +1,31 @@
+﻿cleverly.interventions.Incremental
+==================================
+
+.. currentmodule:: cleverly.interventions
+
+.. autoclass:: Incremental
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: Incremental.name
+
+
+
+
+.. autoattribute:: Incremental.delta
+
+
+

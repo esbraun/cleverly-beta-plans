@@ -1,0 +1,965 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Estimands and interventions &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'user-guide/estimands';</script>
+    <script src="../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/user-guide/estimands.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Methods, learners, and cross-fitting" href="methods-learners.html" />
+    <link rel="prev" title="Data and study design" href="data-design.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="data-design.html">Data and study design</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Estimands and interventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="methods-learners.html">Methods, learners, and cross-fitting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="results-assessment.html">Results, inference, and assessment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="longitudinal.html">Longitudinal treatment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="capabilities.html">Capabilities and refusals</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Estimands and interventions</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="estimands-and-interventions">
+<h1>Estimands and interventions<a class="headerlink" href="#estimands-and-interventions" title="Link to this heading">#</a></h1>
+<p>Choose the object that names the scientific quantity, not the estimator you expect to use.</p>
+<p>Every fit on this page shares one parametric configuration, so the estimand is the only thing
+changing between them:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearRegression</span><span class="p">,</span> <span class="n">LogisticRegression</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">cleverly</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrossFitting</span><span class="p">,</span> <span class="n">ModelSpec</span><span class="p">,</span> <span class="n">TMLEMethod</span>
+
+<span class="n">quick</span> <span class="o">=</span> <span class="n">TMLEMethod</span><span class="p">(</span>
+    <span class="n">models</span><span class="o">=</span><span class="n">ModelSpec</span><span class="p">(</span>
+        <span class="n">outcome_learner</span><span class="o">=</span><span class="n">LinearRegression</span><span class="p">(),</span> <span class="n">treatment_learner</span><span class="o">=</span><span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
+    <span class="p">),</span>
+    <span class="n">cross_fitting</span><span class="o">=</span><span class="n">CrossFitting</span><span class="p">(</span><span class="n">n_folds</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">learner_folds</span><span class="o">=</span><span class="mi">3</span><span class="p">),</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Passing no method instead inherits the default Super Learner library over ten unstratified outer
+folds, which is the right default for an analysis and slow enough to be surprising in an example.
+This study’s outcome is binary. A cross-fitted fit of a continuous outcome also needs a declared
+<code class="docutils literal notranslate"><span class="pre">Targeting(q_bounds=(lower,</span> <span class="pre">upper))</span></code>, which
+<a class="reference internal" href="../technical-reference/cv-tmle.html#fold-and-outcome-scale-rules"><span class="std std-ref">fold and outcome-scale rules</span></a>
+states. See
+<a class="reference internal" href="methods-learners.html"><span class="std std-doc">methods and learners</span></a>.</p>
+<section id="arm-indexed-questions">
+<h2>Arm-indexed questions<a class="headerlink" href="#arm-indexed-questions" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>question</p></th>
+<th class="head"><p>typed estimand</p></th>
+<th class="head"><p>reported quantity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Average treatment effect</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ATE</span></code></p></td>
+<td><p>mean under an arm minus mean under the reference arm</p></td>
+</tr>
+<tr class="row-odd"><td><p>Effect among treated / controls</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ATT</span></code>, <code class="docutils literal notranslate"><span class="pre">ATC</span></code></p></td>
+<td><p>contrast in the observed treatment-defined population</p></td>
+</tr>
+<tr class="row-even"><td><p>Counterfactual level</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CounterfactualMean</span></code></p></td>
+<td><p>mean outcome under one or all arms</p></td>
+</tr>
+<tr class="row-odd"><td><p>Relative effect</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RiskRatio</span></code>, <code class="docutils literal notranslate"><span class="pre">OddsRatio</span></code></p></td>
+<td><p>arm-to-reference ratio on risk or odds scale</p></td>
+</tr>
+<tr class="row-even"><td><p>Natural course</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NaturalCourseMean</span></code></p></td>
+<td><p>mean observed outcome</p></td>
+</tr>
+<tr class="row-odd"><td><p>Population impact</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PopulationAttributableRisk</span></code>, <code class="docutils literal notranslate"><span class="pre">PopulationAttributableFraction</span></code></p></td>
+<td><p>natural-course mean compared with a reference intervention</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cleverly</span><span class="w"> </span><span class="kn">import</span> <span class="n">ATE</span><span class="p">,</span> <span class="n">CounterfactualMean</span><span class="p">,</span> <span class="n">RiskRatio</span>
+
+<span class="n">ate</span> <span class="o">=</span> <span class="n">study</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span><span class="n">ATE</span><span class="p">(</span><span class="n">reference</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">method</span><span class="o">=</span><span class="n">quick</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">levels</span> <span class="o">=</span> <span class="n">study</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span><span class="n">CounterfactualMean</span><span class="p">(),</span> <span class="n">method</span><span class="o">=</span><span class="n">quick</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">relative</span> <span class="o">=</span> <span class="n">study</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span><span class="n">RiskRatio</span><span class="p">(</span><span class="n">reference</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">method</span><span class="o">=</span><span class="n">quick</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Multi-valued treatments preserve original arm labels in <code class="docutils literal notranslate"><span class="pre">ParameterKey.value</span></code> and
+<code class="docutils literal notranslate"><span class="pre">ParameterKey.reference</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">NaturalCourseMean()</span></code> can also target the mean before outcome nonresponse when the study declares
+<code class="docutils literal notranslate"><span class="pre">missingness=</span></code>. That path uses the outcome regression and the response mechanism. It uses no
+treatment model.</p>
+<p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> supports two scalar TMLE configurations for this target. An ordinary fit uses
+<code class="docutils literal notranslate"><span class="pre">CrossFitting(enabled=False)</span></code>. It accepts a binary outcome or a continuous outcome with fixed
+<code class="docutils literal notranslate"><span class="pre">q_bounds</span></code>. A stacked CV-TMLE fit accepts a binary outcome and uses this cross-fitting declaration:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stacked_mar</span> <span class="o">=</span> <span class="n">TMLEMethod</span><span class="p">(</span>
+    <span class="n">models</span><span class="o">=</span><span class="n">ModelSpec</span><span class="p">(</span>
+        <span class="n">outcome_learner</span><span class="o">=</span><span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">),</span>
+        <span class="n">missingness_learner</span><span class="o">=</span><span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">),</span>
+    <span class="p">),</span>
+    <span class="n">cross_fitting</span><span class="o">=</span><span class="n">CrossFitting</span><span class="p">(</span>
+        <span class="n">n_folds</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+        <span class="n">repeats</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+        <span class="n">stratify_by</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span>
+        <span class="n">targeting_scheme</span><span class="o">=</span><span class="s2">"pooled"</span><span class="p">,</span>
+        <span class="n">fold_evaluation</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Pass <code class="docutils literal notranslate"><span class="pre">stacked_mar</span></code> when you estimate <code class="docutils literal notranslate"><span class="pre">NaturalCourseMean()</span></code> from a study with <code class="docutils literal notranslate"><span class="pre">missingness=</span></code>. The
+fit generates one near-balanced outer partition. Both configurations require iterative unweighted
+logistic targeting. The treatment can have two or more arms. The ordinary fit also accepts fixed
+weights and clusters. The stacked fit requires unweighted iid rows.</p>
+<p><code class="docutils literal notranslate"><span class="pre">PopulationAttributableRisk</span></code> and <code class="docutils literal notranslate"><span class="pre">PopulationAttributableFraction</span></code> accept <code class="docutils literal notranslate"><span class="pre">missingness=</span></code> too. The
+fit stacks the natural-course mean and the reference-arm mean on the same rows, so it also uses a
+treatment model:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">cleverly</span><span class="w"> </span><span class="kn">import</span> <span class="n">CausalStudy</span><span class="p">,</span> <span class="n">PointTreatment</span><span class="p">,</span> <span class="n">PopulationAttributableRisk</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+<span class="n">observed</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">Delta</span><span class="o">=</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">frame</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mf">0.85</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">))</span>
+<span class="n">observed</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">observed</span><span class="p">[</span><span class="s2">"Delta"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Y"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+<span class="n">mar_study</span> <span class="o">=</span> <span class="n">CausalStudy</span><span class="p">(</span>
+    <span class="n">observed</span><span class="p">,</span>
+    <span class="n">design</span><span class="o">=</span><span class="n">PointTreatment</span><span class="p">(</span>
+        <span class="n">outcome</span><span class="o">=</span><span class="s2">"Y"</span><span class="p">,</span> <span class="n">treatment</span><span class="o">=</span><span class="s2">"A"</span><span class="p">,</span> <span class="n">adjustment</span><span class="o">=</span><span class="p">(</span><span class="s2">"W1"</span><span class="p">,</span> <span class="s2">"W2"</span><span class="p">,</span> <span class="s2">"W3"</span><span class="p">),</span> <span class="n">missingness</span><span class="o">=</span><span class="s2">"Delta"</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+<span class="n">in_sample_mar</span> <span class="o">=</span> <span class="n">TMLEMethod</span><span class="p">(</span>
+    <span class="n">models</span><span class="o">=</span><span class="n">ModelSpec</span><span class="p">(</span>
+        <span class="n">outcome_learner</span><span class="o">=</span><span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">),</span>
+        <span class="n">treatment_learner</span><span class="o">=</span><span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">),</span>
+        <span class="n">missingness_learner</span><span class="o">=</span><span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">),</span>
+    <span class="p">),</span>
+    <span class="n">cross_fitting</span><span class="o">=</span><span class="n">CrossFitting</span><span class="p">(</span><span class="n">enabled</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="n">attributable</span> <span class="o">=</span> <span class="n">mar_study</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span><span class="n">PopulationAttributableRisk</span><span class="p">(</span><span class="n">reference</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">method</span><span class="o">=</span><span class="n">in_sample_mar</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The <a class="reference internal" href="../technical-reference/point-treatment-tmle.html#par-and-paf-with-missing-outcomes"><span class="std std-ref">PAR and PAF contract</span></a>
+gives the stack, its conditions, and the compositions it refuses.</p>
+<p><a class="reference internal" href="../technical-reference/scope-and-refusals.html#missing-outcome-natural-course-contracts"><span class="std std-ref">Missing-outcome natural-course contracts</span></a>
+lists every refused composition for both configurations. See the
+<a class="reference internal" href="../technical-reference/point-treatment-tmle.html#missing-outcomes-and-controlled-direct-effects"><span class="std std-ref">missing-outcome construction and evidence</span></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ATE</span></code>, <code class="docutils literal notranslate"><span class="pre">CounterfactualMean</span></code>, <code class="docutils literal notranslate"><span class="pre">RiskRatio</span></code>, and <code class="docutils literal notranslate"><span class="pre">OddsRatio</span></code> also accept <code class="docutils literal notranslate"><span class="pre">missingness=</span></code>. Under
+cross-fitting with missing outcomes, only <code class="docutils literal notranslate"><span class="pre">TMLEMethod</span></code> fits these targets.
+<code class="docutils literal notranslate"><span class="pre">CollaborativeTMLEMethod</span></code> and <code class="docutils literal notranslate"><span class="pre">DRTMLEMethod</span></code> are refused. <code class="docutils literal notranslate"><span class="pre">ATT</span></code> and <code class="docutils literal notranslate"><span class="pre">ATC</span></code> are refused under
+cross-fitting with missing outcomes. Two further requirements are not special to this surface.
+Every cross-fitted fit draws <code class="docutils literal notranslate"><span class="pre">CrossFitting(stratify_by=&quot;none&quot;)</span></code> folds, which is the default, and
+every cross-fitted continuous outcome needs <code class="docutils literal notranslate"><span class="pre">Targeting(q_bounds=(lower,</span> <span class="pre">upper))</span></code> equal to its known
+support.</p>
+<p>The <a class="reference internal" href="../technical-reference/scope-and-refusals.html#missing-outcome-arm-indexed-contract"><span class="std std-ref">arm-indexed contract</span></a>
+lists every refusal. Without a known finite support, fit in sample with
+<code class="docutils literal notranslate"><span class="pre">CrossFitting(enabled=False)</span></code>. The in-sample fit keeps whichever fold policy you declare, because
+one fold balances nothing.</p>
+</section>
+<section id="known-regimes">
+<h2>Known regimes<a class="headerlink" href="#known-regimes" title="Link to this heading">#</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">Static</span></code>, <code class="docutils literal notranslate"><span class="pre">Rule</span></code>, or <code class="docutils literal notranslate"><span class="pre">Stochastic</span></code> interventions with <code class="docutils literal notranslate"><span class="pre">RegimeMean</span></code> or <code class="docutils literal notranslate"><span class="pre">RegimeContrast</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">cleverly</span><span class="w"> </span><span class="kn">import</span> <span class="n">RegimeContrast</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">cleverly.interventions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Rule</span><span class="p">,</span> <span class="n">Static</span><span class="p">,</span> <span class="n">Stochastic</span>
+
+<span class="n">plans</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">Static</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"treat all"</span><span class="p">),</span>
+    <span class="n">Static</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"treat none"</span><span class="p">),</span>
+    <span class="n">Rule</span><span class="p">(</span>
+        <span class="k">lambda</span> <span class="n">data</span><span class="p">:</span> <span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"W1"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"treat if W1 positive"</span><span class="p">,</span>
+        <span class="n">rule_kind</span><span class="o">=</span><span class="s2">"known"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="n">Stochastic</span><span class="p">(</span>
+        <span class="k">lambda</span> <span class="n">data</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="mf">0.4</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="mf">0.6</span><span class="p">)]),</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"assign with probability 0.6"</span><span class="p">,</span>
+        <span class="n">density_kind</span><span class="o">=</span><span class="s2">"known"</span><span class="p">,</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">study</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span><span class="n">RegimeContrast</span><span class="p">(</span><span class="n">plans</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="s2">"treat none"</span><span class="p">),</span> <span class="n">method</span><span class="o">=</span><span class="n">quick</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Write a <code class="docutils literal notranslate"><span class="pre">Rule</span></code> as a fixed rowwise function of the covariates, and declare <code class="docutils literal notranslate"><span class="pre">rule_kind=&quot;known&quot;</span></code>.
+Choose the rule independently of the analysis sample. <code class="docutils literal notranslate"><span class="pre">Rule</span></code> raises <code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code> for a rule
+with no declaration and for a rule declared <code class="docutils literal notranslate"><span class="pre">&quot;estimated&quot;</span></code>. For a threshold at a sample mean, the
+fixed-rule curve omits the derivative through that mean. Code cannot inspect a closure, so the
+fit accepts a false <code class="docutils literal notranslate"><span class="pre">&quot;known&quot;</span></code> declaration. The <a class="reference internal" href="../technical-reference/scope-and-refusals.html#wrong-by-construction"><span class="std std-ref">scope page</span></a>
+gives the size of that error on one exact law.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Stochastic</span></code> takes the assignment <em>density</em>, not a scalar probability. The density is a function
+of the covariate frame. It returns one column per arm in <code class="docutils literal notranslate"><span class="pre">data.treatment_levels</span></code> order, and its
+rows sum to one. For this API, choose it independently of the analysis sample, and declare
+<code class="docutils literal notranslate"><span class="pre">density_kind=&quot;known&quot;</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Stochastic</span></code> raises <code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code> for a density with no declaration and for a density declared
+<code class="docutils literal notranslate"><span class="pre">&quot;estimated&quot;</span></code>. For a population-law target whose <span class="math notranslate nohighlight">\(g^\star\)</span> depends on <span class="math notranslate nohighlight">\(P\)</span>, the regime curve
+omits the derivative of that dependence. A realized learned density is a different target whose
+inference needs conditions this API does not check. For the population odds tilt of the treatment
+mechanism, use an <a class="reference internal" href="#incremental-propensity-score-interventions">incremental intervention</a>.</p>
+<p>On a point-treatment design, each typed estimand holds one intervention kind.
+<code class="docutils literal notranslate"><span class="pre">CausalStudy.identify</span></code> raises <code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code> when a set holds another kind, such as an
+<code class="docutils literal notranslate"><span class="pre">Incremental</span></code> in <code class="docutils literal notranslate"><span class="pre">RegimeContrast</span></code>. The message names the typed estimands for that item.
+<code class="docutils literal notranslate"><span class="pre">identify</span></code> raises <code class="docutils literal notranslate"><span class="pre">DataError</span></code> when the set is a mapping, an iterator, a string, or a single item.
+Write one item as a one-item tuple.
+<a class="reference internal" href="../roadmap.html#x57-joint-intervention-axes-and-tilt-compositions"><span class="std std-ref">X57</span></a> tracks a fit with two kinds.</p>
+</section>
+<section id="learned-treatment-rules">
+<h2>Learned treatment rules<a class="headerlink" href="#learned-treatment-rules" title="Link to this heading">#</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">LearnedRuleValue</span></code> to estimate the value of a treatment rule that the fit learns from the data.
+The fit learns one rule inside each training fold and reports the average of the values of those
+rules. The interval can under-cover when the effect is zero or near zero for a share of units.
+<a class="reference internal" href="../technical-reference/point-treatment-tmle.html#learned-rules"><span class="std std-ref">Learned rules</span></a> states the
+conditions.</p>
+<p>Two registered studies measure the 95% interval over 6,000 replications at n = 2,000. The table
+gives its coverage at each law.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>law</p></th>
+<th class="head"><p>coverage</p></th>
+<th class="head"><p>reading</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>no effect for any unit</p></td>
+<td><p>0.8938, with a 99% interval of 0.8832 to 0.9038</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">under-covers</span> <span class="pre">at</span> <span class="pre">the</span> <span class="pre">exceptional</span> <span class="pre">law</span></code>, in the <a class="reference internal" href="../technical-reference/method-evidence/learned-rule-cvtmle-boundary.html"><span class="std std-doc">boundary study</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>a weak effect, <span class="math notranslate nohighlight">\(0.15 W_1\)</span> on the logit scale</p></td>
+<td><p>0.8948, with a 99% interval of 0.8842 to 0.9048</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">under-covers</span> <span class="pre">at</span> <span class="pre">the</span> <span class="pre">weak_blip</span> <span class="pre">law</span></code>, in the same study</p></td>
+</tr>
+<tr class="row-even"><td><p>two laws that meet the published conditions, with the declared logistic outcome learner</p></td>
+<td><p>0.9465 and 0.9413</p></td>
+<td><p>every verdict passes, in the <a class="reference internal" href="../technical-reference/method-evidence/learned-rule-cvtmle.html"><span class="std std-doc">gated study</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogisticRegression</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_pipeline</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">PolynomialFeatures</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">cleverly</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrossFitting</span><span class="p">,</span> <span class="n">LearnedRuleValue</span><span class="p">,</span> <span class="n">ModelSpec</span><span class="p">,</span> <span class="n">TMLEMethod</span>
+
+<span class="n">fold_evaluated</span> <span class="o">=</span> <span class="n">TMLEMethod</span><span class="p">(</span>
+    <span class="n">models</span><span class="o">=</span><span class="n">ModelSpec</span><span class="p">(</span>
+        <span class="n">outcome_learner</span><span class="o">=</span><span class="n">make_pipeline</span><span class="p">(</span>
+            <span class="n">PolynomialFeatures</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">interaction_only</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">include_bias</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+            <span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">),</span>
+        <span class="p">),</span>
+        <span class="n">treatment_learner</span><span class="o">=</span><span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">),</span>
+    <span class="p">),</span>
+    <span class="n">cross_fitting</span><span class="o">=</span><span class="n">CrossFitting</span><span class="p">(</span><span class="n">n_folds</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">fold_evaluation</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="n">learned</span> <span class="o">=</span> <span class="n">study</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span><span class="n">LearnedRuleValue</span><span class="p">(),</span> <span class="n">method</span><span class="o">=</span><span class="n">fold_evaluated</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">record</span> <span class="o">=</span> <span class="n">learned</span><span class="o">.</span><span class="n">extra</span><span class="p">[</span><span class="s2">"learned_rule"</span><span class="p">]</span>
+<span class="n">shares</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">treated_shares</span>
+</pre></div>
+</div>
+<p>The rule of fold <span class="math notranslate nohighlight">\(v\)</span> treats a unit when the outcome regression fitted on the other folds predicts
+a higher outcome under treatment. A tie assigns control. The outcome learner therefore sets the
+rule, so give it the treatment-by-covariate terms that the rule can depend on.</p>
+<p>The reported value is a data-adaptive target. It depends on the realized split and on the fitted
+rules. It is not the value of one rule fitted on all rows, and it is not the value of the optimal
+rule. The table gives what the result holds.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>where</p></th>
+<th class="head"><p>content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">learned.estimates</span></code></p></td>
+<td><p>one parameter, <code class="docutils literal notranslate"><span class="pre">ey_learned_rule[learned</span> <span class="pre">rule]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">learned.extra[&quot;learned_rule&quot;]</span></code></p></td>
+<td><p>the fold sizes, the fold estimates, the treated share of each fold, and quantiles of the estimated blip</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">learned.nuisance.regimes.values[:,</span> <span class="pre">1,</span> <span class="pre">0]</span></code></p></td>
+<td><p>the rule of each row, <code class="docutils literal notranslate"><span class="pre">1.0</span></code> for treat</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">learned.summary()</span></code></p></td>
+<td><p>a line that states the target</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The fit needs the fold-evaluated CV-TMLE, <code class="docutils literal notranslate"><span class="pre">CrossFitting(enabled=True,</span> <span class="pre">fold_evaluation=True)</span></code>. The
+default <code class="docutils literal notranslate"><span class="pre">CrossFitting()</span></code> refuses before any learner and names that remedy. The fit also needs a
+binary treatment, complete outcomes, iid rows without weights, and no strata or intermediate
+variable. <code class="docutils literal notranslate"><span class="pre">CausalStudy.identify</span></code> refuses each of those designs.</p>
+<p>A refit relearns the rules, so <code class="docutils literal notranslate"><span class="pre">refute</span></code> reads <code class="docutils literal notranslate"><span class="pre">unavailable</span></code> on this fit. The package does not
+implement a sensitivity analysis for this target, so every sensitivity analysis reads
+<code class="docutils literal notranslate"><span class="pre">unavailable</span></code> too. The support report and <code class="docutils literal notranslate"><span class="pre">truncation_curve</span></code> run.
+<a class="reference internal" href="../roadmap.html#x11-learned-policy-follow-ups"><span class="std std-ref">X11</span></a> and
+<a class="reference internal" href="../roadmap.html#f27-learned-policy-value-outside-the-published-conditions"><span class="std std-ref">F27</span></a> hold the refused
+requests.</p>
+</section>
+<section id="modified-treatment-policies">
+<h2>Modified treatment policies<a class="headerlink" href="#modified-treatment-policies" title="Link to this heading">#</a></h2>
+<p>For a continuous dose, <code class="docutils literal notranslate"><span class="pre">Shift</span></code> maps each observed dose to a policy dose. <code class="docutils literal notranslate"><span class="pre">cap=</span></code> is part of the
+policy and its support argument; it is not estimated from the sample maximum. <code class="docutils literal notranslate"><span class="pre">q_bounds</span></code> follows
+the same rule for the outcome. Declare it from known support, and never from the observed range.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cleverly</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModifiedTreatmentPolicyEffect</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">cleverly.interventions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Shift</span>
+
+<span class="n">policies</span> <span class="o">=</span> <span class="p">(</span><span class="n">Shift</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">cap</span><span class="o">=</span><span class="kc">None</span><span class="p">),</span> <span class="n">Shift</span><span class="p">(</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">cap</span><span class="o">=</span><span class="mf">4.0</span><span class="p">),</span> <span class="n">Shift</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">cap</span><span class="o">=</span><span class="mf">4.0</span><span class="p">))</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">dose_study</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span>
+    <span class="n">ModifiedTreatmentPolicyEffect</span><span class="p">(</span><span class="n">policies</span><span class="p">),</span>
+    <span class="n">method</span><span class="o">=</span><span class="n">quick</span><span class="p">,</span>
+    <span class="n">density_bins</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span>
+    <span class="n">random_state</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>A shifted dose above the cap holds the row at its own dose. The example cap of 4.0 lies inside
+the observed doses. The fit issues a <code class="docutils literal notranslate"><span class="pre">PositivityWarning</span></code> when a declared cap lies above the largest
+observed dose and the policy assigns a dose above that maximum.</p>
+<p>Other maps of the dose use the same <code class="docutils literal notranslate"><span class="pre">policies=</span></code> axis. The table names each class.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>class</p></th>
+<th class="head"><p>use it for</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Scale(factor,</span> <span class="pre">cap=...)</span></code></p></td>
+<td><p>a dose multiplied by a factor, held at its own value above the cap</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Piecewise(pieces)</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">Shift</span></code> or a <code class="docutils literal notranslate"><span class="pre">Scale</span></code> on each interval of the dose</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ModifiedPolicy(name,</span> <span class="pre">pieces=...,</span> <span class="pre">policy_kind=&quot;known&quot;)</span></code></p></td>
+<td><p>your own map, with its inverse and its derivative on each piece</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ModifiedPolicy(name,</span> <span class="pre">apply=...,</span> <span class="pre">policy_kind=&quot;known&quot;)</span></code></p></td>
+<td><p>a map of the levels of a categorical treatment</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RiskRatioTilt(delta)</span></code></p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">ipsi</span></code> tilt of <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> on a 0/1 treatment, reported as <code class="docutils literal notranslate"><span class="pre">ey_rr_tilt</span></code>. Fit it with <code class="docutils literal notranslate"><span class="pre">TMLE(policies=...)</span></code>. The typed study requests refuse it</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cleverly.interventions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModifiedPolicy</span><span class="p">,</span> <span class="n">Piece</span><span class="p">,</span> <span class="n">Scale</span>
+
+<span class="n">halve_below_3</span> <span class="o">=</span> <span class="n">ModifiedPolicy</span><span class="p">(</span>
+    <span class="s2">"halve below 3"</span><span class="p">,</span>
+    <span class="n">pieces</span><span class="o">=</span><span class="p">(</span>
+        <span class="n">Piece</span><span class="p">(</span>
+            <span class="o">-</span><span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">),</span>
+            <span class="mf">3.0</span><span class="p">,</span>
+            <span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">h</span><span class="p">:</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="mf">3.0</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">,</span>
+            <span class="k">lambda</span> <span class="n">b</span><span class="p">,</span> <span class="n">h</span><span class="p">:</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">b</span> <span class="o">-</span> <span class="mf">3.0</span><span class="p">,</span>
+            <span class="k">lambda</span> <span class="n">b</span><span class="p">,</span> <span class="n">h</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">Piece</span><span class="p">(</span><span class="mf">3.0</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">)),</span>
+    <span class="p">),</span>
+    <span class="n">policy_kind</span><span class="o">=</span><span class="s2">"known"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">policies</span> <span class="o">=</span> <span class="p">(</span><span class="n">Shift</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">cap</span><span class="o">=</span><span class="kc">None</span><span class="p">),</span> <span class="n">Scale</span><span class="p">(</span><span class="mf">1.25</span><span class="p">,</span> <span class="n">cap</span><span class="o">=</span><span class="mf">5.5</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"x1.25"</span><span class="p">),</span> <span class="n">halve_below_3</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A <code class="docutils literal notranslate"><span class="pre">Piece</span></code> without a map leaves its doses unchanged. The fit checks that every observed dose lies in
+exactly one piece. It also checks that each declared inverse inverts its map, and that each declared
+derivative matches the map. In a longitudinal fit, a policy is a node of
+a <code class="docutils literal notranslate"><span class="pre">DynamicRegimen</span></code> plan. The
+<a class="reference internal" href="../technical-reference/longitudinal-tmle.html#modified-treatment-policies-at-a-node"><span class="std std-ref">longitudinal reference</span></a>
+gives the details.</p>
+</section>
+<section id="incremental-propensity-score-interventions">
+<h2>Incremental propensity-score interventions<a class="headerlink" href="#incremental-propensity-score-interventions" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Incremental(delta)</span></code> multiplies the observed treatment odds by <code class="docutils literal notranslate"><span class="pre">delta</span></code>. It avoids a conventional
+positivity requirement, but the target depends on the true treatment mechanism and therefore does
+not have ordinary two-sided double robustness.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cleverly</span><span class="w"> </span><span class="kn">import</span> <span class="n">IncrementalEffect</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">cleverly.interventions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Incremental</span>
+
+<span class="n">tilts</span> <span class="o">=</span> <span class="p">(</span><span class="n">Incremental</span><span class="p">(</span><span class="mf">1.0</span><span class="p">),</span> <span class="n">Incremental</span><span class="p">(</span><span class="mf">2.0</span><span class="p">),</span> <span class="n">Incremental</span><span class="p">(</span><span class="mf">0.5</span><span class="p">))</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">study</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span><span class="n">IncrementalEffect</span><span class="p">(</span><span class="n">tilts</span><span class="p">),</span> <span class="n">method</span><span class="o">=</span><span class="n">quick</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="marginal-structural-models">
+<h2>Marginal structural models<a class="headerlink" href="#marginal-structural-models" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">MSMProjection</span></code> defines a projection of counterfactual means onto a declared working model. A
+coefficient remains a projection parameter when the working model is misspecified. A written
+<code class="docutils literal notranslate"><span class="pre">design=</span></code> function needs <code class="docutils literal notranslate"><span class="pre">design_kind=&quot;known&quot;</span></code>. A design that <code class="docutils literal notranslate"><span class="pre">MSM.linear</span></code> builds needs no
+declaration.
+<a class="reference internal" href="../technical-reference/msm-projections.html#variations"><span class="std std-ref">MSM projections</span></a> gives the refusals.</p>
+<p>On a continuous dose, <code class="docutils literal notranslate"><span class="pre">MSMProjection</span></code> needs every outcome observed. <code class="docutils literal notranslate"><span class="pre">CausalStudy.identify</span></code>
+raises <code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code> when an outcome is missing. The refused table of
+<a class="reference internal" href="../technical-reference/msm-projections.html#variations"><span class="std std-ref">MSM projections</span></a> lists this refusal.
+<a class="reference internal" href="../roadmap.html#x10-continuous-dose-msm-with-a-second-mechanism"><span class="std std-ref">X10</span></a> tracks that composition.</p>
+</section>
+<section id="controlled-direct-effects">
+<h2>Controlled direct effects<a class="headerlink" href="#controlled-direct-effects" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ControlledDirectEffect(intermediate=z)</span></code> compares treatment arms while setting the declared
+intermediate to <code class="docutils literal notranslate"><span class="pre">z</span></code>. Fits at two intermediate levels are two controlled direct effects, not an
+automatic direct / indirect decomposition.</p>
+<p>See the <a class="reference internal" href="../technical-reference/index.html"><span class="std std-doc">technical implementation matrix</span></a> for assumptions and
+citations for every family.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="data-design.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Data and study design</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="methods-learners.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Methods, learners, and cross-fitting</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arm-indexed-questions">Arm-indexed questions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#known-regimes">Known regimes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#learned-treatment-rules">Learned treatment rules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modified-treatment-policies">Modified treatment policies</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#incremental-propensity-score-interventions">Incremental propensity-score interventions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#marginal-structural-models">Marginal structural models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#controlled-direct-effects">Controlled direct effects</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/esbraun/cleverly-tmle/edit/main/docs/user-guide/estimands.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/user-guide/estimands.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

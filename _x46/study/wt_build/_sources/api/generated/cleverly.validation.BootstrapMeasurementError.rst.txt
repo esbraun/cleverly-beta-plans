@@ -1,0 +1,41 @@
+﻿cleverly.validation.BootstrapMeasurementError
+=============================================
+
+.. currentmodule:: cleverly.validation
+
+.. autoclass:: BootstrapMeasurementError
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: BootstrapMeasurementError.categorical_change_probability
+
+
+
+
+.. autoattribute:: BootstrapMeasurementError.numeric_noise
+
+
+
+
+.. autoattribute:: BootstrapMeasurementError.resampling
+
+
+
+
+.. autoattribute:: BootstrapMeasurementError.variables
+
+
+

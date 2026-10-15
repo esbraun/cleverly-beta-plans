@@ -1,0 +1,1314 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>cleverly.validation.score &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/cleverly/validation/score';</script>
+    <script src="../../../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/_modules/cleverly/validation/score.html" />
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">cleverly.validation.score</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for cleverly.validation.score</h1><div class="highlight"><pre>
+<span></span><span class="sa">r</span><span class="sd">"""Did the targeting step actually work?</span>
+
+<span class="sd">TMLE's guarantees are built on the estimator solving the efficient influence-function</span>
+<span class="sd">equation,</span>
+
+<span class="sd">.. math:: P_n \hat D^*(O) = \frac{1}{n}\sum_i \hat D^*_i = 0.</span>
+
+<span class="sd">If that equation is not solved, the estimate is not the TMLE -- it is a plug-in</span>
+<span class="sd">estimate with an unquantified bias, and its influence-curve standard error does not</span>
+<span class="sd">describe it.  Unlike the identification assumptions this is a *checkable* condition,</span>
+<span class="sd">and there is no reason not to check it on every fit.</span>
+
+<span class="sd">What a pass does and does not mean</span>
+<span class="sd">----------------------------------</span>
+
+<span class="sd">Read it as necessary, not sufficient.  What is checked is that the fluctuation reached</span>
+<span class="sd">the root of the equation the library posed -- with :math:`\hat D^*` being whatever</span>
+<span class="sd">:mod:`cleverly.inference.influence` computes.  A wrong clever covariate used</span>
+<span class="sd">*consistently*, in both the targeting step and the influence curve, would solve its own</span>
+<span class="sd">equation to machine precision and pass here.  So this is an implementation invariant of</span>
+<span class="sd">the fit in front of you, not evidence that the estimating equation behind it is the</span>
+<span class="sd">right one.</span>
+
+<span class="sd">That the equation is the right one is established elsewhere, and separately:</span>
+
+<span class="sd">* ``tests/unit/test_influence_gateaux.py`` checks :math:`\hat D^*` against the numerical</span>
+<span class="sd">  Gateaux derivative of the target parameter on a finite-support law -- the definition of</span>
+<span class="sd">  the efficient influence function, computed without any of the library's machinery;</span>
+<span class="sd">* ``tests/unit/test_remainder.py`` checks that the resulting estimating equation has the</span>
+<span class="sd">  second-order remainder that double robustness consists of;</span>
+<span class="sd">* ``tests/e2e/test_oracle.py`` cross-checks the point estimate against an independently</span>
+<span class="sd">  written AIPW estimator, and ``tests/e2e/test_double_robustness.py`` runs the full</span>
+<span class="sd">  misspecification grid end to end.</span>
+
+<span class="sd">A *failure* here, by contrast, is informative on its own and non-circular: it means the</span>
+<span class="sd">solver did not converge, or the fluctuation could not reach the root.</span>
+
+<span class="sd">On a doubly-robust fit it is not the efficient equation</span>
+<span class="sd">---------------------------------------------------------</span>
+
+<span class="sd">Everything above is written for :math:`\hat D^*`, and a :class:`~cleverly.DRTMLE` fit</span>
+<span class="sd">solves up to three equations rather than one -- three under the default guard, and two</span>
+<span class="sd">under either guard alone.  The extra ones are not refinements of the efficient score</span>
+<span class="sd">equation: the curve their solution leaves is</span>
+<span class="sd">:math:`D = D^* - D^*_Q - D^*_g`, one correction per equation the guard asked for and so</span>
+<span class="sd">one term shorter under a single guard, the **estimator's** asymptotic influence function at the</span>
+<span class="sd">nuisance limits, and it is generally not the canonical gradient at :math:`P_0`.  When both</span>
+<span class="sd">nuisances are consistent, the corrections converge to zero and the curve approaches the</span>
+<span class="sd">canonical gradient.  At the true nuisance functions, they vanish row by row.  So the verdict</span>
+<span class="sd">here branches on</span>
+<span class="sd">:attr:`ScoreCheck.corrected` and does not sign such a fit off as having solved "the</span>
+<span class="sd">estimated efficient score equation"; see</span>
+<span class="sd">:func:`~cleverly.inference.influence.reduced_corrections` and</span>
+<span class="sd">:mod:`cleverly.estimators.drtmle`.</span>
+
+<span class="sd">The check compares :math:`|P_n \hat D^*|` against the standard error.  The natural scale is</span>
+<span class="sd">:math:`\widehat{se} / \sqrt{n}`: the score has to be small relative to the estimate's</span>
+<span class="sd">own sampling variability, not merely small in absolute terms, since the units of the</span>
+<span class="sd">outcome are arbitrary.  A converged fit typically lands near machine precision, many</span>
+<span class="sd">orders of magnitude below the tolerance.</span>
+
+<span class="sd">The usual reasons for a failure:</span>
+
+<span class="sd">* **positivity.** Targeted predictions pin against ``[0, 1]`` and cannot move further,</span>
+<span class="sd">  so the fluctuation cannot reach the root.  Check</span>
+<span class="sd">  :meth:`~cleverly.assessment.DiagnosticsFacade.support`.</span>
+<span class="sd">* **a fluctuation that has to travel far**, from a poor initial fit -- try</span>
+<span class="sd">  ``targeting="one_step"``, which rebuilds the direction along the path.</span>
+<span class="sd">* **too coarse a step** in the one-step walk -- lower ``step_size``.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._inference_status</span><span class="w"> </span><span class="kn">import</span> <span class="n">InferenceStatus</span><span class="p">,</span> <span class="n">status_record</span><span class="p">,</span> <span class="n">supplies_inference</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..inference.influence</span><span class="w"> </span><span class="kn">import</span> <span class="n">spread_name</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..utils.frames</span><span class="w"> </span><span class="kn">import</span> <span class="n">emit_frame</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..utils.records</span><span class="w"> </span><span class="kn">import</span> <span class="n">sentinel_equality</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..utils.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">format_negligible</span><span class="p">,</span> <span class="n">format_table</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.drtmle</span><span class="w"> </span><span class="kn">import</span> <span class="n">CorrectionCheck</span><span class="p">,</span> <span class="n">correction_check</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>  <span class="c1"># pragma: no cover - typing only</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..estimators.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">TMLEResult</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ScoreCheck"</span><span class="p">,</span> <span class="s2">"ScoreCheckRow"</span><span class="p">,</span> <span class="s2">"score_check"</span><span class="p">,</span> <span class="s2">"score_threshold"</span><span class="p">]</span>
+
+<span class="c1">#: The score must be below ``tolerance * se / sqrt(n)`` to pass.  A converged</span>
+<span class="c1">#: fluctuation is normally near machine precision, so this is a loose gate that only</span>
+<span class="c1">#: catches genuine failures.</span>
+<span class="n">DEFAULT_TOLERANCE</span> <span class="o">=</span> <span class="mf">1e-3</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">score_threshold</span><span class="p">(</span>
+    <span class="n">std_errors</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_TOLERANCE</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""The magnitude a score may reach and still pass, at one fit's reported precision.</span>
+
+<span class="sd">    :math:`\text{tolerance} \times \widehat{se} / \sqrt n`.  The natural scale is the</span>
+<span class="sd">    estimate's own sampling variability rather than an absolute number, because the units of</span>
+<span class="sd">    the outcome are arbitrary; :math:`\widehat{se}` is the **largest** finite standard error</span>
+<span class="sd">    the fit reports, so one bar covers every estimand a fit publishes rather than a different</span>
+<span class="sd">    one per row.</span>
+
+<span class="sd">    Exported because a study auditing this package against another implementation has to</span>
+<span class="sd">    apply *this* rule to both sides, and the registered DR-TMLE study did not: it declared a</span>
+<span class="sd">    constant ``1e-4`` while the R runner declared ``1 / n``, so one published column held two</span>
+<span class="sd">    quantities and neither was the bar a user's fit answers to.  A copy of the arithmetic in</span>
+<span class="sd">    the study would have re-created the same drift one release later.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    std_errors : Iterable[float]</span>
+<span class="sd">        The fit's reported standard errors.  Non-finite entries are skipped, and a collection</span>
+<span class="sd">        with no finite entry falls back to one, which is the unscaled bar.</span>
+<span class="sd">    n : int</span>
+<span class="sd">        Rows the fit was computed on.</span>
+<span class="sd">    tolerance : float</span>
+<span class="sd">        Score magnitude in standard errors.  :data:`DEFAULT_TOLERANCE` unless a caller has a</span>
+<span class="sd">        reason.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float</span>
+<span class="sd">        The threshold, on the scale the scores are reported in.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from cleverly.validation.score import score_threshold</span>
+<span class="sd">    &gt;&gt;&gt; f"{score_threshold([0.02, 0.01], 3000):.3e}"</span>
+<span class="sd">    '3.651e-07'</span>
+<span class="sd">    """</span>
+    <span class="n">reference</span> <span class="o">=</span> <span class="nb">max</span><span class="p">((</span><span class="n">value</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">std_errors</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)),</span> <span class="n">default</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">tolerance</span> <span class="o">*</span> <span class="n">reference</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">n</span><span class="p">)))</span>
+
+
+<div class="viewcode-block" id="ScoreCheckRow">
+<a class="viewcode-back" href="../../../api/generated/cleverly.validation.ScoreCheckRow.html#cleverly.validation.ScoreCheckRow">[docs]</a>
+<span class="nd">@sentinel_equality</span>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ScoreCheckRow</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The score diagnostic for one estimand or one targeted family.</span>
+
+<span class="sd">    ``score_initial`` and ``hessian_condition`` are ``nan`` on the rows that do not carry</span>
+<span class="sd">    them, which is a sentinel and not an unknown -- see</span>
+<span class="sd">    :func:`~cleverly.utils.records.sentinel_equality` for why comparing two of these rows</span>
+<span class="sd">    needs saying so rather than inheriting the generated ``__eq__``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    name : str</span>
+<span class="sd">        Estimand alias or targeted family.</span>
+<span class="sd">    kind : str</span>
+<span class="sd">        Which score equation this row checks.</span>
+<span class="sd">    score : float</span>
+<span class="sd">        The solved score, on the scale ``threshold`` is given in.</span>
+<span class="sd">    threshold : float</span>
+<span class="sd">        Magnitude the score may reach and still pass.</span>
+<span class="sd">    std_error : float</span>
+<span class="sd">        Standard error the threshold is expressed in, read through</span>
+<span class="sd">        :attr:`~cleverly.ParameterEstimate.plugin_std_error`. It is a scale for the</span>
+<span class="sd">        tolerance. On a fit that supplies no inference it is the plug-in diagnostic and</span>
+<span class="sd">        not a standard error, and :meth:`ScoreCheck.to_frame` does not publish it.</span>
+<span class="sd">    passed : bool</span>
+<span class="sd">        Whether the score stayed inside it.</span>
+<span class="sd">    converged : bool</span>
+<span class="sd">        Whether targeting reached its own tolerance.</span>
+<span class="sd">    n_iter : int</span>
+<span class="sd">        Targeting iterations taken.</span>
+<span class="sd">    method : str</span>
+<span class="sd">        Targeting algorithm used.</span>
+<span class="sd">    score_initial : float</span>
+<span class="sd">        The score before targeting, for comparison.</span>
+<span class="sd">    failure : str</span>
+<span class="sd">        What went wrong, when something did.</span>
+<span class="sd">    hessian_condition : float</span>
+<span class="sd">        Condition number of the targeting Hessian. A large value says the solve was</span>
+<span class="sd">        ill-conditioned even where the score came out small.</span>
+<span class="sd">    folds_converged : tuple of bool</span>
+<span class="sd">        Whether each fold's own targeting converged, under fold-specific targeting.</span>
+<span class="sd">    """</span>
+
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">score</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">std_error</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">passed</span><span class="p">:</span> <span class="nb">bool</span>
+    <span class="n">converged</span><span class="p">:</span> <span class="nb">bool</span>
+    <span class="n">n_iter</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="c1">#: The same score before the fluctuation moved anything.  A step that starts near</span>
+    <span class="c1">#: zero had nothing to do, which is a different situation from one that started</span>
+    <span class="c1">#: large and was driven down -- and only the latter is evidence targeting worked.</span>
+    <span class="n">score_initial</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)</span>
+    <span class="c1">#: Why the step stopped, when it did not converge.  Empty when it did.</span>
+    <span class="n">failure</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="c1">#: Conditioning of the last Newton Hessian.  Large means ``epsilon`` is barely</span>
+    <span class="c1">#: identified even where the score looks solved.</span>
+    <span class="n">hessian_condition</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)</span>
+    <span class="c1">#: For a fold-targeted fit, how many of the per-fold solves converged.</span>
+    <span class="n">folds_converged</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reduction</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""How far targeting moved the score, as a factor.  Above 1 means it shrank."""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">score_initial</span><span class="p">)</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">score</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">score_initial</span><span class="p">)</span> <span class="o">/</span> <span class="nb">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">ratio</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Score relative to its threshold; below 1 passes."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">threshold</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="p">)</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">threshold</span></div>
+
+
+
+<div class="viewcode-block" id="ScoreCheck">
+<a class="viewcode-back" href="../../../api/generated/cleverly.validation.ScoreCheck.html#cleverly.validation.ScoreCheck">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ScoreCheck</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Whether the targeting step solved the score equations it was supposed to.</span>
+
+<span class="sd">    "The efficient score equation" for a plain fit, and deliberately not that phrase for a</span>
+<span class="sd">    doubly-robust one -- see :attr:`corrected`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    rows : tuple of ScoreCheckRow</span>
+<span class="sd">        One row per estimand or targeted family.</span>
+<span class="sd">    tolerance : float</span>
+<span class="sd">        Score magnitude, in standard errors, a row may reach and pass.</span>
+<span class="sd">    n : int</span>
+<span class="sd">        Number of observations.</span>
+<span class="sd">    corrected : bool</span>
+<span class="sd">        Whether the fit carried DR-TMLE correction equations.</span>
+<span class="sd">    corrections : CorrectionCheck or None</span>
+<span class="sd">        Those equations' own check, when it did.</span>
+<span class="sd">    backend : str or None</span>
+<span class="sd">        Dataframe backend :meth:`to_frame` returns when ``data`` is omitted.</span>
+<span class="sd">    inference : str</span>
+<span class="sd">        Inference status of the checked fit. One of</span>
+<span class="sd">        :data:`~cleverly.inference.influence.InferenceStatus`, which the</span>
+<span class="sd">        :doc:`inference reference &lt;/technical-reference/inference&gt;` lists. A failing</span>
+<span class="sd">        verdict names the spread the fit reports by it, so a fit that supplies no</span>
+<span class="sd">        inference reads "plug-in standard errors".</span>
+<span class="sd">    """</span>
+
+    <span class="n">rows</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">ScoreCheckRow</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">tolerance</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">n</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="c1">#: Whether this fit reports the **corrected** curve</span>
+    <span class="c1">#: :math:`D = D^* - D^*_Q - D^*_g` -- or the one term of it a single guard solves for,</span>
+    <span class="c1">#: which :meth:`_curve` derives from the rows -- rather than :math:`D^*`.  True for a</span>
+    <span class="c1">#: :class:`~cleverly.DRTMLE` fit with a non-empty guard, and what the verdict branches</span>
+    <span class="c1">#: on: the equations such a fit solves are its own three, and the curve they leave is</span>
+    <span class="c1">#: the *estimator's* influence function at the nuisance limits, which is generally not</span>
+    <span class="c1">#: the efficient one.  Signing that off as "the estimated efficient score equation"</span>
+    <span class="c1">#: was the one place the package asserted the thing</span>
+    <span class="c1">#: :func:`~cleverly.inference.influence.reduced_corrections` exists to deny.</span>
+    <span class="n">corrected</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="c1">#: The per-arm corrections behind this check's ``identity`` and ``correction`` rows,</span>
+    <span class="c1">#: for a reader who wants the recomputation itself rather than the verdict on it.</span>
+    <span class="c1">#: ``None`` on a check built by hand; empty rows on any fit that reports no</span>
+    <span class="c1">#: corrections, which is every fit but a guarded :class:`~cleverly.DRTMLE` one.</span>
+    <span class="n">corrections</span><span class="p">:</span> <span class="n">CorrectionCheck</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="c1">#: Name of the dataframe backend the fit's data arrived in, so that</span>
+    <span class="c1">#: :meth:`to_frame` honours "results come back in the backend you passed in"</span>
+    <span class="c1">#: without a caller having to thread the container back in by hand.</span>
+    <span class="n">backend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="c1">#: A default, so a check built by hand reads as the ordinary fit it describes.</span>
+    <span class="n">inference</span><span class="p">:</span> <span class="n">InferenceStatus</span> <span class="o">=</span> <span class="s2">"influence_curve"</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">passed</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""True when every row is within tolerance."""</span>
+        <span class="k">return</span> <span class="nb">all</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">passed</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">identity_failures</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">ScoreCheckRow</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Failures that are software defects rather than unsolved equations.</span>
+
+<span class="sd">        A row here says the score the targeting step recorded and the term the reported</span>
+<span class="sd">        curve carries are not the same functional of the state the fit returned --</span>
+<span class="sd">        the DR-TMLE correction identity. Iterating longer cannot fix one, which is why it is</span>
+<span class="sd">        worded apart from every other failure this class reports.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">row</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">failures</span> <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">"identity"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__bool__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">passed</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">failures</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">ScoreCheckRow</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return rows that failed their check."""</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">row</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">row</span><span class="o">.</span><span class="n">passed</span><span class="p">)</span>
+
+<div class="viewcode-block" id="ScoreCheck.to_frame">
+<a class="viewcode-back" href="../../../api/generated/cleverly.validation.ScoreCheck.html#cleverly.validation.ScoreCheck.to_frame">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_frame</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return tabular output in the input dataframe backend.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        data : Any</span>
+<span class="sd">            A dataframe or fitted container whose backend to match. ``None`` uses the</span>
+<span class="sd">            backend recorded on this object.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        dataframe</span>
+<span class="sd">            One row per checked score equation.</span>
+<span class="sd">        """</span>
+        <span class="n">payload</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"name"</span><span class="p">:</span> <span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">],</span>
+            <span class="s2">"kind"</span><span class="p">:</span> <span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">kind</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">],</span>
+            <span class="s2">"score"</span><span class="p">:</span> <span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">score</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">],</span>
+            <span class="s2">"threshold"</span><span class="p">:</span> <span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">threshold</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">],</span>
+            <span class="s2">"ratio"</span><span class="p">:</span> <span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">ratio</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">],</span>
+            <span class="s2">"passed"</span><span class="p">:</span> <span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">passed</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">],</span>
+            <span class="s2">"n_iter"</span><span class="p">:</span> <span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">n_iter</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">],</span>
+            <span class="s2">"method"</span><span class="p">:</span> <span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">method</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">],</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="n">emit_frame</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">backend</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ScoreCheck.one_line">
+<a class="viewcode-back" href="../../../api/generated/cleverly.validation.ScoreCheck.html#cleverly.validation.ScoreCheck.one_line">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">one_line</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The verdict as a block a report can append, without the table.</span>
+
+<span class="sd">        Phrased here rather than at the call site so that every place a verdict is spoken</span>
+<span class="sd">        -- this module's own report, and :meth:`cleverly.TMLEResult.summary` -- says the</span>
+<span class="sd">        same thing.  It names the failing rows, because "the check failed" without them</span>
+<span class="sd">        sends the reader back to the method call this line exists to spare them.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        str</span>
+<span class="sd">            The verdict alone, for a report to append without the table.</span>
+<span class="sd">        """</span>
+        <span class="n">failures</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">failures</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">failures</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"score check: PASS -- all </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">)</span><span class="si">}</span><span class="s2"> within tolerance "</span>
+                <span class="sa">f</span><span class="s2">"(worst |score| </span><span class="si">{</span><span class="n">format_negligible</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_worst_ratio</span><span class="p">(),</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="n">digits</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> "</span>
+                <span class="s2">"of its threshold)."</span>
+            <span class="p">)</span>
+        <span class="n">named</span> <span class="o">=</span> <span class="s2">"; "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> |score| </span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">score</span><span class="p">)</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2"> against </span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">threshold</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">"</span>
+            <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">failures</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+            <span class="p">[</span>
+                <span class="sa">f</span><span class="s2">"score check: FAIL -- </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">failures</span><span class="p">)</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">)</span><span class="si">}</span><span class="s2"> not solved."</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">named</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_identity_lines</span><span class="p">(),</span>
+                <span class="sa">f</span><span class="s2">"  The </span><span class="si">{</span><span class="n">spread_name</span><span class="p">(</span><span class="s1">'standard errors'</span><span class="p">,</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">inference</span><span class="p">)</span><span class="si">}</span><span class="s2"> above are read off "</span>
+                <span class="s2">"an influence curve whose mean is"</span><span class="p">,</span>
+                <span class="s2">"  not zero, so they do not describe this estimate.  See"</span><span class="p">,</span>
+                <span class="s2">"  res.diagnostics.score_equations() for the table and cleverly.validation.score"</span><span class="p">,</span>
+                <span class="s2">"  for the usual causes."</span><span class="p">,</span>
+            <span class="p">]</span>
+        <span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_identity_lines</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""The state-identity failures, said as what they are and not as a convergence one.</span>
+
+<span class="sd">        An unsolved equation is a fit that did not get there; a broken identity is a fit</span>
+<span class="sd">        that solved something else.  Reporting the second in the first's words -- "try</span>
+<span class="sd">        one_step, lower the step size" -- would send a reader looking for a numerical</span>
+<span class="sd">        problem that is not there, which is precisely what happened for two revisions while</span>
+<span class="sd">        the loop reported ``1e-11`` and the curve was out by ``2e-04``.</span>
+<span class="sd">        """</span>
+        <span class="n">failures</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">identity_failures</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">failures</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[]</span>
+        <span class="k">return</span> <span class="p">[</span>
+            <span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">failures</span><span class="p">)</span><span class="si">}</span><span class="s2"> of those </span><span class="si">{</span><span class="s1">'is'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">failures</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'are'</span><span class="si">}</span><span class="s2"> a state "</span>
+            <span class="s2">"identity, not an unsolved equation: the score the targeting"</span><span class="p">,</span>
+            <span class="s2">"  step recorded and the term the reported curve carries are not the same"</span><span class="p">,</span>
+            <span class="s2">"  functional of the state this fit returned.  That is a defect in the"</span><span class="p">,</span>
+            <span class="s2">"  implementation and iterating longer will not fix"</span><span class="p">,</span>
+            <span class="s2">"  it. Inspect the score rows; guarded DR-TMLE also exposes corrections()."</span><span class="p">,</span>
+        <span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_worst_ratio</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+        <span class="n">ratios</span> <span class="o">=</span> <span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">ratio</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">ratio</span><span class="p">)]</span>
+        <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">ratios</span><span class="p">)</span> <span class="k">if</span> <span class="n">ratios</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_curve</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The corrected curve this fit reports, as its terms rather than as a constant.</span>
+
+<span class="sd">        ``D = D* - D*_Q - D*_g`` under both guards and one term shorter under either alone,</span>
+<span class="sd">        derived from which corrections are in the curve rather than written out here --</span>
+<span class="sd">        so it cannot drift from what</span>
+<span class="sd">        :meth:`~cleverly.inference.influence.CorrectionParts.total` did.  A hand-built</span>
+<span class="sd">        check carries no corrections and gets the both-guards wording, which is what every</span>
+<span class="sd">        such object meant before a partial guard was expressible.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">corrections</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">corrections</span><span class="o">.</span><span class="n">rows</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"D = D* - D*_Q - D*_g"</span>
+        <span class="n">subtracted</span> <span class="o">=</span> <span class="p">{</span><span class="n">row</span><span class="o">.</span><span class="n">equation</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">corrections</span><span class="o">.</span><span class="n">rows</span> <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">solved</span><span class="p">}</span>
+        <span class="k">return</span> <span class="s2">"D = D*"</span> <span class="o">+</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">" - </span><span class="si">{</span><span class="n">term</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">term</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"D*_Q"</span><span class="p">,</span> <span class="s2">"D*_g"</span><span class="p">)</span> <span class="k">if</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">subtracted</span><span class="p">)</span>
+
+<div class="viewcode-block" id="ScoreCheck.summary">
+<a class="viewcode-back" href="../../../api/generated/cleverly.validation.ScoreCheck.html#cleverly.validation.ScoreCheck.summary">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">summary</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return a printable summary.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        str</span>
+<span class="sd">            A printable table, one line per checked score equation.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">passed</span><span class="p">:</span>
+            <span class="n">verdict</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="s2">"FAIL: the score equation was not solved -- the "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">spread_name</span><span class="p">(</span><span class="s1">'influence-curve standard errors'</span><span class="p">,</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">inference</span><span class="p">)</span><span class="si">}</span><span class="s2"> this fit "</span>
+                <span class="s2">"reports do not describe this estimate. See the module docstring for the "</span>
+                <span class="s2">"usual causes."</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">identity_failures</span><span class="p">:</span>
+                <span class="c1"># Named as its own thing and *first*, because the other failing rows on</span>
+                <span class="c1"># such a fit are usually this one's consequence: a curve built from an</span>
+                <span class="c1"># expression the loop did not solve is not centred, so the correction rows</span>
+                <span class="c1"># and the per-estimand rows go with it. Which rows failed is in the table</span>
+                <span class="c1"># above; what a reader cannot get from the table is that iterating longer</span>
+                <span class="c1"># is not the remedy.</span>
+                <span class="n">verdict</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+                    <span class="p">[</span>
+                        <span class="s2">"FAIL: a state identity does not hold -- the score the targeting "</span>
+                        <span class="s2">"step recorded and the"</span><span class="p">,</span>
+                        <span class="s2">"term the reported curve carries are not the same functional of "</span>
+                        <span class="s2">"the state this fit"</span><span class="p">,</span>
+                        <span class="s2">"returned. That is a defect in the implementation rather than"</span><span class="p">,</span>
+                        <span class="s2">"a fit that failed to converge, and the "</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">spread_name</span><span class="p">(</span><span class="s1">'standard errors'</span><span class="p">,</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">inference</span><span class="p">)</span><span class="si">}</span><span class="s2"> do not "</span>
+                        <span class="s2">"describe this estimate."</span><span class="p">,</span>
+                        <span class="s2">"Inspect the score rows. For guarded DR-TMLE, inspect "</span>
+                        <span class="s2">"res.diagnostics.corrections() for the correction identities."</span><span class="p">,</span>
+                    <span class="p">]</span>
+                <span class="p">)</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">corrected</span><span class="p">:</span>
+            <span class="c1"># Not "the efficient score equation": this fit solved *its own* equations, and</span>
+            <span class="c1"># the curve they leave is the estimator's influence function at the nuisance</span>
+            <span class="c1"># limits. The two coincide when both nuisances are consistent, because the</span>
+            <span class="c1"># corrections then vanish row by row -- the corrections add cost and no</span>
+            <span class="c1"># asymptotic gain there. With one nuisance wrong the interval holds only in the</span>
+            <span class="c1"># cases the contract lists (dr-tmle/theorem.md, the conditioning terms).</span>
+            <span class="n">solved</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span> <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">"fluctuation"</span><span class="p">)</span>
+            <span class="n">verdict</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+                <span class="p">[</span>
+                    <span class="sa">f</span><span class="s2">"PASS: the targeting step solved all </span><span class="si">{</span><span class="n">solved</span><span class="si">}</span><span class="s2"> estimated score equations "</span>
+                    <span class="s2">"of the doubly-robust estimator."</span><span class="p">,</span>
+                    <span class="o">*</span><span class="p">(</span>
+                        <span class="p">[</span>
+                            <span class="sa">f</span><span class="s2">"Validity is not efficiency: the curve reported is </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_curve</span><span class="p">()</span><span class="si">}</span><span class="s2">. "</span>
+                            <span class="s2">"Theorem 1 makes its interval valid under its conditions."</span><span class="p">,</span>
+                            <span class="s2">"With one wrong nuisance the interval holds only in the cases "</span>
+                            <span class="s2">"cleverly.estimators.drtmle lists."</span><span class="p">,</span>
+                        <span class="p">]</span>
+                        <span class="k">if</span> <span class="n">supplies_inference</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inference</span><span class="p">)</span>
+                        <span class="k">else</span> <span class="p">[</span>
+                            <span class="sa">f</span><span class="s2">"The reported curve is </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_curve</span><span class="p">()</span><span class="si">}</span><span class="s2">. This check verifies its "</span>
+                            <span class="s2">"score equations, not an interval for this fit."</span>
+                        <span class="p">]</span>
+                    <span class="p">),</span>
+                <span class="p">]</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">verdict</span> <span class="o">=</span> <span class="s2">"PASS: the targeting step solved the estimated efficient score equation."</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">passed</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">supplies_inference</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inference</span><span class="p">):</span>
+            <span class="n">verdict</span> <span class="o">+=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="n">status_record</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inference</span><span class="p">)</span><span class="o">.</span><span class="n">reason</span>
+        <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+            <span class="p">[</span>
+                <span class="s2">"Score-equation check"</span><span class="p">,</span>
+                <span class="s2">"-"</span> <span class="o">*</span> <span class="mi">20</span><span class="p">,</span>
+                <span class="n">format_table</span><span class="p">(</span>
+                    <span class="p">[</span><span class="s2">"target"</span><span class="p">,</span> <span class="s2">"kind"</span><span class="p">,</span> <span class="s2">"|score|"</span><span class="p">,</span> <span class="s2">"before"</span><span class="p">,</span> <span class="s2">"threshold"</span><span class="p">,</span> <span class="s2">"ratio"</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">],</span>
+                    <span class="p">[</span>
+                        <span class="p">[</span>
+                            <span class="n">row</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                            <span class="n">row</span><span class="o">.</span><span class="n">kind</span><span class="p">,</span>
+                            <span class="n">format_negligible</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">score</span><span class="p">),</span> <span class="n">row</span><span class="o">.</span><span class="n">threshold</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">3</span><span class="p">),</span>
+                            <span class="n">format_negligible</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">score_initial</span><span class="p">),</span> <span class="n">row</span><span class="o">.</span><span class="n">threshold</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">3</span><span class="p">),</span>
+                            <span class="c1"># A `diagnostic` row is held to no threshold, so it has none to</span>
+                            <span class="c1"># print. A `nan` beside a `yes` in the `ok` column reads as a</span>
+                            <span class="c1"># bug rather than as a row that is not being judged.</span>
+                            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">threshold</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">threshold</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"-"</span><span class="p">,</span>
+                            <span class="n">format_negligible</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">ratio</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span>
+                            <span class="s2">"yes"</span> <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">passed</span> <span class="k">else</span> <span class="s2">"NO"</span><span class="p">,</span>
+                        <span class="p">]</span>
+                        <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span>
+                    <span class="p">],</span>
+                <span class="p">),</span>
+                <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_notes</span><span class="p">(),</span>
+                <span class="s2">""</span><span class="p">,</span>
+                <span class="n">verdict</span><span class="p">,</span>
+            <span class="p">]</span>
+        <span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_notes</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Anything the table has no column for: named failures, fold convergence."""</span>
+        <span class="n">notes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">failure</span><span class="p">:</span>
+                <span class="c1"># A recomputed row's `failure` is a statement about the fit's arithmetic</span>
+                <span class="c1"># rather than about a solver that gave up, so it is not introduced as one.</span>
+                <span class="n">stopped</span> <span class="o">=</span> <span class="p">(</span>
+                    <span class="s2">""</span>
+                    <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"correction"</span><span class="p">,</span> <span class="s2">"identity"</span><span class="p">,</span> <span class="s2">"diagnostic"</span><span class="p">)</span>
+                    <span class="k">else</span> <span class="s2">"targeting stopped -- "</span>
+                <span class="p">)</span>
+                <span class="n">notes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">stopped</span><span class="si">}{</span><span class="n">row</span><span class="o">.</span><span class="n">failure</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">folds_converged</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">good</span><span class="p">,</span> <span class="n">total</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">folds_converged</span>
+                <span class="k">if</span> <span class="n">good</span> <span class="o">&lt;</span> <span class="n">total</span><span class="p">:</span>
+                    <span class="n">notes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">total</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">good</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">total</span><span class="si">}</span><span class="s2"> folds did not converge"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">hessian_condition</span><span class="p">)</span> <span class="ow">and</span> <span class="n">row</span><span class="o">.</span><span class="n">hessian_condition</span> <span class="o">&gt;</span> <span class="mf">1e8</span><span class="p">:</span>
+                <span class="n">notes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: Hessian condition </span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">hessian_condition</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2"> -- epsilon is "</span>
+                    <span class="s2">"barely identified, so a solved score may still be fragile"</span>
+                <span class="p">)</span>
+        <span class="k">return</span> <span class="p">[</span><span class="s2">""</span><span class="p">,</span> <span class="o">*</span><span class="n">notes</span><span class="p">]</span> <span class="k">if</span> <span class="n">notes</span> <span class="k">else</span> <span class="p">[]</span>
+
+<div class="viewcode-block" id="ScoreCheck.raise_if_failed">
+<a class="viewcode-back" href="../../../api/generated/cleverly.validation.ScoreCheck.html#cleverly.validation.ScoreCheck.raise_if_failed">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">raise_if_failed</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Raise when the check failed -- for use in pipelines that must not ship a bad fit."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">passed</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">failures</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"the TMLE score equation was not solved for: </span><span class="si">{</span><span class="n">names</span><span class="si">}</span><span class="s2">. </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>  <span class="c1"># pragma: no cover - debugging aid</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="score_check">
+<a class="viewcode-back" href="../../../api/generated/cleverly.validation.score_check.html#cleverly.validation.score_check">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">score_check</span><span class="p">(</span><span class="n">result</span><span class="p">:</span> <span class="n">TMLEResult</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_TOLERANCE</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ScoreCheck</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Check that targeting solved the score equation.</span>
+
+<span class="sd">    Two things are verified, and both matter:</span>
+
+<span class="sd">    * per targeted family, the fluctuation's own score</span>
+<span class="sd">      ``mean(w * h * (Y - Q*))`` -- this is the equation the fluctuation is</span>
+<span class="sd">      *solving*;</span>
+<span class="sd">    * per estimand, the mean of its influence curve -- this is the equation the</span>
+<span class="sd">      *estimate* relies on, which for a derived estimand such as the risk ratio is a</span>
+<span class="sd">      transformation of the first.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    result : TMLEResult</span>
+<span class="sd">        A fitted result.</span>
+<span class="sd">    tolerance : float</span>
+<span class="sd">        Score magnitude, in standard errors, a row may reach and pass.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ScoreCheck</span>
+<span class="sd">        One row per score equation the fit's method relies on.</span>
+<span class="sd">    """</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">n</span>
+    <span class="n">rows</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ScoreCheckRow</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="c1"># ``plugin_std_error`` and not ``std_error``: every use of this number here is a</span>
+    <span class="c1"># *scale* for a convergence tolerance, which is a diagnostic.  A selector-path</span>
+    <span class="c1"># collaborative fit refuses ``std_error``, and reading it would make ``summary()``</span>
+    <span class="c1"># raise on every such fit through ``score_verdict``.</span>
+    <span class="n">reference_se</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span>
+        <span class="p">(</span>
+            <span class="n">estimate</span><span class="o">.</span><span class="n">plugin_std_error</span>
+            <span class="k">for</span> <span class="n">estimate</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">estimates</span><span class="o">.</span><span class="n">values</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">estimate</span><span class="o">.</span><span class="n">plugin_std_error</span><span class="p">)</span>
+        <span class="p">),</span>
+        <span class="n">default</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="c1"># One call rather than the same product written at each row below, and the same call a</span>
+    <span class="c1"># study auditing this package against another implementation makes -- see</span>
+    <span class="c1"># :func:`score_threshold`.</span>
+    <span class="n">threshold</span> <span class="o">=</span> <span class="n">score_threshold</span><span class="p">(</span>
+        <span class="p">(</span><span class="n">estimate</span><span class="o">.</span><span class="n">plugin_std_error</span> <span class="k">for</span> <span class="n">estimate</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">estimates</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span>
+        <span class="n">n</span><span class="p">,</span>
+        <span class="n">tolerance</span><span class="o">=</span><span class="n">tolerance</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Every draw's fluctuation, not just the first. Each solved its own score equation,</span>
+    <span class="c1"># and a draw whose Newton step failed contributes to the reported estimate exactly as</span>
+    <span class="c1"># the others do -- checking one of R would let that failure through silently. The row</span>
+    <span class="c1"># name carries the draw index only when there is more than one, so an ordinary fit's</span>
+    <span class="c1"># report is unchanged.</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">repeat</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">repeats</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">group</span><span class="p">,</span> <span class="n">fluctuation</span> <span class="ow">in</span> <span class="n">repeat</span><span class="o">.</span><span class="n">fluctuations</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">score</span> <span class="o">=</span> <span class="n">fluctuation</span><span class="o">.</span><span class="n">score_norm</span>
+            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">ScoreCheckRow</span><span class="p">(</span>
+                    <span class="n">name</span><span class="o">=</span><span class="n">group</span> <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">n_repeats</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">group</span><span class="si">}</span><span class="s2">[draw </span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">]"</span><span class="p">,</span>
+                    <span class="n">kind</span><span class="o">=</span><span class="s2">"fluctuation"</span><span class="p">,</span>
+                    <span class="n">score</span><span class="o">=</span><span class="n">score</span><span class="p">,</span>
+                    <span class="n">threshold</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">threshold</span><span class="p">),</span>
+                    <span class="n">std_error</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">reference_se</span><span class="p">),</span>
+                    <span class="n">passed</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="n">score</span> <span class="o">&lt;=</span> <span class="n">threshold</span><span class="p">),</span>
+                    <span class="n">converged</span><span class="o">=</span><span class="n">fluctuation</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span>
+                    <span class="n">n_iter</span><span class="o">=</span><span class="n">fluctuation</span><span class="o">.</span><span class="n">n_iter</span><span class="p">,</span>
+                    <span class="n">method</span><span class="o">=</span><span class="n">fluctuation</span><span class="o">.</span><span class="n">method</span><span class="p">,</span>
+                    <span class="n">score_initial</span><span class="o">=</span><span class="n">fluctuation</span><span class="o">.</span><span class="n">initial_score_norm</span><span class="p">,</span>
+                    <span class="n">failure</span><span class="o">=</span><span class="n">fluctuation</span><span class="o">.</span><span class="n">failure</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">,</span>
+                    <span class="n">hessian_condition</span><span class="o">=</span><span class="n">fluctuation</span><span class="o">.</span><span class="n">hessian_condition</span><span class="p">,</span>
+                    <span class="n">folds_converged</span><span class="o">=</span><span class="p">(</span>
+                        <span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">converged</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">fluctuation</span><span class="o">.</span><span class="n">folds</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">fluctuation</span><span class="o">.</span><span class="n">folds</span><span class="p">))</span>
+                        <span class="k">if</span> <span class="n">fluctuation</span><span class="o">.</span><span class="n">folds</span>
+                        <span class="k">else</span> <span class="kc">None</span>
+                    <span class="p">),</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="c1"># A linked working model with baseline strata solves its stratum blocks in a</span>
+            <span class="c1"># nested fluctuation at the stratum coefficients.  The stratum estimates are</span>
+            <span class="c1"># read from it, so its score is checked on its own row.</span>
+            <span class="n">nested</span> <span class="o">=</span> <span class="n">fluctuation</span><span class="o">.</span><span class="n">stratified</span>
+            <span class="k">if</span> <span class="n">nested</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">score</span> <span class="o">=</span> <span class="n">nested</span><span class="o">.</span><span class="n">score_norm</span>
+                <span class="n">stem</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">group</span><span class="si">}</span><span class="s2"> (strata)"</span>
+                <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                    <span class="n">ScoreCheckRow</span><span class="p">(</span>
+                        <span class="n">name</span><span class="o">=</span><span class="n">stem</span> <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">n_repeats</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stem</span><span class="si">}</span><span class="s2">[draw </span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">]"</span><span class="p">,</span>
+                        <span class="n">kind</span><span class="o">=</span><span class="s2">"fluctuation"</span><span class="p">,</span>
+                        <span class="n">score</span><span class="o">=</span><span class="n">score</span><span class="p">,</span>
+                        <span class="n">threshold</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">threshold</span><span class="p">),</span>
+                        <span class="n">std_error</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">reference_se</span><span class="p">),</span>
+                        <span class="n">passed</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="n">score</span> <span class="o">&lt;=</span> <span class="n">threshold</span><span class="p">),</span>
+                        <span class="n">converged</span><span class="o">=</span><span class="n">nested</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span>
+                        <span class="n">n_iter</span><span class="o">=</span><span class="n">nested</span><span class="o">.</span><span class="n">n_iter</span><span class="p">,</span>
+                        <span class="n">method</span><span class="o">=</span><span class="n">nested</span><span class="o">.</span><span class="n">method</span><span class="p">,</span>
+                        <span class="n">score_initial</span><span class="o">=</span><span class="n">nested</span><span class="o">.</span><span class="n">initial_score_norm</span><span class="p">,</span>
+                        <span class="n">failure</span><span class="o">=</span><span class="n">nested</span><span class="o">.</span><span class="n">failure</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">,</span>
+                        <span class="n">hessian_condition</span><span class="o">=</span><span class="n">nested</span><span class="o">.</span><span class="n">hessian_condition</span><span class="p">,</span>
+                    <span class="p">)</span>
+                <span class="p">)</span>
+            <span class="c1"># A group whose parameter is defined through the mechanism solves *two*</span>
+            <span class="c1"># equations, and the per-estimand rows below check only their sum -- the</span>
+            <span class="c1"># influence curve contains both terms, so its mean cannot be zero unless</span>
+            <span class="c1"># both are solved, but a failure there does not say which. This row does.</span>
+            <span class="k">if</span> <span class="n">fluctuation</span><span class="o">.</span><span class="n">mechanism</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">mechanism</span> <span class="o">=</span> <span class="n">fluctuation</span><span class="o">.</span><span class="n">mechanism</span>
+                <span class="n">score</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">mechanism</span><span class="o">.</span><span class="n">score</span><span class="p">)))</span> <span class="k">if</span> <span class="n">mechanism</span><span class="o">.</span><span class="n">score</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="mf">0.0</span>
+                <span class="n">stem</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">group</span><span class="si">}</span><span class="s2"> (mechanism)"</span>
+                <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                    <span class="n">ScoreCheckRow</span><span class="p">(</span>
+                        <span class="n">name</span><span class="o">=</span><span class="n">stem</span> <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">n_repeats</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stem</span><span class="si">}</span><span class="s2">[draw </span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">]"</span><span class="p">,</span>
+                        <span class="n">kind</span><span class="o">=</span><span class="s2">"fluctuation"</span><span class="p">,</span>
+                        <span class="n">score</span><span class="o">=</span><span class="n">score</span><span class="p">,</span>
+                        <span class="n">threshold</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">threshold</span><span class="p">),</span>
+                        <span class="n">std_error</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">reference_se</span><span class="p">),</span>
+                        <span class="n">passed</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="n">score</span> <span class="o">&lt;=</span> <span class="n">threshold</span><span class="p">),</span>
+                        <span class="n">converged</span><span class="o">=</span><span class="n">mechanism</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span>
+                        <span class="n">n_iter</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">mechanism</span><span class="o">.</span><span class="n">trace</span><span class="p">),</span>
+                        <span class="n">method</span><span class="o">=</span><span class="n">fluctuation</span><span class="o">.</span><span class="n">method</span><span class="p">,</span>
+                        <span class="n">score_initial</span><span class="o">=</span><span class="p">(</span>
+                            <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">mechanism</span><span class="o">.</span><span class="n">score_initial</span><span class="p">)))</span>
+                            <span class="k">if</span> <span class="n">mechanism</span><span class="o">.</span><span class="n">score_initial</span><span class="o">.</span><span class="n">size</span>
+                            <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)</span>
+                        <span class="p">),</span>
+                        <span class="n">failure</span><span class="o">=</span><span class="n">mechanism</span><span class="o">.</span><span class="n">failure</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">,</span>
+                        <span class="n">hessian_condition</span><span class="o">=</span><span class="p">(</span>
+                            <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)</span>
+                            <span class="k">if</span> <span class="n">mechanism</span><span class="o">.</span><span class="n">hessian_condition</span> <span class="ow">is</span> <span class="kc">None</span>
+                            <span class="k">else</span> <span class="n">mechanism</span><span class="o">.</span><span class="n">hessian_condition</span>
+                        <span class="p">),</span>
+                    <span class="p">)</span>
+                <span class="p">)</span>
+            <span class="c1"># A doubly-robust fit solves a *third* equation, in a second submodel of the</span>
+            <span class="c1"># same group -- so the row above is the mechanism half of it and this one is</span>
+            <span class="c1"># the second outcome half. Reported apart for the same reason: the influence</span>
+            <span class="c1"># curve's mean is zero only if all three are solved, and says nothing about</span>
+            <span class="c1"># which one is not.</span>
+            <span class="n">reduction</span> <span class="o">=</span> <span class="n">fluctuation</span><span class="o">.</span><span class="n">reduction</span>
+            <span class="k">if</span> <span class="n">reduction</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">reduction</span><span class="o">.</span><span class="n">score</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+                <span class="n">score</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">reduction</span><span class="o">.</span><span class="n">score</span><span class="p">)))</span>
+                <span class="n">stem</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">group</span><span class="si">}</span><span class="s2"> (reduced)"</span>
+                <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                    <span class="n">ScoreCheckRow</span><span class="p">(</span>
+                        <span class="n">name</span><span class="o">=</span><span class="n">stem</span> <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">n_repeats</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stem</span><span class="si">}</span><span class="s2">[draw </span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">]"</span><span class="p">,</span>
+                        <span class="n">kind</span><span class="o">=</span><span class="s2">"fluctuation"</span><span class="p">,</span>
+                        <span class="n">score</span><span class="o">=</span><span class="n">score</span><span class="p">,</span>
+                        <span class="n">threshold</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">threshold</span><span class="p">),</span>
+                        <span class="n">std_error</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">reference_se</span><span class="p">),</span>
+                        <span class="n">passed</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="n">score</span> <span class="o">&lt;=</span> <span class="n">threshold</span><span class="p">),</span>
+                        <span class="n">converged</span><span class="o">=</span><span class="n">reduction</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span>
+                        <span class="n">n_iter</span><span class="o">=</span><span class="n">reduction</span><span class="o">.</span><span class="n">n_outer</span><span class="p">,</span>
+                        <span class="n">method</span><span class="o">=</span><span class="n">fluctuation</span><span class="o">.</span><span class="n">method</span><span class="p">,</span>
+                        <span class="n">score_initial</span><span class="o">=</span><span class="p">(</span>
+                            <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">reduction</span><span class="o">.</span><span class="n">score_initial</span><span class="p">)))</span>
+                            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">reduction</span><span class="o">.</span><span class="n">score_initial</span><span class="p">)</span><span class="o">.</span><span class="n">size</span>
+                            <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)</span>
+                        <span class="p">),</span>
+                        <span class="n">failure</span><span class="o">=</span><span class="n">reduction</span><span class="o">.</span><span class="n">failure</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">,</span>
+                    <span class="p">)</span>
+                <span class="p">)</span>
+
+    <span class="c1"># Each arm's corrections, recomputed from the state its draw returned. Two kinds of row</span>
+    <span class="c1"># and they are two different failures: an ``identity`` row says the solver and the curve</span>
+    <span class="c1"># are not evaluating one expression, which is a software defect; a ``correction`` row</span>
+    <span class="c1"># says the term the curve subtracts is not negligible, which is an unsolved equation.</span>
+    <span class="c1"># A third kind, ``diagnostic``, is neither and cannot fail: it is a term a single-guard</span>
+    <span class="c1"># fit does not subtract, on the table because it is what says what the guard left out.</span>
+    <span class="c1"># `cleverly.validation.drtmle` derives all three, and returns nothing at all for a fit</span>
+    <span class="c1"># that reports no corrections -- so no ordinary report gains a row.</span>
+    <span class="n">corrections</span> <span class="o">=</span> <span class="n">correction_check</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">tolerance</span><span class="o">=</span><span class="n">tolerance</span><span class="p">,</span> <span class="n">std_error</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">reference_se</span><span class="p">))</span>
+    <span class="n">rows</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">_correction_rows</span><span class="p">(</span><span class="n">corrections</span><span class="p">,</span> <span class="n">n_repeats</span><span class="o">=</span><span class="n">result</span><span class="o">.</span><span class="n">n_repeats</span><span class="p">))</span>
+
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">estimate</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">estimates</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">threshold</span> <span class="o">=</span> <span class="n">tolerance</span> <span class="o">*</span> <span class="n">estimate</span><span class="o">.</span><span class="n">plugin_std_error</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="n">score</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">estimate</span><span class="o">.</span><span class="n">score</span><span class="p">)</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">ScoreCheckRow</span><span class="p">(</span>
+                <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
+                <span class="n">kind</span><span class="o">=</span><span class="s2">"influence curve"</span><span class="p">,</span>
+                <span class="n">score</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">score</span><span class="p">),</span>
+                <span class="n">threshold</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">threshold</span><span class="p">),</span>
+                <span class="n">std_error</span><span class="o">=</span><span class="n">estimate</span><span class="o">.</span><span class="n">plugin_std_error</span><span class="p">,</span>
+                <span class="n">passed</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="n">score</span> <span class="o">&lt;=</span> <span class="n">threshold</span><span class="p">),</span>
+                <span class="n">converged</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">n_iter</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                <span class="n">method</span><span class="o">=</span><span class="n">estimate</span><span class="o">.</span><span class="n">scale</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">ScoreCheck</span><span class="p">(</span>
+        <span class="n">rows</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">rows</span><span class="p">),</span>
+        <span class="n">tolerance</span><span class="o">=</span><span class="n">tolerance</span><span class="p">,</span>
+        <span class="n">n</span><span class="o">=</span><span class="n">n</span><span class="p">,</span>
+        <span class="c1"># Read off the records rather than passed down from the estimator: this function</span>
+        <span class="c1"># takes a result and a result does not name the class that made it.  A guard of</span>
+        <span class="c1"># ``()`` leaves no reduction record, so such a fit is *not* corrected here -- which</span>
+        <span class="c1"># is right, since it is a plain TMLE in every other respect too.</span>
+        <span class="n">corrected</span><span class="o">=</span><span class="nb">any</span><span class="p">(</span>
+            <span class="n">fluctuation</span><span class="o">.</span><span class="n">reduction</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="k">for</span> <span class="n">repeat</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">repeats</span>
+            <span class="k">for</span> <span class="n">fluctuation</span> <span class="ow">in</span> <span class="n">repeat</span><span class="o">.</span><span class="n">fluctuations</span><span class="o">.</span><span class="n">values</span><span class="p">()</span>
+        <span class="p">),</span>
+        <span class="n">corrections</span><span class="o">=</span><span class="n">corrections</span><span class="p">,</span>
+        <span class="n">backend</span><span class="o">=</span><span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">backend</span><span class="p">,</span>
+        <span class="n">inference</span><span class="o">=</span><span class="n">result</span><span class="o">.</span><span class="n">inference_status</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_correction_rows</span><span class="p">(</span><span class="n">check</span><span class="p">:</span> <span class="n">CorrectionCheck</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">n_repeats</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">ScoreCheckRow</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""One row per arm per equation, and a second where there is an identity to check.</span>
+
+<span class="sd">    The draw index goes into the name only when there is more than one, exactly as the</span>
+<span class="sd">    fluctuation rows do it, so an ordinary doubly-robust report reads as one fit's table.</span>
+
+<span class="sd">    An equation the fit's guard does not solve gets kind ``"diagnostic"`` rather than</span>
+<span class="sd">    ``"correction"``: its term is not in the reported curve, so there is nothing for it to</span>
+<span class="sd">    invalidate and no threshold to hold it to.  It is on the table anyway because it is</span>
+<span class="sd">    what says which robustness the guard bought and which it did not.</span>
+<span class="sd">    """</span>
+    <span class="n">rows</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ScoreCheckRow</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">check</span><span class="o">.</span><span class="n">rows</span><span class="p">:</span>
+        <span class="n">suffix</span> <span class="o">=</span> <span class="s2">""</span> <span class="k">if</span> <span class="n">n_repeats</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"[draw </span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">draw</span><span class="si">}</span><span class="s2">]"</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">ScoreCheckRow</span><span class="p">(</span>
+                <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">name</span><span class="si">}{</span><span class="n">suffix</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="n">kind</span><span class="o">=</span><span class="s2">"correction"</span> <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">solved</span> <span class="k">else</span> <span class="s2">"diagnostic"</span><span class="p">,</span>
+                <span class="n">score</span><span class="o">=</span><span class="n">row</span><span class="o">.</span><span class="n">reported</span><span class="p">,</span>
+                <span class="n">threshold</span><span class="o">=</span><span class="n">check</span><span class="o">.</span><span class="n">threshold</span> <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">solved</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">),</span>
+                <span class="n">std_error</span><span class="o">=</span><span class="n">check</span><span class="o">.</span><span class="n">std_error</span><span class="p">,</span>
+                <span class="n">passed</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="ow">not</span> <span class="n">row</span><span class="o">.</span><span class="n">solved</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">reported</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">check</span><span class="o">.</span><span class="n">threshold</span><span class="p">),</span>
+                <span class="n">converged</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">n_iter</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                <span class="n">method</span><span class="o">=</span><span class="s2">"recomputed"</span><span class="p">,</span>
+                <span class="n">failure</span><span class="o">=</span><span class="p">(</span>
+                    <span class="s2">""</span>
+                    <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">solved</span>
+                    <span class="k">else</span> <span class="s2">"not among the equations this fit's guard= solves, so the reported "</span>
+                    <span class="s2">"curve does not subtract it -- held to nothing"</span>
+                <span class="p">),</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">residual</span><span class="p">):</span>
+            <span class="c1"># No stored score to compare against is the *absence* of a check, not a pass,</span>
+            <span class="c1"># and the `failure` above is what says so.</span>
+            <span class="k">continue</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">ScoreCheckRow</span><span class="p">(</span>
+                <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> identity</span><span class="si">{</span><span class="n">suffix</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="n">kind</span><span class="o">=</span><span class="s2">"identity"</span><span class="p">,</span>
+                <span class="n">score</span><span class="o">=</span><span class="n">row</span><span class="o">.</span><span class="n">residual</span><span class="p">,</span>
+                <span class="n">threshold</span><span class="o">=</span><span class="n">check</span><span class="o">.</span><span class="n">identity_threshold</span><span class="p">,</span>
+                <span class="n">std_error</span><span class="o">=</span><span class="n">check</span><span class="o">.</span><span class="n">std_error</span><span class="p">,</span>
+                <span class="n">passed</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">residual</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">check</span><span class="o">.</span><span class="n">identity_threshold</span><span class="p">),</span>
+                <span class="n">converged</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">n_iter</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                <span class="n">method</span><span class="o">=</span><span class="s2">"recomputed"</span><span class="p">,</span>
+                <span class="n">failure</span><span class="o">=</span><span class="p">(</span>
+                    <span class="s2">""</span>
+                    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">residual</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">check</span><span class="o">.</span><span class="n">identity_threshold</span>
+                    <span class="k">else</span> <span class="sa">f</span><span class="s2">"the mechanism truncation binds on </span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">clipped</span><span class="si">}</span><span class="s2"> row(s) and "</span>
+                    <span class="sa">f</span><span class="s2">"absorbs B_clip = </span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">clip_bias</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2"> of this equation"</span>
+                    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">clip_bias</span><span class="p">)</span>
+                    <span class="k">else</span> <span class="s2">"the solved score and the reported term are different expressions"</span>
+                <span class="p">),</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">rows</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

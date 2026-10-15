@@ -1,0 +1,6 @@
+﻿cleverly.DataError
+==================
+
+.. currentmodule:: cleverly
+
+.. autoexception:: DataError

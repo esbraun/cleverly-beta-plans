@@ -1,0 +1,71 @@
+﻿cleverly.interventions.RegimeSupport
+====================================
+
+.. currentmodule:: cleverly.interventions
+
+.. autoclass:: RegimeSupport
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: RegimeSupport.score_load
+
+
+
+
+.. autoattribute:: RegimeSupport.score_load_omission
+
+
+
+
+.. autoattribute:: RegimeSupport.name
+
+
+
+
+.. autoattribute:: RegimeSupport.min_support_propensity
+
+
+
+
+.. autoattribute:: RegimeSupport.ratio_quantiles
+
+
+
+
+.. autoattribute:: RegimeSupport.max_ratio
+
+
+
+
+.. autoattribute:: RegimeSupport.effective_sample_size
+
+
+
+
+.. autoattribute:: RegimeSupport.ess_ratio
+
+
+
+
+.. autoattribute:: RegimeSupport.tail_mass
+
+
+
+
+.. autoattribute:: RegimeSupport.unsupported
+
+
+

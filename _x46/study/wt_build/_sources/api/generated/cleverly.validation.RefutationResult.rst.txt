@@ -1,0 +1,61 @@
+﻿cleverly.validation.RefutationResult
+====================================
+
+.. currentmodule:: cleverly.validation
+
+.. autoclass:: RefutationResult
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: RefutationResult.draws_frame
+
+
+
+
+.. automethod:: RefutationResult.summary
+
+
+
+
+.. automethod:: RefutationResult.to_frame
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: RefutationResult.backend
+
+
+
+
+.. autoattribute:: RefutationResult.passed
+
+
+
+
+.. autoattribute:: RefutationResult.random_state
+
+
+
+
+.. autoattribute:: RefutationResult.tests
+
+
+
+
+.. autoattribute:: RefutationResult.estimand
+
+
+

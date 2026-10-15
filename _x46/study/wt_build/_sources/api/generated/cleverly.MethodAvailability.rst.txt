@@ -1,0 +1,36 @@
+﻿cleverly.MethodAvailability
+===========================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: MethodAvailability
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: MethodAvailability.reason
+
+
+
+
+.. autoattribute:: MethodAvailability.name
+
+
+
+
+.. autoattribute:: MethodAvailability.available
+
+
+

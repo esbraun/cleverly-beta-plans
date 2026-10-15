@@ -1,0 +1,1645 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>DR-TMLE: two extra score equations, and what they establish &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'examples/dr-tmle';</script>
+    <script src="../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/examples/dr-tmle.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Intervention axes: three navigation policies, three estimands" href="interventions.html" />
+    <link rel="prev" title="Collaborative TMLE: which baseline variables belong in the assignment model?" href="collaborative-tmle.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="point-treatment-tmle.html">Point-treatment TMLE: did transition navigation improve the experience score?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cross-fitting.html">CV-TMLE: cross-fitting and navigator teams</a></li>
+<li class="toctree-l1"><a class="reference internal" href="collaborative-tmle.html">Collaborative TMLE: which baseline variables belong in the assignment model?</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">DR-TMLE: two extra score equations, and what they establish</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interventions.html">Intervention axes: three navigation policies, three estimands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="survey-nonresponse.html">Survey non-response: the patients who never answered</a></li>
+<li class="toctree-l1"><a class="reference internal" href="longitudinal-tmle.html">Longitudinal TMLE: navigation at two decisions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="longitudinal-survival.html">Time-to-event TMLE: plan exit, readmission, and death under repeated navigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="msm-projections.html">MSM projections: three navigation cadences read as one trend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="twins-causal-inference.html">From association to TMLE with the TWINS data</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Examples</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">DR-TMLE: two extra score equations, and what they establish</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="dr-tmle-two-extra-score-equations-and-what-they-establish">
+<h1>DR-TMLE: two extra score equations, and what they establish<a class="headerlink" href="#dr-tmle-two-extra-score-equations-and-what-they-establish" title="Link to this heading">#</a></h1>
+<p>This notebook fits DR-TMLE, a TMLE variant that solves two extra score equations. It uses a design
+in which the theory establishes the DR-TMLE interval with one nuisance model wrong. The program
+recorded the offer probability of each discharge. The analysis declares those probabilities as a
+known assignment mechanism, and the outcome model is the doubtful one.</p>
+<p>Each step shows its code, its output, and what the output tells you. The
+<a class="reference internal" href="../technical-reference/dr-tmle/index.html"><span class="std std-doc">DR-TMLE reference</span></a> holds the theorem, the scope, and the
+release claim. If TMLE is new to you, start with <a class="reference internal" href="point-treatment-tmle.html"><span class="std std-doc">point-treatment TMLE</span></a>.</p>
+<section id="the-applied-question">
+<h2>The applied question<a class="headerlink" href="#the-applied-question" title="Link to this heading">#</a></h2>
+<p>The navigation program repeats its evaluation of the offer with 2,000 discharges. This time the
+program ran a pilot with a logged assignment rule. The rule computed an offer probability for each
+discharge from the four recorded baseline variables. A random draw at that probability then made the
+offer. The program recorded each probability beside the offer.</p>
+<p>The analyst prespecifies a main-effects linear model for the transition score, and doubts it. The
+program analyst asks one question. Can the program report a valid interval for the average
+treatment effect (ATE) if that outcome model is wrong? An unrecorded common cause is a different
+failure, and DR-TMLE does not repair it.</p>
+</section>
+<section id="what-you-will-learn">
+<h2>What you will learn<a class="headerlink" href="#what-you-will-learn" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>after this notebook you can</p></th>
+<th class="head"><p>the step that shows it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>say in which one-wrong cases the theory establishes the DR-TMLE interval</p></td>
+<td><p>“Why this method”</p></td>
+</tr>
+<tr class="row-odd"><td><p>declare recorded assignment probabilities as a known mechanism</p></td>
+<td><p>Steps 2 and 5</p></td>
+</tr>
+<tr class="row-even"><td><p>explain why an unadjusted association is not the ATE</p></td>
+<td><p>Step 3</p></td>
+</tr>
+<tr class="row-odd"><td><p>configure the reduced regressions and the guard</p></td>
+<td><p>Step 6</p></td>
+</tr>
+<tr class="row-even"><td><p>confirm that an empty guard reproduces the ordinary TMLE, and compare the guards</p></td>
+<td><p>Step 7</p></td>
+</tr>
+<tr class="row-odd"><td><p>explain why solved score equations do not certify the reductions</p></td>
+<td><p>Step 8</p></td>
+</tr>
+<tr class="row-even"><td><p>read the support, correction, and nuisance reports</p></td>
+<td><p>Step 9</p></td>
+</tr>
+<tr class="row-odd"><td><p>say which assumption DR-TMLE does not relax, and read an approximate E-value for it</p></td>
+<td><p>Step 10</p></td>
+</tr>
+<tr class="row-even"><td><p>state the answer to the program’s question and its condition</p></td>
+<td><p>“How far to trust this”</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="why-this-method">
+<h2>Why this method<a class="headerlink" href="#why-this-method" title="Link to this heading">#</a></h2>
+<p>An ordinary TMLE stays consistent when one nuisance is consistent. Its usual interval needs both
+nuisances to converge fast enough. DR-TMLE solves two extra score equations built from
+reduced-dimension regressions. With one nuisance inconsistent, the extra equations remove only part
+of the first-order remainder.</p>
+<p>The table gives the rows of
+<a class="reference internal" href="../technical-reference/dr-tmle/theorem.html#the-conditioning-terms-are-linear-in-one-error"><span class="std std-ref">the case table</span></a>
+that an analyst can name before a fit. The theorem’s table has more rows and states their conditions.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>wrong nuisance</p></th>
+<th class="head"><p>consistent nuisance</p></th>
+<th class="head"><p>DR-TMLE interval</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>outcome regression</p></td>
+<td><p>a declared known assignment mechanism</p></td>
+<td><p>valid. The ordinary TMLE interval is valid too</p></td>
+</tr>
+<tr class="row-odd"><td><p>outcome regression</p></td>
+<td><p>a correctly specified parametric assignment model</p></td>
+<td><p>conservative</p></td>
+</tr>
+<tr class="row-even"><td><p>outcome regression</p></td>
+<td><p>a data-adaptive assignment learner</p></td>
+<td><p>not established</p></td>
+</tr>
+<tr class="row-odd"><td><p>assignment model</p></td>
+<td><p>a correctly specified parametric outcome model, or a data-adaptive outcome learner</p></td>
+<td><p>not established</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>This page is in the first row. The program’s log supplies the assignment mechanism, so the interval
+does not rest on the outcome model. With a declared mechanism, the ordinary TMLE is consistent for
+any limit of the outcome regression. Its interval is then valid too
+(<a class="reference internal" href="../technical-reference/point-treatment-tmle.html#known-treatment-mechanism"><span class="std std-ref">known treatment mechanism</span></a>,
+after Moore and van der Laan, 2009). The page therefore does not use DR-TMLE to obtain validity. It
+shows what DR-TMLE adds, and how to read it, in a case where its interval is established.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>term</p></th>
+<th class="head"><p>plain meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>estimand</p></td>
+<td><p>the number the question asks for, written before any model is chosen. See <a class="reference internal" href="../user-guide/estimands.html"><span class="std std-doc">estimands</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>nuisance</p></td>
+<td><p>a model the estimate needs but the question does not ask about. Here, the outcome regression Q and the treatment mechanism g. See <a class="reference internal" href="../technical-reference/point-treatment-tmle.html"><span class="std std-doc">point-treatment TMLE</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>known mechanism</p></td>
+<td><p>a treatment mechanism that the data declare. The fit divides by the declared probabilities and fits no assignment model. See <a class="reference internal" href="../technical-reference/point-treatment-tmle.html#known-treatment-mechanism"><span class="std std-ref">known treatment mechanism</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>double robustness</p></td>
+<td><p>the point estimate stays consistent when either nuisance model is consistent. See <a class="reference internal" href="../technical-reference/point-treatment-tmle.html"><span class="std std-doc">point-treatment TMLE</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>targeting</p></td>
+<td><p>a small update to Q, weighted by g, that removes first-order bias. See <a class="reference internal" href="../user-guide/methods-learners.html#targeting-and-bounds"><span class="std std-ref">targeting and bounds</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>influence curve</p></td>
+<td><p>how much each row moves the estimate. Its variance gives the standard error. See <a class="reference internal" href="../technical-reference/inference.html"><span class="std std-doc">inference</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>reduced regression</p></td>
+<td><p>a regression with one input, the fitted value of the other nuisance. DR-TMLE fits three. See <a class="reference internal" href="../technical-reference/dr-tmle/index.html#the-algorithm-as-implemented"><span class="std std-ref">the algorithm</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>score equation</p></td>
+<td><p>a mean over the rows that targeting drives to zero. See <a class="reference internal" href="../technical-reference/dr-tmle/diagnostics.html"><span class="std std-doc">DR-TMLE diagnostics</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="step-1-set-up">
+<h2>Step 1: set up<a class="headerlink" href="#step-1-set-up" title="Link to this heading">#</a></h2>
+<p>The setup imports the learners and prints the installed <code class="docutils literal notranslate"><span class="pre">cleverly</span></code> version. Every fit below passes
+its learners, fold setting, and random seed explicitly, so a rerun reproduces the stored outputs.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">replace</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.dummy</span><span class="w"> </span><span class="kn">import</span> <span class="n">DummyClassifier</span><span class="p">,</span> <span class="n">DummyRegressor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearRegression</span><span class="p">,</span> <span class="n">LogisticRegression</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">cleverly</span>
+
+<span class="n">pd</span><span class="o">.</span><span class="n">set_option</span><span class="p">(</span><span class="s2">"display.width"</span><span class="p">,</span> <span class="mi">130</span><span class="p">)</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">set_option</span><span class="p">(</span><span class="s2">"display.max_columns"</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"cleverly"</span><span class="p">,</span> <span class="n">cleverly</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cleverly 0.1.2
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> The stored outputs in this notebook came from the version named
+above. A different version can print different numbers.</p>
+</section>
+<section id="step-2-the-data">
+<h2>Step 2: the data<a class="headerlink" href="#step-2-the-data" title="Link to this heading">#</a></h2>
+<p>The data come from <code class="docutils literal notranslate"><span class="pre">navigation_data</span></code>. It draws <code class="docutils literal notranslate"><span class="pre">make_nonlinear_bounded</span></code>, the synthetic law of the
+point-treatment tutorial, under the program’s column names. This page uses a new size and seed.</p>
+<p><code class="docutils literal notranslate"><span class="pre">navigation_data</span></code> does not return the probabilities that drew the offer. The code therefore computes
+them with the generator’s own function, <code class="docutils literal notranslate"><span class="pre">nonlinear_bounded_dgp().propensity</span></code>, from the four baseline
+columns. It adds two columns: <code class="docutils literal notranslate"><span class="pre">offer_probability</span></code> and <code class="docutils literal notranslate"><span class="pre">usual_probability</span></code>, which is one minus the
+offer probability. These columns play the role of the pilot’s recorded probabilities. The code
+prints the first rows and the share of discharges offered navigation. It then prints the range of
+the recorded offer probability and the true values of the law.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cleverly.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">navigation_data</span><span class="p">,</span> <span class="n">nonlinear_bounded_dgp</span>
+
+<span class="n">frame</span><span class="p">,</span> <span class="n">truth</span> <span class="o">=</span> <span class="n">navigation_data</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">2_000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">55</span><span class="p">)</span>
+<span class="n">covariates</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"discharge_risk"</span><span class="p">,</span> <span class="s2">"prior_utilization"</span><span class="p">,</span> <span class="s2">"medication_burden"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">]</span>
+
+<span class="c1"># The pilot's logged rule is the law's own propensity, read from the four baseline columns.</span>
+<span class="n">offer_probability</span> <span class="o">=</span> <span class="n">nonlinear_bounded_dgp</span><span class="p">()</span><span class="o">.</span><span class="n">propensity</span><span class="p">(</span><span class="n">frame</span><span class="p">[</span><span class="n">covariates</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+<span class="n">frame</span><span class="p">[</span><span class="s2">"offer_probability"</span><span class="p">]</span> <span class="o">=</span> <span class="n">offer_probability</span>
+<span class="n">frame</span><span class="p">[</span><span class="s2">"usual_probability"</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">offer_probability</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"rows and columns:"</span><span class="p">,</span> <span class="n">frame</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">head</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"share offered navigation:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">frame</span><span class="p">[</span><span class="s2">"transition_navigation"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="s2">"recorded offer probability: "</span>
+    <span class="sa">f</span><span class="s2">"min </span><span class="si">{</span><span class="n">offer_probability</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, mean </span><span class="si">{</span><span class="n">offer_probability</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, "</span>
+    <span class="sa">f</span><span class="s2">"max </span><span class="si">{</span><span class="n">offer_probability</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"known values of the synthetic law:"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"ey1"</span><span class="p">,</span> <span class="s2">"ey0"</span><span class="p">,</span> <span class="s2">"ate"</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">truth</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>rows and columns: (2000, 8)
+   transition_score  transition_navigation  discharge_risk  prior_utilization  medication_burden    age  offer_probability  \
+0             0.737                    0.0           0.842             -2.976             -0.305  1.450              0.133   
+1             0.256                    1.0          -1.244              0.053              1.500 -1.168              0.347   
+2             0.826                    0.0           0.811              1.899              0.447  1.629              0.448   
+3             0.710                    1.0          -0.138             -0.421              0.466 -1.440              0.444   
+4             0.792                    1.0           1.110              0.045             -1.293  1.132              0.697   
+
+   usual_probability  
+0              0.867  
+1              0.653  
+2              0.552  
+3              0.556  
+4              0.303  
+
+share offered navigation: 0.456
+recorded offer probability: min 0.050, mean 0.457, max 0.876
+known values of the synthetic law:
+  ey1: 0.567
+  ey0: 0.404
+  ate: 0.163
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> The frame has 2,000 discharges, the six program columns, and the two
+probability columns. The share offered navigation is 0.456. The recorded offer probability lies
+between 0.050 and 0.876, with a mean of 0.457. The true arm means are 0.567 with the offer and 0.404
+without it, so the true ATE is 0.163.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>feature of the law</p></th>
+<th class="head"><p>what it means for this page</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the generator draws the offer at the probability that <code class="docutils literal notranslate"><span class="pre">nonlinear_bounded_dgp().propensity</span></code> returns (<code class="docutils literal notranslate"><span class="pre">DGP.sample</span></code> in <code class="docutils literal notranslate"><span class="pre">cleverly.datasets</span></code>)</p></td>
+<td><p>the recorded probabilities are the true mechanism by construction. A real program gets them from its assignment log</p></td>
+</tr>
+<tr class="row-odd"><td><p>the true propensity has a squared term, an interaction, and a threshold</p></td>
+<td><p>a main-effects logistic model of assignment would be misspecified. The declaration removes the need to fit one</p></td>
+</tr>
+<tr class="row-even"><td><p>the true propensity lies between 5% and 95%</p></td>
+<td><p>every patient has at least a 5% chance of each arm. This is strong positivity, so the ATE has a finite efficiency bound</p></td>
+</tr>
+<tr class="row-odd"><td><p>the true outcome mean is nonlinear</p></td>
+<td><p>the main-effects linear outcome model of Step 6 is misspecified by construction. It converges to the wrong limit</p></td>
+</tr>
+<tr class="row-even"><td><p>the score is a share of the maximum score</p></td>
+<td><p>its support is known, so the fits in Steps 6 and 7 declare <code class="docutils literal notranslate"><span class="pre">q_bounds</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>the four baseline covariates are independent standard-normal draws</p></td>
+<td><p>a negative value is below the average</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A real program has no <code class="docutils literal notranslate"><span class="pre">truth</span></code>. Every comparison against the truth below is a teaching device.</p>
+</section>
+<section id="step-3-association-first">
+<h2>Step 3: association first<a class="headerlink" href="#step-3-association-first" title="Link to this heading">#</a></h2>
+<p>The code compares the two treatment arms before adjustment. It prints each arm’s mean score
+and baseline covariates beside the unadjusted difference and the true ATE.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">by_arm</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"transition_navigation"</span><span class="p">)[[</span><span class="s2">"transition_score"</span><span class="p">,</span> <span class="o">*</span><span class="n">covariates</span><span class="p">]]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">by_arm</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="n">unadjusted</span> <span class="o">=</span> <span class="n">by_arm</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"transition_score"</span><span class="p">]</span> <span class="o">-</span> <span class="n">by_arm</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="s2">"transition_score"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unadjusted difference in mean score: </span><span class="si">{</span><span class="n">unadjusted</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"population ATE:                      </span><span class="si">{</span><span class="n">truth</span><span class="p">[</span><span class="s1">'ate'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                       transition_score  discharge_risk  prior_utilization  medication_burden    age
+transition_navigation                                                                               
+0.0                               0.403          -0.189             -0.010              0.050 -0.035
+1.0                               0.598           0.273              0.003             -0.001  0.018
+
+unadjusted difference in mean score: 0.195
+population ATE:                      0.163
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> The offered group scores 0.195 higher before adjustment.
+The true ATE is 0.163. The mean <code class="docutils literal notranslate"><span class="pre">discharge_risk</span></code> is 0.273 in the offered group and -0.189 in
+the usual-support group.</p>
+<p>The assignment rule gave a higher offer probability to a discharge with a higher
+<code class="docutils literal notranslate"><span class="pre">discharge_risk</span></code>, and that variable also affects the score. The unadjusted difference therefore
+does not answer the ATE question. A recorded mechanism does not remove the need to adjust for the
+variables that the rule read.</p>
+</section>
+<section id="step-4-write-the-protocol">
+<h2>Step 4: write the protocol<a class="headerlink" href="#step-4-write-the-protocol" title="Link to this heading">#</a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">StudyProtocol</span></code> records the scientific design before any model runs. Every result fitted from it
+carries its fingerprint. This page starts from <code class="docutils literal notranslate"><span class="pre">navigation_protocol()</span></code>, the protocol of the
+<a class="reference internal" href="index.html#the-shared-study-design"><span class="std std-ref">shared study design</span></a>. <code class="docutils literal notranslate"><span class="pre">dataclasses.replace</span></code> changes only the
+first assumption rationale. <a class="reference internal" href="point-treatment-tmle.html"><span class="std std-doc">Point-treatment TMLE</span></a> explains each field.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cleverly.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">navigation_protocol</span>
+
+<span class="n">program</span> <span class="o">=</span> <span class="n">navigation_protocol</span><span class="p">()</span>
+<span class="n">protocol</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span>
+    <span class="n">program</span><span class="p">,</span>
+    <span class="n">assumption_rationale</span><span class="o">=</span><span class="p">(</span>
+        <span class="s2">"A logged rule set each offer probability from the recorded baseline variables, "</span>
+        <span class="s2">"and a random draw at that probability made the offer"</span><span class="p">,</span>
+        <span class="o">*</span><span class="n">program</span><span class="o">.</span><span class="n">assumption_rationale</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">protocol</span><span class="o">.</span><span class="n">summary_lines</span><span class="p">()))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>causal study protocol: schema 1; a3e206d020aba676
+target population: Adults with a discharge-home order at a participating hospital during the enrollment period
+eligibility: ['Age 18 years or older', 'Discharge home ordered at a participating hospital']
+time zero: Discharge-home order, after baseline measurement and before the navigation offer
+treatment strategies: ['Offer standard transition navigation', 'Provide usual discharge support']
+treatment versions: ['Bedside transition plan and two scheduled navigator contacts within 30 days', 'No access to the transition-navigation offer']
+outcome: Patient-reported transition score, as a share of the maximum score
+horizon: 30 days after discharge
+intercurrent-event handling: ['Use the transition score regardless of readmission', 'Analyze the offer regardless of completed contacts', 'The protocol scores death before day 30 as the worst transition score (composite strategy)']
+interference unit: Individual patient
+assumption rationale: ['A logged rule set each offer probability from the recorded baseline variables, and a random draw at that probability made the offer', 'The standardized offer and version records support consistency', 'Reserved navigator capacity and access controls support no interference']
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> The first line gives the schema version and the fingerprint
+<code class="docutils literal notranslate"><span class="pre">a3e206d020aba676</span></code>. The fields match the point-treatment protocol except one. The changed field is
+<code class="docutils literal notranslate"><span class="pre">assumption</span> <span class="pre">rationale</span></code>, and only its first entry changes. That entry records the logged rule and the
+random draw.</p>
+<p>The protocol records the design claim. The study design in Step 5 names the probability columns.
+The <code class="docutils literal notranslate"><span class="pre">DRTMLEMethod</span></code> in Step 6 owns the guard, and the typed estimand in Step 5 owns the contrast.</p>
+</section>
+<section id="step-5-design-and-identification">
+<h2>Step 5: design and identification<a class="headerlink" href="#step-5-design-and-identification" title="Link to this heading">#</a></h2>
+<p>DR-TMLE targets the same parameter as the ordinary TMLE, under the same assumptions. The design
+keeps every variable that the rule read in the adjustment set. It declares the recorded
+probabilities with <code class="docutils literal notranslate"><span class="pre">treatment_probabilities=</span></code>, which maps each treatment level to the column that
+holds its probability. The code identifies the ATE, prints the declaration, and prints the methods
+that the catalog makes available for it.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cleverly</span><span class="w"> </span><span class="kn">import</span> <span class="n">ATE</span><span class="p">,</span> <span class="n">CausalStudy</span><span class="p">,</span> <span class="n">PointTreatment</span>
+
+<span class="n">study</span> <span class="o">=</span> <span class="n">CausalStudy</span><span class="p">(</span>
+    <span class="n">frame</span><span class="p">,</span>
+    <span class="n">design</span><span class="o">=</span><span class="n">PointTreatment</span><span class="p">(</span>
+        <span class="n">outcome</span><span class="o">=</span><span class="s2">"transition_score"</span><span class="p">,</span>
+        <span class="n">treatment</span><span class="o">=</span><span class="s2">"transition_navigation"</span><span class="p">,</span>
+        <span class="n">adjustment</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">covariates</span><span class="p">),</span>
+        <span class="n">treatment_probabilities</span><span class="o">=</span><span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="s2">"usual_probability"</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span> <span class="s2">"offer_probability"</span><span class="p">},</span>
+    <span class="p">),</span>
+    <span class="n">protocol</span><span class="o">=</span><span class="n">protocol</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">effect</span> <span class="o">=</span> <span class="n">study</span><span class="o">.</span><span class="n">identify</span><span class="p">(</span><span class="n">ATE</span><span class="p">(</span><span class="n">reference</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">effect</span><span class="o">.</span><span class="n">summary</span><span class="p">(</span><span class="n">protocol</span><span class="o">=</span><span class="s2">"fingerprint"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"declared treatment probabilities:"</span><span class="p">,</span> <span class="n">study</span><span class="o">.</span><span class="n">design</span><span class="o">.</span><span class="n">treatment_probabilities</span><span class="p">)</span>
+<span class="n">available</span> <span class="o">=</span> <span class="p">[</span><span class="n">method</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">method</span> <span class="ow">in</span> <span class="n">effect</span><span class="o">.</span><span class="n">available_methods</span><span class="p">()</span> <span class="k">if</span> <span class="n">method</span><span class="o">.</span><span class="n">available</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"methods available for the ATE:"</span><span class="p">,</span> <span class="n">available</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>average treatment effect, E[Y^a] - E[Y^reference]
+identified by explicit-adjustment: E_W[E(transition_score | transition_navigation=a, W)] - E_W[E(transition_score | transition_navigation=0, W)] for a in [1]
+adjustment/history: ['discharge_risk', 'prior_utilization', 'medication_burden', 'age']
+required nuisances: ['outcome_regression', 'treatment_mechanism']
+assumptions:
+  - consistency: Y = Y^a when A = a
+  - no interference: one unit's potential outcome does not depend on other units' treatment assignments
+  - no unmeasured confounding: Y^a is independent of A given W
+  - positivity: P(transition_navigation = a | W) &gt; 0 almost surely for every supported treatment level a in [0, 1]
+causal study protocol: schema 1; a3e206d020aba676
+
+declared treatment probabilities: ((0, 'usual_probability'), (1, 'offer_probability'))
+methods available for the ATE: ['tmle', 'drtmle']
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> The summary gives the observed-data formula, the two required
+nuisances, and four assumptions. It then prints the fingerprint of the stored protocol. The next line
+prints the declaration as level and column pairs. The last line lists <code class="docutils literal notranslate"><span class="pre">tmle</span></code> and <code class="docutils literal notranslate"><span class="pre">drtmle</span></code>.
+<a class="reference internal" href="../technical-reference/dr-tmle/supported-estimands.html"><span class="std std-doc">Supported estimands</span></a> lists the effects
+that DR-TMLE fits.</p>
+<p><code class="docutils literal notranslate"><span class="pre">collaborative_tmle</span></code> is not in the list. It selects an assignment model, and a declared mechanism
+leaves nothing to select (the <code class="docutils literal notranslate"><span class="pre">PointTreatment</span></code> docstring states this rule).</p>
+<p>DR-TMLE relaxes none of the four assumptions. The design supports two of them. The random draw read
+only the recorded variables, which supports no unmeasured confounding. Each recorded offer
+probability lies between 0.050 and 0.876, so each discharge had a positive chance of each arm.</p>
+</section>
+<section id="step-6-estimate-with-dr-tmle">
+<h2>Step 6: estimate with DR-TMLE<a class="headerlink" href="#step-6-estimate-with-dr-tmle" title="Link to this heading">#</a></h2>
+<p>The primary nuisances are the declared mechanism and the analyst’s main-effects linear outcome
+regression. The fit runs in sample. Each reduced regression has one input. The registered
+<a class="reference internal" href="../technical-reference/method-evidence/known-mechanism-dr-tmle.html"><span class="std std-doc">known-mechanism DR-TMLE study</span></a>
+uses the same reductions. They are a linear regression on the mechanism and a logistic regression
+on the outcome regression.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>setting</p></th>
+<th class="head"><p>value</p></th>
+<th class="head"><p>what it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outcome_learner</span></code></p></td>
+<td><p>main-effects linear regression</p></td>
+<td><p>fits Q, the expected score given the offer and the covariates. On this law it is misspecified by construction</p></td>
+</tr>
+<tr class="row-odd"><td><p>treatment mechanism</p></td>
+<td><p>the declared columns of Step 5</p></td>
+<td><p>the fit divides by the recorded probabilities and fits no treatment learner</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CrossFitting(enabled=False)</span></code></p></td>
+<td><p>in sample</p></td>
+<td><p>fits every nuisance on all the rows. Theorem 1 covers this construction. It does not cover cross-fitting (<a class="reference internal" href="../technical-reference/dr-tmle/targeting.html#reduced-regression-cross-fitting"><span class="std std-ref">reduced-regression cross-fitting</span></a>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Targeting(q_bounds=(0.0,</span> <span class="pre">1.0))</span></code></p></td>
+<td><p>the declared score support</p></td>
+<td><p>takes the outcome scale from the law, not from the observed scores</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reduced_outcome_learner</span></code></p></td>
+<td><p>linear regression</p></td>
+<td><p>fits the conditional means <span class="math notranslate nohighlight">\(Q_r\)</span> and <span class="math notranslate nohighlight">\(g_{r2}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reduced_treatment_learner</span></code></p></td>
+<td><p>logistic regression</p></td>
+<td><p>fits the probability <span class="math notranslate nohighlight">\(g_{r1}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">guard</span></code></p></td>
+<td><p>the default, <code class="docutils literal notranslate"><span class="pre">(&quot;Q&quot;,</span> <span class="pre">&quot;g&quot;)</span></code></p></td>
+<td><p>poses both extra equations</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Runtime(random_state=55,</span> <span class="pre">n_jobs=1)</span></code></p></td>
+<td><p>fixed seed, one process</p></td>
+<td><p>makes the fit reproducible</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The guard names the nuisance that each equation guards against, not the fit that its equation
+updates. The next table defines the three reduced regressions for each arm <span class="math notranslate nohighlight">\(a\)</span>. In it, <span class="math notranslate nohighlight">\(1_a\)</span> is 1
+for a row in arm <span class="math notranslate nohighlight">\(a\)</span> and 0 otherwise. With a declared mechanism, <span class="math notranslate nohighlight">\(\hat g\)</span> is the recorded
+probability.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>output key</p></th>
+<th class="head"><p>reduced regression</p></th>
+<th class="head"><p>its one input</p></th>
+<th class="head"><p>the guard that uses it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qr</span></code> (<span class="math notranslate nohighlight">\(Q_r\)</span>)</p></td>
+<td><p>the outcome residual <span class="math notranslate nohighlight">\(Y - \hat Q\)</span> in arm <span class="math notranslate nohighlight">\(a\)</span></p></td>
+<td><p>the assignment probability <span class="math notranslate nohighlight">\(\hat g\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;Q&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gr1</span></code> (<span class="math notranslate nohighlight">\(g_{r1}\)</span>)</p></td>
+<td><p>the arm indicator <span class="math notranslate nohighlight">\(1_a\)</span></p></td>
+<td><p>the fitted outcome <span class="math notranslate nohighlight">\(\hat Q\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;g&quot;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gr2</span></code> (<span class="math notranslate nohighlight">\(g_{r2}\)</span>)</p></td>
+<td><p><span class="math notranslate nohighlight">\((1_a - \hat g)/\hat g\)</span></p></td>
+<td><p>the fitted outcome <span class="math notranslate nohighlight">\(\hat Q\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;g&quot;</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference internal" href="../technical-reference/dr-tmle/index.html#the-algorithm-as-implemented"><span class="std std-ref">The algorithm</span></a> gives the three
+equations and the corrected influence curve for each guard.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cleverly</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrossFitting</span><span class="p">,</span> <span class="n">DRTMLEMethod</span><span class="p">,</span> <span class="n">ModelSpec</span><span class="p">,</span> <span class="n">Runtime</span><span class="p">,</span> <span class="n">Targeting</span>
+
+<span class="n">models</span> <span class="o">=</span> <span class="n">ModelSpec</span><span class="p">(</span><span class="n">outcome_learner</span><span class="o">=</span><span class="n">LinearRegression</span><span class="p">(</span><span class="n">n_jobs</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+<span class="n">in_sample</span> <span class="o">=</span> <span class="n">CrossFitting</span><span class="p">(</span><span class="n">enabled</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">declared_support</span> <span class="o">=</span> <span class="n">Targeting</span><span class="p">(</span><span class="n">q_bounds</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+<span class="n">runtime</span> <span class="o">=</span> <span class="n">Runtime</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">55</span><span class="p">,</span> <span class="n">n_jobs</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">drtmle</span> <span class="o">=</span> <span class="n">DRTMLEMethod</span><span class="p">(</span>
+    <span class="n">models</span><span class="o">=</span><span class="n">models</span><span class="p">,</span>
+    <span class="n">cross_fitting</span><span class="o">=</span><span class="n">in_sample</span><span class="p">,</span>
+    <span class="n">targeting</span><span class="o">=</span><span class="n">declared_support</span><span class="p">,</span>
+    <span class="n">runtime</span><span class="o">=</span><span class="n">runtime</span><span class="p">,</span>
+    <span class="n">reduced_outcome_learner</span><span class="o">=</span><span class="n">LinearRegression</span><span class="p">(</span><span class="n">n_jobs</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+    <span class="n">reduced_treatment_learner</span><span class="o">=</span><span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">55</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="n">guarded</span> <span class="o">=</span> <span class="n">effect</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="n">drtmle</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">guarded</span><span class="o">.</span><span class="n">summary</span><span class="p">(</span><span class="n">protocol</span><span class="o">=</span><span class="s2">"fingerprint"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"guard:"</span><span class="p">,</span> <span class="n">drtmle</span><span class="o">.</span><span class="n">guard</span><span class="p">,</span> <span class="s2">"| reduction:"</span><span class="p">,</span> <span class="n">drtmle</span><span class="o">.</span><span class="n">reduction</span><span class="p">)</span>
+<span class="n">point</span> <span class="o">=</span> <span class="n">guarded</span><span class="p">[</span><span class="s2">"ate"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"estimate:        </span><span class="si">{</span><span class="n">point</span><span class="o">.</span><span class="n">psi</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"standard error:  </span><span class="si">{</span><span class="n">point</span><span class="o">.</span><span class="n">std_error</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"95% CI:          (</span><span class="si">{</span><span class="n">point</span><span class="o">.</span><span class="n">ci</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">point</span><span class="o">.</span><span class="n">ci</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"population ATE:  </span><span class="si">{</span><span class="n">truth</span><span class="p">[</span><span class="s1">'ate'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Targeted maximum likelihood estimation
+======================================
+n = 2000; covariates = 4; P(A=1) = 0.456
+causal estimand: average treatment effect, E[Y^a] - E[Y^reference]
+identification: explicit-adjustment; E_W[E(transition_score | transition_navigation=a, W)] - E_W[E(transition_score | transition_navigation=0, W)] for a in [1]
+required nuisances: outcome_regression, treatment_mechanism
+identification assumptions: consistency: Y = Y^a when A = a; no interference: one unit's potential outcome does not depend on other units' treatment assignments; no unmeasured confounding: Y^a is independent of A given W; positivity: P(transition_navigation = a | W) &gt; 0 almost surely for every supported treatment level a in [0, 1]
+causal study protocol: schema 1; a3e206d020aba676
+outcome family: gaussian; fluctuation: logistic (iterative)
+TMLE (in-sample nuisances): nuisances fitted in-sample (cross_fit=False)
+propensity truncated to [0.01471, 0.9853]; ATT/ATC to [0.025, 0.975]
+treatment mechanism: known (declared); no truncation bound moved a known value
+DR-TMLE: guard Q, g; univariate reduction
+data 7d346d3cb5bc5171 | folds 50bd136f9fb931cb | cleverly 0.1.2 | 2026-10-12T03:28:37+00:00
+
+estimand  psi      std_err  95% CI            p_value
+--------  -------  -------  ----------------  -------
+ate       0.16597  0.00917  [0.148, 0.18395]  &lt;1e-4  
+
+guard: ('Q', 'g') | reduction: univariate
+estimate:        0.16597
+standard error:  0.00917
+95% CI:          (0.14800, 0.18395)
+population ATE:  0.163
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> The header is the ordinary TMLE header. Three lines name what this
+fit ran.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>summary line</p></th>
+<th class="head"><p>what it says</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TMLE</span> <span class="pre">(in-sample</span> <span class="pre">nuisances)</span></code></p></td>
+<td><p>every nuisance was fitted on all the rows</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">treatment</span> <span class="pre">mechanism:</span> <span class="pre">known</span> <span class="pre">(declared)</span></code></p></td>
+<td><p>the fit used the recorded probabilities. The propensity truncation bound [0.01471, 0.9853] moved no recorded value</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DR-TMLE:</span> <span class="pre">guard</span> <span class="pre">Q,</span> <span class="pre">g;</span> <span class="pre">univariate</span> <span class="pre">reduction</span></code></p></td>
+<td><p>the method, the default guard, and the reduction that the fit ran</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The summary prints no <code class="docutils literal notranslate"><span class="pre">outcome</span> <span class="pre">scaled</span></code> line. The declared support already matches the score’s own
+scale, so the fit rescales nothing.</p>
+<p>The estimate is 0.16597 with a standard error of 0.00917. The 95% interval (0.14800, 0.18395)
+contains the true ATE of 0.163. That is one draw, not a coverage result. The summary does not print
+the reduced regressions or the corrections. Steps 8 and 9 read them.</p>
+</section>
+<section id="step-7-compare-with-the-ordinary-tmle">
+<h2>Step 7: compare with the ordinary TMLE<a class="headerlink" href="#step-7-compare-with-the-ordinary-tmle" title="Link to this heading">#</a></h2>
+<p>An empty guard solves no extra equation, so it must reproduce the ordinary TMLE exactly. The code
+fits the ordinary TMLE with the same outcome learner, fold setting, declared support, and seed. It
+fits DR-TMLE with <code class="docutils literal notranslate"><span class="pre">guard=()</span></code> and compares the two estimates. It then fits each one-equation guard
+and prints all four guards.</p>
+<p>The theorem states what each guard does with a declared mechanism
+(<a class="reference internal" href="../technical-reference/dr-tmle/theorem.html#a-known-treatment-mechanism"><span class="std std-ref">a known treatment mechanism</span></a>).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>guard</p></th>
+<th class="head"><p>what the fit does with the declared mechanism</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">()</span></code></p></td>
+<td><p>the ordinary TMLE at the recorded probabilities</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">(&quot;g&quot;,)</span></code></p></td>
+<td><p>equation (10) updates Q only, so the mechanism stays at the recorded probabilities</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">(&quot;Q&quot;,)</span></code> and <code class="docutils literal notranslate"><span class="pre">(&quot;Q&quot;,</span> <span class="pre">&quot;g&quot;)</span></code></p></td>
+<td><p>equation (9) updates the mechanism along <span class="math notranslate nohighlight">\(Q_r/g\)</span>, so the targeted mechanism moves off the recorded probabilities on purpose</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cleverly</span><span class="w"> </span><span class="kn">import</span> <span class="n">TMLEMethod</span>
+
+<span class="n">ordinary</span> <span class="o">=</span> <span class="n">effect</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span>
+    <span class="n">method</span><span class="o">=</span><span class="n">TMLEMethod</span><span class="p">(</span>
+        <span class="n">models</span><span class="o">=</span><span class="n">models</span><span class="p">,</span>
+        <span class="n">cross_fitting</span><span class="o">=</span><span class="n">in_sample</span><span class="p">,</span>
+        <span class="n">targeting</span><span class="o">=</span><span class="n">declared_support</span><span class="p">,</span>
+        <span class="n">runtime</span><span class="o">=</span><span class="n">runtime</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="p">)</span>
+<span class="n">empty_guard</span> <span class="o">=</span> <span class="n">effect</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="n">replace</span><span class="p">(</span><span class="n">drtmle</span><span class="p">,</span> <span class="n">guard</span><span class="o">=</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"empty guard reproduces the ordinary TMLE:"</span><span class="p">,</span> <span class="n">ordinary</span><span class="p">[</span><span class="s2">"ate"</span><span class="p">]</span><span class="o">.</span><span class="n">psi</span> <span class="o">==</span> <span class="n">empty_guard</span><span class="p">[</span><span class="s2">"ate"</span><span class="p">]</span><span class="o">.</span><span class="n">psi</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="n">by_guard</span> <span class="o">=</span> <span class="p">{():</span> <span class="n">empty_guard</span><span class="p">,</span> <span class="p">(</span><span class="s2">"Q"</span><span class="p">,</span> <span class="s2">"g"</span><span class="p">):</span> <span class="n">guarded</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">guard</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"g"</span><span class="p">,),</span> <span class="p">(</span><span class="s2">"Q"</span><span class="p">,)]:</span>
+    <span class="n">by_guard</span><span class="p">[</span><span class="n">guard</span><span class="p">]</span> <span class="o">=</span> <span class="n">effect</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="n">replace</span><span class="p">(</span><span class="n">drtmle</span><span class="p">,</span> <span class="n">guard</span><span class="o">=</span><span class="n">guard</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">guard</span> <span class="ow">in</span> <span class="p">[(),</span> <span class="p">(</span><span class="s2">"g"</span><span class="p">,),</span> <span class="p">(</span><span class="s2">"Q"</span><span class="p">,),</span> <span class="p">(</span><span class="s2">"Q"</span><span class="p">,</span> <span class="s2">"g"</span><span class="p">)]:</span>
+    <span class="n">point</span> <span class="o">=</span> <span class="n">by_guard</span><span class="p">[</span><span class="n">guard</span><span class="p">][</span><span class="s2">"ate"</span><span class="p">]</span>
+    <span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="n">point</span><span class="o">.</span><span class="n">ci</span>
+    <span class="n">label</span> <span class="o">=</span> <span class="s2">"guard="</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">guard</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">:</span><span class="s2">18s</span><span class="si">}</span><span class="s2"> psi=</span><span class="si">{</span><span class="n">point</span><span class="o">.</span><span class="n">psi</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">  se=</span><span class="si">{</span><span class="n">point</span><span class="o">.</span><span class="n">std_error</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">  CI=(</span><span class="si">{</span><span class="n">low</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">high</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"population ATE: </span><span class="si">{</span><span class="n">truth</span><span class="p">[</span><span class="s1">'ate'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">shift</span> <span class="o">=</span> <span class="p">(</span><span class="n">guarded</span><span class="p">[</span><span class="s2">"ate"</span><span class="p">]</span><span class="o">.</span><span class="n">psi</span> <span class="o">-</span> <span class="n">ordinary</span><span class="p">[</span><span class="s2">"ate"</span><span class="p">]</span><span class="o">.</span><span class="n">psi</span><span class="p">)</span> <span class="o">/</span> <span class="n">ordinary</span><span class="p">[</span><span class="s2">"ate"</span><span class="p">]</span><span class="o">.</span><span class="n">std_error</span>
+<span class="n">se_ratio</span> <span class="o">=</span> <span class="n">guarded</span><span class="p">[</span><span class="s2">"ate"</span><span class="p">]</span><span class="o">.</span><span class="n">std_error</span> <span class="o">/</span> <span class="n">ordinary</span><span class="p">[</span><span class="s2">"ate"</span><span class="p">]</span><span class="o">.</span><span class="n">std_error</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"DR-TMLE shift, in ordinary standard errors: </span><span class="si">{</span><span class="n">shift</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"standard-error ratio, DR-TMLE / ordinary:   </span><span class="si">{</span><span class="n">se_ratio</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>empty guard reproduces the ordinary TMLE: True
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>guard=()           psi=0.16901  se=0.01007  CI=(0.14927, 0.18876)
+guard=('g',)       psi=0.16683  se=0.00965  CI=(0.14793, 0.18574)
+guard=('Q',)       psi=0.16652  se=0.00939  CI=(0.14811, 0.18493)
+guard=('Q', 'g')   psi=0.16597  se=0.00917  CI=(0.14800, 0.18395)
+population ATE: 0.163
+DR-TMLE shift, in ordinary standard errors: -0.30
+standard-error ratio, DR-TMLE / ordinary:   0.91
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> The first line prints <code class="docutils literal notranslate"><span class="pre">True</span></code>. The empty-guard estimate equals the
+ordinary estimate exactly. The equality fixes what the variant is: the same estimator plus extra
+equations, not a different target.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>guard</p></th>
+<th class="head"><p>estimate</p></th>
+<th class="head"><p>standard error</p></th>
+<th class="head"><p>95% interval</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">()</span></code>, the ordinary TMLE</p></td>
+<td><p>0.16901</p></td>
+<td><p>0.01007</p></td>
+<td><p>(0.14927, 0.18876)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">(&quot;g&quot;,)</span></code></p></td>
+<td><p>0.16683</p></td>
+<td><p>0.00965</p></td>
+<td><p>(0.14793, 0.18574)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">(&quot;Q&quot;,)</span></code></p></td>
+<td><p>0.16652</p></td>
+<td><p>0.00939</p></td>
+<td><p>(0.14811, 0.18493)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">(&quot;Q&quot;,</span> <span class="pre">&quot;g&quot;)</span></code>, the default</p></td>
+<td><p>0.16597</p></td>
+<td><p>0.00917</p></td>
+<td><p>(0.14800, 0.18395)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each extra equation changes the targeted fits, so each guard moves the estimate. On this draw the
+default guard moves it by -0.30 ordinary standard errors, and the standard-error ratio is 0.91.
+Every interval contains the true ATE of 0.163. With a declared mechanism the theory makes both the
+ordinary interval and the DR-TMLE interval valid. One draw cannot say which interval covers more
+often.</p>
+<p>A review probe repeated Steps 6 and 7 on 200 draws of this law, at seeds 1 to 200. The probe script
+is <code class="docutils literal notranslate"><span class="pre">reviews/notebook-review/probes/dr-tmle-known/sweep.py</span></code>, and it is not a registered study.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>over 200 draws at n = 2,000</p></th>
+<th class="head"><p>ordinary TMLE</p></th>
+<th class="head"><p>DR-TMLE</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>mean estimate minus the true ATE</p></td>
+<td><p>-0.0008</p></td>
+<td><p>-0.0003</p></td>
+</tr>
+<tr class="row-odd"><td><p>standard deviation of the estimate</p></td>
+<td><p>0.0087</p></td>
+<td><p>0.0087</p></td>
+</tr>
+<tr class="row-even"><td><p>mean standard error</p></td>
+<td><p>0.0093</p></td>
+<td><p>0.0092</p></td>
+</tr>
+<tr class="row-odd"><td><p>mean standard error over that standard deviation</p></td>
+<td><p>1.06</p></td>
+<td><p>1.06</p></td>
+</tr>
+<tr class="row-even"><td><p>intervals that contain the true ATE</p></td>
+<td><p>191</p></td>
+<td><p>192</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The two estimators behaved alike on this law with these learners. The standard-error ratio of 0.91
+on this draw did not repeat on average. The probe does not show an advantage for DR-TMLE, and the
+theory does not predict one in this case.</p>
+</section>
+<section id="step-8-the-failure-mode-solved-scores-do-not-certify-the-fits">
+<h2>Step 8: the failure mode, solved scores do not certify the fits<a class="headerlink" href="#step-8-the-failure-mode-solved-scores-do-not-certify-the-fits" title="Link to this heading">#</a></h2>
+<p>Score equations describe the targeting step. They do not measure how far a fitted function is from
+the true one. The code refits DR-TMLE with constant reductions. A constant reduction ignores its
+input, so it cannot follow any dependence on the other nuisance. The code prints each fit’s
+estimate and its two score checks. It then prints the ordinary TMLE of Step 7 for comparison.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">crude</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span>
+    <span class="n">drtmle</span><span class="p">,</span>
+    <span class="n">reduced_outcome_learner</span><span class="o">=</span><span class="n">DummyRegressor</span><span class="p">(),</span>
+    <span class="n">reduced_treatment_learner</span><span class="o">=</span><span class="n">DummyClassifier</span><span class="p">(</span><span class="n">strategy</span><span class="o">=</span><span class="s2">"prior"</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="n">crude_fit</span> <span class="o">=</span> <span class="n">effect</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="n">crude</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">fitted</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"fitted reductions"</span><span class="p">,</span> <span class="n">guarded</span><span class="p">),</span> <span class="p">(</span><span class="s2">"constant reductions"</span><span class="p">,</span> <span class="n">crude_fit</span><span class="p">)):</span>
+    <span class="n">point</span> <span class="o">=</span> <span class="n">fitted</span><span class="p">[</span><span class="s2">"ate"</span><span class="p">]</span>
+    <span class="n">scores</span> <span class="o">=</span> <span class="n">fitted</span><span class="o">.</span><span class="n">diagnostics</span><span class="o">.</span><span class="n">score_equations</span><span class="p">()</span>
+    <span class="n">corrections</span> <span class="o">=</span> <span class="n">fitted</span><span class="o">.</span><span class="n">diagnostics</span><span class="o">.</span><span class="n">corrections</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">:</span><span class="s2">20s</span><span class="si">}</span><span class="s2"> psi=</span><span class="si">{</span><span class="n">point</span><span class="o">.</span><span class="n">psi</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">  se=</span><span class="si">{</span><span class="n">point</span><span class="o">.</span><span class="n">std_error</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">  "</span>
+        <span class="sa">f</span><span class="s2">"score equations passed=</span><span class="si">{</span><span class="n">scores</span><span class="o">.</span><span class="n">passed</span><span class="si">}</span><span class="s2">  corrections passed=</span><span class="si">{</span><span class="n">corrections</span><span class="o">.</span><span class="n">passed</span><span class="si">}</span><span class="s2">"</span>
+    <span class="p">)</span>
+<span class="n">point</span> <span class="o">=</span> <span class="n">ordinary</span><span class="p">[</span><span class="s2">"ate"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'ordinary TMLE'</span><span class="si">:</span><span class="s2">20s</span><span class="si">}</span><span class="s2"> psi=</span><span class="si">{</span><span class="n">point</span><span class="o">.</span><span class="n">psi</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">  se=</span><span class="si">{</span><span class="n">point</span><span class="o">.</span><span class="n">std_error</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>fitted reductions    psi=0.16597  se=0.00917  score equations passed=True  corrections passed=True
+constant reductions  psi=0.16640  se=0.00916  score equations passed=True  corrections passed=True
+ordinary TMLE        psi=0.16901  se=0.01007
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> Both DR-TMLE fits print <code class="docutils literal notranslate"><span class="pre">passed=True</span></code> for the score equations
+and for the corrections. The fitted reductions give 0.16597. The constant reductions give 0.16640,
+with a standard error of 0.00916. The checks cannot tell the two fits apart.</p>
+<p>The last line is the ordinary TMLE, which estimates 0.16901 with a standard error of 0.01007. The
+checks pass because targeting solves whichever equations the reductions pose. A passing check
+therefore does not show that the reductions are adequate.</p>
+<p><a class="reference internal" href="../technical-reference/dr-tmle/diagnostics.html#solved-scores-do-not-establish-nuisance-consistency"><span class="std std-ref">Solved scores do not establish nuisance consistency</span></a>
+gives the exact-law test behind this rule. In that test, wrong reductions move the estimate, and
+every score equation still passes.</p>
+</section>
+<section id="step-9-diagnostics-what-the-fit-can-show">
+<h2>Step 9: diagnostics, what the fit can show<a class="headerlink" href="#step-9-diagnostics-what-the-fit-can-show" title="Link to this heading">#</a></h2>
+<p>The combined assessment presents validation, diagnostics, and sensitivity together. The code
+prints each assessment row that ran or that runs on request, with its status, and the result of
+each completed row. It then prints three retained outputs: the support report, the correction
+check, and the nuisance report.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">assessment</span> <span class="o">=</span> <span class="n">guarded</span><span class="o">.</span><span class="n">assess</span><span class="p">()</span>
+<span class="n">ledger</span> <span class="o">=</span> <span class="n">assessment</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
+<span class="n">ran</span> <span class="o">=</span> <span class="n">ledger</span><span class="p">[</span><span class="o">~</span><span class="n">ledger</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s2">"unavailable"</span><span class="p">,</span> <span class="s2">"not_applicable"</span><span class="p">])]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ran</span><span class="p">[[</span><span class="s2">"surface"</span><span class="p">,</span> <span class="s2">"check"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">]]</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"needs attention:"</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">assessment</span><span class="o">.</span><span class="n">attention</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">ran</span><span class="p">[</span><span class="n">ran</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"completed"</span><span class="p">]</span><span class="o">.</span><span class="n">itertuples</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">check</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">detail</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">assessment</span><span class="o">.</span><span class="n">report</span><span class="p">(</span><span class="s2">"support"</span><span class="p">)</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">assessment</span><span class="o">.</span><span class="n">report</span><span class="p">(</span><span class="s2">"corrections"</span><span class="p">)</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">assessment</span><span class="o">.</span><span class="n">report</span><span class="p">(</span><span class="s2">"nuisance_models"</span><span class="p">)</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    surface                 check    status
+ validation       score_equations    passed
+ validation               support completed
+ validation       nuisance_models completed
+diagnostics           corrections    passed
+diagnostics      truncation_curve  deferred
+diagnostics                refute  deferred
+sensitivity simulated_confounding  deferred
+sensitivity                evalue completed
+needs attention: ()
+
+support: maximum truncated fraction 0.0%; minimum effective-sample-size ratio 75.1%
+nuisance_models: 2 nuisance model report(s) are available
+evalue: point=3.201, limit=2.937, source scale=mean difference; approximate conversion
+
+Positivity / overlap diagnostics
+--------------------------------
+n = 2000; propensity truncated to [0.01471, 0.9853]; treatment mechanism known (declared)
+
+g(W) quantile  0%      1%      5%      25%     50%     75%     95%     99%     100%  
+-------------  ------  ------  ------  ------  ------  ------  ------  ------  ------
+overall        0.0504  0.0760  0.1524  0.3416  0.4667  0.5809  0.7209  0.8000  0.8759
+treated        0.0749  0.1155  0.2428  0.4131  0.5284  0.6351  0.7540  0.8212  0.8759
+control        0.0504  0.0687  0.1216  0.2899  0.4170  0.5259  0.6741  0.7595  0.8457
+
+arm      n     effective n  ESS / n  top 1% weight  top 5% weight
+-------  ----  -----------  -------  -------------  -------------
+treated  912   685.1        0.751    0.055          0.145        
+control  1088  966.7        0.888    0.027          0.104        
+
+threshold  P(g &lt; t)  P(g &gt; 1-t)
+---------  --------  ----------
+0.01       0.0000    0.0000    
+0.025      0.0000    0.0000    
+0.05       0.0000    0.0000    
+0.1        0.0230    0.0000    
+
+truncated: 0 unit(s) (0.00%); most extreme untruncated g(W) = 0.050444
+max |clever covariate| (mean): 13.34
+
+group diagnostic omitted (mean): the fitted absolute score weights do not match the recorded score equations
+
+VERDICT: no truncation-driven fragility detected (0.0% of units clipped at the marginal treatment-mechanism bound [0.01471, 0.9853]). The narrowest arm has a Kish-equivalent weight count of 75% of its nominal rows. This is concentration, not estimator information, and no threshold is applied because none is derived.
+
+Correction check
+----------------
+draw  arm  equation  solved score  reported   residual   B_clip   
+----  ---  --------  ------------  ---------  ---------  ---------
+0     0    D*_g      1.634e-11     1.634e-11  0.000e+00  0.000e+00
+0     0    D*_Q      0.000e+00     0.000e+00  0.000e+00  -        
+0     1    D*_g      0.000e+00     0.000e+00  0.000e+00  0.000e+00
+0     1    D*_Q      0.000e+00     0.000e+00  0.000e+00  -        
+
+  scores on the outcome scale (x1 from the fitting scale); tolerance 2.05e-07, identity 1.00e-12
+  the truncation binds on up to 0 row(s) of 2000 at the exit of any one draw, and the targeted treatment mechanism comes within 0.092 of a bound; the per-draw figures are in to_frame()
+  contract: theorem -- none of the 3 truncations is active, so this fit is Theorem 1's estimator: clip share 0 at the initial mechanism, and margins 0.092 (g*) and 0.19 (g_r1)
+
+PASS: every correction is a negligible mean of the same expression the targeting step solved.
+
+Nuisance model diagnostics
+----------------------------------------
+model       auc     brier   log_loss  r2      mse     cal_slope  cal_se  reg_slope
+----------  ------  ------  --------  ------  ------  ---------  ------  ---------
+propensity  0.6883  0.2218  0.6341    -       -       0.9317     0.0704  -        
+outcome     -       -       -         0.3819  0.0340  -          -       1.0000   
+Calibration slopes are in sample and carry no test. An unpenalized logistic model with an intercept has an in-sample slope of 1 by construction.
+
+VERDICT: nuisance fits look reasonable.
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> Read the four parts in order.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>output part</p></th>
+<th class="head"><p>what it shows on this draw</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the status table and <code class="docutils literal notranslate"><span class="pre">needs</span> <span class="pre">attention</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">score_equations</span></code> and <code class="docutils literal notranslate"><span class="pre">corrections</span></code> pass, and no row needs attention. A <code class="docutils literal notranslate"><span class="pre">completed</span></code> row ran, and is not a pass. The <code class="docutils literal notranslate"><span class="pre">deferred</span></code> rows run on request</p></td>
+</tr>
+<tr class="row-odd"><td><p>support report</p></td>
+<td><p>the overlap of the declared mechanism. No row is truncated, and the treated arm has an effective-sample-size ratio of 0.751</p></td>
+</tr>
+<tr class="row-even"><td><p>correction check</p></td>
+<td><p>each extra equation per arm and its solved score. The contract line is <code class="docutils literal notranslate"><span class="pre">theorem</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>nuisance model diagnostics</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nuisance</span> <span class="pre">fits</span> <span class="pre">look</span> <span class="pre">reasonable</span></code>. The outcome row has an R² of 0.3819</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The support report reads the recorded probabilities, so it describes the true assignment mechanism
+here. Its smallest probability is 0.0504, above the lower truncation bound of 0.01471. The report
+prints <code class="docutils literal notranslate"><span class="pre">treatment</span> <span class="pre">mechanism</span> <span class="pre">known</span> <span class="pre">(declared)</span></code>.</p>
+<p>The contract line reads <code class="docutils literal notranslate"><span class="pre">theorem</span></code>. None of the three truncations is active, so the fit is the
+estimator of Theorem 1. The fit runs in sample, so no cross-fitting condition applies.</p>
+<p>The propensity row of the nuisance report reads the declared probabilities, not a fitted model. Its
+calibration slope is 0.9317 with a standard error of 0.0704, so the slope lies within two standard
+errors of 1. The outcome row reports a model that this synthetic law makes wrong by construction,
+and the verdict still reads <code class="docutils literal notranslate"><span class="pre">look</span> <span class="pre">reasonable</span></code>. Held-out risk and R² compare models, but they cannot
+measure distance from the true function. With a declared mechanism, the interval does not need the
+outcome model to be correct.</p>
+<p>The status table omits the omitted-variable rows. The assessment marks them <code class="docutils literal notranslate"><span class="pre">unavailable</span></code> for a
+<code class="docutils literal notranslate"><span class="pre">drtmle</span></code> fit, so Step 10 reads the E-value that the <code class="docutils literal notranslate"><span class="pre">evalue</span></code> line reports.</p>
+</section>
+<section id="step-10-sensitivity-what-dr-tmle-does-not-relax">
+<h2>Step 10: sensitivity, what DR-TMLE does not relax<a class="headerlink" href="#step-10-sensitivity-what-dr-tmle-does-not-relax" title="Link to this heading">#</a></h2>
+<p>The recorded mechanism supports no unmeasured confounding only if the draw read nothing but the
+recorded variables. The claim fails if, for example, a team overrode the draw on information that
+the program did not record. DR-TMLE does not address that failure.</p>
+<p><a class="reference internal" href="../user-guide/results-assessment.html#sensitivity-analysis"><span class="std std-ref">Sensitivity analysis</span></a> asks how strong
+such a confounder would need to be to change the conclusion. The code computes the E-value of the
+DR-TMLE fit. The E-value is the risk-ratio association with both the offer and the score that a
+confounder would need to explain the estimate away. The
+<a class="reference internal" href="../technical-reference/validation-methods.html#sensitivity-to-untestable-assumptions"><span class="std std-ref">sensitivity section</span></a>
+of the technical reference describes it.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">evalue</span> <span class="o">=</span> <span class="n">guarded</span><span class="o">.</span><span class="n">sensitivity</span><span class="o">.</span><span class="n">evalue</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">evalue</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>E-value for 'ate' (mean difference scale)
+----------------------------------------
+risk ratio 1.897 [1.77, 2.033] (approximate conversion)
+E-value, point estimate     : 3.2012
+E-value, confidence limit   : 2.9371
+
+If its two risk-ratio associations had equal strength, an unmeasured confounder would need 3.20 with both treatment and outcome, beyond the measured covariates, to explain away the point estimate; 2.94 to move the interval to the null.
+Unequal strengths can trade off: one association may be below the E-value if the other is above it.
+
+Standardised by sd(Y) = 0.2346. Chinn's log(OR) / 1.81 step maps the standardised mean difference to an odds ratio. The subsequent common-outcome square-root conversion and E-value calculation are additional approximations.
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> The E-value of the point estimate is 3.2012, and the E-value of
+the confidence limit is 2.9371. A confounder would need a risk-ratio association of 3.20 with both
+the offer and the score to explain the estimate away. Associations of 2.94 would move the interval
+to the null.</p>
+<p>The score is not a binary outcome, so these E-values are approximate. The output prints the steps
+of the conversion, and the table names each one.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>step</p></th>
+<th class="head"><p>the output’s words</p></th>
+<th class="head"><p>what it does on this fit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>standardize</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Standardised</span> <span class="pre">by</span> <span class="pre">sd(Y)</span> <span class="pre">=</span> <span class="pre">0.2346</span></code></p></td>
+<td><p>divides the estimate by the standard deviation of the observed score over both arms. That standard deviation includes the difference between the arms</p></td>
+</tr>
+<tr class="row-odd"><td><p>odds ratio</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Chinn's</span> <span class="pre">log(OR)</span> <span class="pre">/</span> <span class="pre">1.81</span> <span class="pre">step</span></code></p></td>
+<td><p>reads the standardized difference as log(OR) / 1.81</p></td>
+</tr>
+<tr class="row-even"><td><p>risk ratio</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">common-outcome</span> <span class="pre">square-root</span> <span class="pre">conversion</span></code></p></td>
+<td><p>takes the square root of the odds ratio. The output prints the risk ratio 1.897</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The E-value reads only the estimate and its interval. It does not test the declared mechanism or
+the outcome model. It addresses unmeasured confounding only. The program review must decide whether
+an override of the draw could reach that strength.</p>
+</section>
+<section id="how-far-to-trust-this">
+<h2>How far to trust this<a class="headerlink" href="#how-far-to-trust-this" title="Link to this heading">#</a></h2>
+<p>The program’s question has a conditional answer. DR-TMLE reports the interval (0.14800, 0.18395)
+for the ATE. If the recorded probabilities are the probabilities that the draw used, the interval
+is valid with a wrong outcome model. The
+<a class="reference internal" href="../technical-reference/dr-tmle/theorem.html#the-conditioning-terms-are-linear-in-one-error"><span class="std std-ref">case table</span></a>
+gives this row. The ordinary TMLE interval (0.14927, 0.18876) is valid under the same condition. The
+DR-TMLE interval also rests on the remaining conditions of Theorem 1, which cover the in-sample fit
+of Step 6.</p>
+<p>No output on this page can verify the declaration. The program’s assignment log is the evidence for
+it.</p>
+<p>On this law with these learners, the review probe of Step 7 found the two intervals alike. The
+ordinary interval contained the true ATE on 191 of 200 draws, and the DR-TMLE interval on 192. The
+probe is one law and is not a coverage study. On 13 of the 200 draws, the DR-TMLE assessment flagged
+a row for attention. The approximate E-value of Step 10 describes hidden confounding only.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>layer</p></th>
+<th class="head"><p>establishes</p></th>
+<th class="head"><p>does not establish</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the declaration of Step 5</p></td>
+<td><p>that every fit divides by the recorded probabilities</p></td>
+<td><p>that the recorded probabilities are the ones the draw used</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">guard=()</span></code> equality</p></td>
+<td><p>the variant reduces exactly to the ordinary estimator</p></td>
+<td><p>anything about the guarded fit</p></td>
+</tr>
+<tr class="row-even"><td><p>the guard comparison</p></td>
+<td><p>how each extra equation moves the estimate on this draw</p></td>
+<td><p>which interval covers more often</p></td>
+</tr>
+<tr class="row-odd"><td><p>the constant-reduction refit</p></td>
+<td><p>that passing score checks do not separate two reductions</p></td>
+<td><p>which reduction is adequate</p></td>
+</tr>
+<tr class="row-even"><td><p>the score and correction reports</p></td>
+<td><p>the targeting solved all three equations, with no active truncation</p></td>
+<td><p>the remaining conditions of Theorem 1</p></td>
+</tr>
+<tr class="row-odd"><td><p>the support report</p></td>
+<td><p>the overlap of the declared mechanism</p></td>
+<td><p>that the declaration is correct</p></td>
+</tr>
+<tr class="row-even"><td><p>the nuisance report</p></td>
+<td><p>how the outcome model fits under its own metrics</p></td>
+<td><p>that the outcome model is correct, which this design does not need</p></td>
+</tr>
+<tr class="row-odd"><td><p>the approximate E-value</p></td>
+<td><p>the risk-ratio association a hidden confounder would need, under the printed conversion</p></td>
+<td><p>that no such confounder exists</p></td>
+</tr>
+<tr class="row-even"><td><p>the review probe</p></td>
+<td><p>how the two estimators behaved on 200 draws of this law with these learners</p></td>
+<td><p>the behavior on another law or with other learners</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>DR-TMLE ships under <strong>conditional validity</strong>. The registered
+<a class="reference internal" href="../technical-reference/method-evidence/known-mechanism-dr-tmle.html"><span class="std std-doc">known-mechanism DR-TMLE study</span></a>
+covers this case on another law. It pairs each guard with R <code class="docutils literal notranslate"><span class="pre">drtmle</span></code> at a wrong outcome regression,
+fitted in sample with the reductions of Step 6. Its accuracy table reports a pass on every row.</p>
+<p>That study’s law has a binary outcome and a mechanism that depends on one binary stratum. It does
+not test this bounded law. The <a class="reference internal" href="../technical-reference/dr-tmle/validation-programme.html"><span class="std std-doc">DR-TMLE evidence</span></a>
+lists every registered study of the method.</p>
+</section>
+<section id="where-to-go-next">
+<h2>Where to go next<a class="headerlink" href="#where-to-go-next" title="Link to this heading">#</a></h2>
+<p>If the program did not record its assignment probabilities, the mechanism must be fitted. Read
+<a class="reference internal" href="../technical-reference/dr-tmle/theorem.html#the-conditioning-terms-are-linear-in-one-error"><span class="std std-ref">the case table</span></a>
+before you rely on the DR-TMLE interval with one nuisance wrong.</p>
+<p>If your question is which baseline variables belong in the assignment model, read
+<a class="reference internal" href="collaborative-tmle.html"><span class="std std-doc">collaborative TMLE</span></a>. The two methods do not compose. A reduced regression
+conditions on the fitted assignment mechanism as a covariate, and the C-TMLE mechanism is
+deliberately not an estimate of the true one.</p>
+<p>When outcomes are also missing, double robustness takes a different shape. Read
+<a class="reference internal" href="survey-nonresponse.html"><span class="std std-doc">survey non-response</span></a>.</p>
+<p>The <a class="reference internal" href="index.html#the-program"><span class="std std-ref">examples index</span></a> lists every tutorial in the program.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="collaborative-tmle.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Collaborative TMLE: which baseline variables belong in the assignment model?</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="interventions.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Intervention axes: three navigation policies, three estimands</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-applied-question">The applied question</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-you-will-learn">What you will learn</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-this-method">Why this method</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-set-up">Step 1: set up</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-the-data">Step 2: the data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-association-first">Step 3: association first</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-write-the-protocol">Step 4: write the protocol</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-design-and-identification">Step 5: design and identification</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-estimate-with-dr-tmle">Step 6: estimate with DR-TMLE</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-compare-with-the-ordinary-tmle">Step 7: compare with the ordinary TMLE</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-the-failure-mode-solved-scores-do-not-certify-the-fits">Step 8: the failure mode, solved scores do not certify the fits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-9-diagnostics-what-the-fit-can-show">Step 9: diagnostics, what the fit can show</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-10-sensitivity-what-dr-tmle-does-not-relax">Step 10: sensitivity, what DR-TMLE does not relax</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-far-to-trust-this">How far to trust this</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-to-go-next">Where to go next</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/esbraun/cleverly-tmle/edit/main/docs/examples/dr-tmle.ipynb">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/examples/dr-tmle.ipynb.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

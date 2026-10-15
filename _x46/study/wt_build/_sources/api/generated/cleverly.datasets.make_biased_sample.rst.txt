@@ -1,0 +1,6 @@
+﻿cleverly.datasets.make\_biased\_sample
+======================================
+
+.. currentmodule:: cleverly.datasets
+
+.. autofunction:: make_biased_sample

@@ -1,0 +1,76 @@
+﻿cleverly.learners.ConditionalDensity
+====================================
+
+.. currentmodule:: cleverly.learners
+
+.. autoclass:: ConditionalDensity
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: ConditionalDensity.bin_of
+
+
+
+
+.. automethod:: ConditionalDensity.crossing_fraction
+
+
+
+
+.. automethod:: ConditionalDensity.density_at
+
+
+
+
+.. automethod:: ConditionalDensity.integrated
+
+
+
+
+.. automethod:: ConditionalDensity.subset
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: ConditionalDensity.n
+
+
+
+
+.. autoattribute:: ConditionalDensity.n_bins
+
+
+
+
+.. autoattribute:: ConditionalDensity.support
+
+
+
+
+.. autoattribute:: ConditionalDensity.widths
+
+
+
+
+.. autoattribute:: ConditionalDensity.bin_probabilities
+
+
+
+
+.. autoattribute:: ConditionalDensity.edges
+
+
+

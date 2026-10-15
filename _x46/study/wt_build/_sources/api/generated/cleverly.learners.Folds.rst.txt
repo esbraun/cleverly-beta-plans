@@ -1,0 +1,56 @@
+﻿cleverly.learners.Folds
+=======================
+
+.. currentmodule:: cleverly.learners
+
+.. autoclass:: Folds
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: Folds.single
+
+
+
+
+.. automethod:: Folds.test_index
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: Folds.is_single
+
+
+
+
+.. autoattribute:: Folds.n
+
+
+
+
+.. autoattribute:: Folds.origin
+
+
+
+
+.. autoattribute:: Folds.assignment
+
+
+
+
+.. autoattribute:: Folds.n_folds
+
+
+

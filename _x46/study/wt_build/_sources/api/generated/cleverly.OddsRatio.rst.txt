@@ -1,0 +1,36 @@
+﻿cleverly.OddsRatio
+==================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: OddsRatio
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: OddsRatio.definition
+
+
+
+
+.. autoattribute:: OddsRatio.name
+
+
+
+
+.. autoattribute:: OddsRatio.reference
+
+
+

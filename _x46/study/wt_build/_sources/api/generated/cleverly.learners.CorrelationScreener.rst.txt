@@ -1,0 +1,44 @@
+﻿cleverly.learners.CorrelationScreener
+=====================================
+
+.. currentmodule:: cleverly.learners
+
+.. autoclass:: CorrelationScreener
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: CorrelationScreener.fit
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.. automethod:: CorrelationScreener.set_fit_request
+
+
+
+
+
+
+
+
+
+
+

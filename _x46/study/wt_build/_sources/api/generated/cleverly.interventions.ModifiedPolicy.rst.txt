@@ -1,0 +1,46 @@
+﻿cleverly.interventions.ModifiedPolicy
+=====================================
+
+.. currentmodule:: cleverly.interventions
+
+.. autoclass:: ModifiedPolicy
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: ModifiedPolicy.apply
+
+
+
+
+.. autoattribute:: ModifiedPolicy.pieces
+
+
+
+
+.. autoattribute:: ModifiedPolicy.policy_kind
+
+
+
+
+.. autoattribute:: ModifiedPolicy.randomizer
+
+
+
+
+.. autoattribute:: ModifiedPolicy.name
+
+
+

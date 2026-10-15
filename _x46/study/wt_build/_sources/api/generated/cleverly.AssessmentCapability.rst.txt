@@ -1,0 +1,91 @@
+﻿cleverly.AssessmentCapability
+=============================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: AssessmentCapability
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: AssessmentCapability.accepts_random_state
+
+
+
+
+.. autoattribute:: AssessmentCapability.reason
+
+
+
+
+.. autoattribute:: AssessmentCapability.requires_arguments
+
+
+
+
+.. autoattribute:: AssessmentCapability.requires_replay
+
+
+
+
+.. autoattribute:: AssessmentCapability.operation
+
+
+
+
+.. autoattribute:: AssessmentCapability.result_family
+
+
+
+
+.. autoattribute:: AssessmentCapability.methods
+
+
+
+
+.. autoattribute:: AssessmentCapability.available
+
+
+
+
+.. autoattribute:: AssessmentCapability.status
+
+
+
+
+.. autoattribute:: AssessmentCapability.required_artifacts
+
+
+
+
+.. autoattribute:: AssessmentCapability.execution
+
+
+
+
+.. autoattribute:: AssessmentCapability.deterministic_from_saved
+
+
+
+
+.. autoattribute:: AssessmentCapability.interpretation
+
+
+
+
+.. autoattribute:: AssessmentCapability.cost
+
+
+

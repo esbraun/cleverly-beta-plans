@@ -1,0 +1,71 @@
+﻿cleverly.AssessmentReport
+=========================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: AssessmentReport
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: AssessmentReport.next_steps
+
+
+
+
+.. automethod:: AssessmentReport.report
+
+
+
+
+.. automethod:: AssessmentReport.summary
+
+
+
+
+.. automethod:: AssessmentReport.to_frame
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: AssessmentReport.attention
+
+
+
+
+.. autoattribute:: AssessmentReport.backend
+
+
+
+
+.. autoattribute:: AssessmentReport.omissions
+
+
+
+
+.. autoattribute:: AssessmentReport.validation
+
+
+
+
+.. autoattribute:: AssessmentReport.diagnostics
+
+
+
+
+.. autoattribute:: AssessmentReport.sensitivity
+
+
+

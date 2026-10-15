@@ -1,0 +1,1584 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>cleverly.sensitivity.simulated_confounding &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/cleverly/sensitivity/simulated_confounding';</script>
+    <script src="../../../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/_modules/cleverly/sensitivity/simulated_confounding.html" />
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">cleverly.sensitivity.simulated_confounding</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for cleverly.sensitivity.simulated_confounding</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Qualitative stress surfaces for a simulated unobserved common cause.</span>
+
+<span class="sd">The surface perturbs treatment and outcome through one shared latent vector, then</span>
+<span class="sd">refits the complete estimator at each declared strength pair. It describes movement</span>
+<span class="sd">of the fitted estimate on the scale ``movement_scale`` names. It does not provide a</span>
+<span class="sd">bound, corrected estimate, test, or sensitivity-adjusted interval.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">product</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">numbers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Real</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">NormalDist</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Literal</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogisticRegression</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">StandardScaler</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">..data.causal_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">arm_share</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..utils.frames</span><span class="w"> </span><span class="kn">import</span> <span class="n">emit_frame</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..utils.random</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve_assessment_seed</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..utils.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">format_table</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..validation.simulation</span><span class="w"> </span><span class="kn">import</span> <span class="n">ReplicationFailure</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._simulated_confounding_request</span><span class="w"> </span><span class="kn">import</span> <span class="n">_validate_request</span><span class="p">,</span> <span class="n">_ValidatedRequest</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>  <span class="c1"># pragma: no cover - typing only</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..data</span><span class="w"> </span><span class="kn">import</span> <span class="n">WeightReport</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..estimators.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">TMLEResult</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"ConfounderStrengthGrid"</span><span class="p">,</span>
+    <span class="s2">"ObservedConfounderCalibration"</span><span class="p">,</span>
+    <span class="s2">"SimulatedConfoundingCell"</span><span class="p">,</span>
+    <span class="s2">"SimulatedConfoundingResult"</span><span class="p">,</span>
+    <span class="s2">"simulated_confounding"</span><span class="p">,</span>
+<span class="p">]</span>
+
+
+<div class="viewcode-block" id="ConfounderStrengthGrid">
+<a class="viewcode-back" href="../../../api/generated/cleverly.sensitivity.ConfounderStrengthGrid.html#cleverly.sensitivity.ConfounderStrengthGrid">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ConfounderStrengthGrid</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Declare treatment and outcome perturbation strengths.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    treatment : tuple of float</span>
+<span class="sd">        Treatment perturbation strengths. Continuous-treatment values are signed linear</span>
+<span class="sd">        coefficients. Binary-treatment values are checked as flip probabilities from zero</span>
+<span class="sd">        through 0.5 when the surface runs.</span>
+<span class="sd">    outcome : tuple of float</span>
+<span class="sd">        Outcome perturbation strengths. Gaussian strengths are signed. Binomial</span>
+<span class="sd">        strengths are checked as flip probabilities when the surface runs.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    simulated_confounding : Evaluate the declared strength pairs.</span>
+<span class="sd">    """</span>
+
+    <span class="n">treatment</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">outcome</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">treatment</span> <span class="o">=</span> <span class="n">_numeric_strengths</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">treatment</span><span class="p">,</span> <span class="s2">"treatment"</span><span class="p">)</span>
+        <span class="n">outcome</span> <span class="o">=</span> <span class="n">_numeric_strengths</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">outcome</span><span class="p">,</span> <span class="s2">"outcome"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="mf">0.0</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">treatment</span> <span class="ow">or</span> <span class="mf">0.0</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">outcome</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"treatment and outcome strengths must each contain zero"</span><span class="p">)</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"treatment"</span><span class="p">,</span> <span class="n">treatment</span><span class="p">)</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"outcome"</span><span class="p">,</span> <span class="n">outcome</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="ObservedConfounderCalibration">
+<a class="viewcode-back" href="../../../api/generated/cleverly.sensitivity.ObservedConfounderCalibration.html#cleverly.sensitivity.ObservedConfounderCalibration">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ObservedConfounderCalibration</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Record one model-dependent observed-covariate calibration.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    covariate : str</span>
+<span class="sd">        Numeric adjustment covariate used for the comparison.</span>
+<span class="sd">    role : {"treatment", "outcome"}</span>
+<span class="sd">        Perturbed variable whose source-style scale is reported.</span>
+<span class="sd">    family : {"binomial", "gaussian"}</span>
+<span class="sd">        Variable family that determines the calibration rule.</span>
+<span class="sd">    strength : float</span>
+<span class="sd">        Prediction-change fraction or signed standardized marginal coefficient.</span>
+<span class="sd">    method : str</span>
+<span class="sd">        Finite-sample rule used to calculate ``strength``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">covariate</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">role</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"treatment"</span><span class="p">,</span> <span class="s2">"outcome"</span><span class="p">]</span>
+    <span class="n">family</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"binomial"</span><span class="p">,</span> <span class="s2">"gaussian"</span><span class="p">]</span>
+    <span class="n">strength</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span></div>
+
+
+
+<div class="viewcode-block" id="SimulatedConfoundingCell">
+<a class="viewcode-back" href="../../../api/generated/cleverly.sensitivity.SimulatedConfoundingCell.html#cleverly.sensitivity.SimulatedConfoundingCell">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SimulatedConfoundingCell</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Store one strength pair's estimate or structured failure.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    treatment_strength : float</span>
+<span class="sd">        Declared binary flip probability or continuous linear coefficient.</span>
+<span class="sd">    outcome_strength : float</span>
+<span class="sd">        Declared outcome perturbation strength.</span>
+<span class="sd">    estimate : float or None</span>
+<span class="sd">        Refitted estimate. ``None`` when the cell failed.</span>
+<span class="sd">    displacement : float or None</span>
+<span class="sd">        Refitted minus original value on the surface's movement scale. ``None`` when</span>
+<span class="sd">        the cell failed.</span>
+<span class="sd">    induced_treatment_association : float or None</span>
+<span class="sd">        Pearson correlation between the shared latent vector and the treatment of this</span>
+<span class="sd">        cell, measured within its selected baseline population under the fixed row weights.</span>
+<span class="sd">        Both treatment arms contribute even for ATT or ATC. The anchor cell reports the</span>
+<span class="sd">        original treatment, which gives the null level of the same data. Every other cell</span>
+<span class="sd">        reports the perturbed treatment. The value is ``None`` when that treatment has</span>
+<span class="sd">        zero standard deviation, and when a cell failed before the surface built it.</span>
+<span class="sd">    failure : ReplicationFailure or None</span>
+<span class="sd">        Structured refit or replacement failure retained for this cell.</span>
+<span class="sd">    target_population_fraction : float or None</span>
+<span class="sd">        Weighted fraction of the selected baseline population in the conditioning arm.</span>
+<span class="sd">        ATT and ATC recompute this fraction after treatment replacement. Other targets</span>
+<span class="sd">        report one. ``None`` means the perturbation failed before the fraction was computed.</span>
+<span class="sd">    """</span>
+
+    <span class="n">treatment_strength</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">outcome_strength</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">estimate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">displacement</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">induced_treatment_association</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">failure</span><span class="p">:</span> <span class="n">ReplicationFailure</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">target_population_fraction</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="SimulatedConfoundingResult">
+<a class="viewcode-back" href="../../../api/generated/cleverly.sensitivity.SimulatedConfoundingResult.html#cleverly.sensitivity.SimulatedConfoundingResult">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SimulatedConfoundingResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Store a qualitative simulated-confounding stress surface.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    estimand : str</span>
+<span class="sd">        Binary-treatment ATE, ATT, ATC, counterfactual-mean, risk-ratio, odds-ratio, or</span>
+<span class="sd">        population-attributable-contrast alias, named modified-policy mean alias, or named</span>
+<span class="sd">        modified-policy contrast alias.</span>
+<span class="sd">    original_estimate : float</span>
+<span class="sd">        Point estimate from the unperturbed fitted result.</span>
+<span class="sd">    movement_scale : {"estimate_difference", "log_ratio"}</span>
+<span class="sd">        Scale used for the signed displacement. Ratio estimates use their stored log</span>
+<span class="sd">        value. Other estimates use their reported value.</span>
+<span class="sd">    grid : ConfounderStrengthGrid</span>
+<span class="sd">        Explicit strength pairs evaluated by the surface.</span>
+<span class="sd">    cells : tuple of SimulatedConfoundingCell</span>
+<span class="sd">        Successful estimates and retained failures in grid order.</span>
+<span class="sd">    calibrations : tuple of ObservedConfounderCalibration</span>
+<span class="sd">        Optional source-style comparisons against numeric observed covariates.</span>
+<span class="sd">    root_seed : int</span>
+<span class="sd">        Seed resolved for the complete operation.</span>
+<span class="sd">    latent_seed : int</span>
+<span class="sd">        Tagged child seed used to draw the shared latent vector.</span>
+<span class="sd">    refit_seed : int</span>
+<span class="sd">        Seed reused by every estimator refit. It equals ``root_seed``. A refit reuses the</span>
+<span class="sd">        repeat seed sequence of the original fit only when this seed equals the seed of</span>
+<span class="sd">        that fit. ``random_state=None`` resolves to the seed of the fit when the fit</span>
+<span class="sd">        declared one. An unseeded fit, or an explicit ``random_state`` other than the seed</span>
+<span class="sd">        of the fit, gives the refits a different sequence, so movement near the anchor can</span>
+<span class="sd">        carry a fold artifact. Perturbing a stratification variable can also change the</span>
+<span class="sd">        realised folds.</span>
+<span class="sd">    n_repeats : int</span>
+<span class="sd">        Number of complete cross-fitting draws in the original and refitted estimates.</span>
+<span class="sd">    repeat_aggregation : {"coordinatewise_median"}</span>
+<span class="sd">        Estimator-owned rule that names how the estimator aggregates the complete</span>
+<span class="sd">        cross-fitting draws when there is more than one draw. The estimator applies no</span>
+<span class="sd">        aggregation to a single draw.</span>
+<span class="sd">    treatment_family : str</span>
+<span class="sd">        Treatment family covered by the perturbation law.</span>
+<span class="sd">    outcome_family : str</span>
+<span class="sd">        Original outcome family.</span>
+<span class="sd">    treatment_law : str</span>
+<span class="sd">        Human-readable treatment perturbation rule.</span>
+<span class="sd">    outcome_law : str</span>
+<span class="sd">        Human-readable outcome perturbation rule.</span>
+<span class="sd">    weight_report : WeightReport</span>
+<span class="sd">        Provenance for the fixed empirical row-mass vector used by every cell.</span>
+<span class="sd">    backend : str or None</span>
+<span class="sd">        Dataframe backend used by frame methods.</span>
+<span class="sd">    stratum : tuple or None</span>
+<span class="sd">        Selected baseline stratum values. ``None`` selects the full baseline population.</span>
+<span class="sd">    strata_names : tuple of str</span>
+<span class="sd">        Names of the columns defining the selected baseline stratum.</span>
+<span class="sd">    population : {"baseline", "perturbed_treatment_group"}</span>
+<span class="sd">        Whether the target averages over its baseline population or its cell's observed</span>
+<span class="sd">        treatment group. ATT and ATC use the latter.</span>
+<span class="sd">    conditioning_arm : Any or None</span>
+<span class="sd">        Original treatment label defining the ATT or ATC population.</span>
+<span class="sd">    known_mechanism_carried : bool</span>
+<span class="sd">        Whether the fitted data declared a known treatment mechanism.  The flip of</span>
+<span class="sd">        strength :math:`s` is drawn from a latent normal independent of :math:`W`, so the</span>
+<span class="sd">        flipped treatment's mechanism is known too:</span>
+<span class="sd">        :math:`g_s(a \mid W) = (1 - s)\, g_0(a \mid W) + s\, g_0(1 - a \mid W)`.  Every</span>
+<span class="sd">        cell that moves the treatment declares :math:`g_s`, and its refit divides by it.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    target_measure : {"unweighted", "fixed_empirical_tilt"}</span>
+<span class="sd">    association_population : {"selected_baseline_stratum", "full_fitted_population"}</span>
+<span class="sd">    calibration_population : {"full_fitted_population"}</span>
+<span class="sd">    refit_population : {"full_fitted_population"}</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    simulated_confounding : Build this result from a fitted estimator.</span>
+<span class="sd">    """</span>
+
+    <span class="n">estimand</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">original_estimate</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">movement_scale</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"estimate_difference"</span><span class="p">,</span> <span class="s2">"log_ratio"</span><span class="p">]</span>
+    <span class="n">grid</span><span class="p">:</span> <span class="n">ConfounderStrengthGrid</span>
+    <span class="n">cells</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">SimulatedConfoundingCell</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">calibrations</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">ObservedConfounderCalibration</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">root_seed</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">latent_seed</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">refit_seed</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">n_repeats</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">repeat_aggregation</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"coordinatewise_median"</span><span class="p">]</span>
+    <span class="n">treatment_family</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">outcome_family</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">treatment_law</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">outcome_law</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">weight_report</span><span class="p">:</span> <span class="n">WeightReport</span>
+    <span class="n">backend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">stratum</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">strata_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+    <span class="n">population</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"baseline"</span><span class="p">,</span> <span class="s2">"perturbed_treatment_group"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"baseline"</span>
+    <span class="n">conditioning_arm</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">known_mechanism_carried</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">target_measure</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"unweighted"</span><span class="p">,</span> <span class="s2">"fixed_empirical_tilt"</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Name the empirical measure on which every cell is evaluated."""</span>
+        <span class="k">return</span> <span class="s2">"fixed_empirical_tilt"</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight_report</span><span class="o">.</span><span class="n">name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"unweighted"</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">association_population</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"selected_baseline_stratum"</span><span class="p">,</span> <span class="s2">"full_fitted_population"</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Name the baseline rows used for the induced treatment association."""</span>
+        <span class="k">return</span> <span class="s2">"full_fitted_population"</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">stratum</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"selected_baseline_stratum"</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">calibration_population</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"full_fitted_population"</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Name the original rows used for observed-covariate calibration."""</span>
+        <span class="k">return</span> <span class="s2">"full_fitted_population"</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">refit_population</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"full_fitted_population"</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Name the rows perturbed together before every complete estimator refit."""</span>
+        <span class="k">return</span> <span class="s2">"full_fitted_population"</span>
+
+<div class="viewcode-block" id="SimulatedConfoundingResult.population_lines">
+<a class="viewcode-back" href="../../../api/generated/cleverly.sensitivity.SimulatedConfoundingResult.html#cleverly.sensitivity.SimulatedConfoundingResult.population_lines">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">population_lines</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return the population provenance of this surface, one field to a line.</span>
+
+<span class="sd">        The single field list and label vocabulary that :meth:`summary` prints and that</span>
+<span class="sd">        the post-fit assessment row joins with ``"; "``. Written twice the two reports</span>
+<span class="sd">        drift, and a reader cannot tell which population a movement belongs to.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        tuple of str</span>
+<span class="sd">            One ``label: value`` line for each population field, in a fixed order.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"target population: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">population</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"conditioning arm: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conditioning_arm</span><span class="si">!r}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"baseline stratum: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">stratum</span><span class="si">!r}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"strata columns: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">strata_names</span><span class="si">!r}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"association population: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">association_population</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"calibration population: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">calibration_population</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"refit population: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">refit_population</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="p">)</span> <span class="o">+</span> <span class="p">(</span>
+            <span class="p">(</span>
+                <span class="s2">"treatment mechanism: known on the data; each cell that flips the treatment "</span>
+                <span class="s2">"declares the flipped mechanism (1 - s) g0 + s (1 - g0)"</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">known_mechanism_carried</span>
+            <span class="k">else</span> <span class="p">()</span>
+        <span class="p">)</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">complete</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return whether every declared cell produced an estimate."""</span>
+        <span class="k">return</span> <span class="nb">all</span><span class="p">(</span><span class="n">cell</span><span class="o">.</span><span class="n">failure</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">cell</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">cells</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">failures</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">ReplicationFailure</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return structured failures in grid order."""</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">cell</span><span class="o">.</span><span class="n">failure</span> <span class="k">for</span> <span class="n">cell</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">cells</span> <span class="k">if</span> <span class="n">cell</span><span class="o">.</span><span class="n">failure</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">successful_cells</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">SimulatedConfoundingCell</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return cells that produced estimates in grid order."""</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">cell</span> <span class="k">for</span> <span class="n">cell</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">cells</span> <span class="k">if</span> <span class="n">cell</span><span class="o">.</span><span class="n">failure</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span>
+
+<div class="viewcode-block" id="SimulatedConfoundingResult.to_frame">
+<a class="viewcode-back" href="../../../api/generated/cleverly.sensitivity.SimulatedConfoundingResult.html#cleverly.sensitivity.SimulatedConfoundingResult.to_frame">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_frame</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return one backend-native row per declared strength pair.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        dataframe</span>
+<span class="sd">            Estimates, the movement scale of the displacement, displacements, induced</span>
+<span class="sd">            treatment associations, and retained failure details. Two population columns</span>
+<span class="sd">            join a movement to the rows it belongs to. ``association_population`` repeats</span>
+<span class="sd">            :attr:`association_population` on every row, which names the baseline rows the</span>
+<span class="sd">            association was measured on. ``target_population_fraction`` carries</span>
+<span class="sd">            :attr:`SimulatedConfoundingCell.target_population_fraction`, which is the</span>
+<span class="sd">            conditioning-arm share that cell targets. A failed cell keeps its fraction,</span>
+<span class="sd">            because the surface records it before the refit.</span>
+<span class="sd">        """</span>
+        <span class="n">payload</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"treatment_strength"</span><span class="p">:</span> <span class="p">[</span><span class="n">cell</span><span class="o">.</span><span class="n">treatment_strength</span> <span class="k">for</span> <span class="n">cell</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">cells</span><span class="p">],</span>
+            <span class="s2">"outcome_strength"</span><span class="p">:</span> <span class="p">[</span><span class="n">cell</span><span class="o">.</span><span class="n">outcome_strength</span> <span class="k">for</span> <span class="n">cell</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">cells</span><span class="p">],</span>
+            <span class="s2">"movement_scale"</span><span class="p">:</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">movement_scale</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">cells</span><span class="p">],</span>
+            <span class="s2">"estimate"</span><span class="p">:</span> <span class="p">[</span><span class="n">cell</span><span class="o">.</span><span class="n">estimate</span> <span class="k">for</span> <span class="n">cell</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">cells</span><span class="p">],</span>
+            <span class="s2">"displacement"</span><span class="p">:</span> <span class="p">[</span><span class="n">cell</span><span class="o">.</span><span class="n">displacement</span> <span class="k">for</span> <span class="n">cell</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">cells</span><span class="p">],</span>
+            <span class="s2">"induced_treatment_association"</span><span class="p">:</span> <span class="p">[</span>
+                <span class="n">cell</span><span class="o">.</span><span class="n">induced_treatment_association</span> <span class="k">for</span> <span class="n">cell</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">cells</span>
+            <span class="p">],</span>
+            <span class="s2">"association_population"</span><span class="p">:</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">association_population</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">cells</span><span class="p">],</span>
+            <span class="s2">"target_population_fraction"</span><span class="p">:</span> <span class="p">[</span><span class="n">cell</span><span class="o">.</span><span class="n">target_population_fraction</span> <span class="k">for</span> <span class="n">cell</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">cells</span><span class="p">],</span>
+            <span class="s2">"error_type"</span><span class="p">:</span> <span class="p">[</span>
+                <span class="kc">None</span> <span class="k">if</span> <span class="n">cell</span><span class="o">.</span><span class="n">failure</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">cell</span><span class="o">.</span><span class="n">failure</span><span class="o">.</span><span class="n">error_type</span> <span class="k">for</span> <span class="n">cell</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">cells</span>
+            <span class="p">],</span>
+            <span class="s2">"message"</span><span class="p">:</span> <span class="p">[</span>
+                <span class="kc">None</span> <span class="k">if</span> <span class="n">cell</span><span class="o">.</span><span class="n">failure</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">cell</span><span class="o">.</span><span class="n">failure</span><span class="o">.</span><span class="n">message</span> <span class="k">for</span> <span class="n">cell</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">cells</span>
+            <span class="p">],</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="n">emit_frame</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">backend</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SimulatedConfoundingResult.calibration_frame">
+<a class="viewcode-back" href="../../../api/generated/cleverly.sensitivity.SimulatedConfoundingResult.html#cleverly.sensitivity.SimulatedConfoundingResult.calibration_frame">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">calibration_frame</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return model-dependent observed-covariate comparisons.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        dataframe</span>
+<span class="sd">            One row per covariate and perturbed-variable role.</span>
+<span class="sd">        """</span>
+        <span class="n">payload</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"covariate"</span><span class="p">:</span> <span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">covariate</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">calibrations</span><span class="p">],</span>
+            <span class="s2">"role"</span><span class="p">:</span> <span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">role</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">calibrations</span><span class="p">],</span>
+            <span class="s2">"family"</span><span class="p">:</span> <span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">family</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">calibrations</span><span class="p">],</span>
+            <span class="s2">"strength"</span><span class="p">:</span> <span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">strength</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">calibrations</span><span class="p">],</span>
+            <span class="s2">"method"</span><span class="p">:</span> <span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">method</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">calibrations</span><span class="p">],</span>
+            <span class="s2">"calibration_population"</span><span class="p">:</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">calibration_population</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">calibrations</span><span class="p">],</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="n">emit_frame</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">backend</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SimulatedConfoundingResult.summary">
+<a class="viewcode-back" href="../../../api/generated/cleverly.sensitivity.SimulatedConfoundingResult.html#cleverly.sensitivity.SimulatedConfoundingResult.summary">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">summary</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return a qualitative text summary without an inferential verdict.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        str</span>
+<span class="sd">            Original estimate, seeds, perturbation laws, cell movements, and the</span>
+<span class="sd">            induced treatment association of each cell.</span>
+<span class="sd">        """</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">cell</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">cells</span><span class="p">:</span>
+            <span class="n">association</span> <span class="o">=</span> <span class="n">cell</span><span class="o">.</span><span class="n">induced_treatment_association</span>
+            <span class="n">reported</span> <span class="o">=</span> <span class="s2">"n/a"</span> <span class="k">if</span> <span class="n">association</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">association</span><span class="si">:</span><span class="s2">+.4f</span><span class="si">}</span><span class="s2">"</span>
+            <span class="n">fraction</span> <span class="o">=</span> <span class="n">cell</span><span class="o">.</span><span class="n">target_population_fraction</span>
+            <span class="n">population_fraction</span> <span class="o">=</span> <span class="s2">"n/a"</span> <span class="k">if</span> <span class="n">fraction</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">fraction</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span>
+            <span class="k">if</span> <span class="n">cell</span><span class="o">.</span><span class="n">failure</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                    <span class="p">[</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">cell</span><span class="o">.</span><span class="n">treatment_strength</span><span class="si">:</span><span class="s2">.4g</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">cell</span><span class="o">.</span><span class="n">outcome_strength</span><span class="si">:</span><span class="s2">.4g</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">cell</span><span class="o">.</span><span class="n">estimate</span><span class="si">:</span><span class="s2">.5g</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">cell</span><span class="o">.</span><span class="n">displacement</span><span class="si">:</span><span class="s2">+.5g</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                        <span class="n">reported</span><span class="p">,</span>
+                        <span class="n">population_fraction</span><span class="p">,</span>
+                    <span class="p">]</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                    <span class="p">[</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">cell</span><span class="o">.</span><span class="n">treatment_strength</span><span class="si">:</span><span class="s2">.4g</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">cell</span><span class="o">.</span><span class="n">outcome_strength</span><span class="si">:</span><span class="s2">.4g</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                        <span class="s2">"failed"</span><span class="p">,</span>
+                        <span class="n">cell</span><span class="o">.</span><span class="n">failure</span><span class="o">.</span><span class="n">error_type</span><span class="p">,</span>
+                        <span class="n">reported</span><span class="p">,</span>
+                        <span class="n">population_fraction</span><span class="p">,</span>
+                    <span class="p">]</span>
+                <span class="p">)</span>
+        <span class="c1"># ``inference.influence.median_estimates`` returns its input unchanged for a single</span>
+        <span class="c1"># draw, so a one-draw report must not name an aggregation rule that never ran.</span>
+        <span class="n">crossfit</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"cross-fitting: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">n_repeats</span><span class="si">}</span><span class="s2"> draws, aggregation=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">repeat_aggregation</span><span class="si">}</span><span class="s2">"</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_repeats</span> <span class="o">&gt;</span> <span class="mi">1</span>
+            <span class="k">else</span> <span class="s2">"cross-fitting: 1 draw, no repeat aggregation"</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+            <span class="p">[</span>
+                <span class="sa">f</span><span class="s2">"Simulated common-cause stress surface for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">estimand</span><span class="si">!r}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">"original estimate: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">original_estimate</span><span class="si">:</span><span class="s2">.5g</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"seeds: root=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">root_seed</span><span class="si">}</span><span class="s2">, latent=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">latent_seed</span><span class="si">}</span><span class="s2">, "</span>
+                    <span class="sa">f</span><span class="s2">"refit=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">refit_seed</span><span class="si">}</span><span class="s2">"</span>
+                <span class="p">),</span>
+                <span class="n">crossfit</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">"target measure: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">target_measure</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">population_lines</span><span class="p">(),</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">treatment_law</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">outcome_law</span><span class="p">,</span>
+                <span class="s2">""</span><span class="p">,</span>
+                <span class="n">format_table</span><span class="p">(</span>
+                    <span class="p">[</span>
+                        <span class="s2">"treatment strength"</span><span class="p">,</span>
+                        <span class="s2">"outcome strength"</span><span class="p">,</span>
+                        <span class="s2">"estimate"</span><span class="p">,</span>
+                        <span class="sa">f</span><span class="s2">"movement (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">movement_scale</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'_'</span><span class="p">,</span><span class="w"> </span><span class="s1">' '</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span>
+                        <span class="s2">"induced association"</span><span class="p">,</span>
+                        <span class="s2">"population fraction"</span><span class="p">,</span>
+                    <span class="p">],</span>
+                    <span class="n">rows</span><span class="p">,</span>
+                <span class="p">),</span>
+                <span class="s2">""</span><span class="p">,</span>
+                <span class="s2">"The induced association is the correlation between the latent vector and the "</span>
+                <span class="s2">"treatment of the cell within the selected baseline population."</span><span class="p">,</span>
+                <span class="o">*</span><span class="p">(</span>
+                    <span class="p">(</span>
+                        <span class="s2">"ATT and ATC membership follows each cell's perturbed treatment. "</span>
+                        <span class="s2">"Movement includes this change of population."</span><span class="p">,</span>
+                    <span class="p">)</span>
+                    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">population</span> <span class="o">==</span> <span class="s2">"perturbed_treatment_group"</span>
+                    <span class="k">else</span> <span class="p">()</span>
+                <span class="p">),</span>
+                <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_reading_guard</span><span class="p">(),</span>
+                <span class="s2">"This surface is qualitative. It is not a bound or sensitivity-adjusted inference."</span><span class="p">,</span>
+            <span class="p">]</span>
+        <span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_reading_guard</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return the lines that say which cells carry a confounding path."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">treatment_family</span> <span class="o">==</span> <span class="s2">"binary"</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">population</span> <span class="o">==</span> <span class="s2">"perturbed_treatment_group"</span><span class="p">:</span>
+                <span class="k">return</span> <span class="p">(</span>
+                    <span class="s2">"An association near zero says the treatment axis opened no confounding path."</span><span class="p">,</span>
+                    <span class="s2">"The estimate can still move, because each cell rebuilds its ATT or "</span>
+                    <span class="s2">"ATC population from the perturbed treatment."</span><span class="p">,</span>
+                    <span class="s2">"Read target_population_fraction beside the movement. It reports the "</span>
+                    <span class="s2">"share of the selected baseline population this cell conditions on."</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">return</span> <span class="p">(</span>
+                <span class="s2">"An association near zero says the treatment axis moved the estimate by "</span>
+                <span class="s2">"misclassification and not by confounding."</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="n">outcome_axis</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="s2">"Its movement reports the outcome level shift alone. A policy mean keeps that "</span>
+            <span class="s2">"level shift, and a contrast removes most of it. A small residual stays, "</span>
+            <span class="s2">"because each cell refits the outcome regression."</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">outcome_family</span> <span class="o">==</span> <span class="s2">"gaussian"</span>
+            <span class="k">else</span> <span class="s2">"Its movement reports the outcome perturbation alone. The tail "</span>
+            <span class="s2">"perturbation attenuates the fitted outcome regression. A policy mean and a "</span>
+            <span class="s2">"contrast both move with that attenuation."</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="s2">"The association reports what the continuous linear perturbation achieved on "</span>
+            <span class="s2">"these data. A cell whose outcome strength is zero has no confounding path, "</span>
+            <span class="s2">"whatever its association, and reports dose perturbation alone."</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"A cell whose treatment strength is zero also has no confounding path. </span><span class="si">{</span><span class="n">outcome_axis</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>  <span class="c1"># pragma: no cover - debugging aid</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_numeric_strengths</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">raw</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">role</span><span class="si">}</span><span class="s2"> strengths must be a non-empty sequence"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">raw</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">role</span><span class="si">}</span><span class="s2"> strengths must not be empty"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">bool</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">))</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Real</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">raw</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">role</span><span class="si">}</span><span class="s2"> strengths must contain only numeric values"</span><span class="p">)</span>
+    <span class="n">strengths</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">raw</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">strengths</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">role</span><span class="si">}</span><span class="s2"> strengths must be finite"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">strengths</span><span class="p">))</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">strengths</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">role</span><span class="si">}</span><span class="s2"> strengths must not contain duplicates"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">strengths</span>
+
+
+<span class="n">_LATENT_SEED_TAG</span> <span class="o">=</span> <span class="mi">3</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_target_population_fraction</span><span class="p">(</span>
+    <span class="n">request</span><span class="p">:</span> <span class="n">_ValidatedRequest</span><span class="p">,</span>
+    <span class="n">treatment</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="n">weights</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Measure a cell's treatment-group mass within its fixed baseline population."""</span>
+    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">conditioning_code</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">1.0</span>
+    <span class="k">return</span> <span class="n">arm_share</span><span class="p">(</span><span class="n">treatment</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">request</span><span class="o">.</span><span class="n">conditioning_code</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">baseline_mask</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_cell_diagnostics</span><span class="p">(</span>
+    <span class="n">request</span><span class="p">:</span> <span class="n">_ValidatedRequest</span><span class="p">,</span>
+    <span class="n">latent</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="n">treatment</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="n">weights</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Measure the two per-cell diagnostics of one treatment vector together.</span>
+
+<span class="sd">    The anchor cell and every perturbed cell report the same pair, on the same fixed</span>
+<span class="sd">    baseline population, and differ only in the treatment vector they are given.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    request : _ValidatedRequest</span>
+<span class="sd">        Validated request holding the fixed baseline population and conditioning arm.</span>
+<span class="sd">    latent : ndarray</span>
+<span class="sd">        Shared latent vector drawn for the complete surface.</span>
+<span class="sd">    treatment : ndarray</span>
+<span class="sd">        Original or perturbed treatment of one cell.</span>
+<span class="sd">    weights : ndarray</span>
+<span class="sd">        Normalized fixed row masses. An unweighted fit supplies a vector of ones.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    tuple of (float or None, float)</span>
+<span class="sd">        The induced treatment association and the target population fraction.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">_baseline_treatment_association</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">latent</span><span class="p">,</span> <span class="n">treatment</span><span class="p">,</span> <span class="n">weights</span><span class="p">),</span>
+        <span class="n">_target_population_fraction</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">treatment</span><span class="p">,</span> <span class="n">weights</span><span class="p">),</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_baseline_treatment_association</span><span class="p">(</span>
+    <span class="n">request</span><span class="p">:</span> <span class="n">_ValidatedRequest</span><span class="p">,</span>
+    <span class="n">latent</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="n">treatment</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="n">weights</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Report the realised correlation between the latent vector and one treatment.</span>
+
+<span class="sd">    The same fixed baseline population is used at the anchor and at every perturbed</span>
+<span class="sd">    cell. For a binary tail flip, the association depends on the treated fraction. A</span>
+<span class="sd">    balanced design reaches zero association, where the treatment axis moves the</span>
+<span class="sd">    estimate by misclassification alone. For a continuous linear perturbation, this is</span>
+<span class="sd">    the achieved association between ``U`` and ``A'``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    request : _ValidatedRequest</span>
+<span class="sd">        Validated request holding the fixed baseline population.</span>
+<span class="sd">    latent : ndarray</span>
+<span class="sd">        Shared latent vector drawn for the complete surface.</span>
+<span class="sd">    treatment : ndarray</span>
+<span class="sd">        Original or perturbed treatment of one cell.</span>
+<span class="sd">    weights : ndarray</span>
+<span class="sd">        Normalized fixed row masses. An unweighted fit supplies a vector of ones.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float or None</span>
+<span class="sd">        Pearson correlation, or ``None`` when the treatment has zero standard deviation.</span>
+<span class="sd">    """</span>
+    <span class="n">mask</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">baseline_mask</span>
+    <span class="k">return</span> <span class="n">_weighted_correlation</span><span class="p">(</span><span class="n">latent</span><span class="p">[</span><span class="n">mask</span><span class="p">],</span> <span class="n">treatment</span><span class="p">[</span><span class="n">mask</span><span class="p">],</span> <span class="n">weights</span><span class="p">[</span><span class="n">mask</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_latent_child_seed</span><span class="p">(</span><span class="n">root_seed</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Derive the latent-draw seed from a tagged child of the root seed.</span>
+
+<span class="sd">    The tag keeps this stream apart from every other child stream built on the same</span>
+<span class="sd">    root. A plain ``SeedSequence(root_seed).spawn(...)`` reproduces the bootstrap</span>
+<span class="sd">    replicate seeds in :mod:`cleverly.inference.bootstrap`, and the tagged form in</span>
+<span class="sd">    :func:`cleverly.validation.refute._generated_child_seeds` uses tags one and two.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    root_seed : int</span>
+<span class="sd">        Seed resolved for the complete operation.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    int</span>
+<span class="sd">        Seed for the shared latent vector.</span>
+<span class="sd">    """</span>
+    <span class="n">sequence</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">SeedSequence</span><span class="p">([</span><span class="n">root_seed</span><span class="p">,</span> <span class="n">_LATENT_SEED_TAG</span><span class="p">])</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">sequence</span><span class="o">.</span><span class="n">generate_state</span><span class="p">(</span><span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_flip_mask</span><span class="p">(</span><span class="n">latent</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">strength</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="n">strength</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">latent</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="n">threshold</span> <span class="o">=</span> <span class="o">-</span><span class="n">NormalDist</span><span class="p">()</span><span class="o">.</span><span class="n">inv_cdf</span><span class="p">(</span><span class="n">strength</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">latent</span> <span class="o">&gt;=</span> <span class="n">threshold</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_flip_binary</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">mask</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">mask</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">values</span><span class="p">,</span> <span class="n">values</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_linear_treatment</span><span class="p">(</span>
+    <span class="n">values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">latent</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">strength</span><span class="p">:</span> <span class="nb">float</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Apply the source-backed continuous treatment perturbation ``A' = A + k_A U``."""</span>
+    <span class="k">return</span> <span class="n">values</span> <span class="o">+</span> <span class="n">strength</span> <span class="o">*</span> <span class="n">latent</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">flipped_mechanism</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">strength</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""The known mechanism of a binary treatment flipped with probability ``strength``.</span>
+
+<span class="sd">    The flip mask is :math:`1\{U \ge -\Phi^{-1}(s)\}` for a standard normal :math:`U` drawn</span>
+<span class="sd">    independently of :math:`W` and :math:`A`, so :math:`P(\text{flip} \mid W, A) = s` and</span>
+<span class="sd">    :math:`g_s(a \mid W) = (1 - s)\, g_0(a \mid W) + s\, g_0(1 - a \mid W)`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    values : ndarray</span>
+<span class="sd">        The declared ``(n, 2)`` mechanism, one column per arm in code order.</span>
+<span class="sd">    strength : float</span>
+<span class="sd">        The flip probability :math:`s`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ndarray</span>
+<span class="sd">        The ``(n, 2)`` mechanism of the flipped treatment.</span>
+<span class="sd">    """</span>
+    <span class="n">declared</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">strength</span><span class="p">)</span> <span class="o">*</span> <span class="n">declared</span> <span class="o">+</span> <span class="n">strength</span> <span class="o">*</span> <span class="n">declared</span><span class="p">[:,</span> <span class="p">::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_perturb_treatment</span><span class="p">(</span>
+    <span class="n">values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="n">latent</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="n">strength</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">family</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"binary"</span><span class="p">,</span> <span class="s2">"continuous"</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="n">family</span> <span class="o">==</span> <span class="s2">"continuous"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_linear_treatment</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">latent</span><span class="p">,</span> <span class="n">strength</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_flip_binary</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">_flip_mask</span><span class="p">(</span><span class="n">latent</span><span class="p">,</span> <span class="n">strength</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_weights_are_constant</span><span class="p">(</span><span class="n">weights</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return whether weighted calculations must preserve the old arithmetic path."""</span>
+    <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_weighted_std</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">weights</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return a population standard deviation under the normalized empirical weights."""</span>
+    <span class="k">if</span> <span class="n">_weights_are_constant</span><span class="p">(</span><span class="n">weights</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">values</span><span class="p">))</span>
+    <span class="n">mean</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">weights</span><span class="p">))</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">square</span><span class="p">(</span><span class="n">values</span> <span class="o">-</span> <span class="n">mean</span><span class="p">),</span> <span class="n">weights</span><span class="o">=</span><span class="n">weights</span><span class="p">)))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_is_constant_under_weights</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">weights</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Report whether a covariate takes one value on every row the weights keep.</span>
+
+<span class="sd">    A zero weight is legal, and a row that carries no mass calibrates nothing. The</span>
+<span class="sd">    comparison of distinct values on the positive-weight support is exact, where</span>
+<span class="sd">    :func:`_weighted_std` leaves a floating-point residual in place of zero.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    values : ndarray</span>
+<span class="sd">        One numeric adjustment column of the analysis data.</span>
+<span class="sd">    weights : ndarray</span>
+<span class="sd">        Normalized fixed row masses.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    bool</span>
+<span class="sd">        ``True`` when the positive-weight rows carry at most one distinct value.</span>
+<span class="sd">    """</span>
+    <span class="n">supported</span> <span class="o">=</span> <span class="n">values</span><span class="p">[</span><span class="n">weights</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">]</span>
+    <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">supported</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">supported</span><span class="p">)</span><span class="o">.</span><span class="n">size</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_weighted_correlation</span><span class="p">(</span>
+    <span class="n">left</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="n">right</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="n">weights</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return correlation under the empirical weight tilt, or ``None`` if undefined."""</span>
+    <span class="k">if</span> <span class="n">_weights_are_constant</span><span class="p">(</span><span class="n">weights</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">left</span><span class="p">))</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">right</span><span class="p">))</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">corrcoef</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+    <span class="n">left_mean</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">weights</span><span class="p">))</span>
+    <span class="n">right_mean</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">right</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">weights</span><span class="p">))</span>
+    <span class="n">left_centered</span> <span class="o">=</span> <span class="n">left</span> <span class="o">-</span> <span class="n">left_mean</span>
+    <span class="n">right_centered</span> <span class="o">=</span> <span class="n">right</span> <span class="o">-</span> <span class="n">right_mean</span>
+    <span class="n">left_variance</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">square</span><span class="p">(</span><span class="n">left_centered</span><span class="p">),</span> <span class="n">weights</span><span class="o">=</span><span class="n">weights</span><span class="p">))</span>
+    <span class="n">right_variance</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">square</span><span class="p">(</span><span class="n">right_centered</span><span class="p">),</span> <span class="n">weights</span><span class="o">=</span><span class="n">weights</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">left_variance</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">right_variance</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">covariance</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">left_centered</span> <span class="o">*</span> <span class="n">right_centered</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">weights</span><span class="p">))</span>
+    <span class="n">correlation</span> <span class="o">=</span> <span class="n">covariance</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">left_variance</span> <span class="o">*</span> <span class="n">right_variance</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">correlation</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_gaussian_outcome</span><span class="p">(</span>
+    <span class="n">values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">latent</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">strength</span><span class="p">:</span> <span class="nb">float</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+    <span class="k">return</span> <span class="n">values</span> <span class="o">-</span> <span class="n">strength</span> <span class="o">*</span> <span class="n">latent</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_binary_calibration</span><span class="p">(</span>
+    <span class="n">design</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="n">target</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">weights</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">_weights_are_constant</span><span class="p">(</span><span class="n">weights</span><span class="p">):</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">design</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">design</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">sample_weight</span><span class="o">=</span><span class="n">weights</span><span class="p">)</span>
+    <span class="n">baseline</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">design</span><span class="p">)</span>
+    <span class="n">removed</span> <span class="o">=</span> <span class="n">design</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">removed</span><span class="p">[:,</span> <span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">changed</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">removed</span><span class="p">)</span> <span class="o">!=</span> <span class="n">baseline</span>
+    <span class="k">if</span> <span class="n">_weights_are_constant</span><span class="p">(</span><span class="n">weights</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">changed</span><span class="p">))</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">changed</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">weights</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_continuous_calibration</span><span class="p">(</span>
+    <span class="n">covariate</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="n">target</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="n">weights</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="n">correlation</span> <span class="o">=</span> <span class="n">_weighted_correlation</span><span class="p">(</span><span class="n">covariate</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">weights</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">correlation</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">correlation</span> <span class="o">*</span> <span class="n">_weighted_std</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">weights</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_calibrate</span><span class="p">(</span><span class="n">result</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">ObservedConfounderCalibration</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">names</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">()</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">data</span>
+    <span class="k">if</span> <span class="n">_weights_are_constant</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">weights</span><span class="p">):</span>
+        <span class="n">design</span> <span class="o">=</span> <span class="n">StandardScaler</span><span class="p">()</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">covariates</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">scaler</span> <span class="o">=</span> <span class="n">StandardScaler</span><span class="p">()</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">covariates</span><span class="p">,</span> <span class="n">sample_weight</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">weights</span><span class="p">)</span>
+        <span class="n">design</span> <span class="o">=</span> <span class="n">scaler</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">covariates</span><span class="p">)</span>
+    <span class="n">rows</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ObservedConfounderCalibration</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
+        <span class="n">index</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">covariate_names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">is_continuous_treatment</span><span class="p">:</span>
+            <span class="n">treatment_strength</span> <span class="o">=</span> <span class="n">_continuous_calibration</span><span class="p">(</span>
+                <span class="n">data</span><span class="o">.</span><span class="n">covariates</span><span class="p">[:,</span> <span class="n">index</span><span class="p">],</span> <span class="n">data</span><span class="o">.</span><span class="n">treatment</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">weights</span>
+            <span class="p">)</span>
+            <span class="n">treatment_family</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"binomial"</span><span class="p">,</span> <span class="s2">"gaussian"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"gaussian"</span>
+            <span class="n">treatment_method</span> <span class="o">=</span> <span class="s2">"signed standardized marginal coefficient"</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">treatment_strength</span> <span class="o">=</span> <span class="n">_binary_calibration</span><span class="p">(</span><span class="n">design</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">treatment</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">weights</span><span class="p">)</span>
+            <span class="n">treatment_family</span> <span class="o">=</span> <span class="s2">"binomial"</span>
+            <span class="n">treatment_method</span> <span class="o">=</span> <span class="s2">"logistic class-prediction change fraction"</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">ObservedConfounderCalibration</span><span class="p">(</span>
+                <span class="n">covariate</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
+                <span class="n">role</span><span class="o">=</span><span class="s2">"treatment"</span><span class="p">,</span>
+                <span class="n">family</span><span class="o">=</span><span class="n">treatment_family</span><span class="p">,</span>
+                <span class="n">strength</span><span class="o">=</span><span class="n">treatment_strength</span><span class="p">,</span>
+                <span class="n">method</span><span class="o">=</span><span class="n">treatment_method</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">family</span> <span class="o">==</span> <span class="s2">"binomial"</span><span class="p">:</span>
+            <span class="n">outcome_strength</span> <span class="o">=</span> <span class="n">_binary_calibration</span><span class="p">(</span><span class="n">design</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">outcome</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">weights</span><span class="p">)</span>
+            <span class="n">method</span> <span class="o">=</span> <span class="s2">"logistic class-prediction change fraction"</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">outcome_strength</span> <span class="o">=</span> <span class="n">_continuous_calibration</span><span class="p">(</span>
+                <span class="n">data</span><span class="o">.</span><span class="n">covariates</span><span class="p">[:,</span> <span class="n">index</span><span class="p">],</span> <span class="n">data</span><span class="o">.</span><span class="n">outcome</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">weights</span>
+            <span class="p">)</span>
+            <span class="n">method</span> <span class="o">=</span> <span class="s2">"signed standardized marginal coefficient"</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">ObservedConfounderCalibration</span><span class="p">(</span>
+                <span class="n">covariate</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
+                <span class="n">role</span><span class="o">=</span><span class="s2">"outcome"</span><span class="p">,</span>
+                <span class="n">family</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">family</span><span class="p">,</span>
+                <span class="n">strength</span><span class="o">=</span><span class="n">outcome_strength</span><span class="p">,</span>
+                <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="simulated_confounding">
+<a class="viewcode-back" href="../../../api/generated/cleverly.sensitivity.simulated_confounding.html#cleverly.sensitivity.simulated_confounding">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">simulated_confounding</span><span class="p">(</span>
+    <span class="n">result</span><span class="p">:</span> <span class="n">TMLEResult</span><span class="p">,</span>
+    <span class="n">estimand</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"ate"</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">grid</span><span class="p">:</span> <span class="n">ConfounderStrengthGrid</span><span class="p">,</span>
+    <span class="n">benchmark_covariates</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
+    <span class="n">random_state</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SimulatedConfoundingResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Refit a selected parameter across a simulated common-cause strength grid.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    result : TMLEResult</span>
+<span class="sd">        Replayable backdoor-identified binary-treatment ATE, ATT, ATC, counterfactual</span>
+<span class="sd">        mean, risk ratio, odds ratio, population attributable contrast, or continuous</span>
+<span class="sd">        modified-policy fit. Ordinary binary TMLE also supports fixed regime means,</span>
+<span class="sd">        regime contrasts, and incremental means and contrasts. Ordinary TMLE also supports</span>
+<span class="sd">        binary and continuous MSM coefficients under built-in links.</span>
+<span class="sd">        Baseline strata require estimator support for their targeting.</span>
+<span class="sd">    estimand : str</span>
+<span class="sd">        Parameter alias to report. The free function needs an explicit ``ey1``, ``ey0``,</span>
+<span class="sd">        or ``ey[...]`` alias for a binary counterfactual mean. Binary ratio fits use</span>
+<span class="sd">        ``rr`` or ``or``. Population attributable contrasts use ``par`` or ``paf``.</span>
+<span class="sd">        A continuous fit requires an explicit ``ey_policy[...]`` alias</span>
+<span class="sd">        of a nonzero-delta policy, an ``ate_policy[...]`` alias, or an ``msm[...]`` coefficient.</span>
+<span class="sd">        Fixed regimes use ``ey_regime[...]`` or ``ate_regime[...]``.</span>
+<span class="sd">        An MSM uses ``msm[term]``. Incremental targets use ``ey_ipsi[...]`` or</span>
+<span class="sd">        ``ate_ipsi[...]``; a multiplier-one mean is refused.</span>
+<span class="sd">        A conditional target requires its complete reported stratum alias.</span>
+<span class="sd">    grid : ConfounderStrengthGrid</span>
+<span class="sd">        Explicit treatment and outcome perturbation strengths.</span>
+<span class="sd">    benchmark_covariates : tuple of str</span>
+<span class="sd">        Numeric observed covariates for optional calibration on the full original population.</span>
+<span class="sd">    random_state : int or None</span>
+<span class="sd">        Root seed. ``None`` uses the fitted estimator's seed or draws a recorded seed.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    SimulatedConfoundingResult</span>
+<span class="sd">        Estimate movements on the scale ``movement_scale`` names, the induced treatment</span>
+<span class="sd">        association of each cell, fixed-weight provenance, and retained cell failures.</span>
+<span class="sd">        The result has no verdict or sensitivity-adjusted inference.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    ConfounderStrengthGrid : The explicit strength declaration.</span>
+<span class="sd">    cleverly.sensitivity.omitted_variable_bounds : A non-refit bias-bound analysis.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Every non-anchor cell refits under the resolved root seed, and the zero-strength anchor</span>
+<span class="sd">    is the original fit itself. The root seed does not promise identical realised folds, for</span>
+<span class="sd">    two reasons. First, a refit reuses the repeat seed sequence of the original fit only when</span>
+<span class="sd">    the root seed equals the seed of that fit. ``random_state=None`` resolves to the seed of</span>
+<span class="sd">    the fit when the fit declared one. An unseeded fit, or an explicit ``random_state`` other</span>
+<span class="sd">    than the seed of the fit, gives every non-anchor cell a different sequence, so movement</span>
+<span class="sd">    near the anchor can carry a fold artifact. Second, treatment-stratified or</span>
+<span class="sd">    outcome-stratified splitting can change assignments after the surface perturbs that</span>
+<span class="sd">    variable.</span>
+
+<span class="sd">    An ordinary-TMLE fit can declare fixed probability weights. Binary complete-outcome</span>
+<span class="sd">    collaborative-TMLE and DR-TMLE fits can also declare them. Every replacement and refit</span>
+<span class="sd">    keeps the normalized weight on its original row. The induced association conditions</span>
+<span class="sd">    this empirical law on the selected baseline stratum. Numeric calibration uses the full</span>
+<span class="sd">    original population. Longitudinal, multi-arm, missing-outcome, intermediate,</span>
+<span class="sd">    estimated-weight, and clustered fits are refused before calibration, a draw, or a</span>
+<span class="sd">    refit. Execution and the assessment capability share the same ordered reasons.</span>
+
+<span class="sd">    All strata share the same full-row latent draw and complete estimator refit. Baseline</span>
+<span class="sd">    stratum membership stays fixed. ATT and ATC instead recompute their observed-treatment</span>
+<span class="sd">    membership from each cell's replaced treatment, within the selected baseline population.</span>
+<span class="sd">    Their movement therefore includes composition changes. Their induced association still</span>
+<span class="sd">    includes both treatment arms, because treatment is constant within one treatment group.</span>
+<span class="sd">    Each cell records that group's weighted fraction of its baseline population.</span>
+
+<span class="sd">    PAR cells recompute the observed outcome mean minus the reference counterfactual mean.</span>
+<span class="sd">    PAF cells recompute one minus the reference mean divided by the observed outcome risk.</span>
+<span class="sd">    Both use estimate differences for movement. PAF keeps negative fractions without a</span>
+<span class="sd">    log transform or clipping. A zero observed risk leaves a retained failed PAF cell.</span>
+<span class="sd">    PAR and PAF support ordinary TMLE only. The identified effect's method catalog</span>
+<span class="sd">    evidences no collaborative score and no reduced-dimension correction for these</span>
+<span class="sd">    observed-law contrasts, so it offers neither C-TMLE nor DR-TMLE for them.</span>
+
+<span class="sd">    Binary ordinary TMLE supports fixed Static, Rule, and Stochastic regimes.</span>
+<span class="sd">    The operation validates declared policy arrays against every stored cross-fitting</span>
+<span class="sd">    draw and freezes those arrays on the original baseline rows.</span>
+<span class="sd">    MSMs support built-in identity, log, and logit links for binary and continuous</span>
+<span class="sd">    treatments. Grid designs and raw projection weights stay fixed. Continuous MSMs</span>
+<span class="sd">    reevaluate the declared deterministic functions at each perturbed observed dose;</span>
+<span class="sd">    the estimator rebuilds observed weights and the integration-support mask.</span>
+<span class="sd">    Coefficient movement is a difference on the stored coefficient scale, including</span>
+<span class="sd">    log and logit coefficients. The operation does not exponentiate that difference.</span>
+
+<span class="sd">    Incremental means and contrasts keep their odds multipliers, names, and reference.</span>
+<span class="sd">    Complete refits rebuild intervention densities from the refitted treatment mechanism</span>
+<span class="sd">    and retain its targeting contribution. Movement includes this intervention change.</span>
+<span class="sd">    A multiplier-one mean is the natural course and is refused before a draw; contrasts</span>
+<span class="sd">    against that reference remain supported. Custom intervention types and MSM links</span>
+<span class="sd">    remain refused. All these extensions use exact ordinary TMLE only. Incremental</span>
+<span class="sd">    targets and nonlinear or continuous MSMs refuse baseline strata upstream.</span>
+
+<span class="sd">    Each cell reports ``induced_treatment_association``. It is the correlation between the</span>
+<span class="sd">    shared latent vector and the treatment of that cell. For binary treatment, the flip is</span>
+<span class="sd">    non-differential misclassification. Its induced association depends on the treated</span>
+<span class="sd">    fraction. A balanced design reports an association near zero. For continuous</span>
+<span class="sd">    treatment, the operation applies ``A' = A + k_A U`` and reports the correlation that</span>
+<span class="sd">    linear perturbation achieves on the analysis data. That association grows with the</span>
+<span class="sd">    treatment strength by construction, so it is not on its own evidence of confounding.</span>
+<span class="sd">    A confounding path also needs the latent vector in the outcome, which happens only at</span>
+<span class="sd">    a nonzero outcome strength. A cell whose outcome strength is zero therefore has no</span>
+<span class="sd">    confounding path, whatever its association, and its movement reports dose perturbation</span>
+<span class="sd">    alone.</span>
+
+<span class="sd">    The zero treatment-strength column carries no confounding path either, because the</span>
+<span class="sd">    latent vector never reaches the treatment there. For a Gaussian outcome that column</span>
+<span class="sd">    reports the level shift ``Y' = Y - k_Y U`` alone. The level shift largely cancels in</span>
+<span class="sd">    an ``ate_policy`` contrast. A policy mean keeps it, so read the zero treatment-strength</span>
+<span class="sd">    column of an ``ey_policy`` surface as an artifact of the outcome law.</span>
+
+<span class="sd">    A zero-delta shift is the natural course, its policy mean is ``E[Y]``, and it has no</span>
+<span class="sd">    counterfactual treatment dependence. ``simulated_confounding`` refuses that mean before</span>
+<span class="sd">    it draws the latent vector. It still accepts an ``ate_policy`` contrast that uses the</span>
+<span class="sd">    natural course as its reference. The same refusal applies to ``NaturalCourseMean``.</span>
+<span class="sd">    PAR and PAF retain counterfactual treatment dependence through their reference intervention.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">ConfounderStrengthGrid</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"grid must be an exact ConfounderStrengthGrid declaration"</span><span class="p">)</span>
+    <span class="n">request</span> <span class="o">=</span> <span class="n">_validate_request</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">estimand</span><span class="p">,</span> <span class="n">grid</span><span class="p">,</span> <span class="n">benchmark_covariates</span><span class="p">)</span>
+    <span class="n">calibrations</span> <span class="o">=</span> <span class="n">_calibrate</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">request</span><span class="o">.</span><span class="n">calibration_names</span><span class="p">)</span>
+    <span class="n">root_seed</span> <span class="o">=</span> <span class="n">resolve_assessment_seed</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">random_state</span><span class="p">)</span>
+    <span class="c1"># Every non-anchor cell refits under the root seed, not a spawned child. Same convention</span>
+    <span class="c1"># as ``cleverly.validation.refute`` and ``cleverly.sensitivity.omitted_variable``. This</span>
+    <span class="c1"># does not freeze the realised folds. ``TMLE.refit`` reuses the estimator's own repeat</span>
+    <span class="c1"># seed sequence only when the seed it receives equals ``estimator.random_state``, so an</span>
+    <span class="c1"># unseeded fit or an explicit ``random_state`` other than the seed of the fit displaces</span>
+    <span class="c1"># every non-anchor cell by pure fold noise. A perturbed treatment or outcome that supplies</span>
+    <span class="c1"># a stratification variable moves the folds as well. The latent draw keeps its own tagged</span>
+    <span class="c1"># child seed, so it stays independent of the splits.</span>
+    <span class="n">refit_seed</span> <span class="o">=</span> <span class="n">root_seed</span>
+    <span class="n">latent_seed</span> <span class="o">=</span> <span class="n">_latent_child_seed</span><span class="p">(</span><span class="n">root_seed</span><span class="p">)</span>
+    <span class="n">latent</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">latent_seed</span><span class="p">)</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">original_parameter</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="n">estimand</span><span class="p">]</span>
+    <span class="n">original</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">original_parameter</span><span class="o">.</span><span class="n">psi</span><span class="p">)</span>
+    <span class="n">original_inference</span> <span class="o">=</span> <span class="n">original_parameter</span><span class="o">.</span><span class="n">inference_value</span>
+    <span class="n">cells</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">SimulatedConfoundingCell</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">cell_index</span><span class="p">,</span> <span class="p">(</span><span class="n">treatment_strength</span><span class="p">,</span> <span class="n">outcome_strength</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span>
+        <span class="n">product</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">treatment</span><span class="p">,</span> <span class="n">grid</span><span class="o">.</span><span class="n">outcome</span><span class="p">)</span>
+    <span class="p">):</span>
+        <span class="k">if</span> <span class="n">treatment_strength</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">outcome_strength</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="n">anchor_association</span><span class="p">,</span> <span class="n">anchor_fraction</span> <span class="o">=</span> <span class="n">_cell_diagnostics</span><span class="p">(</span>
+                <span class="n">request</span><span class="p">,</span> <span class="n">latent</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">treatment</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">weights</span>
+            <span class="p">)</span>
+            <span class="n">cells</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">SimulatedConfoundingCell</span><span class="p">(</span>
+                    <span class="n">treatment_strength</span><span class="o">=</span><span class="n">treatment_strength</span><span class="p">,</span>
+                    <span class="n">outcome_strength</span><span class="o">=</span><span class="n">outcome_strength</span><span class="p">,</span>
+                    <span class="n">estimate</span><span class="o">=</span><span class="n">original</span><span class="p">,</span>
+                    <span class="n">displacement</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+                    <span class="n">induced_treatment_association</span><span class="o">=</span><span class="n">anchor_association</span><span class="p">,</span>
+                    <span class="n">target_population_fraction</span><span class="o">=</span><span class="n">anchor_fraction</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="k">continue</span>
+        <span class="c1"># A cell reports the association of the treatment the surface built for it, even</span>
+        <span class="c1"># when the cell later fails.  An arm-loss cell reaches the zero-variance guard and</span>
+        <span class="c1"># reports ``None``, because a constant treatment has no correlation.</span>
+        <span class="n">association</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">population_fraction</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">treatment</span> <span class="o">=</span> <span class="n">_perturb_treatment</span><span class="p">(</span>
+                <span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">treatment</span><span class="p">,</span>
+                <span class="n">latent</span><span class="p">,</span>
+                <span class="n">treatment_strength</span><span class="p">,</span>
+                <span class="n">request</span><span class="o">.</span><span class="n">treatment_family</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">association</span><span class="p">,</span> <span class="n">population_fraction</span> <span class="o">=</span> <span class="n">_cell_diagnostics</span><span class="p">(</span>
+                <span class="n">request</span><span class="p">,</span> <span class="n">latent</span><span class="p">,</span> <span class="n">treatment</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">weights</span>
+            <span class="p">)</span>
+            <span class="n">replacement</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">with_treatment</span><span class="p">(</span><span class="n">treatment</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">known_treatment</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">replacement</span><span class="o">.</span><span class="n">known_treatment</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="c1"># A zero-strength axis keeps the treatment, and with it the declaration.</span>
+                <span class="n">replacement</span> <span class="o">=</span> <span class="n">replacement</span><span class="o">.</span><span class="n">with_known_mechanism</span><span class="p">(</span>
+                    <span class="n">flipped_mechanism</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">known_treatment</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">treatment_strength</span><span class="p">)</span>
+                <span class="p">)</span>
+            <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">family</span> <span class="o">==</span> <span class="s2">"gaussian"</span><span class="p">:</span>
+                <span class="n">outcome</span> <span class="o">=</span> <span class="n">_gaussian_outcome</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">outcome</span><span class="p">,</span> <span class="n">latent</span><span class="p">,</span> <span class="n">outcome_strength</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">outcome</span> <span class="o">=</span> <span class="n">_flip_binary</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">outcome</span><span class="p">,</span> <span class="n">_flip_mask</span><span class="p">(</span><span class="n">latent</span><span class="p">,</span> <span class="n">outcome_strength</span><span class="p">))</span>
+            <span class="n">replacement</span> <span class="o">=</span> <span class="n">replacement</span><span class="o">.</span><span class="n">with_outcome</span><span class="p">(</span>
+                <span class="n">outcome</span><span class="p">,</span>
+                <span class="n">family</span><span class="o">=</span><span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">family</span><span class="p">,</span>
+                <span class="n">name</span><span class="o">=</span><span class="s2">"simulated-confounding outcome"</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">refitted</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">estimator</span><span class="o">.</span><span class="n">refit</span><span class="p">(</span><span class="n">replacement</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">refit_seed</span><span class="p">)</span>
+            <span class="c1"># ``inference.influence.median_estimates`` drops a name that is absent from any</span>
+            <span class="c1"># draw, so ``refitted[estimand]`` would raise "was not requested" for an estimand</span>
+            <span class="c1"># this cell did request.  Retain the true reason instead.</span>
+            <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">n_repeats</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">estimand</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">refitted</span><span class="o">.</span><span class="n">estimates</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">estimand</span><span class="si">!r}</span><span class="s2"> is missing from at least one of the </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">n_repeats</span><span class="si">}</span><span class="s2"> "</span>
+                    <span class="s2">"cross-fitting draws of this cell, so the median report omits it"</span>
+                <span class="p">)</span>
+            <span class="n">refitted_parameter</span> <span class="o">=</span> <span class="n">refitted</span><span class="p">[</span><span class="n">estimand</span><span class="p">]</span>
+            <span class="n">estimate</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">refitted_parameter</span><span class="o">.</span><span class="n">psi</span><span class="p">)</span>
+            <span class="n">cells</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">SimulatedConfoundingCell</span><span class="p">(</span>
+                    <span class="n">treatment_strength</span><span class="o">=</span><span class="n">treatment_strength</span><span class="p">,</span>
+                    <span class="n">outcome_strength</span><span class="o">=</span><span class="n">outcome_strength</span><span class="p">,</span>
+                    <span class="n">estimate</span><span class="o">=</span><span class="n">estimate</span><span class="p">,</span>
+                    <span class="n">displacement</span><span class="o">=</span><span class="n">refitted_parameter</span><span class="o">.</span><span class="n">inference_value</span> <span class="o">-</span> <span class="n">original_inference</span><span class="p">,</span>
+                    <span class="n">induced_treatment_association</span><span class="o">=</span><span class="n">association</span><span class="p">,</span>
+                    <span class="n">target_population_fraction</span><span class="o">=</span><span class="n">population_fraction</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="n">cells</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">SimulatedConfoundingCell</span><span class="p">(</span>
+                    <span class="n">treatment_strength</span><span class="o">=</span><span class="n">treatment_strength</span><span class="p">,</span>
+                    <span class="n">outcome_strength</span><span class="o">=</span><span class="n">outcome_strength</span><span class="p">,</span>
+                    <span class="n">estimate</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                    <span class="n">displacement</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                    <span class="n">induced_treatment_association</span><span class="o">=</span><span class="n">association</span><span class="p">,</span>
+                    <span class="n">target_population_fraction</span><span class="o">=</span><span class="n">population_fraction</span><span class="p">,</span>
+                    <span class="n">failure</span><span class="o">=</span><span class="n">ReplicationFailure</span><span class="p">(</span>
+                        <span class="n">replicate</span><span class="o">=</span><span class="n">cell_index</span><span class="p">,</span>
+                        <span class="n">seed</span><span class="o">=</span><span class="n">root_seed</span><span class="p">,</span>
+                        <span class="n">error_type</span><span class="o">=</span><span class="nb">type</span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span>
+                        <span class="n">message</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">),</span>
+                    <span class="p">),</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">SimulatedConfoundingResult</span><span class="p">(</span>
+        <span class="n">estimand</span><span class="o">=</span><span class="n">estimand</span><span class="p">,</span>
+        <span class="n">original_estimate</span><span class="o">=</span><span class="n">original</span><span class="p">,</span>
+        <span class="n">movement_scale</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">movement_scale</span><span class="p">,</span>
+        <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
+        <span class="n">cells</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">cells</span><span class="p">),</span>
+        <span class="n">calibrations</span><span class="o">=</span><span class="n">calibrations</span><span class="p">,</span>
+        <span class="n">root_seed</span><span class="o">=</span><span class="n">root_seed</span><span class="p">,</span>
+        <span class="n">latent_seed</span><span class="o">=</span><span class="n">latent_seed</span><span class="p">,</span>
+        <span class="n">refit_seed</span><span class="o">=</span><span class="n">refit_seed</span><span class="p">,</span>
+        <span class="n">n_repeats</span><span class="o">=</span><span class="n">result</span><span class="o">.</span><span class="n">n_repeats</span><span class="p">,</span>
+        <span class="n">repeat_aggregation</span><span class="o">=</span><span class="s2">"coordinatewise_median"</span><span class="p">,</span>
+        <span class="n">treatment_family</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">treatment_family</span><span class="p">,</span>
+        <span class="n">outcome_family</span><span class="o">=</span><span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">family</span><span class="p">,</span>
+        <span class="n">treatment_law</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Treatment is flipped in the declared upper latent-normal tail."</span>
+            <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">treatment_family</span> <span class="o">==</span> <span class="s2">"binary"</span>
+            <span class="k">else</span> <span class="s2">"Continuous treatment adds signed strength times the shared latent value."</span>
+        <span class="p">),</span>
+        <span class="n">outcome_law</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Gaussian outcome subtracts signed strength times the shared latent value."</span>
+            <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">family</span> <span class="o">==</span> <span class="s2">"gaussian"</span>
+            <span class="k">else</span> <span class="s2">"Binomial outcome is flipped in the declared upper latent-normal tail."</span>
+        <span class="p">),</span>
+        <span class="n">weight_report</span><span class="o">=</span><span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">weight_report</span><span class="p">(),</span>
+        <span class="n">known_mechanism_carried</span><span class="o">=</span><span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">known_treatment</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">backend</span><span class="o">=</span><span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">backend</span><span class="p">,</span>
+        <span class="n">stratum</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">stratum</span><span class="p">,</span>
+        <span class="n">strata_names</span><span class="o">=</span><span class="p">()</span> <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">stratum</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">strata_names</span><span class="p">,</span>
+        <span class="n">population</span><span class="o">=</span><span class="s2">"baseline"</span> <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">conditioning_code</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"perturbed_treatment_group"</span><span class="p">,</span>
+        <span class="n">conditioning_arm</span><span class="o">=</span><span class="p">(</span>
+            <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">conditioning_code</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="k">else</span> <span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">arm_label</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">conditioning_code</span><span class="p">)</span>
+        <span class="p">),</span>
+    <span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

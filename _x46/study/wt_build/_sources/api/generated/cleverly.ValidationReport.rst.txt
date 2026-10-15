@@ -1,0 +1,46 @@
+﻿cleverly.ValidationReport
+=========================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: ValidationReport
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: ValidationReport.summary
+
+
+
+
+.. automethod:: ValidationReport.to_frame
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: ValidationReport.backend
+
+
+
+
+.. autoattribute:: ValidationReport.passed
+
+
+
+
+.. autoattribute:: ValidationReport.items
+
+
+

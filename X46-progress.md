@@ -285,3 +285,88 @@ Law unchanged; 6,000 calibration replications kept.
 ### 2026-10-15 parent decision: law I stays at n = 80,000
 
 The 70,000 pilot was stopped at about 200 of 1,200 samples. A smaller n could only lower study cost; it cannot improve the estimator's finite-sample behaviour, so under the best-theoretical-option rule the size that passes every law-I cell (80,000) stands without searching for the smallest passing n. The predictive family probability at 80,000 (0.51, reported, not gated) goes to the pre-queue design review for a judgement.
+
+## 2026-10-15 merge of X32a, repeated-outcome handling, implementation-review remediation
+
+Scratch: `_x46/rem_impl/`.
+
+### 1. Merge of origin/main (X32a #305, #306): commit 2c214cc, pushed
+
+- Conflicts kept both sides: `scope-and-refusals.md` (the IPSI ratio row keeps the per-draw
+  sentence; X32a's "SDR or IPSI on a repeated outcome" row added), `_inference_status.py`
+  (X32a's "true outcome variance" wording plus the X46 "in at least one draw" sentence),
+  `estimator.py` imports (`format_draw` and `Repeated`).
+- Semantic fix: X32a's parameter-space warning read `reported.contributors[name][0].horizon`;
+  the repeated fit has no `reported`, so it reads `parameter_index[name][2]` (same index in every
+  draw when there is no working model).
+- X46 + X32a tests after the merge (`merge_tests.log`): 623 passed, 1 failed, the registry's
+  `data declarations` table flagging `is_repeated`. That is the registry doing its job; fixed in
+  the next commit.
+
+### 2. X32a merge-order rule: decision = extend repeats (no refusal)
+
+A repeated-outcome LTMLE fit is the single-draw fit; each reported name
+(`ey_regimen[d @ t=h]`, `ate_regimen[d vs ref @ t=h]`) is a per-draw scalar with the per-draw
+expansion of the truncated end-of-study fit. So the standard steps apply unchanged: the median
+per name with (3.14), the in-fit contrast formed per draw, the band with the median critical
+value, the matrix rule for `covariance()`. `curve(scale="mean")` reads the combined estimates
+(no monotonicity is claimed for a repeated outcome). The bootstrap is already refused at R>1.
+No part of the surface (no curve object, no joint covariance, no new result member) lacks a
+standard-step justification, so nothing is refused.
+
+- Witnesses: design `repeated` in `_longitudinal_repeats_support.DESIGNS`
+  (`make_longitudinal_repeated(n=1500, seed=7)`, X32a's `REGIMENS`/`COLUMNS`), so
+  `test_each_draw_reproduces_a_single_draw_fit[repeated]` and `test_point_is_the_median_of_draws
+  [repeated]` run; `test_repeated_outcome_curve_is_the_median_of_draws` (curve rows = median,
+  variance = hand (3.14), CI = reported CI, paired contrast, nonzero witness that a row's median
+  differs from draw 1); band case `[repeated-3]`.
+- Registry: `_live_data_declarations` now reads the kinds from `typing.get_args(OutcomeKind)`
+  and asserts each `_EACH_KIND` design has that `config.outcome_kind`; rows `kind:repeated` and
+  `is_repeated` added. Mutation controls REG1 (drop `is_repeated` row) and REG2 (drop the
+  repeated kind) both turn the registry RED.
+- Mutation controls RM1 (curve reads draw 1) and RM2 (repeated fit runs every draw on draw 1's
+  folds): RED.
+- Docs: repeated-fold-draws table row and repeated-outcome composition row
+  (`longitudinal-tmle.md`), user guide sentence.
+
+### 3. Implementation review remediation: commit acaf82d, pushed
+
+| finding | fix |
+| --- | --- |
+| major 1 | band test parametrized on (`ltmle`, R=4) and (`repeated`, R=3) with precondition `critical_value != draw_critical_values[0]`; P_M7 (`critical_values[0]`) RED on both |
+| major 2 | `longitudinal-tmle.md` "Why the median keeps each draw's expansion" and `cv-tmle.md`: the rates hold under the single-draw row's conditions (product rate or known mechanism; SDR one-nuisance and boundary/few-cluster have no interval); a draw with no inference gives the median none |
+| minor 1 | `LongitudinalDiagnostics.draw_max_share_truncated` / `draw_converged` (every draw); `_support_warning` grades every draw and names the breaching draws; `_support_item` appends "the rows describe draw 1 of R" |
+| minor 2 | R1 incidence_total SE = sqrt(`_median_adjusted_variance`) of per-draw totals (+ displacement moves a row); R2 split-noise lines in summary; R3 `test_a_later_draw_truncation_reaches_the_warning_and_assess` (law D, g_bounds (0.02, 1), seed 3: shares 0, 0, 0.0595); R4 `test_causal_study_band_without_a_seed_reads_the_recorded_multiplier_seed`. All four mutations RED |
+| minor 3 | `test_unavailable_capabilities_keep_their_reason` asserts every sensitivity route unavailable at R>1 |
+| minor 4 | the "16 source mutations" claim removed from `longitudinal-tmle.md` and `evidence.md` (the review mutations are scratch, not committed) |
+| minor 5 | `assert any(gaps)` -> `pytest.skip` with the reason |
+| minor 6 | `covariance()` Returns names the single-draw and repeated cases |
+| minor 7 | `median_derived` Raises lists ValueError, KeyError, TypeError, CapabilityError |
+| nit 1 | "twelve designs" -> "every design in `tests/unit/_longitudinal_repeats_support.py`" (now 14) |
+| nit 2 | "combines each draw on the {scale} scale" (+ test string) |
+| nit 3 | dead `log_psi` in the transform branch removed |
+| nit 4 | vacuous `or` dropped |
+| nit 5, 7 | prose rewrapped; the scale sentence split |
+| nit 6 | the staged `registration.patch` already replaces the roadmap link; the patch was rebuilt on acaf82d by `git apply -3` in a temporary worktree (roadmap conflict: drop the B4 X46 row, keep main's BP X32b row). `git apply --check` passes on acaf82d; no `x46-repeated` link remains after it |
+| pre-existing bug | `arm_parameters` returns `{}` for a non-point fit, so `result.sensitivity.benchmark()` on a longitudinal fit raises the row's `CapabilityError` ("no longitudinal benchmarking derivation is registered"); test `test_sensitivity_benchmark_refuses_a_longitudinal_fit_by_capability`; mutation S1 RED |
+
+Mutation controls: `_x46/rem_impl/mutate.py`, log `mutations.log`: 12 mutations, every named
+test RED, each file restored and sha256-verified.
+
+### Validation
+
+- ruff format / ruff check over the tree: clean. mypy: "Success: no issues found in 114 source files".
+- Touched tests (`tests3.log`): test_longitudinal_repeats, test_repeated_outcome*,
+  test_documentation*, test_assessment*, test_sensitivity*, and every unit file that reads the
+  support report: 4414 passed.
+- `python -m tests.prose`: one new paragraph-length finding (user guide) fixed by splitting;
+  `--update`: 4 findings, 0 undecided (all pre-existing).
+- `nox -s docs` (`_x46/rem_impl/docs.log`, incremental build): exit 1 with 83 warnings, every one
+  an intersphinx `python:`/`numpy:` term or label of the sandbox set (none of another kind); the
+  one new docstring in the list is X32a's `make_longitudinal_repeated` from main, same class.
+  No new non-intersphinx warning.
+- Fast suite `.venv/bin/pytest -q -n 2 --dist loadgroup` (`_x46/rem_impl/fast.log`) on acaf82d:
+  20104 passed, 382 skipped, 0 failed in 40.6 min.
+- Staged `_x46/study/staged/registration.patch` rebuilt on acaf82d; `git apply --check` passes.
+- Process slip: this agent twice called `mcp__hearthbot__no_reply_needed` while waiting on a
+  background run, against its boundary. It posted nothing.

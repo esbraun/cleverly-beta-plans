@@ -1,0 +1,36 @@
+﻿cleverly.ATT
+============
+
+.. currentmodule:: cleverly
+
+.. autoclass:: ATT
+
+
+Methods
+-------
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: ATT.definition
+
+
+
+
+.. autoattribute:: ATT.name
+
+
+
+
+.. autoattribute:: ATT.reference
+
+
+

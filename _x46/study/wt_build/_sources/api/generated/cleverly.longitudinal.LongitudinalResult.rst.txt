@@ -1,0 +1,264 @@
+﻿cleverly.longitudinal.LongitudinalResult
+========================================
+
+.. currentmodule:: cleverly.longitudinal
+
+.. autoclass:: LongitudinalResult
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: LongitudinalResult.assess
+
+
+
+
+.. automethod:: LongitudinalResult.coefficients
+
+
+
+
+.. automethod:: LongitudinalResult.contrast
+
+
+
+
+.. automethod:: LongitudinalResult.covariance
+
+
+
+
+.. automethod:: LongitudinalResult.curve
+
+
+
+
+
+
+.. automethod:: LongitudinalResult.incidence_total
+
+
+
+
+
+
+
+
+.. automethod:: LongitudinalResult.psi
+
+
+
+
+.. automethod:: LongitudinalResult.ratio
+
+
+
+
+.. automethod:: LongitudinalResult.repeat_spread
+
+
+
+
+.. automethod:: LongitudinalResult.rmst
+
+
+
+
+.. automethod:: LongitudinalResult.rmtl
+
+
+
+
+.. automethod:: LongitudinalResult.save
+
+
+
+
+.. automethod:: LongitudinalResult.summary
+
+
+
+
+.. automethod:: LongitudinalResult.to_frame
+
+
+
+
+.. automethod:: LongitudinalResult.validate
+
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: LongitudinalResult.assessment_family
+
+
+
+
+.. autoattribute:: LongitudinalResult.bootstrap
+
+
+
+
+.. autoattribute:: LongitudinalResult.converged
+
+
+
+
+.. autoattribute:: LongitudinalResult.diagnostics
+
+
+
+
+.. autoattribute:: LongitudinalResult.estimate
+
+
+
+
+.. autoattribute:: LongitudinalResult.fits
+
+
+
+
+.. autoattribute:: LongitudinalResult.fitted_method
+
+
+
+
+.. autoattribute:: LongitudinalResult.fold_mechanisms
+
+
+
+
+.. autoattribute:: LongitudinalResult.folds
+
+
+
+
+.. autoattribute:: LongitudinalResult.identified_effect
+
+
+
+
+.. autoattribute:: LongitudinalResult.inference_status
+
+
+
+
+.. autoattribute:: LongitudinalResult.influence_curves
+
+
+
+
+.. autoattribute:: LongitudinalResult.mechanism
+
+
+
+
+.. autoattribute:: LongitudinalResult.method
+
+
+
+
+.. autoattribute:: LongitudinalResult.msm
+
+
+
+
+.. autoattribute:: LongitudinalResult.msm_fits
+
+
+
+
+.. autoattribute:: LongitudinalResult.n
+
+
+
+
+.. autoattribute:: LongitudinalResult.n_repeats
+
+
+
+
+.. autoattribute:: LongitudinalResult.parameter_index
+
+
+
+
+.. autoattribute:: LongitudinalResult.replay_recipe
+
+
+
+
+.. autoattribute:: LongitudinalResult.replayability
+
+
+
+
+.. autoattribute:: LongitudinalResult.sensitivity
+
+
+
+
+.. autoattribute:: LongitudinalResult.simultaneous
+
+
+
+
+.. autoattribute:: LongitudinalResult.split_plan
+
+
+
+
+.. autoattribute:: LongitudinalResult.estimates
+
+
+
+
+.. autoattribute:: LongitudinalResult.data
+
+
+
+
+.. autoattribute:: LongitudinalResult.config
+
+
+
+
+.. autoattribute:: LongitudinalResult.scaler
+
+
+
+
+.. autoattribute:: LongitudinalResult.provenance
+
+
+
+
+.. autoattribute:: LongitudinalResult.parameter_keys
+
+
+
+
+.. autoattribute:: LongitudinalResult.assessment_cache
+
+
+
+
+.. autoattribute:: LongitudinalResult.repeats
+
+
+

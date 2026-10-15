@@ -1,0 +1,6 @@
+﻿cleverly.inference.influence\_covariance
+========================================
+
+.. currentmodule:: cleverly.inference
+
+.. autofunction:: influence_covariance

@@ -1,0 +1,1789 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>CV-TMLE and cross-fitting &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'technical-reference/cv-tmle';</script>
+    <script src="../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/technical-reference/cv-tmle.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Collaborative TMLE" href="collaborative-tmle.html" />
+    <link rel="prev" title="Point-treatment TMLE" href="point-treatment-tmle.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="method-evidence/index.html">Implementation validation studies</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/validation-grid.html">Implementation validation grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/how-to-read.html">How to read these studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/red-cells.html">The red-cell ledger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/canonical-point-treatment-tmle.html">Canonical point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/weighted-point-treatment-tmle.html">Weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/learned-weighted-point-treatment-tmle.html">Learned weighted point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-multi-arm-tmle.html">Ordinary multi-arm TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stratified-point-treatment-tmle.html">Stratified point-treatment TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stratified-incremental-msm.html">Stratified incremental MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stratified-msm-identity.html">Stratified identity-link MSM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stratified-dr-tmle.html">Stratified DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stacked-point-treatment-cv-tmle.html">Stacked point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/clustered-point-treatment-cv-tmle.html">Clustered point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/clustered-unequal-cv-tmle.html">Clustered point-treatment CV-TMLE at unequal cluster sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/clustered-few-cluster-tmle.html">Clustered TMLE intervals on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/clustered-cross-fitted-longitudinal-tmle.html">Clustered cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/few-cluster-cross-fitted-longitudinal-tmle.html">Cross-fitted clustered longitudinal TMLE on a t reference at few clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/fold-evaluated-point-treatment-cv-tmle.html">Fold-evaluated point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/fold-targeted-point-treatment-cv-tmle.html">Fold-targeted point-treatment CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/repeated-cross-fitting.html">Repeated point-treatment cross-fitted TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/repeated-cross-fitted-longitudinal.html">Repeated cross-fitted longitudinal TMLE, SDR and IPSI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/selector-based-point-treatment-c-tmle.html">Selector-based point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/selector-based-multi-arm-c-tmle.html">Selector-based multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/outcome-adaptive-point-treatment-c-tmle.html">Outcome-adaptive point-treatment C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/outcome-adaptive-multi-arm-c-tmle.html">Outcome-adaptive multi-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/outcome-adaptive-per-arm-c-tmle.html">Outcome-adaptive per-arm C-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/outcome-adaptive-per-arm-c-tmle-strata-missing.html">Outcome-adaptive per-arm C-TMLE with strata and missing data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/canonical-dr-tmle.html">Canonical DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/multi-arm-dr-tmle.html">Multi-arm DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-missing-outcome-tmle.html">Ordinary missing-outcome TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-missing-outcome-natural-course-tmle.html">Ordinary missing-outcome natural-course TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stacked-missing-outcome-natural-course-cvtmle.html">Stacked missing-outcome natural-course CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stacked-arm-indexed-missing-outcome-cvtmle.html">Stacked arm-indexed missing-outcome CV-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/missing-outcome-attributable-effects-tmle.html">Missing-outcome attributable-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/controlled-direct-effect-tmle.html">Ordinary controlled direct-effect TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/randomized-missing-outcome-dr-tmle.html">Randomized missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/observational-missing-data-dr-tmle.html">Observational missing-data DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/randomized-multi-arm-missing-outcome-dr-tmle.html">Randomized multi-arm missing-outcome DR-TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/point-treatment-msm-projection.html">Point-treatment MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/deterministic-point-treatment-regimes.html">Deterministic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/learned-rule-cvtmle.html">CV-TMLE of the fold-local learned-rule value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/learned-rule-cvtmle-boundary.html">CV-TMLE of the fold-local learned-rule value at exceptional and weak-blip laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stochastic-point-treatment-regimes.html">Stochastic point-treatment regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/continuous-modified-treatment-policies.html">Continuous modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/point-modified-treatment-policies.html">Point modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/incremental-propensity-interventions.html">Incremental propensity interventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-end-of-study-longitudinal-tmle.html">Ordinary end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-weighted-end-of-study-longitudinal-tmle.html">Ordinary weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-categorical-longitudinal-tmle.html">Ordinary categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/stochastic-categorical-longitudinal-tmle.html">Stochastic categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/longitudinal-modified-treatment-policies.html">Longitudinal modified treatment policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/sequentially-doubly-robust-estimation.html">Sequentially doubly robust estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-longitudinal-msm-projection.html">Ordinary longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-longitudinal-msm-projection.html">Cross-fitted longitudinal MSM projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-end-of-study-longitudinal-tmle.html">Cross-fitted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-weighted-end-of-study-longitudinal-tmle.html">Cross-fitted weighted end-of-study longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-categorical-longitudinal-tmle.html">Cross-fitted categorical longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-survival-curve-longitudinal-tmle.html">Ordinary survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-survival-curve-longitudinal-tmle.html">Cross-fitted survival-curve longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/ordinary-competing-risk-longitudinal-tmle.html">Ordinary competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-competing-risk-longitudinal-tmle.html">Cross-fitted competing-risk longitudinal TMLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/point-treatment-survival.html">Point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/cross-fitted-point-treatment-survival.html">Cross-fitted point-treatment survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/point-treatment-survival-policies.html">Point-treatment survival policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/known-treatment-mechanism.html">TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/known-mechanism-dr-tmle.html">DR-TMLE on a declared known treatment mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/dr-tmle-one-inconsistent-nuisance.html">DR-TMLE with one inconsistent nuisance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/known-node-mechanisms-ltmle.html">LTMLE on declared known node mechanisms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/omitted-variable-bound-standard-error.html">Omitted-variable bound standard error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/calibration-slope-warning.html">Calibration-slope warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/default-simultaneous-bands.html">Default simultaneous bands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="method-evidence/full-refit-bootstrap-and-derived-contrasts.html">Full-refit bootstrap and derived contrasts</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="evidence.html">What each estimand’s correctness rests on</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation-methods.html">Sensitivity and validation methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="inference.html">How every method reports uncertainty</a></li>
+<li class="toctree-l1"><a class="reference internal" href="point-treatment-tmle.html">Point-treatment TMLE</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">CV-TMLE and cross-fitting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="collaborative-tmle.html">Collaborative TMLE</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="dr-tmle/index.html">DR-TMLE</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/supported-estimands.html">Supported estimands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/theorem.html">The theorem-backed contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/targeting.html">Targeting and cross-fitting, as implemented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/nuisance-conditions.html">What the nuisances must satisfy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/diagnostics.html">Diagnostics to inspect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dr-tmle/validation-programme.html">What the validation programme established</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="longitudinal-tmle.html">Longitudinal TMLE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="msm-projections.html">Marginal structural model projections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scope-and-refusals.html">Scope and refusals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="natural-extension-verdicts.html">Natural-extension verdicts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hard-stop-review.html">Hard-stop review</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Technical reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">CV-TMLE and cross-fitting</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="cv-tmle-and-cross-fitting">
+<h1>CV-TMLE and cross-fitting<a class="headerlink" href="#cv-tmle-and-cross-fitting" title="Link to this heading">#</a></h1>
+<section id="what-this-solves">
+<h2>What this solves<a class="headerlink" href="#what-this-solves" title="Link to this heading">#</a></h2>
+<p>You want to fit the nuisances with a flexible learner. A gradient-boosted outcome regression and a
+random-forest propensity fit the data well, and an ordinary TMLE built on them can report an
+interval that is too narrow. The reason is not overfitting in the usual sense. Classical theory
+controls an empirical-process term with complexity conditions such as a Donsker condition. Rich,
+adaptively tuned learners need not satisfy those conditions.</p>
+<p>Cross-fitting avoids that empirical-process reliance under its remaining conditions. Every initial
+nuisance prediction used for an observation comes from a model that never saw the observation.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>your situation</p></th>
+<th class="head"><p>what this method buys</p></th>
+<th class="head"><p>what it costs</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>flexible learners for either nuisance</p></td>
+<td><p>cross-fitting can avoid a Donsker restriction under its remaining conditions</p></td>
+<td><p>one nuisance fit per outer fold; a Super Learner also fits its candidates on inner folds</p></td>
+</tr>
+<tr class="row-odd"><td><p>you want the package default</p></td>
+<td><p>cross-fitting is on by default, at ten outer folds</p></td>
+<td><p>a Super Learner uses five additional inner folds unless configured otherwise. Ten by five is fifty model fits per library candidate</p></td>
+</tr>
+<tr class="row-even"><td><p>the fold draw itself worries you</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">repeats=</span></code> runs a complete estimator per draw and aggregates</p></td>
+<td><p>linear cost in the repeat count</p></td>
+</tr>
+<tr class="row-odd"><td><p>clustered data</p></td>
+<td><p>clusters stay intact in every split</p></td>
+<td><p>a cluster-robust interval, because clusters, not rows, are the independent units. With fewer clusters than folds, the fold count drops to the cluster count, and a warning names both. Below 40 clusters the interval uses a <span class="math notranslate nohighlight">\(t\)</span> reference, and below 10 the fit withholds it, as <a class="reference internal" href="inference.html#clusters"><span class="std std-ref">clusters</span></a> states</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Cross-fitting does not buy the rest of efficiency.</strong> Four conditions stand behind a valid
+interval, and folds address one of them.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>condition</p></th>
+<th class="head"><p>what supplies it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the empirical-process term is negligible</p></td>
+<td><p>cross-fitting</p></td>
+</tr>
+<tr class="row-odd"><td><p>the inverse mechanism stays controlled</p></td>
+<td><p>support in the study design. The <code class="docutils literal notranslate"><span class="pre">g_bounds</span></code> truncation only regularises the fitted denominator</p></td>
+</tr>
+<tr class="row-even"><td><p>the estimated influence curve converges in <span class="math notranslate nohighlight">\(L_2\)</span></p></td>
+<td><p>your learners</p></td>
+</tr>
+<tr class="row-odd"><td><p>the second-order remainder is <span class="math notranslate nohighlight">\(o_P(n^{-1/2})\)</span> by a <strong>product rate</strong> on both nuisances</p></td>
+<td><p>your learners, and nothing the fluctuation can do</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The last condition is the one a <em>variant</em> of the estimator can weaken. That variant is
+<a class="reference internal" href="dr-tmle/index.html"><span class="std std-doc">DR-TMLE</span></a>.</p>
+<p>A worked applied analysis is in the <a class="reference internal" href="../examples/cross-fitting.html"><span class="std std-doc">CV-TMLE tutorial</span></a>. It
+measures what an in-sample interval costs under a flexible learner.</p>
+</section>
+<section id="the-algorithm-as-implemented">
+<h2>The algorithm as implemented<a class="headerlink" href="#the-algorithm-as-implemented" title="Link to this heading">#</a></h2>
+<p>Outer folds isolate nuisance training from prediction. Learner folds tune a model inside its outer
+training data. The two layers are separate, and neither borrows the other’s count.</p>
+<p><code class="docutils literal notranslate"><span class="pre">cleverly</span></code> ships targeting and evaluation choices over those folds. Their combinations are
+different estimators.</p>
+<p><strong>Stacked CV-TMLE is the default.</strong> It stacks all out-of-fold predictions and fits one targeting
+regression over the validation rows. It then evaluates the plug-in parameter on the whole sample.
+Zheng and van der Laan (2011) supplies the original cross-validated TMLE framework. Levy (2018)
+identifies this stacked construction. The pinned <code class="docutils literal notranslate"><span class="pre">tmle3</span></code> <code class="docutils literal notranslate"><span class="pre">cvtmle=TRUE</span></code> source and its <code class="docutils literal notranslate"><span class="pre">sl3</span></code>
+fold-and-full prediction dependency corroborate the engineering semantics.</p>
+<p>Conditional on the training-fold fits, each fold’s outcome regression is fixed, and the fluctuated
+family is indexed only by a fixed finite-dimensional coefficient over a compact set. The validation
+outcomes do fit that coefficient. Sample splitting makes the <em>initial nuisances</em> out of fold, not
+the targeted predictions.</p>
+<p><strong>Fold evaluation is the original construction.</strong> It averages the fold plug-ins with weight <span class="math notranslate nohighlight">\(1/V\)</span>.
+Its validation risks and observation weights are normalised inside the fold to match that
+aggregation. The variance is</p>
+<div class="math notranslate nohighlight">
+\[
+V^{-2} \sum_v n_v^{-2} \sum_{i \in v} D_{v,i}^2 ,
+\]</div>
+<p>and not a fold-averaged second moment divided by the total <span class="math notranslate nohighlight">\(n\)</span>. The two coincide only for exactly
+equal folds.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">id=</span></code>, the fit replaces each fold term by the centered variance of the fold’s cluster totals,
+<span class="math notranslate nohighlight">\(J_v\,\widehat{\mathrm{var}}(S_{vj})/n_v^2\)</span> with divisor <span class="math notranslate nohighlight">\(J_v-1\)</span>. Here <span class="math notranslate nohighlight">\(S_{vj}\)</span> sums <span class="math notranslate nohighlight">\(D_{v,i}\)</span>
+over the rows of cluster <span class="math notranslate nohighlight">\(j\)</span> in fold <span class="math notranslate nohighlight">\(v\)</span>, and <span class="math notranslate nohighlight">\(J_v\)</span> counts the clusters of the fold. Each fold curve
+is centered at its own plug-in, so its plug-in part sums to zero inside the fold. An uncentered sum
+of squares over <span class="math notranslate nohighlight">\(J_v\)</span> cluster totals keeps only <span class="math notranslate nohighlight">\((J_v-1)/J_v\)</span> of that part’s variance. The centered
+rule restores the share. Rows keep the uncentered rule, because there the loss is <span class="math notranslate nohighlight">\(1/n_v\)</span>.</p>
+<p>The centered rule estimates one mean per fold, so its variance has <span class="math notranslate nohighlight">\(J-V\)</span> degrees of freedom. Below
+40 clusters a fold-evaluated estimate therefore takes a <span class="math notranslate nohighlight">\(t\)</span> reference with <span class="math notranslate nohighlight">\(\min(J-2, J-V)\)</span>
+degrees of freedom (<a class="reference internal" href="inference.html#few-clusters"><span class="std std-ref">few clusters</span></a>).</p>
+<p>A fold-evaluated fit with <code class="docutils literal notranslate"><span class="pre">id=</span></code> therefore needs at least 2 clusters in every validation fold, and
+so does a fit with <code class="docutils literal notranslate"><span class="pre">targeting_scheme=&quot;fold&quot;</span></code>, which builds each fold’s estimate with a clustered
+variance. <code class="docutils literal notranslate"><span class="pre">TMLE</span></code> raises <code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code> before any learner when a realized or supplied fold
+holds 1.
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_fold_evaluated_cluster_variance.py</span></code> checks the rule, the refusal, and the
+calibration at 40 clusters in 10 folds.</p>
+<p>Use the stacked report, the default, when cluster sizes depend on the outcome. There the
+<code class="docutils literal notranslate"><span class="pre">cv_evaluation=True</span></code> point has a bias of about <span class="math notranslate nohighlight">\(V\)</span> times the stacked bias at few clusters per
+fold. Each fold estimate is a ratio of two cluster sums over the clusters of its fold. The report
+takes the equal <span class="math notranslate nohighlight">\(1/V\)</span> average of those ratios, so each ratio bias is of order <span class="math notranslate nohighlight">\(V/J\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>clusters, folds</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">cv_evaluation=True</span></code> bias</p></th>
+<th class="head"><p>stacked bias</p></th>
+<th class="head"><p>source</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>10, 20 and 30 in 5 folds</p></td>
+<td><p>0.61, 0.43 and 0.32 empirical SDs</p></td>
+<td><p>0.14, 0.10 and 0.06</p></td>
+<td><p><a class="reference internal" href="method-evidence/clustered-few-cluster-tmle.html#readings-of-the-red-cells"><span class="std std-ref">few-cluster study</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>200 in 5 folds</p></td>
+<td><p>0.13</p></td>
+<td><p>0.02</p></td>
+<td><p><a class="reference internal" href="method-evidence/clustered-unequal-cv-tmle.html"><span class="std std-doc">unequal-size study</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The fit keeps the interval. At 10 clusters its coverage lower endpoint is 0.894.
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_fold_evaluated_ratio_bias.py</span></code> rebuilds the measured bias from the law, with no
+fit. At equal sizes the bias vanishes.</p>
+<p>Implementation:
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/estimators/tmle.py"><code class="docutils literal notranslate"><span class="pre">estimators/tmle.py</span></code></a>,
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/learners/crossfit.py"><code class="docutils literal notranslate"><span class="pre">learners/crossfit.py</span></code></a>,
+and
+<a class="reference external" href="https://github.com/esbraun/cleverly-tmle/blob/main/src/cleverly/learners/_fitting.py"><code class="docutils literal notranslate"><span class="pre">learners/_fitting.py</span></code></a>.</p>
+</section>
+<section id="variations">
+<h2>Variations<a class="headerlink" href="#variations" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>option</p></th>
+<th class="head"><p>what it changes</p></th>
+<th class="head"><p>is it a different estimator?</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cross_fit=False</span></code></p></td>
+<td><p>one fold, no splitting. This is ordinary TMLE</p></td>
+<td><p><strong>yes</strong>. See <a class="reference internal" href="point-treatment-tmle.html"><span class="std std-doc">point-treatment TMLE</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_folds=</span></code></p></td>
+<td><p>the outer split count. Default 10</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">split_plan=</span></code></p></td>
+<td><p>replaces generated outer assignments with a realized plan. See <a class="reference internal" href="#reusable-outer-split-plans">reusable outer split plans</a> for the counts it must match and the rows it is bound to</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">learner_folds=</span></code></p></td>
+<td><p>model-selection folds inside an outer training set. Default 5. It reaches the Super Learner <code class="docutils literal notranslate"><span class="pre">cleverly</span></code> builds when you pass no learner. An explicitly supplied <code class="docutils literal notranslate"><span class="pre">SuperLearner</span></code> keeps its own <code class="docutils literal notranslate"><span class="pre">n_folds</span></code></p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">repeats=</span></code></p></td>
+<td><p>repeats the outer split, runs a complete estimator per draw, and reports the median over draws with split-adjusted variance. The value must be at least 1, and a value above 1 requires <code class="docutils literal notranslate"><span class="pre">cross_fit=True</span></code>. The engine raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> and <code class="docutils literal notranslate"><span class="pre">CrossFitting</span></code> raises <code class="docutils literal notranslate"><span class="pre">MethodConfigurationError</span></code>, both at construction</p></td>
+<td><p>no. It is the same estimator over several draws</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stratify_folds=&quot;none&quot;</span></code></p></td>
+<td><p>draws an unstratified, near-balanced outer partition from the seed alone. This is the default, and it is the only policy a fit that draws a split accepts</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stratify_folds=&quot;treatment&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;treatment+outcome&quot;</span></code></p></td>
+<td><p>nothing. Every fit that draws a split refuses them, including selector-based C-TMLE at every setting. See <a class="reference internal" href="#fold-and-outcome-scale-rules">fold and outcome-scale rules</a></p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">targeting_scheme=&quot;pooled&quot;</span></code></p></td>
+<td><p>one targeting regression over the stacked validation rows. The default</p></td>
+<td><p>this is stacked CV-TMLE</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">targeting_scheme=&quot;fold&quot;</span></code></p></td>
+<td><p>one fluctuation fit inside each validation fold</p></td>
+<td><p><strong>yes</strong>. It removes cross-fold coupling through the fluctuation fit. Python <code class="docutils literal notranslate"><span class="pre">zEpid</span></code> 0.9.1 corroborates this construction at two folds</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cv_evaluation=True</span></code></p></td>
+<td><p>fold plug-in evaluation with cross-validated variance</p></td>
+<td><p><strong>yes</strong>. This is fold-evaluated CV-TMLE</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">treatment_probabilities=</span></code></p></td>
+<td><p>the declared design mechanism replaces every fold’s treatment model. Each fold reads the declaration at its own rows, and only the outcome regression is cross-fitted. See <a class="reference internal" href="point-treatment-tmle.html#known-treatment-mechanism"><span class="std std-ref">known treatment mechanism</span></a></p></td>
+<td><p>no. Every CV-TMLE shape above admits it</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Two refusals under <code class="docutils literal notranslate"><span class="pre">cv_evaluation=True</span></code>.</strong> A nonlinear fold aggregate has a fold-varying
+gradient. Until a common targeting score for it is implemented, <code class="docutils literal notranslate"><span class="pre">rr</span></code>, <code class="docutils literal notranslate"><span class="pre">or</span></code>, and MSM coefficients
+are refused rather than given an interval whose reported curve has a nonzero score.</p>
+<p><strong>The repeat rule is median-only.</strong> For draw-specific points <span class="math notranslate nohighlight">\(\hat\psi_r\)</span> and variances
+<span class="math notranslate nohighlight">\(\hat\sigma_r^2\)</span>, <code class="docutils literal notranslate"><span class="pre">cleverly</span></code> reports</p>
+<div class="math notranslate nohighlight">
+\[
+\widetilde\psi = \operatorname{median}_r(\hat\psi_r), \qquad
+\widetilde\sigma^2 = \operatorname{median}_r\left\{
+\hat\sigma_r^2 + (\hat\psi_r - \widetilde\psi)^2
+\right\}.
+\]</div>
+<p>Risk ratios and odds ratios apply both operations on the log scale. This is the median rule in
+Chernozhukov et al. (2018), equation (3.14), and the same calculation used by zEpid’s repeated
+cross-fit TMLE aggregator. zEpid corroborates this reporting layer, but it is not a full-estimator
+comparator. It trains each nuisance on one partition and targets separately inside validation
+partitions. <code class="docutils literal notranslate"><span class="pre">cleverly</span></code> retains its validated complement-trained, stacked pooled update. There is no
+mean option.</p>
+<p>Coordinatewise medians do not preserve identities among several estimands. A repeated
+point-treatment fit therefore refuses joint covariance and post-fit contrasts. It also refuses
+simultaneous bands, because a multiplier construction would use the retained central-draw curve.
+That curve supports marginal diagnostics. The split-adjusted variance above supplies the pointwise
+interval.</p>
+<p><strong>Longitudinal fits combine each derived quantity per draw.</strong> <code class="docutils literal notranslate"><span class="pre">LTMLE</span></code>, <code class="docutils literal notranslate"><span class="pre">SDR</span></code> and <code class="docutils literal notranslate"><span class="pre">IPSI</span></code> accept
+<code class="docutils literal notranslate"><span class="pre">repeats</span></code>. Each draw is the complete single-draw fit at its own split and seed. The longitudinal
+fit forms each derived quantity inside every draw and then applies the median rule to it. So it
+does not need an identity among medians. The table compares the two engines.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>quantity</p></th>
+<th class="head"><p>point treatment, <code class="docutils literal notranslate"><span class="pre">repeats</span></code> above 1</p></th>
+<th class="head"><p>longitudinal, <code class="docutils literal notranslate"><span class="pre">repeats</span></code> above 1</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>reported estimate</p></td>
+<td><p>median rule above</p></td>
+<td><p>median rule above, on each estimate’s inference scale</p></td>
+</tr>
+<tr class="row-odd"><td><p>in-fit contrast</p></td>
+<td><p>median rule on the per-draw contrast</p></td>
+<td><p>median rule on the per-draw contrast</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">contrast()</span></code>, <code class="docutils literal notranslate"><span class="pre">ratio()</span></code></p></td>
+<td><p>refused</p></td>
+<td><p>computed per draw, then the median rule. A <code class="docutils literal notranslate"><span class="pre">transform=</span></code> sets the scale of the rule</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">covariance(names)</span></code></p></td>
+<td><p>refused</p></td>
+<td><p>the matrix rule of equation (3.14) for the selected names</p></td>
+</tr>
+<tr class="row-even"><td><p>simultaneous band</p></td>
+<td><p>refused</p></td>
+<td><p>the median of the per-draw critical values around the split-adjusted estimates</p></td>
+</tr>
+<tr class="row-odd"><td><p>bootstrap</p></td>
+<td><p>runs as a diagnostic</p></td>
+<td><p>refused</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Chernozhukov et al. (2018, pp. C29-C30) state equation (3.14) as a variance-form matrix rule. The
+candidate of draw <span class="math notranslate nohighlight">\(r\)</span> is <span class="math notranslate nohighlight">\(C_r = \hat\Sigma_r + d_r d_r^\top\)</span>, where <span class="math notranslate nohighlight">\(d_r\)</span> is the draw’s
+displacement from the coordinatewise median. The rule takes the candidate with the median operator
+norm. The per-name variance above is its scalar case.</p>
+<p>At an even draw count the package takes the
+mean of the two candidates with the central operator norms. That is a convention, and the mean can
+have a smaller norm than either candidate.</p>
+<p>The justification is the per-draw expansion of each shipped single-draw estimator. Each draw is
+asymptotically linear with the same efficient curve. For a fixed draw count the median lies
+between the smallest and the largest draw, so its remainder is at most the largest per-draw
+remainder. That remainder is <span class="math notranslate nohighlight">\(o_P(n^{-1/2})\)</span>. The displacement term is <span class="math notranslate nohighlight">\(o_P(n^{-1})\)</span>, so it is a
+finite-sample adjustment.</p>
+<p>Corollary 3.3 of the same paper states the analogue for the DML
+estimators. It is not the licence here. The
+<a class="reference internal" href="longitudinal-tmle.html#repeated-fold-draws"><span class="std std-ref">longitudinal reference</span></a> gives the complete rule.</p>
+<p>The point engine keeps its refusals because each one needs a change on the point route that no
+row has made. The longitudinal engine refuses <code class="docutils literal notranslate"><span class="pre">n_bootstrap</span></code> with <code class="docutils literal notranslate"><span class="pre">repeats</span></code> above 1, because no
+registered study measures a bootstrap of the median, and each replicate refits every draw. The
+point engine runs that bootstrap as a diagnostic.</p>
+<section id="missing-outcome-natural-course-mean">
+<h3>Missing-outcome natural-course mean<a class="headerlink" href="#missing-outcome-natural-course-mean" title="Link to this heading">#</a></h3>
+<p>The binary missing-outcome <code class="docutils literal notranslate"><span class="pre">NaturalCourseMean</span></code> supports one stacked CV-TMLE configuration. It
+uses one generated V-fold partition, pooled targeting, and whole-sample evaluation. Set
+<code class="docutils literal notranslate"><span class="pre">stratify_folds=&quot;none&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">repeats=1</span></code>, <code class="docutils literal notranslate"><span class="pre">targeting_scheme=&quot;pooled&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">cv_evaluation=False</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">n_folds</span></code> of 2 or more. One fold is the in-sample estimator, so the fit refuses it. The refusal
+stops that estimate from being reported under the stacked contract and its second-moment covariance
+rule.</p>
+<p><a class="reference internal" href="scope-and-refusals.html#missing-outcome-natural-course-contracts"><span class="std std-ref">Missing-outcome natural-course contracts</span></a>
+lists every refused composition. The paragraphs below give the reasons for the fold refusals.</p>
+<p>The audited sources draw the partition externally. They do not support outcome-adaptive or
+treatment-stratified partitions for this target, and no fit draws one. A supplied plan also
+remains refused until its balance and weighting rules receive a separate audit.</p>
+<p>Each nuisance fit uses a training complement and predicts its held-out rows. The outcome learner
+fits respondents only. The response learner fits the response indicator. The targeting step then
+uses one coefficient across all stacked held-out rows. The point and influence curve use those same
+rows. No treatment mechanism is fitted or read.</p>
+<p>Package-generated folds can differ in size by one row. Levy’s exact finite-sample equality with the
+original fold-evaluated estimator applies to equal-size folds. For fixed <span class="math notranslate nohighlight">\(V\)</span> and bounded fold
+estimates, the weighting difference is <span class="math notranslate nohighlight">\(O(1/n)\)</span>. It is first-order negligible, but it is not zero.</p>
+<p>The original pooled, fold-evaluated construction has published support. It remains a separate
+estimator because its fold plug-in and variance law differ. Bounded-continuous stacked outcomes also
+remain refused until their scale transform has an exact contract. The
+<a class="reference internal" href="../roadmap.html#x53-missing-outcome-cv-tmle-variants"><span class="std std-ref">X53</span></a> part (e) tracks both follow-ups.</p>
+<p>The package refuses fold-specific targeting and repeated-split reporting on the stacked fits.
+Zheng and van der Laan (2010), Theorem 1, give the fold-specific update, and the median over
+splits keeps the asymptotic expansion of each draw. The package implements neither composition.
+<a class="reference internal" href="../roadmap.html#x53-missing-outcome-cv-tmle-variants"><span class="std std-ref">X53</span></a> parts (a) and (b) track them.</p>
+<p>The registered
+<a class="reference internal" href="method-evidence/stacked-missing-outcome-natural-course-cvtmle.html"><span class="std std-doc">stacked missing-outcome natural-course CV-TMLE study</span></a>
+records the repeated-sampling evidence. It also compares the pooled target against the R <code class="docutils literal notranslate"><span class="pre">tmle</span></code>
+2.1.1 population-mean path with the same stitched out-of-fold nuisance predictions.</p>
+<p>A stacked fit can report <code class="docutils literal notranslate"><span class="pre">ey_obs</span></code>, PAR or PAF beside the arm means and contrasts. It solves the
+natural-course fluctuation and the arm-mean fluctuation of this section and the next, on the same
+folds and the same stacked rows. It meets both contracts, so the outcome is binary and the request
+names no ATT or ATC. Every estimate of that fit declares the centered covariance rule, so a
+covariance, a contrast and the default band read one rule.</p>
+<p>The same <code class="docutils literal notranslate"><span class="pre">ey_obs</span></code> therefore reports a second-moment variance alone and a centered variance in a
+joint fit. The point and the curve are the same to the last bit. The two variances satisfy
+<span class="math notranslate nohighlight">\(v_{\mathrm{centered}}=v_{\mathrm{second}}\,n/(n-1)-\bar D^2/(n-1)\)</span>, so their standard errors
+differ by the factor <span class="math notranslate nohighlight">\(\sqrt{n/(n-1)}\)</span> to targeting tolerance.
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_attributable_mar_stack.py::TestTheStackedCovarianceRule</span></code> checks the relation to a
+relative tolerance of <span class="math notranslate nohighlight">\(10^{-12}\)</span>.</p>
+</section>
+<section id="missing-outcome-arm-indexed-means-and-contrasts">
+<h3>Missing-outcome arm-indexed means and contrasts<a class="headerlink" href="#missing-outcome-arm-indexed-means-and-contrasts" title="Link to this heading">#</a></h3>
+<p>Arm-indexed means and contrasts with missing outcomes support one stacked CV-TMLE configuration.
+It uses one generated unstratified V-fold partition, one pooled logistic fluctuation with one
+coefficient for each arm, and whole-sample evaluation. The treatment can have two or more arms.
+A continuous outcome needs a fixed <code class="docutils literal notranslate"><span class="pre">q_bounds</span></code> equal to its known support.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>setting</p></th>
+<th class="head"><p>required value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stratify_folds</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code>, which is the default</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_folds</span></code></p></td>
+<td><p>2 or more</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">repeats</span></code></p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">targeting_scheme</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;pooled&quot;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cv_evaluation</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">split_plan</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">estimands</span></code></p></td>
+<td><p>from <code class="docutils literal notranslate"><span class="pre">ey</span></code>, <code class="docutils literal notranslate"><span class="pre">ey0</span></code>, <code class="docutils literal notranslate"><span class="pre">ey1</span></code>, <code class="docutils literal notranslate"><span class="pre">ate</span></code>, <code class="docutils literal notranslate"><span class="pre">rr</span></code>, and <code class="docutils literal notranslate"><span class="pre">or</span></code>. The default list of a two-arm fit includes <code class="docutils literal notranslate"><span class="pre">att</span></code> and <code class="docutils literal notranslate"><span class="pre">atc</span></code>, so name the estimands</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The fit refuses every other value before fold generation. The reasons follow the natural-course
+section above. The audited sources draw the partition externally. The
+<a class="reference internal" href="#fold-and-outcome-scale-rules">fold and outcome-scale rules</a> found no result for
+treatment-stratified folds, and none for an outcome scale from held-out rows. Those two rules now
+govern every cross-fitted fit, so this contract restates them rather than owning them. The
+fold-evaluated construction, supplied plans, fold targeting, and repeated splits each need their
+own result.</p>
+<p>Unlike the natural-course mean, each arm-indexed estimate declares the centered covariance rule.
+A simultaneous band over the reported estimands is therefore available.
+<a class="reference internal" href="point-treatment-tmle.html#stacked-cv-tmle-for-arm-indexed-targets"><span class="std std-ref">Stacked CV-TMLE for arm-indexed targets</span></a>
+gives the construction, the preflight, and the sources.
+<a class="reference internal" href="scope-and-refusals.html#missing-outcome-arm-indexed-contract"><span class="std std-ref">Missing-outcome arm-indexed contract</span></a>
+lists every refusal in its order. The registered
+<a class="reference internal" href="method-evidence/stacked-arm-indexed-missing-outcome-cvtmle.html"><span class="std std-doc">stacked arm-indexed missing-outcome CV-TMLE study</span></a>
+records the evidence.</p>
+</section>
+</section>
+<section id="fold-and-outcome-scale-rules">
+<h2>Fold and outcome-scale rules<a class="headerlink" href="#fold-and-outcome-scale-rules" title="Link to this heading">#</a></h2>
+<p>A cross-fitted fit makes two choices before it fits a nuisance. It chooses how to split the rows.
+For a continuous outcome it also chooses the scale the outcome regression works on.</p>
+<p>A source audit begun on 2026-09-18 compared the shipped estimators with published results. Rafi
+(2023) and Lu et al. (2025) give results with treatment-stratified folds under randomized designs.
+Neither result establishes inference with treatment- or outcome-stratified folds for the shipped
+observational TMLE/LTMLE fits. The audit found no reviewed result for a scale taken from the
+observed sample.
+This section records the sources and states the rules the package ships because of them.</p>
+<p>The audit establishes no bias and no invalid coverage. It records what the sources do not cover.</p>
+<section id="what-the-sources-cover">
+<h3>What the sources cover<a class="headerlink" href="#what-the-sources-cover" title="Link to this heading">#</a></h3>
+<p>Each row names a source, the passage this project read, and what that passage settles. The line
+locators in the <em>verdict</em> column refer to the audit commit <code class="docutils literal notranslate"><span class="pre">4811661</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>source</p></th>
+<th class="head"><p>locator</p></th>
+<th class="head"><p>verdict</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Zheng and van der Laan (2011), Working Paper 273</p></td>
+<td><p>Theorem 1, page 7, and Theorem 2, pages 14-15: “Bn is uniformly distributed over a finite support”</p></td>
+<td><p>no stratification wording, and no split that depends on treatment or outcome values</p></td>
+</tr>
+<tr class="row-odd"><td><p>Levy (2018)</p></td>
+<td><p>Section 1, page 2: a “random split of 1, .., n”</p></td>
+<td><p>no stratification wording</p></td>
+</tr>
+<tr class="row-even"><td><p>Chernozhukov et al. (2018), arXiv:1608.00060v7</p></td>
+<td><p>Definitions 3.1 and 3.2, pages 23-24: “Take a K-fold random partition” with folds of size <span class="math notranslate nohighlight">\(N/K\)</span></p></td>
+<td><p>no stratification wording. A result for DML scores, and not for TMLE</p></td>
+</tr>
+<tr class="row-odd"><td><p>Rafi (2023), arXiv:2305.08340v1</p></td>
+<td><p>Assumption 4.2, page 20, splits each treatment-by-covariate-stratum cell; Theorem 4.1, page 21, uses those folds</p></td>
+<td><p>covers cross-fitted AIPW under covariate-adaptive randomization, with target proportions set by design. It does not establish the shipped observational TMLE/LTMLE fits or outcome-stratified folds</p></td>
+</tr>
+<tr class="row-even"><td><p>Lu, Shi, Liu and Ding (2025), arXiv:2508.15664v1</p></td>
+<td><p>Section 3.1, Examples 5-6 and Propositions 2-3; Section 5.4, Proposition 8</p></td>
+<td><p>splits observed treatment groups into two folds under complete randomization, and treatment-by-stratum cells under stratified randomization. Proposition 8 gives a design-based variance result for the adjusted finite-population ATE. It does not establish the shipped observational TMLE/LTMLE fits, outcome-stratified folds, or ordinary EIF variance</p></td>
+</tr>
+<tr class="row-odd"><td><p>Gruber and van der Laan (2010), Working Paper 265</p></td>
+<td><p>Section 3, PDF page 9; Section 4, PDF pages 13-14</p></td>
+<td><p>data-derived bounds as a practice, with no derivation and no cross-fitting split</p></td>
+</tr>
+<tr class="row-even"><td><p>Gruber and van der Laan (2012)</p></td>
+<td><p>Section 3.2, page 16</p></td>
+<td><p>warns about observed-range bounds under missing outcomes. No cross-fitting split</p></td>
+</tr>
+<tr class="row-odd"><td><p>Smith et al. (2025)</p></td>
+<td><p>Sections 2.1 and 6</p></td>
+<td><p>describes sample-range scaling. It studies binary outcomes only, and it calls for continuous-outcome research</p></td>
+</tr>
+<tr class="row-even"><td><p>Polley (2010)</p></td>
+<td><p>Section 1.1.2, PDF page 16 (printed page 4), and Section 2.2, Theorem 1, PDF pages 24-25 (printed pages 12-13)</p></td>
+<td><p>the Super Learner oracle result uses folds independent of its learning sample</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ju et al. (2019), read in the 2017 author preprint</p></td>
+<td><p>Algorithm 1, PDF page 6; Section 5.5, PDF pages 10-11</p></td>
+<td><p>selects by cross-validated loss. It defines no treatment or outcome strata, and it does not describe the shipped inner selection-training folds</p></td>
+</tr>
+<tr class="row-even"><td><p>Benkeser, Cai and van der Laan (2020)</p></td>
+<td><p>Section 3.1 and Appendix D</p></td>
+<td><p>uses random near-balanced folds for variance estimation, and sketches CV-C-TMLE. Neither passage covers the shipped nested selection split, which the package draws inside each selection fold’s training rows</p></td>
+</tr>
+<tr class="row-odd"><td><p>Díaz, Williams, Hoffman and Schenck (2023)</p></td>
+<td><p>Section 5.2, journal pages 852 and 853, and Theorem 3, page 853</p></td>
+<td><p>defines a random near-balanced row partition for a longitudinal TMLE, and one pooled all-row fluctuation per node after untargeted fold regressions. The shipped cross-fitted longitudinal fit follows both. The authors’ <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> 1.5.4 fits a training-fold fluctuation instead</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Rafi (2023) splits treatment-by-covariate-stratum cells for randomized AIPW. Lu et al. (2025) split
+observed treatment groups under complete randomization and treatment-by-stratum cells under
+stratified randomization. Lu et al. use design-based variance, not the package’s ordinary EIF
+variance. No reviewed result covers treatment- or outcome-stratified folds for the shipped
+observational TMLE/LTMLE fits.
+<a class="reference internal" href="../references.html"><span class="std std-doc">References</span></a> gives each entry in full.</p>
+</section>
+<section id="what-the-probes-measured">
+<h3>What the probes measured<a class="headerlink" href="#what-the-probes-measured" title="Link to this heading">#</a></h3>
+<p>Three probes measured the two rules. Each fits a complete-outcome ATE with ten folds and a
+logistic treatment learner. They measure sensitivity. They do not measure coverage.</p>
+<p>The fold-strata probe ran at commit <code class="docutils literal notranslate"><span class="pre">1cf6628</span></code>. The first two probes ran again after the
+<code class="docutils literal notranslate"><span class="pre">make_nonlinear_ate</span></code> propensity was bounded to [0.05, 0.95]. The script
+<code class="docutils literal notranslate"><span class="pre">reviews/notebook-review/probes/cv-tmle-scale/probe.py</span></code> gives their setup, with fold seed 0. It
+bypasses the two refusals that this section states, so that it can fit what they refuse.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>probe</p></th>
+<th class="head"><p>setup</p></th>
+<th class="head"><p>result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>held-out scale</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">make_nonlinear_ate(n=400,</span> <span class="pre">seed=11)</span></code>, <code class="docutils literal notranslate"><span class="pre">LinearRegression</span></code>, treatment strata; one outcome raised by five times the range</p></td>
+<td><p>the scale moves from (-3.37, 10.39) to (-9.11, 73.49). In one validation fold, a <code class="docutils literal notranslate"><span class="pre">LinearRegression</span></code> trained with that row removed by hand moves its mean scaled validation prediction from 0.433 to 0.142</p></td>
+</tr>
+<tr class="row-odd"><td><p>scale only</p></td>
+<td><p>the unmodified draw and the same folds; the scale fixed at the moved-row range against <code class="docutils literal notranslate"><span class="pre">q_bounds=None</span></code></p></td>
+<td><p>the ATE moves by -3.0e-4 (0.0017 SE) with <code class="docutils literal notranslate"><span class="pre">LinearRegression</span></code>, and by +4.0e-4 (0.0026 SE) with a random forest of 50 trees and <code class="docutils literal notranslate"><span class="pre">min_samples_leaf=5</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>fold strata</p></td>
+<td><p>one <code class="docutils literal notranslate"><span class="pre">make_linear_ate(n,</span> <span class="pre">seed=5)</span></code> draw at each size, 25 fold seeds, treatment strata against unstratified folds through a probe subclass</p></td>
+<td><p>the standard deviation of the paired difference is 0.114 SE at n = 300 and 0.077 SE at n = 1200. The mean differences are -0.0035 and 0.0003 in outcome units, against Monte Carlo standard errors of 0.0027 and 0.0009, so both lie within two Monte Carlo standard errors of zero</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The first probe shows that a held-out outcome reaches a training fit through the scale. The second
+shows that the effect on one point estimate is small at this law. The third finds no fold-policy
+difference this design can resolve.</p>
+<p>The registered stacked study now carries the same comparison at a declared budget. Its
+<a class="reference internal" href="method-evidence/stacked-point-treatment-cv-tmle.html"><span class="std std-doc">fold-policy diagnostics</span></a> run three outer-split
+policies on one binary law and one set of draws. Coverage is 0.9450 unstratified, 0.9500 under
+treatment strata and 0.9475 under treatment-by-outcome strata. Each paired difference from the
+unstratified arm straddles zero. The three cells report and gate nothing, because a difference
+inside its own interval is equally consistent with both policies being right and with both being
+wrong in the same direction.</p>
+</section>
+<section id="the-rules-the-package-ships">
+<h3>The rules the package ships<a class="headerlink" href="#the-rules-the-package-ships" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>surface</p></th>
+<th class="head"><p>rule</p></th>
+<th class="head"><p>where the fit applies it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>point-treatment and DR-TMLE outer folds</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">random_partition</span></code> draws them from the row count, the cluster labels and a seed. The draw reads no treatment, outcome or covariate</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">random_partition</span></code>, reached through <code class="docutils literal notranslate"><span class="pre">make_folds</span></code> from <code class="docutils literal notranslate"><span class="pre">TMLE._folds</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>declared fold strata</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code> is the default, and it is the only policy a fit draws a split under. <code class="docutils literal notranslate"><span class="pre">&quot;treatment&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;treatment+outcome&quot;</span></code> are refused whenever the fit draws a split</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fold_strata_refusal</span></code>, called by <code class="docutils literal notranslate"><span class="pre">CrossFitting</span></code>, <code class="docutils literal notranslate"><span class="pre">TMLEMethod</span></code>, and the engine, and again at fit time by <code class="docutils literal notranslate"><span class="pre">TMLE._cross_fit_policy_reason</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>selector-based C-TMLE selection and nested folds</p></td>
+<td><p>the same unstratified draw, from the repeat’s own seed. The strata refusal applies at every <code class="docutils literal notranslate"><span class="pre">cross_fit</span></code> setting, because these strategies draw the folds without cross-fitting. OAT draws none of them</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CTMLE._selection_partition</span></code>, <code class="docutils literal notranslate"><span class="pre">CTMLE._nested_partition</span></code>, <code class="docutils literal notranslate"><span class="pre">CollaborativeTMLEMethod</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>longitudinal folds</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">random_partition</span></code> draws them, and <code class="docutils literal notranslate"><span class="pre">Folds.origin</span></code> records the draw. There are no first-node treatment strata</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LTMLE._folds</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Super Learner inner folds</p></td>
+<td><p>retained, and stratified on the learner’s classification target inside the outer training rows</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SuperLearner</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>outcome scale under cross-fitting</p></td>
+<td><p>a declared <code class="docutils literal notranslate"><span class="pre">q_bounds</span></code>. A cross-fitted continuous outcome with <code class="docutils literal notranslate"><span class="pre">q_bounds=None</span></code> is refused before nuisance fitting</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TMLE._refuse_unbounded_cross_fitted_scale</span></code>, <code class="docutils literal notranslate"><span class="pre">LTMLE._refuse_unbounded_cross_fitted_scale</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">q_bounds</span></code> itself</p></td>
+<td><p>the caller’s known support, declared in advance. The package checks only that the interval holds the observed outcomes. No package or study code derives it from a realized sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cleverly.utils.bounds</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>supplied outer plans</p></td>
+<td><p>accepted only with a package generator record. The fit draws each repeat again and compares the labels</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SplitPlan.verify</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>one fold with cross-fitting</p></td>
+<td><p>refused at construction, and again at fit time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">_cross_fit_policy_refusal</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>clusters</p></td>
+<td><p>a grouped whole-cluster draw for point-treatment TMLE, DR-TMLE and longitudinal TMLE. <code class="docutils literal notranslate"><span class="pre">LTMLE.fit</span></code> checks the drawn split before any learner. C-TMLE refuses <code class="docutils literal notranslate"><span class="pre">id=</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">random_partition(cluster=...)</span></code>, <code class="docutils literal notranslate"><span class="pre">check_integrity</span></code> in <code class="docutils literal notranslate"><span class="pre">LTMLE.fit</span></code>, <code class="docutils literal notranslate"><span class="pre">CTMLE._resolve_estimands_for_data</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>arm and class support</p></td>
+<td><p>checked on the realized draw, before the first learner</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TMLE._preflight_training_support</span></code>, <code class="docutils literal notranslate"><span class="pre">CTMLE._preflight_selection_folds</span></code>, <code class="docutils literal notranslate"><span class="pre">preflight_mechanism_support</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Stratification used to buy arm support, and <code class="docutils literal notranslate"><span class="pre">resolve_n_folds</span></code> capped the fold count to keep it. A
+split that must not read the treatment cannot buy it. The package therefore checks the property on
+the realized draw instead. No refusal raised after a draw names a redraw, a new seed or a different
+fold count. A fold count that happens to fit was chosen by reading the values the split must not
+read.</p>
+</section>
+<section id="the-refusals-a-caller-can-meet">
+<h3>The refusals a caller can meet<a class="headerlink" href="#the-refusals-a-caller-can-meet" title="Link to this heading">#</a></h3>
+<p>Each row gives the shipped remedy in the message’s own words.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>what you declare</p></th>
+<th class="head"><p>exception</p></th>
+<th class="head"><p>the remedy the message names</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stratify_by=&quot;treatment&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;treatment+outcome&quot;</span></code> with cross-fitting</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MethodConfigurationError</span></code> from <code class="docutils literal notranslate"><span class="pre">CrossFitting</span></code> and <code class="docutils literal notranslate"><span class="pre">TMLEMethod</span></code>, <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> from the engine</p></td>
+<td><p>“Set stratify_folds=’none’ (CrossFitting(stratify_by=’none’)), which is the default. Otherwise fit in sample with cross_fit=False on the engine (CrossFitting(enabled=False)), which draws no split for a policy to apply to.” <code class="docutils literal notranslate"><span class="pre">CrossFitting</span></code> and <code class="docutils literal notranslate"><span class="pre">TMLEMethod</span></code> add the learned-rule clause below. On a learned-rule fit, the engine omits the second sentence</p></td>
+</tr>
+<tr class="row-odd"><td><p>the same policy on selector-based C-TMLE, at any <code class="docutils literal notranslate"><span class="pre">cross_fit</span></code> setting</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MethodConfigurationError</span></code>, or <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> from the engine</p></td>
+<td><p>the same first sentence, then “A collaborative fit draws those folds whether or not cross_fit is set, so cross_fit=False does not make this policy available.”</p></td>
+</tr>
+<tr class="row-even"><td><p>a copied or modified estimator carrying a refused policy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code>, a subclass of <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>, before any learner of a fit or a refit. A result that holds such an estimator reads <code class="docutils literal notranslate"><span class="pre">refit_nuisances</span></code> false, with the code <code class="docutils literal notranslate"><span class="pre">point_replay_refit_configuration</span></code></p></td>
+<td><p>the reason above, then “This fit was configured under a fold policy this version refuses, which a copied or modified estimator can still carry”</p></td>
+</tr>
+<tr class="row-odd"><td><p>cross-fitting with fewer than two folds</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MethodConfigurationError</span></code>, or <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> from the engine</p></td>
+<td><p>“Set n_folds to at least 2, or fit in sample with CrossFitting(enabled=False)”. <code class="docutils literal notranslate"><span class="pre">CrossFitting</span></code> and <code class="docutils literal notranslate"><span class="pre">TMLEMethod</span></code> add the learned-rule clause below</p></td>
+</tr>
+<tr class="row-even"><td><p>a cross-fitted continuous outcome with <code class="docutils literal notranslate"><span class="pre">q_bounds=None</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code> before any learner of a fit or a refit. A copied or modified <code class="docutils literal notranslate"><span class="pre">TMLE</span></code> or <code class="docutils literal notranslate"><span class="pre">DRTMLE</span></code> estimator on that scale meets the same refusal at its refit</p></td>
+<td><p>“Declare the known outcome support (Targeting(q_bounds=(lower, upper))). Without a known finite support, fit in sample with cross_fit=False on the engine (CrossFitting(enabled=False))”</p></td>
+</tr>
+<tr class="row-odd"><td><p>a cross-fitted shift, incremental, regime, MSM, or controlled-direct-effect fit with <code class="docutils literal notranslate"><span class="pre">delta=</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code> before the first learner</p></td>
+<td><p>“To estimate them, fit in sample with cross_fit=False on the engine (CrossFitting(enabled=False))”. The message names the target family and X53, which holds the missing result. See <a class="reference internal" href="../roadmap.html#x53-missing-outcome-cv-tmle-variants"><span class="std std-ref">X53</span></a> part (d). <code class="docutils literal notranslate"><span class="pre">TMLE</span></code> refuses a continuous-dose MSM with <code class="docutils literal notranslate"><span class="pre">delta=</span></code> before this refusal, at every <code class="docutils literal notranslate"><span class="pre">cross_fit</span></code> setting. That message cites <a class="reference internal" href="../roadmap.html#x10-continuous-dose-msm-with-a-second-mechanism"><span class="std std-ref">X10</span></a> and names no in-sample fit</p></td>
+</tr>
+<tr class="row-even"><td><p>a cross-fitted longitudinal continuous outcome with <code class="docutils literal notranslate"><span class="pre">q_bounds=None</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LongitudinalError</span></code></p></td>
+<td><p>“Declare the known outcome support (Targeting(q_bounds=(lower, upper))), or fit in sample (CrossFitting(enabled=False), or n_folds=1 on the engine).”</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">id=</span></code> on a collaborative fit</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code></p></td>
+<td><p>“Drop id= from fit (PointTreatment(cluster=None)), or use the ordinary TMLE (TMLE, or TMLEMethod), which has a clustered result.”</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cv_evaluation=True</span></code> or <code class="docutils literal notranslate"><span class="pre">targeting_scheme=&quot;fold&quot;</span></code> with <code class="docutils literal notranslate"><span class="pre">id=</span></code>, and a validation fold that holds 1 cluster</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code> before any learner</p></td>
+<td><p>“Request at most {J // 2} folds (CrossFitting(n_folds=…)), or use the stacked report (cv_evaluation=False, CrossFitting(fold_evaluation=False)).” Under fold targeting the second remedy reads “one pooled fluctuation (targeting_scheme=”pooled”)”. The message names the setting, the cluster count, the fold count and the fold. Each fold’s variance compares cluster totals inside the fold</p></td>
+</tr>
+<tr class="row-odd"><td><p>a <code class="docutils literal notranslate"><span class="pre">split_plan=</span></code> with no generator record</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MethodConfigurationError</span></code> at construction, <code class="docutils literal notranslate"><span class="pre">DataError</span></code> at fit time</p></td>
+<td><p>“Pass result.split_plan from a fit with unstratified folds (stratify_by=’none’), or build the plan with SplitPlan.from_folds over random_partition draws”</p></td>
+</tr>
+<tr class="row-even"><td><p>a <code class="docutils literal notranslate"><span class="pre">split_plan=</span></code> whose labels the record does not draw</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DataError</span></code> before the first learner</p></td>
+<td><p>“A fit accepts only the labels the recorded fold count and seed draw, because other labels could have been chosen by reading the outcome”. The message names the repeat and the number of differing rows</p></td>
+</tr>
+<tr class="row-odd"><td><p>a treatment arm held by fewer than two independent units</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DataError</span></code> before the first learner</p></td>
+<td><p>“A split moves whole rows, so every partition leaves some training complement without that arm and no fold count or seed can fit the treatment mechanism; fit in sample with cross_fit=False on the engine (CrossFitting(enabled=False))”. Under <code class="docutils literal notranslate"><span class="pre">id=</span></code> the message says “clusters” in place of “rows”</p></td>
+</tr>
+<tr class="row-even"><td><p>an outcome class held by fewer than two independent units</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DataError</span></code> before the first learner</p></td>
+<td><p>“A split moves whole rows, so every partition leaves some training complement without that class and no fold count or seed can fit the outcome regression; collect more observations with outcome 1”. Under <code class="docutils literal notranslate"><span class="pre">id=</span></code> the message says “clusters” in place of “rows”</p></td>
+</tr>
+<tr class="row-odd"><td><p>a drawn split whose training complement lacks an arm, a row with an observed outcome, an observed outcome class, or two rows of a Super Learner class</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DataError</span></code> before the first learner</p></td>
+<td><p>“The split is drawn from the seed alone and reads no treatment or outcome, so trying fold counts or seeds until one fits would choose the partition by the values it must not read. Either fit in sample with cross_fit=False on the engine (CrossFitting(enabled=False)), or collect more observations at the rare level.”</p></td>
+</tr>
+<tr class="row-even"><td><p>a drawn longitudinal split that leaves a node level or a regimen unsupported</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LongitudinalError</span></code> before the first learner</p></td>
+<td><p>“The split reads no treatment, outcome or covariate, so trying fold counts or seeds until one fits would choose the partition by the values it must not read. Fit in sample (CrossFitting(enabled=False), or n_folds=1 on the engine), or collect more observations at the rare level.” The tail changes with the shortfall</p></td>
+</tr>
+<tr class="row-odd"><td><p>a generated-outcome refutation on a fit that declares <code class="docutils literal notranslate"><span class="pre">q_bounds</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code> before any refit</p></td>
+<td><p>“Leave q_bounds=None on the fit you refute (Targeting(q_bounds=None)). A cross-fitted continuous fit has to declare them, so refute a continuous outcome on a fit with cross_fit=False (CrossFitting(enabled=False))”</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">learned_rule=</span></code> with <code class="docutils literal notranslate"><span class="pre">cross_fit=False</span></code>, <code class="docutils literal notranslate"><span class="pre">cv_evaluation=False</span></code>, <code class="docutils literal notranslate"><span class="pre">targeting_scheme=&quot;fold&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">repeats</span></code> above 1, or <code class="docutils literal notranslate"><span class="pre">n_bootstrap</span></code> above 0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code> before any learner</p></td>
+<td><p>“To estimate the learned-rule value, fit it with cross_fit=True, cv_evaluation=True on the engine, or CrossFitting(enabled=True, fold_evaluation=True) on the method, with n_folds of at least 2, repeats=1, targeting_scheme=’pooled’ and n_bootstrap=0 (Inference(n_bootstrap=0) on the method)”. The message names <a class="reference internal" href="../roadmap.html#x11-learned-policy-follow-ups"><span class="std std-ref">X11</span></a> part (a), (e), (h) or (i), or <a class="reference internal" href="../roadmap.html#f27-learned-policy-value-outside-the-published-conditions"><span class="std std-ref">F27</span></a>. A data declaration that no setting repairs refuses first</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TMLE(learned_rule=...)</span></code> with fewer than two folds, or with <code class="docutils literal notranslate"><span class="pre">repeats</span></code> above 1 and <code class="docutils literal notranslate"><span class="pre">cross_fit=False</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code> at construction</p></td>
+<td><p>the same sentence as the row above, with X11 (a). The engine raises it before the shared sentence, so it names no in-sample fit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CrossFitting(n_folds=1)</span></code>, <code class="docutils literal notranslate"><span class="pre">CrossFitting(enabled=False,</span> <span class="pre">repeats=2)</span></code>, or a stratified <code class="docutils literal notranslate"><span class="pre">CrossFitting</span></code>, for any estimand</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MethodConfigurationError</span></code> at construction, before the estimand is known</p></td>
+<td><p>the shared sentence, which offers an in-sample fit to other estimands, and then the learned-rule clause: “LearnedRuleValue has no in-sample fit (X11 (a) in docs/roadmap.md), so for it use CrossFitting(enabled=True, fold_evaluation=True) with n_folds of at least 2.”</p></td>
+</tr>
+<tr class="row-odd"><td><p>a learned-rule fit whose treatment arm is held by fewer than two units, or whose drawn split leaves a training complement short</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DataError</span></code> before the first learner</p></td>
+<td><p>“fit the learned-rule value on a larger sample, because it has no in-sample fit (X11 (a) in docs/roadmap.md)”. After a drawn split, the message reads “Either fit the learned-rule value on a larger sample, because it has no in-sample fit (X11 (a) in docs/roadmap.md), or collect more observations at the rare level.”</p></td>
+</tr>
+<tr class="row-even"><td><p>a cross-fitted learned-rule fit of a continuous outcome with <code class="docutils literal notranslate"><span class="pre">q_bounds=None</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code> before any learner</p></td>
+<td><p>“Declare the known outcome support (Targeting(q_bounds=(lower, upper))).”</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">CrossFitting(n_folds=1)</span></code> is not the in-sample spelling. That declaration keeps <code class="docutils literal notranslate"><span class="pre">enabled=True</span></code>, so
+it is refused at construction. Write <code class="docutils literal notranslate"><span class="pre">CrossFitting(enabled=False)</span></code>, which the engine receives as
+<code class="docutils literal notranslate"><span class="pre">n_folds=1</span></code>.</p>
+<p>Four refusals name this page in the message, as
+<code class="docutils literal notranslate"><span class="pre">docs/technical-reference/cv-tmle.md,</span> <span class="pre">fold</span> <span class="pre">and</span> <span class="pre">outcome-scale</span> <span class="pre">rules</span></code>. They are the fold-policy
+refusal, the general point-treatment outcome-scale refusal, the arm-indexed contract’s own
+outcome-scale refusal, and the longitudinal outcome-scale refusal. A reader who meets one in a
+traceback can find the reason from the message alone.</p>
+</section>
+<section id="grouped-folds">
+<h3>Grouped folds<a class="headerlink" href="#grouped-folds" title="Link to this heading">#</a></h3>
+<p>A declared <code class="docutils literal notranslate"><span class="pre">id=</span></code> makes the cluster the independent unit. <code class="docutils literal notranslate"><span class="pre">random_partition</span></code> then permutes the
+distinct cluster labels and cuts the permutation into near-equal parts, so every row of a cluster
+lands in one fold. The number of clusters in two folds differs by at most one. The draw reads the
+cluster labels and the seed, and it reads nothing else. This is the split
+<code class="docutils literal notranslate"><span class="pre">GroupKFold(shuffle=True)</span></code> makes in scikit-learn 1.6 and later. The package owns the generator, so
+the assignment does not change with the installed scikit-learn.</p>
+<p>A second audit read the cluster-level sources against that composition. The table gives each
+source, the passage read, and what it settles. Each row names the version whose section numbers
+the audit used.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>source</p></th>
+<th class="head"><p>locator</p></th>
+<th class="head"><p>verdict</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Wang, Park, Small and Li (2024)</p></td>
+<td><p>Section 4.2 and Theorem 4(b), read in the NIHMS author manuscript of the published article</p></td>
+<td><p>a random, roughly equal partition of the clusters, with a cross-fitted result under it. The estimator is AIPW-type with a cluster-level treatment, and not a TMLE with a row-level treatment. Remark 5 defers treatment-balanced folds to Rafi (2023)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Chiang, Kato, Ma and Sasaki (2022)</p></td>
+<td><p>Sections 3.1.2 and 3.2, Algorithm 1, Assumptions 1 and 3(i), and Theorem 1, read in the Taylor and Francis online-first PDF</p></td>
+<td><p>a random, equal, data-independent partition of the cluster indices, for two-way clustering and linear Neyman-orthogonal DML scores. No stratification, no TMLE, and no one-way theorem. The online-first pages do not match the issue pages, so this project cites the sections and not the pages</p></td>
+</tr>
+<tr class="row-even"><td><p>Park and Kang, arXiv:2110.07740</p></td>
+<td><p>Section 3.3 and Supplement A.1, Theorem A.1 with condition (M1)’, read in v3</p></td>
+<td><p>an AIPW or DML estimator under a random two-fold cluster split, with independent clusters of bounded size. It weights cluster averages, which equals row weighting only at equal cluster sizes. Not a TMLE, and unrefereed</p></td>
+</tr>
+<tr class="row-odd"><td><p>Karim (2026), arXiv:2606.30918</p></td>
+<td><p>Section 3.3, condition (C2), and Theorems 1 and 2, read in the v2 main text</p></td>
+<td><p>the closest estimator: a row-level TMLE with a pooled fluctuation. Its design has sampling strata rather than treatment strata, and (C2) excludes treatment strata. Unrefereed, and this project did not read the web appendix that holds the proofs</p></td>
+</tr>
+<tr class="row-even"><td><p>Benitez et al. (2023)</p></td>
+<td><p>Section 3.2.1, read in the NIHMS author manuscript</p></td>
+<td><p>supports the cluster-sum aggregation for a row-weighted estimand, and states that sample splitting “must respect the cluster as the independent unit”. It gives no fold law and no theorem. Its Section 3.1.2 aggregates to the cluster level first, for a cluster-level estimand</p></td>
+</tr>
+<tr class="row-odd"><td><p>Balzer, Zheng, van der Laan and Petersen (2019)</p></td>
+<td><p>Section 3.1, Equation (9), and Section 4.2, Equations (20) and (21), read in the NIHMS author manuscript</p></td>
+<td><p>a cluster-level exposure and a cluster-level estimand. No cross-fitting, and no split law</p></td>
+</tr>
+<tr class="row-even"><td><p>Balzer, van der Laan and Petersen (2016)</p></td>
+<td><p>Sections 3.1, 4.1, 5.1 and 6, read in the NIHMS author manuscript</p></td>
+<td><p>selection by cross-validation over independent units, where a row is a cluster, in a randomized trial with a fixed GLM library. No post-selection theorem, and no row-level C-TMLE</p></td>
+</tr>
+<tr class="row-odd"><td><p>Balzer et al. (2023)</p></td>
+<td><p>Sections 3.2 and 3.3</p></td>
+<td><p>a two-stage cluster-level estimator. No cross-fitting</p></td>
+</tr>
+<tr class="row-even"><td><p>Nugent et al. (2024)</p></td>
+<td><p>Sections 2.1.3, 2.2 and 3</p></td>
+<td><p>no cross-fitting. Section 2.2 gives a <span class="math notranslate nohighlight">\(t\)</span> reference below 40 clusters</p></td>
+</tr>
+<tr class="row-odd"><td><p>Schnitzer, van der Laan, Moodie and Platt (2014)</p></td>
+<td><p>Section 3.4.1, read in the arXiv reprint</p></td>
+<td><p>a clustered longitudinal TMLE with a sandwich variance and no splitting. No theorem, and no cross-fitting</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>No source covers treatment-stratified grouped folds for an observational estimator, and the
+package refuses them. Cross-fitted longitudinal TMLE with whole-cluster folds qualifies as a
+natural extension of Díaz, Williams, Hoffman and Schenck (2023), Theorem 3, with the cluster as
+the iid unit. The package ships it, and
+<a class="reference internal" href="longitudinal-tmle.html#clusters"><span class="std std-ref">longitudinal clusters</span></a> states the step.</p>
+<p><strong>What supports the grouped split, and what does not.</strong> One reviewed source covers the <em>partition</em>
+and nothing more. Wang, Park, Small and Li (2024) partition the clusters at random into parts of
+roughly equal size, and they prove a cross-fitted result under that partition. Their estimator is
+AIPW-type with a cluster-level treatment. The source supports the split law. It does not prove this
+package’s estimator.</p>
+<p>The rest is this package’s own estimating-equation argument. It treats clusters as the independent
+units, and it needs four conditions.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>condition</p></th>
+<th class="head"><p>what it asks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>independent clusters</p></td>
+<td><p>one cluster’s rows carry no information about another cluster’s rows</p></td>
+</tr>
+<tr class="row-odd"><td><p>a bounded random cluster size</p></td>
+<td><p>the cluster size is a random attribute of the cluster with bounded support, as Assumption 1(b) of Wang, Park, Small and Li (2024) states. Sizes and weight masses may differ</p></td>
+</tr>
+<tr class="row-even"><td><p>no interference</p></td>
+<td><p>one cluster’s treatment does not change another cluster’s outcome</p></td>
+</tr>
+<tr class="row-odd"><td><p>remainder rates</p></td>
+<td><p>the product rate on the two nuisances holds at the cluster level, as it does at the row level for iid data</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>With clusters in place of rows, the argument is Zheng and van der Laan (2011), Theorem 2. The
+point estimate is a row mean, a ratio of the mean cluster total to the mean cluster size. Its
+curve, summed within each cluster, is the delta-method curve of that ratio
+(<a class="reference internal" href="inference.html#unequal-cluster-sizes"><span class="std std-ref">unequal cluster sizes</span></a>).</p>
+<p>Wang et al. (2024), Section 4.2 and Theorem 4(b), prove a cross-fitted result under a random partition of the clusters, for an
+AIPW-type estimator. The registered
+<a class="reference internal" href="method-evidence/clustered-point-treatment-cv-tmle.html"><span class="std std-doc">clustered point-treatment CV-TMLE study</span></a>
+covers equal sizes. No source read here proves this package’s TMLE under clustering.</p>
+<p>A fold-evaluated fit, <code class="docutils literal notranslate"><span class="pre">cv_evaluation=True</span></code>, needs 2 clusters in every validation fold. Its
+variance takes the centered variance of the cluster totals inside each fold
+(<a class="reference internal" href="#the-algorithm-as-implemented">the algorithm as implemented</a>).</p>
+<p>Below 40 clusters with positive weight mass, intervals use a Student <span class="math notranslate nohighlight">\(t\)</span> reference. The table gives
+what each source recommends. <span class="math notranslate nohighlight">\(J\)</span> is the cluster count, which Nugent et al. write as <span class="math notranslate nohighlight">\(N\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>source</p></th>
+<th class="head"><p>locator</p></th>
+<th class="head"><p>recommendation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Nugent et al. (2024)</p></td>
+<td><p>Section 2.2, last paragraph, citing Hayes and Moulton (2009)</p></td>
+<td><p>a <span class="math notranslate nohighlight">\(t\)</span> reference with <span class="math notranslate nohighlight">\(J - 2\)</span> degrees of freedom below 40 clusters</p></td>
+</tr>
+<tr class="row-odd"><td><p>Benitez et al. (2023)</p></td>
+<td><p>Section 3.1.2, paragraph on inference, and Section 3.2.1, last paragraph</p></td>
+<td><p>a <span class="math notranslate nohighlight">\(t\)</span> reference with <span class="math notranslate nohighlight">\(J - 2\)</span> degrees of freedom at every cluster count, as a finite-sample approximation</p></td>
+</tr>
+<tr class="row-even"><td><p>Wang et al. (2024)</p></td>
+<td><p>Remark 3, Section 4.2, after Theorem 4</p></td>
+<td><p>parsimonious parametric nuisance models at about 20 clusters, and machine learning at about 100</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The package follows Nugent et al. From 10 to 39 positive-mass clusters, in the fit or in the
+stratum an estimate reads, each estimate uses <span class="math notranslate nohighlight">\(t\)</span> with <span class="math notranslate nohighlight">\(J-2\)</span> degrees of freedom. Below 10 such
+clusters the fit takes the <code class="docutils literal notranslate"><span class="pre">&quot;few_cluster_plugin&quot;</span></code> status, in sample or cross-fitted, because no
+registered study measures an interval there. An in-sample <code class="docutils literal notranslate"><span class="pre">LTMLE</span></code> fit
+with <code class="docutils literal notranslate"><span class="pre">id=</span></code> follows the same rules. The registered few-cluster evidence uses parametric nuisance
+learners only. <a class="reference internal" href="inference.html#clusters"><span class="std std-ref">Clusters</span></a> gives the rules, and
+<a class="reference internal" href="../roadmap.html#x54-small-sample-evidence-for-clustered-intervals-and-boundary-nodes"><span class="std std-ref">X54</span></a> holds the measurements at 4 to 9 clusters, and
+<a class="reference internal" href="../roadmap.html#f28-finite-sample-limits-of-clustered-intervals"><span class="std std-ref">F28</span></a> keeps fits below 4.</p>
+</section>
+<section id="the-super-learner-inner-split">
+<h3>The Super Learner inner split<a class="headerlink" href="#the-super-learner-inner-split" title="Link to this heading">#</a></h3>
+<p>The Super Learner keeps its inner split, and that split stratifies on the learner’s classification
+target. The inner folds see only the rows of one outer training complement. With an outer split
+that reads no outcome, the inner assignment reads no outer-held-out outcome. The C-TMLE selection
+folds cross the outer split, which <a class="reference internal" href="../roadmap.html#f18-selector-path-c-tmle-inference"><span class="std std-ref">F18</span></a> records.
+Polley (2010) proves the Super Learner oracle result for folds drawn independently of the learning
+sample, and not for these strata. The package therefore keeps the inner split as part of the
+training algorithm, and it makes no oracle claim for it.</p>
+</section>
+<section id="witnesses">
+<h3>Witnesses<a class="headerlink" href="#witnesses" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_fold_policy_rules.py</span></code> holds the rules’ witnesses. Each one has a mutation control
+that patches a plausible wrong implementation into production and requires the witness to fail.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>claim</p></th>
+<th class="head"><p>test class</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>generated outer folds do not move when the arms and the outcomes move</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TestTheOuterSplitReadsNeitherArmNorOutcome</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>a refused policy reaches no learner, at construction and on a modified estimator</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TestAPolicyThisVersionRefusesNeverReachesALearner</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>a split that strands an arm reaches no learner, and the refusal names no redraw</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TestAStrandedArmIsRefusedBeforeAnyLearner</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>an arm held by one cluster is refused, and counting rows instead misses it</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TestAnArmInsideOneClusterIsRefused</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>a declared <code class="docutils literal notranslate"><span class="pre">q_bounds</span></code> keeps a held-out outcome out of its own fold’s predictions</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TestADeclaredSupportKeepsTheScaleOutOfTheFolds</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>flipping a held-out outcome moves no inner Super Learner split</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TestTheInnerSplitDoesNotReadHeldOutRows</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>the C-TMLE selection split reads no arm, and records its scheme without cross-fitting</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TestTheSelectionSplitReadsNoArm</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>the collaborative strata and cluster refusals fire, and the method catalog reports them</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TestTheCollaborativeRefusals</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>the longitudinal split does not move when the first-node arms move</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TestTheLongitudinalSplitReadsNoTreatment</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>the longitudinal support and cluster refusals fire, and the same data fit in sample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TestTheLongitudinalRefusals</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>a bootstrap replicate the preflight refuses is dropped, and fits no learner</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TestTheBootstrapDropsWhatThePreflightRefuses</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Three further witnesses live with the surfaces they check.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>claim</p></th>
+<th class="head"><p>test</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">random_partition</span></code> reproduces <code class="docutils literal notranslate"><span class="pre">KFold(shuffle=True)</span></code> and <code class="docutils literal notranslate"><span class="pre">GroupKFold(shuffle=True)</span></code>, and the grouped draw reads only the labels and the seed</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_learners.py::TestTheOuterFoldGenerator</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>only a recorded draw is accepted as a supplied plan, and a forged label is refused before any learner</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_split_plan.py::TestOnlyARecordedDrawIsAccepted</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>every registered study seed stays inside the generator’s range</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_fold_policy_rules.py::test_every_registered_fold_seed_stays_inside_the_generators_range</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Eleven point-treatment and five longitudinal registered studies were regenerated under these rules.
+The <a class="reference internal" href="method-evidence/validation-grid.html"><span class="std std-doc">validation grid</span></a> carries their verdicts.</p>
+</section>
+</section>
+<section id="reusable-outer-split-plans">
+<h2>Reusable outer split plans<a class="headerlink" href="#reusable-outer-split-plans" title="Link to this heading">#</a></h2>
+<p>Every point-treatment result exposes its realized outer assignments as <code class="docutils literal notranslate"><span class="pre">result.split_plan</span></code>. Pass
+them to <code class="docutils literal notranslate"><span class="pre">CrossFitting(split_plan=...)</span></code> to reuse them instead of generating new ones. A fit accepts
+a plan only when the plan records the draw that made it. This section states the reuse contract. The <a class="reference internal" href="../user-guide/methods-learners.html#reuse-an-outer-split"><span class="std std-ref">user guide</span></a>
+and the <a class="reference internal" href="../examples/cross-fitting.html#step-9-reuse-the-same-outer-split"><span class="std std-ref">tutorial</span></a> link here rather than
+restating it.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">SplitPlan</span></code> stores one tuple of row-level fold labels per repeat. Its <code class="docutils literal notranslate"><span class="pre">n</span></code>, <code class="docutils literal notranslate"><span class="pre">n_folds</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">n_repeats</span></code> properties describe those assignments. Its <code class="docutils literal notranslate"><span class="pre">provenance</span></code> holds one <code class="docutils literal notranslate"><span class="pre">FoldOrigin</span></code> per
+repeat, which records the generator, the scheme, the requested fold count, and the seed of that
+repeat’s draw.</p>
+<p><strong>A fit accepts only labels the recorded generator draws.</strong> <code class="docutils literal notranslate"><span class="pre">SplitPlan.verify</span></code> draws each repeat
+again from its record and compares the labels one by one. It runs before the first learner. Labels
+that no recorded draw produces could have been chosen by reading the outcome, the treatment, or a
+covariate, and a fit refuses them. The refusal names the repeat.</p>
+<p>The check has one limit, and the limit is the caller’s declaration. The record holds the fold count
+and the seed that the caller gave, so <code class="docutils literal notranslate"><span class="pre">verify</span></code> accepts any labels that pair draws. It rules out a
+hand-built assignment, a stratified one, and one edited after the draw. It does not rule out a seed
+the caller chose after reading the data, because the package has nothing local to audit a
+declaration against. Pass <code class="docutils literal notranslate"><span class="pre">result.split_plan</span></code> from an earlier fit, which is the source this
+contract is written for.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>the plan</p></th>
+<th class="head"><p>what it records</p></th>
+<th class="head"><p>a fit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SplitPlan.from_folds(...)</span></code> over <code class="docutils literal notranslate"><span class="pre">random_partition</span></code> draws</p></td>
+<td><p>one <code class="docutils literal notranslate"><span class="pre">FoldOrigin</span></code> per draw</p></td>
+<td><p>accepts it</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">result.split_plan</span></code> of a fit whose folds <code class="docutils literal notranslate"><span class="pre">random_partition</span></code> drew</p></td>
+<td><p>one <code class="docutils literal notranslate"><span class="pre">FoldOrigin</span></code> per repeat</p></td>
+<td><p>accepts it</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">result.split_plan</span></code> of an in-sample fit</p></td>
+<td><p>nothing</p></td>
+<td><p>refuses it</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SplitPlan(labels)</span></code> built from labels alone</p></td>
+<td><p>nothing</p></td>
+<td><p>refuses it</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The record also fixes the scheme. A draw is <code class="docutils literal notranslate"><span class="pre">&quot;grouped&quot;</span></code> when the data declare clusters, and
+<code class="docutils literal notranslate"><span class="pre">&quot;vfold&quot;</span></code> when they do not. A fit refuses the other scheme, because a row-level draw cuts across
+clusters and a grouped draw needs the cluster labels it split. The draw reads the row count, the
+cluster labels, and the seed, and it reads no other column.</p>
+<p><strong>A fold label is a row position.</strong> It is not a pandas index label, and it is not Polars row
+metadata. A plan is therefore meaningful only for the rows it was realized on. Reorder those rows,
+and every label points at a different unit while the row count still agrees.</p>
+<p>A plan read off a result carries the data fingerprint of the fit that produced it, under
+<code class="docutils literal notranslate"><span class="pre">source_fingerprint</span></code>. Validation compares that value with the fingerprint of the data in hand. It
+refuses a plan whose fingerprint differs. A plan you build by hand carries <code class="docutils literal notranslate"><span class="pre">None</span></code> and binds to no
+data. Call <code class="docutils literal notranslate"><span class="pre">plan.unbound()</span></code> to reuse the labels on other rows deliberately. The method drops the
+binding and keeps the generator record, so <code class="docutils literal notranslate"><span class="pre">verify</span></code> still draws the labels again.</p>
+<p>A clustered design applies one further rule. Every row from one cluster must receive the same fold
+label within each repeat.</p>
+<p><strong>A cap makes the declared fold count and the realized fold count differ.</strong> The resolver caps the
+count at the rarest stratum, and again at the cluster count. The declaration is therefore an upper
+bound on the plan, and it is the only rule that reads a fold count.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>when</p></th>
+<th class="head"><p>what it checks</p></th>
+<th class="head"><p>what it refuses</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>you construct <code class="docutils literal notranslate"><span class="pre">CrossFitting</span></code></p></td>
+<td><p>that the plan records a generator, and the plan’s fold count against the declared <code class="docutils literal notranslate"><span class="pre">n_folds</span></code></p></td>
+<td><p>a plan with no record, and a plan holding more folds than the declaration. No cap produces that direction</p></td>
+</tr>
+<tr class="row-odd"><td><p>before nuisance fitting, first</p></td>
+<td><p>each repeat against the split its record draws again</p></td>
+<td><p>a plan whose labels, scheme, or row count the record does not produce</p></td>
+</tr>
+<tr class="row-even"><td><p>before nuisance fitting, then</p></td>
+<td><p>the plan’s labels against the data in hand</p></td>
+<td><p>a plan whose folds cannot serve these rows</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>So <code class="docutils literal notranslate"><span class="pre">n_folds=10</span></code> on data carrying four clusters realizes a four-fold plan, and <code class="docutils literal notranslate"><span class="pre">n_folds=10</span></code> accepts
+that plan back. The fit still records the declared 10, under <code class="docutils literal notranslate"><span class="pre">config.crossfit.n_folds</span></code>. The fit
+resolves no fold count for a supplied plan, because it generates no split. A rare stratum must
+reach every training complement, and it need not appear once in every fold. The <code class="docutils literal notranslate"><span class="pre">repeats</span></code> count
+must equal the plan’s repeat count exactly.</p>
+<p>The plan controls only the outer nuisance split. Inner Super Learner folds still follow
+<code class="docutils literal notranslate"><span class="pre">learner_folds</span></code>. Collaborative TMLE selection folds still follow their repeat-specific seeds.</p>
+<p>Verification and validation both happen before nuisance fitting. Verification checks the record.
+Validation checks row count, repeat count, label contiguity, required training arms, requested
+stratification, and whole-cluster assignment. The implementation
+rejects a supplied plan rather than repairing an invalid one. The <code class="docutils literal notranslate"><span class="pre">SplitPlan.validate</span></code> method names
+the balancing vector <code class="docutils literal notranslate"><span class="pre">stratify=</span></code>, as <code class="docutils literal notranslate"><span class="pre">make_folds</span></code> does, because <code class="docutils literal notranslate"><span class="pre">strata</span></code> is the survey design role.</p>
+<p>A fit records <code class="docutils literal notranslate"><span class="pre">scheme=&quot;supplied&quot;</span></code> for the fact that nothing was generated. It records
+<code class="docutils literal notranslate"><span class="pre">config.crossfit.stratify_by</span></code> empty, because this version holds the folds to no balancing vector.</p>
+<p><a class="reference internal" href="scope-and-refusals.html"><span class="std std-doc">Scope and refusals</span></a> indexes what a supplied plan refuses. The refutation
+battery is the entry worth reading here. A refutation refits, and a supplied plan can only label
+the rows it was realized on.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>refutation</p></th>
+<th class="head"><p>what its refit does to the rows</p></th>
+<th class="head"><p>under a supplied plan</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">subset</span></code></p></td>
+<td><p>drops rows</p></td>
+<td><p>refused</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bootstrap_measurement_error</span></code></p></td>
+<td><p>draws rows with replacement</p></td>
+<td><p>refused</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">placebo</span></code></p></td>
+<td><p>replaces the treatment column</p></td>
+<td><p>runs</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">random_common_cause</span></code></p></td>
+<td><p>adds a covariate column</p></td>
+<td><p>runs</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">refute()</span></code> raises <code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code> for the two refused operations before it refits anything.
+The refusal reads the requested operation rather than the row count. A bootstrap draw holds the
+declared number of rows, so a count check cannot see it. The default tests include <code class="docutils literal notranslate"><span class="pre">subset</span></code>, so
+the <code class="docutils literal notranslate"><span class="pre">refute</span></code> capability row reads <code class="docutils literal notranslate"><span class="pre">deferred</span></code> on <code class="docutils literal notranslate"><span class="pre">tests</span></code>, with the refusal’s sentence. A battery run
+under <code class="docutils literal notranslate"><span class="pre">assess_result(...,</span> <span class="pre">include_refits=True)</span></code> reports that <code class="docutils literal notranslate"><span class="pre">deferred</span></code> row and runs the rest of the
+battery. A request whose <code class="docutils literal notranslate"><span class="pre">tests=</span></code> names neither refused operation runs.</p>
+<p>A result from <code class="docutils literal notranslate"><span class="pre">cross_fit=False</span></code> still records a one-fold plan. Passing that plan back through
+<code class="docutils literal notranslate"><span class="pre">split_plan=</span></code> is refused. <code class="docutils literal notranslate"><span class="pre">random_partition</span></code> draws two folds at least, so a one-fold plan records
+no draw.</p>
+<p>Point-treatment bootstrap samples do not preserve the original positional unit sequence. Targeted
+bootstrap inference therefore refuses a supplied plan. Longitudinal estimation also refuses it
+because its sequential fold contract is separate.</p>
+<p>Result serialization preserves the plan. The <code class="docutils literal notranslate"><span class="pre">SplitPlan.fingerprint</span></code> property and the result
+provenance read one shared fold digest, so a reused plan and its fit compare directly.
+Generated-versus-reused acceptance tests require exact fold, nuisance-prediction, point-estimate,
+and influence-curve identity.</p>
+<p>Those checks establish deterministic reuse. They do not supply a new estimator or a statistical
+guarantee. The registered studies below remain the applicable estimator evidence. Reusing a plan
+adds no validation-grid row because it changes neither the estimator nor its statistical
+assumptions.</p>
+</section>
+<section id="validation-issues-special-to-this-method">
+<h2>Validation issues special to this method<a class="headerlink" href="#validation-issues-special-to-this-method" title="Link to this heading">#</a></h2>
+<p><strong>Leakage is checked without a tolerance.</strong> <code class="docutils literal notranslate"><span class="pre">tests/unit/test_crossfit_leakage.py</span></code> rigs a law in
+which one covariate is constant inside a cluster and the outcome <em>is</em> that covariate with no noise.
+A nearest-neighbour learner then reproduces a held-out row bit for bit if and only if a same-cluster
+row was in its training set. The assertions are array equality and array inequality. There is no
+tolerance and no seed sensitivity, so leakage is not a matter of degree.</p>
+<p><strong>Fold integrity is refused rather than repaired.</strong> An externally supplied fold assignment that
+splits a declared cluster is rejected. Buying more folds that way shrinks the standard error in
+exactly the direction the cluster role was declared to prevent.</p>
+<p><strong>Serial and parallel runs must agree exactly.</strong>
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_parallel_invariance.py</span></code> pins that, because a fold-parallel implementation that
+reseeds per worker would give a different answer at a different <code class="docutils literal notranslate"><span class="pre">n_jobs</span></code>.</p>
+<p><strong>Eight registered studies, and no study’s result stands in for another’s.</strong> Ordinary TMLE, stacked
+CV-TMLE, clustered CV-TMLE, pooled-targeted fold-evaluated CV-TMLE, fold-targeted CV-TMLE,
+repeated stacked CV-TMLE, stacked missing-outcome natural-course CV-TMLE, and stacked arm-indexed
+missing-outcome CV-TMLE can share a limit while differing in finite samples. Each has its own row.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>where to read the evidence</p></th>
+<th class="head"><p>what is there</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="method-evidence/stacked-point-treatment-cv-tmle.html"><span class="std std-doc">stacked point-treatment CV-TMLE</span></a></p></td>
+<td><p>paired against R <code class="docutils literal notranslate"><span class="pre">tmle3</span></code> CV-TMLE on <strong>identical realized folds</strong>, plus flexible-learner cross-fit versus in-sample controls</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="method-evidence/clustered-point-treatment-cv-tmle.html"><span class="std std-doc">clustered point-treatment CV-TMLE</span></a></p></td>
+<td><p>paired against pinned R <code class="docutils literal notranslate"><span class="pre">lmtp</span></code> and <code class="docutils literal notranslate"><span class="pre">ife</span></code> on identical grouped folds, with cluster-calibration evidence and an IID variance control</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="method-evidence/fold-evaluated-point-treatment-cv-tmle.html"><span class="std std-doc">fold-evaluated point-treatment CV-TMLE</span></a></p></td>
+<td><p>no comparator pairs a pooled update with fold evaluation, so the study records a zero-row equivalence artifact and rests on accuracy against known truth and on the theory properties</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="method-evidence/fold-targeted-point-treatment-cv-tmle.html"><span class="std std-doc">fold-targeted point-treatment CV-TMLE</span></a></p></td>
+<td><p>paired against Python <code class="docutils literal notranslate"><span class="pre">zEpid</span></code> on identical equal two-fold assignments, where <code class="docutils literal notranslate"><span class="pre">cleverly</span></code>’s equal <span class="math notranslate nohighlight">\(1/V\)</span> aggregation equals zEpid’s size weighting; all property cells pass, and the report discloses zEpid’s <code class="docutils literal notranslate"><span class="pre">ddof=1</span></code> fold variance</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="method-evidence/repeated-cross-fitting.html"><span class="std std-doc">repeated point-treatment CV-TMLE</span></a></p></td>
+<td><p>exact-truth and repeated-sampling evidence for the median report</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="method-evidence/stacked-missing-outcome-natural-course-cvtmle.html"><span class="std std-doc">stacked missing-outcome natural-course CV-TMLE</span></a></p></td>
+<td><p>paired against the R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> 2.1.1 population-mean path with the same stitched out-of-fold nuisance predictions, plus flexible-learner cross-fit versus in-sample controls</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="method-evidence/stacked-arm-indexed-missing-outcome-cvtmle.html"><span class="std std-doc">stacked arm-indexed missing-outcome CV-TMLE</span></a></p></td>
+<td><p>two-arm and three-arm means and contrasts, binary and bounded continuous, paired against R <code class="docutils literal notranslate"><span class="pre">tmle</span></code> 2.1.1 with the same stitched out-of-fold nuisance predictions, plus calibration, band, union-model, and overfitting cells</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="method-evidence/validation-grid.html"><span class="std std-doc">the implementation validation grid</span></a></p></td>
+<td><p>all rows, with their declared limits</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The fold-evaluated row is worth reading for what it is <em>not</em>. It is not parity evidence for stacked
+R CV-TMLE. No maintained package pairs a pooled update with fold evaluation. Python <code class="docutils literal notranslate"><span class="pre">zEpid</span></code>
+targets and evaluates inside each fold. The separate fold-targeted row compares that estimator at
+two folds, where zEpid nuisance training is the complete validation-fold complement. zEpid’s mean
+over stacked targeted rows size-weights folds; it equals <code class="docutils literal notranslate"><span class="pre">cleverly</span></code>’s <span class="math notranslate nohighlight">\(1/V\)</span> fold average here only
+because those folds are equal.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="point-treatment-tmle.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Point-treatment TMLE</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="collaborative-tmle.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Collaborative TMLE</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-this-solves">What this solves</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-algorithm-as-implemented">The algorithm as implemented</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variations">Variations</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#missing-outcome-natural-course-mean">Missing-outcome natural-course mean</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#missing-outcome-arm-indexed-means-and-contrasts">Missing-outcome arm-indexed means and contrasts</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fold-and-outcome-scale-rules">Fold and outcome-scale rules</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-sources-cover">What the sources cover</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-probes-measured">What the probes measured</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-rules-the-package-ships">The rules the package ships</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-refusals-a-caller-can-meet">The refusals a caller can meet</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#grouped-folds">Grouped folds</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-super-learner-inner-split">The Super Learner inner split</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#witnesses">Witnesses</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reusable-outer-split-plans">Reusable outer split plans</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validation-issues-special-to-this-method">Validation issues special to this method</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/esbraun/cleverly-tmle/edit/main/docs/technical-reference/cv-tmle.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/technical-reference/cv-tmle.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

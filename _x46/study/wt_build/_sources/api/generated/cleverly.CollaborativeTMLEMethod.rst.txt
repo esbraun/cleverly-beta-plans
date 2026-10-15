@@ -1,0 +1,93 @@
+﻿cleverly.CollaborativeTMLEMethod
+================================
+
+.. currentmodule:: cleverly
+
+.. autoclass:: CollaborativeTMLEMethod
+
+
+Methods
+-------
+
+
+
+
+
+.. automethod:: CollaborativeTMLEMethod.estimator_kwargs
+
+
+
+
+
+
+
+
+Attributes
+----------
+
+
+
+.. autoattribute:: CollaborativeTMLEMethod.candidates
+
+
+
+
+
+
+
+
+.. autoattribute:: CollaborativeTMLEMethod.loss
+
+
+
+
+
+
+.. autoattribute:: CollaborativeTMLEMethod.name
+
+
+
+
+.. autoattribute:: CollaborativeTMLEMethod.oat_design
+
+
+
+
+.. autoattribute:: CollaborativeTMLEMethod.ordering
+
+
+
+
+.. autoattribute:: CollaborativeTMLEMethod.penalty
+
+
+
+
+.. autoattribute:: CollaborativeTMLEMethod.preorder
+
+
+
+
+
+
+.. autoattribute:: CollaborativeTMLEMethod.selection_estimand
+
+
+
+
+.. autoattribute:: CollaborativeTMLEMethod.selection_folds
+
+
+
+
+.. autoattribute:: CollaborativeTMLEMethod.selection_inner_folds
+
+
+
+
+.. autoattribute:: CollaborativeTMLEMethod.strategy
+
+
+
+
+

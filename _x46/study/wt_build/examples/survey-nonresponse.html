@@ -1,0 +1,1803 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Survey non-response: the patients who never answered &#8212; cleverly: the Python toolbox for TMLE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=0cb4053f" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=360bc84d"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=e3c9e563"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'examples/survey-nonresponse';</script>
+    <script src="../_static/custom.js?v=306a5156"></script>
+    <link rel="canonical" href="https://esbraun.github.io/cleverly-tmle/examples/survey-nonresponse.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Longitudinal TMLE: navigation at two decisions" href="longitudinal-tmle.html" />
+    <link rel="prev" title="Intervention axes: three navigation policies, three estimands" href="interventions.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.3" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">cleverly</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../development/index.html">
+    Development reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../workflow.html">
+    Workflow
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../technical-reference/index.html">
+    Technical reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Python API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/esbraun/cleverly-tmle" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="point-treatment-tmle.html">Point-treatment TMLE: did transition navigation improve the experience score?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cross-fitting.html">CV-TMLE: cross-fitting and navigator teams</a></li>
+<li class="toctree-l1"><a class="reference internal" href="collaborative-tmle.html">Collaborative TMLE: which baseline variables belong in the assignment model?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dr-tmle.html">DR-TMLE: two extra score equations, and what they establish</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interventions.html">Intervention axes: three navigation policies, three estimands</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Survey non-response: the patients who never answered</a></li>
+<li class="toctree-l1"><a class="reference internal" href="longitudinal-tmle.html">Longitudinal TMLE: navigation at two decisions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="longitudinal-survival.html">Time-to-event TMLE: plan exit, readmission, and death under repeated navigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="msm-projections.html">MSM projections: three navigation cadences read as one trend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="twins-causal-inference.html">From association to TMLE with the TWINS data</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Examples</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Survey non-response: the patients who never answered</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="survey-non-response-the-patients-who-never-answered">
+<h1>Survey non-response: the patients who never answered<a class="headerlink" href="#survey-non-response-the-patients-who-never-answered" title="Link to this heading">#</a></h1>
+<p>This notebook asks the navigation question of the
+<a class="reference internal" href="point-treatment-tmle.html"><span class="std std-doc">point-treatment tutorial</span></a> again, with one new fact. About a quarter of
+patients never return the 30-day transition survey. Each step shows its code, its output, and what
+the output tells you.
+<a class="reference internal" href="../technical-reference/point-treatment-tmle.html#missing-outcomes-and-controlled-direct-effects"><span class="std std-ref">Missing outcomes</span></a>
+gives the clever covariate and the identification argument.</p>
+<section id="the-applied-question">
+<h2>The applied question<a class="headerlink" href="#the-applied-question" title="Link to this heading">#</a></h2>
+<p>The survey goes out 30 days after discharge and closes on day 45. The program sponsor still wants
+the average treatment effect (ATE) for <strong>every eligible patient</strong>, not only for respondents.
+Discharge risk and prior utilization affect response, and navigation can change willingness to
+reply.</p>
+<p>The response model of this page conditions on the arm and the baseline adjustment set. A baseline
+predictor of response, such as language, must enter that set. The synthetic score of this page has
+no worst value. The protocol therefore handles death before day 30 by the hypothetical strategy, as
+<a class="reference internal" href="collaborative-tmle.html"><span class="std std-doc">collaborative TMLE</span></a> does. Step 4 states what that choice assumes.
+<a class="reference internal" href="#how-far-to-trust-this">How far to trust this</a> states the scope of the fit.</p>
+</section>
+<section id="what-you-will-learn">
+<h2>What you will learn<a class="headerlink" href="#what-you-will-learn" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>after this notebook you can</p></th>
+<th class="head"><p>the step that shows it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>see how respondents differ from the eligible population</p></td>
+<td><p>Step 3</p></td>
+</tr>
+<tr class="row-odd"><td><p>record the response rule and the death strategy in the protocol and the design</p></td>
+<td><p>Steps 4 and 5</p></td>
+</tr>
+<tr class="row-even"><td><p>fit TMLE with a response model, and read its interval</p></td>
+<td><p>Step 6</p></td>
+</tr>
+<tr class="row-odd"><td><p>say what a complete-case fit estimates, and when it agrees</p></td>
+<td><p>Steps 7 and 8</p></td>
+</tr>
+<tr class="row-even"><td><p>report a top-box rate as a difference, a risk ratio, and an odds ratio</p></td>
+<td><p>Step 9</p></td>
+</tr>
+<tr class="row-odd"><td><p>read the support report and the missingness sensitivity curve</p></td>
+<td><p>Steps 10 and 11</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="why-this-method">
+<h2>Why this method<a class="headerlink" href="#why-this-method" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>your situation</p></th>
+<th class="head"><p>what this method buys</p></th>
+<th class="head"><p>what it costs</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>outcomes missing for reasons recorded at baseline</p></td>
+<td><p>the full-population estimand, identified under missingness at random given the baseline variables and the arm</p></td>
+<td><p>a response model on top of the assignment model</p></td>
+</tr>
+<tr class="row-odd"><td><p>response depends on the exposure</p></td>
+<td><p>the two mechanisms compose into one factor in the clever covariate</p></td>
+<td><p>identification needs the <strong>product</strong> of the two mechanisms to be positive</p></td>
+</tr>
+<tr class="row-even"><td><p>you want double robustness</p></td>
+<td><p>you keep it, in a different shape</p></td>
+<td><p>it becomes “the outcome regression is right, <strong>or</strong> the product of the assignment and response mechanisms is right”</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The table below defines the terms this notebook uses most. Each link goes to the canonical
+definition.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>term</p></th>
+<th class="head"><p>plain meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../user-guide/estimands.html"><span class="std std-doc">estimand</span></a></p></td>
+<td><p>the number the question asks for, written before any model is chosen</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../technical-reference/point-treatment-tmle.html"><span class="std std-doc">nuisance</span></a></p></td>
+<td><p>a model the estimate needs but the question does not ask about. Here, the outcome regression Q, the treatment mechanism g, and the response mechanism</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../technical-reference/point-treatment-tmle.html#missing-outcomes-and-controlled-direct-effects"><span class="std std-ref">missingness at random</span></a></p></td>
+<td><p>among patients with the same arm and baseline profile, response says nothing more about the unobserved score</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../user-guide/methods-learners.html#targeting-and-bounds"><span class="std std-ref">targeting</span></a></p></td>
+<td><p>a small update to Q, weighted by g and the response mechanism, that removes first-order bias</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../technical-reference/inference.html"><span class="std std-doc">influence curve</span></a></p></td>
+<td><p>how much each row moves the estimate. Its variance gives the standard error</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../user-guide/results-assessment.html#diagnostics"><span class="std std-ref">positivity</span></a></p></td>
+<td><p>every kind of patient has some chance of each arm. Here, also some chance of responding</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../technical-reference/point-treatment-tmle.html"><span class="std std-doc">double robustness</span></a></p></td>
+<td><p>the point estimate stays consistent when either side of the “or” above is consistent</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="step-1-set-up">
+<h2>Step 1: set up<a class="headerlink" href="#step-1-set-up" title="Link to this heading">#</a></h2>
+<p>The setup imports the learners and prints the installed <code class="docutils literal notranslate"><span class="pre">cleverly</span></code> version. Every fit below passes
+its learners, fold count, and random seed explicitly, so a rerun reproduces the stored outputs.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearRegression</span><span class="p">,</span> <span class="n">LogisticRegression</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">cleverly</span>
+
+<span class="n">pd</span><span class="o">.</span><span class="n">set_option</span><span class="p">(</span><span class="s2">"display.width"</span><span class="p">,</span> <span class="mi">130</span><span class="p">)</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">set_option</span><span class="p">(</span><span class="s2">"display.max_columns"</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"cleverly"</span><span class="p">,</span> <span class="n">cleverly</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cleverly 0.1.2
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> The stored outputs in this notebook came from the version named
+above. A different version can print different numbers.</p>
+</section>
+<section id="step-2-the-data">
+<h2>Step 2: the data<a class="headerlink" href="#step-2-the-data" title="Link to this heading">#</a></h2>
+<p>The code draws the data from <code class="docutils literal notranslate"><span class="pre">make_missing_outcome</span></code> and renames its columns to the program’s names.
+A <code class="docutils literal notranslate"><span class="pre">strength</span></code> of 2 adds outcome curvature, an effect that varies with discharge risk, and a stronger
+link from discharge risk to response.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cleverly.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_missing_outcome</span>
+
+<span class="n">program_names</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"Y"</span><span class="p">:</span> <span class="s2">"transition_score"</span><span class="p">,</span>
+    <span class="s2">"A"</span><span class="p">:</span> <span class="s2">"transition_navigation"</span><span class="p">,</span>
+    <span class="s2">"W1"</span><span class="p">:</span> <span class="s2">"discharge_risk"</span><span class="p">,</span>
+    <span class="s2">"W2"</span><span class="p">:</span> <span class="s2">"age"</span><span class="p">,</span>
+    <span class="s2">"W3"</span><span class="p">:</span> <span class="s2">"prior_utilization"</span><span class="p">,</span>
+    <span class="s2">"Delta"</span><span class="p">:</span> <span class="s2">"responded"</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="n">frame</span><span class="p">,</span> <span class="n">truth</span> <span class="o">=</span> <span class="n">make_missing_outcome</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">4_000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">71</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
+<span class="n">frame</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">program_names</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"rows and columns:"</span><span class="p">,</span> <span class="n">frame</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">head</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"response rate:            </span><span class="si">{</span><span class="n">frame</span><span class="p">[</span><span class="s1">'responded'</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"missing transition score: </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">frame</span><span class="p">[</span><span class="s1">'transition_score'</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2"> rows"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"population ATE:           </span><span class="si">{</span><span class="n">truth</span><span class="p">[</span><span class="s1">'ate'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>rows and columns: (4000, 6)
+   transition_score  transition_navigation  discharge_risk    age  prior_utilization  responded
+0             2.476                    1.0           0.049  0.518             -0.110        1.0
+1             2.841                    1.0          -0.089  0.503              0.511        1.0
+2             2.195                    0.0           0.345 -1.421             -0.570        1.0
+3             3.693                    1.0          -0.307  0.740              0.045        1.0
+4               NaN                    0.0          -0.394  0.378              0.326        0.0
+
+response rate:            0.756
+missing transition score: 977 rows
+population ATE:           1.200
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> Each row is one discharge. <code class="docutils literal notranslate"><span class="pre">responded</span></code> is 1 when the survey came
+back and 0 when it did not. Row 4 did not respond, so its <code class="docutils literal notranslate"><span class="pre">transition_score</span></code> is <code class="docutils literal notranslate"><span class="pre">NaN</span></code>. Step 5
+declares <code class="docutils literal notranslate"><span class="pre">responded</span></code> as the response indicator with <code class="docutils literal notranslate"><span class="pre">missingness=</span></code>.</p>
+<p>The response rate is 0.756, so 977 of the 4000 scores are missing. The true ATE for every eligible
+patient is 1.200. The three covariates are independent standard-normal draws. The score is in
+synthetic units with Gaussian noise, so it has no documented range.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>feature of the law</p></th>
+<th class="head"><p>what it means for the survey</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>response falls as discharge risk rises, and rises with prior utilization</p></td>
+<td><p>respondents are not a random slice of the eligible population</p></td>
+</tr>
+<tr class="row-odd"><td><p>response also depends on the arm</p></td>
+<td><p>navigation changes who answers</p></td>
+</tr>
+<tr class="row-even"><td><p>the effect shrinks as discharge risk rises</p></td>
+<td><p>respondents, who have lower risk, have a larger average effect than the eligible population</p></td>
+</tr>
+<tr class="row-odd"><td><p>the outcome surface has curvature a main-effects model cannot reach</p></td>
+<td><p>a linear regression fitted to respondents extrapolates the wrong shape</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">missing_outcome_dgp</span></code> in <code class="docutils literal notranslate"><span class="pre">cleverly.datasets</span></code> defines each of these features. A real program has no
+<code class="docutils literal notranslate"><span class="pre">truth</span></code>. Every comparison against it below is a teaching device.</p>
+</section>
+<section id="step-3-who-answers-the-survey">
+<h2>Step 3: who answers the survey<a class="headerlink" href="#step-3-who-answers-the-survey" title="Link to this heading">#</a></h2>
+<p>Before any model, compare respondents with the patients who did not answer. The code prints the
+mean of each baseline covariate by response status and the response rate in each arm. It then
+computes the naive difference in mean score among respondents.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">covariates</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"discharge_risk"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">,</span> <span class="s2">"prior_utilization"</span><span class="p">]</span>
+<span class="n">by_response</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"responded"</span><span class="p">)[</span><span class="n">covariates</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"mean baseline covariate by response status:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">by_response</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="n">response_by_arm</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"transition_navigation"</span><span class="p">)[</span><span class="s2">"responded"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"response rate by arm:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">response_by_arm</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="n">respondents_only</span> <span class="o">=</span> <span class="n">frame</span><span class="p">[</span><span class="n">frame</span><span class="p">[</span><span class="s2">"responded"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span>
+<span class="n">score_by_arm</span> <span class="o">=</span> <span class="n">respondents_only</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"transition_navigation"</span><span class="p">)[</span><span class="s2">"transition_score"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">unadjusted</span> <span class="o">=</span> <span class="n">score_by_arm</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mf">1.0</span><span class="p">]</span> <span class="o">-</span> <span class="n">score_by_arm</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mf">0.0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unadjusted difference among respondents: </span><span class="si">{</span><span class="n">unadjusted</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"population ATE:                          </span><span class="si">{</span><span class="n">truth</span><span class="p">[</span><span class="s1">'ate'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>mean baseline covariate by response status:
+           discharge_risk    age  prior_utilization
+responded                                          
+0.0                 0.763  0.030             -0.150
+1.0                -0.232 -0.018              0.038
+
+response rate by arm:
+transition_navigation
+0.0    0.747
+1.0    0.764
+
+unadjusted difference among respondents: 1.768
+population ATE:                          1.200
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> Patients who did not respond have a mean <code class="docutils literal notranslate"><span class="pre">discharge_risk</span></code> of
+0.763. Respondents have a mean of -0.232. The respondents are therefore a lower-risk group than the
+eligible population.</p>
+<p>The response rate is 0.747 under usual support and 0.764 under navigation. The marginal gap is
+small, but the law’s response model still contains the arm. The marginal rates mix that arm term
+with the arms’ different risk profiles.</p>
+<p>The naive difference among respondents is 1.768, and the true ATE is 1.200. Two problems are mixed
+in that gap. Discharge risk and age confound the offer, and response selects a lower-risk group.
+The next steps handle both.</p>
+</section>
+<section id="step-4-write-the-protocol">
+<h2>Step 4: write the protocol<a class="headerlink" href="#step-4-write-the-protocol" title="Link to this heading">#</a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">StudyProtocol</span></code> records the scientific design before any model runs. This page starts from
+<code class="docutils literal notranslate"><span class="pre">navigation_protocol()</span></code>, the protocol of the
+<a class="reference internal" href="index.html#the-shared-study-design"><span class="std std-ref">shared study design</span></a>. <code class="docutils literal notranslate"><span class="pre">dataclasses.replace</span></code> changes four fields
+for the survey.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>field</p></th>
+<th class="head"><p>what changes here</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">target_population</span></code></p></td>
+<td><p>it says explicitly that non-respondents belong to the population</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">outcome</span></code></p></td>
+<td><p>it names the survey, sent on day 30 and closed on day 45, and the synthetic score, which has no documented range</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">intercurrent_event_handling</span></code></p></td>
+<td><p>the score has no worst value, so death before day 30 follows the hypothetical strategy</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">assumption_rationale</span></code></p></td>
+<td><p>it adds missingness at random for response and for death, given the arm and the baseline variables</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">replace</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">cleverly.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">navigation_protocol</span>
+
+<span class="n">program</span> <span class="o">=</span> <span class="n">navigation_protocol</span><span class="p">()</span>
+<span class="n">protocol</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span>
+    <span class="n">program</span><span class="p">,</span>
+    <span class="n">target_population</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">program</span><span class="o">.</span><span class="n">target_population</span><span class="si">}</span><span class="s2">, whether or not they return the survey"</span><span class="p">,</span>
+    <span class="n">outcome</span><span class="o">=</span><span class="p">(</span>
+        <span class="s2">"Patient-reported transition score in synthetic units, with no documented range, "</span>
+        <span class="s2">"from the survey sent on day 30 and closed on day 45"</span>
+    <span class="p">),</span>
+    <span class="n">intercurrent_event_handling</span><span class="o">=</span><span class="p">(</span>
+        <span class="o">*</span><span class="n">program</span><span class="o">.</span><span class="n">intercurrent_event_handling</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span>
+        <span class="s2">"The score has no worst value, so the protocol handles death before day 30 "</span>
+        <span class="s2">"by the hypothetical strategy: the score had the patient not died"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="n">assumption_rationale</span><span class="o">=</span><span class="p">(</span>
+        <span class="n">program</span><span class="o">.</span><span class="n">assumption_rationale</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+        <span class="s2">"Given the arm and the baseline variables, survey response carries no further "</span>
+        <span class="s2">"information about the unobserved score (missingness at random)"</span><span class="p">,</span>
+        <span class="s2">"Given the arm and the baseline variables, death before day 30 carries no further "</span>
+        <span class="s2">"information about the score had the patient not died"</span><span class="p">,</span>
+        <span class="o">*</span><span class="n">program</span><span class="o">.</span><span class="n">assumption_rationale</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">protocol</span><span class="o">.</span><span class="n">summary_lines</span><span class="p">()))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>causal study protocol: schema 1; 31e911892577f4bc
+target population: Adults with a discharge-home order at a participating hospital during the enrollment period, whether or not they return the survey
+eligibility: ['Age 18 years or older', 'Discharge home ordered at a participating hospital']
+time zero: Discharge-home order, after baseline measurement and before the navigation offer
+treatment strategies: ['Offer standard transition navigation', 'Provide usual discharge support']
+treatment versions: ['Bedside transition plan and two scheduled navigator contacts within 30 days', 'No access to the transition-navigation offer']
+outcome: Patient-reported transition score in synthetic units, with no documented range, from the survey sent on day 30 and closed on day 45
+horizon: 30 days after discharge
+intercurrent-event handling: ['Use the transition score regardless of readmission', 'Analyze the offer regardless of completed contacts', 'The score has no worst value, so the protocol handles death before day 30 by the hypothetical strategy: the score had the patient not died']
+interference unit: Individual patient
+assumption rationale: ['The recorded baseline variables cover the measured common causes', 'Given the arm and the baseline variables, survey response carries no further information about the unobserved score (missingness at random)', 'Given the arm and the baseline variables, death before day 30 carries no further information about the score had the patient not died', 'The standardized offer and version records support consistency', 'Reserved navigator capacity and access controls support no interference']
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> The first line gives the fingerprint <code class="docutils literal notranslate"><span class="pre">31e911892577f4bc</span></code>. The fit in
+Step 6 carries the same fingerprint. The other lines repeat each field.</p>
+<p>The outcome field names the survey window and the scale. The synthetic score has Gaussian noise, so
+it has no documented range and no worst value. The program protocol scores death as the worst score
+(composite strategy), and this score has no such value. This page therefore uses the hypothetical
+strategy for death.</p>
+<p>Under the hypothetical strategy, a death before day 30 leaves the score missing, as a non-response
+does. The fit then needs missing at random for both causes of a missing score, given the arm and
+the baseline variables. It also needs positivity for survival: within each arm and baseline
+profile, some patients survive to day 30. The response positivity of Step 5 includes this
+condition, because one indicator marks both causes. This synthetic law draws no deaths, so the
+death assumption does not change the estimate here.</p>
+<p>A real instrument has a published range and a worst score, so the program can use the composite
+strategy. Under that strategy a death is always observed. Missing at random given the arm and the
+baseline variables can then hold only among survivors. With <span class="math notranslate nohighlight">\(D\)</span> for death before day 30 and <span class="math notranslate nohighlight">\(R\)</span> for response,
+identification needs a two-part formula:</p>
+<div class="math notranslate nohighlight">
+\[E[Y^a] = E_W\big[P(D=1 \mid a, W)\, y_{\text{worst}} + P(D=0 \mid a, W)\, E(Y \mid a, W, D=0, R=1)\big]\]</div>
+<p>The formula needs missing at random among survivors: given the arm, the baseline variables, and
+survival, response carries no further information about the score. It also needs positivity
+among survivors: within each arm and baseline profile with survivors, some survivors respond.
+The fit of this page has one response indicator, and it does not compute this formula.
+<a class="reference internal" href="#how-far-to-trust-this">How far to trust this</a> states that scope.</p>
+<p>Non-response is not an intercurrent event. It does not change what the score means. It hides a
+score that exists. <code class="docutils literal notranslate"><span class="pre">StudyProtocol</span></code> has no field for a missing-data rule, so this page records the
+rule in two places.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>where</p></th>
+<th class="head"><p>what it records</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">assumption_rationale</span></code></p></td>
+<td><p>why missingness at random is defensible, in words</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PointTreatment(missingness=&quot;responded&quot;)</span></code> in Step 5</p></td>
+<td><p>the column that marks an observed score, as a design role</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The synthetic law has three baseline covariates. The program adjustment set also names medication
+burden and applicable site or calendar factors. A real protocol keeps them.</p>
+</section>
+<section id="step-5-design-and-identification">
+<h2>Step 5: design and identification<a class="headerlink" href="#step-5-design-and-identification" title="Link to this heading">#</a></h2>
+<p>The response indicator is a <strong>design role</strong>, like the outcome and the treatment. Declaring it tells
+the estimator that the rows with a missing score are part of the population.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cleverly</span><span class="w"> </span><span class="kn">import</span> <span class="n">ATE</span><span class="p">,</span> <span class="n">CausalStudy</span><span class="p">,</span> <span class="n">PointTreatment</span>
+
+<span class="n">study</span> <span class="o">=</span> <span class="n">CausalStudy</span><span class="p">(</span>
+    <span class="n">frame</span><span class="p">,</span>
+    <span class="n">design</span><span class="o">=</span><span class="n">PointTreatment</span><span class="p">(</span>
+        <span class="n">outcome</span><span class="o">=</span><span class="s2">"transition_score"</span><span class="p">,</span>
+        <span class="n">treatment</span><span class="o">=</span><span class="s2">"transition_navigation"</span><span class="p">,</span>
+        <span class="n">adjustment</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">covariates</span><span class="p">),</span>
+        <span class="n">missingness</span><span class="o">=</span><span class="s2">"responded"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="n">protocol</span><span class="o">=</span><span class="n">protocol</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">effect</span> <span class="o">=</span> <span class="n">study</span><span class="o">.</span><span class="n">identify</span><span class="p">(</span><span class="n">ATE</span><span class="p">(</span><span class="n">reference</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">effect</span><span class="o">.</span><span class="n">summary</span><span class="p">(</span><span class="n">protocol</span><span class="o">=</span><span class="s2">"fingerprint"</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>average treatment effect, E[Y^a] - E[Y^reference]
+identified by explicit-adjustment: E_W[E(transition_score | transition_navigation=a, responded=1, W)] - E_W[E(transition_score | transition_navigation=0, responded=1, W)] for a in [1]
+adjustment/history: ['discharge_risk', 'age', 'prior_utilization']
+required nuisances: ['outcome_regression', 'treatment_mechanism', 'missingness_mechanism']
+assumptions:
+  - consistency: Y = Y^a when A = a
+  - no interference: one unit's potential outcome does not depend on other units' treatment assignments
+  - no unmeasured confounding: Y^a is independent of A given W
+  - positivity: P(transition_navigation = a | W) &gt; 0 almost surely for every supported treatment level a in [0, 1]
+  - missingness at random for responded: transition_score is independent of responded given (transition_navigation, W)
+  - response positivity for responded: P(responded = 1 | transition_navigation = a, W) &gt; 0 almost surely wherever the target functional evaluates arm a
+causal study protocol: schema 1; 31e911892577f4bc
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> The formula now conditions on <code class="docutils literal notranslate"><span class="pre">responded=1</span></code>. It fits the outcome
+regression among respondents, then averages it over <strong>all</strong> patients. The required nuisances add
+<code class="docutils literal notranslate"><span class="pre">missingness_mechanism</span></code> to the outcome regression and the treatment mechanism.</p>
+<p>The summary adds two assumptions to the four of the point-treatment tutorial.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>assumption</p></th>
+<th class="head"><p>what it means here</p></th>
+<th class="head"><p>can the data check it?</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>missingness at random</p></td>
+<td><p>given the baseline adjustment set and the arm, response carries no further information about the unobserved score</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-odd"><td><p>response positivity</p></td>
+<td><p>within each arm and baseline profile, some patients respond. With the treatment positivity above, the product of the two probabilities is positive. Stable inference also needs it away from zero</p></td>
+<td><p>partly, through the support report</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Missingness at random is not testable. A patient who ignores the survey because navigation failed
+violates it directly. No diagnostic can detect that violation from the observed data. Step 11
+stresses one declared departure instead.</p>
+</section>
+<section id="step-6-estimate-the-ate">
+<h2>Step 6: estimate the ATE<a class="headerlink" href="#step-6-estimate-the-ate" title="Link to this heading">#</a></h2>
+<p>The response model gets its own learner slot, <code class="docutils literal notranslate"><span class="pre">missingness_learner</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>setting</p></th>
+<th class="head"><p>value</p></th>
+<th class="head"><p>what it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outcome_learner</span></code></p></td>
+<td><p>linear regression</p></td>
+<td><p>fits Q among respondents. It is wrong for this law</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">treatment_learner</span></code></p></td>
+<td><p>main-effects logistic</p></td>
+<td><p>fits g. It matches the law’s assignment mechanism</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">missingness_learner</span></code></p></td>
+<td><p>main-effects logistic</p></td>
+<td><p>fits the response probability given the arm and the covariates. It matches the law’s response mechanism</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CrossFitting(enabled=False)</span></code></p></td>
+<td><p>no outer folds</p></td>
+<td><p>fits each nuisance on every row</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Runtime(random_state=71,</span> <span class="pre">n_jobs=1)</span></code></p></td>
+<td><p>fixed seed, one process</p></td>
+<td><p>makes the fit reproducible</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These learners deliberately use the second route to double robustness. The outcome model is wrong,
+and the two mechanisms are right.</p>
+<p>The fit runs in sample, because its learners are linear and logistic models with few coefficients.
+Such models satisfy the Donsker condition that
+<a class="reference internal" href="../technical-reference/cv-tmle.html#what-this-solves"><span class="std std-ref">CV-TMLE</span></a> names. A cross-fitted fit of a
+continuous outcome declares the outcome’s range as <code class="docutils literal notranslate"><span class="pre">q_bounds</span></code>. The synthetic score has no
+documented range to declare. A real instrument has a published range. With flexible learners,
+declare that range as <code class="docutils literal notranslate"><span class="pre">q_bounds</span></code> on the instrument’s own scale, and cross-fit.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cleverly</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrossFitting</span><span class="p">,</span> <span class="n">ModelSpec</span><span class="p">,</span> <span class="n">Runtime</span><span class="p">,</span> <span class="n">TMLEMethod</span>
+
+<span class="n">method</span> <span class="o">=</span> <span class="n">TMLEMethod</span><span class="p">(</span>
+    <span class="n">models</span><span class="o">=</span><span class="n">ModelSpec</span><span class="p">(</span>
+        <span class="n">outcome_learner</span><span class="o">=</span><span class="n">LinearRegression</span><span class="p">(</span><span class="n">n_jobs</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+        <span class="n">treatment_learner</span><span class="o">=</span><span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">71</span><span class="p">),</span>
+        <span class="n">missingness_learner</span><span class="o">=</span><span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">71</span><span class="p">),</span>
+    <span class="p">),</span>
+    <span class="n">cross_fitting</span><span class="o">=</span><span class="n">CrossFitting</span><span class="p">(</span><span class="n">enabled</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+    <span class="n">runtime</span><span class="o">=</span><span class="n">Runtime</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">71</span><span class="p">,</span> <span class="n">n_jobs</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="n">full</span> <span class="o">=</span> <span class="n">effect</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">)</span>
+
+<span class="n">estimate</span> <span class="o">=</span> <span class="n">full</span><span class="p">[</span><span class="s2">"ate"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">full</span><span class="o">.</span><span class="n">summary</span><span class="p">(</span><span class="n">protocol</span><span class="o">=</span><span class="s2">"fingerprint"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"estimate:        </span><span class="si">{</span><span class="n">estimate</span><span class="o">.</span><span class="n">psi</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"standard error:  </span><span class="si">{</span><span class="n">estimate</span><span class="o">.</span><span class="n">std_error</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"95% CI:          (</span><span class="si">{</span><span class="n">estimate</span><span class="o">.</span><span class="n">ci</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">estimate</span><span class="o">.</span><span class="n">ci</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"population ATE:  </span><span class="si">{</span><span class="n">truth</span><span class="p">[</span><span class="s1">'ate'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Targeted maximum likelihood estimation
+======================================
+n = 4000 (3023 with an observed outcome); covariates = 3; P(A=1) = 0.4993
+causal estimand: average treatment effect, E[Y^a] - E[Y^reference]
+identification: explicit-adjustment; E_W[E(transition_score | transition_navigation=a, responded=1, W)] - E_W[E(transition_score | transition_navigation=0, responded=1, W)] for a in [1]
+required nuisances: outcome_regression, treatment_mechanism, missingness_mechanism
+identification assumptions: consistency: Y = Y^a when A = a; no interference: one unit's potential outcome does not depend on other units' treatment assignments; no unmeasured confounding: Y^a is independent of A given W; positivity: P(transition_navigation = a | W) &gt; 0 almost surely for every supported treatment level a in [0, 1]; missingness at random for responded: transition_score is independent of responded given (transition_navigation, W); response positivity for responded: P(responded = 1 | transition_navigation = a, W) &gt; 0 almost surely wherever the target functional evaluates arm a
+causal study protocol: schema 1; 31e911892577f4bc
+outcome family: gaussian; fluctuation: logistic (iterative)
+TMLE (in-sample nuisances): nuisances fitted in-sample (cross_fit=False)
+propensity truncated to [0.009532, 0.9905]; ATT/ATC to [0.025, 0.975]
+P(Delta=1|A,W) truncated to [0.01, 1]
+outcome scaled from [-6.56, 13.49] to [0, 1]
+data 5c62f09d72c97df8 | folds 4dc224c385945072 | cleverly 0.1.2 | 2026-10-02T11:40:57+00:00
+
+estimand  psi     std_err  95% CI            p_value
+--------  ------  -------  ----------------  -------
+ate       1.1891  0.06788  [1.0561, 1.3222]  &lt;1e-4  
+
+estimate:        1.189
+standard error:  0.068
+95% CI:          (1.056, 1.322)
+population ATE:  1.200
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> The header reports 4000 rows, of which 3023 have an observed
+outcome. The line <code class="docutils literal notranslate"><span class="pre">TMLE</span> <span class="pre">(in-sample</span> <span class="pre">nuisances)</span></code> shows that no nuisance fit held out any row. The
+configuration lines show two truncation bounds. The propensity bound is
+[0.009532, 0.9905], and the response probability bound is [0.01, 1]. The estimator clips each fitted
+probability into its bound before it divides by that probability.</p>
+<p>The line <code class="docutils literal notranslate"><span class="pre">outcome</span> <span class="pre">scaled</span> <span class="pre">from</span> <span class="pre">[-6.56,</span> <span class="pre">13.49]</span> <span class="pre">to</span> <span class="pre">[0,</span> <span class="pre">1]</span></code> shows that the fit works on a [0, 1]
+version of the score. The logistic fluctuation needs that scale, and Step 11 tilts on it.</p>
+<p>The estimate is 1.189 with a standard error of 0.068. The 95% interval is (1.056, 1.322), and it
+contains the true ATE of 1.200 on this draw. One covered interval is not evidence of coverage.
+<a class="reference internal" href="#how-far-to-trust-this">How far to trust this</a> gives the coverage of this configuration over
+repeated draws.</p>
+</section>
+<section id="step-7-the-failure-mode-complete-cases-estimate-a-different-population">
+<h2>Step 7: the failure mode, complete cases estimate a different population<a class="headerlink" href="#step-7-the-failure-mode-complete-cases-estimate-a-different-population" title="Link to this heading">#</a></h2>
+<p>Now do what the program office would do without thinking about it. Drop the patients who never
+answered, forget the indicator, and run the ordinary analysis with the same method. The code prints
+both fits beside the true ATE.</p>
+<p>The complete-case study carries no protocol. Its rows no longer match the protocol’s target
+population.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cleverly.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">missing_outcome_dgp</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">complete_case_fit</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Drop the non-respondents, forget the indicator, and fit the Step 6 method."""</span>
+    <span class="n">kept</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">data</span><span class="p">[</span><span class="s2">"responded"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"responded"</span><span class="p">])</span>
+    <span class="n">design</span> <span class="o">=</span> <span class="n">PointTreatment</span><span class="p">(</span>
+        <span class="n">outcome</span><span class="o">=</span><span class="s2">"transition_score"</span><span class="p">,</span>
+        <span class="n">treatment</span><span class="o">=</span><span class="s2">"transition_navigation"</span><span class="p">,</span>
+        <span class="n">adjustment</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">covariates</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">fit</span> <span class="o">=</span> <span class="n">CausalStudy</span><span class="p">(</span><span class="n">kept</span><span class="p">,</span> <span class="n">design</span><span class="o">=</span><span class="n">design</span><span class="p">)</span><span class="o">.</span><span class="n">identify</span><span class="p">(</span><span class="n">ATE</span><span class="p">(</span><span class="n">reference</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">fit</span><span class="p">,</span> <span class="n">kept</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">result</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
+    <span class="n">point</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"ate"</span><span class="p">]</span>
+    <span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="n">point</span><span class="o">.</span><span class="n">ci</span>
+    <span class="n">covered</span> <span class="o">=</span> <span class="n">low</span> <span class="o">&lt;=</span> <span class="n">target</span> <span class="o">&lt;=</span> <span class="n">high</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">:</span><span class="s2">26s</span><span class="si">}</span><span class="s2"> psi=</span><span class="si">{</span><span class="n">point</span><span class="o">.</span><span class="n">psi</span><span class="si">:</span><span class="s2">6.3f</span><span class="si">}</span><span class="s2">  se=</span><span class="si">{</span><span class="n">point</span><span class="o">.</span><span class="n">std_error</span><span class="si">:</span><span class="s2">6.4f</span><span class="si">}</span><span class="s2">  "</span>
+        <span class="sa">f</span><span class="s2">"CI=(</span><span class="si">{</span><span class="n">low</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">high</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">)  covers=</span><span class="si">{</span><span class="n">covered</span><span class="si">}</span><span class="s2">"</span>
+    <span class="p">)</span>
+
+
+<span class="n">complete_case</span><span class="p">,</span> <span class="n">respondents</span> <span class="o">=</span> <span class="n">complete_case_fit</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span>
+<span class="n">show</span><span class="p">(</span><span class="s2">"complete cases only"</span><span class="p">,</span> <span class="n">complete_case</span><span class="p">,</span> <span class="n">truth</span><span class="p">[</span><span class="s2">"ate"</span><span class="p">])</span>
+<span class="n">show</span><span class="p">(</span><span class="s2">"missingness declared"</span><span class="p">,</span> <span class="n">full</span><span class="p">,</span> <span class="n">truth</span><span class="p">[</span><span class="s2">"ate"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"population ATE: </span><span class="si">{</span><span class="n">truth</span><span class="p">[</span><span class="s1">'ate'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"rows used by the complete-case fit:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">respondents</span><span class="p">),</span> <span class="s2">"of"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">frame</span><span class="p">))</span>
+
+<span class="c1"># The law's outcome means give the true effect for each respondent's covariates.</span>
+<span class="n">law</span> <span class="o">=</span> <span class="n">missing_outcome_dgp</span><span class="p">(</span><span class="n">strength</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
+<span class="n">w</span> <span class="o">=</span> <span class="n">respondents</span><span class="p">[</span><span class="n">covariates</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="n">respondent_effect</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">law</span><span class="o">.</span><span class="n">outcome_mean</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-</span> <span class="n">law</span><span class="o">.</span><span class="n">outcome_mean</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="kc">None</span><span class="p">)))</span>
+<span class="n">distance</span> <span class="o">=</span> <span class="p">(</span><span class="n">complete_case</span><span class="p">[</span><span class="s2">"ate"</span><span class="p">]</span><span class="o">.</span><span class="n">psi</span> <span class="o">-</span> <span class="n">respondent_effect</span><span class="p">)</span> <span class="o">/</span> <span class="n">complete_case</span><span class="p">[</span><span class="s2">"ate"</span><span class="p">]</span><span class="o">.</span><span class="n">std_error</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"average effect among these respondents: </span><span class="si">{</span><span class="n">respondent_effect</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"complete-case estimate minus that effect, in standard errors: </span><span class="si">{</span><span class="n">distance</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>complete cases only        psi= 1.467  se=0.0581  CI=(1.354, 1.581)  covers=False
+missingness declared       psi= 1.189  se=0.0679  CI=(1.056, 1.322)  covers=True
+population ATE: 1.200
+rows used by the complete-case fit: 3023 of 4000
+average effect among these respondents: 1.409
+complete-case estimate minus that effect, in standard errors: 1.0
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> The complete-case fit uses 3023 of 4000 rows. Its estimate is
+1.467, above the population value of 1.200, and its interval (1.354, 1.581) excludes it. The fit
+that declares the response mechanism covers the population value on this draw.</p>
+<p>The complete-case fit averages over respondents only. It therefore targets the effect standardized
+to the respondents’ covariate distribution. That target is 1.428 in the population and 1.409 for
+the respondents of this draw. Respondents have lower discharge risk (Step 3), and the effect
+shrinks as discharge risk rises. The move from 1.200 to 1.409 is most of the gap between 1.200 and
+1.467.</p>
+<p>The nuisance models of the complete-case fit are also wrong among respondents.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>nuisance</p></th>
+<th class="head"><p>why it is wrong among respondents</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>outcome regression</p></td>
+<td><p>the linear model misses the law’s curvature</p></td>
+</tr>
+<tr class="row-odd"><td><p>treatment mechanism</p></td>
+<td><p>response depends on the arm, so the probability of an offer among respondents is not a main-effects logistic function of the covariates</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>On this draw the estimate lies 1.0 standard error above 1.409. That distance is sampling
+variation. In a review probe over 500 draws, the complete-case estimate averaged 0.011 above 1.428.
+The misspecified nuisances therefore move the estimate by about 0.01. The fit solved its score
+equation, but it answers a question about a different population.</p>
+</section>
+<section id="step-8-a-law-where-complete-cases-agree">
+<h2>Step 8: a law where complete cases agree<a class="headerlink" href="#step-8-a-law-where-complete-cases-agree" title="Link to this heading">#</a></h2>
+<p>This demonstration does not show that complete-case analysis is always wrong. At <code class="docutils literal notranslate"><span class="pre">strength=1.0</span></code> the
+outcome is linear and the effect is constant. The code repeats the complete-case fit on that law.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mild_frame</span><span class="p">,</span> <span class="n">mild_truth</span> <span class="o">=</span> <span class="n">make_missing_outcome</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">4_000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">71</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="n">mild_frame</span> <span class="o">=</span> <span class="n">mild_frame</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">program_names</span><span class="p">)</span>
+<span class="n">mild</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">complete_case_fit</span><span class="p">(</span><span class="n">mild_frame</span><span class="p">)</span>
+<span class="n">show</span><span class="p">(</span><span class="s2">"mild law, complete cases"</span><span class="p">,</span> <span class="n">mild</span><span class="p">,</span> <span class="n">mild_truth</span><span class="p">[</span><span class="s2">"ate"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"mild-law response rate:  </span><span class="si">{</span><span class="n">mild_frame</span><span class="p">[</span><span class="s1">'responded'</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"mild-law population ATE: </span><span class="si">{</span><span class="n">mild_truth</span><span class="p">[</span><span class="s1">'ate'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>mild law, complete cases   psi= 1.223  se=0.0360  CI=(1.152, 1.294)  covers=True
+mild-law response rate:  0.797
+mild-law population ATE: 1.200
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> The complete-case estimate is 1.223, and its interval
+(1.152, 1.294) contains the mild-law ATE of 1.200. Both laws have the same population ATE. They
+differ in the curvature, in how the effect varies with discharge risk, and in how strongly
+discharge risk drives response.</p>
+<p>The mild-law response rate is 0.797, against 0.756 in Step 2. The response rate alone does not
+decide whether a complete-case fit is biased. On the mild law the effect is the same for every
+patient, so the respondents’ average effect equals the population’s. The linear outcome model is
+also correct.</p>
+<p>A correct outcome model fitted to respondents identifies the ATE only when its predictions are
+averaged over every patient. This complete-case fit averages over respondents, so it also needs the
+constant effect. Do not expect that agreement when effects vary with response predictors.</p>
+</section>
+<section id="step-9-reading-it-as-a-top-box-rate">
+<h2>Step 9: reading it as a top-box rate<a class="headerlink" href="#step-9-reading-it-as-a-top-box-rate" title="Link to this heading">#</a></h2>
+<p>Program scorecards often report the share of patients above a declared transition threshold. They
+also compare that share as a ratio. One shipped law carries both a binary outcome and a response
+indicator, so the code checks those readings against a known truth.
+This study carries no protocol, because its outcome is not the protocol’s transition score.</p>
+<p>A binary outcome lies in the unit interval, so its range is known without a declared <code class="docutils literal notranslate"><span class="pre">q_bounds</span></code>.
+This fit therefore uses five outer folds, where Step 6 fits in sample. The fold policy is the
+shipped default, <code class="docutils literal notranslate"><span class="pre">stratify_by=&quot;none&quot;</span></code>, which draws a split that reads no column of the data.</p>
+<p>The code prints each estimate and its interval. It also prints the distance from the estimate to
+each interval limit, and the population value.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cleverly</span><span class="w"> </span><span class="kn">import</span> <span class="n">OddsRatio</span><span class="p">,</span> <span class="n">RiskRatio</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">cleverly.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_missing_outcome_binary</span>
+
+<span class="n">box_frame</span><span class="p">,</span> <span class="n">box_truth</span> <span class="o">=</span> <span class="n">make_missing_outcome_binary</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">4_000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">72</span><span class="p">)</span>
+<span class="n">box_frame</span> <span class="o">=</span> <span class="n">box_frame</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="o">**</span><span class="n">program_names</span><span class="p">,</span> <span class="s2">"Y"</span><span class="p">:</span> <span class="s2">"top_box"</span><span class="p">})</span>
+<span class="n">box_study</span> <span class="o">=</span> <span class="n">CausalStudy</span><span class="p">(</span>
+    <span class="n">box_frame</span><span class="p">,</span>
+    <span class="n">design</span><span class="o">=</span><span class="n">PointTreatment</span><span class="p">(</span>
+        <span class="n">outcome</span><span class="o">=</span><span class="s2">"top_box"</span><span class="p">,</span>
+        <span class="n">treatment</span><span class="o">=</span><span class="s2">"transition_navigation"</span><span class="p">,</span>
+        <span class="n">adjustment</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">covariates</span><span class="p">),</span>
+        <span class="n">missingness</span><span class="o">=</span><span class="s2">"responded"</span><span class="p">,</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+<span class="n">box_method</span> <span class="o">=</span> <span class="n">TMLEMethod</span><span class="p">(</span>
+    <span class="n">models</span><span class="o">=</span><span class="n">ModelSpec</span><span class="p">(</span>
+        <span class="n">outcome_learner</span><span class="o">=</span><span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">72</span><span class="p">),</span>
+        <span class="n">treatment_learner</span><span class="o">=</span><span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">72</span><span class="p">),</span>
+        <span class="n">missingness_learner</span><span class="o">=</span><span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">72</span><span class="p">),</span>
+    <span class="p">),</span>
+    <span class="n">cross_fitting</span><span class="o">=</span><span class="n">CrossFitting</span><span class="p">(</span><span class="n">n_folds</span><span class="o">=</span><span class="mi">5</span><span class="p">),</span>
+    <span class="n">runtime</span><span class="o">=</span><span class="n">Runtime</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">72</span><span class="p">,</span> <span class="n">n_jobs</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="n">box_points</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">estimand</span><span class="p">,</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span>
+    <span class="p">(</span><span class="n">ATE</span><span class="p">(</span><span class="n">reference</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="s2">"ate"</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">RiskRatio</span><span class="p">(</span><span class="n">reference</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="s2">"rr"</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">OddsRatio</span><span class="p">(</span><span class="n">reference</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="s2">"or"</span><span class="p">),</span>
+<span class="p">):</span>
+    <span class="n">point</span> <span class="o">=</span> <span class="n">box_study</span><span class="o">.</span><span class="n">identify</span><span class="p">(</span><span class="n">estimand</span><span class="p">)</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="n">box_method</span><span class="p">)[</span><span class="n">key</span><span class="p">]</span>
+    <span class="n">box_points</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">point</span>
+    <span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="n">point</span><span class="o">.</span><span class="n">ci</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">point</span><span class="o">.</span><span class="n">psi</span><span class="si">:</span><span class="s2">6.4f</span><span class="si">}</span><span class="s2">  CI=(</span><span class="si">{</span><span class="n">low</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">high</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">)  "</span>
+        <span class="sa">f</span><span class="s2">"below=</span><span class="si">{</span><span class="n">point</span><span class="o">.</span><span class="n">psi</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">low</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">  above=</span><span class="si">{</span><span class="n">high</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">point</span><span class="o">.</span><span class="n">psi</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">  "</span>
+        <span class="sa">f</span><span class="s2">"population </span><span class="si">{</span><span class="n">box_truth</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span>
+    <span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"population top-box share, usual support: </span><span class="si">{</span><span class="n">box_truth</span><span class="p">[</span><span class="s1">'ey0'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"population top-box share, navigation:    </span><span class="si">{</span><span class="n">box_truth</span><span class="p">[</span><span class="s1">'ey1'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ate: 0.1918  CI=(0.155, 0.228)  below=0.037  above=0.037  population 0.1862
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>rr: 1.5139  CI=(1.388, 1.652)  below=0.126  above=0.138  population 1.4947
+or: 2.1817  CI=(1.871, 2.544)  below=0.311  above=0.363  population 2.1312
+population top-box share, usual support: 0.376
+population top-box share, navigation:    0.563
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> The three rows are three readings of one comparison. Each interval
+contains its population value on this draw. The trust section gives the coverage of these fits
+over repeated draws.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>estimand</p></th>
+<th class="head"><p>estimate</p></th>
+<th class="head"><p>what it reports</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ate</span></code></p></td>
+<td><p>0.1918</p></td>
+<td><p>the difference in the top-box share, 19 percentage points</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rr</span></code></p></td>
+<td><p>1.5139</p></td>
+<td><p>the multiplicative version a program scorecard uses</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">or</span></code></p></td>
+<td><p>2.1817</p></td>
+<td><p>the odds ratio, farther above one than the risk ratio</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The population top-box share is 0.376 under usual support and 0.563 under navigation, so the
+outcome is common. For a common outcome, the gap between the odds ratio and the risk ratio is
+large. Reporting the odds ratio as a risk ratio would overstate the change.</p>
+<p>The ratio intervals are built on the log scale, so they are asymmetric. The <code class="docutils literal notranslate"><span class="pre">rr</span></code> interval reaches
+0.126 below the estimate and 0.138 above it. The <code class="docutils literal notranslate"><span class="pre">ate</span></code> interval reaches 0.037 on each side.</p>
+</section>
+<section id="step-10-diagnostics-what-the-fit-can-check">
+<h2>Step 10: diagnostics, what the fit can check<a class="headerlink" href="#step-10-diagnostics-what-the-fit-can-check" title="Link to this heading">#</a></h2>
+<p>The combined assessment of the Step 6 fit collects validation, diagnostics, and sensitivity in one
+object. The option <code class="docutils literal notranslate"><span class="pre">include_retargets=True</span></code> adds the operations that retarget cached nuisance
+predictions without a refit. The <code class="docutils literal notranslate"><span class="pre">arguments</span></code> mapping configures the two missingness operations,
+which Step 11 reads.</p>
+<p>The code prints each assessment row that ran or that runs on request, with its status. It then
+prints three retained reports: support, nuisance models, and score equations.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">assessment</span> <span class="o">=</span> <span class="n">full</span><span class="o">.</span><span class="n">assess</span><span class="p">(</span>
+    <span class="n">include_retargets</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">arguments</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"missingness"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"gamma"</span><span class="p">:</span> <span class="p">(</span><span class="o">-</span><span class="mf">2.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">),</span>
+            <span class="s2">"arm_gamma"</span><span class="p">:</span> <span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">},</span>
+        <span class="p">},</span>
+        <span class="s2">"tipping_gamma"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"arm_gamma"</span><span class="p">:</span> <span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">},</span>
+        <span class="p">},</span>
+    <span class="p">},</span>
+<span class="p">)</span>
+<span class="n">ledger</span> <span class="o">=</span> <span class="n">assessment</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
+<span class="n">ran</span> <span class="o">=</span> <span class="n">ledger</span><span class="p">[</span><span class="o">~</span><span class="n">ledger</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s2">"unavailable"</span><span class="p">,</span> <span class="s2">"not_applicable"</span><span class="p">])]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ran</span><span class="p">[[</span><span class="s2">"surface"</span><span class="p">,</span> <span class="s2">"check"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">]]</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"needs attention:"</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">assessment</span><span class="o">.</span><span class="n">attention</span><span class="p">))</span>
+
+<span class="n">support</span> <span class="o">=</span> <span class="n">assessment</span><span class="o">.</span><span class="n">report</span><span class="p">(</span><span class="s2">"support"</span><span class="p">)</span>
+<span class="n">nuisance</span> <span class="o">=</span> <span class="n">assessment</span><span class="o">.</span><span class="n">report</span><span class="p">(</span><span class="s2">"nuisance_models"</span><span class="p">)</span>
+<span class="n">scores</span> <span class="o">=</span> <span class="n">assessment</span><span class="o">.</span><span class="n">report</span><span class="p">(</span><span class="s2">"score_equations"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">support</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">nuisance</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">scores</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    surface            check    status
+ validation  score_equations    passed
+ validation          support completed
+ validation  nuisance_models completed
+diagnostics truncation_curve completed
+diagnostics           refute  deferred
+sensitivity      missingness completed
+sensitivity    tipping_gamma completed
+needs attention: ()
+
+Positivity / overlap diagnostics
+--------------------------------
+n = 4000; propensity truncated to [0.009532, 0.9905]
+
+g(W) quantile  0%      1%      5%      25%     50%     75%     95%     99%     100%  
+-------------  ------  ------  ------  ------  ------  ------  ------  ------  ------
+overall        0.1826  0.2520  0.3117  0.4201  0.4998  0.5818  0.6828  0.7499  0.8240
+treated        0.1826  0.2658  0.3352  0.4500  0.5266  0.6027  0.7034  0.7717  0.8240
+control        0.2041  0.2424  0.2974  0.3975  0.4727  0.5482  0.6502  0.7207  0.8221
+
+arm      n     effective n  ESS / n  top 1% weight  top 5% weight
+-------  ----  -----------  -------  -------------  -------------
+treated  1997  1877.1       0.940    0.021          0.086        
+control  2003  1895.0       0.946    0.021          0.084        
+
+threshold  P(g &lt; t)  P(g &gt; 1-t)
+---------  --------  ----------
+0.01       0.0000    0.0000    
+0.025      0.0000    0.0000    
+0.05       0.0000    0.0000    
+0.1        0.0000    0.0000    
+
+truncated: 0 unit(s) (0.00%); most extreme untruncated g(W) = 0.17599
+
+group  equation  target rows  Kish-equivalent rows  Kish / target  Kish / total  top 1% load  top 5% load  max |w h|  zero load  g bound             clipped  
+-----  --------  -----------  --------------------  -------------  ------------  -----------  -----------  ---------  ---------  ------------------  ---------
+mean   h0        3023/4000    999.1                 0.330          0.250         0.095        0.251        27.87      1526       [0.009532, 0.9905]  0 (0.00%)
+(absolute residual-multiplier load from the fitted equation; Kish values describe residual-multiplier concentration, not residual contributions or estimator information, influence, or precision; target rows are score-mask rows and include structural zeros)
+max |clever covariate| (mean): 90.2
+
+mechanism         min     1%      5%      median  ESS / n  top 1% weight  top 5% weight  clipped  
+----------------  ------  ------  ------  ------  -------  -------------  -------------  ---------
+P(Delta=1|A,W)    0.0351  0.1326  0.2928  0.8167  0.822    0.044          0.122          0 (0.00%)
+P(A=a,Delta=1|W)  0.0075  0.0456  0.1239  0.3849  0.768    0.050          0.134          0 (0.00%)
+(P(Delta=1|A,W) truncated to [0.01, 1]; P(A=a,Delta=1|W) truncated to [0.009532, 0.9905] x [0.01, 1], factor by factor; each row counts both arms)
+
+VERDICT: no truncation-driven fragility detected (0.0% of units clipped at the marginal treatment-mechanism bound [0.009532, 0.9905]). The narrowest arm has a Kish-equivalent weight count of 94% of its nominal rows. This is concentration, not estimator information, and no threshold is applied because none is derived. Absolute-load concentration is greatest for group 'mean', equation 'h0': 999.1 Kish-equivalent rows out of 3023 score-mask rows (33%; 25% of 4000 total rows). This is a descriptive residual-multiplier concentration index. It excludes the residual and is not estimator effective sample size, information, actual influence, precision, or a positivity test.
+
+Nuisance model diagnostics
+----------------------------------------
+model        auc     brier   log_loss  r2      mse     cal_slope  cal_se  reg_slope
+-----------  ------  ------  --------  ------  ------  ---------  ------  ---------
+propensity   0.6296  0.2372  0.6671    -       -       1.0010     0.0724  -        
+missingness  0.8021  0.1416  0.4404    -       -       1.0037     0.0408  -        
+outcome      -       -       -         0.5056  0.0056  -          -       1.0000   
+Calibration slopes are in sample and carry no test. An unpenalized logistic model with an intercept has an in-sample slope of 1 by construction.
+
+VERDICT: nuisance fits look reasonable.
+
+Score-equation check
+--------------------
+target  kind             |score|    before     threshold  ratio     ok 
+------  ---------------  ---------  ---------  ---------  --------  ---
+mean    fluctuation      0.000e+00  1.094e-02  1.073e-06  0.00e+00  yes
+ate     influence curve  0.000e+00  -          1.073e-06  0.00e+00  yes
+
+PASS: the targeting step solved the estimated efficient score equation.
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> Read the parts in order.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>output part</p></th>
+<th class="head"><p>what it shows on this draw</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the status table and <code class="docutils literal notranslate"><span class="pre">needs</span> <span class="pre">attention</span></code></p></td>
+<td><p>no row needs attention, and the score-equation check passed. A <code class="docutils literal notranslate"><span class="pre">completed</span></code> row ran, and is not a pass. The <code class="docutils literal notranslate"><span class="pre">deferred</span></code> row, <code class="docutils literal notranslate"><span class="pre">refute</span></code>, runs on request</p></td>
+</tr>
+<tr class="row-odd"><td><p>positivity and overlap, first tables</p></td>
+<td><p>the fitted treatment mechanism ranges from 0.1826 to 0.8240, and no unit is truncated</p></td>
+</tr>
+<tr class="row-even"><td><p>the <code class="docutils literal notranslate"><span class="pre">mechanism</span></code> table</p></td>
+<td><p>the fitted response probability has a minimum of 0.0351. The product of the arm and response probabilities has a minimum of 0.0075 and an ESS / n of 0.768</p></td>
+</tr>
+<tr class="row-odd"><td><p>nuisance model diagnostics</p></td>
+<td><p>in-sample calibration slopes near 1 for the propensity and response models, and an in-sample outcome <code class="docutils literal notranslate"><span class="pre">r2</span></code> of 0.5056</p></td>
+</tr>
+<tr class="row-even"><td><p>score-equation check</p></td>
+<td><p>targeting solved the composed score equation</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Positivity is now a statement about the product of two mechanisms. A patient with a middling chance
+of navigation and of response can still have a small product. The clever covariate divides by that
+product for the arm each respondent received. Its largest absolute value here is 90.2. The
+table minimum of 0.0075 also counts each patient’s other arm, so it can lie below 1/90.2.</p>
+<p>The nuisance report prints “nuisance fits look reasonable”, yet the outcome model is wrong by
+construction. Step 6 fits in sample, so these measures come from the rows each model saw.
+The report therefore tests no calibration slope. A fit measure does not show that a nuisance
+model is correctly specified, on held-out rows or in sample.</p>
+<p>For a fit with a response mechanism, the sensitivity analysis is the missingness tilt and its
+tipping gamma. Both rows are <code class="docutils literal notranslate"><span class="pre">completed</span></code> in the status table, and Step 11 reads them.</p>
+</section>
+<section id="step-11-sensitivity-what-the-fit-cannot-check">
+<h2>Step 11: sensitivity, what the fit cannot check<a class="headerlink" href="#step-11-sensitivity-what-the-fit-cannot-check" title="Link to this heading">#</a></h2>
+<p>Missingness at random is not testable, so this step asks how far one stated departure must go to
+change the conclusion. The missingness curve is a pattern-mixture sensitivity analysis. Within each
+arm and covariate profile, it shifts the mean of the unobserved scores away from the respondents’
+mean. <a class="reference internal" href="../technical-reference/validation-methods.html#missingness-tilt-and-tipping-gamma"><span class="std std-ref">Missingness tilt and tipping gamma</span></a>
+defines both operations.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>element</p></th>
+<th class="head"><p>meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gamma</span></code></p></td>
+<td><p>the shift added to the logit of the fitted respondents’ mean. The result is the non-respondents’ mean, on the [0, 1] scale that Step 6 prints</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">arm_gamma={0:</span> <span class="pre">0.0,</span> <span class="pre">1:</span> <span class="pre">-1.0}</span></code></p></td>
+<td><p>the control arm stays at missingness at random. Positive <code class="docutils literal notranslate"><span class="pre">gamma</span></code> lowers the unobserved navigation-arm mean</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gamma=0</span></code></p></td>
+<td><p>reproduces the missingness-at-random estimate by construction</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gamma</span></code> away from 0</p></td>
+<td><p>each row reuses the targeted outcome model of <code class="docutils literal notranslate"><span class="pre">gamma=0</span></code> and does not target again, so it is a plug-in</p></td>
+</tr>
+<tr class="row-even"><td><p>tipping gamma</p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">gamma</span></code> nearest zero at which the point estimate reaches zero</p></td>
+</tr>
+<tr class="row-odd"><td><p>tipping gamma with <code class="docutils literal notranslate"><span class="pre">use_ci=True</span></code></p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">gamma</span></code> nearest zero at which an interval limit reaches zero</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ci_lower</span></code>, <code class="docutils literal notranslate"><span class="pre">ci_upper</span></code></p></td>
+<td><p>reuse the standard error of the fit, so they ignore uncertainty about <code class="docutils literal notranslate"><span class="pre">gamma</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The code converts each tipping gamma to score units. It also prints the standard deviation of the
+navigation-arm respondent scores as a reference.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.special</span><span class="w"> </span><span class="kn">import</span> <span class="n">expit</span>
+
+<span class="n">missingness_curve</span> <span class="o">=</span> <span class="n">assessment</span><span class="o">.</span><span class="n">report</span><span class="p">(</span><span class="s2">"missingness"</span><span class="p">)</span>
+<span class="n">tipping_gamma</span> <span class="o">=</span> <span class="n">assessment</span><span class="o">.</span><span class="n">report</span><span class="p">(</span><span class="s2">"tipping_gamma"</span><span class="p">)</span>
+<span class="n">ci_tipping_gamma</span> <span class="o">=</span> <span class="n">full</span><span class="o">.</span><span class="n">sensitivity</span><span class="o">.</span><span class="n">tipping_gamma</span><span class="p">(</span><span class="n">arm_gamma</span><span class="o">=</span><span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">},</span> <span class="n">use_ci</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">missingness_curve</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="c1"># A logit shift moves a mean most where the shifted mean equals one minus the original mean.</span>
+<span class="n">peak_mean</span> <span class="o">=</span> <span class="n">expit</span><span class="p">(</span><span class="n">tipping_gamma</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">largest_shift</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">peak_mean</span> <span class="o">-</span> <span class="mi">1</span>
+<span class="n">ci_largest_shift</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">expit</span><span class="p">(</span><span class="n">ci_tipping_gamma</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+<span class="n">score_range</span> <span class="o">=</span> <span class="n">full</span><span class="o">.</span><span class="n">nuisance</span><span class="o">.</span><span class="n">scaler</span><span class="o">.</span><span class="n">range</span>
+<span class="n">shift_units</span> <span class="o">=</span> <span class="n">largest_shift</span> <span class="o">*</span> <span class="n">score_range</span>
+<span class="n">ci_shift_units</span> <span class="o">=</span> <span class="n">ci_largest_shift</span> <span class="o">*</span> <span class="n">score_range</span>
+<span class="n">navigation_scores</span> <span class="o">=</span> <span class="n">respondents</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">respondents</span><span class="p">[</span><span class="s2">"transition_navigation"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"transition_score"</span><span class="p">]</span>
+<span class="n">navigation_sd</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">navigation_scores</span><span class="o">.</span><span class="n">std</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"tipping gamma, the estimate reaches 0:              </span><span class="si">{</span><span class="n">tipping_gamma</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"tipping gamma, the interval reaches 0:              </span><span class="si">{</span><span class="n">ci_tipping_gamma</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"largest shift of an unobserved navigation-arm mean: </span><span class="si">{</span><span class="n">largest_shift</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"fitted [0, 1] mean at which that shift occurs:     </span><span class="si">{</span><span class="n">peak_mean</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"that largest shift in score units:                 </span><span class="si">{</span><span class="n">shift_units</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the same at the interval tipping gamma:            </span><span class="si">{</span><span class="n">ci_shift_units</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"SD of the navigation-arm respondent scores:        </span><span class="si">{</span><span class="n">navigation_sd</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"largest shift / that SD, estimate:                 </span><span class="si">{</span><span class="n">shift_units</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">navigation_sd</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"largest shift / that SD, interval:                 </span><span class="si">{</span><span class="n">ci_shift_units</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">navigation_sd</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> gamma estimand     psi  std_err  ci_lower  ci_upper  is_mar  gamma[0]  gamma[1]
+  -2.0      ate  2.6619   0.0679    2.5288    2.7949   False      -0.0       2.0
+  -1.0      ate  2.0928   0.0679    1.9597    2.2258   False      -0.0       1.0
+   0.0      ate  1.1891   0.0679    1.0561    1.3222    True       0.0      -0.0
+   1.0      ate  0.2387   0.0679    0.1057    0.3718   False       0.0      -1.0
+   2.0      ate -0.4125   0.0679   -0.5455   -0.2794   False       0.0      -2.0
+
+tipping gamma, the estimate reaches 0:              1.306
+tipping gamma, the interval reaches 0:              1.130
+largest shift of an unobserved navigation-arm mean: 0.315
+fitted [0, 1] mean at which that shift occurs:     0.658
+that largest shift in score units:                 6.32
+the same at the interval tipping gamma:            5.52
+SD of the navigation-arm respondent scores:        1.66
+largest shift / that SD, estimate:                 3.8
+largest shift / that SD, interval:                 3.3
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What this output tells you.</strong> The <code class="docutils literal notranslate"><span class="pre">gamma</span></code> = 0 row reproduces the Step 6 estimate, 1.1891. At
+<code class="docutils literal notranslate"><span class="pre">gamma</span></code> = 1 the estimate falls to 0.2387, and at <code class="docutils literal notranslate"><span class="pre">gamma</span></code> = 2 it is -0.4125. Every row has the same
+standard error, 0.0679, because the curve reuses the fitted one. Away from <code class="docutils literal notranslate"><span class="pre">gamma</span></code> = 0 each row is
+a plug-in on the targeted outcome model of <code class="docutils literal notranslate"><span class="pre">gamma</span></code> = 0. Its accuracy depends on the outcome model,
+which is wrong for this law (Step 6).</p>
+<p>The tipping gamma is 1.306 for the estimate and 1.130 for the interval. Each <code class="docutils literal notranslate"><span class="pre">gamma</span></code> acts on the
+[0, 1] scale of this fit. That scale comes from the observed score range, so it changes from sample
+to sample. Judge the plausibility of a tilt in score units, not in <code class="docutils literal notranslate"><span class="pre">gamma</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>tipping point</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">gamma</span></code></p></th>
+<th class="head"><p>largest shift in score units</p></th>
+<th class="head"><p>in navigation-arm SDs</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the estimate reaches 0</p></td>
+<td><p>1.306</p></td>
+<td><p>6.32</p></td>
+<td><p>3.8</p></td>
+</tr>
+<tr class="row-odd"><td><p>the interval reaches 0</p></td>
+<td><p>1.130</p></td>
+<td><p>5.52</p></td>
+<td><p>3.3</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>At the tipping gamma of 1.306, the unobserved navigation-arm mean of one baseline profile moves by
+at most 0.315 of the score range. The largest move occurs where the fitted mean of that profile is
+0.658 on the [0, 1] scale. A mean nearer 0 or 1 moves less. The ATE moves less than 0.315 of the
+range, because respondents keep their observed scores. The reference SD is that of the
+navigation-arm respondent scores, 1.66.</p>
+<p>A review probe repeated this fit on 500 draws. Between the 5th and 95th percentiles, the tipping
+gamma ran from 0.94 to 1.45. Over the same range, the largest shift ran from 5.4 to 7.6 score
+units. A declared <code class="docutils literal notranslate"><span class="pre">q_bounds</span></code> fixes the [0, 1] scale, so <code class="docutils literal notranslate"><span class="pre">gamma</span></code> then keeps one meaning across samples.</p>
+<p>This curve does not detect why patients did not answer. It shows how far one stated departure must
+move before the conclusion changes. The review must decide whether a shift of that size is
+plausible for this survey.</p>
+</section>
+<section id="how-far-to-trust-this">
+<h2>How far to trust this<a class="headerlink" href="#how-far-to-trust-this" title="Link to this heading">#</a></h2>
+<p>Two limits belong in every report of a fit on this page.</p>
+<p><strong>The response model reads only baseline variables.</strong> The fit has one response model, on the arm
+and the baseline adjustment set. It cannot condition response on a variable recorded after
+assignment, such as contact attempts or death under the composite strategy of Step 4.</p>
+<p>Identification with such a variable needs a sequential regression over it, as the two-part formula
+of Step 4 shows for death. This point-treatment fit does not compute that regression. That is a limit of this estimator, not a
+scientific rule. This synthetic law draws no deaths and records no contact attempts.</p>
+<p><strong>The Step 6 and Step 9 intervals cover near the nominal level.</strong> Two review probes repeat
+these fits on 3,000 draws each. They are not registered studies.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>fit</p></th>
+<th class="head"><p>probe</p></th>
+<th class="head"><p>draws</p></th>
+<th class="head"><p>covered</p></th>
+<th class="head"><p>evidence beside the count</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Step 6, the ATE</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reviews/notebook-review/probes/sn-step6/probe.py</span></code></p></td>
+<td><p>seeds 2000 to 4999</p></td>
+<td><p>2,854 (0.951)</p></td>
+<td><p>the standard error averaged 0.99 of the empirical spread</p></td>
+</tr>
+<tr class="row-odd"><td><p>Step 9, the ATE</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reviews/notebook-review/probes/sn-step9/probe.py</span></code></p></td>
+<td><p>seeds 1001 to 4000</p></td>
+<td><p>2,837 (0.946)</p></td>
+<td><p>an ATE fit with the true nuisance functions covered on 0.947 of 20,000 draws</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The Step 9 probe measures ATE coverage only. The RR and OR intervals use the same arm means, but
+their transformations and standard errors differ. Their coverage need not match the ATE coverage.</p>
+<p>A first review probe, <code class="docutils literal notranslate"><span class="pre">reviews/notebook-review/probes/survey-nonresponse-final/sweep.py</span></code>, repeats
+every fit of this page on 500 draws. The Step 6 interval covered on 460 draws. Each Step 9
+interval, ATE, RR, and OR, covered on 461 draws. The equal totals hide different coverage
+indicators: the ATE and RR intervals disagree on eight draws. The Step 9 ATE fit with the true
+nuisance functions covered on 463 of the
+same draws, so those draws are a low block. Each of the six disjoint 500-draw blocks of the Step 6
+probe covered on 468 to 484.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>layer</p></th>
+<th class="head"><p>establishes</p></th>
+<th class="head"><p>does not establish</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the support report</p></td>
+<td><p>overlap for each fitted mechanism, plus joint ESS, concentration, and maximum leverage</p></td>
+<td><p>that the response model is correct or missingness at random holds</p></td>
+</tr>
+<tr class="row-odd"><td><p>the nuisance report</p></td>
+<td><p>in-sample fit and calibration measures for the treatment, response, and outcome models</p></td>
+<td><p>that any nuisance model is correctly specified</p></td>
+</tr>
+<tr class="row-even"><td><p>the score-equation check</p></td>
+<td><p>the targeting solved the composed score</p></td>
+<td><p>that missingness at random holds</p></td>
+</tr>
+<tr class="row-odd"><td><p>the missingness tilt and tipping gamma</p></td>
+<td><p>estimate movement under one declared arm-specific departure</p></td>
+<td><p>that the departure describes why patients did not respond</p></td>
+</tr>
+<tr class="row-even"><td><p>the mild-law comparison</p></td>
+<td><p>one draw on which the complete-case interval contains the ATE, on a law whose effect is constant and whose outcome model is linear. In the first review probe it covered on 474 of 500 draws</p></td>
+<td><p>that complete cases agree on any law whose effect varies with response predictors</p></td>
+</tr>
+<tr class="row-odd"><td><p>the response model on the arm and the baseline variables</p></td>
+<td><p>identification under missing at random given those variables, with death handled by the hypothetical strategy</p></td>
+<td><p>missing at random given contact attempts, or the composite strategy for death. Each needs a sequential regression over a variable recorded after assignment</p></td>
+</tr>
+<tr class="row-even"><td><p>the review probes</p></td>
+<td><p>ATE coverage for Steps 6 and 9 over 3,000 draws each, and RR and OR coverage over 500 draws</p></td>
+<td><p>a registered result, or RR and OR coverage on the 3,000-draw probe</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>No registered study covers the configuration of this page: the Gaussian score, the linear outcome
+regression, and the in-sample fit. The table lists the registered cells that cover parts of the
+construction.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>registered study and cited cell</p></th>
+<th class="head"><p>law</p></th>
+<th class="head"><p>nuisance construction</p></th>
+<th class="head"><p>outcome type</p></th>
+<th class="head"><p>fold layer</p></th>
+<th class="head"><p>role</p></th>
+<th class="head"><p>what the cell shows</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../technical-reference/method-evidence/ordinary-missing-outcome-tmle.html"><span class="std std-doc">ordinary missing-outcome TMLE</span></a>, <code class="docutils literal notranslate"><span class="pre">mar_robustness/mechanisms_correct</span></code></p></td>
+<td><p>another law: a binary-outcome law with outcomes missing at random, at n = 2,000</p></td>
+<td><p>supplied: correct treatment and response mechanisms, a wrong outcome regression</p></td>
+<td><p>binary</p></td>
+<td><p>in sample</p></td>
+<td><p>positive</p></td>
+<td><p>a bias interval of -0.0039 to 0.0023, inside its margin of 0.0103. This is the route to double robustness that Step 6 uses</p></td>
+</tr>
+<tr class="row-odd"><td><p>the same study, <code class="docutils literal notranslate"><span class="pre">missingness_necessity/ate__complete_case_control</span></code></p></td>
+<td><p>the same</p></td>
+<td><p>supplied, with the unobserved outcomes discarded</p></td>
+<td><p>binary</p></td>
+<td><p>in sample</p></td>
+<td><p>control</p></td>
+<td><p>a bias interval of -0.1229 to -0.1172, outside its margin of 0.0096, as the control requires</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../technical-reference/method-evidence/stacked-arm-indexed-missing-outcome-cvtmle.html"><span class="std std-doc">stacked arm-indexed missing-outcome CV-TMLE</span></a>, <code class="docutils literal notranslate"><span class="pre">interval_calibration/l1_ate__learned_nuisances</span></code></p></td>
+<td><p>another law: L1, two arms and a three-level covariate, at n = 2,000</p></td>
+<td><p>fitted: depth-five trees, which can fit each saturated nuisance</p></td>
+<td><p>binary</p></td>
+<td><p>cross-fitted, ten folds</p></td>
+<td><p>positive</p></td>
+<td><p>coverage of 0.9361 to 0.9617, with an SE ratio of 0.9413 to 1.0198</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The Step 9 fit follows the audited
+<a class="reference internal" href="../technical-reference/point-treatment-tmle.html#stacked-cv-tmle-for-arm-indexed-targets"><span class="std std-ref">arm-indexed stacked contract</span></a>
+with five folds and logistic learners. The stacked study uses ten folds and depth-five trees.</p>
+<p>The strongest assumption on this page remains untestable. A survey whose non-response is driven by
+the experience itself breaks missingness at random. The tilt shows consequences under one departure,
+but it cannot establish which departure is plausible. Treat the estimate as conditional on an
+argument about the mailing process.</p>
+</section>
+<section id="where-to-go-next">
+<h2>Where to go next<a class="headerlink" href="#where-to-go-next" title="Link to this heading">#</a></h2>
+<p>Plan exit is not a missing outcome. It is an event with its own risk over time. Read
+<a class="reference internal" href="longitudinal-survival.html"><span class="std std-doc">time-to-event outcomes</span></a>, where plan exit is the outcome.</p>
+<p>The <a class="reference internal" href="index.html#the-program"><span class="std std-ref">examples index</span></a> lists every tutorial in the program.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="interventions.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Intervention axes: three navigation policies, three estimands</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="longitudinal-tmle.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Longitudinal TMLE: navigation at two decisions</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-applied-question">The applied question</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-you-will-learn">What you will learn</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-this-method">Why this method</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-set-up">Step 1: set up</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-the-data">Step 2: the data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-who-answers-the-survey">Step 3: who answers the survey</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-write-the-protocol">Step 4: write the protocol</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-design-and-identification">Step 5: design and identification</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-estimate-the-ate">Step 6: estimate the ATE</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-the-failure-mode-complete-cases-estimate-a-different-population">Step 7: the failure mode, complete cases estimate a different population</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-a-law-where-complete-cases-agree">Step 8: a law where complete cases agree</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-9-reading-it-as-a-top-box-rate">Step 9: reading it as a top-box rate</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-10-diagnostics-what-the-fit-can-check">Step 10: diagnostics, what the fit can check</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-11-sensitivity-what-the-fit-cannot-check">Step 11: sensitivity, what the fit cannot check</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-far-to-trust-this">How far to trust this</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-to-go-next">Where to go next</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/esbraun/cleverly-tmle/edit/main/docs/examples/survey-nonresponse.ipynb">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/examples/survey-nonresponse.ipynb.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, cleverly contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
