@@ -1,0 +1,46 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 11%]
+........................................................................ [ 23%]
+............................F........................................... [ 34%]
+........................................................................ [ 46%]
+........................................................................ [ 57%]
+........................................................................ [ 69%]
+........................................................................ [ 80%]
+........................................................................ [ 92%]
+................................................                         [100%]
+=================================== FAILURES ===================================
+___ test_every_longitudinal_surface_has_a_repeat_witness[data declarations] ____
+[gw2] linux -- Python 3.13.16 /home/claude/cleverly-tmle/.venv/bin/python3
+
+table = 'data declarations'
+
+    @pytest.mark.parametrize("table", sorted(TABLES))
+    def test_every_longitudinal_surface_has_a_repeat_witness(table: str) -> None:
+        """Each live surface maps to a test that runs on a repeated fit (review M3).
+    
+        A surface that merges after X46 fails here until a row names its per-draw witness, or the
+        test of its refusal.
+        """
+        rows, live = TABLES[table]
+        surface = live()
+        missing = sorted(surface - set(rows))
+>       assert not missing, (
+            f"{table}: {missing} have no repeat witness. Add a row that names a test that runs "
+            "on a fit with repeats > 1, or the test of a refusal by name."
+        )
+E       AssertionError: data declarations: ['is_repeated'] have no repeat witness. Add a row that names a test that runs on a fit with repeats > 1, or the test of a refusal by name.
+E       assert not ['is_repeated']
+
+tests/unit/test_longitudinal_repeats.py:1237: AssertionError
+=============================== warnings summary ===============================
+tests/unit/test_repeated_outcome_container.py::test_w10_a_screened_constant_outcome_copy_does_not_refuse_the_design
+  /home/claude/cleverly-tmle/src/cleverly/longitudinal/data.py:582: UserWarning: dropped 1 constant or duplicated covariate(s): ['Y1']
+    built = cls._build(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/unit/test_longitudinal_repeats.py::test_every_longitudinal_surface_has_a_repeat_witness[data declarations]
+1 failed, 623 passed, 1 warning in 68.23s (0:01:08)
+exit 1

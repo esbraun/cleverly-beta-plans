@@ -356,12 +356,13 @@ runs a classify-only smoke of each study's subject and control fits (M3).
 
 ### 9.4 Decisions for Eric
 
-- Q1: the opt-in scope (decision card posted 2026-10-14).
+- Q1: the opt-in scope. DECIDED 2026-10-15 13:59 (Eric, card): opt-in required. A shipped
+  configuration with no registered study fits only with `experimental=True`.
 - B4: a declared disposition table, red key to (row, inference kind, disposition), with the
   dispositions "supported with a stated limit", "experimental" and "withheld", over positive-role
   cells only. The `X20-bootstrap` kinds are withheld. A test requires one entry per red positive
   cell of each row's evidence study.
-- M1: whether an unstudied withholding configuration (C-TMLE paths outside the six studied rows,
+- M1 (default since Q1, Eric may override: refused without the opt-in): whether an unstudied withholding configuration (C-TMLE paths outside the six studied rows,
   DR-TMLE with estimated weights, clustered fits below the floor) is refused without the opt-in, or
   keeps its point estimate as today. A `point_only` row exists only for a studied configuration.
 - If Q1 goes to "intervals only", the withholding record it needs has no roadmap anchor (m11), so

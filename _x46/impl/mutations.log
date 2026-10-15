@@ -1,0 +1,34 @@
+M1 src/cleverly/longitudinal/estimator.py sha256 c02209b81deb5e9b restored-ok
+  test_every_draw_gets_its_own_split_and_seed: RED (1 failed in 0.47s) ['E       assert [1926383459, ...9, 1926383459] == [1926383459, ...17, 732611069]', 'E']
+  test_variance_is_median_within_plus_displacement: RED (1 failed in 0.32s) ['E       assert np.float64(0.0) >= 0.0001', 'E        +  where np.float64(0.0) = <function ptp at 0x7f2a0ed628b0>(array([0.42884869, 0.42884869, 0.42884869]))']
+M2 src/cleverly/longitudinal/estimator.py sha256 c02209b81deb5e9b restored-ok
+  test_contrast_is_median_of_paired_draw_contrasts: RED (1 failed in 0.44s) ['E       AssertionError:', 'E       Not equal to tolerance rtol=1e-12, atol=1e-13']
+M3 src/cleverly/inference/influence.py sha256 dc17d4ee803a73a0 restored-ok
+  test_variance_is_median_within_plus_displacement: RED (1 failed in 0.31s) ['E       AssertionError:', 'E       Not equal to tolerance rtol=1e-12, atol=1e-13']
+M4 src/cleverly/inference/influence.py sha256 dc17d4ee803a73a0 restored-ok
+  test_ratio_is_per_draw_on_the_log_scale: RED (1 failed in 0.53s) ['E       AssertionError:', 'E       Not equal to tolerance rtol=1e-12, atol=1e-13']
+M5 src/cleverly/longitudinal/estimator.py sha256 c02209b81deb5e9b restored-ok
+  test_every_draw_resolves_learners_at_its_seed: RED (1 failed in 0.49s) ['E       assert [11, 11, 11, 11, 11, 11, ...] == [1926383459, ...14257217, ...]', 'E']
+M6 src/cleverly/inference/influence.py sha256 dc17d4ee803a73a0 restored-ok
+  test_status_is_the_precedent_of_the_draws: RED (1 failed in 0.50s) ["E       AssertionError: assert 'influence_curve' == 'constant_node_plugin'", 'E']
+M7 src/cleverly/inference/multiplier.py sha256 6dc47b14d3d1762d restored-ok
+  test_band_uses_split_adjusted_se_and_median_critical_value: RED (1 failed in 0.55s) ['E       AssertionError:', 'E       Not equal to tolerance rtol=1e-12, atol=1e-13']
+M8 src/cleverly/longitudinal/estimator.py sha256 c02209b81deb5e9b restored-ok
+  test_all_draws_preflight_before_any_learner: RED (1 failed in 0.24s) ['E       AssertionError: Regex pattern did not match.', "E         Expected regex: '^draw 3 of 3: '"]
+M9 src/cleverly/longitudinal/estimator.py sha256 c02209b81deb5e9b restored-ok
+  test_truncation_curve_follows_every_draw: RED (1 failed in 1.16s) ['E       AssertionError:', 'E       Not equal to tolerance rtol=1e-12, atol=1e-13']
+M10 src/cleverly/study.py sha256 d54205089768d458 restored-ok
+  test_causal_study_band_under_repeats_uses_the_median_rule: RED (1 failed in 0.51s) ['E       AssertionError: assert 2.156683648336567 == 2.237197405531384', "E        +  where 2.156683648336567 = SimultaneousBands(critical_value=2.156683648336567, bands={'ate_regimen[always vs never]': (0.016386614609561673, 0.30...."]
+M11 src/cleverly/inference/influence.py sha256 dc17d4ee803a73a0 restored-ok
+  test_transformed_contrast_combines_on_the_transform_scale: RED (1 failed in 0.55s) ['E       AssertionError:', 'E       Not equal to tolerance rtol=1e-12, atol=1e-13']
+M12 src/cleverly/longitudinal/estimator.py sha256 c02209b81deb5e9b restored-ok
+  test_sdr_ratio_checks_every_draw: RED (1 failed in 0.72s) ['E           ValueError: the risk ratio needs both inputs strictly positive; got ey_regimen[always]=-0.01 and ey_regimen[never]=0.448772', 'E               ValueError: draw 2 of 3: the risk ratio needs both inputs strictly positive; got ey_regimen[always]=-0.01 and ey_regimen[never]=0.448772']
+M13 src/cleverly/inference/results.py sha256 692ff7f9069fd0f4 restored-ok
+  test_covariance_is_the_median_operator_norm_candidate: RED (1 failed in 0.44s) ['E       AssertionError:', 'E       Not equal to tolerance rtol=1e-12, atol=1e-13']
+  test_elementwise_median_can_be_indefinite: RED (1 failed in 0.21s) ['E       assert np.float64(-0.999999999999001) >= -1e-13']
+M14 src/cleverly/inference/results.py sha256 692ff7f9069fd0f4 restored-ok
+  test_covariance_is_the_median_operator_norm_candidate: RED (1 failed in 0.50s) ['E       AssertionError:', 'E       Not equal to tolerance rtol=1e-12, atol=1e-13']
+M15 src/cleverly/inference/results.py sha256 692ff7f9069fd0f4 restored-ok
+  test_one_name_covariance_is_the_reported_variance: RED (1 failed in 0.44s) ['E           assert np.float64(0.0007951326993753606) == 0.0007951326993753608', 'E            +  where 0.0007951326993753608 = ey_regimen[treat_if_l2]: 0.39928 (se 0.0282, 95% CI [0.34401, 0.45455], p=1.62e-45).variance']
+M16 src/cleverly/inference/results.py sha256 692ff7f9069fd0f4 restored-ok
+  test_status_is_the_precedent_of_the_draws: RED (1 failed in 0.56s) ["E               ValueError: contrast(ey_regimen[always], ey_regimen[never]) declares different inference statuses ['constant_node_plugin', 'influence_curve'] ac"]

@@ -1,0 +1,29 @@
+== 1. CausalStudy narrowed band under random_state=None: reproducible from config?
+  seed 1158011128 same c_r: True
+== 2. clustered few-cluster fit with repeats=3 (t reference / status)
+  ey_regimen[never]: status influence_curve df 28 | R1 status influence_curve df 28
+  ey_regimen[always]: status influence_curve df 28 | R1 status influence_curve df 28
+  ate_regimen[always vs never]: status influence_curve df 28 | R1 status influence_curve df 28
+  band: None
+  contrast status influence_curve df 28 ci (-6.618782108644849, -3.4702047810939387)
+== 3. IPSI R=3: ratio, transform contrast, covariance
+  names ['ey_regimen[odds x0.5]', 'ey_regimen[natural course]', 'ey_regimen[odds x2]', 'ate_regimen[odds x0.5 vs natural course]', 'ate_regimen[odds x2 vs natural course]']
+  ratio 1.2948275804434153 (1.2780330610218773, 1.3118427951593103) influence_curve
+  log level 4.4430594084753965 (4.332538548207305, 4.556399599816596)
+  cov diag [0.00321485 0.00326221 0.00321765] [0.003219561133014896, 0.0032606865530853137, 0.0032176523569251367]
+== 4. competing R=3 incidence_total and save/load via file
+  regimen  time     total   std_err  excess
+0  always     1  0.145593  0.013225     0.0
+1  always     2  0.344662  0.019192     0.0
+2   never     1  0.235935  0.016205     0.0
+3   never     2  0.445453  0.028512     0.0
+  loaded repeats 3 same psi True
+  loaded incidence_total equal True
+  loaded replayability False
+== 5. MSM CausalStudy target under repeats
+  coefficients {'estimand': ['msm_regimen[(intercept)]', 'msm_regimen[duration]'], 'psi': [0.40727507927766116, 0.07965116681528628], 'std_err': [0.03470217767476367, 0.03316197112635457], 'ci_lower': [0.3392600608500145, 0.014654897751274154], 'ci_upper': [0.47529009770530783, 0.1446474358792984], 'p_value': [8.304301277372171e-32, 0.01631093497501697], 'scale': ['level', 'level']}
+  covariance [[ 0.00122691 -0.00082312]
+ [-0.00082312  0.00109972]]
+== 6. weighted design R=3
+  statuses {'ey_regimen[always]': 'influence_curve', 'ey_regimen[never]': 'influence_curve', 'ate_regimen[always vs never]': 'influence_curve'}
+  band 2.3025221844330312
