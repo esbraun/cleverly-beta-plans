@@ -1,0 +1,16 @@
+{
+  "script": "_x22_baseline_pins.py",
+  "note": "sha256 of pins.json (bytes as written) for each base the pins were written at. A re-pin appends an entry; it never edits one.",
+  "bases": {
+    "8041f324272fe668219a86f1c8754618fb0ac1cd": {
+      "pins_sha256": "859525c9b7e336dde58cd92623831770faf125e0b499469b159064a61418e8d1",
+      "entries": 85,
+      "seconds": 80.1,
+      "runs_identical": 2,
+      "cleverly_file": "/tmp/claude-0/x22-base/src/cleverly/__init__.py",
+      "python": "3.13.16",
+      "numpy": "2.5.4",
+      "threads": "OMP/OPENBLAS/MKL = 1"
+    }
+  }
+}
