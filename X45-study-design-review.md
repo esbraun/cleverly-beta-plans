@@ -173,3 +173,81 @@ disappears; run `tests/canonical/property_differential.py -k parametric` after t
 | ICE equals NICE (methods not different) | yes: `ice_necessity` on G2 |
 | rule-set dose path | no (H3) |
 | categorical covariate | no (M2) |
+
+## Verification (tree `0ca4d3e0`, after the merge of main)
+
+Read-only pass over `X45-study-design-remediation.md`, the four study modules, the design test,
+the comparator folder and `reviews/x45/design-remediation/`. I recomputed every design-test
+quantity in one process (`.venv/bin/python`, scratch script `x45v.py`, `x45v2.py`); no fit was run.
+
+### Finding states
+
+| finding | state | evidence |
+| --- | --- | --- |
+| H1 gated `mc_removed` | closed | `GATED_DIRECTIONS` gone; `mc_removed` rows are `DIAGNOSTIC_ROLE` and `_own_verdicts` sets them passed. `control_power` with base uncertainty: 0.618, 0.153, 0.032, 0.004 (all < 0.95). `MC_CATCH` recomputes exactly: 1.0, 0.972, 0.859, 0.626, 1.0, 0.995, 1.0. `MC_EVIDENCE` = G2 both levels and G5 three levels. G4 cells are gated positive calibration cells at `n_draws` 1 and declared non-evidence for the term. That is correct |
+| H2 term floor | closed | `term_floor` is computed by bisection (0.067 to 0.080 over the 21 labels). Best share minus floor is positive for all eight kinds: covariate/binary 0.256 (catch 1.0), covariate/multi 0.199 (1.0), treatment/binary 0.119 (0.9998), treatment/normal 0.109 in `nice_g4_contrast` (0.9984), covariate/normal, outcome, hazard and plug-in at 1.0. `WITNESS_ONLY` is empty and asserted empty |
+| H3 rule-set dose | closed | `rule_dose` plan on G4 with `rule_kind="known"`. I re-derived the linear recursion by hand: A1 0.5, L2 0.25, A2 0.625, L3 0.5125, A3 0.75625, Y = 1.945625; `study.truths("G4")` agrees. A forward-simulation check covers it. `_check_dose_reliance` now requires support rows for `dose_half` (dose set) and `rule_dose` (dose None) at nodes 1 to 3. The bias leg catches a stale-history rule (reads L_{t-1}: truth 1.8175, 2.3 SD at n = 2,000) |
+| M1 G1 accounting | closed | `accounting_g1` dropped; `MC_KEYS` has G2, G4, G5 |
+| M2 categorical covariate | closed | See G5 below |
+| M3 red-cell reading | closed, with a note (V3) | 1.07 and 0.66 recompute exactly over 72 cells (21 + 7 + 3 + 20 + 21); docstring and README carry them |
+| M4 clause bindings | closed | `clause-bindings.csv` rows 1208 to 1222: the three `monte_carlo_accounting` clauses each have a row; no `se ratio below band` clause remains in that family. I checked the CSV only: `property_differential.py -k parametric` did not finish in 12 single-process minutes, so I stopped it |
+| L1 | closed | probe text says NICE book only; `FIT_SET_PROBE` pins `shared_g1` 20/3,000 (LTMLE), and the LTMLE/IPSI status mismatch is now a recordable `DataError` |
+| L2 | closed in code | `_replicate` seeds from `stream_seed(STUDY, "primary_simulation", scenario, replicate)`. Stale text remains (V4) |
+| L3 | closed | labels are computed |
+| L4 | open by choice | optional |
+| L5 | closed | probes are in `reviews/x45/design-pilot/review-probes/` |
+
+### New material
+
+- **G5 law.** Correctly specified. `S_t` reads W, A_{t-1}, L_t, all in its prefix; A_t reads the
+  drop-first indicators `S_t=1`, `S_t=2`, which are the columns `write_variable` writes through
+  `arm_indicators` (width = levels - 1). Node-1 covariates are not modelled (`Variable.modelled`),
+  so placing S at nodes 2 and 3 only is right. The exact-support fit asserts 8 models (4 covariate,
+  3 treatment, 1 outcome) at gap < 1e-6. The truth is exact up to the W quadrature; the order-12
+  vs 16 check covers `treat_all` and `odds x2`, and the forward simulation covers all three plans.
+  The outcome reads S non-monotonically (0, 1.5, 0.3). Sound.
+- **Seeds and streams.** `calibration_g5` and `accounting_g5` take their own `property_sample`
+  streams by fit-set name. Pilots read `design_pilot`, `design_pilot_n1`, `design_terms_labels`
+  and `design_mle`, with simulation seeds at offset replicate ids. No declared cell reads them.
+- **Merge of main.** `git diff 8be4ed2..0ca4d3e0 -- src/cleverly/longitudinal/gformula.py` is
+  empty. In `estimator.py`, the new hazard and isotonic paths sit behind
+  `_SequentialEstimator.survival_model = "iterated_mean"` and `isotonic = False`. Only `LTMLE`
+  takes them, so `ParametricGFormula` and `SequentialGComputation` run the same path as before,
+  and `levels` is empty. `sequential.py` adds `scored_nodes`, which equals `steps` on an
+  iterated-mean fit. `0ca4d3e0` only adds the engine name to `_BASELINE_ENGINES` in `methods.py`.
+  `learners/glm.py` and `longitudinal/data.py` are unchanged. No behaviour the study reads moved.
+
+### New findings
+
+- **V1 (medium, wording).** "Pass probability >= 0.95 per label" holds only when the shrunk ratio is
+  treated as known (minimum 0.958, `nice_g1_contrast`). The catch and control-power functions
+  integrate the base uncertainty, but the sizing does not. With the empirical-Bayes posterior SD
+  (about 0.0085, tau = 0.0094), the posterior-predictive pass is 0.925 to 0.94 for
+  `nice_g1_contrast`, `nice_g4_contrast`, `nice_g4_rule_dose`, `nice_g4_dose` and
+  `nice_g1_treat_none`. That is still above the 0.90 floor of the brief, so R = 2,400 stands.
+  State the sizing claim as "0.95 at the shrunk point, 0.92 or better posterior-predictive". Do not raise R.
+- **V2 (low).** The catch functions centre on the shrunk ratio but spread it by the raw pilot SD
+  (about 0.02), not the posterior SD. This understates the catch for marginal cells such as G4
+  shift (0.859). The error is in the safe direction. Leave it, or note it.
+- **V3 (low).** 1.07 expected reds assumes a true SE ratio of 1. At the shrunk ratios the same
+  count is 1.26, and P(at least one) is 0.72. The 42 derived-control cells are gated but not
+  counted. They add at most 0.04. Add the 1.26/0.72 figure to the red-cell reading, so that two
+  reds still read as expected.
+- **V4 (low, text).** The `canonical_parametric_gformula` docstring and the README say "sized for a
+  pass chance of at least 0.90", but the declared sizing is 0.95. The docstring lists "the ICE
+  contrast where not powered" as reported, but all three G2 pairs are gated and the G1 pairs
+  report. `CONFIGURATION["simulation_stream"]` and `simulation_seed`'s docstring still say "the
+  replicate's own seed" for the primary phase. No logic is affected.
+- **V5 (low).** `test_a_recomputed_draw_shows_the_pinned_term_shares` has a tolerance of 0.07.
+  That is wider than the tilt's margin over its floor (0.119 - 0.076 = 0.043). The test would not
+  catch a drift of the tilt share below the floor. The pinned 40-draw value carries the claim, so
+  this is only a weak regression guard.
+- Nothing gated has nothing to measure. Every gated cell is a positive calibration, ladder, rate,
+  primary, necessity or derived-control cell with a live rule. The non-evidence G4 `n_draws_1`
+  cells still test calibration at `n_draws` 1.
+
+### Verdict
+
+**Ready to run.** V1 to V5 are wording or margin notes. None of them moves a margin, a truth, a
+seed or a replicate count. If you edit V1, V3 and V4 before the run, those text edits are free.
+After the run, they would read as post-hoc.
