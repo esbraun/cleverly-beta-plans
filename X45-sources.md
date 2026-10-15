@@ -35,3 +35,15 @@ table). R was not run.
   docs name each difference. The comparator tolerance accounts for `nsimul = n` (no resampling).
 - Time-0 natural treatment: `gfoRmula` overwrites only the treatment of the observed time-0 row,
   which agrees with R2.3's observed A_1 for an MTP.
+
+## Follow-up read (relayed 2026-10-15 12:12; published pages)
+
+| source | locator | content used |
+| --- | --- | --- |
+| Pakes & Pollard (1989), *Econometrica* 57(5):1027-1057 | Lemma 2.16 p. 1036 (stochastic equicontinuity, Euclidean class with square-integrable envelope); Lemma 2.17 p. 1037 (parametric form, L2(P)-continuous at theta_0); Theorem 3.1 p. 1038 and Corollary 3.2 p. 1039 (consistency); Theorem 3.3 p. 1040, proof pp. 1041-1043 (asymptotic normality under conditions (i)-(v)); Section 4 from p. 1046 (simulation estimators) | the simulated-estimator step of R2.3: the copy-averaged functional of indicator draws at fixed uniforms is a Euclidean class, L2-continuous in theta, so Lemma 2.17 gives condition (iii) and the derivative is that of the expectation |
+| Newey & McFadden (1994), *Handbook of Econometrics* IV ch. 36 | Theorem 7.2 p. 2186 (nonsmooth or simulated GMM, condition (v) stochastic equicontinuity); Theorem 7.1 pp. 2185-2186; Theorem 7.3 p. 2188 does NOT cover discontinuous simulators; Lemma 2.8 p. 2137 | second citation for the same step; primitive conditions come from Pakes-Pollard, not Theorem 7.3 |
+| `gfoRmula` 1.1.1 | `pred.R:298` (one pooled fit on time > 0 rows), `pred.R:40`, `helper.R:425-427` (one RMSE per covariate, divisor n), `simulate.R:165, 347, 360, 416, 427, 432` (draw SD at every t) | pooled residual SD confirmed; the comparator uses T = 2 fixtures for the covariate laws (R2.7) |
+| `gfoRmula` 1.1.1 | `simulate.R:195-229` | the observed time-0 treatment is the natural value; for t > 0 it is drawn from the treatment model. Matches R2.3 |
+
+Caveats from the reader: formulas transcribed from page images (check `<` vs `<=` before quoting
+verbatim); Newey-McFadden pp. 2111-2112 and the Section 7 proofs not read.
