@@ -13,6 +13,7 @@ head d62c018). Not pushed.
 | `b5a943a` | longitudinal fit: mapping `continuous_treatment=`, `dose_atoms=`, `LongitudinalData.with_dose_declarations`/`node_support`/`node_atoms`/`dose_block`, `preflight_declared_doses`, R-b2 per fold in `preflight_mechanism_support`, mixed density per node |
 | `5ec911b` | fixture `exact_grid_law` (tests/conftest.py) and its uses |
 | `fe13c2d` | oracles (unit grid with the dose 3 declared an atom), `tests/dose_declarations.py`, `tests/unit/test_mtp_declared_support.py` (13 tests), `tests/unit/test_mtp_atoms.py` (64 tests) |
+| `87bb0d8` | step D, part (c): `tests/unit/test_classifier_ratio_controls.py` (17 tests), T-c1 to T-c4 and M-c1 to M-c5; no library change |
 | `3486b76` | `LongitudinalData.subset` shares `dose_supports` and `dose_atoms` (`_SHARED_FIELDS`); module-scoped `exact_grid_law_module` for the SDR exact-law fixture |
 
 ## The seam (test-only)
@@ -68,3 +69,62 @@ Pre-existing, not caused by X40:
 12. **`_atom_rules`** (with `off=`) and `_atom_rule_flags` were split out of `_refuse_undeclared_atoms`, so T-b8 shows that only its rule fires and M-b6 removes one rule by monkeypatch.
 13. **R-b4 runs only for the modified treatment policy classes** on a point fit; other intervention kinds keep their own checks (`test_intervention_kind_refusals.py` witness).
 14. **Not done in B and C:** the study-spine fields (`study.py`, re-sync item 3), the validation grid rows, and the docs (`Support` is in `cleverly.interventions.__all__` but not yet in `docs/api/interventions.md` or `object-index.rst`). These belong to steps H and K.
+
+## Step D (part (c))
+
+| id | witness | mutation and measured deviation |
+| --- | --- | --- |
+| T-c1 | instrumented `fit_learner` and `predict_mean`: no predicted unit is in its model's training rows, at 3 and 5 folds, with and without clusters | M-c1 (a mutant fold loop over stacked rows): leaks > 0 |
+| T-c2 | `groups=` at the `fit_learner` call equals the unit or cluster code of every stacked row | M-c2 (the call drops `groups=`): caught |
+| T-c3 | integer weights equal the expanded rows (rtol 1e-6, LogisticRegression at tol 1e-12); a (0.25, 0.75) randomizer with a saturated classifier is exact to 1e-12, with unit and W-dependent weights | M-c3 (label-1 blocks weighted as the observed row): 1.75; M-c4 (observation weight dropped from label 1): 0.625 |
+| T-c4 | `sum_a g(a\|h) r(a,h) = 1` to 1e-12 on both routes for a support-preserving randomizer; a support-leaving shift reads `1 - g(2\|h)` (gap up to 0.5); `fold_mean_ratio` has one finite entry per fold | M-c5 (label-1 total weight 2): 1.0 |
+
+Deviations in step D: T-c3's weight-equivalence uses a fixed-weight logistic regression rather than a saturated classifier, because a saturated classifier makes the check trivial; T-c4 checks the density route through each branch's closed-form ratio on the exact law, not through a fit. The registered `classifier_split` study pair belongs to step J.
+
+Steps E to H were not started in this session; the next agent starts at step E.
+
+## Note for step J (2026-10-14)
+
+cleverly-tmle #302 (ca535ac9, main) adds the comparator-pending state. For S1/S2 R phases: set pending_reference="<comparator>" and pending_reason="<queue row>" on the StudyRecord, keep the driver Reference, run regenerate with --skip-properties... (see #302). Fast tier asserts the pending state; tests reading reference rows branch on record.comparator_state == "pending". X40 merges on its Python studies alone (Eric rule 2026-10-14 20:16).
+
+## Step E (part (e), longitudinal)
+
+Built on `claude/project-thread-r322db`, six commits after `a33f0f7`:
+
+| commit | content |
+| --- | --- |
+| `6d966b8` | `interventions/tuning.py`: `DoseQuantile(q)`, `SupportBoundary(learner, q)`, `LinearQuantileRegression(features)`; `Shift`/`Scale` gain `target=` and accept a tuner as `cap`; the tuner fit (HiGHS LP for the linear quantile regression), its influence function (quantile: normal kernel at Silverman's bandwidth; regression: Powell box-kernel J at `h = C n^-1/3`, `C = 0.9 min(sd, IQR/1.34)` of the residuals, fallback `bandwidth="undersmoothed"` halves h), and the kernel `dPhi/dtheta` with the `|e'|` factor; R-e1 to R-e4 with the plan's texts; point `TMLE` refuses a tuned cap; API pages list the three classes |
+| `ea83b5e` | `classifier_ratio(assigned_by_fold=)`: fold k's classifier stacks fold k's own assigned doses |
+| `3527c1a` | LTMLE and SDR: (e2) population target (plan at θ_n; fold k's training recursion at θ^(−k) (M3); density route reads the fold density at θ_n, classifier route fits at θ^(−k) (N3); curve adds `Σ_t ∂_tΦ_n' IF_t` from outcome probes at the boundary and the last moved dose); (e1) fold average (fold maps on training rows, one fluctuation per fold and node on its own rows, estimate the 1/V mean, curve `n w (D − ψ_v)/(V W_v)`, label `<label>, fold average`) |
+| `c98bf66`, `e6a3a30` | `tests/law_q_tuned.py` (law Q oracle, no cleverly import) and `tests/unit/test_mtp_tuned_caps.py` (62 tests) |
+| `3415e14` | the fold-output stitch reads a five-entry output as a node with no probes (the cross-fitted MSM mutation control returns that shape) |
+
+| id | witness | mutation |
+| --- | --- | --- |
+| T-e1 | LTMLE and SDR, two copies of the exact grid law (fold = copy), fold caps fixed at 2 and 3 by monkeypatch: each fold estimate equals its functional (1e-12), its curve the complex-step Gateaux derivative (1e-10), the estimate their mean; fold means differ by 0.065 | M-e1 (fold 1's map in both folds): caught |
+| T-e2 | instrumented tuner: each fold cap is the median of its own training rows; each fold fit reads exactly a training mask | M-e2 (full-sample fold tuner): caught |
+| T-e3 | each fold's mean score at each node < 1e-10; three distinct ε per node | M-e3 (one pooled ε): fold score > 1e-4 |
+| T-e4 | (i) law Q, `DoseQuantile(0.5)`, LQR correct and misspecified (`["W"]` at node 2): pathwise derivative along tilts of W, A1, L2, A2 equals `E[D_Ψ s]` to 1e-6 (residuals about 1e-13); SD ratios 0.75 (quantile), 0.32 (regression), 0.43 (misspecified); (ii) the reported curve equals the TMLE/SDR curve plus the term written longhand (sklearn `QuantileRegressor`, Silverman, Powell), 6 fits | M-e4 oracle (term dropped): gap ≥ 0.027 on the dose paths; M-e4 library (`tuning_term` patched out): caught |
+| T-e5 | kernel `∂Φ_n` with oracle m and θ_0, n = 2k to 128k: log-RMSE slope in [−0.6, −0.25] | M-e5 (bandwidth 1.0): slope > −0.1 |
+| T-e6 | R-e1 to R-e4 pinned by exact text on LTMLE and SDR with raising learners; R-e2 absent for LQR and on the fold average | |
+| T-e7 | instrumented regression, tuner, `branch_ratio`, `classifier_ratio`, SDR `_recursion`: fold k carries θ^(−k), the plan reads θ_n, node 1 regresses node 2's carry marginal; density branches at θ_n; classifier stacks `d_{θ^(−k)}` | M-e7 (training recursion at θ_n), M-e9 (density ratio at θ^(−k)): caught |
+| T-e8 | full-refit bootstrap (4 replicates) refits θ in each replicate | M-e8 (θ frozen): caught |
+
+Deviations, with reasons:
+
+1. **Point TMLE is not built.** (e1) and (e2) on the point fit need a resolved policy set threaded through `TMLE.fit` (estimand names, preflight, `fit_nuisances`), outcome probes in `fit_nuisances`, and the term in `targets/base.py` beside `policy_means`, with refusals for `cv_evaluation`, `targeting_scheme="fold"`, strata and DRTMLE. `TMLE(policies=...)` refuses a tuned cap at construction instead ("... does not resolve a tuned cap in this release ...", tested). This is the open item of step E.
+2. R-e1 and R-e2 fire when the `DynamicRegimen` is built (as an undeclared `policy_kind` does); R-e3 and R-e4 at the fit, before any learner.
+3. T-e5 averages 32 seeds, not 8: over five disjoint 8-seed sets the slope ranged from −0.17 to −0.63; over three 32-seed sets from −0.38 to −0.51. M-e5 keeps 8.
+4. T-e3 reads each fold's mean score (sum / fold size), because the solver tolerance leaves sums near 2e-8 at n = 1,500.
+5. T-e7's nonzero witness reads the largest gap over folds: a fold whose training median equals the full-sample median has no gap.
+6. The oracle check of `∂Φ/∂θ` against a difference of Φ holds 1e-6 (the difference step leaves 1e-8 where a quadrature split moves with θ).
+7. A `JointPolicy` component with a tuned cap raises `CapabilityError` (step H). `msm=` and `n_bootstrap` refuse the fold average.
+8. The fold-average target is in LTMLE and SDR only.
+
+Checks:
+
+- `ruff format` and `ruff check` over the tree: clean. `mypy`: no issues in 115 files.
+- `tests/unit/test_mtp_tuned_caps.py`: 62 passed (about 20 s at `-n 3`).
+- The 31 modules matching `*mtp*`, `*policy*`, `*density_ratio*`, `*vector*`, `*mixed_node*`, `*atoms*`, `*declared_support*`, `*classifier_ratio*`: 778 passed (`-n 3`, 6.5 min), before the typing-only edits of `6d966b8`.
+- Full fast suite, `-n 2`, on a worktree of `e6a3a30`: 46 failed, 19,775 passed, 307 skipped, 34 errors (52 min). One was new: `test_cross_fitted_longitudinal_msm.py::test_m3_a_fold_targeted_carry_moves_the_stitched_initial_fit`, fixed by `3415e14` (104 passed with the tuned-cap module). The rest carry no X40 text: `test_method_evidence.py` and `test_red_cell_ledger.py` (`vector-mtp` has no artifacts), `test_study_provenance.py[vector-mtp]`, `test_canonical_runner_parity.py`, `test_harness_failures.py[lmtp_vector_adapter.R]` (no file under `tests/canonical` changed), and `test_no_provenance_revision_outlives_the_manifest_it_explains` (in the step B/C baseline).
+- `nox -s docs` not run. The prose check has no unjudged finding on `docs/api/interventions.md`, and `--update` changed no ledger row.
