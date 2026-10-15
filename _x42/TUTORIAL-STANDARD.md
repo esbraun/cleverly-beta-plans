@@ -17,3 +17,9 @@ Scope control: cut long API tours, repeated explanations, generic TMLE statement
 Thread workflow: identify lesson; audit causal/statistical correctness; list essential material; identify unsupported claims, irrelevant sections, weak comparisons, missing assumptions; propose a concise revision plan; revise; verify code, numbers, cross-references, citations, diagrams; run required checks; report unresolved concerns rather than writing around them. No broad shared-code or doc-policy changes independently; record cross-cutting findings and assign one owner before changing shared files.
 
 Deliverable: teaching objective; principal theoretical and narrative problems; revision summary; why the TMLE method is appropriate; purpose and validity of each retained comparison; validation evidence; unresolved assumptions/limitations; files changed; checks and results. Shorter where possible; correctness and instruction first.
+
+## Addendum (Eric, 2026-10-15 21:47)
+
+The "How far to trust this" section becomes "Method evidence". It links to the study pages and does
+not reproduce study numbers or citations. The "Method Evidence sections" thread owns the outline rule
+and the existing examples; the pricing tutorial (X42b) follows that thread's merged version.
