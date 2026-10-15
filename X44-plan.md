@@ -93,11 +93,20 @@ learners, in sample. Truths are exact (linear law).
 
 | law | what changes | target | truth | `DynamicDML` bias (SD) | `LTMLE` bias (SD) |
 | --- | --- | --- | --- | --- | --- |
-| S | structural model holds | (1,0) vs (0,0) | 1.56 | see `reviews/x44/runS.log` | |
-| S | | (0,1) vs (0,0) | 0.50 | | |
-| S | | (1,1) vs (0,0) | 2.06 | | |
-| V | the A2 blip is 0.5 + 1.5 A1 | (1,0), (0,1), (1,1) | 1.56, 0.50, 3.56 | see `runV.log` | |
-| M | A2 and Y read S1, which the period-2 state omits | same as S | | see `runM.log` | |
+| S | structural model holds | (1,0) vs (0,0) | 1.56 | -0.002 (0.057) | -0.001 (0.080) |
+| S | | (0,1) vs (0,0) | 0.50 | -0.001 (0.042) | 0.000 (0.066) |
+| S | | (1,1) vs (0,0) | 2.06 | -0.003 (0.071) | -0.004 (0.074) |
+| V | the A2 blip is 0.5 + 1.5 A1 | (1,0) vs (0,0) | 1.56 | +0.757 (0.065) | +0.009 (0.074) |
+| V | | (0,1) vs (0,0) | 0.50 | +0.757 (0.050) | +0.011 (0.067) |
+| V | | (1,1) vs (0,0) | 3.56 | +0.014 (0.080) | +0.010 (0.075) |
+| M | A2 and Y read S1, which the period-2 state omits | (1,0) vs (0,0) | 1.56 | -0.003 (0.059) | -0.001 (0.097) |
+| M | | (0,1) vs (0,0) | 0.50 | +0.925 (0.070) | +0.003 (0.096) |
+| M | | (1,1) vs (0,0) | 2.06 | +0.922 (0.090) | +0.002 (0.104) |
+
+Logs: `reviews/x44/runS.log`, `runV.log`, `runM.log`. Under law V the `LTMLE` outcome
+regressions omit the A1 x A2 term, so its consistency rests on the correct logistic `g`; its 0.01
+biases are 2 to 3 Monte Carlo SE. Under law V the `DynamicDML` sum matches the (1,1) contrast while
+each coefficient is off by 0.76: the coefficients are a projection, not blips of the law.
 
 An earlier 200-replication run (penalized logistic `g`) gave: law S biases within 0.02 for both
 estimators, with `DynamicDML` SDs 0.053/0.040/0.066 against `LTMLE` 0.072/0.065/0.068; law V

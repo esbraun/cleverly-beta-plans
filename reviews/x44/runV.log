@@ -1,0 +1,7 @@
+law V  truth {'10': 1.56, '01': 0.5, '11': 3.56}
+  dml 10: mean +2.3172 bias +0.7572 bias/SE +203.0 sd 0.0646
+  lt  10: mean +1.5688 bias +0.0088 bias/SE +2.1 sd 0.0742
+  dml 01: mean +1.2569 bias +0.7569 bias/SE +260.9 sd 0.0502
+  lt  01: mean +0.5110 bias +0.0110 bias/SE +2.9 sd 0.0667
+  dml 11: mean +3.5740 bias +0.0140 bias/SE +3.0 sd 0.0797
+  lt  11: mean +3.5698 bias +0.0098 bias/SE +2.3 sd 0.0746
