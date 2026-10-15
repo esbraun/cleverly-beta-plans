@@ -105,3 +105,133 @@ Base: `300df99` (origin/main; the merge of origin/main into the branch was a no-
   `_x46/impl/docs1.log`, `_x46/impl/docs_base.log`). The branch adds no warning.
 - Commits pushed to `origin/claude/project-thread-hmaaex`: 0393f19 (library), 42f6a10 (tests),
   4c6b800 (docs).
+
+## Stage 2: the study `longitudinal-repeated-crossfit` (2026-10-15)
+
+### Commits (pushed to `origin/claude/project-thread-hmaaex`)
+
+- 60d2e71 merge of origin/main (#299-#301), pushed.
+- ebbd837 study drivers: `tests/studies/longitudinal_repeated_crossfit{,_properties}.py`,
+  `tests/canonical/longitudinal_repeated_crossfit/{regenerate,part,README}`, driver test
+  `tests/unit/test_longitudinal_repeated_crossfit_study.py` (4 tests: primary row contract at
+  n = 2,000, chunked resume of `rate_2000`, part list, part scratch = driver scratch).
+- 112dbaf sizing probe `tests/diagnostics/x46_sizing/run.py` and its reading (`reading.csv`,
+  `rows.csv.gz` 3.5 MB, `bands.csv.gz`, `stability.csv.gz`).
+- NOT committed: `tests/unit/test_longitudinal_repeated_crossfit_design.py` (copy in
+  `_x46/study/staged/`). 79 pass, 4 fail, all law I (below). It is held until the law-I size is
+  decided, so the branch's fast tier stays green.
+- Staged, not applied: `_x46/study/staged/registration.patch` (registry entry, evidence page
+  skeleton `repeated-cross-fitted-longitudinal.md`, validation-grid row with `RUN` placeholders,
+  technical-reference index row, method-evidence toctree, longitudinal-tmle.md cross-reference,
+  roadmap B4 row and X46 section deleted). `git apply --check` passes on 112dbaf. Apply it in
+  the artifact commit; fill the grid row and descriptions (`tests/studies/evidence/descriptions.py`
+  keys: implementation, scenarios, families `repeat_increment`, `single_draw_reading`,
+  `split_displacement`, `ipsi_primary` and their cells; `test_method_evidence` names each one).
+
+### Design decisions
+
+1. Law I's primary rows are the property family `ipsi_primary` (n = 40,000, 1,600 reps), read by
+   the three primary rules; a `StudyRecord` has one n.
+2. Every property fit set goes through `replication.fit_replicates` with label
+   `properties/<set>/<requested count>`; each replicate is a checkpoint under the driver scratch.
+   Any recorded failure raises: main has no property failure accounting; `FAILURE_BOUND = 0.01`
+   is declared for RM39b2 (whichever merges second migrates).
+3. Per-part runs: `part.py --part <primary|fit set|stability_d|stability_i> [--first K]` writes
+   into the declared run's own scratch (same resume key, same refusals); the declared run reuses
+   every finished replicate. Same commit and same `LOCALAPPDATA` required (key includes HEAD).
+4. Projection rule: X19's `projected` reads an SE ratio above 1 as 1. The design test keeps an
+   excess at its reading (plan 5.4 rule 1 "not projected"); otherwise the C and M 2,000 witnesses
+   and the plan's M numbers cannot be reproduced. Review.
+5. Registration, page, grid and index rows wait for artifacts (tests require committed
+   artifacts for every registered study); staged as above.
+6. Slip: in stage 2 I ran `pkill -f "props_smoke.py 12"`, which matched my own shell (exit 144).
+   No other process was affected.
+
+### Smoke runs (scratch, not committed)
+
+- Property smoke, budget 12 per set, all 11 sets, 2 jobs (`_x46/study/props_smoke12.log`):
+  first pass 507 s, 912 rows, `summarize_properties` ran to the end; a second pass reused every
+  set ("reusing 12 checkpointed replicates") in 1 s and returned identical rows.
+- Primary smoke: `LOCALAPPDATA=_x46/study/localappdata python -m
+  tests.canonical.longitudinal_repeated_crossfit.regenerate --replicates 20 --jobs 1 --output
+  _x46/study/smoke_out`: 100 scenario fits, 56 s wall, 6 artefacts and a manifest written.
+
+### Sizing probe reading (seed base 9,460,000; `reading.csv`)
+
+| law | samples | calibration cell: bias (SD), SE ratio | pass at 3,600 / 4,800 / 6,000 | predictive at 6,000 |
+| --- | --- | --- | --- | --- |
+| D-LTMLE / D-SDR static | 2,000 | -0.012, 1.019 | 0.955 / 0.991 / 0.998 | 0.925 |
+| D dynamic | 2,000 | -0.058, 1.011 | 0.992 / 0.999 / 1.000 | 0.969 |
+| I x2 contrast (n = 40,000) | 600 | +0.138, 1.032 | 0.711 / 0.851 / 0.929 | 0.664 |
+| I x0.5 contrast | 600 | -0.124, 1.041 | 0.427 / 0.574 / 0.696 | 0.557 |
+| S h2 risk difference | 2,000 | -0.016, 1.023 | 0.911 / 0.975 / 0.994 | 0.889 |
+| C static contrast | 1,600 | -0.027, 0.991 | 0.996 / 1.000 / 1.000 | 0.972 |
+| M duration | 4,000 | -0.006, 1.018 | 0.958 / 0.992 / 0.999 | 0.968 |
+
+- Family (independent product): 0.237 / 0.462 / 0.639 at 3,600 / 4,800 / 6,000 -> FAILS at 6,000
+  because of law I. Without law I the seven cells give 0.989 at 6,000.
+- Primary bias at 1,600: every D, S, C, M row 1.000; law I contrasts 0.611 (x2) and 0.801 (x0.5),
+  means >= 0.988. FAILS. Under the same rule law I needs about n = 80,000 for the primary
+  (0.944 at 60,000, 0.991 at 80,000). The x0.5 calibration cell stays at 0.70 at any n under
+  decision 4 (its 1.041 ratio is about 1.3 Monte Carlo SE above 1 on 600 samples).
+- At n = 2,000 the rule binds for C (0.0008) and M (0.000), not for D and S (1.000).
+- Bands: every gate passes with >= 0.988 (predictive), every pointwise control has power 1.000
+  (pointwise joint coverage D 0.80, I 0.86, S 0.72, C 0.89, M 0.90).
+- repeat_increment h3: +0.0165 (bootstrap SE 0.0039 at 2,000); pass 0.9997, predictive 0.965;
+  control power 1.000.
+- Stability ratios: D 0.62 / 0.72, I x2 0.62; pass 1.000; natural-course split SD 8.9e-16.
+- Bounds: `g_bounds` smallest cumulative products 0.0352 (law D, `always`), 0.0401 (S, C), 0.0487
+  (I); law-I fallback bound 7.9e-24 SE.
+
+### Budget restated (probe median CPU per three-draw fit with band, single thread)
+
+D-LTMLE 0.61 s and D-SDR 1.24 s (8,000), S 1.19, C 0.97 (+0.58 sampling), M 0.68, I 19.38 s
+(40,000). Primary replicate (five scenarios) 5.3 s.
+
+| part (`part.py --part`) | CPU-h | wall at 4 workers |
+| --- | --- | --- |
+| primary (1,600) | 2.3 | 0.6 h |
+| calibration_d / _s / _c / _m (6,000 each) | 3.1 / 2.0 / 2.6 / 1.1 | 0.8 / 0.5 / 0.7 / 0.3 h |
+| calibration_i (6,000; chunks of 1,200 via `--first`) | 32.3 | 8.1 h (1.6 h per chunk) |
+| ipsi_primary (1,600) | 8.6 | 2.2 h |
+| rate_2000 / 8000 / 32000 (800 each) | 2.3 total | 0.6 h |
+| stability_d / stability_i (400) | 0.3 / 2.9 | 0.1 / 0.7 h |
+| total | about 57 (plan 61; plan for 70) | about 15 h |
+
+Law I is 76% of the total. Doubling law I to 80,000 would put the study near 105 CPU-h, above
+the plan's 85 CPU-h report threshold.
+
+### Validation
+
+- ruff format --check / ruff check over the tree: clean (1108 files).
+- mypy (project config checks `src/cleverly` and `scripts`; tests are not in `files`): the new
+  modules type-check clean when named explicitly.
+- `pytest tests/unit/test_longitudinal_repeated_crossfit_study.py`: 4 passed (12 s).
+- Design test: 79 passed, 4 failed (law I primary x2 and x0.5, calibration x0.5, family).
+- Fast suite `pytest -q -n 2 --dist loadgroup` (design test deselected, `_x46/study/fast1.log`):
+  19488 passed, 305 skipped, 1 failed in 39.6 min. The failure was
+  `test_package_metadata::test_runtime_version_matches_distribution_metadata`: the merged main
+  bumped the version to 0.1.3, and the venv's editable install still carried 0.1.2. Fixed by
+  `uv pip install --no-deps -e .`; the test then passed (7 passed).
+- `python -m tests.prose`: no unjudged finding (no reader-facing file changed in committed tree).
+  The staged page was checked with `--path`; its findings were fixed in the staged copy.
+- `nox -s docs` on HEAD: exit 1, 161 warnings (the sandbox intersphinx set). The same
+  sphinx-build on a worktree with `registration.patch` applied: the identical 161 warnings
+  (normalized diff empty; `_x46/study/docs_head.log`, `docs_staged.log`).
+
+### Run commands
+
+    export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+    export LOCALAPPDATA=/home/claude/x46-runs   # persistent; the scratch holds every checkpoint
+    python -m tests.canonical.longitudinal_repeated_crossfit.part --part primary --jobs 4
+    python -m tests.canonical.longitudinal_repeated_crossfit.part --part calibration_i --first 1200 --jobs 4
+    ... (--first 2400, 3600, 4800, then no --first), then each other part
+    python -m tests.canonical.longitudinal_repeated_crossfit.regenerate --jobs 4 --output <empty dir>
+
+### Still open
+
+- Law I's size and the x0.5 calibration cell: the reading fails the declared rule at n = 40,000.
+  A parent decision before the declaration (raise n, which exceeds 85 CPU-h, or change the rule
+  of decision 4, or move law I's cells to a declared owner).
+- S h2 calibration predictive 0.889 (point 0.994): reported, no floor in the plan.
+- Then: commit the design test, declare, run, apply the staged patch, fill descriptions.
