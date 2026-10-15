@@ -370,3 +370,58 @@ test RED, each file restored and sha256-verified.
 - Staged `_x46/study/staged/registration.patch` rebuilt on acaf82d; `git apply --check` passes.
 - Process slip: this agent twice called `mcp__hearthbot__no_reply_needed` while waiting on a
   background run, against its boundary. It posted nothing.
+
+## 2026-10-15 pre-queue design review remediation (`X46-design-review.md`)
+
+Scratch: `_x46/dr_fix/`. Run procedure: `_x46/run/RUNBOOK.md` (scripts `x46run.py`,
+`smoke_restore.sh`).
+
+### Commits (pushed to `origin/claude/project-thread-hmaaex`)
+
+- 0dcef8d remediation: property failure accounting, `RED_CELL_POLICY`, `PASS_PROBABILITIES`,
+  joint predictive family and ladder in the design test, stability floor, README.
+- ce0c801 merge of origin/main (RM42a #303, coordinator request): conflicts in `study.py`
+  (imports), `longitudinal/estimator.py` (scale refusals keep the per-draw text and take main's
+  reason and alternative; truncation-curve replay keeps the per-draw loop and takes main's
+  reason), `scope-and-refusals.md` (main's code column, X46 rows ported). X46 refusals coded:
+  repeats above 1 with one fold -> `MethodConfigurationError` `invalid_declaration`; with the
+  bootstrap -> `MethodConfigurationError` `inference_gap` (alternative named); contrast transform
+  undefined at one draw and `repeat_spread()` on one draw -> `CapabilityError`
+  `invalid_declaration`. All stay `ValueError` subclasses. No X46 refusal cites `roadmap="X46"`.
+  `test_refusal_codes.py` 69 passed. **Declaration candidate: `ce0c8018cca14931fe8378a0ca6344f0d47cc552`.**
+
+### Findings and fixes
+
+| finding | fix |
+| --- | --- |
+| MA1 resume across reclaim | Guard read: `rm18_shared.refusals` needs a clean tree and `HEAD == @{u}` (any upstream name); the key holds `git.head` and the Python/numpy/scipy/pandas/sklearn versions. Procedure: freeze the row branch at the pushed declaration commit; build the venv with `uv sync --frozen --extra dev --python 3.13.16` into `/home/claude/x46-venv` (key verified identical after a no-cache rebuild: 220b272ea8ac at ce0c801; the old `.venv` gives another key, 7f02cf0df02c at acaf82d, because it is not built from the lock); `x46run.py chunk` pushes every finished `*.pkl.gz` and `_key.json` to plans branch `x46-checkpoints` every 15 min and at exit; `restore` pulls them back, refuses on a key mismatch or a running part, and clears `_lock`, `.started`, `.kills`, `.tmp` (also mi7) |
+| MA2 failure accounting | Main has no property-phase accounting (RM39b2 is unmerged), so the study implements the a2 count locally: `_fit` passes `validate=invalid_rows` and no longer raises; each fit set's rows carry `failed_replicates`; `summarize_properties` = `failure_counts` (refuses unaccounted loss) -> `survivors` (renumbered, pairing kept, identity with no failure) -> shared summary -> `apply_failure_bound` (over `floor(0.01 R)` red; `root_n_rate` takes its rungs). Witnesses: `test_a_recorded_failure_costs_one_replicate_and_replays_on_resume`, `test_the_summary_reads_survivors_and_applies_the_bound`, `test_survivors_leave_a_complete_table_unchanged`, `test_an_unaccounted_loss_is_refused`. Mutations (bound 10**9; survivors keep failed count) each turn a test red |
+| MA3 red-cell reading | `RED_CELL_POLICY` (11 rules) and `RED_CELL_OWNER = "X46-finite-sample"` in the properties module: excluded-1 path, ipsi_primary, stability (incl. floor), increment, ladder, recorded failures, controls, declared probabilities. Module docstring states what each family can see (mi1) |
+| MA4 joint family | `joint_predictive_family()` in the design test: pilot bootstrap per probe set (2,000 draws, seed 46), cells multiplied within a draw, vectorized rule pinned to the scalar one. 0.5497 at 6,000 (independent product 0.5115). Declared in `PASS_PROBABILITIES` (0.55) and `RED_CELL_POLICY` rule 11. 6,000 kept; no law or margin moved |
+| mi1 blind cells | evidence page skeleton: Limitations row (shares 1.2e-4 to 0.0050, at most 0.25% of an SE; only stability and increment h3 read the repeat layer); red-cell section rewritten as a table; patch regenerated (`git apply --check` passes at ce0c801) |
+| mi2 stability floor | `STABILITY_SPREAD_FLOOR = 1e-8`: median share 1.7e-15 and one-draw split variance share 4.1e-26 on the natural course; declared names at least 6.1e-5 and 3.5e-4. Design test asserts both readings above it for each label and below it for the natural course; `stability_verdicts` turns a label red at run time below it (`test_a_stability_label_at_rounding_spread_is_red`; mutation red) |
+| mi3 ladder | `test_the_smallest_rung_cannot_fail` (every count at 800 passes the shared rule; cannot be fixed without changing the shared rule, so the rung is declared non-evidence); `test_every_slope_row_is_sized`: 32,000 rung projected with an n^-1/2 excess decay (the conservative model), spread slope -0.567, pass 0.98 at the reading, 0.87/0.86 predictive; reported-SE slopes 1.00 |
+| mi4 thread env | README and RUNBOOK export `VECLIB_MAXIMUM_THREADS=1`; `x46run.py` sets all five |
+| mi5 plan stale | `X46-plan.md` rev 2.2: law I 80,000 in 5.1/5.2, 5.4 note, 5.6 reading, 5.7 procedure, 5.8 budget table (104 CPU-h, 26-40 h), remediation log |
+| mi6 wall band | RUNBOOK and plan: 3.3-5.3 h per calibration_i chunk, 26-40 h total |
+| mi7 two reclaims | `restore` deletes `.kills` and `.started` |
+| mi8 grid row | "1,600 replications x n=8,000 on four laws and x n=80,000 on law I; worst bias and lowest coverage include `ipsi_primary`" |
+| n1 | plan 5.2: upper bound below 0.95 |
+| n2, n4 | page Limitations rows (SDR = LTMLE under cell means; one fold partition per draw) |
+| n3 | not done (optional second shrunken arm at 0.90) |
+
+### Validation
+
+- ruff format/check over the tree: clean (1132 files). mypy: Success, 115 source files; the
+  three X46 test/study modules clean when named.
+- Design test 92 passed (10.7 s); driver test 9 passed; with `test_study_drivers.py` and
+  `test_study_provenance.py`: 188 passed (before the merge); after the merge the refusal,
+  repeated, documentation, X46, drivers, provenance, sensitivity and causal-study tests:
+  3394 passed.
+- `python -m tests.prose`: 0 undecided after `--update`; staged page: no finding.
+- Restore smoke (`_x46/run/smoke_restore.sh ce0c8018...`, log `_x46/dr_fix/smoke.log`): SMOKE
+  PASSED. Key 220b272ea8ac before and after a no-cache venv rebuild; foreign `_lock` and stale
+  `.started` cleared; resume printed "reusing 2 checkpointed replicates"; rows from the restored
+  checkpoints equal a fresh fit; restored files byte-identical. Periodic push (`--every 5`):
+  three pushes during one part (`_x46/dr_fix/smoke_periodic.log`).
+- Fast suite `.venv/bin/pytest -q -n 2 --dist loadgroup` on ce0c801 (`_x46/dr_fix/fast.log`): 20405 passed, 382 skipped, 0 failed in 40.8 min.
