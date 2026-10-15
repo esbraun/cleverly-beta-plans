@@ -180,3 +180,29 @@ null result from a committed, larger probe) and SHOULD-FIX 2 to 4; markdown-only
 callback edit, so no re-execution is needed. SHOULD-FIX 5 is a test-strength improvement that
 can land in the same PR. The law, the truth, the generator, the declared-factor tests, and the
 docs contract are sound.
+
+## Disposition (remediation of dbb6193, branch `claude/project-thread-eimhlw`)
+
+Commits in `cleverly-tmle`: `035e0df` (probes), `6ab929b` (tests and source nits), `409d38f`
+(notebook, callback, index), `07b1410` (merge of `origin/main` at `241a851`; the notebook
+`--check` was clean after the merge).
+
+| finding | what changed | commit |
+| --- | --- | --- |
+| BLOCKER 1, "unexplained -0.0063 bias" | Trust step rewritten with the measured result. New `bias_check.py` and `summarize_bias.py` (400 draws, seeds 2000-2399, LTMLE and IPW, levels and contrasts) and `logged_branch_check.py` (no fitted model: `policy=` cohorts at 60 x 50,000 per plan, and Horvitz-Thompson on 300 x 50,000 logged customers) are committed under `reviews/notebook-review/probes/sequential-offers/` with CSV, logs and `bias_check_summary.log`. Reproduced here: LTMLE win-back contrast bias -0.0017 (MC SE 0.0010), level -0.0004 (0.0007), none level +0.0013 (0.0009), IPW contrast -0.0014 (0.0011); logged HT contrast 0.0721 vs truth 0.0722 (SE 0.0013). The page also keeps the first sweep's -0.0063 (SE 0.0020), says the two sweeps differ by about two joint SEs, and says the probes do not show that the bias is zero or its cause (pooling the sweeps gives about -0.0026, so the page does not claim a null). `UNPRINTED_DECIMALS` re-sourced; the callback now reads the committed probe logs. `_x42/notes.md` updated | `035e0df`, `409d38f` |
+| SHOULD-FIX 2, seed chosen for coverage | Seed is now 1000 (pilot 101000), the first seed of the swept range 1000-1099, stated in Step 2 as a rule set before the run. Notebook re-executed and `--check` clean. Every reading and narrated decimal rewritten for the new draw. All intervals again cover on this draw, and the page says it is one draw. Draw-dependent facts reported plainly: the shipping interval starts at 0.0000 (p = 0.0500); one shipping weight reaches the cap of 100 (truncated share 0.002, so the old "no truncated weight" sentence is replaced); the fit sits 1.01 SE below the pilot; the crude shipping contrast lands within 0.01 of its truth (the callback witness now names only the two plans the reading narrates). The probe-median comparisons say which side of its median each distance falls on | `409d38f` |
+| SHOULD-FIX 3, B1 condition | Four-estimator reading gives the reason: each weight is a function of engagement and tenure, which every regression includes, so the regression nearly solves the equation targeting solves; a condition of this design, approximate because the regressions are main-terms | `409d38f` |
+| SHOULD-FIX 4, vacuous rule-node block | Block deleted. The callback asserts the hand-counted followers equal the fit's week-3 `n_followed` for every plan, and that a one-week-lagged win-back rule follows a different count | `409d38f` |
+| SHOULD-FIX 5, truth test power | `MONTE_CARLO_N` 250,000 -> 500,000 (1,000,000 cost 22 s of fixture; 500,000 gives a 4-SE contrast threshold of 0.004 and about 0.98 power at a 0.006 contrast gap). New contrast test per plan against `none`. New logged-branch Horvitz-Thompson test at 1,000,000 customers (SE about 0.004: gross divergence only, documented) with a mutation control that drops the consent weights (rejected by more than 10 SE). Tutorial seed in the test file follows the notebook | `6ab929b` |
+| NIT 6, index wording | "an unpaired comparison of two policies, which ignores the shared sample, overstates the standard error of their difference" | `409d38f` |
+| NIT 7, truncation label | "Each point of the curve is a descriptive estimator change ..." | `409d38f` |
+| NIT 8, trust table | Row 2 reads "coverage 0.948, 99% interval 0.9272 to 0.9644"; row 1 and the sentence below the table say "binary treatment" | `409d38f` |
+| NIT 9, borrowed 0.0005 | SDR reading says "within 0.0006 ... Step 8 prints the largest distance" (printed value of this draw) | `409d38f` |
+| NIT 10, wording | `_enumerated_mean` described as reusing the law's step functions (bookkeeping check only); e1 comment fixed; Returns names `panel : dataframe`; dropped-factor sentence scoped to IPW with a pointer to the mutation control; protocol reading says marketing consent and tracking consent are two consents (the protocol text and its fingerprint are unchanged) | `6ab929b`, `409d38f` |
+
+Checks after the merge: `ruff format .` and `ruff check .` clean; `mypy` clean (121 files);
+`python -m tests.prose` exit 0 with no unjudged finding (`tests/prose-report.md` unchanged);
+`pytest -n 4` on `tests/unit/test_documentation_*.py`, `test_datasets_offers.py`,
+`test_sequential_baselines_declared.py`, `test_study_provenance.py` (2803 passed) and on
+`-k "prose or notebook or tutorial or offers"` (181 passed); notebook `--check` exit 0; LF endings.
+The full fast suite was not run: the only `src/` change is a comment and a docstring name.
