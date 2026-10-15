@@ -1,0 +1,241 @@
+
+===== band =====
+R = 600; B = 199; n = 64000
+
+ey_regimen[low]: truth 0.5388, mean psi 0.5379, SD 0.03026, std bias -0.030
+  method        cover          99% CI  below  above width/W SE ratio
+  wald         0.9500 [0.922, 0.970] 0.0283 0.0217   1.000    0.961
+  sandwich     0.9467 [0.918, 0.968] 0.0283 0.0250   1.016    0.977
+  jackknife_t  0.9517 [0.924, 0.971] 0.0267 0.0217   1.058    0.992
+  boot_se      0.9533 [0.926, 0.973] 0.0250 0.0217   1.023    0.983
+  percentile   0.9633 [0.939, 0.980] 0.0200 0.0167   1.045         
+  basic        0.9517 [0.924, 0.971] 0.0250 0.0233   1.045         
+  boot_t       0.9683 [0.945, 0.984] 0.0117 0.0200   1.068         
+  boot_t_sym   0.9650 [0.941, 0.981] 0.0167 0.0183   1.057         
+  bca          0.9617 [0.937, 0.979] 0.0217 0.0167   1.076         
+
+ey_regimen[high]: truth 0.8242, mean psi 0.8238, SD 0.03223, std bias -0.013
+  method        cover          99% CI  below  above width/W SE ratio
+  wald         0.9217 [0.889, 0.947] 0.0483 0.0300   1.000    0.984
+  sandwich     0.9417 [0.912, 0.964] 0.0400 0.0183   1.024    1.007
+  jackknife_t  0.9517 [0.924, 0.971] 0.0383 0.0100   1.100    1.056
+  boot_se      0.9450 [0.916, 0.966] 0.0383 0.0167   1.048    1.031
+  percentile   0.9483 [0.920, 0.969] 0.0333 0.0183   1.069         
+  basic        0.9333 [0.903, 0.957] 0.0550 0.0117   1.069         
+  boot_t       0.9750 [0.954, 0.988] 0.0117 0.0133   1.192         
+  boot_t_sym   0.9683 [0.945, 0.984] 0.0267 0.0050   1.177         
+  bca          0.9617 [0.937, 0.979] 0.0183 0.0200   1.121         
+
+ey_regimen[respond]: truth 0.6748, mean psi 0.6739, SD 0.02841, std bias -0.033
+  method        cover          99% CI  below  above width/W SE ratio
+  wald         0.9450 [0.916, 0.966] 0.0267 0.0283   1.000    0.995
+  sandwich     0.9483 [0.920, 0.969] 0.0267 0.0250   1.016    1.011
+  jackknife_t  0.9517 [0.924, 0.971] 0.0233 0.0250   1.070    1.038
+  boot_se      0.9567 [0.931, 0.975] 0.0183 0.0250   1.022    1.017
+  percentile   0.9567 [0.931, 0.975] 0.0183 0.0250   1.041         
+  basic        0.9483 [0.920, 0.969] 0.0250 0.0267   1.041         
+  boot_t       0.9567 [0.931, 0.975] 0.0133 0.0300   1.076         
+  boot_t_sym   0.9550 [0.929, 0.974] 0.0200 0.0250   1.068         
+  bca          0.9533 [0.926, 0.973] 0.0150 0.0317   1.073         
+
+ey_regimen[switch]: truth 0.7995, mean psi 0.7983, SD 0.03412, std bias -0.036
+  method        cover          99% CI  below  above width/W SE ratio
+  wald         0.9250 [0.893, 0.950] 0.0483 0.0267   1.000    0.940
+  sandwich     0.9267 [0.895, 0.951] 0.0533 0.0200   1.028    0.966
+  jackknife_t  0.9433 [0.914, 0.965] 0.0450 0.0117   1.093    1.003
+  boot_se      0.9333 [0.903, 0.957] 0.0517 0.0150   1.054    0.991
+  percentile   0.9417 [0.912, 0.964] 0.0400 0.0183   1.077         
+  basic        0.9317 [0.901, 0.956] 0.0550 0.0133   1.077         
+  boot_t       0.9567 [0.931, 0.975] 0.0300 0.0133   1.166         
+  boot_t_sym   0.9533 [0.926, 0.973] 0.0350 0.0117   1.147         
+  bca          0.9550 [0.929, 0.974] 0.0283 0.0167   1.117         
+
+ey_regimen[mix]: truth 0.7005, mean psi 0.7007, SD 0.00343, std bias +0.053
+  method        cover          99% CI  below  above width/W SE ratio
+  wald         0.9300 [0.899, 0.954] 0.0333 0.0367   1.000    0.952
+  jackknife_t  0.9350 [0.905, 0.958] 0.0383 0.0267   1.021    0.948
+  boot_se      0.9300 [0.899, 0.954] 0.0333 0.0367   1.000    0.952
+  percentile   0.9350 [0.905, 0.958] 0.0283 0.0367   1.021         
+  basic        0.9383 [0.909, 0.961] 0.0317 0.0300   1.021         
+  boot_t       0.9383 [0.909, 0.961] 0.0317 0.0300   1.021         
+  boot_t_sym   0.9350 [0.905, 0.958] 0.0300 0.0350   1.011         
+  bca          0.9400 [0.911, 0.962] 0.0267 0.0333   1.050         
+
+ey_regimen[mixlast]: truth 0.6820, mean psi 0.6824, SD 0.00514, std bias +0.070
+  method        cover          99% CI  below  above width/W SE ratio
+  wald         0.9483 [0.920, 0.969] 0.0300 0.0217   1.000    1.015
+  jackknife_t  0.9517 [0.924, 0.971] 0.0283 0.0200   1.022    1.012
+  boot_se      0.9500 [0.922, 0.970] 0.0300 0.0200   0.996    1.011
+  percentile   0.9517 [0.924, 0.971] 0.0267 0.0217   1.015         
+  basic        0.9483 [0.920, 0.969] 0.0317 0.0200   1.015         
+  boot_t       0.9467 [0.918, 0.968] 0.0317 0.0217   1.017         
+  boot_t_sym   0.9467 [0.918, 0.968] 0.0317 0.0217   1.008         
+  bca          0.9483 [0.920, 0.969] 0.0300 0.0217   1.045         
+
+ate_regimen[high vs low]: truth 0.2854, mean psi 0.2859, SD 0.04224, std bias +0.012
+  method        cover          99% CI  below  above width/W SE ratio
+  wald         0.9583 [0.933, 0.976] 0.0233 0.0183   1.000    1.021
+  sandwich     0.9667 [0.943, 0.983] 0.0200 0.0133   1.020    1.042
+  jackknife_t  0.9717 [0.949, 0.986] 0.0200 0.0083   1.084    1.079
+  boot_se      0.9617 [0.937, 0.979] 0.0233 0.0150   1.039    1.060
+  percentile   0.9650 [0.941, 0.981] 0.0200 0.0150   1.056         
+  basic        0.9667 [0.943, 0.983] 0.0217 0.0117   1.056         
+  boot_t       0.9717 [0.949, 0.986] 0.0133 0.0150   1.094         
+  boot_t_sym   0.9717 [0.949, 0.986] 0.0183 0.0100   1.088         
+  bca          0.9667 [0.943, 0.983] 0.0183 0.0150   1.093         
+
+ate_regimen[respond vs low]: truth 0.1360, mean psi 0.1360, SD 0.04023, std bias -0.001
+  method        cover          99% CI  below  above width/W SE ratio
+  wald         0.9333 [0.903, 0.957] 0.0400 0.0267   1.000    0.944
+  sandwich     0.9433 [0.914, 0.965] 0.0333 0.0233   1.015    0.959
+  jackknife_t  0.9483 [0.920, 0.969] 0.0283 0.0233   1.065    0.981
+  boot_se      0.9467 [0.918, 0.968] 0.0317 0.0217   1.019    0.962
+  percentile   0.9517 [0.924, 0.971] 0.0267 0.0217   1.037         
+  basic        0.9400 [0.911, 0.962] 0.0350 0.0250   1.037         
+  boot_t       0.9483 [0.920, 0.969] 0.0283 0.0233   1.059         
+  boot_t_sym   0.9500 [0.922, 0.970] 0.0283 0.0217   1.049         
+  bca          0.9450 [0.916, 0.966] 0.0333 0.0217   1.068         
+
+ate_regimen[switch vs low]: truth 0.2607, mean psi 0.2604, SD 0.04536, std bias -0.007
+  method        cover          99% CI  below  above width/W SE ratio
+  wald         0.9383 [0.909, 0.961] 0.0350 0.0267   1.000    0.956
+  sandwich     0.9500 [0.922, 0.970] 0.0283 0.0217   1.023    0.978
+  jackknife_t  0.9450 [0.916, 0.966] 0.0267 0.0283   1.077    1.005
+  boot_se      0.9533 [0.926, 0.973] 0.0283 0.0183   1.041    0.995
+  percentile   0.9567 [0.931, 0.975] 0.0200 0.0233   1.064         
+  basic        0.9433 [0.914, 0.965] 0.0350 0.0217   1.064         
+  boot_t       0.9567 [0.931, 0.975] 0.0233 0.0200   1.101         
+  boot_t_sym   0.9583 [0.933, 0.976] 0.0267 0.0150   1.088         
+  bca          0.9567 [0.931, 0.975] 0.0233 0.0200   1.099         
+
+ate_regimen[mix vs low]: truth 0.1617, mean psi 0.1628, SD 0.03016, std bias +0.036
+  method        cover          99% CI  below  above width/W SE ratio
+  wald         0.9500 [0.922, 0.970] 0.0200 0.0300   1.000    0.964
+  jackknife_t  0.9533 [0.926, 0.973] 0.0200 0.0267   1.059    0.996
+  boot_se      0.9583 [0.933, 0.976] 0.0167 0.0250   1.022    0.986
+  percentile   0.9650 [0.941, 0.981] 0.0150 0.0200   1.045         
+  basic        0.9567 [0.931, 0.975] 0.0183 0.0250   1.045         
+  boot_t       0.9650 [0.941, 0.981] 0.0167 0.0183   1.068         
+  boot_t_sym   0.9700 [0.947, 0.985] 0.0133 0.0167   1.057         
+  bca          0.9650 [0.941, 0.981] 0.0233 0.0117   1.077         
+
+ate_regimen[mixlast vs low]: truth 0.1432, mean psi 0.1445, SD 0.03016, std bias +0.042
+  method        cover          99% CI  below  above width/W SE ratio
+  wald         0.9433 [0.914, 0.965] 0.0267 0.0300   1.000    0.966
+  jackknife_t  0.9583 [0.933, 0.976] 0.0167 0.0250   1.057    0.996
+  boot_se      0.9483 [0.920, 0.969] 0.0267 0.0250   1.023    0.988
+  percentile   0.9600 [0.935, 0.978] 0.0183 0.0217   1.046         
+  basic        0.9617 [0.937, 0.979] 0.0183 0.0200   1.046         
+  boot_t       0.9667 [0.943, 0.983] 0.0167 0.0167   1.069         
+  boot_t_sym   0.9617 [0.937, 0.979] 0.0200 0.0183   1.056         
+  bca          0.9667 [0.943, 0.983] 0.0183 0.0150   1.077         
+
+joint coverage over 11 estimands (R = 600)
+  band_rademacher    0.9283 [0.897, 0.953]
+  band_gauss         0.9300 [0.899, 0.954]
+  band_supt          0.9650 [0.941, 0.981]
+  band_supt_bootse   0.9450 [0.916, 0.966]
+  band_gauss_jk      0.9150 [0.881, 0.942]
+  wald               0.6350 [0.583, 0.685]
+  critical value rademacher   mean 2.7009 sd 0.0331
+  critical value gauss        mean 2.7188 sd 0.0050
+  critical value supt         mean 3.0896 sd 0.2371
+  critical value supt_bootse  mean 2.7364 sd 0.0939
+  rademacher - gauss: mean -0.0179 sd 0.0335
+
+per-replicate IC diagnostics: median [10%, 90%]
+  ey_regimen[low]              gamma    -3.6 [-6.0, -1.0]  kish    199 [173, 222]  edgeworth +0.0000 [-0.0001, +0.0001]  accel -0.0024
+  ey_regimen[high]             gamma   -35.9 [-52.7, -20.9]  kish     22 [13, 32]  edgeworth -0.0042 [-0.0095, -0.0011]  accel -0.0236
+  ey_regimen[respond]          gamma   -12.6 [-16.4, -8.9]  kish     93 [68, 113]  edgeworth -0.0004 [-0.0008, -0.0002]  accel -0.0083
+  ey_regimen[switch]           gamma   -28.5 [-41.3, -17.3]  kish     31 [20, 45]  edgeworth -0.0026 [-0.0058, -0.0008]  accel -0.0188
+  ey_regimen[mix]              gamma    -3.3 [-3.6, -2.9]  kish   1536 [1226, 1906]  edgeworth -0.0000 [-0.0000, -0.0000]  accel -0.0022
+  ey_regimen[mixlast]          gamma    -4.2 [-4.9, -3.7]  kish    868 [691, 1066]  edgeworth -0.0001 [-0.0001, -0.0000]  accel -0.0028
+  ate_regimen[high vs low]     gamma   -12.9 [-18.4, -7.3]  kish     67 [47, 99]  edgeworth -0.0004 [-0.0010, -0.0000]  accel -0.0085
+  ate_regimen[respond vs low]  gamma    -3.6 [-5.3, -1.8]  kish    205 [163, 237]  edgeworth +0.0000 [-0.0000, +0.0001]  accel -0.0024
+  ate_regimen[switch vs low]   gamma   -10.3 [-14.5, -6.4]  kish     94 [70, 125]  edgeworth -0.0003 [-0.0006, -0.0000]  accel -0.0068
+  ate_regimen[mix vs low]      gamma    +3.6 [+1.0, +6.0]  kish    203 [176, 225]  edgeworth +0.0000 [-0.0001, +0.0001]  accel +0.0024
+  ate_regimen[mixlast vs low]  gamma    +3.5 [+1.0, +5.8]  kish    209 [182, 233]  edgeworth +0.0000 [-0.0001, +0.0001]  accel +0.0023
+
+CPU seconds per replicate (engine, collapsed rows): fit 0.90, sandwich 2.58, jackknife 7.58, bootstrap 31.25, rademacher 0.45, gauss 0.03, total 42.83
+
+===== switch =====
+R = 600; B = 399; n = 72000
+
+ey_regimen[low]: truth 0.5388, mean psi 0.5399, SD 0.02288, std bias +0.050
+  method        cover          99% CI  below  above width/W SE ratio
+  wald         0.9367 [0.907, 0.960] 0.0350 0.0283   1.000    0.963
+  sandwich     0.9433 [0.914, 0.965] 0.0333 0.0233   1.010    0.973
+  jackknife_t  0.9450 [0.916, 0.966] 0.0350 0.0200   1.048    0.985
+  boot_se      0.9433 [0.914, 0.965] 0.0350 0.0217   1.015    0.978
+  percentile   0.9467 [0.918, 0.968] 0.0317 0.0217   1.025         
+  basic        0.9417 [0.912, 0.964] 0.0350 0.0233   1.025         
+  boot_t       0.9450 [0.916, 0.966] 0.0317 0.0233   1.041         
+  boot_t_sym   0.9433 [0.914, 0.965] 0.0350 0.0217   1.036         
+  bca          0.9433 [0.914, 0.965] 0.0317 0.0250   1.039         
+
+ey_regimen[switch]: truth 0.7995, mean psi 0.7956, SD 0.03603, std bias -0.110
+  method        cover          99% CI  below  above width/W SE ratio
+  wald         0.9117 [0.878, 0.939] 0.0467 0.0417   1.000    0.948
+  sandwich     0.9300 [0.899, 0.954] 0.0400 0.0300   1.013    0.961
+  jackknife_t  0.9400 [0.911, 0.962] 0.0367 0.0233   1.076    0.995
+  boot_se      0.9350 [0.905, 0.958] 0.0350 0.0300   1.029    0.975
+  percentile   0.9533 [0.926, 0.973] 0.0183 0.0283   1.037         
+  basic        0.9183 [0.885, 0.945] 0.0567 0.0250   1.037         
+  boot_t       0.9617 [0.937, 0.979] 0.0150 0.0233   1.183         
+  boot_t_sym   0.9633 [0.939, 0.980] 0.0217 0.0150   1.176         
+  bca          0.9517 [0.924, 0.971] 0.0167 0.0317   1.062         
+
+ate_regimen[switch vs low]: truth 0.2607, mean psi 0.2556, SD 0.04230, std bias -0.121
+  method        cover          99% CI  below  above width/W SE ratio
+  wald         0.9417 [0.912, 0.964] 0.0300 0.0283   1.000    0.964
+  sandwich     0.9483 [0.920, 0.969] 0.0267 0.0250   1.011    0.975
+  jackknife_t  0.9567 [0.931, 0.975] 0.0217 0.0217   1.065    1.002
+  boot_se      0.9500 [0.922, 0.970] 0.0250 0.0250   1.025    0.988
+  percentile   0.9483 [0.920, 0.969] 0.0233 0.0283   1.036         
+  basic        0.9450 [0.916, 0.966] 0.0317 0.0233   1.036         
+  boot_t       0.9583 [0.933, 0.976] 0.0183 0.0233   1.102         
+  boot_t_sym   0.9633 [0.939, 0.980] 0.0200 0.0167   1.097         
+  bca          0.9500 [0.922, 0.970] 0.0150 0.0350   1.051         
+
+joint coverage over 3 estimands (R = 600)
+  band_rademacher    0.9250 [0.893, 0.950]
+  band_gauss         0.9267 [0.895, 0.951]
+  band_supt          0.9567 [0.931, 0.975]
+  band_supt_bootse   0.9350 [0.905, 0.958]
+  band_gauss_jk      0.9283 [0.897, 0.953]
+  wald               0.8400 [0.798, 0.877]
+  critical value rademacher   mean 2.2953 sd 0.0399
+  critical value gauss        mean 2.3105 sd 0.0067
+  critical value supt         mean 2.6473 sd 0.3165
+  critical value supt_bootse  mean 2.3254 sd 0.0695
+  rademacher - gauss: mean -0.0152 sd 0.0401
+
+per-replicate IC diagnostics: median [10%, 90%]
+  ey_regimen[low]              gamma    -4.9 [-7.2, -2.8]  kish    238 [190, 282]  edgeworth -0.0000 [-0.0001, +0.0000]  accel -0.0030
+  ey_regimen[switch]           gamma   -31.6 [-57.3, -8.9]  kish     17 [9, 26]  edgeworth -0.0025 [-0.0097, +0.0003]  accel -0.0196
+  ate_regimen[switch vs low]   gamma   -16.6 [-33.0, -4.3]  kish     34 [18, 58]  edgeworth -0.0005 [-0.0030, +0.0002]  accel -0.0103
+
+CPU seconds per replicate (engine, collapsed rows): fit 0.60, sandwich 1.24, jackknife 0.91, bootstrap 8.09, rademacher 0.39, gauss 0.01, total 11.26
+
+cross-fit arms (cleverly), R = 600
+  LTMLE_5  ey_regimen[low]            package cover 0.9533 [0.926, 0.973] below 0.0250 above 0.0217 SE ratio 0.985 SD 0.03027 bias/SD -0.025
+  LTMLE_5  ey_regimen[low]            fold    cover 0.9533 [0.926, 0.973] below 0.0250 above 0.0217 SE ratio 0.985 SD 0.03027 bias/SD -0.025
+  LTMLE_5  ey_regimen[high]           package cover 0.9283 [0.897, 0.953] below 0.0483 above 0.0233 SE ratio 1.028 SD 0.03249 bias/SD +0.009
+  LTMLE_5  ey_regimen[high]           fold    cover 0.9283 [0.897, 0.953] below 0.0483 above 0.0233 SE ratio 1.028 SD 0.03249 bias/SD +0.009
+  LTMLE_5  ate_regimen[high vs low]   package cover 0.9667 [0.943, 0.983] below 0.0183 above 0.0150 SE ratio 1.061 SD 0.04230 bias/SD +0.024
+  LTMLE_5  ate_regimen[high vs low]   fold    cover 0.9667 [0.943, 0.983] below 0.0183 above 0.0150 SE ratio 1.061 SD 0.04230 bias/SD +0.024
+  LTMLE_5: CPU 1.11 s per fit (two plans)
+  SDR_5    ey_regimen[low]            package cover 0.9533 [0.926, 0.973] below 0.0250 above 0.0217 SE ratio 0.985 SD 0.03028 bias/SD -0.025
+  SDR_5    ey_regimen[low]            fold    cover 0.9533 [0.926, 0.973] below 0.0250 above 0.0217 SE ratio 0.985 SD 0.03028 bias/SD -0.025
+  SDR_5    ey_regimen[high]           package cover 0.9350 [0.905, 0.958] below 0.0433 above 0.0217 SE ratio 1.031 SD 0.03250 bias/SD +0.014
+  SDR_5    ey_regimen[high]           fold    cover 0.9350 [0.905, 0.958] below 0.0433 above 0.0217 SE ratio 1.031 SD 0.03250 bias/SD +0.014
+  SDR_5    ate_regimen[high vs low]   package cover 0.9667 [0.943, 0.983] below 0.0183 above 0.0150 SE ratio 1.059 SD 0.04243 bias/SD +0.028
+  SDR_5    ate_regimen[high vs low]   fold    cover 0.9667 [0.943, 0.983] below 0.0183 above 0.0150 SE ratio 1.059 SD 0.04243 bias/SD +0.028
+  SDR_5: CPU 1.48 s per fit (two plans)
+  SDR_1    ey_regimen[low]            package cover 0.9500 [0.922, 0.970] below 0.0283 above 0.0217 SE ratio 0.961 SD 0.03027 bias/SD -0.030
+  SDR_1    ey_regimen[low]            fold    cover 0.9500 [0.922, 0.970] below 0.0283 above 0.0217 SE ratio 0.961 SD 0.03027 bias/SD -0.030
+  SDR_1    ey_regimen[high]           package cover 0.9217 [0.889, 0.947] below 0.0500 above 0.0283 SE ratio 0.984 SD 0.03227 bias/SD -0.011
+  SDR_1    ey_regimen[high]           fold    cover 0.9217 [0.889, 0.947] below 0.0500 above 0.0283 SE ratio 0.984 SD 0.03227 bias/SD -0.011
+  SDR_1    ate_regimen[high vs low]   package cover 0.9583 [0.933, 0.976] below 0.0233 above 0.0183 SE ratio 1.018 SD 0.04236 bias/SD +0.013
+  SDR_1    ate_regimen[high vs low]   fold    cover 0.9583 [0.933, 0.976] below 0.0233 above 0.0183 SE ratio 1.018 SD 0.04236 bias/SD +0.013
+  SDR_1: CPU 0.85 s per fit (two plans)
