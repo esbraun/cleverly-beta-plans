@@ -1,4 +1,7 @@
-# X44 plan: structural dynamic treatment effects (rev 1, 2026-10-15)
+# X44 plan: structural dynamic treatment effects (rev 1.1, 2026-10-15)
+
+Rev 1.1: the research session's source read (relayed 2026-10-15 11:55) replaces the pending
+questions. Answers and locators are in section 7; sections 2, 3 and 5 are updated.
 
 Row 26 in TRACKER.md, milestone B5. Cloud session g6jdeq. Branch `claude/project-thread-g6jdeq`
 in both repos. Roadmap section: `docs/roadmap.md` "X44. Structural dynamic treatment effects".
@@ -14,7 +17,7 @@ thread, 2026-10-15). Section 6 is the plan if Eric picks "map only".
 | item | status | locator |
 | --- | --- | --- |
 | EconML `DynamicDML` | read (code) | `econml` 0.17.0, wheel `econml-0.17.0-cp313-cp313-manylinux2014_x86_64...whl`, sha256 `c66ef0164fa807025a445e60ab9144cd0e1d0112bf2b232da9a5fd35d1b75045` (PyPI). File `econml/panel/dml/_dml.py`, lines cited below |
-| Lewis and Syrgkanis (2021), "Double/Debiased Machine Learning for Dynamic Treatment Effects", *NeurIPS* 34 (arXiv:2002.07285) | **pending source read** (requested from the research session through the coordinator, 2026-10-15 ~12:00) | questions Q1 to Q6 in section 7 |
+| Lewis and Syrgkanis (2021), "Double/Debiased Machine Learning for Dynamic Treatment Effects", *NeurIPS* 34 (arXiv:2002.07285) | read by the research session (NeurIPS main text; supplement `dynamic_effects_appendix.pdf` Apps A to E; arXiv:2002.07285v5, 17 Jun 2021, retitled "...via g-Estimation" and renumbered). Files on Eric's machine, `cleverly-references/x44` | section 7 |
 | Robins (1994, 1997) structural nested mean models and g-estimation | not read; cited only if the research session confirms the paper's own statement of the relation | |
 | cleverly `LTMLE`, `SequentialGComputation`, `SequentialIPW` | read (code and docs at 1dd77126) | `docs/technical-reference/longitudinal-tmle.md`, `sequential-baselines.md` |
 
@@ -44,9 +47,9 @@ E_n[ (Y~_t - sum_{j>=t} theta_j T~_{j,t}) T~_{t,t} ] = 0.
 
 This is the g-estimating equation of a structural nested mean model (SNMM) whose blip at t is
 gamma_t(h_t, a_t) = theta_t(x_0)' a_t, with the conditioning set reduced to S_t, and with the
-outcome and treatment nuisances residualized for Neyman orthogonality. (The identification of
-`DynamicDML` with SNMM g-estimation is my reading of the code. Q5 asks whether the paper states
-it.)
+outcome and treatment nuisances residualized for Neyman orthogonality. The paper states it: NeurIPS Sec 1 ("a Neyman orthogonal g-estimation algorithm for linear
+structural nested mean models") and Sec 7; supplement App A calls the moment "not doubly robust"
+but "locally robust ... aka Neyman orthogonal".
 
 ## 2. Target map
 
@@ -200,10 +203,37 @@ the library does not import it.
 2. A user-guide note: for static sequence contrasts use `LTMLE`, `SDR` or the X41 baselines.
 3. Remove X44 from `docs/roadmap.md`; no estimator, no study.
 
-## 7. Questions for the source read (sent to the research session)
+## 7. Source read (research session, relayed 2026-10-15 11:55)
 
-Q1 the structural model and its assumption numbers (linear Markov? blips on time-varying states?
-linear transitions?); Q2 the definition of theta_t and the static-sequence identity; whether
-adaptive policies are identified; Q3 the exchangeability conditioning set; Q4 the asymptotic
-normality theorem, rate conditions and variance; Q5 the stated relation to SNMM g-estimation; Q6
-the heterogeneous extension and its theorem. Published versus arXiv numbering for each.
+| question | answer | locator (NeurIPS; arXiv v5) |
+| --- | --- | --- |
+| Q1 model | linear Markovian process: X_t = A T_{t-1} + B X_{t-1} + eta_t; T_t = p(T_{t-1}, X_t) + zeta_t; Y_t = theta_0' T_t + mu' X_t + eps_t. Linear transitions, constant effects. No numbered assumptions in the main text | NeurIPS Sec 2 Eq. (1); arXiv Sec 2 |
+| Q1 SNMM generalization | Assumption 1 (sequential conditional exogeneity) and Assumption 2 (linear blip functions): gamma_t = psi_t' phi_t(x_bar_t, tau_bar_t), phi a known feature map of the full history, psi constant. So a blip may read time-varying states through phi | supplement App A; NeurIPS Sec 7; arXiv Secs 3-4 |
+| Q2 target | theta_kappa: raise the treatment at period m - kappa by one unit, all later treatments set to zero (or a constant); theta_kappa = mu' B^{kappa-1} A | NeurIPS Sec 3 |
+| Q2 identity | Lemma 1: V(tau) = E[Y_m \| do(T = tau)] - E[Y_m \| do(T = 0)] = sum_kappa theta_kappa' tau_{m-kappa}. Static contrasts follow by linearity (not stated) | NeurIPS Sec 3 Lemma 1; arXiv Sec 2.1 Lemma 1 |
+| Q2 adaptive policies | Markov sections: non-adaptive policies only (Sec 6). Supplement Lemma 6 Eq. (2) identifies E[Y^(d)] for adaptive d through blips (after Robins 2004 Thm 3.1); NeurIPS gives no policy-value inference; arXiv Corollary 9 adds it | supplement App A Lemma 6; arXiv Corollary 9 |
+| Q3 conditioning | Markov Thm 2: current period only. SNMM Assumption 1: full history. A "funnel state" summarizing history suffices | NeurIPS Sec 3 Thm 2; App A; Sec 7 |
+| Q4 normality | Thm 4: nuisance L2 errors o(n^-1/4), bounded variables, E[zeta zeta'] >= lambda I; sqrt(n)(theta_hat - theta_0) -> N(0, M^-1 Sigma M^-T), M block lower-triangular, Sigma block diagonal. No variance estimator in NeurIPS. SNMM analogue: supplement Thm 8 (o_p(n^-1/4), average positivity). arXiv v5 Thm 4: product rates, full Sigma, explicit V_hat = J^-1 Sigma_hat J^-T, uniformly valid CI; SNMM Thm 8 | NeurIPS Sec 5 Thm 4 (proof B.4); supplement Thm 8; arXiv Sec 2.3 Thm 4, Thm 8 |
+| Q5 SNMM relation | stated (quoted in section 1); also a "double regime" SNMM with a user baseline policy | NeurIPS Secs 1, 7 |
+| Q6 heterogeneity | gamma_t = psi_t(x_0)' phi, fitted by recursive square loss ("dynamic RLearner"): MSE rate only, no inference (supplement Thm 10, Lemma 9, Algorithm 3). arXiv Thm 11 (misspecification bias), Thm 12 (sieve uniform consistency) | supplement App A.1; arXiv Thms 11-12 |
+
+Numbering map NeurIPS to arXiv v5: Lemma 1 and Thm 2 Sec 3 to Sec 2.1; Thms 3-4 Sec 5 to Sec 2.3;
+Thm 5 Sec 6 to Sec 2.4; SNMM Sec 7 plus App A to Secs 3-4; Lemma 9 to Lemma 10, Thm 10 to Thm 11,
+Thm 11 (sparse blips) to Thm 13; Corollary 9 and Thm 12 arXiv only. Caveat: the proceedings PDF
+has no text layer (pages checked visually); NeurIPS defines theta_kappa for kappa <= m but Lemma 1
+sums to m - 1.
+
+### 7.1 Consequences for the plan
+
+- Interval theory: cite supplement Thm 8 (linear-blip SNMM, the native estimator's model) and
+  arXiv v5 Thm 4 / Thm 8 for the variance estimator V_hat = J^-1 Sigma_hat J^-T.
+- Baseline heterogeneity: a **declared finite feature map** phi(x_0) with constant psi is a linear
+  blip (Thm 8, inference holds). A nonparametric psi(x_0) has an MSE rate only: refuse intervals
+  for it (or do not offer it).
+- Time-varying blip features: published (Assumption 2 allows phi of the full history). psi and
+  E[Y(0)] (blip-down) keep their inference. A static-sequence level or contrast then needs the
+  counterfactual history law (Lemma 6), with inference only in arXiv Corollary 9 (preprint-only).
+  Decision for review: ship psi with time-varying phi and refuse its static contrasts with
+  `INFERENCE_GAP`, or restrict phi to baseline features in this row.
+- Section 2, row "dynamic regimen value": identified through the blips (Lemma 6) but needs the
+  same extra recursion; this row refuses it.
