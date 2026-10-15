@@ -262,3 +262,38 @@ shown in the fast tier only.
 of its own SD (MC SE 0.07), so its equivalence power is 0.11. Under plan rule 5 the pair is
 redesigned before declaration. Diagnosis is running (`x40-tau5/probe.py`, 400 fresh draws,
 oracle against both classifiers under the wrong outcome).
+
+`wrong_tau5` diagnosis (cloud, fresh streams, the declared wrong outcome GLM):
+
+| draws | n | positive bias (own SD) | oracle-ratio bias | SE ratio | coverage |
+| --- | --- | --- | --- | --- | --- |
+| 400 | 2,000 | 0.027 (MC SE 0.050) | 0.004 | 0.974 | 0.940 |
+| 1,000 | 2,000 | 0.085 (MC SE 0.032) | 0.060 | 0.973 | 0.939 |
+| 800 | 4,000 | 0.032 | not run | not run | not run |
+
+The oracle ratio carries most of the bias at n = 2,000, so the bias is finite-sample, not a
+classifier defect. Pooled with the pilot it is 0.086 (upper 0.136), equivalence power 0.85,
+below rule 5. At n = 4,000 the positive reads 0.032 and the control 15.3 own SDs. Under sizing
+rule 2 the pair moves to n = 4,000.
+
+## S2 declaration (cleverly-tmle 88b1bc1e, 2026-10-15)
+
+| item | declared |
+| --- | --- |
+| calibration | 15 gating arms at R = 7,200 (pricing 9, tuning 6); 3 learned-density arms `reporting` at the pilot draws |
+| pairs | `dr_tau3`, `wrong_tau3` at n = 2,000; `wrong_tau5` at n = 4,000; 1,000 replicates each |
+| `classifier_split` | not registered (declared exit, power 0.0002); its pilot stays in `SPLIT_PILOT_SET` |
+| noise SD | both modules read `noise_sd` from the pilots |
+
+Gating cells: 9 x 3 + 2 + 4. The design tests recompute R from the pilots.
+
+## Main gained X31 (#335), merged into X40 at c94ca140 (2026-10-15 21:40)
+
+Conflicts in `sequential.py` (both node-regression field sets kept, `carry_plan` threaded through
+`untargeted_recursion`) and the runner-parity list. 301 X40 unit tests and 467 sequential tests
+pass. The only failures are the manifest checks of the three unrun X40 studies.
+
+S1 runs at ea94ee79. The merge is result-neutral for S1: two replicates of every S1 fit set (30
+rows) and three primary replicates match bitwise at ea94ee79 and c94ca140. No R file that the
+X40 runners source changed. No provenance revision is needed. `c27dc310` adds the
+`mtp_tuning` regenerate driver (Python only, no comparator).
