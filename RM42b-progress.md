@@ -34,6 +34,14 @@ Full tables: `reviews/rm42b/measurement.md`. B4 draft: `reviews/rm42b/b4-draft.m
 | group-A refusal sites reached by the fast suite | 25 of 25; flagged sites 4 of 5 (`study.py` capability row excluded) |
 | B4 entries | 119: 18 experimental, 38 supported with a stated limit, 63 withheld (Q1), 85 flagged |
 
-### Stop
+### Eric's answers (2026-10-15)
 
-G3 waits on Eric: Q1 (card), Q4, Q6, Q7 and the B4 table.
+| question | answer |
+| --- | --- |
+| Q1 (card, 17:55) | keep withheld: `working_mechanism_plugin`, `generated_design_plugin`, `adaptive_baseline_plugin`, `constant_node_plugin` stay point-only with their reason |
+| Q4 (17:57) | the five flagged sites stay refusals |
+| Q6 (17:57) | the flagged red cells are labelled experimental, with the measured number in the reason (F27 as recommended: supported inside C3, refused outside) |
+| Q7 (17:57) | notebooks demonstrate working analyses: every notebook fit moves to a supported configuration with point estimates and intervals; an incidental refusal may appear but must not hinder the example |
+| B4 | accepted as drafted with the answers above |
+
+G3 starts.
