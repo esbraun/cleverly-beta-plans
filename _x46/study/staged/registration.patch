@@ -1,8 +1,8 @@
 diff --git a/docs/roadmap.md b/docs/roadmap.md
-index fd45dafc..d79dc812 100644
+index 51c9483d..df579e84 100644
 --- a/docs/roadmap.md
 +++ b/docs/roadmap.md
-@@ -219,7 +219,6 @@ not change the package version.
+@@ -129,7 +129,6 @@ not change the package version.
  | B3 | Sequential g-computation and IPW baselines | published support; pending source read | the shipped `LTMLE` plan resolution | [X41](#x41-sequential-g-computation-and-ipw-baselines) |
  | B3 | Applied tutorials for offers and pricing | no new theory | X40, X41 | [X42](#x42-applied-tutorials-for-offers-and-pricing) |
  | B4 | Categorical incremental policies | natural extension candidate; source audit | the shipped binary `IPSI` estimator | [X43](#x43-categorical-incremental-policies) |
@@ -10,7 +10,7 @@ index fd45dafc..d79dc812 100644
  | BP | Repeated outcomes for SDR and IPSI | published support for the incremental case; a per-horizon reduction for `SDR` | the shipped `LTMLE` repeated outcome | [X32b](#x32b-repeated-outcomes-for-sdr-and-ipsi) |
  | BP | Adaptive-propensity IPTW | published support; pending source read | none | [X21](#x21-adaptive-propensity-iptw) |
  | BP | C-TMLE candidate sequences | published support; pending source read | shipped selector paths | [X16](#x16-c-tmle-candidate-sequences) |
-@@ -759,22 +758,6 @@ continuous path states its model reliance and its extrapolation assumptions.
+@@ -669,22 +668,6 @@ continuous path states its model reliance and its extrapolation assumptions.
  
  Acceptance: a registered study on a shared target, with the Monte Carlo error declared.
  
@@ -77,7 +77,7 @@ index a3468bbf..f348d121 100644
  outcome-adaptive-point-treatment-c-tmle
 diff --git a/docs/technical-reference/method-evidence/repeated-cross-fitted-longitudinal.md b/docs/technical-reference/method-evidence/repeated-cross-fitted-longitudinal.md
 new file mode 100644
-index 00000000..961004a5
+index 00000000..163f3d25
 --- /dev/null
 +++ b/docs/technical-reference/method-evidence/repeated-cross-fitted-longitudinal.md
 @@ -0,0 +1,113 @@
@@ -132,7 +132,7 @@ index 00000000..961004a5
 +
 +| family | what it measures |
 +| --- | --- |
-+| `interval_calibration` | the SE ratio and coverage of nine contrasts at 6,000 replications, each with a control that multiplies the reported SE by 0.70 |
++| `interval_calibration` | the SE ratio and coverage of nine contrasts at 24,000 replications, each with a control that multiplies the reported SE by 0.70 |
 +| `simultaneous_coverage` | the joint coverage of the shipped band on each law, with a pointwise control |
 +| `repeat_increment` | the median SE ratio minus the first draw's SE ratio on law S; horizon 3 is gated at 0.03, with a control that multiplies the median SE by 1.05 |
 +| `repeat_stability` | the spread of the three-draw median over the spread of its first draw, on one fixed sample per law |
@@ -156,17 +156,17 @@ index 00000000..961004a5
 +| `ipsi_primary` | the law-I calibration rows at the same size, and the pilot bias of +0.067 and -0.077 SD | the draw-0 rows share the bias and the pilot agrees |
 +| `root_n_rate` | the per-rung rows and the pilot segment slope of -0.587 | the positive rungs and the pilot explain the slope |
 +| `repeat_stability` or `repeat_increment` | a defect suspect in the repeat layer | never |
-+| a cell whose fit set lost more than 1% of its replicates to recorded fitting failures | the failure records in `run.log`; the summary is read again from the checkpoints | the records show no defect |
++| a cell that lost more than 1% of its replicates to recorded fitting failures, or whose clause fails at its worst case | the records in `property-failures.csv` and `property-failure-accounting.csv`; the summary is read again from the checkpoints | the records show no defect |
 +| a control that does not fail | a design defect | never |
 +
-+A median red row whose draw-0 row is green is a defect suspect in the repeat layer. A cell whose
-+fit set lost 1% or less keeps the verdict of its surviving replicates and publishes the count in
-+`failed_replicates`.
++A median red row whose draw-0 row is green is a defect suspect in the repeat layer. A cell that
++lost 1% or less of its replicates keeps its verdict only when each declared clause holds at its
++worst case. The cell publishes the count in `failed_replicates`.
 +
 +The design test states the declared pass probability of each gated cell. The nine calibration
-+cells pass together with probability 0.98 at the pilot reading. With the pilot's correlated
-+errors integrated out, that probability is 0.55. A red calibration row is therefore probable, and
-+this table reads it. Each band cell passes with probability 0.99 or more.
++cells pass together with probability 1.00 at the pilot reading. With the pilot's correlated
++errors integrated out, that probability is 0.89. A red calibration row has a probability of about
++0.11, and this table reads it. Each band cell passes with probability 0.99 or more.
 +
 +## Result
 +
@@ -207,10 +207,10 @@ index 9dc5afa1..ef47e3eb 100644
  | selector-based multi-arm C-TMLE | none claimed. R `ctmle` 0.1.2 is binary-treatment only, so the empty equivalence artifact avoids a surrogate comparison | greedy, ordered, and discrete selectors for three labelled arm means plus ATE, RR, and OR contrasts against the `high` arm, reporting point estimates and a working-mechanism plug-in diagnostic. The package publishes no interval and no p-value for these paths, and `F18` in the roadmap is the condition that reopens that | [27/27 implementation-estimand tests against known truth pass using 99% confidence bounds](selector-based-multi-arm-c-tmle.md#accuracy-against-known-truth) | [0/0 external comparisons; no canonical multi-arm selector was identified](selector-based-multi-arm-c-tmle.md#canonical-comparison) | [5/12 cells pass their own and family verdicts: the n=2,000 and n=8,000 size cells, both root-n rates, and power are green; calibration, null size, the n=500 coverage bound, and all three selector paths are red, while the empty-path control passes on its own but its selector family does not](selector-based-multi-arm-c-tmle.md#theory-properties) | 800 replications x n=1,500 on three selector strategies; worst standardized bias 0.0597, lowest coverage 0.9363 | [reporting, not gated: no external equivalence claim; the selector-necessity law is the only law here that leaves the declared truncation bounds, and the discrete ladder stops at the empty candidate on it; the n=500 coverage bound misses its floor under the unstratified split this row now declares; the coverage and interval cells measure a diagnostic that the package does not publish as inference, with no simultaneous intervals, conditional effects, missingness, weights, clusters, fold repeats, or longitudinal treatment](selector-based-multi-arm-c-tmle.md#limitations) |
  | outcome-adaptive point-treatment C-TMLE | archived tlverse `ctmle3` 0.1.0 at commit `a4ea77b`, with contemporaneous `tmle3` at `3a61005` and `sl3` at `821ca89` | binary treatment-specific means, ATE, marginal RR, and marginal OR, reporting point estimates and a generated-design plug-in diagnostic on the identity or log scale. The study fits `oat_design="shared"`. The package publishes no interval and no p-value for either design, and `F19` in the roadmap is the condition that reopens that | [10/10 implementation-estimand tests against known truth pass using 99% confidence bounds](outcome-adaptive-point-treatment-c-tmle.md) | comparator-backed: [5/5 paired similarity and non-inferiority tests pass using 99% confidence bounds](outcome-adaptive-point-treatment-c-tmle.md) | [14/14 cells pass on bounded laws: the robustness contract and its control, three-size and root-n checks, calibration, null size, power, cross-fit controls, and the design-estimation pair](outcome-adaptive-point-treatment-c-tmle.md) | 800 replications x n=1,000 on one law; worst standardized bias 0.0513, lowest coverage 0.9425 | [reporting, not gated: every cell is green, and the policy means no test asserts that; ten declared limits, including binary, two-arm, GLM and non-cross-fitted parity, a paper that directly proves one treatment-specific mean rather than the package's joint derived-target vector, a known continuous outcome support, and one unstratified split; the coverage and interval cells measure a diagnostic that the package does not publish as inference](outcome-adaptive-point-treatment-c-tmle.md) |
 diff --git a/tests/studies/evidence/registry.py b/tests/studies/evidence/registry.py
-index e4d5162f..83287e4a 100644
+index 6e162c3a..4f6875c8 100644
 --- a/tests/studies/evidence/registry.py
 +++ b/tests/studies/evidence/registry.py
-@@ -508,6 +508,7 @@ def registered() -> tuple[StudyRecord, ...]:
+@@ -511,6 +511,7 @@ def registered() -> tuple[StudyRecord, ...]:
      from tests.studies.learned_rule_cvtmle import STUDY as LEARNED_RULE_CVTMLE
      from tests.studies.learned_rule_cvtmle_boundary import STUDY as LEARNED_RULE_CVTMLE_BOUNDARY
      from tests.studies.omitted_variable_bound import STUDY as OMITTED_VARIABLE_BOUND_SE
@@ -218,7 +218,7 @@ index e4d5162f..83287e4a 100644
      from tests.studies.repeated_crossfit import STUDY as REPEATED_CROSSFIT_TMLE
  
      return (
-@@ -528,6 +529,7 @@ def registered() -> tuple[StudyRecord, ...]:
+@@ -531,6 +532,7 @@ def registered() -> tuple[StudyRecord, ...]:
          FOLD_EVALUATED_CVTMLE,
          FOLD_TARGETED_CVTMLE,
          REPEATED_CROSSFIT_TMLE,

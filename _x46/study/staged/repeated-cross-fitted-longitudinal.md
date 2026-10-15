@@ -49,7 +49,7 @@ every pass probability. It reads them from the sizing probe in `tests/diagnostic
 
 | family | what it measures |
 | --- | --- |
-| `interval_calibration` | the SE ratio and coverage of nine contrasts at 6,000 replications, each with a control that multiplies the reported SE by 0.70 |
+| `interval_calibration` | the SE ratio and coverage of nine contrasts at 24,000 replications, each with a control that multiplies the reported SE by 0.70 |
 | `simultaneous_coverage` | the joint coverage of the shipped band on each law, with a pointwise control |
 | `repeat_increment` | the median SE ratio minus the first draw's SE ratio on law S; horizon 3 is gated at 0.03, with a control that multiplies the median SE by 1.05 |
 | `repeat_stability` | the spread of the three-draw median over the spread of its first draw, on one fixed sample per law |
@@ -73,17 +73,17 @@ only when its diagnosis finds no defect.
 | `ipsi_primary` | the law-I calibration rows at the same size, and the pilot bias of +0.067 and -0.077 SD | the draw-0 rows share the bias and the pilot agrees |
 | `root_n_rate` | the per-rung rows and the pilot segment slope of -0.587 | the positive rungs and the pilot explain the slope |
 | `repeat_stability` or `repeat_increment` | a defect suspect in the repeat layer | never |
-| a cell whose fit set lost more than 1% of its replicates to recorded fitting failures | the failure records in `run.log`; the summary is read again from the checkpoints | the records show no defect |
+| a cell that lost more than 1% of its replicates to recorded fitting failures, or whose clause fails at its worst case | the records in `property-failures.csv` and `property-failure-accounting.csv`; the summary is read again from the checkpoints | the records show no defect |
 | a control that does not fail | a design defect | never |
 
-A median red row whose draw-0 row is green is a defect suspect in the repeat layer. A cell whose
-fit set lost 1% or less keeps the verdict of its surviving replicates and publishes the count in
-`failed_replicates`.
+A median red row whose draw-0 row is green is a defect suspect in the repeat layer. A cell that
+lost 1% or less of its replicates keeps its verdict only when each declared clause holds at its
+worst case. The cell publishes the count in `failed_replicates`.
 
 The design test states the declared pass probability of each gated cell. The nine calibration
-cells pass together with probability 0.98 at the pilot reading. With the pilot's correlated
-errors integrated out, that probability is 0.55. A red calibration row is therefore probable, and
-this table reads it. Each band cell passes with probability 0.99 or more.
+cells pass together with probability 1.00 at the pilot reading. With the pilot's correlated
+errors integrated out, that probability is 0.89. A red calibration row has a probability of about
+0.11, and this table reads it. Each band cell passes with probability 0.99 or more.
 
 ## Result
 
