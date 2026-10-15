@@ -313,3 +313,7 @@ Deliberate test updates: the M5 refusal tests for a randomizer, two tuned compon
 
 Still refused: the density-route collapse at a dose that later factors condition on (quadrature would approximate).
 
+
+## Sync with X31 at cd0ce9a9 (main a80087b5, RM42a), 2026-10-15
+
+Merge 6b109d51; refusal codes e8566a40. Open for step K: tuned cap with declared atoms (3 sites), strata, missing data and an intermediate are coded IMPLEMENTATION_GAP with roadmap="X40". They need a durable roadmap row (F or X id) before X40 leaves docs/roadmap.md, or test_refusal_codes fails. R-e2 is coded INFERENCE_GAP.
