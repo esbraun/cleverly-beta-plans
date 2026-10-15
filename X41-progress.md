@@ -52,3 +52,25 @@ Further plan deviations:
   nodes.
 - Under Eric's 2026-10-14 20:16 rule, the R comparator rows (W9 ltmle parity is in; stremr is
   queue row 28) do not gate the merge.
+
+## Study design and pre-queue review, 2026-10-14
+
+The study `sequential-baselines` is Python only. Its files are in cleverly-tmle at `0d068d52`.
+The design review is `X41-study-design-review.md`. The pilot, the MLE probe, the sizing scripts and
+the reviewer's probes are in `reviews/x41/design-pilot/`.
+
+| item | resolution |
+| --- | --- |
+| B1 a lost replicate stops the property phase | declared: a stop is rerun unchanged (laws, n, R, seeds) once RM39b2 makes the 0.01 failure bound operative. Sizes sit where the MLE probe saw 0 failures in 2,000 draws |
+| B2 bias unchecked | `bias_equivalent` (0.25 SD) joins every correctly specified verdict |
+| B3 status unchecked | each fit asserts its status: `influence_curve` on positive, ladder and K1 fits; `adaptive_baseline_plugin` on K2 and cell A |
+| S1 | K2 and K3 gate against the calibration band, with predictive power. K3 is a property of the law |
+| S2 | K2 cells on D2 for Hajek and HT. Hajek's D2 mechanism term is too small to power (ratios 0.99 to 1.04), so it reports |
+| S3 to S5, S9 | done (negative witnesses, cumulative g-bound minima on G 0.020 to 0.026, pinned confirming reads, the fixed-mechanism point test) |
+| S6 | this folder |
+| S7 | the cloud run uses `--cache` under `/mnt/project-files`, and the branch takes no commit during the run |
+| S8 | cell A: ICE and Hajek only, n = 1,000, 100 replicates. LTMLE costs about 920 CPU-s per fit and has its own studies. Recorded in the study README |
+
+Plan deviations: the ladder is (2,000, 4,000, 8,000) and D2C calibrates at n = 8,000, because the
+MLE probe saw singular fits below those sizes. G's plans are `treat_all` and `treat_none`. The R
+ltmle study skeleton moved to `reviews/x41/ltmle-study-skeleton/`; R comparators do not gate the merge.

@@ -1,6 +1,5 @@
 """Single-thread fit times (rev 1 timing.py plus n = 12,000 SDR and n = 16,000 IPSI). One fit of every cell."""
 import sys, inspect, warnings, time
-sys.path.insert(0, "/home/claude/cleverly-tmle")
 import numpy as np
 import cleverly.longitudinal.estimator as est
 est.refuse_repeated_outcome = lambda *a, **k: None

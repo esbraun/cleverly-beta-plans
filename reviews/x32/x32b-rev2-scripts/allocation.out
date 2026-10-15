@@ -1,43 +1,48 @@
-shares: discrimination 0.999; each sized instrument 0.98338; primary coverage 0.99165, primary bias 0.99165; product 0.95000
+rev 2 product shares: discrimination 0.999; each sized instrument 0.98338; primary coverage 0.99165, primary bias 0.99165; product 0.95000
+rev 2.1 union-bound shares: discrimination 0.999; each sized instrument 0.983667; primary clause 0.991833; IPSI family (F = 3) 0.994556; SDR family (F = 6) 0.997278; C6 0.995917; study failure bound 0.050000
 rev 1 per-instrument 0.95 on X32a's pins: 0.95 x 0.9523 x 0.961 = 0.869
---- primary_replicates, coverage clause at 0.99165
+--- primary_replicates, coverage clause at 0.991833
   target 0.95000: X32a P1 (13 cells, 2,000 draws, 2 implementations) R = 2400
     every cell at pilot coverage 0.95: SDR 26 cells x 2 impl pilot 400: 2400; SDR 26 cells x 2 impl pilot 2000: 2400; IPSI 30 cells pilot 400: 2400; IPSI 30 cells pilot 2000: 2400
     every cell at pilot coverage 0.945: SDR 26 cells x 2 impl pilot 400: 2400; SDR 26 cells x 2 impl pilot 2000: 2400; IPSI 30 cells pilot 400: 2400; IPSI 30 cells pilot 2000: 2400
     every cell at pilot coverage 0.94: SDR 26 cells x 2 impl pilot 400: 3600; SDR 26 cells x 2 impl pilot 2000: 2400; IPSI 30 cells pilot 400: 3200; IPSI 30 cells pilot 2000: 2400
     every cell at pilot coverage 0.935: SDR 26 cells x 2 impl pilot 400: 5200; SDR 26 cells x 2 impl pilot 2000: 2800; IPSI 30 cells pilot 400: 5200; IPSI 30 cells pilot 2000: 2800
     every cell at pilot coverage 0.93: SDR 26 cells x 2 impl pilot 400: 9200; SDR 26 cells x 2 impl pilot 2000: 4400; IPSI 30 cells pilot 400: 8800; IPSI 30 cells pilot 2000: 4000
-  target 0.99165: X32a P1 (13 cells, 2,000 draws, 2 implementations) R = 2400
+  target 0.99183: X32a P1 (13 cells, 2,000 draws, 2 implementations) R = 2400
     every cell at pilot coverage 0.95: SDR 26 cells x 2 impl pilot 400: 2400; SDR 26 cells x 2 impl pilot 2000: 2400; IPSI 30 cells pilot 400: 2400; IPSI 30 cells pilot 2000: 2400
     every cell at pilot coverage 0.945: SDR 26 cells x 2 impl pilot 400: 2800; SDR 26 cells x 2 impl pilot 2000: 2400; IPSI 30 cells pilot 400: 2800; IPSI 30 cells pilot 2000: 2400
     every cell at pilot coverage 0.94: SDR 26 cells x 2 impl pilot 400: 4000; SDR 26 cells x 2 impl pilot 2000: 2400; IPSI 30 cells pilot 400: 4000; IPSI 30 cells pilot 2000: 2400
     every cell at pilot coverage 0.935: SDR 26 cells x 2 impl pilot 400: 6400; SDR 26 cells x 2 impl pilot 2000: 3600; IPSI 30 cells pilot 400: 6000; IPSI 30 cells pilot 2000: 3200
     every cell at pilot coverage 0.93: SDR 26 cells x 2 impl pilot 400: 11200; SDR 26 cells x 2 impl pilot 2000: 5200; IPSI 30 cells pilot 400: 10400; IPSI 30 cells pilot 2000: 4800
 --- calibration rule on X32a's P2 ratios (2,000 draws per arm)
-  rev 1 / X32a reading: 4 arms two-sided, no C4, 0.95: R = 8000 (pass probability 0.9523)
-  4 arms two-sided, no C4, at s: R = 11200 (pass probability 0.9835)
-  SDR rev 2: C1, C3, C6 two-sided, C5 one-sided, C4 at 0.95, at s: R = 7200 (pass probability 0.9865)
-  SDR rev 2, C4 read at 0.945: R = 7200 (pass probability 0.9865)
-  IPSI rev 2: C1, C3, C6 two-sided, C5 reported, C4 at 0.95, at s: R = 8800 (pass probability 0.9863)
+  rev 1 / X32a reading: 4 arms two-sided, no C4, product 0.95: R = 8000 (pass probability 0.9523)
+  rev 2: 4 arms two-sided, no C4, product s: R = 11200 (pass probability 0.9835)
+  rev 2: SDR C5 one-sided, C4 at 0.95, product s: R = 7200 (pass probability 0.9865)
+  rev 2: IPSI C5 reported, C4 at 0.95, product s: R = 8800 (pass probability 0.9863)
+  rev 2.1 SDR: C1, C3, C6 two-sided, C5 one-sided, C4 at 0.95, union: R = 7200 (pass probability 0.9864)
+  rev 2.1 SDR, C4 read at 0.945, union: R = 7200 (pass probability 0.9864)
+  rev 2.1 SDR if C5 were two-sided: C4 at 0.95, union (C7): R = 11600 (pass probability 0.9852)
+  rev 2.1 IPSI: C1, C3, C6 two-sided, C5 reported, C4 at 0.95, union: R = 8800 (pass probability 0.9863)
   C5 one-sided cell at ratio 1.0162 (X32a boosted arm mean), R = 8000: 1.000000; two-sided: 0.999981
   C5 one-sided cell at ratio 1.0162 (X32a boosted arm mean), R = 8400: 1.000000; two-sided: 0.999991
   C5 one-sided cell at ratio 1.0162 (X32a boosted arm mean), R = 9600: 1.000000; two-sided: 0.999999
---- property_bias_replicates on X32a's P4 biases (300 draws), each family at s^(1/6)
-  target 0.95000: sizes {'double_robustness': 1400, 'full_history_necessity': 1200, 'outcome_history_necessity': 1200, 'repeated_outcome_necessity': 2800, 'rule_necessity': 2000, 'targeting_necessity': 1600}; product 0.9612; total 10200
-  target 0.98338: sizes {'double_robustness': 1800, 'full_history_necessity': 1600, 'outcome_history_necessity': 1600, 'repeated_outcome_necessity': 4000, 'rule_necessity': 3200, 'targeting_necessity': 2200}; product 0.9871; total 14400
+--- property_bias_replicates on X32a's P4 biases (300 draws), 6 families
+  rev 1, product 0.95: per family 0.991488; sizes {'double_robustness': 1400, 'full_history_necessity': 1200, 'outcome_history_necessity': 1200, 'repeated_outcome_necessity': 2800, 'rule_necessity': 2000, 'targeting_necessity': 1600}; product 0.9612; total 10200
+  rev 2, product s: per family 0.997210; sizes {'double_robustness': 1800, 'full_history_necessity': 1600, 'outcome_history_necessity': 1600, 'repeated_outcome_necessity': 4000, 'rule_necessity': 3200, 'targeting_necessity': 2200}; product 0.9871; total 14400
+  rev 2.1, each family 1 - d / 6: per family 0.997278; sizes {'double_robustness': 1800, 'full_history_necessity': 1600, 'outcome_history_necessity': 1600, 'repeated_outcome_necessity': 4000, 'rule_necessity': 3200, 'targeting_necessity': 2200}; product 0.9871; total 14400
 --- discrimination checks: smallest standardized gap per family, P(pass) at the planning size
   SDR C7 reversed-rule gaps at n = 2,000: {'rule_t2': np.float64(-3.58), 'rule_t3': np.float64(-2.35)}
   SDR N2 history-free gaps at n = 2,000: {'never_t3': np.float64(-1.42), 'always_t3': np.float64(0.73), 'always_vs_never_t3': np.float64(1.56)}
-  SDR C2 both_wrong: smallest gap 0.76 at R = 1400: P(pass) = 1 - 0.0e+00
-  SDR correction_necessity control + displacement: smallest gap 0.79 at R = 1600: P(pass) = 1 - 0.0e+00
-  SDR C7 reversed rule + displacement: smallest gap 2.35 at R = 2000: P(pass) = 1 - 0.0e+00
-  SDR N1 absorbing + displacement: smallest gap 22.80 at R = 2800: P(pass) = 1 - 0.0e+00
-  SDR N2 history-free + displacement: smallest gap 0.73 at R = 1200: P(pass) = 1 - 0.0e+00
-  SDR N3 Markov + displacement: smallest gap 0.91 at R = 1200: P(pass) = 1 - 0.0e+00
+  SDR C2 both_wrong: smallest gap 0.76 at R = 1800: P(pass) = 1 - 0.0e+00
+  SDR correction_necessity control + displacement: smallest gap 0.79 at R = 2200: P(pass) = 1 - 0.0e+00
+  SDR C7 reversed rule + displacement: smallest gap 2.35 at R = 3200: P(pass) = 1 - 0.0e+00
+  SDR N1 absorbing + displacement: smallest gap 11.90 at R = 4000: P(pass) = 1 - 0.0e+00
+  SDR N2 history-free + displacement: smallest gap 0.73 at R = 1600: P(pass) = 1 - 0.0e+00
+  SDR N3 Markov + displacement: smallest gap 0.91 at R = 1600: P(pass) = 1 - 0.0e+00
   SDR: 74 checks; each needs >= 1 - 1.4e-05; worst sampled bias check 1 - 0.0e+00
-  IPSI single_robustness control + displacement: smallest gap 1.94 at R = 1400: P(pass) = 1 - 0.0e+00
-  IPSI N1 absorbing + displacement: smallest gap 22.80 at R = 2800: P(pass) = 1 - 0.0e+00
-  IPSI N2 history-free + displacement: smallest gap 0.88 at R = 1200: P(pass) = 1 - 0.0e+00
+  IPSI single_robustness control + displacement: smallest gap 1.94 at R = 1800: P(pass) = 1 - 0.0e+00
+  IPSI N1 absorbing + displacement: smallest gap 22.80 at R = 4000: P(pass) = 1 - 0.0e+00
+  IPSI N2 history-free + displacement: smallest gap 0.88 at R = 1600: P(pass) = 1 - 0.0e+00
   IPSI: 55 checks; each needs >= 1 - 1.8e-05; worst sampled bias check 1 - 0.0e+00
   shrunken SE (0.70 x a ratio of 1): the 99% interval clears the band's lower end 0.93 at R = 8,000 with log10 P(not) = -332
   noise arm (1 / sqrt 2): the 99% interval clears the band's lower end 0.93 at R = 8,000 with log10 P(not) = -304

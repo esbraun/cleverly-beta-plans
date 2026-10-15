@@ -1,4 +1,4 @@
-"""Section 5.8: compute budget of rev 2, from timing_rev2.out and the rev 2 planning sizes.
+"""Section 5.8: compute budget of rev 2.1, from timing_rev2.out and the rev 2.1 planning sizes.
 
 Times are single-thread seconds for one fit of every cell (timing_rev2.py).  Sizes are the
 planning sizes of allocation.py (X32a pilots as proxies); the rules set the final counts.
@@ -17,7 +17,7 @@ ipsi = lambda n, f=1, q="backoff": T[("ipsi", n, f, q)]
 PRIMARY_R = 2_400
 SDR_CAL_R, IPSI_CAL_R = 7_200, 8_800
 PILOT = 2_000
-CAL_PILOT = 4_000  # P2 and P5: calibration_pilot.py
+CAL_PILOT = 8_000  # P2 and P5, rev 2.1: calibration_cap.py
 SDR_FAMILIES = {  # family: (planning size, seconds per replicate)
     "C2 double_robustness": (1_800, 3 * sdr(2000)),
     "correction_necessity": (2_200, sdr(2000)),
@@ -72,6 +72,9 @@ print(f"contingency: IPSI primary n rule fires once (n = 16,000): P4 repeat + pr
       f"{h((PILOT + PRIMARY_R) * (ipsi(16000, 1) + ipsi(16000, 5))):.1f} CPU-h in place of {h((PILOT + PRIMARY_R) * iprim):.1f}")
 print(f"contingency: SDR primary n rule fires once (n = 24,000, linear in n from 12,000): "
       f"{h((PILOT + PRIMARY_R) * 2 * prim):.1f} CPU-h in place of {h((PILOT + PRIMARY_R) * prim):.1f}")
+print(f"contingency: the calibration rule reaches its cap (R = 50,000): IPSI C1, C3, C6 "
+      f"{h(50_000 * ical):.1f} CPU-h in place of {h(IPSI_CAL_R * ical):.1f}; SDR C1, C3, C5, C6 {h(50_000 * cal):.1f} in place of {h(SDR_CAL_R * cal):.1f}")
+print(f"fallback (section 10): PR C re-runs the SDR primary Python phase, {h(PRIMARY_R * prim):.1f} CPU-h")
 print(f"registration (PR C), owner's machine: {PRIMARY_R} replicates x 18 lmtp calls x 1 to 3 s = "
       f"{h(PRIMARY_R * 18 * 1):.0f} to {h(PRIMARY_R * 18 * 3):.0f} CPU-h, plus P0 (5 replicates) and G1r (20 per scenario)")
 print("rev 1 for comparison: about 69 CPU-h of Python (rev 1 section 5.8)")

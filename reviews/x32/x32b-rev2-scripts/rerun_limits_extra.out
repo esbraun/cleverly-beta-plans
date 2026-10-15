@@ -18,7 +18,3 @@
 4. SDR primary plug-in gap at n=12,000, every horizon (EIF-SE)
   Y_<t (declared): never@1 -0.57, always@1 +0.52, never@2 -1.24, always@2 +1.00, rule@2 -0.15, never@3 -1.61, always@3 +1.21, rule@3 -0.24
   W,Y_<t (sdr_limits 'pairing'): never@1 +0.00, always@1 +0.00, never@2 -0.32, always@2 +0.24, rule@2 -0.18, never@3 -0.45, always@3 +0.29, rule@3 -0.21
-
-real	0m10.309s
-user	0m10.543s
-sys	0m0.219s

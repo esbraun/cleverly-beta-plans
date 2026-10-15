@@ -1,0 +1,35 @@
+....................................F                                    [100%]
+=================================== FAILURES ===================================
+_________________________ test_the_budget_is_recorded __________________________
+
+    def test_the_budget_is_recorded() -> None:
+        budget = properties.BUDGET
+>       assert {"seconds", "cpu_hours", "peak_gib"} <= set(budget)
+E       AssertionError: assert {'cpu_hours',...b', 'seconds'} <= set()
+E         
+E         Extra items in the left set:
+E         'cpu_hours'
+E         'seconds'
+E         'peak_gib'
+
+tests/unit/test_mtp_boundaries_design.py:340: AssertionError
+============================= slowest 15 durations =============================
+22.64s call     tests/unit/test_mtp_boundaries_design.py::test_every_truth_is_stable_and_every_plan_moves_the_mean
+8.21s call     tests/unit/test_mtp_boundaries_design.py::test_the_two_branch_overlap_of_p4
+2.60s call     tests/unit/test_mtp_boundaries_design.py::test_the_arm_pooled_rule_reproduces_the_rev2_probe[7-1000-expected1]
+1.73s setup    tests/unit/test_mtp_boundaries_design.py::test_the_oracle_ratio_matches_the_closed_form_to_the_binning[p1]
+1.73s call     tests/unit/test_mtp_boundaries_design.py::test_the_seeds_are_new
+1.54s call     tests/unit/test_mtp_boundaries_design.py::test_the_pinned_bounds_recompute[p1]
+1.40s call     tests/unit/test_mtp_boundaries_design.py::test_the_pinned_bounds_recompute[p3]
+0.79s call     tests/unit/test_mtp_boundaries_design.py::test_the_mass_control_reads_one_at_the_atom
+0.78s call     tests/unit/test_mtp_boundaries_design.py::test_the_branch_control_reads_the_first_branch_only
+0.75s call     tests/unit/test_mtp_boundaries_design.py::test_the_jacobian_control_drops_the_slope_only
+0.60s call     tests/unit/test_mtp_boundaries_design.py::test_the_arm_pooled_rule_reproduces_the_rev2_probe[7-2000-expected2]
+0.56s call     tests/unit/test_mtp_boundaries_design.py::test_the_truth_reads_definition_one
+0.54s call     tests/unit/test_mtp_boundaries_design.py::test_the_per_arm_screen_and_the_contingency
+0.50s call     tests/unit/test_mtp_boundaries_design.py::test_the_rich_first_node_basis_recovers_the_regression[natural]
+0.45s call     tests/unit/test_mtp_boundaries_design.py::test_the_arm_pooled_rule_reproduces_the_rev2_probe[7-3000-expected0]
+=========================== short test summary info ============================
+FAILED tests/unit/test_mtp_boundaries_design.py::test_the_budget_is_recorded
+1 failed, 36 passed in 47.28s
+exit 1
