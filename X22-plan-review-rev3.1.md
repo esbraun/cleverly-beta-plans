@@ -95,3 +95,29 @@ and diff hash are all equal.
 | II-2.2 Markov text | correct. LTMLE robustness is per family over all nodes, which is what the text states |
 | I-3.3 label test and control | sound |
 | I-4, I-5 | consistent with the fixes; G3b carries the F4 tests (amend per finding 1) |
+
+---
+
+## Rev 3.2 check
+
+**Verdict: implement.** The rev 3.1 blocker and both minors are resolved. One new minor remains.
+It is cheap and does not block the start of implementation.
+
+| item | resolved | check against `targeting.py` at `92671c64` |
+| --- | --- | --- |
+| F1 stale DRTMLE ratio | yes | `_restated_outcome_score` (`:2564`, called at `:1943`) gains `stop=` and refreshes `thresholds` and `rule_ratio` at the restated pair. Under `"drtmle"` it remains a no-op (`:2581-2594`), so the default path is unchanged. The missing-outcome loop now computes the ratio from the restated `standard_score` and `extra_score` (`:2251` onwards). It no longer reads `outcome_fit.rule_ratio` from `:2200`. Point IPSI's solve at `:858` is the last step of each round, so its ratio is current at `:877`. The closing judgements (`:2092`, `:2123`) read `fluctuation` from the closing pass. "The ratio of the record they judge, at that record's pair" is the correct rule there, and G3b records which record each site reads |
+| `rule_ratio_at` | yes | It is a pure function of the scores, the contributions, the `StopContext` and the rule. It is the one place that computes thresholds, so the solvers and the restatements cannot drift apart |
+| M1 | yes | `se_j = sd_j/sqrt(n_u)` matches `cluster.py:152` and `:158`. The inequality is now claimed only for fits that met the rule. A D4 row reads "about `c`" and is computed by hand |
+| M2 | yes | `meta.json` stores the hash of `git diff HEAD` and of untracked files under `src/`. `compare` refuses only when tree, HEAD and diff hash are all equal. G1 tests the case of one tree and HEAD with different hashes |
+
+### Minor 3. The stale-ratio mutation control is only conditionally detected
+
+The mutation "the exits read the solver's `rule_ratio`" fails the record-equality assertion only
+if the solver's ratio and the restated ratio differ **at the reported pair**. Witness (2) requires
+a difference above 1e-2 "at some round". The last round of a converging alternation moves `Q*`
+and `g` least. So the stale ratio and the fresh ratio can agree there, and they can also fall on
+the same side of 1.
+
+**Remediation.** Make the test assert, for **every** round in the trace, that the ratio the exit
+used equals the hand ratio at that round's pair (1e-12). Witness (2), a difference at some round,
+then guarantees that the mutation fails.
