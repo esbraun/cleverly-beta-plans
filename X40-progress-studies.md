@@ -122,3 +122,7 @@ m2-m4, m6, S2). The S1 and S2 design tests pass (69, 2026-10-15). The provenance
 tests still fail as expected (no manifests before step K). M1 needs no library change.
 Next: the pilots, cheap pairs first (`necessity`, `pairs`, `classifier_split`), then the S2
 screen and the calibration pilots.
+
+## Pending sync: RM39b2 (#304, main 37873ba5), noted 2026-10-15 10:03
+
+After X31 relays its re-sync commit: adapt the S1/S2 property modules to replication.fit_properties, PROPERTY_RULES, PROPERTY_WITNESS, failure_bound on each StudyRecord, and rows in tests/canonical/clause-bindings.csv (CI job property-differential). Check that pilot readings are unchanged by the port before reusing them.
