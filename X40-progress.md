@@ -253,3 +253,24 @@ Checks (part 2): `ruff format` (1133 files, unchanged) and `ruff check`: clean. 
 ## Decision (Eric, 2026-10-15 05:07)
 
 Point R-f1 stays out: point MTP fits keep the sample-range scale validated by the shift-policies study. The docs say point fits use the sample range and that a revenue-like outcome should declare q_bounds. The saved attempt is reviews/x40/impl/.
+
+## Review remediation 1
+
+Findings B1, M1, M2, M3 and minors m1 to m6 of `X40-impl-review.md`. M4 and M5 are not in this
+round. Branch `claude/project-thread-r322db`; reviewer probes in `reviews/x40/impl-review/`.
+
+| finding | commit | fix | test | before / after |
+| --- | --- | --- | --- | --- |
+| B1 | `48807eaf` | **Derived, not refused.** The projection's estimating equation is stacked over cells, so its curve is linear in each cell's curve. Each cell's weighted tuner term (`tuning_term`) joins the bracket, on the targeted (`_influence`) and SDR (`project_sdr_cells`) paths. The stacked fluctuation now carries each tuned cell's probes (`_stacked_arms`). Other consumers that rebuild a curve: `_cell_fit` (now stores the term); `validation/longitudinal.py:721` is a remainder diagnostic, left | `test_b1_*` in `test_mtp_tuned_caps.py`: intercept MSM equals the plain fit's estimate and curve (LTMLE, SDR, both tuners); curve moves when the term is dropped; SE against `LawQ.efficient_sd` (new, `tests/law_q_tuned.py`) with HGB regressions at n = 8,000 | `msm_probe.py` SE 0.0088 (term dropped) to 0.0109 (= plain fit). Oracle SE 0.00591; MSM SE 0.00602 |
+| M1 | `79aa6b65` | Oracles take a `factor` (edge `c/f`, induced density `g(a/f)/f`, slope `1/f`) in `law_q_tuned.py` and `law_q_point.py`. Tuned `Scale(0.5)` at the 0.3 quantile and at a linear quantile fit | T-e4 (i) pathwise vs pairing, M-e4, longhand (ii) with its own slope, library `tuning_derivatives` and SE vs oracle, point term spread vs oracle; fit-level derivative check for the Shift too (m3) | plugin `slope`: 101 passed to 9 failed (5 longitudinal, 4 point) |
+| M2 | `2889535a` | New `test_mtp_tuned_compositions.py` (22 tests), longhand with written-out weighted quantile and bandwidth, at-risk share, at-risk rows. All compositions work; none needed a library change. Weights, censoring (pi about 0.7), clusters (grouped training folds, cluster-robust variance with the term), survival horizon before a tuned node (`step is None`), competing risks, truncation replay (with and without an atom node), `dumps`/`loads` with `Support` and atoms. Linear-program tie rows (residual 0 to rounding) are excluded from the regression comparisons | as listed | plugin `share`: old modules 101 passed; with the new module 7 failed. Dropping weights from the tuner fails the weighted longhand |
+| M3 | `6b83f20c` | Refused, both targets, point and longitudinal, before any learner: `tuning.tuned_cap_at_atoms` names the missing step (quantile locally constant inside an atom's jump, not differentiable at its edge, no density at the cap). The plan derives the mixed law for a known map only | `test_m3_*` in both tuned modules, exact text; an atom at another node does not refuse | `atom_tuned_probe.py`: fit ran, se 0.0029 to CapabilityError |
+| m1 | `56a03fb4` | Witness only | `test_m1_*` in `test_mtp_atoms.py`: logistic learner, 40% atom at 3 | atom ratio 1.495 with the indicator (truth 1.512), 1.149 without; plugin `noind` 81 passed to 1 failed |
+| m2 | `91a98cf7`, `705157d2` | `_fit_nuisances` runs `preflight_point_policies` on the expanded policies and each fold's policies after the tuners resolve | `test_m2_*` in `test_point_tuned_caps.py` | fold cap 50 against support 3: learner reached to R-a1 refusal before any learner. **Deviation**: a quantile cap stays in the recorded range, so a data-driven fold-only violation needs an extrapolating boundary and I could not build one deterministically; the test fixes the fold's cap by monkeypatch |
+| m3 | `9074a8ee` | Condition (consistent outcome regression near the boundary) in `Shift.target` and the `tuning` module docstring. Docs page left to the docs step | fit-level derivative check is in M1 | |
+| m4 | `8d0b4fff` | (B) oracle comparison added with a policy moving [5.0, 5.4) by 0.2 (images all recorded); (D) keeps its exemption | `test_m_b6_without_its_rule_the_fit_misses_its_declared_atom_oracle[B]` | about 9 s |
+| m5 | `110c7d9a` | All `X40-plan.md` / "X40 plan section" citations removed from `src`; `scope-and-refusals.md` no longer says "R-b4" | `git grep` finds none | 25 lines to 0 |
+| m6 | `342ab324` | `Support` and `Interpretation` on `docs/api/interventions.md`, `estimands.md`, `object-index.rst` | `test_documentation_api.py` 147 passed | |
+
+Not run: `nox -s docs` (no Sphinx build after the API-page edit; the autosummary entries are the
+only risk).
