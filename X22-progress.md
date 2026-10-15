@@ -654,3 +654,55 @@ directory is deleted.
 2. `FoldFluctuation` gains `best_iterate` so the fold-targeted result reports the same field.
 3. Commit trailer: the Sonnet 5.5 line from the session attribution reminder.
 4. The full unit run excludes `test_method_evidence.py` (run separately by the caller).
+
+## G8 - per-arm outcome regression (bf63566, pushed)
+
+Branch `claude/project-thread-l5rmbi`, on top of `e5319c2` (G7).
+
+Code: `ModelSpec(outcome_by_arm=False)`, `SHORTCUTS["models"]`, `TMLEMethod.estimator_kwargs` (point), `TMLE(outcome_by_arm=)`,
+`TMLEConfig.outcome_by_arm: bool = False` (recorded on the result), `_LONGITUDINAL_POINT_ONLY` (R-f3; the SDR and IPSI
+methods reach it through `super().estimator_kwargs(longitudinal=True)`). `estimators/_nuisance.py` holds
+`_fit_outcome_by_arm` (cross-fit layer over `cross_fit_companion`, one call per arm with `fit_mask & (A == a)`,
+`ArmQuery(arm, intermediate)` gathers by the row's arm code: observed, counterfactual, shifted arm of an arm-coded policy,
+companion slabs `(K, m)`), plus the fold-local pair `_fit_arm_models` and `_predict_by_arm`. Sites: `fit_nuisances`,
+`fit_inner_designs` (DRTMLE nested, `left_out` in the message), `_Selector._selection_base` and the OAT honest base in
+`_cross_fit_outcome_adaptive`. Default: a branch `if outcome_by_arm: ... else: <shipped call verbatim>` at each site.
+Refusals: R-f1 `CapabilityError(INVALID_DECLARATION)` raised by `_refuse_by_arm_dose` in `_preflight_fit_configuration` (before
+any learner) and at the top of `fit_nuisances`/`_fit_outcome_by_arm`; R-f2 `DataError` (default code) from
+`_check_arm_training`, named "training fold k" or "the training sample".
+
+Tests: new `tests/unit/test_outcome_by_arm.py` (64). Hand fit with `LogisticRegression` per arm and fold at 1e-12 for: in sample,
+K = 2 and 4 folds, three arms, weights, clusters, missing outcome, missing treatment, both, strata, arm MSM, point IPSI, a CDE
+(per intermediate level), a scaled continuous outcome with `LinearRegression`; arm-coded policies (flip and 3-arm rotation,
+shifted arm differs from the observed arm by more than 1e-3); DRTMLE nested inner designs (each outer fold k, leave-two-out);
+DRTMLE evaluation companion; every `_selection_base` call of a greedy C-TMLE; the OAT honest base (per-arm and shared design).
+Witness: per-arm differs from pooled by more than 1e-3 at the primary, nested, selection and OAT sites. Mutation controls (each
+fails the hand comparison): `mask & (A == a)` without the arm, swapped arm models (primary, nested, selection-fold), the same
+two in the fold-local OAT pair, and the observed arm read for a shifted arm. R-f1 (policy, dose MSM, before any learner fits,
+and at `fit_nuisances`), R-f2 (fold and sample wording, exact text), R-f3 (four surfaces), the bool check, default
+bit-identity, SHORTCUTS and `ModelSpec` plumbing, serialization, refit, bootstrap call count, per-arm Super Learner
+diagnostics, per-arm Super Learner split rule.
+
+Gates: ruff format and check clean; mypy on the 6 touched src modules and the test file clean; `tests/unit` minus
+`test_method_evidence.py`: 16725 passed, 1 skipped (1361 s, `-n 3`). Pins: `write` exit 0, sha256 `d8965a45...` (equal to
+`g7`), `compare base3 g8` **exit 0**, 0 differing leaves over 85 entries; `NEW_LEAF_DEFAULTS` unchanged (`TMLEConfig` is not a
+pinned leaf). Replay (20 replicates, `--jobs 4`, 69 studies, 406 s) exit 0, `compare A3 g8 --rtol 0` **exit 0**; the g8
+directory is deleted.
+
+### Deviations
+
+1. A fourth outcome site: the OAT honest base in `_cross_fit_outcome_adaptive` fits its own fold-local outcome model, so it needs
+   the per-arm form too (the plan names three).
+2. R-f1: the plan's condition ends without a full stop and the `Refusal` joins the alternative after it. The text carries a full
+   stop after "no arms", then the alternative sentence "Use outcome_by_arm=False, which fits one regression on the dose."
+3. `TMLEConfig.outcome_by_arm` is a new field, so a result records the setting. `TMLE(outcome_by_arm=)` also refuses a non-bool
+   with `MethodConfigurationError(INVALID_DECLARATION)` (not in the plan).
+4. `_super_learner_inner_split_roles` asks the Super Learner split rule of each arm's rows under `outcome_by_arm=True`
+   (one "outcome" role per arm), because each arm model trains on only that arm's rows.
+5. R-f2 has no preflight copy. The cross-fitted TMLE entries that can lack an arm's respondents run the stacked
+   missing-outcome preflight first, which names the same absence ("contains no respondent in arm"), and DRTMLE refuses a
+   cross-fitted missing outcome (F21). The DataError is raised at fit time and is tested at `fit_nuisances` on a hand-built split.
+6. Diagnostics: the per-arm fit keeps one Super Learner diagnostic per arm and fold under `diagnostics["outcome"]`
+   (`K x folds` entries); `_aggregate_learner_info` averages entries, so readers are unchanged.
+7. Commit trailer: the Sonnet 5.5 line from the session attribution reminder.
+8. The full unit run excludes `test_method_evidence.py`; docs (G12, G13) are not written here.
