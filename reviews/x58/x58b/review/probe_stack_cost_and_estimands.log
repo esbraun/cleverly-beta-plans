@@ -1,0 +1,8 @@
+500 stack only 0.005308557999978802
+500 cf5 fit 0.04746775540006638
+1500 stack only 0.01074246339999263
+1500 cf5 fit 0.06235015499996734
+8000 stack only 0.049399627699995105
+8000 cf5 fit 0.1614984638000351
+None CapabilityError CTMLE does not support estimand(s) ['att', 'atc']: the ATT and ATC clever covariates condition on a random event, so a single collaboratively selected
+all CapabilityError CTMLE does not support estimand(s) ['att', 'atc']: the ATT and ATC clever covariates condition on a random event, so a single collaboratively selected
