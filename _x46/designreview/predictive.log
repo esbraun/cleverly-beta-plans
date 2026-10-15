@@ -1,0 +1,27 @@
+d@8000 SE-ratio bootstrap correlation ['d_ltmle_static', 'd_ltmle_dynamic', 'd_sdr_static', 'd_sdr_dynamic'] [[1.0, 0.073, 1.0, 0.073], [0.073, 1.0, 0.073, 1.0], [1.0, 0.073, 1.0, 0.073], [0.073, 1.0, 0.073, 1.0]]
+i@80000 SE-ratio bootstrap correlation ['i_contrast_x2', 'i_contrast_x0_5'] [[1.0, 0.595], [0.595, 1.0]]
+d_ltmle_static     k=2000 bias=-0.0122 ratio=1.0187 boot_sd_ratio=0.0158 analytic=0.0161
+d_ltmle_dynamic    k=2000 bias=-0.0583 ratio=1.0107 boot_sd_ratio=0.0168 analytic=0.0160
+d_sdr_static       k=2000 bias=-0.0121 ratio=1.0187 boot_sd_ratio=0.0158 analytic=0.0161
+d_sdr_dynamic      k=2000 bias=-0.0583 ratio=1.0107 boot_sd_ratio=0.0168 analytic=0.0160
+i_contrast_x2      k=1200 bias=+0.0672 ratio=0.9787 boot_sd_ratio=0.0209 analytic=0.0200
+i_contrast_x0_5    k=1200 bias=-0.0769 ratio=0.9764 boot_sd_ratio=0.0209 analytic=0.0199
+s_contrast_h2      k=2000 bias=-0.0159 ratio=1.0227 boot_sd_ratio=0.0158 analytic=0.0162
+c_static           k=1600 bias=-0.0274 ratio=0.9911 boot_sd_ratio=0.0180 analytic=0.0175
+m_duration         k=4000 bias=-0.0055 ratio=1.0184 boot_sd_ratio=0.0114 analytic=0.0114
+
+== c = 1.0
+R=  6000 joint-predictive family=0.5497 independent-product=0.5000 d_ltmle_static=0.922 d_ltmle_dynamic=0.960 d_sdr_static=0.922 d_sdr_dynamic=0.960 i_contrast_x2=0.883 i_contrast_x0_5=0.863 s_contrast_h2=0.890 c_static=0.972 m_duration=0.967
+R=  8000 joint-predictive family=0.6729 independent-product=0.6307 d_ltmle_static=0.949 d_ltmle_dynamic=0.976 d_sdr_static=0.949 d_sdr_dynamic=0.976 i_contrast_x2=0.914 i_contrast_x0_5=0.898 s_contrast_h2=0.926 c_static=0.984 m_duration=0.984
+R= 10000 joint-predictive family=0.7448 independent-product=0.7093 d_ltmle_static=0.963 d_ltmle_dynamic=0.983 d_sdr_static=0.963 d_sdr_dynamic=0.983 i_contrast_x2=0.931 i_contrast_x0_5=0.917 s_contrast_h2=0.945 c_static=0.989 m_duration=0.991
+R= 12000 joint-predictive family=0.7904 independent-product=0.7599 d_ltmle_static=0.971 d_ltmle_dynamic=0.987 d_sdr_static=0.971 d_sdr_dynamic=0.987 i_contrast_x2=0.942 i_contrast_x0_5=0.930 s_contrast_h2=0.956 c_static=0.992 m_duration=0.994
+R= 16000 joint-predictive family=0.8432 independent-product=0.8196 d_ltmle_static=0.981 d_ltmle_dynamic=0.992 d_sdr_static=0.981 d_sdr_dynamic=0.992 i_contrast_x2=0.955 i_contrast_x0_5=0.944 s_contrast_h2=0.969 c_static=0.995 m_duration=0.997
+R= 24000 joint-predictive family=0.8904 independent-product=0.8738 d_ltmle_static=0.988 d_ltmle_dynamic=0.995 d_sdr_static=0.988 d_sdr_dynamic=0.995 i_contrast_x2=0.968 i_contrast_x0_5=0.958 s_contrast_h2=0.979 c_static=0.997 m_duration=0.999
+
+== c = 1.0692
+R=  6000 joint-predictive family=0.4814 independent-product=0.4297 d_ltmle_static=0.906 d_ltmle_dynamic=0.949 d_sdr_static=0.905 d_sdr_dynamic=0.949 i_contrast_x2=0.865 i_contrast_x0_5=0.843 s_contrast_h2=0.868 c_static=0.963 m_duration=0.954
+R=  8000 joint-predictive family=0.6200 independent-product=0.5740 d_ltmle_static=0.938 d_ltmle_dynamic=0.969 d_sdr_static=0.938 d_sdr_dynamic=0.969 i_contrast_x2=0.901 i_contrast_x0_5=0.883 s_contrast_h2=0.911 c_static=0.979 m_duration=0.978
+R= 10000 joint-predictive family=0.7040 independent-product=0.6645 d_ltmle_static=0.955 d_ltmle_dynamic=0.979 d_sdr_static=0.955 d_sdr_dynamic=0.979 i_contrast_x2=0.922 i_contrast_x0_5=0.906 s_contrast_h2=0.935 c_static=0.986 m_duration=0.988
+R= 12000 joint-predictive family=0.7580 independent-product=0.7239 d_ltmle_static=0.966 d_ltmle_dynamic=0.984 d_sdr_static=0.965 d_sdr_dynamic=0.984 i_contrast_x2=0.935 i_contrast_x0_5=0.921 s_contrast_h2=0.948 c_static=0.990 m_duration=0.992
+R= 16000 joint-predictive family=0.8211 independent-product=0.7945 d_ltmle_static=0.977 d_ltmle_dynamic=0.990 d_sdr_static=0.977 d_sdr_dynamic=0.990 i_contrast_x2=0.950 i_contrast_x0_5=0.938 s_contrast_h2=0.964 c_static=0.993 m_duration=0.996
+R= 24000 joint-predictive family=0.8775 independent-product=0.8589 d_ltmle_static=0.986 d_ltmle_dynamic=0.994 d_sdr_static=0.986 d_sdr_dynamic=0.994 i_contrast_x2=0.964 i_contrast_x0_5=0.954 s_contrast_h2=0.976 c_static=0.996 m_duration=0.998
