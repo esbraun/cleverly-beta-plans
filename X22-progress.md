@@ -357,3 +357,56 @@ Gate on the merged branch (`8e1d755`): `write` to `/tmp/claude-0/x22-pins/g3a2` 
 moves most anchors in `estimators/tmle.py` (about +178), `methods.py` and `longitudinal/estimator.py`.
 The G1 anchor table (to `8041f32`) is stale. Re-find a site by the old text column, not by line number.
 The brief's paths now name `base2` and `A2`.
+
+## G3b: stopping context at every point site, rule-ratio outer exits
+
+Commit `9dcc343` on `cleverly-tmle` (`claude/project-thread-l5rmbi`, on top of `8e1d755`).
+
+What changed:
+
+- `TMLE._stop_context(data, nuisance)` builds `StopContext(data.cluster, scaler.range)` once in
+  `_retarget_detailed`, after the composite replacement, and is `None` under `relative`. It reaches
+  TMLE, point IPSI, DRTMLE (both orders), the missing-outcome reduction, MSM (plain and stratified)
+  and C-TMLE candidates. A fold solve gets `stop.restrict(test)`, so `n_u` counts the fold's own
+  units. A C-TMLE candidate gets `stop.restrict(rows)`.
+- `Fluctuation.rule_ratio` (None under `relative`). `FoldFluctuation` gained `thresholds` and
+  `rule_ratio`. The pooled fold-targeted `Fluctuation` has `converged = all(folds converged)`,
+  `rule_ratio` = max fold ratio, `thresholds` None.
+- Outer exits (rev 3.1 F4, rev 3.2 F1): `_restated_outcome_score` recomputes score, scale,
+  thresholds and ratio with `_rule_state` at the restated pair; the missing-outcome loop computes
+  the ratio from the restated standard and extra scores; point IPSI keeps the solver's ratio. The
+  DRTMLE end-of-fit `unsolved` and `converged` judge the outcome equation by `rule_ratio <= 1`.
+
+Tests: `tests/unit/test_stopping_rule_engines.py`, 82 tests. Every point group fits under both
+rules; clustered fit units and span against hand values; fold and C-TMLE candidate `n_u`;
+truncation curve, retarget and bootstrap under a declared rule; alternating-exit audits for
+DRTMLE (both orders, guards Q / g / Q+g), the missing-outcome loop and point IPSI, each asserting
+per round that the ratio the exit read equals the hand ratio (pandas) at that round's pair.
+Stale-ratio witness: under `benkeser`, seed 5, step 0.01, the restated ratio reaches 1.75 while the
+solver's is 0.966. Six mutation controls, each fails when applied and is empty unmutated.
+
+Gates: ruff format and check over the tree clean; mypy 115 files clean; `tests/unit` fast suite
+(minus `test_method_evidence.py`) 15813 passed, 1 skipped. Pins `write` exit 0, sha256
+`d8965a45...` equal to `g3a2`, `compare base2 g3b` **exit 0**, 0 differing leaves over 85 entries.
+Replay (20 replicates, `--jobs 4`, 69 studies) exit 0, `compare A2 g3b --rtol 0` **exit 0**; the g3b
+directory is deleted.
+
+Deviations:
+
+1. The (b) tests use `targeting="one_step", step_size=0.01` with `stopping="sample_size"`, not
+   `step_bound=0.01`, because `step_bound` is G6. That leaves `relative_score_norm` far above `tol`,
+   so the shipped exit cannot fire and the ratio exit is what ends the fit.
+2. New helper `_outcome_ruler(spec, relative, rule_ratio)` supplies the outcome entry in the IPSI
+   exit and in the DRTMLE and missing-outcome `worst`. The mutation "worst drops the ratio" cannot
+   bite on any natural fixture (other equations' relative scores dominate), so it is covered by a
+   unit test of the helper plus the IPSI integration mutation.
+3. New trace fields, empty under the default: `ReductionFluctuation.rule_trace` (per trace row,
+   the ratio the exit read and the solver's ratio, plus a closing row) and
+   `MechanismFluctuation.rule_trace`.
+4. The closing joint-solve records carry their own thresholds and ratio (eq. (8) over its two
+   columns). Equation (10) is not judged by the rule.
+5. The `thresholds`-refresh mutation is tested under `scaled_var`: under `sample_size` the
+   thresholds are `1 / n_u` at every pair and cannot tell a refreshed vector from a stale one.
+6. C-TMLE refuses a clustered fit (X51/F22), so the candidate `n_u` test uses unclustered rows
+   (`n_u` = training row count).
+7. The commit trailer is the Sonnet 5.5 line from the session attribution reminder, as for G3a.
