@@ -1,0 +1,100 @@
+{
+  "arms": {
+    "crossfit_ltmle_learned_classifier_tau3": {
+      "coverage": 0.9505,
+      "draws": 2000,
+      "noise_sd": 0.9234235873494209,
+      "se_ratio": 0.9839697801837242,
+      "seconds": 0.701201954899996,
+      "standardized_bias": -0.008200759809142128
+    },
+    "crossfit_sdr_learned_classifier_tau3": {
+      "coverage": 0.945,
+      "draws": 2000,
+      "noise_sd": 0.9146266681856428,
+      "se_ratio": 1.0030042896928504,
+      "seconds": 1.1530776525497568,
+      "standardized_bias": 0.03299305371203188
+    },
+    "revenue_learned_classifier_tau3": {
+      "coverage": 0.9515,
+      "draws": 2000,
+      "noise_sd": 7.624264866442497,
+      "se_ratio": 0.9917691817352419,
+      "seconds": 0.19694492969994462,
+      "standardized_bias": -0.0032120650681311405
+    },
+    "up_learned_classifier_tau2": {
+      "coverage": 0.9435,
+      "draws": 2000,
+      "noise_sd": 0.7449433906455261,
+      "se_ratio": 0.9713191095355151,
+      "seconds": 0.12335070937449745,
+      "standardized_bias": -0.025179737626771323
+    },
+    "up_learned_classifier_tau3": {
+      "coverage": 0.9465,
+      "draws": 2000,
+      "noise_sd": 0.8860543347515247,
+      "se_ratio": 0.9965006744969468,
+      "seconds": 0.18729784234246655,
+      "standardized_bias": 0.02722774836799589
+    },
+    "up_learned_classifier_tau5": {
+      "coverage": 0.94,
+      "draws": 2000,
+      "noise_sd": 1.334730415116204,
+      "se_ratio": 0.9679252514733885,
+      "seconds": 0.4066371433820605,
+      "standardized_bias": 0.00943559717381314
+    },
+    "up_learned_density_tau2": {
+      "coverage": 0.9605,
+      "draws": 2000,
+      "noise_sd": 0.8905738547216965,
+      "se_ratio": 1.0524264206279819,
+      "seconds": 3.3668629063259976,
+      "standardized_bias": -0.024769605804979746
+    },
+    "up_learned_density_tau3": {
+      "coverage": 0.9635,
+      "draws": 2000,
+      "noise_sd": 1.1686069634549694,
+      "se_ratio": 1.105270716717184,
+      "seconds": 7.960488431298025,
+      "standardized_bias": 0.012696522250578593
+    },
+    "up_learned_density_tau5": {
+      "coverage": 0.9645,
+      "draws": 2000,
+      "noise_sd": 2.1617841690408723,
+      "se_ratio": 1.0793703368561907,
+      "seconds": 13.391153364926929,
+      "standardized_bias": -0.04278914343800869
+    },
+    "up_oracle_tau2": {
+      "coverage": 0.9445,
+      "draws": 2000,
+      "noise_sd": 0.712401388603376,
+      "se_ratio": 1.0143804546769561,
+      "seconds": 0.14111278734981897,
+      "standardized_bias": -0.0002684509441712212
+    },
+    "up_oracle_tau3": {
+      "coverage": 0.9525,
+      "draws": 2000,
+      "noise_sd": 0.8800063183432489,
+      "se_ratio": 1.007178895388195,
+      "seconds": 0.12027042549995531,
+      "standardized_bias": -0.021185985904505964
+    },
+    "up_oracle_tau5": {
+      "coverage": 0.939,
+      "draws": 2000,
+      "noise_sd": 1.340905344604696,
+      "se_ratio": 0.9761892491755688,
+      "seconds": 0.22278075530022762,
+      "standardized_bias": 0.005907317107247552
+    }
+  }
+}

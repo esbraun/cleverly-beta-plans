@@ -218,3 +218,47 @@ in `longitudinal-tmle.md`. The remaining S2 pilots (about 20 CPU-h) go to the lo
 because S1 holds the four cloud cores until it ends.
 S1 now runs from a worktree pinned at ea94ee79 at its next relaunch, so commits on r322db cannot
 change its run key.
+
+## S2 pilots (local queue row 37 at 7d16a4da, 2026-10-15 19:36 to 20:35)
+
+Parts on plans branch `x40-s2-parts` @ 26b8832 (`_x40/s2-pilot-parts.zip`, run log `_x40/s2-pilot-run.log`).
+Both calibration steps wrote `calibration-pilot.json` into the same directory, so the tuning step
+overwrote the pricing summary. All parts were intact. The cloud re-read the pricing summary from
+the parts at 7d16a4da, with no new fits (`reviews/x40/pilots/s2-pricing-calibration-pilot.json`).
+Tuning: `reviews/x40/pilots/s2-tuning-calibration-pilot.json`.
+
+| arm | SE ratio | coverage | standardized bias |
+| --- | --- | --- | --- |
+| `up_oracle_tau2` / `tau3` / `tau5` | 1.014 / 1.007 / 0.976 | 0.945 / 0.953 / 0.939 | 0.000 / -0.021 / 0.006 |
+| `up_learned_classifier_tau2` / `tau3` / `tau5` | 0.971 / 0.997 / 0.968 | 0.944 / 0.947 / 0.940 | -0.025 / 0.027 / 0.009 |
+| `revenue_learned_classifier_tau3` | 0.992 | 0.952 | -0.003 |
+| `crossfit_ltmle_learned_classifier_tau3` | 0.984 | 0.951 | -0.008 |
+| `crossfit_sdr_learned_classifier_tau3` | 1.003 | 0.945 | 0.033 |
+| `population_dose_quantile_tau2` | 1.000 | 0.952 | -0.043 |
+| `population_quantile_regression_tau2` | 1.004 | 0.943 | -0.017 |
+| `population_dose_quantile_crossfit_tau2` | 0.998 | 0.944 | -0.020 |
+| `population_dose_quantile_crossfit_classifier_tau2` | 0.999 | 0.945 | -0.064 |
+| `fold_average_dose_quantile_tau2` | 0.997 | 0.953 | -0.010 |
+| `fold_average_quantile_regression_tau2` | 0.991 | 0.945 | 0.029 |
+| `up_learned_density_tau{2,3,5}` (reporting) | 1.052 / 1.105 / 1.079 | 0.961 / 0.964 / 0.965 | not pooled |
+
+The pooled rule over the 15 gating arms (screen band ±0.054, all inside) gives mean 0.9934,
+tau 0.0108, R = 7,200, per-cell 0.997, family-wise 0.956. No arm is suspect.
+
+Pairs (200 paired draws; `reviews/x40/pilots/s2-pairs-pilot.json`):
+
+| pair | control bias (own SD) | positive bias | displacement | necessity power | equivalence power |
+| --- | --- | --- | --- | --- | --- |
+| `dr_tau3` | 8.20 | -0.079 | 4.79 | 1.00 | 0.998 |
+| `wrong_tau3` (ratio necessity) | 7.83 | -0.030 | 4.20 | 1.00 | 1.000 |
+| `wrong_tau5` (ratio necessity) | 11.54 | **0.208** | 4.33 | 1.00 | **0.108** |
+
+`classifier_split` (400 draws, `boosted_depth4`): control bias -0.217, positive -0.118, displacement
+0.127, necessity power 0.0002. Below power 0.90, so under the declared exit the pair is not
+registered. The method-evidence limitations cell says that the effect of a cross-fold leak is
+shown in the fast tier only.
+
+`wrong_tau5`: the positive (quadratic-logistic ratio, wrong outcome GLM, tau = 5) has bias 0.21
+of its own SD (MC SE 0.07), so its equivalence power is 0.11. Under plan rule 5 the pair is
+redesigned before declaration. Diagnosis is running (`x40-tau5/probe.py`, 400 fresh draws,
+oracle against both classifiers under the wrong outcome).
