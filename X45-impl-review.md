@@ -116,12 +116,12 @@ recomputation from `book.treatment[node].mean` on the simulated tables, or to a 
 
 **S4. Plan section 6 docs and two roadmap edits are missing.** No
 `technical-reference/parametric-gformula.md`, user-guide, `capabilities.md`,
-`scope-and-refusals.md` or evidence rows exist yet. Roadmap m4 asks for the follow-up row X72
+`scope-and-refusals.md` or evidence rows exist yet. Roadmap m4 asks for the follow-up row X73
 (pooled-over-time models) in this PR, and it is absent. The new X71 (b) row (`docs/roadmap.md:1649`)
 names the kind `gformula`, but the kind is `parametric_gformula`.
 *Remediation:* write the docs with the prose procedure. Cite Pakes-Pollard and Newey-McFadden for
 the simulated-estimator step only at the locators in `X45-sources.md`. State that no published
-analytic variance exists. Add X72, fix the kind name in X71 (b), and run `nox -s docs`.
+analytic variance exists. Add X73, fix the kind name in X71 (b), and run `nox -s docs`.
 
 **S5. `mutations.md` does not record the rows of the plan's R2.5 list that it skips.**
 "Covariates simulated in the wrong order (fit order kept)" and "simulated censoring" have no row.

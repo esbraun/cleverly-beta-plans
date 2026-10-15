@@ -16,7 +16,7 @@ error declared."
 `X45-plan-review.md` (Opus medium): 3 blockers, 12 majors, 11 minors, 3 nits. All adopted. Rev 1
 is kept as `_x45_plan_rev1.md`. This section **overrides** any rev 1 text below that it
 contradicts; the implementer reads it first. Open questions: tilts accepted (M4), pooled models
-out of scope with follow-up row X72 claimed in TRACKER (m4), `n_draws = 10` with a summary share
+out of scope with follow-up row X73 claimed in TRACKER (m4), `n_draws = 10` with a summary share
 and a warning (m5). Repeated outcomes are refused in X45 and folded into X71 (M5 option a).
 
 ### R2.1 Random numbers and draws (B1, M1, M2)
