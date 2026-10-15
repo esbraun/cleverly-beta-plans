@@ -1,0 +1,17 @@
+{
+ "primary_cold": 32.17231877700033,
+ "primary_warm_per_replicate": 3.4077411350008333,
+ "interval_calibration/p1": 0.827858690998255,
+ "interval_calibration/p2": 0.789855766997789,
+ "interval_calibration/p3": 0.7995548190010595,
+ "interval_calibration/p4": 0.8596240959996067,
+ "interval_calibration/p5": 0.803038016998471,
+ "interval_calibration/p4_sdr": 0.8408315109991236,
+ "interval_calibration/p5_sdr": 0.7690974219985947,
+ "jacobian_necessity/paired": 1.577822972998547,
+ "branch_necessity/paired": 1.596880714998406,
+ "atom_necessity/paired": 1.5241784730023937,
+ "ratio_necessity/paired": 0.8719202740030596,
+ "peak_gib": 0.5679702758789062
+}
+exit 0
