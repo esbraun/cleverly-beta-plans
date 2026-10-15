@@ -707,7 +707,7 @@ The pre-queue design review changed the study as follows.
 
 | change | reason |
 | --- | --- |
-| each of the 12 gated calibration groups (the `generated_design` pair included) is sized to `0.95 ** (1 / 12)`; 190,400 calibration replicates in all | section 11 sized each cell to 0.95 on its own, a study-wise pass probability of about 0.63 under `gated` |
+| each of the 12 gated calibration groups (the `generated_design` pair included) is sized to `0.95 ** (1 / 12)`; 182,800 calibration replicates in all | section 11 sized each cell to 0.95 on its own, a study-wise pass probability of about 0.63 under `gated` |
 | every group was read at its declared budget on pilot-only seeds before the declaration (`reviews/x58/pilot/x58_declared.py`, `declared_report.log`) | 5.3 requires it; all 35 positive rows calibrated, no failed fit in about 185,000 replicates, predicted study-wise pass probability 0.993 |
 | fresh study seeds | the review read draws of the first stream |
 | the Monte Carlo covariance is reported, not gated | at 10,000 replicates its 99% interval is about ±12% relative; the ATE row of the shared-prognosis cell and the dropped-cross-term control carry the covariance |

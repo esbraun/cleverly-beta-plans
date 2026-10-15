@@ -283,7 +283,7 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 - 2026-10-14: X31 (11hqi6) study design re-check clear (0 blocking). Python property phase claimed as Study queue item 29 and running in the cloud at 8b0e5b9b; lmtp items 30-31 pending (not blocking).
 - 2026-10-14: X58 (qm2csl) groundwork pushed on cleverly-tmle claude/project-thread-qm2csl; pilot (reviews/x58/pilot/) shows no refusals or stack failures; plan rev 2.1 keys the outer re-shrink failure on path dependence and proposes budgets of 4,400 to 14,400 per cell.
-- 2026-10-15: X58a (qm2csl) study ctmle-oat-per-arm-parametric passed in the cloud (190,400 calibration replicates, study-wise sizing after the design review); docs and PR next.
+- 2026-10-15: X58a (qm2csl) study ctmle-oat-per-arm-parametric passed in the cloud (182,800 calibration replicates, study-wise sizing after the design review); docs and PR next.
 - 2026-10-15: ID reservation (RM42a, cloud 3qebl2): X60-X67, eight grouped roadmap items for implementation-gap refusals no item held (stacked and natural-course settings; fold targeting and split design; DR-TMLE and C-TMLE compositions; missing data, intermediates and designs; intervention and policy declarations; sensitivity targets; simulated confounding beyond X47/X48; refutation and assessment adapters). Void if Eric picks "amend the rule".
 
 - 2026-10-15: X31 (11hqi6) property phase split (coordinator approved): cloud runs item 29 from chunk 0 up, the local queue runs item 33 from chunk 97 down with `X31-props.py` (budget-2 digest check), pushing parts to plans branch `queue/x31-parts`.
