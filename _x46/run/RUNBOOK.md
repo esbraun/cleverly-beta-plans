@@ -1,5 +1,74 @@
 # X46 run procedure: `longitudinal-repeated-crossfit`
 
+## Local run (current): the 16-core Windows machine
+
+**Declaration commit: `e1b27e0f572921e7749604db0566d55d8179744d`** on
+`claude/project-thread-hmaaex` (24,000 calibration replications, RM39b2 property contract).
+Take no commit on that branch until the artifact commit. The study is Python only: it needs
+no Docker and no R.
+
+| item | value |
+| --- | --- |
+| cost | about 330 CPU-hours; `calibration_i` (law I, n = 80,000, 24,000 fits at about 41 s) is about 270 of them |
+| wall time | about 24 h at 14 workers at the cloud per-core speed; plan for 24 to 40 h |
+| memory | one law-I fit peaks at about 825 MB, so 14 workers need about 12 GB; lower `--jobs` if the machine has less free |
+| workers | `--jobs 14` leaves two of the 16 cores for the system |
+
+Run in PowerShell. Use a clone with `core.autocrlf=false`, so the tree the guard checks and the
+module bytes the manifest hashes are LF. The run guard refuses a dirty tree, a `HEAD` other than
+its pushed upstream, or a thread variable other than 1.
+
+```powershell
+# 1. The declared commit, in a clean LF clone
+git clone -c core.autocrlf=false -b claude/project-thread-hmaaex https://github.com/esbraun/cleverly-tmle C:\x46\repo
+cd C:\x46\repo
+git rev-parse HEAD   # must print e1b27e0f572921e7749604db0566d55d8179744d
+git status           # must be clean and up to date with origin
+
+# 2. The venv from uv.lock (the resume key holds the Python and library versions)
+$env:UV_PROJECT_ENVIRONMENT = "C:\x46\venv"
+uv sync --frozen --extra dev --python 3.13.16
+
+# 3. The thread variables and a persistent LOCALAPPDATA (the scratch and checkpoints live there)
+$env:OMP_NUM_THREADS = "1"
+$env:OPENBLAS_NUM_THREADS = "1"
+$env:MKL_NUM_THREADS = "1"
+$env:VECLIB_MAXIMUM_THREADS = "1"
+$env:NUMEXPR_NUM_THREADS = "1"
+New-Item -ItemType Directory -Force C:\x46\localappdata | Out-Null
+$env:LOCALAPPDATA = "C:\x46\localappdata"
+
+# 4. The declared run, into a fresh empty --output outside the repository
+if (Test-Path C:\x46\out-1) { throw "--output must be a new, empty directory" }
+C:\x46\venv\Scripts\python.exe -m tests.canonical.longitudinal_repeated_crossfit.regenerate --jobs 14 --output C:\x46\out-1 *> C:\x46\declared-1.log
+```
+
+The run prints `run scratch: ...\cleverly\runs\longitudinal-repeated-crossfit\<key>`. It
+fits the primary phase, then every property fit set, and checkpoints each replicate there.
+
+**If it stops** (reboot, crash): open a new PowerShell, repeat steps 3 and 4 with the same
+`LOCALAPPDATA`, the same venv and the same commit, and a new empty `--output`
+(`C:\x46\out-2`, log `declared-2.log`). It prints `reusing N checkpointed replicates` and fits
+only the rest. A different key means a different commit, Python or library version: stop and
+fix the environment, never re-run under a new key. A stale `_lock` of a dead run in the scratch
+directory must be deleted before the rerun.
+
+**Recorded fitting failures** do not stop the run. The driver writes `property-failures.csv`,
+`property-failure-accounting.csv` and `property-failure-witnesses.csv` and reads each cell under
+`FAILURE_BOUND = 0.01`. Read them, and `run.log`, before any verdict (`RED_CELL_POLICY` rule 9).
+
+**After the run:** the artifacts, `manifest.json` and `run.log` are in
+`tests/canonical/longitudinal_repeated_crossfit/`. Then step 5 below: check
+`git ls-files --eol` (LF), apply `_x46/study/staged/registration.patch` (`git apply --check`
+passes at e1b27e0), fill the `RUN` placeholders, read every red row by `RED_CELL_POLICY` beside
+`PASS_PROBABILITIES` (the nine calibration cells pass jointly with probability about 0.89), run
+the handoff checks and push.
+
+## Cloud procedure (superseded for this declaration)
+
+The sections below are the cloud-container procedure of the 6,000-replication declaration
+`ce0c8018`. Its sizes and times are stale; its guards still describe the run.
+
 The declared run is about 104 CPU-h, 26-40 h of wall time at 4 workers. It runs in cloud
 containers that are reclaimed after about 45 minutes without session activity and rebuilt fresh.
 This procedure makes every finished replicate durable within 15 minutes, and lets a fresh
@@ -33,7 +102,7 @@ checkpoint store clone `/home/claude/x46-checkpoints` (`X46_STORE`), remote = th
 1. Merge `origin/main` into `claude/project-thread-hmaaex` if wanted (main moves; a later merge
    would move `HEAD` during the run). Run the handoff checks. Push.
 2. The pushed `HEAD` is the declaration commit. Record it: `X46_DECLARED=<sha>` in
-   `X46-progress.md`. At this remediation it is `ce0c8018cca14931fe8378a0ca6344f0d47cc552`.
+   `X46-progress.md`. The current declaration is `e1b27e0f572921e7749604db0566d55d8179744d` (local run above).
 3. Take no commit on `claude/project-thread-hmaaex` until step 5.
 
 ## 1. Every container (the first one, and after every reclaim)
@@ -116,13 +185,13 @@ a new empty `--output`. Read `run.log` for recorded failures before reading any 
 
 Read every red row by `RED_CELL_POLICY` in
 `tests/studies/longitudinal_repeated_crossfit_properties.py`, beside its declared probability in
-`PASS_PROBABILITIES`. The calibration family passes jointly with probability about 0.55, so a red
-calibration row is likely; rules 3 to 5 read it. No size, margin or law moves after a verdict.
+`PASS_PROBABILITIES`. The calibration family passes jointly with probability about 0.89, so a red
+calibration row has probability about 0.11; rules 3 to 5 read it. No size, margin or law moves after a verdict.
 
 ## 5. The artifact commit (unfreezes the branch)
 
 Commit the artifacts, apply `_x46/study/staged/registration.patch` (`git apply --check` passes
-at `ce0c8018`), fill the `RUN` placeholders of the grid row and the descriptions, run the handoff
+at `e1b27e0f`), fill the `RUN` placeholders of the grid row and the descriptions, run the handoff
 checks, and push. The `x46-checkpoints` branch can then be deleted.
 
 ## Restore smoke (verified 2026-10-15)
