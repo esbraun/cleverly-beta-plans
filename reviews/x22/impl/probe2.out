@@ -1,0 +1,5 @@
+mean names ("h0 | V='high'", "h1 | V='high'", "h0 | V='low'", "h1 | V='low'") thr [0.01768049 0.01634617 0.01646638 0.02034403] ratio 1.2897684911164794e-10 stratified None
+att names ("h_att | V='high'", "h_att | V='low'") thr [0.0241566  0.02515888] ratio 1.9587699849912054e-12 stratified None
+atc names ("h_atc | V='high'", "h_atc | V='low'") thr [0.02456439 0.02773037] ratio 2.1077728281763986e-12 stratified None
+ey1 plugin_se 0.11170933060702704 sd(ic)/sqrt(n) 0.11170933060702704 c*se/se 0.16690410034766703
+ey0 plugin_se 0.1098981689457657 sd(ic)/sqrt(n) 0.10989816894576569 c*se/se 0.16690410034766703
