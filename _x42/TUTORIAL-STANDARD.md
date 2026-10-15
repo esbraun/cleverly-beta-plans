@@ -23,3 +23,10 @@ Deliverable: teaching objective; principal theoretical and narrative problems; r
 The "How far to trust this" section becomes "Method evidence". It links to the study pages and does
 not reproduce study numbers or citations. The "Method Evidence sections" thread owns the outline rule
 and the existing examples; the pricing tutorial (X42b) follows that thread's merged version.
+Detail (PR #339; read docs/development/example-notebooks.md row 12 and "The method-evidence step" once merged):
+cell `method-evidence` replaces `trust`. It holds a table with one row per step: the step, a link to its
+registered study page under docs/technical-reference/method-evidence/, and whether that study uses this
+page's law or another law. It adds one sentence per uncovered gap and one sentence saying that probes under
+reviews/notebook-review/probes/ are scripts, not studies. Probe results are quoted in the step that uses
+them. It links the method's "Validation issues special to this method" entry. It copies no study numbers,
+cell names or citations.
