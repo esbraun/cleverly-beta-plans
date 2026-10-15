@@ -30,28 +30,7 @@ if command -v uv >/dev/null 2>&1 && [ -f pyproject.toml ]; then
     >/dev/null 2>&1 || echo "setup: venv warm-up failed (the session builds its own venv)"
 fi
 
-# 3. rtk v1.0.1 and its Claude Code hook (HANDOFF.md section 7). A session cannot install the
-#    hook itself: the permission check refuses edits to ~/.claude/settings.json.
-RTK_TAG=v1.0.1
-if ! rtk --version 2>/dev/null | grep -q "^rtk ${RTK_TAG#v}"; then
-  # Release binary first (checksum-verified by install.sh); source build when github.com
-  # release assets are blocked (they return 403 in the built-in environment).
-  (curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/tags/${RTK_TAG}/install.sh \
-     | RTK_VERSION=${RTK_TAG} sh) >/dev/null 2>&1 \
-    || cargo install --locked --git https://github.com/rtk-ai/rtk --tag ${RTK_TAG} rtk >/dev/null 2>&1 \
-    || echo "setup: rtk install failed (use HANDOFF.md section 7 interim mode)"
-fi
-for d in "$HOME/.local/bin" "$HOME/.cargo/bin"; do
-  [ -x "$d/rtk" ] && ln -sf "$d/rtk" /usr/local/bin/rtk 2>/dev/null && break
-done
-if command -v rtk >/dev/null 2>&1; then
-  rtk init -g --auto-patch --no-trust-filters </dev/null >/dev/null 2>&1 \
-    || echo "setup: rtk init failed"
-  rtk init --show 2>/dev/null | grep -q "\[ok\] Hook" && echo "rtk: hook installed" \
-    || echo "rtk: hook NOT installed"
-fi
-
-# 4. Report what the session can and cannot do, for the study-fallback check in HANDOFF.md
+# 3. Report what the session can and cannot do, for the study-fallback check in HANDOFF.md
 echo "cwd: $(pwd)"
 [ -f pyproject.toml ] && echo "pyproject.toml: found" || echo "pyproject.toml: NOT in cwd (venv warm-up skipped)"
 command -v uv >/dev/null 2>&1 && echo "uv: available" || echo "uv: NOT available"

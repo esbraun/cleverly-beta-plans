@@ -2,7 +2,6 @@
 
 - Written: <YYYY-MM-DD HH:MM UTC> by session <session id>
 - Thread: <thread title> (<cmsg id of the thread root>)
-- rtk active in the writing session: <yes: hook | yes: explicit | no>
 - Reason for the restart: <merge | long wait | finished phase | other>
 
 ## State
