@@ -1,0 +1,41 @@
+
+P2: draws, covered, SE ratio, standardized bias, spread of the estimate
+                                       draws  covered   ratio    bias  spread
+never_t1__in_sample                   8000.0   7611.0  1.0056  0.0206  0.0075
+never_t2__in_sample                   8000.0   7587.0  0.9952 -0.0075  0.0102
+never_t3__in_sample                   8000.0   7495.0  0.9564  0.0121  0.0152
+always_t1__in_sample                  8000.0   7569.0  1.0007  0.0027  0.0049
+always_t2__in_sample                  8000.0   7600.0  0.9956 -0.0226  0.0075
+always_t3__in_sample                  8000.0   7533.0  0.9682  0.0084  0.0122
+rule_t2__in_sample                    8000.0   7593.0  0.9911  0.0023  0.0084
+rule_t3__in_sample                    8000.0   7414.0  0.9200  0.0030  0.0142
+always_vs_never_t1__in_sample         8000.0   7603.0  1.0017 -0.0158  0.0090
+always_vs_never_t2__in_sample         8000.0   7586.0  0.9948 -0.0074  0.0126
+always_vs_never_t3__in_sample         8000.0   7529.0  0.9629 -0.0042  0.0195
+rule_vs_never_t2__in_sample           8000.0   7603.0  0.9955  0.0073  0.0132
+rule_vs_never_t3__in_sample           8000.0   7484.0  0.9492 -0.0069  0.0206
+never_t3__crossfit                    8000.0   7593.0  1.0048  0.0015  0.0155
+always_t3__crossfit                   8000.0   7606.0  1.0058 -0.0064  0.0120
+rule_t3__crossfit                     8000.0   7520.0  0.9815  0.0100  0.0151
+always_vs_never_t3__crossfit          8000.0   7612.0  1.0102 -0.0052  0.0195
+rule_vs_never_t3__crossfit            8000.0   7585.0  0.9913  0.0059  0.0217
+never_t3__continuous                  8000.0   7414.0  0.9208  0.0069  0.0126
+always_t3__continuous                 8000.0   7516.0  0.9595  0.0091  0.0097
+rule_t3__continuous                   8000.0   7370.0  0.8966 -0.0025  0.0113
+always_vs_never_t3__continuous        8000.0   7486.0  0.9420  0.0001  0.0157
+rule_vs_never_t3__continuous          8000.0   7408.0  0.9108 -0.0068  0.0169
+never_t3__crossfit_boosted            8000.0   7595.0  1.0056 -0.0030  0.0151
+always_t3__crossfit_boosted           8000.0   7578.0  0.9964 -0.0099  0.0121
+rule_t3__crossfit_boosted             8000.0   7579.0  1.0036  0.0153  0.0141
+always_vs_never_t3__crossfit_boosted  8000.0   7609.0  1.0042 -0.0038  0.0192
+rule_vs_never_t3__crossfit_boosted    8000.0   7589.0  1.0015  0.0127  0.0207
+CALIBRATION_PILOT_N = {'in_sample': 8000, 'crossfit': 8000, 'continuous': 8000, 'crossfit_boosted': 8000}
+CALIBRATION_PILOT_REPLICATES = 8000
+CALIBRATION_PILOT_COVERED = {'never_t1__in_sample': 7611, 'never_t2__in_sample': 7587, 'never_t3__in_sample': 7495, 'always_t1__in_sample': 7569, 'always_t2__in_sample': 7600, 'always_t3__in_sample': 7533, 'rule_t2__in_sample': 7593, 'rule_t3__in_sample': 7414, 'always_vs_never_t1__in_sample': 7603, 'always_vs_never_t2__in_sample': 7586, 'always_vs_never_t3__in_sample': 7529, 'rule_vs_never_t2__in_sample': 7603, 'rule_vs_never_t3__in_sample': 7484, 'never_t3__crossfit': 7593, 'always_t3__crossfit': 7606, 'rule_t3__crossfit': 7520, 'always_vs_never_t3__crossfit': 7612, 'rule_vs_never_t3__crossfit': 7585, 'never_t3__continuous': 7414, 'always_t3__continuous': 7516, 'rule_t3__continuous': 7370, 'always_vs_never_t3__continuous': 7486, 'rule_vs_never_t3__continuous': 7408, 'never_t3__crossfit_boosted': 7595, 'always_t3__crossfit_boosted': 7578, 'rule_t3__crossfit_boosted': 7579, 'always_vs_never_t3__crossfit_boosted': 7609, 'rule_vs_never_t3__crossfit_boosted': 7589}
+CALIBRATION_PILOT_RATIOS = {'never_t1__in_sample': 1.0056, 'never_t2__in_sample': 0.9952, 'never_t3__in_sample': 0.9564, 'always_t1__in_sample': 1.0007, 'always_t2__in_sample': 0.9956, 'always_t3__in_sample': 0.9682, 'rule_t2__in_sample': 0.9911, 'rule_t3__in_sample': 0.92, 'always_vs_never_t1__in_sample': 1.0017, 'always_vs_never_t2__in_sample': 0.9948, 'always_vs_never_t3__in_sample': 0.9629, 'rule_vs_never_t2__in_sample': 0.9955, 'rule_vs_never_t3__in_sample': 0.9492, 'never_t3__crossfit': 1.0048, 'always_t3__crossfit': 1.0058, 'rule_t3__crossfit': 0.9815, 'always_vs_never_t3__crossfit': 1.0102, 'rule_vs_never_t3__crossfit': 0.9913, 'never_t3__continuous': 0.9208, 'always_t3__continuous': 0.9595, 'rule_t3__continuous': 0.8966, 'always_vs_never_t3__continuous': 0.942, 'rule_vs_never_t3__continuous': 0.9108, 'never_t3__crossfit_boosted': 1.0056, 'always_t3__crossfit_boosted': 0.9964, 'rule_t3__crossfit_boosted': 1.0036, 'always_vs_never_t3__crossfit_boosted': 1.0042, 'rule_vs_never_t3__crossfit_boosted': 1.0015}
+CALIBRATION_PILOT_BIASES = {'never_t1__in_sample': 0.0206, 'never_t2__in_sample': -0.0075, 'never_t3__in_sample': 0.0121, 'always_t1__in_sample': 0.0027, 'always_t2__in_sample': -0.0226, 'always_t3__in_sample': 0.0084, 'rule_t2__in_sample': 0.0023, 'rule_t3__in_sample': 0.003, 'always_vs_never_t1__in_sample': -0.0158, 'always_vs_never_t2__in_sample': -0.0074, 'always_vs_never_t3__in_sample': -0.0042, 'rule_vs_never_t2__in_sample': 0.0073, 'rule_vs_never_t3__in_sample': -0.0069, 'never_t3__crossfit': 0.0015, 'always_t3__crossfit': -0.0064, 'rule_t3__crossfit': 0.01, 'always_vs_never_t3__crossfit': -0.0052, 'rule_vs_never_t3__crossfit': 0.0059, 'never_t3__continuous': 0.0069, 'always_t3__continuous': 0.0091, 'rule_t3__continuous': -0.0025, 'always_vs_never_t3__continuous': 0.0001, 'rule_vs_never_t3__continuous': -0.0068, 'never_t3__crossfit_boosted': -0.003, 'always_t3__crossfit_boosted': -0.0099, 'rule_t3__crossfit_boosted': 0.0153, 'always_vs_never_t3__crossfit_boosted': -0.0038, 'rule_vs_never_t3__crossfit_boosted': 0.0127}
+CALIBRATION_PILOT_SPREADS = {'never_t1__in_sample': 0.00754941, 'never_t2__in_sample': 0.0101719, 'never_t3__in_sample': 0.0152455, 'always_t1__in_sample': 0.00492392, 'always_t2__in_sample': 0.00746074, 'always_t3__in_sample': 0.0121991, 'rule_t2__in_sample': 0.00841227, 'rule_t3__in_sample': 0.0142096, 'always_vs_never_t1__in_sample': 0.00902108, 'always_vs_never_t2__in_sample': 0.0126099, 'always_vs_never_t3__in_sample': 0.0194719, 'rule_vs_never_t2__in_sample': 0.0131562, 'rule_vs_never_t3__in_sample': 0.020614, 'never_t3__crossfit': 0.0154934, 'always_t3__crossfit': 0.0120405, 'rule_t3__crossfit': 0.0150922, 'always_vs_never_t3__crossfit': 0.0195123, 'rule_vs_never_t3__crossfit': 0.0216704, 'never_t3__continuous': 0.0125645, 'always_t3__continuous': 0.00968089, 'rule_t3__continuous': 0.0112967, 'always_vs_never_t3__continuous': 0.0157353, 'rule_vs_never_t3__continuous': 0.0168629, 'never_t3__crossfit_boosted': 0.0150606, 'always_t3__crossfit_boosted': 0.0120505, 'rule_t3__crossfit_boosted': 0.0141239, 'always_vs_never_t3__crossfit_boosted': 0.0192321, 'rule_vs_never_t3__crossfit_boosted': 0.0206962}
+CALIBRATION_PILOT_JOINT_COVERAGE = 0.9315
+calibration_replicates: 50000
+calibration_budget_met: False
+c6_n_rule_fires: False
