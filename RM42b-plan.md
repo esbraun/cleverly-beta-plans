@@ -1,9 +1,26 @@
-# RM42b plan: support rows and the experimental label (rev 2)
+# RM42b plan: support rows and the experimental label (rev 2.1)
 
 Row: TRACKER row 17b, milestone B0. Roadmap: `docs/roadmap.md` "RM42. Experimental status and
 support rows" (line 520) and "Classify the analysis and its inference" (line 380). Code read at
 cleverly-tmle `5a8b31c` (origin/main, after RM42a #303). Branch `claude/project-thread-3qebl2` in
-both repos. Rev 1 is kept as `_rm42b_plan_rev1.md`; its review is `RM42b-plan-review.md`.
+both repos. Rev 1 is kept as `_rm42b_plan_rev1.md` (review `RM42b-plan-review.md`), rev 2 as
+`_rm42b_plan_rev2.md` (review `RM42b-plan-review-rev2.md`, verdict implement after fixes).
+
+## Rev 2.1: what changed
+
+| finding | fix | section |
+| --- | --- | --- |
+| M1 probe | every X53/X60 site is under missing outcomes: one informative-missingness law, complete-case as the naive answer, dropping the `delta` factor as the mutation; own mutations for the weight and ATT/ATC sites; cluster sites use the iid SE as the mutation and require step 3 to fail | 4.3 |
+| M2 adapters | per-module `support_cases()` dropped. Each row declares its configuration once in `tests/studies/support_cases.py`, built at the cell's own n, cluster count and fold count; the test checks rows, not all 2,206 cells; real runner keys are checked by a phase-1 primary run; effort re-estimated | 3.6, 8, 9 |
+| M3 label timing | `classify` returns a `Classification` (row, nearest, conditions); each estimate's `Support` is computed at the stamp from (classification, status, reference) | 3.1, 3.5 |
+| M4 `tmle.py:2332` | flagged with its twin `:2207` (Q4); A count 22 | 4.2 |
+| m1 | B2 item 3 and `validation_folds` dropped; the witness asserts the existing refusal (`tmle.py:3200-3231`) | 3.3, 5.1 |
+| m2 | `POINT_BOOTSTRAP_INFERENTIAL` and `LICENSED_BOOTSTRAP_DESIGNS` retired; hooks return `diagnostic`; a test maps every design they licensed to a row with `bootstrap` | 3.4 |
+| m3 | goldens: `summary()` text exact, `to_dict` numbers at `rtol=1e-10` | 5.1 |
+| m4 | the label reason lists every applied shown status, in table order, plus the few-cluster reason when `reference_df` is set below the floor | 3.2 |
+| m5 | the `_derived` RR takes its own classification | 5.1 |
+| m6 | `retarget` reruns the preflight for its conditions (fits nothing) | 3.5 |
+| n1 | `no_cluster_variance_plugin`: `InferenceStatus` member, placed before `few_cluster_plugin`, row in `inference.md` | 3.3, 9 |
 
 ## Rev 2: what changed
 
@@ -127,7 +144,7 @@ never `type(estimator)`.
 
 71 registered studies (appendix A.1). The inventory draft rows (`_rm42/support-inventory.md`
 section 3) are the starting point; review B3 of RM42 found T01, T29 and T33 wrong, so every row is
-rebuilt from `support_cases()` (3.6). Exempt (m5 of RM42): `omitted-variable-bound-se`,
+rebuilt from the row cases of 3.6. Exempt (m5 of RM42): `omitted-variable-bound-se`,
 `calibration-slope-warning`, `learned-rule-cvtmle-boundary`.
 
 ## 3. Design
@@ -158,10 +175,12 @@ class Support:
    (`;`-joined) when experimental; `support_limits` (`;`-joined) when `limits` is not empty (m6).
    `to_frame`, `curve`, `incidence_total`, `CVTargeting.to_frame` take the columns from `to_dict`.
 4. No keyword, no method field. The label is an output.
-5. Label of an estimate: the row's kind for that estimate decides it. An estimate that shows an
-   interval needs `wald` (or `wald_t` under a t reference) in the row. An estimate at a withheld
-   status needs `point` (M4): a C-TMLE OAT point estimate is supported when row C03 lists `point`;
-   its status reason still explains the missing interval.
+5. Label of an estimate: computed at the stamp (3.5), from the fit's `Classification`, the
+   estimate's final status and its `reference_df`. An estimate that shows an interval needs `wald`
+   (or `wald_t` under a t reference) in the matched row. An estimate at a withheld status needs
+   `point`: a C-TMLE OAT point estimate is supported when row C03 lists `point`; its status reason
+   still explains the missing interval. A group-A condition or a shown status makes it
+   experimental whatever the row says.
 
 The `inference` field stays and says why the curve may not be the estimator's influence curve.
 
@@ -194,12 +213,17 @@ The `inference` field stays and says why the curve may not be the estimator's in
    for a withheld status and prints `shown_reason` for a shown one under `is_labelled`.
    `summary_note()` applies to withheld records only; a shown record prints its `shown_reason` as
    the label note. `validation/simulation.py:439` orders by `[*STATUS_RECORDS, "influence_curve"]`.
-6. `combine_support(supports)`: equal records stay; any experimental input gives experimental with
+6. Reasons at a shown status (m4): the label reason joins the `shown_reason` of every applied
+   shown status in table order (the hook passes the applied set beside the winner), and adds the
+   `few_cluster_plugin` `shown_reason` whenever `reference_df` is set and the positive-mass cluster
+   count is below `MINIMUM_INTERVAL_CLUSTERS`. Example: DR-TMLE with estimated weights at 7
+   clusters names both X50 and X54.
+7. `combine_support(supports)`: equal records stay; any experimental input gives experimental with
    the union of reasons and evidence; two supported rows give experimental, reason "This estimate
    combines estimates of two support rows."
-7. `median_estimates` (M1): requires one `support` across draws, as it requires one `inference`
+8. `median_estimates` (M1): requires one `support` across draws, as it requires one `inference`
    (`influence.py:1195-1201`), and copies it at `:1246`.
-8. `test_inference_status_registry.py:102` runs over withheld records only; a new test requires a
+9. `test_inference_status_registry.py:102` runs over withheld records only; a new test requires a
    `shown_reason` without "no confidence interval" on each shown record (M3).
 
 ### 3.3 Which statuses show an interval
@@ -211,7 +235,7 @@ Every status keeps a plug-in curve with a finite variance (`influence.py:654-680
 | --- | --- | --- | --- | --- |
 | `estimated_weight_plugin` | `_inference_status.py:256-289` | shown | new `shown_reason`: the interval conditions on the weights; no result gives the weight-estimation term | X50 |
 | `few_cluster_plugin` (3 clusters to floor - 1) | `:319-351` | shown, `t(J - 2)` | new `shown_reason`: no registered study measures this count; Nugent et al. (2024), Section 2.2 | X54 |
-| `no_cluster_variance_plugin` (new; 1 or 2 clusters, or a fold-evaluated fit with `J - V < 1`) | new | withheld, point-only | reason: no degrees of freedom remain | F28 |
+| `no_cluster_variance_plugin` (new; 1 or 2 clusters) | new `InferenceStatus` member and record, placed before `few_cluster_plugin` | withheld, point-only | reason: no degrees of freedom remain | F28 |
 | `working_mechanism_plugin` | `:195-223` | withheld (Q1) | today's reason | F18 |
 | `generated_design_plugin` | `:224-255` | withheld (Q1) | today's reason | F19 |
 | `adaptive_baseline_plugin` | `:290-318` | withheld (Q1) | today's reason | F35 |
@@ -234,12 +258,12 @@ node's variance is left out). The two tiers then order shown statuses only, and 
 2. `cluster_reference_df` (`cluster.py:669-683`): the floor becomes a new constant
    `MINIMUM_T_REFERENCE_CLUSTERS = 3` (`J - 2 >= 1`) in `_inference_status.py`. Its error text
    names that constant.
-3. `ClusterReference.reference_df`: the fold-evaluated `min(J - 2, J - V)` must be at least 1.
-   `cluster_inference_status` gains `validation_folds: int = 0` and returns
-   `no_cluster_variance_plugin` when `J < 3` or `J - validation_folds < 1`. `TMLE._inference_status`
-   (`tmle.py:747`) passes `self.n_folds` when `self.cv_evaluation and self.cross_fit`, else 0.
-   The realised fold count is at most `n_folds`, so the realised `J - V` is at least the checked one.
-4. `cluster_inference_status` returns `few_cluster_plugin` for 3 to floor - 1 as today.
+3. `cluster_inference_status` (`cluster.py:622-626`) returns `no_cluster_variance_plugin` when
+   `J < 3`, and `few_cluster_plugin` from 3 to floor - 1. The fold-evaluated `min(J - 2, J - V)`
+   needs no new check: `_preflight_cluster_validation_folds` (`tmle.py:3200-3231`) already refuses
+   a split with fewer than 2 clusters in a validation fold, which keeps `J - V >= J / 2`.
+4. G3 also adds the member to `InferenceStatus` (`_inference_status.py:49-57`) and a row to the
+   `inference.md` status table (`test_the_page_lists_every_member_once`).
 5. Longitudinal `_reference_df` (`estimator.py:3298-3319`) returns the reference at a shown status
    (it uses `supplies_inference`, which now includes it), with the same floor. Floor 20 stays the
    longitudinal threshold for the status.
@@ -262,8 +286,14 @@ node's variance is left out). The two tiers then order shown statuses only, and 
 | band at a shown status | skipped | built from the curves, experimental |
 | band with a t reference (`multiplier.py:141`); band after repeats (`tmle.py:1512`, `:1784`) | skipped or refused | unchanged (Q3) |
 
-`BootstrapSummary.inferential` becomes `diagnostic: bool` plus `support: Support` (M2). The
-estimator hooks return the `diagnostic` value; `bootstrap_is_diagnostic` reads
+`BootstrapSummary.inferential` becomes `diagnostic: bool` plus `support: Support` (M2).
+`POINT_BOOTSTRAP_INFERENTIAL` (`tmle.py:479`) and `LICENSED_BOOTSTRAP_DESIGNS`
+(`longitudinal/estimator.py:661`) are removed (m2): the supported label comes from a row listing
+`bootstrap`, and a test maps each design they licensed (point in sample; `end_of_study/in_sample`,
+`survival/in_sample`) to such a row. The hooks `_bootstrap_inferential` become
+`_bootstrap_diagnostic`, `True` only for C-TMLE (`ctmle.py:1273`); DR-TMLE (`drtmle.py:596`) and a
+cross-fitted TMLE return `False`, which now means "shown, labelled by the row" rather than
+"unlicensed"; `bootstrap_is_diagnostic` reads
 `estimate is withheld or summary.diagnostic or below the cluster floor`. No identity comparison
 anywhere. `SimultaneousBands` gains `support`. `with_derived_bootstrap` (`results.py:453`) combines
 with `combine_support` and `any(diagnostic)`.
@@ -298,49 +328,64 @@ class SupportRow:
 ```
 
 - `ROWS`: explicit rows. `rows_over(base, axis, values)` expands one axis only where each value is
-  a `support_cases()` cell of the evidence study (checked by the 3.6 test).
+  a declared case of the evidence study (checked by the 3.6 test).
 - `OPTION_ALLOWLIST`: learner choice (unless a row sets `learners`), numeric `g_bounds`,
   `n_folds`, `learner_folds`, `random_state`, `n_jobs`, `run_id`, each with its citation.
 - `FAMILY_THEORY`: family to its `evidence.md` row (m4 of RM42). A family without one classifies
   experimental, reason "No exact-law or theory row covers this target."
-- `classify(estimator, data, estimands, conditions) -> Support`: key; matching rows (key equal and
-  learners match); none → experimental, reason "No registered study covers this configuration.
-  Nearest row: <id> (<study>), differing on <axes>."; one → supported; two → `RuntimeError` (the
-  3.6 test makes it unreachable). Then `combine_support` with one experimental `Support` per group-A
-  condition (reason = the condition text, evidence = its roadmap id) and, at a shown status, one
-  from its `shown_reason`.
+- `classify(estimator, data, estimands, conditions) -> Classification(row, nearest, conditions)`:
+  key; matching rows (key equal and learners match); none → `row=None` with `nearest` (row id and
+  differing axes); one → that row; two → `RuntimeError` (the 3.6 test makes it unreachable).
+- `support_for(classification, status, reference_df, clusters) -> Support`, called where the status
+  is final: in `stamp_inference` (point; the `Classification` is a new argument) and in
+  `_estimates` / `_msm_estimates` after `_parameter_status` (longitudinal). No row → experimental,
+  reason "No registered study covers this configuration. Nearest row: <id> (<study>), differing on
+  <axes>."; a row without the needed kind (3.1 rule 5) → experimental naming the kind; each
+  condition adds an experimental part (reason = its text, evidence = its roadmap id); a shown
+  status adds its reasons (3.2 step 6). `median_estimates` then compares final records.
 - Mixed-family fit: the key holds every requested family; a row matches only when it covers all.
 - Refit and retarget: `refit`, `variable_importance` and the refute and sensitivity refits
-  classify the refit data; `retarget` classifies its estimand set (witness: `_derived.py:36` RR on a
-  clustered stacked P1 fit). Bootstrap replicates and `_refit_bound` reuse the parent label.
+  classify the refit data; `retarget` reruns `_preflight_fit_configuration` for its conditions (it
+  fits nothing, m6) and classifies its estimand set (witness: `_derived.py:36` RR on a clustered
+  stacked P1 fit). Bootstrap replicates and `_refit_bound` reuse the parent label.
 - The classifier never raises a `CapabilityError`.
 
-### 3.6 Row-mapping adapters (B3, option 1)
+### 3.6 Row cases (B3; rev 2.1 scope)
 
-Each registered study's `runner_module` and `properties_module` export:
+The rev-2 per-module adapter is dropped: construction is fused with fitting in about 106 study
+modules (for example `tests/studies/weighted_tmle_properties.py:126-139`), and the named helpers
+build no estimator. Instead each row declares its configuration once.
 
 ```python
-def support_cases() -> Iterable[SupportCase]: ...
-# SupportCase(slug: str, cell: str, estimator: Any, data: CausalData | LongitudinalData,
-#             estimands: tuple[str, ...])
+# tests/studies/support_cases.py
+@dataclass(frozen=True)
+class RowCase:
+    row: str                 # support row id
+    slug: str                # registered study
+    cell: str                # runner scenario or positive-role property cell it stands for
+    source: str              # file:line of the runner or property function it copies
+    build: Callable[[], tuple[Any, CausalData | LongitudinalData, tuple[str, ...]]]
+
+CASES: tuple[RowCase, ...]
 ```
 
-- Built from the module's own estimator constructor and law, on one draw at n=200, seed 0. No
-  fitting. `cell` is the runner scenario name, or the property cell name of `property_cells`.
-- Shared helpers carry most of the work: `point_study_helpers.py`, `multi_arm_common.py`,
-  `regime_property_helpers.py`, `missing_outcome_study_helpers.py`, `weighted_point_common.py`,
-  `weighted_longitudinal_common.py`, `categorical_longitudinal_common.py`,
-  `longitudinal_mtp_common.py`, `point_survival_common.py`, `intervention_study_helpers.py`. Each
-  helper gains one `cases_for(...)` function; a module calls it.
+- `build` draws one sample from the study's own law function (the runner's `_draw` or law module,
+  for example `tests/studies/canonical_tmle.py` `_draw`) at the cell's own n, cluster count and fold
+  count, and constructs the estimator with the settings of the function named in `source`. It fits
+  nothing. A clustered or few-cluster cell uses its J, so it lands in the right dependence tier.
 - `tests/unit/test_support_rows.py`:
-  1. every registered study not in `EXEMPT_STUDIES` exports `support_cases` from both modules;
-  2. every case classifies to a row whose `evidence` holds its slug;
-  3. every `property_cells` cell and every runner scenario of the study appears in some case;
-  4. every row has at least one case from each study in its `evidence`.
-  Mutation control: a synthetic row whose evidence names another study fails 2.
-- Work estimate: 71 studies, 142 modules; about 10 helpers cover about 45 studies; the other 26
-  need one adapter each of 10 to 30 lines. G2a (studies 1-41 of A.1, point) and G2b (42-71,
-  longitudinal and the rest) are one agent each.
+  1. every row has at least one case, and every case classifies to its own row;
+  2. every case's `slug` is in its row's `evidence`, and every row's `evidence` slug has a case;
+  3. every registered study not in `EXEMPT_STUDIES` is the evidence of at least one row;
+  4. every B4 entry's row lists that entry's study in `evidence` (6.3).
+  Mutation control: a synthetic case whose row names another study fails 2.
+- Drift from the real runners is caught in phase 1 (section 8): each study's primary phase runs
+  once with recording, and every recorded runner key must equal a case key of a row naming that
+  study. Mismatches go to the progress file and are fixed in G2b.
+- Effort: about 80 rows (inventory section 3), one to three cases each, 10 to 25 lines per case;
+  no study module changes. G2a takes the point rows (T, D, C), G2b the longitudinal rows (G).
+  Moving construction out of fitting in the study modules is not needed; if a later row needs it,
+  it is a result-neutral refactor (module hashes are not gated, CLAUDE.md).
 
 ### 3.7 Persistence
 
@@ -393,8 +438,8 @@ Mechanism (M7):
 | sites (under `src/cleverly/`) | code, roadmap | class | after |
 | --- | --- | --- | --- |
 | `estimators/tmle.py:2138`, `:2145`, `:2152`, `:2176`, `:2214`, `:2222`, `:2353`, `:2360`, `:2367`, `:2385`, `:2392` (MAR contracts: linear, one-step, weighted fluctuation, ATT/ATC, weights, clusters) | IMPL X60 | A, probe | labelled fit |
-| `tmle.py:2159`, `:2192`, `:2200`, `:2230`, `:2325`, `:2332`, `:2339`, `:2346`, `:2407` (fold-evaluated, supplied plan, repeats, strata, binary outcome, scheme) | IMPL X53 | A, probe | labelled fit |
-| `tmle.py:2207` (fold targeting with missing outcomes) | IMPL X53 | A, flagged Q4 | refusal |
+| `tmle.py:2159`, `:2192`, `:2200`, `:2230`, `:2325`, `:2339`, `:2346`, `:2407` (fold-evaluated, supplied plan, repeats, strata, binary outcome) | IMPL X53 | A, probe | labelled fit |
+| `tmle.py:2207` (arm-indexed contract) and its twin `:2332` (natural-course contract): fold targeting with missing outcomes | IMPL X53 | A, flagged Q4 | refusal |
 | `tmle.py:2024` (off-contract axes; the fit "used to run and report an interval", `tests/unit/test_cross_fitted_missing_off_contract.py:1-14`) | IMPL X53 | A, flagged Q4: a `Static` regime or saturated MSM would reproduce the arm-indexed fit and escape its remaining B refusals | refusal |
 | `tmle.py:2237` (F2), `:2376` (X55): bootstrap on the MAR contracts | INFE | A, probe | labelled bootstrap |
 | `sensitivity/evalue.py:125`, `omitted_variable.py:1164` (F26), `:1173` | INFE | A by construction (they follow `supplies_inference`) | labelled output at a shown status |
@@ -409,27 +454,35 @@ Mechanism (M7):
 | no code path: `longitudinal/estimator.py:238` (F35); `longitudinal/data.py:469` (X31); `regimen.py:1363`, `utils/bounds.py:154` (F33); `incremental.py:155` (X43); `targeting.py:321`, `msm.py:467` (X10); `known_mechanism.py:72`, `validate.py:117`, `:511`, `population_intervention.py:54` (X63); `crossfit.py:199` (F32), `:1509`, `:1523` (F7) | IMPL | B | unchanged |
 | sensitivity, E-value, refutation, simulated confounding: `assessment.py:472`, `:654`, `:1555`, `:3919`; `_derived.py:74`, `:91`, `:101`, `:116`, `:124`, `:131`; `_parameters.py:132`; `evalue.py:78`, `:109`, `:402`, `:418`, `:480`, `:517`; `missingness.py:126`, `:146`, `:162`, `:182`, `:272`; `omitted_variable.py:176`, `:193`, `:204`, `:303`, `:407`, `:416`, `:479`, `:524`, `:1775`; every `_simulated_confounding_*` gap; `refute.py:1475-1578`, `:1789`, `:1805` | IMPL (F16, F34, X9, X47-X49, X65-X67) | B: a missing derivation or adapter | unchanged |
 
-Candidates: 23 A sites subject to the probe (11 X60, 9 X53, 2 bootstrap, 1 X62), 3 that move
-with the statuses, 4 flagged (`tmle.py:2207`, `:2024`, `ctmle.py:2347`, `study.py:3662`).
+Candidates: 22 A sites subject to the probe (11 X60, 8 X53, 2 bootstrap, 1 X62), 3 that move
+with the statuses, 5 flagged (`tmle.py:2207`, `:2332`, `:2024`, `ctmle.py:2347`, `study.py:3662`).
 
-### 4.3 The probe (B4)
+### 4.3 The probe (B4, rev 2.1)
 
-Per A candidate, in G5, on a scratch branch with the guard turned into a condition:
+Per A candidate, in G5, on a scratch branch with the guard turned into a condition. R = 200
+replicates at n = 1,000. The truth comes from quadrature or a 10^6-row draw.
 
-1. Law: a fixture where the naive answer (complete-case for a missingness site, unweighted for a
-   weight site, iid SE for a cluster site, the ATE for an ATT/ATC site, in-sample for a fold site)
-   differs from the truth by at least 5 Monte Carlo SE at the probe size. The fixture comes from the
-   nearest unit test's law; the implementer computes the truth by quadrature or a 10^6-row draw and
-   records both numbers.
-2. Point: over R = 200 replicates at n = 1,000, `|mean(psi) - truth| <= 3 * sd(psi) / sqrt(R)`.
-3. Spread: the mean IC-based SE is within 15 percent of the Monte Carlo SD of `psi`.
-4. Mutation: drop the factor the site depends on (the `delta` weight, the observation weight, the
-   cluster grouping, the conditional clever covariate) in the scratch copy; step 2 must fail.
+Every X53 and X60 site and both bootstrap sites sit under `data.has_missing_outcome`
+(`tmle.py:2138-2242`, `:2316-2420`), so one witness law serves them:
 
-Record per site in `RM42b-progress.md`: the law, the truth, the naive gap in MC SE, steps 2 to 4.
-A site that fails 2 or 3, or whose mutation passes 2, is B. Bootstrap sites use step 3 on the
-percentile width against the MC quantiles. The probe script is `_rm42/rm42b_probe.py` in the plans
-repo; it never lands in cleverly-tmle.
+| step | rule |
+| --- | --- |
+| 1 law | an informative-missingness law (missingness depends on A and W) where the complete-case answer is at least 5 Monte Carlo SE from the truth. Record both numbers |
+| 2 point | `|mean(psi) - truth| <= 3 * sd(psi) / sqrt(R)` |
+| 3 spread | the mean IC-based SE is within 15 percent of the Monte Carlo SD of `psi`; for a bootstrap site, the mean percentile width is within 15 percent of the Monte Carlo 2.5 to 97.5 percent width |
+| 4 mutation | drop the `delta` factor from the clever covariate in the scratch copy; step 2 must fail |
+
+Extra mutations, beside step 4:
+
+| sites | law addition | mutation | must fail |
+| --- | --- | --- | --- |
+| weight sites `tmle.py:2152`, `:2214`, `:2367`, `:2385`, `drtmle.py:1238` | weights correlated with the effect, so the weighted and unweighted targets differ by 5 MC SE | drop the observation weights | step 2 |
+| ATT/ATC site `tmle.py:2176` | effect heterogeneity in W, so ATT and ATE differ by 5 MC SE | use the ATE clever covariate | step 2 |
+| cluster sites `tmle.py:2222`, `:2392` | intra-cluster correlation such that the iid SE is below 0.85 times the MC SD | compute the SE with the iid curve | step 3 |
+
+A site that fails step 2 or 3, or whose mutation passes, is B. Record every number per site in
+`RM42b-progress.md`. The probe script is `_rm42/rm42b_probe.py` in the plans repo; it never lands
+in cleverly-tmle.
 
 ### 4.4 Pages
 
@@ -444,18 +497,21 @@ refusal" (`:7-75`) says an unvalidated composition returns a labelled result.
 
 | component that can vanish | witness | mutation control |
 | --- | --- | --- |
-| a supported fit unmarked (M9) | the `canonical-tmle` configuration at n=200: `summary()`, `to_frame()` less `support`, `repr` and `to_dict` less `support` equal golden copies generated on origin/main and committed under `tests/unit/golden/rm42b/` | delete its row from `ROWS` in the test: the label turns experimental and the summary differs |
+| a supported fit unmarked (M9) | the `canonical-tmle` configuration at n=200: `summary()` and `repr` text exactly, and `to_frame()` and `to_dict` less `support` at `rtol=1e-10` (m3), against golden copies generated on origin/main and committed under `tests/unit/golden/rm42b/` | delete its row from `ROWS` in the test: the label turns experimental and the summary differs |
 | the label at every surface | an experimental point fit (stacked `TMLE` on a `Static` regime) and an experimental longitudinal fit (in-sample `LTMLE`, 40 clusters) show the marker in `repr`, `summary`, `to_dict`, `to_frame`, `curve`, `incidence_total`, a `CoverageStudy` summary, variable importance, an E-value row, an assessment item, the bootstrap line, the band header; a C-TMLE OAT fit shows its point label (M4) | `combine_support` patched to return its first input as supported |
 | precedence (B1) | (a) `SequentialGComputation` with a non-GLM learner and estimated weights: status `adaptive_baseline_plugin`, `ci` raises; (b) `LTMLE` at 15 clusters reading a constant node: the parameter is `constant_node_plugin`, `ci` raises; (c) a contrast of that parameter: same | patch `precedent_status` to one tier in table order: each of (a)-(c) fails |
 | shown status | `DRTMLE(guard=("Q","g"))` with estimated weights: `ci` answers, `inference == "estimated_weight_plugin"`, label experimental with the `shown_reason` | set `interval="withheld"`: `ci` raises |
-| few-cluster t (B2) | J=5: `ci` uses `t(3)` and is wider than `wald_ci(..., df=None)` of the same curve; J=2: `no_cluster_variance_plugin`, `ci` raises; fold-evaluated with V=5 at J=5: point-only | restore the floor 10 in `cluster_reference_df`: J=5 raises `ValueError` |
-| J >= 10 unchanged (B2) | J in {10, 20, 39, 40}: every field of `to_dict` less `support` equals the origin/main golden copy | — |
-| repeats (M1) | a supported `repeats=3` fit and its `_derived` RR keep the parent's label (RR reclassifies to its own row) | drop the `support` copy in `median_estimates`: label becomes `UNCLASSIFIED` |
+| few-cluster t (B2) | J=5: `ci` uses `t(3)` and is wider than `wald_ci(..., df=None)` of the same curve; J=2: `no_cluster_variance_plugin`, `ci` raises; fold-evaluated with V=5 at J=5 raises the existing `_preflight_cluster_validation_folds` refusal (m1) | restore the floor 10 in `cluster_reference_df`: J=5 raises `ValueError` |
+| J >= 10 unchanged (B2) | J in {10, 20, 39, 40}: `summary()` text exact and `to_dict` less `support` at `rtol=1e-10` against the origin/main golden copies | — |
+| repeats (M1) | a supported `repeats=3` fit keeps its row's label on every estimate; its `_derived` RR takes the RR's own classification (m5) | drop the `support` copy in `median_estimates`: label becomes `UNCLASSIFIED` |
 | bootstrap persistence (M2) | a C-TMLE fit with `n_bootstrap=20` saved and loaded through `pickle`, `joblib` and `dumps`/`loads` (`_inference_status_support.py:270-277`) keeps `diagnostic=True` and prints the diagnostic line | set `diagnostic` to `False` after load: the line changes |
 | row keys | each pinned option: canonical DR-TMLE matches `D01`; `reduction="bivariate"` gives experimental naming `reduction` | one case per option |
 | learner class | a row with `learners={"outcome": LinearRegression}` admits it and labels a subclass instance experimental | — |
 | known factors | the `#62` shape matches `G21`; both factors declared does not | — |
 | row mapping | `test_support_rows.py` (3.6) | 3.6 |
+| two shown statuses (m4) | DR-TMLE with estimated weights at 7 clusters: the label reason names X50 and X54 | drop the reference clause of 3.2 step 6 |
+| retarget conditions (m6) | a positivity sweep of a moved-site fit keeps the condition text in its label | skip the preflight in `retarget` |
+| bootstrap licence (m2) | each design the old constants licensed maps to a row with `bootstrap` | remove `bootstrap` from that row |
 | families | each family the classifier emits has a `FAMILY_THEORY` anchor in `evidence.md` | delete one entry |
 | refit and retarget | `_derived` RR on a clustered stacked P1 fit is experimental; a refute refit on a 12-cluster subset reclassifies; a bootstrap replicate never calls `classify` (counter) | make `_bootstrap_point_estimates` call `retarget` |
 | A before B (M7) | a fit that breaks an A rule and then a B rule raises the B refusal | swap the two branches |
@@ -523,7 +579,7 @@ Kind per row:
 | paired (5) | `wald` |
 | truth (42) | from the failing leg in `performance-tests.csv`: bias → `point`, coverage or SE ratio → `wald`; both → both |
 
-The row is found by classifying the cell's `support_cases()` entry (3.6). Defaults by owner:
+The owner picks the row by hand from the study's registered rows. Test 4 of 3.6 checks the pick. Defaults by owner:
 
 | owner | default | flag |
 | --- | --- | --- |
@@ -576,12 +632,19 @@ for nb in docs/examples/*.ipynb; do
   CLEVERLY_SUPPORT_RECORD=$REC/notebooks/$(basename "$nb" .ipynb) \
     python scripts/execute_notebook.py "$nb" --check
 done
-CLEVERLY_SUPPORT_RECORD=$REC/studies pytest -q tests/unit/test_support_rows.py
+CLEVERLY_SUPPORT_RECORD=$REC/cases pytest -q tests/unit/test_support_rows.py
+for d in tests/canonical/*/regenerate.py; do   # each registered study's primary phase, once
+  m=$(dirname "$d" | tr / .)
+  CLEVERLY_SUPPORT_RECORD=$REC/studies/$(basename "$(dirname "$d")") python -m "$m.regenerate" \
+    --replicates 1 --skip-reference --skip-properties --output "$SCRATCH/rm42b-out" \
+    --cache "$SCRATCH/rm42b-cache"
+done
 python -m tests.studies.support_measurement --records $REC --out $REC/measurement.md
 ```
 
-The studies table comes from `support_cases()` (M8): each case is one study configuration,
-classified once, with no duplicate run. Records are per process; `support_measurement` dedupes by
+The studies table comes from the row cases and from one primary-phase run per study (one
+replicate, no reference, no properties, output outside the repository). Every recorded runner key
+must equal a case key of a row naming that study (3.6); mismatches are listed. Records are per process; `support_measurement` dedupes by
 (source, key) for distinct keys and keeps call counts per process.
 
 Record in `cleverly-beta-plans/RM42b-progress.md`:
@@ -593,7 +656,7 @@ Record in `cleverly-beta-plans/RM42b-progress.md`:
 | withheld to shown | per status, fits whose interval moves to shown under the default and under the Q1 alternative |
 | bootstrap and band flips | per 3.4 row |
 | group-A reach | each 4.2 A and flagged site: calls that reach it in the fast suite and notebooks |
-| studies | each study whose cases classify experimental, with the cells |
+| studies | each study whose runner keys classify experimental or match no case, with the scenario |
 | B4 draft | 6.2 entries, flagged lines marked |
 | 5.3 evidence | the grep results |
 
@@ -606,9 +669,9 @@ table. The 4.3 probes run in G5, after that answer.
 | group | content | phase |
 | --- | --- | --- |
 | G1 | `_support.py` types, key extraction, `classify`, `combine_support`, the record switch, the record calls at the entry points of 2.1 and at the 4.2 A and flagged sites; unit tests of key extraction and `combine_support` | 1 |
-| G2a | `support_cases()` for studies 1-41 of A.1 and their helpers; `ROWS` for them | 1 |
-| G2b | studies 42-71; `EXEMPT_STUDIES`, `OPTION_ALLOWLIST`, `FAMILY_THEORY`; `test_support_rows.py`; `support_measurement.py`; the B4 draft script; the run; the progress file; the post. **Stop** | 1 |
-| G3 | statuses and label together (m7): `StatusRecord` fields, `STATUS_RECORDS`, two tiers, `shown_reason`, the B2 path, every 2.2 site, `ParameterEstimate.support`, the stamp, `median_estimates`, derived estimates, marker, `to_dict`; tests of 5.1 rows 1-7 | 2 |
+| G2a | `ROWS` and `CASES` for the point rows (T, D, C) | 1 |
+| G2b | `ROWS` and `CASES` for the longitudinal rows (G); `EXEMPT_STUDIES`, `OPTION_ALLOWLIST`, `FAMILY_THEORY`; `test_support_rows.py`; `support_measurement.py`; the B4 draft script; the run; the progress file; the post. **Stop** | 1 |
+| G3 | statuses and label together (m7): `StatusRecord` fields, `STATUS_RECORDS`, two tiers, `shown_reason`, the B2 path, `no_cluster_variance_plugin` (member, order, `inference.md` row), every 2.2 site, `ParameterEstimate.support`, the stamp, `median_estimates`, derived estimates, marker, `to_dict`; tests of 5.1 rows 1-7 | 2 |
 | G4 | `BootstrapSummary.diagnostic` and `support`, band `support`; persistence; round trips; the 5.3 identity run | 2 |
 | G5 | `Preflight`; the 4.3 probes; the moves of 4.2 one file at a time; capability rows; 5.2 tests; the identity run again | 2 |
 | G6 | `support_dispositions.py` with Eric's decisions; its test; row notes | 2 |
@@ -618,8 +681,8 @@ In-flight rows: X58 adds its per-arm OAT row with `learners={"outcome": Parametr
 "treatment": ParametricMechanism}` after this merges (X58-plan 3.3, 7 step 6); its
 `stack_failure_plugin` declares `code=INVALID_DECLARATION` and `interval="withheld"`. X22 and X33
 options join `engine_options`; the option test fails until each has a row or an allowlist entry. A
-newly registered study fails `test_support_rows.py` until it exports `support_cases()` and has a row
-or an exemption; the TRACKER merge checklist says so.
+newly registered study fails `test_support_rows.py` until a row with a case names it, or it is
+exempt; the TRACKER merge checklist says so.
 
 ## 10. Open questions for Eric
 
@@ -628,7 +691,7 @@ or an exemption; the TRACKER merge checklist says so.
 | Q1 | (card posted) show the interval at `working_mechanism_plugin`, `generated_design_plugin`, `adaptive_baseline_plugin`, `constant_node_plugin`? Each has measured or structural undercoverage (3.3) | keep withheld (this plan's default); the alternative is in 3.3 |
 | Q2 | show the C-TMLE full-refit bootstrap? | keep diagnostic |
 | Q3 | build a band beside `t(J - 2)` intervals, or after repeats? | no |
-| Q4 | move `tmle.py:2207`, `tmle.py:2024`, `ctmle.py:2347`, `study.py:3662`? | keep each a refusal |
+| Q4 | move `tmle.py:2207`, `:2332`, `:2024`, `ctmle.py:2347`, `study.py:3662`? | keep each a refusal |
 | Q5 | an experimental configuration with no roadmap item has empty `evidence`. Reserve a grouped roadmap id (TRACKER reservation) per U-group? | leave empty in RM42b; decide after the counts |
 | Q6 | the flagged red cells of 6.2 | experimental with the measured number in the reason |
 | Q7 | notebooks that become experimental: move to a covered configuration, or show the label? | move where a one-line change does it |
