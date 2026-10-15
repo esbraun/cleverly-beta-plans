@@ -117,3 +117,29 @@ commit (test_long_horizon_mutations.py, test_long_horizon_design.py, long_horizo
   two refusal tests compare `.message()`.
 - Checks: ruff format and check clean; mypy shows no new errors in the touched lines (129 existing errors in other
   files); 414 X39/sizes/provenance tests pass; test_refusal_codes passes.
+
+## Step 4b: property modules (session 5)
+
+Commits on `claude/project-thread-qy2g99` (pushed): merge of origin/main (RM39b2) `759af52e`; `52e4292d` (test_scenario_sizes
+SINGLE keeps its own failure bound); `908112e7` shared `tests/studies/long_horizon_properties.py` + part driver
+`tests/long_horizon_property_parts.py` + `common.fit(simultaneous=)`; `df519ef5` S1, `944ec010` S2, `89e6bc6e` S3 property
+modules with records (failure_bound {impl, ref: 0.01}, provenance modules); `ef4d7a52` differential registration + 72
+clause-bindings rows + 3 `fixed at size` reasons (root-n coverage resolves, R=1,000).
+
+- Fit sets / parts (BLOCK=100) / est. CPU-h: S1 47 / 1,550 / 27.8; S2 51 / 1,670 / 150.8; S3 60 / 2,450 / 145.5.
+- Provisional R (named constants): calibration 6,000; bias 2,000; root-n 1,000; testing 2,000 (S1); band 2,000 (S1, S2);
+  overfit 2,000 (S2, S3); reporting 2,000.
+- Split / resume: `PYTHONPATH=. python -m tests.long_horizon_property_parts split --study S2 --share 0.2` prints I;
+  4-core: `run --study S2 --to I --jobs 4`; 16-core: `run --study S2 --from I --jobs 16`; `status` counts finished parts;
+  then `merge --study S2 --source <other scratch>` (refused unless `_key.json` is identical: same head, declaration,
+  package versions) and the regenerate run, which reads the checkpoints. A killed run resumes per replicate.
+- Smoke (1 replicate, first fit set of each family, n=2,000): S1, S2, S3 exit 0.
+- Checks: 320 X39 unit tests; 522 drivers/provenance/harness-failures/refusal-codes/scenario-sizes; 4,440
+  test_method_evidence; 270 property-differential cases (`-k long_horizon`); ruff format/check clean; mypy clean
+  (configured files) and no errors in the new modules.
+- Deviations from the plan: necessity families use a row-grouped bias rule (`bias_rule`), not the shared displacement
+  rule (positive and control are separate streams at different n; no displacement threshold declared); the band covers all
+  reported estimands (means + contrasts); support-loss arms use the KnownHorizonMechanism learner route (default bounds on
+  probability columns are refused); per-node binding share not in the property rows; S3 "untargeted beside transform"
+  reporting pair not implemented (not concrete in the plan); type I/power at POWER_N 52,000; noise controls read the
+  SE-ratio-below-band rule (efficiency_bounds None); the driver cannot run properties alone, so parts prefill checkpoints.
