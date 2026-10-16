@@ -729,3 +729,32 @@ function of a cross-fitted M-estimator, or the derivation written out here as pa
 Conditions (RSU): iid rows; derivatives of the score to order 2 with finite second moments;
 invertible expected Jacobian near $\theta^*$; Lipschitz top derivative. Clusters replace rows by
 clusters.
+
+### 9.9 Rev 4.1: disposition of `X26-plan-review-rev4.md` (all adopted)
+
+Probe scripts: `_x26/probe.py`, `_x26/varprobe.py`, `_x26/exact.py` (git add -f).
+
+| item | disposition |
+| --- | --- |
+| B1 | adopted: the RSU term is $+\frac12 h[QSQ]$ with $h = E\nabla^2 s$; mutation M17 flips it |
+| B2 | adopted: the variance estimate is bias-corrected at the same order. One engine (S1) gives the second-order bias of $E_n f(Z;\hat\eta)$ for a smooth $f$ of the stacked M-estimator $\hat\eta$; it runs on $f = \alpha^2$ (the point) and on $f = \psi^2$ (the variance, mechanism and share terms included). Probe: SE ratios 1.02 and 1.00 after both corrections |
+| B3 | adopted through S1: the share $p$ and the weight mean are stacked parameters, so their terms come from the engine. The known mechanism gets $B \ne 0$ for ATT and ATC |
+| B4 | adopted: refuse `truncation_active` (INFERENCE_GAP, no roadmap) when any row is clipped or within 3 standard errors of its fitted logit from a bound |
+| B5 | adopted: drop the $|\hat B|$/SE guard; refuse `correction_unstable` when $\hat B^2/\hat\nu^2 > 0.25\,\mathrm{SE}(\nu^2)$; the constant is fixed before the pilot and not retuned |
+| S1 | adopted: the engine is the RSU / Newey–Smith bias of $E_n f(Z;\hat\eta)$ with $\hat\eta$ the stacked root ($\theta_k$, $p$, weight mean, $\nu^2$), cluster sums, held-out and in-sample forms (9.8). Derivatives in $\eta$ are closed form where 9.3 gives them and central differences otherwise, each witnessed |
+| S2 | adopted: the weight mean is stacked, so the ratio term enters |
+| S3 | adopted: within-cluster cross-products in sample |
+| S4 | adopted: W12 becomes the exact-law enumeration of `_x26/exact.py`, extended to weight heterogeneity, ATT share, known-mechanism ATT, three arms, ridge and a cell at a bound (which must refuse); mutations M13-M20 (drop $\beta$, drop $\frac12\mathrm{tr}$, drop $c$, model-based $V$, flip B1 sign, $n$ vs $n_{train}$, drop share, derivatives on clipped cells) |
+| S5 | adopted: report sd($\hat B$)/SE as measured (0.14-0.27 at n = 1000); refuse `corrected_nonpositive` when $\hat\nu^2_{bc} \le 0$ or the corrected variance $\le 0$ |
+| S6 | adopted: the stop rule is two-sided, every estimand, both n, with the SE ratio |
+| S7 | adopted: the multinomial cross-fitted cell is in the study |
+| S8 | adopted: conventions are re-derived here, not copied |
+| nits | adopted; `OUT_OF_FOLD_REFUSED`, the `cross_fit` refusal, `penalty_bias` and the diagnostic's context manager go |
+| Q-R4a-d | drop `penalty_bias`; guard as B5; correct in sample too; keep `plugin`, always report `nu2_correction` (0.0 known ATE, None for an unadmitted learner) and the variance correction; the summary says "second-order corrected" |
+
+Study (rev 4.1): cells binary, ridge, multinomial, each in sample and cross-fitted; binary_known;
+`binary_unbalanced` (intercept -1.5, treated share about 0.19, no clipping). Primary n = 1000;
+n = 4000 at reduced R for the cross-fitted and unbalanced cells. Pilot on a disjoint stream,
+about 400 replicates per cell, gates: |corrected bias| <= 0.25 SD in every $\nu^2$ cell, the
+predicted SE ratio inside the band, the guard firing rate below the failure bound. If a gate
+fails, stop and report: restore the rev 3.2 `cross_fit` refusal, or label cross-fitted fits.
