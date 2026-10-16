@@ -601,3 +601,117 @@ is `>=1.3`. The penalty-resolution table of 2.1 covers 1.8+ (`penalty` deprecate
 | R8 | adopted: floor 1.8; check 7 and the old-shape tests dropped; `penalty` read with `getattr` |
 | R9 | adopted as listed |
 | R10 | noted: the early commit 4dda1d98 is amended by R3, R6 and R8 before the next step. Linear-remainder result (not exposed) goes in `X26-progress.md` |
+
+## 9. Rev 4: second-order bias correction of the plug-in $\nu^2$ (2026-10-16, cloud session c3ei6p)
+
+### 9.1 Decision and evidence
+
+The pre-queue design review found that the cross-fitted plug-in $\nu^2$ under-covers.
+`tests/diagnostics/x26_crossfit_bias/` (cleverly-tmle f6d51972) measures it on the binary law
+(cross-fitted, five folds, `LogisticRegression(C=numpy.inf)`, 2,000 draws at n = 1000, 1,000 at
+n = 4000):
+
+| n | fitting | ATE $\nu^2$ coverage | bias / SD | ATT $\nu^2$ bias / SD | ATE lower-bound bias / SD |
+| --- | --- | --- | --- | --- | --- |
+| 1000 | cross-fitted | 0.8845 | +1.44 | +1.00 | -0.32 |
+| 1000 | in sample | 0.969 | +0.43 | +0.38 | 0.00 |
+| 4000 | cross-fitted | 0.914 | +0.84 | +0.57 | -0.14 |
+| 4000 | in sample | 0.955 | +0.24 | +0.22 | +0.01 |
+
+The SE ratio is 1.01 to 1.08 everywhere, so the curve is right and the bias is the defect. The
+bias is $O(1/n)$ against an SE of $O(n^{-1/2})$, but $\alpha^2 \sim g^{-2}$ makes its constant
+large. Eric chose (card, 2026-10-16 00:41 UTC) to bias-correct the plug-in rather than refuse
+cross-fitted fits (rev 3.2 shipped the `cross_fit` refusal, roadmap F26) or label them.
+
+### 9.2 The estimator
+
+Write fold $k$'s test mean $T_k(\theta) = n^{-1}\sum_{i\in\mathrm{test}_k} w_i\,\alpha_i(\theta)^2$,
+so $\hat\nu^2 = \sum_k T_k(\hat\theta_k)$, and $\theta^*_k$ for the population root of the
+unpenalized fold score. A second-order expansion of $T_k(\hat\theta_k)$ about $\theta^*_k$
+gives $E[\hat\nu^2] - \nu^2(\theta^*) = B + o(1/n)$, with
+
+$$
+B = \sum_k \Big[ D_k^\top \beta_k + \tfrac12 \operatorname{tr}(G_k V_k) + c_k \Big],
+$$
+
+| symbol | meaning | estimate |
+| --- | --- | --- |
+| $D_k$ | $\nabla_\theta T_k$ | the shipped $D_k$ |
+| $G_k$ | $\nabla^2_\theta T_k$ | closed form, 9.3 |
+| $V_k$ | $\operatorname{Var}\hat\theta_k$ | sandwich $J_k^{+} M_k J_k^{+}$, $M_k = \sum_{\mathrm{train}} w_i^2 s_i s_i^\top$ (cluster sums under `id=`) |
+| $\beta_k$ | $E\hat\theta_k - \theta^*_k$ | the M-estimator second-order bias (9.4) plus the ridge shift $-J_k^{+}P\theta_k/C$ |
+| $c_k$ | $E[(\nabla T_k - E\nabla T_k)^\top(\hat\theta_k - \theta^*_k)]$ | zero when test and train are disjoint; in sample, $n^{-1}\sum_i w_i \nabla(\alpha_i^2)^\top J^{+} w_i s_i$ (one fold, test = train) |
+
+The corrected estimate is $\hat\nu^2_{bc} = \hat\nu^2 - \hat B$. $\hat B$ is $O_p(1/n)$ and its
+estimation error $O_p(n^{-3/2})$, so the curve of $\hat\nu^2_{bc}$ is the shipped curve: the
+limits use it unchanged. `max_bias`, the bounds, `rv` and `rva` read $\hat\nu^2_{bc}$.
+
+Scope: every fit the stack admits, in sample and cross-fitted, binary and multinomial, with no
+penalty or a fixed L2 penalty. The known mechanism has $B = 0$. A learner the stack does not
+admit keeps the raw $E_n[\hat\alpha^2]$ and its F26 refusal. `to_dict()` and the summary report
+$\hat B$ (`nu2_correction`) beside the corrected value, so a reader sees both.
+
+Consequences:
+- The `cross_fit` refusal goes (`OUT_OF_FOLD_REFUSED`, the F26 kept-claim row for an out-of-fold
+  logistic model). The in-sample estimate changes too; the running in-sample study is superseded
+  and reruns.
+- The ridge shift enters $\beta_k$, so the `penalty_bias` gate is no longer needed for coverage.
+  Q-R4a below asks whether to drop it or keep it as a guard on a large correction.
+- A guard: refuse (`correction_unstable`, INFERENCE_GAP, no roadmap) when $|\hat B|$ exceeds a
+  declared fraction of SE($\nu^2$), for example 1.0. Past that the $o(1/n)$ remainder is not
+  negligible. Q-R4b asks for the fraction and whether the guard is wanted.
+
+### 9.3 Closed forms
+
+With $g$ the softmax in reference form and $b_m = \partial\alpha/\partial g_m$ (shipped,
+zero on clipped cells), $e_{ml} = \partial^2\alpha/\partial g_m\partial g_l$ (new, zero on clipped
+cells), $\nabla g_m = x\,g_m(e_m - g)_{-r}$ and $\nabla^2 g_m$ from the softmax:
+
+$\nabla^2(\alpha^2) = 2\nabla\alpha\nabla\alpha^\top + 2\alpha\nabla^2\alpha$,
+$\nabla\alpha = \sum_m b_m\nabla g_m$,
+$\nabla^2\alpha = \sum_m b_m\nabla^2 g_m + \sum_{m,l} e_{ml}\nabla g_m\nabla g_l^\top$.
+
+For the ATE $\alpha = 1\{A=a\}/g_a - 1\{A=b\}/g_b$: $e_{aa} = 2\cdot1\{A=a\}/g_a^3$. The ATT and ATC
+add the share; `representer_g_derivative` grows a second-derivative output.
+
+### 9.4 The M-estimator bias
+
+Rilstone, Srivastava and Ullah (1996, *Journal of Econometrics* 75, 369-395, the second-order
+bias of a nonlinear M-estimator) give $\beta = Q\{E[\nabla s_i\,Q s_i] - \tfrac12 H[QSQ]\}/n$
+with $Q = -(E\nabla s)^{-1}$, $S = E[s s^\top]$, $H$ the third-derivative array. For a canonical
+logistic score, $\nabla s_i$ depends on $x_i$ only, and under a correct model the first term is
+zero and the second reduces to Cox and Snell (1968) / Firth (1993, Biometrika 80, eq. (4.1)):
+$\beta = -\tfrac12 J^{-1} a$, $a_t = \operatorname{tr}(J^{-1}\partial J/\partial\theta_t)$.
+The plan uses the general (sandwich) form, which holds with sampling weights and under
+misspecification of the working model for its own $\theta^*$. Locators to verify by the
+research session before implementation: RSU 1996 Proposition 3.2 (or the numbered result that
+states the bias), Firth 1993 Section 4, and a source for the second-order bias of a smooth
+function of a cross-fitted M-estimator, or the derivation written out here as package theory.
+
+### 9.5 Evidence
+
+| item | check |
+| --- | --- |
+| W10 | each closed form ($G_k$, $e_{ml}$, $\nabla^2 g$, $\partial J/\partial\theta$) against central differences, binary and three-arm, weighted, clipped cells |
+| W11 | $\beta$ of the saturated binary logistic model against its exact Cox–Snell value per cell |
+| W12 | $\hat B$ against a seeded Monte Carlo of $E[\hat\nu^2]-\nu^2$ on a small law (a fast-suite test at a size where the remainder is visible), in sample and cross-fitted |
+| M13 to M16 | drop $\beta$, drop $\frac12\operatorname{tr}(GV)$, drop $c$ in sample, use model-based $V$ under weights: each fails W12 or the study |
+| diagnostic | `x26_crossfit_bias` re-reads with the correction: corrected bias / SD at n = 1000 and 4000 |
+| study | the in-sample cells rerun on the corrected estimator; add `binary_logistic_crossfit` (and `multinomial_logistic_crossfit` if the design test sizes it) back, with $\nu^2$ and bound cells; pilot on a disjoint stream first; design test sizes R |
+
+### 9.6 Order
+
+1. Opus-medium review of this section; research session verifies 9.4 locators.
+2. Implement 9.2 to 9.4 with W10 to W12 and M13 to M16; drop or keep the gates per the review.
+3. Re-read the diagnostic with the correction. If the corrected cross-fitted bias at n = 1000 is
+   not below 0.25 SD, stop and report before the study.
+4. Study rescope, pilot, pre-queue review, declaration, run, then docs, PR.
+
+### 9.7 Open questions
+
+| id | question | default |
+| --- | --- | --- |
+| Q-R4a | keep `penalty_bias` once the shift is corrected | drop it; the correction covers it |
+| Q-R4b | a guard on $|\hat B|$ / SE | refuse above 1.0 SE |
+| Q-R4c | correct in sample too | yes: one estimator, and the in-sample bias is 0.43 SD at n = 1000 |
+| Q-R4d | name: keep `nu2_estimator="plugin"` for the corrected value | yes, and report `nu2_correction` |
