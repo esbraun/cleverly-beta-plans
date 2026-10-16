@@ -1,0 +1,19 @@
+scenario,estimand,pairs,max_abs_estimate_gap,max_abs_se_gap,gate,passed
+boundaries_ltmle,ate_regimen[p1 vs natural],3,2.1258134141888263e-12,1.6219664500383146e-16,1e-06,True
+boundaries_ltmle,ate_regimen[p2 vs natural],3,3.187852759545251e-12,1.7017637299332478e-15,1e-06,True
+boundaries_ltmle,ate_regimen[p3 vs natural],3,1.631056401052433e-13,9.020562075079397e-17,1e-06,True
+boundaries_ltmle,ate_regimen[p4 vs natural],3,2.30286428815063e-10,8.481198382481736e-12,1e-06,True
+boundaries_ltmle,ey_regimen[natural],3,1.4432899320127035e-15,6.852157730108388e-17,1e-06,True
+boundaries_ltmle,ey_regimen[p1],3,2.1260770921571748e-12,1.2819606487468604e-15,1e-06,True
+boundaries_ltmle,ey_regimen[p2],3,3.1878943929086745e-12,2.0920765120280294e-15,1e-06,True
+boundaries_ltmle,ey_regimen[p3],3,1.6420198534206065e-13,1.3357370765021415e-16,1e-06,True
+boundaries_ltmle,ey_regimen[p4],3,2.302859014591263e-10,8.439440118968022e-12,1e-06,True
+boundaries_sdr,ate_regimen[p1 vs natural],3,1.7277845820728999e-15,6.678685382510707e-17,1e-06,True
+boundaries_sdr,ate_regimen[p2 vs natural],3,1.908195823574488e-15,7.45931094670027e-17,1e-06,True
+boundaries_sdr,ate_regimen[p3 vs natural],3,2.0643209364124004e-15,4.597017211338539e-17,1e-06,True
+boundaries_sdr,ate_regimen[p4 vs natural],3,5.856426454897701e-15,2.1163626406917047e-15,1e-06,True
+boundaries_sdr,ey_regimen[natural],3,0.0,6.852157730108388e-17,1e-06,True
+boundaries_sdr,ey_regimen[p1],3,1.9984014443252818e-15,6.418476861114186e-17,1e-06,True
+boundaries_sdr,ey_regimen[p2],3,1.5543122344752192e-15,6.245004513516506e-17,1e-06,True
+boundaries_sdr,ey_regimen[p3],3,1.6653345369377348e-15,6.245004513516506e-17,1e-06,True
+boundaries_sdr,ey_regimen[p4],3,5.88418203051333e-15,2.1094237467877974e-15,1e-06,True
