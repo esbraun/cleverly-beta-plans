@@ -1014,3 +1014,76 @@ Deviations: (1) the first merge base A5 was reused for the #313 merge (it change
 bases. (2) The fast suite failed twice on main's own defects before the fix landed on main (`test_outcome_adaptive_status`
 and `test_ctmle` per-arm describe at db00dea1, fixed by main in 030ad34f and 9e4096de). (3) R scripts keep "X22" in comment
 lines because their hash is pinned.
+
+## Review remediation (X22-impl-review.md, review of f6d189df): head 8644f7ff
+
+Commits: `1f045e58` remediation, `af65b2b6` merge of origin/main cc34e6b7 (X19 #339, #342; no
+`src/` change; one conflict, `docs/examples/longitudinal-survival.ipynb`, resolved to main's text
+plus this change, then re-executed), `8644f7ff` prose ledger refresh (main removed a paragraph).
+Pushed.
+
+| finding | disposition |
+| --- | --- |
+| F1 blocker | fixed. `ReductionFluctuation` gains `thresholds` and `rule_ratio` (None under `relative`): complete data from the closing joint solve's equation-(10) columns, missing outcome from the drift block's part of the stacked thresholds. Under a declared rule `score_check` judges `(reduced)` by that ratio and `(strata)` by the nested fluctuation's own ratio; `D*_Q`/`D*_Y` become `"diagnostic"` (their identity rows stay checked); `(mechanism)`, `D*_g`, `D*_A`, `D*_M` keep the default bar. The closing record's verdict (`failure`, `converged`) now judges equation (10) by the same ratio (`_extra_met`), so record and row agree; the loop's per-round exit is unchanged. Tests: `TestEveryPointGroupReports` asserts `check.passed` on every kind and both rules and `(strata)` reading the rule; `TestRuleGovernedRows` (one-step DRTMLE both orders, missing-outcome DRTMLE, stratified MSM with `step_bound`): passes with a default-bar witness, mutation restoring the default bar on `(reduced)`/`(strata)` fails, mutation holding corrections to the default bar fails, ratio 1.5 fails. All reviewer probes 4, 5, 6 now pass (probe 5 records converge too). Reading: the reviewer's "(9) and (10) keep the default bar" was taken as the mechanism equations, because `D*_Q` restates `reduction.score`, the ruled column |
+| F2 major | fixed, computed where correct. `_column_weights` maps by column name (`h{a}`, `h_att`, `h_att[a]`). Stratified fits: marginal arm mean/difference weights `P_n(S=s)` per stratum block, `att`/`atc` weights `P_n(S=s) P_n(A=a|S=s)/P_n(A=a)` (a = arm for att, reference for atc), stratum rows their own block. Verified exactly: `sum_j g_j P_n S_j` equals each reported curve mean to 1e-10 on a one-step walk (all 15 rows). `nan` documented with reasons: DRTMLE, several draws, IPSI (mechanism equation not ruled), MSM coefficient (inverse normalising matrix not on the result), shift/policy/regime/ratio (no estimate-to-column map). Tests in `TestTheRuleBound` (hand values, positional-reading mutation, exactness, nan kinds); docs table and docstrings updated |
+| F3 minor | fixed. The missing-outcome outcome fluctuation stores the stacked ratio and the standard part of the stacked thresholds; the engine audit pins it against a hand stacked ratio, pins the drift ratio on the record, and checks "failure None implies ratio <= 1"; report test checks the row reads that ratio |
+| F4 minor | docs option, deviation from the reviewer's preference. Making the bounded walk step first moved the DRTMLE closing pass off equation (10) at an already-met pair (benkeser, guard Q+g, seed 5: relative 4.6e-5 to 1.8e-4, record failure `max_iter_reached`) and broke the IPSI exit witness; the reviewer rates zero steps statistically valid. So the bounded and one-step walks test first, the Newton path steps first, stated in `point-treatment-tmle.md` (paragraph and D-table row) and the fixtures README; new test pins both (seed 2, `scaled_var`: bounded n_iter 0, Newton 1). The parity harness keeps its forced branch |
+| F5 minor | fixed. Summary line says "fitted but not scored" for lasso/learners, "not fitted or scored" otherwise; `collaborative-tmle.md` paragraph; test over all five strategies |
+| F6 minor | fixed. R-abc4 keeps IMPLEMENTATION_GAP + X33; alternative "survival_model='iterated_mean' with targeting='iterative' applies {listed} at each node." (names only the declared settings; `targeting='iterative'` added because `one_step` is hazard-only). Test pins the text and fits the alternative with each refused setting; `scope-and-refusals.md` R-abc4, H13 rows and the prose paragraph updated |
+| N1 | fixed: cites the pinned `wald_coverage_bound(1.009, 0.05)=0.8277` and b=0.995 -> about 0.831 at ratio 9.95 |
+| N2 | fixed (`_stacked` docstring) |
+| N3 | fixed (panel wording in `point-treatment-tmle.md`) |
+| N4 | recorded: G10 rewrote the C-TMLE path bodies into generators against I-2.0; pins and replay at rtol 0 pass, so no defect |
+| N5 | recorded: `with_covariates` keeps `treatment_covariate_names` (safer than the plan's reset to None). `_point_identification` prints the restriction when the declaration differs from `adjustment` only by a degenerate dropped column: accepted, because the identification record is built from the design without data; the data check treats it as no restriction |
+| coordinator: competing-risk summary | fixed. `LongitudinalResult.summary` held one deepest fit per cause per regimen and printed each follower line per cause. Lines are now grouped by regimen and printed once; a cause is named only if its line differs. Tests in `test_summary_and_message_accuracy.py` (witness of two causes per regimen; mutation giving one cause another weight names both). The survival notebook (PR #327 content, on the branch) lost "The follower lines repeat once per cause.", was re-executed, and its semantic test counts each line once |
+| incidental | `test_treatment_covariates.py::test_the_screen_reports_only_covariates_of_wg` failed once under xdist from leftover `Spy` class state; it now resets the spy first |
+
+Gates (sources equal at 1f045e58 and 8644f7ff: main changed no `src/`):
+- origin/main moved to cc34e6b7 (X19) after G13; no `src/` change, so base8/A8 remain the bases.
+- Pins `write` exit 0 (sha256 ec47dc6d...); `compare base8 rem` **exit 0**, 0 differing leaves over 93 entries.
+- Replay `--all` 20 replicates `--jobs 4`: exit 0; `compare A8 rem --rtol 0` **exit 0** (rem deleted).
+- ruff format `--check` exit 0, ruff check exit 0; mypy exit 0 (125 files).
+- Targeted run (108 files: X22 tests, every file touching score_check, DRTMLE, stopping rules, patience, refusals, documentation, competing summaries): 7744 passed, 1 skipped, 1 failed (the spy-state test above, fixed; passes alone and in file).
+- Prose: 0 undecided; `--update` run.
+
+### Merge of RM42b and the support mapping: head ec1a2996
+
+`ec1a2996` merges origin/main 3ab83f10 (RM42b #344, support labels) and maps the X22 options to
+support. Pushed.
+
+Decision (coordinator request: map each X22 option to support on statistical merit, and check the
+refusals):
+
+| option | label | reason |
+| --- | --- | --- |
+| `stopping='scaled_var'` / `'sample_size'` (point and LTMLE) | experimental, X72 | the rule ends at a score residual by design; no registered study measures the interval there |
+| `outcome_by_arm=True` | experimental, X72 | another outcome regression than the studied fits |
+| `patience=` (not None) | experimental, X72 | can stop the CV path before its best candidate; another selection |
+| `treatment_adjustment=` / `treatment_covariates=` | experimental, X72 | another treatment mechanism (restricted set) |
+| `iterate='best'`, `step_bound=` under `relative` | label of the fit unchanged | the walk stops only at the score root to `tol`; the loss is concave in epsilon, so that is the Newton fit to `tol`; a short walk fails `score_check()` like a short Newton solve |
+
+- Mechanism: `cleverly/estimators/_option_support.py` returns `INFERENCE_GAP` `Refusal`
+  conditions for a `Preflight`; `TMLE._resolve_estimands_for_data` appends them;
+  `classify_longitudinal_fit(..., conditions=stopping_conditions(...))` for LTMLE. The fit runs;
+  the summary prints `experimental: <reason>`; evidence carries `X72`.
+- Roadmap: new item X72 "Studies of the targeting and fitting options" (a)-(d) in `docs/roadmap.md`;
+  `scope-and-refusals.md` gains the options table under "Experimental compositions".
+- No X22 refusal is an implemented-but-unstudied case: R-abc4 (hazard model with the X22
+  options, X33) and the other X22 refusals each lack an implementation, so all stay refusals.
+- No pinned claim text and no inference status changes: labels only; pins compare equal. So the
+  coordinator's stop condition did not apply, and implementation proceeded.
+- Tests: `tests/unit/test_option_support.py` (12): default witness supported, each option
+  experimental with X72 evidence and summary line, `iterate`/`step_bound` keep `supported`,
+  mutation removing the preflight hook restores `supported`, LTMLE `relative` vs `scaled_var`.
+  `tests/studies/support_cases.py` LTMLE stub accepts `conditions`.
+
+Gates at ec1a2996 (main changed `src/`, so re-baselined):
+- base9 pins written from origin/main 3ab83f10: exit 0 (sha256 fd7ba21c..., 0 failures);
+  tip pins write exit 0; `compare base9 rem2` **exit 0**, 0 differing leaves over 95 entries.
+- Replay A9 (tip tool, base sources) exit 0; tip replay exit 0; `compare A9 rem2 --rtol 0`
+  **exit 0** ("compare: equal"); rem2 deleted.
+- ruff format `--check` exit 0, ruff check exit 0; mypy exit 0 (128 files).
+- Targeted run: only 4 failures, all main's own (they fail identically on pure origin/main
+  3ab83f10, checked in a separate worktree): `test_support_rows::...every_registered_study`,
+  `test_support_dispositions` (committed table), and two in `test_support_label`.
+- Prose: 0 undecided; `--update` run.

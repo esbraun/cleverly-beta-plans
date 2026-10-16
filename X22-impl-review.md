@@ -241,3 +241,20 @@ the deviation in the progress file.
   `_x16_ctmle_src/ctmle_discrete.R:85-205`; `drtmle(..., stratify, glm_Q, glm_g, guard, cvFolds,
   tolg, returnNuisance)` and `nuisance_aiptw_c` match `_x21_src/drtmle-538a3a2.../R/drtmle.R:215-235,
   832, 883`. The tmle3 calls could not be checked against a tracked copy of `tmle3_Update.R`.
+
+---
+
+## Disposition (remediation, cleverly-tmle 1f045e58, merged to af65b2b6 / 8644f7ff / ec1a2996)
+
+| finding | disposition | where |
+| --- | --- | --- |
+| F1 blocker | fixed: `(reduced)` judged by the reduction record's new `rule_ratio` (equation (10)'s columns), `(strata)` by the nested fluctuation's ratio, `D*_Q`/`D*_Y` diagnostic under a rule (identity rows kept); mechanism rows keep the default bar; the closing record judges equation (10) by the same ratio | `validation/score.py`, `estimators/targeting.py`; `TestRuleGovernedRows`, `TestEveryPointGroupReports` (asserts `check.passed`), mutation controls |
+| F2 major | fixed: columns mapped by name; stratified rows summed over stratum blocks (weights verified exact against each curve mean at 1e-10); `nan` with reasons for DRTMLE, draws, IPSI, MSM, shift/policy/regime/ratio | `_column_weights`, `_rule_bound_se`, `point-treatment-tmle.md`; `TestTheRuleBound` |
+| F3 minor | fixed: outcome record stores the stacked ratio; reduction record stores the drift part; audit pins agreement | `_solve_missing_outcome_reduction`, `missing_problems` |
+| F4 minor | docs option (deviation): a forced first step moved the DRTMLE closing pass off equation (10) at a met pair; docs now say the Newton path steps first and the bounded and one-step walks test first | `point-treatment-tmle.md`, fixtures README, new step-bound test |
+| F5 minor | fixed: "fitted but not scored" for lasso/learners | `ctmle.py`, `collaborative-tmle.md`, `test_patience.py` |
+| F6 minor | fixed: alternative names `survival_model='iterated_mean'` with `targeting='iterative'`; X33 kept | `hazard.py`, `scope-and-refusals.md`, `test_hazard_x22_refusal.py` |
+| N1-N3 | fixed | docs, `_stacked` docstring |
+| N4, N5 | recorded in X22-progress.md; N5 second bullet accepted (design-level record) | X22-progress.md |
+
+Gate exit codes are in X22-progress.md, section "Review remediation".
