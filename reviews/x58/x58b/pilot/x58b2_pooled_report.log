@@ -1,0 +1,175 @@
+pooled with /home/claude/x58b2_step2_parts: independent seeds, replicates offset
+rows 1367400; failed replicates 0
+replicates kept: {'binary_population': 14600, 'composition': 22600, 'three_arm': 34200, 'three_arm_crossfit': 22600, 'three_arm_generated_design': 16600, 'three_arm_null': 6600, 'three_arm_shared': 19000, 'weighted': 22600, 'weighted_crossfit': 16600} 
+lost: {}
+seconds per replicate: {'binary_population': 0.055, 'composition': 0.123, 'three_arm': 0.101, 'three_arm_crossfit': 0.131, 'three_arm_generated_design': 0.168, 'three_arm_null': 0.029, 'three_arm_shared': 0.035, 'weighted': 0.026, 'weighted_crossfit': 0.082}
+declared-run CPU-h at these times: 3.33
+                                                                                            group      role      R  ratio     lo     hi  cover    bias reject
+binary_population__ey_obs__corrected                                            binary_population  positive  14600 0.9872 0.9723 1.0021 0.9458 -0.0029 0.0542
+binary_population__paf__corrected                                               binary_population  positive  14600 1.0053 0.9901 1.0205 0.9516 -0.0051 0.0484
+binary_population__par__corrected                                               binary_population  positive  14600 1.0042 0.9891 1.0194 0.9514 -0.0053 0.0486
+binary_population__par__shipped_curve__shrunken_se_control                      binary_population   control  14600 0.7710 0.7593 0.7826 0.8680 -0.0053 0.1320
+composition__ate_0_vs_1__corrected                                                    composition  positive  22600 1.0131 1.0008 1.0254 0.9512 -0.0493 0.0488
+composition__ate_2_vs_1__corrected                                                    composition  positive  22600 1.0081 0.9959 1.0204 0.9498  0.0172 0.0502
+composition__ey_0__corrected                                                          composition  positive  22600 1.0143 1.0019 1.0266 0.9517 -0.0401 0.0483
+composition__ey_1__corrected                                                          composition  positive  22600 1.0092 0.9970 1.0215 0.9507  0.0293 0.0493
+composition__ey_2__corrected                                                          composition  positive  22600 1.0077 0.9954 1.0199 0.9453  0.0438 0.0547
+three_arm__ate_0_vs_1__corrected                                                        three_arm  positive  34200 0.9966 0.9868 1.0065 0.9480  0.0103 0.0520
+three_arm__ate_2_vs_1__corrected                                                        three_arm  positive  34200 0.9922 0.9824 1.0020 0.9467 -0.0001 0.0533
+three_arm__ey_0__corrected                                                              three_arm  positive  34200 1.0004 0.9906 1.0103 0.9494  0.0080 0.0506
+three_arm__ey_1__corrected                                                              three_arm  positive  34200 0.9937 0.9839 1.0035 0.9462 -0.0067 0.0538
+three_arm__ey_1__shipped_curve__shrunken_se_control                                     three_arm   control  34200 0.7772 0.7695 0.7848 0.8702 -0.0067 0.1298
+three_arm__ey_2__corrected                                                              three_arm  positive  34200 0.9948 0.9850 1.0047 0.9460 -0.0067 0.0540
+three_arm__ey_obs__corrected                                                            three_arm  positive  34200 0.9986 0.9888 1.0084 0.9472 -0.0104 0.0528
+three_arm__log_or_0_vs_1__corrected                                                     three_arm  positive  34200 0.9968 0.9870 1.0066 0.9490  0.0047 0.0510
+three_arm__log_or_2_vs_1__corrected                                                     three_arm  positive  34200 0.9922 0.9824 1.0020 0.9478  0.0063 0.0522
+three_arm__log_rr_0_vs_1__corrected                                                     three_arm  positive  34200 0.9972 0.9873 1.0070 0.9501  0.0067 0.0499
+three_arm__log_rr_2_vs_1__corrected                                                     three_arm  positive  34200 0.9918 0.9820 1.0015 0.9474  0.0054 0.0526
+three_arm__paf_1__corrected                                                             three_arm  positive  34200 0.9927 0.9829 1.0025 0.9471  0.0012 0.0529
+three_arm__par_1__corrected                                                             three_arm  positive  34200 0.9929 0.9831 1.0027 0.9466  0.0018 0.0534
+three_arm_active__estimated__ate_1_vs_0                                three_arm_generated_design  positive  16600 1.0134 0.9990 1.0277 0.9516  0.0676 0.0484
+three_arm_active__estimated__ate_2_vs_0                                three_arm_generated_design  positive  16600 1.0203 1.0058 1.0347 0.9530  0.0578 0.0470
+three_arm_active__oracle_design__ate_1_vs_0                            three_arm_generated_design  positive  16600 1.0267 1.0121 1.0412 0.9555 -0.0083 0.0445
+three_arm_active__oracle_design__ate_2_vs_0                            three_arm_generated_design  positive  16600 1.0313 1.0167 1.0459 0.9536 -0.0068 0.0464
+three_arm_crossfit__ate_1_vs_0__corrected                                      three_arm_crossfit  positive  22600 1.0180 1.0056 1.0303 0.9550  0.0584 0.0450
+three_arm_crossfit__ate_2_vs_0__corrected                                      three_arm_crossfit  positive  22600 1.0072 0.9950 1.0194 0.9503  0.0505 0.0497
+three_arm_crossfit__ey_0__corrected                                            three_arm_crossfit  positive  22600 1.0137 1.0014 1.0260 0.9530 -0.0338 0.0470
+three_arm_crossfit__ey_1__corrected                                            three_arm_crossfit  positive  22600 1.0119 0.9996 1.0242 0.9504  0.0480 0.0496
+three_arm_crossfit__ey_1__shipped_curve__shrunken_se_control                   three_arm_crossfit   control  22600 0.7979 0.7882 0.8076 0.8781  0.0480 0.1219
+three_arm_crossfit__ey_2__corrected                                            three_arm_crossfit  positive  22600 1.0071 0.9948 1.0193 0.9482  0.0380 0.0518
+three_arm_shared__ate_0_vs_1__corrected                                          three_arm_shared  positive  19000 0.9936 0.9804 1.0067 0.9482 -0.0039 0.0518
+three_arm_shared__ate_0_vs_1__cross_term_dropped__inflated_se_control            three_arm_shared   control  19000 1.1555 1.1403 1.1708 0.9761 -0.0039 0.0239
+three_arm_shared__ate_2_vs_1__corrected                                          three_arm_shared  positive  19000 0.9910 0.9779 1.0042 0.9468 -0.0046 0.0532
+three_arm_shared__ey_0__corrected                                                three_arm_shared  positive  19000 0.9964 0.9833 1.0096 0.9495  0.0028 0.0505
+three_arm_shared__ey_1__corrected                                                three_arm_shared  positive  19000 0.9894 0.9763 1.0025 0.9463  0.0071 0.0537
+three_arm_shared__ey_2__corrected                                                three_arm_shared  positive  19000 0.9929 0.9797 1.0060 0.9482  0.0016 0.0518
+weighted__ate__corrected                                                                 weighted  positive  22600 0.9929 0.9809 1.0049 0.9466 -0.0010 0.0534
+weighted__ey0__corrected                                                                 weighted  positive  22600 0.9909 0.9789 1.0029 0.9458  0.0028 0.0542
+weighted__ey0__shipped_curve__shrunken_se_control                                        weighted   control  22600 0.8129 0.8031 0.8228 0.8875  0.0028 0.1125
+weighted__ey1__corrected                                                                 weighted  positive  22600 0.9902 0.9782 1.0022 0.9455  0.0017 0.0545
+weighted__ey_obs__corrected                                                              weighted  positive  22600 0.9975 0.9854 1.0096 0.9481  0.0099 0.0519
+weighted__log_or__corrected                                                              weighted  positive  22600 0.9928 0.9808 1.0048 0.9469  0.0062 0.0531
+weighted__log_rr__corrected                                                              weighted  positive  22600 0.9928 0.9808 1.0049 0.9474  0.0090 0.0526
+weighted__paf__corrected                                                                 weighted  positive  22600 0.9950 0.9829 1.0070 0.9476  0.0034 0.0524
+weighted__par__corrected                                                                 weighted  positive  22600 0.9954 0.9834 1.0075 0.9479  0.0034 0.0521
+weighted_crossfit__ate__corrected                                               weighted_crossfit  positive  16600 1.0003 0.9862 1.0145 0.9490  0.0157 0.0510
+weighted_crossfit__ey0__corrected                                               weighted_crossfit  positive  16600 0.9976 0.9835 1.0118 0.9475 -0.0169 0.0525
+weighted_crossfit__ey1__corrected                                               weighted_crossfit  positive  16600 0.9984 0.9843 1.0126 0.9482  0.0044 0.0518
+
+joint coverage (R, coverage):
+  binary_population__pointwise_joint_control                     control   R  14600 joint coverage 0.8377
+  binary_population__shipped_curve_band_control                  control   R  14600 joint coverage 0.8704
+  binary_population__simultaneous_band                           positive  R  14600 joint coverage 0.9474
+  three_arm__pointwise_joint_control                             control   R  34200 joint coverage 0.8185
+  three_arm__shipped_curve_band_control                          control   R  34200 joint coverage 0.8525
+  three_arm__simultaneous_band                                   positive  R  34200 joint coverage 0.9433
+  three_arm_crossfit__simultaneous_band                          positive  R  22600 joint coverage 0.9487
+  three_arm_null__ate_0_vs_1: rejection rate 0.0533 over 6600
+  three_arm_null__ate_2_vs_1: rejection rate 0.0574 over 6600
+  control three_arm__ey_1__shipped_curve__shrunken_se_control: ratio 0.7772 [0.7695, 0.7848] declared side below
+  control three_arm_shared__ate_0_vs_1__cross_term_dropped__inflated_se_control: ratio 1.1555 [1.1403, 1.1708] declared side above
+  control binary_population__par__shipped_curve__shrunken_se_control: ratio 0.7710 [0.7593, 0.7826] declared side below
+  control three_arm_crossfit__ey_1__shipped_curve__shrunken_se_control: ratio 0.7979 [0.7882, 0.8076] declared side below
+  control weighted__ey0__shipped_curve__shrunken_se_control: ratio 0.8129 [0.8031, 0.8228] declared side below
+
+pooled tau80 over 45 positive rows: 0.0106
+  group-only tau80 three_arm: 0.0000 over 12 rows
+  group-only tau80 three_arm_shared: 0.0000 over 5 rows
+  group-only tau80 binary_population: 0.0207 over 3 rows
+  group-only tau80 three_arm_crossfit: 0.0054 over 5 rows
+  group-only tau80 three_arm_generated_design: 0.0123 over 4 rows
+  group-only tau80 weighted: 0.0000 over 8 rows
+  group-only tau80 weighted_crossfit: 0.0000 over 3 rows
+  group-only tau80 composition: 0.0000 over 5 rows
+BUDGET three_arm                    study-pooled tau:  10400  pass 0.99755  near [(9600, 0.99655), (10000, 0.99711), (10400, 0.99755), (10800, 0.99792), (11200, 0.99821)]
+      parts below 0.9999: {}
+BUDGET three_arm_shared             study-pooled tau:  10400  pass 0.99745  near [(9600, 0.99657), (10000, 0.99705), (10400, 0.99745), (10800, 0.99778), (11200, 0.99805)]
+      parts below 0.9999: {}
+BUDGET binary_population            study-pooled tau:  11200  pass 0.99738  near [(10400, 0.99675), (10800, 0.9971), (11200, 0.99738), (11600, 0.99763), (12000, 0.99784)]
+      parts below 0.9999: {}
+BUDGET three_arm_crossfit           study-pooled tau:  18800  pass 0.99735  near [(18000, 0.99703), (18400, 0.99719), (18800, 0.99735), (19200, 0.99749), (19600, 0.99761)]
+      parts below 0.9999: {}
+BUDGET three_arm_generated_design   study-pooled tau:     -1  pass nan  near []
+BUDGET weighted                     study-pooled tau:  10800  pass 0.99752  near [(10000, 0.99671), (10400, 0.99715), (10800, 0.99752), (11200, 0.99783), (11600, 0.99808)]
+      parts below 0.9999: {}
+BUDGET weighted_crossfit            study-pooled tau:   7600  pass 0.99767  near [(6800, 0.99623), (7200, 0.99706), (7600, 0.99767), (8000, 0.99813), (8400, 0.99849)]
+      parts below 0.9999: {}
+BUDGET composition                  study-pooled tau:  15600  pass 0.99750  near [(14800, 0.99707), (15200, 0.9973), (15600, 0.9975), (16000, 0.99768), (16400, 0.99785)]
+      parts below 0.9999: {}
+CURVE three_arm_generated_design (budget, pass): [(400, 0.0), (800, 0.0), (1200, 0.0098), (1600, 0.0499), (2000, 0.1122), (2400, 0.1853), (2800, 0.2615), (3200, 0.3357), (3600, 0.4048), (4000, 0.4675), (4400, 0.5233), (4800, 0.5725), (5200, 0.6157), (5600, 0.6534), (6000, 0.6864), (6400, 0.7153), (6800, 0.7407), (7200, 0.7629), (7600, 0.7826), (8000, 0.7999), (9200, 0.8413), (11200, 0.8863), (13200, 0.9142), (15200, 0.9326), (17200, 0.9453), (19200, 0.9544), (21200, 0.9613), (23200, 0.9665), (25200, 0.9706), (27200, 0.9738), (29200, 0.9765), (31200, 0.9787), (33200, 0.9805), (35200, 0.9821), (37200, 0.9834), (39200, 0.9846), (41200, 0.9856), (43200, 0.9864), (45200, 0.9872), (47200, 0.9879), (49200, 0.9885), (51200, 0.989), (53200, 0.9895), (55200, 0.99), (57200, 0.9904), (59200, 0.9907), (61200, 0.9911), (63200, 0.9914), (65200, 0.9917), (67200, 0.9919), (69200, 0.9922), (71200, 0.9924), (73200, 0.9926), (75200, 0.9928), (77200, 0.993), (79200, 0.9931), (80000, 0.9932)]
+BEST three_arm_generated_design: budget 80000 pass 0.99321
+SENSITIVITY group-only tau three_arm                    tau 0.0000 budget 5200
+SENSITIVITY group-only tau three_arm_shared             tau 0.0000 budget 5200
+SENSITIVITY group-only tau binary_population            tau 0.0207 budget None
+SENSITIVITY group-only tau three_arm_crossfit           tau 0.0054 budget 8400
+SENSITIVITY group-only tau three_arm_generated_design   tau 0.0123 budget None
+SENSITIVITY group-only tau weighted                     tau 0.0000 budget 5200
+SENSITIVITY group-only tau weighted_crossfit            tau 0.0000 budget 4400
+SENSITIVITY group-only tau composition                  tau 0.0000 budget 6000
+
+per-unit target 0.99730 (G = 19)
+three_arm                                                      R  29200 pass probability 0.99996
+      parts below 0.9999: {}
+three_arm_shared                                               R  14000 pass probability 0.99911
+      parts below 0.9999: {}
+binary_population                                              R   9600 pass probability 0.99586  BELOW TARGET
+      parts below 0.9999: {}
+three_arm_crossfit                                             R  17600 pass probability 0.99685  BELOW TARGET
+      parts below 0.9999: {}
+three_arm_generated_design                                     R  11600 pass probability 0.89295  BELOW TARGET
+      parts below 0.9999: {}
+weighted                                                       R  17600 pass probability 0.99948
+      parts below 0.9999: {}
+weighted_crossfit                                              R  11600 pass probability 0.99961
+      parts below 0.9999: {}
+composition                                                    R  17600 pass probability 0.99825
+      parts below 0.9999: {}
+  negative control three_arm__ey_1__shipped_curve__shrunken_se_control: R 29200, ratio 0.7772 (side below), red probability 1.000000
+  negative control three_arm__pointwise_joint_control: R 29200, joint coverage 0.8185 (side below), red probability 1.000000
+  negative control three_arm__shipped_curve_band_control: R 29200, joint coverage 0.8525 (side below), red probability 1.000000
+  negative control three_arm_shared__ate_0_vs_1__cross_term_dropped__inflated_se_control: R 14000, ratio 1.1555 (side above), red probability 1.000000
+  negative control binary_population__par__shipped_curve__shrunken_se_control: R 9600, ratio 0.7710 (side below), red probability 1.000000
+  negative control binary_population__pointwise_joint_control: R 9600, joint coverage 0.8377 (side below), red probability 1.000000
+  negative control binary_population__shipped_curve_band_control: R 9600, joint coverage 0.8704 (side below), red probability 1.000000
+  negative control three_arm_crossfit__ey_1__shipped_curve__shrunken_se_control: R 17600, ratio 0.7979 (side below), red probability 1.000000
+  negative control weighted__ey0__shipped_curve__shrunken_se_control: R 17600, ratio 0.8129 (side below), red probability 1.000000
+  type I at pilot rates [0.0533, 0.0574]: pass probability 0.999935 (at most 129 of 1600)
+  type I at 0.055 [0.055, 0.055]: pass probability 0.999982 (at most 129 of 1600)
+  type I at pilot rates, FAILURE_BOUND lost as rejections [0.0533, 0.0574]: pass probability 0.990021 (at most 113 of 1584)
+
+primary phase: 17600 rows, failed replicates 0
+        scenario    estimand  replicates  coverage  coverage_ci_lower  se_ratio  se_ratio_ci_lower  se_ratio_ci_upper  standardized_bias  bias_equivalent  coverage_valid  se_calibrated  passed
+   binary_active         paf        1600    0.9475             0.9314    0.9959             0.9469             1.0393             0.0281             True            True           True    True
+   binary_active         par        1600    0.9500             0.9343    0.9986             0.9495             1.0461             0.0266             True            True           True    True
+three_arm_active ate[1 vs 0]        1600    0.9563             0.9413    1.0244             0.9834             1.0685             0.0263             True            True           True    True
+three_arm_active ate[2 vs 0]        1600    0.9550             0.9399    0.9989             0.9560             1.0419             0.0177             True            True           True    True
+three_arm_active       ey[0]        1600    0.9450             0.9286    0.9894             0.9497             1.0369            -0.0070             True            True           True    True
+three_arm_active       ey[1]        1600    0.9444             0.9279    1.0127             0.9700             1.0649             0.0287             True            True           True    True
+three_arm_active       ey[2]        1600    0.9475             0.9314    1.0100             0.9688             1.0548             0.0178             True            True           True    True
+three_arm_active  or[1 vs 0]        1600    0.9556             0.9406    1.0242             0.9868             1.0687             0.0321             True            True           True    True
+three_arm_active  or[2 vs 0]        1600    0.9550             0.9399    0.9988             0.9590             1.0437             0.0299             True            True           True    True
+three_arm_active  rr[1 vs 0]        1600    0.9531             0.9378    1.0221             0.9793             1.0666             0.0298             True            True           True    True
+three_arm_active  rr[2 vs 0]        1600    0.9519             0.9364    0.9960             0.9588             1.0439             0.0256             True            True           True    True
+primary phase read in full at 1600 per law: all rows pass = True
+primary phase bootstrap pass probability over 200 resamples: 1.0000
+
+units 19 (G = 19); study-wise pass probability 0.8832
+  three_arm                                                                0.99996
+  three_arm_shared                                                         0.99911
+  binary_population                                                        0.99586  BELOW TARGET
+  three_arm_crossfit                                                       0.99685  BELOW TARGET
+  three_arm_generated_design                                               0.89295  BELOW TARGET
+  weighted                                                                 0.99948
+  weighted_crossfit                                                        0.99961
+  composition                                                              0.99825
+  three_arm__ey_1__shipped_curve__shrunken_se_control                      1.00000
+  three_arm__pointwise_joint_control                                       1.00000
+  three_arm__shipped_curve_band_control                                    1.00000
+  three_arm_shared__ate_0_vs_1__cross_term_dropped__inflated_se_control    1.00000
+  binary_population__par__shipped_curve__shrunken_se_control               1.00000
+  binary_population__pointwise_joint_control                               1.00000
+  binary_population__shipped_curve_band_control                            1.00000
+  three_arm_crossfit__ey_1__shipped_curve__shrunken_se_control             1.00000
+  weighted__ey0__shipped_curve__shrunken_se_control                        1.00000
+  three_arm_null                                                           0.99994
+  primary_phase                                                            1.00000
