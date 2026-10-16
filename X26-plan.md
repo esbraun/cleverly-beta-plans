@@ -758,3 +758,17 @@ n = 4000 at reduced R for the cross-fitted and unbalanced cells. Pilot on a disj
 about 400 replicates per cell, gates: |corrected bias| <= 0.25 SD in every $\nu^2$ cell, the
 predicted SE ratio inside the band, the guard firing rate below the failure bound. If a gate
 fails, stop and report: restore the rev 3.2 `cross_fit` refusal, or label cross-fitted fits.
+
+### 9.10 Rev 4.2: the corrected diagnostic and Eric's decision (2026-10-16 04:22 UTC)
+
+The 9.6 stop rule fired on the $\nu^2$ SE ratio (cleverly-tmle 6c38d71f,
+`tests/diagnostics/x26_crossfit_bias/`): corrected $\nu^2$ bias is at most 0.072 SD in every cell,
+but its SE ratio at n = 1000 is 0.73-0.75 cross-fitted and 0.90-0.92 in sample (0.95-0.98 at
+n = 4000). The corrected bound limits cover 0.947-0.959 with SE ratios 0.986-1.019 in every cell.
+No accessor publishes a $\nu^2$ interval. Refusals at n = 1000 cross-fitted, of 2,000 draws x 3
+parameters: `corrected_nonpositive` 22, `correction_unstable` 7, `truncation_active` 2.
+
+Eric chose (card) "Ship, bounds judged": keep the correction; the study's claim cells are the
+bound limits (lower and upper, with their controls); the $\nu^2$ rows are published as measured
+diagnostics with the n = 1000 shortfall stated. Study failure accounting must be per parameter,
+so a refusal of one parameter does not void the others' cells.
