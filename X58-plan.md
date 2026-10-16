@@ -1364,6 +1364,14 @@ at `K = 4`, or repeats with weights, matches no row and shows its interval label
 `stack_failure_plugin` declares `code=INVALID_DECLARATION` and `interval="withheld"`
 (RM42b-plan section 9).
 
+**X58b1 as implemented (2026-10-16).** The key holds neither `n_folds` nor `repeats`, so a row
+alone cannot separate the studied counts. `CTMLE._resolve_estimands_for_data` adds one group-A
+`INFERENCE_GAP` condition (roadmap X58) for an admitted cross-fitted fit at `n_folds != 5`, and
+one for `repeats` outside `{1, 3}`. Such a fit matches `C11.stacked` or `C11.repeated` and reports
+its interval labelled `experimental`, with the condition as the reason. The rows follow X58a's
+form (no `learners`, kinds `point` and `wald`, engine `parametric_stack`): `C11.stacked`
+(P1, P2) and `C11.repeated` (P1).
+
 ### 13.8 PR split
 
 Two PRs, (c) first, both on the m3/m4 hotfix and after RM42b (13.10):
