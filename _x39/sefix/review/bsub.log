@@ -1,0 +1,6 @@
+99 bca cov [0.9383 0.9467 0.9533] mean width [0.09559 0.15127 0.18006] supt 0.9483 crit mean/sd 2.69 0.376
+199 bca cov [0.9433 0.9533 0.95  ] mean width [0.09229 0.14627 0.17271] supt 0.9533 crit mean/sd 2.653 0.327
+399 bca cov [0.9433 0.9517 0.95  ] mean width [0.0898  0.14228 0.16792] supt 0.9567 crit mean/sd 2.647 0.316
+ey_regimen[low] 199-only 3 399-only 3
+ey_regimen[switch] 199-only 7 399-only 6
+ate_regimen[switch vs low] 199-only 5 399-only 5
