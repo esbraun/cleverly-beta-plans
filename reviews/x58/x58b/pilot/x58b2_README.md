@@ -42,3 +42,31 @@ The generated-design pair carries the weakest margin.
   (1,200 gives 0.93764). The module comment, `budget_rule` and the design test state the corrected figures.
 - Tau pooling: the review asked for pooling over the arms of each group, the plan and X58b1 pool over
   the study. The study-wise value was used. Group-only values are printed in the step 2 report.
+
+## Budget revision from the pooled pilot (coordinator decision: never trade quality for study cost)
+
+Input: step 2 (seed 9_258_000_058, 5,000 per group) and step 4 (seed 9_558_000_058, declared sizes)
+pooled, 1,367,400 rows, no failed replicate (`x58b2_pooled_report.log`, `x58b2_pooled_declared_report.log`;
+common random numbers across budgets). Pooled `tau_80` = 0.0106.
+
+| group | before | after | predicted pass at the new budget |
+| --- | --- | --- | --- |
+| `binary_population` | 9,600 | 11,200 | 0.99738 |
+| `three_arm_crossfit` | 17,600 | 18,800 | 0.99735 |
+| `three_arm_generated_design` | 11,600 | 80,000 | 0.99321 (below 0.99730) |
+| `composition` | 17,600 | 17,600 | 0.99825 |
+| other groups | unchanged | unchanged | 0.99911 to 0.99996 |
+
+The pooled rule alone would allow smaller budgets for the groups above target (for example
+`three_arm` 10,400); they are not lowered. Study-wise predicted pass probability: 0.9844 over 19 units
+(type I 0.99994, primary 1.0000, controls 1.000). Declared run: 201,600 + 3,200 replicates, about 6.6 CPU-h.
+
+The generated-design pair plateaus: 0.9932 at 80,000, 0.9314 at 15,000, 0.9714 at 25,000, rising
+about 0.0002 per 2,000 at the end. The pooled `tau_80` (0.0106) is applied to four rows whose ratios
+sit at 1.013, 1.020 (estimated arm) and 1.027, 1.031 (oracle design), so the chance that a drawn
+true ratio passes 1.07 stays near 0.7% whatever R is. The oracle ratio is reproducible, not noise: the
+two independent seeds read 1.028/1.022 (step 2) and 1.026/1.036 (step 4), with coverage 0.952 to 0.958 and
+rejection 0.042 to 0.048. The oracle fit pins `Qbar_0` and keeps the shipped curve, which has no
+generated-design term to omit there, so the mild over-statement of the SE by about 3% is the shipped
+curve's cross-fitted finite-sample conservativeness at about 400 training rows per arm (the stacked
+cross-fitted rows read 1.01 to 1.03 too). All rows lie inside the band.
