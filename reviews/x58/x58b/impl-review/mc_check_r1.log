@@ -1,0 +1,7 @@
+truth keys {'ey0': 0.4407043508567493, 'ey1': 0.5592956491432507, 'ate': 0.11859129828650139, 'rr': 1.2690949114887442, 'or': 1.6106018943666234, 'ey_obs': 0.4999999999999999, 'par': 0.059295649143250584, 'paf': 0.11859129828650117}
+R=200 repeats=1 statuses={'influence_curve'}
+mean psi 0.11866  empirical SD 0.02915
+mean stacked SE 0.02905  ratio 0.997  (rms SE ratio 0.997)
+mean shipped SE 0.02465  ratio 0.846
+MC s.e. of SD ratio ~ 0.050
+truth ate 0.11859  bias 0.00007  coverage stacked 0.955  shipped 0.895
