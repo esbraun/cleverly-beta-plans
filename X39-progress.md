@@ -218,3 +218,29 @@ sparse-influence warning block and main's `_finish`).
 - Plan rev 4.3 in `X39-plan.md`; rev 4.2 kept at `_x39/X39-plan-rev4.2.md`.
 - Open: MSM rows ungated (n = 48,000); `__bca` suffix and `sparse_warning` outside the shared
   schema; resample rates from one draw per scenario.
+
+## Rev 4.4: bootstrap scope, B = 199, S1 band and MSM n (2026-10-16)
+
+Branch `claude/project-thread-qy2g99` of cleverly-tmle, commits `1d73e5c6`, `e8583b92`, `a83b143a`.
+Owner decisions: "validate the bootstrap where the wald fails and use b=199." (04:28Z) and
+"ship it as experimental and then wait for the study for a transition." (04:31Z).
+
+- B_GATE = 199 in truth rows, primary phase, pilots, cost model, docstrings and claims.
+- `interval_of`: a row gates Wald where n >= 2 n_kappa, otherwise BCa (single fold only). Gated rows
+  114 (Wald 74 with the 2 MSM coefficients, BCa 40), against 176. All 23 bootstrapped scenarios keep
+  at least one BCa-gated row (test `test_bca_gates_exactly_where_the_wald_row_does_not`).
+- Band: S1 gates the Rademacher band (`Arm.read == "band"`, no bootstrap, no `ic_band` cell). S2 gates
+  the sup-t band at B = 199 (`read == "boot_band"`) and reports `k5__ic_band`. `BOOT_BAND_STUDIES =
+  ("S2",)`; `band_boot` has 32 parts.
+- MSM: `binary_k5_msm` n = 96,000. Seeds are independent of n, so no primary seed moves. The pinned
+  `truth` stream keeps 48,000 (`LEGACY_TRUTH_N`); the appended `truth_msm` family reads 96,000. `read_truth`
+  skips streams not at the scenario's declared n.
+- Schema: not allowed. `validate_replicates` requires the exact `REPLICATE_COLUMNS` tuple, so
+  `sparse_warning` and `n_failed` stay in the pilot rows and in-memory rows. Reported, not changed.
+- Support: the 17 prepared rows stay in `tests/studies/long_horizon_support.py`; none enters
+  `_support_rows.py` (ship experimental, follow-up PR after the studies). S1 K = 5 licenses `band`, S2
+  K = 5 licenses `bootstrap_band`; the post-run gates skip while the studies are unregistered.
+- Pilot list: 4,957 parts, 550.7 CPU-h (rev 4.3: 4,985, 851.0). New families: truth_boot 92 parts 92.3,
+  band_boot 32 parts 138.7, f2_c1 1,376 parts 133.6, truth_msm 4 parts 0.5, lawscan 4 parts 0.1.
+- Budget at primary R = 1,200: about 1,396 CPU-h (rev 4.3: about 2,204 recomputed). Primary R = 3,000: 1,841.
+- Plan rev 4.4 in `X39-plan.md`; rev 4.3 kept at `_x39/X39-plan-rev4.3.md`.

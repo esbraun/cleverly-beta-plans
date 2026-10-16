@@ -1,4 +1,4 @@
-# X39 plan: longitudinal evidence over three to five decisions (rev 4.3)
+# X39 plan: longitudinal evidence over three to five decisions (rev 4.4)
 
 Row: roadmap B1, X39 in `docs/roadmap.md` (`docs/roadmap.md:652-670` at cleverly-tmle `bb7a0ce`).
 Owner: cloud session qy2g99, branch `claude/project-thread-qy2g99` in both repos. Rev 1 to rev 3.1
@@ -23,6 +23,12 @@ support-row decisions below. It changes one family-wide rule (the Wald n rule of
 amends the sentence of section 5.3 that forbade it. It moves no law, margin or floor. Rev 4.2 is
 kept byte for byte at `_x39/X39-plan-rev4.2.md`.
 
+Rev 4.4 written 2026-10-16 under the owner's two decisions of that day (04:28Z and 04:31Z), quoted
+in "Change log (rev 4.4)" below. It fixes B at 199, restricts the gated BCa interval to the rows
+where the Wald interval is not gated, gives S1 its Rademacher band again, gates the S2 bootstrap
+band, raises the MSM scenario to n = 96,000, and ships the code PR with every X39 support row
+experimental. Rev 4.3 is kept byte for byte at `_x39/X39-plan-rev4.3.md`.
+
 The row is evidence. It registers three studies over 3, 4 and 5 decision nodes, for `LTMLE` and
 `SDR`, with censoring and support loss that grows over time. The evidence is property evidence:
 exact-law witnesses, property cells and primary truth rows, with no comparator. It changes `src/`
@@ -30,7 +36,98 @@ only where a study or a witness exposes a defect (section 3.1 found none by prob
 later is fixed in this row, and the affected study is regenerated in the same PR. It changes one
 piece of shared harness: a per-scenario n in the primary driver (Q10(a), section 5.4).
 
+## Change log (rev 4.4)
+
+Code: cleverly-tmle `claude/project-thread-qy2g99`, commits `1d73e5c6`, `e8583b92`, `a83b143a`.
+
+**Decisions quoted.**
+- Owner, 2026-10-16 04:28Z: "validate the bootstrap where the wald fails and use b=199."
+- Owner, 2026-10-16 04:31Z: "ship it as experimental and then wait for the study for a transition."
+
+**Ship experimental, transition by follow-up PR after the studies.** The X39 code PR merges
+before any study runs. It adds no X39 `SupportRow` to `_support_rows.py`. The 17 prepared rows
+stay in `tests/studies/long_horizon_support.py`, so every X39 cell and every bootstrap kind
+stays `experimental` in the package. The three studies stay unregistered and commit no summaries.
+The post-run gate tests skip with the reason "the declared run is pending". The registration
+test (`test_the_rows_move_into_the_package_once_the_studies_register`) fails the day the three
+studies register while the prepared module still exists, so it guards the follow-up PR. The
+follow-up PR runs the declared studies, moves the rows and cases, and deletes the prepared module.
+
+| decision | change | section |
+| --- | --- | --- |
+| **B = 199** | `B_GATE = 199` for the truth rows, the primary phase, the `truth_boot` and `band_boot` pilots, the cost model and the claims. The claims name B = 199. B = 399 appears below only in the rev 4.3 text that this log supersedes. | 5.4, 5.6 |
+| **BCa where the Wald fails** | A single-fold row gates BCa only where its scenario n is below $2 n_\kappa$ of the row (`interval_of`). Where $n \ge 2 n_\kappa$ the Wald row gates and the `__bca` row reports. Every bootstrapped scenario holds at least one row below $2 n_\kappa$, so all 23 keep fitting with the bootstrap. Gated rows: 114 (Wald 74, BCa 40) against 176. | 5.4, 5.6 |
+| **S1 band** | S1 gates the Wald-curve Rademacher multiplier band of the influence curves. Its rev 4.2 pilot passed at joint coverage 0.9425, R = 4,000. S1 has no bootstrap band: no `band_boot` stream and no bootstrap fit set. | 5.2, 5.6 |
+| **S2 band** | S2 gates the studentized bootstrap sup-t band at B = 199 (`k5__simultaneous_band`). Its Rademacher band stays the reporting row `k5__ic_band`. | 5.2, 5.6 |
+| **MSM** (open item 1 of rev 4.3) | `binary_k5_msm` runs at n = 96,000 = `round_n(2 n_\kappa)` (intercept 94,226, duration 50,908), so both Wald coefficients gate. The primary seed layout does not move: `replicate_seed` depends on the scenario name and index, not on n. The pinned `truth` stream of the scenario keeps n = 48,000 and a `truth_msm` stream at 96,000 is appended. `read_truth` skips a stream whose n differs from the scenario's declared n. | 5.4 |
+| **Schema** (open item 2) | The shared replicate schema does not allow optional columns: `validate_replicates` requires `tuple(rows.columns) == REPLICATE_COLUMNS` for every registered study. `sparse_warning` and `n_failed` stay in the pilot rows and the in-memory rows of the primary phase. They do not enter `results.csv`. Widening the check moves the validation of every committed study, so it needs a shared-harness change of its own. | 5.4 |
+| support rows | The S1 `binary_k5` row licenses `band`. The S2 `categorical_k5` row licenses `bootstrap_band`. `bootstrap_bca` is licensed only on the rows with a gated BCa cell. Elsewhere BCa stays experimental. The MSM row licenses `wald` on both coefficients. | 6 |
+| pilots | Parts 3,449 onward change: `truth_boot` (92 parts) keeps S3 first and the stop rule; `band_boot` falls to 32 parts (S2 only); `f2_c1` is unchanged; `truth_msm` adds 4 parts. The first 3,449 idents, order and seeds are unchanged (digest test). | 5.3 |
+
+**Pilots and gates.** `truth_boot` runs the BCa fit on every bootstrapped scenario. Its reading
+counts only the gated rows, so a Wald-gated row sets R through its Wald coverage and a
+BCa-gated row through its BCa coverage. The S3 stop rule is unchanged.
+
+**Budget (rev 4.4).** Cloud CPU-h, from `python -m tests.long_horizon_pilots list` and the cost
+model (`CLOUD_FACTOR` 2.9, resample rates of rev 4.3).
+
+| item | rev 4.3 | rev 4.4 |
+| --- | ---: | ---: |
+| pilots, rev 4.1 and 4.2 (3,449 parts) | 185.6 | 185.6 |
+| `truth_boot` (92 parts) | 170.6 | 92.3 |
+| `band_boot` | 361.2 (64 parts) | 138.7 (32 parts, S2) |
+| `f2_c1` (1,376 parts) | 133.6 | 133.6 |
+| `truth_msm` (4 parts) | none | 0.5 |
+| factor-2 scans (4 parts) | 0.0 | 0.0 |
+| **pilots, total** | **851.0 (4,985 parts)** | **550.7 (4,957 parts)** |
+| primary, R = 1,200 | 531.8 | 296.9 |
+| calibration property cells, R = 6,000 | 255.2 | 255.2 |
+| band property cells, R = 4,000 (S1 Wald-curve, S2 bootstrap) | 452.0 (S1 and S2 bootstrap) | 179.3 (5.9 and 173.4) |
+| other property cells, provisional R | 113.7 | 113.7 |
+| **properties, total** | **820.9** | **548.2** |
+| **total, primary R = 1,200** | **about 2,204** | **about 1,396** |
+| primary at R = 3,000 | 1,329.5 | 742.3 |
+| **total, primary R = 3,000** | **about 3,001** | **about 1,841** |
+
+The rev 4.3 column is recomputed with the same cost model. The rev 4.3 text quoted about 2,100
+and left out the 113.7 CPU-h of the other property cells. The `band_boot` row of rev 4.3 is the
+S1 and S2 pair at B = 399. The new-pilot total of rev 4.4 is 365.2 CPU-h (the four factor-2 scans
+are 0.1). The MSM change costs 0.73 CPU-h in the primary phase at R = 1,200 and 0.49 in the pilot. On four
+cores the total at R = 1,200 reads about 350 h.
+
+**Disclosure.**
+1. The bootstrap is validated only where the Wald interval is not gated ($n < 2 n_\kappa$). Where
+   $n \ge 2 n_\kappa$ the BCa row reports and carries no claim.
+2. B = 199 gives the BCa limits at the 5th and 195th order statistics of the resamples. The
+   Monte Carlo error of a limit is larger than at B = 399. The gate reads coverage, not the
+   limits, and the claim names B = 199.
+3. S1 gates a band chosen after a sampled reading: the rev 4.2 band pilot (joint coverage 0.9425,
+   R = 4,000). S1 carries no bootstrap-band evidence, and its `bootstrap_band` kind is not
+   licensed.
+4. The SDR bootstrap interval has its first evidence in the `truth_boot` S3 pilot. The SDR bootstrap
+   band is experimental.
+5. The cross-fitted bootstrap and the Wald rows below $2 n_\kappa$ are experimental (X20).
+6. `sparse_warning` and `n_failed` are not in `results.csv`.
+7. Every X39 cell stays `experimental` in the shipped package until the follow-up PR.
+
+**Run commands** (from the repository root, `OMP_NUM_THREADS=1`, `PYTHONPATH=.`). Order matters.
+Part ranges: `lawscan` 3449 to 3453, `truth_boot` 3453 to 3545 (S3 first, S1 from 3497),
+`band_boot` 3545 to 3577, `f2_c1` 3577 to 4953, `truth_msm` 4953 to 4957.
+
+    python -m tests.long_horizon_pilots list
+    python -m tests.long_horizon_pilots run --family lawscan --from 3449
+    python -m tests.long_horizon_pilots run --family truth_boot --to 3497   # S3 first
+    python -m tests.long_horizon_pilots merge        # prints the S3 reading; stops on "-> stop"
+    python -m tests.long_horizon_pilots run --family truth_boot
+    python -m tests.long_horizon_pilots run --family band_boot
+    python -m tests.long_horizon_pilots run --family f2_c1
+    python -m tests.long_horizon_pilots run --family truth_msm
+    python -m tests.long_horizon_pilots merge
+
 ## Review remediation (rev 4.3)
+
+The rev 4.4 change log above supersedes this section where they differ (B = 199, BCa scope, the
+S1 band, the MSM n, the budget and the run list).
 
 Code: cleverly-tmle `claude/project-thread-qy2g99` (S7 study modules, S8 pilot streams). Every
 CPU-h below is the cloud model (`CLOUD_FACTOR` 2.9 over the scratch machine), with the package
@@ -40,8 +137,8 @@ fast path measured at $\varphi = 1.66$ (`X39-se-design.md` section 6).
 | --- | --- | --- |
 | **Q-E3 (C1)** | the Wald SE-ratio calibration cells move to $n \ge 2 n_\kappa$. This is a family-wide change of the section 5.1 n rule ($C_\kappa$ 0.25 to 0.177 for every Wald-gated cell and row). 43 of 65 cells move (S1 8, S2 14, S3 21). Four quantities whose $2 n_\kappa$ exceeds $N_{\max}$ take a new fallback law from the section 5.1 scan at 0.177 (below) | 5.1, 5.3 |
 | **Q-E6** | a Wald row is gated only where its scenario n is at least $2 n_\kappa$ of the row. Below that it is a reporting row. Gated rows: 176 (Wald 72, BCa 104), against 120 in rev 4.2 | 5.3, 5.6 |
-| BCa | every single-fold, non-MSM truth row gates the BCa interval at B = 399 (estimand `<name>__bca`, SE = bootstrap SD) | 5.4, 5.6 |
-| band | S1 and S2 gate the studentized bootstrap sup-t band at B = 399 (`k5__simultaneous_band`). The Rademacher band of the influence curves becomes the reporting row `k5__ic_band`. A band pilot stop means diagnose, not switch construction. The SDR bootstrap band stays experimental, with no gated row | 5.2, 5.6 |
+| BCa | (rev 4.4: B = 199, gated only where the Wald row is not) every single-fold, non-MSM truth row gated the BCa interval at B = 399 (estimand `<name>__bca`, SE = bootstrap SD) | 5.4, 5.6 |
+| band | (rev 4.4: S1 gates the Rademacher band; S2 gates the sup-t band at B = 199) S1 and S2 gated the studentized bootstrap sup-t band at B = 399 (`k5__simultaneous_band`). The Rademacher band of the influence curves becomes the reporting row `k5__ic_band`. A band pilot stop means diagnose, not switch construction. The SDR bootstrap band stays experimental, with no gated row | 5.2, 5.6 |
 | **Q-E5** | the `truth_boot` pilot is the first SDR BCa evidence. The S3 parts run first, and a failing reading stops the run (`run` refuses S1 and S2 parts until the S3 reading passes). Each replicate records `n_failed` (refits dropped by the bootstrap, the separation record) and a replicate failure | 5.3 |
 | cross-fitted fits | experimental, with the X20 limits. The six cross-fitted Wald rows below $2 n_\kappa$ lose their gate. A per-row `sparse_warning` column records whether `SparseInfluenceWarning` fires | 5.3, 5.6 |
 | support rows | 17 `SupportRow`s and their cases are prepared in `tests/studies/long_horizon_support.py`, one per estimator, K, arm count, splitting and working model the studies cover. They license `point`, `wald`, `bootstrap_bca` and, for S1 and S2 at K = 5, `bootstrap_band`. They cannot enter `_support_rows.py` until the studies register (the slugs must be registered), so a post-run test fails the day all three register | 6 |
@@ -71,16 +168,17 @@ order and seeds unchanged and pinned in `tests/unit/test_long_horizon_pilots.py`
 | family | parts | content | CPU-h |
 | --- | ---: | --- | ---: |
 | `lawscan` (factor 2) | 4 | the section 5.1 scan at $2 n_\kappa \le N_{\max}$ for the four moved quantities | 0.0 |
-| `truth_boot` | 92 | 23 bootstrapped scenarios (S3, then S1, S2) x 400 replicates, B = 399, BCa and Wald rows, `n_failed`, `sparse_warning` | 170.6 |
-| `band_boot` | 64 | S1 and S2 bands x 3,200 replicates, sup-t at B = 399, IC and pointwise controls | 361.2 |
+| `truth_boot` | 92 | 23 bootstrapped scenarios (S3, then S1, S2) x 400 replicates, B = 199, BCa and Wald rows, `n_failed`, `sparse_warning` | 92.3 |
+| `band_boot` | 32 | S2 band x 3,200 replicates (32 blocks of 100), sup-t at B = 199, IC and pointwise controls | 138.7 |
 | `f2_c1` | 1,376 | the 43 moved calibration cells x 3,200 replicates, with the `sparse_warning` column | 133.6 |
-| total | 1,536 | 4,985 parts | 665.4 |
+| `truth_msm` (rev 4.4) | 4 | `binary_k5_msm` x 400 replicates at n = 96,000 | 0.5 |
+| total | 1,508 | 4,957 parts | 365.2 |
 
 Resample cost is the measured slope of the package fast path between B = 10 and B = 30 on one
 draw per scenario (`_x39/sefix/`; 0.011 to 0.253 s per resample on the scratch machine, 4 to 75
-fits' worth at B = 399). One draw per scenario is noisy, and the step-6 smoke replaces every rate.
+fits' worth at B = 399; B = 199 halves them). One draw per scenario is noisy, and the step-6 smoke replaces every rate.
 
-**Budget (rev 4.3).** Cloud CPU-h at primary R = 1,200 and provisional property R: the pilots
+**Budget (rev 4.3, superseded by the rev 4.4 table above).** Cloud CPU-h at primary R = 1,200 and provisional property R: the pilots
 add 665 to the rev 4.2 pilots; the primary phase reads 531 (62 in rev 4.2) because every
 single-fold truth row refits 399 times; the calibration property cells at R = 6,000 read 255 (202),
 and the bootstrap band at R = 4,000 reads 452 against about 17 for the Rademacher band. The total
@@ -93,15 +191,15 @@ statistics), so the budget stands unless the declared run is split further.
 | row set | `point` | `wald` | `bootstrap_bca` | `bootstrap_band` | evidence |
 | --- | :-: | :-: | :-: | :-: | --- |
 | LTMLE binary K = 3, 4 | yes | yes | yes | no | S1 gated Wald and BCa rows, calibration cells |
-| LTMLE binary K = 5 | yes | yes | yes | yes | plus the S1 sup-t band |
-| LTMLE binary K = 5 MSM | yes | yes | no | no | duration calibration cell only; the MSM fit runs no bootstrap and no MSM row gates |
-| LTMLE categorical K = 3, 4, 5 | yes | yes | yes | K = 5 only | S2 |
+| LTMLE binary K = 5 | yes | yes | yes | `band` kind | plus the S1 Rademacher band (rev 4.4); not `bootstrap_band` |
+| LTMLE binary K = 5 MSM | yes | yes | no | no | both coefficients gate at n = 96,000 (rev 4.4); the MSM fit runs no bootstrap |
+| LTMLE categorical K = 3, 4, 5 | yes | yes | yes | K = 5 only | S2 sup-t band at B = 199 |
 | LTMLE categorical K = 5 cross-fitted | yes | yes | no | no | X20 limits |
 | SDR binary K = 3, 4, 5 and categorical K = 5 | yes | yes | yes | no | S3; the SDR band is experimental |
 | SDR categorical K = 3, 4 and K = 5 cross-fitted | yes | yes | no | no | property cells only, or X20 limits |
 | learned third-arm fits | yes | no | no | no | necessity bias cells state no interval |
 
-The IC `band` kind is listed by no row. `tests/unit/test_long_horizon_support.py` derives each
+The IC `band` kind is listed by the S1 K = 5 row only (rev 4.4); S2 reports its IC band. `tests/unit/test_long_horizon_support.py` derives each
 row's kinds from `GATED_ROWS` and the calibration cells and requires equality.
 
 **Run commands** (from the repository root, `OMP_NUM_THREADS=1`, `PYTHONPATH=.`).
@@ -1137,7 +1235,7 @@ row names the claim the moved cell supports, and section 6 puts that wording on 
 | 12 | the pseudo-outcome mutation moved off `OracleOffsetGLM` to the known mechanism with a ladder (rev 4, review rev 3 M3) | review rev 3 finding 3: blind, $\varepsilon = 0$ | blind | intercept rung moves every plan by $5.0\times10^{-3}$ to $5.8\times10^{-2}$; per-node runs added in rev 4.1 | the every-node mix-up, read through node K-1 with O3 (section 4.2); per-node runs record the other links |
 | 13 | the Wald calibration cells move to $n \ge 2 n_\kappa$ (rev 4.3, Q-E3, C1) | `truthse.csv`; `merged-report.txt:86, 88, 124` (sampled readings) | cells at $n_\kappa$ ($C_\kappa$ 0.25): S2 stopped, "k 17 F2 R none" | `round_n(2 n_\kappa)` for 43 of 65 cells (S1 8, S2 14, S3 21); MSM cell 52,000 | the Wald IC SE where the truth pilots show it calibrated. A stricter regime, not a weaker test |
 | 14 | the section 5.1 fallback scan at $C_\kappa = 0.177$ | row 13 | four quantities fit $N_{\max}$ at $n_\kappa$ but not at $2 n_\kappa$ | `high`/`low` m = 3 K = 4 to (0.75, 0.05, 3.5); `high`/`low` K = 5 to (0.25, 0, 3.5); `mix` K = 5 to (1, 0, 3.5); `mix`/`mixlast` K = 5 to (1, 0.05, 3.5) | the same Wald claim on a law with less confounding, as for the other fallback laws |
-| 15 | Wald gated only where $n \ge 2 n_\kappa$ (Q-E6) | row 13 | 120 Wald rows gated | 72 Wald rows gated; 48 report; BCa gates 104 rows | a reporting Wald row carries no verdict; BCa carries the single-fold claim |
+| 15 | Wald gated only where $n \ge 2 n_\kappa$ (Q-E6); rev 4.4: BCa at B = 199 gated only where Wald is not | row 13 | 120 Wald rows gated | 72 Wald rows gated (74 with the MSM coefficients); 48 report under Wald; BCa gates 40 rows | the bootstrap is validated where the Wald interval fails; a reporting row carries no verdict |
 | 16 | six cross-fitted Wald rows lose their gate | row 15 | gated at $n_\kappa$ | report, with the X20 limits | cross-fitted bootstrap and Wald below $2 n_\kappa$ are experimental |
 | 17 | `SparseInfluenceWarning` threshold 0.125 and the per-row column | package `inference/sparse.py` | no flag | the flag is reported per row; it is not a gate. 0.125 is $4 n_\kappa$ on the $C_\kappa$ scale | the page states how often the warning fires inside the gated regime |
 | 18 | the MSM rows lose their gate | row 15 | both coefficients gated at n = 48,000 | report: n is below $2 n_\kappa$ for both | the MSM fit claims the point estimate and the duration calibration cell only |
@@ -1406,8 +1504,9 @@ AGENT-BRIEF "Reading a red calibration row").
 | red cell | reading |
 | --- | --- |
 | a primary truth row | blocks the merge; diagnosis. A defect is fixed and the run repeats under a fresh declaration |
-| a BCa truth row (`__bca`), the sup-t band | blocks the merge; diagnosis, as for a truth row. A band pilot stop means diagnose the band, not switch its construction. A Wald-gated cell that fails at $2 n_\kappa$ is red; the factor is not re-tuned (rev 4.3 lock) |
-| the Rademacher band (`k5__ic_band`) | reporting; no verdict |
+| a BCa truth row (`__bca`, gated where the Wald row is not), the S2 sup-t band | blocks the merge; diagnosis, as for a truth row. A band pilot stop means diagnose the band, not switch its construction. A Wald-gated cell that fails at $2 n_\kappa$ is red; the factor is not re-tuned (rev 4.3 lock) |
+| the S1 Rademacher band (`k5__simultaneous_band`) | gated; blocks the merge as a truth row does |
+| the S2 Rademacher band (`k5__ic_band`) | reporting; no verdict |
 | a calibration positive | finite-sample only when its 99 percent SE-ratio interval contains 1, its coverage interval contains 0.95, and the diagnosis finds no defect. Then it goes to an owner row. Any other red calibration row is a defect suspect: diagnose, fix, re-run. An unfixed defect never ends as an owner row |
 | a control that passes | a design defect: its exact displacement was at least 3 sampling SDs. Diagnose the estimator and the design test first. Fix the control or the law under a fresh declaration, never by buying replications or lowering its floor |
 | a `support_loss` or `learned_mechanism` cell | reporting; no verdict. The page states the measured values beside the exact-law prediction (section 5.2). The two-sided tripwire of section 5.2 makes a cell a defect suspect |
