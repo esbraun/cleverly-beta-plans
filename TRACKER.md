@@ -150,6 +150,8 @@ Branches: `agent/beta-<id>`. Local thread only: worktrees at `C:/Users/erics/Doc
 
 ## Study queue (cloud -> local thread; see HANDOFF.md section 1)
 
+**Local run order (2026-10-16, Eric):** gating Python items already running first (row 38 X40 S2, then row 35 X46 resume); then the X39 Python study work (about 1,290 CPU-h at B = 199, pilots first, the SDR bootstrap pilot as a stop gate; items and commits come from the X39 thread); then every R or Docker comparator phase (items 9, 18, 14(c), 20, 21, 39, 40 and the rest).
+
 The local thread runs these rows, so the `C:/Users/...` paths in the commands are local-only. It pulls the plans repo before each queue action.
 
 Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparator phases. An R comparator item never blocks its row's merge; mark it `pending (not blocking)` until it runs.
