@@ -30,3 +30,7 @@ page's law or another law. It adds one sentence per uncovered gap and one senten
 reviews/notebook-review/probes/ are scripts, not studies. Probe results are quoted in the step that uses
 them. It links the method's "Validation issues special to this method" entry. It copies no study numbers,
 cell names or citations.
+
+Experimental standard (RM42b, #344, merged 2026-10-16 00:44Z): every estimate carries `.support`
+(supported or experimental). The pricing page reads and explains the label for each fit it shows, and
+prefers fits that a SupportRow in src/cleverly/_support_rows.py covers.
