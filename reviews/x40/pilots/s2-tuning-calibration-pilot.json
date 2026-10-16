@@ -1,0 +1,58 @@
+{
+  "arms": {
+    "fold_average_dose_quantile_tau2": {
+      "control_se_ratio": 0.6107106503852782,
+      "coverage": 0.9525,
+      "draws": 2000,
+      "noise_sd": 0.32593733627985605,
+      "se_ratio": 0.9971694687631706,
+      "seconds": 2.889264338650115,
+      "standardized_bias": -0.009746560503497901
+    },
+    "fold_average_quantile_regression_tau2": {
+      "control_se_ratio": 0.8241688935238936,
+      "coverage": 0.945,
+      "draws": 2000,
+      "noise_sd": 0.366838287419187,
+      "se_ratio": 0.9911614826790826,
+      "seconds": 4.786871954900475,
+      "standardized_bias": 0.02919110565045816
+    },
+    "population_dose_quantile_crossfit_classifier_tau2": {
+      "control_se_ratio": 0.6141734615113487,
+      "coverage": 0.945,
+      "draws": 2000,
+      "noise_sd": 0.5310930532872377,
+      "se_ratio": 0.998585671220046,
+      "seconds": 4.191084669499891,
+      "standardized_bias": -0.06363929392491831
+    },
+    "population_dose_quantile_crossfit_tau2": {
+      "control_se_ratio": 0.6140434533027326,
+      "coverage": 0.9435,
+      "draws": 2000,
+      "noise_sd": 0.5302723404701879,
+      "se_ratio": 0.997813951490941,
+      "seconds": 2.6810660004495293,
+      "standardized_bias": -0.01989670265979984
+    },
+    "population_dose_quantile_tau2": {
+      "control_se_ratio": 0.6161311949497278,
+      "coverage": 0.952,
+      "draws": 2000,
+      "noise_sd": 0.527956828001429,
+      "se_ratio": 1.0000822503745073,
+      "seconds": 1.1341927110497199,
+      "standardized_bias": -0.0430621684678403
+    },
+    "population_quantile_regression_tau2": {
+      "control_se_ratio": 0.8342006846115839,
+      "coverage": 0.9425,
+      "draws": 2000,
+      "noise_sd": 0.43669694350757754,
+      "se_ratio": 1.0044304799889439,
+      "seconds": 1.5683687976996734,
+      "standardized_bias": -0.01651050771215136
+    }
+  }
+}

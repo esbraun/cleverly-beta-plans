@@ -1,0 +1,583 @@
+slope mutation installed
+bringing up nodes...
+bringing up nodes...
+
+...........................F..........FFFFFF..............FFFFF......... [ 71%]
+.............................                                            [100%]
+=================================== FAILURES ===================================
+__ test_t_e4_the_reported_curve_adds_the_tuning_term_longhand[SDR-3-quantile] __
+[gw1] linux -- Python 3.13.16 /home/claude/cleverly-tmle/.venv/bin/python
+
+estimator = <class 'cleverly.longitudinal.estimator.SDR'>, folds = 3
+kind = 'quantile'
+frame =              W        A1   L2        A2             Y
+0    -1.111470 -0.121798  0.0 -1.655211  1.184896e-02
+1    -0.00...5 -0.605305  1.0  0.716337  9.944108e-01
+1499 -1.578768  0.083538  1.0 -1.665988  5.010312e-03
+
+[1500 rows x 5 columns]
+
+    @pytest.mark.parametrize(
+        ("estimator", "folds", "kind"),
+        [
+            (LTMLE, 1, "quantile"),
+            (LTMLE, 3, "quantile"),
+            (LTMLE, 3, "regression"),
+            (SDR, 1, "regression"),
+            (SDR, 3, "quantile"),
+            (LTMLE, 3, "misspecified"),
+        ],
+    )
+    def test_t_e4_the_reported_curve_adds_the_tuning_term_longhand(
+        estimator: type, folds: int, kind: str, frame: Any
+    ) -> None:
+        """T-e4 (ii): the curve is the curve at theta_n plus sum_t dPhi_n' IF_t, longhand."""
+        result = _fit(estimator, [_regimen("population", kind)], frame, n_folds=folds)
+        fit = result.fits["tuned"]
+        term = _longhand_term(frame, fit, kind)
+>       np.testing.assert_allclose(fit.tuning_term, term, rtol=1e-8, atol=1e-10)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-08, atol=1e-10
+E       
+E       Mismatched elements: 1500 / 1500 (100%)
+E       First 5 mismatches are at indices:
+E        [0]: 0.0 (ACTUAL), -0.13032930281193741 (DESIRED)
+E        [1]: 0.0 (ACTUAL), 0.05400892128693895 (DESIRED)
+E        [2]: 0.0 (ACTUAL), -0.13032930281193741 (DESIRED)
+E        [3]: 0.0 (ACTUAL), -0.13032930281193741 (DESIRED)
+E        [4]: 0.0 (ACTUAL), -0.05400892128693895 (DESIRED)
+E       Max absolute difference among violations: 0.1303293
+E       Max relative difference among violations: 1.
+E        ACTUAL: array([0., 0., 0., ..., 0., 0., 0.], shape=(1500,))
+E        DESIRED: array([-0.130329,  0.054009, -0.130329, ...,  0.130329,  0.054009,
+E              -0.054009], shape=(1500,))
+
+tests/unit/test_mtp_tuned_caps.py:404: AssertionError
+_ test_t_e4_the_reported_curve_adds_the_tuning_term_longhand[LTMLE-1-quantile] _
+[gw0] linux -- Python 3.13.16 /home/claude/cleverly-tmle/.venv/bin/python
+
+estimator = <class 'cleverly.longitudinal.estimator.LTMLE'>, folds = 1
+kind = 'quantile'
+frame =              W        A1   L2        A2             Y
+0    -1.111470 -0.121798  0.0 -1.655211  1.184896e-02
+1    -0.00...5 -0.605305  1.0  0.716337  9.944108e-01
+1499 -1.578768  0.083538  1.0 -1.665988  5.010312e-03
+
+[1500 rows x 5 columns]
+
+    @pytest.mark.parametrize(
+        ("estimator", "folds", "kind"),
+        [
+            (LTMLE, 1, "quantile"),
+            (LTMLE, 3, "quantile"),
+            (LTMLE, 3, "regression"),
+            (SDR, 1, "regression"),
+            (SDR, 3, "quantile"),
+            (LTMLE, 3, "misspecified"),
+        ],
+    )
+    def test_t_e4_the_reported_curve_adds_the_tuning_term_longhand(
+        estimator: type, folds: int, kind: str, frame: Any
+    ) -> None:
+        """T-e4 (ii): the curve is the curve at theta_n plus sum_t dPhi_n' IF_t, longhand."""
+        result = _fit(estimator, [_regimen("population", kind)], frame, n_folds=folds)
+        fit = result.fits["tuned"]
+        term = _longhand_term(frame, fit, kind)
+>       np.testing.assert_allclose(fit.tuning_term, term, rtol=1e-8, atol=1e-10)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-08, atol=1e-10
+E       
+E       Mismatched elements: 1500 / 1500 (100%)
+E       First 5 mismatches are at indices:
+E        [0]: 0.0 (ACTUAL), -0.11954698358894153 (DESIRED)
+E        [1]: 0.0 (ACTUAL), 0.06086480134508718 (DESIRED)
+E        [2]: 0.0 (ACTUAL), -0.11954698358894153 (DESIRED)
+E        [3]: 0.0 (ACTUAL), -0.11954698358894153 (DESIRED)
+E        [4]: 0.0 (ACTUAL), -0.06086480134508718 (DESIRED)
+E       Max absolute difference among violations: 0.11954698
+E       Max relative difference among violations: 1.
+E        ACTUAL: array([0., 0., 0., ..., 0., 0., 0.], shape=(1500,))
+E        DESIRED: array([-0.119547,  0.060865, -0.119547, ...,  0.119547,  0.060865,
+E              -0.060865], shape=(1500,))
+
+tests/unit/test_mtp_tuned_caps.py:404: AssertionError
+_ test_t_e4_the_reported_curve_adds_the_tuning_term_longhand[LTMLE-3-misspecified] _
+[gw1] linux -- Python 3.13.16 /home/claude/cleverly-tmle/.venv/bin/python
+
+estimator = <class 'cleverly.longitudinal.estimator.LTMLE'>, folds = 3
+kind = 'misspecified'
+frame =              W        A1   L2        A2             Y
+0    -1.111470 -0.121798  0.0 -1.655211  1.184896e-02
+1    -0.00...5 -0.605305  1.0  0.716337  9.944108e-01
+1499 -1.578768  0.083538  1.0 -1.665988  5.010312e-03
+
+[1500 rows x 5 columns]
+
+    @pytest.mark.parametrize(
+        ("estimator", "folds", "kind"),
+        [
+            (LTMLE, 1, "quantile"),
+            (LTMLE, 3, "quantile"),
+            (LTMLE, 3, "regression"),
+            (SDR, 1, "regression"),
+            (SDR, 3, "quantile"),
+            (LTMLE, 3, "misspecified"),
+        ],
+    )
+    def test_t_e4_the_reported_curve_adds_the_tuning_term_longhand(
+        estimator: type, folds: int, kind: str, frame: Any
+    ) -> None:
+        """T-e4 (ii): the curve is the curve at theta_n plus sum_t dPhi_n' IF_t, longhand."""
+        result = _fit(estimator, [_regimen("population", kind)], frame, n_folds=folds)
+        fit = result.fits["tuned"]
+        term = _longhand_term(frame, fit, kind)
+>       np.testing.assert_allclose(fit.tuning_term, term, rtol=1e-8, atol=1e-10)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-08, atol=1e-10
+E       
+E       Mismatched elements: 1500 / 1500 (100%)
+E       First 5 mismatches are at indices:
+E        [0]: 0.0 (ACTUAL), -0.04828445679534108 (DESIRED)
+E        [1]: 0.0 (ACTUAL), 0.053662071229407055 (DESIRED)
+E        [2]: 0.0 (ACTUAL), -0.11087651452515014 (DESIRED)
+E        [3]: 0.0 (ACTUAL), -0.1084008394608727 (DESIRED)
+E        [4]: 0.0 (ACTUAL), -0.048695622904974825 (DESIRED)
+E       Max absolute difference among violations: 0.11348581
+E       Max relative difference among violations: 1.
+E        ACTUAL: array([0., 0., 0., ..., 0., 0., 0.], shape=(1500,))
+E        DESIRED: array([-0.048284,  0.053662, -0.110877, ...,  0.112106, -0.111821,
+E              -0.04602 ], shape=(1500,))
+
+tests/unit/test_mtp_tuned_caps.py:404: AssertionError
+_ test_t_e4_the_reported_curve_adds_the_tuning_term_longhand[LTMLE-3-quantile] _
+[gw0] linux -- Python 3.13.16 /home/claude/cleverly-tmle/.venv/bin/python
+
+estimator = <class 'cleverly.longitudinal.estimator.LTMLE'>, folds = 3
+kind = 'quantile'
+frame =              W        A1   L2        A2             Y
+0    -1.111470 -0.121798  0.0 -1.655211  1.184896e-02
+1    -0.00...5 -0.605305  1.0  0.716337  9.944108e-01
+1499 -1.578768  0.083538  1.0 -1.665988  5.010312e-03
+
+[1500 rows x 5 columns]
+
+    @pytest.mark.parametrize(
+        ("estimator", "folds", "kind"),
+        [
+            (LTMLE, 1, "quantile"),
+            (LTMLE, 3, "quantile"),
+            (LTMLE, 3, "regression"),
+            (SDR, 1, "regression"),
+            (SDR, 3, "quantile"),
+            (LTMLE, 3, "misspecified"),
+        ],
+    )
+    def test_t_e4_the_reported_curve_adds_the_tuning_term_longhand(
+        estimator: type, folds: int, kind: str, frame: Any
+    ) -> None:
+        """T-e4 (ii): the curve is the curve at theta_n plus sum_t dPhi_n' IF_t, longhand."""
+        result = _fit(estimator, [_regimen("population", kind)], frame, n_folds=folds)
+        fit = result.fits["tuned"]
+        term = _longhand_term(frame, fit, kind)
+>       np.testing.assert_allclose(fit.tuning_term, term, rtol=1e-8, atol=1e-10)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-08, atol=1e-10
+E       
+E       Mismatched elements: 1500 / 1500 (100%)
+E       First 5 mismatches are at indices:
+E        [0]: 0.0 (ACTUAL), -0.12147421675949488 (DESIRED)
+E        [1]: 0.0 (ACTUAL), 0.06057346173626754 (DESIRED)
+E        [2]: 0.0 (ACTUAL), -0.12147421675949488 (DESIRED)
+E        [3]: 0.0 (ACTUAL), -0.12147421675949488 (DESIRED)
+E        [4]: 0.0 (ACTUAL), -0.06057346173626754 (DESIRED)
+E       Max absolute difference among violations: 0.12147422
+E       Max relative difference among violations: 1.
+E        ACTUAL: array([0., 0., 0., ..., 0., 0., 0.], shape=(1500,))
+E        DESIRED: array([-0.121474,  0.060573, -0.121474, ...,  0.121474,  0.060573,
+E              -0.060573], shape=(1500,))
+
+tests/unit/test_mtp_tuned_caps.py:404: AssertionError
+_____________ test_m_e4_dropping_the_term_moves_the_reported_curve _____________
+[gw1] linux -- Python 3.13.16 /home/claude/cleverly-tmle/.venv/bin/python
+
+frame =              W        A1   L2        A2             Y
+0    -1.111470 -0.121798  0.0 -1.655211  1.184896e-02
+1    -0.00...5 -0.605305  1.0  0.716337  9.944108e-01
+1499 -1.578768  0.083538  1.0 -1.665988  5.010312e-03
+
+[1500 rows x 5 columns]
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbc6848b490>
+
+    def test_m_e4_dropping_the_term_moves_the_reported_curve(
+        frame: Any, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """M-e4 in the library: without the term the curve misses the longhand curve."""
+        kept = _fit(LTMLE, [_regimen("population")], frame, n_folds=1).fits["tuned"]
+        monkeypatch.setattr(sequential, "tuning_term", lambda data, plan, steps: (None, ()))
+        dropped = _fit(LTMLE, [_regimen("population")], frame, n_folds=1).fits["tuned"]
+        gap = np.max(np.abs(kept.influence_curve_scaled - dropped.influence_curve_scaled))
+>       assert gap > CAUGHT
+E       assert np.float64(0.0) > 0.0001
+
+tests/unit/test_mtp_tuned_caps.py:424: AssertionError
+_ test_t_e4_the_reported_curve_adds_the_tuning_term_longhand[LTMLE-3-regression] _
+[gw0] linux -- Python 3.13.16 /home/claude/cleverly-tmle/.venv/bin/python
+
+estimator = <class 'cleverly.longitudinal.estimator.LTMLE'>, folds = 3
+kind = 'regression'
+frame =              W        A1   L2        A2             Y
+0    -1.111470 -0.121798  0.0 -1.655211  1.184896e-02
+1    -0.00...5 -0.605305  1.0  0.716337  9.944108e-01
+1499 -1.578768  0.083538  1.0 -1.665988  5.010312e-03
+
+[1500 rows x 5 columns]
+
+    @pytest.mark.parametrize(
+        ("estimator", "folds", "kind"),
+        [
+            (LTMLE, 1, "quantile"),
+            (LTMLE, 3, "quantile"),
+            (LTMLE, 3, "regression"),
+            (SDR, 1, "regression"),
+            (SDR, 3, "quantile"),
+            (LTMLE, 3, "misspecified"),
+        ],
+    )
+    def test_t_e4_the_reported_curve_adds_the_tuning_term_longhand(
+        estimator: type, folds: int, kind: str, frame: Any
+    ) -> None:
+        """T-e4 (ii): the curve is the curve at theta_n plus sum_t dPhi_n' IF_t, longhand."""
+        result = _fit(estimator, [_regimen("population", kind)], frame, n_folds=folds)
+        fit = result.fits["tuned"]
+        term = _longhand_term(frame, fit, kind)
+>       np.testing.assert_allclose(fit.tuning_term, term, rtol=1e-8, atol=1e-10)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-08, atol=1e-10
+E       
+E       Mismatched elements: 1500 / 1500 (100%)
+E       First 5 mismatches are at indices:
+E        [0]: 0.0 (ACTUAL), -0.039176866976952975 (DESIRED)
+E        [1]: 0.0 (ACTUAL), 0.040902787001405434 (DESIRED)
+E        [2]: 0.0 (ACTUAL), -0.09638496321681468 (DESIRED)
+E        [3]: 0.0 (ACTUAL), -0.1263795857564854 (DESIRED)
+E        [4]: 0.0 (ACTUAL), -0.037803364982785886 (DESIRED)
+E       Max absolute difference among violations: 0.14512446
+E       Max relative difference among violations: 1.
+E        ACTUAL: array([0., 0., 0., ..., 0., 0., 0.], shape=(1500,))
+E        DESIRED: array([-0.039177,  0.040903, -0.096385, ...,  0.080026,  0.029703,
+E              -0.057802], shape=(1500,))
+
+tests/unit/test_mtp_tuned_caps.py:404: AssertionError
+_ test_t_e4_the_reported_curve_adds_the_tuning_term_longhand[SDR-1-regression] _
+[gw0] linux -- Python 3.13.16 /home/claude/cleverly-tmle/.venv/bin/python
+
+estimator = <class 'cleverly.longitudinal.estimator.SDR'>, folds = 1
+kind = 'regression'
+frame =              W        A1   L2        A2             Y
+0    -1.111470 -0.121798  0.0 -1.655211  1.184896e-02
+1    -0.00...5 -0.605305  1.0  0.716337  9.944108e-01
+1499 -1.578768  0.083538  1.0 -1.665988  5.010312e-03
+
+[1500 rows x 5 columns]
+
+    @pytest.mark.parametrize(
+        ("estimator", "folds", "kind"),
+        [
+            (LTMLE, 1, "quantile"),
+            (LTMLE, 3, "quantile"),
+            (LTMLE, 3, "regression"),
+            (SDR, 1, "regression"),
+            (SDR, 3, "quantile"),
+            (LTMLE, 3, "misspecified"),
+        ],
+    )
+    def test_t_e4_the_reported_curve_adds_the_tuning_term_longhand(
+        estimator: type, folds: int, kind: str, frame: Any
+    ) -> None:
+        """T-e4 (ii): the curve is the curve at theta_n plus sum_t dPhi_n' IF_t, longhand."""
+        result = _fit(estimator, [_regimen("population", kind)], frame, n_folds=folds)
+        fit = result.fits["tuned"]
+        term = _longhand_term(frame, fit, kind)
+>       np.testing.assert_allclose(fit.tuning_term, term, rtol=1e-8, atol=1e-10)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-08, atol=1e-10
+E       
+E       Mismatched elements: 1500 / 1500 (100%)
+E       First 5 mismatches are at indices:
+E        [0]: 0.0 (ACTUAL), -0.025778859814678083 (DESIRED)
+E        [1]: 0.0 (ACTUAL), 0.0362924405606198 (DESIRED)
+E        [2]: 0.0 (ACTUAL), -0.10469228915345444 (DESIRED)
+E        [3]: 0.0 (ACTUAL), -0.12349650743255214 (DESIRED)
+E        [4]: 0.0 (ACTUAL), -0.02638486590848938 (DESIRED)
+E       Max absolute difference among violations: 0.15075374
+E       Max relative difference among violations: 1.
+E        ACTUAL: array([0., 0., 0., ..., 0., 0., 0.], shape=(1500,))
+E        DESIRED: array([-0.025779,  0.036292, -0.104692, ...,  0.10009 ,  0.025274,
+E              -0.052864], shape=(1500,))
+
+tests/unit/test_mtp_tuned_caps.py:404: AssertionError
+_ test_t_e4_the_reported_point_curve_adds_the_tuning_term_longhand[1-quantile-density] _
+[gw0] linux -- Python 3.13.16 /home/claude/cleverly-tmle/.venv/bin/python
+
+folds = 1, kind = 'quantile', ratio = 'density'
+frame =              W         A         Y
+0    -1.111470 -0.121798  0.691620
+1    -0.001788 -0.323547  0.505402
+2     0.25396...2551  0.774841  0.961519
+1498  1.044175 -0.605305  0.361832
+1499 -1.578768  0.083538  0.711349
+
+[1500 rows x 3 columns]
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f4b2d078750>
+
+    @pytest.mark.parametrize(
+        ("folds", "kind", "ratio"),
+        [
+            (1, "quantile", "density"),
+            (3, "quantile", "density"),
+            (3, "regression", "density"),
+            (3, "quantile", "classifier"),
+            (1, "regression", "classifier"),
+        ],
+    )
+    def test_t_e4_the_reported_point_curve_adds_the_tuning_term_longhand(
+        folds: int, kind: str, ratio: str, frame: Any, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """T-e4 (ii) and M-e4 in the library: the curve is the curve at theta_n plus the term."""
+        kept = _fit(_policies("population", kind), frame, n_folds=folds, ratio=ratio)
+        term = _longhand_term(frame, kept.nuisance, kind)
+>       np.testing.assert_allclose(
+            kept.nuisance.policies.curve_terms[:, 0], term, rtol=1e-8, atol=1e-10
+        )
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-08, atol=1e-10
+E       
+E       Mismatched elements: 1500 / 1500 (100%)
+E       First 5 mismatches are at indices:
+E        [0]: 0.0 (ACTUAL), -0.10822457095470607 (DESIRED)
+E        [1]: 0.0 (ACTUAL), -0.10822457095470607 (DESIRED)
+E        [2]: 0.0 (ACTUAL), -0.10822457095470607 (DESIRED)
+E        [3]: 0.0 (ACTUAL), -0.10822457095470607 (DESIRED)
+E        [4]: 0.0 (ACTUAL), 0.10822457095470607 (DESIRED)
+E       Max absolute difference among violations: 0.10822457
+E       Max relative difference among violations: 1.
+E        ACTUAL: array([0., 0., 0., ..., 0., 0., 0.], shape=(1500,))
+E        DESIRED: array([-0.108225, -0.108225, -0.108225, ...,  0.108225, -0.108225,
+E               0.108225], shape=(1500,))
+
+tests/unit/test_point_tuned_caps.py:218: AssertionError
+_ test_t_e4_the_reported_point_curve_adds_the_tuning_term_longhand[3-quantile-density] _
+[gw0] linux -- Python 3.13.16 /home/claude/cleverly-tmle/.venv/bin/python
+
+folds = 3, kind = 'quantile', ratio = 'density'
+frame =              W         A         Y
+0    -1.111470 -0.121798  0.691620
+1    -0.001788 -0.323547  0.505402
+2     0.25396...2551  0.774841  0.961519
+1498  1.044175 -0.605305  0.361832
+1499 -1.578768  0.083538  0.711349
+
+[1500 rows x 3 columns]
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f4b2d037110>
+
+    @pytest.mark.parametrize(
+        ("folds", "kind", "ratio"),
+        [
+            (1, "quantile", "density"),
+            (3, "quantile", "density"),
+            (3, "regression", "density"),
+            (3, "quantile", "classifier"),
+            (1, "regression", "classifier"),
+        ],
+    )
+    def test_t_e4_the_reported_point_curve_adds_the_tuning_term_longhand(
+        folds: int, kind: str, ratio: str, frame: Any, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """T-e4 (ii) and M-e4 in the library: the curve is the curve at theta_n plus the term."""
+        kept = _fit(_policies("population", kind), frame, n_folds=folds, ratio=ratio)
+        term = _longhand_term(frame, kept.nuisance, kind)
+>       np.testing.assert_allclose(
+            kept.nuisance.policies.curve_terms[:, 0], term, rtol=1e-8, atol=1e-10
+        )
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-08, atol=1e-10
+E       
+E       Mismatched elements: 1500 / 1500 (100%)
+E       First 5 mismatches are at indices:
+E        [0]: 0.0 (ACTUAL), -0.1082577484246929 (DESIRED)
+E        [1]: 0.0 (ACTUAL), -0.1082577484246929 (DESIRED)
+E        [2]: 0.0 (ACTUAL), -0.1082577484246929 (DESIRED)
+E        [3]: 0.0 (ACTUAL), -0.1082577484246929 (DESIRED)
+E        [4]: 0.0 (ACTUAL), 0.1082577484246929 (DESIRED)
+E       Max absolute difference among violations: 0.10825775
+E       Max relative difference among violations: 1.
+E        ACTUAL: array([0., 0., 0., ..., 0., 0., 0.], shape=(1500,))
+E        DESIRED: array([-0.108258, -0.108258, -0.108258, ...,  0.108258, -0.108258,
+E               0.108258], shape=(1500,))
+
+tests/unit/test_point_tuned_caps.py:218: AssertionError
+_ test_t_e4_the_reported_point_curve_adds_the_tuning_term_longhand[3-regression-density] _
+[gw0] linux -- Python 3.13.16 /home/claude/cleverly-tmle/.venv/bin/python
+
+folds = 3, kind = 'regression', ratio = 'density'
+frame =              W         A         Y
+0    -1.111470 -0.121798  0.691620
+1    -0.001788 -0.323547  0.505402
+2     0.25396...2551  0.774841  0.961519
+1498  1.044175 -0.605305  0.361832
+1499 -1.578768  0.083538  0.711349
+
+[1500 rows x 3 columns]
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f4b2d037890>
+
+    @pytest.mark.parametrize(
+        ("folds", "kind", "ratio"),
+        [
+            (1, "quantile", "density"),
+            (3, "quantile", "density"),
+            (3, "regression", "density"),
+            (3, "quantile", "classifier"),
+            (1, "regression", "classifier"),
+        ],
+    )
+    def test_t_e4_the_reported_point_curve_adds_the_tuning_term_longhand(
+        folds: int, kind: str, ratio: str, frame: Any, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """T-e4 (ii) and M-e4 in the library: the curve is the curve at theta_n plus the term."""
+        kept = _fit(_policies("population", kind), frame, n_folds=folds, ratio=ratio)
+        term = _longhand_term(frame, kept.nuisance, kind)
+>       np.testing.assert_allclose(
+            kept.nuisance.policies.curve_terms[:, 0], term, rtol=1e-8, atol=1e-10
+        )
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-08, atol=1e-10
+E       
+E       Mismatched elements: 1500 / 1500 (100%)
+E       First 5 mismatches are at indices:
+E        [0]: 0.0 (ACTUAL), 0.09966742325190307 (DESIRED)
+E        [1]: 0.0 (ACTUAL), -0.10077357109611397 (DESIRED)
+E        [2]: 0.0 (ACTUAL), -0.10102850692049856 (DESIRED)
+E        [3]: 0.0 (ACTUAL), -0.09896327762189704 (DESIRED)
+E        [4]: 0.0 (ACTUAL), 0.0997519980222516 (DESIRED)
+E       Max absolute difference among violations: 0.1032052
+E       Max relative difference among violations: 1.
+E        ACTUAL: array([0., 0., 0., ..., 0., 0., 0.], shape=(1500,))
+E        DESIRED: array([ 0.099667, -0.100774, -0.101029, ...,  0.102054, -0.101816,
+E               0.099202], shape=(1500,))
+
+tests/unit/test_point_tuned_caps.py:218: AssertionError
+_ test_t_e4_the_reported_point_curve_adds_the_tuning_term_longhand[3-quantile-classifier] _
+[gw0] linux -- Python 3.13.16 /home/claude/cleverly-tmle/.venv/bin/python
+
+folds = 3, kind = 'quantile', ratio = 'classifier'
+frame =              W         A         Y
+0    -1.111470 -0.121798  0.691620
+1    -0.001788 -0.323547  0.505402
+2     0.25396...2551  0.774841  0.961519
+1498  1.044175 -0.605305  0.361832
+1499 -1.578768  0.083538  0.711349
+
+[1500 rows x 3 columns]
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f4b2cfd6510>
+
+    @pytest.mark.parametrize(
+        ("folds", "kind", "ratio"),
+        [
+            (1, "quantile", "density"),
+            (3, "quantile", "density"),
+            (3, "regression", "density"),
+            (3, "quantile", "classifier"),
+            (1, "regression", "classifier"),
+        ],
+    )
+    def test_t_e4_the_reported_point_curve_adds_the_tuning_term_longhand(
+        folds: int, kind: str, ratio: str, frame: Any, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """T-e4 (ii) and M-e4 in the library: the curve is the curve at theta_n plus the term."""
+        kept = _fit(_policies("population", kind), frame, n_folds=folds, ratio=ratio)
+        term = _longhand_term(frame, kept.nuisance, kind)
+>       np.testing.assert_allclose(
+            kept.nuisance.policies.curve_terms[:, 0], term, rtol=1e-8, atol=1e-10
+        )
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-08, atol=1e-10
+E       
+E       Mismatched elements: 1500 / 1500 (100%)
+E       First 5 mismatches are at indices:
+E        [0]: 0.0 (ACTUAL), -0.1082577484246929 (DESIRED)
+E        [1]: 0.0 (ACTUAL), -0.1082577484246929 (DESIRED)
+E        [2]: 0.0 (ACTUAL), -0.1082577484246929 (DESIRED)
+E        [3]: 0.0 (ACTUAL), -0.1082577484246929 (DESIRED)
+E        [4]: 0.0 (ACTUAL), 0.1082577484246929 (DESIRED)
+E       Max absolute difference among violations: 0.10825775
+E       Max relative difference among violations: 1.
+E        ACTUAL: array([0., 0., 0., ..., 0., 0., 0.], shape=(1500,))
+E        DESIRED: array([-0.108258, -0.108258, -0.108258, ...,  0.108258, -0.108258,
+E               0.108258], shape=(1500,))
+
+tests/unit/test_point_tuned_caps.py:218: AssertionError
+_ test_t_e4_the_reported_point_curve_adds_the_tuning_term_longhand[1-regression-classifier] _
+[gw0] linux -- Python 3.13.16 /home/claude/cleverly-tmle/.venv/bin/python
+
+folds = 1, kind = 'regression', ratio = 'classifier'
+frame =              W         A         Y
+0    -1.111470 -0.121798  0.691620
+1    -0.001788 -0.323547  0.505402
+2     0.25396...2551  0.774841  0.961519
+1498  1.044175 -0.605305  0.361832
+1499 -1.578768  0.083538  0.711349
+
+[1500 rows x 3 columns]
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f4b2cfd7070>
+
+    @pytest.mark.parametrize(
+        ("folds", "kind", "ratio"),
+        [
+            (1, "quantile", "density"),
+            (3, "quantile", "density"),
+            (3, "regression", "density"),
+            (3, "quantile", "classifier"),
+            (1, "regression", "classifier"),
+        ],
+    )
+    def test_t_e4_the_reported_point_curve_adds_the_tuning_term_longhand(
+        folds: int, kind: str, ratio: str, frame: Any, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """T-e4 (ii) and M-e4 in the library: the curve is the curve at theta_n plus the term."""
+        kept = _fit(_policies("population", kind), frame, n_folds=folds, ratio=ratio)
+        term = _longhand_term(frame, kept.nuisance, kind)
+>       np.testing.assert_allclose(
+            kept.nuisance.policies.curve_terms[:, 0], term, rtol=1e-8, atol=1e-10
+        )
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-08, atol=1e-10
+E       
+E       Mismatched elements: 1500 / 1500 (100%)
+E       First 5 mismatches are at indices:
+E        [0]: 0.0 (ACTUAL), 0.09979245349730204 (DESIRED)
+E        [1]: 0.0 (ACTUAL), -0.1008480771718589 (DESIRED)
+E        [2]: 0.0 (ACTUAL), -0.10109136860267576 (DESIRED)
+E        [3]: 0.0 (ACTUAL), -0.09912047027077375 (DESIRED)
+E        [4]: 0.0 (ACTUAL), 0.09987316524873505 (DESIRED)
+E       Max absolute difference among violations: 0.10316864
+E       Max relative difference among violations: 1.
+E        ACTUAL: array([0., 0., 0., ..., 0., 0., 0.], shape=(1500,))
+E        DESIRED: array([ 0.099792, -0.100848, -0.101091, ...,  0.10207 , -0.101843,
+E               0.099348], shape=(1500,))
+
+tests/unit/test_point_tuned_caps.py:218: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_mtp_tuned_caps.py::test_t_e4_the_reported_curve_adds_the_tuning_term_longhand[SDR-3-quantile]
+FAILED tests/unit/test_mtp_tuned_caps.py::test_t_e4_the_reported_curve_adds_the_tuning_term_longhand[LTMLE-1-quantile]
+FAILED tests/unit/test_mtp_tuned_caps.py::test_t_e4_the_reported_curve_adds_the_tuning_term_longhand[LTMLE-3-misspecified]
+FAILED tests/unit/test_mtp_tuned_caps.py::test_t_e4_the_reported_curve_adds_the_tuning_term_longhand[LTMLE-3-quantile]
+FAILED tests/unit/test_mtp_tuned_caps.py::test_m_e4_dropping_the_term_moves_the_reported_curve
+FAILED tests/unit/test_mtp_tuned_caps.py::test_t_e4_the_reported_curve_adds_the_tuning_term_longhand[LTMLE-3-regression]
+FAILED tests/unit/test_mtp_tuned_caps.py::test_t_e4_the_reported_curve_adds_the_tuning_term_longhand[SDR-1-regression]
+FAILED tests/unit/test_point_tuned_caps.py::test_t_e4_the_reported_point_curve_adds_the_tuning_term_longhand[1-quantile-density]
+FAILED tests/unit/test_point_tuned_caps.py::test_t_e4_the_reported_point_curve_adds_the_tuning_term_longhand[3-quantile-density]
+FAILED tests/unit/test_point_tuned_caps.py::test_t_e4_the_reported_point_curve_adds_the_tuning_term_longhand[3-regression-density]
+FAILED tests/unit/test_point_tuned_caps.py::test_t_e4_the_reported_point_curve_adds_the_tuning_term_longhand[3-quantile-classifier]
+FAILED tests/unit/test_point_tuned_caps.py::test_t_e4_the_reported_point_curve_adds_the_tuning_term_longhand[1-regression-classifier]
+12 failed, 89 passed in 25.87s
+exit 1

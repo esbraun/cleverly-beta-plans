@@ -1,0 +1,5 @@
+R5_report_draw0: exit 2 -> RED
+    !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 2 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+    !!!!!!!!!!!! xdist.dsession.Interrupted: stopping after 1 failures !!!!!!!!!!!!!
+    2 failed, 37 passed in 13.53s
+   restored src/cleverly/longitudinal/estimator.py sha256 c02209b81deb5e9b verified

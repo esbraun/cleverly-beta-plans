@@ -1,0 +1,4 @@
+All checks passed!
+ruff check exit 0
+1133 files already formatted
+ruff format exit 0
