@@ -44,6 +44,26 @@
       "numpy": "2.5.4",
       "threads": "OMP/OPENBLAS/MKL = 1",
       "note": "origin/main 241a851e (X14 #310, X30 #311 and #312 merged); the sha256 moves because main adds four pinned entries (study:ctmle-derivative, study:point-survival-curve, study:point-survival-curve-crossfit, study:point-survival-hazard). The 87 earlier entries are unchanged (compare --same-source base4 base5 lists only those four as only in B)"
+    },
+    "925e2997e84da15255d8956f506a91e44e8b99ba": {
+      "pins_sha256": "3116126af2a81972ebdc70f7e332b0b6ce16355f4677c4b34f788ed7518b6a9d",
+      "entries": 95,
+      "runs_identical": 2,
+      "cleverly_file": "/tmp/claude-0/x22-base/src/cleverly/__init__.py",
+      "python": "3.13.16",
+      "numpy": "2.5.4",
+      "threads": "OMP/OPENBLAS/MKL = 1",
+      "note": "origin/main 925e2997 (#345-#350, vector-mtp and IPSI support rows; point_key gains the policy ratio); 95 entries; base10 and base10b byte-identical"
+    },
+    "63bfc40b8313dc54f39863479193818a8e050d7c": {
+      "pins_sha256": "519c6146a7489c3821801abbc56b5e597680c35daf905f81917c09114a4f5daa",
+      "entries": 96,
+      "runs_identical": 2,
+      "cleverly_file": "/tmp/claude-0/x22-base/src/cleverly/__init__.py",
+      "python": "3.13.16",
+      "numpy": "2.5.4",
+      "threads": "OMP/OPENBLAS/MKL = 1",
+      "note": "origin/main 63bfc40b (X45 parametric g-formula, #351 and #352); one more pinned entry than 925e2997; base11 and base11b byte-identical"
     }
   }
 }
