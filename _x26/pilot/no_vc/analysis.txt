@@ -1,0 +1,123 @@
+['property', 'cell', 'role', 'n', 'replicates', 'failed_replicates', 'truth', 'mean_estimate', 'bias', 'bias_se', 'bias_ci_lower', 'bias_ci_upper', 'bias_margin', 'standardized_bias', 'bias_equivalent', 'bias_discriminated', 'root_n_bias', 'empirical_se', 'mean_std_error', 'se_ratio', 'coverage', 'coverage_ci_lower', 'coverage_ci_upper', 'rejection_rate', 'rejection_ci_lower', 'rejection_ci_upper', 'nominal_size', 'rate_sizes', 'slope', 'slope_ci_lower', 'slope_ci_upper', 'se_ratio_ci_lower', 'se_ratio_ci_upper', 'passed', 'property_passed']
+                                                                     n  refused  coverage  se_ratio  rms_ratio      role
+cell                                                                                                                    
+binary_logistic_ate_lower__correctly_specified                    1000        0    0.9550    1.0157     1.0163  positive
+binary_logistic_ate_upper__correctly_specified                    1000        0    0.9540    1.0198     1.0205  positive
+binary_logistic_att_lower__correctly_specified                     999        1    0.9540    1.0181     1.0195  positive
+binary_logistic_att_lower__inflated_se_control                     999        1    0.9770    1.1908     1.1920   control
+binary_logistic_att_upper__correctly_specified                     999        1    0.9510    1.0212     1.0224  positive
+binary_logistic_att_upper__inflated_se_control                     999        1    0.9830    1.1947     1.1957   control
+binary_logistic_atc_lower__correctly_specified                     999        1    0.9560    1.0243     1.0257  positive
+binary_logistic_atc_lower__inflated_se_control                     999        1    0.9770    1.1987     1.1997   control
+binary_logistic_atc_upper__correctly_specified                     999        1    0.9580    1.0250     1.0265  positive
+binary_logistic_atc_upper__inflated_se_control                     999        1    0.9840    1.1990     1.2002   control
+binary_logistic_crossfit_ate_lower__correctly_specified           1000        0    0.9570    1.0353     1.0360  positive
+binary_logistic_crossfit_ate_upper__correctly_specified           1000        0    0.9420    1.0061     1.0067  positive
+binary_logistic_crossfit_att_lower__correctly_specified           1000        0    0.9610    1.0720     1.0741  positive
+binary_logistic_crossfit_att_lower__inflated_se_control           1000        0    0.9820    1.2476     1.2491   control
+binary_logistic_crossfit_att_upper__correctly_specified           1000        0    0.9580    1.0263     1.0282  positive
+binary_logistic_crossfit_att_upper__inflated_se_control           1000        0    0.9790    1.1956     1.1969   control
+binary_logistic_crossfit_atc_lower__correctly_specified           1000        0    0.9520    1.0353     1.0369  positive
+binary_logistic_crossfit_atc_lower__inflated_se_control           1000        0    0.9830    1.2058     1.2071   control
+binary_logistic_crossfit_atc_upper__correctly_specified           1000        0    0.9470    1.0136     1.0151  positive
+binary_logistic_crossfit_atc_upper__inflated_se_control           1000        0    0.9840    1.1815     1.1826   control
+binary_logistic_ridge_ate_lower__correctly_specified              1000        0    0.9530    0.9992     0.9998  positive
+binary_logistic_ridge_ate_upper__correctly_specified              1000        0    0.9580    1.0326     1.0332  positive
+binary_logistic_ridge_att_lower__correctly_specified               999        1    0.9510    1.0020     1.0031  positive
+binary_logistic_ridge_att_lower__inflated_se_control               999        1    0.9760    1.1730     1.1740   control
+binary_logistic_ridge_att_upper__correctly_specified               999        1    0.9570    1.0445     1.0457  positive
+binary_logistic_ridge_att_upper__inflated_se_control               999        1    0.9880    1.2240     1.2251   control
+binary_logistic_ridge_atc_lower__correctly_specified               999        1    0.9560    1.0031     1.0043  positive
+binary_logistic_ridge_atc_lower__inflated_se_control               999        1    0.9810    1.1738     1.1748   control
+binary_logistic_ridge_atc_upper__correctly_specified               999        1    0.9459    1.0253     1.0265  positive
+binary_logistic_ridge_atc_upper__inflated_se_control               999        1    0.9850    1.2003     1.2015   control
+binary_logistic_ridge_crossfit_ate_lower__correctly_specified     1000        0    0.9510    1.0307     1.0314  positive
+binary_logistic_ridge_crossfit_ate_upper__correctly_specified     1000        0    0.9590    1.0393     1.0398  positive
+binary_logistic_ridge_crossfit_att_lower__correctly_specified      999        1    0.9469    1.0425     1.0440  positive
+binary_logistic_ridge_crossfit_att_lower__inflated_se_control      999        1    0.9810    1.2155     1.2166   control
+binary_logistic_ridge_crossfit_att_upper__correctly_specified      999        1    0.9710    1.0736     1.0751  positive
+binary_logistic_ridge_crossfit_att_upper__inflated_se_control      999        1    0.9890    1.2525     1.2536   control
+binary_logistic_ridge_crossfit_atc_lower__correctly_specified      999        1    0.9540    1.0319     1.0334  positive
+binary_logistic_ridge_crossfit_atc_lower__inflated_se_control      999        1    0.9790    1.2046     1.2058   control
+binary_logistic_ridge_crossfit_atc_upper__correctly_specified      999        1    0.9630    1.0436     1.0451  positive
+binary_logistic_ridge_crossfit_atc_upper__inflated_se_control      999        1    0.9830    1.2176     1.2188   control
+multinomial_logistic_ate_2v0_lower__correctly_specified           1000        0    0.9540    1.0058     1.0088  positive
+multinomial_logistic_ate_2v0_upper__correctly_specified           1000        0    0.9530    0.9981     1.0009  positive
+multinomial_logistic_att_2v0_lower__correctly_specified           1000        0    0.9540    0.9988     1.0010  positive
+multinomial_logistic_att_2v0_lower__inflated_se_control           1000        0    0.9800    1.2282     1.2299   control
+multinomial_logistic_att_2v0_upper__correctly_specified           1000        0    0.9590    1.0171     1.0193  positive
+multinomial_logistic_att_2v0_upper__inflated_se_control           1000        0    0.9810    1.2512     1.2529   control
+multinomial_logistic_atc_1v0_lower__correctly_specified           1000        0    0.9510    1.0052     1.0078  positive
+multinomial_logistic_atc_1v0_lower__inflated_se_control           1000        0    0.9810    1.2382     1.2402   control
+multinomial_logistic_atc_1v0_upper__correctly_specified           1000        0    0.9430    0.9944     0.9965  positive
+multinomial_logistic_atc_1v0_upper__inflated_se_control           1000        0    0.9900    1.2252     1.2267   control
+multinomial_logistic_crossfit_ate_2v0_lower__correctly_specified   998        2    0.9589    1.0672     1.0727  positive
+multinomial_logistic_crossfit_ate_2v0_upper__correctly_specified   998        2    0.9539    1.0197     1.0246  positive
+multinomial_logistic_crossfit_att_2v0_lower__correctly_specified   998        2    0.9559    1.0783     1.0831  positive
+multinomial_logistic_crossfit_att_2v0_lower__inflated_se_control   998        2    0.9870    1.3076     1.3101   control
+multinomial_logistic_crossfit_att_2v0_upper__correctly_specified   998        2    0.9559    1.0256     1.0304  positive
+multinomial_logistic_crossfit_att_2v0_upper__inflated_se_control   998        2    0.9830    1.2439     1.2464   control
+multinomial_logistic_crossfit_atc_1v0_lower__correctly_specified   998        2    0.9609    1.0764     1.0800  positive
+multinomial_logistic_crossfit_atc_1v0_lower__inflated_se_control   998        2    0.9830    1.3166     1.3187   control
+multinomial_logistic_crossfit_atc_1v0_upper__correctly_specified   998        2    0.9599    1.0262     1.0293  positive
+multinomial_logistic_crossfit_atc_1v0_upper__inflated_se_control   998        2    0.9840    1.2555     1.2574   control
+binary_known_ate_lower__correctly_specified                       1000        0    0.9440    0.9799     0.9805  positive
+binary_known_ate_upper__correctly_specified                       1000        0    0.9560    1.0019     1.0025  positive
+binary_known_att_lower__correctly_specified                       1000        0    0.9380    0.9671     0.9686  positive
+binary_known_att_lower__shrunken_se_control                       1000        0    0.8870    0.8272     0.8285   control
+binary_known_att_upper__correctly_specified                       1000        0    0.9420    0.9931     0.9947  positive
+binary_known_att_upper__shrunken_se_control                       1000        0    0.8920    0.8497     0.8510   control
+binary_known_atc_lower__correctly_specified                       1000        0    0.9330    0.9670     0.9686  positive
+binary_known_atc_lower__shrunken_se_control                       1000        0    0.8890    0.8278     0.8292   control
+binary_known_atc_upper__correctly_specified                       1000        0    0.9500    0.9755     0.9770  positive
+binary_known_atc_upper__shrunken_se_control                       1000        0    0.9040    0.8353     0.8366   control
+binary_unbalanced_ate_lower__correctly_specified                   997        3    0.9569    1.0232     1.0308  positive
+binary_unbalanced_ate_upper__correctly_specified                   997        3    0.9549    1.0311     1.0391  positive
+binary_unbalanced_att_lower__correctly_specified                   997        3    0.9468    0.9942     0.9954  positive
+binary_unbalanced_att_lower__inflated_se_control                   997        3    0.9769    1.1576     1.1588   control
+binary_unbalanced_att_upper__correctly_specified                   997        3    0.9519    1.0072     1.0086  positive
+binary_unbalanced_att_upper__inflated_se_control                   997        3    0.9809    1.1730     1.1743   control
+binary_unbalanced_atc_lower__correctly_specified                   997        3    0.9529    1.0394     1.0529  positive
+binary_unbalanced_atc_lower__inflated_se_control                   997        3    0.9679    1.1330     1.1417   control
+binary_unbalanced_atc_upper__correctly_specified                   997        3    0.9559    1.0449     1.0589  positive
+binary_unbalanced_atc_upper__inflated_se_control                   997        3    0.9739    1.1369     1.1459   control
+refusals 21
+scenario                        token    key              
+binary_logistic                 atc      truncation_active    1
+                                att      truncation_active    1
+binary_logistic_ridge           atc      truncation_active    1
+                                att      truncation_active    1
+binary_logistic_ridge_crossfit  atc      truncation_active    1
+                                att      truncation_active    1
+binary_unbalanced               atc      truncation_active    3
+                                ate      truncation_active    3
+                                att      truncation_active    3
+multinomial_logistic_crossfit   atc_1v0  truncation_active    2
+                                ate_2v0  truncation_active    2
+                                att_2v0  truncation_active    2
+                                               n  coverage  bias_sd  se_ratio  raw_coverage  raw_bias_sd  raw_se_ratio   corr
+scenario                       parameter                                                                                     
+binary_known                   atc        1000.0     0.932    0.018     0.930         0.935        0.061         0.925  0.014
+                               ate        1000.0     0.958    0.019     1.027         0.958        0.019         1.027 -0.000
+                               att        1000.0     0.927   -0.001     0.959         0.926        0.043         0.953  0.014
+binary_logistic                atc         999.0     0.938   -0.028     1.034         0.970        0.350         0.991  0.047
+                               ate        1000.0     0.951   -0.023     1.061         0.976        0.421         1.018  0.026
+                               att         999.0     0.936   -0.023     1.063         0.974        0.364         1.020  0.047
+binary_logistic_crossfit       atc        1000.0     0.959   -0.056     1.236         0.973        1.006         1.065  0.145
+                               ate        1000.0     0.968   -0.051     1.246         0.875        1.451         1.072  0.105
+                               att        1000.0     0.953   -0.030     1.201         0.977        0.987         1.033  0.146
+binary_logistic_ridge          atc         999.0     0.945    0.041     1.038         0.968        0.382         1.017  0.042
+                               ate        1000.0     0.948    0.033     1.046         0.970        0.423         1.028  0.023
+                               att         999.0     0.944    0.023     1.034         0.971        0.363         1.011  0.042
+binary_logistic_ridge_crossfit atc         999.0     0.948   -0.074     1.176         0.970        0.918         1.041  0.135
+                               ate        1000.0     0.958   -0.071     1.173         0.893        1.352         1.047  0.098
+                               att         999.0     0.948   -0.066     1.168         0.971        0.926         1.040  0.135
+binary_unbalanced              atc         997.0     0.939   -0.074     1.106         0.968        0.283         1.026  0.217
+                               ate         997.0     0.941   -0.071     1.086         0.968        0.235         1.015  0.154
+                               att         997.0     0.949   -0.050     1.007         0.952        0.141         0.990  0.066
+multinomial_logistic           atc_1v0    1000.0     0.950    0.031     1.035         0.970        0.349         0.987  0.086
+                               ate_2v0    1000.0     0.952    0.030     1.015         0.971        0.309         0.966  0.074
+                               att_2v0    1000.0     0.945   -0.035     1.051         0.968        0.292         1.004  0.088
+multinomial_logistic_crossfit  atc_1v0     998.0     0.958   -0.121     1.203         0.975        0.761         1.035  0.252
+                               ate_2v0     998.0     0.970   -0.027     1.236         0.948        0.993         1.031  0.298
+                               att_2v0     998.0     0.980   -0.003     1.240         0.980        0.875         1.042  0.280
