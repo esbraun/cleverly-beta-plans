@@ -1,0 +1,46 @@
+three_arm_active nodes=20 eps [-0.  0. -0.] psi [0.4178 0.5    0.5834] psi_obs 0.544
+  ey[0]: stacked 0.9404 shipped 0.9291 ratio 0.988
+  ey[1]: stacked 1.0176 shipped 0.7942 ratio 0.780
+  ey[2]: stacked 1.0332 shipped 0.8059 ratio 0.780
+  ate[1 vs 0]: stacked 1.3855 shipped 1.2223 ratio 0.882
+  logrr[1 vs 0]: stacked 3.0345 shipped 2.7330 ratio 0.901
+  ate[2 vs 0]: stacked 1.4033 shipped 1.2370 ratio 0.882
+  logrr[2 vs 0]: stacked 2.8767 shipped 2.6318 ratio 0.915
+  par[0]: stacked 0.8455 shipped 0.8330 ratio 0.985
+  paf[0]: stacked 1.5489 shipped 1.5258 ratio 0.985
+  arm-curve correlation (stacked): [-0.    -0.009 -0.037]
+three_arm_active nodes=26 eps [-0.  0.  0.] psi [0.4178 0.5    0.5834] psi_obs 0.544
+  ey[0]: stacked 0.9404 shipped 0.9291 ratio 0.988
+  ey[1]: stacked 1.0176 shipped 0.7942 ratio 0.780
+  ey[2]: stacked 1.0332 shipped 0.8059 ratio 0.780
+  ate[1 vs 0]: stacked 1.3855 shipped 1.2223 ratio 0.882
+  logrr[1 vs 0]: stacked 3.0345 shipped 2.7330 ratio 0.901
+  ate[2 vs 0]: stacked 1.4033 shipped 1.2370 ratio 0.882
+  logrr[2 vs 0]: stacked 2.8767 shipped 2.6318 ratio 0.915
+  par[0]: stacked 0.8455 shipped 0.8330 ratio 0.985
+  paf[0]: stacked 1.5489 shipped 1.5258 ratio 0.985
+  arm-curve correlation (stacked): [-0.    -0.009 -0.037]
+binary_active weighted (W1 step) leg=60 eps [-0.  0.] psi [0.5052 0.6238] psi_obs 0.5681
+  ey[0]: stacked 0.9500 shipped 0.7785 ratio 0.819
+  ey[1]: stacked 0.8134 shipped 0.7073 ratio 0.870
+  ate[1 vs 0]: stacked 1.2598 shipped 1.0626 ratio 0.843
+  logrr[1 vs 0]: stacked 2.3041 shipped 1.9319 ratio 0.838
+  par[0]: stacked 0.8050 shipped 0.6039 ratio 0.750
+  paf[0]: stacked 1.4155 shipped 1.0589 ratio 0.748
+  arm-curve correlation (stacked): [-0.015]
+binary_active weighted (W1 step) leg=80 eps [-0.  0.] psi [0.5052 0.6238] psi_obs 0.5681
+  ey[0]: stacked 0.9500 shipped 0.7785 ratio 0.819
+  ey[1]: stacked 0.8134 shipped 0.7073 ratio 0.870
+  ate[1 vs 0]: stacked 1.2598 shipped 1.0626 ratio 0.843
+  logrr[1 vs 0]: stacked 2.3041 shipped 1.9319 ratio 0.838
+  par[0]: stacked 0.8050 shipped 0.6039 ratio 0.750
+  paf[0]: stacked 1.4155 shipped 1.0589 ratio 0.748
+  arm-curve correlation (stacked): [-0.015]
+binary_active unweighted on the same grid eps [-0.  0.] psi [0.4407 0.5593] psi_obs 0.5
+  ey[0]: stacked 0.7943 shipped 0.6713 ratio 0.845
+  ey[1]: stacked 0.7943 shipped 0.6713 ratio 0.845
+  ate[1 vs 0]: stacked 1.1234 shipped 0.9494 ratio 0.845
+  logrr[1 vs 0]: stacked 2.2948 shipped 1.9394 ratio 0.845
+  par[0]: stacked 0.6605 shipped 0.5060 ratio 0.766
+  paf[0]: stacked 1.3164 shipped 1.0059 ratio 0.764
+  arm-curve correlation (stacked): [0.]
