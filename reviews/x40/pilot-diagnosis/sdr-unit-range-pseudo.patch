@@ -1,0 +1,62 @@
+diff -ru a/tests/studies/canonical_mtp_boundaries.py b/tests/studies/canonical_mtp_boundaries.py
+--- a/tests/studies/canonical_mtp_boundaries.py	2026-10-15 10:20:40.069179698 +0000
++++ b/tests/studies/canonical_mtp_boundaries.py	2026-10-15 10:20:40.174739888 +0000
+@@ -288,9 +288,12 @@
+     outcome: Outcome = "primary",
+     ratio: Literal["density", "classifier"] = "density",
+     treatment_learner: Any = None,
++    pseudo_learner: Any = None,
+ ) -> Any:
+     """One fold of ``LTMLE`` or ``SDR`` over ``labels`` on law B or B'."""
+     q, first, g = learners(frame, outcome)
++    if pseudo_learner is not None:
++        first = pseudo_learner
+     settings: dict[str, Any] = {
+         "reference": REFERENCE,
+         "outcome_learner": clone(q),
+diff -ru a/tests/studies/mtp_boundaries_common.py b/tests/studies/mtp_boundaries_common.py
+--- a/tests/studies/mtp_boundaries_common.py	2026-10-15 10:20:40.057215319 +0000
++++ b/tests/studies/mtp_boundaries_common.py	2026-10-15 10:20:40.174491852 +0000
+@@ -817,6 +817,20 @@
+         return np.asarray(self.model_.predict(self._design(X)), dtype=float)
+ 
+ 
++class UnitRangePseudo(RichPseudo):
++    """:class:`RichPseudo` with each prediction projected onto ``[0, 1]``.
++
++    ``Y`` is binary, so every sequential regression ``m_t`` lies in ``[0, 1]``, and the
++    projection never moves a prediction away from it.  ``SDR`` regresses a transform that
++    leaves ``[0, 1]``; under ``p4`` (cumulative ratio up to about 375 at n = 2,000) the
++    unprojected fit misses ``m_1`` by up to 19 at the assigned dose
++    (``X40-pilot-diagnosis.md``).  The SDR calibration cells read this learner.
++    """
++
++    def predict(self, X: Any) -> np.ndarray:
++        return np.clip(super().predict(X), 0.0, 1.0)
++
++
+ #: The efficiency bound of each plan's contrast, pinned from :func:`contrast_sd`;
+ #: ``tests/unit/test_mtp_boundaries_design.py`` recomputes them.
+ BOUNDS: dict[str, float] = {
+diff -ru a/tests/studies/mtp_boundaries_properties.py b/tests/studies/mtp_boundaries_properties.py
+--- a/tests/studies/mtp_boundaries_properties.py	2026-10-15 10:20:40.081228345 +0000
++++ b/tests/studies/mtp_boundaries_properties.py	2026-10-15 10:20:40.174875563 +0000
+@@ -242,7 +242,17 @@
+ def calibration_fit(label: str, frame: pd.DataFrame) -> Any:
+     plan, estimator = CELLS[label]
+     law = common.LAW_OF[plan]
+-    return study.fit(frame, law, (study.REFERENCE, plan), estimator=estimator, outcome="correct")
++    # SDR regresses an unbounded transform; its earlier node reads the [0, 1] projection of
++    # the same basis (X40-pilot-diagnosis.md).  LTMLE's targets already lie in [0, 1].
++    pseudo = common.UnitRangePseudo() if estimator == "sdr" else None
++    return study.fit(
++        frame,
++        law,
++        (study.REFERENCE, plan),
++        estimator=estimator,
++        outcome="correct",
++        pseudo_learner=pseudo,
++    )
+ 
+ 
+ def necessity_fit(family: str, frame: pd.DataFrame, *, control: bool) -> Any:

@@ -22,6 +22,7 @@ authority. Before acting on a branch, run `git status -sb` and `git log origin/m
 2. In the cleverly-tmle clone: `uv venv --python 3.13 && uv pip install -e ".[dev,docs]"`. Do
    not rely on a venv from the setup script; a later session can start from a fresh clone.
 3. Read section 4, "Cloud sessions". Its rules override any local-only line in this folder.
+4. If this session resumes from a handoff, follow section 7.
 
 ### How the local thread joins
 
@@ -323,3 +324,33 @@ Re-included by `.gitignore` on 2026-10-11: `_x16_ctmle_src/` (all), `_x19_kim_sr
 | `_lra_runs/*.csv` | raw rows | `reviews/rm40/lra_mar_sim.py` on `agent/beta-rm40a` (commit 4da8ce36) gives the commands and seeds; `lra_summary.log` there is the committed copy of `_lra_runs/summary.log` |
 | `_x17_rprobe/*.csv`, `_x17_rfail/*.csv.gz` | raw rows and binaries | re-run `_x17_rprobe/probe.R` and `probe2.R`; see `X17-progress.md` |
 | the 13 copyrighted paper texts | copyright | the DOI or arXiv identifier in the citing plan |
+
+## 7. Session handoffs (optional)
+
+Use this procedure when a thread or the coordinator decides to restart a session, for example
+at a merge, a long wait, or a finished phase. No rule requires a restart. Before the restart the
+thread writes a handoff file, and a fresh session resumes from that file.
+Project file storage is full and drops new files without an error, so handoffs live in this repo.
+
+### Write a handoff
+
+1. Push every branch the thread works on. A container's local state is lost on restart.
+2. Copy `handoffs/TEMPLATE.md` to `handoffs/<ID>.md`. `<ID>` is the row id (`X46`, `RM42b`) or
+   the thread role (`queue`, `research`, `coordinator`). Overwrite an older handoff for
+   the same id. Git keeps the history.
+3. Fill in every section. Write "none" where a section is empty.
+4. Land it on plans main through a plans PR from your working branch, and merge it (the merge
+   rule). If the merge is refused, push the branch and give the branch and commit instead.
+5. Reply in the thread with the path and the plans commit. Tell the coordinator, which starts
+   the fresh session with a brief that names the file.
+
+### Resume from a handoff
+
+1. Do the first steps at the top of this file.
+2. Read `TRACKER.md`, `AGENT-BRIEF.md`, then `handoffs/<ID>.md` and the row's `<ID>-progress.md`.
+3. Verify the recorded state before acting. Compare each branch head with
+   `git ls-remote origin <branch>`. Read each PR's live state, CI and review threads. Read the
+   queue row in TRACKER. Where git or GitHub disagrees with the handoff, git and GitHub win.
+4. Restore what does not carry over between sessions: call `subscribe_pr_activity` for each open
+   PR, re-arm each `send_later` check-in, and relaunch each resumable background run.
+5. Continue with "Next steps". Do not redo the steps listed under "Do not redo".
