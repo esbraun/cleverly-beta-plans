@@ -35,6 +35,15 @@ none rejected. Rev 1 is kept as `_x43_plan_rev1.md`.
   $\sum_a \delta_a g_{0a}/D^* \cdot (\pi_{0a} - \hat\pi_a)/\hat\pi_a \cdot (\bar Q_{0a} - \bar Q^*_a)$
   under an estimated $\hat\pi$ (or the test passes the oracle $\pi$ and omits it).
 
+### Rev 2.2 (RM42b merged as cleverly-tmle #344, 2026-10-16)
+
+Categorical tilt fits are implemented code, so before their study registers they return results
+labelled `experimental` (collected as Refusal conditions in the estimator's Preflight), not a
+refusal. The study `categorical-incremental` adds a SupportRow in `src/cleverly/_support_rows.py`
+for each cell it covers, plus a case in `tests/studies/support_cases.py`. Uncovered compositions
+(for example `delta=`, weights, clusters with K > 2) stay `experimental`. R1 and R2 remain
+`CapabilityError`/`DataError` (invalid declarations). Binary support rows are unchanged.
+
 ### New witness C1t (finding 1)
 
 On `discrete_law_multi` (unstratified), its stratified variant and `discrete_law_mar_multi`
