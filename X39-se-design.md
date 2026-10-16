@@ -17,7 +17,7 @@ it records. Diagnosis locators cite `X39-band-diagnosis.md` (here "BD").
 | R-a, R-b (M3) post-reading Wald rule and plan 5.3 collision | major | the amendment of plan section 5.3, the post-reading rows and the lock are written. The choice stays with Eric (Q-E3, Q-E6) | 5.3 |
 | G-c (M4) band construction | major | **decided**: studentized sup-t, fixed now. The argument is written, and a band-pilot stop leads to diagnosis, never to a switch of construction | 4.5 |
 | P-d (M5) jackknife-t | major | the rejection is written with its three reasons | 4.6 |
-| G-b (M6) licensing matrix, cross-fitted rows | major | the matrix is written and implemented as data (`LICENSED_BOOTSTRAP_INTERVALS`, `PENDING_BOOTSTRAP_LICENSES`). The `SDR` band prints as a diagnostic. The six cross-fitted rows get a post-reading row and their own warning text | 4.7, 5.1 |
+| G-b (M6) licensing matrix, cross-fitted rows | major | the matrix is written and implemented through support rows (rev 2.1: the kinds `bootstrap_bca` and `bootstrap_band`, listed by no row until S7). The `SDR` band carries the label `experimental`. The six cross-fitted rows get a post-reading row and their own warning text | 4.7, 5.1 |
 | S-b, S-c (M7) cost | major | re-costed at the measured R, with ranges. A failed $\varphi$ gate means stop and re-plan, never a cut of B or R. Measured $\varphi$ is in section 10 | 5.5, 10 |
 | T-b | minor | Wald and BCa are both first-order valid here; theory does not rank them. Cramér's condition fails on a finite-support law, so Hall's second-order result and the $q_2$ term are working approximations. The interval conditions are listed | 4.4, 6 |
 | P-a | minor | the paired comparisons are printed | 2.7 |
@@ -228,7 +228,7 @@ sequential shapes of `default_bands`. The X39 design moves none of the 20.
 | band | with `simultaneous=True` and `n_bootstrap > 0`: the studentized sup-t band $\hat\psi_j \pm c^*\,\widehat{SE}_j$ with $c^*$ the $\lceil 0.95(B+1)\rceil$-th order statistic of $\max_j\lvert\psi^*_{bj}-\hat\psi_j\rvert/SE^*_{bj}$ (VR Part 1 item 2). $SE^*_{bj}$ is the IC SE of the replicate fit | multiplier band only: `simultaneous_bands`, `multiplier.py:407+` |
 | refit contract | `RefitFn` returns `(estimate, IC SE)` per name; a bare estimate is a `TypeError` naming the contract (rev 2, G-f). Point `TMLE` returns its plug-in SE through the same contract. A derived contrast (`result.contrast()`) takes BCa with the acceleration of its own derived curve; deriving from inputs with different intervals is a `ValueError` | `RefitFn = Callable[[Any], Mapping[str, float]]`, `bootstrap.py:73`; point estimates only, `estimator.py:4236-4237` |
 | fast path | exact frequency-weighted replicate on distinct rows (section 4.2) | none |
-| licensing | `bootstrap_design_kind` gains `"rule"` and `"policy"` plan kinds and the `SDR` estimator for in-sample fits with finite-dimensional learners. `LICENSED_BOOTSTRAP_DESIGNS` gains the kinds the X39 studies measure, by interval (`.../bca`, `.../supt`). Cross-fitted fits stay diagnostic (X20-bootstrap over-coverage, SE ratio about 1.25, `estimator.py:655-660`) | `estimator.py:661-663`, `:5888-5940`; SDR is never inferential, `:4196-4200` |
+| licensing | superseded by RM42b (section 4.7, rev 2.1): the support rows decide, through the kinds `bootstrap`, `bootstrap_bca` and `bootstrap_band`. Rev 1 text: `bootstrap_design_kind` gains `"rule"` and `"policy"` plan kinds and the `SDR` estimator; cross-fitted fits stay diagnostic (X20-bootstrap over-coverage, SE ratio about 1.25, `estimator.py:655-660`) | `estimator.py:661-663`, `:5888-5940`; SDR is never inferential, `:4196-4200` |
 | warning | `SparseInfluenceWarning(UserWarning)` (rev 2, N1), raised by an unclustered `LTMLE` or `SDR` Wald fit (no bootstrap, no working model) when an estimand's $\sqrt{(\hat\kappa-1)/n} > 0.125$ (Kish below about 64). The text names the estimand, the Kish count and the Edgeworth estimate. An in-sample fit is told `n_bootstrap=399, bootstrap_interval='bca'`. A cross-fitted fit is told that no validated interval exists for it (X20), and a hazard or projected fit that no study measures its bootstrap. Neither is told to bootstrap (rev 2, W-b) | warning classes, `exceptions.py:172-220`; `PositivityWarning` precedent at `estimator.py:~4405` |
 | diagnostics | `result.diagnostics.influence()`: one row per estimand with `kish` ($n/\hat\kappa$, raw kurtosis), `skewness`, `kurtosis` (raw), `variance_rel_sd`, `edgeworth_loss` (positive = shortfall, excess kurtosis), and for a bootstrap fit `bca_z0`, `bca_acceleration`. A capability row for both result families; `run_all()` reports it as a warning when an estimand is sparse | `diagnostics.support()` rows, `validation/longitudinal.py:109-127` |
 
@@ -322,32 +322,49 @@ switch after a reading would choose the band by its coverage.
 | the group count G and the degrees of freedom are free choices, and VR names no source for a grouped jackknife in this setting. A free tuning choice read off a pilot would be a further post-reading rule | VR Part 1 |
 | cost is not the reason: at B = 399, G = 50 costs about one eighth of the bootstrap | SD 2.6 |
 
-### 4.7 Licensing matrix (RV M6, G-b, G-h)
+### 4.7 Licensing matrix (RV M6, G-b, G-h; rev 2.1 after RM42b)
 
-The code holds this matrix as data in `src/cleverly/longitudinal/estimator.py`:
-`LICENSED_BOOTSTRAP_DESIGNS` (percentile, unchanged), `LICENSED_BOOTSTRAP_INTERVALS` (BCa and
-sup-t, empty until the X39 rows are green), `PENDING_BOOTSTRAP_LICENSES` (the study whose X39
-rows would license each pending cell) and `bootstrap_licensed(kind, interval)`. A kind is
-`bootstrap_design_kind`'s: `<outcome>/<fit>`, with `/rule` or `/policy` for a `DynamicRegimen`
-without or with a policy node, and an `sdr/` prefix. A rule, policy or `SDR` kind exists only for
-an unclustered in-sample fit whose regressions are finite-dimensional (`frequency_exact`) and whose
-mechanism is declared or finite-dimensional.
+RM42b (#344) replaced the design-kind constants with support rows. Rev 2.1 follows it: the code
+holds no licensing constant. Each bootstrap summary and the band carry a `Support` from
+`support_for(classification, status, reference_df, kind=...)`, and a row licenses an interval only
+when its `kinds` list that interval's kind. X39 adds two members to `_support.Kind`:
+
+| interval | kind | rows that list it now |
+| --- | --- | --- |
+| percentile | `bootstrap` (RM42b) | `T01.binary`, `T31`, `G01`, `G11.nodes4` |
+| BCa | `bootstrap_bca` (X39) | none |
+| studentized sup-t band | `bootstrap_band` (X39), through `band_support(..., kind="bootstrap_band")` | none |
+
+`bootstrap_design_kind`, `LICENSED_BOOTSTRAP_INTERVALS`, `PENDING_BOOTSTRAP_LICENSES` and
+`bootstrap_licensed` are deleted. Rule and policy plans need no kind string: the support key's
+`family` carries the regimen kinds (`regimen_kinds`), and no row has a rule or policy family with
+a bootstrap kind. An unstudied interval never raises and never prints as a range: it prints
+`BCa CI` or the band with the marker `[experimental]`, and its `Support.reason` names the missing
+row or kind ("Row G01 licenses no BCa bootstrap interval for this estimate.").
 
 | estimator | plan kind | fit | percentile | BCa | sup-t band |
 | --- | --- | --- | --- | --- | --- |
-| `LTMLE` | static (`Regimen`) | in sample | **licensed** (`full_refit_bootstrap`) | pending: X39 `long_horizon_ltmle` | pending: X39 band rows (S1, S2) |
-| `LTMLE` | rule | in sample, finite learners | pending: X39 | pending: X39 truth rows | pending: X39 band rows |
-| `LTMLE` | policy | in sample, finite learners | pending: X39 | pending: X39 truth rows | pending: X39 band rows |
-| `SDR` | static, rule, policy | in sample, finite learners | pending: X39 `long_horizon_sdr` | pending: X39 S3 truth rows | **diagnostic**: no X39 `SDR` band row |
-| `LTMLE` or `SDR` | any | cross-fitted | diagnostic (X20) | diagnostic (X20) | diagnostic (X20) |
-| `LTMLE` | static | clustered | diagnostic (one red cell) | diagnostic | diagnostic |
-| any | any | data-adaptive learner, weights, working model, hazard, isotonic, IPSI | diagnostic | diagnostic | diagnostic |
-| `LTMLE` | static | survival, in sample | **licensed** | no X39 row | no X39 row |
+| `LTMLE` | static | in sample, row `G01` | **supported** (`G01`) | experimental until S7 adds `bootstrap_bca` to the row | experimental until S7 adds `bootstrap_band` |
+| `LTMLE` | rule, policy | in sample | experimental (no row) | experimental (no row) | experimental (no row) |
+| `SDR` | static, rule, policy | in sample | experimental (no `SDR` row lists a bootstrap kind) | experimental | experimental; X39 has no `SDR` band row |
+| `LTMLE` or `SDR` | any | cross-fitted | experimental, with the X20 limits of `G02` | experimental | experimental |
+| `LTMLE` | static | clustered | experimental (no row lists `bootstrap`) | experimental | experimental |
+| `LTMLE` | static | survival, in sample, row `G11.nodes4` | **supported** | experimental; no X39 row | experimental; no X39 row |
+| any | any | fewer than 20 clusters, or a status that withholds the interval | diagnostic range (`below_floor`, status) | diagnostic range | not built |
 
-A pending cell prints as a range (`BCa range`, "sup-t diagnostic ranges, not inference") until its
-X39 rows are green; the licensing commit then adds the pair to `LICENSED_BOOTSTRAP_INTERVALS`.
-Eric's instruction to extend licensing to in-sample `LTMLE` and `SDR` rule and policy plans is
-implemented as these kinds and the pending map; no cell is licensed before its row is measured.
+S7 and S8 add the rows (or the kinds on existing rows) with the studies, plus cases in
+`tests/studies/support_cases.py`. No row is added before its study is measured. The coordinator
+asked that cross-fitted bootstraps "stay diagnostic"; the code follows RM42b's mechanism, which
+labels them `experimental` with the X20 limits and keeps the `diagnostic` flag for the
+collaborative fit and the cluster floor only.
+
+**`SparseInfluenceWarning` stays outside `.support`.** A `Support` is a static property of the
+configuration, decided from the key before any learner runs, so two fits of one configuration
+carry one label. The Kish count is a noisy sample statistic (table 2.5): a label driven by it
+would flip between seeds near the threshold, and a supported row would read experimental at
+random. The warning and `diagnostics.influence()` report it per fit instead. S7 adds the
+"warning fired" reporting column, so the study page can state the hit rate as a row limit if the
+reading supports one.
 
 ## 5. Q4: what the X39 studies claim
 
@@ -556,7 +573,7 @@ pages label the bootstrap evidence as the only evidence for this regime (VR "Cav
 | S2 | BCa as order statistics in `bootstrap.py` (the percentile interval keeps `np.quantile`, rev 2 M2); `BootstrapSummary` gains `interval`, `z0`, `acceleration` | **T2** nonzero witness: a skewed fixture (an exponential mean, n = 40, fixed draws). $\hat a$ and $z_0$ are nonzero, and the endpoints equal a hand-computed reference to $10^{-12}$. **Mutation controls:** forcing $\hat a = 0$ and $z_0 = 0$ moves the endpoints by more than $10^{-3}$; so does each of the sign of $\hat a$, the sign of $z_0$, and a floor and ceiling swap (rev 2, G-d) |
 | S3 | studentized sup-t band from bootstrap draws | **T3** witness: on fixed draws the critical value equals the $\lceil 0.95(B+1)\rceil$-th order statistic by hand. **Mutation:** replacing $SE^*_b$ by the full-sample SE changes the value, and the test fails |
 | S4 | the fast path for in-sample `LTMLE` and `SDR` with frequency-exact learners; fallback to materialized resamples | **T1** witness: on K = 3 fixtures, binary (m = 2) and categorical (m = 3), with declared censoring and a resample that holds duplicates, the fast-path estimate and SE equal the materialized refit to $10^{-10}$, for static, per-node, rule and policy plans, `LTMLE` and `SDR`. Rev 2 adds the RV 1.1 cases: a constant-node resample, a failing resample with equal `n_failed`, a separated resample, and the same index draw. **Mutations:** a targeting-only replicate, presence read from the full-sample followers, and counts capped at one each break the equality. Gate: $\varphi \le 2$ against `_x39/sefix/eng.py` on the S2 band law (section 10) |
-| S5 | licensing: `bootstrap_design_kind` covers rule and policy plans and `SDR`; `LICENSED_BOOTSTRAP_DESIGNS` gains kinds per interval only after the X39 rows are green | unit: a cross-fitted fit with `bootstrap_interval="bca"` prints a diagnostic and claims no interval; a data-adaptive learner does the same |
+| S5 | support (rev 2.1): BCa and the bootstrap band get their own `Kind`; a row lists them only after the X39 rows are green | unit: on the `G01` fit the percentile interval is supported and BCa and the band are experimental; a mutation that adds each kind to `G01` makes it supported; rule, policy, `SDR` and cross-fitted BCa fits are experimental |
 | S6 | `diagnostics.influence()` and `SparseInfluenceWarning` | **T4** witness: a fixture curve with a known Kish, $\gamma$ and $\kappa$; the row reproduces them to $10^{-12}$ and the Edgeworth value to the formula of VR Part 1 cause (ii). **Mutation:** a fixture with Kish above 64 raises no warning, one below raises it. Rev 2: the test asserts $0.125^2 = 1/64$ and the Kish relation, and that the cross-fitted and unmeasured texts do not advise the bootstrap |
 | S7 | study modules (section 5.4) and the design test | **T5**: the design test fails if a BCa row sits in a cross-fitted scenario, or if a Wald-gated row has $n < 2 n_\kappa$ |
 | S8 | pilots (`truth_bootstrap`, `band_bootstrap`, moved F2 cells), then plan step 3 onward | **T6** study control: `k5__pointwise_joint_control` must fail (pilot 0.635). The `k5__ic_band` reporting row publishes the measured Wald-curve shortfall beside the gated band |
@@ -604,7 +621,7 @@ Steps S1 to S6 are implemented on `cleverly-tmle` branch `claude/project-thread-
 | S2 BCa | `bca_acceleration`, `bca_interval`, `BootstrapResult.summary(interval=...)`, `attach_bootstrap(interval=...)`, derived contrasts | `TestBCa` (T2 and its mutations) |
 | S3 band | `studentized_critical_value`, `bootstrap_band`, `LongitudinalResult.bootstrap_band` | `TestStudentizedBand` (T3), `TestTheBootstrapBand` |
 | S4 fast path | `longitudinal/frequency.py` (`FrequencyReplicate`, `distinct_rows`, `merge_equal_rows`, `frequency_exact`), `run_index_bootstrap` | `tests/unit/test_bootstrap_fast_path.py` (T1, 19 tests) |
-| S5 licensing | `bootstrap_design_kind` (rule, policy, `sdr/`), `LICENSED_BOOTSTRAP_INTERVALS`, `PENDING_BOOTSTRAP_LICENSES`, `bootstrap_licensed` | `TestLicensing` |
+| S5 support (rev 2.1) | `_support.Kind` gains `bootstrap_bca` and `bootstrap_band`; `attach_bootstrap(classification=, interval=)`; `band_support(kind=)`; `BootstrapBand.support` | `TestSupport` (with mutation controls that add each kind to `G01`), `TestTheBootstrapBand` |
 | S6 diagnostics, warning | `inference/sparse.py`, `SparseInfluenceWarning`, `diagnostics.influence()` capability for both families | `tests/unit/test_sparse_influence.py` (T4) |
 
 **Measured $\varphi$** (this machine, `OMP_NUM_THREADS=1`, CPU time, B = 50 replicates, S2 band
@@ -626,5 +643,5 @@ n = 4,000 the study `QuasiBinomialGLM` separates on some resamples, and the two 
 to $5 \times 10^{-7}$ only (section 4.2, "solver path and separation").
 
 No committed study moves: the percentile default keeps `np.quantile`, the multiplier band is
-unchanged, and `LICENSED_BOOTSTRAP_DESIGNS` is unchanged. `frequency_exact = True` was added to the
+unchanged, and no support row changes. `frequency_exact = True` was added to the
 study `QuasiBinomialGLM` (`tests/studies/fractional_glm.py`), which is result-neutral.
