@@ -1,8 +1,10 @@
 # X43 study design: `categorical-incremental`
 
-Status: both families are designed, piloted and sized. The code is on the worktree branch
-`x43-study`, which is not pushed. That branch merges the X43 branch at 75189f4d and origin/main at
-7473aad8 (#354). The study is not registered: registration waits for the artifacts (the X14/X19
+Status: both families are designed, piloted and sized, and the pre-queue design review
+(`reviews/x43/X43-study-design-review.md`, fix then queue) is remediated
+(`reviews/x43/X43-study-design-remediation.md`). The code is on the worktree branch `x43-study`,
+which is not pushed. That branch merges origin/main at 7473aad8 (#354) and the X43 branch at
+d2054bd7. The study is not registered: registration waits for the artifacts (the X14/X19
 precedent). The support rows (T35.*, G39.*) and their cases stay `PENDING_*` until then.
 
 ## Laws (exact, finite sums; `tests/discrete_law_categorical_ipsi_{point,longitudinal}.py`)
@@ -15,8 +17,14 @@ precedent). The support rows (T35.*, G39.*) and their cases stay `PENDING_*` unt
 | L | W binary; A1 (3 levels); C1; binary L2; A2 (3 levels); C2; Y continuous | ate_regimen T_a = 0.926745, EIF SD 1.0172; omega in [0.85, 0.97]; propensities 0.070 to 0.774; retention 0.833 |
 | L0 | L without dropout | same truths (asserted to 1e-12); SD 0.9597 |
 
+Law L's contrast carries a mechanism term. With the treatment conditionals frozen at the truth, the
+curve's SD ratio is 0.808 on L (share 0.347) and 0.795 on L0 (share 0.368). The design test
+asserts both ratios lie below 0.83. Each longitudinal scenario publishes its own bounds under
+`<scenario>/<estimand>`: L0's contrast bound is 0.9597, and L's is 1.0172.
+
 Tilts: T_a = {b: 2, c: 0.5}, T_b = {b: 0.5, c: 2}, natural course = {a: 1}. Truths are checked by
-two routes to 1e-12. The closed-form EIF equals the complex-step Gateaux derivative to 1e-10.
+two routes to 1e-12. For law L the second route is a longhand g-formula, written in loops from the
+law's conditionals; it also gives the complete-case limit. The closed-form EIF equals the complex-step Gateaux derivative to 1e-10.
 Law L's propensities fall outside the plan's [0.08, 0.70] range, which the plan states for law
 P. The design test declares L's own range, [0.07, 0.78].
 
@@ -33,8 +41,19 @@ lands within 4 SE of the truth, with an SE inside 10% of the bound.
 | `mechanism_term_dropped` | SD ratio 0.6136, coverage limit 0.77; pilot 0.6140 | the 99% SE-ratio interval lies wholly below 0.93 (the curve without the mechanism term under-reports) | 1.000 |
 | `binary_blip` (M2) | SD ratio 0.7848, coverage limit 0.88; pilot 0.7847 | the same: the interval lies wholly below 0.93 | 1.000 |
 | `full_eif` (positive, same draws) | SE ratio 0.998 | the interval lies inside (0.90, 1.10) | 1.000 |
+| `mechanism_targeting`: TMLE, unstratified and stratum V = 1 (positive) | the mechanism is tilted along the T_a mechanism score by lambda = 2/sqrt(n). On the exact law the TMLE reaches the truth (within 1e-3 SD) | bias equivalence, and the SE-ratio interval inside (0.90, 1.10) | family 0.995 at R = 2,000 |
+| `mechanism_targeting`: outcome-only targeted (control) | exact limit 1.1805 SD above the truth at n = 4,000, linear in lambda; pilot 1.269 SD | the bias interval lies wholly beyond the margin, above the truth | (same family) |
 | `censoring_complete_case` (L) | limit 4.15089 vs truth 4.05300; 5.8 SE at n = 16,000 | none (reported) | per fit P(error > 2 SE) >= 0.90, asserted in design |
 | `mechanism_constant` (no DR) | fixed point -0.87713 vs -0.81238 (gap -0.06475) | none (reported, limit published) | a 200k fit agrees within 4 SE |
+
+The `mechanism_targeting` family is the study-scale evidence for the K > 2 softmax mechanism
+fluctuation. A saturated cross-fitted mechanism moves by O(1/n) only, so the other cells cannot
+see a defective update. The tilted mechanism's error is first order, and only the mechanism
+fluctuation removes it. The design test shows this on the exact law (weighted rows). There, M6
+(an uncentred mechanism covariate) moves the TMLE by 0.37 SD, past the 0.25 margin. M5 (a
+one-versus-rest update) leaves the estimate within 2e-4 SD; the fast-tier C1t simplex witness
+catches M5. The pilot (4,000 draws, n = 4,000) reads bias -0.052 SD and SE ratio 1.002
+(unstratified), -0.019 SD and 0.995 (stratified), and median movement 0.0144.
 
 On open issue 4, the plan says the two necessity controls carry no verdict. Here they carry one in
 `mechanism_term_necessity`. Each verdict asserts only the failure the control exists to show: its
@@ -52,6 +71,7 @@ can drop the verdicts back to "reported" without changing any other cell.
 | `pilot_l.py`: L and L0 rungs 2k, 4k, 8k, 16k | 400 per rung | 2,436 s |
 | `pilot_l.py`: L and L0 at 8k | 2,000 (+400) | 3,462 s |
 | `pilot_l.py`: L0 at 16k, then L at 16k | 1,200 (+400) each | 1,636 s + 2,231 s |
+| `pilot_mt.py`: `mechanism_targeting` at 4k | 4,000 | 707 s |
 
 | finding | value |
 | --- | --- |
@@ -70,15 +90,16 @@ can drop the verdicts back to "reported" without changing any other cell.
 
 Decisions that follow from the pilots:
 
-1. **PRIMARY_N = 8,000** (the plan's rung rule gives 2,000). At 2,000 the twenty primary rows pass
-   the 1,000-replicate bias gate with a joint predictive probability of about 0.33. The design
-   test takes the smallest rung with joint probability >= 0.95. Each row's bias follows a root-n
-   trend from its pilot fit. The design review must accept this departure from plan 5.3.
-2. **LONGITUDINAL_N = 16,000.** At 8,000 the L0 cross-fitted SE ratio is 0.958 +- 0.014, and no
-   feasible R passes the arm-pooled rule. At 16,000 the ratio is 1.016, and the empirical SD
-   (0.946) matches the bound (0.960). The 8k deficit is read as finite-sample excess variance; it is
-   not diagnosed further. The L0 primary row at 8,000 has coverage 0.941 and is gated on bias and
-   coverage only.
+1. **PRIMARY_N = 8,000** (the plan's rung rule gives 2,000; accepted in plan rev 2.3). At 2,000 the
+   twenty primary rows pass the 1,000-replicate bias gate with a joint predictive probability of
+   about 0.3. The design test takes the smallest rung with joint probability >= 0.95. Each row's
+   bias follows a c/sqrt(n) trend. The fit weights each pilot by its draws over every pilot: P's
+   400-draw rungs, and L's rungs plus the 2,400-draw 8k and 1,600-draw 16k pilots. The evidence
+   page publishes the rung pilots as finite-sample bias at 1k to 4k and states the gated size.
+2. **LONGITUDINAL_N = 16,000** is a sizing choice backed by its own 1,600-draw pilot (L 1.009, L0
+   1.016). The 2,400-draw 8k pilot's L0 ratio of 0.958 was a Monte Carlo excursion of about 3 SE.
+   The review's fresh-seed probe (1,200 draws at 8k) did not reproduce it: ratio 0.997, coverage
+   0.949. No defect is indicated.
 3. **R = 3,600 for calibration and necessity.** This is the arm-pooled rule over two arms: point
    (four cells, one law) and longitudinal (two cells, laws L and L0). The family-wise pass
    probability is 0.966 at 3,600 and 0.931 at 3,200.
@@ -95,6 +116,7 @@ which gave a NaN truth.
 | P and L primary (P in sample and 5-fold; L and L0 5-fold) | 8,000 | 1,000 | bias gate joint 0.99 (trend model) |
 | `interval_calibration`, 4 point cells | 4,000 | 3,600 | family-wise 0.966 with the L cells |
 | `interval_calibration`, 2 L cells | 16,000 | 3,600 | (same family) |
+| `mechanism_targeting` (2 positive, 1 control) | 4,000 | 2,000 | 0.995 (the smallest multiple of 400 at 0.95 is 1,600; 2,000 is the review's floor) |
 | `mechanism_term_necessity` (full, dropped, blip) | 4,000 | 3,600 | 1.000 each |
 | `type_i_error` (P0) and `power` (Pw) | 4,000 | 2,000 | >= 0.95 each (pilot rates moved 1 MC SE) |
 | `single_robustness` (outcome constant) | 8,000 and 16,000 | 2,000 | joint >= 0.95 |
@@ -122,7 +144,9 @@ Measured seconds per fit:
 | P null and power, single robustness, diagnostic | 0.6 h |
 | L primary (8k, R 1,000) | 1.0 h |
 | L calibration (16k, R 3,600) | 6.4 h |
-| L in-sample (one fold) and complete case | 2.4 h |
+| L in-sample (one fold, 0.8 s timed at 16k) | 0.8 h |
+| L complete case (2.3 s timed at 16k, R 2,000) | 1.3 h |
+| `mechanism_targeting` (0.35 s per replicate) | 0.2 h |
 | **total** | **about 11 CPU-h** (plan prior 20 to 60) |
 
 ## Red-cell reading (declared before any run)
@@ -131,8 +155,9 @@ The rule is AGENT-BRIEF "Reading a red calibration row". A red calibration cell 
 only when three things hold: the 99% interval of its SE ratio contains 1, its coverage is
 consistent with 0.95, and the diagnosis finds no defect. Such a cell goes to `reporting` with an
 owner. Any other red cell is a defect suspect: diagnose it, fix the defect, and re-run under a
-fresh declaration. A red primary truth row blocks the merge. The pilot's L0 SE ratio of 0.958 at
-8k would read as a defect suspect under this rule. That is why the L cells run at 16k.
+fresh declaration. A red primary truth row blocks the merge. A red `mechanism_targeting` positive cell is a
+defect suspect in the softmax update. A control that does not fail is a defect suspect in the
+instrument.
 
 ## Seeds
 
@@ -144,10 +169,15 @@ the X43 files, and the design test asserts that no registered study uses either.
 
 T35 and G39 are free on origin/main 7473aad8. G37 was taken by #354, and G38 is reserved for X32b.
 
+## Statements for the evidence page
+
+- The `single_robustness` cells gate bias only. Their intervals are anti-conservative (pilot SE
+  ratio 0.86 to 0.89), because a misspecified outcome regression leaves a first-order variance
+  term. A bias pass is not an interval claim.
+- `mechanism_targeting` is the study-scale softmax evidence. "Nonzero median movement" is not;
+  it shows only that the update runs. The design test checks movement live in each stratum.
+- The rung pilots are reported as finite-sample bias below the gated size, 8,000.
+
 ## Open issues
 
-1. PRIMARY_N departs from plan 5.3 (rung rule 2,000 versus 8,000 by the bias-gate rule). This needs
-   design-review sign-off.
-2. The L0 SE-ratio deficit at 8k (0.958) is read as finite-sample but is not diagnosed.
-3. The necessity controls carry verdicts (see above). The review should decide whether to keep them.
-4. The `descriptions.py` entries are deferred to registration.
+1. The `descriptions.py` entries are deferred to registration.
