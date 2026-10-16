@@ -104,3 +104,29 @@ Decisions (stage 1 implementer; reasons inline).
     already held (a) to (ad)).
 23. The C13 node variant splits the three-level node into two binary components (flag, flag) and compares the
     vector fit with the fit on the combined column, estimate and curve to 1e-12.
+
+## Implementation-review remediation (reviews/x43/X43-impl-remediation.md)
+
+24. `_weights` keeps main's operation order on two levels (`tilt_product_binary`, `_extend_tilt`); the
+    HEAD-versus-main comparison shows 100 of 100 arrays identical (max abs diff 0.0). Fast bitwise
+    witnesses pin the binary branch against main's expressions, point and longitudinal. T16: longitudinal
+    compares with `==` where `CI` is unset and at `rel=1e-12` in CI; point compares at `rel=1e-12`,
+    because the committed point rows differ from a refit of main by 2.8e-16 on this machine.
+25. Mutation controls measure a gap and fail on a crash. M7 is a well-defined mutant (gap 0.045).
+    M5 is split into a shared-epsilon one-versus-rest update (simplex gap 1.1e-3), the armwise update
+    (shape gap 6) and the row-normalisation drop (simplex gap 5e-5, margin 1e-5). The identity
+    "bias equals the remainder" cannot see any of them: it holds for every pair that solves the two
+    equations.
+26. Retained deviations from plan 4.1, with reasons: nonzero shares `MIN_SHARE = 0.05` and
+    `MIN_EVENT_SHARE = 0.02` (the plan said 0.10; a dropped or partial term moves the curve by at
+    least 0.3, eight orders above the curve tolerance; the laws are the best found by the hill climb).
+    The C3 mean floor is `1e-4` on two plans (the plan said `1e-3`; the measured means are 4.0e-4 and
+    9.8e-4, and the third plan, 3.9e-5, is no longer floored).
+27. The absent-level stratum refusal stays a data-only guard. A root fails to exist only if some
+    direction separates the observed levels, which depends on the fitted outcome regression. The text
+    says "may have no finite root".
+28. `docs/roadmap.md` (the B4 row and the X43 section) still says `IPSI` fits binary nodes and its
+    odds tilt names two arms. Left as it is, on instruction: both are removed when the study
+    registers, and that edit also updates the cross-references.
+29. Exact zeros of the mechanism stay zero in the softmax solver. `Incremental` refuses a non-number
+    with `DataError` and accepts a list of pairs.
