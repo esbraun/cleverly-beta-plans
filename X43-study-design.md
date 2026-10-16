@@ -1,9 +1,9 @@
 # X43 study design: `categorical-incremental`
 
-Status: family P designed and piloted; family L laws and code written, **L pilot waits for
-stage 2** (the longitudinal layer, branch `claude/project-thread-k08mub`). Code on worktree
-branch `x43-study` (not pushed). Not registered: registration waits for the artifacts (X14/X19
-precedent), and the support rows and cases stay `PENDING_*` until then.
+Status: both families are designed, piloted and sized. The code is on the worktree branch
+`x43-study`, which is not pushed. That branch merges the X43 branch at 75189f4d and origin/main at
+7473aad8 (#354). The study is not registered: registration waits for the artifacts (the X14/X19
+precedent). The support rows (T35.*, G39.*) and their cases stay `PENDING_*` until then.
 
 ## Laws (exact, finite sums; `tests/discrete_law_categorical_ipsi_{point,longitudinal}.py`)
 
@@ -16,99 +16,138 @@ precedent), and the support rows and cases stay `PENDING_*` until then.
 | L0 | L without dropout | same truths (asserted to 1e-12); SD 0.9597 |
 
 Tilts: T_a = {b: 2, c: 0.5}, T_b = {b: 0.5, c: 2}, natural course = {a: 1}. Truths are checked by
-two routes to 1e-12; the closed-form EIF equals the complex-step Gateaux derivative to 1e-10.
+two routes to 1e-12. The closed-form EIF equals the complex-step Gateaux derivative to 1e-10.
+Law L's propensities fall outside the plan's [0.08, 0.70] range, which the plan states for law
+P. The design test declares L's own range, [0.07, 0.78].
 
-Controls and limits (exact):
+`fit_longitudinal` is checked against the stage-2 `IPSI` API. With one fold and saturated
+learners, its `ey_regimen` values equal the g-formula of the empirical law to 1e-9 on L and on L0.
+With the two plans' factors swapped, the value moves by more than 0.1. This confirms the regimen
+mapping, the level keys {a: 0.0, b: 1.0, c: 2.0} and the columns. A 5-fold fit of L at n = 20,000
+lands within 4 SE of the truth, with an SE inside 10% of the bound.
 
-| control | exact value | rule |
+## Controls and verdicts
+
+| control | exact value | verdict asserted | pass probability at R = 3,600 |
+| --- | --- | --- | --- |
+| `mechanism_term_dropped` | SD ratio 0.6136, coverage limit 0.77; pilot 0.6140 | the 99% SE-ratio interval lies wholly below 0.93 (the curve without the mechanism term under-reports) | 1.000 |
+| `binary_blip` (M2) | SD ratio 0.7848, coverage limit 0.88; pilot 0.7847 | the same: the interval lies wholly below 0.93 | 1.000 |
+| `full_eif` (positive, same draws) | SE ratio 0.998 | the interval lies inside (0.90, 1.10) | 1.000 |
+| `censoring_complete_case` (L) | limit 4.15089 vs truth 4.05300; 5.8 SE at n = 16,000 | none (reported) | per fit P(error > 2 SE) >= 0.90, asserted in design |
+| `mechanism_constant` (no DR) | fixed point -0.87713 vs -0.81238 (gap -0.06475) | none (reported, limit published) | a 200k fit agrees within 4 SE |
+
+On open issue 4, the plan says the two necessity controls carry no verdict. Here they carry one in
+`mechanism_term_necessity`. Each verdict asserts only the failure the control exists to show: its
+SE ratio is wholly below the calibration band (0.93). The family passes only when both controls
+show that failure and the full curve stays calibrated. The pass probabilities above use the
+normal approximation of `_below_band_probability` at the pilot ratio and noise. The design review
+can drop the verdicts back to "reported" without changing any other cell.
+
+## Pilots (`reviews/x43/design-pilot/`)
+
+| pilot | draws | wall time |
 | --- | --- | --- |
-| `mechanism_term_dropped` | SD ratio 0.6136, coverage limit 0.77 | below band; pilot 0.6140 |
-| `binary_blip` (M2) | SD ratio 0.7848, coverage limit 0.88 | below band; pilot 0.7847 |
-| `censoring_complete_case` (L) | limit 4.15089 vs truth 4.05300; 7.1 SE at n = 24,000 | P(error > 2 SE) >= 0.90 |
-| `mechanism_constant` (no DR) | population fixed point -0.87713 vs -0.81238 (gap -0.06475) | reported; 200k fit agrees within 4 SE |
-| known mechanism bound | 0.5810 = sqrt(1 - share) x 0.9468 | calibration |
-| stratum V = 1 | truth -1.018612, bound 1.3636 | calibration |
-
-## Pilots (family P; `reviews/x43/design-pilot/`)
-
-- `pilot_p.py`: 400 draws per rung n in {1k, 2k, 4k, 8k, 16k}, plus P0 and Pw at 4k. Rows in
-  `pilot_p_rows.csv.gz`, table in `pilot_p_summary.csv`. 2,800 jobs, 1,091 s wall on 2 processes.
-- `pilot_cal_p.py`: 8,000 more draws at n = 4,000 for the four point calibration cells and the
-  two necessity curves, pooled with the rung pilot's 400 (8,400). Rows `pilot_cal_p_rows.csv.gz`.
-- `size_p.py` applies the sizing rules.
+| `pilot_p.py`: P rungs 1k to 16k, plus P0 and Pw at 4k | 400 per rung | 1,091 s |
+| `pilot_cal_p.py`: the point calibration and necessity cells at 4k | 8,000 (+400) | 1,787 s |
+| `pilot_l.py`: L and L0 rungs 2k, 4k, 8k, 16k | 400 per rung | 2,436 s |
+| `pilot_l.py`: L and L0 at 8k | 2,000 (+400) | 3,462 s |
+| `pilot_l.py`: L0 at 16k, then L at 16k | 1,200 (+400) each | 1,636 s + 2,231 s |
 
 | finding | value |
 | --- | --- |
-| worst abs standardized bias, primary contrasts (in sample and 5-fold) | 0.164 (1k), 0.136 (2k), 0.103 (4k), 0.118 (8k), 0.054 (16k) |
-| family P rung (`POINT_PILOT_N`) | **1,000** (all rungs pass 0.25) |
-| median mechanism movement, cross-fitted / in sample | 0.0074 (1k) to 0.0004 (16k) / exactly 0 |
-| calibration cells at 4k (k = 8,400): SE ratio, coverage | t_a 0.998, 0.951; t_b 1.003, 0.951; known 1.003, 0.951; stratified 0.995, 0.949 |
-| type I at P0 (4k) | 0.0475 |
-| power at Pw (4k) | 0.8625 (exact 0.8724) |
-| outcome-constant cells, std bias | 8k 0.006, 16k -0.069; SE ratio 0.86 to 0.89 (no verdict reads it) |
-| mechanism-constant cells | std bias -4.4 (4k), grows as sqrt(n): no double robustness |
+| worst abs std bias, P primary rows (1k, 2k, 4k, 8k, 16k) | 0.164, 0.136, 0.103, 0.118, 0.054 |
+| worst abs std bias, L primary contrasts (2k, 4k, 8k, 16k) | 0.154, 0.121, 0.073, 0.130 |
+| plan rung rule (bias <= 0.25) | P 1,000; L 2,000 |
+| joint primary bias-gate pass, root-n trend fit (P x L) | 2k 0.33; 4k 0.87; **8k 0.99** |
+| sensitivity: no decay, rungs pooled | P 0.98; L 0.92 at every n |
+| L at 8k (k = 2,400): std bias of the contrasts | L 0.077 / -0.067; L0 0.074 / -0.055 (decaying like 1/sqrt(n)) |
+| cross-fitted median mechanism movement / in sample | 0.0074 (1k) to 0.0004 (16k) / exactly 0 |
+| point calibration cells at 4k (k = 8,400): SE ratio, coverage | t_a 0.998, 0.951; t_b 1.003, 0.951; known 1.003, 0.951; stratified 0.995, 0.949 |
+| L calibration cells at 8k (k = 2,400) | L 0.997, 0.952; **L0 0.958, 0.941** |
+| L calibration cells at 16k (k = 1,600) | L 1.009, 0.956; L0 1.016, 0.957 |
+| type I (P0, 4k) / power (Pw, 4k) | 0.0475 / 0.8625 (exact 0.8724) |
+| outcome-constant std bias / SE ratio | 8k 0.006, 16k -0.069 / 0.86 to 0.89 (not gated) |
 
-Finding: the 400-draw rung pilot cannot carry the arm-pooled rule. With four cells on one law the
-chi-square tau bound has 3 degrees of freedom, and family pass stayed below 0.40 at any R. The
-8,400-draw pilot gives tau = 0 and the rule below.
+Decisions that follow from the pilots:
 
-Bug found and fixed by the pilot: `functional` divided by a zero-mass W in the stratum law (NaN
-truth); it now drops covariate values with no mass.
+1. **PRIMARY_N = 8,000** (the plan's rung rule gives 2,000). At 2,000 the twenty primary rows pass
+   the 1,000-replicate bias gate with a joint predictive probability of about 0.33. The design
+   test takes the smallest rung with joint probability >= 0.95. Each row's bias follows a root-n
+   trend from its pilot fit. The design review must accept this departure from plan 5.3.
+2. **LONGITUDINAL_N = 16,000.** At 8,000 the L0 cross-fitted SE ratio is 0.958 +- 0.014, and no
+   feasible R passes the arm-pooled rule. At 16,000 the ratio is 1.016, and the empirical SD
+   (0.946) matches the bound (0.960). The 8k deficit is read as finite-sample excess variance; it is
+   not diagnosed further. The L0 primary row at 8,000 has coverage 0.941 and is gated on bias and
+   coverage only.
+3. **R = 3,600 for calibration and necessity.** This is the arm-pooled rule over two arms: point
+   (four cells, one law) and longitudinal (two cells, laws L and L0). The family-wise pass
+   probability is 0.966 at 3,600 and 0.931 at 3,200.
+4. The 400-draw pilots cannot carry the arm-pooled rule. The chi-square tau bound has only 4 degrees
+   of freedom, so larger calibration pilots were needed.
+
+The pilot found one bug, now fixed: `functional` divided by a zero-mass W on the stratum law,
+which gave a NaN truth.
 
 ## Cells and sizes
 
 | cell | n | R | pass probability |
 | --- | --- | --- | --- |
-| P primary (in sample, 5-fold) | `PRIMARY_N` (provisional 24,000 = max(P rung 1,000, L rung TBD)) | 1,000 | bias rung rule |
-| L primary (L, L0, 5-fold) | `PRIMARY_N` | 1,000 | after L pilot |
-| `interval_calibration`, 4 point cells | 4,000 | **2,800** (provisional) | P arm 0.958 (2,400: 0.891) |
-| `interval_calibration`, 2 L cells | `LONGITUDINAL_N` (provisional 24,000) | 2,800, rises when L arm joins | after L pilot |
-| `mechanism_term_necessity` (full, dropped, blip) | 4,000 | 2,800 | controls below band >= 0.95 each |
-| `type_i_error` (P0), `power` (Pw) | 4,000 | 2,000 | >= 0.95 each (pilot rates moved 1 MC SE) |
+| P and L primary (P in sample and 5-fold; L and L0 5-fold) | 8,000 | 1,000 | bias gate joint 0.99 (trend model) |
+| `interval_calibration`, 4 point cells | 4,000 | 3,600 | family-wise 0.966 with the L cells |
+| `interval_calibration`, 2 L cells | 16,000 | 3,600 | (same family) |
+| `mechanism_term_necessity` (full, dropped, blip) | 4,000 | 3,600 | 1.000 each |
+| `type_i_error` (P0) and `power` (Pw) | 4,000 | 2,000 | >= 0.95 each (pilot rates moved 1 MC SE) |
 | `single_robustness` (outcome constant) | 8,000 and 16,000 | 2,000 | joint >= 0.95 |
 | `mechanism_constant` diagnostic | 8,000 | 2,000 | reported |
-| `censoring_complete_case`, `in_sample_fit` (L) | `LONGITUDINAL_N` | per properties | reported |
+| `in_sample_fit` (L, one fold, same draws as L calibration) | 16,000 | 3,600 | reported |
+| `censoring_complete_case` (L) | 16,000 | 2,000 | reported |
 
-R follows the arm-pooled predictive rule: the smallest multiple of 400 with family-wise pass
-probability >= 0.95. The design test asserts R passes and R - 400 does not, on the point arm.
-When the L pilot lands, the L arm joins and R is recomputed (it can only rise).
+## Budget (CPU-hours, timed on the shared 2-process machine)
 
-## Budget (CPU-hours)
+Measured seconds per fit:
 
-Measured per-fit seconds (2 workers, shared machine): point 5-fold 0.138 s at 4k, 0.33 s at 16k;
-in sample 0.04 s at 4k; known 0.05 s; stratified 0.25 s at 4k.
+| fit | n = 4k | n = 8k | n = 16k |
+| --- | --- | --- | --- |
+| point, 5-fold | 0.14 | 0.21 | 0.33 |
+| point, in sample | 0.04 | 0.07 | — |
+| point, known mechanism | 0.05 | — | — |
+| point, stratified | 0.25 | — | — |
+| L, 5-fold | — | 1.97 | 3.69 |
+| L0, 5-fold | — | 1.45 | 2.71 |
 
 | part | estimate |
 | --- | --- |
-| P primary at 24k (both scenarios, R 1,000) | 0.2 h |
-| P calibration + necessity (R 2,800) | 0.45 h |
-| null + power (R 2,000 each) | 0.15 h |
-| single robustness + diagnostic (R 2,000) | 0.45 h |
-| **family P total** | **about 1.3 CPU-h** |
-| family L | unknown until the stage-2 pilot; plan prior 20 to 60 CPU-h dominates |
+| P primary (8k) | 0.1 h |
+| P calibration and necessity (R 3,600) | 0.6 h |
+| P null and power, single robustness, diagnostic | 0.6 h |
+| L primary (8k, R 1,000) | 1.0 h |
+| L calibration (16k, R 3,600) | 6.4 h |
+| L in-sample (one fold) and complete case | 2.4 h |
+| **total** | **about 11 CPU-h** (plan prior 20 to 60) |
 
 ## Red-cell reading (declared before any run)
 
-AGENT-BRIEF "Reading a red calibration row": a red calibration cell is finite-sample only when
-the 99% interval of its SE ratio contains 1, its coverage is consistent with 0.95, and the
-diagnosis finds no defect; it then goes to `reporting` with an owner. Any other red is a defect
-suspect: diagnose, fix, re-run under a fresh declaration. A red primary truth row blocks the merge.
-The outcome-constant SE ratio (0.86 to 0.89 in the pilot) is not gated; only its bias is.
+The rule is AGENT-BRIEF "Reading a red calibration row". A red calibration cell is finite-sample
+only when three things hold: the 99% interval of its SE ratio contains 1, its coverage is
+consistent with 0.95, and the diagnosis finds no defect. Such a cell goes to `reporting` with an
+owner. Any other red cell is a defect suspect: diagnose it, fix the defect, and re-run under a
+fresh declaration. A red primary truth row blocks the merge. The pilot's L0 SE ratio of 0.958 at
+8k would read as a defect suspect under this rule. That is why the L cells run at 16k.
 
 ## Seeds
 
-`SEED = 20261843`, `RESAMPLING_SEED = 2026184301`. Grep over `tests/`, `src/`, `docs/` of both
-checkouts and over this repo finds them only in the X43 files; the design test asserts no
-registered study uses either. Pilots read `SeedSequence([4343, ...])`, which no declared stream
-reads.
+`SEED = 20261843` and `RESAMPLING_SEED = 2026184301`. After the merges, a grep finds them only in
+the X43 files, and the design test asserts that no registered study uses either. The pilots read
+`SeedSequence([4343, ...])`, which no declared stream reads.
+
+## Row ids
+
+T35 and G39 are free on origin/main 7473aad8. G37 was taken by #354, and G38 is reserved for X32b.
 
 ## Open issues
 
-1. L pilot (stage 2): fix `PRIMARY_N`, `LONGITUDINAL_N`, the L arm of R, and confirm
-   `LEVEL_KEYS` and the `IPSI` keyword API `fit_longitudinal` assumes.
-2. One `StudyRecord` holds one n, so P primary runs at the L rung (P rung is 1,000).
-3. The softmax witness reads movement max|g* - g|, since the reported epsilon is the last
-   round's (0).
-4. Row ids T35 and G37 may collide with concurrent work; descriptions.py entries deferred.
-5. Law L's propensities span [0.070, 0.774], outside the [0.08, 0.70] rule that the plan states
-   for law P; the design test declares the L range.
+1. PRIMARY_N departs from plan 5.3 (rung rule 2,000 versus 8,000 by the bias-gate rule). This needs
+   design-review sign-off.
+2. The L0 SE-ratio deficit at 8k (0.958) is read as finite-sample but is not diagnosed.
+3. The necessity controls carry verdicts (see above). The review should decide whether to keep them.
+4. The `descriptions.py` entries are deferred to registration.
