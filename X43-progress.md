@@ -130,3 +130,31 @@ Decisions (stage 1 implementer; reasons inline).
     registers, and that edit also updates the cross-references.
 29. Exact zeros of the mechanism stay zero in the softmax solver. `Incremental` refuses a non-number
     with `DataError` and accepts a list of pairs.
+
+## Study run (declared run, cloud session)
+
+- Declaration commit 7cb43c92 (pushed, HEAD == upstream): `tests/canonical/categorical_incremental/{__init__,regenerate}.py`, declared run form, red-cell reading in the regenerate docstring (and the study module docstring, unchanged). Smoke (8 replicates, primary only) ran the pipeline to the gate: independent gates fail at 8 replicates as expected.
+- Run 1 start 2026-10-16T11:00:41Z: `/tmp/claude-0/x43-run/run.sh 1` (OMP/OPENBLAS/MKL/VECLIB/NUMEXPR threads = 1; `python -m tests.canonical.categorical_incremental.regenerate --output /tmp/claude-0/x43-run/out1 --jobs 4`). Scratch/checkpoints: `~/.cache/cleverly/runs/categorical-incremental/5da8afe5f1b8` (kept for audit). Resume: same command with a new empty --output (`run.sh 2`).
+- Run 1 finished 2026-10-16T13:43:49Z (wall 9785 s = 2.72 h on 4 cores = 10.9 CPU-h), exit 0. All 20 primary rows and all 31 property rows pass. Artifacts committed in the record commit after 7cb43c92.
+- Record commit 88fd5c4e (artifacts, LF verified). Verdicts: primary 20/20 pass (worst std bias 0.1422 on longitudinal_folds_5 ate T_a; lowest coverage 0.9350); properties 31 rows pass, 28/28 counted cells (3 reported-only: one_fold, mechanism_constant, complete_case). No red cell. Wall 2.72 h on 4 cores.
+- Registration commit 4b72f98a (pushed): registry entry; T35/G39 rows and cases joined to POINT_ROWS/LONGITUDINAL_ROWS/CASES (PENDING_* removed; design test now checks the rows land on registered rows); descriptions.py; page docs/technical-reference/method-evidence/categorical-incremental.md; grid row; index counts (71 studies, 72 pages); technical-reference/index.md row; stale "no registered study" sentences (architecture-invariants, point/longitudinal TMLE pages, evidence.md, user guides); roadmap row and section X43 removed; clause-bindings.csv 15 rows from the property differential (103 s search).
+- Harness edits needed by registration: test_method_evidence classifies in_sample_fit (diagnostic) and mechanism_targeting (endpoint-gated, with a row-by-row check); the reuse-of-streams test lets a diagnostic cell read the draws of a gated cell of the same n and R (the one-fold fit beside the five-fold fit); document.measured() prints mechanism_targeting and in_sample_fit rows.
+- Tests: targeted registered() sweep 9165 passed (property_differential for the new subject was the one failure, fixed by the bindings); final pass of method_evidence, design, support_rows, provenance, red_cell_ledger, support_dispositions, documentation links/prose/api: 8541 passed, 519 skipped. ruff format/check clean, mypy clean, prose ledger 0 undecided (no diff). nox -s docs: only 43 offline intersphinx warnings (python:/numpy: refs), none from the edited pages. Full fast suite not run (OOM history in stage-1 note 13).
+
+## Coordinator request: stream-reuse exemption reverted (2026-10-16)
+- Reverted the test_method_evidence stream-reuse exemption (declaration commit 2b5077d3). Kept the in_sample_fit/mechanism_targeting family classification edits and the document.measured() branches for the post-run review.
+- 2b5077d3 (re-declaration, reason: stream independence, no verdict reads the cell): `in_sample_fit` is its own fit set ("in_sample_fit", "law_l", "one_fold", 16,000, 3,600) with seed stream `_seed("in_sample_fit", "law_l", 0)`; the law-L calibration fit set returns one row. No margin, n, R, law, learner, fold count or other seed moved. support_cases line citations updated (468, 469, 497, 517).
+- Resumed run (`run.sh 3`, scratch f1ef4724c5fd), 2026-10-16 15:53:04Z to 16:57:37Z, wall 3,870 s. I copied the old key's checkpoints into the new key's scratch (primary 4,000; properties 24,800, i.e. all but the 3,600 law-L calibration fits, whose stored value held the old two-row output) and let the harness fit the remaining 7,200 payloads.
+- Check: replicates.csv.gz, summary.csv, performance-tests.csv byte-unchanged; every property row outside in_sample_fit equals the committed one (97,200 rows), including the refit law-L calibration rows (reproducibility check). The one-fold cell: bias -0.000468 (99% interval -0.000825 to -0.000110), coverage 0.9397, SE ratio 0.9662, reported only. Verdicts still 20/20 and 31/31.
+- Artifact commit d6c02852 (pushed). The unmodified stream-reuse test passes (59 passed in the slug-filtered test_method_evidence run).
+- Full fast suite started at d6c02852: `pytest -q -n 2 --dist loadgroup`, log /tmp/claude-0/x43-run/full.log.
+
+## Full fast suite result (pytest -q -n 2 --dist loadgroup, HEAD d6c02852)
+25449 passed, 524 skipped, 1 xfailed, 1 failed, 1:28:15.
+The one failure: tests/unit/test_categorical_ipsi_declaration.py::TestTheSupportLabel::
+test_no_registered_ipsi_row_covers_a_node_of_other_than_two_levels. It asserts every registered
+ipsi row has treatment {"2"}. The registered G39 rows (categorical-incremental) carry ("3","3"),
+as the X43 task required. The assertion pins the pre-X43 state. NOT edited: a test edit needs
+Eric's word per the coordinator's rule. Proposed fix: assert {"2"} for every ipsi row except the
+G39 rows, and assert those rows are the three-level ones, or delete the test.
+The sibling test test_a_three_level_tilt_fit_is_experimental still passes (ad hoc fit has no row).
