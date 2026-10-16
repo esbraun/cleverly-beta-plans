@@ -26,6 +26,15 @@ none rejected. Rev 1 is kept as `_x43_plan_rev1.md`.
 | 17 nit: `IncrementalSupport.delta` type | adopted: `tuple[tuple[Hashable, float], ...]` | 1.5 |
 | 18 nit: citation drift | adopted: the `.delta` readers are `_simulated_confounding_incremental.py:55`, `regimen.py:1017`, `validation/longitudinal.py:707`, `incremental.py:333`; the shape check is `_simulated_confounding_incremental.py:111` | 1.2, 3.1 |
 
+### Rev 2.1 (re-review `reviews/x43/X43-plan-review-rev2.md`: implement; 2 minors adopted)
+
+- Tilts on `discrete_law_multi`: `T_a = {"mid": 2.0, "low": 0.5}` (mechanism share 0.124) and
+  `T_b = {"low": 0.25}` (0.131), meeting the 0.10 rule; M10 still fails with them. The factors
+  (4.0, 0.25) are used for C6 only. Supersedes the finding-12 row's tilt choice.
+- C1t item 3 on the missing-outcome law: the closed form adds
+  $\sum_a \delta_a g_{0a}/D^* \cdot (\pi_{0a} - \hat\pi_a)/\hat\pi_a \cdot (\bar Q_{0a} - \bar Q^*_a)$
+  under an estimated $\hat\pi$ (or the test passes the oracle $\pi$ and omits it).
+
 ### New witness C1t (finding 1)
 
 On `discrete_law_multi` (unstratified), its stratified variant and `discrete_law_mar_multi`
