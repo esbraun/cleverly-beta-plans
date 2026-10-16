@@ -350,4 +350,5 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 - 2026-10-16: #358 (X39 code, experimental) merged efd10df1. X39 row stays open for its pilots, studies and the SupportRows follow-up PR. Row 41 checks out commit 67ac67df directly.
 
 - 2026-10-16 15:09: X40 (row 21) merged as cleverly-tmle #359 (Eric merged). Eric chose the RM42b measured-shortfall label for the four tau5 price_down cells and extended the known-controls lists with term_dropped_control and population_truth_control. X42 pricing is unblocked. lmtp comparator runs follow on the queue.
+- 2026-10-16 16:30: ID reservation (X42, cloud eimhlw): X77 (after beta, Eric 16:26: register censoring support for continuous price policies; extend mtp-pricing with a censoring draw on law P so censored pricing fits can be supported instead of experimental). Next free X78, F38.
 - 2026-10-16: X44 (row 26) review remediation: the EconML `DynamicDML` container comparator phase is Study queue row 43 (local, Docker, non-blocking). The study's `PENDING_REASON` names it. The X44 support rows are renumbered `G42` (main's X40 holds `G39` to `G41`; `G38` is X32b's).
