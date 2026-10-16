@@ -44,6 +44,22 @@ for each cell it covers, plus a case in `tests/studies/support_cases.py`. Uncove
 (for example `delta=`, weights, clusters with K > 2) stay `experimental`. R1 and R2 remain
 `CapabilityError`/`DataError` (invalid declarations). Binary support rows are unchanged.
 
+### Rev 2.3 (pre-queue design review `reviews/x43/X43-study-design-review.md`, 2026-10-16)
+
+Study departures from section 5, accepted by the design review:
+- Primary n is 8,000, not the rung rule's 2,000: the rule ignored the bias gate's 99% half-width and
+  the joint pass probability of the 20 bias-gated primary rows (0.33 at 2,000; at least 0.95 at
+  8,000 under every bias model the review tried). A larger n makes an inconsistent estimator easier
+  to see, so this is not buying a pass.
+- Longitudinal calibration n is 16,000; calibration R is 3,600 (arm-pooled family pass 0.966).
+- `mechanism_term_dropped` and `binary_blip` carry a necessity verdict (pass when the 99% SE-ratio
+  interval lies wholly below 0.93), the shared `score_necessity_rule` convention, in place of
+  "no verdict".
+- New family `mechanism_targeting` (review major): the law's frequencies are tilted along the T_a
+  mechanism score by 2/sqrt(n), so the plug-in and an outcome-only-targeted estimate carry
+  first-order bias and only the softmax mechanism fluctuation removes it. This is the gated cell
+  that depends on the K > 2 mechanism update.
+
 ### New witness C1t (finding 1)
 
 On `discrete_law_multi` (unstratified), its stratified variant and `discrete_law_mar_multi`
