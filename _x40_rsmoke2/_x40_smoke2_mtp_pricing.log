@@ -1,0 +1,599 @@
+--replicates 3 is not the declared 1000, so the property study is skipped
+run scratch: C:\Users\erics\AppData\Local\cleverly\runs\mtp-pricing\e6a53d7db7eb
+regenerating boundary-binding price plans over follow-up lengths: 3 x n=5000
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\canonical_mtp_pricing.py:307: SparseInfluenceWarning: 2 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[price_down] (Kish 30, relative SD 0.181, Edgeworth coverage loss 0.004); ate_regimen[price_down vs natural_prices] (Kish 29, relative SD 0.186, Edgeworth coverage loss 0.004). The Wald interval may under-cover. Refit with n_bootstrap=199, bootstrap_interval='bca' for an interval that reads the skew, and see result.diagnostics.influence(). The BCa interval is experimental until a registered study measures it.
+  return model.fit(frame, outcome="R" if revenue else "Y", **roles(tau))
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\canonical_mtp_pricing.py:307: SparseInfluenceWarning: 2 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[price_down] (Kish 18, relative SD 0.237, Edgeworth coverage loss 0.008); ate_regimen[price_down vs natural_prices] (Kish 17, relative SD 0.240, Edgeworth coverage loss 0.008). The Wald interval may under-cover. Refit with n_bootstrap=199, bootstrap_interval='bca' for an interval that reads the skew, and see result.diagnostics.influence(). The BCa interval is experimental until a registered study measures it.
+  return model.fit(frame, outcome="R" if revenue else "Y", **roles(tau))
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\canonical_mtp_pricing.py:307: SparseInfluenceWarning: 2 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[price_down] (Kish 39, relative SD 0.159, Edgeworth coverage loss 0.003); ate_regimen[price_down vs natural_prices] (Kish 41, relative SD 0.155, Edgeworth coverage loss 0.002). The Wald interval may under-cover. Refit with n_bootstrap=199, bootstrap_interval='bca' for an interval that reads the skew, and see result.diagnostics.influence(). The BCa interval is experimental until a registered study measures it.
+  return model.fit(frame, outcome="R" if revenue else "Y", **roles(tau))
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\canonical_mtp_pricing.py:307: SparseInfluenceWarning: 2 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[price_down] (Kish 30, relative SD 0.183, Edgeworth coverage loss 0.004); ate_regimen[price_down vs natural_prices] (Kish 28, relative SD 0.187, Edgeworth coverage loss 0.004). The Wald interval may under-cover. Refit with n_bootstrap=199, bootstrap_interval='bca' for an interval that reads the skew, and see result.diagnostics.influence(). The BCa interval is experimental until a registered study measures it.
+  return model.fit(frame, outcome="R" if revenue else "Y", **roles(tau))
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\canonical_mtp_pricing.py:307: SparseInfluenceWarning: 2 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[price_down] (Kish 17, relative SD 0.241, Edgeworth coverage loss 0.008); ate_regimen[price_down vs natural_prices] (Kish 17, relative SD 0.243, Edgeworth coverage loss 0.008). The Wald interval may under-cover. Refit with n_bootstrap=199, bootstrap_interval='bca' for an interval that reads the skew, and see result.diagnostics.influence(). The BCa interval is experimental until a registered study measures it.
+  return model.fit(frame, outcome="R" if revenue else "Y", **roles(tau))
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\canonical_mtp_pricing.py:307: SparseInfluenceWarning: 2 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[price_down] (Kish 40, relative SD 0.157, Edgeworth coverage loss 0.003); ate_regimen[price_down vs natural_prices] (Kish 42, relative SD 0.153, Edgeworth coverage loss 0.002). The Wald interval may under-cover. Refit with n_bootstrap=199, bootstrap_interval='bca' for an interval that reads the skew, and see result.diagnostics.influence(). The BCa interval is experimental until a registered study measures it.
+  return model.fit(frame, outcome="R" if revenue else "Y", **roles(tau))
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\canonical_mtp_pricing.py:307: SparseInfluenceWarning: 4 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[price_up] (Kish 54, relative SD 0.135, Edgeworth coverage loss 0.000); ey_regimen[price_down] (Kish 7, relative SD 0.370, Edgeworth coverage loss 0.016); ate_regimen[price_up vs natural_prices] (Kish 42, relative SD 0.153, Edgeworth coverage loss -0.000); ate_regimen[price_down vs natural_prices] (Kish 7, relative SD 0.369, Edgeworth coverage loss 0.015). The Wald interval may under-cover. Refit with n_bootstrap=199, bootstrap_interval='bca' for an interval that reads the skew, and see result.diagnostics.influence(). The BCa interval is experimental until a registered study measures it.
+  return model.fit(frame, outcome="R" if revenue else "Y", **roles(tau))
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\canonical_mtp_pricing.py:307: SparseInfluenceWarning: 4 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[price_up] (Kish 53, relative SD 0.137, Edgeworth coverage loss -0.000); ey_regimen[price_down] (Kish 15, relative SD 0.256, Edgeworth coverage loss 0.009); ate_regimen[price_up vs natural_prices] (Kish 43, relative SD 0.151, Edgeworth coverage loss -0.000); ate_regimen[price_down vs natural_prices] (Kish 16, relative SD 0.248, Edgeworth coverage loss 0.008). The Wald interval may under-cover. Refit with n_bootstrap=199, bootstrap_interval='bca' for an interval that reads the skew, and see result.diagnostics.influence(). The BCa interval is experimental until a registered study measures it.
+  return model.fit(frame, outcome="R" if revenue else "Y", **roles(tau))
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\canonical_mtp_pricing.py:307: SparseInfluenceWarning: 3 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[price_down] (Kish 13, relative SD 0.278, Edgeworth coverage loss 0.010); ate_regimen[price_up vs natural_prices] (Kish 55, relative SD 0.134, Edgeworth coverage loss 0.001); ate_regimen[price_down vs natural_prices] (Kish 14, relative SD 0.265, Edgeworth coverage loss 0.008). The Wald interval may under-cover. Refit with n_bootstrap=199, bootstrap_interval='bca' for an interval that reads the skew, and see result.diagnostics.influence(). The BCa interval is experimental until a registered study measures it.
+  return model.fit(frame, outcome="R" if revenue else "Y", **roles(tau))
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\canonical_mtp_pricing.py:307: SparseInfluenceWarning: 4 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[price_up] (Kish 56, relative SD 0.133, Edgeworth coverage loss -0.000); ey_regimen[price_down] (Kish 7, relative SD 0.377, Edgeworth coverage loss 0.017); ate_regimen[price_up vs natural_prices] (Kish 44, relative SD 0.150, Edgeworth coverage loss -0.000); ate_regimen[price_down vs natural_prices] (Kish 7, relative SD 0.375, Edgeworth coverage loss 0.016). The Wald interval may under-cover. Refit with n_bootstrap=199, bootstrap_interval='bca' for an interval that reads the skew, and see result.diagnostics.influence(). The BCa interval is experimental until a registered study measures it.
+  return model.fit(frame, outcome="R" if revenue else "Y", **roles(tau))
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\canonical_mtp_pricing.py:307: SparseInfluenceWarning: 4 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[price_up] (Kish 54, relative SD 0.136, Edgeworth coverage loss -0.000); ey_regimen[price_down] (Kish 15, relative SD 0.258, Edgeworth coverage loss 0.009); ate_regimen[price_up vs natural_prices] (Kish 44, relative SD 0.150, Edgeworth coverage loss -0.000); ate_regimen[price_down vs natural_prices] (Kish 16, relative SD 0.250, Edgeworth coverage loss 0.008). The Wald interval may under-cover. Refit with n_bootstrap=199, bootstrap_interval='bca' for an interval that reads the skew, and see result.diagnostics.influence(). The BCa interval is experimental until a registered study measures it.
+  return model.fit(frame, outcome="R" if revenue else "Y", **roles(tau))
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\canonical_mtp_pricing.py:307: SparseInfluenceWarning: 3 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[price_down] (Kish 14, relative SD 0.264, Edgeworth coverage loss 0.008); ate_regimen[price_up vs natural_prices] (Kish 51, relative SD 0.139, Edgeworth coverage loss 0.001); ate_regimen[price_down vs natural_prices] (Kish 16, relative SD 0.252, Edgeworth coverage loss 0.007). The Wald interval may under-cover. Refit with n_bootstrap=199, bootstrap_interval='bca' for an interval that reads the skew, and see result.diagnostics.influence(). The BCa interval is experimental until a registered study measures it.
+  return model.fit(frame, outcome="R" if revenue else "Y", **roles(tau))
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.12kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context:
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN install2.r --error --skipinstalled       nnls cli R6 generics future progressr data.table checkmate SuperLearner isotone lifecycle       collapse S7     && Rscript -e "download.file('https://cran.r-project.org/src/contrib/Archive/ife/ife_0.2.3.tar.gz', '/tmp/ife.tar.gz', mode = 'wb')"     && echo "b6be1e9ba514db95118e425d2f78deabb2c9f745f44f35a301ff9b5f266d5ed2  /tmp/ife.tar.gz" | sha256sum -c -     && R CMD INSTALL /tmp/ife.tar.gz     && Rscript -e "download.file('https://github.com/nt-williams/lmtp/archive/f04a2b47f46debc515ce4ae778e05ebfde922c44.tar.gz', '/tmp/lmtp.tar.gz', mode = 'wb')"     && echo "fd49d9f291d4ddabb78c36d152b25aaa234a7204b645b9921f998c152e3d2ba5  /tmp/lmtp.tar.gz" | sha256sum -c -     && R CMD INSTALL /tmp/lmtp.tar.gz     && Rscript -e "stopifnot(as.character(packageVersion('ife')) == '0.2.3', as.character(packageVersion('lmtp')) == '1.5.4')"     && rm /tmp/ife.tar.gz /tmp/lmtp.tar.gz
+#5 CACHED
+
+#6 [3/3] WORKDIR /work
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers
+#7 exporting layers 0.0s done
+#7 exporting manifest sha256:2b4fc784203898c807052eaaa05bc82763283efb41aa1ea468ea5b3ceafb7f08 done
+#7 exporting config sha256:4ed0f4bb53fff3779358309a859a6ef099a9e7bdde5c1f5421dea8f119d285fe done
+#7 exporting attestation manifest sha256:f78ccc1b5e6ec968308fddce32f290dfca59cdedfde2776e5bc151d7e26eb64d 0.0s done
+#7 exporting manifest list sha256:86ad04ca5fd4fcaa983269a872f4e4bcb6b38724daf8cb6af66d72b61ebb0a8c 0.0s done
+#7 naming to docker.io/library/cleverly-lmtp-crossfit:1.5.4
+#7 naming to docker.io/library/cleverly-lmtp-crossfit:1.5.4 done
+#7 unpacking to docker.io/library/cleverly-lmtp-crossfit:1.5.4 0.0s done
+#7 DONE 0.2s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/e4u1268as3ywcfj2xampywkuu
+Loading required package: nnls
+calibration r000000000: peak_growth 177 MB, private_after_gc 316 MB, per_worker 493 MB
+calibration: parent private 263 MB; MemTotal 24032 MB, MemAvailable 22497 MB, cgroup limit none
+cleared 0 stale start markers without counting them as kills
+resumed: reused 0 groups, fitting the rest
+MemTotal 24032 MB, MemAvailable 22609 MB, cgroup limit none
+calibration: group r000000000: peak_growth 177 MB, private_after_gc 316 MB, per_worker 493 MB
+declared per-worker MB: none
+parent private MB: 78
+worker plan: granted 2, worker cap none, per-worker 493 MB, factor 1.25, share 0.84999999999999998, available 22609 MB, workers 2, binding cores
+fitting 3 samples on 2 cores
+retry loop: 2 groups, workers 2, chunk 1
+pass: 2 pending, 0 killed, MemAvailable 22445 MB, workers 2, chunk 1
+Loading required package: nnls
+Loading required package: nnls
+completed 2/3 samples
+retry loop: 1 groups, workers 2, chunk 1
+pass: 1 pending, 0 killed, MemAvailable 22292 MB, workers 2, chunk 1
+Loading required package: nnls
+completed 3/3 samples
+lmtp 1.5.4
+R R version 4.5.2 (2025-10-31)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\performance.py:157: RuntimeWarning: divide by zero encountered in divide
+  draw["std_error"].mean(axis=1) / draw["inference"].std(axis=1, ddof=1)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:273: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:273: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:273: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:273: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:273: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:273: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:273: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:273: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:273: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:273: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:273: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:273: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:273: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:273: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:273: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:273: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:273: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in scalar subtract
+  diff_b_a = b - a
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:273: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:273: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:273: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:273: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:273: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:273: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:273: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:273: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:273: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:273: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:267: RuntimeWarning: divide by zero encountered in divide
+  subject_ratio = draw[f"std_error_{subject}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:270: RuntimeWarning: divide by zero encountered in divide
+  reference_ratio = draw[f"std_error_{reference}"].mean(axis=1) / draw[
+C:\Users\erics\Documents\Projects\_x40_r_run\tests\studies\evidence\comparison.py:273: RuntimeWarning: invalid value encountered in subtract
+  return np.abs(subject_ratio - 1.0) - np.abs(reference_ratio - 1.0)
+C:\Users\erics\Documents\Projects\_x40_r_run\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in scalar subtract
+  diff_b_a = b - a
+      implementation           scenario                                  estimand  replicates  confidence_level inference_scale      bias  bias_ci_lower  bias_ci_upper  bias_margin  standardized_bias  bias_equivalent  coverage  coverage_ci_lower  coverage_ci_upper  coverage_floor  coverage_valid  over_covered  se_ratio  se_ratio_ci_lower  se_ratio_ci_upper  se_ratio_resolution  se_ratio_margin_lower  se_ratio_margin_upper  se_calibrated  passed
+cleverly-mtp-pricing pricing_ltmle_tau2 ate_regimen[price_down vs natural_prices]           3              0.99        identity -0.009450      -0.071033       0.052132     0.002687          -0.879343            False  0.666667           0.041400           0.998331             0.9           False         False  0.786037           0.672989                NaN             0.327011                    0.8                    1.2          False   False
+cleverly-mtp-pricing pricing_ltmle_tau2   ate_regimen[price_up vs natural_prices]           3              0.99        identity  0.000710      -0.034329       0.035750     0.001529           0.116115            False  1.000000           0.170998           1.000000             0.9           False         False  1.200085           1.026392                NaN             0.026392                    0.8                    1.2          False   False
+cleverly-mtp-pricing pricing_ltmle_tau2                ey_regimen[natural_prices]           3              0.99        identity  0.005825      -0.034318       0.045969     0.001751           0.831475            False  0.666667           0.041400           0.998331             0.9           False         False  0.892393           0.781813                NaN             0.218187                    0.8                    1.2          False   False
+cleverly-mtp-pricing pricing_ltmle_tau2                    ey_regimen[price_down]           3              0.99        identity -0.003625      -0.086082       0.078831     0.003598          -0.251939            False  0.666667           0.041400           0.998331             0.9           False         False  0.662001           0.619826                NaN             0.380174                    0.8                    1.2          False   False
+cleverly-mtp-pricing pricing_ltmle_tau2                      ey_regimen[price_up]           3              0.99        identity  0.006535       0.000516       0.012554     0.000263           6.221061            False  1.000000           0.170998           1.000000             0.9           False         False  9.777641           9.025264                NaN             8.025264                    0.8                    1.2          False   False
+cleverly-mtp-pricing pricing_ltmle_tau3 ate_regimen[price_down vs natural_prices]           3              0.99        identity -0.001938      -0.061163       0.057286     0.002584          -0.187536            False  1.000000           0.170998           1.000000             0.9           False         False  1.186418           1.042910                NaN             0.042910                    0.8                    1.2          False   False
+cleverly-mtp-pricing pricing_ltmle_tau3   ate_regimen[price_up vs natural_prices]           3              0.99        identity -0.006723      -0.042030       0.028584     0.001540          -1.091056            False  1.000000           0.170998           1.000000             0.9           False         False  1.717681           1.428982                NaN             0.428982                    0.8                    1.2          False   False
+cleverly-mtp-pricing pricing_ltmle_tau3                ey_regimen[natural_prices]           3              0.99        identity -0.005930      -0.028572       0.016712     0.000988          -1.500751            False  1.000000           0.170998           1.000000             0.9           False         False  1.599762           1.401032                NaN             0.401032                    0.8                    1.2          False   False
+cleverly-mtp-pricing pricing_ltmle_tau3                    ey_regimen[price_down]           3              0.99        identity -0.007868      -0.065028       0.049292     0.002494          -0.788775            False  1.000000           0.170998           1.000000             0.9           False         False  1.290592           1.087609                NaN             0.087609                    0.8                    1.2          False   False
+cleverly-mtp-pricing pricing_ltmle_tau3                      ey_regimen[price_up]           3              0.99        identity -0.012653      -0.042742       0.017437     0.001313          -2.409520            False  1.000000           0.170998           1.000000             0.9           False         False  2.463474           2.248182                NaN             1.248182                    0.8                    1.2          False   False
+cleverly-mtp-pricing pricing_ltmle_tau5 ate_regimen[price_down vs natural_prices]           3              0.99        identity  0.008631      -0.098883       0.116145     0.004691           0.460001            False  1.000000           0.170998           1.000000             0.9           False         False  0.955873           0.850108                NaN             0.149892                    0.8                    1.2          False   False
+cleverly-mtp-pricing pricing_ltmle_tau5   ate_regimen[price_up vs natural_prices]           3              0.99        identity -0.010660      -0.105363       0.084044     0.004132          -0.644974            False  1.000000           0.170998           1.000000             0.9           False         False  1.004274           0.926788                NaN             0.073212                    0.8                    1.2          False   False
+cleverly-mtp-pricing pricing_ltmle_tau5                ey_regimen[natural_prices]           3              0.99        identity  0.001809      -0.057832       0.061450     0.002602           0.173771            False  0.666667           0.041400           0.998331             0.9           False         False  0.601630           0.539017                NaN             0.460983                    0.8                    1.2          False   False
+cleverly-mtp-pricing pricing_ltmle_tau5                    ey_regimen[price_down]           3              0.99        identity  0.010440      -0.047310       0.068189     0.002520           1.035864            False  1.000000           0.170998           1.000000             0.9           False         False  1.795921           1.493888                NaN             0.493888                    0.8                    1.2          False   False
+cleverly-mtp-pricing pricing_ltmle_tau5                      ey_regimen[price_up]           3              0.99        identity -0.008851      -0.126385       0.108683     0.005128          -0.431511            False  1.000000           0.170998           1.000000             0.9           False         False  0.889665           0.739698                NaN             0.260302                    0.8                    1.2          False   False
+cleverly-mtp-pricing   pricing_sdr_tau2 ate_regimen[price_down vs natural_prices]           3              0.99        identity -0.009392      -0.070820       0.052035     0.002680          -0.876150            False  0.666667           0.041400           0.998331             0.9           False         False  0.788338           0.674445                NaN             0.325555                    0.8                    1.2          False   False
+cleverly-mtp-pricing   pricing_sdr_tau2   ate_regimen[price_up vs natural_prices]           3              0.99        identity  0.000661      -0.034094       0.035417     0.001516           0.109013            False  1.000000           0.170998           1.000000             0.9           False         False  1.210137           1.033953                NaN             0.033953                    0.8                    1.2          False   False
+cleverly-mtp-pricing   pricing_sdr_tau2                ey_regimen[natural_prices]           3              0.99        identity  0.005825      -0.034318       0.045969     0.001751           0.831475            False  0.666667           0.041400           0.998331             0.9           False         False  0.892393           0.781813                NaN             0.218187                    0.8                    1.2          False   False
+cleverly-mtp-pricing   pricing_sdr_tau2                    ey_regimen[price_down]           3              0.99        identity -0.003567      -0.085991       0.078856     0.003596          -0.248005            False  0.666667           0.041400           0.998331             0.9           False         False  0.662093           0.621230                NaN             0.378770                    0.8                    1.2          False   False
+cleverly-mtp-pricing   pricing_sdr_tau2                      ey_regimen[price_up]           3              0.99        identity  0.006486      -0.000006       0.012979     0.000283           5.724516            False  1.000000           0.170998           1.000000             0.9           False         False  9.070340           8.290467                NaN             7.290467                    0.8                    1.2          False   False
+cleverly-mtp-pricing   pricing_sdr_tau3 ate_regimen[price_down vs natural_prices]           3              0.99        identity -0.001627      -0.058458       0.055204     0.002479          -0.164046            False  1.000000           0.170998           1.000000             0.9           False         False  1.238530           1.112466                NaN             0.112466                    0.8                    1.2          False   False
+cleverly-mtp-pricing   pricing_sdr_tau3   ate_regimen[price_up vs natural_prices]           3              0.99        identity -0.006559      -0.041192       0.028074     0.001511          -1.085203            False  1.000000           0.170998           1.000000             0.9           False         False  1.751537           1.454555                NaN             0.454555                    0.8                    1.2          False   False
+cleverly-mtp-pricing   pricing_sdr_tau3                ey_regimen[natural_prices]           3              0.99        identity -0.005930      -0.028572       0.016712     0.000988          -1.500751            False  1.000000           0.170998           1.000000             0.9           False         False  1.599762           1.401032                NaN             0.401032                    0.8                    1.2          False   False
+cleverly-mtp-pricing   pricing_sdr_tau3                    ey_regimen[price_down]           3              0.99        identity -0.007557      -0.063591       0.048477     0.002445          -0.772789            False  1.000000           0.170998           1.000000             0.9           False         False  1.317468           1.095264                NaN             0.095264                    0.8                    1.2          False   False
+cleverly-mtp-pricing   pricing_sdr_tau3                      ey_regimen[price_up]           3              0.99        identity -0.012489      -0.041521       0.016543     0.001267          -2.464993            False  1.000000           0.170998           1.000000             0.9           False         False  2.554633           2.334143                NaN             1.334143                    0.8                    1.2          False   False
+cleverly-mtp-pricing   pricing_sdr_tau5 ate_regimen[price_down vs natural_prices]           3              0.99        identity  0.008353      -0.103608       0.120314     0.004885           0.427501            False  1.000000           0.170998           1.000000             0.9           False         False  0.923280           0.837496                NaN             0.162504                    0.8                    1.2          False   False
+cleverly-mtp-pricing   pricing_sdr_tau5   ate_regimen[price_up vs natural_prices]           3              0.99        identity -0.010151      -0.104317       0.084016     0.004108          -0.617682            False  1.000000           0.170998           1.000000             0.9           False         False  1.012936           0.932177                NaN             0.067823                    0.8                    1.2          False   False
+cleverly-mtp-pricing   pricing_sdr_tau5                ey_regimen[natural_prices]           3              0.99        identity  0.001809      -0.057832       0.061450     0.002602           0.173771            False  0.666667           0.041400           0.998331             0.9           False         False  0.601630           0.539017                NaN             0.460983                    0.8                    1.2          False   False
+cleverly-mtp-pricing   pricing_sdr_tau5                    ey_regimen[price_down]           3              0.99        identity  0.010162      -0.049954       0.070277     0.002623           0.968590            False  1.000000           0.170998           1.000000             0.9           False         False  1.736187           1.447788                NaN             0.447788                    0.8                    1.2          False   False
+cleverly-mtp-pricing   pricing_sdr_tau5                      ey_regimen[price_up]           3              0.99        identity -0.008342      -0.124682       0.107998     0.005076          -0.410874            False  1.000000           0.170998           1.000000             0.9           False         False  0.901196           0.750050                NaN             0.249950                    0.8                    1.2          False   False
+                lmtp pricing_ltmle_tau2 ate_regimen[price_down vs natural_prices]           3              0.99        identity -0.009451      -0.071033       0.052131     0.002687          -0.879375            False  0.666667           0.041400           0.998331             0.9           False         False  0.786047           0.672996                NaN             0.327004                    0.8                    1.2          False   False
+                lmtp pricing_ltmle_tau2   ate_regimen[price_up vs natural_prices]           3              0.99        identity  0.000710      -0.034329       0.035750     0.001529           0.116115            False  1.000000           0.170998           1.000000             0.9           False         False  1.200085           1.026392                NaN             0.026392                    0.8                    1.2          False   False
+                lmtp pricing_ltmle_tau2                ey_regimen[natural_prices]           3              0.99        identity  0.005825      -0.034318       0.045969     0.001751           0.831474            False  0.666667           0.041400           0.998331             0.9           False         False  0.892393           0.781813                NaN             0.218187                    0.8                    1.2          False   False
+                lmtp pricing_ltmle_tau2                    ey_regimen[price_down]           3              0.99        identity -0.003626      -0.086081       0.078830     0.003597          -0.251958            False  0.666667           0.041400           0.998331             0.9           False         False  0.662008           0.619831                NaN             0.380169                    0.8                    1.2          False   False
+                lmtp pricing_ltmle_tau2                      ey_regimen[price_up]           3              0.99        identity  0.006535       0.000516       0.012554     0.000263           6.221061            False  1.000000           0.170998           1.000000             0.9           False         False  9.777641           9.025264                NaN             8.025264                    0.8                    1.2          False   False
+                lmtp pricing_ltmle_tau3 ate_regimen[price_down vs natural_prices]           3              0.99        identity -0.001938      -0.061161       0.057286     0.002584          -0.187463            False  1.000000           0.170998           1.000000             0.9           False         False  1.186440           1.042912                NaN             0.042912                    0.8                    1.2          False   False
+                lmtp pricing_ltmle_tau3   ate_regimen[price_up vs natural_prices]           3              0.99        identity -0.006723      -0.042030       0.028584     0.001540          -1.091056            False  1.000000           0.170998           1.000000             0.9           False         False  1.717681           1.428982                NaN             0.428982                    0.8                    1.2          False   False
+                lmtp pricing_ltmle_tau3                ey_regimen[natural_prices]           3              0.99        identity -0.005930      -0.028572       0.016712     0.000988          -1.500751            False  1.000000           0.170998           1.000000             0.9           False         False  1.599762           1.401032                NaN             0.401032                    0.8                    1.2          False   False
+                lmtp pricing_ltmle_tau3                    ey_regimen[price_down]           3              0.99        identity -0.007868      -0.065026       0.049291     0.002494          -0.788723            False  1.000000           0.170998           1.000000             0.9           False         False  1.290637           1.087656                NaN             0.087656                    0.8                    1.2          False   False
+                lmtp pricing_ltmle_tau3                      ey_regimen[price_up]           3              0.99        identity -0.012653      -0.042742       0.017437     0.001313          -2.409520            False  1.000000           0.170998           1.000000             0.9           False         False  2.463474           2.248182                NaN             1.248182                    0.8                    1.2          False   False
+                lmtp pricing_ltmle_tau5 ate_regimen[price_down vs natural_prices]           3              0.99        identity  0.008630      -0.098892       0.116153     0.004691           0.459935            False  1.000000           0.170998           1.000000             0.9           False         False  0.955809           0.850013                NaN             0.149987                    0.8                    1.2          False   False
+                lmtp pricing_ltmle_tau5   ate_regimen[price_up vs natural_prices]           3              0.99        identity -0.010660      -0.105363       0.084044     0.004132          -0.644974            False  1.000000           0.170998           1.000000             0.9           False         False  1.004274           0.926788                NaN             0.073212                    0.8                    1.2          False   False
+                lmtp pricing_ltmle_tau5                ey_regimen[natural_prices]           3              0.99        identity  0.001809      -0.057832       0.061450     0.002602           0.173771            False  0.666667           0.041400           0.998331             0.9           False         False  0.601630           0.539017                NaN             0.460983                    0.8                    1.2          False   False
+                lmtp pricing_ltmle_tau5                    ey_regimen[price_down]           3              0.99        identity  0.010439      -0.047323       0.068201     0.002520           1.035579            False  1.000000           0.170998           1.000000             0.9           False         False  1.795543           1.493588                NaN             0.493588                    0.8                    1.2          False   False
+                lmtp pricing_ltmle_tau5                      ey_regimen[price_up]           3              0.99        identity -0.008851      -0.126385       0.108683     0.005128          -0.431511            False  1.000000           0.170998           1.000000             0.9           False         False  0.889665           0.739698                NaN             0.260302                    0.8                    1.2          False   False
+                lmtp   pricing_sdr_tau2 ate_regimen[price_down vs natural_prices]           3              0.99        identity -0.009400      -0.070832       0.052031     0.002680          -0.876831            False  0.666667           0.041400           0.998331             0.9           False         False  0.788410           0.674423                NaN             0.325577                    0.8                    1.2          False   False
+                lmtp   pricing_sdr_tau2   ate_regimen[price_up vs natural_prices]           3              0.99        identity  0.000661      -0.034094       0.035417     0.001516           0.109013            False  1.000000           0.170998           1.000000             0.9           False         False  1.210137           1.033953                NaN             0.033953                    0.8                    1.2          False   False
+                lmtp   pricing_sdr_tau2                ey_regimen[natural_prices]           3              0.99        identity  0.005825      -0.034318       0.045969     0.001751           0.831475            False  0.666667           0.041400           0.998331             0.9           False         False  0.892393           0.781813                NaN             0.218187                    0.8                    1.2          False   False
+                lmtp   pricing_sdr_tau2                    ey_regimen[price_down]           3              0.99        identity -0.003575      -0.085992       0.078841     0.003596          -0.248575            False  0.666667           0.041400           0.998331             0.9           False         False  0.662228           0.621207                NaN             0.378793                    0.8                    1.2          False   False
+                lmtp   pricing_sdr_tau2                      ey_regimen[price_up]           3              0.99        identity  0.006486      -0.000006       0.012979     0.000283           5.724516            False  1.000000           0.170998           1.000000             0.9           False         False  9.070340           8.290467                NaN             7.290467                    0.8                    1.2          False   False
+                lmtp   pricing_sdr_tau3 ate_regimen[price_down vs natural_prices]           3              0.99        identity -0.001602      -0.058310       0.055105     0.002474          -0.161910            False  1.000000           0.170998           1.000000             0.9           False         False  1.241220           1.115664                NaN             0.115664                    0.8                    1.2          False   False
+                lmtp   pricing_sdr_tau3   ate_regimen[price_up vs natural_prices]           3              0.99        identity -0.006559      -0.041192       0.028074     0.001511          -1.085203            False  1.000000           0.170998           1.000000             0.9           False         False  1.751537           1.454555                NaN             0.454555                    0.8                    1.2          False   False
+                lmtp   pricing_sdr_tau3                ey_regimen[natural_prices]           3              0.99        identity -0.005930      -0.028572       0.016712     0.000988          -1.500751            False  1.000000           0.170998           1.000000             0.9           False         False  1.599762           1.401032                NaN             0.401032                    0.8                    1.2          False   False
+                lmtp   pricing_sdr_tau3                    ey_regimen[price_down]           3              0.99        identity -0.007532      -0.063486       0.048421     0.002441          -0.771373            False  1.000000           0.170998           1.000000             0.9           False         False  1.319355           1.096337                NaN             0.096337                    0.8                    1.2          False   False
+                lmtp   pricing_sdr_tau3                      ey_regimen[price_up]           3              0.99        identity -0.012489      -0.041521       0.016543     0.001267          -2.464993            False  1.000000           0.170998           1.000000             0.9           False         False  2.554633           2.334143                NaN             1.334143                    0.8                    1.2          False   False
+                lmtp   pricing_sdr_tau5 ate_regimen[price_down vs natural_prices]           3              0.99        identity  0.008525      -0.103114       0.120164     0.004871           0.437562            False  1.000000           0.170998           1.000000             0.9           False         False  0.926237           0.837333                NaN             0.162667                    0.8                    1.2          False   False
+                lmtp   pricing_sdr_tau5   ate_regimen[price_up vs natural_prices]           3              0.99        identity -0.010151      -0.104318       0.084016     0.004108          -0.617672            False  1.000000           0.170998           1.000000             0.9           False         False  1.012932           0.932177                NaN             0.067823                    0.8                    1.2          False   False
+                lmtp   pricing_sdr_tau5                ey_regimen[natural_prices]           3              0.99        identity  0.001809      -0.057832       0.061450     0.002602           0.173771            False  0.666667           0.041400           0.998331             0.9           False         False  0.601630           0.539017                NaN             0.460983                    0.8                    1.2          False   False
+                lmtp   pricing_sdr_tau5                    ey_regimen[price_down]           3              0.99        identity  0.010334      -0.049776       0.070443     0.002623           0.985079            False  1.000000           0.170998           1.000000             0.9           False         False  1.736927           1.447314                NaN             0.447314                    0.8                    1.2          False   False
+                lmtp   pricing_sdr_tau5                      ey_regimen[price_up]           3              0.99        identity -0.008342      -0.124683       0.107999     0.005076          -0.410866            False  1.000000           0.170998           1.000000             0.9           False         False  0.901189           0.750044                NaN             0.249956                    0.8                    1.2          False   False
+          scenario                                  estimand              subject reference  paired_replicates  dropped_replications  confidence_level  mean_difference    paired_se  paired_ci_lower  paired_ci_upper  mean_margin  margin_utilization  paired_similarity  rmse_ratio  rmse_ratio_upper  rmse_noninferiority_margin  coverage_difference  subject_coverage_shortfall  coverage_difference_lower  coverage_noninferiority_margin  se_comparable  se_ratio_difference  subject_calibration_excess  calibration_excess_upper  calibration_excess_resolution  calibration_resolved  calibration_noninferiority_margin  rmse_screen  coverage_shortfall_screen  subject_valid  reference_valid  coverage_superior  subject_not_inferior comparison_conclusion  passed
+pricing_ltmle_tau2 ate_regimen[price_down vs natural_prices] cleverly-mtp-pricing      lmtp                  3                     0              0.99     2.561844e-07 6.537223e-08    -3.926247e-07     9.049936e-07     0.001612        1.589163e-04               True    0.999990          1.000195                         1.1                  0.0                         0.0                        0.0                          -0.025           True         9.515622e-06                9.515622e-06                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+pricing_ltmle_tau2   ate_regimen[price_up vs natural_prices] cleverly-mtp-pricing      lmtp                  3                     0              0.99    -4.166339e-10 2.549429e-10    -2.946902e-09     2.113634e-09     0.000917        4.542221e-07               True    1.000000          1.000000                         1.1                  0.0                         0.0                        0.0                          -0.025           True         4.316149e-08                4.316149e-08                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+pricing_ltmle_tau2                ey_regimen[natural_prices] cleverly-mtp-pricing      lmtp                  3                     0              0.99     4.165874e-10 2.549253e-10    -2.113506e-09     2.946681e-09     0.001051        3.964264e-07               True    1.000000          1.000000                         1.1                  0.0                         0.0                        0.0                          -0.025           True         3.205853e-08                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+pricing_ltmle_tau2                    ey_regimen[price_down] cleverly-mtp-pricing      lmtp                  3                     0              0.99     2.566010e-07 6.540434e-08    -3.925268e-07     9.057288e-07     0.002158        1.188797e-04               True    1.000001          1.000100                         1.1                  0.0                         0.0                        0.0                          -0.025           True         6.868927e-06                6.868927e-06                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+pricing_ltmle_tau2                      ey_regimen[price_up] cleverly-mtp-pricing      lmtp                  3                     0              0.99    -4.703645e-14 1.944764e-14    -2.400513e-13     1.459784e-13     0.000158        2.985071e-10               True    1.000000          1.000000                         1.1                  0.0                         0.0                        0.0                          -0.025           True         2.011227e-10                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+pricing_ltmle_tau3 ate_regimen[price_down vs natural_prices] cleverly-mtp-pricing      lmtp                  3                     0              0.99    -7.917187e-07 2.699592e-07    -3.471021e-06     1.887584e-06     0.001550        5.106784e-04               True    1.000039          1.000202                         1.1                  0.0                         0.0                        0.0                          -0.025           True         2.240143e-05                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+pricing_ltmle_tau3   ate_regimen[price_up vs natural_prices] cleverly-mtp-pricing      lmtp                  3                     0              0.99    -9.871090e-12 1.712725e-11    -1.798564e-10     1.601142e-10     0.000924        1.068016e-08               True    1.000000          1.000000                         1.1                  0.0                         0.0                        0.0                          -0.025           True         2.868222e-09                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+pricing_ltmle_tau3                ey_regimen[natural_prices] cleverly-mtp-pricing      lmtp                  3                     0              0.99     3.052947e-11 1.687207e-11    -1.369232e-10     1.979822e-10     0.000593        5.150865e-08               True    1.000000          1.000000                         1.1                  0.0                         0.0                        0.0                          -0.025           True         1.177665e-08                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+pricing_ltmle_tau3                    ey_regimen[price_down] cleverly-mtp-pricing      lmtp                  3                     0              0.99    -7.916882e-07 2.699729e-07    -3.471127e-06     1.887750e-06     0.001496        5.291039e-04               True    1.000066          1.000083                         1.1                  0.0                         0.0                        0.0                          -0.025           True         4.464935e-05                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+pricing_ltmle_tau3                      ey_regimen[price_up] cleverly-mtp-pricing      lmtp                  3                     0              0.99     2.065807e-11 1.934310e-12     1.460348e-12     3.985579e-11     0.000788        2.622680e-08               True    1.000000          1.000000                         1.1                  0.0                         0.0                        0.0                          -0.025           True         1.558212e-09                1.558212e-09                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+pricing_ltmle_tau5 ate_regimen[price_down vs natural_prices] cleverly-mtp-pricing      lmtp                  3                     0              0.99     5.935047e-07 1.544447e-06    -1.473489e-05     1.592190e-05     0.002815        2.108696e-04               True    0.999960          1.000154                         1.1                  0.0                         0.0                        0.0                          -0.025           True         6.362175e-05                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+pricing_ltmle_tau5   ate_regimen[price_up vs natural_prices] cleverly-mtp-pricing      lmtp                  3                     0              0.99    -4.295000e-10 4.300006e-10    -4.697189e-09     3.838189e-09     0.002479        1.732488e-07               True    1.000000          1.000000                         1.1                  0.0                         0.0                        0.0                          -0.025           True         4.408751e-08                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+pricing_ltmle_tau5                ey_regimen[natural_prices] cleverly-mtp-pricing      lmtp                  3                     0              0.99     4.430859e-10 4.227112e-10    -3.752256e-09     4.638428e-09     0.001561        2.838021e-07               True    1.000000          1.000000                         1.1                  0.0                         0.0                        0.0                          -0.025           True         1.322647e-08                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+pricing_ltmle_tau5                    ey_regimen[price_down] cleverly-mtp-pricing      lmtp                  3                     0              0.99     5.939478e-07 1.544031e-06    -1.473032e-05     1.591822e-05     0.001512        3.928485e-04               True    0.999951          1.002399                         1.1                  0.0                         0.0                        0.0                          -0.025           True         3.785291e-04                3.785291e-04                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+pricing_ltmle_tau5                      ey_regimen[price_up] cleverly-mtp-pricing      lmtp                  3                     0              0.99     1.358558e-11 1.260803e-11    -1.115471e-10     1.387183e-10     0.003077        4.415566e-09               True    1.000000          1.000000                         1.1                  0.0                         0.0                        0.0                          -0.025           True         7.574131e-10                7.574131e-10                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+  pricing_sdr_tau2 ate_regimen[price_down vs natural_prices] cleverly-mtp-pricing      lmtp                  3                     0              0.99     7.880648e-06 2.302128e-06    -1.496761e-05     3.072891e-05     0.001608        4.900686e-03               True    0.999522          1.003082                         1.1                  0.0                         0.0                        0.0                          -0.025           True         7.188840e-05                7.188840e-05                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+  pricing_sdr_tau2   ate_regimen[price_up vs natural_prices] cleverly-mtp-pricing      lmtp                  3                     0              0.99    -6.938894e-16 2.273036e-15    -2.325341e-14     2.186564e-14     0.000910        7.626736e-13               True    1.000000          1.000000                         1.1                  0.0                         0.0                        0.0                          -0.025           True         5.127010e-13                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+  pricing_sdr_tau2                ey_regimen[natural_prices] cleverly-mtp-pricing      lmtp                  3                     0              0.99     0.000000e+00 0.000000e+00     0.000000e+00     0.000000e+00     0.001051        0.000000e+00               True    1.000000          1.000000                         1.1                  0.0                         0.0                        0.0                          -0.025           True         7.771561e-15                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+  pricing_sdr_tau2                    ey_regimen[price_down] cleverly-mtp-pricing      lmtp                  3                     0              0.99     7.880648e-06 2.302128e-06    -1.496761e-05     3.072891e-05     0.002158        3.652597e-03               True    0.999892          1.003800                         1.1                  0.0                         0.0                        0.0                          -0.025           True         1.357923e-04                1.357923e-04                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+  pricing_sdr_tau2                      ey_regimen[price_up] cleverly-mtp-pricing      lmtp                  3                     0              0.99    -7.401487e-16 2.273775e-15    -2.330701e-14     2.182671e-14     0.000170        4.354825e-12               True    1.000000          1.000000                         1.1                  0.0                         0.0                        0.0                          -0.025           True         3.119460e-11                3.119460e-11                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+  pricing_sdr_tau3 ate_regimen[price_down vs natural_prices] cleverly-mtp-pricing      lmtp                  3                     0              0.99    -2.466928e-05 1.505200e-05    -1.740580e-04     1.247194e-04     0.001486        1.660021e-02               True    1.002680          1.006564                         1.1                  0.0                         0.0                        0.0                          -0.025           True         2.689652e-03                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+  pricing_sdr_tau3   ate_regimen[price_up vs natural_prices] cleverly-mtp-pricing      lmtp                  3                     0              0.99    -5.134781e-16 5.044597e-16    -5.520161e-15     4.493205e-15     0.000907        5.663715e-13               True    1.000000          1.000000                         1.1                  0.0                         0.0                        0.0                          -0.025           True         1.858513e-13                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+  pricing_sdr_tau3                ey_regimen[natural_prices] cleverly-mtp-pricing      lmtp                  3                     0              0.99     0.000000e+00 0.000000e+00     0.000000e+00     0.000000e+00     0.000593        0.000000e+00               True    1.000000          1.000000                         1.1                  0.0                         0.0                        0.0                          -0.025           True         1.110223e-14                1.110223e-14                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+  pricing_sdr_tau3                    ey_regimen[price_down] cleverly-mtp-pricing      lmtp                  3                     0              0.99    -2.466928e-05 1.505200e-05    -1.740580e-04     1.247194e-04     0.001466        1.683010e-02               True    1.002304          1.005437                         1.1                  0.0                         0.0                        0.0                          -0.025           True         1.887692e-03                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+  pricing_sdr_tau3                      ey_regimen[price_up] cleverly-mtp-pricing      lmtp                  3                     0              0.99    -4.810966e-16 4.895623e-16    -5.339926e-15     4.377733e-15     0.000760        6.330337e-13               True    1.000000          1.000000                         1.1                  0.0                         0.0                        0.0                          -0.025           True         4.223288e-13                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+  pricing_sdr_tau5 ate_regimen[price_down vs natural_prices] cleverly-mtp-pricing      lmtp                  3                     0              0.99    -1.720177e-04 8.927378e-05    -1.058046e-03     7.140105e-04     0.002927        5.877634e-02               True    0.997781          1.018652                         1.1                  0.0                         0.0                        0.0                          -0.025           True         2.957450e-03                2.957450e-03                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+  pricing_sdr_tau5   ate_regimen[price_up vs natural_prices] cleverly-mtp-pricing      lmtp                  3                     0              0.99    -1.131791e-07 1.131791e-07    -1.236464e-06     1.010105e-06     0.002465        4.591352e-05               True    1.000002          1.000090                         1.1                  0.0                         0.0                        0.0                          -0.025           True         4.130455e-06                4.130455e-06                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+  pricing_sdr_tau5                ey_regimen[natural_prices] cleverly-mtp-pricing      lmtp                  3                     0              0.99     0.000000e+00 0.000000e+00     0.000000e+00     0.000000e+00     0.001561        0.000000e+00               True    1.000000          1.000000                         1.1                  0.0                         0.0                        0.0                          -0.025           True         2.553513e-15                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+  pricing_sdr_tau5                    ey_regimen[price_down] cleverly-mtp-pricing      lmtp                  3                     0              0.99    -1.720177e-04 8.927378e-05    -1.058046e-03     7.140105e-04     0.001574        1.093148e-01               True    0.990205          1.831248                         1.1                  0.0                         0.0                        0.0                          -0.025           True         7.403866e-04                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+  pricing_sdr_tau5                      ey_regimen[price_up] cleverly-mtp-pricing      lmtp                  3                     0              0.99    -1.131791e-07 1.131791e-07    -1.236464e-06     1.010105e-06     0.003045        3.716277e-05               True    0.999997          1.000000                         1.1                  0.0                         0.0                        0.0                          -0.025           True         6.747736e-06                0.000000e+00                       NaN                            NaN                 False                               0.05         True                       True          False            False              False                 False          underpowered   False
+primary-only probe: no property artefacts or publishable manifest were written
