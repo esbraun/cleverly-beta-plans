@@ -634,7 +634,7 @@ law, n = 64,000, 26,069 distinct rows, 6 plans and 11 estimands):
 | package fast path, `SDR` | 0.176 s |
 | $\varphi$ (`LTMLE` over the engine) | **1.70** |
 
-The gate $\varphi \le 2$ passes. At $\varphi = 1.7$ the section 5.5 rev 2 estimate is about
+A rerun after the RM42b merge (branch head `956f962d`, a restarted container) read 0.141 s for the engine, 0.234 s for `LTMLE` and 0.189 s for `SDR`: $\varphi = 1.66$. The gate $\varphi \le 2$ passes on both runs. At $\varphi = 1.7$ the section 5.5 rev 2 estimate is about
 1,560 + 0.7 × 925 ≈ 2,210 added cloud CPU-h. The engine draws its counts from a multinomial and
 the package from the `run_bootstrap` index; both are resamples of the same law, so the timing
 comparison is like for like. Exactness against the materialized refit on the band law: estimates
