@@ -1,5 +1,51 @@
 # X43 plan: categorical incremental policies
 
+## Rev 2 (2026-10-16; binding; supersedes conflicting text in sections 1-8)
+
+Resolves `reviews/x43/X43-plan-review.md` (1 blocker, 4 majors, 9 minors, 4 nits). All adopted,
+none rejected. Rev 1 is kept as `_x43_plan_rev1.md`.
+
+| finding | disposition | sections superseded |
+| --- | --- | --- |
+| 1 blocker: no fast test moves the softmax fluctuation | adopted: witness C1t (below); M5, M6 reassigned to C1t; C4 also run with non-saturated learners; design test asserts nonzero median $\lvert\epsilon_g\rvert$ in the cross-fitted point cells, which the evidence page names as the softmax evidence | 4.1, 4.2, 5.3 |
+| 2 major: `dropout_ignored` cannot fail | adopted: replaced by X19's complete-case control (`censoring_complete_case`, `tests/studies/longitudinal_incremental_dropout_properties.py:18-19, :182-190`): fit the never-dropout rows without a censoring model; the design test computes the exact complete-case limit and sizes n so the bias exceeds 2 SE with pass probability at least 0.90. The 4.1 rule becomes "the complete-case functional differs from $\psi$ by more than 0.01" and "dropping the censoring factor changes the IC by more than 1e-2 at some support point" (M8) | 4.1, 5.2 |
+| 3 major: all-categorical vector treatments open silently | adopted, option (a): ship. An all-categorical vector is one categorical treatment over its observed tuples (`data/causal_data.py:293-297`; node kind `"categorical"`, `longitudinal/data.py:1695-1708`), so the tilt over tuples is the same estimand under a relabelling. Mapping keys are the tuples. Witness C13: the vector fit equals the fit on the combined categorical column, estimate and IC to 1e-12, point (pattern of `tests/unit/test_point_vector_treatment.py:1035-1042`) and one node variant. Mixed and continuous vectors keep their refusals. Docs state tuple keys | 1.3, 1.4, 4.1, 6 |
+| 4 major: default name "natural course" on an all-equal mapping | adopted: `"natural course"` only when every declared factor is 1 (scalar 1.0 or a mapping of 1s). Otherwise the `"odds a x2, b x2"` form. Scale equivalence is tested on resolved factors only (`natural_incremental_means`, references) | 1.2 |
+| 5 major: binary mapping naming level 0 untested | adopted: on two levels the binary branch uses $\delta = f_1/f_0$ from the resolved factors (a division; `Incremental(d)` and `{level1: d}` resolve to $(1, d)$ and stay bit-identical). C5 adds `{level0: 0.5}` and `{level0: 2.0, level1: 4.0}`, each equal to `Incremental(2.0)` and to the general formulas called directly, to 1e-12, point and node. Mutation M11: binary branch ignores factor 0 | 3.1, 4.1, 4.2 |
+| 6 minor: mechanism share for the dropped-term control | adopted: law P is designed so the contrast's mechanism share is at least 0.35 (design test asserts; coverage limit then below 0.90). Same for law L if a longitudinal dropped-term cell is declared | 5.1 |
+| 7 minor: one-fold L is biased | adopted: one fold is a reported family `in_sample_fit`, as X19 | 5.2 |
+| 8 minor: strata cells promised | adopted: add a stratified cross-fitted K = 3 cell to study P (exercises the stratified softmax). `delta=`, weights, clusters: evidence is "fast-tier exact laws and C1t" | 1.3, 5.2 |
+| 9 minor: docs list | adopted: add `scope-and-refusals.md:551` (incremental estimands on multi-arm), `:99` (intermediate with multi-valued incremental), `:459` (variance formula); `technical-reference/evidence.md:62-63, :389`; `architecture-invariants.md:595-604`; `references.md:1864`; `method-evidence/index.md`. The rev-1 `:545` is `:551`. `release-notes-0.1.3.md` stays | 6 |
+| 10 minor: `intermediate=` alternative text | adopted: text names `Incremental(delta)` or `Incremental({level: factor})`; K > 2 case added to the e2e refusal test | 1.4, 4.1 C9 |
+| 11 minor: `test_longitudinal_mixed_node.py:535` | adopted: it is the AST registry `_LEVEL_READERS`. Remove the `refuse_multi_arm_tilt_node` entry; register the factor resolution in `_resolve_plan` and `_ipsi_node_row` with reasons; confirm the mixed-node refusal (`regimen.py:1207-1209`) runs before the new read | 4.1 C9 |
+| 12 minor: test-spec errors | adopted: `discrete_law_multi` labels are `("low", "mid", "high")`; tilts there are `T_a = {"mid": 4.0, "high": 0.25}` and `T_b = {"low": 3.0}` (T_b's positional and label resolutions differ on every key, which M10 needs). The law module computes the C6 and C7 thresholds and picks factors that meet them (C6 gap 0.0201 at (4.0, 0.25); C7 uses a g error large enough that the closed form exceeds 1e-3) | 4.1 |
+| 13 minor: dropout products in the remainder | adopted: 2.3's rate condition adds the $\lVert\hat\omega_s-\omega_s\rVert\,\lVert\hat m_t - m_t\rVert$ products (Kim et al. Theorem 5.1 condition 4, as X19-plan line 76). Still products; verdict unchanged | 2.3 |
+| 14 minor: `mechanism_score` shared with DR-TMLE | adopted: new `multinomial_mechanism_score`; `mechanism_score` untouched | 3.1 |
+| 15 nit: C10 "attained" | adopted: assert the bound holds, and equals the binary pair at K = 2 | 4.1 |
+| 16 nit: per-node resolution in `CausalStudy` | adopted: one `Incremental` applies to every node; a key absent at some node meets R2 there. Stated in 1.3 and the user guide; case added to C11 | 1.3, 4.1 |
+| 17 nit: `IncrementalSupport.delta` type | adopted: `tuple[tuple[Hashable, float], ...]` | 1.5 |
+| 18 nit: citation drift | adopted: the `.delta` readers are `_simulated_confounding_incremental.py:55`, `regimen.py:1017`, `validation/longitudinal.py:707`, `incremental.py:333`; the shape check is `_simulated_confounding_incremental.py:111` | 1.2, 3.1 |
+
+### New witness C1t (finding 1)
+
+On `discrete_law_multi` (unstratified), its stratified variant and `discrete_law_mar_multi`
+(`delta=`): main-terms multinomial logistic $\hat g$ and main-terms $\hat{\bar Q}$ (deliberately
+non-saturated), tilts T_a and T_b. Assert:
+1. both score equations solved below `tol` at the returned pair;
+2. $\max\lvert\epsilon_g\rvert > 10^{-3}$ unstratified and stratified;
+3. since $P_n = P_0$ and $P_n\varphi^* = 0$ at the solution, $\hat\psi^* - \psi_0$ equals the closed
+   form $E_0[(m^* - m_0)(D^* - D_0)/D^*]$ at the targeted pair to the solver tolerance, and that
+   value exceeds 1e-3;
+4. rows of $g^*$ sum to one to 1e-12.
+The stratified mechanism covariate is $(n, K, R)$ and stratifies along $R$; `stratify_columns`
+is 2-D only (`submodel.py:1548-1564`), so a 3-D variant is added and C1t covers it.
+
+Mutations reassigned: M5 (one-vs-rest unnormalised update) and M6 (uncentred covariate) must each
+fail C1t by more than 1e-4. New M11 (binary branch ignores factor 0) fails C5.
+
+---
+
+
 Rev 1 (2026-10-16). Planner: cloud session k08mub (Opus, medium). Base: cleverly-tmle main
 `cc34e6b7` (X19 merged as #342). Code inventory: `reviews/x43/inventory.md` (file:line at
 `cc34e6b7`). Branch `claude/project-thread-k08mub` in both repos.
