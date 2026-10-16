@@ -1,0 +1,96 @@
+rows 114400; failed replicates 0
+seconds per replicate: {'crossfit_1500': 0.085, 'crossfit_500': 0.054, 'crossfit_8000': 0.627, 'crossfit_generated_design': 0.142, 'crossfit_null': 0.088, 'crossfit_pseudo_true': 0.133, 'repeats': 0.217}
+                                                                            group      role     R  ratio     lo     hi  cover    bias reject
+binary_active__estimated                                crossfit_generated_design  positive  5200 1.0228 0.9969 1.0486 0.9581  0.0087 0.0419
+binary_active__oracle_design                            crossfit_generated_design  positive  5200 1.0191 0.9934 1.0449 0.9527 -0.0160 0.0473
+crossfit_1500__ate__corrected                                       crossfit_1500  positive  5200 1.0102 0.9846 1.0357 0.9500  0.0240 0.0500
+crossfit_1500__ate__shipped_curve__shrunken_se_control              crossfit_1500   control  5200 0.8576 0.8359 0.8793 0.9067  0.0240 0.0933
+crossfit_1500__ey0__corrected                                       crossfit_1500  positive  5200 1.0031 0.9777 1.0285 0.9504 -0.0121 0.0496
+crossfit_1500__ey1__corrected                                       crossfit_1500  positive  5200 1.0243 0.9984 1.0502 0.9513  0.0220 0.0487
+crossfit_1500__log_or__corrected                                    crossfit_1500  positive  5200 1.0100 0.9845 1.0356 0.9502  0.0309 0.0498
+crossfit_1500__log_rr__corrected                                    crossfit_1500  positive  5200 1.0063 0.9809 1.0318 0.9529  0.0304 0.0471
+crossfit_500__ate__corrected                                         crossfit_500  positive  5200 1.0040 0.9786 1.0294 0.9458  0.0170 0.0542
+crossfit_500__ey0__corrected                                         crossfit_500  positive  5200 0.9914 0.9662 1.0165 0.9460 -0.0253 0.0540
+crossfit_500__ey1__corrected                                         crossfit_500  positive  5200 1.0337 1.0075 1.0600 0.9529 -0.0017 0.0471
+crossfit_8000__ate__corrected                                       crossfit_8000  positive  5200 1.0045 0.9791 1.0299 0.9508  0.0446 0.0492
+crossfit_8000__ey0__corrected                                       crossfit_8000  positive  5200 1.0132 0.9876 1.0388 0.9565 -0.0131 0.0435
+crossfit_8000__ey1__corrected                                       crossfit_8000  positive  5200 1.0030 0.9776 1.0283 0.9506  0.0500 0.0494
+crossfit_pseudo_true__ate__corrected                         crossfit_pseudo_true  positive  5200 0.9988 0.9735 1.0240 0.9469 -0.0031 0.0531
+crossfit_pseudo_true__ey0__corrected                         crossfit_pseudo_true  positive  5200 0.9910 0.9659 1.0161 0.9475  0.0186 0.0525
+crossfit_pseudo_true__ey1__corrected                         crossfit_pseudo_true  positive  5200 1.0069 0.9814 1.0324 0.9485  0.0144 0.0515
+repeats__ate__corrected                                                   repeats  positive  5200 1.0017 0.9764 1.0270 0.9498  0.0406 0.0502
+repeats__ate__shipped_curve__shrunken_se_control                          repeats   control  5200 0.8502 0.8288 0.8717 0.9010  0.0406 0.0990
+repeats__ey0__corrected                                                   repeats  positive  5200 1.0040 0.9786 1.0294 0.9485 -0.0167 0.0515
+repeats__ey1__corrected                                                   repeats  positive  5200 1.0132 0.9876 1.0388 0.9510  0.0407 0.0490
+sharp_null                                                          crossfit_null  positive  5200 0.9973 0.9721 1.0225 0.9513  0.0287 0.0487
+crossfit_pseudo_true__ey0__corrected: coverage of psi_0 0.570
+crossfit_pseudo_true__ey1__corrected: coverage of psi_0 0.559
+crossfit_pseudo_true__ate__corrected: coverage of psi_0 0.294
+crossfit_500__ey0__corrected: sqrt(n) SD 0.8108 against 0.7943
+crossfit_500__ey1__corrected: sqrt(n) SD 0.7757 against 0.7943
+crossfit_500__ate__corrected: sqrt(n) SD 1.1321 against 1.1234
+crossfit_8000__ey0__corrected: sqrt(n) SD 0.7839 against 0.7943
+crossfit_8000__ey1__corrected: sqrt(n) SD 0.7922 against 0.7943
+crossfit_8000__ate__corrected: sqrt(n) SD 1.1185 against 1.1234
+            property                                                   cell  se_ratio  coverage
+    generated_design                               binary_active__estimated  1.022775  0.958077
+    generated_design                           binary_active__oracle_design  1.019133  0.952692
+interval_calibration                          crossfit_1500__ate__corrected  1.010158  0.950000
+interval_calibration                      crossfit_1500__ate__noise_control  0.703966  0.835385
+interval_calibration crossfit_1500__ate__shipped_curve__shrunken_se_control  0.857593  0.906731
+interval_calibration                crossfit_1500__ate__shrunken_se_control  0.707110  0.834423
+interval_calibration                          crossfit_1500__ey0__corrected  1.003091  0.950385
+interval_calibration                          crossfit_1500__ey1__corrected  1.024306  0.951346
+interval_calibration                       crossfit_1500__log_or__corrected  1.010049  0.950192
+interval_calibration                       crossfit_1500__log_rr__corrected  1.006334  0.952885
+interval_calibration                           crossfit_500__ate__corrected  1.004013  0.945769
+interval_calibration                       crossfit_500__ate__noise_control  0.709445  0.833462
+interval_calibration                 crossfit_500__ate__shrunken_se_control  0.702809  0.824808
+interval_calibration                           crossfit_500__ey0__corrected  0.991355  0.945962
+interval_calibration                           crossfit_500__ey1__corrected  1.033736  0.952885
+interval_calibration                          crossfit_8000__ate__corrected  1.004493  0.950769
+interval_calibration                      crossfit_8000__ate__noise_control  0.711629  0.837692
+interval_calibration                crossfit_8000__ate__shrunken_se_control  0.703145  0.827308
+interval_calibration                          crossfit_8000__ey0__corrected  1.013154  0.956538
+interval_calibration                          crossfit_8000__ey1__corrected  1.002960  0.950577
+interval_calibration                   crossfit_pseudo_true__ate__corrected  0.998764  0.946923
+interval_calibration               crossfit_pseudo_true__ate__noise_control  0.708574  0.834038
+interval_calibration         crossfit_pseudo_true__ate__shrunken_se_control  0.699135  0.829423
+interval_calibration                   crossfit_pseudo_true__ey0__corrected  0.990997  0.947500
+interval_calibration                   crossfit_pseudo_true__ey1__corrected  1.006909  0.948462
+interval_calibration                                repeats__ate__corrected  1.001722  0.949808
+interval_calibration                            repeats__ate__noise_control  0.709389  0.838654
+interval_calibration       repeats__ate__shipped_curve__shrunken_se_control  0.850237  0.900962
+interval_calibration                      repeats__ate__shrunken_se_control  0.701205  0.829231
+interval_calibration                                repeats__ey0__corrected  1.004008  0.948462
+interval_calibration                                repeats__ey1__corrected  1.013214  0.950962
+        type_i_error                                             sharp_null  0.997290  0.951346
+
+pooled tau80 over 19 positive rows: 0.0082
+  crossfit_1500 shrunken_se_control: ratio 0.707, red probability 1.000000
+  crossfit_1500 noise_control: ratio 0.711, red probability 1.000000
+  crossfit_500 shrunken_se_control: ratio 0.703, red probability 1.000000
+  crossfit_500 noise_control: ratio 0.713, red probability 1.000000
+  crossfit_8000 shrunken_se_control: ratio 0.703, red probability 1.000000
+  crossfit_8000 noise_control: ratio 0.709, red probability 1.000000
+  crossfit_pseudo_true shrunken_se_control: ratio 0.699, red probability 1.000000
+  crossfit_pseudo_true noise_control: ratio 0.712, red probability 1.000000
+  repeats shrunken_se_control: ratio 0.701, red probability 1.000000
+  repeats noise_control: ratio 0.709, red probability 1.000000
+  negative control crossfit_1500__ate__shipped_curve__shrunken_se_control: ratio 0.8576 (declared side below), red probability 1.000000
+  negative control repeats__ate__shipped_curve__shrunken_se_control: ratio 0.8502 (declared side below), red probability 1.000000
+  sharp_null at pilot rate 0.0487: pass probability 0.999994 (at most 93 of 1200)
+  sharp_null at 0.055 0.0550: pass probability 0.999525 (at most 93 of 1200)
+  sharp_null at pilot rate, FAILURE_BOUND lost as rejections 0.0487: pass probability 0.998427 (at most 81 of 1200)
+
+per-unit target 0.99432 (G = 9)
+crossfit_1500                                                  pass probability 0.98034  BELOW TARGET
+crossfit_500                                                   pass probability 0.98304  BELOW TARGET
+crossfit_8000                                                  pass probability 0.99362  BELOW TARGET
+crossfit_pseudo_true                                           pass probability 0.99604
+repeats                                                        pass probability 0.99420  BELOW TARGET
+crossfit_generated_design                                      pass probability 0.96327  BELOW TARGET
+crossfit_1500__ate__shipped_curve__shrunken_se_control         pass probability 1.00000
+repeats__ate__shipped_curve__shrunken_se_control               pass probability 1.00000
+sharp_null                                                     pass probability 0.99998
+units 9; study-wise pass probability 0.913
