@@ -4,12 +4,13 @@
 
 Prints the failed replicates, the seconds per replicate, each cell's pilot ratio and coverage,
 the study's own verdict table when every group is complete, and the study-wise pass probability
-at the declared budgets. The pass probability uses the plan's G = 9 units of X58b1 (plan 13.6):
-six calibration groups (the generated-design pair is one), one type I group and two negative
-controls. A calibration group's probability multiplies its positive rows and the two derived
+at the declared budgets. The pass probability uses the plan's G = 10 units of X58b1 (plan 13.6, design
+review M1): six calibration groups (the generated-design pair is one), one type I group, the
+primary phase and two negative controls. The declared-size pilot does not read the primary phase;
+its pass probability enters as ``PRIMARY_PHASE_PASS`` (see below). A calibration group's probability multiplies its positive rows and the two derived
 controls of its ``ate`` row. Each row is centred on its pilot ratio with variance
 ``s^2 + tau_80^2``, ``tau_80`` pooled over the gated positive rows. Each unit must reach
-``0.95 ** (1 / 9) = 0.99432``.
+``0.95 ** (1 / 10) = 0.99488``.
 """
 
 from __future__ import annotations
@@ -30,7 +31,11 @@ from tests.studies.evidence.properties import REPLICATE_COLUMNS
 
 Z = float(norm.ppf(0.975))
 Z99 = float(norm.ppf(0.995))
-UNITS = runner.UNIT_COUNT  # 9
+UNITS = runner.UNIT_COUNT  # 10
+#: Pass probability of the primary phase at PRIMARY_REPLICATES = 1,200: 20,000 bootstrap resamples
+#: of the 15,200 ``crossfit_1500`` pilot replicates (same law, n, folds and estimands as the
+#: primary fit) through the primary verdict rules, from the design review M1 (0.9915 at 800).
+PRIMARY_PHASE_PASS = 0.99985
 TARGET = 0.95 ** (1.0 / UNITS)
 BAND = runner.STUDY.margins.calibration_se_ratio
 DRAWS = 2000
@@ -177,6 +182,7 @@ def main() -> None:
         print(f"  sharp_null at {label} {true_rate:.4f}: pass probability {binom.cdf(allowed - margin_lost, budget, true_rate):.6f} (at most {allowed - margin_lost} of {budget})")
     units["sharp_null"] = float(binom.cdf(allowed, budget, max(rate, 0.05)))
 
+    units["primary_phase"] = PRIMARY_PHASE_PASS
     print(f"\nper-unit target {TARGET:.5f} (G = {UNITS})")
     for name, value in units.items():
         flag = "" if value >= TARGET else "  BELOW TARGET"
