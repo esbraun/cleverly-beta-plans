@@ -1,4 +1,4 @@
-# X39 plan: longitudinal evidence over three to five decisions (rev 4.2)
+# X39 plan: longitudinal evidence over three to five decisions (rev 4.3)
 
 Row: roadmap B1, X39 in `docs/roadmap.md` (`docs/roadmap.md:652-670` at cleverly-tmle `bb7a0ce`).
 Owner: cloud session qy2g99, branch `claude/project-thread-qy2g99` in both repos. Rev 1 to rev 3.1
@@ -17,12 +17,112 @@ state; `replication.py` is unchanged from `65464964`). Rev 4 is kept byte for by
 Rev 4.2 written 2026-10-15 against `X39-impl-review.md` (three majors, six minors, three nits);
 it changes no law, margin, floor or test. Rev 4.1 is kept at `_x39/X39-plan-rev4.1.md`.
 
+Rev 4.3 written 2026-10-16 against `X39-se-design.md` (rev 2.1) and `X39-se-design-review.md`,
+under the coordinator's decisions Q-E3 (C1), Q-E5, Q-E6 and the interval, band, cross-fit and
+support-row decisions below. It changes one family-wide rule (the Wald n rule of section 5.1) and
+amends the sentence of section 5.3 that forbade it. It moves no law, margin or floor. Rev 4.2 is
+kept byte for byte at `_x39/X39-plan-rev4.2.md`.
+
 The row is evidence. It registers three studies over 3, 4 and 5 decision nodes, for `LTMLE` and
 `SDR`, with censoring and support loss that grows over time. The evidence is property evidence:
 exact-law witnesses, property cells and primary truth rows, with no comparator. It changes `src/`
 only where a study or a witness exposes a defect (section 3.1 found none by probe). A defect found
 later is fixed in this row, and the affected study is regenerated in the same PR. It changes one
 piece of shared harness: a per-scenario n in the primary driver (Q10(a), section 5.4).
+
+## Review remediation (rev 4.3)
+
+Code: cleverly-tmle `claude/project-thread-qy2g99` (S7 study modules, S8 pilot streams). Every
+CPU-h below is the cloud model (`CLOUD_FACTOR` 2.9 over the scratch machine), with the package
+fast path measured at $\varphi = 1.66$ (`X39-se-design.md` section 6).
+
+| decision | change | section |
+| --- | --- | --- |
+| **Q-E3 (C1)** | the Wald SE-ratio calibration cells move to $n \ge 2 n_\kappa$. This is a family-wide change of the section 5.1 n rule ($C_\kappa$ 0.25 to 0.177 for every Wald-gated cell and row). 43 of 65 cells move (S1 8, S2 14, S3 21). Four quantities whose $2 n_\kappa$ exceeds $N_{\max}$ take a new fallback law from the section 5.1 scan at 0.177 (below) | 5.1, 5.3 |
+| **Q-E6** | a Wald row is gated only where its scenario n is at least $2 n_\kappa$ of the row. Below that it is a reporting row. Gated rows: 176 (Wald 72, BCa 104), against 120 in rev 4.2 | 5.3, 5.6 |
+| BCa | every single-fold, non-MSM truth row gates the BCa interval at B = 399 (estimand `<name>__bca`, SE = bootstrap SD) | 5.4, 5.6 |
+| band | S1 and S2 gate the studentized bootstrap sup-t band at B = 399 (`k5__simultaneous_band`). The Rademacher band of the influence curves becomes the reporting row `k5__ic_band`. A band pilot stop means diagnose, not switch construction. The SDR bootstrap band stays experimental, with no gated row | 5.2, 5.6 |
+| **Q-E5** | the `truth_boot` pilot is the first SDR BCa evidence. The S3 parts run first, and a failing reading stops the run (`run` refuses S1 and S2 parts until the S3 reading passes). Each replicate records `n_failed` (refits dropped by the bootstrap, the separation record) and a replicate failure | 5.3 |
+| cross-fitted fits | experimental, with the X20 limits. The six cross-fitted Wald rows below $2 n_\kappa$ lose their gate. A per-row `sparse_warning` column records whether `SparseInfluenceWarning` fires | 5.3, 5.6 |
+| support rows | 17 `SupportRow`s and their cases are prepared in `tests/studies/long_horizon_support.py`, one per estimator, K, arm count, splitting and working model the studies cover. They license `point`, `wald`, `bootstrap_bca` and, for S1 and S2 at K = 5, `bootstrap_band`. They cannot enter `_support_rows.py` until the studies register (the slugs must be registered), so a post-run test fails the day all three register | 6 |
+
+**Amendment of section 5.3.** The sentence "It never raises n, changes a law or moves a margin to
+reach a floor" gains: "except the rev 4.3 family-wide n rule $n \ge 2 n_\kappa$ for the Wald
+interval, fixed once, before the final run".
+
+**Theory link (review R-e).** Under a studentization model the $\kappa$-driven coverage error is
+about $\phi(z)\,z\,(1+z^2)\,v/4 \approx 0.14\,v$ with $v = (\kappa-1)/n$. That is 0.0087 at
+$n_\kappa$ and 0.0043 at $2 n_\kappa$. BD measured the total loss at about three times the linear
+term. So $2 n_\kappa$ is the first power-of-two multiple whose predicted total fits inside the
+gate's 0.0135 tolerance. The factor 3 is itself a disclosed reading.
+
+**Lock.** The factor 2 is fixed. A later failure of a Wald-gated cell, including after the
+`truth_boot` pilot or the `f2_c1` pilot, is a red cell under the section 5.6 reading. It is not a
+reason to re-tune the factor.
+
+**Design steps taken after a sampled reading (rows 13 to 18 of the section 5.3 table).** These
+are the first plan steps that read a sampled estimate: the truth pilots (`truthse.csv`) and the F2
+pilot (`merged-report.txt:86, 88, 124`: S2 K = 5 `policy_vs_ref` SE ratio 0.958, coverage 0.934;
+`static_contrast` 0.964, 0.933; "k 17 F2 R none").
+
+**New pilot families** (`tests/long_horizon_pilots.py`; parts 3,449 onward, the first 3,449 idents,
+order and seeds unchanged and pinned in `tests/unit/test_long_horizon_pilots.py`).
+
+| family | parts | content | CPU-h |
+| --- | ---: | --- | ---: |
+| `lawscan` (factor 2) | 4 | the section 5.1 scan at $2 n_\kappa \le N_{\max}$ for the four moved quantities | 0.0 |
+| `truth_boot` | 92 | 23 bootstrapped scenarios (S3, then S1, S2) x 400 replicates, B = 399, BCa and Wald rows, `n_failed`, `sparse_warning` | 170.6 |
+| `band_boot` | 64 | S1 and S2 bands x 3,200 replicates, sup-t at B = 399, IC and pointwise controls | 361.2 |
+| `f2_c1` | 1,376 | the 43 moved calibration cells x 3,200 replicates, with the `sparse_warning` column | 133.6 |
+| total | 1,536 | 4,985 parts | 665.4 |
+
+Resample cost is the measured slope of the package fast path between B = 10 and B = 30 on one
+draw per scenario (`_x39/sefix/`; 0.011 to 0.253 s per resample on the scratch machine, 4 to 75
+fits' worth at B = 399). One draw per scenario is noisy, and the step-6 smoke replaces every rate.
+
+**Budget (rev 4.3).** Cloud CPU-h at primary R = 1,200 and provisional property R: the pilots
+add 665 to the rev 4.2 pilots; the primary phase reads 531 (62 in rev 4.2) because every
+single-fold truth row refits 399 times; the calibration property cells at R = 6,000 read 255 (202),
+and the bootstrap band at R = 4,000 reads 452 against about 17 for the Rademacher band. The total
+is about 2,100 CPU-h, about 530 h on four cores. Primary at R = 3,000 reads 1,328. The bootstrap
+cost is the largest single item. The plan keeps B = 399 (a lower B would move the BCa order
+statistics), so the budget stands unless the declared run is split further.
+
+**Licensing matrix** (what each row kind licenses; the kinds are `cleverly._support.Kind`).
+
+| row set | `point` | `wald` | `bootstrap_bca` | `bootstrap_band` | evidence |
+| --- | :-: | :-: | :-: | :-: | --- |
+| LTMLE binary K = 3, 4 | yes | yes | yes | no | S1 gated Wald and BCa rows, calibration cells |
+| LTMLE binary K = 5 | yes | yes | yes | yes | plus the S1 sup-t band |
+| LTMLE binary K = 5 MSM | yes | yes | no | no | duration calibration cell only; the MSM fit runs no bootstrap and no MSM row gates |
+| LTMLE categorical K = 3, 4, 5 | yes | yes | yes | K = 5 only | S2 |
+| LTMLE categorical K = 5 cross-fitted | yes | yes | no | no | X20 limits |
+| SDR binary K = 3, 4, 5 and categorical K = 5 | yes | yes | yes | no | S3; the SDR band is experimental |
+| SDR categorical K = 3, 4 and K = 5 cross-fitted | yes | yes | no | no | property cells only, or X20 limits |
+| learned third-arm fits | yes | no | no | no | necessity bias cells state no interval |
+
+The IC `band` kind is listed by no row. `tests/unit/test_long_horizon_support.py` derives each
+row's kinds from `GATED_ROWS` and the calibration cells and requires equality.
+
+**Run commands** (from the repository root, `OMP_NUM_THREADS=1`, `PYTHONPATH=.`).
+
+    python -m tests.long_horizon_pilots list
+    python -m tests.long_horizon_pilots run --family lawscan --from 3449
+    python -m tests.long_horizon_pilots run --family truth_boot --to <first S1 index>   # S3 first
+    python -m tests.long_horizon_pilots merge        # prints the S3 reading; stops on "-> stop"
+    python -m tests.long_horizon_pilots run --family truth_boot
+    python -m tests.long_horizon_pilots run --family band_boot
+    python -m tests.long_horizon_pilots run --family f2_c1
+    python -m tests.long_horizon_pilots merge
+
+The first S1 `truth_boot` index is printed by `list --family truth_boot`.
+
+**Open items.** (1) `binary_k5_msm` holds no gated row: its n is 48,000 and $2 n_\kappa$ is 94,226
+(intercept) and 50,908 (duration). The design note that it "holds none below $2 n_\kappa$" was
+wrong about the n. Raising it to 96,000 costs about 0.7 CPU-h and needs an appended stream.
+(2) The shared replicate schema has no interval column, so the BCa rows ride on the `__bca`
+suffix and `sparse_warning` exists in the pilot parts only. (3) The support rows wait for the
+studies to register. (4) The resample rates come from one draw per scenario.
 
 ## Review remediation (rev 4.2)
 
@@ -764,7 +864,7 @@ Every pass probability below is a closed form in the cell's true value and R
 (`_x39/sizing2.py`, `sizing2.log`, `_x39/rev3/sizing4.py`). Every pilot runs on the cell's own law
 and cell n, before the declaration. **If no R on a declared ladder reaches a floor, the row stops
 and diagnoses before the declaration.** It never raises n, changes a law or moves a margin to
-reach a floor: n and the laws are fixed by section 5.1.
+reach a floor, except the rev 4.3 family-wide n rule $n \ge 2 n_\kappa$ for the Wald interval, fixed once, before the final run (section "Review remediation (rev 4.3)"). Otherwise n and the laws are fixed by section 5.1.
 
 **Calibration cells (M5).** A positive passes when the 99 percent bootstrap interval of its SE
 ratio lies inside [0.93, 1.07] and the 99 percent interval of its coverage inside [0.92, 0.98]
@@ -1035,6 +1135,12 @@ row names the claim the moved cell supports, and section 6 puts that wording on 
 | 10 | third arm, policy input and lagged rule witnesses: per node to every node (not disclosed as post-reading in rev 4) | `witnesses.py:8-9` asked for a $5\times10^{-3}$ shift from each one-node mutation; `review4/wit_third_3_LR.log` "pick: None" | no rung picked; the witnesses would fall back to one tenth at every node | the every-node mutation moves the estimate by 5 times the floor (third arm $5.6\times10^{-3}$ to $1.1\times10^{-2}$; policy input $6.7\times10^{-3}$ to $1.3\times10^{-2}$; lagged rule $8.7\times10^{-3}$ to $1.1\times10^{-2}$); per-node shifts are recorded and asserted at one tenth. This answers review rev 3 finding 2(c) | a wrong probability, policy input or rule input at every node at once moves the estimate materially; a one-node error is caught at one tenth of its exact record (third arm: plus the per-node curve departure of 31.6 or more) |
 | 11 | both-wrong controls rescored on the sampling SD (rev 4, review rev 3 minor 1) | `bw_5_2.log`, `bw_5_3.log` | the reported curve: rev-3.1 picks C2 (m = 2) and C4 (m = 3) | C2 reads 2.94 and C4 2.21 on the sampling SD, so both fail the floor; C1 at 40,000 and C5 at 52,000 (stage B) | `double_robustness`'s control fails with a constant mechanism and the declared GLM (m = 2), and with a confounder-blind mechanism, retention 1 and an intercept outcome (m = 3) |
 | 12 | the pseudo-outcome mutation moved off `OracleOffsetGLM` to the known mechanism with a ladder (rev 4, review rev 3 M3) | review rev 3 finding 3: blind, $\varepsilon = 0$ | blind | intercept rung moves every plan by $5.0\times10^{-3}$ to $5.8\times10^{-2}$; per-node runs added in rev 4.1 | the every-node mix-up, read through node K-1 with O3 (section 4.2); per-node runs record the other links |
+| 13 | the Wald calibration cells move to $n \ge 2 n_\kappa$ (rev 4.3, Q-E3, C1) | `truthse.csv`; `merged-report.txt:86, 88, 124` (sampled readings) | cells at $n_\kappa$ ($C_\kappa$ 0.25): S2 stopped, "k 17 F2 R none" | `round_n(2 n_\kappa)` for 43 of 65 cells (S1 8, S2 14, S3 21); MSM cell 52,000 | the Wald IC SE where the truth pilots show it calibrated. A stricter regime, not a weaker test |
+| 14 | the section 5.1 fallback scan at $C_\kappa = 0.177$ | row 13 | four quantities fit $N_{\max}$ at $n_\kappa$ but not at $2 n_\kappa$ | `high`/`low` m = 3 K = 4 to (0.75, 0.05, 3.5); `high`/`low` K = 5 to (0.25, 0, 3.5); `mix` K = 5 to (1, 0, 3.5); `mix`/`mixlast` K = 5 to (1, 0.05, 3.5) | the same Wald claim on a law with less confounding, as for the other fallback laws |
+| 15 | Wald gated only where $n \ge 2 n_\kappa$ (Q-E6) | row 13 | 120 Wald rows gated | 72 Wald rows gated; 48 report; BCa gates 104 rows | a reporting Wald row carries no verdict; BCa carries the single-fold claim |
+| 16 | six cross-fitted Wald rows lose their gate | row 15 | gated at $n_\kappa$ | report, with the X20 limits | cross-fitted bootstrap and Wald below $2 n_\kappa$ are experimental |
+| 17 | `SparseInfluenceWarning` threshold 0.125 and the per-row column | package `inference/sparse.py` | no flag | the flag is reported per row; it is not a gate. 0.125 is $4 n_\kappa$ on the $C_\kappa$ scale | the page states how often the warning fires inside the gated regime |
+| 18 | the MSM rows lose their gate | row 15 | both coefficients gated at n = 48,000 | report: n is below $2 n_\kappa$ for both | the MSM fit claims the point estimate and the duration calibration cell only |
 
 Rows 3, 4, 7, 8 and 9 move a control to another law, K, node set or cap. Each one moves only the
 control's n with it. The positive stays at its own $n'$ on the picked law (M1).
@@ -1300,6 +1406,8 @@ AGENT-BRIEF "Reading a red calibration row").
 | red cell | reading |
 | --- | --- |
 | a primary truth row | blocks the merge; diagnosis. A defect is fixed and the run repeats under a fresh declaration |
+| a BCa truth row (`__bca`), the sup-t band | blocks the merge; diagnosis, as for a truth row. A band pilot stop means diagnose the band, not switch its construction. A Wald-gated cell that fails at $2 n_\kappa$ is red; the factor is not re-tuned (rev 4.3 lock) |
+| the Rademacher band (`k5__ic_band`) | reporting; no verdict |
 | a calibration positive | finite-sample only when its 99 percent SE-ratio interval contains 1, its coverage interval contains 0.95, and the diagnosis finds no defect. Then it goes to an owner row. Any other red calibration row is a defect suspect: diagnose, fix, re-run. An unfixed defect never ends as an owner row |
 | a control that passes | a design defect: its exact displacement was at least 3 sampling SDs. Diagnose the estimator and the design test first. Fix the control or the law under a fresh declaration, never by buying replications or lowering its floor |
 | a `support_loss` or `learned_mechanism` cell | reporting; no verdict. The page states the measured values beside the exact-law prediction (section 5.2). The two-sided tripwire of section 5.2 makes a cell a defect suspect |

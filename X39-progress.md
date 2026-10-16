@@ -201,3 +201,20 @@ Commands for the local share and the cloud root (plain `PYTHONPATH=. OMP_NUM_THR
   share's root with its own stamped key.
 - Merge: `-m tests.long_horizon_pilots merge --root <new root at this head> --source <cloud root> --source <share root>
   --accept-key c66e0eb60813e687347c --accept-key <share key>`.
+
+## Rev 4.3: S7 study modules and S8 pilot streams (2026-10-16)
+
+Branch `claude/project-thread-qy2g99` of cleverly-tmle, merged with `origin/main` `63bfc40b` (X45,
+version 0.1.4); the one conflict, `src/cleverly/longitudinal/estimator.py`, kept both sides (the
+sparse-influence warning block and main's `_finish`).
+
+- Study code: `long_horizon_primary.py` fits single-fold scenarios at B = 399 and writes `__bca`
+  rows; `long_horizon_design.py` gates 176 rows (Wald 72, BCa 104), moves 43 calibration cells to
+  `round_n(2 n_kappa)`, adds the factor-2 fallback scan and the resample cost model;
+  `long_horizon_properties.py` gates the sup-t band and reports `k5__ic_band`.
+- Pilots: 1,536 parts appended (4,985 in all), 665.4 CPU-h cloud: `truth_boot` 170.6, `band_boot`
+  361.2, `f2_c1` 133.6. The first 3,449 idents and seeds are pinned (digests in the unit test).
+- Support rows: 17 prepared in `tests/studies/long_horizon_support.py` (not registered).
+- Plan rev 4.3 in `X39-plan.md`; rev 4.2 kept at `_x39/X39-plan-rev4.2.md`.
+- Open: MSM rows ungated (n = 48,000); `__bca` suffix and `sparse_warning` outside the shared
+  schema; resample rates from one draw per scenario.
