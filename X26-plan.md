@@ -715,3 +715,17 @@ function of a cross-fitted M-estimator, or the derivation written out here as pa
 | Q-R4b | a guard on $|\hat B|$ / SE | refuse above 1.0 SE |
 | Q-R4c | correct in sample too | yes: one estimator, and the in-sample bias is 0.43 SD at n = 1000 |
 | Q-R4d | name: keep `nu2_estimator="plugin"` for the corrected value | yes, and report `nu2_correction` |
+
+### 9.8 Sources (research session, 2026-10-16 00:55; answers in cleverly-references\X26\answers.md)
+
+| claim | source and locator | read |
+| --- | --- | --- |
+| M-estimator O(1/n) bias $\frac1n Q\{E[V_1 d_1] - \frac12 H_2 E[d_1\otimes d_1]\}$ | Rilstone, Srivastava and Ullah (1996), J. Econometrics 75(2), Proposition 3.2 (appendix eq. A.17, p. 390); corrigendum Rilstone and Ullah (2005) | secondary only (Chen and Giles EWP0906 Lemma 1 eq. 7); cross-checked against Newey and Smith (2004) Theorem 4.1 with m = p |
+| Cox–Snell bias, canonical family | Firth (1993), Biometrika 80, Section 2 p. 29, Section 3.1 p. 30, eqs. (3.1)-(3.2) p. 32 | read |
+| multinomial logit bias reduction | Kosmidis and Firth (2011), Biometrika 98, eq. (5), Theorem 1 | per research session |
+| expansion of a smooth function of an M-estimator | Newey and Smith (2004), Econometrica 72(1), eq. (3.1) p. 225, eq. (4.1)-(4.2) pp. 227-228, Theorem 4.1 | read |
+| held-out fold: no covariance term; in sample: $+\frac1n E[\nabla f^\top\psi]$ | derivation (package theory), checked against AIC (p/n) and TIC; nearest analogue Efron (2004) JASA eq. (2.8) | derivation |
+
+Conditions (RSU): iid rows; derivatives of the score to order 2 with finite second moments;
+invertible expected Jacobian near $\theta^*$; Lipschitz top derivative. Clusters replace rows by
+clusters.
