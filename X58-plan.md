@@ -1122,6 +1122,13 @@ refuses a repeated per-arm fit, so its band is skipped and the fit returns. Afte
 `TMLE` fit does. A unit test pins the raise, the CTMLE docs page states it, and the `repeats`
 study group passes `simultaneous=False`.
 
+**n4 moves to X58b2** (X58b1 implementation review, m4). In X58b1, `CTMLE._builds_default_band`
+returns `False` on an admitted fit, so no band is built and the repeat refusal never fires: a
+default-configured `repeats=3` fit returns its pointwise intervals. The behaviour change starts
+when X58b2 admits the band (D3). X58b2 carries the change with its unit test (today
+`test_a_hook_that_builds_the_band_hits_the_repeat_refusal` pins the path through a patched
+hook) and its docs line. The `repeats` study group keeps `simultaneous=False`.
+
 ### 13.6 Studies
 
 Python only, no comparator (5.5 applies unchanged: `drtmle`'s `adapt_g` reports the shipped
@@ -1455,6 +1462,6 @@ Review: `reviews/x58/x58b/X58b-plan-review.md`. Every finding is adopted.
 | n1 | NIT | F2 and 13.3 add the weighted rate `m_v - 1 = O_P(n^{-1/2})` | 13.3, F2 |
 | n2 | NIT | PW1's second mutation is the seam mutation "`_par` reads the reference mean's curve from before the correction" | 13.2 |
 | n3 | NIT | the band numbers are quoted for both references (0.867 at `"0"`, 0.861 at `"1"`) and each cell names its reference | 13.2, 13.6 |
-| n4 | NIT | the `simultaneous=True` with `repeats > 1` behaviour change is recorded, with a unit test and a docs line; the `repeats` group passes `simultaneous=False` | 13.5, 13.6 |
+| n4 | NIT | the `simultaneous=True` with `repeats > 1` behaviour change is recorded, with a unit test and a docs line; the `repeats` group passes `simultaneous=False`. The X58b1 implementation review (m4) moves the change, its unit test and its docs line to X58b2, because X58b1 builds no band on an admitted fit | 13.5, 13.6 |
 | n5 | NIT | a band cell counts a replicate as lost when any estimate of its band set is not at `influence_curve` | 13.6 |
 | n6 | NIT | pilot step 2 is 5.4 CPU-h; `crossfit_8000` is 0.62 CPU-s; pilot step 0 measures an admitted three-arm fit; the total is 35.3 CPU-h (range 28 to 50) | 13.6 |
