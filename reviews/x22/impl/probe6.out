@@ -1,0 +1,15 @@
+arm-means converged {'mean': True, 'att': True, 'atc': True} check.passed True
+clusters converged {'mean': True, 'att': True, 'atc': True} check.passed True
+cross-fitted converged {'mean': True, 'att': True, 'atc': True} check.passed True
+cv-evaluation converged {'mean': True, 'att': True, 'atc': True} check.passed True
+ipsi converged {'ipsi': True} check.passed True
+ipsi-strata converged {'ipsi': True} check.passed True
+missing-outcome converged {'mean': True, 'att': True, 'atc': True} check.passed True
+msm-identity converged {'msm': True} check.passed True
+msm-logit converged {'msm': True} check.passed True
+msm-logit-strata converged {'msm': True} check.passed False
+   FAIL fluctuation msm (strata) 0.0024662241176668176 1.4160549388173008e-05 relative
+multi-arm converged {'mean': True} check.passed True
+shift converged {'mtp': True} check.passed True
+strata converged {'mean': True, 'att': True, 'atc': True} check.passed True
+weights converged {'mean': True, 'att': True, 'atc': True} check.passed True

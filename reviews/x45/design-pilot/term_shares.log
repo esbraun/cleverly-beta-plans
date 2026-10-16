@@ -1,0 +1,22 @@
+G1
+   treat_none|None|3 {'plug-in': 0.011, 'covariate/binary': 0.026, 'treatment/binary': 0.0, 'outcome': 0.726}
+   treat_all|None|3 {'plug-in': 0.025, 'covariate/binary': 0.014, 'treatment/binary': 0.0, 'outcome': 0.729}
+   rule|None|3 {'plug-in': 0.032, 'covariate/binary': 0.003, 'treatment/binary': 0.0, 'outcome': 0.737}
+   odds x2|None|3 {'plug-in': 0.039, 'covariate/binary': 0.015, 'treatment/binary': 0.005, 'outcome': 0.663}
+G2
+   treat_none|None|3 {'plug-in': 0.179, 'covariate/normal': 0.294, 'covariate/binary': 0.035, 'outcome': 0.054}
+   treat_all|None|3 {'plug-in': 0.235, 'covariate/normal': 0.264, 'covariate/binary': 0.035, 'outcome': 0.029}
+   policy_b|None|3 {'plug-in': 0.357, 'covariate/normal': 0.184, 'covariate/binary': 0.023, 'outcome': 0.017}
+G3
+   treat_none_4|relapse|2 {'plug-in': 0.009, 'covariate/binary': 0.003, 'hazard': 0.845}
+   treat_none_4|relapse|4 {'plug-in': 0.006, 'covariate/binary': 0.007, 'hazard': 0.837}
+   treat_none_4|death|2 {'plug-in': 0.001, 'covariate/binary': 0.001, 'hazard': 0.947}
+   treat_none_4|death|4 {'plug-in': 0.0, 'covariate/binary': 0.001, 'hazard': 0.949}
+   treat_all_4|relapse|2 {'plug-in': 0.013, 'covariate/binary': 0.002, 'hazard': 0.831}
+   treat_all_4|relapse|4 {'plug-in': 0.011, 'covariate/binary': 0.006, 'hazard': 0.822}
+   treat_all_4|death|2 {'plug-in': 0.002, 'covariate/binary': 0.001, 'hazard': 0.929}
+   treat_all_4|death|4 {'plug-in': 0.001, 'covariate/binary': 0.001, 'hazard': 0.931}
+G4
+   natural course|None|3 {'plug-in': 0.52, 'covariate/normal': 0.047, 'treatment/normal': 0.034, 'outcome': 0.037}
+   shift_half|None|3 {'plug-in': 0.448, 'covariate/normal': 0.057, 'treatment/normal': 0.04, 'outcome': 0.058}
+   dose_half|None|3 {'plug-in': 0.279, 'covariate/normal': 0.061, 'treatment/normal': 0.0, 'outcome': 0.225}
