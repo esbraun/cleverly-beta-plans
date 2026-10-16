@@ -1087,3 +1087,46 @@ Gates at ec1a2996 (main changed `src/`, so re-baselined):
   3ab83f10, checked in a separate worktree): `test_support_rows::...every_registered_study`,
   `test_support_dispositions` (committed table), and two in `test_support_label`.
 - Prose: 0 undecided; `--update` run.
+
+## Final sync: head c4fc6d27
+
+Two merges of `origin/main`, both pushed to `claude/project-thread-l5rmbi`:
+
+- `e9052355` merges 925e2997 (#345-#350: vector-mtp and IPSI support rows, the retired DR-TMLE tutorial).
+  One conflict, `docs/examples/longitudinal-survival.ipynb`: main's text plus the single follower lines,
+  re-executed with `scripts/execute_notebook.py`. The same commit renames the X22 roadmap item from X72 to
+  X76 (coordinator request: roadmap id X72 was taken): `docs/roadmap.md` heading, row and anchor,
+  `scope-and-refusals.md`, `_option_support.py` (`OPTION_STUDIES_ROADMAP`), `test_option_support.py`.
+  Main had no X72 or X76 heading of its own.
+- `c4fc6d27` merges 63bfc40b (#351, #352: X45 `ParametricGFormula`, 0.1.4). Two conflicts, no judgment
+  call: `docs/roadmap.md` (both rows and both sections, X76 then X73) and
+  `longitudinal/estimator.py` `LongitudinalResult.summary` (main's "followed it throughout in the data,
+  which the simulation does not need" wording kept inside X22's grouped follower lines).
+
+Composition checks (new method class and options on main):
+- `ParametricGFormula` is a `_Baseline`, so `stopping`, `step_bound`, `step_search`, `iterate`, `alpha`,
+  `max_iter` and `tol` are refused through `SDR_REFUSED_SETTINGS`; `ParametricGFormulaMethod` inherits
+  `_BaselineMethod.estimator_kwargs`, which already drops the defaults. The option preflight reads
+  `getattr(self, "stopping", "relative")`, so a baseline adds no condition. `run_gformula` does not take
+  the targeting dict.
+- Vector point treatment (X31, support key `("vector",)`): `outcome_by_arm=True` is still refused by R-f1;
+  `stopping='scaled_var'` fits and carries the X76 experimental line; `treatment_covariates=` fits.
+- RM42b rows added by main (T33, T34, G33, G34, G29) are keyed on options X22 does not touch; X22's
+  conditions are appended by the preflight, and no row mapping needed a change.
+
+Gates at c4fc6d27 (main changed `src/` twice, so re-baselined at 63bfc40b):
+- base11 pins (worktree `/tmp/claude-0/x22-base` at 63bfc40b): two runs byte-identical, sha256
+  519c6146..., 96 entries, exit 0 each. Tip pins write exit 0; `compare base11 tip11` **exit 0**, 0
+  differing leaves over 96 entries. (Earlier base10 at 925e2997: sha256 3116126a..., 95 entries; tip10
+  compare exit 0; replay A10/B10 `--rtol 0` exit 0.) `_x22_baseline_pins.hashes.json` gained both entries.
+- Replay A11 (base sources) exit 0; B11 (tip) exit 0; `compare A11 B11 --rtol 0` **exit 0** ("compare:
+  equal"). B11 deleted.
+- ruff format `--check` exit 0 (1301 files), ruff check exit 0, mypy exit 0 (129 files).
+- Prose: 0 undecided, `--update` exit 0, ledger unchanged. `nox -s docs -- -D
+  suppress_warnings=ref.ref,ref.term` exit 0.
+- Full fast suite on c4fc6d27, `-n 3 --dist loadgroup`, nothing excluded: 25638 passed, 502 skipped, 5
+  xfailed, **1 failed** (exit 1): `tests/unit/test_package_metadata.py::test_runtime_version_matches_distribution_metadata`.
+  Main's own: it fails identically on a pure origin/main 63bfc40b worktree, because the venv's editable
+  install metadata said 0.1.3 while main's `_version.py` is 0.1.4. After `uv pip install -e . --no-deps`
+  the file passes (7 passed); no code change. The earlier run on e9052355 (925e2997 merge) passed
+  entirely: 25358 passed, 491 skipped, 4 xfailed, exit 0, 4284 s.
