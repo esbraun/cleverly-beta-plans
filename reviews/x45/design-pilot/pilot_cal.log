@@ -1,0 +1,119 @@
+calibration_g1 0 6.0
+calibration_g1 50 4.0
+calibration_g1 100 2.8
+calibration_g1 150 3.3
+calibration_g1 200 3.4
+calibration_g1 250 3.1
+calibration_g1 300 3.3
+calibration_g1 350 3.6
+calibration_g2 0 5.1
+calibration_g2 50 5.3
+calibration_g2 100 6.5
+calibration_g2 150 5.0
+joblib.externals.loky.process_executor._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/home/claude/cleverly-tmle/src/cleverly/longitudinal/gformula.py", line 873, in _fit_response
+    learner.fit(xs, labels, ws)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/claude/cleverly-tmle/src/cleverly/learners/glm.py", line 222, in fit
+    self.coef_, self.n_iter_ = self._newton_binomial(design, values, weights)
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/cleverly-tmle/src/cleverly/learners/glm.py", line 274, in _newton_binomial
+    self._check_separation(design @ coef, weights)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/cleverly-tmle/src/cleverly/learners/glm.py", line 338, in _check_separation
+    raise DataError(
+    ...<3 lines>...
+    )
+cleverly.exceptions.DataError: GLM: a fitted probability is within 1e-13 of 0 or 1, so the logistic fit is at separation and its maximum-likelihood estimate is not finite. Pool sparse covariate levels or lower interactions=
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/claude/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/process_executor.py", line 490, in _process_worker
+    r = call_item()
+  File "/home/claude/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/process_executor.py", line 291, in __call__
+    return self.fn(*self.args, **self.kwargs)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 607, in __call__
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+            ~~~~^^^^^^^^^^^^^^^^^
+  File "/home/claude/cleverly-beta-plans/reviews/x45/design-pilot/pilot.py", line 32, in one
+    rows = p.fit_set_rows(fit_set, OFFSET + r, frame)
+  File "/home/claude/cleverly-tmle/tests/studies/parametric_gformula_properties.py", line 326, in fit_set_rows
+    result = study.fit("nice", law, frame, seed=seed)
+  File "/home/claude/cleverly-tmle/tests/studies/canonical_parametric_gformula.py", line 312, in fit
+    return model.fit(frame, **columns)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/claude/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 4263, in fit
+    fits, msm_fits = _run_recursion(
+                     ~~~~~~~~~~~~~~^
+        prepared,
+        ^^^^^^^^^
+    ...<15 lines>...
+        gformula=self._gformula_settings(prepared),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/claude/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 2997, in _run_recursion
+    return _run_gformula(
+           ~~~~~~~~~~~~~^
+        data,
+        ^^^^^
+    ...<5 lines>...
+        horizons=horizons,
+        ^^^^^^^^^^^^^^^^^^
+    ), ()
+    ^
+  File "/home/claude/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 3164, in _run_gformula
+    fits, _ = run_gformula(
+              ~~~~~~~~~~~~^
+        data,
+        ^^^^^
+    ...<5 lines>...
+        horizons=horizons,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/claude/cleverly-tmle/src/cleverly/longitudinal/gformula.py", line 2224, in run_gformula
+    book = fit_models(data, plans, settings, scaler, variables)
+  File "/home/claude/cleverly-tmle/src/cleverly/longitudinal/gformula.py", line 1222, in fit_models
+    covariate[(node, variable.position)] = _fit_response(
+                                           ~~~~~~~~~~~~~^
+        key=f"covariate:{node}:{variable.name}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+        n_classes=n_classes,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/claude/cleverly-tmle/src/cleverly/longitudinal/gformula.py", line 906, in _fit_response
+    raise DataError(f"{label}: {error}") from error
+cleverly.exceptions.DataError: the model of 'B3' at node 3: GLM: a fitted probability is within 1e-13 of 0 or 1, so the logistic fit is at separation and its maximum-likelihood estimate is not finite. Pool sparse covariate levels or lower interactions=
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/claude/cleverly-beta-plans/reviews/x45/design-pilot/pilot.py", line 53, in <module>
+    res = Parallel(n_jobs=jobs)(
+        delayed(one)(fit_set, r) for r in range(start, min(start + CHUNK, total))
+    )
+  File "/home/claude/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 2098, in __call__
+    return output if self.return_generator else list(output)
+                                                ~~~~^^^^^^^^
+  File "/home/claude/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 1704, in _get_outputs
+    yield from self._retrieve()
+  File "/home/claude/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 1806, in _retrieve
+    self._raise_error_fast()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/claude/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 1885, in _raise_error_fast
+    error_job.get_result(self.timeout)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/claude/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 780, in get_result
+    return self._return_or_raise()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/claude/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 795, in _return_or_raise
+    raise self._result
+cleverly.exceptions.DataError: the model of 'B3' at node 3: GLM: a fitted probability is within 1e-13 of 0 or 1, so the logistic fit is at separation and its maximum-likelihood estimate is not finite. Pool sparse covariate levels or lower interactions=

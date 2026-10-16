@@ -1,0 +1,325 @@
+root /home/claude/x39root/x39-pilots/5e36a688467681c81277
+[3288] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (0, 100) ~0.15 CPU-h
+[3288] done
+[3289] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (100, 200) ~0.15 CPU-h
+[3289] done
+[3290] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (200, 300) ~0.15 CPU-h
+[3290] done
+[3291] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (300, 400) ~0.15 CPU-h
+[3291] done
+[3292] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (400, 500) ~0.15 CPU-h
+[3292] done
+[3293] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (500, 600) ~0.15 CPU-h
+[3293] done
+[3294] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (600, 700) ~0.15 CPU-h
+[3294] done
+[3295] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (700, 800) ~0.15 CPU-h
+[3295] done
+[3296] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (800, 900) ~0.15 CPU-h
+[3296] done
+[3297] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (900, 1000) ~0.15 CPU-h
+[3297] done
+[3298] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (1000, 1100) ~0.15 CPU-h
+[3298] done
+[3299] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (1100, 1200) ~0.15 CPU-h
+[3299] done
+[3300] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (1200, 1300) ~0.15 CPU-h
+[3300] done
+[3301] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (1300, 1400) ~0.15 CPU-h
+[3301] done
+[3302] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (1400, 1500) ~0.15 CPU-h
+[3302] done
+[3303] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (1500, 1600) ~0.15 CPU-h
+[3303] done
+[3304] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (1600, 1700) ~0.15 CPU-h
+[3304] done
+[3305] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (1700, 1800) ~0.15 CPU-h
+[3305] done
+[3306] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (1800, 1900) ~0.15 CPU-h
+[3306] done
+[3307] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (1900, 2000) ~0.15 CPU-h
+[3307] done
+[3308] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (2000, 2100) ~0.15 CPU-h
+[3308] done
+[3309] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (2100, 2200) ~0.15 CPU-h
+[3309] done
+[3310] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (2200, 2300) ~0.15 CPU-h
+[3310] done
+[3311] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (2300, 2400) ~0.15 CPU-h
+[3311] done
+[3312] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (2400, 2500) ~0.15 CPU-h
+[3312] done
+[3313] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (2500, 2600) ~0.15 CPU-h
+[3313] done
+[3314] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (2600, 2700) ~0.15 CPU-h
+[3314] done
+[3315] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (2700, 2800) ~0.15 CPU-h
+[3315] done
+[3316] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (2800, 2900) ~0.15 CPU-h
+[3316] done
+[3317] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (2900, 3000) ~0.15 CPU-h
+[3317] done
+[3318] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (3000, 3100) ~0.15 CPU-h
+[3318] done
+[3319] band band|S1:band_k5|n76000|LTMLE|K5|m2|(1, 0.1, 3.5)|never|||glm|known|()|folds1|trees0|msm0 (3100, 3200) ~0.15 CPU-h
+[3319] done
+[3320] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (0, 100) ~0.28 CPU-h
+[3320] done
+[3321] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (100, 200) ~0.28 CPU-h
+[3321] done
+[3322] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (200, 300) ~0.28 CPU-h
+[3322] done
+[3323] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (300, 400) ~0.28 CPU-h
+[3323] done
+[3324] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (400, 500) ~0.28 CPU-h
+[3324] done
+[3325] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (500, 600) ~0.28 CPU-h
+[3325] done
+[3326] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (600, 700) ~0.28 CPU-h
+[3326] done
+[3327] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (700, 800) ~0.28 CPU-h
+[3327] done
+[3328] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (800, 900) ~0.28 CPU-h
+[3328] done
+[3329] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (900, 1000) ~0.28 CPU-h
+[3329] done
+[3330] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (1000, 1100) ~0.28 CPU-h
+[3330] done
+[3331] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (1100, 1200) ~0.28 CPU-h
+[3331] done
+[3332] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (1200, 1300) ~0.28 CPU-h
+[3332] done
+[3333] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (1300, 1400) ~0.28 CPU-h
+[3333] done
+[3334] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (1400, 1500) ~0.28 CPU-h
+[3334] done
+[3335] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (1500, 1600) ~0.28 CPU-h
+[3335] done
+[3336] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (1600, 1700) ~0.28 CPU-h
+[3336] done
+[3337] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (1700, 1800) ~0.28 CPU-h
+[3337] done
+[3338] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (1800, 1900) ~0.28 CPU-h
+[3338] done
+[3339] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (1900, 2000) ~0.28 CPU-h
+[3339] done
+[3340] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (2000, 2100) ~0.28 CPU-h
+[3340] done
+[3341] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (2100, 2200) ~0.28 CPU-h
+[3341] done
+[3342] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (2200, 2300) ~0.28 CPU-h
+[3342] done
+[3343] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (2300, 2400) ~0.28 CPU-h
+[3343] done
+[3344] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (2400, 2500) ~0.28 CPU-h
+[3344] done
+[3345] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (2500, 2600) ~0.28 CPU-h
+[3345] done
+[3346] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (2600, 2700) ~0.28 CPU-h
+[3346] done
+[3347] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (2700, 2800) ~0.28 CPU-h
+[3347] done
+[3348] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (2800, 2900) ~0.28 CPU-h
+[3348] done
+[3349] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (2900, 3000) ~0.28 CPU-h
+[3349] done
+[3350] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (3000, 3100) ~0.28 CPU-h
+[3350] done
+[3351] band band|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 (3100, 3200) ~0.28 CPU-h
+[3351] done
+[3352] rung rung|S1:static_contrast__k4:n_4000|n4000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (0, 100) ~0.00 CPU-h
+[3352] done
+[3353] rung rung|S1:static_contrast__k4:n_4000|n4000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (100, 200) ~0.00 CPU-h
+[3353] done
+[3354] rung rung|S1:static_contrast__k4:n_4000|n4000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (200, 300) ~0.00 CPU-h
+[3354] done
+[3355] rung rung|S1:static_contrast__k4:n_4000|n4000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (300, 400) ~0.00 CPU-h
+[3355] done
+[3356] rung rung|S1:static_contrast__k4:n_4000|n4000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (400, 500) ~0.00 CPU-h
+[3356] done
+[3357] rung rung|S1:static_contrast__k4:n_4000|n4000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (500, 600) ~0.00 CPU-h
+[3357] done
+[3358] rung rung|S1:static_contrast__k4:n_4000|n4000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (600, 700) ~0.00 CPU-h
+[3358] done
+[3359] rung rung|S1:static_contrast__k4:n_4000|n4000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (700, 800) ~0.00 CPU-h
+[3359] done
+[3360] rung rung|S1:static_contrast__k4:n_4000|n4000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (800, 900) ~0.00 CPU-h
+[3360] done
+[3361] rung rung|S1:static_contrast__k4:n_4000|n4000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (900, 1000) ~0.00 CPU-h
+[3361] done
+[3362] rung rung|S1:static_contrast__k4:n_12000|n12000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (0, 100) ~0.01 CPU-h
+[3362] done
+[3363] rung rung|S1:static_contrast__k4:n_12000|n12000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (100, 200) ~0.01 CPU-h
+[3363] done
+[3364] rung rung|S1:static_contrast__k4:n_12000|n12000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (200, 300) ~0.01 CPU-h
+[3364] done
+[3365] rung rung|S1:static_contrast__k4:n_12000|n12000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (300, 400) ~0.01 CPU-h
+[3365] done
+[3366] rung rung|S1:static_contrast__k4:n_12000|n12000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (400, 500) ~0.01 CPU-h
+[3366] done
+[3367] rung rung|S1:static_contrast__k4:n_12000|n12000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (500, 600) ~0.01 CPU-h
+[3367] done
+[3368] rung rung|S1:static_contrast__k4:n_12000|n12000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (600, 700) ~0.01 CPU-h
+[3368] done
+[3369] rung rung|S1:static_contrast__k4:n_12000|n12000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (700, 800) ~0.01 CPU-h
+[3369] done
+[3370] rung rung|S1:static_contrast__k4:n_12000|n12000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (800, 900) ~0.01 CPU-h
+[3370] done
+[3371] rung rung|S1:static_contrast__k4:n_12000|n12000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (900, 1000) ~0.01 CPU-h
+[3371] done
+[3372] rung rung|S1:static_contrast__k4:n_48000|n48000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (0, 100) ~0.03 CPU-h
+[3372] done
+[3373] rung rung|S1:static_contrast__k4:n_48000|n48000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (100, 200) ~0.03 CPU-h
+[3373] done
+[3374] rung rung|S1:static_contrast__k4:n_48000|n48000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (200, 300) ~0.03 CPU-h
+[3374] done
+[3375] rung rung|S1:static_contrast__k4:n_48000|n48000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (300, 400) ~0.03 CPU-h
+[3375] done
+[3376] rung rung|S1:static_contrast__k4:n_48000|n48000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (400, 500) ~0.03 CPU-h
+[3376] done
+[3377] rung rung|S1:static_contrast__k4:n_48000|n48000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (500, 600) ~0.03 CPU-h
+[3377] done
+[3378] rung rung|S1:static_contrast__k4:n_48000|n48000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (600, 700) ~0.03 CPU-h
+[3378] done
+[3379] rung rung|S1:static_contrast__k4:n_48000|n48000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (700, 800) ~0.03 CPU-h
+[3379] done
+[3380] rung rung|S1:static_contrast__k4:n_48000|n48000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (800, 900) ~0.03 CPU-h
+[3380] done
+[3381] rung rung|S1:static_contrast__k4:n_48000|n48000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 (900, 1000) ~0.03 CPU-h
+[3381] done
+[3382] rung rung|S2:respond_vs_ref__k4:n_4000|n4000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (0, 100) ~0.00 CPU-h
+[3382] done
+[3383] rung rung|S2:respond_vs_ref__k4:n_4000|n4000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (100, 200) ~0.00 CPU-h
+[3383] done
+[3384] rung rung|S2:respond_vs_ref__k4:n_4000|n4000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (200, 300) ~0.00 CPU-h
+[3384] done
+[3385] rung rung|S2:respond_vs_ref__k4:n_4000|n4000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (300, 400) ~0.00 CPU-h
+[3385] done
+[3386] rung rung|S2:respond_vs_ref__k4:n_4000|n4000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (400, 500) ~0.00 CPU-h
+[3386] done
+[3387] rung rung|S2:respond_vs_ref__k4:n_4000|n4000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (500, 600) ~0.00 CPU-h
+[3387] done
+[3388] rung rung|S2:respond_vs_ref__k4:n_4000|n4000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (600, 700) ~0.00 CPU-h
+[3388] done
+[3389] rung rung|S2:respond_vs_ref__k4:n_4000|n4000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (700, 800) ~0.00 CPU-h
+[3389] done
+[3390] rung rung|S2:respond_vs_ref__k4:n_4000|n4000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (800, 900) ~0.00 CPU-h
+[3390] done
+[3391] rung rung|S2:respond_vs_ref__k4:n_4000|n4000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (900, 1000) ~0.00 CPU-h
+[3391] done
+[3392] rung rung|S2:respond_vs_ref__k4:n_12000|n12000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (0, 100) ~0.01 CPU-h
+[3392] done
+[3393] rung rung|S2:respond_vs_ref__k4:n_12000|n12000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (100, 200) ~0.01 CPU-h
+[3393] done
+[3394] rung rung|S2:respond_vs_ref__k4:n_12000|n12000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (200, 300) ~0.01 CPU-h
+[3394] done
+[3395] rung rung|S2:respond_vs_ref__k4:n_12000|n12000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (300, 400) ~0.01 CPU-h
+[3395] done
+[3396] rung rung|S2:respond_vs_ref__k4:n_12000|n12000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (400, 500) ~0.01 CPU-h
+[3396] done
+[3397] rung rung|S2:respond_vs_ref__k4:n_12000|n12000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (500, 600) ~0.01 CPU-h
+[3397] done
+[3398] rung rung|S2:respond_vs_ref__k4:n_12000|n12000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (600, 700) ~0.01 CPU-h
+[3398] done
+[3399] rung rung|S2:respond_vs_ref__k4:n_12000|n12000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (700, 800) ~0.01 CPU-h
+[3399] done
+[3400] rung rung|S2:respond_vs_ref__k4:n_12000|n12000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (800, 900) ~0.01 CPU-h
+[3400] done
+[3401] rung rung|S2:respond_vs_ref__k4:n_12000|n12000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (900, 1000) ~0.01 CPU-h
+[3401] done
+[3402] rung rung|S2:respond_vs_ref__k4:n_48000|n48000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (0, 100) ~0.03 CPU-h
+[3402] done
+[3403] rung rung|S2:respond_vs_ref__k4:n_48000|n48000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (100, 200) ~0.03 CPU-h
+[3403] done
+[3404] rung rung|S2:respond_vs_ref__k4:n_48000|n48000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (200, 300) ~0.03 CPU-h
+[3404] done
+[3405] rung rung|S2:respond_vs_ref__k4:n_48000|n48000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (300, 400) ~0.03 CPU-h
+[3405] done
+[3406] rung rung|S2:respond_vs_ref__k4:n_48000|n48000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (400, 500) ~0.03 CPU-h
+[3406] done
+[3407] rung rung|S2:respond_vs_ref__k4:n_48000|n48000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (500, 600) ~0.03 CPU-h
+[3407] done
+[3408] rung rung|S2:respond_vs_ref__k4:n_48000|n48000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (600, 700) ~0.03 CPU-h
+[3408] done
+[3409] rung rung|S2:respond_vs_ref__k4:n_48000|n48000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (700, 800) ~0.03 CPU-h
+[3409] done
+[3410] rung rung|S2:respond_vs_ref__k4:n_48000|n48000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (800, 900) ~0.03 CPU-h
+[3410] done
+[3411] rung rung|S2:respond_vs_ref__k4:n_48000|n48000|LTMLE|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (900, 1000) ~0.03 CPU-h
+[3411] done
+[3412] rung rung|S3:respond_vs_ref__k4:n_4000|n4000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (0, 100) ~0.00 CPU-h
+[3412] done
+[3413] rung rung|S3:respond_vs_ref__k4:n_4000|n4000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (100, 200) ~0.00 CPU-h
+[3413] done
+[3414] rung rung|S3:respond_vs_ref__k4:n_4000|n4000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (200, 300) ~0.00 CPU-h
+[3414] done
+[3415] rung rung|S3:respond_vs_ref__k4:n_4000|n4000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (300, 400) ~0.00 CPU-h
+[3415] done
+[3416] rung rung|S3:respond_vs_ref__k4:n_4000|n4000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (400, 500) ~0.00 CPU-h
+[3416] done
+[3417] rung rung|S3:respond_vs_ref__k4:n_4000|n4000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (500, 600) ~0.00 CPU-h
+[3417] done
+[3418] rung rung|S3:respond_vs_ref__k4:n_4000|n4000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (600, 700) ~0.00 CPU-h
+[3418] done
+[3419] rung rung|S3:respond_vs_ref__k4:n_4000|n4000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (700, 800) ~0.00 CPU-h
+[3419] done
+[3420] rung rung|S3:respond_vs_ref__k4:n_4000|n4000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (800, 900) ~0.00 CPU-h
+[3420] done
+[3421] rung rung|S3:respond_vs_ref__k4:n_4000|n4000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (900, 1000) ~0.00 CPU-h
+[3421] done
+[3422] rung rung|S3:respond_vs_ref__k4:n_12000|n12000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (0, 100) ~0.01 CPU-h
+[3422] done
+[3423] rung rung|S3:respond_vs_ref__k4:n_12000|n12000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (100, 200) ~0.01 CPU-h
+[3423] done
+[3424] rung rung|S3:respond_vs_ref__k4:n_12000|n12000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (200, 300) ~0.01 CPU-h
+[3424] done
+[3425] rung rung|S3:respond_vs_ref__k4:n_12000|n12000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (300, 400) ~0.01 CPU-h
+[3425] done
+[3426] rung rung|S3:respond_vs_ref__k4:n_12000|n12000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (400, 500) ~0.01 CPU-h
+[3426] done
+[3427] rung rung|S3:respond_vs_ref__k4:n_12000|n12000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (500, 600) ~0.01 CPU-h
+[3427] done
+[3428] rung rung|S3:respond_vs_ref__k4:n_12000|n12000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (600, 700) ~0.01 CPU-h
+[3428] done
+[3429] rung rung|S3:respond_vs_ref__k4:n_12000|n12000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (700, 800) ~0.01 CPU-h
+[3429] done
+[3430] rung rung|S3:respond_vs_ref__k4:n_12000|n12000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (800, 900) ~0.01 CPU-h
+[3430] done
+[3431] rung rung|S3:respond_vs_ref__k4:n_12000|n12000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (900, 1000) ~0.01 CPU-h
+[3431] done
+[3432] rung rung|S3:respond_vs_ref__k4:n_48000|n48000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (0, 100) ~0.03 CPU-h
+[3432] done
+[3433] rung rung|S3:respond_vs_ref__k4:n_48000|n48000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (100, 200) ~0.03 CPU-h
+[3433] done
+[3434] rung rung|S3:respond_vs_ref__k4:n_48000|n48000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (200, 300) ~0.03 CPU-h
+[3434] done
+[3435] rung rung|S3:respond_vs_ref__k4:n_48000|n48000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (300, 400) ~0.03 CPU-h
+[3435] done
+[3436] rung rung|S3:respond_vs_ref__k4:n_48000|n48000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (400, 500) ~0.03 CPU-h
+[3436] done
+[3437] rung rung|S3:respond_vs_ref__k4:n_48000|n48000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (500, 600) ~0.03 CPU-h
+[3437] done
+[3438] rung rung|S3:respond_vs_ref__k4:n_48000|n48000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (600, 700) ~0.03 CPU-h
+[3438] done
+[3439] rung rung|S3:respond_vs_ref__k4:n_48000|n48000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (700, 800) ~0.03 CPU-h
+[3439] done
+[3440] rung rung|S3:respond_vs_ref__k4:n_48000|n48000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (800, 900) ~0.03 CPU-h
+[3440] done
+[3441] rung rung|S3:respond_vs_ref__k4:n_48000|n48000|SDR|K4|m3|(1, 0.1, 3.5)|respond|low||glm|known|()|folds1|trees0|msm0 (900, 1000) ~0.03 CPU-h
+[3441] done
+[3442] witness witness:(0.75, 0.1, 3.5) ((0.75, 0.1, 3.5, 1.0), ((4, 3),)) ~0.00 CPU-h
+[3442] done
+[3443] witness witness:(1, 0, 4.5) ((1.0, 0.0, 4.5, 1.0), ((4, 3),)) ~0.00 CPU-h
+[3443] done
+[3444] witness witness:(0.25, 0, 3.5) ((0.25, 0.0, 3.5, 1.0), ((5, 3),)) ~0.01 CPU-h
+[3444] done
+[3445] witness witness:(0.5, 0.05, 3.5) ((0.5, 0.05, 3.5, 1.0), ((5, 3),)) ~0.01 CPU-h
+[3445] done
+[3446] witness witness:(0.5, 0.1, 3.5) ((0.5, 0.1, 3.5, 1.0), ((5, 3),)) ~0.01 CPU-h
+[3446] done
+[3447] witness witness:(1, 0.05, 3.5) ((1.0, 0.05, 3.5, 1.0), ((5, 3),)) ~0.01 CPU-h
+[3447] done
+[3448] witness witness:(1, 0, 3.5) ((1.0, 0.0, 3.5, 1.0), ((5, 3),)) ~0.01 CPU-h
+[3448] done
+complete
+exit 0

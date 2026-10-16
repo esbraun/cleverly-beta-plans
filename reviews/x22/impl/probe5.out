@@ -1,0 +1,32 @@
+sample_size drtmle {'targeting': 'one_step', 'step_size': 0.01} record.converged False failure None check.passed False
+   FAIL fluctuation mean (reduced) 3.6315432675932755e-05 5.489969258100353e-06 relative
+   FAIL correction mean (D*_Q)[0] -0.0005122313235421649 5.489969258100353e-06 relative
+   FAIL correction mean (D*_Q)[1] -0.0001275784273753673 5.489969258100353e-06 relative
+sample_size drtmle {'step_bound': 0.01, 'max_iter': 200} record.converged False failure None check.passed False
+   FAIL fluctuation mean (reduced) 5.351762351551252e-05 5.505755507202704e-06 relative
+   FAIL correction mean (D*_Q)[0] -0.0007548692417025678 5.505755507202704e-06 relative
+   FAIL correction mean (D*_Q)[1] 4.382349033606731e-05 5.505755507202704e-06 relative
+sample_size benkeser {'targeting': 'one_step', 'step_size': 0.01} record.converged False failure None check.passed False
+   FAIL fluctuation mean (reduced) 5.005752956869267e-05 5.521996951594902e-06 relative
+   FAIL correction mean (D*_Q)[0] -0.0005524097995793663 5.521996951594902e-06 relative
+   FAIL correction mean (D*_Q)[1] -0.0007060644121477094 5.521996951594902e-06 relative
+sample_size benkeser {'step_bound': 0.01, 'max_iter': 200} record.converged False failure None check.passed False
+   FAIL fluctuation mean (reduced) 4.286495493175767e-05 5.513601820032428e-06 relative
+   FAIL correction mean (D*_Q)[0] -0.0005846321502023874 5.513601820032428e-06 relative
+   FAIL correction mean (D*_Q)[1] -0.0006046127219302181 5.513601820032428e-06 relative
+scaled_var drtmle {'targeting': 'one_step', 'step_size': 0.01} record.converged False failure None check.passed False
+   FAIL fluctuation mean (reduced) 6.29715171025048e-05 5.5098575025727135e-06 relative
+   FAIL correction mean (D*_Q)[0] -0.0008882169693175788 5.5098575025727135e-06 relative
+   FAIL correction mean (D*_Q)[1] -0.0003496384859115669 5.5098575025727135e-06 relative
+scaled_var drtmle {'step_bound': 0.01, 'max_iter': 200} record.converged False failure None check.passed False
+   FAIL fluctuation mean (reduced) 3.164531867639411e-05 5.503327482420685e-06 relative
+   FAIL correction mean (D*_Q)[0] -0.0004463590896513087 5.503327482420685e-06 relative
+   FAIL correction mean (D*_Q)[1] -3.1479445889676786e-05 5.503327482420685e-06 relative
+scaled_var benkeser {'targeting': 'one_step', 'step_size': 0.01} record.converged False failure None check.passed False
+   FAIL fluctuation mean (reduced) 6.310801820599444e-05 5.511410536056144e-06 relative
+   FAIL correction mean (D*_Q)[0] -0.0008901423254472868 5.511410536056144e-06 relative
+   FAIL correction mean (D*_Q)[1] -0.00035398232970850304 5.511410536056144e-06 relative
+scaled_var benkeser {'step_bound': 0.01, 'max_iter': 200} record.converged False failure None check.passed False
+   FAIL fluctuation mean (reduced) 3.164531867639411e-05 5.503327482420685e-06 relative
+   FAIL correction mean (D*_Q)[0] -0.0004463590896513087 5.503327482420685e-06 relative
+   FAIL correction mean (D*_Q)[1] -3.1479445889676786e-05 5.503327482420685e-06 relative
