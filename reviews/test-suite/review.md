@@ -120,5 +120,5 @@ alone takes 227 s.
 | the 400,000-draw bound check | 216 s | 79 s |
 | density refit test | refused on CI | 10 s, passes |
 
-D1 and D2 together would remove roughly another 3,000 to 3,500 s of summed time from the 3.11
-and 3.13 jobs, and about 800 s from 3.12. These are estimates from the per-test times above.
+D1 would remove about 4,400 s of summed time from each of the 3.11 and 3.13 jobs. D2 would
+remove up to about 800 s from every job. Both are estimates from the per-test times above.
