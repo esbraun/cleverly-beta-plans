@@ -127,6 +127,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", required=True)
     parser.add_argument("--mode", choices=("budgets", "declared"), default="declared")
+    parser.add_argument("--also", default="", help="a second parts directory, pooled with --out")
     parser.add_argument("--primary", default="")
     parser.add_argument("--json", default="")
     args = parser.parse_args()
@@ -134,6 +135,11 @@ def main() -> None:
     for r, t, c, n in ((4000, 1.01, 0.949, 0.02), (900, 0.97, 0.93, 0.03)):
         assert abs(float(cal_pass(r, t, c, n)) - calibration_pass_probability(r, true_se_ratio=t, coverage=c, se_noise=n)) < 1e-12
     raw = load(args.out)
+    if args.also:
+        extra = load(args.also)
+        extra["replicate"] = pd.to_numeric(extra["replicate"], errors="coerce") + 1_000_000
+        raw = pd.concat([raw, extra], ignore_index=True)
+        print(f"pooled with {args.also}: independent seeds, replicates offset")
     failed = raw[raw["failure"].astype(str) != ""]
     print(f"rows {len(raw)}; failed replicates {len(failed)}")
     if len(failed):
@@ -219,6 +225,7 @@ def main() -> None:
 
     def unit(group: str, budget: int, tau_value: float, draws: int = DRAWS) -> tuple[float, dict[str, float]]:
         """The group's pass probability at ``budget`` and its parts."""
+        rng = np.random.default_rng(20261178)  # common random numbers across budgets
         parts: dict[str, float] = {}
         sub = positives[positives["group"] == group]
         logp = np.zeros(draws)
@@ -265,6 +272,12 @@ def main() -> None:
                 if chosen:
                     low_parts = {k_: round(v, 5) for k_, v in chosen[2].items() if v < 0.9999}
                     print(f"      parts below 0.9999: {low_parts}")
+        for g, chosen in budgets.items():
+            if chosen < 0:
+                curve = [(b_, unit(g, b_, tau)[0]) for b_ in list(range(400, 8001, 400)) + list(range(9200, CAP + 1, 2000)) + [CAP]]
+                best = max(curve, key=lambda t: t[1])
+                print(f"CURVE {g} (budget, pass): {[(b_, round(v, 4)) for b_, v in curve]}")
+                print(f"BEST {g}: budget {best[0]} pass {best[1]:.5f}")
         # sensitivity: the group-only tau
         for g in (g for g in props.GROUPS if g not in ("three_arm_null",)):
             sub = positives[positives["group"] == g]
