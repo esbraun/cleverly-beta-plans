@@ -1,6 +1,8 @@
 # X58 plan: per-arm outcome-adaptive C-TMLE intervals with a parametric outcome
 
-Rev 3.1, 2026-10-15: section 13 remediates the X58b design review
+Rev 3.2, 2026-10-16: 13.6 and 13.12 apply the X58b1 pre-queue design review
+(`reviews/x58/x58b/X58b1-design-review.md`: 0 BLOCKER, 1 MAJOR, 7 MINOR, 5 NIT). Rev 3.1,
+2026-10-15: section 13 remediates the X58b design review
 (`reviews/x58/x58b/X58b-plan-review.md`: 0 BLOCKER, 2 MAJOR, 14 MINOR, 6 NIT, all adopted; log in
 13.12). Rev 3.0, 2026-10-15: section 13 adds the X58b plan delta (parts (b) to (d)), with code read at
 `cleverly-tmle` `4e0f34ef`; sections 0 to 12 are unchanged. Rev 2, 2026-10-14. Cloud session qm2csl (thread "Plan per-arm OAT intervals"). Code read at
@@ -1122,6 +1124,13 @@ refuses a repeated per-arm fit, so its band is skipped and the fit returns. Afte
 `TMLE` fit does. A unit test pins the raise, the CTMLE docs page states it, and the `repeats`
 study group passes `simultaneous=False`.
 
+**n4 moves to X58b2** (X58b1 implementation review, m4). In X58b1, `CTMLE._builds_default_band`
+returns `False` on an admitted fit, so no band is built and the repeat refusal never fires: a
+default-configured `repeats=3` fit returns its pointwise intervals. The behaviour change starts
+when X58b2 admits the band (D3). X58b2 carries the change with its unit test (today
+`test_a_hook_that_builds_the_band_hits_the_repeat_refusal` pins the path through a patched
+hook) and its docs line. The `repeats` study group keeps `simultaneous=False`.
+
 ### 13.6 Studies
 
 Python only, no comparator (5.5 applies unchanged: `drtmle`'s `adapt_g` reports the shipped
@@ -1240,9 +1249,17 @@ passes with probability at least 0.95.
 
 | study | calibration groups | type I groups | primary phase | negative controls | `G` | per-unit target |
 | --- | --- | --- | --- | --- | --- | --- |
-| X58b1 `-crossfit` | 6 | 1 | 0 | 2 (`crossfit_1500`, `repeats`) | 9 | `0.95 ** (1/9) = 0.99432` |
+| X58b1 `-crossfit` | 6 | 1 | 1 | 2 (`crossfit_1500`, `repeats`) | 10 | `0.95 ** (1/10) = 0.99488` |
 | X58b2 `-extensions` | 8 | 1 | 1 | 9 (`three_arm` 3, `three_arm_shared` 1, `binary_population` 3, `three_arm_crossfit` 1, `weighted` 1) | 19 | `0.95 ** (1/19) = 0.99730` |
 | one combined study (Q1 alternative) | 14 | 2 | 1 | 11 | 28 | `0.95 ** (1/28) = 0.99817` |
+
+X58b1 counts its primary phase (rev 3.2, design review M1). The phase fits `binary_active`
+cross-fitted at `n = 1,500` for `ey0`, `ey1`, `ate`, `rr` and `or`. It is not X58a's in-sample
+phase, and `tests/canonical/regenerate.py` gates it. The pass verdict needs the lower 99%
+Clopper-Pearson bound of coverage at or above `coverage_floor = 0.90`, which is at least 742 of
+800 covered. The bootstrap of the 15,200 `crossfit_1500` pilot replicates gives a joint pass
+probability of 0.9915 at 800 replicates, below the per-unit target 0.99488, and 0.99985 at 1,200.
+The phase therefore takes 1,200 replicates (`PRIMARY_REPLICATES`).
 
 The predictive model centres each calibration row on its pilot ratio with variance
 `s^2 + tau_80^2`, `tau_80` pooled over the study's gated rows; a band row uses the exact
@@ -1258,7 +1275,22 @@ Clopper-Pearson pass probability of its joint coverage. The design test computes
   recomputes it at the pilot's rejection rate and with the worst case of `FAILURE_BOUND`;
 - each control's probability of being red on its declared side at its group's budget;
 - the primary phase's pass probability by the predictive model. The planning size is 1,600
-  replicates per law (two laws), and it rises in steps of 400 until it meets 0.99730.
+  replicates per law (two laws), and it rises in steps of 400 until it meets 0.99730. For X58b1
+  the phase is one law at 1,200 replicates (0.99985 by the pilot bootstrap, above 0.99488).
+
+The X58b1 design test (rev 3.2, m3 and m4) pins these pilot figures (pilot commit `0cb5fd5b`,
+seed `9_158_000_058`). The type I pass probability is 0.99999 at the pilot rate 0.0483 (at most
+93 of 1,200 rejections), and 0.99868 with the 12 lost replicates counted as rejections (at most
+81). Each shipped-curve control is red at its budget with probability 1.000. The primary phase
+passes with 0.99985, and the study-wise figure over all ten units is at least 0.95 (the pilot
+gives 0.9997). The exact-law shipped ratios are 0.833 (ATE on the sharp-null law, so the type I
+cell sees the stack term and the shipped curve would reject at about 0.10), 0.855 and 0.861 (arms
+and ATE of the pseudo-true fit), and 0.845 (`binary_active`). The test also pins the declared
+coverage of `psi_0` by the pseudo-true cells, `Phi(1.96 - b) - Phi(-1.96 - b)` at the
+standardized gaps 1.797 (arm means) and 2.495 (ATE): 0.5646, 0.5646 and 0.2963. The pilot reads
+0.571, 0.562 and 0.303, and the test recomputes the prediction from the quadrature to 1e-4. The
+two controls are declared under their cell names with the exact ratio 0.845 and the pilot ratios
+0.852 and 0.853 beside it.
 
 The design test reports the study-wise figure with every unit included. No power cell: the
 extensions change the variance map, not the estimator, and X58a's power cell measures the
@@ -1280,7 +1312,8 @@ budget is rounded up to a multiple of 400.
 | `crossfit_generated_design` (2 fits) | 10,000 | 10,800 | 0.30 | 0.90 |
 | `repeats` | 10,000 | 10,800 | 0.55 | 1.65 |
 | `crossfit_null` | 800 | 1,200 | 0.15 | 0.05 |
-| **X58b1 study** | 112,800 | **122,800** | | **7.7** |
+| primary phase (cross-fitted, rev 3.2) | 800 | 1,200 | 0.10 | 0.03 |
+| **X58b1 study** | 113,600 | **124,000** | | **7.7** |
 | `three_arm` | 25,000 | 29,200 | 0.12 | 0.97 |
 | `three_arm_shared` | 12,000 | 14,000 | 0.10 | 0.39 |
 | `binary_population` | 8,000 | 9,600 | 0.10 | 0.27 |
@@ -1292,7 +1325,7 @@ budget is rounded up to a multiple of 400.
 | `three_arm_null` | 800 | 1,200 | 0.10 | 0.03 |
 | primary phase (2 laws) | 1,600 | 3,200 | 0.10 | 0.09 |
 | **X58b2 study** | 112,400 | **133,200** | | **7.2** |
-| **both studies** | | **256,000** | | **15.0** |
+| **both studies** | | **257,200** | | **15.0** |
 
 The per-fit times (n6). In sample, `fit_timing.log` gives 0.045 s at `n = 1,500` with the stack.
 The review's timings (`review/probe_stack_cost_and_estimands.log`) give the in-sample stack alone
@@ -1307,7 +1340,8 @@ The three-arm rows are provisional. The 0.026 s three-arm time of `fit_timing.lo
 on a refused fit, which ran no stack. Pilot step 0 measures an admitted three-arm fit, in sample
 and cross-fitted, before the budget table is fixed.
 
-**The pilot**, before any declaration, on pilot-only seeds:
+**The pilot**, before any declaration, on pilot-only seeds (the X58b1 record of steps 2 and 4 is
+in `reviews/x58/x58b/pilot/README.md`; design review m7):
 
 0. The time of an admitted three-arm fit, in sample and cross-fitted, at `n = 1,500` (n6).
 1. Design numbers by quadrature for every law: the stacked SDs, each control's exact-law ratio or
@@ -1321,6 +1355,15 @@ and cross-fitted, before the budget table is fixed.
 3. Budgets by the study-wise rule from step 2, with every unit of `G`.
 4. Every group read at its declared budget on fresh pilot-only seeds (section 12 practice), with
    the predicted study-wise pass probability reported.
+
+Steps 2 and 4 of X58b1 (design review m7). Both steps read the same pilot seed, so the first 400
+rows of `crossfit_1500` in the two parts directories carry the same estimates, and step 4 contains
+step 2's 5,200 draws per group. Step 4 is not on fresh seeds relative to step 2. Step 2's
+predictive model at the declared budgets gave a study-wise 0.913, with five groups below target
+(`step2_report.log`). The budgets kept the rev 3.1 expected values, because step 4 reads 1.000 at
+the declared budgets. Step 4's figure governs, because its interval half-widths equal the
+declared run's. At three times the data every positive row lies at least 3.9 sampling SDs inside
+the band, and the generated-design pair is the closest.
 
 Pilot cost (n6). Step 2 is 16 groups x 5,000 = 80,000 replicates. The per-replicate costs of the
 16 groups sum to 3.87 CPU-s, so step 2 takes `5,000 x 3.87 = 19,350` CPU-s, about 5.4 CPU-hours
@@ -1356,6 +1399,14 @@ at `K = 4`, or repeats with weights, matches no row and shows its interval label
 `estimated_weight_plugin` with the `experimental` label (evidence X50, D8).
 `stack_failure_plugin` declares `code=INVALID_DECLARATION` and `interval="withheld"`
 (RM42b-plan section 9).
+
+**X58b1 as implemented (2026-10-16).** The key holds neither `n_folds` nor `repeats`, so a row
+alone cannot separate the studied counts. `CTMLE._resolve_estimands_for_data` adds one group-A
+`INFERENCE_GAP` condition (roadmap X58) for an admitted cross-fitted fit at `n_folds != 5`, and
+one for `repeats` outside `{1, 3}`. Such a fit matches `C11.stacked` or `C11.repeated` and reports
+its interval labelled `experimental`, with the condition as the reason. The rows follow X58a's
+form (no `learners`, kinds `point` and `wald`, engine `parametric_stack`): `C11.stacked`
+(P1, P2) and `C11.repeated` (P1).
 
 ### 13.8 PR split
 
@@ -1430,7 +1481,7 @@ whichever merges first.
 | Q11 | Remove the `V` discarded base outcome fits of a cross-fitted per-arm fit (F14)? | Not in X58b. It moves no number; file it with the coordinator as a cost item |
 | Q12 | Carry fold-specific `eps_{a,k}` in `FoldStackProblem` (m12 option)? | Not in X58b. It is masks only, but no cell measures it; a follow-up row can admit it as experimental under RM42b |
 
-### 13.12 Remediation log (rev 3.0 to rev 3.1)
+### 13.12 Remediation log (rev 3.0 to rev 3.1, then rev 3.2)
 
 Review: `reviews/x58/x58b/X58b-plan-review.md`. Every finding is adopted.
 
@@ -1455,6 +1506,26 @@ Review: `reviews/x58/x58b/X58b-plan-review.md`. Every finding is adopted.
 | n1 | NIT | F2 and 13.3 add the weighted rate `m_v - 1 = O_P(n^{-1/2})` | 13.3, F2 |
 | n2 | NIT | PW1's second mutation is the seam mutation "`_par` reads the reference mean's curve from before the correction" | 13.2 |
 | n3 | NIT | the band numbers are quoted for both references (0.867 at `"0"`, 0.861 at `"1"`) and each cell names its reference | 13.2, 13.6 |
-| n4 | NIT | the `simultaneous=True` with `repeats > 1` behaviour change is recorded, with a unit test and a docs line; the `repeats` group passes `simultaneous=False` | 13.5, 13.6 |
+| n4 | NIT | the `simultaneous=True` with `repeats > 1` behaviour change is recorded, with a unit test and a docs line; the `repeats` group passes `simultaneous=False`. The X58b1 implementation review (m4) moves the change, its unit test and its docs line to X58b2, because X58b1 builds no band on an admitted fit | 13.5, 13.6 |
 | n5 | NIT | a band cell counts a replicate as lost when any estimate of its band set is not at `influence_curve` | 13.6 |
 | n6 | NIT | pilot step 2 is 5.4 CPU-h; `crossfit_8000` is 0.62 CPU-s; pilot step 0 measures an admitted three-arm fit; the total is 35.3 CPU-h (range 28 to 50) | 13.6 |
+
+**Rev 3.2: the X58b1 pre-queue design review** (`reviews/x58/x58b/X58b1-design-review.md`, code
+`b8894bd8`). The declared run has not started. The code and the design test change; no fit, seed
+or budget other than `PRIMARY_REPLICATES` moves, and replicate 0 of every group is bit-identical.
+
+| id | grade | change in rev 3.2 | where |
+| --- | --- | --- | --- |
+| M1 | MAJOR | the primary phase is a gated unit: `UNITS["primary_phase"] = 1`, `G = 10`, per-unit target 0.99488, `PRIMARY_REPLICATES = 1,200` (0.99985 against 0.9915 at 800) | 13.6 sizing |
+| m1 | MINOR | open: the binding row `interval_calibration`, `coverage in calibration band`, `bias` does not bind on the pilot rows. After the declared run, run `python -m tests.canonical.property_differential --bindings <dir> --subjects ctmle-oat-per-arm-parametric-crossfit` and write the row from the search (`affine` is the likely result). Test metadata only | 13.6 |
+| m2 | MINOR | the declared reading and `negative_control_expected_se_ratio` use the cell names; each control declares the exact ratio 0.845 and the pilot ratio (0.852, 0.853) | 13.6 |
+| m3 | MINOR | `psi0_coverage_expected = {ey0: 0.5646, ey1: 0.5646, ate: 0.2963}` in `CONFIGURATION`, pinned in the design test | 13.6 |
+| m4 | MINOR | the design test pins the pilot figures: type I, control red probabilities, primary phase, study-wise, and the shipped ratios 0.833, 0.855, 0.861 | 13.6 |
+| m5 | MINOR | `C11.stacked` states the `psi*` limit | `_support_rows.py` |
+| m6 | MINOR | `C11.repeated` states that the cells cannot see the split-adjustment term and that a unit identity pins it | `_support_rows.py` |
+| m7 | MINOR | the step 2 and step 4 seed overlap and the 0.913 prediction are recorded | 13.6, `pilot/README.md` |
+| n1 | NIT | no change: 32-bit draw seeds coincide a few times across studies, each at a different `n` or law | |
+| n2 | NIT | the support case points at the `def` of `estimator` | `support_cases.py` |
+| n3 | NIT | open: the evidence page cites CW2 for the unbalanced-fold witness | evidence page |
+| n4 | NIT | open: land the declaration and the artifacts in one PR | |
+| n5 | NIT | `C11.stacked` states the 30-row minimum held-out fold | `_support_rows.py` |

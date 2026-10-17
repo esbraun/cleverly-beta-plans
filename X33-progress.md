@@ -13,6 +13,9 @@ not merged. So the session builds the parts that need none of them first, as X30
 | c11759da | (j) | `ModelSpec(hazard_pooling=)` and `LTMLE(hazard_pooling=)` for the censoring mechanism: `longitudinal/pooled_hazards.py`, R-j1, the point refusal. `tests/unit/test_longitudinal_pooled_censoring.py` (12 tests) |
 | bf503969 | merge | origin/main with X4 (SDR) and IPSI |
 | f8e22f3a | (d), (e), (j) on SDR | `SDR(ratio_trim=)`: each partial weight is the product of trimmed per-node ratios (`sdr.trimmed_factors`), every fold at the pooled threshold. `IPSI` refuses `ratio_trim=` (`IPSI_RATIO_TRIM_REFUSAL`). SDR Markov witnesses and the per-fold pooled censoring fit |
+| 4ca0fe0f | merge | origin/main with X41 (sequential baselines): the baselines refuse `ratio_trim=` and `hazard_pooling="pooled"` (`BASELINE_RATIO_TRIM_REFUSAL`, `BASELINE_HAZARD_POOLING_REFUSAL`); the pooled censoring branch keeps `censoring_models` aligned by node |
+| 01a0dc03 | merge | origin/main with X22, X14, RM42b, X26, X40, X43, X44, X58 and later rows. The Markov window keeps main's mixed-node and dose-probe outcome blocks (`_policy_block`). `ParametricGFormula` refuses `markov_order=` (`GFORMULA_MARKOV_REFUSAL`) and, through the baseline class, `ratio_trim=` and pooled hazards |
+| 4bbc528b | (e) | `markov_restriction(k)` enters `Identification.model_restrictions` for a design with `markov_order=` |
 
 Exact laws used:
 
@@ -62,3 +65,12 @@ Exact laws used:
    and only the pooled one matches `lmtp::cf_sdr` with fold-free ratios. That match is inferred from the source; the `lmtp_trim.json` fixture will check it.
 10. **`IPSI` refuses `ratio_trim=`.** The plan names LTMLE and SDR only. An IPSI tilt node has no
     per-node density ratio in its weight.
+11. **A tuned plan's training transform is trimmed at the same threshold.** On a cross-fitted
+    population-target plan (X40), SDR's training transform reads the fold map's own numerator.
+    Its partial weights take `min(r, Q_q)` of that map's ratios, at the one pooled threshold.
+12. **The parametric g-formula refuses `markov_order=`.** Its simulation models read the full
+    history, so a window would not reach them. The refusal is `api_redirection` and names the
+    estimators whose node models read the window.
+13. **Node bounds ship for the iterated mean first.** Bounded hazards need a new parametrisation of
+    the hazard walk, and competing causes need their own treatment. Eric decides the scope on the
+    thread card. Until then `node_bounds=` with `survival_model="hazard"` refuses with roadmap X78.

@@ -1,0 +1,18 @@
+categorical_k5 replicates: 1200
+  ate_regimen[mix vs low]                  cov 0.9525 (pilot 400: 0.9600, fresh 800: 0.9487)
+  ate_regimen[mix vs low]__bca             cov 0.9542 (pilot 400: 0.9650, fresh 800: 0.9487)
+  ate_regimen[mix vs mixlast]              cov 0.9525 (pilot 400: 0.9350, fresh 800: 0.9613)
+  ate_regimen[mix vs mixlast]__bca         cov 0.9417 (pilot 400: 0.9150, fresh 800: 0.9550)
+  ate_regimen[mixlast vs low]              cov 0.9575 (pilot 400: 0.9625, fresh 800: 0.9550)
+  ate_regimen[mixlast vs low]__bca         cov 0.9600 (pilot 400: 0.9625, fresh 800: 0.9587)
+  ate_regimen[respond vs low]              cov 0.9492 (pilot 400: 0.9425, fresh 800: 0.9525)
+  ate_regimen[respond vs low]__bca         cov 0.9483 (pilot 400: 0.9475, fresh 800: 0.9487)
+  ey_regimen[low]                          cov 0.9550 (pilot 400: 0.9650, fresh 800: 0.9500)
+  ey_regimen[low]__bca                     cov 0.9558 (pilot 400: 0.9675, fresh 800: 0.9500)
+  ey_regimen[mix]                          cov 0.9425 (pilot 400: 0.9425, fresh 800: 0.9425)
+  ey_regimen[mix]__bca                     cov 0.9358 (pilot 400: 0.9325, fresh 800: 0.9375)
+  ey_regimen[mixlast]                      cov 0.9475 (pilot 400: 0.9350, fresh 800: 0.9537)
+  ey_regimen[mixlast]__bca                 cov 0.9458 (pilot 400: 0.9225, fresh 800: 0.9575)
+  ey_regimen[respond]                      cov 0.9633 (pilot 400: 0.9500, fresh 800: 0.9700)
+  ey_regimen[respond]__bca                 cov 0.9600 (pilot 400: 0.9550, fresh 800: 0.9625)
+S2: 36 gated bootstrapped truth rows, R 2000

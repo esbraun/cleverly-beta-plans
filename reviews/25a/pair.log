@@ -1,0 +1,8 @@
+2000 ate_regimen[always vs never @ t=2] pairs 2000 mean se_est/se_known 1.0160 (se 0.0008) corr psi 0.998 sd est/known 1.006
+2000 ate_regimen[always vs never @ t=3] pairs 2000 mean se_est/se_known 1.1596 (se 0.0041) corr psi 0.930 sd est/known 1.132
+2000 risk_regimen[always @ t=3] pairs 2000 mean se_est/se_known 1.1874 (se 0.0055) corr psi 0.925 sd est/known 1.187
+2000 risk_regimen[never @ t=3] pairs 2000 mean se_est/se_known 1.0981 (se 0.0046) corr psi 0.946 sd est/known 1.070
+8000 ate_regimen[always vs never @ t=2] pairs 2000 mean se_est/se_known 1.0035 (se 0.0004) corr psi 1.000 sd est/known 1.000
+8000 ate_regimen[always vs never @ t=3] pairs 2000 mean se_est/se_known 1.0291 (se 0.0012) corr psi 0.991 sd est/known 1.014
+8000 risk_regimen[always @ t=3] pairs 2000 mean se_est/se_known 1.0387 (se 0.0018) corr psi 0.986 sd est/known 1.023
+8000 risk_regimen[never @ t=3] pairs 2000 mean se_est/se_known 1.0140 (se 0.0008) corr psi 0.998 sd est/known 1.005

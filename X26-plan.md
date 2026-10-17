@@ -503,3 +503,272 @@ Before implementation, check every interval this plan ships against the linear-r
 in AGENT-BRIEF.md ("Check every interval against the linear-remainder pattern") and
 LINEAR-REMAINDER-AUDIT.md. Record the result in the progress file. If an interval is exposed, stop
 and report before implementing it.
+
+---
+
+## 8. Rev 3 delta: rebase on main 74781afd (2026-10-15, cloud session c3ei6p)
+
+Rev 2 was written against `d7727727` (2026-10-07). Main has since merged X15 (known mechanism),
+RM42a (reason codes), RM43 (hard-stop review), RM39b2 (property-module contract), X31 and others.
+Rev 2 is saved as `_x26_plan_rev2.md`. Sections 1 to 7 stand except where this section overrides
+them. Branch: `claude/project-thread-c3ei6p` in cleverly-tmle (not `agent/beta-x26`); the run guard
+reads that branch. The line "Implementation starts only after X34 merges" is void: X34 folded into
+X21, and TRACKER gated X26 on X31, which merged as #335.
+
+### 8.1 Known mechanism (RM43 F26 (b), now in the X26 roadmap row)
+
+RM43 moved "the plug-in limits with a declared known mechanism" into X26
+(`hard-stop-review.md` F26 (b); roadmap X26 acceptance: "a known-mechanism witness"). Conditions
+row: "a declared known mechanism, with no truncation of it".
+
+| item | decision |
+| --- | --- |
+| predicate | `repeat.nuisance.treatment_mechanism == "known"` (a `KnownPropensity`). The fit already refuses any `g_bounds` that moves a known value (`moved_known_values_refusal`, X15), so the clip is never active. The stack asserts that the `Truncation` of the bounds moves no cell, and refuses with clause `known_truncated` if it ever does (defence in depth; unreachable through the public API) |
+| curve | $\psi^\gamma = 0$. $\psi_{\nu^2} = w(\alpha(g_0)^2-\nu^2) + \psi^p$ (ATT/ATC share term). Linearity plus the delta method for the share |
+| learner rule | not read: the fit has no fitted mechanism. Checks 1 to 12 of 2.1 run only on an estimated mechanism |
+| witness W9 | two-arm and three-arm finite laws with the law's own $g_0$ declared via `treatment_probabilities=`: the package curve equals the Gateaux derivative of $P\mapsto E_P[\alpha(g_0)^2]/p(P)^2$ (with $g_0$ held fixed) row by row, for `ey`, `ate`, `att`, `atc` |
+| mutation M12 | add the logistic $\psi^\gamma$ to a known-mechanism fit (treat it as estimated): must fail W9 |
+| study | new scenario `binary_known`: `make_linear_ate(n=1000)` with its true propensity declared known, in-sample TMLE, `LinearRegression` outcome; estimands `ate, att, atc`; 9 positive cells; no `inflated_se_control` (there is no $\psi^\gamma$ to drop). The design test computes its positives' half-widths like the others |
+
+### 8.2 Refusal contract under RM42a
+
+Every mechanism refusal raises `CapabilityError(..., reason=RefusalReason.INFERENCE_GAP,
+roadmap="F26", alternative=<text>)`, as the `plugin` branch of `_limit_refusal` does today. The
+`alternative` is "Fit the bound with nu2_estimator='doubly_robust', which has derived limits for
+any mechanism learner." for the learner keys (1 to 7), and the clause's own remedy for the fold
+keys (8 to 12). The message keeps the 2.6 stem and clause. `SensitivityBounds` stores
+`limit_refusal: str | None`; the `_limit_refusal` order (inference status first, then the
+mechanism reason, then zero bias) is unchanged. The stem's citation of the bound's lemma follows
+the module's current wording (the RM43 note on arXiv v5 Lemma 2 versus v6 Lemma 3 is not
+re-litigated here).
+
+### 8.3 RM39b2 property contract and pass probability
+
+The study follows the current study contract: `draw_and_fit` returns `replication.PhaseResult`;
+the property module declares `FAILURE_BOUND = 0.01`, `PROPERTY_RULES` and `PROPERTY_WITNESS` and
+runs through `replication.fit_properties`; each clause gets its `clause-bindings.csv` row; every
+`passed` column is read by the property module. Model the modules on
+`tests/studies/omitted_variable_bound*.py` as they are on main.
+
+Replicates: 3.5 sizes R = 10,000 per scenario. The design test adds (f): the family-wise pass
+probability of all positive cells under perfect calibration, by the arm-pooled predictive rule,
+is at least 0.95; if it is not at R = 10,000, R becomes the smallest multiple of 400 that reaches
+0.95, computed before the declaration commit. With `binary_known` there are 5 scenarios, 45
+positive cells and 24 controls.
+
+### 8.4 Experimental standard (RM42b, in flight)
+
+X26 adds no refusal for a composition that is well posed but outside the study (multinomial
+cross-fit, weights, clusters, pipelines, grouped folds). Those open with the witnesses as
+evidence. If RM42b has merged when X26 is ready, those configurations take its experimental
+label through RM42b's API; if not, RM42b's repo-wide conversion labels them. State of RM42b asked
+of the coordinator 2026-10-15.
+
+### 8.5 X22 (h) composition
+
+`treatment_adjustment` is not on main (X22 open). The stack builds its design from
+`result.data.covariates`, which is what `fit_nuisances` trains the treatment learner on today. A
+learner-rule check reads the design the treatment model was trained on; if X26 merges first, the
+X22 thread adds the restriction sentence its plan G13 names and points the design at the
+treatment covariates. If X22 merges first, X26 adds check 0: when the fit's treatment covariates
+differ from its adjustment set, the limits read the restricted model and the summary says so
+(X22 plan I-2.6.4 wording), with the design built from those covariates.
+
+### 8.6 Environment facts
+
+scikit-learn 1.9.1, numpy 2.5.4 in the cloud venv. CI installs the latest scikit-learn; the floor
+is `>=1.3`. The penalty-resolution table of 2.1 covers 1.8+ (`penalty` deprecated, `l1_ratio`).
+
+### 8.7 Order of work (replaces section 4 step 1)
+
+1. Plan rev 3 review (Opus medium) of this section only.
+2. Steps 2 to 8 of section 4, with W9 and M12 added.
+3. Study modules, design test, pre-queue design review (Opus medium), declaration commit.
+4. Implementation review (Opus medium), remediation.
+5. The study runs in the cloud (Python only), once, last; post-run review; PR; CI.
+
+### 8.8 Rev 3.1: disposition of `X26-plan-review-rev3.md` (all adopted)
+
+| item | disposition |
+| --- | --- |
+| R1 | adopted: the study follows the R1 table (template `omitted_variable_bound*.py`; shared calibration rule, no `PROPERTY_RULES`; `FAILURE_BOUND`, `PROPERTY_WITNESS = SAMPLE_WITNESS`, `StudyRecord(failure_bound=...)`; clause bindings generated by `property_differential --bindings` then `--write` after the property rows are committed) |
+| R2 | adopted: steps 10 and 11 use the R2 list (roadmap 133, 245, 1328, 1378, 1876-1884; hard-stop-review 70 and 174; verdict row (h); validation-methods 919; `test_documentation_links.py`) |
+| R3 | adopted: check 0 `treatment_design` (INFERENCE_GAP, no roadmap) when `nuisance.treatment_covariates != data.covariate_names` |
+| R4 | adopted: order fit-wide rules, known branch, learner rule; W9 functional as written in R4 (b); weighted W9; M6 extended to W9; M12 as defined; summary names the known mechanism; `known_truncated` is INVALID_DECLARATION |
+| R5 | adopted: `binary_known` reads `linear_dgp().propensity` through `treatment_probabilities=`; design test (g); the optional shrunken-SE controls are added (6 cells, no extra fits) |
+| R6 | adopted: roadmap F26 on learner keys only; remedies move into `alternative`; the stored record carries `roadmap` and `reason` |
+| R7 | adopted: (f) uses `calibration_pass_probability` at ratio 1 and coverage 0.95; R is the smallest multiple of 400 reaching 0.95 (minimal, as the precedent); budget recomputed before declaration |
+| R8 | adopted: floor 1.8; check 7 and the old-shape tests dropped; `penalty` read with `getattr` |
+| R9 | adopted as listed |
+| R10 | noted: the early commit 4dda1d98 is amended by R3, R6 and R8 before the next step. Linear-remainder result (not exposed) goes in `X26-progress.md` |
+
+## 9. Rev 4: second-order bias correction of the plug-in $\nu^2$ (2026-10-16, cloud session c3ei6p)
+
+### 9.1 Decision and evidence
+
+The pre-queue design review found that the cross-fitted plug-in $\nu^2$ under-covers.
+`tests/diagnostics/x26_crossfit_bias/` (cleverly-tmle f6d51972) measures it on the binary law
+(cross-fitted, five folds, `LogisticRegression(C=numpy.inf)`, 2,000 draws at n = 1000, 1,000 at
+n = 4000):
+
+| n | fitting | ATE $\nu^2$ coverage | bias / SD | ATT $\nu^2$ bias / SD | ATE lower-bound bias / SD |
+| --- | --- | --- | --- | --- | --- |
+| 1000 | cross-fitted | 0.8845 | +1.44 | +1.00 | -0.32 |
+| 1000 | in sample | 0.969 | +0.43 | +0.38 | 0.00 |
+| 4000 | cross-fitted | 0.914 | +0.84 | +0.57 | -0.14 |
+| 4000 | in sample | 0.955 | +0.24 | +0.22 | +0.01 |
+
+The SE ratio is 1.01 to 1.08 everywhere, so the curve is right and the bias is the defect. The
+bias is $O(1/n)$ against an SE of $O(n^{-1/2})$, but $\alpha^2 \sim g^{-2}$ makes its constant
+large. Eric chose (card, 2026-10-16 00:41 UTC) to bias-correct the plug-in rather than refuse
+cross-fitted fits (rev 3.2 shipped the `cross_fit` refusal, roadmap F26) or label them.
+
+### 9.2 The estimator
+
+Write fold $k$'s test mean $T_k(\theta) = n^{-1}\sum_{i\in\mathrm{test}_k} w_i\,\alpha_i(\theta)^2$,
+so $\hat\nu^2 = \sum_k T_k(\hat\theta_k)$, and $\theta^*_k$ for the population root of the
+unpenalized fold score. A second-order expansion of $T_k(\hat\theta_k)$ about $\theta^*_k$
+gives $E[\hat\nu^2] - \nu^2(\theta^*) = B + o(1/n)$, with
+
+$$
+B = \sum_k \Big[ D_k^\top \beta_k + \tfrac12 \operatorname{tr}(G_k V_k) + c_k \Big],
+$$
+
+| symbol | meaning | estimate |
+| --- | --- | --- |
+| $D_k$ | $\nabla_\theta T_k$ | the shipped $D_k$ |
+| $G_k$ | $\nabla^2_\theta T_k$ | closed form, 9.3 |
+| $V_k$ | $\operatorname{Var}\hat\theta_k$ | sandwich $J_k^{+} M_k J_k^{+}$, $M_k = \sum_{\mathrm{train}} w_i^2 s_i s_i^\top$ (cluster sums under `id=`) |
+| $\beta_k$ | $E\hat\theta_k - \theta^*_k$ | the M-estimator second-order bias (9.4) plus the ridge shift $-J_k^{+}P\theta_k/C$ |
+| $c_k$ | $E[(\nabla T_k - E\nabla T_k)^\top(\hat\theta_k - \theta^*_k)]$ | zero when test and train are disjoint; in sample, $n^{-1}\sum_i w_i \nabla(\alpha_i^2)^\top J^{+} w_i s_i$ (one fold, test = train) |
+
+The corrected estimate is $\hat\nu^2_{bc} = \hat\nu^2 - \hat B$. $\hat B$ is $O_p(1/n)$ and its
+estimation error $O_p(n^{-3/2})$, so the curve of $\hat\nu^2_{bc}$ is the shipped curve: the
+limits use it unchanged. `max_bias`, the bounds, `rv` and `rva` read $\hat\nu^2_{bc}$.
+
+Scope: every fit the stack admits, in sample and cross-fitted, binary and multinomial, with no
+penalty or a fixed L2 penalty. The known mechanism has $B = 0$. A learner the stack does not
+admit keeps the raw $E_n[\hat\alpha^2]$ and its F26 refusal. `to_dict()` and the summary report
+$\hat B$ (`nu2_correction`) beside the corrected value, so a reader sees both.
+
+Consequences:
+- The `cross_fit` refusal goes (`OUT_OF_FOLD_REFUSED`, the F26 kept-claim row for an out-of-fold
+  logistic model). The in-sample estimate changes too; the running in-sample study is superseded
+  and reruns.
+- The ridge shift enters $\beta_k$, so the `penalty_bias` gate is no longer needed for coverage.
+  Q-R4a below asks whether to drop it or keep it as a guard on a large correction.
+- A guard: refuse (`correction_unstable`, INFERENCE_GAP, no roadmap) when $|\hat B|$ exceeds a
+  declared fraction of SE($\nu^2$), for example 1.0. Past that the $o(1/n)$ remainder is not
+  negligible. Q-R4b asks for the fraction and whether the guard is wanted.
+
+### 9.3 Closed forms
+
+With $g$ the softmax in reference form and $b_m = \partial\alpha/\partial g_m$ (shipped,
+zero on clipped cells), $e_{ml} = \partial^2\alpha/\partial g_m\partial g_l$ (new, zero on clipped
+cells), $\nabla g_m = x\,g_m(e_m - g)_{-r}$ and $\nabla^2 g_m$ from the softmax:
+
+$\nabla^2(\alpha^2) = 2\nabla\alpha\nabla\alpha^\top + 2\alpha\nabla^2\alpha$,
+$\nabla\alpha = \sum_m b_m\nabla g_m$,
+$\nabla^2\alpha = \sum_m b_m\nabla^2 g_m + \sum_{m,l} e_{ml}\nabla g_m\nabla g_l^\top$.
+
+For the ATE $\alpha = 1\{A=a\}/g_a - 1\{A=b\}/g_b$: $e_{aa} = 2\cdot1\{A=a\}/g_a^3$. The ATT and ATC
+add the share; `representer_g_derivative` grows a second-derivative output.
+
+### 9.4 The M-estimator bias
+
+Rilstone, Srivastava and Ullah (1996, *Journal of Econometrics* 75, 369-395, the second-order
+bias of a nonlinear M-estimator) give $\beta = Q\{E[\nabla s_i\,Q s_i] - \tfrac12 H[QSQ]\}/n$
+with $Q = -(E\nabla s)^{-1}$, $S = E[s s^\top]$, $H$ the third-derivative array. For a canonical
+logistic score, $\nabla s_i$ depends on $x_i$ only, and under a correct model the first term is
+zero and the second reduces to Cox and Snell (1968) / Firth (1993, Biometrika 80, eq. (4.1)):
+$\beta = -\tfrac12 J^{-1} a$, $a_t = \operatorname{tr}(J^{-1}\partial J/\partial\theta_t)$.
+The plan uses the general (sandwich) form, which holds with sampling weights and under
+misspecification of the working model for its own $\theta^*$. Locators to verify by the
+research session before implementation: RSU 1996 Proposition 3.2 (or the numbered result that
+states the bias), Firth 1993 Section 4, and a source for the second-order bias of a smooth
+function of a cross-fitted M-estimator, or the derivation written out here as package theory.
+
+### 9.5 Evidence
+
+| item | check |
+| --- | --- |
+| W10 | each closed form ($G_k$, $e_{ml}$, $\nabla^2 g$, $\partial J/\partial\theta$) against central differences, binary and three-arm, weighted, clipped cells |
+| W11 | $\beta$ of the saturated binary logistic model against its exact Cox–Snell value per cell |
+| W12 | $\hat B$ against a seeded Monte Carlo of $E[\hat\nu^2]-\nu^2$ on a small law (a fast-suite test at a size where the remainder is visible), in sample and cross-fitted |
+| M13 to M16 | drop $\beta$, drop $\frac12\operatorname{tr}(GV)$, drop $c$ in sample, use model-based $V$ under weights: each fails W12 or the study |
+| diagnostic | `x26_crossfit_bias` re-reads with the correction: corrected bias / SD at n = 1000 and 4000 |
+| study | the in-sample cells rerun on the corrected estimator; add `binary_logistic_crossfit` (and `multinomial_logistic_crossfit` if the design test sizes it) back, with $\nu^2$ and bound cells; pilot on a disjoint stream first; design test sizes R |
+
+### 9.6 Order
+
+1. Opus-medium review of this section; research session verifies 9.4 locators.
+2. Implement 9.2 to 9.4 with W10 to W12 and M13 to M16; drop or keep the gates per the review.
+3. Re-read the diagnostic with the correction. If the corrected cross-fitted bias at n = 1000 is
+   not below 0.25 SD, stop and report before the study.
+4. Study rescope, pilot, pre-queue review, declaration, run, then docs, PR.
+
+### 9.7 Open questions
+
+| id | question | default |
+| --- | --- | --- |
+| Q-R4a | keep `penalty_bias` once the shift is corrected | drop it; the correction covers it |
+| Q-R4b | a guard on $|\hat B|$ / SE | refuse above 1.0 SE |
+| Q-R4c | correct in sample too | yes: one estimator, and the in-sample bias is 0.43 SD at n = 1000 |
+| Q-R4d | name: keep `nu2_estimator="plugin"` for the corrected value | yes, and report `nu2_correction` |
+
+### 9.8 Sources (research session, 2026-10-16 00:55; answers in cleverly-references\X26\answers.md)
+
+| claim | source and locator | read |
+| --- | --- | --- |
+| M-estimator O(1/n) bias $\frac1n Q\{E[V_1 d_1] - \frac12 H_2 E[d_1\otimes d_1]\}$ | Rilstone, Srivastava and Ullah (1996), J. Econometrics 75(2), Proposition 3.2 (appendix eq. A.17, p. 390); corrigendum Rilstone and Ullah (2005) | secondary only (Chen and Giles EWP0906 Lemma 1 eq. 7); cross-checked against Newey and Smith (2004) Theorem 4.1 with m = p |
+| Cox–Snell bias, canonical family | Firth (1993), Biometrika 80, Section 2 p. 29, Section 3.1 p. 30, eqs. (3.1)-(3.2) p. 32 | read |
+| multinomial logit bias reduction | Kosmidis and Firth (2011), Biometrika 98, eq. (5), Theorem 1 | per research session |
+| expansion of a smooth function of an M-estimator | Newey and Smith (2004), Econometrica 72(1), eq. (3.1) p. 225, eq. (4.1)-(4.2) pp. 227-228, Theorem 4.1 | read |
+| held-out fold: no covariance term; in sample: $+\frac1n E[\nabla f^\top\psi]$ | derivation (package theory), checked against AIC (p/n) and TIC; nearest analogue Efron (2004) JASA eq. (2.8) | derivation |
+
+Conditions (RSU): iid rows; derivatives of the score to order 2 with finite second moments;
+invertible expected Jacobian near $\theta^*$; Lipschitz top derivative. Clusters replace rows by
+clusters.
+
+### 9.9 Rev 4.1: disposition of `X26-plan-review-rev4.md` (all adopted)
+
+Probe scripts: `_x26/probe.py`, `_x26/varprobe.py`, `_x26/exact.py` (git add -f).
+
+| item | disposition |
+| --- | --- |
+| B1 | adopted: the RSU term is $+\frac12 h[QSQ]$ with $h = E\nabla^2 s$; mutation M17 flips it |
+| B2 | adopted: the variance estimate is bias-corrected at the same order. One engine (S1) gives the second-order bias of $E_n f(Z;\hat\eta)$ for a smooth $f$ of the stacked M-estimator $\hat\eta$; it runs on $f = \alpha^2$ (the point) and on $f = \psi^2$ (the variance, mechanism and share terms included). Probe: SE ratios 1.02 and 1.00 after both corrections |
+| B3 | adopted through S1: the share $p$ and the weight mean are stacked parameters, so their terms come from the engine. The known mechanism gets $B \ne 0$ for ATT and ATC |
+| B4 | adopted: refuse `truncation_active` (INFERENCE_GAP, no roadmap) when any row is clipped or within 3 standard errors of its fitted logit from a bound |
+| B5 | adopted: drop the $|\hat B|$/SE guard; refuse `correction_unstable` when $\hat B^2/\hat\nu^2 > 0.25\,\mathrm{SE}(\nu^2)$; the constant is fixed before the pilot and not retuned |
+| S1 | adopted: the engine is the RSU / Newey–Smith bias of $E_n f(Z;\hat\eta)$ with $\hat\eta$ the stacked root ($\theta_k$, $p$, weight mean, $\nu^2$), cluster sums, held-out and in-sample forms (9.8). Derivatives in $\eta$ are closed form where 9.3 gives them and central differences otherwise, each witnessed |
+| S2 | adopted: the weight mean is stacked, so the ratio term enters |
+| S3 | adopted: within-cluster cross-products in sample |
+| S4 | adopted: W12 becomes the exact-law enumeration of `_x26/exact.py`, extended to weight heterogeneity, ATT share, known-mechanism ATT, three arms, ridge and a cell at a bound (which must refuse); mutations M13-M20 (drop $\beta$, drop $\frac12\mathrm{tr}$, drop $c$, model-based $V$, flip B1 sign, $n$ vs $n_{train}$, drop share, derivatives on clipped cells) |
+| S5 | adopted: report sd($\hat B$)/SE as measured (0.14-0.27 at n = 1000); refuse `corrected_nonpositive` when $\hat\nu^2_{bc} \le 0$ or the corrected variance $\le 0$ |
+| S6 | adopted: the stop rule is two-sided, every estimand, both n, with the SE ratio |
+| S7 | adopted: the multinomial cross-fitted cell is in the study |
+| S8 | adopted: conventions are re-derived here, not copied |
+| nits | adopted; `OUT_OF_FOLD_REFUSED`, the `cross_fit` refusal, `penalty_bias` and the diagnostic's context manager go |
+| Q-R4a-d | drop `penalty_bias`; guard as B5; correct in sample too; keep `plugin`, always report `nu2_correction` (0.0 known ATE, None for an unadmitted learner) and the variance correction; the summary says "second-order corrected" |
+
+Study (rev 4.1): cells binary, ridge, multinomial, each in sample and cross-fitted; binary_known;
+`binary_unbalanced` (intercept -1.5, treated share about 0.19, no clipping). Primary n = 1000;
+n = 4000 at reduced R for the cross-fitted and unbalanced cells. Pilot on a disjoint stream,
+about 400 replicates per cell, gates: |corrected bias| <= 0.25 SD in every $\nu^2$ cell, the
+predicted SE ratio inside the band, the guard firing rate below the failure bound. If a gate
+fails, stop and report: restore the rev 3.2 `cross_fit` refusal, or label cross-fitted fits.
+
+### 9.10 Rev 4.2: the corrected diagnostic and Eric's decision (2026-10-16 04:22 UTC)
+
+The 9.6 stop rule fired on the $\nu^2$ SE ratio (cleverly-tmle 6c38d71f,
+`tests/diagnostics/x26_crossfit_bias/`): corrected $\nu^2$ bias is at most 0.072 SD in every cell,
+but its SE ratio at n = 1000 is 0.73-0.75 cross-fitted and 0.90-0.92 in sample (0.95-0.98 at
+n = 4000). The corrected bound limits cover 0.947-0.959 with SE ratios 0.986-1.019 in every cell.
+No accessor publishes a $\nu^2$ interval. Refusals at n = 1000 cross-fitted, of 2,000 draws x 3
+parameters: `corrected_nonpositive` 22, `correction_unstable` 7, `truncation_active` 2.
+
+Eric chose (card) "Ship, bounds judged": keep the correction; the study's claim cells are the
+bound limits (lower and upper, with their controls); the $\nu^2$ rows are published as measured
+diagnostics with the n = 1000 shortfall stated. Study failure accounting must be per parameter,
+so a refusal of one parameter does not void the others' cells.
