@@ -208,3 +208,49 @@ Other items:
 | D6 | N lowers every node, share 0.5 | node 5 alone gives 0.11 SD |
 | D7 | N at n = 16,000 | root existence and the positive arm's finite-sample bias |
 | D8 | one R for primary, K, W, C3 and N | the declaration sizes one R |
+
+## 9. Amendment after the pre-queue review (working tree on `x33-study`, not committed)
+
+**Status: stopped before the declaration commit.** The re-run pilots do not confirm R = 6,400
+(section 9.4). Everything else in the review's items 1 to 8 is applied in the working tree.
+
+### 9.1 Amended law and rules
+
+| item | amendment |
+| --- | --- |
+| D1 | `P(W1 = 1) = 0.3`, `P(W2 = 1) = 0.5` |
+| D9 | `g(1 \| W) = expit(-0.5 + 0.5 W1 - 0.4 W2)` (intercept 0.3 changed to -0.5) |
+| D10 | node-1 retention declared known: `container(...).with_known_mechanisms(censoring_probabilities={"time>=1": ones})`. No P-cell routes a gap; comparator pending |
+| n rule | smallest n in {1,000, 2,000, 4,000} with >= 40 expected events per arm by visit 5 **and** a union bound <= 1e-6 on P(no event in some arm at some visit). The bound is 2.0e-3 / 5.3e-7 / 6.6e-14 at 1,000 / 2,000 / 4,000, so n = 2,000 |
+| failure bound | 0.01 for each implementation, adverse fill, declared explicitly |
+| zero-event draw | `constant_node_plugin` is translated to `DataError` in `canonical_survival_node_bounds.fit` (`refuse_constant_nodes`), so the driver records a lost replicate. `cleverly.validation._failures` is untouched |
+| W moved reader | `F(5 \| 1)` and `RD(5)` only (D5) |
+| records | new truths F(5\|1) 0.119298, F(5\|0) 0.074794, RD(5) 0.044504, F(3\|1) 0.066562, F(3\|0) 0.041193; min arm-visit expected events 15.28 at n = 2,000; min g(1\|W) 0.289 |
+
+### 9.2 Pilots (labels 7101, 7102, 7103; none read by a declared stream)
+
+| pilot | draws | result |
+| --- | --- | --- |
+| exceedance (`x33_pilot_w.py`, 7101) | 1,200 | factor 1.5: mean model 0.1125 (< 0.5, so the factor stays 1.1), hazard 0.0233. Factor 1.1: mean exceedance 0.5892, moved (all six) 0.6783, moved (gated) 0.6758; hazard exceedance 0.4700, moved (gated) 0.0975 |
+| calibration, W (`x33_pilot_k.py`, 7102) | 4,000 | SE ratios F(5\|1) / RD(5), mean model 0.9962 / 0.9915, hazard model 0.9959 / 0.9915; coverage 0.950 / 0.951 (mean), 0.9505 / 0.952 (hazard); bias <= 0.024 SD; efficiency ratio 1.00; no refusals; 1 of 4,000 mean-model fits unconverged. W (mean): exceedance 0.5923 (MC SE 0.0078), moved gated 0.6518 (0.0075), moved all six 0.6548. Hazard W: exceedance 0.456, moved gated 0.098 |
+| N root (`x33_pilot_n.py`, 7103) | 600 at n = 16,000, share 0.5 | exact limit 0.604 SD (EIF SD 0.5678 / sqrt(16,000)); sampled control bias 0.64 pilot SD; worst root z 3.85; negative gaps 0; unconverged 0; positive arm +0.027 SD (MC SE 0.041) |
+
+### 9.3 Smoke (20 replicates per fit set, disjoint labels, 2 workers)
+
+26 cells, 520 property rows, 240 primary rows, every fit converged, no failure. CPU per key:
+calibration 0.457 s, N 1.909 s, primary mean 0.094 s, primary hazard 0.118 s; one replicate index
+2.58 CPU s. Budget: 5.2 CPU-h at R = 7,200 (Python only).
+
+### 9.4 R
+
+`replicates_from_pilot` on the 4,000-draw pilot gives **R = 7,200** (per-cell 0.989, family-wise
+0.956, not suspect), not the review's 6,400. The family-wise product K x W x N (W and N are 1.000
+at these R) is 0.9407 at 6,400, 0.9493 at 6,800, 0.9562 at 7,200. The review's pilot gave
+SE ratios near 0.997; this pilot gives 0.9915 for the two RD cells, which moves tau. Sampling
+noise of a ratio at 4,000 draws is about 0.011, so the two pilots agree. R is left to the thread.
+
+### 9.5 Decision on R
+
+R = 7,200 is declared. The review's pilot gave 6,400 and the pilot under the committed law code
+gave 7,200. The pilots are not pooled, and the larger value is declared. `REPLICATES` and the
+design test assert 7,200 from the full family-wise product (6,800: 0.9493; 7,200: 0.9562).
