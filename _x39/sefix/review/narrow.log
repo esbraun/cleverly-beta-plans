@@ -1,0 +1,27 @@
+binary_k3 ['always'] 0.25
+binary_k4 ['always', 'never'] 0.5
+binary_k5 ['always', 'coin', 'coinlast', 'never', 'respond'] 0.83
+categorical_k3 ['high', 'low'] 0.33
+categorical_k4 ['low', 'switch'] 0.4
+categorical_k4_high ['high'] 0.5
+categorical_k4_static ['high', 'low'] 1.0
+categorical_k5 ['mix', 'mixlast', 'respond'] 0.75
+categorical_k5_static ['high', 'low', 'switch'] 1.0
+categorical_k5_switch ['low', 'switch'] 1.0
+categorical_k5_high ['high'] 0.5
+categorical_k5_mix ['mix'] 0.5
+sdr_binary_k3 ['always'] 0.2
+sdr_binary_k4 ['always', 'never'] 0.4
+sdr_binary_k5 ['always', 'coin', 'never', 'respond'] 0.8
+sdr_categorical_k5 ['mix', 'mixlast', 'respond'] 0.75
+sdr_categorical_k5_static ['high', 'low', 'switch'] 1.0
+sdr_categorical_k5_switch ['low', 'switch'] 1.0
+sdr_categorical_k5_high ['high'] 0.5
+sdr_categorical_k5_mix ['mix'] 0.5
+sdr_policy_k5 ['low', 'taper'] 0.67
+sdr_policy_k5_mix ['mix', 'taper'] 0.67
+sdr_policy_k5_taper ['taper'] 0.5
+engine resample sum: S1 0.035->0.027  S2 0.277->0.189  S3 0.650->0.440 (proxy ratio 0.676)
+design truth_bootstrap 124 primary 371 sum 495 ; with band 191+239 and C1 317 -> 1242; phi=3 -> 3091
+narrow truth_bootstrap 84 primary 253 sum 337 ; with band 191+239 and C1 317 -> 1084; phi=3 -> 2617
+B=199 design total phi=1: 779

@@ -1,0 +1,46 @@
+== band 600
+ey_regimen[high] wald 0.9217 bca 0.9617 boot_t 0.9750 boot_t_sym 0.9683 jackknife_t 0.9517 percentile 0.9483
+   bca vs wald: bca-only 26, wald-only 2, exact McNemar p 0.000
+   bca vs jackknife_t: bca-only 14, jackknife_t-only 8, exact McNemar p 0.286
+   boot_t vs bca: boot_t-only 10, bca-only 2, exact McNemar p 0.039
+   bca vs percentile: bca-only 13, percentile-only 5, exact McNemar p 0.096
+   jackknife_t vs wald: jackknife_t-only 19, wald-only 1, exact McNemar p 0.000
+ey_regimen[switch] wald 0.9250 bca 0.9550 boot_t 0.9567 boot_t_sym 0.9533 jackknife_t 0.9433 percentile 0.9417
+   bca vs wald: bca-only 20, wald-only 2, exact McNemar p 0.000
+   bca vs jackknife_t: bca-only 15, jackknife_t-only 8, exact McNemar p 0.210
+   boot_t vs bca: boot_t-only 9, bca-only 8, exact McNemar p 1.000
+   bca vs percentile: bca-only 10, percentile-only 2, exact McNemar p 0.039
+   jackknife_t vs wald: jackknife_t-only 18, wald-only 7, exact McNemar p 0.043
+ate_regimen[respond vs low] wald 0.9333 bca 0.9450 boot_t 0.9483 boot_t_sym 0.9500 jackknife_t 0.9483 percentile 0.9517
+   bca vs wald: bca-only 13, wald-only 6, exact McNemar p 0.167
+   bca vs jackknife_t: bca-only 6, jackknife_t-only 8, exact McNemar p 0.791
+   boot_t vs bca: boot_t-only 13, bca-only 11, exact McNemar p 0.839
+   bca vs percentile: bca-only 7, percentile-only 11, exact McNemar p 0.481
+   jackknife_t vs wald: jackknife_t-only 10, wald-only 1, exact McNemar p 0.012
+ey_regimen[mix] wald 0.9300 bca 0.9400 boot_t 0.9383 boot_t_sym 0.9350 jackknife_t 0.9350 percentile 0.9350
+   bca vs wald: bca-only 12, wald-only 6, exact McNemar p 0.238
+   bca vs jackknife_t: bca-only 16, jackknife_t-only 13, exact McNemar p 0.711
+   boot_t vs bca: boot_t-only 12, bca-only 13, exact McNemar p 1.000
+   bca vs percentile: bca-only 8, percentile-only 5, exact McNemar p 0.581
+   jackknife_t vs wald: jackknife_t-only 9, wald-only 6, exact McNemar p 0.607
+ joint band_supt 0.9650
+ joint band_supt_bootse 0.9450
+ joint band_gauss 0.9300
+ joint band_rademacher 0.9283
+== switch 600
+ey_regimen[switch] wald 0.9117 bca 0.9517 boot_t 0.9617 boot_t_sym 0.9633 jackknife_t 0.9400 percentile 0.9533
+   bca vs wald: bca-only 30, wald-only 6, exact McNemar p 0.000
+   bca vs jackknife_t: bca-only 15, jackknife_t-only 8, exact McNemar p 0.210
+   boot_t vs bca: boot_t-only 11, bca-only 5, exact McNemar p 0.210
+   bca vs percentile: bca-only 5, percentile-only 6, exact McNemar p 1.000
+   jackknife_t vs wald: jackknife_t-only 21, wald-only 4, exact McNemar p 0.001
+ate_regimen[switch vs low] wald 0.9417 bca 0.9500 boot_t 0.9583 boot_t_sym 0.9633 jackknife_t 0.9567 percentile 0.9483
+   bca vs wald: bca-only 11, wald-only 6, exact McNemar p 0.332
+   bca vs jackknife_t: bca-only 6, jackknife_t-only 10, exact McNemar p 0.454
+   boot_t vs bca: boot_t-only 9, bca-only 4, exact McNemar p 0.267
+   bca vs percentile: bca-only 6, percentile-only 5, exact McNemar p 1.000
+   jackknife_t vs wald: jackknife_t-only 12, wald-only 3, exact McNemar p 0.035
+ joint band_supt 0.9567
+ joint band_supt_bootse 0.9350
+ joint band_gauss 0.9267
+ joint band_rademacher 0.9250

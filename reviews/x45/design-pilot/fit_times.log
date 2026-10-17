@@ -1,0 +1,21 @@
+{'method': 'nice', 'law': 'G1', 'n': 2000, 'kw': {}, 'cpu': 0.2572876820000003}
+{'method': 'nice', 'law': 'G2', 'n': 2000, 'kw': {}, 'cpu': 0.3608317240000005}
+{'method': 'nice', 'law': 'G3', 'n': 2000, 'kw': {}, 'cpu': 0.43905197999999945}
+{'method': 'nice', 'law': 'G4', 'n': 2000, 'kw': {}, 'cpu': 0.2082015549999996}
+{'method': 'nice', 'law': 'G1', 'n': 8000, 'kw': {}, 'cpu': 2.633818153999999}
+{'method': 'nice', 'law': 'G2', 'n': 8000, 'kw': {}, 'cpu': 4.287077154000002}
+{'method': 'nice', 'law': 'G3', 'n': 8000, 'kw': {}, 'cpu': 6.221477535999995}
+{'method': 'nice', 'law': 'G4', 'n': 8000, 'kw': {}, 'cpu': 2.584334455000004}
+{'method': 'nice', 'law': 'G2', 'n': 32000, 'kw': {}, 'cpu': 16.565565300000003}
+{'method': 'nice', 'law': 'G2', 'n': 2000, 'kw': {'n_draws': 1, 'static_only': True}, 'cpu': 0.30940804499999786}
+{'method': 'nice', 'law': 'G2', 'n': 2000, 'kw': {'n_draws': 500, 'n_derivative_draws': 10, 'static_only': True}, 'cpu': 8.32869555500001}
+{'method': 'nice', 'law': 'G1', 'n': 2000, 'kw': {'n_draws': 500, 'n_derivative_draws': 10, 'static_only': True}, 'cpu': 4.255591234000008}
+{'method': 'nice', 'law': 'G4', 'n': 2000, 'kw': {'n_draws': 500, 'n_derivative_draws': 10}, 'cpu': 10.237098852000003}
+{'method': 'ice', 'law': 'G1', 'n': 2000, 'kw': {}, 'cpu': 0.05729901800000903}
+{'method': 'ice', 'law': 'G2', 'n': 2000, 'kw': {}, 'cpu': 0.041338737999979}
+{'method': 'ice', 'law': 'G2', 'n': 32000, 'kw': {}, 'cpu': 0.46937839700001405}
+{'method': 'ltmle', 'law': 'G1', 'n': 2000, 'kw': {}, 'cpu': 0.3173274190000086}
+{'method': 'ltmle', 'law': 'G2', 'n': 2000, 'kw': {}, 'cpu': 0.17881278999999495}
+{'method': 'ltmle', 'law': 'G2', 'n': 8000, 'kw': {}, 'cpu': 0.48311566600000333}
+{'method': 'ipsi', 'law': 'G1', 'n': 2000, 'kw': {}, 'cpu': 0.4980779080000275}
+{'method': 'nice', 'law': 'G4Q', 'n': 2000, 'kw': {}, 'cpu': 0.13439952199999539}

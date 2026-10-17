@@ -1,0 +1,6 @@
+import sys; sys.path.insert(0, "/home/claude/cleverly-beta-plans/_x42b")
+exec(open("drop_probe.py").read().split("t0=time.time()\neffR")[0])
+a = r.assess(include_refits=True, arguments={"truncation_curve": {"bounds":[0.01,0.5,0.7,0.8]}})
+c=a.report("truncation_curve"); print(type(c)); print(c.round(5).to_string() if hasattr(c,"round") else c)
+led=a.to_frame(); print(led.columns.tolist()); print(led.loc[led.check=="truncation_curve"].T.to_string()[:3000])
+print(a.summary()[:3000])
