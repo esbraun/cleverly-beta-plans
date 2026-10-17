@@ -48,3 +48,29 @@ pattern, smaller.
 | bootstrap-t | add a studentized (bootstrap-t) interval; its t* spread carries the variance gap (research part 1, rank 2) | code change in an experimental option, then rerun the truth_boot pilots (~92 CPU-h cloud) |
 | label shortfall | keep BCa, report the categorical_k5 mix rows as measured shortfall (RM42b rule), gate the rest | none |
 | raise B | B = 999 removes most centre noise; not the variance gap | about 5 times the bootstrap study cost |
+
+## Follow-up (2026-10-17)
+
+Eric chose bootstrap-t on 2026-10-16 at 23:19Z. The test below showed no gain, so bootstrap-t is
+not implemented.
+
+| test | worst row | result |
+| --- | --- | --- |
+| bootstrap-t on the same 400 replicates (`bt_run.py`) | ey[mixlast] | 0.9125, against 0.9225 for BCa; t* half-width 2.01 SE, bootstrap SE / IC SE 0.995 |
+| 800 fresh replicates, 400 to 1199 (`bt_derived.py`) | ate[mix vs mixlast] BCa | 0.9550 (pilot 400: 0.9150) |
+| 800 fresh replicates | ey[mixlast] BCa | 0.9575 (pilot 400: 0.9225) |
+| all 1,200 replicates | ey[mix] BCa | 0.9358, the lowest S2 row |
+
+Reading: the pilot low rows were mainly chance. With 104 gated rows at 400 replicates, the
+expected minimum coverage is near 0.922 when every row covers 0.95. With the categorical_k5 rows
+at 1,200 replicates, the S2 ladder gives R = 2,000 (`s2_ladder.py`, `_x39/impl/s2_ladder_1200.txt`).
+The extension was triggered by the low reading. It is disclosed here as a post-reading pilot
+extension that sizes R. It is not a gate, and the primary study gates.
+
+Replicate files: `_x39/s2-categorical-k5-extra.zip`.
+
+| study | R |
+| --- | --- |
+| S1 | 1,200 |
+| S2 | 2,000 |
+| S3 | 1,200 |
