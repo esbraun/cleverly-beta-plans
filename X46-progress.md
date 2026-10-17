@@ -476,3 +476,9 @@ at this commit until the artifact commit.
 
 Local Windows thread, procedure and command in `_x46/run/RUNBOOK.md` section "Local run".
 About 330 CPU-hours (calibration_i about 270); 24-40 h wall at `--jobs 14`. No Docker, no R.
+
+## 2026-10-16 notes for the artifact step
+
+- Row 25a finding (plans `25a-finding.md`, #245): the horizon-3 survival LTMLE conservativeness is not a defect. The evidence page reports the reading and its sign (variance estimate high, shrinking ~1/n; coverage 0.956–0.961). Name the cause (estimated mechanism) only if the matching known-mechanism rows are committed. Read the file before writing that section.
+- Support rows: X31 took G35/G36 and X19 G33/G34; take the next free G number at registration.
+- Prepared main merge: local `x46-main-merge` 1e1f78e3 (bundle `_x46/merge/x46-main-merge.bundle`, needs e1b27e0f and main 3ab83f10); re-merge current main before use. Staged rows: `_x46/study/staged/support-rows.patch`.
