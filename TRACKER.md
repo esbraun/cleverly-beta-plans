@@ -359,3 +359,4 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 - 2026-10-17: ID reservation (X33, cloud 7ib1e3): X78 (bounded hazards and targeting rules on the hazard walk of survival_model="hazard"; takes R-abc4 from X33 unless Eric scopes it into X33). Next free X79. X33 resumed after X22 and X14: main merged at 01a0dc03; node bounds (i) and pooled cause hazards (j) in progress.
 - 2026-10-18: X46 merged (cleverly-tmle #372, main d063842c). Repeats on LTMLE/SDR/IPSI; study longitudinal-repeated-crossfit 26/26 + 80/80; support rows G44.
+- 2026-10-18: X31 (11hqi6) recorded item 30 (lmtp parity `exact` at main d063842c). Item 31 waits on X31's follow-up branch that moves lmtp to `reference`; paused under Eric's usage pause. Handoff: handoffs/X31.md.
