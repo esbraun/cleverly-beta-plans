@@ -2,7 +2,7 @@
 
 ## Rerun (current): the band and the increment on their own samples
 
-**Rerun commit: `32c41a084eb575503a50113de8df54d69108fb73`** on `claude/project-thread-hmaaex`
+**Rerun commit: `38ad7d052e5a477250bb629d1a7d27bb88a7f90b`** on `claude/project-thread-hmaaex`
 (cleverly-tmle). Take no commit on that branch until the artifact commit. The baseline is the
 first declared run: artifact commit `07092dd43980ea626c7fc435bd71e1ff9e8dcbfe`, run at
 `e1b27e0f`.
@@ -44,13 +44,15 @@ same `LOCALAPPDATA`; the old scratch can stay.
 ```powershell
 # 1. The rerun commit, in a clean LF clone
 git clone -c core.autocrlf=false -b claude/project-thread-hmaaex https://github.com/esbraun/cleverly-tmle C:\x46\repo2
+if ($LASTEXITCODE -ne 0) { throw "step failed" }
 cd C:\x46\repo2
-git rev-parse HEAD   # must print 32c41a084eb575503a50113de8df54d69108fb73
+git rev-parse HEAD   # must print 38ad7d052e5a477250bb629d1a7d27bb88a7f90b
 git status           # must be clean and up to date with origin
 
 # 2. The venv from uv.lock, re-pointed at this clone (the guard needs cleverly imported from this tree's src)
 $env:UV_PROJECT_ENVIRONMENT = "C:\x46\venv"
 uv sync --frozen --extra dev --python 3.13.16
+if ($LASTEXITCODE -ne 0) { throw "step failed" }
 
 # 3. The thread variables and the same persistent LOCALAPPDATA
 $env:OMP_NUM_THREADS = "1"
@@ -64,23 +66,29 @@ $py = "C:\x46\venv\Scripts\python.exe"
 
 # 4. Inherit the committed rows of every unchanged fit set (a few minutes)
 & $py -m tests.canonical.longitudinal_repeated_crossfit.inherit *> C:\x46\inherit-2.log
+if ($LASTEXITCODE -ne 0) { throw "step failed" }
+Get-Content C:\x46\inherit-2.log   # keep this log for the artifact commit: it prints the source sha256
 
 # 5. Fit the new parts, cheap first (about 1 h in all)
 foreach ($part in "band_m", "band_s", "band_c", "band_d", "increment_s", "primary") {
     & $py -m tests.canonical.longitudinal_repeated_crossfit.part --part $part --jobs 14 *> "C:\x46\part-2-$part.log"
+    if ($LASTEXITCODE -ne 0) { throw "step failed" }
 }
 
 # 6. The law-I band in three chunks (about 1 h each); a stop resumes from the finished replicates
 foreach ($first in 800, 1600, 2400) {
     & $py -m tests.canonical.longitudinal_repeated_crossfit.part --part band_i --first $first --jobs 14 *> "C:\x46\part-2-band_i-$first.log"
+    if ($LASTEXITCODE -ne 0) { throw "step failed" }
 }
 
 # 7. The declared run, into a fresh empty --output outside the repository. It fits nothing that steps 4 to 6 finished.
 if (Test-Path C:\x46\out-2) { throw "--output must be a new, empty directory" }
 & $py -m tests.canonical.longitudinal_repeated_crossfit.regenerate --jobs 14 --output C:\x46\out-2 *> C:\x46\declared-2.log
+if ($LASTEXITCODE -ne 0) { throw "step failed" }
 
 # 8. Everything outside the two redrawn families must equal the first run
 & $py -m tests.canonical.longitudinal_repeated_crossfit.inherit --check 07092dd43980ea626c7fc435bd71e1ff9e8dcbfe
+if ($LASTEXITCODE -ne 0) { throw "step failed" }
 ```
 
 **If it stops** (reboot, crash): repeat steps 2 and 3 only if the shell is new, keep the same
@@ -98,8 +106,9 @@ every red row by `RED_CELL_POLICY` beside `PASS_PROBABILITIES`.
 
 **After the run, in this order:**
 
-1. Commit the artifacts (`tests/canonical/longitudinal_repeated_crossfit/`), including
-   `manifest.json` and `run.log`. Check `git ls-files --eol` (LF).
+1. The declared run already copied the artifacts, `manifest.json` and `run.log` into
+   `tests/canonical/longitudinal_repeated_crossfit/`. Commit them only after step 8 prints
+   `identical`, and commit `inherit-2.log` with them (copy it into the plans repo). Check `git ls-files --eol` (LF).
 2. The two failing fast-tier tests (`repeat_stability` rows publish NaN population-sampling
    columns) now pass. Run the fast suite.
 3. Refresh `tests/canonical/clause-bindings.csv` for the subject `longitudinal-repeated-crossfit` if the
