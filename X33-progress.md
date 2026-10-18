@@ -74,3 +74,7 @@ Exact laws used:
 13. **Node bounds ship for the iterated mean first.** Bounded hazards need a new parametrisation of
     the hazard walk, and competing causes need their own treatment. Eric decides the scope on the
     thread card. Until then `node_bounds=` with `survival_model="hazard"` refuses with roadmap X78.
+
+## A/B replay (II-B6), 2026-10-17
+
+`replay --all --replicates 20 --jobs 3`, threads pinned to 1. Side A: main 1b7dfb7e (worktree, PYTHONPATH). Side B: branch 1722aa9a (worktree, PYTHONPATH). Both exit 0. `compare A B --rtol 0`: exit 0, "compare: equal" over 89 studies. The X33 defaults leave every registered study bit-identical.
