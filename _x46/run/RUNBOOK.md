@@ -26,7 +26,7 @@ inherited by the repeated cross-fit rerun"). The rerun fits the primary phase ag
 check that the environment reproduces `replicates.csv.gz`.
 
 Checked in the cloud container before the hand-off (no study fit): `inherit.py` on the real
-committed file wrote 54,000 checkpoints in 23 s. `generate_property_rows(only=<the eleven inherited
+committed file wrote 124,800 checkpoints in 23 s. `generate_property_rows(only=<the eleven inherited
 sets>)` then reused all of them and returned 880,800 rows, equal to the committed rows outside the
 two redrawn families in every column, derived controls included (exact comparison after a CSV
 round trip). Old code (`6235b741`) and the rerun commit also wrote equal rows on one machine for
