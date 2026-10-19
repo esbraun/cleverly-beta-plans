@@ -1,0 +1,14 @@
+source property-replicates.csv.gz sha256 6b7ea59dd3f6579e20fa83160e36e66293ea71c4502fad9b8b2d70774f91b78b
+run scratch: C:\x46\localappdata\cleverly\runs\longitudinal-repeated-crossfit\12b83944ae2f
+calibration_d: 24000 keys inherited
+calibration_i: 24000 keys inherited
+calibration_s: 24000 keys inherited
+calibration_c: 24000 keys inherited
+calibration_m: 24000 keys inherited
+rate_2000: 800 keys inherited
+rate_8000: 800 keys inherited
+rate_32000: 800 keys inherited
+ipsi_primary: 1600 keys inherited
+stability_d: 400 keys inherited
+stability_i: 400 keys inherited
+inherited 11 fit sets in 73 s

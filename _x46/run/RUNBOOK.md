@@ -1,6 +1,133 @@
 # X46 run procedure: `longitudinal-repeated-crossfit`
 
-## Local run (current): the 16-core Windows machine
+## Rerun (current): the band and the increment on their own samples
+
+**Rerun commit: `38ad7d052e5a477250bb629d1a7d27bb88a7f90b`** on `claude/project-thread-hmaaex`
+(cleverly-tmle). Take no commit on that branch until the artifact commit. The baseline is the
+first declared run: artifact commit `07092dd43980ea626c7fc435bd71e1ff9e8dcbfe`, run at
+`e1b27e0f`.
+
+**Why.** The first run read `simultaneous_coverage` and `repeat_increment` off the calibration
+fits, so they shared a (law, seed) sample stream with `interval_calibration`
+(`test_property_families_do_not_reuse_a_law_and_seed`). The rerun draws each gated family its own
+samples. `single_draw_reading` and `split_displacement` stay on the calibration fits, because
+they are reported without a verdict. The shared test now allows that.
+
+| fit set | law, n | replications | rule |
+| --- | --- | --- | --- |
+| `band_d` (LTMLE and SDR), `band_s`, `band_c`, `band_m` | D, S, C, M at 8,000 | 2,400 each | arm-pooled predictive rule: the five band arms and their controls pass jointly with probability 0.977 (0.948 at 2,000) |
+| `band_i` | I at 80,000 | 2,400 | same rule |
+| `increment_s` | S at 8,000, horizons 1 to 3 | 2,800 | the horizon-3 gate passes with probability 0.959 (0.925 at 2,400); its inflated-SE control has power 1.00 |
+
+The pilot is the committed rows of the first run (`tests/diagnostics/x46_sizing/rerun_pilot.csv`).
+Every other fit set is unchanged, so the rerun inherits its committed rows: `inherit.py`
+checkpoints them into the scratch (`tests/canonical/provenance-revisions.md`, "Property fit sets
+inherited by the repeated cross-fit rerun"). The rerun fits the primary phase again, which is the
+check that the environment reproduces `replicates.csv.gz`.
+
+Checked in the cloud container before the hand-off (no study fit): `inherit.py` on the real
+committed file wrote 124,800 checkpoints in 23 s. `generate_property_rows(only=<the eleven inherited
+sets>)` then reused all of them and returned 880,800 rows, equal to the committed rows outside the
+two redrawn families in every column, derived controls included (exact comparison after a CSV
+round trip). Old code (`6235b741`) and the rerun commit also wrote equal rows on one machine for
+the first replicates of each inherited fit set that was fitted (`provenance-revisions.md`).
+
+| item | value |
+| --- | --- |
+| cost | about 36 CPU-hours at the cloud per-core speed: `band_i` 29, the other `band_*` and `increment_s` 4.7, the primary phase 2. A full regeneration costs about 390 |
+| wall time | about 4 h at 14 workers (`band_i`: 2,400 fits at about 800 per hour is 3 h). The first run took 144,191 s, so this saves about 40 h |
+| memory | as the first run: one law-I fit peaks at about 825 MB. `inherit.py` reads 1.34M rows once (about 3 GB) |
+
+Run in PowerShell. The resume key holds `HEAD`, so the new commit starts a new scratch under the
+same `LOCALAPPDATA`; the old scratch can stay.
+
+```powershell
+# 1. The rerun commit, in a clean LF clone
+git clone -c core.autocrlf=false -b claude/project-thread-hmaaex https://github.com/esbraun/cleverly-tmle C:\x46\repo2
+if ($LASTEXITCODE -ne 0) { throw "step failed" }
+cd C:\x46\repo2
+git rev-parse HEAD   # must print 38ad7d052e5a477250bb629d1a7d27bb88a7f90b
+git status           # must be clean and up to date with origin
+
+# 2. The venv from uv.lock, re-pointed at this clone (the guard needs cleverly imported from this tree's src)
+$env:UV_PROJECT_ENVIRONMENT = "C:\x46\venv"
+uv sync --frozen --extra dev --python 3.13.16
+if ($LASTEXITCODE -ne 0) { throw "step failed" }
+
+# 3. The thread variables and the same persistent LOCALAPPDATA
+$env:OMP_NUM_THREADS = "1"
+$env:OPENBLAS_NUM_THREADS = "1"
+$env:MKL_NUM_THREADS = "1"
+$env:VECLIB_MAXIMUM_THREADS = "1"
+$env:NUMEXPR_NUM_THREADS = "1"
+New-Item -ItemType Directory -Force C:\x46\localappdata | Out-Null
+$env:LOCALAPPDATA = "C:\x46\localappdata"
+$py = "C:\x46\venv\Scripts\python.exe"
+
+# 4. Inherit the committed rows of every unchanged fit set (a few minutes)
+& $py -m tests.canonical.longitudinal_repeated_crossfit.inherit *> C:\x46\inherit-2.log
+if ($LASTEXITCODE -ne 0) { throw "step failed" }
+Get-Content C:\x46\inherit-2.log   # keep this log for the artifact commit: it prints the source sha256
+
+# 5. Fit the new parts, cheap first (about 1 h in all)
+foreach ($part in "band_m", "band_s", "band_c", "band_d", "increment_s", "primary") {
+    & $py -m tests.canonical.longitudinal_repeated_crossfit.part --part $part --jobs 14 *> "C:\x46\part-2-$part.log"
+    if ($LASTEXITCODE -ne 0) { throw "step failed" }
+}
+
+# 6. The law-I band in three chunks (about 1 h each); a stop resumes from the finished replicates
+foreach ($first in 800, 1600, 2400) {
+    & $py -m tests.canonical.longitudinal_repeated_crossfit.part --part band_i --first $first --jobs 14 *> "C:\x46\part-2-band_i-$first.log"
+    if ($LASTEXITCODE -ne 0) { throw "step failed" }
+}
+
+# 7. The declared run, into a fresh empty --output outside the repository. It fits nothing that steps 4 to 6 finished.
+if (Test-Path C:\x46\out-2) { throw "--output must be a new, empty directory" }
+& $py -m tests.canonical.longitudinal_repeated_crossfit.regenerate --jobs 14 --output C:\x46\out-2 *> C:\x46\declared-2.log
+if ($LASTEXITCODE -ne 0) { throw "step failed" }
+
+# 8. Everything outside the two redrawn families must equal the first run
+& $py -m tests.canonical.longitudinal_repeated_crossfit.inherit --check 07092dd43980ea626c7fc435bd71e1ff9e8dcbfe
+if ($LASTEXITCODE -ne 0) { throw "step failed" }
+
+# 8b. Only if step 8 reports "replicates.csv.gz differs" and nothing else: the primary phase was
+# refit under src that main merges changed between e1b27e0f and 38ad7d05, so its floats move in
+# the last bits. Compare at rtol 1e-12 / atol 1e-14, exact on keys, discrete columns, verdicts
+# and every inherited property row. Run from the plans checkout, against the study clone.
+& $py -I <plans>\_x46\run\compare_primary.py C:\x46\repo2 07092dd43980ea626c7fc435bd71e1ff9e8dcbfe *> C:\x46\check-3.log
+if ($LASTEXITCODE -ne 0) { throw "step failed" }
+```
+
+**If it stops** (reboot, crash): repeat steps 2 and 3 only if the shell is new, keep the same
+`LOCALAPPDATA`, venv and commit, and run the failed step again (step 7 with a new empty
+`--output`, `C:\x46\out-3`). A stale `_lock` of a dead run in the scratch directory must be
+deleted first. A different key means a different commit or library version: stop and fix the
+environment. Never re-run under a new key; step 4 would have to repeat.
+
+**Before reading any verdict:** read `C:\x46\declared-2.log` and `run.log`. They must show
+`reusing N checkpointed replicates` for each inherited fit set (24,000 for the five
+`calibration_*` sets, 800 for `rate_*`, 1,600 for `ipsi_primary`, 400 for `stability_*`) and for
+each part of steps 5 and 6. Step 8 must print `identical to 07092dd4... outside (...)`, or step 8b must print `PASS`.
+The 2026-10-19 run at 38ad7d05 needed 8b (max |delta| 1.8e-15 in `replicates.csv.gz`).
+A step 8b `FAIL` means the environment is not the first run's: stop and report. Then read
+every red row by `RED_CELL_POLICY` beside `PASS_PROBABILITIES`.
+
+**After the run, in this order:**
+
+1. The declared run already copied the artifacts, `manifest.json` and `run.log` into
+   `tests/canonical/longitudinal_repeated_crossfit/`. Commit them only after step 8 prints
+   `identical` or step 8b prints `PASS`, and commit `inherit-2.log`, `check-2.log` and `check-3.log` with them (copy it into the plans repo). Check `git ls-files --eol` (LF).
+2. The two failing fast-tier tests (`repeat_stability` rows publish NaN population-sampling
+   columns) now pass. Run the fast suite.
+3. Refresh `tests/canonical/clause-bindings.csv` for the subject `longitudinal-repeated-crossfit` if the
+   `property-differential` job reports an unbound or moved pair
+   (`python -m tests.canonical.property_differential --bindings <dir> --subjects longitudinal-repeated-crossfit`, then `--write <dir>`).
+4. Update the study page `docs/technical-reference/method-evidence/repeated-cross-fitted-longitudinal.md`
+   (the band rows now read 2,400 replications, the increment rows 2,800; the sample streams are
+   separate), then `python -m tests.prose --update` and `nox -s docs`.
+5. Push, and tell the parent which red rows remain.
+
+## Local run (first declared run, done): the 16-core Windows machine
 
 **Declaration commit: `e1b27e0f572921e7749604db0566d55d8179744d`** on
 `claude/project-thread-hmaaex` (24,000 calibration replications, RM39b2 property contract).
