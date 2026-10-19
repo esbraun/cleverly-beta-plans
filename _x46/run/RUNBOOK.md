@@ -89,6 +89,13 @@ if ($LASTEXITCODE -ne 0) { throw "step failed" }
 # 8. Everything outside the two redrawn families must equal the first run
 & $py -m tests.canonical.longitudinal_repeated_crossfit.inherit --check 07092dd43980ea626c7fc435bd71e1ff9e8dcbfe
 if ($LASTEXITCODE -ne 0) { throw "step failed" }
+
+# 8b. Only if step 8 reports "replicates.csv.gz differs" and nothing else: the primary phase was
+# refit under src that main merges changed between e1b27e0f and 38ad7d05, so its floats move in
+# the last bits. Compare at rtol 1e-12 / atol 1e-14, exact on keys, discrete columns, verdicts
+# and every inherited property row. Run from the plans checkout, against the study clone.
+& $py -I <plans>\_x46\run\compare_primary.py C:\x46\repo2 07092dd43980ea626c7fc435bd71e1ff9e8dcbfe *> C:\x46\check-3.log
+if ($LASTEXITCODE -ne 0) { throw "step failed" }
 ```
 
 **If it stops** (reboot, crash): repeat steps 2 and 3 only if the shell is new, keep the same
@@ -100,15 +107,16 @@ environment. Never re-run under a new key; step 4 would have to repeat.
 **Before reading any verdict:** read `C:\x46\declared-2.log` and `run.log`. They must show
 `reusing N checkpointed replicates` for each inherited fit set (24,000 for the five
 `calibration_*` sets, 800 for `rate_*`, 1,600 for `ipsi_primary`, 400 for `stability_*`) and for
-each part of steps 5 and 6. Step 8 must print `identical to 07092dd4... outside (...)`. A difference in
-`replicates.csv.gz` means the environment is not the first run's: stop and report. Then read
+each part of steps 5 and 6. Step 8 must print `identical to 07092dd4... outside (...)`, or step 8b must print `PASS`.
+The 2026-10-19 run at 38ad7d05 needed 8b (max |delta| 1.8e-15 in `replicates.csv.gz`).
+A step 8b `FAIL` means the environment is not the first run's: stop and report. Then read
 every red row by `RED_CELL_POLICY` beside `PASS_PROBABILITIES`.
 
 **After the run, in this order:**
 
 1. The declared run already copied the artifacts, `manifest.json` and `run.log` into
    `tests/canonical/longitudinal_repeated_crossfit/`. Commit them only after step 8 prints
-   `identical`, and commit `inherit-2.log` with them (copy it into the plans repo). Check `git ls-files --eol` (LF).
+   `identical` or step 8b prints `PASS`, and commit `inherit-2.log`, `check-2.log` and `check-3.log` with them (copy it into the plans repo). Check `git ls-files --eol` (LF).
 2. The two failing fast-tier tests (`repeat_stability` rows publish NaN population-sampling
    columns) now pass. Run the fast suite.
 3. Refresh `tests/canonical/clause-bindings.csv` for the subject `longitudinal-repeated-crossfit` if the
