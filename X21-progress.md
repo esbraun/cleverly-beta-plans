@@ -1,0 +1,121 @@
+# X21 progress
+
+## 2026-10-21 — A1: re-read after X33 (main `01d85381`)
+
+Read every site the plan cites (sections 1-4, the A1 list, the 2.7 grep) at `01d85381`. No code
+changed. The plan became rev 3.7 (`X21-plan.md`; rev 3.6 saved as `_x21_plan_rev36.md`). The
+"Rev3.7: drift after X33" table records each design change (A1-A21). No check ran; the cloud has
+no `Rscript`.
+
+### File:line map at `01d85381`
+
+Paths under `src/cleverly/` unless stated.
+
+| site | file:line | change since `d7727727` |
+| --- | --- | --- |
+| `InferenceStatus` | `_inference_status.py:56-67` | members now end with `constant_node_plugin`, `stack_failure_plugin` |
+| `StatusRecord` | `_inference_status.py:137-219` | new fields `alternative`, `code` (default `INFERENCE_GAP`), `interval` (`shown`/`withheld`, default withheld), `shown_reason` |
+| `STATUS_RECORDS` (was `NON_INFERENTIAL`) | `_inference_status.py:226-523` | renamed; `estimated_weight_plugin` at 295-330 is `shown`, reason lists DRTMLE, sequential baselines, per-arm CTMLE, `StructuralNestedMean` |
+| `supplies_inference`, `precedent_status` | `_inference_status.py:552, 618` | two-tier precedence (withheld beats shown, then table order) |
+| `PARAMETER_STATUSES` | `_inference_status.py` | new: per-parameter `constant_node`, `stack_failure` |
+| registry test `PRECEDENCE`, `SHOWN` | `tests/unit/test_inference_status_registry.py:40-50, 54` | `SHOWN = ("estimated_weight_plugin", "few_cluster_plugin")`; withheld reasons need "no confidence interval, no p-value and no standard error" and "plugin_std_error and plugin_interval"; reason "{id} in docs/roadmap.md"; note "{id} in the roadmap"; heading `^#{2,4} X36\. ` |
+| `Kind`, `Support`, `SupportKey` | `_support.py:80, 86, 248` | new (RM42b) |
+| `_ARM_FAMILIES`, `_point_families`, `point_key` (options 541-552) | `_support.py:~430, 456, 475` | new; engine from `_assessment_method`; regime family P6 when any `Stochastic`, else P5 |
+| `SupportRow`, `classify_key`, `support_for`, `classify_point_fit` | `_support.py:768, 892, 961, 1274` | new |
+| `default_options`, `point_row`, D rows | `_support_rows.py:49, 80, 805-970` | `default_options` covers tmle, drtmle, ctmle only |
+| pending-comparator limit precedent | `_support_rows.py:2544, 2717, 3082` | new |
+| `EXEMPT_STUDIES`, `OPTION_ALLOWLIST`, `FAMILY_THEORY` | `_support_rows.py:3187, 3205, 3244` | new |
+| `point_option_conditions` | `estimators/_option_support.py` | new; `treatment_adjustment=` adds an X76 group-A condition |
+| `RefusalReason`, `Refusal` | `_refusal.py` | new (RM42a) |
+| `CapabilityError` | `exceptions.py:143` | needs `reason=` |
+| `missing_data_route`, `composite_bounds`, `composite_mechanism`, `_message` | `estimators/composite.py:117, 223, 253, 463` | moved |
+| `missing_treatment_refusal` | `estimators/composite.py:484` | tuple at 538; known branch 546-547 (`KNOWN_TREATMENT_DELTA_REFUSAL`); `cross_fit` branch 557-578 names F21 (drtmle) and X53 (tmle), `IMPLEMENTATION_GAP` |
+| `missing_treatment_design_refusal` | `estimators/composite.py:636` | raises the shipped known-treatment refusal |
+| `KNOWN_TREATMENT_DELTA_REFUSAL`, `KNOWN_SCREEN_REFUSAL` | `data/known_mechanism.py:105` | new, `INVALID_DECLARATION` |
+| `TMLE._assessment_method`, `_inference_status`, `__init__` | `estimators/tmle.py:853, 855, 980-1032` | new keywords `outcome_by_arm`, `ratio`, `stopping`, `step_bound`, `step_search`, `iterate` |
+| `_preflight_fit_configuration` | `estimators/tmle.py:1687` | order: vector, known compositions, missing-treatment gate, learned rule, policies, incremental, `_resolve_estimands_for_data`; `droppable` about 1771-1781 |
+| `_fit_single` | `estimators/tmle.py:1966` | classifies support at 1993 |
+| `_resolve_estimands_for_data` | `estimators/tmle.py:2252` | now applies natural-course and arm-indexed contracts and `point_option_conditions` |
+| `_refuse_cross_fitted_missing_off_contract`, `_outcome_scale_refusal` | `estimators/tmle.py:2383, 2424` | moved |
+| `_on_arm_indexed_stacked_surface`, `_resolve_arm_indexed_missing_contract` | `estimators/tmle.py:2482, 2496` | new; TMLE-specific notes |
+| `_admits_natural_course_with_missing`, `_resolve_natural_course_contract` | `estimators/tmle.py:2681, 2683` | new |
+| `_preflight_arm_indexed_folds`, `_preflight_training_support` | `estimators/tmle.py:2880, 3177` | new / moved |
+| `_axis`, `_reference_arm`, `_nuisances` | `estimators/tmle.py:3450, 3604, 3948` | moved |
+| `_is_natural_course`, `_is_joint_natural_course` | `estimators/tmle.py:320, 345` | moved |
+| `drtmle_axis_refusal`, `DRTMLE`, `_assessment_method`, `__init__`, `_inference_status` | `estimators/drtmle.py:291, 325, 565, 567, 598` | moved |
+| `_validate_drtmle_settings`, `_nuisances`, `_resolve_estimands_for_data`, `_check_drtmle` | `estimators/drtmle.py:708, 805, 1148, 1169` | DRTMLE overrides estimand resolution |
+| DRTMLE cross-fitted missing refusal | `estimators/drtmle.py:1238-1246` | names F21 |
+| `UnfittedPropensity` | `estimators/_nuisance.py:300` | raises `ValueError` |
+| `NuisanceEstimates`, `missingness_at_realised_arm` | `estimators/_nuisance.py:463, 661` | moved |
+| `cross_fit_companion`, `ConstantFit` | `estimators/_nuisance.py:895, 1061` | new `constant_folds` branch |
+| `fit_nuisances` | `estimators/_nuisance.py:1723` | moved |
+| `fit_reduced` (partial refusal 580-585), `reduced_designs`, `_reduced_column`, `_stratified_column`, `_pooled_column` | `estimators/reduced.py:425, 800, 832, 901, 965` | moved |
+| `solve_bounded_mechanism`, `solve_armwise_bounded_mechanism` | `fluctuation/mechanism.py:645, 815` | the binary solver takes `carry=` |
+| `stratify_columns` | `fluctuation/submodel.py:1554` | moved file |
+| observation tilt bound | `estimators/targeting.py:2879-2898` | moved |
+| `stamp_inference`, `std_error`, `plugin_std_error`, `ci`, `plugin_interval`, `pvalue`, `make_estimate` | `inference/influence.py:458, 844, 857, 878, 891, 905, 1184` | moved |
+| `BASELINE_POINT_REFUSAL`, `SDR_POINT_REFUSAL` | `methods.py:110, ~117` | alternatives name tmle, drtmle, collaborative_tmle |
+| `MethodAvailability` | `methods.py:258` | moved here |
+| `Targeting` | `methods.py:473` | fields to `node_bounds` |
+| `SHORTCUTS` | `methods.py:781` | group shortcuts only |
+| `_LONGITUDINAL_POINT_ONLY` | `methods.py:~845` | new |
+| `TMLEMethod` | `methods.py:917` | `_ratio_refusal`, `_density_bins_refusal` 965-1005; `estimator_kwargs` 1057; point path refuses `ratio_trim`, `node_bounds`, `hazard_pooling`, `survival_model`, `isotonic` |
+| `DRTMLEMethod`, `IPWMethod` | `methods.py:1383, 1737` | moved |
+| treatment restriction | `study.py:3208-3211` | moved |
+| `_variant_roadmap` | `study.py:3350` | new |
+| `available_methods` doctest, body | `study.py:4084-4085, 4095` | fixed tuple about 4183-4217 |
+| constructor map, dispatch | `study.py:4533-4542, 4575-4580` | moved |
+| point capability default tuple, `corrections` | `assessment.py:335-340, 390` | moved |
+| `RESTRICTION_TEMPLATE`, `drtmle_restriction_line` | `data/treatment_covariates.py:43, 74`; read at `base.py:1572-1576` | template claims double robustness |
+| stale weighting text | `data/weighting.py:122-130, 655-670` | says the interval is withheld |
+| `MEAN_GROUP_ESTIMANDS` | `base.py:119` | moved |
+| `Rule`, `Stochastic`, `refuse_regime_densities`, `RegimeSet`, `evaluate`, `is_static` | `interventions/base.py:267 (rule_kind 311), 351 (density_kind 396), 755, 833, 883, 1011` | moved |
+| learned-rule method lookup | `interventions/learned.py:386-388` | `{...}[method]` |
+| regime targets; `all_names`, `default_names`, `resolve_estimands` | `targets/builtin.py:763-776`; `targets/__init__.py:91, 104, 214` | moved |
+| natural-course readers | `targets/population_intervention.py:66, 106, 122` | moved from `assessment.py` |
+| E-value | `sensitivity/evalue.py:409, 508` | moved |
+| score check | `validation/score.py:742-758` | moved |
+| `PhaseResult`, `fit_replicates` | `tests/studies/evidence/replication.py:96, 452` | new (RM39) |
+| `pending_reference` | `tests/studies/evidence/registry.py:192` | new; `comparison` required with it |
+| `study_stage` | `tests/canonical/study_harness.R:88` | new |
+| drtmle runner | `tests/canonical/drtmle/run_drtmle.R` | pattern for the follow-up |
+| `BIAS_GATED`, `ENDPOINT_GATED`, `DIAGNOSTIC` | `tests/unit/test_method_evidence.py:1370, 1422, 1528` | `root_n_rate` is endpoint-gated |
+| `KINDS`, `_kind` | `tests/unit/_capability_sweep_support.py:879, 856` | moved |
+| roadmap BP row, X21 section | `docs/roadmap.md:129, 611-627` | |
+| F21 | `docs/roadmap.md:2207-2224` | DRTMLE only |
+| X53 (c), X55, X61, X76 | `docs/roadmap.md:1234, 1270, 1356, 1586` | X53 (c) holds the TMLE cross-fitted missing treatment |
+| hard-stop review F21 rows | `docs/hard-stop-review.md:110-116` | |
+| status table | `docs/technical-reference/inference.md:112+` (rows 125-130) | columns: status, declared by, accessors, label, reopen |
+| pending comparator rules | `docs/development/method-benchmarking.md:274-277, 496-513` | |
+
+### 2.7 grep dispositions (`_assessment_method`, `== "drtmle"`, `isinstance(.*DRTMLE`)
+
+| hit | what it does | AdaptiveIPTW disposition |
+| --- | --- | --- |
+| `interventions/learned.py:386-388` | `{...}[method]` lookup | `KeyError` risk. `_check_iptw` runs first in the overridden preflight, so R2b refuses `learned_rule=` before it (A14) |
+| `tmle.py:1288` | `collaborative` flag | not reached (`False`) |
+| `tmle.py:1852-1856` | CTMLE vector refusal | not reached; R1 refuses first |
+| `tmle.py:1916` | CTMLE known refusal | not reached |
+| `tmle.py:2085` | `fitted_method=self._assessment_method` | records `"adaptive_iptw"`; readers below |
+| `tmle.py:2403` | cross-fitted missing off-contract, TMLE only | not reached (`!= "tmle"`); AdaptiveIPTW does not call it (2.2) |
+| `tmle.py:2493` | arm-indexed surface excludes drtmle | not reached: AdaptiveIPTW overrides `_resolve_estimands_for_data` (A13) |
+| `tmle.py:2532` | CTMLE refusal | not reached |
+| `tmle.py:2681` | natural-course contract admitted for tmle only | not reached (override) |
+| `tmle.py:2748-2751` | DRTMLE `guard=()` remedy | not reached |
+| `tmle.py:2874` | arm-indexed fold preflight, tmle only | not reached; `_check_iptw` adds its own per-key training-support check (A15) |
+| `tmle.py:3224` | training-support subject names | would print "cross-fitted TMLE"; the override passes its own subject "cross-fitted AdaptiveIPTW" |
+| `tmle.py:3586` | in-sample remedy, tmle only | not reached |
+| `composite.py:162` | `declared` known mechanism for drtmle | not reached: AdaptiveIPTW never calls `missing_data_route` (2.2) |
+| `composite.py:513` | method read for the gate | the tuple member and exemption (A6) |
+| `sensitivity/positivity.py:1478, 1512` | DRTMLE solved corrections | `False` for adaptive_iptw; `truncation_curve` is refused first (2.7) |
+| `sensitivity/omitted_variable.py:324, 518` | DRTMLE bound refusal | the omitted-variable surfaces are refused first (X65) |
+| `sensitivity/_simulated_confounding_fixed.py:58` | `.get(method, "X66")` | names X66, which the 2.7 refusal names too |
+
+Route records (finding 16): the scalar natural-course record `"missing_outcome"` and the joint
+`"composite"` record reach `is_natural_course_fit`, `natural_course_names` and
+`reads_natural_course_mean` in `targets/population_intervention.py` (moved from `assessment.py`).
+B2 confirms each reader with a fit.
+
+### Open for the orchestrator
+
+Q26-Q31 in plan section 5.
