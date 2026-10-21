@@ -172,3 +172,19 @@ One longitudinal stability trial per law timed in the cloud before the run (resu
 - No estimator code changes. The positive rule, boundary, trial counts and sample seeds stay.
 - `ltmle_repeated`, `sdr_repeated`, `ipsi_repeated` have no `repeat_stability` family (checked
   by grep for `paired_spread_ratio_interval` and `MAX_REPEAT_SPREAD_RATIO`).
+
+## 5. Plan review remediation (X79-plan-review.md, all 11 findings accepted)
+
+| finding | change to the plan |
+| --- | --- |
+| 1 | Stability fits use the per-trial base seed, not `random_state = 0`; the exact null still holds (seeds by `SeedSequence`, deterministic learners). Longitudinal reads `repeats[1]` without refit. |
+| 2 | `PASS_PROBABILITIES["repeat_stability/<label>__second_draw_control"] = 0.99`, computed in `declaration()` as an analytic row (`repeat_stability control`). Joint bound for the five controls >= 0.95; rule 11 states the stability family's joint probability. |
+| 3 | Per-trial refusal in both studies when draw 1's fold assignment equals draw 0's. Point refit at `seeds()[1]` checked against `repeats[1].psi["ate"]`. |
+| 4 | Control rows publish both endpoints; rule 7 adds: a control with L > 1 is a seed or exchangeability defect suspect, reported, not gated. |
+| 5 | Longitudinal `_stability_rule` uses `group="label"` with `PROPERTY_GROUPS["repeat_stability"]` (three cells per label); point rule `group="family"`. Update `docs/development/method-benchmarking.md` line for `repeat_stability`. |
+| 6 | Longitudinal: three clauses. Positive ratio clause (cells three_repeats, one_repeat), control ratio clause (second_draw_control), share clause on all three rows (one_repeat at mean, SE at max). |
+| 7 | New shared judge `upper_at_or_above_judge` in `property_failures.py`, unit witness; fix `spread_ratio_clause` `side` docstring (direction of the fills). |
+| 8 | Also update: point docstrings and `CONFIGURATION` seed streams; `test_repeated_crossfit.py:335` test name; longitudinal docstring table; `document.py` boundary direction for the control; `test_method_evidence.py` stability block grouped by label; `claims.py` unchanged (same margin). |
+| 9 | `inherit.py`: `FITTED` adds `stability_d`, `stability_i`; `--check` compares `three_repeats` and `one_repeat` (old name `one_repeat_control` mapped) at rtol 1e-12, atol 1e-14 with identical verdicts, excludes only `second_draw_control`. New X79 section in `provenance-revisions.md`. |
+| 10 | Point study: full declared rerun, no reuse. Declared drift reading: discrete columns and verdicts exact, floats within 1e-9, maximum reported, beyond 1e-9 a defect suspect. Positive stability rows compared as in 9. Check the targeted-composite test on the plain manifest. |
+| 11 | Empirical design-test check dropped. |
