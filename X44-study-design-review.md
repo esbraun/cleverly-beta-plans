@@ -438,3 +438,225 @@ Verdict: **ready to run.**
 
 - State on the page that the N rate claim rests on the large-n probe of this law.
 - State on the page the order-2 SP check fit and the 11% conservative SE, as in item 3.
+
+## Comparator design review (row 43b)
+
+Reviewer: pre-run study-design review subagent (Opus). Branch `claude/project-thread-g6jdeq` at
+`cc7ee736` (origin/main merged, tree clean, branch pushed). Inputs: `X44-comparator-plan.md`,
+`git diff origin/main...HEAD`, the smoke and pilot outputs in `/home/claude/x44smoke` and
+`/home/claude/x44pilot`, the image `cleverly-econml-parity` (4d92e31abdde). Probes and logs are
+in `/home/claude/r43b/`:
+
+| probe | what it does | log |
+| --- | --- | --- |
+| `pilot_check.py` | re-reads the 1,500-replicate `k` pilot: point gaps, SE ratios, discordant pairs; recomputes the coverage-leg pass chance in the normal form (the unit test) and in the percentile-bootstrap form (the gate) | stdout, quoted below |
+| `gaps.py` | recomputes every Markov gap and every history-state limit | stdout |
+| `mem.py` | runner memory at full scale from the 10-replicate smoke samples | stdout |
+| `clone/` + `e2e.log` | a shared clone at `cc7ee736` with the declaration flip (`STUDY = COMPARATOR_STUDY`) and `PRIMARY_REPLICATES = 3`; the real driver ran end to end (`--skip-properties --jobs 3 --reference-jobs 3`, container phase included) and wrote 12 artefacts and a manifest | `e2e.log`, `e2e_tests.log` |
+| docker `inspect` of `econml.panel.dml._dml` in the image | reads DynamicDML's `fit` and final stage | quoted below |
+
+The fast tests at `cc7ee736` pass: the comparator, runner, parity, provenance and pending tests
+(195 passed) and `test_method_evidence.py -k structural` (59 passed, 11 skipped). On the mini
+run's registered artefacts, `test_method_evidence.py -k structural` reads 11 failed, 49 passed,
+10 skipped (`e2e_tests.log`). One failure needs a change before the run (BLOCKER-1). One needs a
+framework entry (MINOR-6). The other nine are the evidence page, which the plan already updates
+after the run (table below).
+
+Counts: **1 BLOCKER, 3 MAJOR, 6 MINOR.**
+
+Verdict: **fix first.** The science is right. Each paired cell compares one estimand by one
+estimating equation on the same rows, folds and nuisance design. R = 1,600 is the correct output
+of the predictive rule, and the Markov limits are correct. Four things must land in the
+declaration commit before the run: the comparator pin in the manifest, an exactness table for
+the paired cells, the comparator reading, and the test and constant edits that the flip needs.
+None of them changes a law, a margin, a cell or R.
+
+### Answers to the eight points
+
+| point | judgement | evidence |
+| --- | --- | --- |
+| 1. same estimand, folds, nuisances | yes | `test_the_history_state_returns_every_paired_truth`: the full-history DynamicDML limit equals every paired truth (worst 1.8e-15, `gaps.py`). `FoldMismatch` stops the run if the sample's folds differ from `result.folds`; `_paired_replicate` and `_replicate` both fit with `random_state=0`. Pilot points agree to at most 2.4e-14 (not 6e-15; MINOR-1). DynamicDML's source in the image confirms the structure that `dynamic_dml_limit` models: `model_y[t]` and `model_t[j][t]` (j >= t) on the period-t state, backward final stage, heterogeneity from the first-period `X` only. What the comparison measures: the similarity and RMSE legs are exact by construction (difference 0, ratio 1). Only the coverage and calibration legs carry information, and they compare two SE formulas. That is a sound parity claim, but the paired legs cannot see a point disagreement below about 0.15 SD (MAJOR-1) |
+| 2. R sizing and 1,000 -> 1,600 | correct and consistent with the rules | `pilot_check.py` reproduces the pinned counts (r12: 8 discordant, all subject-side; r21: 15, all reference-side) and the rule: P(r21 leg) = 0.889, 0.924, 0.945, 0.958 at R = 1,000, 1,200, 1,400, 1,600. The percentile-bootstrap form the gate uses gives the same values to 3 decimals at R <= 1,600. Every other leg passes with chance near 1: points are identical, binary and continuous SEs differ by the factor sqrt((n-1)/n), and the calibration excess is at most about 0.031 (r21: (1.031 - 1) r) against a margin of 0.05; the pilot reads -0.025 (r12) and -0.021 (r21). Raising the subject's count is sound. Every primary gate is equivalence-shaped and gets easier with R (`Margins`). Seeds are spawned per `(owner, replicate)`, so replicates 0 to 999 redraw the committed samples. The largest committed bias-margin use is 0.68 (`s2` blip A2). The rule forbids adding replications to cross a bound after a verdict; no comparator verdict exists yet, and every subject row passed at 1,000. The family floor reads only the paired legs; the subject and econml truth rows add a factor near 1 |
+| 3. exclusions | justified; two reasons need rewording | `l`, `h`, `p` (paired): DynamicDML's `fit` docstring says only first-period `X` enters the heterogeneity, so a blip on `S_2` or `A_1` cannot be stated. `s2c`: `groups` must index units with exactly `n_periods` rows, so a cluster cannot be a group. `s2w`: `fit` accepts `sample_weight` and ignores it with a `UserWarning` (`_dml.py`, econml 0.17.0); the record says "takes no weights" (MINOR-2). `n`: the stated mechanism is not shown; the exclusion stands because a booster cannot give exact points (MINOR-2) |
+| 4. Markov variant | descriptive is right; limits correct | Gating it would test EconML's state choice on laws built to break it. `gaps.py` reproduces every gap of the plan table. The 10-replicate smoke means sit on the limits (`p` blip A1 2.070 vs 2.070, `m` blip A2 1.185 vs 1.188, `h` r10 1.618 vs 1.637). The nonzero-gap witness test exists. The saturating orders are right: order 3 saturates three binary state columns; order 4 saturates `K`'s four columns, and the product of the two exclusive indicators is a zero column that `lstsq` absorbs. `h` passes `W` twice (in `X` and in the state); that duplicates a column and does not change the span |
+| 5. framework risk | none found for other studies | Every new branch reads `reference_scenarios`, which defaults to empty. `reported()` then returns `scenarios`, and `paired_cells()` returns every declared cell, so `expand`, `equivalence`, `paired_accounting` and the `failure_rate` denominator are unchanged. `induced` and the schema check run only with a subset. The manifest key appears only with a subset, and `test_method_evidence` asserts its absence elsewhere. The `induced` message now iterates `out["group_id"]`, which equals the old list when nothing is filtered. One test fixture is fragile under a subset (MINOR-3) |
+| 6. expected verdicts written down | no | The expectations live only in the uncommitted plan. "k r12 may read superior" understates it: P(superior) = 0.87 at R = 1,600 (`pilot_check.py`). No route is declared for a red `k` r21 row (chance 0.042) or for the Markov table (MAJOR-3) |
+| 7. provenance | holds | The base is pinned by digest; the local tag `mirror.gcr.io/library/python@sha256:a1165e27...` is the same content address, so the mirror cannot change it. The secret mount enters no layer, and the hashed `requirements.txt` fixes every installed file. `parity_fixture.json` records `dockerfile_sha256` c0d26c98..., which equals the tree, and was regenerated in the container after the Dockerfile edit (55a3282c). The end-to-end mini run wrote `reference_sha256` for the Dockerfile, `run_study.py`, `requirements.txt` and `generate_parity_fixture.py` at the tree's bytes, so the gated hashes are valid if the run starts from a clean tree at the declaration commit. `RUN --mount` needs BuildKit, the default on Docker 23+ and Docker Desktop. All changed files are LF (`git ls-files --eol`). The manifest's `generated_with.reference` records no comparator version, and a fast-tier test requires one (BLOCKER-1) |
+| 8. red or misleading rows | four gaps | BLOCKER-1 (no comparator pin: a red fast tier that only a re-run fixes), MAJOR-1 (no exactness gate), MAJOR-3 (an unexplained "superior"), MAJOR-2 (two fast-tier tests break at the flip) |
+
+### BLOCKER
+
+**BLOCKER-1. The run's manifest would carry no comparator pin, and only a re-run can add one.**
+`TestTheMethodEvidenceGrid::test_the_canonical_implementation_cell_names_the_registered_reference`
+requires at least one `*_version` or `*_commit` key in `generated_with.reference`. The driver
+fills that block from the study module's `REFERENCE_METADATA` (`regenerate.py` line 1531,
+`manifest.py` line 154). The study module defines none, so the mini run's manifest reads
+`"reference": {"implementation": "econml"}`, and the test fails with "manifest records no
+comparator pin to check the cell against". The manifest is written by the run, so a later fix
+needs a new run. Fix, before the run: add
+
+```python
+REFERENCE_METADATA = {
+    "econml_version": "0.17.0",
+    "python_base_image": "python:3.13-slim-bookworm@sha256:a1165e272e578941b84abc79e4ab38a0305cd12803a5c4247979ac7655f4d641",
+    "requirements_sha256": "<sha256 of tests/canonical/econml_dynamic_dml/requirements.txt>",
+}
+```
+
+to `canonical_structural_nested_mean.py`, read the version and the digest from the Dockerfile
+and the requirements file in a unit test so that they cannot drift, and name "EconML 0.17.0" in
+the grid's canonical-implementation cell after the run. Follow the `lmtp` studies
+(`canonical_categorical_ltmle.py` line 66) for the form.
+
+### MAJOR
+
+**MAJOR-1. No exactness table: the central parity claim is not computed from the artefacts.**
+The paired variant exists to show that `StructuralNestedMean` solves DynamicDML's estimating
+equation. Points agree to 2.4e-14 in the pilot and 3.8e-14 in the mini run. The paired legs
+cannot see that: similarity passes any difference inside 0.15 pooled SD, and the RMSE leg any
+ratio up to 1.10. A regression that moved every paired point by 0.01 SD would still publish
+"equivalent". `mtp-boundaries` and `mtp-pricing` have the instrument for this case:
+`exactness.csv` from `extra_artifacts`, gated by `scientific_failures`, and accounted by
+`account_failures` (`tests/studies/canonical_mtp_boundaries.py`). Adding it later needs a new
+artefact in the manifest, and that needs a re-run. Fix, before the run:
+
+1. Add `extra_artifacts(rows)` that writes `exactness.csv`: one row per paired cell, with
+   `paired_replicates`, `max_estimate_gap`, `mean_se_ratio`, `min_se_ratio`, `max_se_ratio`,
+   `gate` and `passed` (`max_estimate_gap < 1e-9`). Gate the estimate only. The SE differs by
+   design: by the factor sqrt((n-1)/n) on scalar nodes and through the transposed blocks on `k`.
+   Do not reuse `mtp_study_tools.exactness_table`, which gates the SE gap too.
+2. Add `scientific_failures(artifacts)`, which returns the rows whose `passed` is false.
+3. Extend `account_failures` with the missing paired fits
+   (`evidence_failures.missing_fits(failures.loc[failures["scenario"].isin(COMPARATOR_PAIRED)], STUDY)`),
+   as `mtp_boundaries` does.
+4. Add `"exactness.csv"` to `COMPARATOR_STUDY.extra_artifacts`.
+5. Add a unit test with a deliberate mutation: one paired estimate moved by 1e-6 turns its row
+   red, and one SE scaled by 1.03 leaves it green.
+
+**MAJOR-2. The declaration flip breaks two fast-tier tests and leaves stale constants.** I applied
+the plan's step 1 in a scratch copy and ran the design, comparator, runner and provenance tests.
+Two fail:
+
+- `test_structural_nested_mean_design.py::test_the_declared_numbers` asserts
+  `record.reference is None`, `pending_reference == "econml"` and a `pending_reason`.
+- `test_structural_nested_mean_comparator.py::TestRegistry::test_a_reference_subset_needs_a_reference_and_declared_cells`
+  builds its first case from `study.STUDY`. After the flip that record already has
+  `reference="econml"`, so no `ValueError` is raised.
+
+Plan step 1 also cannot be applied literally. `PRIMARY_REPLICATES = COMPARATOR_REPLICATES` at
+line 111 names a constant defined at line 598, so the module raises `NameError`. And
+`COMPARATOR_STUDY` copies `STUDY.replicates` when it is built, so it must be built after the new
+count is set. Fix, in the declaration commit:
+
+1. Set `PRIMARY_REPLICATES = 1_600` at line 111, and keep `COMPARATOR_REPLICATES` as the rule's
+   output. Add `assert COMPARATOR_REPLICATES == PRIMARY_REPLICATES` in a test, so the two cannot
+   drift.
+2. Put `STUDY = COMPARATOR_STUDY` after the `COMPARATOR_STUDY` definition. Keep the pending
+   record under a name (for example `PENDING_STUDY`) for the registry test.
+3. Update `test_the_declared_numbers` to the registered state (`reference == "econml"`,
+   `pending_reference is None`, `reference_scenarios == REFERENCE_SCENARIOS`).
+4. Build the registry test's "needs a reference" case from `PENDING_STUDY`, or set
+   `reference=None` explicitly.
+5. Set `BUDGET_CPU_HOURS` to 11.45 (the test prints it after the flip; it passes now only
+   because 4.3% is under the 5% tolerance), and state the reference phase's 2.2 CPU-h beside it.
+6. Rewrite the stale text: the module docstring ("The comparator ... is declared and pending",
+   "The committed record is Python only"), `PENDING_REASON`, the `regenerate.py` docstring, and
+   the comment above `COMPARATOR_REPLICATES` ("The full-run declaration sets ...").
+7. Run `pytest -q -n auto --dist loadgroup` after the flip and before the run. The committed
+   artefacts then fail the record's checks until the run replaces them; list the expected
+   failures in the commit message, so the run's thread can tell them apart.
+
+**MAJOR-3. The comparator reading is not declared in the committed code.** AGENT-BRIEF ("Declare
+this reading before the run") and the study's own red-cell rule need the reading in the
+declaration commit. The plan is not committed, and it gives no route for a red row. Add a
+"Comparator reading (declared before the run)" paragraph to the module docstring, with these
+items:
+
+| row | expected | chance | route if not |
+| --- | --- | --- | --- |
+| 21 paired rows | pass | 0.958 together | see below |
+| `k` `ate_regimen[r12 vs r00]` | "superior" | 0.87; otherwise "equivalent" | none needed; both pass |
+| `k` `ate_regimen[r21 vs r00]` | "equivalent" | 0.958 | "inconclusive" on the coverage leg is the reference's larger SE (mean ratio 1.031, the transposed categorical blocks, `test_w2_*` in `test_structural_econml_parity.py`). The subject's own calibration cell reads 1.0016 at R = 8,000. Publish red under `reporting` with a named owner row. No re-run and no added replicates |
+| other 19 paired rows | "equivalent" | about 1 | a red row is a defect suspect: diagnose it first |
+| 21 econml truth rows | pass; `k` r12 SE ratio about 0.975, r21 about 1.026 | about 1 | a red econml row is a reference finding. The subject row stays as it is |
+| 61 subject truth rows | pass; replicates 0 to 999 equal the committed rows bit for bit | about 1 | any difference in replicates 0 to 999 stops the reading: the code moved |
+| `exactness.csv` (MAJOR-1) | every gap under 1e-9 | about 1 | a defect suspect |
+| Markov table, 26 cells | `agrees_with_limit` true; truth coverage near 0 on the gap cells (s3, m, p, h) and near 0.95 on s2 and k | descriptive | no gate. A cell off its limit is a finding about the limit computation, not about either estimator |
+
+State on the page that "superior" on `k` r12 comes from the reference's SE defect. It does not
+show that the subject estimates better. The points are identical.
+
+### MINOR
+
+1. **Measured agreement is stated too tightly.** The plan says "within 6e-15", and the
+   `COMPARATOR_PILOT` comment says "within 1e-14". The pilot reads 2.4e-14 (`k` r12), and the mini
+   run reads 3.8e-14. Quote the measured maximum. The exactness gate of MAJOR-1 makes it a
+   published number.
+2. **Two exclusion reasons need rewording.** `s2w`: write that `DynamicDML.fit` ignores
+   `sample_weight` with a `UserWarning`. `n`: the validation-split mechanism is not shown. Say that
+   a booster's split choices depend on the column layout of the long panel, so the points would
+   not be exact, and a margin-only pairing would compare two fits. Alternatively, show the stated
+   mechanism with a one-replicate probe.
+3. **`TestNegativeControls.cell` is fragile under a reference subset.** It takes the first
+   subject-valid cell of `study.scenarios`. That is `s2` blip A1, a paired cell. If the `s2` blips
+   were red, the fixture would take `ey_reference`, which has no econml rows, and fail. Restrict
+   the choice to `study.paired_cells()` when the reference reports a subset.
+4. **A descriptive fit can stop the gated run.** The runner's systematic stop and its non-recordable
+   errors apply to the Markov jobs too. No Markov fit failed in the 2- and 10-replicate smokes or the 3-replicate mini run (90 fits), so the risk is
+   low. Accept it and note it, or run the Markov stop rule as a record.
+5. **Run logistics.** Per Eric's rule (2026-10-21), the run goes to a Sonnet medium study thread.
+   Expected wall time is about 1.4 h at `--jobs 3 --reference-jobs 3` on this 4-core, 15 GB host.
+   The runner's peak is about 4 GB (`mem.py`: 2.0 GB of samples and 1.7 GB of frames). Launch it
+   detached, because harness background tasks die at 2 h. Start from a clean tree at the declaration
+   commit (the manifest records `cleverly_worktree_clean`), keep `--keep-cache`, and set
+   `CLEVERLY_SUPPORT_RECORD`. Two facts about the build on this host:
+   - Every `docker build` resolves the base digest's metadata from the registry
+     (`load metadata for docker.io/library/python...`, 0.6 s in `e2e.log`), even when every
+     layer is cached. Keep dockerd on the `mirror.gcr.io` mirror for the run, or the reference
+     phase can stop on a Docker Hub 429.
+   - BuildKit writes a new manifest list with a provenance attestation on every build, so the
+     image ID changes while every layer is `CACHED`. The mini run moved the tag from
+     `4d92e31abdde` to `4e6252826f1e` this way, with identical layers. No gated hash reads the ID,
+     but the driver's reference cache key does (`_reference_key`), so a resumed run refits the
+     reference phase (about 0.75 h at 3 cores). This costs time only.
+
+6. **The framework has no description for the implementation `econml`.**
+   `test_every_key_a_result_file_uses_has_a_description` fails with "no description for
+   implementation 'econml'". Add `IMPLEMENTATIONS["econml"]` to
+   `tests/studies/evidence/descriptions.py` (for example "EconML 0.17.0 `DynamicDML`, full-history
+   state, the subject's folds and `GLM` design"). It changes no artefact, so it may land before
+   or after the run; before is cheaper.
+
+### The fast tier after the run (mini run, R = 3)
+
+Nine of the eleven failures are the evidence page, which plan step 3 rewrites. They are listed
+so the run's thread can check each one off.
+
+| failing test | what the page needs |
+| --- | --- |
+| `test_every_count_is_derived_from_the_committed_results` (2 cases) | the grid counts: paired tests 21, independent tests 82 |
+| `test_the_headline_results_are_the_committed_ones` | the headline cell regenerated from the new rows |
+| `test_every_quoted_value_is_the_one_the_generator_writes` | the quoted measurements regenerated |
+| `test_the_published_table_is_the_one_its_results_render` (2 cases) | the accuracy table (82 rows) and a new `<!-- generated: agreement -->` table |
+| `test_every_published_result_is_the_committed_verdict` (2 cases) | the same two tables |
+| `test_every_declared_threshold_is_published_in_the_study_s_own_table` | the page quotes `margin:reference_failure_bound` and `margin:reference_failures_allowed` |
+| `test_the_canonical_implementation_cell_names_the_registered_reference` | BLOCKER-1, then the pin in the grid cell |
+| `test_every_key_a_result_file_uses_has_a_description` | MINOR-6 |
+
+The Markov table and `exactness.csv` also need a sentence and a table on the page. Run
+`python -m tests.prose` after the page edit.
+
+### Items checked with no finding
+
+- Seeds: the pilot used replicate indices 5,000 to 6,499 of the study's own stream, disjoint from
+  0 to 1,599.
+- The task table carries the exact truths and the subject's orders. The `c` contrast vectors
+  round-trip (`test_a_contrast_carries_its_regimens`).
+- Failure accounting: both sides declare 0.01. A subject loss still sends the sample to the
+  comparator (`_comparator_input`), so no `paired_input_missing` record arises. No subject fit
+  failed in the committed 11,000.
+- The plug-in witness reads a real difference: the constant-nuisance fit moves the point by 0.02 to
+  0.08 on average (pilot).
+- The end-to-end mini run (R = 3) exercised the whole driver: the Python phase, the container
+  phase, both variants, the Markov hook, the subset schema check, the equivalence table and the
+  manifest. It wrote `reference_scenarios` into the manifest configuration.
