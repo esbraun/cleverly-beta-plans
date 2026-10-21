@@ -26,13 +26,15 @@ cols=["label","replicate","estimand","truth","estimate","covered","failure"]
 tb2=tb[cols].copy(); tb2["src"]="boot"
 tr2=tr[cols].copy(); tr2["src"]="wald"; tr2["replicate"]+=100000
 ext["src"]="ext"
+declared={(st,sc.name):sc.n for st in D.STUDIES for sc in D.scenarios(st)}
+tr=tr[[int(n)==declared[tuple(l.split(":",1))] for l,n in zip(tr.label,tr.n)]]
+tr2=tr[cols].copy(); tr2["src"]="wald"; tr2["replicate"]+=100000
 allf=pd.concat([tb2,tr2,ext[cols+["src"]]]); allf=allf[allf.failure==""]
 for study in ["S1","S2","S3"]:
     vals=[];low=[]
     for (l,e),g in allf[allf.label.str.startswith(study+":")].groupby(["label","estimand"]):
         sc=l.split(":",1)[1]
         if (study,sc,e) not in gated: continue
-        # truth kind at declared n only
         err=g.estimate-g.truth; c=g.covered.mean(); b=err.mean()/err.std()
         vals.append((c,b)); low.append((c,len(g),l,e))
     pick=P._ladder_pick(lambda R: float(np.prod([D.truth_row_pass(min(c,0.9999),abs(b),R) for c,b in vals])), P.TRUTH_LADDER)

@@ -43,3 +43,40 @@ Cloud CPU-h from the cost model (`_x39/impl/budget.py`, `_x39/impl/budget_declar
 | **total** | | | | **about 1,191** |
 
 On one 4-core cloud container this is about 300 h. Parts can run in several cloud threads at once.
+
+## Design review (Opus medium, 2026-10-21) and changes
+
+| finding | change |
+| --- | --- |
+| The `truth` kind alone read S1 R 3,000. Pooling lowered it to 1,200 after the S2 stop. | S1 primary is declared at 3,000 (about 31 CPU-h more), so no R was lowered after a reading. S2 keeps the pooled 2,000, disclosed above. |
+| `pool.py` did not filter the `truth` kind to the declared n | Fixed. The stale S1 `binary_k5_msm` stream at 48,000 is dropped. R is unchanged (S1 26 rows, 1,200). |
+| The bias families keep 2,000 with no stated reason | The ladder reads 1,000. The declared 2,000 stays because it was fixed before the reading. It costs about 19 CPU-h more. |
+| Docstrings said "provisional", and no test pinned R | Fixed on cleverly-tmle `claude/project-thread-qy2g99` (83e4e508). |
+| S3 calibration takes R 16,000 without the diagnosis that plan section 5.3 requires | Diagnosis below. The R is Eric's decision. |
+
+With S1 primary at 3,000 the total budget is about 1,222 CPU-h.
+
+## S3 calibration diagnosis
+
+Plan section 5.3 says that raising R to pass a miscalibrated arm "would buy a pass". Such an arm
+reads red. Without the four low arms, the S3 family passes 0.963 at R 8,000.
+
+| cell | LTMLE (S2) SE ratio, coverage | SDR (S3) SE ratio, coverage |
+| --- | --- | --- |
+| respond_vs_ref__k4 | 0.998, 0.946 | 0.961, 0.931 |
+| policy_vs_ref__k4 | 0.980, 0.944 | 0.972, 0.937 |
+| policy_vs_ref__k5 | 0.982, 0.942 | 0.964, 0.936 |
+| static_contrast__k5 | 0.949, 0.935 | 0.954, 0.936 |
+
+Source: merge2.log lines 425 to 494. Each cell has 3,200 replicates, and the SE-ratio SD is about 0.012.
+
+1. `static_contrast__k5` is low under both estimators. The plan predicts this coverage loss at
+   2 n_kappa (about 3 × 0.0043). It is a property of the law, not of SDR.
+2. The other three arms are lower under SDR by 0.008 to 0.037 in ratio, which is 1 to 2.2 SDs. The
+   SDR influence-curve SE is slightly short on categorical contrasts at k 4 and k 5.
+3. Every low arm's SE ratio and coverage lie inside the gate margins [0.93, 1.07] and [0.92, 0.98].
+
+| option | R | CPU-h | effect |
+| --- | --- | --- | --- |
+| plan rule | 8,000 | about 173 | A low arm that fails reads red and is diagnosed under section 5.6. |
+| largest feasible | 16,000 | about 345 | Declared family pass probability 0.851. |
