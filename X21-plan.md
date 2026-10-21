@@ -1,4 +1,37 @@
-# X21 plan: adaptive-propensity IPTW (rev 3.7)
+# X21 plan: adaptive-propensity IPTW (rev 3.8)
+
+## Rev3.8: rev3.7 review remediated (2026-10-21)
+
+This revision resolves `X21-plan-review-rev37.md` (0 blockers, 4 majors, 8 minors, 9 nits) under
+the row owner's decisions of 2026-10-21. The rev3.7 text is saved as `_x21_plan_rev37.md`. The
+reviewer's probes are in `/tmp/claude-0/x21/review-scratch/`. No estimator design, theory
+claim, study law or scope item changed. The changes are to witnesses, study registration, the
+F21 wording, support rows, refusal codes and texts, and roadmap owners.
+
+| finding | disposition | sections changed |
+| --- | --- | --- |
+| M1 witnesses blind to M5, M7, M9, M12 | adopted, as a rule for every mutation: a witness counts only when it compares with an independent test-side value or a count. New W1 (d), W1b (GLM `Qr`, test-side IRLS refit), W4 (b), W6 (a)-(b), W10 weights (b); W11 uses a spy learner; M7 redefined (drop the `P(Delta_A = 1 \| W)` factor). Re-check of all 21 mutations: M3, M6 and M10 also leaned on identities and now name test-side witnesses | 3.2, 3.3, 3.6 |
+| M2 follow-up cannot regenerate only comparator columns | adopted: separate study `adaptive-iptw-pairing` (`reference="drtmle"`, own seed and scenarios, own budget about 9,800 Python fits and 15,100 R calls). The gate study keeps its seeds and is never rerun; the follow-up clears its `pending_reference` | 2.9, 3.5, 3.6, 4 |
+| M3 stale F21 reasoning | adopted: the cross-fitted missing-data keys share F21's open pooled term [B]; they report points only, and point consistency does not need `[B] = o_P(n^(-1/2))`. X53 (c) is cited for the composite mechanism only. Each cross-fitted missing-data row carries a term-[B] limit | 2.2, 2.9, E2, Q14, Q21 |
+| M4 two rows cover one fit | adopted: `merge_rows` of the cross-fitted binary composite row and the natural-course row (P1 and P4); every row expands over `splitting`, and the in-sample natural course is experimental. Merging states the evidence correctly; narrowing would drop P1 from the joint CN fit | 2.9 |
+| minor 5 one-step band | adopted: `known_arms` split by `form`; the one-step row licenses no band | 2.9 |
+| minor 6 shown reason | adopted: the exact clause appended to the shipped reason; no "no confidence interval" text | 2.5 |
+| minor 7 alternative | adopted: "or fit tmle or drtmle for an interval" | 2.5 |
+| minor 8 R1, R2b, R3 codes | adopted, texts reworded as redirections; `API_REDIRECTION` kept. No source derives AdaptiveIPTW for these targets, so a roadmap gap item would have no base result, and TMLE already serves each request | 2.6 |
+| minor 9 nonexistent keywords | adopted: `shift=`/`shifts` removed; R1 tests `treatment_kind != "discrete"` and redirects to `policies=[Shift(...)]` | 1.1, 2.1, 2.6 |
+| minor 10 owners and placement | adopted: every refused surface has an owner or redirection; each refusal also lives in its operation function; R10 names a new X55 part | 2.6, 2.7, E2 |
+| minor 11 R20 trigger | adopted: a known `g` with a declared missing treatment | 2.6 |
+| minor 12 stale text | adopted: D2, D3, D4, 3.5 header and paired row, `reference_sha256` | 3.5, 4 |
+| nits 1-9 | adopted: `failure_bound` mapping; `treatment_covariates=` on `fit()`; hard-stop path; `_variant_roadmap` site; `_reduced_column` `constant_folds` pass-through; `density_bins` in R13; the status hook reads stored keys; `FixedFoldDRTMLE` at 219; `modules=` | 2.1, 2.2, 2.5, 2.6, 3.2, 3.6, 4 |
+| Q26 | adopted: X61 part (d) for R8, R9; X55 part (d) for R10; X67 part (f) for `refute`; X66 (e) for `simulated_confounding`; `API_REDIRECTION` to TMLE for the omitted-variable, `missingness` and `tipping_gamma` surfaces (each needs an outcome regression, which this estimator does not fit by design); a new headed item for R16, R17 and `truncation_curve` (id: Q32) | 2.6, 2.7, E2 |
+| Q27 | R17 stays refused; the RM42 note is recorded | Q27 |
+| Q28 | per-fit status; the per-parameter form is recorded as an X36 option | Q28, E2 |
+| Q29 | adopted: `rr` and `or` readings on the `known_arms` draws; the row licenses P2 and `derived` | 2.9, 3.5 |
+| Q30 | adopted, partial: the `ipw` point refusal names `adaptive_iptw`; `SDR_POINT_REFUSAL` and the `gcomp`/`gformula` text stay | B3, Q30 |
+| Q31 | adopted with both limits (selecting `Qr` under `cross_fit` outside (E)/(S); no default super learner `Qr` cell) | 2.9 |
+
+Rejected: none.
+
 
 ## Rev3.7: drift after X33 (2026-10-21)
 
@@ -295,7 +328,7 @@ user who wants the H2 intervals fits those keys on their own.
 | untargeted IPTW (drtmle `iptw`) | point estimates in `extra["adaptive_iptw"].untargeted` | none. drtmle's `ci` refuses it too |
 | known regimes: `interventions=` on an arm-coded treatment, every entry passing the shipped `refuse_regime_densities` (`Static`, `Rule(..., rule_kind="known")`, `Stochastic(..., density_kind="known")`, or any `Intervention` declared known) | supported (rev3, rev3.1; 2.8). The evaluated density sets the route (finding 11): 0 or 1 on every row gives **S9** (one indicator key); any other gives **S11** (one key per arm, outcome `g*(a \| W) Y`). Targets `ey_regime` and `ate_regime`. Composes with S3 in sample (R17 refuses the cross-fitted form), with S4, with S5 on complete data, and with S6-S8 (Q18) | known `g` and complete data: Wald (H2). Otherwise none |
 | missing-outcome natural course: `ey_obs` with `delta=`, alone, or stacked with arm targets (`par`, `paf`, `ey_obs` beside `ey0` etc.) | supported (S10, rev3; 2.8), in sample and cross-fitted. The S10 key exists only when `data.has_missing_outcome` (finding 10). `estimands="all"` drops `ey_obs`, `par` and `paf` beside `delta=`, as TMLE does (`tmle.py`, the `droppable` rule) | none: `pi` is estimated, and no API supplies a known response mechanism |
-| refused (messages in 2.6) | continuous treatment; `shift=`, `incremental=`, `learned_rule=`, `policies=` (R2b); a cross-fitted regime with missing data (R17); a known mechanism with a missing treatment (R20); the natural course with a missing treatment (the shipped gate); ATT, ATC, MSM; an intermediate variable; `n_bootstrap`; `repeats > 1`; `targeting_scheme="fold"`; `cv_evaluation=True`; longitudinal data; and the outcome-fluctuation keywords of 2.1 | n/a |
+| refused (messages in 2.6) | a non-discrete treatment (R1); `incremental=`, `learned_rule=`, `policies=` (R2b); a cross-fitted regime with missing data (R17); a known mechanism with a missing treatment (R20); the natural course with a missing treatment (the shipped gate); ATT, ATC, MSM; an intermediate variable; `n_bootstrap`; `repeats > 1`; `targeting_scheme="fold"`; `cv_evaluation=True`; longitudinal data; and the outcome-fluctuation keywords of 2.1 | n/a |
 
 Rev3: X34 is folded into X21 (`ROADMAP-MERGE-map.md`). No roadmap row X34 is opened. Rev3.1 adds
 the known stochastic regime (S11). Rev3.3 supports the cross-fitted missing treatment. Rev3.4
@@ -423,6 +456,10 @@ section 1).
   mirroring `DRTMLEMethod` (`methods.py:861-959`). Its numpydoc docstring has an example that runs
   in the fast tier. Rev3.7 (A10): it sets `_ratio_refusal` and `_density_bins_refusal` to
   AdaptiveIPTW texts; the X33 `Targeting` fields meet the shipped point-path refusal.
+  Rev3.8 (nit 2): `fit()` and `AdaptiveIPTW` take `treatment_covariates=`; `treatment_adjustment=`
+  is the study-API name. Every test names the keyword of the surface it calls.
+  Rev3.8 (nit 4): `_variant_roadmap` (`study.py:3350-3384`) indexes `{...}[method]`; B3 adds an
+  `adaptive_iptw` entry (owner `X81`) so it cannot raise `KeyError`.
 - Rev3.7 (A13, A14): `AdaptiveIPTW` overrides `_resolve_estimands_for_data` (as DRTMLE does)
   and does not inherit TMLE's natural-course and arm-indexed contract conditions, whose texts
   demand `q_bounds` and add TMLE notes. It keeps `_refuse_fold_policy`,
@@ -464,11 +501,11 @@ Keyword inventory (every inherited `TMLE.__init__` keyword at `tmle.py:721-767`)
 | `n_bootstrap > 0`, a non-default `bootstrap_resampling` | R10 |
 | `interventions` | applies to every entry that passes the shipped `refuse_regime_densities` (an undeclared or `"estimated"` entry meets it first). The evaluated density decides the route: 0 or 1 on every row gives S9, anything else gives S11 (2.8). With missing outcomes and `cross_fit=True`: R17 |
 | `cross_fit` | applies. For a regime fit with any missing data, `True` meets R17 |
-| `shifts`, `incremental`, `learned_rule`, `policies` | R2b |
+| `incremental`, `learned_rule`, `policies` (rev3.8: no `shift`/`shifts` keyword exists; a shift is `policies=[Shift(...)]`) | R2b |
 | `msm` | R3 |
-| `density_bins` | not applicable. A continuous treatment meets R1 first |
+| `density_bins` | R13 (rev3.8, nit 6: TMLE ignores it on an arm-coded fit, so AdaptiveIPTW refuses a non-default value) |
 | X22 `outcome_by_arm`, `iterate`, `stopping`, `step_bound`, `step_search`; rev3.7 `ratio` | R13 |
-| X22 `treatment_adjustment` | applies (above) |
+| X22 `treatment_covariates` (the study API calls it `treatment_adjustment`) | applies (above) |
 
 ### 2.2 Nuisances and the route
 
@@ -526,36 +563,22 @@ Keyword inventory (every inherited `TMLE.__init__` keyword at `tmle.py:721-767`)
   for every method as `KNOWN_TREATMENT_DELTA_REFUSAL`, whose text states the missing
   `P(A = a | recorded, W)`. X21 adds no branch: R20 is that refusal, reached through the method
   tuple.
-- Rev3.2, corrected in rev3.4 (Q21, N3). Why cross-fitted AdaptiveIPTW keys with missing data
-  are outside F21's hard stop. F21's TMLE and DRTMLE reasons are their own. DRTMLE refuses
-  `delta=` with `cross_fit=True` because "the published missing-outcome DR-TMLE theorem uses
-  Donsker conditions and does not establish its cross-validated extension"
-  (`drtmle.py:1259-1264`); its missing-outcome construction is the Diaz-van der Laan state
-  (`fit_missing_outcome_reduced`), which S5 does not address. TMLE's cross-fitting rests on
-  CV-TMLE, and no CV-TMLE composite contract is written for a missing treatment (`cv-tmle.md`).
-  Neither reason reaches AdaptiveIPTW, for this reason: (a) X21 reduces each key to binary-treatment data `O'_a = (W, C_a, C_a Y)`, with
-  `C_a = Delta 1{A = a}` or `Delta`. The fold-local composite mechanism is the product of the
-  out-of-fold factor fits, `composite_mechanism` applied to out-of-fold `g` and `pi`. Every
-  factor is fitted on the training folds only, so the product is an out-of-fold estimate of
-  `P(C_a = 1 | W)` on `O'_a`, which is what S5 takes as `g_n`. (b) The interval result is S5
-  on `O'_a`: X21 has no outcome regression and one reduced regression, the `qr` family that
-  "Reduced-regression cross-fitting" (`dr-tmle/targeting.md:166-218`) covers, with its open
-  condition (S) inherited and stated (1.2). (S5 also covers DRTMLE's `gr1` and `gr2` families,
-  so `gr` is not DRTMLE's reason; rev3.2 said otherwise in error.) Rev3.4: every key with
-  missing data has an estimated mechanism, so it reports a point estimate only; this argument
-  supports the point's consistency, and intervals cross-fitted arise only for H2 keys on
-  complete data. Whether the reduction could also reopen DRTMLE's or TMLE's refusal is one
-  triage sentence for the orchestrator in E2; the separate DRTMLE `R_{3,n}` investigation
-  (verification section 6) does not depend on X21. Rev3.3: the
-  same argument reaches a missing treatment. There `C_a = Delta_A Delta 1{A = a}`, and the
-  fold-local composite is the product of three out-of-fold factor fits
-  (`P(Delta_A = 1 | W)`, `P(A = a | Delta_A = 1, W)`, `pi(a, W)`), each fitted on the training
-  folds only, so it is an out-of-fold estimate of `P(C_a = 1 | W)` on `O'_a`. The orchestrator
-  lifted the refusal on this argument. Rev3.7 (A7): main moved the TMLE case to X53 (c) on the
-  same fold-local factor argument, and F21 now holds DRTMLE only, so E2 adds a sentence and
-  narrows nothing. Regimes with missing data stay in
-  sample (R17, rev3.4 N4): their intervals are withheld anyway (estimated mechanism), and no
-  registered cell measures their cross-fitted point estimate.
+- Rev3.8 (M3; replaces the rev3.2-rev3.7 text, kept in `_x21_plan_rev37.md`). Cross-fitted
+  AdaptiveIPTW keys with missing data. F21 (`roadmap.md:2207-2224`) now records the DRTMLE
+  reason as the pooled reduced cross-fit term [B], which the package's argument leaves open
+  (`dr-tmle/targeting.md:200-258`, "(S) is the open condition";
+  `docs/technical-reference/hard-stop-review.md:110-116`). AdaptiveIPTW pools the same reduced
+  regression (S5), so its cross-fitted keys share the open term [B] and condition (S). They
+  are not outside F21's reason. They ship because each has an estimated mechanism and reports
+  a point estimate only, and point consistency does not need `[B] = o_P(n^(-1/2))`: it needs
+  the mechanism and `Qr` to converge (C2), which S5's term [A] argument and the fold-local
+  factor fits give. The composite mechanism itself is built as X53 (c) builds it: the product
+  of out-of-fold factor fits (`P(Delta_A = 1 | W)`, `P(A = a | Delta_A = 1, W)`, `pi(a, W)`),
+  each fitted on the training folds only, so it is an out-of-fold estimate of
+  `P(C_a = 1 | W)` on the reduced data `O'_a = (W, C_a, C_a Y)`. X53 (c) is cited for that
+  construction only. Each cross-fitted missing-data support row states the open term [B]
+  (2.9). Regimes with missing data stay in sample (R17). Cross-fitted intervals arise only for
+  H2 keys on complete data, under S5 with (S) stated (1.2).
 - The reduced regression: `Qr_{a(,v)}` regresses `Y` on `g_a` among rows with
   `Delta_A * Delta * 1{A = a} (* 1{V = v}) = 1`, and predicts on every row (of the stratum). Under
   `cross_fit=True` it uses the primary folds, as `reduced_crossfit="pooled"` does. Reuse
@@ -570,7 +593,8 @@ Keyword inventory (every inherited `TMLE.__init__` keyword at `tmle.py:721-767`)
   the training rows of that arm (and stratum). This matches `estimate.R:1110-1121, 1166-1172`. The
   learner does not run. `constant_design` records the key.
 - **Constant target (rev3.7, A15):** when a binary `Y` is constant on a key's training rows, the
-  `Qr` call passes `constant_folds`, as `cross_fit_companion` does, and `_check_iptw` runs a
+  `Qr` call passes `constant_folds`, as `cross_fit_companion` does (rev3.8, nit 5: `_reduced_column`
+  gains a `constant_folds=None` pass-through; the default keeps every shipped caller bit-identical), and `_check_iptw` runs a
   per-key training-support preflight in the manner of `_preflight_training_support`.
 
 ### 2.3 Targeting (the drtmle loop)
@@ -642,7 +666,7 @@ Rev3.4 (user decision, 2026-10-08). The H2 rule of 1.1 and 1.2 decides every key
   the other assertions of `tests/unit/test_inference_status_registry.py` as written; only its
   `PRECEDENCE` tuple gains the member, N3):
   - `reason`: `An AdaptiveIPTW fit with an estimated treatment or missingness mechanism reports no confidence interval, no p-value and no standard error. Van der Laan (2012, WP302) Theorem 1 then needs P_0[(Q_0 - Qr_0)(g_0 - g_n)/g_0] = o_P(n^(-1/2)), where g is that mechanism and Qr_0 is the regression of the outcome on the true g. That term is linear in g_n - g_0. It vanishes when the outcome regression is a function of the true g, or when the fitted g is a function of the true one, and no fit can check either. The point estimate stands. The plug-in standard error of the Theorem 1 curve remains as a diagnostic under plugin_std_error and plugin_interval, but it is not valid inference here: when the outcome regression is not a function of the true g, it can be too wide under a parametric mechanism, and under a learner whose error is not a function of the true g the estimate it is centred on can be biased at first order. X36 in docs/roadmap.md reopens this for a declared parametric mechanism.`
-  - `alternative` (rev3.7, A1; moved out of `reason`): `On complete data, pass the known treatment probabilities (treatment_probabilities=) and fit those estimates on their own to get an interval.`
+  - `alternative` (rev3.7, A1; moved out of `reason`; rev3.8 minor 7): `On complete data, pass the known treatment probabilities (treatment_probabilities=) and fit those estimates on their own to get an interval, or fit tmle or drtmle for an interval.`
   - `assessment_note`: `the plug-in interval is not valid inference here: the mechanism is estimated, and the condition of WP302 Theorem 1 cannot be checked; X36 in the roadmap is the condition that reopens it`
   - `summary_label`: `estimated-mechanism se` (rev3.5, user decision: no separate "curve spread" label; the form follows the siblings, and the registry test's distinctness and no-bare-"se" checks pass)
   - `bootstrap_note`: `a diagnostic; AdaptiveIPTW refuses n_bootstrap=, so no bootstrap range is printed`
@@ -650,7 +674,8 @@ Rev3.4 (user decision, 2026-10-08). The H2 rule of 1.1 and 1.2 decides every key
   - `reopened_by`: `X36` (reserved in TRACKER; E2 adds the heading `### X36. Projected variance for AdaptiveIPTW with a declared parametric mechanism`)
 - **Per fit** (rev3.5, B1). Main has one status per fit (`base.py:821-829`;
   `inference/results.py:103-150`; `inference.md`, "A fit has one status"). The estimator decides
-  it from its configuration and the prepared data, reading no fitted quantity: the fit takes
+  it from its configuration and the prepared data, reading no fitted quantity (rev3.8, nit 7: `_inference_status(self, data)` has no estimands
+  argument, so the preflight stores the resolved key kinds on the estimator and the hook reads them): the fit takes
   `estimated_mechanism_plugin` when any reported key has an estimated mechanism, and
   `influence_curve` otherwise. A key has a known mechanism only on complete data with
   `data.known_treatment` (X15), for arm keys and for S9 and S11 keys, whose mechanisms are fixed
@@ -672,16 +697,13 @@ Rev3.4 (user decision, 2026-10-08). The H2 rule of 1.1 and 1.2 decides every key
   status `interval="shown"` and rewrote its reason to list DRTMLE, the sequential baselines,
   the per-arm CTMLE and `StructuralNestedMean`. The generic rewrite below is dropped: X21 adds
   AdaptiveIPTW to that list in one clause, and the fit shows the interval under the
-  experimental label. The rest of this bullet stands. The hook reads
-  `data.declares_estimated_weights`, as DRTMLE does, so constant weights keep the interval. A
-  known-`g` AdaptiveIPTW fit with varying weights declared estimated takes this status: its
-  curve rests on the reduced regression `Qr` on the weight-tilted law, which is the case the
-  record's reason describes. The record's opening becomes generic: "A fit whose curve rests on
-  a reduced-dimension regression (a DR-TMLE fit with a guard, or an AdaptiveIPTW fit) with
-  weights declared estimated (weights_estimated=True) reports no confidence interval, ...".
-  Its last sentence is scoped: "For a DR-TMLE fit, guard=() fits the ordinary TMLE, whose
-  interval conditions on the weights. For an AdaptiveIPTW fit, fixed weights or no weights keep
-  the interval." The registry strings and the DRTMLE behaviour are unchanged.
+  experimental label. Rev3.8 (minor 6): the exact addition is one sentence appended to the shipped `reason`, "An
+  AdaptiveIPTW fit with a known treatment mechanism takes it too, because its curve rests on
+  the reduced regression of the weighted law and holds the weights fixed." No other field
+  changes, and no withheld wording enters the shown record. The hook reads
+  `data.declares_estimated_weights`, as DRTMLE does, so constant weights keep the interval.
+  An estimated-mechanism fit with estimated weights takes `estimated_mechanism_plugin`
+  (withheld beats shown).
 - **`ey_obs` only, weights declared estimated (rev3.6).** An `ey_obs`-only fit reads no key and
   no reduced regression, so the m1 argument does not reach it. It keeps `influence_curve`, as
   TMLE does under declared-estimated weights. W18 case (j).
@@ -703,46 +725,43 @@ deleted, because S9 and S10 are supported. The id is not reused.
 
 | id | trigger | type | message |
 | --- | --- | --- | --- |
-| R1 | continuous treatment, including a deterministic regime on a continuous dose | CapabilityError | `AdaptiveIPTW weights each row by the probability of its own treatment arm, so it needs an arm-coded treatment. A continuous dose has no arm probability. Use TMLE with shift= or incremental=` |
-| R2b | `shift=`, `incremental=`, `learned_rule=`, `policies=` (rev3.1: a known stochastic regime is supported as S11 and is no longer here) | CapabilityError | `AdaptiveIPTW estimates arm means, the means of known regimes, the natural-course mean, and the targets built from them. {axis} defines its intervention through the fitted treatment mechanism or through a rule learned from the sample, and van der Laan (2012, WP302) Theorem 1 covers neither. Use TMLE` (rev3.5, m2) |
-| R3 | `att`, `atc`, or an MSM | CapabilityError | `AdaptiveIPTW reports arm means, the means of known regimes, the natural-course mean, and the targets built from them. {target} weights the rows by a propensity odds or projects onto a working model, and its targeting equation for this estimator is not derived. Use TMLE` |
+| R1 (rev3.8) | `data.treatment_kind != "discrete"` (a continuous or vector dose), including a deterministic regime on such a dose | CapabilityError | `AdaptiveIPTW weights each row by the probability of its own treatment arm, so it needs an arm-coded treatment. For a continuous dose, use TMLE with policies=[Shift(...)]` |
+| R2b (rev3.8) | `incremental=`, `learned_rule=`, `policies=` | CapabilityError | `AdaptiveIPTW estimates arm means, the means of known regimes, the natural-course mean, and the targets built from them. For {axis}, use TMLE, which estimates it` |
+| R3 (rev3.8) | `att`, `atc`, or an MSM | CapabilityError | `AdaptiveIPTW reports arm means, the means of known regimes, the natural-course mean, and the targets built from them. For {target}, use TMLE, which estimates it` |
 | R4 | `intermediate=` | CapabilityError | the shipped `available_methods` blocker text (`study.py:2701-2703`) |
 | R8 | `targeting_scheme="fold"` | MethodConfigurationError | `AdaptiveIPTW targets the propensity once on all rows, as drtmle does. targeting_scheme='fold' replaces that pooled update with one update per fold, and no reviewed result covers it` |
 | R9 | `cv_evaluation=True` | MethodConfigurationError | `AdaptiveIPTW reports the pooled estimate. cv_evaluation=True evaluates each fold on its own, and no reviewed result covers that for the targeted propensity` |
 | R10 | `n_bootstrap > 0`, or a non-default `bootstrap_resampling` | MethodConfigurationError | `AdaptiveIPTW reports a Wald interval from its influence curve only when the treatment mechanism is known. No registered study measures a bootstrap of the targeted propensity, so n_bootstrap= is refused` |
 | R11 | `form` not in the set | ValueError | `form must be 'targeted' or 'one_step'; got {form!r}` |
 | R12 | longitudinal data, or `estimator_kwargs(longitudinal=True)` | MethodConfigurationError | `adaptive IPTW has no longitudinal derivation. Use SequentialIPW (method='ipw')` (rev3.7) |
-| R13 | `fluctuation`, `q_bounds`, `alpha`, `target_weights`, `step_size` or `targeting="one_step"` set to a non-default value; the X22 `outcome_by_arm`, `iterate`, `stopping`, `step_bound` or `step_search`; `outcome_learner` together with `reduced_outcome_learner` | MethodConfigurationError | `AdaptiveIPTW fits no outcome regression, so {keyword}= does not apply. Remove it` (for the learner pair: `outcome_learner= and reduced_outcome_learner= both name the one reduced regression. Pass one of them`) |
+| R13 | `fluctuation`, `q_bounds`, `alpha`, `target_weights`, `step_size` or `targeting="one_step"` set to a non-default value; the X22 `outcome_by_arm`, `iterate`, `stopping`, `step_bound` or `step_search`; rev3.7 `ratio`; rev3.8 `density_bins`; `outcome_learner` together with `reduced_outcome_learner` | MethodConfigurationError | `AdaptiveIPTW fits no outcome regression, so {keyword}= does not apply. Remove it` (for the learner pair: `outcome_learner= and reduced_outcome_learner= both name the one reduced regression. Pass one of them`) |
 | R16 | `repeats > 1` | MethodConfigurationError | `AdaptiveIPTW fits one split. No registered study measures a repeat aggregate of the targeted propensity, so repeats= must be 1` |
 | R17 (rev3.1, rev3.3, rev3.4) | a regime (S9 or S11) with a missing outcome or a missing treatment, and `cross_fit=True` | CapabilityError | `AdaptiveIPTW does not cross-fit a regime with missing data. No registered study cell measures that composition. Pass cross_fit=False (CrossFitting(enabled=False) on a method). The in-sample fit reports point estimates` (rev3.4, N4: the reason cites no F21) |
 | R18 | deleted in rev3.3: a cross-fitted fit with `treatment_delta=` is supported (2.2). The id is not reused | n/a | n/a |
 | R19 (rev3.1) | an S11 regime with an explicitly passed `reduced_outcome_learner` or `outcome_learner` that is a classifier. Without one, S11 keys resolve the shipped default regression library, so a default fit never meets R19 | MethodConfigurationError | `A stochastic regime regresses the transformed outcome g*(a \| W) Y, which is not binary, so the reduced regression needs a regressor. Pass a regressor as reduced_outcome_learner=` |
 | range | 2.3 step 6 | DataError | the text in 2.3 |
-| R20 (rev3.2; rev3.7) | a known treatment mechanism (`treatment_probabilities=`, `randomized=True`, or the X15 carrier) with `treatment_delta=` | the shipped type | rev3.7 (A5): the shipped `KNOWN_TREATMENT_DELTA_REFUSAL`, unchanged. The rev3.4 text below is withdrawn: `AdaptiveIPTW cannot use a known treatment mechanism when the treatment is missing. The known P(A = a \| W) cancels from the composite mechanism P(A = a, Delta_A = 1, Delta = 1 \| W), so the composite stays estimated and the known probabilities add nothing. Drop the known mechanism. The fit then estimates the composite from the data and reports point estimates` (rev3.4, n1 and N6 e) |
+| R20 (rev3.2; rev3.7; rev3.8) | a known `g` (`treatment_probabilities=` or the X15 carrier) with a declared missing treatment (`treatment_delta=`), the path that reaches `composite.py:546-547` | the shipped type | rev3.7 (A5): the shipped `KNOWN_TREATMENT_DELTA_REFUSAL`, unchanged. The rev3.4 text below is withdrawn: `AdaptiveIPTW cannot use a known treatment mechanism when the treatment is missing. The known P(A = a \| W) cancels from the composite mechanism P(A = a, Delta_A = 1, Delta = 1 \| W), so the composite stays estimated and the known probabilities add nothing. Drop the known mechanism. The fit then estimates the composite from the data and reports point estimates` (rev3.4, n1 and N6 e) |
 | shipped | the natural course (`ey_obs`, `par`, `paf`), an intermediate, `incremental=`, `policies=` or `learned_rule=` with `treatment_delta=` | the shipped type | the shipped `missing_treatment_refusal` branches, reached because `"adaptive_iptw"` is in its method tuple (2.2). X21 adds only the AdaptiveIPTW preamble sentence (n2) |
 | status, not a refusal | any key with an estimated mechanism | n/a | `estimated_mechanism_plugin` (2.5). `result.ci()`, `pvalue` and bands meet the shipped non-inferential refusal with the record's `reason` |
 | shipped | an undeclared or `"estimated"` regime entry | CapabilityError | the shipped `refuse_regime_densities` text |
 
 Each message passes the STE prose check, with no em dash.
 
-Rev3.7 (RM42a): each refusal carries a `Refusal(reason, condition, alternative, roadmap)` record.
-`CapabilityError` takes `reason=`. Only the gap codes name a roadmap item, and
-`IMPLEMENTATION_GAP` names one with a heading.
+Rev3.7 (RM42a), rev3.8: each refusal carries a `Refusal(reason, condition, alternative, roadmap)`
+record. `CapabilityError` takes `reason=`. Only the gap codes name a roadmap item, and
+`IMPLEMENTATION_GAP` names one with a heading. E2 adds every part named here.
 
 | id | code | roadmap or alternative |
 | --- | --- | --- |
-| R1, R2b, R3 | `API_REDIRECTION` | TMLE |
+| R1, R2b, R3 | `API_REDIRECTION` (texts reworded, rev3.8) | TMLE |
 | R4 | the shipped blocker's code | shipped |
-| R8 | `IMPLEMENTATION_GAP` | X61, a new AdaptiveIPTW part (Q26) |
-| R9 | `IMPLEMENTATION_GAP` | X61, a new AdaptiveIPTW part (Q26) |
-| R10 | `INFERENCE_GAP` | F2 when cross-fitted, X55 in sample |
+| R8, R9 | `IMPLEMENTATION_GAP` | X61 part (d), new: fold targeting and fold evaluation for AdaptiveIPTW |
+| R10 | `INFERENCE_GAP` | X55 part (d), new: a bootstrap of AdaptiveIPTW under a known mechanism |
 | R11 | built-in `ValueError` (a malformed argument) | none |
 | R12 | `API_REDIRECTION` | `SequentialIPW` (`method="ipw"`) |
 | R13, R19, the range rule | `INVALID_DECLARATION` | none |
-| R16 | `IMPLEMENTATION_GAP` | X36 part (b) (Q26) |
-| R17 | `IMPLEMENTATION_GAP` | X36 part (b), unless Q27 turns it into a label |
+| R16, R17 | `IMPLEMENTATION_GAP` | `X81`, the new headed item "AdaptiveIPTW follow-ups" (id reserved under Q32), parts (a) repeats and (b) a cross-fitted regime with missing data |
 | R20 | the shipped `KNOWN_TREATMENT_DELTA_REFUSAL` (`INVALID_DECLARATION`) | shipped |
-
 
 ### 2.7 Result surface
 
@@ -766,11 +785,18 @@ tuple. A refused operation reports `available=False` with the reason, and callin
 | `diagnostics.nuisance_models` | supported | the treatment, observation and missingness models. The outcome row reads "not fitted" |
 | `diagnostics.score_equations` | supported | the mechanism score per key |
 | `diagnostics.corrections` | refused | the shipped drtmle-only reason |
-| `diagnostics.truncation_curve` | refused (rev3.7: `IMPLEMENTATION_GAP`, Q26) | `"truncation_curve() refits the targeting of a TMLE fit at each bound, and no retargeting of the IPTW propensity is implemented"` |
-| `diagnostics.refute` | refused (rev3.7: `IMPLEMENTATION_GAP`, X67 or Q26) | `"refute() refits a TMLE under placebo and resampled data, and no refutation of AdaptiveIPTW is registered"` |
+| `diagnostics.truncation_curve` | refused (rev3.8: `IMPLEMENTATION_GAP`, `X81` part (c)) | `"truncation_curve() refits the targeting of a TMLE fit at each bound, and no retargeting of the IPTW propensity is implemented"` |
+| `diagnostics.refute` | refused (rev3.8: `IMPLEMENTATION_GAP`, X67 part (f), new) | `"refute() refits a TMLE under placebo and resampled data, and no refutation of AdaptiveIPTW is registered"` |
 | `sensitivity.evalue` | supported on H2 fits; refused fit-wide on a non-inferential fit | settled on main (m8): `_evalue_selection` refuses when the source supplies no inference (`sensitivity/evalue.py:420-430`), and on an inferential fit reads `ci` or the reference arm's `std_error` |
-| `sensitivity.omitted_confounding`, `robustness_value`, `elements`, `benchmark`, `contour` | refused (rev3.7: `IMPLEMENTATION_GAP`, X65) | `"the omitted-variable bound needs the outcome regression's residual, and AdaptiveIPTW fits no outcome regression"` |
-| `sensitivity.simulated_confounding`, `missingness`, `tipping_gamma` | refused (rev3.7: `IMPLEMENTATION_GAP`, X66 for `simulated_confounding`; A1 sets the others) | `"{operation}() refits or tilts the outcome regression, and AdaptiveIPTW fits no outcome regression"` |
+| `sensitivity.omitted_confounding`, `robustness_value`, `elements`, `benchmark`, `contour` | refused (rev3.8: `API_REDIRECTION` to TMLE: the bound needs an outcome regression, which AdaptiveIPTW does not fit by design) | `"the omitted-variable bound needs the outcome regression's residual, and AdaptiveIPTW fits no outcome regression"` |
+| `sensitivity.simulated_confounding`, `missingness`, `tipping_gamma` | refused (rev3.8: `simulated_confounding` `IMPLEMENTATION_GAP`, X66 (e); `missingness` and `tipping_gamma` `API_REDIRECTION` to TMLE, because each tilts an outcome regression) | `"{operation}() refits or tilts the outcome regression, and AdaptiveIPTW fits no outcome regression"` |
+
+Rev3.8 (minor 10, placement): each refusal above also lives in its operation function, keyed on
+`fitted_method == "adaptive_iptw"`, beside the `assessment._method_gated` route: for example
+`sensitivity/omitted_variable.py` gains an `("adaptive_iptw", ...)` fit-wide rule (it keys on
+`"drtmle"` only at 324 and 518), and `truncation_curve`, `refute`, `missingness`,
+`tipping_gamma`, `simulated_confounding` and `validate` check it directly. The surface test
+(3.4) calls each operation function directly as well as through `assess`.
 
 A1 also greps for `_assessment_method`, `"drtmle"` and `isinstance(.*DRTMLE` over `src/` and
 `tests/` (for example `tmle.py:979, 1751, 1852, 1962-1968, 2023, 2627`, `composite.py:457` and
@@ -831,7 +857,7 @@ for a known weight and linearity. S9 x S3 and S11 x S3 (in sample), S9 x S5 and 
 (complete data), S10 x S5 and S10 x S2 are compositions of rows already in the plan. The (E) and
 (S) disclosure of S5 covers every new key.
 
-### 2.9 Support rows (rev3.7, RM42b)
+### 2.9 Support rows (rev3.7, RM42b; rev3.8)
 
 Main labels each estimate `supported` or `experimental` (`_support.py:961`, `support_for`). An
 AdaptiveIPTW estimate under the withheld `estimated_mechanism_plugin` is supported when a row
@@ -840,6 +866,12 @@ band needs `band`. A shown status (`estimated_weight_plugin`, `few_cluster_plugi
 row or a group-A condition gives `experimental`. The rows go in `_support_rows.py` through
 `point_row`, `rows_over` and `merge_rows`, with engine `("adaptive_iptw",)`.
 
+A row covers a fit when every non-family axis is equal and the row's families include the fit's
+(`SupportKey.is_covered_by`, `_support.py:323`). `classify_key` raises when two rows cover one fit,
+and `test_no_two_point_rows_cover_the_same_fit` (`tests/unit/test_support_rows.py:88-95`) checks
+it. Rev3.8 (M4): the rows below keep exactly one row per configuration. Each row expands over
+`splitting` (and `form` where named) with `rows_over`, so a splitting with no cell has no row.
+
 Key changes:
 
 - `point_key` reads `_assessment_method` as the engine, so the key is `adaptive_iptw` with no
@@ -847,27 +879,44 @@ Key changes:
   gains `"adaptive_iptw"` with `form="targeted"`.
 - `reduced_outcome_learner` joins `OPTION_ALLOWLIST` (3205) with its cited file: the key carries no
   learner class, so it stays outside the key.
-- `tests/studies/support_cases.py` gains a `RowCase` for each row and each evidence slug.
+- `tests/studies/support_cases.py` gains a `RowCase` for each row and each evidence slug,
+  including `adaptive-iptw-pairing` once the follow-up lands (3.6).
 
 | row (proposed id) | evidence cells | key | kinds |
 | --- | --- | --- | --- |
-| `AI.known_arms` | `interval_calibration/known_arms`, `/one_step_known_arms`, `simultaneous_coverage/known_band` | P1 (P2 too, under Q29), binary, complete, cross-fitted, `known_mechanism`, `form` targeted or one_step | point, wald, band |
-| `AI.known_regimes` | `interval_calibration/known_regimes`, `/one_step_known_regimes` | P5 (static and rule) and P6 (stochastic), binary, complete, cross-fitted, `known_mechanism` | point, wald |
-| `AI.known_weighted`, `.known_clustered`, `.known_stratified` | `interval_calibration/known_weighted`, `/known_clustered`, `/known_stratified` | P1, fixed weights / clustered / strata, `known_mechanism` | point, wald |
-| `AI.points` | `bias/correct`, `/rate`, `/insample_correct`, `root_n_points` | P1, binary, complete, cross-fitted and in sample, `form="targeted"` | point |
+| `AI.known_arms.targeted` | `interval_calibration/known_arms`, `simultaneous_coverage/known_band` | P1 and P2 (Q29), binary, complete, cross-fitted, `known_mechanism`, `form="targeted"` | point, wald, band, derived |
+| `AI.known_arms.one_step` | `interval_calibration/one_step_known_arms` | as above, `form="one_step"` | point, wald, derived (no band: no one-step band cell, rev3.8 minor 5) |
+| `AI.known_regimes.targeted`, `.one_step` | `interval_calibration/known_regimes`, `/one_step_known_regimes` | P5 (static and rule) and P6 (stochastic), binary, complete, cross-fitted, `known_mechanism`, per `form` | point, wald |
+| `AI.known_weighted`, `.known_clustered`, `.known_stratified` | `interval_calibration/known_weighted`, `/known_clustered`, `/known_stratified` | P1, fixed weights / clustered / strata, `known_mechanism`, `form="targeted"` | point, wald |
+| `AI.points.cross_fit`, `.in_sample` | `bias/correct`, `/rate`, `root_n_points`; `bias/insample_correct` | P1, binary, complete, `form="targeted"` | point |
 | `AI.points_three_arm` | `bias/three_arm`, `/rate_reduced` (if positive by item 2) | P1, three arms, cross-fitted | point |
-| `AI.points_composite` | `bias/composite_l1`, `/composite_l3`, `/insample_composite_l1`, `/insample_composite_l3` | P1, missing outcome, binary and three arms, both splittings | point |
+| `AI.points_missing_outcome.cross_fit` (rev3.8: `merge_rows` of the binary cross-fitted composite row and the natural-course row) | `bias/composite_l1`, `bias/natural_course` | P1 and P4, binary, missing outcome, cross-fitted | point |
+| `AI.points_missing_outcome.in_sample` | `bias/insample_composite_l1` | P1, binary, missing outcome, in sample | point |
+| `AI.points_composite_three_arm.cross_fit`, `.in_sample` | `bias/composite_l3`, `/insample_composite_l3` | P1, three arms, missing outcome | point |
 | `AI.points_weighted`, `.points_clustered`, `.points_stratified` | `bias/weighted`, `/clustered`, `/stratified` | P1, the WT/CL/ST axes | point |
 | `AI.points_regime` | `bias/regime` | P5 and P6, complete, cross-fitted | point |
-| `AI.points_natural_course` | `bias/natural_course` | P1 and P4, missing outcome, cross-fitted | point |
 | `AI.points_regime_missing` | `bias/insample_regime_missing` | P5 and P6, missing outcome, in sample | point |
-| `AI.points_missing_treatment` | `bias/insample_missing_treatment`, `/missing_treatment_crossfit`, `/insample_regime_missing_treatment` | P1 (and P5), missing outcome and treatment, both splittings for arms, in sample for the regime | point |
+| `AI.points_missing_treatment.cross_fit` | `bias/missing_treatment_crossfit` | P1, missing outcome and treatment, cross-fitted | point |
+| `AI.points_missing_treatment.in_sample` | `bias/insample_missing_treatment`, `/insample_regime_missing_treatment` | P1 and P5, missing outcome and treatment, in sample | point |
 
-Each row carries the limit "The study's drtmle comparator runs are pending, so the evidence is
-Python property evidence only." (the `_support_rows.py:2544` form), until the follow-up lands.
-Rows name no learner. Each row states the learners its cells used (GLM or saturated mechanism,
-fixed-basis `Qr`) and that `bias/flexible` is a reporting cell. The condition cells (VL1, VL0,
-`spread`) license nothing.
+The merged missing-outcome row licenses a P1-only fit from `composite_l1`, a P4-only fit from the
+`ey_obs` key of `natural_course` (bit-identical to the scalar fit, 3.4), and the joint fit from
+`natural_course`. An in-sample natural-course fit has no cell, so P4 is absent from the in-sample
+row and that fit is experimental.
+
+Limits on every row (rev3.8, Q31):
+
+- "The study's drtmle comparator runs are pending, so the evidence is Python property evidence
+  only." (the `_support_rows.py:2544` form), until `adaptive-iptw-pairing` lands; the follow-up
+  then adds that slug and drops the limit.
+- The learners the row's cells used (GLM or saturated mechanism, fixed-basis `Qr`), and that
+  `bias/flexible` is a reporting cell.
+- A selecting `Qr` learner under `cross_fit=True` is outside conditions (E) and (S), and no cell ran
+  the default super learner as the `Qr` learner.
+- On each cross-fitted missing-data row (rev3.8, M3): the pooled reduced cross-fit term [B] of
+  `dr-tmle/targeting.md` stays open, so the row licenses the point only.
+
+The condition cells (VL1, VL0, `spread`) license nothing.
 
 Experimental by design (no row covers them, and the docs say why):
 
@@ -875,10 +924,11 @@ Experimental by design (no row covers them, and the docs say why):
 | --- | --- |
 | `form="one_step"` with an estimated mechanism | no bias cell reads the one-step estimate under an estimated mechanism |
 | a known `g` with `delta=` | no cell; the key is estimated (not H2) |
-| `treatment_adjustment=` | the shipped X76 group-A condition |
+| `treatment_covariates=` (study API `treatment_adjustment=`) | the shipped X76 group-A condition |
 | declared-estimated weights with a known `g` | the shown `estimated_weight_plugin` status |
 | few clusters | the shown `few_cluster_plugin` status |
-| `rr`, `or` on the arm axis | no row lists P2 unless Q29 adds those readings |
+| an in-sample natural-course fit | no in-sample CN cell |
+| `rr`, `or` with an estimated mechanism | no bias cell reads them |
 
 A unit test in `tests/unit/test_adaptive_iptw_support.py` asserts one supported and one
 experimental fit per row family, and the experimental table row by row.
@@ -901,6 +951,9 @@ so does the public API).
 
 ### 3.2 Exact tests and nonzero witnesses
 
+Rev3.8 (M1): 3.3 defines W1 (d), W1b, W4 (b), W6 (a)-(b) and W10 weights (b), which compare with
+test-side values, and the rewritten W11. The identities below stay as tests.
+
 | id | test | nonzero by construction |
 | --- | --- | --- |
 | W1 population fixed point | iterate the shipped loop (2.3) on the weighted support until `|P_0 D_{Qr*/g*}(g*)| < 1e-13`. Assert the fixed-point identity `psi(g*) - psi_0 = P_0[(Qr_{0,g*} - Qr*)(g_0 - g*)/g*]` to 1e-12 | `eps != 0` at round 1 (asserted `> 1e-3`). The remainder is above a named floor of 1e-6 |
@@ -913,9 +966,9 @@ so does the public API).
 | W8 bound | `g_bounds` binds on a constructed row. The clip applies at every step, and `bound_active` counts it | asserted |
 | W9 drtmle fixtures (rev3.7: ship pending, 3.6) | small fixtures printed from the pinned image: binary complete, three arms, and missing `Y` with missing `A` (in sample, `cvFolds = 1`). Each passes Python's fitted (composite) `g` to R as `gn`, because no API supplies known missingness probabilities. Each uses `glm_Qr = "qlogis(gn)"` with `family = binomial()`, `tolIC = 1e-10` and `maxIter = 100`. The fixtures pin `iptw_tmle`, `iptw_os`, `iptw` and the covariances: rtol 1e-6 in CI, bit-level only locally. A fourth fixture uses `cvFolds = 3` with the folds R draws inline (3.5), and a fifth uses a constant `gn` (D7). Rev3.1 (finding 4): three recode fixtures, one per paired rev3.1 key kind (the PD regime key `A' = 1{A = d(W)}`, the CN natural-course key `A' = Delta`, and the RM regime key `A' = Delta 1{A = d(W)}` in sample), each run exactly as 3.5 "Recode pairing" states. Rev3.4 (n6): one fixture per call kind of the 3.5 pairing table, adding the S11 gaussian call and the cross-fitted MA call (`cvFolds = 10`); each fixture states `family`. Each records the nuisance metric of 3.5 (max absolute difference of the initial `Qr`) and pins `iptw_tmle`, `iptw_os` and the covariance | the fixture's `iptw_tmle` differs from `iptw` by more than 1e-3 |
 | W10 weights, clusters, strata | weights: W1 on the weight-tilted support. Clusters: the cluster-summed curve equals the row curve summed per cluster. Strata: each stratum's targeted estimate equals a fit on that stratum's subset, with the same `g` passed in. Rev3: one regime key and one natural-course key are added to each case (Q18) | the weights are non-constant, the clusters have unequal sizes, and the strata have different `eps` |
-| W11 constant design | a constant known `g`: `Qr` equals the arm mean in sample and in each cross-fit training fold | asserted |
+| W11 constant design (rev3.8) | a constant known `g`, a spy `Qr` learner: zero `fit` calls in sample and in each cross-fit training fold, `constant_design` records the key, and `Qr` equals the arm mean | the spy's count (a GLM on a constant design also returns the mean, `probe_m12.py`) |
 | W12 range rule | a constructed sample with `psi_1 > 1`: `or` raises the `DataError` text after targeting, and `ate` alone fits | asserted |
-| W13 treatment adjustment | a fit with `treatment_adjustment=["W1"]` fits the mechanism on `W1` only, and the summary shows the pinned `ADAPTIVE_IPTW_LINE_TEMPLATE` line (rev3.7, A11), not the double-robust template | asserted |
+| W13 treatment adjustment | a fit with `treatment_covariates=["W1"]` (rev3.8, nit 2) fits the mechanism on `W1` only, and the summary shows the pinned `ADAPTIVE_IPTW_LINE_TEMPLATE` line (rev3.7, A11), not the double-robust template | asserted |
 | W14 regime (rev3, rev3.1) | the 3.1 support (8 points of `W`; 32 rows of `(W, A, Y)`), population probabilities as row weights, and a known rule `d` that sends four points to arm 1 and four to arm 0. Fixed learners return `g~ != g_0`, chosen so that two pairs of points tie in `g~_d` and differ in `g_{0,d}` and in `Q_0(d(W), W)`, with one pair split across `d = 0` and `d = 1`. Run the shipped loop through `interventions=[Rule(d, rule_kind="known")]` to the population fixed point. Assert (a) the round-0 mechanism the shipped loop reads equals the test's `g~_d` row by row (to 1e-15); (b) an **independent expected value**: the test iterates the population fixed point itself in numpy from its own `g~_d` and a saturated `Qr` (score below 1e-13), and the shipped `psi_d` and round-1 `eps_d` equal it to 1e-10 (rev3.1, finding 7); (c) the W1 identity for `g_d` to 1e-12 and `|P_0 D_{Qr*/g*}(g*_d)| < 1e-13`. Variants: a three-arm `d` that uses all three arms; the composite form on the W6 support (S9 x S3), **in sample only**; and the static set `[Static(0), Static(1)]`, which equals the arm fit bit for bit | `eps_d` at round 1 is asserted `> 1e-3`. The remainder is above the 1e-6 floor. The arm-split tie makes the `d = 0` block nonzero, so a mechanism read at the wrong arm fails (a) and (b) |
 | W15 natural course (rev3, rev3.1) | the law C l1 support: 18 points `(W, A, Delta, Y)` (3 values of `W`, 2 of `A`, and `Delta = 0`, `(Delta, Y) = (1, 0)`, `(1, 1)`), with population probabilities as row weights (finding 13). Fixed learners return `pi~ != pi_0`, chosen so that two cell pairs tie in `pi~` and differ in `pi_0` and in `Q_0`, with one pair split across `A = 0` and `A = 1`. The pair `(W = 1, A = 0)`, `(W = 2, A = 1)` is excluded, because both have `Q_0 = 0.20`. Run the shipped loop with `estimands=["ey_obs"]` to the population fixed point. Assert (a) the round-0 mechanism equals `pi~` at the realized arm row by row; (b) the independent numpy fixed point from the test's own `pi~` and a saturated `Qr`: the shipped `psi_nc` and round-1 `eps_nc` equal it to 1e-10; (c) `psi_nc(pi*) - psi_0 = P_0[(Qr_{0,pi*} - Qr*)(pi_0 - pi*)/pi*]` to 1e-12, with `psi_0 = sum P_W g Q = 0.494`; (d) zero `fit` calls on a spy treatment learner. Variants: the joint `["ey_obs", "ey0", "par"]` stack, where (a)-(c) hold for the `ey_obs` key, the `ey_obs` key is bit-identical to the scalar fit's, and `par`'s curve equals the `ey_obs` curve minus the `ey0` curve to 1e-12; and complete data, where no S10 key exists and `ey_obs` equals the closed form (sample mean, curve `Y - P_n Y`) bit for bit (finding 10) | `eps_nc` at round 1 is asserted `> 1e-3`. The remainder is above the 1e-6 floor. The joint-stack covariance between `ey_obs` and `ey0` is asserted above 1e-6 |
 | W16 stochastic regime (rev3.1) | the 3.1 support, binary `A`, with a known `Stochastic(s, density_kind="known")` whose `s(1 \| W)` is non-degenerate and differs across each tie pair. Fixed learners return `g~ != g_0` with the W1 tie pairs. Per arm key: (a) the round-0 mechanism equals `g~(a \| W)` row by row; (b) the test's own numpy fixed point per arm, with target `s(a \| W) Y` and a saturated `Qr'` by least squares: the shipped `psi_r = sum_a psi'_{r,a}` and each round-1 `eps_a` equal it to 1e-10; (c) the W1 identity per arm key with `Y'_a` in place of `Y`, to 1e-12. Variants: three arms; the composite form on the W6 support (S11 x S3), in sample only; a degenerate `Stochastic` (0/1 density) takes S9 and equals the `Rule` fit bit for bit; and a user `Intervention` declared known with a 0/1 density takes S9 (finding 11) | each `eps_a` at round 1 is asserted `> 1e-3`. `s` differs within each tie pair, so the target `s(a \| W) Y` and the target `Y` give `Qr'` values that differ by more than 1e-3 on the tied points |
@@ -928,33 +981,64 @@ so does the public API).
 Take a hash-verified backup first. Run one mutation process at a time in the worktree. Record each
 result in `X21-progress.md`.
 
-| id | mutation | must fail |
-| --- | --- | --- |
-| M1 | drop the targeting (`eps = 0`) | W1, W2, W9 (`iptw_tmle`) |
-| M2 | flip the sign of `D_g` in the curve | W3, W9 (cov) |
-| M3 | fit `Qr` on every row, not only where `I_k = 1` | W1, W6, W9 |
-| M4 | one shared tilt of `g1` at two arms | W5, W9 |
-| M5 | keep the initial `Qr` (no refit after each step) | W1 (fixed-point identity), W9 |
-| M6 | evaluate the one-step form at `g*` | W4, W9 (`iptw_os`) |
-| M7 | drop `Delta_A` from the composite indicator | W6, W9 (missing data) |
-| M8 | no clip after the fluctuation | W8 |
-| M9 | regress `Qr` on the support point (`W`) instead of on `g` | W1, W4 |
-| M10 | drop the weights from the fluctuation | W10 (weights) |
-| M11 | one tilt over all strata | W10 (strata) |
-| M12 | skip the constant-design branch | W11, W9 (constant `gn`) |
-| M13 (rev3) | drop the regime tilt (`eps_r = 0` for regime keys only) | W14 (b) (`psi_d` and round-1 `eps_d` against the independent fixed point) and (c) (the score) |
-| M14 (rev3) | drop the natural-course tilt (`eps_nc = 0`) | W15 (b) and (c) |
-| M15 (rev3) | read the regime mechanism at arm 1 on every row (`g_r = g(1 \| W)`), the block that vanishes when `d` is constant | W14 (a) and (b) on the arm-split tie and the three-arm variant, and the static variant through `Static(0)`. The identity (c) alone cannot see it (rev3.1, finding 7) |
-| M16 (rev3) | divide the natural-course key by the arm composite `g(A \| W) pi(A, W)` in place of `pi(A, W)` | W15 joint-stack variant, (a) and (b). It runs on the joint stack, because the scalar fit fits no treatment model and would fail only by an exception |
-| M17 (rev3.1) | drop the stochastic-regime tilt (`eps_a = 0` for S11 keys only) | W16 (b) and (c) |
-| M18 (rev3.1) | regress `Qr'` on the target `Y` in place of `s(a \| W) Y` (the known weight vanishes from the reduced regression) | W16 (b) |
-| M19 (rev3.3) | build the cross-fitted composite from full-sample factor fits in place of out-of-fold fits | W17 (a) and (b) |
-| M20 (rev3.4) | give every key `influence_curve` (drop the H2 test) | W18 (b), (c), (d) |
-| M21 (rev3.4) | treat a known `g` times an estimated response factor as H2 | W18 (c) |
+Rule (rev3.8, M1). A witness counts against a mutation only when it compares the shipped result
+with an independent value the test computes itself, or with a count (spy-learner calls, clipped
+rows). An identity that holds at any solved score, such as the W1 fixed-point identity, cannot see
+which `Qr` or which mechanism produced the score, so it counts against no mutation. A saturated
+`Qr` makes the refit a no-op, so a mutation of the refit needs a non-saturated `Qr`
+(`/tmp/claude-0/x21/review-scratch/probe_m5.py`: diff 0 saturated, -1.0e-4 under a GLM). Each
+row below names the gate witness that meets this rule; W9 (follow-up, 3.6) is an extra column.
 
-M13, M14, M17, M20 and M21 are unit-level proofs on the witnesses. The study cells do not run mutated code. Their
-`targeting_necessity` pairs (3.5) measure the same failure on the untargeted estimate, which every
-fit publishes.
+New and changed witnesses (3.2):
+
+- **W1 (d)**: the test iterates the population fixed point in numpy from its own `g~` and its
+  own saturated `Qr~` on the design `g` (the tie pairs make `Qr` on `g` differ from `Qr` on `W`),
+  and the shipped `psi` and round-1 `eps` equal it to 1e-10.
+- **W1b** (new): a finite sample from law P (n = 500, fixed seed) with a GLM `Qr` (logistic on
+  `logit g`). The test refits `Qr~` by its own IRLS after each step and iterates to a score below
+  1e-12. The shipped converged `psi` equals it to 1e-7. The no-refit value differs by about 1e-4
+  (`probe_m5.py`: -1.43e-4), which the test asserts above 1e-5 as the nonzero witness.
+- **W4 (b)**: the test computes `psi_os` from its own `Qr~` fitted on the initial `g~`, and the
+  shipped one-step equals it to 1e-10. The value at `g*` differs by more than 1e-4 (asserted).
+- **W6 (a)**: the composite the shipped loop reads equals, row by row (1e-15), the test's numpy
+  product `P(Delta_A = 1 | W) P(A = a | Delta_A = 1, W) pi(a, W)` of the declared factor fits;
+  `P(Delta_A = 1 | W) < 1 - 1e-3` on some row (asserted). **W6 (b)**: the test-side fixed point,
+  as W1 (d).
+- **W10 weights (b)**: the test-side weighted fixed point, as W1 (d), on the weight-tilted
+  support. Unweighted, it differs by more than 1e-3 (asserted).
+- **W11** (rewritten): a spy `Qr` learner asserts zero `fit` calls on a constant design, in sample
+  and in each cross-fit training fold, and `constant_design` records the key. `Qr` equals the arm
+  mean.
+
+| id | mutation | gate witness (rule above) | follow-up |
+| --- | --- | --- | --- |
+| M1 | drop the targeting (`eps = 0`) | W2 (score above tolerance), W1 (d) | W9 `iptw_tmle` |
+| M2 | flip the sign of `D_g` in the curve | W3 (SD against the closed form) | W9 cov |
+| M3 | fit `Qr` on every row, not only where `I_k = 1` | W1 (d), W6 (b), W1b | W9 |
+| M4 | one shared tilt of `g1` at two arms | W5 (`g*_0 + g*_1 != 1`) | W9 |
+| M5 | keep the initial `Qr` (no refit after each step) | W1b | W9 |
+| M6 | evaluate the one-step form at `g*` | W4 (b) | W9 `iptw_os` |
+| M7 (rev3.8, redefined) | drop the `P(Delta_A = 1 \| W)` factor from the composite mechanism. The rev3.7 form (drop `Delta_A` from the indicator) is an equivalent mutant: an unrecorded `A` is NaN, so `1{A = a}` is already 0 there (`probe_m7.py`) | W6 (a) and (b), W17 (a) | W9 missing data |
+| M8 | no clip after the fluctuation | W8 (the clipped value on the bound row and the `bound_active` count) | none |
+| M9 | regress `Qr` on the support point (`W`) instead of on `g` | W1 (d), W4 (b), W1b | none |
+| M10 | drop the weights from the fluctuation | W10 weights (b) | none |
+| M11 | one tilt over all strata | W10 strata (each stratum equals its subset fit, which has one stratum and so one tilt under either code) | none |
+| M12 | skip the constant-design branch | W11 (the spy's fit count) | W9 constant `gn` |
+| M13 | drop the regime tilt | W14 (b) | none |
+| M14 | drop the natural-course tilt | W15 (b) | none |
+| M15 | read the regime mechanism at arm 1 on every row | W14 (a), (b) | none |
+| M16 | divide the natural-course key by the arm composite | W15 joint (a), (b) | none |
+| M17 | drop the stochastic-regime tilt | W16 (b) | none |
+| M18 | regress `Qr'` on `Y` in place of `s(a \| W) Y` | W16 (b) | none |
+| M19 | full-sample factor fits in the cross-fitted composite | W17 (a), (b) | none |
+| M20 | give every key `influence_curve` | W18 (b), (c), (d) | none |
+| M21 | treat a known `g` times an estimated response as H2 | W18 (c) | none |
+
+The rev3.6 table cited the W14 (c), W15 (c) and W16 (c) identities and the W1 identity as
+must-fail witnesses. Under the rule those identities stay as tests but count against no mutation.
+M13, M14, M17, M20 and M21 are unit-level proofs on the witnesses. The study cells do not run
+mutated code. Their `targeting_necessity` pairs (3.5) measure the same failure on the untargeted
+estimate, which every fit publishes.
 
 ### 3.4 Refusal, keyword and surface tests
 
@@ -1013,14 +1097,16 @@ fit publishes.
 
 ### 3.5 Registered study `adaptive-iptw`
 
-Rev3.7: 3.6 splits this section. The Python cells gate the merge; the R phases, the pairing
-tables and the paired-equivalence row belong to the follow-up.
+Rev3.7, rev3.8 (M2): 3.6 splits this section. The Python cells are the gate study
+`adaptive-iptw`. The R phases, the pairing tables, the nuisance gate and the paired-equivalence
+row belong to the separate study `adaptive-iptw-pairing`, which has its own scenarios and seeds.
 
 Modules: `tests/studies/canonical_adaptive_iptw.py` (the runner),
 `tests/studies/adaptive_iptw_properties.py`, and `tests/canonical/adaptive_iptw/` (`draw_folds.R`,
 `run_study.R`, `print_fixtures.R`, `regenerate.py`, `README.md`). The study reuses the image
 `cleverly-drtmle-reference:538a3a2` from `tests/canonical/drtmle/Dockerfile` without change. It
-records the new runner hashes in `reference_sha256`, which the gate checks. It has its own
+records the new runner hashes in `reference_sha256` (rev3.8: in the pairing study, filled at
+its declaration; the gate study is pending, so its `reference_sha256` stays empty). It has its own
 `StudyRecord` and its own seed. It imports the laws, not another study's samplers. The policy is
 `reporting`, declared in the record before the run.
 
@@ -1033,7 +1119,7 @@ reach it. X21 does not patch the package. Instead, **R draws the folds, and Pyth
    4.5.2 defaults, call `set.seed(r_seed)`, evaluate exactly that expression, and write the fold
    vector. `r_seed` comes from `stream_seed(record, "r-folds", replicate)`.
 2. Phase 1 (Python): fit `g` and `AdaptiveIPTW` with those folds (the `FixedFoldDRTMLE` pattern,
-   `canonical_drtmle.py:216`), and write `gn` (out of fold).
+   `canonical_drtmle.py:219`), and write `gn` (out of fold).
 3. Phase 2 (R, `run_study.R`):
    - Assert that the redrawn vector under `set.seed(r_seed)` equals the supplied one.
    - Call `set.seed(r_seed)` again, then `adaptive_iptw(..., gn = ..., cvFolds = K)` at once.
@@ -1127,7 +1213,7 @@ by the design test (items 4 and 1) before D3. Planning values: `R_CAL = 2,000`, 
 
 | family / cell | role | law, learner, n, R | rule |
 | --- | --- | --- | --- |
-| `interval_calibration/known_arms` and `/one_step_known_arms` | positive | PD `known`, arm fit (`ey0`, `ey1`, `ate`), n = 2,000, `R_CAL` | shipped bands (SE ratio [0.93, 1.07], coverage [0.92, 0.98]). The H2 case with `Q_0 != Qr_0` (arm 1): the interval is valid because the validity term is identically 0 |
+| `interval_calibration/known_arms` and `/one_step_known_arms` | positive | PD `known`, arm fit (`ey0`, `ey1`, `ate`; rev3.8 Q29: plus `rr` and `or` read on the same draws, zero extra fits, covered by design item 4), n = 2,000, `R_CAL` | shipped bands (SE ratio [0.93, 1.07], coverage [0.92, 0.98]). The H2 case with `Q_0 != Qr_0` (arm 1): the interval is valid because the validity term is identically 0 |
 | `interval_calibration/known_regimes` and `/one_step_known_regimes` | positive | PD `known`, regime fit on the same draws: `ey_regime[never, d, s]`, `ate_regime[d, s]` | the same bands. Covers S9 and S11 intervals |
 | `simultaneous_coverage/known_band` | positive | the `known_arms` draws | the shipped simultaneous-band rule over `ey0`, `ey1`, `ate` |
 | `interval_calibration/known_weighted`, `/known_clustered`, `/known_stratified` | positive | WT, CL, ST `known`, `R_CAL` each | the same bands. S6-S8 intervals (H2) |
@@ -1147,7 +1233,7 @@ by the design test (items 4 and 1) before D3. Planning values: `R_CAL = 2,000`, 
 | `bias/level_set_breaking` (rev3.4, the condition cell) | control | VL1 `lsb`, n = 2,000, `R_VL` | must **fail** `bias_equivalent`. Predicted `b` (item 2) -0.697 at n = 2,000 (review probe, full fixed point; first-order cross-check -0.735; verifier simulated -0.608 at 1,000). Disclosure: `lsb` is a synthetic learner with an adversarial direction (`Q` loads +2.0 on W2, `g` +0.3), so the cell shows that the condition can fail, not the size of a failure under a real learner |
 | `bias/level_set_breaking_h1` (rev3.4) | positive | VL0 `lsb`, n = 2,000, `R_BIAS` | must pass `bias_equivalent`. Predicted `b` +0.045 (review probe; P(pass) about 0.93 at R = 400) |
 | `spread/parametric_q_ne_qr` (rev3.4, rev3.5) | reporting, **pre-routed** | VL1 `glm`, the `bias/level_set_breaking` draws, `R_VL` | reports `plugin_std_error` over the empirical SD, with its 99% interval (predicted about 1.09 at n = 2,000 from the verifier's 1.084 at 1,000 and 1.093 at 4,000; 1.1145 asymptotically) and the coverage of `plugin_interval` (verifier: 0.96 to 0.97). Rev3.6 (N4): `spread` is a diagnostic family in `test_method_evidence.py` (role `diagnostic`, `passed` true, a coverage interval on every row); its `bias_equivalent` companion is `bias/parametric_q_ne_qr`, positive, in the bias-gated family, on the same draws. Declared reading: "the Theorem 1 curve is conservative under a fitted parametric mechanism when `Q_0 != Qr_0` (the projection of 1.2); this is why AdaptiveIPTW withholds the interval". No interval is published from it |
-| paired equivalence (rev3.7: follow-up, 3.6) | n/a | the keys of the pairing table, on their cells' draws (the first 800 of an `R_CAL` cell) | the shipped paired-difference rule (`paired_difference_margin_sd` 0.15) on the `iptw_tmle` and `iptw_os` estimates, and on the SEs for H2 keys only |
+| paired equivalence (rev3.7: follow-up, 3.6) | n/a | the keys of the pairing table, on the pairing study's own scenarios (rev3.8: no gate draw is reused; R per 3.6) | the shipped paired-difference rule (`paired_difference_margin_sd` 0.15) on the `iptw_tmle` and `iptw_os` estimates, and on the SEs for H2 keys only |
 
 Rev3.5 (X3), corrected in rev3.6 (N1): replicate rows keep the shared
 `schema.REPLICATE_COLUMNS` (`std_error`, `ci_lower`, `ci_upper`, `covered`). On a non-inferential
@@ -1262,50 +1348,84 @@ cut. If the design test raises `R_CAL` to 2,200, the total stays under 21. The s
 it. If the measurement is above 1.5 times the upper figure, report it before the declaration. The
 phases run one at a time, with nothing else heavy on the machine.
 
-### 3.6 Python gate and R follow-up (rev3.7)
+### 3.6 Python gate and the `adaptive-iptw-pairing` follow-up (rev3.7; rev3.8 M2)
 
 Eric's rule (2026-10-14): Python studies gate the merge, and R studies follow. The X21 merge
-needs every Python verdict below. The drtmle pairing lands in a follow-up that changes no gate
-verdict.
+needs every Python verdict of the study `adaptive-iptw`. The drtmle pairing is a separate
+registered study, `adaptive-iptw-pairing`, which changes no gate verdict.
 
-The gate study:
+Rev3.8 (M2). A follow-up cannot add the comparator to the gate study and regenerate only its
+columns: `--reuse-subject` needs `reference is None` (`tests/canonical/regenerate.py:835-843,
+1413-1416`), the documented step "regenerate the study with its reference"
+(`docs/development/method-benchmarking.md:274-277, 496-513`) reruns the Python phase, and
+`replicate_seed` reads `scenarios.index(owner)` (`tests/studies/evidence/seeds.py:26-37`), so a new
+scenario can move gate seeds. A separate slug avoids all three. The gate study keeps its
+scenarios, seeds and artifacts, and nobody reruns its Python phase.
 
-- registers `pending_reference="drtmle"` with a `pending_reason` and `reference=None`, so the
-  driver runs no R process and the label reads "Python property evidence, with comparator runs
-  pending". `comparison` is set, as the registry requires.
+The gate study `adaptive-iptw`:
+
+- registers `pending_reference="drtmle"`, `pending_reason` "the drtmle pairing runs in the study
+  adaptive-iptw-pairing", `comparison` set, and `reference=None`, so the driver runs no R process.
+  Its `reference_sha256` stays empty (pending manifest).
 - draws its folds through the package's own random partition (`random_state` from
-  `stream_seed`), not from R. 3.5 "Cross-fit pairing" applies to the follow-up only.
+  `stream_seed`), not from R.
 - runs through `replication.fit_replicates` and returns a `PhaseResult`, with
-  `failure_bound=0.01` (`FAILURE_BOUND`).
+  `failure_bound={"adaptive_iptw": 0.01}` (a per-implementation mapping; nit 1).
+- lists every module it imports in `modules=`, which `tests/unit/test_study_provenance.py` checks.
 
-| part | gate (X21 merge) | follow-up |
+When `adaptive-iptw-pairing` lands, the follow-up edits only the gate record's
+`pending_reference` and `pending_reason` (to `None`), so its label becomes "Python property
+evidence" and the support rows cite the pairing slug for the comparison. If the manifest records
+the pending field, the follow-up declares the edit in `tests/canonical/provenance-revisions.md`
+as result-neutral and does not rerun.
+
+| part | gate (`adaptive-iptw`) | follow-up (`adaptive-iptw-pairing`) |
 | --- | --- | --- |
 | calibration cells (H2), `simultaneous_coverage/known_band` | yes | none |
 | bias cells, `root_n_points`, `targeting_necessity` rows | yes | none |
 | controls (`bias/wrong_mechanism`, `bias/level_set_breaking`) | yes | none |
 | pre-routed cells (`bias/flexible`, `spread/parametric_q_ne_qr`) | yes, with their declared readings | none |
 | design test items 1-8 | yes | none |
-| paired equivalence (3.5 last row) | no | yes, on new paired scenarios |
+| C3 mutations with the gate witnesses (3.3) | yes | the W9 column |
+| paired equivalence | no | yes, on its own scenarios |
 | C2 W9 fixtures | ship pending, in the `tests/canonical/option_fixtures/registry.py` pattern | printed from the pinned image |
-| D2a nuisance gate (1e-8) | no | yes, before the follow-up declaration |
+| D2a nuisance gate (1e-8) | no | yes, before its declaration |
 | `draw_folds.R`, `run_study.R`, `print_fixtures.R` | written, not run | run |
 
-Follow-up scenarios. Cross-fitted paired keys get dedicated paired scenarios with R-drawn folds
-(phase 0, `draw_folds.R`), on the 3.5 laws and learners, with their own seeds. In-sample paired
-keys (`cvFolds = 1`) pair on the gate draws. The gate cells keep their seeds and folds, so no
-gate verdict is drawn again. The follow-up regenerates only the comparator columns and moves
-`"drtmle"` from `pending_reference` to `reference`. The R runners source
-`tests/canonical/study_harness.R` and wrap each call in `study_stage`.
+The pairing study:
 
-Mutation coverage without W9. Each mutation that names W9 keeps a Python witness that fails it:
-M1 (W1, W2), M2 (W3), M3 (W1, W6), M4 (W5), M5 (W1), M6 (W4), M7 (W6), M12 (W11). C3 runs at the
-gate with those witnesses; the follow-up adds the W9 column.
+- `reference="drtmle"`, its own seed, the image `cleverly-drtmle-reference:538a3a2` unchanged,
+  `reference_sha256` filled with the runner hashes at its declaration, and the R runners sourcing
+  `tests/canonical/study_harness.R` and wrapping each call in `study_stage`.
+- one scenario per row of the 3.5 pairing table, on the 3.5 laws and learners. Cross-fitted
+  scenarios take R-drawn folds (phase 0, `draw_folds.R`, the 3.5 "Cross-fit pairing" procedure).
+  In-sample scenarios use `cvFolds = 1`. It reuses no gate draw.
+- the D2a gate, the per-replicate `Qr` metric and the exclusion rule of 3.5, then the shipped
+  paired-difference rule (`paired_difference_margin_sd` 0.15) on `iptw_tmle` and `iptw_os`, and
+  on the SEs for H2 keys only.
+- R per scenario: 800 for H2 scenarios (PD known, ST known), which pair SEs, and 400 for
+  point-only scenarios, sized by the design test of that study to `P(pass) >= 0.90` at a true
+  paired difference of 0.
+
+Pairing-study budget (its own; the cap is 30 CPU-hours):
+
+| part | Python fits | R calls |
+| --- | --- | --- |
+| PD known: arm and regime fits, 800 draws | 1,600 | arms 800, regimes 4 x 800: 4,000 |
+| ST known, 800 draws | 800 | 3 x 800: 2,400 |
+| PD estimated, 400 draws | 800 | 4 x 400: 1,600 |
+| CN, RM, 400 draws each | 800 | 800 + 1,200: 2,000 |
+| MA in sample (arm and regime fits), MA cross-fitted at n = 7,000 (about 3.5 times the cost) | 800 + 1,400 | 800 + 400: 1,200 |
+| P (3 cells), M (2), C (4), 400 draws each | 3,600 | 3,600 |
+| D2a probe | 0 | about 300 |
+| total | about 9,800 | about 15,100 |
+
+At 0.3 to 1.5 s per Python fit and 0.5 to 2 s per R call, that is an estimated 3 to 12.5
+CPU-hours. The gate study keeps its 3.5 Python budget: about 23,000 fit-equivalents, an
+estimated 1.9 to 9.6 CPU-hours, with no R.
 
 Replay. A2 and B4 use `python -m tests.canonical.replay_committed replay --all --replicates 20
---jobs 4 --write <dir>`, then `compare --rtol 0`, in place of the `_x23_replay.py` pattern.
-
-Gate budget: about 23,000 Python fit-equivalents, an estimated 1.9 to 9.6 CPU-hours. The R side
-(about 17,100 calls, plus the paired scenarios' Python fits) moves to the follow-up.
+--jobs 4 --write <dir>`, then `compare --rtol 0`.
 
 ---
 
@@ -1353,7 +1473,8 @@ Gate budget: about 23,000 Python fit-equivalents, an estimated 1.9 to 9.6 CPU-ho
   and the shipped gates in one `_check_iptw`, before any learner. Add the `KINDS` entries of
   3.4 (finding 15, n4). Rev3.7: the refusal codes of 2.6, `_check_iptw` first in the
   overridden preflight, the `_resolve_estimands_for_data` override, and the support rows,
-  `RowCase`s and `OPTION_ALLOWLIST` entry of 2.9.
+  `RowCase`s and `OPTION_ALLOWLIST` entry of 2.9. Rev3.8: `IPW_POINT_REFUSAL` (Q30), the
+  `_variant_roadmap` entry, and the refusals inside each operation function (2.7).
 - **B4** Replay: the A2 draws are bit-identical locally, or equal to 1e-12 in CI.
 - **C1** W1-W8, W10-W19, and the refusal, status, keyword, surface and API tests (3.2, 3.4), including
   the per-key solver equivalence test over every case of finding 14, the scalar-joint `ey_obs`
@@ -1362,25 +1483,28 @@ Gate budget: about 23,000 Python fit-equivalents, an estimated 1.9 to 9.6 CPU-ho
   call kind of the 3.5 pairing table (n6). Record each fixture's nuisance metric (3.5) in `X21-progress.md`.
 - **C3** Mutations M1-M21, one at a time, from a hash-verified backup. Record each result and the
   assertion that failed (3.3).
-- **D1** The study modules (rev3.7: `fit_replicates`, `PhaseResult`, `failure_bound=0.01`, `pending_reference="drtmle"`), `draw_folds.R`, `run_study.R` (sourcing `study_harness.R`), `regenerate.py`, the `StudyRecord`
+- **D1** The study modules (rev3.8: `failure_bound={"adaptive_iptw": 0.01}` and the `modules=` provenance list; rev3.7: `fit_replicates`, `PhaseResult`, `failure_bound=0.01`, `pending_reference="drtmle"`), `regenerate.py`, the `StudyRecord`
   (with the rev3.4 laws and `property_cells` of 3.5), the PD, CN, RM, MA, VL1 and VL0 truths in
   the runner module, the pairing calls of 3.5 in `run_study.R`, the `descriptions.py` keys of
   every new family and cell, the family classification in `tests/unit/test_method_evidence.py`
   (`bias` and `root_n_points` bias-gated, `spread` diagnostic; N4), and the design test (3.5). Run the design test, and write `R_CAL`, `R_BIAS`, `R_LADDER`, `R_VL`, each
   `N_`, each bias cell's role (item 2) and the list of necessity rows into the record before
   D3.
-- **D2** Disposable smoke run (R = 20 per cell, all three phases). Measure the budget, check the
-  schema and the `Qr` cross-check, and report against 3.5.
+- **D2** Disposable smoke run (R = 20 per cell, the Python phase only; rev3.8). Measure the
+  budget, check the schema, and report against 3.5.
 - **D2a** (rev3.1, Q15; rev3.7: follow-up) Pre-declaration R probe on the D2 smoke draws: for each paired rev3.1
   key, compute the nuisance metric of 3.5 (max absolute difference of the initial `Qr`) and
   the rebuilt-curve variance check. Keys at or below 1e-8 here and in C2 are paired (points,
   and SEs for H2 keys). The others are not paired. Record the per-key result in `X21-progress.md` and in the D3 commit message.
-- **D3** Declaration commit: record, margins, policy, routing text, sizes, seeds, the paired
-  keys from D2a, and the necessity rows from D1. Push
+- **D3** Declaration commit: record (with `pending_reference`, `failure_bound` and `modules=`),
+  margins, policy, routing text, sizes, seeds, and the necessity rows from D1 (rev3.8: the paired
+  keys belong to the pairing study's declaration). Push
   `agent/beta-x21`, because the run guard needs a pushed upstream.
 - **D4** (rev3.7: the Python phases only; the R phases run in the follow-up) One run of `python -m tests.canonical.adaptive_iptw.regenerate`, at full cores, alone on
-  the machine. It records the Python-R `Qr` metric on every paired replicate and applies the
-  declared exclusion rule (3.5, n6).
+  the machine (rev3.8: no R; the `Qr` metric and exclusion rule run in the pairing study).
+- **D6** (rev3.8, follow-up) `adaptive-iptw-pairing`: C2, D2a, its design test, declaration,
+  one run with R, then clear the gate record's `pending_reference` and add the slug to the 2.9
+  rows (3.6).
 - **D5** Read the verdicts. Add owner rows by the routing rule. Commit the artifacts with LF line
   endings, and verify the hashes.
 - **E1** Docs:
@@ -1434,18 +1558,18 @@ Gate budget: about 23,000 Python fit-equivalents, an estimated 1.9 to 9.6 CPU-ho
   - The `AdaptiveIPTWMethod` docstring example, and the `study.py:2664` doctest.
 - **E2** Roadmap edits:
   - Delete the X21 row and section. Rev3: no X34 row is added.
-  - Rev3.7 (A7): F21 already holds DRTMLE only, and X53 (c) holds TMLE. Replace the bullet
-    below with one sentence under F21: AdaptiveIPTW cross-fits the composite outside F21, by
-    the fold-local factor argument that X53 (c) uses, as point estimates. Delete the BP row
-    (`roadmap.md:129`) and the section (611-627). Withdrawn rev3.4 text: narrow F21's hard stop. "Any cross-fitted fit with a missing treatment"
-    becomes a cross-fitted TMLE or DRTMLE fit with a missing treatment. State each estimator's
-    own reason: DRTMLE, "the published missing-outcome DR-TMLE theorem uses Donsker
-    conditions and does not establish its cross-validated extension" (`drtmle.py:1259-1264`);
-    TMLE, its cross-fitting rests on CV-TMLE, and no CV-TMLE composite contract is written for
-    a missing treatment (`cv-tmle.md`). State that AdaptiveIPTW is outside the stop, because
-    its only reduced regression is the `qr` family on the reduced binary data, under S5, and
-    that its estimated-mechanism keys report point estimates only
-    (`technical-reference/adaptive-iptw.md`). F21 does not mention R17.
+  - Rev3.8 (M3): F21 holds DRTMLE only, on the open pooled term [B]. Add one sentence under
+    F21: "AdaptiveIPTW cross-fits the composite with the same pooled reduced regression, so it
+    shares term [B]; it reports point estimates only there, and point consistency does not
+    need term [B] to vanish at the root-n rate." Cite X53 (c) for the composite mechanism only.
+    Delete the BP row (`roadmap.md:129`) and the section (611-627). The rev3.4-rev3.7 F21 text
+    is withdrawn.
+  - Rev3.8 (Q26): add X61 part (d) (fold targeting and fold evaluation for AdaptiveIPTW; R8,
+    R9), X55 part (d) (a bootstrap of AdaptiveIPTW under a known mechanism; R10), X67 part (f)
+    (a refutation adapter for AdaptiveIPTW), and the new headed item `X81`, "AdaptiveIPTW
+    follow-ups" (Q32), with parts (a) `repeats` (R16), (b) a cross-fitted regime with missing
+    data (R17) and (c) `truncation_curve`. X66 (e) already covers `simulated_confounding`.
+    Each part states its base result, as the roadmap's parts do.
   - One triage sentence for the orchestrator under F21: whether the reduction could reopen
     DRTMLE's or TMLE's cross-fitted missing-data refusals.
   - Rev3.4 (user decision): add post-beta row X36 under the heading
@@ -1458,7 +1582,8 @@ Gate budget: about 23,000 Python fit-equivalents, an estimated 1.9 to 9.6 CPU-ho
     1.00, coverage 0.942 to 0.949); acceptance: a contract row, a witness, a `Qr`-basis
     misspecification term or a full stacked sandwich, and its own calibration cells. It does
     not cover super learners or cross-fitting. Readiness: post-beta. The
-    `estimated_mechanism_plugin` record names it as `reopened_by`.
+    `estimated_mechanism_plugin` record names it as `reopened_by`. Rev3.8 (Q28): X36 also records
+    the per-parameter status form (`PARAMETER_STATUSES`) as an option.
   - Grep for `#x21-adaptive-propensity-iptw` and update every cross-reference.
 - **E3** Run `python -m tests.prose`, review each finding, then run `--update` and judge each
   finding in `tests/prose-report.md`. Run `nox -s docs` (`-W`).
@@ -1486,25 +1611,25 @@ Gate budget: about 23,000 Python fit-equivalents, an estimated 1.9 to 9.6 CPU-ho
 | Q11 | targeting moves a known mechanism | intended, as with drtmle `gn=` and X15 C5. The docs say so |
 | Q12 | `sensitivity.evalue` | **closed** (rev3.5, m8): supported on H2 fits; refused fit-wide on a non-inferential fit by the shipped `_evalue_selection` |
 | Q13 | R's fold redraw depends on the generator state | the runner reasserts the draw, and it rebuilds `Qr` by hand on every replicate. Any mismatch stops the run, so a silent fold mismatch is impossible |
-| Q14 | DRTMLE's cross-fitted composite refusal | rev3.7: F21 now holds DRTMLE only (A7). Outside X21. Its reason is DRTMLE's own (`drtmle.py:1259-1264`), not `gr` (N3). E2 adds one triage sentence under F21 |
+| Q14 | DRTMLE's cross-fitted composite refusal | rev3.8 (M3): F21 holds DRTMLE on the open term [B], which AdaptiveIPTW's cross-fitted keys share; they report points only. Outside X21. Its reason is DRTMLE's own (`drtmle.py:1259-1264`), not `gr` (N3). E2 adds one triage sentence under F21 |
 | Q15 | a comparator for S9 and S10 | **decided** (orchestrator, rev3 and rev3.1): pair by the binary recode wherever it reproduces cleverly's nuisance to 1e-8. Folded into 3.5 "Recode pairing": PD `d` and `never`, CN `ey_obs` and `ey0`, RM `d`, MA arms. The gate runs in C2 and D2a, not in the design test. A key that misses stays truth-only, recorded before D3 |
 | Q16 | a regime with missing data, and `par`/`paf` with `delta=` | **decided** (orchestrator): each supported composition has a truth cell. RM (`insample_regime_missing`) covers S9 x S3 and S11 x S3 in sample, CN joint covers S10 x S2, and MA covers a missing treatment |
 | Q17 | the per-key binary solver in place of the armwise wrapper | **decided** (orchestrator): accepted, with the bit-identity pin over the cases and fields of finding 14 |
 | Q18 | regime and natural-course keys under `weights=`, `id=` or `strata=` | **decided** (orchestrator, rev3.2): supported, not refused. Each is a standard step applied to a key that a study cell validates, and the same step is validated on arm keys (WT, CL, ST). W10 carries the composition. The evidence page states "witness-covered, no dedicated cell" |
 | Q19 | a known mechanism with a missing treatment | **decided** (rev3.2, by the orchestrator's rule): refused by R20, an explicit `adaptive_iptw` gate branch, because admitting it needs a new identification result (2.2). Rev2's S4 x S3 claim was wrong for a missing treatment: the known `g(a \| W)` is not a factor of the identified composite mechanism. Missing outcomes alone stay supported |
 | Q20 | a comparator for S11 | **decided** (orchestrator, rev3.2): one drtmle call per S11 arm key with `Y' = g*(a \| W) Y` and `family = gaussian()`, under the 1e-8 nuisance gate. A key that misses stays truth-only |
-| Q21 | cross-fitted keys with missing data | **decided** (orchestrator, rev3.2 and rev3.3; corrected rev3.4, N3): supported for arm and natural-course keys and a missing treatment, as point estimates (estimated mechanism). F21's DRTMLE and TMLE reasons are their own (2.2). Regimes with missing data stay in sample (R17, N4). Rev3.7: TMLE's case moved to X53 (c) on the same argument |
+| Q21 | cross-fitted keys with missing data | **decided** (orchestrator, rev3.2 and rev3.3; corrected rev3.4, N3): supported for arm and natural-course keys and a missing treatment, as point estimates (estimated mechanism). F21's DRTMLE and TMLE reasons are their own (2.2). Regimes with missing data stay in sample (R17, N4). Rev3.8 (M3): these keys share F21's open term [B] and report points only; X53 (c) is cited for the composite mechanism only |
 | Q22 (rev3.4) | the id of the post-beta projected-variance row | X36 is proposed (X35 is reserved by X15). The orchestrator reserves it in TRACKER before E2 |
 | Q23 (rev3.4) | the verifier's collateral finding on shipped DRTMLE (`R_{3,n}` in `dr-tmle/theorem.md:228-235`) | outside X21. Recorded here for the orchestrator; X21 neither edits nor relies on the DRTMLE contract |
 | Q24 (rev3.4) | the role of `bias/rate_reduced` (law M, level-set-breaking offset) | set by design item 2 before D3: positive, control or reporting by the declared rule. No probe computed it |
 | Q25 | `ScoreCheck` and the E-value on non-inferential fits | **closed** (rev3.5, m8): `score_check` reads `plugin_std_error` under `spread_name`; the E-value refuses fit-wide (2.7) |
-| Q26 (rev3.7) | roadmap owners for the `IMPLEMENTATION_GAP` refusals (RM42a needs a headed item) | **recommended**: R8 and R9 as a new AdaptiveIPTW part of X61 (fold targeting and fold evaluation; the pooled update is the drtmle form, and the fold-specific update is a well-posed second estimator). R16, R17 (if kept) and the refused surfaces (`truncation_curve`, `refute`) as X36 part (b), "AdaptiveIPTW follow-ups", with X36 renamed "AdaptiveIPTW: projected variance and follow-ups". `refute` may instead name X67, and the outcome-regression surfaces name X65 and X66, if those items accept an estimator without an outcome regression. Fallback: `API_REDIRECTION` to TMLE |
-| Q27 (rev3.7) | R17 under the RM42 policy | R17 is settled, and main does not make it impossible, so it stays. Note for the orchestrator: its reason is a study gap, and the theory covers it (Q21's reduction). Main labels study gaps `experimental` rather than refusing them. **Recommended** if reopened: lift R17 and leave the cross-fitted regime with missing data experimental (no row). The same reading reaches R16 |
-| Q28 (rev3.7) | per-key status | main now has per-parameter statuses (`PARAMETER_STATUSES`: `constant_node`, `stack_failure`), so a per-key form is feasible. The per-fit status is settled; **recommended**: keep it. Record the option for X36 |
-| Q29 (rev3.7) | `rr` and `or` in the `known_arms` cells | **recommended**: add the readings on the same draws (zero extra fits), so `AI.known_arms` licenses P2. Design item 4 covers the added rows. Without it, a known-`g` `rr` or `or` stays experimental |
-| Q30 (rev3.7) | `BASELINE_POINT_REFUSAL` and `SDR_POINT_REFUSAL` alternatives | **recommended**: leave them. AdaptiveIPTW withholds the interval unless `g` is known, so it is not a like-for-like alternative to TMLE, DRTMLE or C-TMLE there |
-| Q31 (rev3.7) | learners in the support rows | **recommended**: rows name no learner, as the key carries none; each row states the learners its cells used and the HGB reporting cell as a limit |
-
+| Q26 (rev3.7; rev3.8 decided) | roadmap owners | **decided** (row owner, 2026-10-21): R8, R9 to X61 part (d); R10 to X55 part (d); `refute` to X67 part (f); `simulated_confounding` to X66 (e); the omitted-variable surfaces, `missingness` and `tipping_gamma` redirect to TMLE (`API_REDIRECTION`), because each needs an outcome regression; R16, R17 and `truncation_curve` to a new headed item (Q32). E2 adds the parts |
+| Q27 (rev3.7; rev3.8 decided) | R17 under the RM42 policy | **decided**: R17 stays refused. Recorded note: main's RM42 rule (`scope-and-refusals.md:243-247`, "Experimental compositions") would run a computed study gap as experimental; if the owner reopens it, lift R16 and R17 to labels |
+| Q28 (rev3.7; rev3.8 decided) | per-key status | **decided**: per fit. The per-parameter form (`PARAMETER_STATUSES`) is recorded as an X36 option in E2 |
+| Q29 (rev3.7; rev3.8 decided) | `rr` and `or` in the `known_arms` cells | **decided**: adopted on the same draws (zero extra fits); design item 4 covers the added rows; the row licenses P2 and `derived` |
+| Q30 (rev3.7; rev3.8 decided) | point refusals that name alternatives | **decided**: split the `ipw` request out of `BASELINE_POINT_REFUSAL` into `IPW_POINT_REFUSAL`, whose alternative adds "adaptive_iptw is the point-treatment IPW estimate". `SDR_POINT_REFUSAL` and the `gcomp`/`parametric_gformula` text stay. The call sites (`methods.py:1643`, `study.py:4279, 4301`) pick by method |
+| Q31 (rev3.7; rev3.8 decided) | learners in the support rows | **decided**: no learner in the key; the row limits of 2.9, including a selecting `Qr` learner under `cross_fit` being outside (E)/(S) and no cell with the default super learner `Qr` |
+| Q32 (rev3.8) | the id of "AdaptiveIPTW follow-ups" (R16, R17, `truncation_curve`) | open: the orchestrator reserves an id in TRACKER before E2. The plan writes it as `X81` until then |
 ---
 
 ## 6. Review disposition (`X21-plan-review.md`)

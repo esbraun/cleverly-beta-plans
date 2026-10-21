@@ -119,3 +119,21 @@ B2 confirms each reader with a fit.
 ### Open for the orchestrator
 
 Q26-Q31 in plan section 5.
+
+## 2026-10-21 — rev 3.8: rev3.7 review remediated
+
+`X21-plan-review-rev37.md` (0 blockers, 4 majors, 8 minors, 9 nits): all 21 findings adopted,
+none rejected. Rev 3.7 saved as `_x21_plan_rev37.md`. The row owner's decisions of 2026-10-21
+settle Q26-Q31; Q32 (the id of "AdaptiveIPTW follow-ups", written `X81`) is open for TRACKER.
+
+- M1: the mutation rule (a witness counts only against an independent test-side value or a
+  count) applied to all 21 mutations. New or changed: W1 (d), W1b (GLM `Qr`, test-side IRLS,
+  1e-7), W4 (b), W6 (a)-(b), W10 weights (b), W11 spy. M7 redefined (drop the
+  `P(Delta_A = 1 | W)` factor). M3, M6 and M10 also moved off identities. Reviewer probes:
+  `/tmp/claude-0/x21/review-scratch/probe_{w1,m5,m7,m12}.py`.
+- M2: separate study `adaptive-iptw-pairing` (`reference="drtmle"`), own budget about 9,800
+  Python fits and 15,100 R calls (3 to 12.5 CPU-hours). Gate seeds and artifacts untouched.
+- M3: cross-fitted missing-data keys share F21's open term [B]; points only; X53 (c) cited for
+  the composite mechanism only; row limit added.
+- M4: one row per configuration (`merge_rows` for P1 + P4, cross-fitted missing outcome).
+- No theory, study law or scope item changed.

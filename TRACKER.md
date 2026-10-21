@@ -370,3 +370,4 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 - 2026-10-21: ID reservation (X33, cloud 7ib1e3): X80 (after beta: `ratio_trim=` with `survival_model="hazard"`, refusal R-d1; the hazard targeting has no trim of its clever covariates). Next free X81, F38. X33 PR cleverly-tmle #380 has every review finding fixed and waits on CI.
 - 2026-10-21: X33 (row 13b) merged as cleverly-tmle #380 (01d85381) after CI 10/10 on 6fa273bd. Queue rows 45 (survtmle comparator) and 46 (R parity fixtures) added; both need a follow-up branch and do not block.
 - 2026-10-21: X21 claimed by cloud alognj (X33 merged #380, so X21 is unblocked). X80 checked first and deferred: after-beta row with readiness "source audit".
+- 2026-10-21: ID reservation (X21, cloud alognj): X81 (after beta: AdaptiveIPTW follow-ups: R16 repeats, R17 cross-fitted regimes with missing data, truncation_curve). Next free X82, F38.
