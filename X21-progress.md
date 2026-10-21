@@ -137,3 +137,61 @@ settle Q26-Q31; Q32 (the id of "AdaptiveIPTW follow-ups", written `X81`) is open
   the composite mechanism only; row limit added.
 - M4: one row per configuration (`merge_rows` for P1 + P4, cross-fitted missing outcome).
 - No theory, study law or scope item changed.
+
+## 2026-10-21 — code stage (A2, B1-B4, C1, C3) implemented
+
+Branch `claude/project-thread-alognj` of cleverly-tmle (base `01d85381`). Commits `1e3c04c2`
+(estimator), `8a4ef9cb` (study wiring, docs rows), `ce38d1e4` (tests). Pushed. Out of scope and
+not done: C2/W9 R fixtures, registered study modules (D1+), docs pages E1-E3 beyond docstrings.
+
+### Validation (commands and results)
+
+- `.venv/bin/ruff format .` (1528 files unchanged) and `.venv/bin/ruff check .` (all passed) on the final tree.
+- `.venv/bin/mypy`: no issues in 141 source files.
+- `python -m tests.prose` reviewed; `--update` run; the ledger test passes in the fast suite.
+- `nox -s docs`: fails only on offline intersphinx warnings (environment). No other warning.
+- A2/B4 replay: `python -m tests.canonical.replay_committed replay --all --replicates 20 --jobs N --write DIR`
+  on base (git worktree of `01d85381`) and modified tree, then `compare A B --rtol 0`:
+  `compare: equal`. Default fits of shipped estimators are bit-identical.
+- Fast suite `pytest -q -n auto --dist loadgroup` on the tree before the commits: 31,015 passed,
+  620 skipped, 1 xfailed, 4 failed in 54 min. All 4 were mine: three `test_adaptive_iptw_composite`
+  tests (test-side `expit` overflowed, `error::RuntimeWarning` turns it into a failure; fixed with
+  `np.exp(-np.logaddexp(0, -x))`) and `test_estimator_contract::test_the_beginner_facing_root_is_pinned`
+  (`AdaptiveIPTWMethod` added to the pinned root). After the fixes: 337 adaptive tests plus the whole
+  `test_estimator_contract.py` pass (391 passed). The full suite was not run a second time. The
+  earlier baseline on main ended exit=124 at 61% with no failures (incomplete).
+- Tests added: `tests/unit/{_adaptive_iptw_support,test_adaptive_iptw_exact,_composite,_regimes,_status,_refusals,_api,_surface,_support}.py`.
+  Changed: `_capability_sweep_support`, `test_capability_row_predicates`, `test_inference_status_registry`,
+  `test_sequential_baselines_study`, `test_omitted_variable_refusals`, `test_simulated_confounding`,
+  `test_causal_study`, `test_estimator_contract`.
+
+### C3 mutation results (one at a time, sha256-verified restore, first failing test)
+
+M1 W2 score-solved (24 failed); M2 W4 one-step (8); M3 W1 shipped value (23); M4 W1 (10); M5 W1b GLM IRLS (5);
+M6 W4 initial nuisances (3); M7 W6 composite value, drop P(DeltaA=1|W) factor (8); M8 W8 clip applies at every step
+(1, after redefining the mutation as bounds `(1e-9, 1-1e-9)`: the first form `(0,1)` only crashed the solver
+guard with 30 failed + 29 errors, a crash kill, so it was replaced); M9 W4 (25); M10 W2 weights (17);
+M11 W10 strata (3); M12 W11 constant design (1); M13 W14 regime (6); M14 W15 natural course (2);
+M15 W14 mechanism at rule arm (6); M16 solver pin scalar vs joint ey_obs (2); M17 W16 stochastic arm key (1; first run
+died with `IndexError`, so the test now asserts `len(shipped) > 0` first and fails on that message);
+M18 W16 (1); M19 W17 out-of-fold product (4); M20 W17 status plugin (8); M21 W18 status routing (2).
+All 21 killed; all sources restored with matching hashes.
+
+### Decisions and deviations
+
+- W12: psi_1 > 1 is not constructible at convergence; the test uses the psi_0 = 0 variant.
+- Per-key solver epsilon differs from the armwise wrapper by 1 ulp (memory layout); the pin uses 1e-15 abs, not bit equality.
+- W18(g) known g with `treatment_covariates` is refused by the data layer first; asserted there.
+- Support rows deferred: a row needs a registered evidence slug, so every estimate takes the `experimental` label
+  with the "no registered study" reason. The plumbing (key engine, `form` option, allowlist) is tested.
+- Complete-data `ey_obs` alone still fits the treatment learner once.
+- Roadmap/docs exception: minimal `docs/roadmap.md` headings (X81) and rows needed by the registry and refusal tests.
+- `g_bounds="auto"` clips on tiny n, so exact tests use explicit `g_bounds`.
+- Remainder identity uses Q_0 - Qr*, not Qr_{0,g*}.
+- R4 uses code IMPLEMENTATION_GAP, roadmap F5. Combined missingness_tilt operation record.
+- Test-side `expit` made overflow-safe (the repo turns RuntimeWarning into errors).
+
+### Still open
+
+Full fast suite on the three commits not rerun after the four fixes; C2/W9 R fixtures; registered studies D1+;
+docs pages E1-E3; support rows.
