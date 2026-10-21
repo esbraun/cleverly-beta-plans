@@ -1,0 +1,3187 @@
+{
+ "ordinary": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "passed",
+    ""
+   ],
+   "robustness_value": [
+    "passed",
+    ""
+   ],
+   "elements": [
+    "passed",
+    ""
+   ],
+   "benchmark": [
+    "passed",
+    ""
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    " | simulated_confounding needs identification metadata for a backdoor parameter; this result records none"
+   ],
+   "contour": [
+    "passed",
+    ""
+   ],
+   "evalue": [
+    "passed",
+    ""
+   ],
+   "missingness": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ],
+   "tipping_gamma": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ]
+  }
+ },
+ "binary": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "passed",
+    ""
+   ],
+   "robustness_value": [
+    "passed",
+    ""
+   ],
+   "elements": [
+    "passed",
+    ""
+   ],
+   "benchmark": [
+    "passed",
+    ""
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    " | simulated_confounding needs identification metadata for a backdoor parameter; this result records none"
+   ],
+   "contour": [
+    "passed",
+    ""
+   ],
+   "evalue": [
+    "passed",
+    ""
+   ],
+   "missingness": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ],
+   "tipping_gamma": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ]
+  }
+ },
+ "missing": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "elements": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "benchmark": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X47 | simulated_confounding has no joint observation, treatment, and outcome perturbation law with identified missing-outcome refit semantics. docs/roadmap.md X47 tra"
+   ],
+   "contour": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "evalue": [
+    "unavailable",
+    "X65 | the standardized E-value has no population outcome standard deviation for a fit with a response mechanism. The conversion divides the difference by sd(Y) comput"
+   ],
+   "missingness": [
+    "passed",
+    ""
+   ],
+   "tipping_gamma": [
+    "passed",
+    ""
+   ]
+  }
+ },
+ "shift": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit whose parameters are indexed by 'policy'. A modified-policy mean is a linear functional of the outcome r"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit whose parameters are indexed by 'policy'. A modified-policy mean is a linear functional of the outcome r"
+   ],
+   "elements": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit whose parameters are indexed by 'policy'. A modified-policy mean is a linear functional of the outcome r"
+   ],
+   "benchmark": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit whose parameters are indexed by 'policy'. A modified-policy mean is a linear functional of the outcome r"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    " | simulated_confounding needs identification metadata for a backdoor parameter; this result records none"
+   ],
+   "contour": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit whose parameters are indexed by 'policy'. A modified-policy mean is a linear functional of the outcome r"
+   ],
+   "evalue": [
+    "not_applicable",
+    " | an E-value requires a discrete arm contrast"
+   ],
+   "missingness": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ],
+   "tipping_gamma": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ]
+  }
+ },
+ "cde": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with an intermediate variable. Each estimand at the fixed level z is a linear functional of the regressi"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with an intermediate variable. Each estimand at the fixed level z is a linear functional of the regressi"
+   ],
+   "elements": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with an intermediate variable. Each estimand at the fixed level z is a linear functional of the regressi"
+   ],
+   "benchmark": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with an intermediate variable. Each estimand at the fixed level z is a linear functional of the regressi"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X47 | simulated_confounding has no ordered treatment, intermediate, observation, and outcome law with a controlled-direct-effect contrast contract. docs/roadmap.md X4"
+   ],
+   "contour": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with an intermediate variable. Each estimand at the fixed level z is a linear functional of the regressi"
+   ],
+   "evalue": [
+    "unavailable",
+    "X49 | this package has no implemented E-value bound for the fitted controlled direct effect and its confounding model. Applying the ordinary E-value conversion does n"
+   ],
+   "missingness": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ],
+   "tipping_gamma": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ]
+  }
+ },
+ "multi_arm": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "passed",
+    ""
+   ],
+   "robustness_value": [
+    "passed",
+    ""
+   ],
+   "elements": [
+    "passed",
+    ""
+   ],
+   "benchmark": [
+    "passed",
+    ""
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X47 | simulated_confounding has no category-valued perturbation law for a multi-arm treatment. docs/roadmap.md X47 tracks a swap of the two arms of a declared pairwis"
+   ],
+   "contour": [
+    "passed",
+    ""
+   ],
+   "evalue": [
+    "passed",
+    ""
+   ],
+   "missingness": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ],
+   "tipping_gamma": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ]
+  }
+ },
+ "ctmle_oat": {
+  "method": "collaborative_tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X51 | the omitted-variable bound has no nu^2 estimate for a 'collaborative_tmle' fit. The working mechanism conditions on a function V of W: the selected adjustment s"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X51 | the omitted-variable bound has no nu^2 estimate for a 'collaborative_tmle' fit. The working mechanism conditions on a function V of W: the selected adjustment s"
+   ],
+   "elements": [
+    "unavailable",
+    "X51 | the omitted-variable bound has no nu^2 estimate for a 'collaborative_tmle' fit. The working mechanism conditions on a function V of W: the selected adjustment s"
+   ],
+   "benchmark": [
+    "unavailable",
+    "X51 | the omitted-variable bound has no nu^2 estimate for a 'collaborative_tmle' fit. The working mechanism conditions on a function V of W: the selected adjustment s"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    " | simulated_confounding needs identification metadata for a backdoor parameter; this result records none"
+   ],
+   "contour": [
+    "unavailable",
+    "X51 | the omitted-variable bound has no nu^2 estimate for a 'collaborative_tmle' fit. The working mechanism conditions on a function V of W: the selected adjustment s"
+   ],
+   "evalue": [
+    "unavailable",
+    "F19 | an E-value is built from the reported estimate and its interval. This outcome-adaptive collaborative fit, strategy='oat', reports no confidence interval, no p-v"
+   ],
+   "missingness": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ],
+   "tipping_gamma": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ]
+  }
+ },
+ "ctmle_oat_shared": {
+  "method": "collaborative_tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X51 | the omitted-variable bound has no nu^2 estimate for a 'collaborative_tmle' fit. The working mechanism conditions on a function V of W: the selected adjustment s"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X51 | the omitted-variable bound has no nu^2 estimate for a 'collaborative_tmle' fit. The working mechanism conditions on a function V of W: the selected adjustment s"
+   ],
+   "elements": [
+    "unavailable",
+    "X51 | the omitted-variable bound has no nu^2 estimate for a 'collaborative_tmle' fit. The working mechanism conditions on a function V of W: the selected adjustment s"
+   ],
+   "benchmark": [
+    "unavailable",
+    "X51 | the omitted-variable bound has no nu^2 estimate for a 'collaborative_tmle' fit. The working mechanism conditions on a function V of W: the selected adjustment s"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    " | simulated_confounding needs identification metadata for a backdoor parameter; this result records none"
+   ],
+   "contour": [
+    "unavailable",
+    "X51 | the omitted-variable bound has no nu^2 estimate for a 'collaborative_tmle' fit. The working mechanism conditions on a function V of W: the selected adjustment s"
+   ],
+   "evalue": [
+    "unavailable",
+    "F19 | an E-value is built from the reported estimate and its interval. This outcome-adaptive collaborative fit, strategy='oat', reports no confidence interval, no p-v"
+   ],
+   "missingness": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ],
+   "tipping_gamma": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ]
+  }
+ },
+ "ctmle_oat+missing": {
+  "method": "collaborative_tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X51 | the omitted-variable bound has no nu^2 estimate for a 'collaborative_tmle' fit. The working mechanism conditions on a function V of W: the selected adjustment s"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X51 | the omitted-variable bound has no nu^2 estimate for a 'collaborative_tmle' fit. The working mechanism conditions on a function V of W: the selected adjustment s"
+   ],
+   "elements": [
+    "unavailable",
+    "X51 | the omitted-variable bound has no nu^2 estimate for a 'collaborative_tmle' fit. The working mechanism conditions on a function V of W: the selected adjustment s"
+   ],
+   "benchmark": [
+    "unavailable",
+    "X51 | the omitted-variable bound has no nu^2 estimate for a 'collaborative_tmle' fit. The working mechanism conditions on a function V of W: the selected adjustment s"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X47 | simulated_confounding has no joint observation, treatment, and outcome perturbation law with identified missing-outcome refit semantics. docs/roadmap.md X47 tra"
+   ],
+   "contour": [
+    "unavailable",
+    "X51 | the omitted-variable bound has no nu^2 estimate for a 'collaborative_tmle' fit. The working mechanism conditions on a function V of W: the selected adjustment s"
+   ],
+   "evalue": [
+    "unavailable",
+    "F19 | an E-value is built from the reported estimate and its interval. This outcome-adaptive collaborative fit, strategy='oat', reports no confidence interval, no p-v"
+   ],
+   "missingness": [
+    "passed",
+    ""
+   ],
+   "tipping_gamma": [
+    "passed",
+    ""
+   ]
+  }
+ },
+ "msm": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit whose parameters are indexed by 'msm'. A point-treatment MSM coefficient is a linear functional of the o"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit whose parameters are indexed by 'msm'. A point-treatment MSM coefficient is a linear functional of the o"
+   ],
+   "elements": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit whose parameters are indexed by 'msm'. A point-treatment MSM coefficient is a linear functional of the o"
+   ],
+   "benchmark": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit whose parameters are indexed by 'msm'. A point-treatment MSM coefficient is a linear functional of the o"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    " | simulated_confounding needs identification metadata for a backdoor parameter; this result records none"
+   ],
+   "contour": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit whose parameters are indexed by 'msm'. A point-treatment MSM coefficient is a linear functional of the o"
+   ],
+   "evalue": [
+    "not_applicable",
+    " | an E-value needs a supported two-arm contrast; this fit reports no such parameter"
+   ],
+   "missingness": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ],
+   "tipping_gamma": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ]
+  }
+ },
+ "regime": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit whose parameters are indexed by 'regime'. A regime mean is a linear functional of the outcome regression"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit whose parameters are indexed by 'regime'. A regime mean is a linear functional of the outcome regression"
+   ],
+   "elements": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit whose parameters are indexed by 'regime'. A regime mean is a linear functional of the outcome regression"
+   ],
+   "benchmark": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit whose parameters are indexed by 'regime'. A regime mean is a linear functional of the outcome regression"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    " | simulated_confounding needs identification metadata for a backdoor parameter; this result records none"
+   ],
+   "contour": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit whose parameters are indexed by 'regime'. A regime mean is a linear functional of the outcome regression"
+   ],
+   "evalue": [
+    "not_applicable",
+    " | an E-value needs a supported two-arm contrast; this fit reports no such parameter"
+   ],
+   "missingness": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ],
+   "tipping_gamma": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ]
+  }
+ },
+ "learned_rule": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "unavailable",
+    "X11 | A refutation refits the learned-rule value, and a refit relearns the rule inside each training fold. The refitted estimate therefore has a different target, and"
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X11 | the omitted-variable bound and its benchmark do not cover a learned-rule fit: no sensitivity analysis of the learned-rule value is implemented. The target avera"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X11 | the omitted-variable bound and its benchmark do not cover a learned-rule fit: no sensitivity analysis of the learned-rule value is implemented. The target avera"
+   ],
+   "elements": [
+    "unavailable",
+    "X11 | the omitted-variable bound and its benchmark do not cover a learned-rule fit: no sensitivity analysis of the learned-rule value is implemented. The target avera"
+   ],
+   "benchmark": [
+    "unavailable",
+    "X11 | the omitted-variable bound and its benchmark do not cover a learned-rule fit: no sensitivity analysis of the learned-rule value is implemented. The target avera"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X11 | simulated_confounding does not cover a learned-rule fit: no sensitivity analysis of the learned-rule value is implemented. The target averages the values of rul"
+   ],
+   "contour": [
+    "unavailable",
+    "X11 | the omitted-variable bound and its benchmark do not cover a learned-rule fit: no sensitivity analysis of the learned-rule value is implemented. The target avera"
+   ],
+   "evalue": [
+    "unavailable",
+    "F27 | an E-value does not cover a learned-rule fit: no sensitivity analysis of the learned-rule value is implemented. The target averages the values of rules learned "
+   ],
+   "missingness": [
+    "unavailable",
+    "F27 | missingness_tilt does not cover a learned-rule fit: no sensitivity analysis of the learned-rule value is implemented. The target averages the values of rules le"
+   ],
+   "tipping_gamma": [
+    "unavailable",
+    "F27 | missingness_tilt does not cover a learned-rule fit: no sensitivity analysis of the learned-rule value is implemented. The target averages the values of rules le"
+   ]
+  }
+ },
+ "weighted": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "passed",
+    ""
+   ],
+   "robustness_value": [
+    "passed",
+    ""
+   ],
+   "elements": [
+    "passed",
+    ""
+   ],
+   "benchmark": [
+    "passed",
+    ""
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    " | simulated_confounding needs identification metadata for a backdoor parameter; this result records none"
+   ],
+   "contour": [
+    "passed",
+    ""
+   ],
+   "evalue": [
+    "passed",
+    ""
+   ],
+   "missingness": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ],
+   "tipping_gamma": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ]
+  }
+ },
+ "stratified": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "passed",
+    ""
+   ],
+   "robustness_value": [
+    "passed",
+    ""
+   ],
+   "elements": [
+    "passed",
+    ""
+   ],
+   "benchmark": [
+    "passed",
+    ""
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    " | simulated_confounding needs identification metadata for a backdoor parameter; this result records none"
+   ],
+   "contour": [
+    "passed",
+    ""
+   ],
+   "evalue": [
+    "passed",
+    ""
+   ],
+   "missingness": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ],
+   "tipping_gamma": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ]
+  }
+ },
+ "clustered": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "passed",
+    ""
+   ],
+   "robustness_value": [
+    "passed",
+    ""
+   ],
+   "elements": [
+    "passed",
+    ""
+   ],
+   "benchmark": [
+    "passed",
+    ""
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X47 | simulated_confounding has no source-backed choice among row-level, cluster-level, and mixed latent causes for clustered fits. docs/roadmap.md X47 tracks a laten"
+   ],
+   "contour": [
+    "passed",
+    ""
+   ],
+   "evalue": [
+    "passed",
+    ""
+   ],
+   "missingness": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ],
+   "tipping_gamma": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ]
+  }
+ },
+ "drtmle": {
+  "method": "drtmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "passed",
+    ""
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "elements": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "benchmark": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    " | simulated_confounding needs identification metadata for a backdoor parameter; this result records none"
+   ],
+   "contour": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "evalue": [
+    "unavailable",
+    "X65 | derived risk ratios are unavailable for fitted method 'drtmle'. Only ordinary TMLE has a same-seed equality witness; a finite positive reported reference-arm me"
+   ],
+   "missingness": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ],
+   "tipping_gamma": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ]
+  }
+ },
+ "drtmle+missing": {
+  "method": "drtmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "passed",
+    ""
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "elements": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "benchmark": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X47 | simulated_confounding has no joint observation, treatment, and outcome perturbation law with identified missing-outcome refit semantics. docs/roadmap.md X47 tra"
+   ],
+   "contour": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "evalue": [
+    "unavailable",
+    "X65 | the standardized E-value has no population outcome standard deviation for a fit with a response mechanism. The conversion divides the difference by sd(Y) comput"
+   ],
+   "missingness": [
+    "passed",
+    ""
+   ],
+   "tipping_gamma": [
+    "passed",
+    ""
+   ]
+  }
+ },
+ "drtmle+missing+multi_arm": {
+  "method": "drtmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "passed",
+    ""
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "elements": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "benchmark": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X47 | simulated_confounding has no category-valued perturbation law for a multi-arm treatment. docs/roadmap.md X47 tracks a swap of the two arms of a declared pairwis"
+   ],
+   "contour": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "evalue": [
+    "unavailable",
+    "X65 | the standardized E-value has no population outcome standard deviation for a fit with a response mechanism. The conversion divides the difference by sd(Y) comput"
+   ],
+   "missingness": [
+    "passed",
+    ""
+   ],
+   "tipping_gamma": [
+    "passed",
+    ""
+   ]
+  }
+ },
+ "drtmle+composite": {
+  "method": "drtmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "passed",
+    ""
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "elements": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "benchmark": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X47 | simulated_confounding has no joint observation, treatment, and outcome perturbation law with identified missing-outcome refit semantics. docs/roadmap.md X47 tra"
+   ],
+   "contour": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "evalue": [
+    "unavailable",
+    "X65 | the standardized E-value has no population outcome standard deviation for a fit with a response mechanism. The conversion divides the difference by sd(Y) comput"
+   ],
+   "missingness": [
+    "passed",
+    ""
+   ],
+   "tipping_gamma": [
+    "passed",
+    ""
+   ]
+  }
+ },
+ "missing_treatment": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a declared missing treatment. The Riesz representer of the bound is derived for a recorded treatmen"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a declared missing treatment. The Riesz representer of the bound is derived for a recorded treatmen"
+   ],
+   "elements": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a declared missing treatment. The Riesz representer of the bound is derived for a recorded treatmen"
+   ],
+   "benchmark": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a declared missing treatment. The Riesz representer of the bound is derived for a recorded treatmen"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X47 | simulated_confounding has no joint treatment-observation, treatment, and outcome perturbation law with identified missing-treatment refit semantics. It refuses "
+   ],
+   "contour": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a declared missing treatment. The Riesz representer of the bound is derived for a recorded treatmen"
+   ],
+   "evalue": [
+    "passed",
+    ""
+   ],
+   "missingness": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ],
+   "tipping_gamma": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ]
+  }
+ },
+ "tmle+missing_treatment+weights": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "elements": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "benchmark": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X47 | simulated_confounding has no joint observation, treatment, and outcome perturbation law with identified missing-outcome refit semantics. docs/roadmap.md X47 tra"
+   ],
+   "contour": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "evalue": [
+    "unavailable",
+    "X65 | the standardized E-value has no population outcome standard deviation for a fit with a response mechanism. The conversion divides the difference by sd(Y) comput"
+   ],
+   "missingness": [
+    "passed",
+    ""
+   ],
+   "tipping_gamma": [
+    "passed",
+    ""
+   ]
+  }
+ },
+ "drtmle+missing_treatment+multi_arm": {
+  "method": "drtmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "passed",
+    ""
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "elements": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "benchmark": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X47 | simulated_confounding has no category-valued perturbation law for a multi-arm treatment. docs/roadmap.md X47 tracks a swap of the two arms of a declared pairwis"
+   ],
+   "contour": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "evalue": [
+    "unavailable",
+    "X65 | the standardized E-value has no population outcome standard deviation for a fit with a response mechanism. The conversion divides the difference by sd(Y) comput"
+   ],
+   "missingness": [
+    "passed",
+    ""
+   ],
+   "tipping_gamma": [
+    "passed",
+    ""
+   ]
+  }
+ },
+ "drtmle+missing_treatment+id": {
+  "method": "drtmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "passed",
+    ""
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "elements": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "benchmark": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X47 | simulated_confounding has no joint observation, treatment, and outcome perturbation law with identified missing-outcome refit semantics. docs/roadmap.md X47 tra"
+   ],
+   "contour": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "evalue": [
+    "unavailable",
+    "X65 | the standardized E-value has no population outcome standard deviation for a fit with a response mechanism. The conversion divides the difference by sd(Y) comput"
+   ],
+   "missingness": [
+    "passed",
+    ""
+   ],
+   "tipping_gamma": [
+    "passed",
+    ""
+   ]
+  }
+ },
+ "ctmle_ordered": {
+  "method": "collaborative_tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X51 | the omitted-variable bound has no nu^2 estimate for a 'collaborative_tmle' fit. The working mechanism conditions on a function V of W: the selected adjustment s"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X51 | the omitted-variable bound has no nu^2 estimate for a 'collaborative_tmle' fit. The working mechanism conditions on a function V of W: the selected adjustment s"
+   ],
+   "elements": [
+    "unavailable",
+    "X51 | the omitted-variable bound has no nu^2 estimate for a 'collaborative_tmle' fit. The working mechanism conditions on a function V of W: the selected adjustment s"
+   ],
+   "benchmark": [
+    "unavailable",
+    "X51 | the omitted-variable bound has no nu^2 estimate for a 'collaborative_tmle' fit. The working mechanism conditions on a function V of W: the selected adjustment s"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    " | simulated_confounding needs identification metadata for a backdoor parameter; this result records none"
+   ],
+   "contour": [
+    "unavailable",
+    "X51 | the omitted-variable bound has no nu^2 estimate for a 'collaborative_tmle' fit. The working mechanism conditions on a function V of W: the selected adjustment s"
+   ],
+   "evalue": [
+    "unavailable",
+    "F18 | an E-value is built from the reported estimate and its interval. The greedy, ordered, discrete, lasso and learners collaborative paths report no confidence inte"
+   ],
+   "missingness": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ],
+   "tipping_gamma": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ]
+  }
+ },
+ "shift+missing": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "elements": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "benchmark": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X47 | simulated_confounding has no joint observation, treatment, and outcome perturbation law with identified missing-outcome refit semantics. docs/roadmap.md X47 tra"
+   ],
+   "contour": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "evalue": [
+    "not_applicable",
+    " | an E-value requires a discrete arm contrast"
+   ],
+   "missingness": [
+    "unavailable",
+    "X57 | missingness_tilt is written for the arm-indexed estimands; this fit declared a continuous dose with policies= and reports ey_policy/ate_policy. The tilt re-mixe"
+   ],
+   "tipping_gamma": [
+    "unavailable",
+    "X57 | missingness_tilt is written for the arm-indexed estimands; this fit declared a continuous dose with policies= and reports ey_policy/ate_policy. The tilt re-mixe"
+   ]
+  }
+ },
+ "incremental": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "unavailable",
+    " | the propensity g is *inside* the estimand for an incremental intervention, so a propensity-bound curve would compare different parameters."
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    " | the omitted-variable bound does not cover a fit whose parameters are indexed by 'ipsi'. An incremental intervention tilts the treatment mechanism, so the mechan"
+   ],
+   "robustness_value": [
+    "unavailable",
+    " | the omitted-variable bound does not cover a fit whose parameters are indexed by 'ipsi'. An incremental intervention tilts the treatment mechanism, so the mechan"
+   ],
+   "elements": [
+    "unavailable",
+    " | the omitted-variable bound does not cover a fit whose parameters are indexed by 'ipsi'. An incremental intervention tilts the treatment mechanism, so the mechan"
+   ],
+   "benchmark": [
+    "unavailable",
+    " | the omitted-variable bound does not cover a fit whose parameters are indexed by 'ipsi'. An incremental intervention tilts the treatment mechanism, so the mechan"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    " | simulated_confounding needs identification metadata for a backdoor parameter; this result records none"
+   ],
+   "contour": [
+    "unavailable",
+    " | the omitted-variable bound does not cover a fit whose parameters are indexed by 'ipsi'. An incremental intervention tilts the treatment mechanism, so the mechan"
+   ],
+   "evalue": [
+    "not_applicable",
+    " | an E-value needs a supported two-arm contrast; this fit reports no such parameter"
+   ],
+   "missingness": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ],
+   "tipping_gamma": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ]
+  }
+ },
+ "incremental+missing": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "elements": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "benchmark": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X47 | simulated_confounding has no joint observation, treatment, and outcome perturbation law with identified missing-outcome refit semantics. docs/roadmap.md X47 tra"
+   ],
+   "contour": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "evalue": [
+    "not_applicable",
+    " | an E-value needs a supported two-arm contrast; this fit reports no such parameter"
+   ],
+   "missingness": [
+    "unavailable",
+    "X57 | missingness_tilt is written for the arm-indexed estimands; this fit declared incremental interventions and reports ey_ipsi/ate_ipsi. The tilt reweights a target"
+   ],
+   "tipping_gamma": [
+    "unavailable",
+    "X57 | missingness_tilt is written for the arm-indexed estimands; this fit declared incremental interventions and reports ey_ipsi/ate_ipsi. The tilt reweights a target"
+   ]
+  }
+ },
+ "regime+missing": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "elements": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "benchmark": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X47 | simulated_confounding has no joint observation, treatment, and outcome perturbation law with identified missing-outcome refit semantics. docs/roadmap.md X47 tra"
+   ],
+   "contour": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "evalue": [
+    "not_applicable",
+    " | an E-value needs a supported two-arm contrast; this fit reports no such parameter"
+   ],
+   "missingness": [
+    "unavailable",
+    "X65 | missingness_tilt re-mixes the arm-indexed means and their linear contrasts, and this fit reports none of them: ['ate_regime[rule vs never]', 'ate_regime[tilt vs"
+   ],
+   "tipping_gamma": [
+    "unavailable",
+    "X65 | missingness_tilt re-mixes the arm-indexed means and their linear contrasts, and this fit reports none of them: ['ate_regime[rule vs never]', 'ate_regime[tilt vs"
+   ]
+  }
+ },
+ "msm+missing": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "elements": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "benchmark": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X47 | simulated_confounding has no joint observation, treatment, and outcome perturbation law with identified missing-outcome refit semantics. docs/roadmap.md X47 tra"
+   ],
+   "contour": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "evalue": [
+    "not_applicable",
+    " | an E-value needs a supported two-arm contrast; this fit reports no such parameter"
+   ],
+   "missingness": [
+    "unavailable",
+    "X65 | missingness_tilt re-mixes the arm-indexed means and their linear contrasts, and this fit reports none of them: ['msm[(intercept)]', 'msm[a]']. A ratio, a regime"
+   ],
+   "tipping_gamma": [
+    "unavailable",
+    "X65 | missingness_tilt re-mixes the arm-indexed means and their linear contrasts, and this fit reports none of them: ['msm[(intercept)]', 'msm[a]']. A ratio, a regime"
+   ]
+  }
+ },
+ "rr+missing": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "elements": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "benchmark": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X47 | simulated_confounding has no joint observation, treatment, and outcome perturbation law with identified missing-outcome refit semantics. docs/roadmap.md X47 tra"
+   ],
+   "contour": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "evalue": [
+    "passed",
+    ""
+   ],
+   "missingness": [
+    "unavailable",
+    "X65 | missingness_tilt re-mixes the arm-indexed means and their linear contrasts, and this fit reports none of them: ['rr']. A ratio, a regime mean, and an MSM coeffi"
+   ],
+   "tipping_gamma": [
+    "unavailable",
+    "X65 | missingness_tilt re-mixes the arm-indexed means and their linear contrasts, and this fit reports none of them: ['rr']. A ratio, a regime mean, and an MSM coeffi"
+   ]
+  }
+ },
+ "par+missing": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "elements": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "benchmark": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X47 | simulated_confounding has no joint observation, treatment, and outcome perturbation law with identified missing-outcome refit semantics. docs/roadmap.md X47 tra"
+   ],
+   "contour": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "evalue": [
+    "not_applicable",
+    " | an E-value needs a supported two-arm contrast; this fit reports no such parameter"
+   ],
+   "missingness": [
+    "unavailable",
+    "X65 | missingness_tilt re-mixes the arm-indexed means and their linear contrasts, and this fit reports none of them: ['paf', 'par']. the implemented missingness tilt "
+   ],
+   "tipping_gamma": [
+    "unavailable",
+    "X65 | missingness_tilt re-mixes the arm-indexed means and their linear contrasts, and this fit reports none of them: ['paf', 'par']. the implemented missingness tilt "
+   ]
+  }
+ },
+ "joint+missing": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "elements": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "benchmark": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X47 | simulated_confounding has no joint observation, treatment, and outcome perturbation law with identified missing-outcome refit semantics. docs/roadmap.md X47 tra"
+   ],
+   "contour": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "evalue": [
+    "not_applicable",
+    " | an E-value needs a supported two-arm contrast; this fit reports no such parameter"
+   ],
+   "missingness": [
+    "passed",
+    ""
+   ],
+   "tipping_gamma": [
+    "passed",
+    ""
+   ]
+  }
+ },
+ "natural_course": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "unavailable",
+    "X63 | NaturalCourseMean with missing outcomes fits no treatment propensity, and a response-only support report is not implemented."
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "elements": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "benchmark": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X47 | simulated_confounding has no joint observation, treatment, and outcome perturbation law with identified missing-outcome refit semantics. docs/roadmap.md X47 tra"
+   ],
+   "contour": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit with a response mechanism. The identified mean is a linear functional of the regression of Delta Y on (A"
+   ],
+   "evalue": [
+    "not_applicable",
+    " | an E-value needs a supported two-arm contrast; this fit reports no such parameter"
+   ],
+   "missingness": [
+    "unavailable",
+    "X65 | the implemented missingness tilt is arm-specific; NaturalCourseMean needs a natural-course sensitivity parameter, which is not implemented."
+   ],
+   "tipping_gamma": [
+    "unavailable",
+    "X65 | the implemented missingness tilt is arm-specific; NaturalCourseMean needs a natural-course sensitivity parameter, which is not implemented."
+   ]
+  }
+ },
+ "split_plan": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "passed",
+    ""
+   ],
+   "robustness_value": [
+    "passed",
+    ""
+   ],
+   "elements": [
+    "passed",
+    ""
+   ],
+   "benchmark": [
+    "unavailable",
+    "X65 | benchmark cannot drop every covariate of this fit, ['W']. The short model would adjust for nothing, and a fit needs at least one covariate."
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    " | simulated_confounding needs identification metadata for a backdoor parameter; this result records none"
+   ],
+   "contour": [
+    "passed",
+    ""
+   ],
+   "evalue": [
+    "passed",
+    ""
+   ],
+   "missingness": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ],
+   "tipping_gamma": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ]
+  }
+ },
+ "drtmle_companion": {
+  "method": "drtmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "passed",
+    ""
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "elements": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "benchmark": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    " | simulated_confounding needs identification metadata for a backdoor parameter; this result records none"
+   ],
+   "contour": [
+    "unavailable",
+    "X50 | the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error "
+   ],
+   "evalue": [
+    "unavailable",
+    "X65 | derived risk ratios are unavailable for fitted method 'drtmle'. Only ordinary TMLE has a same-seed equality witness; a finite positive reported reference-arm me"
+   ],
+   "missingness": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ],
+   "tipping_gamma": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ]
+  }
+ },
+ "policy_means": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit whose parameters are indexed by 'policy'. A modified-policy mean is a linear functional of the outcome r"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit whose parameters are indexed by 'policy'. A modified-policy mean is a linear functional of the outcome r"
+   ],
+   "elements": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit whose parameters are indexed by 'policy'. A modified-policy mean is a linear functional of the outcome r"
+   ],
+   "benchmark": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit whose parameters are indexed by 'policy'. A modified-policy mean is a linear functional of the outcome r"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    " | continuous simulated_confounding refuses the policy mean 'ey_policy[natural course]'; a zero-delta policy is the natural course, its mean is E[Y], and it carrie"
+   ],
+   "contour": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit whose parameters are indexed by 'policy'. A modified-policy mean is a linear functional of the outcome r"
+   ],
+   "evalue": [
+    "not_applicable",
+    " | an E-value requires a discrete arm contrast"
+   ],
+   "missingness": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ],
+   "tipping_gamma": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ]
+  }
+ },
+ "natural_course_study": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "passed",
+    ""
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    " | the omitted-variable bound applies to the arm-indexed linear estimands ['atc', 'ate', 'att', 'ey', 'ey0', 'ey1'], and this arm-indexed fit reported none of them"
+   ],
+   "robustness_value": [
+    "unavailable",
+    " | the omitted-variable bound applies to the arm-indexed linear estimands ['atc', 'ate', 'att', 'ey', 'ey0', 'ey1'], and this arm-indexed fit reported none of them"
+   ],
+   "elements": [
+    "unavailable",
+    " | the omitted-variable bound applies to the arm-indexed linear estimands ['atc', 'ate', 'att', 'ey', 'ey0', 'ey1'], and this arm-indexed fit reported none of them"
+   ],
+   "benchmark": [
+    "unavailable",
+    " | the omitted-variable bound applies to the arm-indexed linear estimands ['atc', 'ate', 'att', 'ey', 'ey0', 'ey1'], and this arm-indexed fit reported none of them"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    " | simulated_confounding refuses NaturalCourseMean; the natural-course mean is E[Y] and carries no counterfactual treatment dependence for a simulated common cause"
+   ],
+   "contour": [
+    "unavailable",
+    " | the omitted-variable bound applies to the arm-indexed linear estimands ['atc', 'ate', 'att', 'ey', 'ey0', 'ey1'], and this arm-indexed fit reported none of them"
+   ],
+   "evalue": [
+    "not_applicable",
+    " | an E-value needs a supported two-arm contrast; this fit reports no such parameter"
+   ],
+   "missingness": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ],
+   "tipping_gamma": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ]
+  }
+ },
+ "reconfigured_stratified": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "unavailable",
+    " | refitting the nuisance models is unavailable: this result's estimator holds a configuration that refit() refuses before a learner, such as a stratified fold pol"
+   ],
+   "omitted_confounding": [
+    "passed",
+    ""
+   ],
+   "robustness_value": [
+    "passed",
+    ""
+   ],
+   "elements": [
+    "passed",
+    ""
+   ],
+   "benchmark": [
+    "unavailable",
+    " | refitting the nuisance models is unavailable: this result's estimator holds a configuration that refit() refuses before a learner, such as a stratified fold pol"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    " | simulated_confounding needs identification metadata for a backdoor parameter; this result records none"
+   ],
+   "contour": [
+    "passed",
+    ""
+   ],
+   "evalue": [
+    "passed",
+    ""
+   ],
+   "missingness": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ],
+   "tipping_gamma": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ]
+  }
+ },
+ "reconfigured_unbounded_scale": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "unavailable",
+    " | refitting the nuisance models is unavailable: this result's estimator holds a configuration that refit() refuses before a learner, such as a stratified fold pol"
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit whose parameters are indexed by 'policy'. A modified-policy mean is a linear functional of the outcome r"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit whose parameters are indexed by 'policy'. A modified-policy mean is a linear functional of the outcome r"
+   ],
+   "elements": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit whose parameters are indexed by 'policy'. A modified-policy mean is a linear functional of the outcome r"
+   ],
+   "benchmark": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit whose parameters are indexed by 'policy'. A modified-policy mean is a linear functional of the outcome r"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    " | simulated_confounding needs identification metadata for a backdoor parameter; this result records none"
+   ],
+   "contour": [
+    "unavailable",
+    "X9 | the omitted-variable bound is not implemented for a fit whose parameters are indexed by 'policy'. A modified-policy mean is a linear functional of the outcome r"
+   ],
+   "evalue": [
+    "not_applicable",
+    " | an E-value requires a discrete arm contrast"
+   ],
+   "missingness": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ],
+   "tipping_gamma": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ]
+  }
+ },
+ "reconfigured_unbounded_scale_ate": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "unavailable",
+    " | refitting the nuisance models is unavailable: this result's estimator holds a configuration that refit() refuses before a learner, such as a stratified fold pol"
+   ],
+   "omitted_confounding": [
+    "passed",
+    ""
+   ],
+   "robustness_value": [
+    "passed",
+    ""
+   ],
+   "elements": [
+    "passed",
+    ""
+   ],
+   "benchmark": [
+    "unavailable",
+    " | refitting the nuisance models is unavailable: this result's estimator holds a configuration that refit() refuses before a learner, such as a stratified fold pol"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    " | simulated_confounding needs identification metadata for a backdoor parameter; this result records none"
+   ],
+   "contour": [
+    "passed",
+    ""
+   ],
+   "evalue": [
+    "passed",
+    ""
+   ],
+   "missingness": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ],
+   "tipping_gamma": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ]
+  }
+ },
+ "reconfigured_ctmle_clustered": {
+  "method": "collaborative_tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | the fitted method does not use the correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "unavailable",
+    " | refitting the nuisance models is unavailable: this result's estimator holds a configuration that refit() refuses before a learner, such as a stratified fold pol"
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "X51 | the omitted-variable bound has no nu^2 estimate for a 'collaborative_tmle' fit. The working mechanism conditions on a function V of W: the selected adjustment s"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "X51 | the omitted-variable bound has no nu^2 estimate for a 'collaborative_tmle' fit. The working mechanism conditions on a function V of W: the selected adjustment s"
+   ],
+   "elements": [
+    "unavailable",
+    "X51 | the omitted-variable bound has no nu^2 estimate for a 'collaborative_tmle' fit. The working mechanism conditions on a function V of W: the selected adjustment s"
+   ],
+   "benchmark": [
+    "unavailable",
+    "X51 | the omitted-variable bound has no nu^2 estimate for a 'collaborative_tmle' fit. The working mechanism conditions on a function V of W: the selected adjustment s"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X47 | simulated_confounding has no source-backed choice among row-level, cluster-level, and mixed latent causes for clustered fits. docs/roadmap.md X47 tracks a laten"
+   ],
+   "contour": [
+    "unavailable",
+    "X51 | the omitted-variable bound has no nu^2 estimate for a 'collaborative_tmle' fit. The working mechanism conditions on a function V of W: the selected adjustment s"
+   ],
+   "evalue": [
+    "unavailable",
+    "F19 | an E-value is built from the reported estimate and its interval. This outcome-adaptive collaborative fit, strategy='oat', reports no confidence interval, no p-v"
+   ],
+   "missingness": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ],
+   "tipping_gamma": [
+    "not_applicable",
+    " | the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> o"
+   ]
+  }
+ },
+ "ltmle": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | longitudinal targeting does not use the point-treatment correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "unavailable",
+    "X67 | no evidence-backed longitudinal perturbation/refit adapter is implemented."
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "elements": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "benchmark": [
+    "unavailable",
+    "F16 | no longitudinal benchmarking derivation is registered"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X48 | simulated_confounding has no time-indexed latent law for longitudinal treatments, censoring, histories, outcomes, and contrasts. docs/roadmap.md X48 tracks one "
+   ],
+   "contour": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "evalue": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered for an E-value: the bounding factor needs a per-period latent law for a sequential g-formula target (docs/r"
+   ],
+   "missingness": [
+    "unavailable",
+    "F16 | no longitudinal missingness-tilt adapter is implemented."
+   ],
+   "tipping_gamma": [
+    "unavailable",
+    "F16 | no longitudinal missingness-tilt adapter is implemented."
+   ]
+  }
+ },
+ "ltmle_hazard": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | longitudinal targeting does not use the point-treatment correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "unavailable",
+    "X67 | no evidence-backed longitudinal perturbation/refit adapter is implemented."
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "elements": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "benchmark": [
+    "unavailable",
+    "F16 | no longitudinal benchmarking derivation is registered"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X48 | simulated_confounding has no time-indexed latent law for longitudinal treatments, censoring, histories, outcomes, and contrasts. docs/roadmap.md X48 tracks one "
+   ],
+   "contour": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "evalue": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered for an E-value: the bounding factor needs a per-period latent law for a sequential g-formula target (docs/r"
+   ],
+   "missingness": [
+    "unavailable",
+    "F16 | no longitudinal missingness-tilt adapter is implemented."
+   ],
+   "tipping_gamma": [
+    "unavailable",
+    "F16 | no longitudinal missingness-tilt adapter is implemented."
+   ]
+  }
+ },
+ "ltmle_hazard_one_step": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | longitudinal targeting does not use the point-treatment correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "unavailable",
+    "X67 | no evidence-backed longitudinal perturbation/refit adapter is implemented."
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "elements": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "benchmark": [
+    "unavailable",
+    "F16 | no longitudinal benchmarking derivation is registered"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X48 | simulated_confounding has no time-indexed latent law for longitudinal treatments, censoring, histories, outcomes, and contrasts. docs/roadmap.md X48 tracks one "
+   ],
+   "contour": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "evalue": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered for an E-value: the bounding factor needs a per-period latent law for a sequential g-formula target (docs/r"
+   ],
+   "missingness": [
+    "unavailable",
+    "F16 | no longitudinal missingness-tilt adapter is implemented."
+   ],
+   "tipping_gamma": [
+    "unavailable",
+    "F16 | no longitudinal missingness-tilt adapter is implemented."
+   ]
+  }
+ },
+ "ltmle_isotonic": {
+  "method": "tmle",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "passed",
+    ""
+   ],
+   "corrections": [
+    "not_applicable",
+    " | longitudinal targeting does not use the point-treatment correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "unavailable",
+    "X67 | no evidence-backed longitudinal perturbation/refit adapter is implemented."
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "elements": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "benchmark": [
+    "unavailable",
+    "F16 | no longitudinal benchmarking derivation is registered"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X48 | simulated_confounding has no time-indexed latent law for longitudinal treatments, censoring, histories, outcomes, and contrasts. docs/roadmap.md X48 tracks one "
+   ],
+   "contour": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "evalue": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered for an E-value: the bounding factor needs a per-period latent law for a sequential g-formula target (docs/r"
+   ],
+   "missingness": [
+    "unavailable",
+    "F16 | no longitudinal missingness-tilt adapter is implemented."
+   ],
+   "tipping_gamma": [
+    "unavailable",
+    "F16 | no longitudinal missingness-tilt adapter is implemented."
+   ]
+  }
+ },
+ "ipsi": {
+  "method": "ipsi",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "not_applicable",
+    " | the IPSI estimator fits no fluctuation, so no node solves a score equation."
+   ],
+   "corrections": [
+    "not_applicable",
+    " | longitudinal targeting does not use the point-treatment correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "unavailable",
+    "X67 | no evidence-backed longitudinal perturbation/refit adapter is implemented."
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "elements": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "benchmark": [
+    "unavailable",
+    "F16 | no longitudinal benchmarking derivation is registered"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X48 | simulated_confounding has no time-indexed latent law for longitudinal treatments, censoring, histories, outcomes, and contrasts. docs/roadmap.md X48 tracks one "
+   ],
+   "contour": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "evalue": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered for an E-value: the bounding factor needs a per-period latent law for a sequential g-formula target (docs/r"
+   ],
+   "missingness": [
+    "unavailable",
+    "F16 | no longitudinal missingness-tilt adapter is implemented."
+   ],
+   "tipping_gamma": [
+    "unavailable",
+    "F16 | no longitudinal missingness-tilt adapter is implemented."
+   ]
+  }
+ },
+ "gcomp": {
+  "method": "gcomp",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "not_applicable",
+    " | the sequential g-computation, IPW and parametric g-formula estimators fit no fluctuation, so no node solves a score equation."
+   ],
+   "corrections": [
+    "not_applicable",
+    " | longitudinal targeting does not use the point-treatment correction system"
+   ],
+   "truncation_curve": [
+    "unavailable",
+    " | a g-computation estimate reads no treatment mechanism, so g_bounds does not move it and no truncation curve exists."
+   ],
+   "refute": [
+    "unavailable",
+    "X67 | no evidence-backed longitudinal perturbation/refit adapter is implemented."
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "elements": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "benchmark": [
+    "unavailable",
+    "F16 | no longitudinal benchmarking derivation is registered"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X48 | simulated_confounding has no time-indexed latent law for longitudinal treatments, censoring, histories, outcomes, and contrasts. docs/roadmap.md X48 tracks one "
+   ],
+   "contour": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "evalue": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered for an E-value: the bounding factor needs a per-period latent law for a sequential g-formula target (docs/r"
+   ],
+   "missingness": [
+    "unavailable",
+    "F16 | no longitudinal missingness-tilt adapter is implemented."
+   ],
+   "tipping_gamma": [
+    "unavailable",
+    "F16 | no longitudinal missingness-tilt adapter is implemented."
+   ]
+  }
+ },
+ "ipw": {
+  "method": "ipw",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "not_applicable",
+    " | the sequential g-computation, IPW and parametric g-formula estimators fit no fluctuation, so no node solves a score equation."
+   ],
+   "corrections": [
+    "not_applicable",
+    " | longitudinal targeting does not use the point-treatment correction system"
+   ],
+   "truncation_curve": [
+    "passed",
+    ""
+   ],
+   "refute": [
+    "unavailable",
+    "X67 | no evidence-backed longitudinal perturbation/refit adapter is implemented."
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "elements": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "benchmark": [
+    "unavailable",
+    "F16 | no longitudinal benchmarking derivation is registered"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X48 | simulated_confounding has no time-indexed latent law for longitudinal treatments, censoring, histories, outcomes, and contrasts. docs/roadmap.md X48 tracks one "
+   ],
+   "contour": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "evalue": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered for an E-value: the bounding factor needs a per-period latent law for a sequential g-formula target (docs/r"
+   ],
+   "missingness": [
+    "unavailable",
+    "F16 | no longitudinal missingness-tilt adapter is implemented."
+   ],
+   "tipping_gamma": [
+    "unavailable",
+    "F16 | no longitudinal missingness-tilt adapter is implemented."
+   ]
+  }
+ },
+ "gformula": {
+  "method": "parametric_gformula",
+  "rows": {
+   "support": [
+    "passed",
+    ""
+   ],
+   "nuisance_models": [
+    "passed",
+    ""
+   ],
+   "score_equations": [
+    "not_applicable",
+    " | the sequential g-computation, IPW and parametric g-formula estimators fit no fluctuation, so no node solves a score equation."
+   ],
+   "corrections": [
+    "not_applicable",
+    " | longitudinal targeting does not use the point-treatment correction system"
+   ],
+   "truncation_curve": [
+    "unavailable",
+    " | a parametric g-formula estimate divides by no treatment mechanism, so g_bounds does not move it and no truncation curve exists."
+   ],
+   "refute": [
+    "unavailable",
+    "X67 | no evidence-backed longitudinal perturbation/refit adapter is implemented."
+   ],
+   "omitted_confounding": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "robustness_value": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "elements": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "benchmark": [
+    "unavailable",
+    "F16 | no longitudinal benchmarking derivation is registered"
+   ],
+   "simulated_confounding": [
+    "unavailable",
+    "X48 | simulated_confounding has no time-indexed latent law for longitudinal treatments, censoring, histories, outcomes, and contrasts. docs/roadmap.md X48 tracks one "
+   ],
+   "contour": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that identifies the bias of a sequential g-formula target (docs/ro"
+   ],
+   "evalue": [
+    "unavailable",
+    "F16 | no longitudinal sensitivity derivation is registered for an E-value: the bounding factor needs a per-period latent law for a sequential g-formula target (docs/r"
+   ],
+   "missingness": [
+    "unavailable",
+    "F16 | no longitudinal missingness-tilt adapter is implemented."
+   ],
+   "tipping_gamma": [
+    "unavailable",
+    "F16 | no longitudinal missingness-tilt adapter is implemented."
+   ]
+  }
+ }
+}
