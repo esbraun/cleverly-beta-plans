@@ -480,7 +480,7 @@ that declare a study follow the pre-queue design review rule and the study-runne
 | H | marginal sensitivity model bounds, point treatment | R4 read; A | a coverage study of the bound's interval | new |
 | I | AdaptiveIPTW: every applicable instrument | X21 merged; A, C | cells added to the longitudinal or point calibration study | - |
 
-Order: A first; then B and C in parallel; then D, E, F, G; H after its read; I after X21.
+Order: A first; then B and C in parallel; then D, E, F, G; H after its read; I after X21. Every part blocks the beta (Eric, 2026-10-21 23:42Z), so X68 and X69 wait for all of them.
 
 Roadmap edit (in Part A's PR, since plans never enter cleverly-tmle but the roadmap does): add
 X82 with parts A to I; remove the absorbed parts from X9, X11, X47, X48, X49, X50, X51, X65, X67
@@ -563,11 +563,13 @@ Each item names what the plan needs. Report published (DOI) locators that were r
 | G | R `EValue` (version pinned at Part G) | matching implementation of the conversions | no |
 | H | the authors' code of R4, if published | matching implementation | no |
 
-## 12. Questions for Eric (asked in the thread 2026-10-21; defaults apply until answered)
+## 12. Questions for Eric (answered 2026-10-21 23:42Z: "this blocks beta and should be prioritized; agree with all the calls you made")
+
+Decision: the whole row (parts A to I) blocks the beta and is prioritized, ahead of X68/X69. Q2 to Q4 take the defaults below. Part I still waits for X21 to merge.
 
 | id | question | default |
 | --- | --- | --- |
-| Q1 | Does this row block the beta? | Part A blocks the beta and lands before X68/X69; parts B to I are B5 |
+| Q1 | Does this row block the beta? | answered: the whole row blocks the beta and is prioritized |
 | Q2 | Do today's refute verdicts go descriptive now? | yes, in Part A; verdicts return per family as Part B and C studies pass |
 | Q3 | Which instruments beyond DoWhy? | add Γ bounds (H), pre-treatment negative controls (C), plasmode (E); exclude the graph refuter and Rosenbaum bounds; OverRule after beta |
 | Q4 | Fold the known-calculation parts of X9, X11 (o), X47, X48, X49, X50 (e), X51 (f), X65, X67, X74 (a) into X82? | yes |
