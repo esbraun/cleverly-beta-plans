@@ -1,0 +1,9 @@
+root /home/claude/x39local2/root
+[3641] f2_c1 f2_c1|S1:static_contrast__k4|n12000|LTMLE|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 [ltmle]: equivalent at rtol 1e-09 (max relative difference 2.46e-15)
+[4345] f2_c1 f2_c1|S3:binary_static_contrast__k4|n12000|SDR|K4|m2|(1, 0.1, 3.5)|always|never||glm|known|()|folds1|trees0|msm0 [sdr]: equivalent at rtol 1e-09 (max relative difference 3.25e-15)
+[4217] f2_c1 f2_c1|S2:policy_vs_ref__k5_crossfit|n32000|LTMLE|K5|m3|(1, 0.1, 3.5)|mix|low||glm|known|()|folds5|trees0|msm0 [ltmle_fivefold]: equivalent at rtol 1e-09 (max relative difference 3.78e-15)
+[4889] f2_c1 f2_c1|S3:categorical_policy_vs_ref__k5_crossfit|n32000|SDR|K5|m3|(1, 0.1, 3.5)|mix|low||glm|known|()|folds5|trees0|msm0 [sdr_fivefold]: equivalent at rtol 1e-09 (max relative difference 4.46e-15)
+[3801] f2_c1 f2_c1|S1:msm_duration__k5|n52000|LTMLE|K5|m2|(1, 0.1, 3.5)|dur0|||glm|known|()|folds1|trees0|msm1 [msm]: equivalent at rtol 1e-09 (max relative difference 7.01e-12)
+[3449] lawscan high_vs_low K=4 m=3 [law_scan]: equivalent at rtol 1e-09 (max relative difference 2.48e-16)
+[3545] band_boot band_boot|S2:band_k5|n64000|LTMLE|K5|m3|(0.25, 0, 3.5)|low|||glm|known|()|folds1|trees0|msm0 [band_boot]: equivalent at rtol 1e-09 (max relative difference 6.87e-14)
+exit 0
