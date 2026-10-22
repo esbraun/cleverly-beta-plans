@@ -1,4 +1,4 @@
-# X82 plan: refutation and sensitivity checks for every estimator, with evidence-gated interpretation (rev 4)
+# X82 plan: refutation and sensitivity checks for every estimator, with evidence-gated interpretation (rev 5)
 
 - Row: roadmap id X82 (next free after X81, TRACKER log 2026-10-21). TRACKER row 31 (new).
 - Requested by Eric, 2026-10-21 23:24Z, thread "Refutation and sensitivity checks plan"
@@ -17,8 +17,38 @@
   3 blockers, 7 majors, 12 minors). Rev 2 remediated it. Rev 2 had the review
   `X82-plan-review-rev2.md` (amend then implement: 0 blockers, 4 majors, 10 minors, 4 nits).
   Rev 3 remediates every rev 2 finding and applies Eric's scale-down of 2026-10-22 00:26Z.
-  Rev 4 applies Eric's refit cap of 2026-10-22 01:02Z and closes Q7 and Q8. Every question in
-  section 12 is answered.
+  Rev 4 applies Eric's refit cap of 2026-10-22 01:02Z and closes Q7 and Q8. Rev 5 raises the cap
+  to 20 (Eric, 2026-10-22 01:51Z). Every question in section 12 is answered.
+
+## Rev 5: the default refit cap is 20 (2026-10-22)
+
+Eric, 2026-10-22 01:51Z (verbatim): "lets change to a 20 refit default cap for better coverage".
+
+This section supersedes the cap of Rev 4. Rev 4's other changes stand.
+
+| check | refits by default | opt-in |
+| --- | --- | --- |
+| `placebo` | `R = 20` (the calibrated `t` on 19 degrees of freedom) | another `n_replicates` |
+| `subset` | `R = 20` | another `n_replicates` |
+| `random_common_cause` | `R = 20`, each under the original fit's repeat seeds | `seed_spread=True` (20 more refits) |
+| negative-control, pre-treatment and time-order controls | 1 per declared control | - |
+| `dummy_outcome`, `simulated_outcome`, plasmode (400 draws) | not run | named in `tests` |
+| `bootstrap_stability`, `bootstrap_measurement_error` (100 draws) | not run | named in `tests` |
+| simulated common cause | not run | its own call |
+
+**Rule.** A check runs by default only when it costs at most 20 refits of the user's fit. The
+Part A test of the cap reads 20, and its mutation control is a default set that includes
+`dummy_outcome` or a `random_common_cause` with a baseline refit per draw.
+
+**Power.** At the default `R = 20` the placebo detects a 0.850 permutation SD shift, and the
+subset check detects a reported SE off by a factor of 2, each with per-trial power at least 0.95
+(`reviews/x82/rev4/r5_power.out`). A default report costs 60 refits of the user's fit. Rev 4 and
+the code before X82 cost 15 (5 per test).
+
+**Studies.** The short studies return to rev 3: one registry row per rule at `R = 20`, read from
+the 20 draws of each trial. The `R = 5` readings and the extra `R = 5` placebo power cells of Rev 4
+are dropped, so the budget is rev 3's 14.7 CPU-hours. The registry's replicate axis stays: a row
+calibrated at `R = 20` covers only a report at `R = 20`, and any other `R` prints descriptive.
 
 ## Rev 4: the default refit cap (2026-10-22)
 
@@ -579,7 +609,7 @@ observed treatment is; and two mutation controls: the whole-trajectory permutati
 #### 5.1.3 Statistic and reference (M2, R1)
 
 **Rule.** `t = mean_r d_r / (sd_r d_r / sqrt R)` against `t_{R-1}`, two-sided at `alpha = 0.05`,
-`R = 5` by default and `R = 20` on request (Rev 4).
+`R = 20` by default (Rev 5).
 
 **What is exact.** Given the data and the fit's seed, the permutations are i.i.d., so the `d_r` are
 i.i.d. The t reference then holds exactly for normal draws, and the t-test is robust to moderate
@@ -1171,7 +1201,7 @@ bands (4.2.1).
 | negative-control power | the confounded control, with `U` strength set so its bias is at least 3.605 control SE (power 0.95, `m1.out`). One fit per trial, on size trials 1 to 50 |
 | multiplicity (n6) | none. Each follow-up PR is its own declaration. A failed reading keeps its rule descriptive; it licenses nothing |
 | lower limit (m11) | each size reading also reports its rejection count's lower Clopper-Pearson limit. A conservative reading does not gate. Its power cell decides whether the rule detects its defect |
-| refits per trial | `R = 20` for placebo and subset; the default `R = 5` readings use the first 5 draws of each trial (Rev 4); one negative-control fit |
+| refits per trial | `R = 20` for placebo and subset, the default (Rev 5); one negative-control fit |
 | controls | every power cell is the control of its size cell: the mutation must fail the rule |
 | red reading | declared before each run, per AGENT-BRIEF "Reading a red calibration row" and the red-cell rule. A size red is a defect suspect until diagnosed. A red with no defect goes to reporting with an owner, and its registry row stays descriptive. No rerun buys a pass |
 
@@ -1406,7 +1436,7 @@ requires over 5 refits should be opt in. Q8 is no". That answers Q7 and Q8 (Rev 
 | Q4 | Fold the known-calculation parts of X9, X11 (o), X47, X48, X49, X50 (e), X51 (f), X65, X67, X74 (a) into X82? | answered: yes. Rev 2 adds X66 under the same rule |
 | Q5 | Do default-library fits get placebo, subset or negative-control verdicts? | settled by the scale-down: no. One placebo-only cell costs 35 to 140 CPU-hours (point) or about 1,073 (longitudinal), so no cheap cell exists (8.7). Those fits get the descriptive statistics, and the generated-outcome and plasmode readings, which need no study |
 | Q6 | How many runner VMs? | moot: the short studies cost about 15 CPU-hours. One runner thread on one 4-vCPU VM runs them in about 4 hours of wall time (8.6) |
-| Q7 | The generated-outcome and plasmode readings need `R = 400` refits for a verdict (today's default is 100). Accept the larger default? | answered 2026-10-22 01:02Z: the generated-outcome check does not run by default, and every check above 5 refits is opt-in (Rev 4). When requested, `R` defaults to 400. Rev 3 default was: accept. `R = 400` is the smallest value at which a calibrated fit passes with probability at least 0.90 (0.931; 4.2.1). A user may pass a smaller `R` and get the readings at L1. A default-library point fit then costs 3.3 to 13 hours per report |
+| Q7 | The generated-outcome and plasmode readings need `R = 400` refits for a verdict (today's default is 100). Accept the larger default? | answered 2026-10-22 01:02Z: the generated-outcome check does not run by default, and every check above 5 refits is opt-in (Rev 4); the cap is 20 since 01:51Z (Rev 5). When requested, `R` defaults to 400. Rev 3 default was: accept. `R = 400` is the smallest value at which a calibrated fit passes with probability at least 0.90 (0.931; 4.2.1). A user may pass a smaller `R` and get the readings at L1. A default-library point fit then costs 3.3 to 13 hours per report |
 | Q8 | Add the LTMLE booster cell (27.8 CPU-hours, about 1.9 times the rest)? | answered 2026-10-22 01:02Z: no. Booster LTMLE fits stay descriptive until a user needs the verdict (8.8) |
 
 ## 13. Open questions for the plan review
@@ -1417,7 +1447,7 @@ requires over 5 refits should be opt in. Q8 is no". That answers Q7 and Q8 (Rev 
    (5.1.3); the scale ratio prints beside it as a descriptive check.
 2. **Both tails of `subset`?** Yes, at `alpha/2` each. Fold redraw is removed at the source
    (5.3, m12).
-3. **`R = 20`?** Superseded by Eric's refit cap (Rev 4). The default is `R = 5`, which detects
+3. **`R = 20`?** Yes, as the default since Rev 5 (cap 20). History: Rev 4 set the cap at 5. The default is `R = 5`, which detects
    gross faults only (a 2.204 permutation SD placebo shift, an SE off by a factor of 5).
    `R = 20` is the opt-in stronger check, and both get registry rows.
 4. **Pre-treatment control.** The adjustment exclusion is not enough. The residual-variance floor
