@@ -103,6 +103,10 @@ binomial):
 
 The table counts 28 rows. Rev 2 has 24, so each probability is slightly higher.
 
+The property families (section 5) read their own draws: **4,000 per cell** at n = 2,000, from a
+separate stream. Every row of a cell reads the same fit on each draw. 4,000 draws hold the SE
+ratio's interval to about +/- 0.03, inside the 0.93 to 1.07 calibration band.
+
 Declared: **1,600 replicates per cell, n = 2,000**. The study record holds one `n`. 2,000 matches
 the E4 law's registered size and keeps every discrete cell well populated.
 
@@ -163,8 +167,9 @@ the law. Do not add this control back. The Gateaux unit test stays the witness o
 
 ## 6. Budget
 
-Measured on one core: O fits 0.03 to 0.1 s, E3 0.05 s, E4 0.3 s. The two studies, with their
-property rows, take under 1 CPU-h. Python only. A Sonnet runner in the cloud runs it.
+Measured on one core: O fits 0.03 to 0.1 s, E3 0.05 s, E4 0.3 s. Primary: 7 cells x 1,600
+fits, about 0.3 CPU-h. Properties: 7 cells x 4,000 fits, about 0.8 CPU-h. About 1.1 CPU-h in
+all. Python only. A Sonnet runner in the cloud runs it.
 
 ## 7. Registry (after a pass)
 
