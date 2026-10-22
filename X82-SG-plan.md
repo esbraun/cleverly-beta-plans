@@ -1,4 +1,4 @@
-# X82 follow-up SG declaration: coverage of the part G confidence limits (rev 1)
+# X82 follow-up SG declaration: coverage of the part G confidence limits (rev 2)
 
 - Row: X82 part G follow-up SG (`X82-G-plan.md` rev 2, sections 0.1 and 6).
 - Depends on: G1 (#392), G3 (#394), G2a (#398, #400), G2b (#404, #408), G2c (#412), all merged.
@@ -6,6 +6,19 @@
 - Rule that this plan serves: a confidence limit that part G added stays descriptive until a
   registered cell measures its coverage. A passing cell adds a `VERDICT_EVIDENCE` row. A red cell
   adds nothing, and the limit stays descriptive.
+
+## Rev 2 changes
+
+The X82 review thread approved rev 1 after three notes (R1 to R3) and answered section 9. Rev 2
+applies them.
+
+| note | change |
+| --- | --- |
+| R1: run a pilot before the brief, and diagnose rows under 0.935 | section 3.1 gives the pilot. The rows under 0.935 at 400 replicates covered 0.938 to 0.954 on 1,600 fresh replicates. The pilot seeds are outside every declared stream, and pilot draws are not evidence |
+| R2: the inflated-SE control fails the SE-ratio band above, not `calibration_coverage` | section 5 |
+| R3: measure each mutation control before the run | section 5.1. The O1 control detects. The O4 Gram-term control cannot detect, so rev 2 drops it and names the Gateaux unit test as the witness |
+| section 9 | Q1 to Q4 yes, Q5 two controls are enough. The 1,600-replicate change is noted in `X82-G-plan.md` section 6 |
+| implementation | section 2 now names the laws, regimes and parameters that the study code uses |
 
 ## 1. Which limits get a cell
 
@@ -38,21 +51,24 @@ On a finite-support law that model is correctly specified.
 
 | cell | law | fit | parameters | rows |
 | --- | --- | --- | --- | --- |
-| O1 | `tests.discrete_law_mar` (missing at random, `pi(W, A)`) | TMLE, `delta="Delta"`, in sample | `ate`, `ey1` | 4 (2 parameters x lower, upper) |
-| O2 | new `tests.discrete_law_cde` (binary `W`, `A`, `Z`, `Y`; `Z` depends on `A` and `W`) | TMLE, `intermediate="Z"`, in sample | `ate` at `Z = 0` and at `Z = 1` | 4 |
-| O3 | `tests.discrete_law` (complete data) with the four regimes of `test_omitted_variable_axes.REGIMES` | TMLE, `interventions=REGIMES` | `ey_regime[coin]`, `ate_regime[coin vs never]` | 4 |
-| O4 | `tests.discrete_law` (complete data) | TMLE, `msm=MSM.linear(modifiers=("W",))` | the `A` and `W` coefficients | 4 |
-| O5 | `tests.discrete_law_shift` with `dose_atoms=DOSES` | TMLE, `policies=SHIFTS`, `density_bins=4` | `ey_policy[+1]`, `ate_policy[+1 vs natural course]` | 4 |
-| E3 | `tests.studies.stratified_law` (binary `Y`, three strata) | TMLE, `strata="V"`, estimands `rr` | `rr[V=0]`, `rr[V=1]`, `rr[V=2]` | 3 |
-| E4 | the `canonical-ltmle-survival` law | `TimeToEvent` LTMLE | `risk_regimen[always @ t=2] / risk_regimen[never @ t=2]` | 1 |
+| O1 | `sensitivity_limit_laws` version `response` (`Y` missing at random given `A, W`) | TMLE, `delta="D"`, in sample | `ate`, `ey1` | 4 (2 parameters x lower, upper) |
+| O2 | version `mediated` (`Z` depends on `A` and `W`) | TMLE, `intermediate="Z"`, in sample | `ate` at `Z = 0` and at `Z = 1` | 4 |
+| O3 | version `complete`, regimes `always`, `never` and a known-density `coin` (`P(A = 1) = 0.7`) | TMLE, `interventions=` the three regimes | `ey_regime[coin]`, `ate_regime[coin vs always]` | 4 |
+| O4 | version `complete` | TMLE, `msm=MSM.linear(modifiers=("W2",))` | `msm[W2]`, `msm[a:W2]` | 4 |
+| O5 | `tests.discrete_law_shift` with `dose_atoms=DOSES` | TMLE, policies natural course and `+1`, `density_bins=4` | `ey_policy[+1]`, `ate_policy[+1 vs natural course]` | 4 |
+| E3 | `tests.studies.stratified_law` (binary `Y`, three strata) | as `canonical-stratified-tmle`, estimands `rr` | `rr[V=0]`, `rr[V=1]`, `rr[V=2]` | 3 |
+| E4 | the `survival` law of `point-treatment-survival` | as `point-treatment-survival-hazard` | `risk_regimen[arm1 @ t=5] / risk_regimen[arm0 @ t=5]` | 1 |
+
+`tests/studies/sensitivity_limit_laws.py` holds the O1 to O4 law: three `W` levels, coded as two
+indicators, an `A` by `W` interaction in the outcome, and closed forms of `psi`, `sigma^2` and
+`nu^2` for every O parameter. The O cells have 20 rows and the E cells 4, so 24 rows in all.
 
 ### 2.1 Strength and truth (O cells)
 
 Each O cell fixes `cf_y = 0.3`, `cf_d = 0.2` and `rho = 1`, so `S = rho * sqrt(cf_y cf_d / (1 - cf_d))`.
 The truth of each end is `psi0 -/+ S sqrt(sigma0^2 nu0^2)`. `sigma0^2` and `nu0^2` come from the
-law's cell probabilities, as `tests.discrete_law.residual_variance` and `riesz_second_moment`
-compute them, masked by the observed indicator where the fit has one. The O2 to O5 representers
-are the ones `test_omitted_variable_axes.py` writes.
+law's cell probabilities (`sensitivity_limit_laws`), masked by the observed indicator where the
+fit has one. On each weighted exact frame the closed forms equal the package's elements.
 
 As in `omitted-variable-bound-se`, each row reads the bound as an estimate and recovers its
 standard error from the reported one-sided limit: `std_error = (lower - ci_lower) / z_0.95`. The
@@ -85,8 +101,26 @@ binomial):
 | 1,200 | 1.00 | 0.85 | 0.02 |
 | 1,600 | 1.00 | 0.99 | 0.29 |
 
+The table counts 28 rows. Rev 2 has 24, so each probability is slightly higher.
+
 Declared: **1,600 replicates per cell, n = 2,000**. The study record holds one `n`. 2,000 matches
 the E4 law's registered size and keeps every discrete cell well populated.
+
+### 3.1 Pilot (R1)
+
+Seeds outside every declared stream, `n` = 2,000. Pilot draws are not evidence and do not enter
+the study.
+
+| cells | replicates | coverage per row | SE ratio | standardized bias |
+| --- | --- | --- | --- | --- |
+| O1 to O5 | 400 | 0.9275 to 0.965 | 0.94 to 1.07 | under 0.12 |
+| O1, O3, O4 rerun | 1,600 fresh | 0.938 to 0.954 | 0.97 to 1.02 | under 0.06 |
+| E3 | 400 | 0.935, 0.945, 0.958 | 0.96 to 1.02 | under 0.03 |
+| E4 | 100 | 0.960 | 1.08 | 0.07 |
+
+Three rows covered under 0.935 at 400 replicates: O3 `coin_vs_always_lower` (0.930) and O4
+`w2_lower` and `w2_upper` (0.9275, 0.930). On 1,600 fresh replicates they covered 0.938, 0.9525
+and 0.9475. The 400-replicate Monte Carlo SD is about 0.011, so those rows were noise.
 
 ## 4. Study records
 
@@ -97,26 +131,40 @@ Two registered studies, so each one keeps one `n`, one learner family and one do
 | `ovb-limit-coverage` | O1 to O5 | `tests/studies/ovb_limit_coverage.py` (+ `_properties.py`) |
 | `evalue-limit-coverage` | E3, E4 | `tests/studies/evalue_limit_coverage.py` (+ `_properties.py`) |
 
-Each scenario is one cell. Seeds: new, outside every declared stream. Policy: `validation`.
+Each scenario is one cell. Seeds: new, outside every declared stream and outside the pilot
+streams (`ovb-limit-coverage` 20262301 and 20262302, `evalue-limit-coverage` 20262311 and
+20262312). Policy: `gated`.
 
 ## 5. Witnesses and controls
 
 | claim | witness | control |
 | --- | --- | --- |
-| the limit covers at the nominal level | the `correctly_specified` property row of each scenario | an `inflated_se_control` row (SE x 1.5) that must fail `calibration_coverage` |
-| O4 needs its Gram term | the O4 primary rows | an O4 property row with `_gram_influence` set to zero, whose SE ratio must leave `calibration_se_ratio` |
-| O1 needs the response mask | the O1 primary rows | an O1 property row whose `sigma^2` reads all rows, not the observed rows, whose bound must miss its truth by more than 0.25 empirical SD |
+| the limit covers at the nominal level | the `correctly_specified` property row of each scenario | an `inflated_se_control` row (SE x 1.5) that must fail the `calibration_se_ratio` band above (R2). It over-covers, so it cannot fail `calibration_coverage` |
+| O1 needs the response mask | the O1 primary rows | an O1 property row whose `sigma^2` reads all rows, not the observed rows. Its bound must miss its truth by more than 0.25 empirical SD |
+| O4 needs its Gram term | the Gateaux unit test of the MSM bound in `tests/unit/` (no study control, section 5.1) | - |
 
-The two mutation controls are declared now, with their direction. If a control passes (no
-detection at n = 2,000), the cell's registry row says that the component is not shown to matter at
-this size. It does not block the primary verdict.
+If a control passes (no detection at n = 2,000), the cell's registry row says that the component is
+not shown to matter at this size. It does not block the primary verdict.
+
+### 5.1 Detectability (R3)
+
+| control | measured on the pilot | threshold | detects |
+| --- | --- | --- | --- |
+| inflated SE x 1.5 | SE ratio 1.43 to 1.80 on every row | above 1.07 | yes |
+| O1 all-rows `sigma^2` | standardized bias about -1.5 (lower) and +1.6 (upper), coverage 0.61 to 0.66 | 0.25 SD | yes |
+| O4 without the Gram influence | SE ratio equal to 3 decimals | outside 0.93 to 1.07 | no |
+
+The O4 control cannot detect. The Gram influence `g` of the MSM bound satisfies
+`var(g) = -2 cov(p0, g)`, with `p0` the rest of the curve of `psi * nu^2` (checked to 1e-13 on a
+sample). So the term is part of a correct curve, but it does not change `var(psi * nu^2)`.
+Removing it moves the limit SE by at most 4%, for every MSM design and strength tried, up to
+n = 40,000. Rev 1's exact-frame gaps of up to 40% came from a 12-row weighted frame, not from
+the law. Do not add this control back. The Gateaux unit test stays the witness of the term.
 
 ## 6. Budget
 
-Probe before the brief: 20 draws per cell on one core. Estimate from the unit-test fits: about
-0.3 s per O fit and 2 s per E4 fit. O: 5 x 1,600 x 0.3 s = 0.7 CPU-h. E3: 1,600 x 0.3 s = 0.1
-CPU-h. E4: 1,600 x 2 s = 0.9 CPU-h. With the property rows, about 3 CPU-h in total. Python only. A
-Sonnet runner in the cloud runs it.
+Measured on one core: O fits 0.03 to 0.1 s, E3 0.05 s, E4 0.3 s. The two studies, with their
+property rows, take under 1 CPU-h. Python only. A Sonnet runner in the cloud runs it.
 
 ## 7. Registry (after a pass)
 
@@ -139,12 +187,9 @@ After the declaration PR merges: from a clean tree at main, run each study with 
 driver (`tests.canonical.regenerate.main`), commit between the two studies, and commit every file
 the run writes.
 
-## 9. Questions for the review
+## 9. Review
 
-1. Plan section 6 says 200 trials. Section 3 shows that 200 cannot pass the coverage floor. Is
-   1,600 replicates at n = 2,000 acceptable?
-2. Two studies with one scenario per cell, in place of one study per cell?
-3. E2: is "stays descriptive" right, given the pointer study's `rr` coverage of 0.90 to 0.92?
-4. O3 and O4 run on complete data, so they license `regime` and `msm` alone. Combined rules
-   such as `response+regime` stay descriptive. Is that the right first scope?
-5. Are the two mutation controls in section 5 the right ones, or should each O cell have one?
+Rev 1 questions, answered by the X82 review thread: Q1 (1,600 replicates) yes, and note the change
+in `X82-G-plan.md`. Q2 (two studies) yes. Q3 (E2 stays descriptive) yes. Q4 (complete-data scope
+for O3 and O4) yes. Q5: two controls are enough. Rev 2 was cleared for the declaration PR and the
+runner brief.
