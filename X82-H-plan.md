@@ -1,0 +1,223 @@
+# X82 part H plan: marginal sensitivity model (Γ) bounds for the point-treatment ATE and arm means (rev 1)
+
+- Row: X82 part H (TRACKER row 31). Thread "Gamma sensitivity bounds (X82 part H)"
+  (cmsg_01SGEzGjUnRawkmyRzYxJfL92srm2Wwou2fjop7Tmi2BH4), started 2026-10-22 19:30Z.
+- Parent plan: `X82-plan.md` rev 5, sections 3.2 (Γ row), 5.12, 5.13, 7.1 (part H), 7.2 (SH),
+  8.3 (coverage threshold), 10 (R4, R8), 11 (comparator).
+- Contract source: `docs/roadmap.md` X82 table, row H, at cleverly-tmle main 67f86fd6.
+- Branch: `claude/project-thread-8khsvc` in both repos.
+- Downstream: X86 item (a2), the Γ bounds in the point-treatment notebook, waits on H and SH.
+
+## 0. Rules that bind part H
+
+| rule | source | consequence here |
+| --- | --- | --- |
+| code merges without waiting on studies | Eric 2026-10-22 00:26Z; parent 7 | H merges on fast tests, witnesses, mutation controls and review. Its interval prints descriptively until SH registers a row |
+| a check over 20 refits is opt-in | Eric 01:51Z | H refits no estimator. It fits its own quantile and pseudo-outcome regressions once per Γ value, side and arm (section 3.4) |
+| docs cite only the published version, read | parent 5.12, R8; AGENT-BRIEF "Citations" | until R8 lands, the docs cite Tan (2006) for the model and describe the estimator by its formulas, with no Dorn, Guo and Kallus locator. R8 lands as a docs-only edit, in H if it arrives before the merge, else in SH |
+| refuse unsupported compositions by name | CLAUDE.md | section 4 lists each refusal and its owner |
+| a nonzero witness or mutation control for each sign, mask, guard or block | CLAUDE.md | section 5 |
+| linear-remainder audit | AGENT-BRIEF | section 3.6: no reduced regression on an estimated index, so no linear term |
+
+## 1. Sources and read status
+
+| source | status | used for |
+| --- | --- | --- |
+| Tan (2006), *JASA* 101(476), Section 4.2, eq. (9) | published, read (parent 5.12) | the model, cited in docs |
+| Dorn and Guo (2023), *JASA* 118(544) | preprint read only (R4) | the sharp conditional bound (their Thm 1) as the quantile-balancing weight; plan reasoning only |
+| Dorn, Guo and Kallus (2025), *JASA* 120(549), doi:10.1080/01621459.2024.2335588 | preprint read only (R4, arXiv v2) | the estimator of section 3; plan reasoning only, uncitable until R8 |
+| R8: the DOI version of Dorn, Guo and Kallus | requested 2026-10-22 through the coordinator for the local research session | theorem numbers, conditions, the binary-outcome question (section 3.5) |
+| the authors' code, `CausalML/DoublyValidDoublySharpSensitivity` | outside this session's repository scope | comparator (parent 11). Not blocking. Section 7 |
+
+The cloud session cannot reach arXiv or the publisher (proxy 403). Every formula below is
+derived in this plan from standard steps (linear-programming duality, the AIPW influence function
+of a mean of a fixed regression), so the code and tests do not depend on a locator.
+
+## 2. The model and the sharp bound
+
+Binary treatment `A`, covariates `W`, outcome `Y`, and potential outcomes `Y(1)`, `Y(0)`.
+`e(W) = P(A = 1 | W)`. Tan's marginal sensitivity model with parameter `Γ ≥ 1` (Λ in Tan) admits
+any unobserved `U` with `(Y(1), Y(0)) ⊥ A | (W, U)` and
+
+    Γ^{-1} ≤ [P(A = 1 | W, U) / P(A = 0 | W, U)] / [e(W) / (1 - e(W))] ≤ Γ.
+
+The package names the parameter `gamma`. The API docstring states the Γ = Λ correspondence.
+
+### 2.1 Arm mean of the treated arm
+
+`E[Y(1)] = E[A Y] + E[(1 - A) Y(1)]`. Under the model, `E[Y(1) | A = 0, W] = E[w Y | A = 1, W]`
+for a weight `w` with values in `[Γ^{-1}, Γ]` and `E[w | A = 1, W] = 1` (Bayes' rule on the odds
+ratio). The sharp upper value is the linear program
+
+    ρ⁺_1(W) = sup { E[w Y | A = 1, W] : Γ^{-1} ≤ w ≤ Γ, E[w | A = 1, W] = 1 }.
+
+Its dual (standard LP duality) is
+
+    ρ⁺_1(W) = min_q  q + E[ φ_Γ(Y - q) | A = 1, W ],   φ_Γ(u) = Γ u₊ - Γ^{-1} u₋.
+
+Weak duality holds for every `q`: for feasible `w`, `E[wY] = q + E[w (Y - q)] ≤ q + E[φ_Γ(Y - q)]`.
+The objective is convex in `q`. Its minimizer is any `τ`-quantile of `Y | A = 1, W` with
+`τ = Γ / (1 + Γ)`, and the minimum equals the sup for any outcome law, discrete or continuous.
+
+The upper bound of `E[Y(1)]` is `ψ⁺_1 = E[A Y + (1 - A) ρ⁺_1(W)]`. The lower bound applies the same
+construction to `-Y` (so `τ = 1 / (1 + Γ)`). Arm 0 swaps the roles of the arms: `ψ⁺_0 = E[(1 - A) Y
++ A ρ⁺_0(W)]` with `ρ⁺_0` read from `Y | A = 0, W`. The ATE bounds are `[ψ⁻_1 - ψ⁺_0, ψ⁺_1 - ψ⁻_0]`,
+the componentwise step of parent 5.12. At `Γ = 1` every bound equals the arm mean (`φ_1(u) = u`).
+
+## 3. The estimator
+
+### 3.1 Per side, per arm
+
+For the treated-arm upper bound, write `R(q) = q(W) + φ_Γ(Y - q(W))` and `ρ(W) = E[R(q) | A = 1, W]`.
+The estimator is cross-fitted, on the fit's folds:
+
+    ψ̂⁺_1 = E_n[ A Y + (1 - A) ρ̂(W) + A (1 - ê(W)) / ê(W) · ( R(q̂) - ρ̂(W) ) ].
+
+| nuisance | estimate | where it comes from |
+| --- | --- | --- |
+| `ê` | the fit's out-of-fold propensity, bounded at the fit's `g_bounds` | the fit (no refit) |
+| `q̂` (continuous `Y`) | the conditional `τ`-quantile of `Y` given `W` among arm `a`, cross-fitted on the fit's folds | `quantile_learner=` (3.3) |
+| `ρ̂` (continuous `Y`) | regression of `R(q̂)` on `W` among arm `a`, squared loss, cross-fitted on the same folds, with `q̂` from the same training fold | `pseudo_outcome_learner=` (3.3) |
+| `q̂`, `ρ̂` (binary `Y`) | closed forms from the fit's out-of-fold initial `Q̂(a, W) = p̂`: `q̂ = 1{1 - p̂ < τ}`, `ρ̂ = Γ p̂` when `q̂ = 0`, `1 - (1 - p̂) / Γ` when `q̂ = 1`, i.e. `ρ̂ = min(Γ p̂, 1 - (1 - p̂)/Γ)` | the fit (no new learner) |
+
+The influence curve of the side is the summand minus `ψ̂⁺_1`. Its standard error is
+`influence_variance(curve, data.cluster)` (cluster as the unit is a standard step).
+
+### 3.2 Why it is valid and sharp (plan reasoning; docs wait for R8)
+
+- **Validity (any `q̄`).** For a fixed limit `q̄` of `q̂`, the summand is the AIPW function of the
+  mean `E[A Y + (1 - A) E[R(q̄) | A = 1, W]]`. It is consistent if `ê` or `ρ̂` is consistent for its
+  target, and that target is `≥ ψ⁺_1` by weak duality. This is the "doubly valid" property.
+- **Sharpness.** If `q̂` converges to the `τ`-quantile, the target equals `ψ⁺_1`. For continuous
+  `Y`, `∂/∂q E[R(q) | A = 1, W] = 1 - Γ P(Y > q) - Γ^{-1} P(Y < q)` vanishes at the quantile, so the
+  quantile error enters at second order (Neyman orthogonality). The remainder is
+  `O(‖ê - e‖ ‖ρ̂ - ρ‖ + ‖q̂ - q‖²)`. This is the "doubly sharp" property.
+
+### 3.3 Learners
+
+| argument | default | reason |
+| --- | --- | --- |
+| `quantile_learner` | a discrete selector by cross-validated pinball loss over `QuantileRegressor(alpha=0, solver="highs")` (linear) and `HistGradientBoostingRegressor(loss="quantile", quantile=τ, max_depth=3, max_iter=200, early_stopping=True)` | sharpness needs a consistent quantile; the linear member is right on linear-location laws, the booster on others. The selector picks by the loss the quantile minimizes, so it is the standard discrete super learner with the pinball loss |
+| `pseudo_outcome_learner` | `default_library("regression")` super learner with squared loss | `ρ` is a conditional mean. The fit's own outcome learner works on the `[0, 1]` scale with a bounded loss, and `R(q)` leaves that range |
+
+A user learner is cloned per fold. The fitted quantile and pseudo-outcome learners are recorded
+in the result (resolved parameters, as in A1's fingerprints).
+
+### 3.4 API
+
+```python
+from cleverly.sensitivity import marginal_sensitivity_bounds
+
+bounds = marginal_sensitivity_bounds(result, gamma=(1.0, 1.5, 2.0), estimand="ate", level=0.95)
+bounds.rows        # one MarginalSensitivityRow per gamma
+bounds.breakdown   # smallest grid gamma whose point bounds contain the null, or None
+bounds.summary()
+```
+
+| object | fields |
+| --- | --- |
+| `MarginalSensitivityRow` (frozen) | `gamma`, `estimand`, `lower`, `upper`, `lower_std_error`, `upper_std_error`, `lower_limit`, `upper_limit`, `limit_reading` (registry sentence), `limit_descriptive` |
+| `MarginalSensitivityBounds` (frozen) | `rows`, `estimand`, `level`, `null`, `breakdown` (point bounds), `limit_breakdown` (interval), `outcome_kind`, `quantile_learner`, `pseudo_outcome_learner` (resolved descriptions), `summary()` |
+
+`estimand` takes `"ate"` and the fit's arm-mean names (`"ey1"`, `"ey0"`, or the fit's arm labels).
+`gamma` accepts a float or a sequence of floats `≥ 1`; `gamma < 1` raises `ValueError`. Cost: one
+set of nuisance fits per `Γ`, side and arm. `Γ = 1` needs none (the bounds equal the AIPW mean),
+and the binary branch needs none at any `Γ`.
+
+The interval is `[lower - z σ⁻, upper + z σ⁺]` with `z = Φ^{-1}(1 - (1 - level)/2)`. By the
+union bound it covers the identified set `[ψ⁻, ψ⁺]` with asymptotic probability at least `level`.
+The ATE side curves are the arm-side curves differenced (`ψ⁺_1 - ψ⁻_0` uses the curve of each), so
+the delta step is linear.
+
+### 3.5 Binary outcomes
+
+The dual in 2.1 holds for any law, so the binary bound is sharp in the population. The estimator's
+plug-in quantile `1{1 - p̂ < τ}` jumps where `p(a, W) = 1 - τ`. Under a margin condition
+(`P(|p(a, W) - (1 - τ)| < t) = O(t)`), the plug-in threshold costs `O(‖p̂ - p‖²)`, a standard step
+from the plug-in value of an optimal-rule threshold. Without that condition the bound stays valid
+(any `q̄`) but may not be sharp, and the interval may cover a set wider than the sharp one.
+
+Proposal: ship binary outcomes with the margin condition stated in the docs. If R8 shows the paper
+excludes discrete outcomes for a reason this plan misses, the binary branch is refused with that
+reason in the same PR. Review question Q1.
+
+### 3.6 Linear-remainder audit (M3)
+
+No nuisance is fitted on an estimated index. `ê` is the fit's full mechanism. `q̂` and `ρ̂` regress
+on `W` only, and the remainder is the product of 3.2. No linear term. One row is added to
+`LINEAR-REMAINDER-AUDIT.md` with this reading.
+
+## 4. Scope and refusals
+
+| fit or request | decision | refusal |
+| --- | --- | --- |
+| `TMLE` (including CV-TMLE fits) and `DRTMLE` (primary mechanism) point fits, two-arm treatment, Gaussian or binary outcome, complete data, optional clusters, `repeats ≥ 1` | ships | - |
+| `repeats > 1` | per-draw bounds with the median rule of the other estimators (`inference.median_estimates`) | - |
+| known mechanism (`treatment_mechanism="known"`) | ships with the declared `e`; validity rests on `e` alone | - |
+| `CTMLE`, `AdaptiveIPTW` | refused: their mechanism is selected or targeted, so `ê` does not estimate `e(W)` and the AIPW validity argument fails | `IMPLEMENTATION_GAP`, a full-mechanism refit is the step; owner X87 (new, after beta; to reserve) |
+| multi-arm treatment | refused: the model is stated for two arms | `IMPLEMENTATION_GAP`, X87 |
+| continuous treatment, `policies=`, regimes, shifts, MSM | refused: different model (no published estimator read) | `DIFFERENT_ESTIMAND`, `NO_ALTERNATIVE` |
+| missing outcome, missing treatment, intermediate, weights, strata, ATT/ATC, RR, OR | refused: each needs a bound this plan does not derive | `IMPLEMENTATION_GAP`, X87 |
+| longitudinal fits | refused: Tan (2025) gives population bounds only (parent 5.12) | `IMPLEMENTATION_GAP`, F16 or the owner the parent names |
+| fit with no inference | refused, as the E-value does | the shipped status sentence |
+
+Each refusal runs before any learner is fitted. If the reviewer prefers, X87 can instead be a
+list under X82 H in the roadmap; the refusal then names X82.
+
+## 5. Tests (`tests/unit/test_marginal_sensitivity.py`)
+
+| test | witness | mutation control |
+| --- | --- | --- |
+| LP duality | a finite law (`W` in 3 levels, `Y` in 5 levels): the dual value `min_q` over the support equals the LP optimum (scipy `linprog`) at Γ ∈ {1.3, 2, 4}, `rtol=1e-10` | `τ = 1/(1+Γ)` in the upper side gives a value below the LP optimum |
+| weak duality | the dual value at the median `q` is ≥ the LP optimum, strictly at Γ = 2 | - |
+| population estimator | the same finite law with exact `e`, `q`, `ρ` plugged into 3.1 with population weights reproduces `ψ⁺_1`, `ψ⁻_1`, `ψ⁺_0`, `ψ⁻_0` and the ATE bounds | weight `1/ê` in place of `(1 - ê)/ê` moves the value (nonzero gap asserted) |
+| double validity | finite law, exact `e`, wrong `ρ` (constant): the population value still equals the target; exact `ρ`, wrong `e`: same | dropping the correction term with wrong `ρ` moves the value |
+| orthogonality | continuous law (Gaussian `Y | A, W`, closed-form quantile): the population value at `q + δ` differs from the value at `q` by `O(δ²)` (ratio check at two `δ`) | `τ` swapped gives `O(δ)` |
+| Γ = 1 | the bounds equal the cross-fitted AIPW mean computed independently, `rtol=1e-12` | - |
+| binary closed form | `ρ̂ = min(Γp, 1 - (1 - p)/Γ)` equals the LP optimum for a Bernoulli law on a grid of `p` and Γ | the odds-form `Γp / (Γp + 1 - p)` differs (it is a different model) |
+| monotone in Γ | on a fit, `lower` decreases and `upper` increases across a Γ grid | - |
+| end to end (Gaussian, binary) | `n = 400` fits with explicit GLM learners, `estimand="ate"` and arm means; finite, ordered, interval contains bounds | - |
+| clusters | a clustered fit's SE equals the cluster-sum variance of the curve | an i.i.d. SE differs on a law with cluster correlation |
+| repeats | `repeats=3` applies the median rule per side | - |
+| registry | with no row, `limit_descriptive` is True and the sentence is `DESCRIPTIVE_SENTENCE`; a patched row flips exactly its own rule | - |
+| refusals | each row of section 4 raises `CapabilityError` with its reason before any learner fit (a learner that raises on `fit` proves the order) | - |
+| capability sweep | the new instrument joins the capability sweep tables where the sweep lists sensitivity instruments | - |
+
+Registry: instrument `msm_bound_limit`, rules `continuous` and `binary` (`+clustered` joins a
+clustered fit).
+
+## 6. Docs
+
+- A new section in the sensitivity technical reference: the model (Tan 2006), the dual form, the
+  estimator, the interval, the binary margin condition, the scope table, and "descriptive until
+  study SH lands". Numpydoc on the new public objects, with an Example (explicit learners, `n=200`).
+- `docs/roadmap.md`: X82 row H marked delivered in the part table, and the X87 row if reserved.
+- Prose ledger refresh, `nox -s docs`.
+
+## 7. Comparator
+
+The authors' repository is out of this session's GitHub scope. If the coordinator can add it, H
+pins a commit and adds a parity fixture generated outside the fast tier (a JSON of the bounds on
+one shared data set). It never blocks (Theory and comparators).
+
+## 8. Study SH (declaration after H merges)
+
+| element | rule |
+| --- | --- |
+| cells | SH1 Gaussian, SH2 binary (prevalence near 0.3, so `p(a, W)` crosses `1 - τ` on a set of positive but small mass, which tests the margin condition) |
+| law | `W` 4 Gaussian covariates plus 16 declared weak confounders (parent 8.2 padding to 20), `e(W)` logistic in `[0.1, 0.9]`, `Y | A, W` Gaussian linear (SH1) or logistic (SH2) |
+| truth | the sharp set `[ψ⁻(Γ), ψ⁺(Γ)]` at Γ = 1.5, from the observed law in closed form (Gaussian quantiles and partial moments; Bernoulli closed form) by quadrature over `W` with 10⁷ Monte Carlo draws, MC error recorded |
+| configuration | `TMLE`, `n = 2,000`, 5-fold cross-fitting, GLM nuisances, linear `QuantileRegressor` and linear pseudo-outcome learner (correctly specified, so the cell reads the interval and not learner bias) |
+| reading | joint coverage of the sharp ATE set; per-endpoint one-sided coverage descriptive |
+| pass | covers in ≥ 180 of 200 trials (parent 8.3) |
+| control | the same trials' interval at Γ = 1.25 against the Γ = 1.5 set must fail: per-trial non-coverage ≥ 0.95, computed in the design test from the declared law and the efficiency SD |
+| budget | about 1 fit plus 4 quantile and 4 pseudo-outcome fits per trial per Γ; probed before declaration |
+| registry rows | `msm_bound_limit` / `continuous` and `binary`, each only if its cell passes |
+
+## 9. Questions for the review
+
+- Q1. Binary outcomes under the margin condition (3.5): ship, or refuse until R8?
+- Q2. X87 as a new after-beta row for the refused compositions, or a list under X82 H?
+- Q3. The default quantile learner (3.3): is the two-member pinball selector enough, or should the
+  default add a quantile forest-like member?
+- Q4. Two SH cells instead of the parent's one: accepted cost (about 2 × 14 CPU-seconds per trial)?
