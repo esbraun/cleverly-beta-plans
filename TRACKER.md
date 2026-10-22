@@ -155,6 +155,8 @@ Branches: `agent/beta-<id>`. Local thread only: worktrees at `C:/Users/erics/Doc
 - 2026-10-21 23:50: ID reservation (cloud wcd6aj, Eric request): X82 (refutation and sensitivity checks for every estimator; interpretation gated by theory and simulation). Proposes to absorb the known-calculation parts of X9, X11 (o), X47, X48, X49, X50 (e), X51 (f), X65, X67, X74 (a). Next free X83, F38.
 - 2026-10-22 04:45: ID reservation (cloud aatzp5, coordinator request): X83 (DR-TMLE reduced-regression fold leak; follow-up named by X21-red-cell-diagnosis.md). Next free X84, F38.
 - 2026-10-22 19:40: ID reservation (cloud o0yp9l, Eric request via coordinator): X86 (tutorial notebook updates for the X82 checks; plan X86-plan.md). Next free X87, F38.
+- 2026-10-22 21:00: ID reservation (cloud 8khsvc, coordinator confirmed): X87 (after beta: marginal sensitivity model bounds that need a second sensitivity parameter: a CDE and a missing treatment; longitudinal stays under F16). Next free X88, F38.
+- 2026-10-22: X82 part H (cloud 8khsvc): plan X82-H-plan.md rev 2.1 merged (plans #364), rev 2.2 records the implementation adjustments. H1 (Tan marginal sensitivity bounds for binary-treatment TMLE/DR-TMLE on the ATE and arm means) in cleverly-tmle PR #425. Next: H2 compositions, study SH (Sonnet runner).
 
 ## Study queue (cloud -> local thread; see HANDOFF.md section 1)
 
