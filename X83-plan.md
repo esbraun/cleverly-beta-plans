@@ -46,7 +46,31 @@ reduced learners, ten folds), n = 2,000, draws 0 to 399, paired across construct
 same draws. Constructions: shipped `pooled`, shipped `nested`, and in sample
 (`cross_fit=False`).
 
-RESULTS: section 2.1, filled in when the probe finishes.
+### 2.1 Results, scenario `treatment_correct` (outcome model wrong, mechanism right)
+
+Standardized bias is the mean error over the Monte Carlo SD of the same construction (MC error
+0.05). Paired differences are per-draw differences over the in-sample SD, with their MC error.
+
+| construction | ate bias | ey0 bias | ey1 bias | ate SE ratio | ate coverage | s per fit |
+| --- | --- | --- | --- | --- | --- | --- |
+| in sample | +0.049 | -0.023 | +0.044 | 1.023 | 0.960 | 0.4 |
+| nested (C1 closed, C2 open) | +0.125 | -0.091 | +0.083 | 0.975 | 0.943 | 3.5 |
+| pooled (shipped default) | +0.339 | -0.247 | +0.216 | 0.947 | 0.915 | 2.8 |
+
+| paired difference | ate | ey0 | ey1 |
+| --- | --- | --- | --- |
+| pooled - in sample | +0.326 ± 0.028 | -0.256 ± 0.028 | +0.193 ± 0.029 |
+| nested - in sample | +0.085 ± 0.020 | -0.073 ± 0.020 | +0.044 ± 0.020 |
+| pooled - nested | +0.218 ± 0.025 | -0.162 ± 0.023 | +0.136 ± 0.024 |
+
+Reading. With GLM primaries the in-sample fit is the reference that has no fold leak (the GLM
+classes are Donsker). C1 accounts for about two thirds of the pooled offset and C2 for the rest;
+the nested residual (+0.085 SD, 4 MC errors) is the predicted C2 term. Pooled coverage is 0.915
+on the registered law. The registered `canonical-drtmle` one-wrong truth cells are red and were
+attributed to the linear-remainder flaw (RM18); this probe shows that most of their bias at
+n = 2,000 is the fold leak instead. The fix must be re-read against those cells.
+
+Scenario `outcome_correct`: running; added in rev 1.1.
 
 ## 3. The fix: a fold-wise construction
 
