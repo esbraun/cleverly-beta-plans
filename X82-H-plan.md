@@ -1,4 +1,4 @@
-# X82 part H plan: marginal sensitivity model (Γ) bounds for the point-treatment ATE and arm means (rev 2.2)
+# X82 part H plan: marginal sensitivity model (Γ) bounds for the point-treatment ATE and arm means (rev 2.3)
 
 - Row: X82 part H (TRACKER row 31). Thread "Gamma sensitivity bounds (X82 part H)"
   (cmsg_01SGEzGjUnRawkmyRzYxJfL92srm2Wwou2fjop7Tmi2BH4), started 2026-10-22 19:30Z.
@@ -254,19 +254,36 @@ grf). The R side runs in the R container as a queue item after H merges, and the
 a follow-up. Until then a Python transcription of `dvds.binary` in the test, with its source
 locator, is the fast-tier check. It never blocks (Theory and comparators).
 
-## 8. Study SH (declaration after H merges)
+## 8. Study SH (rev 2.3: declared after H1 merged as cleverly-tmle #425)
+
+Rev 2.3 aligns SH with the SG registry design (`X82-SG-plan.md` rev 2, merged in cleverly-tmle
+#417, #420, #422). A `VerdictEvidence` row names `interval_calibration` property cells, and
+`tests/unit/test_sensitivity_limit_coverage_registry.py`-style tests check that each named cell
+passed. A 180-of-200 count has no cell to name, so rev 2 section 8's count rule is replaced by
+the shared calibration rule. That rule is stricter: it reads each end's SE ratio as well as its
+coverage, on 4,000 draws per cell.
 
 | element | rule |
 | --- | --- |
-| cells | SH1 Gaussian, SH2 binary (prevalence near 0.3, so `p(a, W)` crosses `1 - τ` on a set of positive but small mass, which tests the margin condition) |
-| law | `W` 4 Gaussian covariates plus 16 declared weak confounders (parent 8.2 padding to 20), `e(W)` logistic in `[0.1, 0.9]`, `Y | A, W` Gaussian linear (SH1) or logistic (SH2) |
-| truth | the sharp set `[ψ⁻(Γ), ψ⁺(Γ)]` at Γ = 1.5, from the observed law in closed form (Gaussian quantiles and partial moments; Bernoulli closed form) by quadrature over `W` with 10⁷ Monte Carlo draws, MC error recorded |
-| configuration | `TMLE`, `n = 2,000`, 5-fold cross-fitting, GLM nuisances, linear `QuantileRegressor` and linear pseudo-outcome learner (correctly specified, so the cell reads the interval and not learner bias) |
-| reading | joint coverage of the sharp ATE set; per-endpoint one-sided coverage descriptive |
-| pass | covers in ≥ 180 of 200 trials (parent 8.3) |
-| control | the same trials' interval at Γ = 1.25 against the Γ = 1.5 set must fail: per-trial non-coverage ≥ 0.95, computed in the design test from the declared law and the efficiency SD, and read from the run's own Γ = 1.25 intervals (review Q4) |
-| budget | about 1 fit plus 4 quantile and 4 pseudo-outcome fits per trial per Γ; probed before declaration |
-| registry rows | `msm_bound_limit` / `continuous` and `binary`, each only if its cell passes |
+| slug | `marginal-bound-limit-coverage`; code in `tests/studies/marginal_bound_{law,coverage,coverage_properties}.py`, design test `tests/unit/test_marginal_bound_coverage_design.py` |
+| cells | SH1 (`continuous`), SH2 (`binary`) |
+| law | `W` 20 iid standard normal columns: `W1`-`W4` carry the signal, `W5`-`W20` are weak confounders (coefficient 0.05, alternating sign) in both indices (parent 8.2 padding); `e(W) = expit(0.6 W1 - 0.4 W2 + 0.3 W3 + weak)` (99% of `e` in `[0.11, 0.89]`); SH1 `Y = 0.5 + A + eta_Y + N(0, 1)`; SH2 `Y ~ Bern(expit(-1.3 + 0.8 A + eta_Y))`, prevalence 0.33, with `eta_Y = 0.8 W1 + 0.5 W2 - 0.4 W4 + weak` |
+| truth | the sharp ATE set at Γ = 1.5 from the observed law: Gaussian `rho = m ± sigma k(Γ)`, Bernoulli closed form; `(eta_A, eta_Y)` is bivariate normal, so a tensor Gauss-Legendre rule (1,000 nodes per axis on `[-9, 9]`) integrates it. The design test checks convergence (doubling the nodes moves no end by `1e-6`), agreement with 400,000 Monte Carlo draws (4 MC SE), and Γ = 1 equal to the ATE. SH1 set `[0.678, 1.322]`; SH2 set `[0.0341, 0.2508]` |
+| configuration | `TMLE`, `n = 2,000`, 5-fold cross-fitting, `random_state=0`; treatment `LogisticRegression(C=1e6)`; outcome `LinearRegression` with `q_bounds=(-12, 12)` (SH1) or `LogisticRegression(C=1e6)` (SH2); bounds at `(1.25, 1.5)` with the **default** quantile and tail learners. Every GLM, the conditional quantile and the tail regression are correctly specified (each is `eta_Y` plus a constant) |
+| primary rows | `ate_lower`, `ate_upper` at Γ = 1.5: estimate = the end, SE = its reported SE, interval ± 1.959964 SE; 1,600 replicates per cell (the SG primary size) |
+| property family | `interval_calibration`, 4,000 draws per cell; per end: `correctly_specified` (SE ratio and coverage intervals inside the calibration bands), `inflated_se_control` (SE x 1.5; SE ratio above the band), `wrong_gamma_control` (the Γ = 1.25 end read against the Γ = 1.5 truth; coverage interval below the band floor 0.92). The last kind is new: a clause in `calibration_verdicts` and in `calibration_rule` |
+| control size | design test: on the first draw, each end's expected Γ = 1.25 coverage, `Φ(1.96 - d/se) - Φ(-1.96 - d/se)` with `d` the truth gap and `se` the reported SE, is below 0.5. Pilot: 0% (SH1) and 0.9% (SH2) of Γ = 1.25 set intervals covered the Γ = 1.5 set |
+| joint set coverage | descriptive: the docs page reports the share of primary draws whose set interval `[lower − z se, upper + z se]` covers the sharp set |
+| rule scope | the `continuous` rule covers the default learners only. `marginal_sensitivity_bounds` reads `continuous+custom_learners` when a caller passes either learner, so no row covers it. `binary` uses no extra learner |
+| registry rows | `msm_bound_limit` / `continuous` and `binary`, each only if both of its `correctly_specified` cells pass; scope `TMLE`, cross-fitting `folds=5`, `n_min` 2,000, the cell's GLM learners, two arms, `ate` |
+| budget | SH1 about 8 CPU-s per draw (fit 2.6 s, bounds at two Γ about 5.5 s); SH2 about 0.2 CPU-s. 5,600 draws per cell: about 12.5 CPU-h for SH1, under 0.5 CPU-h for SH2 |
+| red-cell reading | declared in `tests/canonical/marginal_bound_limit_coverage/regenerate.py`: a red positive cell is a defect suspect until diagnosed; an SE ratio above the band with coverage in band is conservative and leaves the rule descriptive; a control that does not detect leaves the primary verdict alone; nothing moves after a verdict is seen |
+
+**Pilot (fresh seeds, not the study's).** SH1, 1,200 draws: SE ratio 1.006 (lower) and 0.994
+(upper), coverage 0.936 and 0.935, bias −0.29 and +0.29 empirical SD (each end outward, the
+second-order conservatism of weak duality). SH1 at Γ = 1: SE ratio 0.998, coverage 0.942. SH2,
+2,000 draws: SE ratio 1.007 and 1.031, coverage 0.948 and 0.950. All four ends sit inside the
+bands, with the SH2 upper SE ratio closest to its edge (1.07).
 
 ## 9. Questions for the review
 
@@ -282,6 +299,7 @@ locator, is the fast-tier check. It never blocks (Theory and comparators).
 | --- | --- |
 | 1.1 | authors' code read and mapped (section 1); CVaR decomposition of `ρ` |
 | 1.2 | scope widened per the fix-within-row rule; H1/H2 split |
+| 2.3 | SH declared on the SG registry design: endpoint calibration cells (1,600 primary, 4,000 property draws), a wrong-gamma control kind, Gaussian-index law with quadrature truth, default learners and the `continuous+custom_learners` rule; pilot recorded |
 | 2.2 | implementation: the authors' half split replaces the `K (K - 1)` nested quantile (cost); structural refusal is `different_estimand`; longitudinal refusal names F16 (which already owns Tan 2025 estimation), so X87 holds only CDE and missing treatment; H1 refusals of H2 compositions name X82; `gamma` defaults to `(1, 1.5, 2)` and `estimand` to `None` (the ATE) so the facade row needs no argument |
 | 2.1 | review of rev 1.2: missing outcome (stated assumption) and OR back in H2; `μ̂` consistency note; R8 answer recorded (published version unreadable; preprint confirms binary) |
 | 2 | review (plans #364 comment 6349617173, approve after M1, M2): M1 adopted with the RR and C-TMLE/AdaptiveIPTW exception argued in section 4; M2 adopted (two-member selector for `c`); nested quantile adopted; no ATE sharpness claim before R8; SH control reads the run's intervals; Imbens-Manski named in docs |
