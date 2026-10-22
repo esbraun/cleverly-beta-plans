@@ -1,0 +1,14 @@
+size cell N=200, pass if rejections <= 17: P(pass|0.05)=0.9879 P(pass|0.10)=0.2849 P(pass|0.15)=0.00432
+size cell N=300, pass if rejections <= 25: P(pass|0.05)=0.9950 P(pass|0.10)=0.1949 P(pass|0.15)=0.00038
+power cell N=50, pass if detections >= 38: P(pass|0.95)=1.0000 P(pass|0.80)=0.8139 P(pass|0.50)=1.53e-04
+power cell N=40, pass if detections >= 30: P(pass|0.95)=1.0000 P(pass|0.80)=0.8392 P(pass|0.50)=1.11e-03
+TMLE GLM cross-fit: placebo+subset+NC size: 0.2 CPU-h
+TMLE booster: placebo size only: 5.4 CPU-h
+C-TMLE greedy: placebo size: 1.2 CPU-h
+DR-TMLE GLM: placebo+subset+NC size: 1.2 CPU-h
+LTMLE GLM survival: placebo+subset+NC size: 1.2 CPU-h
+SDR GLM: placebo+subset+NC size: 0.9 CPU-h
+IPSI GLM: placebo+subset+NC size: 0.9 CPU-h
+baselines GLM (3): size: 0.7 CPU-h
+power cells: 3 rules x 7 families, GLM: 3.1 CPU-h
+total 14.7 CPU-h

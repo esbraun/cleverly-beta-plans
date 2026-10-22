@@ -1,4 +1,4 @@
-# X82 plan: refutation and sensitivity checks for every estimator, with evidence-gated interpretation (rev 2)
+# X82 plan: refutation and sensitivity checks for every estimator, with evidence-gated interpretation (rev 3)
 
 - Row: roadmap id X82 (next free after X81, TRACKER log 2026-10-21). TRACKER row 31 (new).
 - Requested by Eric, 2026-10-21 23:24Z, thread "Refutation and sensitivity checks plan"
@@ -13,15 +13,48 @@
 - Repo base: cleverly-tmle main 4b11f391 (2026-10-21, after #382). Plans main e3bf151; the source
   answers `X82-sources.md` are on plans main 7ffd0d8.
 - Branch: `claude/project-thread-wcd6aj` in both repos. This revision changes the plans repo only.
-- Status: rev 2. Rev 1 had the Opus plan review `X82-plan-review.md` (amend then implement:
-  3 blockers, 7 majors, 12 minors). Rev 2 remediates every finding and folds in the source
-  answers R1 to R6. Eric's section 12 decisions stand. Two new questions for Eric are in
-  section 12 (Q5, Q6), each with a default that lets Part A start.
+- Status: rev 3. Rev 1 had the Opus plan review `X82-plan-review.md` (amend then implement:
+  3 blockers, 7 majors, 12 minors). Rev 2 remediated it. Rev 2 had the review
+  `X82-plan-review-rev2.md` (amend then implement: 0 blockers, 4 majors, 10 minors, 4 nits).
+  Rev 3 remediates every rev 2 finding and applies Eric's scale-down of 2026-10-22 00:26Z.
+  Eric's section 12 decisions Q1 to Q4 stand. Q5 and Q6 are settled by the scale-down. Two new
+  questions (Q7, Q8) have defaults that let every part start.
+
+## Rev 3: Eric's scale-down and the rev 2 review (2026-10-22)
+
+Eric, 2026-10-22 00:26Z (verbatim): "dont gate this work behind studies. they should be merged in
+first. the study plans themselves need to be scaled down- this isnt worth thousands of hours.
+design short studies that check whats necessary only".
+
+The body is rewritten to match this table. Where rev 2 text and this table disagree, this table
+holds. The rev 2 table below stays as history; its M1 and M7 rows are superseded.
+
+| id | finding or instruction | what changed | where |
+| --- | --- | --- | --- |
+| Eric | no part waits on a study; studies scaled down | every code part (A, C to I) merges on its own tests and CI. Each part ships its verdict rules descriptive, as the ladder already requires. Rev 2's Part B was a study, so it becomes a follow-up. Each short study lands after its part, in its own small PR. That PR adds the registry rows, which turn the verdicts on. The studies check gross miscalibration only: 200-trial size cells and 50-trial power cells, about 15 CPU-hours in total. The Bonferroni sizing (5,600 trials), the axis cells A1 to A18 and L18 to L24, and the 3,250 CPU-hour budget are dropped. The cost is resolution: a rule of true size 0.10 passes with probability 0.28, and one of true size 0.08 with probability 0.66. The review's "about one time in three" holds at 0.10, not at 0.08. The registry `theory` line states both numbers. Q5 and Q6 are settled | 7, 8, 12 |
+| N1 | the generated-outcome and plasmode readings had no decision rule, and an exact-null rule fails correct estimators | equivalence bands: `\|bias\| ≤ 0.20 SD`, SE ratio in `[0.85, 1.15]`, coverage in `[0.88, 0.99]`. Each reading passes when its 95% interval lies inside its band. The default `R` becomes 400. There a calibrated estimator passes all three with probability 0.931, a stub at SE ratio 0.97 passes with 0.899, and a stub at 0.85 passes with 0.018. Below `R = 400` the readings print at L1. The b2 plasmode reading (0.9714, interval `[0.9495, 0.9938]`) passes | 4.2, 4.3, 5.6 |
+| N2 | the future-treatment control is constant on survival and competing panels, and undefined on end-of-study panels | the control is `Y_t` only on repeated-outcome panels. Elsewhere it is a time-varying covariate `L_{t+1}`. The code refuses a control that is constant on the analysis set. A nonzero witness and a constant-control mutation are added. Section 6 is corrected | 5.7, 6 |
+| N3 | power was measured per family group, so a booster verdict could rest on GLM power | one power cell per size cell, with the same configuration. The containment check requires a passing size cell and a passing power cell for every covered configuration | 4.1, 8.5 |
+| N4 | the scope omitted data-shape axes, and the booster changes behaviour above 10,000 rows | new scope axes: covariate count over `n`, minimum arm-by-outcome event count, cluster count, and arm count. Learner fingerprints record resolved parameters. Booster rows cap `n` at 10,000. Each scope sentence names its calibration law, `n` and learner | 4.1, 8.5 |
+| n1 | the placebo cannot show the DR-TMLE linear term | the "detecting cell" claim is dropped. The placebo verdict never depended on it | 5.13 |
+| n2 | the refit drops a declared known mechanism | the placebo refit receives the placebo law's exact mechanism. A witness checks that the refit's `fitted_method` and inference status equal the original's | 5.1.1, 4.3 |
+| n3 | the MSM and learned-rule placebos had no part; the A18 cell needed Part F | both placebos join Part A. The A18 cell is gone, so no study reads the frozen-rule replay | 7 |
+| n4 | an unbounded `n` cannot lie inside a one-point range | the `n` rule is restated per learner kind | 4.1 |
+| n5 | SE ratio and coverage do not exist without an interval | footnote 15 in section 6 | 6 |
+| n6 | Bonferroni families changed after a run | moot: no multiplicity correction. Each follow-up PR is its own declaration | 8.2 |
+| n7 | the placebo `t` is undefined at `sd_r d_r = 0` | defined with a named floor, plus a witness | 5.1.3, 4.3 |
+| n8 | the pre-treatment control may affect treatment | the declaration adds "the control does not affect treatment given `W`" | 5.7 |
+| n9 | probe gaps | P12 is gone. A DR-TMLE booster is not calibrated. `TimeToEvent` (0.815 s) has no cell. The LTMLE cell declares its folds | 8.5 |
+| n10 | Markov kernel gaps | the rank-matched donor is stated as a resampled trajectory. Vector and mixed treatment nodes are refused with a reason. The "unrecorded node" case is deleted | 5.1.2 |
+| z1 | recoded exit node | the generated `Y'_{t_e}` is drawn, and censoring starts at `t_e + 1` | 5.5.2 |
+| z2 | the family pass multiplied dependent readings | moot: no family product. The joint N1 pass is simulated, not multiplied | 4.2 |
+| z3 | script location | rev 2 scripts are in `reviews/x82/rev2/`; rev 3 scripts are in `/tmp/claude-0/x82-rev3/` and go to `reviews/x82/rev3/` in this revision's commit | 8.3, 8.4 |
+| z4 | one `cells.csv` row per estimand | adopted | 4.1 |
 
 ## Rev 2: review remediated (2026-10-22)
 
 This section lists each finding and where rev 2 answers it. The body of the plan is rewritten to
-match. No rev 1 text survives that this table contradicts.
+match. No rev 1 text survives that this table contradicts. Rev 3 supersedes the M1 and M7 rows.
 
 | id | finding | what changed | where |
 | --- | --- | --- | --- |
@@ -206,7 +239,7 @@ wording only where a limit is read on a configuration without coverage evidence.
 | --- | --- | --- | --- |
 | marginal sensitivity model (Γ) bounds, point treatment | doubly sharp and doubly valid ATE bounds (Dorn, Guo and Kallus 2025, Theorem 1, preprint read only; R4) | yes, Part H | the standard Γ-scale analysis, complementary to the R²-scale bound |
 | pre-treatment negative-control outcome ("placebo in time") | the effect on an outcome measured before the first treatment is zero by time order | yes, point and longitudinal (Part C, 5.7) | time order gives the "no causal path" assumption |
-| future treatment as a negative-control exposure | `A_{t+1}` has no causal effect on `Y_t` by time order. Its association with `Y_t` given the past is nonzero under feedback (when `A_{t+1}` reads `Y_t` or `L_{t+1}`). Under a declared no-feedback design (the treatment at `t+1` reads only `(W, Ā_t)`), the association given `(W, Ā_t)` is zero without unmeasured confounding, as for a negative-control outcome | yes, under the declared no-feedback design (Part C, 5.7) | the calculation is known under the declaration; the report prints the declaration |
+| future treatment as a negative-control exposure | `A_{t+1}` has no causal effect on a control measured before it, by time order. The control is `Y_t` on a repeated-outcome panel and a declared `L_{t+1}` elsewhere (N2). The association is nonzero under feedback (when `A_{t+1}` reads the control). Under a declared no-feedback design (the treatment at `t+1` reads only `(W, Ā_t)`), the association given `(W, Ā_t)` is zero without unmeasured confounding, as for a negative-control outcome | yes, under the declared no-feedback design (Part C, 5.7.2) | the calculation is known under the declaration; the report prints the declaration |
 | plasmode generated process | the g-formula of a generated law, by exact enumeration or a Monte Carlo truth | yes, point and longitudinal (Part E) | exact SE ratio and coverage readings (B2), and known truths for every policy |
 | Rosenbaum bounds | randomization inference in matched designs | no (Eric, Q3) | no estimator produces matched sets |
 | R `EValue` package | E-value conversions | comparator for `evalue` | exact parity of the conversions |
@@ -222,8 +255,8 @@ wording only where a limit is read on a configuration without coverage evidence.
    L2 and L3 unless the reference is exact), `scope` (a frozen `CalibrationScope`), and
    `sentence` (the text the report may print). Data, not branches, as `ASSESSMENT_CAPABILITIES`
    is.
-2. **The calibration scope (B3).** `CalibrationScope` holds one field per axis that moves the
-   size or power of a rule. A fit matches a row only when every axis matches.
+2. **The calibration scope (B3, N4).** `CalibrationScope` holds one field per axis that moves
+   the size or power of a rule. A fit matches a row only when every axis matches.
 
    | axis | value on the fit | match rule |
    | --- | --- | --- |
@@ -231,14 +264,20 @@ wording only where a limit is read on a configuration without coverage evidence.
    | parameter axis and estimand kind | for example `arm` ATE, `arm` log RR, `regime`, `msm` | in the covered set |
    | outcome family | Gaussian, binary, survival, competing, repeated | in the covered set; for the negative control, the control outcome's family |
    | treatment kind | binary, categorical, continuous; point or `T` nodes | in the covered set; the node count `T` must be a covered value |
-   | learner fingerprints | the class name and the declared hyperparameters of each nuisance learner, as the result records them | every nuisance fingerprint in the covered set |
+   | learner fingerprints | the class name and the resolved parameters of each nuisance learner, read off the fitted learner (for example `do_early_stopping_` of `HistGradientBoosting*`), not the declared ones (N4) | every nuisance fingerprint in the covered set |
    | cross-fitting | enabled or not, and the fold count | in the covered set |
    | inference status | `influence_curve` and the others in `inference.md` | in the covered set |
    | known mechanism | which nuisances are declared known | in the covered set |
-   | sample size | `n` and the effective sample size of the treatment weights | at least the smallest covered value. A row for an in-sample configuration also has an upper bound, the largest covered value, because overfit bias need not shrink with `n` |
+   | sample size (n4) | `n` and the effective sample size of the treatment weights | lower bound: at least the smallest cell `n`. Upper bound: none for GLM nuisances, because the covariate-count axis below bounds overfit. For a learner whose behaviour switches with `n`, at most the largest `n` at which the resolved parameters equal the cell's; for `HistGradientBoosting*` with `early_stopping="auto"` that is 10,000 (sklearn 1.9.1, `gradient_boosting.py:534`) |
+   | covariate count over `n` (N4) | the number of adjustment columns (after encoding) divided by `n` | at most the cell's value |
+   | minimum arm-by-outcome event count (N4) | binary and event outcomes: the smallest count of events, and of non-events, in any arm | at least the cell's value |
+   | cluster count (N4) | the number of clusters, on a clustered fit | at least the cell's value. No short-study cell is clustered, so clustered fits stay descriptive |
+   | arm or category count (N4) | the number of treatment levels | equal to a covered value |
 
    A fit outside the scope gets the descriptive form, and the report prints the covered
-   configuration in one line, so the reader sees why.
+   configuration in one line, so the reader sees why. The scope sentence names the calibration
+   law, `n` and learner, for example "calibrated on the `<study>` law at `n` = 2,000 with GLM
+   nuisances" (N4). The reader then sees what "covered" means.
 3. **Tri-state verdicts.** `RefutationTest.passed` becomes `bool | None`. `None` means
    descriptive. The test gets `rung` and `scope_sentence` fields. `RefutationResult.passed`
    becomes `bool | None`: `None` when any requested test is descriptive and none failed.
@@ -249,17 +288,21 @@ wording only where a limit is read on a configuration without coverage evidence.
 5. **The combined report.** `_refute_item` maps any failed test to `FAILED`; else any descriptive
    test to `COMPLETED`; else `PASSED`.
 6. **Study artifacts record configurations.** Each calibration study writes `cells.csv` with one
-   row per cell: every scope axis value as the fit recorded it (read off the fitted result, not
-   off the declaration), the trial count, and the rule readings.
+   row per cell and estimand (z4): every scope axis value as the fit recorded it (read off the
+   fitted result, not off the declaration), the cell kind (size or power), the trial count, and
+   the rule readings.
 7. **Fast-suite enforcement.** `tests/unit/test_verdict_evidence.py` checks:
    - every L2 and L3 row that is not exact names a registered study, and that study's committed
      `cells.csv` passes the named cells (the fast tier already recomputes study verdicts from
      artifacts);
    - **scope containment**: for every row, every combination of its categorical axis values
-     equals the recorded configuration of at least one named passing cell, and its `n` and
-     effective-sample-size bounds lie inside the named cells' range. A row wider than its cells
-     fails. Mutation control: the test builds a copy of a real row with one extra learner
-     fingerprint, and one with a smaller `n` bound, and asserts that the check rejects both;
+     equals the recorded configuration of at least one named passing size cell **and** of one
+     named passing power cell (N3). The row's lower `n` bound is at least the smallest cell `n`.
+     An upper `n` bound exists only where item 2 requires one, and it is at most the cell
+     bound (n4). The data-shape bounds hold against the cells' recorded values. A row wider than
+     its cells fails. Mutation controls: copies of a real row with one extra learner
+     fingerprint, with a smaller `n` bound, with a larger covariate-count bound, and with its
+     power cell removed. The check rejects all four;
    - **empty-registry enforcement**: with `VERDICT_EVIDENCE` patched to empty, `refute` runs on
      every sweep kind and every `passed` is `None`. A rule that sets a bool outside the registry
      fails here;
@@ -269,21 +312,73 @@ wording only where a limit is read on a configuration without coverage evidence.
    numbers-only form. The grep list: `docs/**/*.md`, `docs/examples/*.ipynb`, docstrings in
    `validation/` and `sensitivity/`, for `passed`, `refute`, `robust`, `explain away`, `fails`.
 
-### 4.2 Rules replaced in Part A (statistics only; study-backed verdicts wait for Parts B and C)
+### 4.2 Rules replaced in Part A (study-backed verdicts wait for the short-study follow-ups)
 
 | test | statistic | reference under the null | source of the reference |
 | --- | --- | --- | --- |
-| `placebo` | `t = mean_r d_r / (sd_r d_r / sqrt R)`, `d_r = psi*_r - null`, log scale for ratios. Descriptive beside it: the scale ratio `mean_r se*_r / sd_r psi*_r` | `t_{R-1}` given the data | i.i.d. draws given the data (by construction) and the one-sample t: a standard step. Conditional normality and negligible conditional bias are measured in Parts B and C, not proved (5.1.3) |
+| `placebo` | `t = mean_r d_r / (sd_r d_r / sqrt R)`, `d_r = psi*_r - null`, log scale for ratios. Descriptive beside it: the scale ratio `mean_r se*_r / sd_r psi*_r` | `t_{R-1}` given the data | i.i.d. draws given the data (by construction) and the one-sample t: a standard step. Conditional normality and negligible conditional bias are measured by the short studies, not proved (5.1.3) |
 | `subset` | `rho = sd_r(psi_r) / (SE * sqrt((n/m - 1) n/(n-1)))`, `m` the drawn size, log scale for ratios; both tails at `alpha/2` | `(R-1) rho^2` approximately `chi^2_{R-1}` given the data | finite-population sampling of an asymptotically linear statistic; independent subsets give uncorrelated deviations given the data (5.3) |
 | `negative_control_outcome` | `z = (psi_nc - null) / se_nc`, and the fit's own interval | `N(0, 1)` under the declared negative-control assumptions | the fit's interval; its size equals one minus its coverage on the control law |
-| `dummy_outcome`, `simulated_outcome` (held design) | bias `mean_r psi_r - T` with Monte Carlo SE. SE ratio and coverage only where the covariate part of the target's influence curve is identically 0 on the generated law (5.5) | exact: draws are i.i.d. given `(W, A)` | the generated law |
-| plasmode (new) | bias, SE ratio `mean se_r / sd psi_r` with its delta-method interval, coverage with the exact Clopper-Pearson interval | exact: draws are i.i.d. | the generated law, `W` resampled (5.6) |
+| `dummy_outcome`, `simulated_outcome` (held design) | bias `mean_r psi_r - T` with Monte Carlo SE. SE ratio and coverage only where the covariate part of the target's influence curve is identically 0 on the generated law (5.5). Each reading is judged against its equivalence band (4.2.1) | exact: draws are i.i.d. given `(W, A)` | the generated law |
+| plasmode (new) | bias, SE ratio `mean se_r / sd psi_r` with its delta-method interval, coverage with the exact Clopper-Pearson interval, each against its band (4.2.1) | exact: draws are i.i.d. | the generated law, `W` resampled (5.6) |
 | `random_common_cause` | paired shift `mean_r (psi_r^noise - psi_r^base) / SE`, its spread, and the seed-only spread `sd_r psi_r^base / SE` | none claimed | descriptive (5.2). The noise-column generated-outcome report is the calibrated option |
 | `bootstrap_stability`, `bootstrap_measurement_error` | movement against a same-seed full-data refit, and the spread | none claimed | descriptive (5.4) |
 
-The generated-outcome and plasmode readings reach L2 in Part A without a family study, because
-their reference is exact on the generated law. Their scope sentence says so: "on the generated law
-named here; your own outcome law is not this one".
+#### 4.2.1 Equivalence bands for the generated-outcome and plasmode readings (N1)
+
+An exact reference fixes the sampling law of each reading. It does not make an exact null true. No
+finite-sample estimator has bias exactly 0 or SE ratio exactly 1. So each reading is an
+equivalence test: it passes when its 95% interval lies inside its band.
+
+| reading | interval | band | passes when |
+| --- | --- | --- | --- |
+| bias | `bias ± 1.96 sqrt(sd²/R + Var_MC(T))` | `[-0.20 SD, +0.20 SD]`, `SD = sd_r psi_r` | the interval is inside the band |
+| SE ratio | delta method on `log mean se_r - log sd_r psi_r`, from the joint sample moments of `se_r` and `(psi_r - mean psi)²` | `[0.85, 1.15]` | the interval is inside the band |
+| coverage | two-sided Clopper-Pearson | `[0.88, 0.99]` | the interval is inside the band |
+
+The verdict of the report is the conjunction of the readings it prints. The coverage band is
+looser than the SE-ratio band. Under normality an SE ratio of 0.85 gives coverage 0.904, so the
+coverage reading catches heavy tails, and the SE-ratio reading catches scale error. A plasmode with
+a Monte Carlo truth sets `N_truth` so that `sqrt(Var_MC(T)) ≤ 0.02 SD`.
+
+**Default `R` (design test in Part A).** The default `R` is the smallest value at which a perfectly
+calibrated estimator passes all three readings with probability at least 0.90. A stub estimator
+gives `psi_r = T + b·σ + σ Z_r` and `se_r = c σ sqrt(χ²_50 / 50)` (SE noise CV about 0.1). Command:
+`/home/user/cleverly-tmle/.venv/bin/python -I /tmp/claude-0/x82-rev3/n1_bands.py` (exit 0,
+20,000 replicates per row). Output:
+
+```text
+bands: |bias| <= 0.2 SD; SE ratio in [0.85, 1.15]; coverage in [0.88, 0.99]; 20000 replicates per row
+calibrated stub (b=0, c=1): P(pass) per reading and joint
+  R=100: bias 0.0319  SE ratio 0.1678  coverage 0.3318  joint 0.0026
+  R=200: bias 0.6090  SE ratio 0.6975  coverage 0.8240  joint 0.3741
+  R=300: bias 0.8682  SE ratio 0.9052  coverage 0.9654  joint 0.7706
+  R=400: bias 0.9590  SE ratio 0.9730  coverage 0.9957  joint 0.9311
+  R=500: bias 0.9869  SE ratio 0.9930  coverage 0.9993  joint 0.9796
+  R=600: bias 0.9963  SE ratio 0.9979  coverage 1.0000  joint 0.9941
+stubs at R=400: P(pass) per reading and joint
+  SE ratio 0.97: bias 0.9580  SE ratio 0.9473  coverage 0.9790  joint 0.8991
+  SE ratio 1.05: bias 0.9589  SE ratio 0.7581  coverage 0.9940  joint 0.7288
+  SE ratio 0.85 (mutation): bias 0.9587  SE ratio 0.0210  coverage 0.1928  joint 0.0184
+  SE ratio 1.20 (mutation): bias 0.9576  SE ratio 0.0010  coverage 0.5615  joint 0.0009
+  bias 0.10 SD: bias 0.5155  SE ratio 0.9716  coverage 0.9961  joint 0.4995
+  bias 0.35 SD (mutation): bias 0.0000  SE ratio 0.9725  coverage 0.9262  joint 0.0000
+b2.py plasmode reading (SE ratio 0.9714, 95% delta interval [0.9495, 0.9938]) inside [0.85, 1.15]: True
+```
+
+| decision | value | reason |
+| --- | --- | --- |
+| default `R` (`DEFAULT_OUTCOME_REPLICATES`, now 100) | 400 | joint pass 0.931 for a calibrated fit. `R = 300` gives 0.771 |
+| below `R = 400` | the readings print at L1, with the reason "R below the calibrated minimum of 400" | at `R = 100` a calibrated fit passes with probability 0.003 |
+| calibrated defects | SE ratio 0.85 and 1.20; bias 0.35 SD | joint pass 0.018, 0.0009 and 0.0000 |
+| what the band tolerates | SE ratio 0.97 passes with probability 0.90; bias 0.10 SD passes with probability 0.50 | the readings check gross miscalibration, not ±0.02 |
+
+The cost moves to the user: `R = 400` refits of the user's fit. Part A's docs state it, and Q7
+records the choice.
+
+With these bands, the generated-outcome and plasmode readings reach L2 in Part A without a family
+study, because their reference is exact on the generated law. Their scope sentence says so: "on
+the generated law named here, within the bands of 4.2.1; your own outcome law is not this one".
 
 ### 4.3 Part A tests
 
@@ -295,7 +390,11 @@ named here; your own outcome law is not this one".
 | placebo draw law | `placebo_mode="draw"` on a continuous dose keeps every drawn value inside the observed support | a N(0, 1) draw fails it |
 | held-design generated outcome | a stub estimator returns `T + b + e_r` with `e_r` of known SD. The report recovers `b` and the SD exactly. On a level target the report withholds SE ratio and coverage. A worked value prints why: with a perfect unconditional SE the held-design ratio would be `sqrt(1 + Var_n(Qbar'_a(W)) / E_n[H^2 sigma^2])` (1.182 predicted, 1.190 measured in the B2 check of 8.4) | a report that prints SE ratio and coverage on a held design for a level target fails the test |
 | covariate-part check | the generated law `f(W) + tau A + eps` with a difference contrast has a zero covariate part (named floor `1e-12`); `f(W) + tau(W) A + eps` does not | a check that reads `tau` only, not `tau(W)`, fails the second law |
-| plasmode | a stub with perfect SE on a resampled-`W` law reads SE ratio within its Monte Carlo interval of 1. The exact truth equals a brute-force enumeration over the `n` support points | a plasmode that holds `W` fixed fails the SE-ratio witness |
+| plasmode | a stub with perfect SE on a resampled-`W` law passes the SE-ratio band. The exact truth equals a brute-force enumeration over the `n` support points | a plasmode that holds `W` fixed fails the SE-ratio witness |
+| equivalence bands and default `R` (N1) | the design test recomputes 4.2.1 at a fixed seed: joint pass at least 0.90 at `R = 400`, and below 0.90 at `R = 300`. A stub at SE ratio 0.97 passes at the fixed seed | stubs at SE ratio 0.85 and at bias 0.35 SD fail at the fixed seed. A rule that asks "the interval contains 1" fails the 0.97 stub |
+| placebo `t` degenerate cases (n7) | a stub whose `d_r` are all 0 (`sd_r d_r` below the floor of 5.1.3) prints descriptive with the reason "the estimate does not move with the treatment" | a stub with a constant nonzero `d_r` reads `failed`; a rule that divides by zero raises instead and fails the test |
+| placebo on a known-mechanism fit (n2) | the refit receives the placebo law's exact mechanism (the marginal share, or the kernel `K`). Its `fitted_method` and inference status equal the original fit's | a refit that drops the known mechanism and re-estimates it (today's `refute.py:2187-2190`) changes the inference status and fails |
+| MSM tensor and learned-rule placebo (n3) | the exact enumeration of 5.1.4, and a learned-rule contrast of exactly 0 on an enumerated placebo law | 5.1.4's non-tensor mutation; a learned-rule reference value that uses a different fold average fails |
 | paired shift | a learner that ignores the appended column exactly gives a paired shift of exactly 0 on an unseeded cross-fitted fit | the rev 1 unpaired shift (fresh seed against the original) is nonzero on the same fit |
 | tri-state and registry | 4.1 item 7 | 4.1 item 7 |
 
@@ -312,6 +411,13 @@ distribution, what a rejection can indicate, and what it cannot.
 by i.i.d. draws from its empirical marginal (`draw`). Whole clusters are permuted when treatment is
 cluster-constant. With missing treatment, the permutation runs among the rows that record a
 treatment. Then `A'` is independent of `(W, Delta, Y)` given the data.
+
+**Known mechanism (n2).** Today `refute` drops a declared known mechanism and re-estimates it
+(`refute.py:2187-2190`). That turns a known-mechanism fit into another configuration, for example
+a DR-TMLE under H2 into an estimated-`g` DR-TMLE. The placebo law's mechanism is known exactly: the
+empirical marginal share (point), or the kernel `K` (longitudinal, 5.1.2). The refit receives that
+mechanism as its known mechanism. A witness checks that the refit's `fitted_method` and inference
+status equal the original's (4.3).
 
 **Target.** Every conditional expectation that the identifying functional takes given `A'` drops
 `A'`. So every identified counterfactual mean equals one functional of the observed law, and every
@@ -345,12 +451,19 @@ depend on the event process and loses the null. Rev 2 uses a drawn trajectory.
    risk: `P(A_1 = a)` at node 1, and `P(A_t = a | A_{t-1} = a')` at each later node, from the
    at-risk rows that record both. Binary and categorical treatments use empirical frequencies.
    A continuous dose uses i.i.d. draws from the at-risk empirical marginal at node 1, and for
-   later nodes the observed node-`t` dose of a uniformly drawn at-risk unit whose node-`(t-1)`
-   dose is nearest in rank (a rank-matched donor). Cluster-constant treatments draw per cluster.
+   later nodes the observed node-`t` dose of the at-risk unit whose node-`(t-1)` dose is nearest
+   in rank (a rank-matched donor). While the donor is at risk, the donor is the unit whose own
+   dose matches, so the draw is in effect a resampled observed dose trajectory. The donor is
+   chosen without reading the receiving unit's non-treatment variables, so the proof below holds
+   (n10).
+   Cluster-constant treatments draw per cluster. Vector and mixed treatment nodes (`node_kinds`
+   "mixed") have no kernel. Their placebo is refused with the reason "no Markov kernel for a
+   vector or mixed treatment node" (n10).
 2. For each unit draw a full trajectory `Ā'* = (A'_1, ..., A'_T)` from `K`, independently of the
    panel and of the other units.
-3. Mask: set `A'_t = nan` wherever the observed `A_t` is `nan` (the unit has left, or the node is
-   unrecorded). Every other column is unchanged.
+3. Mask: set `A'_t = nan` wherever the observed `A_t` is `nan`. In cleverly a longitudinal `nan`
+   treatment means the unit is not at risk (`longitudinal/data.py:385-393`, `:2113-2126`). Every
+   other column is unchanged.
 
 **Proof of the exact null.** Write `O⁻` for every non-treatment variable of the panel: `W`, each
 `L_t`, each `C_t`, each event or outcome. The at-risk pattern is a function of `O⁻`. Given the
@@ -402,8 +515,15 @@ Chung and Romano (2013, *Ann Stat* 41(2), Theorem 2.2; published, read) covers s
 two-sample permutation tests of asymptotically linear functionals estimated separately per sample.
 A pooled refit with nuisances is outside it. Two conditions therefore rest on measurement: that the
 permutation law of `psi*` is close to normal, and that a correct estimator's conditional bias is
-small against its permutation SD. Parts B and C measure the resulting size on each covered
-configuration. The registry's `theory` field says this in one line.
+small against its permutation SD. The short studies (8) measure the resulting size on each
+covered configuration, against gross miscalibration only. The registry's `theory` field says this
+in one line (8.5).
+
+**Degenerate draws (n7).** The `t` is 0/0 when every `d_r` is 0, and ±∞ when the `d_r` are a
+nonzero constant. The rule uses a named floor: `sd_r d_r ≤ 1e-12 · SE` (AGENT-BRIEF "Near-zero
+comparisons"). A fit with no SE uses `1e-12 · max(1, |psi_n|)`. Below the floor, a constant zero
+`d` prints descriptive with the reason "the estimate does not move with the treatment". A constant
+nonzero `d` reads `failed`. Both cases have a witness (4.3).
 
 **Why not the studentized `zbar` (rev 1).** It needs the fit's SE to be valid on the permuted law,
 which is the unproved studentization step, and it fails on fits whose SE has no validity theory
@@ -551,9 +671,11 @@ treatment, whose law under the policy is unknown when `L` is held. Those use the
 The held history ends at each unit's original exit (`data.py:386-393`). The held-history form
 therefore changes the observation process, not only the outcome:
 
-1. Recode the original exit as censoring. A unit whose original record ends by an event at node
-   `t_e` is censored at `t_e` (`C_{t_e} = 1`), and its later nodes stay `nan`. Original censoring
-   is kept.
+1. Recode the original exit as censoring. In cleverly the censoring row at `t` means "still under
+   observation after time `t`" (`longitudinal/data.py:15`, `:399`). A unit whose original record
+   ends by an event at node `t_e` keeps node `t_e`: its generated `Y'_{t_e}` is drawn. It is
+   censored from `t_e + 1` on, and its later nodes stay `nan` (z1). This keeps one more node, and
+   the censoring stays at random. Original censoring is kept.
 2. Generate the event at each node while the unit is under observation, from a declared hazard
    `λ_t(W, ā_{1:t})` (survival), cause-specific hazards `λ_{j,t}(W, ā_{1:t})` (competing risks),
    or an outcome `f_t(W) + τ_t · ā_{1:t} + ε_t` (repeated). The generated process reads only `W`
@@ -616,19 +738,25 @@ report prints both terms.
 
 **Reference.** Exact: draws are i.i.d., so bias, SE ratio (delta-method interval) and coverage
 (Clopper-Pearson) have exact Monte Carlo references. The fit's SE targets the unconditional
-variance on this law, so SE ratio and coverage are read correctly. The B2 check gives SE ratio
-0.972 and coverage 0.9457 on the law where the held design read 1.190 and 0.978.
+variance on this law, so the SE ratio and coverage target the right quantities. Each reading is
+judged against its band (4.2.1), not against an exact null. The B2 check gives SE ratio 0.9714
+with 95% interval `[0.9495, 0.9938]` and coverage 0.9457 on 4,000 draws. That interval excludes 1,
+so an exact-null rule would fail this correct estimator (N1). It lies inside `[0.85, 1.15]`, so the
+band reads `passed`. The held design read 1.190 and 0.978 on the same law.
 
 **Scope.** Operating characteristics on a law fitted to resemble yours. The plasmode does not
 estimate your law's truth.
 
 ### 5.7 Negative-control outcome and exposure
 
-**Perturbed law.** None: the fit is repeated with a declared negative-control outcome in place of
-`Y`, or (exposure form) with `A_{t+1}` in place of the treatment and `Y_t` as the outcome.
+**Perturbed law.** None. The fit is repeated with a declared negative-control outcome in place of
+`Y` (5.7.1). Or, in the exposure form, a point-treatment fit takes `A_{t+1}` as the treatment and a
+declared control as the outcome (5.7.2).
 
-**Pre-treatment form.** The control is measured before the first treatment node. The code refuses
-two cases (m6):
+#### 5.7.1 Negative-control outcome, including the pre-treatment form
+
+The pre-treatment control is measured before the first treatment node. The code refuses two cases
+(m6):
 
 - the control is in the primary fit's adjustment set: the control fit would lose a measured
   confounder and give a false alarm by construction;
@@ -639,21 +767,63 @@ two cases (m6):
 Nonzero witness: a control with residual variance above the floor and a shared unmeasured
 confounder of declared strength gives a nonzero estimate that the rule detects.
 
-**Future-treatment exposure (m7).** Under the declared no-feedback design, `A_{t+1}` reads only
-`(W, Ā_t)`. The fit is a point-treatment fit of `Y_t` on `A_{t+1}`, adjusted for `(W, Ā_t)`, on
-units observed at `t`. Without unmeasured confounding the target is 0. The report prints the
-declaration. Under feedback the target is not 0, and the code cannot check the declaration, so the
-reading is L3 only.
+**Declaration (n8).** The report prints three assumptions: no causal path from treatment to the
+control (time order gives it); the same confounding structure as the primary outcome; and the
+control does not affect treatment given `W`. The third matters. A lagged outcome that drives
+treatment and is outside the adjustment set gives a nonzero target with no unmeasured confounding.
 
-**Target.** Zero under the declared assumptions: no causal path from treatment to the control (by
-time order for both pre-treatment forms), and the same confounding structure as the primary
-outcome.
+#### 5.7.2 Future treatment as a negative-control exposure (N2)
+
+**Declaration.** No feedback: the treatment at `t + 1` reads only `(W, Ā_t)`. The report prints the
+declaration. The code cannot check it.
+
+**The control.** The rev 2 control `Y_t` is wrong on two panel kinds. Past an absorbing event the
+treatment is `nan` (`node_present`, `longitudinal/data.py:2113-2126`). So on a survival or competing
+panel every unit with a recorded `A_{t+1}` has `Y_t = 0`. The control is then constant, its
+estimate is exactly 0, and the test passes on every law. An end-of-study panel has no `Y_t` for
+`t < T`. Rev 3 chooses the control by panel kind:
+
+| panel | control | why it is valid |
+| --- | --- | --- |
+| repeated outcomes | `Y_t` | a repeated outcome is not absorbing, so it varies among the units at risk at `t + 1` |
+| survival, competing risks | a declared time-varying covariate `L_{t+1}` | `L_{t+1}` precedes `A_{t+1}` in the node order. Under the declaration `A_{t+1}` does not read it |
+| end-of-study | a declared `L_{t+1}` | as above |
+| `T = 1`, or no time-varying covariate on a non-repeated panel | refused: "no valid control for the future-treatment exposure" | no control exists |
+
+**Fit.** A point-treatment fit of the control on `A_{t+1}`, adjusted for `(W, Ā_t)`, on the units
+at risk and uncensored at node `t + 1`. The default node is `t = 1`, which has the largest analysis
+set. The user may declare another `t`. One call reads one node, so no multiplicity arises.
+
+**Target.** Under the declaration, with no unmeasured common cause of `A_{t+1}` and the control,
+`A_{t+1}` is independent of the pair (control, at-risk indicator) given `(W, Ā_t)`. Weak union then
+gives independence of `A_{t+1}` and the control given `(W, Ā_t)` on the analysis set. So the target
+is 0 (a standard step). Under feedback the target is not 0.
+
+**Refusal of a constant control.** The code refuses the construction when the control is constant
+on the analysis set: one distinct value, or a variance at most `1e-12 · max(1, mean²)`. The reason
+reads "the control is constant on the analysis set, so its estimate is 0 by construction".
+
+**Witness and mutation control.**
+
+| check | expected |
+| --- | --- |
+| nonzero witness: a panel with an unmeasured `U` that drives `A_2` and `L_2` and nothing else, with the `U` strength set so the bias is at least 3.6 control SE | at the fixed seed the rule reads `failed` |
+| the same panel without `U` | the estimate is within its interval of 0 |
+| mutation: the `Y_t` control on a survival panel | the constant-control refusal fires. With the refusal disabled the estimate is exactly 0 and the rule reads `passed` on the confounded panel, which shows why the refusal exists |
+| mutation: an `L_{t+1}` that the treatment at `t + 1` reads | the witness without `U` reads a nonzero estimate, so the declaration is load-bearing |
+
+**Scope.** The control fit is a point-treatment TMLE fit. The point TMLE cell whose outcome family
+matches the control's family covers it (T1 Gaussian, T2 binary; 8.5).
+
+#### 5.7.3 Rule and reading
 
 **Rule.** The fit's own interval excludes the null. Its size equals one minus the interval's
 coverage on the control law. The L2 evidence is therefore a study cell on a declared valid control
 law (B3), with the control's outcome family as a scope axis. Coverage on the primary law does not
-count. L3 adds the declared assumptions: a failure then reads "residual confounding of the primary
-outcome, or an invalid control", and never one of the two alone.
+count. L3 adds the declared assumptions. A failure then reads "residual confounding of the primary
+outcome, or an invalid control", and never one of the two alone. For the exposure form it reads
+"an unmeasured common cause of later treatment and the control, or feedback that the declaration
+excludes".
 
 ### 5.8 Simulated common cause
 
@@ -730,24 +900,31 @@ gives population bounds only and leaves sample estimation to future work (Sectio
 ### 5.13 Linear-remainder exposure of each reading (M3)
 
 `LINEAR-REMAINDER-AUDIT.md` gives the exposure of each shipped interval. A reading that uses the
-fit's SE or interval inherits it. The placebo t rule uses no SE. A linear term would appear as
-conditional bias on the permuted law, which the rule is built to detect, so the placebo
-calibration needs a cell where the term can appear.
+fit's SE or interval inherits it. The placebo t rule uses no SE. On the placebo law `g_0` is
+constant. A GLM or booster `g_n` fitted to a permuted `A'` has an error that is mean-zero over
+permutations. So the DR-TMLE linear term, which is linear in `g_n - g_0`
+(`LINEAR-REMAINDER-AUDIT.md:49`), adds permutation variance and no conditional bias. The SE-free
+`t` absorbs that variance. The placebo therefore cannot see the linear term, and its verdict does
+not depend on seeing it (n1). A cell that must show the term would use a systematically offset `g`
+learner, like the audit's `pislow` (`:112`). No short study needs one.
 
-| family | exposure (audit) | subset, negative control, E-value / OVB / tilt limit | placebo | detecting cell this row adds |
+| family | exposure (audit) | subset, negative control, E-value / OVB / tilt limit | placebo | short-study cell (8.5) |
 | --- | --- | --- | --- | --- |
-| TMLE (every shipped axis), CV-TMLE, MTP, IPSI point, learned rule | no: product remainder | V within scope | V within scope | none needed |
-| C-TMLE per-arm `oat` (admitted by `per_arm_parametric_support`) | handled by the stacked parametric curve (X58 evidence: SE ratio 0.98 to 1.01) | V within scope | V | none needed |
-| C-TMLE shared `oat` | yes (condition (v), `R24`); no interval (`generated_design_plugin`) | D | V (SE-free) | none: no interval |
-| C-TMLE selector paths | unclear; no interval (`working_mechanism_plugin`) | D | V (SE-free) | none: no interval |
-| DR-TMLE with a known complete-data mechanism | no: H2, `R_3 ≡ 0` | V within scope | V | the known-mechanism cell P10 (8.2) |
-| DR-TMLE with an estimated mechanism (all guards, MAR, composite) | yes: `R_3`, `R̃_5`, eq. (21) | D | V within scope | P11 and P12: a non-H1 law (continuous `W`, residual not a function of `g_0`) with a GLM and a data-adaptive estimated `g`. The placebo law has a constant `g_0`, so it is non-H1 by construction |
-| LTMLE, SDR, IPSI, survival, competing | no: sums of products | V within scope | V within scope | none needed |
-| `SequentialGComputation`, `SequentialIPW` with every regression a GLM | no | V within scope | V | none needed |
-| the same with a data-adaptive regression (`adaptive_baseline_plugin`, F35) | no interval | D | V (SE-free) | none: no interval |
-| `ParametricGFormula` | no: second order in `theta_n - theta` (X45) | V within scope | V | none needed |
-| `StructuralNestedMean` | not in the audit | D until Part D writes the exposure from `structural-dynamic-effects.md` into the audit; then V within scope if no exposure | V within scope | Part D decides |
-| `AdaptiveIPTW` (X21) | yes (WP302) | V only where X21 ships an interval (H1, H2 or a known mechanism); else D | V within scope | Part I adds one non-H1 estimated-index cell |
+| TMLE (every shipped axis), CV-TMLE, MTP, IPSI point, learned rule | no: product remainder | V within scope | V within scope | T1, T2 (GLM, ATE); T3 (booster, ATE, placebo only). Other axes: none |
+| C-TMLE per-arm `oat` (admitted by `per_arm_parametric_support`) | handled by the stacked parametric curve (X58 evidence: SE ratio 0.98 to 1.01) | V within scope | V | none |
+| C-TMLE shared `oat` | yes (condition (v), `R24`); no interval (`generated_design_plugin`) | D | V (SE-free) | none |
+| C-TMLE selector paths | unclear; no interval (`working_mechanism_plugin`) | D | V (SE-free) | C1 (greedy, placebo) |
+| DR-TMLE with a known complete-data mechanism | no: H2, `R_3 ≡ 0` | V within scope | V | D1 |
+| DR-TMLE with an estimated mechanism (all guards, MAR, composite) | yes: `R_3`, `R̃_5`, eq. (21) | D | V within scope | D2 (placebo) |
+| LTMLE, SDR, IPSI, survival, competing | no: sums of products | V within scope | V within scope | L1 (LTMLE survival), S1, I1 |
+| `SequentialGComputation`, `SequentialIPW` with every regression a GLM | no | V within scope | V | B1, B2 |
+| the same with a data-adaptive regression (`adaptive_baseline_plugin`, F35) | no interval | D | V (SE-free) | none |
+| `ParametricGFormula` | no: second order in `theta_n - theta` (X45) | V within scope | V | B3 |
+| `StructuralNestedMean` | not in the audit | D until Part D writes the exposure from `structural-dynamic-effects.md` into the audit; then V within scope if no exposure | V within scope | follow-up SD (8.5) |
+| `AdaptiveIPTW` (X21) | yes (WP302) | V only where X21 ships an interval (H1, H2 or a known mechanism); else D | V within scope | follow-up SI (8.5) |
+
+"none" means the theory allows the verdict but no short-study cell covers it. The rule prints
+descriptively there until someone requests a cell (8.8).
 
 The plasmode and held-design generated-outcome reports measure coverage; they do not rely on it.
 On DR-TMLE they can see the linear term only on a generated law that is non-H1 with an estimated
@@ -755,9 +932,18 @@ index. Part E's DR-TMLE witness uses such a law.
 
 ## 6. The target coverage after X82
 
-Rows are instruments; columns are families. `V` = verdict reachable (L2 or L3) for fits inside the
-scope of a passing registry row (4.1); outside it the same cell is descriptive. `D` = runs,
-descriptive (L0 or L1). `X` = excluded, with the reason in section 9. `-` = not applicable.
+Rows are instruments; columns are families. `V` = the theory supports a verdict (L2 or L3). The
+verdict is live only for fits inside the scope of a passing registry row (4.1); outside it the same
+cell is descriptive. `D` = runs, descriptive (L0 or L1). `X` = excluded, with the reason in
+section 9. `-` = not applicable.
+
+When each `V` goes live (rev 3):
+
+| kind of `V` | live from | scope |
+| --- | --- | --- |
+| generated outcome (held design) and plasmode readings | the merge of the part that ships them (A, E) | the generated law, `R ≥ 400`, the bands of 4.2.1 |
+| placebo, subset, negative control | the merge of the short-study follow-up PR that registers the family's cell (8.5) | the cell's law, `n`, learner and data-shape bounds (4.1) |
+| a `V` with no short-study cell (for example TMLE on the ATT axis, C-TMLE per-arm `oat`, an LTMLE booster) | the merge of a requested cell | descriptive until then (8.8) |
 
 | instrument | TMLE | C-TMLE | DR-TMLE | LTMLE end-of-study, repeated, MSM | LTMLE survival, competing | SDR | IPSI | g-comp / g-formula | seq. IPW | SNMM | AdaptiveIPTW |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -768,10 +954,10 @@ descriptive (L0 or L1). `X` = excluded, with the reason in section 9. `-` = not 
 | bootstrap stability | D | D | D | D | D | D | D | D | D | D | D |
 | bootstrap measurement error | D | D | D | D | D | D | D | D | D | D | D |
 | generated outcome, held design: bias | V | V | V | V (static) | V (static, recoded exit) | V (static) | V (noise only) | V (static) | V (static) | V | V |
-| generated outcome, held design: SE ratio and coverage | V/D⁸ | V/D⁸ | V/D⁸ | V/D⁸ | D⁸ | V/D⁸ | D⁸ | V/D⁸ | V/D⁸ | V/D⁸ | V/D⁸ |
-| plasmode, any policy: bias, SE ratio, coverage | V | V | V | V | V | V | V | V | V | V | V |
+| generated outcome, held design: SE ratio and coverage | V/D⁸ | V/D⁸ ¹⁵ | V/D⁸ | V/D⁸ | D⁸ | V/D⁸ | D⁸ | V/D⁸ ¹⁵ | V/D⁸ ¹⁵ | V/D⁸ | V/D⁸ |
+| plasmode, any policy: bias, SE ratio, coverage | V | V¹⁵ | V | V | V | V | V | V¹⁵ | V¹⁵ | V | V |
 | negative-control outcome (incl. pre-treatment) | V⁹ | V⁹/D³ | V⁹/D⁴ | V⁹ | V⁹ | V⁹ | V⁹ | V⁹/D⁵ | V⁹/D⁵ | D⁶ | V⁹/D⁷ |
-| future-treatment negative-control exposure | - | - | - | V⁹ ¹⁰ | V⁹ ¹⁰ | V⁹ ¹⁰ | V⁹ ¹⁰ | V⁹ ¹⁰ | V⁹ ¹⁰ | V⁹ ¹⁰ | - |
+| future-treatment negative-control exposure | - | - | - | V⁹ ¹⁰ (`Y_t` on repeated, else `L_{t+1}`) | V⁹ ¹⁰ (`L_{t+1}` only) | V⁹ ¹⁰ | V⁹ ¹⁰ | V⁹ ¹⁰ | V⁹ ¹⁰ | V⁹ ¹⁰ | - |
 | simulated common cause | D (X47, X66) | D (X66 e, h) | D (X66 e, g, h) | D (X48 scope); X (F13 rest) | X (F13) | D (X48 scope) | X (F13) | D (X48 scope) | D (X48 scope) | X (F13) | D (point scope) |
 | E-value | D/V¹¹ | D/V¹¹ (per-arm `oat`) | D¹² | X (R3); D/V¹¹ for `TimeToEvent` | X (R3) | X | X | X | X | X | D/V¹¹ |
 | omitted-variable bound | V¹³ | D¹⁴ | D¹⁴ | X (R3) | X (R3) | X | X | X | X | X | X |
@@ -792,189 +978,296 @@ descriptive (L0 or L1). `X` = excluded, with the reason in section 9. `-` = not 
 8. V only where the covariate part of the target's influence curve is identically 0 on the
    generated law (5.5.1). Elsewhere D, and the report points to the plasmode.
 9. L3 needs the declared negative-control assumptions. Without them the reading stops at L2.
-10. Under the declared no-feedback design (5.7). It is fitted as a point-treatment fit, so the
-    point TMLE scope applies.
+10. Under the declared no-feedback design (5.7.2). The control is `Y_t` only on a repeated-outcome
+    panel, and a declared `L_{t+1}` elsewhere (N2). The construction is refused when the control
+    is constant on the analysis set, when `T = 1`, or when a non-repeated panel has no
+    time-varying covariate. It is fitted as a point-treatment fit, so the point TMLE cell of the
+    control's outcome family applies (T1 or T2).
 11. The point reading is L1. The limit reading is L2 where the configuration has registered
     coverage and no exposure.
 12. The point reading is L1. The limit is D (linear remainder, 5.13), except with a known
     mechanism.
 13. Within the scope of its registered coverage study; outside it, D.
 14. The point bound under the declared consistent-mechanism assumption; no limit claim.
+15. Bias only where the fit reports no interval: C-TMLE shared `oat` and selector paths, and the
+    F35 baselines with a data-adaptive regression (5.13, `ctmle.py:698-732`). SE ratio and
+    coverage do not exist there (n5).
 
 Excluded on cost: no instrument. Section 8.7 lists the configurations whose verdict calibration
-is infeasible, which stay descriptive.
+costs too much, which stay descriptive. Section 8.8 lists the configurations that the short
+studies leave descriptive by design.
 
 ## 7. Parts, order and PRs
 
-Each part is one PR in cleverly-tmle, each with its own Opus medium implementation review. Parts
-that declare a study follow the pre-queue design review rule and the study-runner rule (section 8).
-A part merges once its Python studies pass (Python-studies gate).
+Eric, 2026-10-22 00:26Z: no part waits on a study. Two kinds of PR follow from that.
 
-| part | content | depends on | study | absorbs |
+| kind | merges when | verdicts it ships |
+| --- | --- | --- |
+| code part (A, C to I) | its unit tests, witnesses and mutation controls pass in the fast suite, CI is green, and its Opus medium implementation review is remediated | descriptive by default, as the ladder requires (section 1). The exception is the exact-reference readings of 4.2.1, which need no study |
+| short-study follow-up (SP, SL, SD, SI, SG, SH) | its declaration has a design test and a short design review, its run is committed, and the fast tier recomputes its verdicts | the registry rows its passing cells license. A failed cell keeps its rule descriptive and goes to diagnosis; it does not block anything |
+
+For X82 this replaces the AGENT-BRIEF "Python studies gate" rule: a part never waits for its
+study. Each code part's docs label a study-backed rule "descriptive until its calibration study
+lands", and the follow-up PR edits that label.
+
+### 7.1 Code parts
+
+| part | content | depends on | absorbs |
+| --- | --- | --- | --- |
+| A | the evidence ladder, registry with calibration scopes (data-shape axes, resolved learner parameters), tri-state verdicts, replaced statistics (t placebo with its degenerate cases, subset reference and fold slice, paired shift, bootstrap fold rule), the placebo with a known mechanism (n2), the MSM tensor placebo (5.1.4) and the learned-rule placebo (5.1.1) (n3), held-design generated-outcome readings with the covariate-part check, point plasmode, the equivalence bands and the `R = 400` design test (4.2.1), scope-containment and empty-registry tests, docs audit | - | - |
+| C | longitudinal refute adapter: Markov placebo (5.1.2), random common cause (baseline and per node), subset, bootstrap stability, held-history generated outcomes with recoded exit (5.5.2), negative-control outcome, pre-treatment control, future-treatment exposure with the N2 control and refusal (5.7.2); for LTMLE, SDR, IPSI, g-comp, IPW, g-formula, survival, competing, repeated, MSM | A | X67 (a) |
+| D | SNMM: `assessment_family`, one declaration per operation, the refute adapter (blip nulls), the linear-remainder audit row | A, C | X74 (a) |
+| E | generated processes: point families beyond Gaussian ATE (binomial, other arms, ratios, CDE, MSM, interventions, missing outcomes) and the longitudinal plasmode, all judged by the bands of 4.2.1; witnesses, including a DR-TMLE non-H1 estimated-index generated law | A, C | X67 (b) to (e) |
+| F | simulated common cause: X47 point laws, X48 longitudinal time-fixed latent, X66 parts (a), (b), (d), (e), (g), (i) and the shipped part of (f); frozen-rule replay for learned rules (subset, random common cause, generated outcomes). No study reads the replay (n3) | A | X47, X48, X66, X11 (o) |
+| G | E-value and omitted-variable bound coverage of 5.9 and 5.10; missingness tilt X65 (h), (i). New limit claims print descriptively until SG lands | A | X9, X49, X50 (e), X51 (f), X65 |
+| H | marginal sensitivity model bounds, point-treatment ATE and arm means (Dorn, Guo and Kallus). The interval prints descriptively until SH lands | A; R8 read before docs cite it | new |
+| I | AdaptiveIPTW: every applicable instrument | X21 merged; A, C | - |
+
+Rev 2's Part B held only a study. It is now the follow-up SP.
+
+### 7.2 Short-study follow-up PRs
+
+| PR | study | after | cells (8.5) | registry rows it adds |
 | --- | --- | --- | --- | --- |
-| A | the evidence ladder, registry with calibration scopes, tri-state verdicts, replaced statistics (t placebo, subset reference and fold slice, paired shift, bootstrap fold rule), held-design generated-outcome readings with the covariate-part check, point plasmode, scope-containment and empty-registry tests, docs audit. Every verdict starts descriptive except the exact generated-outcome and plasmode readings | - | none (unit witnesses only) | - |
-| B | refuter calibration for the point families (8.2) and the L2 rows they earn | A | `refuter-calibration-point` | - |
-| C | longitudinal refute adapter: Markov placebo (5.1.2), random common cause (baseline and per node), subset, bootstrap stability, held-history generated outcomes with recoded exit (5.5.2), negative-control outcome, pre-treatment control, future-treatment exposure; for LTMLE, SDR, IPSI, g-comp, IPW, g-formula, survival, competing, repeated, MSM | A | `refuter-calibration-longitudinal` | X67 (a) |
-| D | SNMM: `assessment_family`, one declaration per operation, the refute adapter (blip nulls), the linear-remainder audit row | A, C | cells in the longitudinal study | X74 (a) |
-| E | generated processes: point families beyond Gaussian ATE (binomial, other arms, ratios, CDE, MSM, interventions, missing outcomes) and the longitudinal plasmode | A, C | none for the verdict (exact reference); witnesses, including a DR-TMLE non-H1 estimated-index generated law | X67 (b) to (e) |
-| F | simulated common cause: X47 point laws, X48 longitudinal time-fixed latent, X66 parts (a), (b), (d), (e), (g), (i) and the shipped part of (f); frozen-rule replay for learned rules (subset, random common cause, generated outcomes) | A | none (descriptive) | X47, X48, X66, X11 (o) |
-| G | E-value and omitted-variable bound coverage of 5.9 and 5.10; missingness tilt X65 (h), (i) | A | `omitted-variable-bound` extension for each new interval claim | X9, X49, X50 (e), X51 (f), X65 |
-| H | marginal sensitivity model bounds, point-treatment ATE and arm means (Dorn, Guo and Kallus) | A; R8 read before docs cite it | a coverage study of the bound's interval | new |
-| I | AdaptiveIPTW: every applicable instrument | X21 merged; A, C | cells in the point study, including one non-H1 estimated-index cell | - |
+| SP | `refuter-calibration-point` | A merged | T1, T2, T3, C1, D1, D2 | point placebo, subset and negative control within each cell's scope; the future-treatment exposure through T1 and T2 |
+| SL | `refuter-calibration-longitudinal` | C merged | L1, S1, I1, B1, B2, B3 | longitudinal placebo, subset and negative control within each cell's scope |
+| SD | one SNMM cell in `refuter-calibration-longitudinal` | D merged | SN1 (placebo; subset and negative control after the audit row) | SNMM rows |
+| SI | one AdaptiveIPTW cell in `refuter-calibration-point` | I merged | AI1 (placebo; subset and negative control where X21 ships an interval) | AdaptiveIPTW rows |
+| SG | coverage cells for each new limit claim of Part G | G merged | one 200-trial coverage cell per new interval claim | E-value, OVB and tilt limit rows |
+| SH | a coverage cell for the bound's interval | H merged | one 200-trial coverage cell | the Γ-bound interval row |
 
-Order: A first; then B and C in parallel; then D, E, F, G; H after R8; I after X21. Every part
-blocks the beta (Eric, 2026-10-21 23:42Z), so X68 and X69 wait for all of them. X66 parts (c) and
-(h) follow X57, X50 (c), X51 (a) and X62 (d). Those rows are after beta, and the fits these parts
-would assess do not exist until they land.
+Each follow-up is its own declaration with its own design test (8.2). Its run goes to one Sonnet
+runner thread (cloud, Python only), in checkpointed chunks, per Eric's study-runner rule.
 
-Roadmap edit (in Part A's PR): add X82 with parts A to I; remove the absorbed parts from X9, X11,
-X47, X48, X49, X50, X51, X65, X66, X67 and X74. In the same commit, repoint every refusal constant
-whose `roadmap=` names an absorbed row to `X82` (CLAUDE.md: no stale owners). Add R7's question to
-F34, and add the longitudinal censoring tilt to F16.
+### 7.3 Order
+
+A first. Then C, F and G in parallel. D and E after C. H after R8. I after X21. Each follow-up PR
+opens as soon as its part merges, and it never holds up a later part.
+
+Every part blocks the beta (Eric, 2026-10-21 23:42Z), so X68 and X69 wait for all of them. The
+follow-ups are part of the row and also land before the beta. They cost about 15 CPU-hours in
+total, so they do not set the schedule. A red cell does not block the beta: its rule stays
+descriptive, and the diagnosis gets an owner. X66 parts (c) and (h) follow X57, X50 (c), X51 (a)
+and X62 (d). Those rows are after beta, and the fits these parts would assess do not exist until
+they land.
+
+Roadmap edit (in Part A's PR): add X82 with parts A, C to I and the follow-ups; remove the absorbed
+parts from X9, X11, X47, X48, X49, X50, X51, X65, X66, X67 and X74. In the same commit, repoint
+every refusal constant whose `roadmap=` names an absorbed row to `X82` (CLAUDE.md: no stale
+owners). Add R7's question to F34, and add the longitudinal censoring tilt to F16.
 
 ## 8. Studies
 
-### 8.1 Why studies are needed at all
+Rev 3 replaces rev 2's sizing (M1) and budget (M7) with short studies (Eric, 2026-10-22 00:26Z).
+They follow the review's "Minimal check per verdict rule" section.
+
+### 8.1 What the short studies check
 
 A verdict is a decision rule. Its size and power depend on the method, the learner, the law and
 `n`, through finite-sample departures that theory does not pin: the placebo's conditional bias and
-normality (5.1.3), and the subset remainder (5.3). The study measures them on the configurations
-the registry rows claim. The generated-outcome and plasmode reports need no family study.
+normality (5.1.3), the subset remainder (5.3), and the coverage of the fit's interval on a control
+law (5.7). Each short study checks one thing per rule: that the rule is not grossly miscalibrated
+on one covered configuration. It does not certify size to ±0.02. The generated-outcome and plasmode
+readings need no study, because their reference is exact and the Part A design test fixes their
+bands (4.2.1).
 
-### 8.2 Design (fixed in each part's declaration, then design-reviewed before queuing)
+| verdict rule | what licenses it | short-study evidence |
+| --- | --- | --- |
+| placebo `t` (5.1.3) | its size on the covered configuration, and its power against a stale-row defect | one size cell and one power cell per configuration |
+| subset `rho` (5.3) | the size of the two-tailed chi-square rule, and its power against a halved and a doubled SE | the same size trials; power read on them by rescaling (8.2) |
+| negative-control `z` (5.7) | the coverage of the fit's interval on a valid control law, and its power against a confounded control | one control fit per size trial; one confounded-control fit per power trial |
+| future-treatment and pre-treatment controls | the point TMLE negative-control cell of the control's family, and their nonzero witnesses | no extra cell (5.7.2) |
+| MSM tensor placebo, learned-rule placebo | the exact null (fast-suite enumeration), and the `t` size of the TMLE GLM cell | no extra cell. The scope sentence names the TMLE GLM cell, and the fit must match it on every other axis |
+| generated outcome, plasmode | the exact reference and the bands | no study (4.2.1) |
+
+### 8.2 Design (fixed in each follow-up's declaration, then design-reviewed before queuing)
 
 | element | rule |
 | --- | --- |
-| laws | each cell reuses the law of its family's registered primary study where one exists, so the calibration describes a configuration the evidence pages already describe. Each law adds a declared valid negative-control outcome (shared measured confounding, no treatment effect, outcome family per cell) |
-| configurations | the cells of 8.5. Each cell records its configuration in `cells.csv` from the fitted result (B3) |
-| readings | per cell: placebo `t`; subset `rho`, both tails; negative-control `z` on the control law. A reading applies only where 5.13 allows it |
-| size criterion | a reading passes size when the one-sided Clopper-Pearson upper limit of its rejection rate, at confidence `1 - 0.05/K`, is at most 0.07. `K` is the number of size readings in the study (Bonferroni). So the probability of licensing any rule whose true size exceeds 0.07 is at most 0.05 per study |
-| trials per size cell | the smallest `N` at which all `K` readings pass together with probability at least 0.90 when every true size is 0.05 (8.3). Each reading then passes with probability above 0.998 |
-| lower limit (m11) | each size reading also reports its lower limit. A conservative reading does not gate. Its power cell decides whether the rule detects its defect |
-| power cells | one per rule and family group: placebo, a stale-row mutation (a declared share `q` of rows keeps its treatment) with `q` chosen so the computed conditional shift is at least 0.85 permutation SD (power at least 0.95); subset, source mutations that halve and double the reported SE (power 0.984 and 0.988 at `R = 20`); negative control, a shared unmeasured confounder whose bias is at least 3.6 control SE (power 0.95). The design test computes each power from the declared law before the declaration commit (F1 lesson) |
-| power criterion | the one-sided Clopper-Pearson lower limit at confidence `1 - 0.05/P` is at least 0.80, `P` the number of power cells. 400 trials give a pass probability above 0.99 at a true power of 0.90 for `P` up to 30 (8.3) |
-| reporting cells | an in-sample overfit outcome learner under the placebo (power unknown): reported, not gating, 400 trials |
+| laws | each cell uses its family's registered primary-study law where one exists, so the evidence pages already describe it. Point cells pad the baseline covariates to 20 with declared weak confounders. Then the covariate-count bound (20 / 2,000 = 0.01) covers common fits (N4). Binary outcomes use a prevalence near 0.10. Each law adds a declared valid negative-control outcome (shared measured confounding, no treatment effect, the cell's outcome family) and a confounded control for the power cell (an unmeasured `U` that drives the treatment and this control only, never `Y`) |
+| configurations | the cells of 8.5. Each cell records its configuration in `cells.csv` from the fitted result (4.1 item 6) |
+| readings | per cell: placebo `t`; subset `rho`, both tails; negative-control `z`. A reading applies only where 5.13 allows it |
+| size cell | 200 trials. A reading passes when it rejects in at most 17 trials (8.5%) |
+| power cell | 50 trials. A reading passes when it detects the defect in at least 38 trials (76%). Each defect is sized so that the per-trial power is at least 0.95 |
+| placebo power | a stale-row mutation: a declared share `q` of rows keeps its treatment. `q` is chosen so the computed conditional shift is at least 0.850 permutation SD, which gives power 0.95 at `R = 20` (`m1.out`). The design test computes it from the declared law, the efficiency SD and `n` (AGENT-BRIEF "Power-cell sizing"). 20 refits per trial; the original fit is shared with size trials 1 to 50 |
+| subset power | source mutations that halve and double the reported SE (per-trial power 0.984 and 0.988, `m1.out`). `rho` is linear in `1/SE`, so the study applies each mutation to the recorded `rho` of size trials 1 to 50. That is exact and costs no fits |
+| negative-control power | the confounded control, with `U` strength set so its bias is at least 3.605 control SE (power 0.95, `m1.out`). One fit per trial, on size trials 1 to 50 |
+| multiplicity (n6) | none. Each follow-up PR is its own declaration. A failed reading keeps its rule descriptive; it licenses nothing |
+| lower limit (m11) | each size reading also reports its rejection count's lower Clopper-Pearson limit. A conservative reading does not gate. Its power cell decides whether the rule detects its defect |
 | refits per trial | `R = 20` for placebo and subset (the Part A defaults); one negative-control fit |
-| controls | every power cell is the control of its null cells: the mutation must fail the rule |
-| red reading | declared before each run, per AGENT-BRIEF "Reading a red calibration row" and the red-cell rule. A size red is a defect suspect until diagnosed. A red with no defect goes to reporting with an owner, and its registry row stays descriptive |
+| controls | every power cell is the control of its size cell: the mutation must fail the rule |
+| red reading | declared before each run, per AGENT-BRIEF "Reading a red calibration row" and the red-cell rule. A size red is a defect suspect until diagnosed. A red with no defect goes to reporting with an owner, and its registry row stays descriptive. No rerun buys a pass |
 
-### 8.3 Trial counts (M1)
+### 8.3 Pass thresholds and their operating characteristics
 
-Command: `/home/user/cleverly-tmle/.venv/bin/python -I m1.py` and `m7.py`, in the session
-scratchpad `/tmp/claude-0/-home-user/576d9b60-654e-5411-b7da-d783c19566df/scratchpad/`. The method
-is in the text, so each declaration can recompute it. Output (excerpt; long lines shortened):
+Commands (exit 0 each). The first is the review's script; the second is this revision's. Both go
+to `reviews/x82/rev3/` in this revision's commit (z3).
 
 ```text
-size cells: one-sided CP upper at 1-0.05/K <= 0.07; family pass >= 0.90 at true size 0.05
-  K=1: N=1300, reject count allowed <= 75, per-cell pass 0.90706, family pass 0.9071, P(pass | true size 0.07) 4.30e-02
-  K=28: N=4500, reject count allowed <= 265, per-cell pass 0.99660, family pass 0.9091
-K=81: N=5600, allowed rejections <= 331, per-cell pass 0.99897, family pass 0.9199, P(pass | size 0.07) 5.9e-04
-K=75: N=5500, allowed rejections <= 325, per-cell pass 0.99885, family pass 0.9175, P(pass | size 0.07) 6.5e-04
-  no multiplicity, 99% one-sided, N=2600: pass 0.9713
-power cells: one-sided CP lower at 1-0.05/P >= 0.80; per-cell pass >= 0.99 at true power 0.90
-  P=12: (350, 300, 0.9957)   P=20: (350, 301, 0.9932)   P=30: (400, 344, 0.9957)
-placebo t rule, R=20, critical t_19 = 2.0930
-  power 0.9 needs conditional shift >= 0.764 permutation SDs
-  power 0.95 needs conditional shift >= 0.850 permutation SDs
-subset rule, rho=2.0: power 0.9844   rho=1.5: 0.7477   rho=0.5: 0.9883   rho=0.67: 0.5958
-negative control: power 0.90 needs |bias|/SE >= 3.242; 0.95 needs 3.605
+/home/user/cleverly-tmle/.venv/bin/python -I /tmp/claude-0/x82-review2/minimal.py
+/home/user/cleverly-tmle/.venv/bin/python -I /tmp/claude-0/x82-rev3/study_min.py
 ```
 
-Result: `N = 5,600` trials per Part B size cell (`K = 81`), `N = 5,500` per Part C size cell
-(`K = 75`), 400 per power cell. Each declaration recomputes `N` from its final `K`. The subset
-rule has power 0.75 against a 1.5-fold SE error and 0.60 against a 1.5-fold over-statement, so the
-scope sentence names the halved and doubled SE as the calibrated defects.
+Output of `minimal.py` (pass thresholds only):
 
-### 8.4 Plan checks (scripts in the same scratchpad)
+```text
+size cell N=200, pass if rejections <= 17: P(pass|0.05)=0.9879 P(pass|0.10)=0.2849 P(pass|0.15)=0.00432
+size cell N=300, pass if rejections <= 25: P(pass|0.05)=0.9950 P(pass|0.10)=0.1949 P(pass|0.15)=0.00038
+power cell N=50, pass if detections >= 38: P(pass|0.95)=1.0000 P(pass|0.80)=0.8139 P(pass|0.50)=1.53e-04
+power cell N=40, pass if detections >= 30: P(pass|0.95)=1.0000 P(pass|0.80)=0.8392 P(pass|0.50)=1.11e-03
+```
 
-| script | what it checks | output |
-| --- | --- | --- |
-| `m2.py` | size of the SE-free placebo t rule (5.1.3) | the table in 5.1.3 |
-| `b1.py` | exact longitudinal placebo null (5.1.2) | `placebo (independent Markov): risk(always)=0.497468068021 risk(never)=0.497468068021 risk(1,0)=0.497468068021 contrast=+0.000e+00`; `mutant (A1 law depends on follow-up pattern): ... contrast=+3.836e-01` |
-| `b2.py` | held design against resampled-`W` plasmode (5.5.1, 5.6) | `held: bias -0.00025 (MC SE 0.00079); SD 0.05000; mean SE 0.05949; SE ratio 1.190; coverage 0.9782`; `plasmode: bias +0.00115 (MC SE 0.00098); SD 0.06168; mean SE 0.05993; SE ratio 0.972; coverage 0.9457`; `held-design prediction ... = 1.182` |
+Output of `study_min.py` (thresholds):
 
-These are plan evidence. Part A turns `b1.py` and the `b2.py` prediction into fast tests.
+```text
+size cell N=200, pass if rejections <= 17:
+  true size 0.05: P(pass) = 0.9879
+  true size 0.06: P(pass) = 0.9429
+  true size 0.08: P(pass) = 0.6634
+  true size 0.10: P(pass) = 0.2849
+  true size 0.15: P(pass) = 0.0043
+power cell N=50, pass if detections >= 38:
+  true power 0.95: P(pass) = 1
+  true power 0.90: P(pass) = 0.999
+  true power 0.80: P(pass) = 0.8139
+  true power 0.70: P(pass) = 0.2229
+  true power 0.50: P(pass) = 0.0001529
+coverage cell N=200, pass if covers >= 180 (Parts G, H):
+  true coverage 0.95: P(pass) = 0.9988
+  true coverage 0.93: P(pass) = 0.9582
+  true coverage 0.90: P(pass) = 0.5592
+  true coverage 0.85: P(pass) = 0.0255
+```
+
+| cell | trials | passes when | P(pass) |
+| --- | --- | --- | --- |
+| size | 200 | rejections ≤ 17 | 0.988 at true size 0.05; 0.943 at 0.06; 0.663 at 0.08; 0.285 at 0.10; 0.004 at 0.15 |
+| power | 50 | detections ≥ 38 | 1.000 at true power 0.95; 0.999 at 0.90; 0.814 at 0.80; 0.223 at 0.70; 1.5e-4 at 0.50 |
+| coverage (SG, SH) | 200 | covers ≥ 180 | 0.999 at true coverage 0.95; 0.958 at 0.93; 0.559 at 0.90; 0.026 at 0.85 |
+
+The 300-trial size cell is not used. It lowers the pass probability at true size 0.10 only from
+0.28 to 0.19, at 1.5 times the cost.
+
+### 8.4 Plan checks
+
+| script | where | what it checks | output |
+| --- | --- | --- | --- |
+| `m2.py` | `reviews/x82/rev2/` | size of the SE-free placebo t rule (5.1.3) | the table in 5.1.3 |
+| `b1.py` | `reviews/x82/rev2/` | exact longitudinal placebo null (5.1.2) | `placebo (independent Markov): risk(always)=0.497468068021 risk(never)=0.497468068021 risk(1,0)=0.497468068021 contrast=+0.000e+00`; `mutant (A1 law depends on follow-up pattern): ... contrast=+3.836e-01` |
+| `b2.py` | `reviews/x82/rev2/` | held design against resampled-`W` plasmode (5.5.1, 5.6) | `held: bias -0.00025 (MC SE 0.00079); SD 0.05000; mean SE 0.05949; SE ratio 1.190; coverage 0.9782`; `plasmode: bias +0.00115 (MC SE 0.00098); SD 0.06168; mean SE 0.05993; SE ratio 0.972; coverage 0.9457`; `held-design prediction ... = 1.182` |
+| `m1.py` | `reviews/x82/rev2/` | placebo, subset and negative-control per-trial power | quoted in 8.2 |
+| `b2ci.py` | `/tmp/claude-0/x82-review2/` (review) | the plasmode SE-ratio interval (N1) | `plasmode: SE ratio 0.9714, 95% delta interval [0.9495, 0.9938], contains 1: False` |
+| `n1_bands.py` | `/tmp/claude-0/x82-rev3/` | the equivalence bands and the default `R` (4.2.1) | quoted in 4.2.1 |
+| `study_min.py` | `/tmp/claude-0/x82-rev3/` | thresholds (8.3) and budget (8.6) | quoted in 8.3 and 8.6 |
+
+These are plan evidence. Part A turns `b1.py`, the `b2.py` prediction and `n1_bands.py` into fast
+tests.
 
 ### 8.5 Cells
 
-Part B (`refuter-calibration-point`), `n` = the primary study's `n` (2,000 where none exists):
+Point cells use `n` = 2,000 and 5-fold cross-fitting. Longitudinal cells use `n` = 1,000 and `T` =
+2, with the fold count declared explicitly (LTMLE defaults to `n_folds=10`,
+`longitudinal/estimator.py:4671`; n9). Every cell has a power cell of the same configuration (N3).
 
-| cell | method | learners | cross-fit | outcome | readings |
+| cell | follow-up | configuration | outcome | size readings | power readings |
 | --- | --- | --- | --- | --- | --- |
-| P1 to P4 | TMLE ATE | GLM | no, yes | Gaussian, binary | 3 each |
-| P5, P6 | TMLE ATE | shallow booster (`HistGradientBoosting`, depth 2, 100 iterations) | yes | Gaussian, binary | 3 each |
-| P7, P8 | C-TMLE greedy | GLM | no, yes | binary | placebo |
-| P9 | C-TMLE per-arm `oat` (admitted) | GLM | as its study | binary | 3 |
-| P10 | DR-TMLE, known mechanism | GLM | yes | binary | 3 |
-| P11, P12 | DR-TMLE, estimated `g`, non-H1 law | GLM; shallow booster | yes | binary | placebo |
-| A1 to A18 | TMLE on each further axis: ATT, ATC, multi-arm, log RR and log OR, PAR and PAF, static and dynamic regimes, known stochastic regime, MTP shift, incremental, tensor MSM, CDE, missing outcome, missing treatment, clusters, weights, strata, learned rule (placebo, frozen-rule subset), `TimeToEvent` | GLM | yes | per axis | 3 (learned rule 2) |
+| T1 | SP | TMLE ATE, GLM nuisances | Gaussian | placebo, subset, negative control | placebo, subset (×0.5, ×2), negative control |
+| T2 | SP | TMLE ATE, GLM nuisances | binary | placebo, subset, negative control | the same |
+| T3 | SP | TMLE ATE, shallow booster (`HistGradientBoosting`, depth 2, 100 iterations, resolved early stopping recorded) | binary | placebo | placebo |
+| C1 | SP | C-TMLE greedy, GLM | binary | placebo | placebo |
+| D1 | SP | DR-TMLE, known complete-data mechanism (H2), GLM | binary | placebo, subset, negative control | the same as T1 |
+| D2 | SP | DR-TMLE, estimated `g`, GLM | binary | placebo | placebo |
+| L1 | SL | LTMLE static regimens, GLM | survival | placebo, subset, negative control | the same as T1 |
+| S1 | SL | SDR, GLM | end-of-study | placebo, subset, negative control | the same as T1 |
+| I1 | SL | IPSI, GLM | end-of-study | placebo, subset, negative control | the same as T1 |
+| B1, B2, B3 | SL | g-computation, sequential IPW, parametric g-formula; GLM | end-of-study | placebo, subset, negative control | the same as T1 |
+| SN1 | SD | SNMM blips, GLM | as Part D's primary study | placebo; subset and negative control after the audit row | the same readings |
+| AI1 | SI | AdaptiveIPTW, a non-H1 law with an estimated index | binary | placebo; subset and negative control where X21 ships an interval | the same readings |
 
-That is 81 size readings. Part I adds AdaptiveIPTW cells to this study.
+That is 30 size readings in SP and SL. The DR-TMLE booster (rev 2 P12) is gone, so its reduced
+outcome learner needs no declaration (n9).
 
-Part C (`refuter-calibration-longitudinal`), `T = 2` unless stated, `n` = the primary study's `n`:
+**Scope sentence (N4).** Each registry row's sentence names the law, `n` and learner, and states
+the check's resolution. For T1: "Calibrated against gross miscalibration on the `<primary study>`
+law at `n` = 2,000 with 20 covariates, TMLE ATE, GLM nuisances, 5-fold cross-fitting. A rule with
+true size 0.15 fails this check with probability above 0.99."
 
-| cell | method | learners | cross-fit | outcome | readings |
-| --- | --- | --- | --- | --- | --- |
-| L1 to L8 | LTMLE static | GLM | no, yes | end-of-study, survival, competing, repeated | 3 each |
-| L9 to L12 | SDR | GLM | no, yes | end-of-study, repeated | 3 each |
-| L13, L14 | IPSI | GLM | as shipped | end-of-study, repeated | 3 each |
-| L15 to L17 | g-comp, IPW, parametric g-formula | GLM | as shipped | end-of-study | 3 each |
-| L18 to L23 | LTMLE dynamic, known stochastic, MTP, tensor MSM, clustered, known node mechanisms | GLM | yes | end-of-study | 3 each |
-| L24 | LTMLE long horizon (`T = 5`) | GLM | yes | end-of-study | 3 |
-| L25 | LTMLE static | shallow booster | yes | end-of-study | 3 |
+**Registry `theory` line.** "Checked against gross miscalibration only: 200 trials, pass at no
+more than 17 rejections. True size 0.05 passes with probability 0.988, 0.08 with 0.663, 0.10 with
+0.285, and 0.15 with 0.004."
 
-That is 75 size readings. Part D adds the SNMM cell (placebo and, after its audit row, subset and
-negative control).
+### 8.6 Budget
 
-### 8.6 Budget (M7)
+Per-fit seconds come from the rev 2 timing probes (`reviews/x82/rev2/probe_time.out` to
+`probe4.out`; one thread; median of 2 or 3 fits). Size cells: 42 fits per trial (original, 20
+placebo, 20 subset, 1 control), or 21 for placebo-only cells. Power cells: 20 placebo refits and
+one confounded-control fit per trial; subset power costs no fits (8.2). Output of `study_min.py`:
 
-Timing probe (scripts `probe_time.py`, `probe2.py`, `probe3.py`, `probe4.py`; one thread; median
-of 2 or 3 fits; the shipped datasets):
+```text
+size cells, 200 trials:
+  T1 TMLE GLM cross-fit, Gaussian: 0.16 CPU-h
+  T2 TMLE GLM cross-fit, binary: 0.16 CPU-h
+  T3 TMLE booster cross-fit, binary: 5.37 CPU-h
+  C1 C-TMLE greedy GLM: 1.17 CPU-h
+  D1 DR-TMLE GLM, known mechanism: 1.17 CPU-h
+  D2 DR-TMLE GLM, estimated g: 0.58 CPU-h
+  L1 LTMLE GLM survival T=2: 1.17 CPU-h
+  S1 SDR GLM: 0.93 CPU-h
+  I1 IPSI GLM: 0.93 CPU-h
+  B1 g-computation GLM: 0.23 CPU-h
+  B2 sequential IPW GLM: 0.23 CPU-h
+  B3 parametric g-formula GLM: 0.23 CPU-h
+power cells, 50 trials:
+  T1: placebo + negative control: 0.02 CPU-h
+  T2: placebo + negative control: 0.02 CPU-h
+  T3: placebo: 1.28 CPU-h
+  C1: placebo: 0.28 CPU-h
+  D1: placebo + negative control: 0.15 CPU-h
+  D2: placebo: 0.14 CPU-h
+  L1: placebo + negative control: 0.15 CPU-h
+  S1: placebo + negative control: 0.12 CPU-h
+  I1: placebo + negative control: 0.12 CPU-h
+  B1: placebo + negative control: 0.03 CPU-h
+  B2: placebo + negative control: 0.03 CPU-h
+  B3: placebo + negative control: 0.03 CPU-h
+size total 12.3, power total 2.3, all 14.7 CPU-h
+left out: LTMLE booster (10.6 s) size + power = 27.8 CPU-h
+```
 
-| fit | seconds per fit |
+| follow-up | CPU-hours |
 | --- | --- |
-| TMLE GLM, in-sample, `n` = 500 and 2,000 | 0.008, 0.010 |
-| TMLE GLM, cross-fitted, `n` = 2,000 (Gaussian; binary) | 0.051; 0.068 |
-| TMLE shallow booster, cross-fitted, `n` = 500 and 2,000 | 4.2, 4.6 |
-| C-TMLE greedy GLM, `n` = 2,000, in-sample and cross-fitted | 0.81, 1.04 |
-| DR-TMLE GLM, `n` = 2,000, in-sample and cross-fitted | 0.074, 0.50 |
-| LTMLE GLM, `n` = 1,000, end-of-study in-sample, cross-fitted, survival | 0.21, 0.23, 0.24 |
-| SDR, IPSI, g-comp GLM, `n` = 1,000 | 0.38, 0.39, 0.024 |
-| LTMLE shallow booster, cross-fitted, `n` = 1,000 | 10.6 |
-| LTMLE default library, `n` = 1,000 (recorded, `tests/canonical/sequential_baselines_study/README.md:35`) | about 920 CPU-seconds |
+| SP (T1 to T3, C1, D1, D2) | 10.5 |
+| SL (L1, S1, I1, B1 to B3) | 4.2 |
+| SD, SI | probed in their declarations; one GLM-rate cell costs under 1.5 |
+| SG, SH | probed in their declarations; one 200-trial coverage cell at the TMLE GLM rate costs about 14 CPU-seconds |
+| total | about 15 |
 
-The DR-TMLE booster fit (P12) is not probed; the budget takes 5.0 s, the TMLE booster time plus
-the DR-TMLE reduced-regression overhead. Part B's declaration probes it.
-
-Budget at 42 fits per trial (21 for placebo-only cells), from `m7.py`:
-
-| block | CPU-hours |
-| --- | --- |
-| B: P1 to P4 | 18 |
-| B: P5, P6 (booster) | 601 |
-| B: P7 to P12 | 342 |
-| B: A1 to A18 (0.3 s per fit assumed) | 353 |
-| B: power and reporting cells | 140 |
-| C: L1 to L8 | 257 |
-| C: L9 to L14 | 308 |
-| C: L15 to L17 | 19 |
-| C: L18 to L24 (0.8 s per fit assumed) | 359 |
-| C: L25 (booster) | 680 |
-| C and D: SNMM, power and reporting cells | 172 |
-| total | about 3,250, which is about 34 days on one 4-vCPU VM |
-
-The runs go to Sonnet runner threads (cloud, Python only), in chunked checkpoints, per Eric's
-study-runner rule. Parallel runner VMs divide the wall time (Q6). Part G and Part H coverage
-studies are budgeted in their own declarations.
+The rates assume 0.5 s per LTMLE fit, above the probed 0.23 to 0.24 s. The point cells pad the
+covariates to 20, so each declaration re-probes its per-fit time. If a follow-up's estimate
+exceeds twice its line here, the runner thread reports to the orchestrator before it runs. One
+Sonnet runner thread on one 4-vCPU VM with 4 worker processes runs the whole budget in about 4
+hours of wall time (Q6).
 
 ### 8.7 Calibrations excluded on cost
 
-| configuration | cost of one size cell | consequence |
+| configuration | cost of one placebo-only size cell | consequence |
 | --- | --- | --- |
-| the default learner library, point (30 to 120 s per fit) | 1,960 to 7,840 CPU-hours | placebo, subset and negative control stay descriptive on default-library fits; the generated-outcome and plasmode readings run (Q5) |
-| the default learner library, longitudinal (about 920 s per fit) | about 60,107 CPU-hours | same |
+| the default learner library, point (30 to 120 s per fit) | 200 × 21 × 30 to 120 s = 35 to 140 CPU-hours | placebo, subset and negative control stay descriptive on default-library fits. The generated-outcome and plasmode readings run, at the user's cost of `R = 400` refits (Q5) |
+| the default learner library, longitudinal (about 920 s per fit, `tests/canonical/sequential_baselines_study/README.md:35`) | about 1,073 CPU-hours | same |
 | fits whose inference is the full-refit bootstrap (X39 BCa, `full_refit_bootstrap`) | one fit is about 500 refits, so one trial is about 21,000 refits | placebo and subset stay descriptive on those fits |
-| `ParametricGFormula` above a declared Monte Carlo size | decided in Part C's declaration from a timing probe | calibrate at a declared Monte Carlo size and state it in the scope |
+| `ParametricGFormula` above a declared Monte Carlo size | decided in SL's declaration from a timing probe | calibrate at a declared Monte Carlo size and state it in the scope |
+
+### 8.8 What the short design gives up
+
+| given up | consequence | how to get it back |
+| --- | --- | --- |
+| scope beyond the cell | each verdict covers only its cell's law, `n` bounds, learner and data-shape bounds (4.1). The scope sentence says so | a requested cell |
+| the axis cells (rev 2 A1 to A18, L18 to L24): ATT, ATC, multi-arm, ratios, PAR, PAF, regimes, stochastic, MTP, incremental, non-placebo MSM readings, CDE, missing outcome or treatment, clusters, weights, strata, learned-rule subset, `TimeToEvent`, LTMLE dynamic, stochastic, MTP, clustered, known node mechanisms, `T = 5` | those rules stay descriptive | one requested cell costs one 200-trial size cell and one power cell: under 1 CPU-hour at GLM rates |
+| learner cells: the LTMLE booster (27.8 CPU-hours), a DR-TMLE booster, C-TMLE per-arm `oat` | booster LTMLE, booster DR-TMLE and per-arm `oat` fits stay descriptive | a requested cell (Q8 for the LTMLE booster) |
+| size resolution | a rule with true size 0.08 passes with probability 0.66, and one with true size 0.10 with probability 0.28. Only a rule with true size near 0.15 or above fails almost surely (0.996). The registry `theory` line states these numbers (8.5) | a larger cell for a rule that a user relies on |
+| power resolution | a rule with per-trial power 0.80 passes with probability 0.81, and one with 0.70 with probability 0.22 | as above |
+| no study-wide error bound | 30 size readings with true size 0.05 all pass with probability 0.9879^30 = 0.694. So about one run in three sends a correct rule to diagnosis. That costs a diagnosis, not a wrong verdict: the red rule stays descriptive | none in this design. The red-cell rule forbids a rerun that buys a pass. A later revision may declare a larger cell before it runs |
+| booster-specific defect power | T3 measures placebo power on the booster cell only. Subset and negative-control verdicts are not licensed for the booster | a requested cell |
 
 ## 9. Exclusions (calculation unknown)
 
@@ -1023,18 +1316,24 @@ studies are budgeted in their own declarations.
 ## 12. Questions for Eric
 
 Answered 2026-10-21 23:42Z: "this blocks beta and should be prioritized; agree with all the calls
-you made". Q5 and Q6 are new in rev 2. Each default lets work start.
+you made". Scale-down 2026-10-22 00:26Z: "dont gate this work behind studies [...] design short
+studies that check whats necessary only". Q5 and Q6 are settled by the scale-down. Q7 and Q8 are
+new in rev 3. Each has a default that lets work start, and no part waits on either.
 
 | id | question | answer or default |
 | --- | --- | --- |
-| Q1 | Does this row block the beta? | answered: the whole row blocks the beta and is prioritized |
-| Q2 | Do today's refute verdicts go descriptive now? | answered: yes, in Part A; verdicts return per configuration as Part B and C studies pass |
+| Q1 | Does this row block the beta? | answered: the whole row blocks the beta and is prioritized. The short-study follow-ups are part of the row; a red cell does not block the beta (7.3) |
+| Q2 | Do today's refute verdicts go descriptive now? | answered: yes, in Part A. Verdicts return per configuration as each short-study follow-up lands |
 | Q3 | Which instruments beyond DoWhy? | answered: add Γ bounds (H), pre-treatment negative controls (C), plasmode (E); exclude the graph refuter and Rosenbaum bounds; OverRule after beta |
 | Q4 | Fold the known-calculation parts of X9, X11 (o), X47, X48, X49, X50 (e), X51 (f), X65, X67, X74 (a) into X82? | answered: yes. Rev 2 adds X66 under the same rule |
-| Q5 | Default-library fits get no placebo, subset or negative-control verdict, because one calibration cell costs 1,960 to 60,107 CPU-hours (8.7). Accept? | default: accept. Those fits get the descriptive statistics, and the exact generated-outcome and plasmode readings, which need no calibration |
-| Q6 | The calibration budget is about 3,250 CPU-hours, about 34 days on one 4-vCPU VM. How many runner VMs in parallel? | default: four runner threads, about 9 days of wall time, Part B and Part C split across them |
+| Q5 | Do default-library fits get placebo, subset or negative-control verdicts? | settled by the scale-down: no. One placebo-only cell costs 35 to 140 CPU-hours (point) or about 1,073 (longitudinal), so no cheap cell exists (8.7). Those fits get the descriptive statistics, and the generated-outcome and plasmode readings, which need no study |
+| Q6 | How many runner VMs? | moot: the short studies cost about 15 CPU-hours. One runner thread on one 4-vCPU VM runs them in about 4 hours of wall time (8.6) |
+| Q7 | The generated-outcome and plasmode readings need `R = 400` refits for a verdict (today's default is 100). Accept the larger default? | default: accept. `R = 400` is the smallest value at which a calibrated fit passes with probability at least 0.90 (0.931; 4.2.1). A user may pass a smaller `R` and get the readings at L1. A default-library point fit then costs 3.3 to 13 hours per report |
+| Q8 | Add the LTMLE booster cell (27.8 CPU-hours, about 1.9 times the rest)? | default: no. Booster LTMLE fits stay descriptive until a user needs the verdict (8.8) |
 
-## 13. Open questions for the plan review (answered by the review; adopted)
+## 13. Open questions for the plan review
+
+### 13.1 Answered by the rev 1 and rev 2 reviews (adopted)
 
 1. **`zbar` or the coverage share?** Neither. The placebo reads the SE-free t on the draws
    (5.1.3); the scale ratio prints beside it as a descriptive check.
@@ -1043,8 +1342,25 @@ you made". Q5 and Q6 are new in rev 2. Each default lets work start.
 3. **`R = 20`?** Yes. At `R = 5` the placebo detects only a bias of 1.25 SE (80% power) against
    0.63 SE at `R = 20`, and the subset power against a halved SE falls from 0.984 to 0.596.
 4. **Pre-treatment control.** The adjustment exclusion is not enough. The residual-variance floor
-   and the in-adjustment-set refusal are added (5.7, m6).
+   and the in-adjustment-set refusal are added (5.7.1, m6). The declaration adds "the control does
+   not affect treatment given `W`" (n8).
 5. **DR-TMLE and C-TMLE OVB.** Include the point bound as descriptive, naming both assumptions. No
    limit claim (5.10, 5.13).
 6. **MSM placebo with modifiers.** The refusal is replaced: exact zero for tensor designs with
    product weights; the computed projection null elsewhere, without a verdict (5.1.4).
+7. **An exact-null rule for the generated-outcome readings?** No. Equivalence bands with `R` sized
+   for a 0.90 pass (4.2.1, N1).
+8. **Bonferroni-sized cells?** No. Short cells that detect gross miscalibration, with no
+   multiplicity correction (8, Eric's scale-down).
+9. **Power per family group?** No. One power cell per size-cell configuration (8.5, N3).
+
+### 13.2 For the rev 3 review
+
+1. **Bands.** Are `|bias| ≤ 0.20 SD`, SE ratio `[0.85, 1.15]` and coverage `[0.88, 0.99]` the
+   right tolerances for "gross miscalibration"? A tighter SE-ratio band of `[0.88, 1.12]` needs
+   `R ≈ 500` for the same 0.90 joint pass (`n1_bands.py` with `DELTA_S = 0.12` and 8,000
+   replicates: joint 0.920 at `R = 500`).
+2. **Padded laws.** Is padding each point law to 20 covariates the right way to widen the
+   covariate-count bound, given that the cell then differs from the primary-study law?
+3. **Subset power by rescaling.** Is applying the SE mutation to the recorded `rho` an acceptable
+   mutation control, given that it is arithmetically exact but runs no mutated source?
