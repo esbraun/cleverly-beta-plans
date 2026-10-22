@@ -139,7 +139,7 @@ holds. The rev 2 table below stays as history; its M1 and M7 rows are superseded
 | n7 | the placebo `t` is undefined at `sd_r d_r = 0` | defined with a named floor, plus a witness | 5.1.3, 4.3 |
 | n8 | the pre-treatment control may affect treatment | the declaration adds "the control does not affect treatment given `W`" | 5.7 |
 | n9 | probe gaps | P12 is gone. A DR-TMLE booster is not calibrated. `TimeToEvent` (0.815 s) has no cell. The LTMLE cell declares its folds | 8.5 |
-| n10 | Markov kernel gaps | the rank-matched donor is stated as a resampled trajectory. Vector and mixed treatment nodes are refused with a reason. The "unrecorded node" case is deleted | 5.1.2 |
+| n10 | Markov kernel gaps | the value-matched donor is stated as a resampled trajectory. Vector and mixed treatment nodes are refused with a reason. The "unrecorded node" case is deleted | 5.1.2 |
 | z1 | recoded exit node | the generated `Y'_{t_e}` is drawn, and censoring starts at `t_e + 1` | 5.5.2 |
 | z2 | the family pass multiplied dependent readings | moot: no family product. The joint N1 pass is simulated, not multiplied | 4.2 |
 | z3 | script location | rev 2 scripts are in `reviews/x82/rev2/`; rev 3 scripts are in `/tmp/claude-0/x82-rev3/` and go to `reviews/x82/rev3/` in this revision's commit | 8.3, 8.4 |
@@ -559,7 +559,7 @@ depend on the event process and loses the null. Rev 2 uses a drawn trajectory.
    at-risk rows that record both. Binary and categorical treatments use empirical frequencies.
    A continuous dose uses i.i.d. draws from the at-risk empirical marginal at node 1, and for
    later nodes the observed node-`t` dose of the at-risk unit whose node-`(t-1)` dose is nearest
-   in rank (a rank-matched donor). While the donor is at risk, the donor is the unit whose own
+   in value, the lower one when two neighbours tie (a value-matched donor; C1 code, PR #391). While the donor is at risk, the donor is the unit whose own
    dose matches, so the draw is in effect a resampled observed dose trajectory. The donor is
    chosen without reading the receiving unit's non-treatment variables, so the proof below holds
    (n10).
