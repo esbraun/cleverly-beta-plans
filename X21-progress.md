@@ -226,3 +226,38 @@ files plus `test_estimator_contract`, `test_capability_row_predicates`, `test_in
 - n1: left for E2. n2: left. Skipping the treatment fit for a complete-data `ey_obs` alone made `retarget` from that fit fail
   (`UnfittedPropensity`), and the case (k) retarget needs the mechanism; the code comment says why.
 - Another agent's untracked `tests/studies/adaptive_iptw_laws.py` was left alone and not committed.
+
+## 2026-10-22 — stage 3: docs and roadmap (E1-E3, commit 8650f929, pushed)
+
+Checks: `python -m tests.prose` (5 findings fixed by splitting paragraphs; `--update` left `tests/prose-report.md`
+unchanged, 9 findings, 0 undecided); `nox -s docs` (`sphinx-build -W`) first failed with one warning, the new page
+missing from the toctree; after adding `adaptive-iptw` to `technical-reference/index.md` it passes with no warning
+(no offline-intersphinx warning appeared this time); `ruff format .`, `ruff check .`, `mypy` clean; with -n 2:
+`test_documentation_{runtime,examples,links,prose,api}`, `test_inference_status_registry`, `test_estimated_weight_status`,
+`test_refusal_codes`, `test_refusals`, `test_cluster_status` and the weight tests (3701 + 3147 passed).
+
+Written: `docs/technical-reference/adaptive-iptw.md` (what it solves with a runnable example, estimator and key
+kinds, contract, S1-S11 table, inherited conditions, "When an interval is reported" with the four-step derivation,
+the H1/H2 table, per-fit status, the "fits those keys on their own" sentence, the three WP302 defects, the
+working-paper-only sentence, result surface, D1-D8, validation); `inference.md` (X36 anchor, link to the page, sibling
+rows for `estimated_weight_plugin`, `few_cluster_plugin`, `no_cluster_variance_plugin`); `scope-and-refusals.md`
+("AdaptiveIPTW refusals", with codes, plus the operation refusals); `natural-extension-verdicts.md` (parts (ag)-(ao)
+cover S1-S11, S3 x S5, S9/S11 x S3, S9 x S5, S10 x S5, S10 x S2, S11 x S5 and the one-step form; each says "point
+estimate everywhere, interval under H2" or "no interval"; count 32 -> 41); `evidence.md`, `index.md` (matrix row,
+toctree), `references.md` (new section with the plan's locators, drtmle permalinks at `538a3a2`; unread notes on both
+van der Laan (2014) entries); `methods-learners.md` (method paragraph and a run fence); `capabilities.md`;
+`data/weighting.py` (docstring and report text now say the `estimated_weight_plugin` interval is shown and name
+AdaptiveIPTW); `tests/unit/test_documentation_runtime.py` (PRELUDES entry for the new page).
+Roadmap: BP row and X21 section removed (no other `#x21-adaptive-propensity-iptw` reference existed); F21 gets the shared
+term [B] / points-only / X53 (c) sentence and the triage question; X36 retitled "Projected variance for AdaptiveIPTW with
+a declared parametric mechanism" (plan n1) with the projected-variance content and a part (b) for `PARAMETER_STATUSES`; X81
+parts carry their base result; F5 and X55 (d) were done in the review round. Q26 owner parts X61 (d), X55 (d), X67 (f),
+X81 already existed from stage 1.
+
+Decisions: (1) No `validation-grid.md` row and no method-evidence page: `test_method_evidence.py` requires one grid row per
+registered study and one study per row, so a row without a study fails; the matrix and `evidence.md` rows say "Python
+property evidence, registered study pending". The study agent adds the grid row and the page. (2) The new page claims no
+mutation count (the mutation records live outside the repo). (3) The F5 heading is not widened (many anchors); the F5 row
+and a sentence carry the AdaptiveIPTW controlled-direct-effect claim. (4) `AdaptiveIPTWMethod` docstring example and the
+`study.py` doctest were done in stage 1 and still pass; the example does not fit data, since a fit costs too much for a
+fast doctest and the page example carries the fit.
