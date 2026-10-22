@@ -261,3 +261,19 @@ mutation count (the mutation records live outside the repo). (3) The F5 heading 
 and a sentence carry the AdaptiveIPTW controlled-direct-effect claim. (4) `AdaptiveIPTWMethod` docstring example and the
 `study.py` doctest were done in stage 1 and still pass; the example does not fit data, since a fit costs too much for a
 fast doctest and the page example carries the fit.
+
+## 2026-10-22 D1 and D2 (Sonnet subagent)
+
+Commits on `claude/project-thread-alognj`: 4dd212ab (study package, design test, descriptions, test_method_evidence classification, driver, README) and a2516393 (property-differential subject and ten clause bindings).
+
+Design test (`tests/unit/test_adaptive_iptw_study_design.py`, 39 tests, all pass). Constants it fixes: R_CAL 2,000 (P(pass) 0.935; 1,800 gives 0.894), R_BIAS 400, R_LADDER 1,000, R_VL 1,200 (spread excludes 1 with 0.961; finite ratio 1.0885), R_RAISED = {m_rate 600, p_rate 600, rm 800}. Sizes verified: N_PD 2,000, N_P 3,000, ladder 500/1,500/4,500, N_M 2,000, N_CN 2,000, N_RM 3,000, N_MA 2,000, N_MA_CF 7,000, N_VL 2,000, N_CL 200, N_C 2,000, N_WT 2,000, N_ST 3,000.
+Items that failed at planning values: (1) rm_d displacement 1.11 SD gave P 0.893 at R 400, so the rm scene runs R 800 (0.961); (2) P `rate` b up to 0.126 at n 500 and 0.086 at n 3,000, so p_rate R 600 and ladder R 1,000; (3) law M `rate` ey[low] b -0.198 and ate[low vs high] b -0.196 pass at no R up to 1,600, so both are routed to reporting (`DESIGN_ROUTED`); (4) item 3 as written fails on the Gaussian tail of the quadrature grid (law M min g 0.0021), so the test bounds the expected clipped rows over a whole run (below 1e-3) instead of the grid minimum.
+N_MA_CF: 6,500 clears the bare 1.05 threshold (ratio 1.061 at 4 x 1,000 draws), 7,000 clears it with the 0.03 seed margin (1.096). The plan's 7,000 is kept.
+Roles: all rows follow the item 2 rule; controls: P wrong (3), VL1 level-set breaking (b -0.697), the seven untargeted necessity arms. No role override.
+Necessity rows (displacement, P at declared R): p_ey0 5.31, p_ey1 2.80, p_ate 6.04 (R 600), pd_d 2.12, pd_s 2.45, cn_ey_obs 3.31 (R 400), rm_d 1.11 (R 800, 0.961). All P >= 0.96.
+
+D2 smoke (R = 20 per cell, Python only, 1 process, OMP threads 1): 2,440 property rows, 123 summary cells equal to `STUDY.property_cells`, no failure records, 660 fits in 303 CPU-s. Projection of the full Python run from the declared counts: 3.81 CPU-h property phase + 0.20 primary = 4.0 CPU-h (28,600 fit calls). Largest: wt_known 0.58, st_known 0.50, pd_known four fits 0.91, p_flexible 0.20. Per-cell file: `/home/user/cleverly-beta-plans/X21-d2-smoke-breakdown.csv`.
+
+Checks run: ruff format and ruff check over the tree (clean); mypy (141 files, no issues); design test; test_study_provenance, test_canonical_runner_parity, test_oracle_independence, test_property_loops, test_study_drivers, test_python_phase_failures, test_replication, test_harness_failures, test_canonical_line_endings (1,578 passed, 3 skipped); test_method_evidence selected by -k (517 passed) and TestPropertyDifferential; tests/canonical/property_differential.py -k adaptive_iptw (75 passed). The whole test_method_evidence.py was started and stopped at 49% (no failure) because it ran about 10 minutes per percent.
+
+Deviations: a primary phase (known_arms on PD at R_CAL) that the plan budget does not list; about 14,000 known-g fits instead of 10,000 (the one-step cells need their own fits); simultaneous band over five names (ey0, ey1, ate, rr, or); per-scene R in place of one R_BIAS; law M and the finite laws use the unprojected SD; necessity variance bound assumes independent arms; the `flexible` learner has no computable b; the family-wise all-green probability over about 100 verdict rows is low. Open: R files and the pairing study, the docs page, registration, the declaration commit (D3) and the full run (D4).
