@@ -70,7 +70,23 @@ on the registered law. The registered `canonical-drtmle` one-wrong truth cells a
 attributed to the linear-remainder flaw (RM18); this probe shows that most of their bias at
 n = 2,000 is the fold leak instead. The fix must be re-read against those cells.
 
-Scenario `outcome_correct`: running; added in rev 1.1.
+### 2.2 Results, scenario `outcome_correct` (outcome model right, mechanism wrong)
+
+| construction | ate bias | ey0 bias | ey1 bias | ate SE ratio | ate coverage | s per fit |
+| --- | --- | --- | --- | --- | --- | --- |
+| in sample | -0.012 | +0.012 | -0.004 | 1.044 | 0.948 | 0.4 |
+| nested | +0.028 | -0.010 | +0.026 | 1.034 | 0.955 | 3.4 |
+| pooled | +0.116 | -0.060 | +0.093 | 1.027 | 0.950 | 2.0 |
+
+| paired difference | ate | ey0 | ey1 |
+| --- | --- | --- | --- |
+| pooled - in sample | +0.129 ± 0.011 | -0.072 ± 0.010 | +0.096 ± 0.011 |
+| nested - in sample | +0.040 ± 0.011 | -0.022 ± 0.010 | +0.030 ± 0.011 |
+| pooled - nested | +0.089 ± 0.010 | -0.050 ± 0.008 | +0.067 ± 0.009 |
+
+The same split: C1 about two thirds, C2 (nested residual, 3.8 MC errors on ate) about one third.
+The offset is smaller with the correct outcome model, as expected: `qr`'s target is then a
+residual near zero. Coverage is not moved at this n.
 
 ## 3. The fix: a fold-wise construction
 
