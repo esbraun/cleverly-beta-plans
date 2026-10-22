@@ -1,4 +1,4 @@
-# X82 part I plan: every applicable instrument for AdaptiveIPTW (rev 1)
+# X82 part I plan: every applicable instrument for AdaptiveIPTW (rev 2)
 
 - Row: X82 part I (TRACKER row 31; `X82-plan.md` rev 5, sections 6 and 7.1 row I). X21 merged as
   cleverly-tmle #395, so the row is unblocked. Base: cleverly-tmle main d3b76a06 (after #397,
@@ -8,6 +8,9 @@
 - Reviews: the X82 planning thread (Opus medium) reviews this plan and the implementation.
 - Follow-up: SI (`X82-plan.md` 7.2, cell AI1) adds the registry rows after this part merges. Until
   then every study-backed AdaptiveIPTW reading prints descriptively.
+- Rev 2 records the review (`X82I-plan-review.md`, APPROVE): R1 (the zero mean needs unit
+  weights), Q1 (CTMLE strategy in `method`), the nits, and two changes the implementation forced
+  (the witness sizes and the cross-fitted placebo witness, 2.1).
 
 ## 1. What the matrix asks for
 
@@ -50,8 +53,10 @@ then constant, so `g*` is constant, and the score equation `P_n[w H (I - g*)] = 
 `psi_a = P_n[w I Y] / P_n[w I]`,
 
 the weighted arm mean of the permuted data. The ATE is the difference of weighted arm means.
-Over all permutations of the recorded treatment, its mean is exactly 0 (each unit lands in arm
-`a` with probability `n_a / n`). This holds whatever the bounds, as long as `g_bounds` does not
+With unit weights, over all permutations of the recorded treatment, its mean is exactly 0 (each
+unit lands in arm `a` with probability `n_a / n`). With general weights a weighted arm mean is a
+ratio, so its permutation mean is not exactly the overall weighted mean (R1). On weighted fits
+the tests assert only the per-refit identity. This holds whatever the bounds, as long as `g_bounds` does not
 bind at `pi_a`. A bound that binds clips `g` and `g*` to a constant again, so the same closed
 form holds after the tilt.
 
@@ -61,11 +66,19 @@ and the form also equals the weighted arm mean whenever `pi_a` equals the realiz
 which a permutation preserves. A learner that is not intercept-equivalent on a constant regressor
 breaks this, and the witness names that condition.
 
-**Witness (exact enumeration).** `n = 8`, 3 treated, a fixed `(W, Y)`, a declared known
-mechanism. The package's placebo construction applied to each of the `C(8, 3) = 56` distinct
-assignments, through `AdaptiveIPTW.refit`, gives an ATE whose mean over the 56 is 0 to `1e-12`.
-Each refit equals the difference of arm means to `1e-12`, in both forms, with and without
-cross-fitting.
+**Witness (exact enumeration).** `n = 10` (the `CausalData` floor), 5 treated, unit weights, a
+fixed `(W, Y)`, a declared known mechanism. The package's placebo construction applied to each of
+the `C(10, 5) = 252` distinct assignments, through `AdaptiveIPTW.refit`, gives an in-sample ATE
+whose mean over the 252 is 0 to `1e-12`. Each in-sample refit equals the difference of arm means
+to `1e-12`, in both forms. A weighted fit asserts the per-refit identity only (R1).
+
+**Cross-fitted placebo (rev 2).** Cross-fitted, the reduced regression is fitted per fold, so
+`c_a` varies by fold and the arm-mean identity does not hold. With 5 of 10 treated, the shares
+are `1/2`, and swapping the two labels maps each assignment to its complement. The construction
+is then antisymmetric: the refit on the swapped assignment is the negated ATE, to `1e-12`. The
+test checks this on 20 assignment pairs. Antisymmetry gives a zero enumeration mean, so the
+cross-fitted claim is still exact, through a different identity. The stale-row mutation runs in
+sample only.
 
 **Mutation controls.**
 
@@ -107,6 +120,9 @@ The draws are i.i.d. given the held design (or from the plasmode law), so the bi
 exact for any estimator. It reaches L2 at `R >= 400` through the shipped exact rows. The SE-ratio
 and coverage rows are scoped to `influence_curve`. On a known-mechanism fit the held design and
 the plasmode keep the declared mechanism on every draw, so the refits stay `influence_curve`.
+They also keep the fit's `form` and cross-fitting. The measurement-error bootstrap holds the
+declared mechanism too. The random-common-cause exact 0 of 2.3 needs complete data: with a
+missing outcome the missingness learner reads the noise column.
 
 ## 3. Changes in `refute`
 
@@ -171,6 +187,7 @@ the default library (`iptw.py` class docstring). The form changes the estimator.
 | axis | AdaptiveIPTW value |
 | --- | --- |
 | `method` | `"AdaptiveIPTW"` for `form="targeted"`, `"AdaptiveIPTW[one_step]"` for `form="one_step"` |
+| `method`, CTMLE (Q1) | `"CTMLE[<strategy>]"`, and `"CTMLE[oat:<oat_design>]"` for `strategy="oat"` |
 | `learners` | the reduced-regression learner, then the treatment learner unless known, then the missingness learner when an outcome is missing |
 
 Witness: two fits that differ only in `reduced_outcome_learner` have different fingerprints, and
@@ -182,6 +199,11 @@ Question for the review (Q1): `CTMLE` strategies have the same gap. `method` rea
 `type(estimator).__name__`, so a greedy-only row (SP cell C1) would cover a per-arm `oat` fit.
 This part does not change CTMLE, because SP's run in flight records `method` in `cells.csv`. The
 fix belongs before SP registers C1's row. Should Part I fix it, or SP?
+
+**Answer (review Q1): Part I.** `validation._interpretation.method_axis` encodes the strategy as
+in the table above. SP's `cells.csv` records the class name, so SP's registry row for C1 states
+`methods=("CTMLE[greedy]",)` when it registers. Test: a `CTMLE[greedy]` row does not cover a
+`CTMLE[oat:per_arm]` fit.
 
 ## 4. Simulated common cause
 
@@ -259,6 +281,10 @@ test that reads SE ratio on an `oat` fit (3.4).
 | `technical-reference/hard-stop-review.md`, `scope-and-refusals.md` | any row that names the lifted refusals |
 
 Prose ledger, `nox -s docs`, the fast suite, ruff and mypy before handoff.
+
+Part F (F3) will replace the binary estimator class set in
+`_refuse_binary_estimator` with a `simulated_confounding_replay` attribute. Part I adds
+`AdaptiveIPTW` to the class set. The review asked to tell part F, and the PR body does.
 
 ## 9. Order and size
 
