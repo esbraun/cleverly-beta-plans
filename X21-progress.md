@@ -179,8 +179,8 @@ All 21 killed; all sources restored with matching hashes.
 
 ### Decisions and deviations
 
-- W12: psi_1 > 1 is not constructible at convergence; the test uses the psi_0 = 0 variant.
-- Per-key solver epsilon differs from the armwise wrapper by 1 ulp (memory layout); the pin uses 1e-15 abs, not bit equality.
+- W12: psi_1 > 1 was not found at convergence (corrected 2026-10-22; the first note said "not constructible"); the test uses the psi_0 = 0 variant plus a hand-set upper-side case.
+- Per-key solver epsilon differs from the armwise wrapper by 1 ulp (memory layout); the pin keeps `propensity` and the strided-layout `epsilon` bit-identical and pins the contiguous `epsilon` at rel=1e-14 (corrected 2026-10-22; the first note said 1e-15 abs).
 - W18(g) known g with `treatment_covariates` is refused by the data layer first; asserted there.
 - Support rows deferred: a row needs a registered evidence slug, so every estimate takes the `experimental` label
   with the "no registered study" reason. The plumbing (key engine, `form` option, allowlist) is tested.
@@ -195,3 +195,34 @@ All 21 killed; all sources restored with matching hashes.
 
 Full fast suite on the three commits not rerun after the four fixes; C2/W9 R fixtures; registered studies D1+;
 docs pages E1-E3; support rows.
+
+## 2026-10-22 — review 1 remediation (commit 8bce9254, pushed)
+
+Review `X21-impl-review-1.md` (1 blocker, 2 majors, 4 minors, 2 nits). M2 (full fast suite) is the coordinator's.
+Checks: `ruff format .` and `ruff check .` clean, `mypy` no issues (141 files); tests run with -n 2: 8 adaptive
+files plus `test_estimator_contract`, `test_capability_row_predicates`, `test_inference_status_registry`,
+`test_omitted_variable_refusals`, `test_capability_row_sweep`, `test_variable_importance*` (1663 passed), and
+`test_documentation_links/prose`, `test_assessment_contract`, `test_refusal_codes`, `test_refusals_before_the_nuisance_fit`,
+`test_summary_and_message_accuracy` (all passed). `python -m tests.prose --update` left the ledger unchanged.
+
+- B1: `_inference_status(data, estimands=None)` reads the names a call reports; `_retarget_detailed` passes `requested`,
+  `_closed_form_only` is a static function of `(data, names)`. Hunt: the same pattern sat in `_apply_range_rule`
+  (`self.estimands is None or "all"`), so a `retarget` to `rr` on a default-constructed estimator dropped with a warning.
+  It now drops only when the call reports exactly the default names (`_resolved_names`), and raises otherwise.
+  `variable_importance.py:290` reads the template's own list for the same fit it then runs: consistent, unchanged.
+  W18 (k): `["ey_obs"]` estimator, `retarget(["ey1","ate"])` withholds with `std_error`/`ci`/`pvalue` raising;
+  the reverse call keeps the closed form. M22 (restore `self._inference_status(data)` in `_retarget_detailed`): killed by (k) alone.
+- M1: W4 (b) now runs on the W1b GLM sample against a test-side IRLS one-step (1e-7). Floor: |one-step - targeted
+  value at g*| > 1e-4 (measured gap 1.4e-3), and |one-step - naive| > 1e-3. Narrow M6 (one-step branch of
+  `_owner_values` reads the targeted terms): killed by the new test (`0.55358 == 0.55495 +- 1e-7`) and by the
+  W1b irls test, both against test-side values.
+- m1: W12 upper side with hand-set means (`or` 1.2, `rr` -0.1; a converged sample sits at `1 +- 1e-12`, so a sample
+  would decide the test by rounding). M23 (drop `psi < 1.0`): killed. Decision: keep the drop-with-warning for the default
+  list and `"all"` (neither names a target; an error on a default fit with one event-free arm would hide the arm means),
+  record as plan deviation from 2.3 step 6, tested (names removed, kept estimates equal the explicit fit, warning text).
+  M24 (drop condition ignores the call's names): killed by the new retarget test.
+- m2: row added to F5 table (heading kept, many anchors); m3: X55 row (d) merged into the table with four cells (the base
+  cell says no read source derives it); m4: `settings_refusal` refuses non-default `intermediate_learner` with R4, tested.
+- n1: left for E2. n2: left. Skipping the treatment fit for a complete-data `ey_obs` alone made `retarget` from that fit fail
+  (`UnfittedPropensity`), and the case (k) retarget needs the mechanism; the code comment says why.
+- Another agent's untracked `tests/studies/adaptive_iptw_laws.py` was left alone and not committed.
