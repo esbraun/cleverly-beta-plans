@@ -1,0 +1,4 @@
+HT known g: exact SD over all C(14,10) subsets=0.496799; SE*sqrt((1/f-1)n/(n-1))=0.496799; SE*sqrt(1/f-1)=0.478728; shipped SE*sqrt(1/f)=0.895618
+DiM: exact SD over all C(14,10) subsets=0.490143; SE*sqrt((1/f-1)n/(n-1))=0.435779; SE*sqrt(1/f-1)=0.419928; shipped SE*sqrt(1/f)=0.785613
+DiM n=2000 f=0.7 R=20: mean (R-1)rho^2=18.958 (chi2 mean 19); var=37.45 (chi2 var 38); two-sided 5% rejection=0.0485
+shipped rule rejection rate (spread>3*SE*sqrt(1/f)) = 0.0000; shipped rule with halved SE (rho_old>1.5) = 0.0000

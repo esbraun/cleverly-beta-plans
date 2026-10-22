@@ -1,0 +1,8 @@
+N=2000: kmax=110, P(pass|size .05)=0.8589, P(pass|size .055)=0.5253
+N=2500: kmax=142, P(pass|size .05)=0.9436, P(pass|size .055)=0.6733
+N=3000: kmax=174, P(pass|size .05)=0.9780, P(pass|size .055)=0.7781
+N=3500: kmax=206, P(pass|size .05)=0.9916, P(pass|size .055)=0.8502
+N=4000: kmax=238, P(pass|size .05)=0.9968, P(pass|size .055)=0.8992
+N=5000: kmax=303, P(pass|size .05)=0.9996, P(pass|size .055)=0.9599
+placebo original-column mutation: power 0.85 needs |psi|/SE >= 1.47 (approx, one tail)
+placebo original-column mutation: power 0.9 needs |psi|/SE >= 1.72 (approx, one tail)

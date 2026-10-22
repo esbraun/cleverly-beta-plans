@@ -1,0 +1,7 @@
+collaborative_tmle GLM cf=False n=2000: median 0.812 s
+collaborative_tmle GLM cf=True n=2000: median 1.036 s
+drtmle GLM cf=False n=2000: median 0.074 s
+drtmle GLM cf=True n=2000: median 0.501 s
+gcomp GLM n=1000: median 0.024 s
+ipw GLM n=1000 ERROR CapabilityError SequentialIPW fits no outcome regression, so outcome_learner= has nothing to fit. The estimate reads the treatment and censoring mechanisms only.
+ipsi GLM n=1000: median 0.387 s
