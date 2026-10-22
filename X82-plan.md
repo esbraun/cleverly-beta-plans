@@ -1145,6 +1145,8 @@ Rev 2's Part B held only a study. It is now the follow-up SP.
 | PR | study | after | cells (8.5) | registry rows it adds |
 | --- | --- | --- | --- | --- |
 | SP | `refuter-calibration-point` | A merged | T1, T2, T3, C1, D1, D2 | point placebo, subset and negative control within each cell's scope; the future-treatment exposure through T1 and T2 |
+
+SP note (2026-10-22, cleverly-tmle #431): the declared SP study ran no future-treatment reading, so the point future-treatment exposure stays descriptive. A later study must add it.
 | SL | `refuter-calibration-longitudinal` | C merged | L1, S1, I1, B1, B2, B3 | longitudinal placebo, subset and negative control within each cell's scope |
 | SD | one SNMM cell in `refuter-calibration-longitudinal` | D merged | SN1 (placebo; subset and negative control after the audit row) | SNMM rows |
 | SI | one AdaptiveIPTW cell in `refuter-calibration-point` | I merged | AI1 (placebo; subset and negative control where X21 ships an interval) | AdaptiveIPTW rows |
