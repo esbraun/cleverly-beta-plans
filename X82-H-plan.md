@@ -1,4 +1,4 @@
-# X82 part H plan: marginal sensitivity model (Γ) bounds for the point-treatment ATE and arm means (rev 2.1)
+# X82 part H plan: marginal sensitivity model (Γ) bounds for the point-treatment ATE and arm means (rev 2.2)
 
 - Row: X82 part H (TRACKER row 31). Thread "Gamma sensitivity bounds (X82 part H)"
   (cmsg_01SGEzGjUnRawkmyRzYxJfL92srm2Wwou2fjop7Tmi2BH4), started 2026-10-22 19:30Z.
@@ -118,13 +118,15 @@ Selection: each candidate is cross-fitted on the fit's folds, the candidate with
 out-of-fold loss (pinball for `q`, squared for `c`) is kept, and its out-of-fold predictions are
 used. The selection and its two risks are recorded in the result.
 
-**Nested quantile for the pseudo-outcome's training rows (review recommendation, adopted).** `ĉ`
-trains on `q̂ + (Y - q̂)₊/(1 - τ)`. If that `q̂` were fitted on the same rows, an overfitted `q̂` would
-bias the training pseudo-outcome. So for outer fold `k` and each training fold `j ≠ k`, the
-pseudo-outcome on fold `j` uses `q̂^{(-k,-j)}`, fitted on the folds outside `{k, j}`. The evaluation
-fold `k` uses `q̂^{(-k)}`. Cost: `K (K - 1)` quantile fits of the selected learner per side, arm and
-`Γ`. A witness test shows the nested and the single-split pseudo-outcomes differ on an overfitting
-learner (a 1-nearest-neighbour quantile).
+**Split quantile for the pseudo-outcome's training rows (review recommendation, adopted; rev 2.2).**
+`ĉ` trains on `q̂ + (Y - q̂)₊/(1 - τ)`. For outer fold `k`, the other folds split by the parity of
+their order: the quantile trains on one half and `ĉ` on the other half, with the quantile's
+predictions there. Fold `k` reads that quantile and that `ĉ`. This is the authors' default split
+(`DVDS.R`, `semiadaptive = FALSE`). Rev 2's `K (K - 1)` nested fits cost about 130 fits per side
+at the default ten folds, which made the capability sweep too slow; the split costs `2 K` per
+candidate and keeps every training pseudo-outcome out of its own quantile's training rows. A fit
+with fewer than three folds gets its own five-fold split. The recording-learner test asserts the
+disjointness.
 
 A user learner is cloned per fold. The fitted quantile and pseudo-outcome learners are recorded
 in the result (resolved parameters, as in A1's fingerprints).
@@ -280,5 +282,6 @@ locator, is the fast-tier check. It never blocks (Theory and comparators).
 | --- | --- |
 | 1.1 | authors' code read and mapped (section 1); CVaR decomposition of `ρ` |
 | 1.2 | scope widened per the fix-within-row rule; H1/H2 split |
+| 2.2 | implementation: the authors' half split replaces the `K (K - 1)` nested quantile (cost); structural refusal is `different_estimand`; longitudinal refusal names F16 (which already owns Tan 2025 estimation), so X87 holds only CDE and missing treatment; H1 refusals of H2 compositions name X82; `gamma` defaults to `(1, 1.5, 2)` and `estimand` to `None` (the ATE) so the facade row needs no argument |
 | 2.1 | review of rev 1.2: missing outcome (stated assumption) and OR back in H2; `μ̂` consistency note; R8 answer recorded (published version unreadable; preprint confirms binary) |
 | 2 | review (plans #364 comment 6349617173, approve after M1, M2): M1 adopted with the RR and C-TMLE/AdaptiveIPTW exception argued in section 4; M2 adopted (two-member selector for `c`); nested quantile adopted; no ATE sharpness claim before R8; SH control reads the run's intervals; Imbens-Manski named in docs |
