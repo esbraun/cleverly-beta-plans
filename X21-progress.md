@@ -348,3 +348,68 @@ Branch `claude/project-thread-alognj`, commits `2292b2ac` (F1 and review-2 fixes
   sha256 105aac27... before and after, restored from a verified backup.
 - m2: S5 text, verdict part (ak) and plan Rev4.0 row say the finite step history (at most `max_iter`).
 - Nits n1, n2, n3 done (docstrings, user-guide cost sentence).
+
+## Registration, step 1: composite_l3 confirmation probe (2026-10-22)
+
+Probe of `bias/ey_low__composite_l3` (run 2: std bias -0.153, 99% interval about [-0.282, -0.023]).
+Script `/tmp/claude-0/x21/register-scratch/probe_c_l3.py`, rows `probe_c_l3_rows.csv`, output
+`probe_c_l3.out`, both in `/tmp/claude-0/x21/register-scratch`.
+
+- Cell: the study's own scene `c_l3` (law c_l3, n = 2,000, fit `c_l3`: cross-fit, 10 folds,
+  `DesignBasisGLM(3)`, oracle `LawTreatment`/`LawResponse`, `G_BOUNDS`, `TOL`, `MAX_ITER`), built
+  with `study.draw_frame`, `study.FITS`, `study.truths` and the study's own `_estimate_row`. Run
+  from a clean worktree of HEAD (`b1c76209`), 4 workers.
+- Seeds: `stream_seed(STUDY, "confirm_probe_sample" | "confirm_probe_fit", "c_l3", r)`. The study
+  uses only the labels `property_sample` and `property_fit`. An overlap check of the 8,000 probe
+  seeds against the 800 study seeds of the scene found 0 shared values.
+- Definition as the study: errors = estimate - truth, SD = `np.std(errors, ddof=1)`, interval =
+  Student 99% interval of the mean error, divided by the SD.
+- Result, 4,000 draws: mean error -0.000300, SD 0.027231, std bias -0.0110, 99% interval
+  [-0.0518, 0.0297]. 0 nonconverged fits, max rounds 7. The interval contains 0 and lies inside
+  the margin of 0.25. The run-2 reading (-0.153) is a 2.7-sigma excursion of a 400-draw cell,
+  where the SE of a standardized bias is about 0.05. Not a defect suspect; the cell takes an
+  owner row (reporting) that cites this probe.
+
+## Registration, steps 2 to 5 (2026-10-22)
+
+Registered `adaptive-iptw` (run 2 is the committed run; no seed, size, margin, law, learner or
+verdict logic changed, and no artifact regenerated).
+
+- Owner rows (`red_cells.py` CLAIMS, roadmap "Red-cell owners", generated `red-cells.md`):
+  `adaptive-iptw-flexible-learner` (3 rows), `adaptive-iptw-finite-sample` (16 rows: `ate__rate`,
+  the 14 necessity rows, and `ey0__known_clustered`) and
+  `adaptive-iptw-composite-l3` (1 row, cites the probe: 4,000 fresh draws, -0.011 [-0.052, 0.030]).
+  The page counts 20 red cells; 13 are positive reds, which the disposition table holds.
+- Evidence page `method-evidence/adaptive-iptw.md` (generated blocks, claims-backed measured table,
+  convergence reading from `nonconverged_fits` and `max_rounds`, a "Support label" section),
+  validation-grid row, `evidence.md`, technical-reference index row 47, `capabilities.md` and the
+  contract page's Validation section moved from "study pending" to Python property evidence with the
+  drtmle comparator pending.
+- Support rows (`_support_rows.py::_adaptive_iptw_rows`): 21 `AI.*` rows. Known mechanism (7):
+  `wald`, plus `band` and `derived` on `AI.known_arms.targeted` only, `derived` on `.one_step`.
+  Estimated mechanism (14): `point` only, each with the plug-in diagnostic caveat, the pending
+  comparator, the learner limit and the Qr-selection limit; the cross-fitted missing-data rows add
+  the open term [B]. `RowCase`s in `support_cases.py` (23 cases, the study's own `FITS` up to the
+  classifier). Experimental by design: one-step with an estimated mechanism, a known mechanism in
+  sample, a known mechanism with a missing outcome, treatment adjustment, declared-estimated weights,
+  fewer than 40 clusters, in-sample natural course, `rr`/`or` with an estimated mechanism.
+- Dispositions (`support_dispositions.py`): 13 positive reds. 10 are "supported with a stated limit"
+  (`MEASURED_LIMITS` on the row note), 3 flexible-learner cells are "experimental" with a
+  `NO_SHORTFALL` reason, because the key cannot read the mechanism learner; the row
+  `AI.points.cross_fit` states the limit in its note. `bias` added to the point families of `kinds_of`.
+- Decisions to confirm: (1) the committed manifest listed `configuration.replicates` as a per-stream
+  dict, which `test_the_manifest_hashes_every_published_result` rejects against the record's 2000.
+  Renamed the study's key to `replicates_by_stream` and edited the committed `manifest.json` to
+  carry `replicates: 2000` and `replicates_by_stream` (configuration only; no hash, no artifact
+  byte changed). (2) Clause bindings moved from the synthetic module to the slug `adaptive-iptw`
+  (`SYNTHETIC_MODULES` lost the module; 10 witnesses re-searched on the committed rows, 793
+  perturbations, 2,083 s). (3) `AI.known_clustered` is supported with a stated limit (SE ratio
+  interval ends at 1.072 against 1.07), the X13-finite-sample precedent.
+- X83: not on origin/main at registration (`git grep -i x83 origin/main` finds nothing), so there is
+  nothing to compare. `AdaptiveIPTW._preflight_training_support` and `_strata.refuse_untrainable_
+  leave_two_out` stay separate predicates; no replacement was attempted.
+- Pushed `55476518` (registration commit `358f1e2f`, then merges of origin/main through #393 `03bfe494`).
+  Checks: ruff format/check clean, mypy clean, prose 0 undecided (9 judged, ledger unchanged),
+  `nox -s docs` only the 19 proxy-blocked `python:` intersphinx warnings (none in touched files),
+  test_method_evidence -k adaptive 60 passed, support-row, disposition, red-cell, provenance,
+  documentation and adaptive-iptw tests 314 passed after the last merge. The full fast suite was not run.
