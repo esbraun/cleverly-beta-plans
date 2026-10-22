@@ -1,4 +1,30 @@
-# X21 plan: adaptive-propensity IPTW (rev 3.8)
+# X21 plan: adaptive-propensity IPTW (rev 3.9)
+
+## Rev3.9: pre-queue design review (2026-10-22)
+
+This revision resolves `X21-study-design-review.md` (1 blocker, 3 majors, 7 minors, 3 nits) under
+the row owner's decisions of 2026-10-22. The rev3.8 text is saved as `_x21_plan_rev38.md`. No
+estimator design, theory claim or scope item changed. The changes are to one study learner, the
+role rule, the red-row reading, the run form and the study descriptions. Commit: see
+`X21-progress.md`.
+
+| finding | disposition | sections changed |
+| --- | --- | --- |
+| B1 `bias/rate_reduced` passes for the wrong reason (law M is not H1, and the `(1 + W_1)` shift breaks the level sets of each `g_a`, so `b` grows with `n`) | adopted, option 2: the law M `rate` learner shrinks each arm probability to uniform, `(1 - e) p + e / K` with `e = 2 n^(-1/3)`. Each shrunk probability is a function of the true one, so the level sets survive. A logit scale as in PD `rate_scaled` has no sum-to-one form on three arms, and a renormalised scale couples the arms. `b` is below 1e-3 at 1,000 to 128,000 rows, so the five rows are positive at `R_BIAS` = 400, and `m_rate` leaves `R_RAISED`. `DESIGN_ROUTED` is empty. VL1 `level_set_breaking` still measures the failure | 3.5 |
+| M1 role rule in code is not item 2 | adopted: a middle-band row is positive only when some declared `R` of at most 1,600 passes it with probability 0.90 and `\|b(4n)\| < \|b(n)\|`; otherwise reporting, pre-routed. The design test computes the trend and has a deliberate-mutation control (VL1 `lsb` grows). The law P `rate` rows and the three ladder rungs keep their positive role: their bias falls with `n`. The rev3.8 progress claim "no role override" was inexact and is corrected | 3.5 |
+| M2 no objective reading of a non-calibration chance red | adopted: `RED_READING` in the runner module and the `regenerate.py` docstring. A red positive bias, ladder or targeted row is finite-sample only when its 99% interval contains the predicted `b`, its scene agrees and the diagnosis finds no defect. A red displacement or a control that does not fail is a defect suspect. Expected chance reds: 3.4 (2.0 calibration, 1.5 other); P(all 124 green) about 0.03 | 3.5 |
+| M3 run not in the declared-run form | adopted: `regenerate.py` calls `declared_run.run(..., reference=REFERENCE)`. Resume: rerun at the same commit with a new empty `--output`; checkpoints sit in `~/.cache/cleverly/runs/adaptive-iptw/<key>`; a container that loses `~/.cache` restarts (about 4 CPU-hours). `pending_reason` records that the declared reference sources are a placeholder | 3.5, 3.6 |
+| m1 calibration sensitivity | recorded for the evidence page: a true SE ratio of 0.99 passes at `R_CAL` with 0.88, 0.98 with 0.72. `R_CAL` is unchanged | 3.5 |
+| m2 descriptions | fixed: `wrong_mechanism` is the main-terms GLM that omits the `W1 W2` interaction; `lsb` moves the error across the level sets | descriptions |
+| m3 primary at `R_CAL` | accepted (0.20 CPU-h, 5%) | 3.5 |
+| m4 law M unprojected SD | no change; after B1 `b = 0` | 3.5 |
+| m5 duplicate necessity and bias verdicts | the evidence page says the targeted rows repeat the `bias` verdict | 3.5 |
+| m6 progress figures | corrected: item 3 budget 0.01 expected clipped rows; fit calls 30,400 including the 2,000 primary fits (28,400 property); 3.99 CPU-hours | progress |
+| m7 exact paired variance | reported beside the bound in the design test (`rm_d` 0.999 against 0.961) | 3.5 |
+| n1, n2, n3 | adopted: README smoke command, unused `_calibration` argument removed, module comment on `PRE_ROUTED` | README, runner |
+
+Rejected: none.
+
 
 ## Rev3.8: rev3.7 review remediated (2026-10-21)
 
@@ -1190,7 +1216,7 @@ Laws:
 | id | law | `Q_0 = Qr_0` (H1)? | mechanism learners | `Qr` learner (both implementations) |
 | --- | --- | --- | --- | --- |
 | P | Benkeser et al. (2017) paper law (`canonical_drtmle` law: `W1 ~ U(-2, 2)`, `W2 ~ Bern(0.5)`, `logit g = -W1 + 2 W1 W2`, `logit Q = 0.2 A - W1 + 2 W1 W2`). Truth from the existing quadrature `truth()` | **yes** for both arms | `correct`: logistic GLM with W1:W2. `rate`: the same plus `2 n^(-1/3) (1 + W2)` on the logit. `wrong`: main-terms GLM (control). `flexible`: `HistGradientBoostingClassifier(max_iter=100, learning_rate=0.1, max_leaf_nodes=8, min_samples_leaf=40, early_stopping=False, l2_regularization=0.0)`, `gn` clipped to `[0.01, 0.99]` | logistic GLM on `logit(g)`, exact on this law |
-| M | `multi_arm_common.law()` | **no** (rev3.4 audit: `g_a` is a scalar function of `(w0, w1)`, and `Q` loads on `(w0, w1, w2)` in other directions; `_x21_rev34_lawm_probe.log`: Theorem 1 SD / true SD 1.033, 1.005, 1.007 under the correct GLM) | `correct`: `LogisticRegression(C=1e6)` multinomial. `rate`: plus `2 n^(-1/3) (1 + W_1)` on each non-reference logit | logistic GLM on `logit(g)`, `logit(g)^2`, `logit(g)^3` |
+| M | `multi_arm_common.law()` | **no** (rev3.4 audit: `g_a` is a scalar function of `(w0, w1)`, and `Q` loads on `(w0, w1, w2)` in other directions; `_x21_rev34_lawm_probe.log`: Theorem 1 SD / true SD 1.033, 1.005, 1.007 under the correct GLM) | `correct`: `LogisticRegression(C=1e6)` multinomial. `rate` (rev3.9, B1): each arm probability shrunk to uniform, `(1 - e) p + e / K` with `e = 2 n^(-1/3)`, a function of the true `g_a` alone, so the level sets survive | logistic GLM on `logit(g)`, `logit(g)^2`, `logit(g)^3` |
 | C | `mar_arm_indexed_laws` l1 (binary) and l3 (three arms), both with a missing `Y` only (finding 18) | yes (finite support, composite injective; asserted) | the laws' oracle mechanisms, declared as estimated (no API supplies a known response), so the status is non-inferential | the cubic basis; on at most 4 points per arm it may be exact, and the design test says so |
 | WT | `weighted_point_common`, fixed known weights | yes (`G = (0.30, 0.60, 0.40)` injective) | `known`: X15's known `G` (H2). `estimated`: its correct GLM | the cubic basis |
 | CL | `clustered_unequal_laws`, unequal sizes, about 200 clusters | **no** (`g = expit(0.3 w1 + 0.6 w2)`; `Q` loads on `w1`, `w2`, `w3` and size) | `known`: X15's known `g` (H2). `estimated`: its correct GLM | the cubic basis |
@@ -1222,7 +1248,7 @@ by the design test (items 4 and 1) before D3. Planning values: `R_CAL = 2,000`, 
 | `bias/flexible` | reporting, **pre-routed** | P `flexible`, `R_BIAS` | `bias_equivalent`. Declared reading (rev3.4, replaces the rev2 rate reading per N2): "law P is H1, so the validity term vanishes for this learner; the gradient-boosting learner's rate is not shown, so a red cell reads as the first or third C3 term" |
 | `root_n_points` (`n_500`, `n_1500`, `n_4500`; rev3.5, X3; rev3.6, N4) | positive per size by item 2's role rule | P `rate`, `R_LADDER` per size | a study-local points-only family, bias-gated in `test_method_evidence.py`: `bias_equivalent` per size, and the shipped `fitted_rate_row` on `statistic="spread"`, published as `property_name="root_n_rate"`, cell `empirical_sd`, with the shipped `_rate_row` lambda, so the description key `("root_n_rate", "empirical_sd")` applies. No `reported_se` row and no coverage or SE-ratio read. The new family name avoids the shipped `property_role` rule that makes the smallest `root_n_and_efficiency` rung a control. Item 4 covers the slope row (P(pass) about 1 at R = 400) |
 | `targeting_necessity` (`ey0`, `ey1`, `ate`) | positive and control | the `bias/rate` draws, paired by replicate | `necessity_verdicts` with the declared displacement threshold of 1.0 |
-| `bias/three_arm`, `bias/rate_reduced` | positive, or by the design-test role rule (item 2) for `rate_reduced` | M `correct`, M `rate`, n = 2,000, `R_BIAS` | `bias_equivalent` |
+| `bias/three_arm`, `bias/rate_reduced` | positive (rev3.9: `rate_reduced` is level-set preserving, `b` below 1e-3, `R_BIAS`) | M `correct`, M `rate`, n = 2,000, `R_BIAS` | `bias_equivalent` |
 | `bias/composite_l1`, `/composite_l3`, `/insample_composite_l1`, `/insample_composite_l3` | positive | C, `R_BIAS` | `bias_equivalent` |
 | `bias/weighted`, `/clustered`, `/stratified` | positive | WT, CL, ST `estimated`, on the first `R_BIAS` draws of the known cells | `bias_equivalent` |
 | `bias/regime` (with `targeting_necessity` rows for `d` and `s`) | positive | PD `rate_scaled`, regime fit, n = 2,000, `R_BIAS` | `bias_equivalent` for `ey_regime[never, d, s]` and `ate_regime[d, s]` |
@@ -1276,7 +1302,9 @@ does not fit):
    divided by the estimator's **true** SD at that limit (on an H1 law it equals the Theorem 1 SD;
    on VL1 it is the projected SD, 0.6722). The first-order term `-P_0[(Q_0 - Qr_0)(g_n - g_0)/g_0]`
    is a cross-check only and is not added (the rev3.4 text double-counted). Declared role rule:
-   `|b| <= 0.05` positive; `|b| >= 0.5` control (must fail); otherwise reporting, decided here.
+   `|b| <= 0.05` positive; `|b| >= 0.5` control (must fail); otherwise (rev3.9, M1) positive only
+   when some declared `R` of at most 1,600 passes it with probability 0.90 and `|b(4n)| < |b(n)|`
+   (a second-order remainder), else reporting, pre-routed in code (`DESIGN_ROUTED`).
    A necessity row whose positive arm is routed to reporting keeps its control arm (the
    untargeted displacement) as a verdict, and reports its positive arm. Probe values: PD keys at
    most 0.006 (review Part B); CN, RM, MA about 1e-14; VL1 `lsb` -0.697; VL0 `lsb` +0.045. P
@@ -1366,7 +1394,9 @@ The gate study `adaptive-iptw`:
 
 - registers `pending_reference="drtmle"`, `pending_reason` "the drtmle pairing runs in the study
   adaptive-iptw-pairing", `comparison` set, and `reference=None`, so the driver runs no R process.
-  Its `reference_sha256` stays empty (pending manifest).
+  Its `reference_sha256` stays empty (pending manifest). Rev3.9 (M3): `regenerate.py` uses the
+  declared-run form with `reference=REFERENCE` (the pinned drtmle image and runner, a placeholder
+  until the pairing study lands, which also clears `comparison`).
 - draws its folds through the package's own random partition (`random_state` from
   `stream_seed`), not from R.
 - runs through `replication.fit_replicates` and returns a `PhaseResult`, with
