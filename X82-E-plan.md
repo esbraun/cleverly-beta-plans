@@ -199,6 +199,14 @@ exactly; an IPSI truth on a 2-row table worked by hand; an MTP shift `a + delta`
 `m` gives `ate_policy = effect * delta`. Mutation controls: use the observed `g` in place of the
 tilted one (IPSI); drop the MSM weights `h(a, V)`.
 
+**Amendment (2026-10-22, E3a review on cleverly-tmle #411).** E3 ships in two PRs. E3a (#411)
+covers regimes, incremental tilts and point MSM coefficients. E3b covers modified treatment
+policies, the continuous treatment and the risk-ratio tilt (plasmode only; X85 holds its typed
+study requests). An MSM coefficient does not read bias only in the held design. Its rule reads the
+coefficient's covariate part `e_j' M^-1 sum_a h m' phi (Q - m)` at each row, and the coefficient
+reads all three readings when that part is constant. Under a Gaussian process and `MSM.linear()`
+the slope's part is 0 at every row, so the slope reads all three. The intercept reads bias only.
+
 ## 6. E4: longitudinal plasmode
 
 **Law (plan 5.6).** `W*` resampled. Each node draws `L_t` from a frozen GLM on the history
