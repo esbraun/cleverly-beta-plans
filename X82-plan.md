@@ -498,6 +498,19 @@ of rules that are fixed given their training folds, so the C3 non-regularity of 
 does not enter. Subset, random common cause and generated outcomes keep the frozen-rule replay
 (Part F).
 
+**Learned-rule reference (rev 4 amendment, 2026-10-22).** The shipped learned-rule parameter is the
+level `ey_learned_rule`; no learned-rule contrast exists until X11 (c). The placebo therefore
+reads the level against a reference fixed by the data: `d_r = psi*_r - Ybar`, where `Ybar` is
+the sample mean of the outcome (the weighted mean on a weighted fit, unit-level on a clustered
+fit). `Ybar` is constant across permutations, so the `t` rule of 5.1.3 applies unchanged. Under the
+placebo law the value of every rule is `E[Y]`, and `Ybar` estimates it. On a fit with missing
+outcomes, `Ybar` is not a valid reference under MAR, so the reading prints descriptive with that
+reason. Witness: on an enumerated placebo law, the fold-average learned-rule value equals `Ybar`
+exactly for an IPW value with marginal `g` and a rule held fixed (exact enumeration over permutations). Mutation control: an unweighted `Ybar` on a weighted
+fit fails it. When X11 (c) ships a contrast, the contrast reads the plain null.
+
+Registry rows use the package's treatment kind names (`discrete`, not `binary`).
+
 **R1 and the reading.** In observational data the permutation null is `A ⟂ (W, Y)`, not ATE = 0
 (R1 derivation). The report says: "This checks that the estimator returns the null when treatment
 is independent of covariates and outcome. It does not test the effect, and it says nothing about
