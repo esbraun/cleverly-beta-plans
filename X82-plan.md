@@ -1292,14 +1292,16 @@ Point cells use `n` = 2,000 and 5-fold cross-fitting. Longitudinal cells use `n`
 | C1 | SP | C-TMLE greedy, GLM | binary | placebo | placebo |
 | D1 | SP | DR-TMLE, known complete-data mechanism (H2), GLM | binary | placebo, subset, negative control | the same as T1 |
 | D2 | SP | DR-TMLE, estimated `g`, GLM | binary | placebo | placebo |
-| L1 | SL | LTMLE static regimens, GLM | survival | placebo, subset, negative control | the same as T1 |
+| L1 | SL | LTMLE static regimens, GLM | survival | placebo, subset (no negative control: see below) | placebo, subset (×0.5, ×2) |
 | S1 | SL | SDR, GLM | end-of-study | placebo, subset, negative control | the same as T1 |
 | I1 | SL | IPSI, GLM | end-of-study | placebo, subset, negative control | the same as T1 |
 | B1, B2, B3 | SL | g-computation, sequential IPW, parametric g-formula; GLM | end-of-study | placebo, subset, negative control | the same as T1 |
 | SN1 | SD | SNMM blips, GLM | as Part D's primary study | placebo; subset and negative control after the audit row | the same readings |
 | AI1 | SI | AdaptiveIPTW, a non-H1 law with an estimated index | binary | placebo; subset and negative control where X21 ships an interval | the same readings |
 
-That is 30 size readings in SP and SL. The DR-TMLE booster (rev 2 P12) is gone, so its reduced
+**L1 deviation (SL declaration, 2026-10-22).** The shipped Part C2 `refute` refuses a negative-control outcome on a survival fit, because no replacement keeps the risk sets (`_refuse_negative_control_design`). L1 therefore reads the placebo and the subset rule only, and no survival row of the negative-control rule exists. SL registers 17 rows, not 18.
+
+That is 29 size readings in SP and SL. The DR-TMLE booster (rev 2 P12) is gone, so its reduced
 outcome learner needs no declaration (n9).
 
 **Scope sentence (N4).** Each registry row's sentence names the law, `n` and learner, and states
