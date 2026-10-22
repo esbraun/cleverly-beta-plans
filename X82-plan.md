@@ -237,7 +237,7 @@ a calibration study.
 | SDR | `SDR` (sequentially doubly robust), including repeated outcomes | `longitudinal` | yes |
 | IPSI | `IPSI` (Kennedy incremental over time), including repeated outcomes | `longitudinal` | yes |
 | sequential baselines | `SequentialGComputation`, `SequentialIPW`, `ParametricGFormula` | `longitudinal` | yes |
-| structural nested mean | `StructuralNestedMean` (`snmm`), influence-curve intervals | none (X74) | not declared |
+| structural nested mean | `StructuralNestedMean` (`snmm`), influence-curve intervals | `structural` (Part D) | yes |
 | adaptive-propensity IPTW | `AdaptiveIPTW` | not on main (X21 in progress, thread alognj) | - |
 
 `variable_importance` is an assessment that refits, not an estimator. It is out of scope.
@@ -270,7 +270,7 @@ The four `reconfigured_*` kinds refuse refits (`assessment.py:1302-1305`) and ar
 | g-computation, parametric g-formula | unavailable X67 | unavailable (no mechanism) | unavailable F16 | unavailable F16 | unavailable F16 | unavailable F16 |
 | sequential IPW | unavailable X67 | run | unavailable F16 | unavailable F16 | unavailable F16 | unavailable F16 |
 | SDR | not in the sweep; the SDR branch of `assessment_capabilities` (`assessment.py:593-602`) declares as LTMLE | | | | | |
-| SNMM | no assessment family (X74) | | | | | |
+| SNMM | the `structural` family (Part D): every sensitivity row refuses (F16, F13, or not applicable) | | | | | |
 
 `refute` runs these tests where it runs: `placebo`, `random_common_cause`, `subset`,
 `negative_control_outcome`, `dummy_outcome`, `simulated_outcome`, `bootstrap_measurement_error`.
@@ -1032,7 +1032,8 @@ learner, like the audit's `pislow` (`:112`). No short study needs one.
 | `SequentialGComputation`, `SequentialIPW` with every regression a GLM | no | V within scope | V | B1, B2 |
 | the same with a data-adaptive regression (`adaptive_baseline_plugin`, F35) | no interval | D | V (SE-free) | none |
 | `ParametricGFormula` | no: second order in `theta_n - theta` (X45) | V within scope | V | B3 |
-| `StructuralNestedMean` | not in the audit | D until Part D writes the exposure from `structural-dynamic-effects.md` into the audit; then V within scope if no exposure | V within scope | follow-up SD (8.5) |
+| `StructuralNestedMean`, cross-fitted, or in sample with every learner a `GLM` | no: a sum of products of nuisance errors (audit row, Part D) | V within scope | V within scope | follow-up SD (8.5) |
+| `StructuralNestedMean`, in sample with another learner (`adaptive_baseline_plugin`) | no interval | D | V within scope | none |
 | `AdaptiveIPTW` (X21) | yes (WP302) | V only where X21 ships an interval (H1, H2 or a known mechanism); else D | V within scope | follow-up SI (8.5) |
 
 "none" means the theory allows the verdict but no short-study cell covers it. The rule prints
@@ -1062,13 +1063,13 @@ When each `V` goes live (rev 3):
 | placebo (permute or draw) | V¹ | V | V | V¹ | V | V | V | V | V | V | V (Part I) |
 | random common cause, paired shift | D | D | D | D | D | D | D | D | D | D | D |
 | random common cause, noise-column generated report | V² | V² | V² | V² | V² | V² | V² | V² | V² | V² | V² |
-| subset | V | V/D³ | V/D⁴ | V | V | V | V | V/D⁵ | V/D⁵ | D⁶ | V/D⁷ |
+| subset | V | V/D³ | V/D⁴ | V | V | V | V | V/D⁵ | V/D⁵ | V/D⁶ | V/D⁷ |
 | bootstrap stability | D | D | D | D | D | D | D | D | D | D | D |
 | bootstrap measurement error | D | D | D | D | D | D | D | D | D | D | D |
 | generated outcome, held design: bias | V | V | V | V (static) | V (static, recoded exit) | V (static) | V (noise only) | V (static) | V (static) | V | V |
 | generated outcome, held design: SE ratio and coverage | V/D⁸ | V/D⁸ ¹⁵ | V/D⁸ | V/D⁸ | D⁸ | V/D⁸ | D⁸ | V/D⁸ ¹⁵ | V/D⁸ ¹⁵ | V/D⁸ | V/D⁸ |
 | plasmode, any policy: bias, SE ratio, coverage | V | V¹⁵ | V | V | V | V | V | V¹⁵ | V¹⁵ | V | V |
-| negative-control outcome (incl. pre-treatment) | V⁹ | V⁹/D³ | V⁹/D⁴ | V⁹ | V⁹ | V⁹ | V⁹ | V⁹/D⁵ | V⁹/D⁵ | D⁶ | V⁹/D⁷ |
+| negative-control outcome (incl. pre-treatment) | V⁹ | V⁹/D³ | V⁹/D⁴ | V⁹ | V⁹ | V⁹ | V⁹ | V⁹/D⁵ | V⁹/D⁵ | V⁹/D⁶ | V⁹/D⁷ |
 | future-treatment negative-control exposure | - | - | - | V⁹ ¹⁰ (`Y_t` on repeated, else `L_{t+1}`) | V⁹ ¹⁰ (`L_{t+1}` only) | V⁹ ¹⁰ | V⁹ ¹⁰ | V⁹ ¹⁰ | V⁹ ¹⁰ | V⁹ ¹⁰ | - |
 | simulated common cause | D (X47, X66) | D (X66 e, h) | D (X66 e, g, h) | D (X48 scope); X (F13 rest) | X (F13) | D (X48 scope) | X (F13) | D (X48 scope) | D (X48 scope) | X (F13) | D (point scope) |
 | E-value | D/V¹¹ | D/V¹¹ (per-arm `oat`) | D¹² | X (R3); D/V¹¹ for `TimeToEvent` | X (R3) | X | X | X | X | X | D/V¹¹ |
@@ -1085,7 +1086,9 @@ When each `V` goes live (rev 3):
    5.13).
 5. V when every regression is a GLM, and for `ParametricGFormula`; D with a data-adaptive
    regression (F35, no interval).
-6. D until Part D records the SNMM exposure; then V within scope if the audit row reads "no".
+6. V within scope: the Part D audit row reads "no" (a sum of products of nuisance errors). D for an
+   in-sample fit with a learner other than `GLM`, which reports no interval. Every SNMM reading
+   prints descriptively until SD registers SN1.
 7. V only where X21 ships an interval; else D.
 8. V only where the covariate part of the target's influence curve is identically 0 on the
    generated law (5.5.1). Elsewhere D, and the report points to the plasmode.

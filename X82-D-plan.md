@@ -1,4 +1,4 @@
-# X82 part D plan: assessment family and refute adapter for the structural nested mean model (rev 1)
+# X82 part D plan: assessment family and refute adapter for the structural nested mean model (rev 2)
 
 - Row: X82 part D (TRACKER row 31; X82-plan.md rev 5, sections 5.1.2, 5.13, 6, 7.1 row D).
   Absorbs X74 (a).
@@ -7,6 +7,20 @@
   `refute.py` dispatch only after #397 merges.
 - Branch: `claude/project-thread-oewvq8` in both repos. Thread "SNMM refuters (X82 part D)".
 - No study gates this PR (X82 7). Study SD (cell SN1) follows as its own declaration.
+
+## Rev 2 changes
+
+Rev 1 was approved by the X82 planning thread with one required fix and three nits. Rev 2 records
+what the implementation does about each, and two deviations.
+
+| item | change | evidence |
+| --- | --- | --- |
+| required fix 1: refits must reproduce learner seeds | an unseeded fit draws one `fit_seed`, records it in `result.config.fit_seed`, and seeds both the split and every ensemble that inherits a seed. `refit(frozen_seeds=(fit_seed,))` reproduces the fit | `test_refit_with_the_fit_seed_reproduces_an_unseeded_fit`; the paired-shift witness is exactly 0, and the mutation that drops the seed gives a nonzero shift |
+| nit 2: subset on an in-sample adaptive fit | the subset reading runs on the plug-in SE and prints `passed=None` | `test_subset_reads_the_plugin_error_of_an_in_sample_adaptive_fit` |
+| nit 3: a thin subset fails part way | every draw is checked before the first subset refit; a fold with fewer than 2 units of a level at a categorical node refuses (`INVALID_DECLARATION`) | `test_a_thin_subset_refuses_before_the_first_refit` |
+| nit 4: plan for the negative control | `negative_control_outcome` and its pre-treatment form run after #397 (section 2.3) | section 3 rows below |
+| deviation: no regimen positivity check | the placebo runs no regimen positivity check on a structural fit. A contrast is read from the blips, which are 0 on the placebo law, so it needs no unit that follows the regimen | the module docstring of `_structural_refute.py` |
+| deviation: the audit row covers the in-sample paths | three rows, not one: cross-fitted, in sample with GLMs, in sample with another learner | `LINEAR-REMAINDER-AUDIT.md` |
 
 ## 1. What exists
 
@@ -63,8 +77,8 @@ draw. `check_model`'s `_refit` reuses it.
 ### 2.3 Refute adapter (`validation/_structural_refute.py`)
 
 Tests that run: `placebo`, `random_common_cause` (with `noise_nodes`), `subset`,
-`bootstrap_stability`. Every other test refuses before any refit with `IMPLEMENTATION_GAP`,
-roadmap X82 (negative controls and generated outcomes: section 2.5).
+`bootstrap_stability`, `negative_control_outcome` (rev 2). Every other test refuses before any
+refit with `IMPLEMENTATION_GAP`, roadmap X82 (section 2.5).
 
 | test | construction | null or reference | rung now |
 | --- | --- | --- | --- |
@@ -72,6 +86,7 @@ roadmap X82 (negative controls and generated outcomes: section 2.5).
 | `random_common_cause` | one baseline N(0, 1) column, plus one per node with `noise_nodes=True`. Each refit keeps the original split (`frozen_folds=(result.folds,)`), so the paired shift carries no fold noise on an unseeded fit | target unchanged | L0 descriptive |
 | `subset` | units drawn without replacement (whole clusters), each keeping its original fold label | the 4.2 `rho` reference with the fit's SE | descriptive until SD; theory V within scope once the audit row reads "no" (section 2.4) |
 | `bootstrap_stability` | copy-fold resampling of C1 | none | L0 descriptive |
+| `negative_control_outcome` (rev 2) | the control replaces the outcome through `with_outcome`; the refit keeps the original split and `fit_seed`. The pre-treatment form reads the baseline as the adjustment set, as in C2. A control outside {0, 1} needs a regression learner: when `regression_learner` is `None` and the outcome learner only classifies or is a binomial `GLM`, it refuses before any refit | 0 for blips and contrasts; levels refuse | descriptive until SD; V within scope by the audit row |
 
 Placebo positivity: a static regimen with kernel probability 0 prints the C1 reason and runs no
 refit, read from `result.static_regimens`. A placebo law whose drawn treatment leaves a node's
@@ -104,10 +119,8 @@ SNMM row of `X82-plan.md`: subset and the negative control become "V within scop
 
 ### 2.5 Left for later inside X82
 
-- Negative-control outcome and its pre-treatment form on SNMM: after #397 merges, if its
-  end-of-study construction refits through `estimator.refit` with a replaced outcome, this PR
-  admits it (the control's blips and contrasts read 0). Else it stays refused, X82.
 - Held-design generated outcomes for SNMM (matrix row "V"): part E.
+- `future_treatment` and `bootstrap_measurement_error` on SNMM: refused, X82 (roadmap part D table).
 
 ## 3. Witnesses and mutation controls
 
@@ -119,6 +132,9 @@ SNMM row of `X82-plan.md`: subset and the negative control become "V within scop
 | empty registry | every structural `passed` is `None` | - |
 | declarations | every operation runs or refuses with a code; gap refusals carry an id | a row with an `IMPLEMENTATION_GAP` refusal and no roadmap fails the `Refusal` constructor |
 | levels refuse placebo | `ey_reference` raises `CapabilityError` before any refit | - |
+| negative control reads the control's blip (rev 2) | a control independent of treatment: z below 2 | a control that `A1` moves beyond its history: z above 5 |
+| control refit keeps split and seed (rev 2) | the recorded `refit` call carries `frozen_folds` equal to the fit's labels and `frozen_seeds == (fit_seed,)` | - |
+| continuous control learner refusal (rev 2) | a binomial `GLM` outcome learner refuses; adding `regression_learner=GLM()` runs | - |
 
 ## 4. Files
 
