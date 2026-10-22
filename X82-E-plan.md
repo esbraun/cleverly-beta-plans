@@ -1,9 +1,27 @@
-# X82 part E plan: generated processes beyond the Gaussian ATE (rev 1)
+# X82 part E plan: generated processes beyond the Gaussian ATE (rev 2)
 
 Thread "Generated-outcome checks (X82 part E)", branch `claude/project-thread-uzyn34` in both
 repos. Base: cleverly-tmle main `d3b76a06` (includes #397, parts C2 and C3). Parent plan:
 `X82-plan.md` rev 5, sections 4.2.1 (bands), 5.5 (held design), 5.6 (plasmode), 7.1 row E.
 Roadmap: `docs/roadmap.md` X82, "Parts C and E", rows E (b) to E (e).
+
+## Rev 2: review (`X82-E-plan-review.md`, plans #346) taken in
+
+Verdict approve. Section 9 answers: ship the identity link; a declared `phi` (printed in the
+report); the DR-TMLE bias-interval fallback, with the probe numbers in the test docstring.
+
+| item | where | how |
+| --- | --- | --- |
+| R1 held-design `att`/`atc` with a missing treatment | moved to E1 | refused before any refit (`IMPLEMENTATION_GAP`, X82); the plasmode reads them in E2 |
+| R2 rows with an unrecorded treatment | E2 | a garbage-`Y` witness per admitted method: the estimate is bitwise unchanged; a method that reads them is refused |
+| R3 longitudinal Monte Carlo truth | E4 | `N_truth` fixed in the request from a pilot and recorded; `Var_MC(T)` in the bias denominator; never resized inside a run |
+| nit 1 cluster random intercept | E2 | optional `cluster_sd` (default 0) on the plasmode draw; truth unchanged |
+| nit 2 registry scope | E1 | test: `rr` and `ey1` resolve to the same six rows as `ate` |
+| nit 3 ratio failures | E1 | `psi <= 0` and a non-finite SE are both retained failures with their own message |
+| nit 4 MTP off-support share | E3 | printed beside the reading |
+| nit 5 E5 wording | E5 | the report says the perturbation acts at every node where the column appears |
+
+E1 implementation: cleverly-tmle branch `claude/project-thread-uzyn34` (commit 5fced11e).
 
 ## 0. Rules that bind every sub-PR
 
