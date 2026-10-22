@@ -136,8 +136,15 @@ Two registered studies, so each one keeps one `n`, one learner family and one do
 | `evalue-limit-coverage` | E3, E4 | `tests/studies/evalue_limit_coverage.py` (+ `_properties.py`) |
 
 Each scenario is one cell. Seeds: new, outside every declared stream and outside the pilot
-streams (`ovb-limit-coverage` 20262301 and 20262302, `evalue-limit-coverage` 20262311 and
+streams (`ovb-limit-coverage` 20262321 and 20262322, `evalue-limit-coverage` 20262311 and
 20262312). Policy: `gated`.
+
+Seed note (2026-10-22, after the run). The first `ovb-limit-coverage` run used 20262301 and
+20262302. Those were already the seeds of `canonical-composite-drtmle`, so the two studies shared
+every resampling stream, and `test_every_named_stream_of_every_study_is_distinct` failed on main
+once the registration (#422) merged. The study is rerun once on 20262321 and 20262322 with no other
+change. Its results are accepted as drawn: a failing cell withdraws its registry row rather than
+prompting another seed. `evalue-limit-coverage` keeps its seeds and its run.
 
 ## 5. Witnesses and controls
 
