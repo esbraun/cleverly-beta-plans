@@ -1,0 +1,22 @@
+K=81: N=5600, allowed rejections <= 331, per-cell pass 0.99897, family pass 0.9199, P(pass | size 0.07) 5.9e-04
+K=75: N=5500, allowed rejections <= 325, per-cell pass 0.99885, family pass 0.9175, P(pass | size 0.07) 6.5e-04
+K=7: N=3100, allowed rejections <= 182, per-cell pass 0.98676, family pass 0.9109, P(pass | size 0.07) 6.5e-03
+B core GLM TMLE (P1-P4): 0.07 s x 42 fits x 4 configs x 5600 trials = 18 CPU-h
+B TMLE shallow booster cross-fit (P5, P6): 4.6 s x 42 fits x 2 configs x 5600 trials = 601 CPU-h
+B C-TMLE greedy placebo-only (P7, P8): 1.0 s x 21 fits x 2 configs x 5600 trials = 65 CPU-h
+B C-TMLE oat per-arm parametric (P9): 1.0 s x 42 fits x 1 configs x 5600 trials = 65 CPU-h
+B DR-TMLE GLM known mechanism (P10): 0.5 s x 42 fits x 1 configs x 5600 trials = 33 CPU-h
+B DR-TMLE GLM estimated g placebo-only (P11): 0.5 s x 21 fits x 1 configs x 5600 trials = 16 CPU-h
+B DR-TMLE booster estimated g placebo-only (P12): 5.0 s x 21 fits x 1 configs x 5600 trials = 163 CPU-h
+B axis cells, GLM cross-fit (18): 0.3 s x 42 fits x 18 configs x 5600 trials = 353 CPU-h
+B power cells (about 30): 1.0 s x 42 fits x 30 configs x 400 trials = 140 CPU-h
+C LTMLE GLM, 4 outcome kinds x 2 fold configs: 0.5 s x 42 fits x 8 configs x 5500 trials = 257 CPU-h
+C SDR and IPSI GLM (6): 0.8 s x 42 fits x 6 configs x 5500 trials = 308 CPU-h
+C baselines GLM (3): 0.1 s x 42 fits x 3 configs x 5500 trials = 19 CPU-h
+C LTMLE GLM axis cells (6) and long horizon (1): 0.8 s x 42 fits x 7 configs x 5500 trials = 359 CPU-h
+D SNMM GLM (1): 0.5 s x 42 fits x 1 configs x 5500 trials = 32 CPU-h
+C LTMLE shallow booster cross-fit (1): 10.6 s x 42 fits x 1 configs x 5500 trials = 680 CPU-h
+C power cells (about 30): 1.0 s x 42 fits x 30 configs x 400 trials = 140 CPU-h
+total 3,251 CPU-h = 33.9 days on one 4-vCPU VM
+point default library (30-120 s per fit) one config: ['1,960 CPU-h', '7,840 CPU-h']
+LTMLE default library (920 s per fit) one config: ['60,107 CPU-h', '60,107 CPU-h']

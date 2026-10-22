@@ -1,0 +1,21 @@
+N=2000 two_sided_CP=True: kmax=110 (rate 0.0550); P(pass | true size 0.05) = 0.8589
+N=2000 two_sided_CP=True: kmax=110 (rate 0.0550); P(pass | true size 0.055) = 0.5253
+N=2000 two_sided_CP=True: kmax=110 (rate 0.0550); P(pass | true size 0.06) = 0.1862
+  CP upper at k=100 (rate .05): 0.0639
+N=2000 two_sided_CP=False: kmax=113 (rate 0.0565); P(pass | true size 0.05) = 0.9150
+N=2000 two_sided_CP=False: kmax=113 (rate 0.0565); P(pass | true size 0.055) = 0.6391
+N=2000 two_sided_CP=False: kmax=113 (rate 0.0565); P(pass | true size 0.06) = 0.2731
+  CP upper at k=100 (rate .05): 0.0625
+  6 independent null cells at size 0.05 all pass: 0.4014
+  12 independent null cells at size 0.05 all pass: 0.1611
+  24 independent null cells at size 0.05 all pass: 0.0260
+  40 independent null cells at size 0.05 all pass: 0.0023
+power N=400: kmin=341; P(pass | true power 0.85) = 0.4786
+power N=400: kmin=341; P(pass | true power 0.9) = 0.9989
+power N=800: kmin=670; P(pass | true power 0.85) = 0.8506
+power N=800: kmin=670; P(pass | true power 0.9) = 1.0000
+placebo mutation power at true psi/SE=0.0: 0.661
+placebo mutation power at true psi/SE=0.25: 0.671
+placebo mutation power at true psi/SE=0.5: 0.699
+placebo mutation power at true psi/SE=1.0: 0.788
+level E[Y^1], W and A held: SD of estimates over outcome draws=0.05000; mean reported IC SE=0.05949; SE ratio=1.190; coverage of conditional truth=0.9782
