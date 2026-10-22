@@ -1,4 +1,4 @@
-# X82 part H plan: marginal sensitivity model (Γ) bounds for the point-treatment ATE and arm means (rev 2)
+# X82 part H plan: marginal sensitivity model (Γ) bounds for the point-treatment ATE and arm means (rev 2.1)
 
 - Row: X82 part H (TRACKER row 31). Thread "Gamma sensitivity bounds (X82 part H)"
   (cmsg_01SGEzGjUnRawkmyRzYxJfL92srm2Wwou2fjop7Tmi2BH4), started 2026-10-22 19:30Z.
@@ -26,7 +26,7 @@
 | Tan (2006), *JASA* 101(476), Section 4.2, eq. (9) | published, read (parent 5.12) | the model, cited in docs |
 | Dorn and Guo (2023), *JASA* 118(544) | preprint read only (R4) | the sharp conditional bound (their Thm 1) as the quantile-balancing weight; plan reasoning only |
 | Dorn, Guo and Kallus (2025), *JASA* 120(549), doi:10.1080/01621459.2024.2335588 | preprint read only (R4, arXiv v2) | the estimator of section 3; plan reasoning only, uncitable until R8 |
-| R8: the DOI version of Dorn, Guo and Kallus | requested 2026-10-22 through the coordinator for the local research session | theorem numbers, conditions, the binary-outcome question (section 3.5) |
+| R8: the DOI version of Dorn, Guo and Kallus | answered 2026-10-22 19:38Z by the local research session: the JASA version is closed access and no accepted manuscript was found, so it stays unread. From arXiv v2 (preprint, plan reasoning only): Def 1 the model; Prop 1 eqs (3)-(4) the sharp arm bound with `τ = Λ/(1+Λ)`; Prop 2 plug-in validity at any `Q̂`; Algorithm 1 the cross-fitted estimator; Eq 9 binary nuisances in closed form from `μ̂`; Thm 1 double sharpness/validity (Conditions 1-2: `E|Y|^q < ∞` for some `q > 2`, `η < e < 1 - η`); Cor 1 binary explicitly; Thm 3 eq (14) one-sided Wald, two-sided by intersecting `1 - α/2` regions; Thm 4 eq (15) validity without normality. General discrete `Y` (more than two values) is not covered | docs cite no DGK locator; they cite Tan (2006) and the authors' code as software, and state the conditions in their own words |
 | the authors' code, `CausalML/DoublyValidDoublySharpSensitivity` @ 26cbbf6e (2024-03-22), files `simplified_dvds.R`, `DVDS.R` | read 2026-10-22 (public, cloned read-only) | confirms the formulas of 3.1 term by term (below), ships the binary branch, and is the comparator (section 7) |
 
 The cloud session cannot reach arXiv or the publisher (proxy 403). Every formula below is
@@ -100,6 +100,8 @@ The influence curve of the side is the summand minus `ψ̂⁺_1`. Its standard e
 - **Validity (any `q̄`).** For a fixed limit `q̄` of `q̂`, the summand is the AIPW function of the
   mean `E[A Y + (1 - A) E[R(q̄) | A = 1, W]]`. It is consistent if `ê` or `ρ̂` is consistent for its
   target, and that target is `≥ ψ⁺_1` by weak duality. This is the "doubly valid" property.
+  Because `ρ̂ = μ̂/Γ + (1 - 1/Γ) ĉ` reuses the fit's `μ̂`, `ρ̂` is consistent only when both `μ̂`
+  and `ĉ` are (review of rev 1.2).
 - **Sharpness.** If `q̂` converges to the `τ`-quantile, the target equals `ψ⁺_1`. For continuous
   `Y`, `∂/∂q E[R(q) | A = 1, W] = 1 - Γ P(Y > q) - Γ^{-1} P(Y < q)` vanishes at the quantile, so the
   quantile error enters at second order (Neyman orthogonality). The remainder is
@@ -187,22 +189,19 @@ what has no known calculation. Every composition below with a standard step ship
 | multi-arm treatment: arm means, pairwise differences | indicator reduction: the model on the odds of `A = a` against `A ≠ a`, per arm. The docs state the per-arm model | H2 |
 | ATT, ATC | `E[Y(0) | A = 1] = E[A ρ_0(W)] / P(A = 1)` with the arm-0 curve restricted to the conditioning arm and the share's influence (delta method) | H2 |
 | RR (binary or nonnegative outcome) | the ratio of arm bounds, monotone in each arm: `RR⁺ = ψ⁺_1 / ψ⁻_0`, `RR⁻ = ψ⁻_1 / ψ⁺_0`; validity follows from the arm bounds; log-scale delta-method limits per end. No sharpness claim until R8 (as for the ATE) | H2 |
-| OR | refused: the odds of each arm bound are monotone too, but `OR` mixes `E[Y(a)]` and `1 - E[Y(a)]` of one arm and the review counts it as a new derivation. X87 | - |
+| OR (binary outcome) | the odds map is increasing, so `OR⁺ = odds(ψ⁺_1) / odds(ψ⁻_0)` and `OR⁻ = odds(ψ⁻_1) / odds(ψ⁺_0)`; log-scale delta-method limits per end; componentwise set, no sharpness claim | H2 |
 | sampling weights | weighted means in every summand, weighted regressions (weighted estimating equation) | H2 |
 | strata (stratum-conditional estimands) | the indicator `1{S = s}` times the curve over its share | H2 |
-| missing outcome | refused: it needs an added assumption that `U` does not act on the response `Δ`, which the model does not state and no read source pairs with it. X87 | - |
+| missing outcome | stated assumption `Δ ⊥ Y | A, W` with `U` acting on `A` only (review of rev 1.2). The correction term reads `Δ / P(Δ = 1 | A, W)` from the fit's response mechanism; `q̂`, `ĉ` fit on observed rows | H2 |
 | `CTMLE`, `AdaptiveIPTW` | their mechanism is selected or targeted, so `ê` does not estimate `e(W)`. One refit of the fit's treatment learner on every mechanism covariate, on the fit's folds, as part G2b-2 does (`omitted_variable._full_mechanism`) | H2 |
 | intermediate (CDE) | refused: the model restricts `U` on `A` only; a bound for `Z`-`Y` confounding needs a second sensitivity parameter that no read source defines. `IMPLEMENTATION_GAP`, owner X87 (new, after beta) | - |
 | longitudinal fits | refused: Tan (2025) gives population bounds only (parent 5.12). `IMPLEMENTATION_GAP`, owner X87 | - |
 | missing treatment | refused: `U` acting on both `Δ_A` and `A` needs a joint model no read source defines. X87 | - |
 
-**Review M1 and the rule (rev 2).** The review (plans #364 comment 6349617173) moves RR/OR, missing
-outcome and C-TMLE/AdaptiveIPTW to X87. Rev 2 keeps two of them in H under the project rule "fix
-within the row": RR is the ratio of two valid arm bounds (validity by monotonicity, interval by the
-log delta step), and the C-TMLE/AdaptiveIPTW case needs only the full-mechanism refit that part
-G2b-2 already ships (`omitted_variable._full_mechanism`), after which the H1 estimator applies
-unchanged. OR and missing outcomes go to X87 with the reasons in the table. The implementation
-review checks this choice.
+**Review of rev 1.2 (2026-10-22 19:38Z).** The review accepts every H2 step above as standard,
+including missing outcomes under the stated assumption, ratios and the full-mechanism refit, and
+keeps X87 for CDE, missing treatment and longitudinal fits only. Ratios and multi-arm pairwise
+differences are componentwise sets with no sharpness claim.
 | continuous treatment, `policies=`, regimes, shifts, MSM | refused: the marginal sensitivity model is stated for a discrete treatment; a dose model is a different estimand. `DIFFERENT_ESTIMAND`, `NO_ALTERNATIVE` | - |
 | fit with no inference | refused, as the E-value does | - |
 
@@ -281,4 +280,5 @@ locator, is the fast-tier check. It never blocks (Theory and comparators).
 | --- | --- |
 | 1.1 | authors' code read and mapped (section 1); CVaR decomposition of `ρ` |
 | 1.2 | scope widened per the fix-within-row rule; H1/H2 split |
+| 2.1 | review of rev 1.2: missing outcome (stated assumption) and OR back in H2; `μ̂` consistency note; R8 answer recorded (published version unreadable; preprint confirms binary) |
 | 2 | review (plans #364 comment 6349617173, approve after M1, M2): M1 adopted with the RR and C-TMLE/AdaptiveIPTW exception argued in section 4; M2 adopted (two-member selector for `c`); nested quantile adopted; no ATE sharpness claim before R8; SH control reads the run's intervals; Imbens-Manski named in docs |
