@@ -114,12 +114,13 @@ def job(key: tuple[str, int]) -> list[tuple]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--reps", type=int, default=400)
+    parser.add_argument("--start", type=int, default=0, help="first replication; extend a pilot with fresh r")
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--out", required=True)
     parser.add_argument("--cells", default=",".join(CELLS))
     args = parser.parse_args()
     cells = args.cells.split(",")
-    keys = [(cell, r) for r in range(args.reps) for cell in cells]
+    keys = [(cell, r) for r in range(args.start, args.start + args.reps) for cell in cells]
     columns = ["cell", "arm", "estimand", "r", "error", "se", "seconds"]
     done: list[tuple] = []
     with Pool(args.jobs) as pool:
