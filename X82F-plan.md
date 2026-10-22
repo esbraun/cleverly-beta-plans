@@ -1,4 +1,4 @@
-# X82 part F plan: simulated common cause (rev 1)
+# X82 part F plan: simulated common cause (rev 2)
 
 - Row: X82 part F (TRACKER row 31). Absorbs X47, X48, X66 (a), (b), (d), (e), (g), (i) and the
   shipped part of (f), and X11 (o).
@@ -10,6 +10,25 @@
 - Thread: "Simulated common cause (X82 part F)", cmsg_01SGEzGjUnRawkmyRzYxJfL9YAS5cwiACDNo8cn2m1KS1M.
 - Studies: none. Section 7.1 of `X82-plan.md`: "No study reads the replay (n3)". Every output
   stays descriptive (L0), as the shipped surface is. No interval claim.
+
+## Revision 2
+
+Rev 2 takes in the plan review (plans `X82F-plan-review.md`, #336) and the F1a implementation
+review of cleverly-tmle #393.
+
+| finding | where |
+| --- | --- |
+| B1, and the per-component rule from the implementation review | 3.2 refusal row |
+| M1 | new section 6.1 |
+| M2 | 6, row (e), (g) |
+| m1, and the exact separation test from the implementation review | 3.3 separation row |
+| m2 | 4.3 comparable-scale row |
+| m3 | 4.1 report row |
+| m4 | 5 nested-flips row |
+| m5 | 6, row (d) |
+| m6 | 7 row-index row |
+
+F1a ships in cleverly-tmle #393. It also fixed a multi-arm PAR and PAF alias check.
 
 ## 1. What ships today
 
@@ -89,7 +108,7 @@ Witnesses (`tests/unit/test_simulated_confounding_arms.py`):
 | `"row"` | today's row-level draw |
 | `"cluster"` | one standard normal per cluster, `U_i = U_{c(i)}` |
 | `"mixed"` | `U_i = sqrt(rho) U_{c(i)} + sqrt(1 - rho) e_i`, `rho` in `(0, 1)` required, so `U_i` stays standard normal and `s` stays the flip probability; `rho` is the intra-cluster correlation of the latent |
-| refusal | `"row"` and `"mixed"` are refused (`INVALID_DECLARATION`) when the treatment is constant within every cluster: a row-level flip breaks the cluster assignment the fit modelled. Only `"cluster"` is allowed there. The roadmap names `"row"`; `"mixed"` has the same defect for any `rho < 1`, so the plan refuses it too |
+| refusal | `"row"` and `"mixed"` are refused (`INVALID_DECLARATION`) for a treatment column that is constant within every cluster and that some grid point moves (review B1). A vector reads each component alone (implementation review). An outcome-only grid runs at every level, the natural model of within-cluster outcome confounding |
 | seeds | the cluster draws and the row draws come from one generator seeded by the tagged latent child seed, cluster draws first, so `"row"` keeps today's stream exactly |
 | report | the result records `latent_level`, `latent_rho` and the cluster count; `summary()` prints them |
 
@@ -105,11 +124,11 @@ draw or refit (`forbid_draw_and_refit`).
 | --- | --- |
 | request | `benchmark_covariates` may name a categorical column (its logical name, as encoded in `data.encodings`). A generated indicator name stays refused with a pointer to the logical name |
 | block | every encoded indicator of the covariate |
-| binary target | an unpenalized logistic regression (`penalty=None`) of the target on the standardized design. The strength is the weighted share of rows whose predicted class changes when every column of the block is set to its weighted mean (0 after standardizing) |
+| binary target | an unpenalized logistic regression (`C=np.inf`, since sklearn 1.9 deprecates `penalty=None`) of the target on the standardized design. The strength is the weighted share of rows whose predicted class changes when every column of the block is set to its weighted mean (0 after standardizing) |
 | Gaussian target | `R(block) * sd(target)`, with `R` the multiple correlation of an unpenalized weighted least-squares fit of the target on the block. Unsigned, because a block has no sign. The method string says "block multiple correlation times target SD" |
 | numeric covariates | the binary calibration of a numeric covariate moves to the same unpenalized fit, so every row of one report is on one fit. This changes the numeric strengths of existing reports (no compatibility, CLAUDE.md). Gaussian numeric calibration is unchanged |
 | why unpenalized | the class change at the block's mean point is invariant to the reference level only when the fit is invariant to reparametrization; the default L2 penalty is not (hard-stop review F10) |
-| separation | an unpenalized fit that does not converge is reported as a `nan` strength with method text "no finite unpenalized fit (separation)", not as a failure of the surface |
+| separation | complete or quasi-complete separation, of the whole target or of one class, has no maximum-likelihood fit (Albert and Anderson 1984), and lbfgs can stop at its tolerance with large finite coefficients. The surface tests separation exactly with the Konis (2007) linear programme written for K classes, before the fit, and reports a `nan` strength with `SEPARATION_METHOD`. A fit that stops at its iteration limit without separation reports `nan` with `NONCONVERGENCE_METHOD`. `summary()` counts both (review m1) and says block strengths are unsigned while numeric Gaussian strengths are signed |
 
 Witnesses: relabelling the reference level (a different `dropped_level`) gives the same strength to
 `rtol=1e-8`, for both families; a two-level categorical gives the numeric result of its single
@@ -143,6 +162,7 @@ the refit fails.
 | refusal kept | a grid with a nonzero treatment strength and no `observation_reads` is refused before any draw, `IMPLEMENTATION_GAP`, roadmap F12: the observation mechanism may read the treatment, and then missing at random fails under the flip |
 | missing treatment | the flip or shift acts on recorded treatments only; unrecorded rows stay `NaN` (as `with_treatment` already enforces) |
 | refit | the stored estimator, unchanged: its response model reads `(A, W)` and stays consistent under the declaration |
+| report | `population_lines()` prints "the treatment-axis cells assume the observation mechanisms read only <names>" (review m3), because the code cannot verify the declaration |
 
 Witnesses: on a missing-outcome fit the perturbed outcome equals the published law on recorded rows
 and is untouched on the others; the observation indicator is identical in every cell (exact).
@@ -173,6 +193,7 @@ instead of `Z` fails the `A`-unchanged witness.
 | logit law | `t = (Y - lo)/(hi - lo)`; rows with `t in {0, 1}` never move; elsewhere `t' = expit(logit(t) - k_Y U)` and `Y' = lo + (hi - lo) t'`. Identity at `k_Y = 0`; values stay in `[lo, hi]` |
 | normal-score law (lower confidence) | `z = Phi^{-1}(rank/(n + 1))` with average ranks, `z' = z - k_Y U`, `Y' = Qhat(Phi(z'))`, where `Qhat` is the Weibull-plotting-position empirical quantile of the recorded outcomes, so `Y'` = `Y` at `k_Y = 0` and `Y'` stays in `[min Y, max Y]` |
 | report | `bounded_share`: the weighted share of recorded rows at a bound (logit law); `outcome_law` names the law and says the normal-score law depends on the empirical quantile |
+| comparable scale | the logit law is the default on every `q_bounds` Gaussian fit, so `k_Y` is a log-odds coefficient on the scaled outcome there, not outcome SD units. Every cell of such a fit reports `induced_outcome_association`, the weighted `corr(U, Y')`, as the quantity comparable across fits, and `summary()` states the change of units (review m2) |
 
 Witnesses: every perturbed outcome lies in `[lo, hi]` at a strength that pushes today's shift
 outside it; rows at a bound are unchanged; both laws are the identity at zero strength (exact).
@@ -187,6 +208,7 @@ Mutation: today's linear shift fails the support witness at that strength.
 | latent | one `U` per unit, shared by every node and the outcome |
 | node law | the DoWhy law at each node: a tail flip at a binary node, `A'_t = A_t + k_t U` at a dose. One strength per node (grid mapping keyed by node column, like a vector treatment) or one strength for every node |
 | later nodes | **choose "define the induced association"**: every cell reports, per node, the weighted correlation of `U` and `A'_t` over all units. It includes the path through `A'_{1..t-1}` by construction, and the reading says so. "Restrict the mechanisms" would refuse every default fit, because each nuisance design reads the full treatment history unless a Markov order of 0 is declared, so it would leave the row almost empty. A held decision (`treatment_held`) flips node 1 only, and its identity nodes follow |
+| nested flips | one shared latent and one tail rule per node give flipped row sets `{U >= Phi^{-1}(1 - s_t)}` that are nested in strength order across nodes. The reading states this, because it fixes the joint law of the flips (review m4). Witness: the flipped sets are nested in strength order |
 | known node mechanisms | refused before any draw at a node after the first (`IMPLEMENTATION_GAP`, F13): `P(A'_t | W, A'_{1..t-1})` is not a known function when the declared mechanism reads an earlier treatment. Node 1 carries the flipped mechanism |
 | replay | part C's PR C1 (branch `claude/project-thread-yp76iy`): `LongitudinalResult.estimator` and `_SequentialEstimator.refit(data, *, intermediate_value=None, random_state=None, frozen_folds=None, frozen_seeds=None)`, with `frozen_seeds=[r.seed for r in result.repeats]` reproducing the original folds and learner seeds, and `LongitudinalData.with_treatment(matrix)`. F2 starts after C1 merges |
 | parameters | regimen means and contrasts, MSM coefficients on a terminal outcome. Movement on the stored scale |
@@ -202,14 +224,31 @@ draw: censoring, survival, repeated outcome, a block after node 1, a known later
 | --- | --- |
 | (a) MSM link | any registered `msm.LINKS` link; the replay refits under the fit's own link; movement on the stored coefficient scale. `MSMSet` stays as today if it is refused upstream |
 | (b) regime class | any `Intervention` whose density is declared known (`density_kind="known"`, or a known `Rule`), frozen on the original baseline rows as `_FrozenRegime` freezes `Static`, `Rule` and `Stochastic` today |
-| (d) risk-ratio tilt | **choose the policy reading**: the tilt is a known rule on the natural value (the `lmtp` `ipsi` rule with a known two-point randomizer), so the replay applies the known rule to each cell's perturbed treatment. The incremental reading (rebuild the mechanism) belongs to an odds tilt, whose rule reads `g`. The report names the reading |
-| (e), (g) other estimators | the gate becomes "a point estimator that declares `simulated_confounding_replay = True` and a `refit`", instead of the class set. No other point estimator ships on main cc213462 (`AdaptiveIPTW` waits on X21), so the per-estimator zero-strength witness lands with part I. DR-TMLE and C-TMLE regimes stay in X50 and X51 |
+| (d) risk-ratio tilt | **choose the policy reading**: the tilt is a known rule on the natural value (the `lmtp` `ipsi` rule with a known two-point randomizer), so the replay applies the known rule to each cell's perturbed treatment. The incremental reading (rebuild the mechanism) belongs to an odds tilt, whose rule reads `g`. The reading text names that contrast with `ipsi` (review m5, and the M1 table below) |
+| (e), (g) other estimators | the gate becomes "a point estimator that declares `simulated_confounding_replay = True` and a `refit`", instead of the class set. The same PR adds an enumeration test (review M2): it collects every point-estimator class that declares the attribute (`TMLE`, `CTMLE` and `DRTMLE` today) and runs, for each, the zero-strength reproduction and one nonzero cell on a small law. A class added later, such as `AdaptiveIPTW` in part I, enters the test automatically. Mutation control: a stub class that declares the attribute and whose refit ignores the perturbed column fails the nonzero cell. DR-TMLE and C-TMLE regimes stay in X50 and X51 |
 | (i) off-axis parameters | the enumeration step of F3 lists every target and axis the validator still refuses (registry: `arm`, `regime`, `msm`, `ipsi`, `policy`, `rr_tilt`, `learned_rule`) and, for each refusal that is not a joint-axis fit (X66 (c)) or a learned rule (F4), adds the replay with a declared reading and a nonzero witness |
 
 Witnesses: each part's zero-strength reproduction and a nonzero witness; (a) a user link with a
 closed form gives the same cells as the identity fit on the transformed scale where they must agree;
 (b) a user `Intervention` equal in density to a `Rule` gives identical cells to that `Rule`; (d) the
 replay rule applied to the perturbed treatment equals a hand application.
+
+### 6.1 (i) Off-axis enumeration (review M1)
+
+F3 opens only with this table settled. Each row is a target and axis that the validator refuses
+on main after F1a. The F3 enumeration test confirms each refusal before the row is lifted.
+
+| target and axis | fit | reading | the replay freezes | the replay refits | nonzero witness |
+| --- | --- | --- | --- | --- | --- |
+| `ey_ipsi`, `ate_ipsi` (`ipsi`) | multi-arm | incremental: the odds tilt reads `g`, so each cell rebuilds the mechanism on the perturbed treatment. This differs from the policy reading of the risk-ratio tilt (F3 (d)), whose rule reads the natural treatment | the declared multipliers and the arm pair | the treatment mechanism, the outcome regression and the targeting | a saturated law where the cell equals the incremental g-formula on the perturbed table, computed by hand |
+| `ey_ipsi`, `ate_ipsi` in a baseline stratum (`ipsi`) | binary | incremental, as above | the multipliers and the stratum rows | as above | as above, inside the stratum |
+| `msm` coefficients (`msm`) | multi-arm | fixed policy, as the binary fixed replay | the MSM design and the regimens | as the binary fixed replay | an identity-link MSM on a saturated law equals the projection of the perturbed arm means |
+| `msm` in a baseline stratum (`msm`) | continuous | fixed policy | the policies and the stratum rows | as the marginal continuous MSM replay | as the marginal witness, inside the stratum |
+| `ey_regime`, `ate_regime` (`regime`) with a known stochastic density | continuous | fixed policy: the known density is frozen on the baseline rows | the density values per row | the outcome regression and the targeting | the cell equals the plug-in under the frozen density on a finite law |
+
+Out of scope: joint-axis fits (X66 (c)), learned rules (F4), the risk-ratio tilt (F3 (d)), and
+DR-TMLE and C-TMLE regimes and MSMs (X50, X51). F1a already lifts `ey_regime` on a multi-arm fit
+through the arm pair, with a run-and-move test.
 
 ## 7. F4: frozen-rule replay for learned rules (X11 (o))
 
@@ -220,6 +259,7 @@ replay rule applied to the perturbed treatment equals a hand application.
 | simulated_confounding | `_refuse_learned_rule` lifted for `ey_learned_rule` |
 | refute | `random_common_cause`, `subset` and the generated-outcome tests (`dummy_outcome`, `simulated_outcome`, plasmode) on a learned-rule fit use the frozen-rule replay; `subset` freezes each kept row's rule. Tests that change `W` other than by subsetting (`bootstrap_measurement_error`) stay refused with `LEARNED_RULE_REFIT_REFUSAL` narrowed to them |
 | folds | the replay reuses `result.nuisance.folds`; a perturbation that would change a stratified split does not move the folds, because they are passed, not redrawn |
+| row index | frozen rule values index the original rows. A subset or plasmode draw carries each kept or resampled row's source value, so a duplicated row carries its source row's value twice (review m6). Witness: a plasmode or subset draw with a duplicate row |
 
 Witnesses: zero strength reproduces the learned-rule estimate exactly; on a law where the frozen
 rules are known, the replay equals a fixed-rule fit of those rules evaluated fold-wise; a nonzero
@@ -229,10 +269,11 @@ fails the frozen-value check on unequal folds.
 
 ## 8. Docs, roadmap and refusals per PR
 
-- `docs/roadmap.md`: remove each delivered table row from X82 part F; the part F section disappears
-  when F4 merges. X66 keeps (c), (h) and the non-TMLE continuous part of (f).
-- `docs/technical-reference/hard-stop-review.md`: leave the verdict table (a record of 2026-10-14);
-  the owning-row column already names X82 part F.
+- `docs/roadmap.md`: mark each delivered table row "shipped" and point to the validation-methods
+  contract. The hard-stop review's inherited-conditions table cites the rows by letter, so they
+  stay until part F closes. X66 keeps (c), (h) and the non-TMLE continuous part of (f).
+- `docs/technical-reference/hard-stop-review.md`: set a delivered row's verdict to "shipped", the
+  page's own convention, and update its "refusal today" column.
 - `docs/technical-reference/validation-methods.md`, "Simulated common-cause stress surface": the
   coverage list per PR. User guide sensitivity page: the new keywords with one example each where an
   example fits the fast tier.
