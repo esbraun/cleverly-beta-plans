@@ -250,6 +250,10 @@ test and a design review, run by a Sonnet runner. Candidate cells (to be pruned 
 Cells whose claims an existing registered study already covers (for example the shipped CDE `rr`
 coverage, if registered) are replaced by a registry pointer, not rerun.
 
+Amended at SG design (`X82-SG-plan.md` rev 2, approved by the X82 review thread): 200 trials
+cannot pass the shared coverage floor, so each SG cell runs 1,600 replicates at n = 2,000. SG
+also adds O5 (the `shift` limit of G2c), and E2 stays descriptive.
+
 ## 7. Questions for the review
 
 1. Section 2.5: is one extra outcome regression (refit-class, 1 learner fit) acceptable as the default, or
