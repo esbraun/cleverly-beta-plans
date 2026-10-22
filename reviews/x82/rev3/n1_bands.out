@@ -1,0 +1,16 @@
+bands: |bias| <= 0.2 SD; SE ratio in [0.85, 1.15]; coverage in [0.88, 0.99]; 20000 replicates per row
+calibrated stub (b=0, c=1): P(pass) per reading and joint
+  R=100: bias 0.0319  SE ratio 0.1678  coverage 0.3318  joint 0.0026
+  R=200: bias 0.6090  SE ratio 0.6975  coverage 0.8240  joint 0.3741
+  R=300: bias 0.8682  SE ratio 0.9052  coverage 0.9654  joint 0.7706
+  R=400: bias 0.9590  SE ratio 0.9730  coverage 0.9957  joint 0.9311
+  R=500: bias 0.9869  SE ratio 0.9930  coverage 0.9993  joint 0.9796
+  R=600: bias 0.9963  SE ratio 0.9979  coverage 1.0000  joint 0.9941
+stubs at R=400: P(pass) per reading and joint
+  SE ratio 0.97: bias 0.9580  SE ratio 0.9473  coverage 0.9790  joint 0.8991
+  SE ratio 1.05: bias 0.9589  SE ratio 0.7581  coverage 0.9940  joint 0.7288
+  SE ratio 0.85 (mutation): bias 0.9587  SE ratio 0.0210  coverage 0.1928  joint 0.0184
+  SE ratio 1.20 (mutation): bias 0.9576  SE ratio 0.0010  coverage 0.5615  joint 0.0009
+  bias 0.10 SD: bias 0.5155  SE ratio 0.9716  coverage 0.9961  joint 0.4995
+  bias 0.35 SD (mutation): bias 0.0000  SE ratio 0.9725  coverage 0.9262  joint 0.0000
+b2.py plasmode reading (SE ratio 0.9714, 95% delta interval [0.9495, 0.9938]) inside [0.85, 1.15]: True

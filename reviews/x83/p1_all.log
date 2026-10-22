@@ -1,0 +1,63 @@
+c2only             foldwise ate  R=400 stdbias=+0.188±0.050 SEratio=0.874 cov=0.907 sec=2.8
+c2only             foldwise ey0  R=400 stdbias=-0.128±0.050 SEratio=0.878 cov=0.915 sec=2.8
+c2only             foldwise ey1  R=400 stdbias=+0.132±0.050 SEratio=0.896 cov=0.927 sec=2.8
+c2only             insample ate  R=400 stdbias=+0.043±0.050 SEratio=0.991 cov=0.943 sec=0.4
+c2only             insample ey0  R=400 stdbias=+0.004±0.050 SEratio=0.979 cov=0.940 sec=0.4
+c2only             insample ey1  R=400 stdbias=+0.066±0.050 SEratio=1.039 cov=0.953 sec=0.4
+c2only             pooled   ate  R=400 stdbias=+0.102±0.050 SEratio=1.049 cov=0.932 sec=1.6
+c2only             pooled   ey0  R=400 stdbias=-0.075±0.050 SEratio=1.011 cov=0.943 sec=1.6
+c2only             pooled   ey1  R=400 stdbias=+0.064±0.050 SEratio=1.036 cov=0.927 sec=1.6
+outcome_correct    foldwise ate  R=400 stdbias=+0.027±0.050 SEratio=1.033 cov=0.950 sec=2.9
+outcome_correct    foldwise ey0  R=400 stdbias=-0.018±0.050 SEratio=0.967 cov=0.938 sec=2.9
+outcome_correct    foldwise ey1  R=400 stdbias=+0.017±0.050 SEratio=1.044 cov=0.963 sec=2.9
+outcome_correct    insample ate  R=400 stdbias=-0.012±0.050 SEratio=1.044 cov=0.948 sec=0.4
+outcome_correct    insample ey0  R=400 stdbias=+0.012±0.050 SEratio=0.981 cov=0.935 sec=0.4
+outcome_correct    insample ey1  R=400 stdbias=-0.004±0.050 SEratio=1.046 cov=0.963 sec=0.4
+outcome_correct    nested   ate  R=400 stdbias=+0.028±0.050 SEratio=1.034 cov=0.955 sec=3.4
+outcome_correct    nested   ey0  R=400 stdbias=-0.010±0.050 SEratio=0.974 cov=0.940 sec=3.4
+outcome_correct    nested   ey1  R=400 stdbias=+0.026±0.050 SEratio=1.044 cov=0.958 sec=3.4
+outcome_correct    pooled   ate  R=400 stdbias=+0.116±0.050 SEratio=1.027 cov=0.950 sec=2.0
+outcome_correct    pooled   ey0  R=400 stdbias=-0.060±0.050 SEratio=0.975 cov=0.950 sec=2.0
+outcome_correct    pooled   ey1  R=400 stdbias=+0.093±0.050 SEratio=1.039 cov=0.965 sec=2.0
+treatment_correct  foldwise ate  R=400 stdbias=+0.134±0.050 SEratio=0.969 cov=0.950 sec=3.6
+treatment_correct  foldwise ey0  R=400 stdbias=-0.099±0.050 SEratio=0.976 cov=0.948 sec=3.6
+treatment_correct  foldwise ey1  R=400 stdbias=+0.085±0.050 SEratio=1.009 cov=0.955 sec=3.6
+treatment_correct  insample ate  R=400 stdbias=+0.049±0.050 SEratio=1.023 cov=0.960 sec=0.4
+treatment_correct  insample ey0  R=400 stdbias=-0.023±0.050 SEratio=1.036 cov=0.953 sec=0.4
+treatment_correct  insample ey1  R=400 stdbias=+0.044±0.050 SEratio=1.064 cov=0.965 sec=0.4
+treatment_correct  nested   ate  R=400 stdbias=+0.125±0.050 SEratio=0.975 cov=0.943 sec=3.5
+treatment_correct  nested   ey0  R=400 stdbias=-0.091±0.050 SEratio=0.989 cov=0.938 sec=3.5
+treatment_correct  nested   ey1  R=400 stdbias=+0.083±0.050 SEratio=1.029 cov=0.955 sec=3.5
+treatment_correct  pooled   ate  R=400 stdbias=+0.339±0.050 SEratio=0.947 cov=0.915 sec=2.8
+treatment_correct  pooled   ey0  R=400 stdbias=-0.247±0.050 SEratio=0.929 cov=0.927 sec=2.8
+treatment_correct  pooled   ey1  R=400 stdbias=+0.216±0.050 SEratio=0.993 cov=0.940 sec=2.8
+paired c2only foldwise-insample ate: +0.1713±0.0284 SD
+paired c2only foldwise-insample ey0: -0.1458±0.0302 SD
+paired c2only foldwise-insample ey1: +0.0879±0.0311 SD
+paired c2only pooled-insample ate: +0.0631±0.0221 SD
+paired c2only pooled-insample ey0: -0.0800±0.0278 SD
+paired c2only pooled-insample ey1: +0.0048±0.0283 SD
+paired outcome_correct foldwise-insample ate: +0.0391±0.0108 SD
+paired outcome_correct foldwise-insample ey0: -0.0298±0.0102 SD
+paired outcome_correct foldwise-insample ey1: +0.0209±0.0105 SD
+paired outcome_correct nested-insample ate: +0.0398±0.0106 SD
+paired outcome_correct nested-insample ey0: -0.0219±0.0101 SD
+paired outcome_correct nested-insample ey1: +0.0300±0.0105 SD
+paired outcome_correct pooled-insample ate: +0.1288±0.0114 SD
+paired outcome_correct pooled-insample ey0: -0.0716±0.0102 SD
+paired outcome_correct pooled-insample ey1: +0.0964±0.0114 SD
+paired outcome_correct pooled-nested ate: +0.0886±0.0095 SD
+paired outcome_correct pooled-nested ey0: -0.0500±0.0084 SD
+paired outcome_correct pooled-nested ey1: +0.0668±0.0092 SD
+paired treatment_correct nested-insample ate: +0.0852±0.0199 SD
+paired treatment_correct nested-insample ey0: -0.0730±0.0201 SD
+paired treatment_correct nested-insample ey1: +0.0444±0.0198 SD
+paired treatment_correct pooled-insample ate: +0.3264±0.0276 SD
+paired treatment_correct pooled-insample ey0: -0.2563±0.0281 SD
+paired treatment_correct pooled-insample ey1: +0.1934±0.0291 SD
+paired treatment_correct foldwise-insample ate: +0.0905±0.0184 SD
+paired treatment_correct foldwise-insample ey0: -0.0798±0.0193 SD
+paired treatment_correct foldwise-insample ey1: +0.0448±0.0181 SD
+paired treatment_correct pooled-nested ate: +0.2178±0.0252 SD
+paired treatment_correct pooled-nested ey0: -0.1621±0.0232 SD
+paired treatment_correct pooled-nested ey1: +0.1358±0.0242 SD
