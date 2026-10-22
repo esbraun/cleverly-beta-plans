@@ -295,3 +295,40 @@ Checks: design test 44 passed; ruff format and check clean; mypy clean (141 file
 Run command (after the declaration commit is pushed):
 `cd /home/user/cleverly-tmle && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 && .venv/bin/python tests/canonical/adaptive_iptw/regenerate.py --output /tmp/adaptive-iptw-run-1 --jobs 4 > /tmp/adaptive-iptw-run-1.log 2>&1; echo "exit $?"`
 Resume: same commit, same command with a new empty `--output` (e.g. `/tmp/adaptive-iptw-run-2`); checkpoints are in `~/.cache/cleverly/runs/adaptive-iptw/<key>`; `--fresh` discards them; a container that loses `~/.cache` restarts (about 4 CPU-h). Then `.venv/bin/python -m tests.studies.evidence.document --slug adaptive-iptw`.
+
+## Rev4.0 F1 implementation (2026-10-22)
+
+Branch `claude/project-thread-alognj`, commits `2292b2ac` (F1 and review-2 fixes), `b0e50c3b`
+(merge of `origin/main` at `cc213462`; X66/X67 moved into X82, so the AdaptiveIPTW `refute` and
+`simulated_confounding` refusals now name X82 part I), `53d1d42b` (prose split).
+
+- F1: fold-wise reduced regression on leave-two-folds-out designs, one pooled epsilon, each fold's
+  slab tilted along its own covariate from the first step. R21 refuses `cross_fit=True` with
+  `n_folds < 3`. Cost `K(K-1)` mechanism fits per factor. In-sample and TMLE/DRTMLE paths
+  unchanged; `_nested_column` not edited (X83).
+- Helpers: `_nuisance.FoldMechanisms`, `fit_fold_mechanisms`, `NuisanceEstimates.at_fold`;
+  `reduced._reduced_column(fold_designs=...)`, `reduced._foldwise_column`; `iptw._tilt_fold_slab`
+  (private, per the X83 update).
+- Witnesses: `tests/unit/test_adaptive_iptw_foldwise.py` (round-0 invariance, test-side lstsq,
+  shipped equals test-side loop, replayed-epsilon grid invariance in every round, KNN
+  leave-two-out designs); W17 leave-two-out check.
+- Mutations (copied tree, iptw.py sha256 96eda2fd... before and after, logs in
+  `/tmp/claude-0/x21/mut/m2_*.log`): pooled design 9 failed; production-covariate tilt 5 failed;
+  exact range rule 1 failed; old variable_importance preflight 1 failed.
+- Study: rows record `rounds`, `converged`; summary reports `nonconverged_fits`, `max_rounds`
+  (reported only; run-1 rows add no column). Saturated-basis wording qualified. Design test 47
+  passed. No seed, R, n, margin, law or learner change. Declared study not run.
+- Review 2: M1, m1 (margin `tol` x score scale; all-event witness), m2, m3, m4, m5 (fitted
+  example), n1-n6 fixed. Plan rows 371 and 376 corrected; Rev4.0 section added.
+- MC, shipped code, declared learners (`/tmp/claude-0/x21/diag2/f1_*.summary`): WT estimated
+  R=400 std bias 0.012/0.068/0.051; CN R=400 -0.049/-0.018/-0.027/-0.005; MA cross-fitted R=400
+  -0.072/-0.071/0.011; WT known R=2000 SE ratio 0.976/1.002/0.986, 99% bootstrap CIs inside
+  [0.93, 1.07]. All green.
+- Checks: ruff format/check clean, mypy clean, adaptive + DRTMLE + reduced 1036 passed, prose 0
+  undecided, ledger unchanged. `nox -s docs`: 59 warnings, all unresolved `python:`/`numpy:`
+  intersphinx refs because the proxy blocks docs.python.org and numpy.org; none from this change.
+  Full fast suite not completed (4 cores, ~9% in 13 min); a targeted post-merge set ran instead:
+  adaptive, outcome-adaptive, DRTMLE, reduced, documentation, method evidence, study provenance,
+  refusal, inference-status, variable-importance, simulated-confounding and serialization tests,
+  12,314 passed, 590 skipped, 1 failed (the builtin refusal scan, fixed in `9051a9a7`; rerun 71
+  passed). Pushed at `9051a9a7`.
