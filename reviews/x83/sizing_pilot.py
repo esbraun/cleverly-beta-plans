@@ -32,6 +32,8 @@ CELLS = (
     "k5",
     "adaptive_reduced",
     "leak1500",  # foldwise and pooled on one draw, n = 1,500
+    "leak1000",  # the same pair at n = 1,000
+    "oc3000",  # primary outcome_correct, n = 3,000: ate, ey0, ey1
     "multi_arm",
     "strat_oc",  # the declared stratified cell, outcome_correct
     "strat_tc",  # stratified treatment_correct, foldwise and pooled on one draw
@@ -66,8 +68,14 @@ def job(key: tuple[str, int]) -> list[tuple]:
             frame, truth = s.draw_paper("outcome_correct", 3_000, seed)
             x = s.fit_cleverly(frame, "outcome_correct", s.Fit(reduction="bivariate")).estimates["ate"]
             rows.append((cell, "foldwise", "ate", r, float(x.psi) - truth["ate"], float(x.std_error)))
-        elif cell == "leak1500":
-            frame, truth = s.draw_paper("treatment_correct", 1_500, seed)
+        elif cell == "oc3000":
+            frame, truth = s.draw_paper("outcome_correct", 3_000, seed)
+            fit = s.fit_cleverly(frame, "outcome_correct")
+            for e in ("ate", "ey0", "ey1"):
+                x = fit.estimates[e]
+                rows.append((cell, "foldwise", e, r, float(x.psi) - truth[e], float(x.std_error)))
+        elif cell in ("leak1500", "leak1000"):
+            frame, truth = s.draw_paper("treatment_correct", int(cell[4:]), seed)
             for arm in (s.FOLDWISE, s.POOLED):
                 x = s.fit_cleverly(frame, "treatment_correct", s.Fit(reduced_crossfit=arm)).estimates["ate"]
                 rows.append((cell, arm, "ate", r, float(x.psi) - truth["ate"], float(x.std_error)))
