@@ -1,4 +1,4 @@
-# X82 part H plan: marginal sensitivity model (Γ) bounds for the point-treatment ATE and arm means (rev 1.1)
+# X82 part H plan: marginal sensitivity model (Γ) bounds for the point-treatment ATE and arm means (rev 1.2)
 
 - Row: X82 part H (TRACKER row 31). Thread "Gamma sensitivity bounds (X82 part H)"
   (cmsg_01SGEzGjUnRawkmyRzYxJfL92srm2Wwou2fjop7Tmi2BH4), started 2026-10-22 19:30Z.
@@ -161,22 +161,32 @@ No nuisance is fitted on an estimated index. `ê` is the fit's full mechanism. `
 on `W` only, and the remainder is the product of 3.2. No linear term. One row is added to
 `LINEAR-REMAINDER-AUDIT.md` with this reading.
 
-## 4. Scope and refusals
+## 4. Scope, sub-PRs and refusals
 
-| fit or request | decision | refusal |
+Coordinator 2026-10-22 19:36Z restated Eric's rule: fix within the row, and keep in a new row only
+what has no known calculation. Every composition below with a standard step ships in part H.
+
+| fit or request | step | sub-PR |
 | --- | --- | --- |
-| `TMLE` (including CV-TMLE fits) and `DRTMLE` (primary mechanism) point fits, two-arm treatment, Gaussian or binary outcome, complete data, optional clusters, `repeats ≥ 1` | ships | - |
-| `repeats > 1` | per-draw bounds with the median rule of the other estimators (`inference.median_estimates`) | - |
-| known mechanism (`treatment_mechanism="known"`) | ships with the declared `e`; validity rests on `e` alone | - |
-| `CTMLE`, `AdaptiveIPTW` | refused: their mechanism is selected or targeted, so `ê` does not estimate `e(W)` and the AIPW validity argument fails | `IMPLEMENTATION_GAP`, a full-mechanism refit is the step; owner X87 (new, after beta; to reserve) |
-| multi-arm treatment | refused: the model is stated for two arms | `IMPLEMENTATION_GAP`, X87 |
-| continuous treatment, `policies=`, regimes, shifts, MSM | refused: different model (no published estimator read) | `DIFFERENT_ESTIMAND`, `NO_ALTERNATIVE` |
-| missing outcome, missing treatment, intermediate, weights, strata, ATT/ATC, RR, OR | refused: each needs a bound this plan does not derive | `IMPLEMENTATION_GAP`, X87 |
-| longitudinal fits | refused: Tan (2025) gives population bounds only (parent 5.12) | `IMPLEMENTATION_GAP`, F16 or the owner the parent names |
-| fit with no inference | refused, as the E-value does | the shipped status sentence |
+| `TMLE` (including CV-TMLE fits) and `DRTMLE` (primary mechanism) point fits, two-arm treatment, Gaussian or binary outcome, complete data; arm means and ATE | sections 2-3 | H1 |
+| clusters | the cluster-sum variance of the curve (cluster as the unit) | H1 |
+| `repeats > 1` | per-draw bounds and curves, then the median rule of the other estimators (`inference.median_estimates`) per side | H1 |
+| known mechanism | the declared `e`; validity then rests on `e` alone | H1 |
+| multi-arm treatment: arm means, pairwise differences | indicator reduction: the model on the odds of `A = a` against `A ≠ a`, per arm. The docs state the per-arm model | H2 |
+| ATT, ATC | `E[Y(0) | A = 1] = E[A ρ_0(W)] / P(A = 1)` with the arm-0 curve restricted to the conditioning arm and the share's influence (delta method) | H2 |
+| RR, OR | the ratio of arm bounds, monotone in each arm (`RR⁺ = ψ⁺_1 / ψ⁻_0` for a positive outcome); log-scale delta-method limits | H2 |
+| sampling weights | weighted means in every summand, weighted regressions (weighted estimating equation) | H2 |
+| strata (stratum-conditional estimands) | the indicator `1{S = s}` times the curve over its share | H2 |
+| missing outcome (MAR given `A, W`; `U` acts on `A` only) | the correction term reads `Δ / P(Δ = 1 | A, W)` from the fit's response mechanism; `q̂`, `ĉ` fit on observed rows | H2 |
+| `CTMLE`, `AdaptiveIPTW` | their mechanism is selected or targeted, so `ê` does not estimate `e(W)`. One refit of the fit's treatment learner on every mechanism covariate, on the fit's folds, as part G2b-2 does (`omitted_variable._full_mechanism`) | H2 |
+| intermediate (CDE) | refused: the model restricts `U` on `A` only; a bound for `Z`-`Y` confounding needs a second sensitivity parameter that no read source defines. `IMPLEMENTATION_GAP`, owner X87 (new, after beta) | - |
+| longitudinal fits | refused: Tan (2025) gives population bounds only (parent 5.12). `IMPLEMENTATION_GAP`, owner X87 | - |
+| missing treatment | refused: `U` acting on both `Δ_A` and `A` needs a joint model no read source defines. X87 | - |
+| continuous treatment, `policies=`, regimes, shifts, MSM | refused: the marginal sensitivity model is stated for a discrete treatment; a dose model is a different estimand. `DIFFERENT_ESTIMAND`, `NO_ALTERNATIVE` | - |
+| fit with no inference | refused, as the E-value does | - |
 
-Each refusal runs before any learner is fitted. If the reviewer prefers, X87 can instead be a
-list under X82 H in the roadmap; the refusal then names X82.
+Each refusal runs before any learner is fitted. H1 ships first; H2 follows in its own PR. SH's
+cells use H1 configurations, so SH can run after H1.
 
 ## 5. Tests (`tests/unit/test_marginal_sensitivity.py`)
 
@@ -235,7 +245,7 @@ locator, is the fast-tier check. It never blocks (Theory and comparators).
 ## 9. Questions for the review
 
 - Q1. Binary outcomes under the margin condition (3.5): ship, or refuse until R8?
-- Q2. X87 as a new after-beta row for the refused compositions, or a list under X82 H?
+- Q2. X87 (next free id, confirmed by the coordinator) holds only CDE, missing treatment and longitudinal Γ bounds. Is each of those truly without a known calculation, and is each H2 step above standard?
 - Q3. The default quantile learner (3.3): is the two-member pinball selector enough, or should the
   default add a quantile forest-like member?
 - Q4. Two SH cells instead of the parent's one: accepted cost (about 2 × 14 CPU-seconds per trial)?
