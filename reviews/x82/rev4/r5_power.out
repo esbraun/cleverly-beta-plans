@@ -1,0 +1,14 @@
+placebo R=5: shift for per-trial power 0.95 = 2.204 permutation SD
+  subset R=5, reported SE x0.5: per-trial power 0.596
+  subset R=5, reported SE x2: per-trial power 0.253
+  subset R=5, reported SE x0.25: per-trial power 0.952
+  subset R=5, reported SE x4: per-trial power 0.899
+  subset R=5, reported SE x0.2: per-trial power 0.979
+  subset R=5, reported SE x5: per-trial power 0.983
+placebo R=20: shift for per-trial power 0.95 = 0.850 permutation SD
+  subset R=20, reported SE x0.5: per-trial power 0.984
+  subset R=20, reported SE x2: per-trial power 0.988
+  subset R=20, reported SE x0.25: per-trial power 1.000
+  subset R=20, reported SE x4: per-trial power 1.000
+  subset R=20, reported SE x0.2: per-trial power 1.000
+  subset R=20, reported SE x5: per-trial power 1.000
