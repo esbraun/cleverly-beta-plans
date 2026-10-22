@@ -382,3 +382,4 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 - 2026-10-22: X79 DONE (cloud 2pccj4): #387 merged by Eric (main 01a399ce). Artifacts converted to Parquet in the merge of main (byte-identical CSV text). Next free X80 unchanged.
 - 2026-10-22 06:05: ID reservation (cloud m5s67b, Eric request via coordinator): X84 (fold-leak audit and remediation across the estimators other than AdaptiveIPTW and DR-TMLE). Next free X85, F38.
 - 2026-10-22: X84 DONE (cloud m5s67b): audit found no fold leak outside X21 and X83; reviewed; no cleverly-tmle change.
+- 2026-10-22 15:35: ID reservation (cloud onvakz, coordinator confirmed): X85 (after beta: typed study requests for the risk-ratio tilt, RiskRatioTiltMean/RiskRatioTiltEffect, and the policy-reading simulated-confounding replay moved from X82 part F (d)). Next free X86, F38.

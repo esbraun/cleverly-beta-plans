@@ -1,4 +1,4 @@
-# X82 part F plan: simulated common cause (rev 2)
+# X82 part F plan: simulated common cause (rev 3)
 
 - Row: X82 part F (TRACKER row 31). Absorbs X47, X48, X66 (a), (b), (d), (e), (g), (i) and the
   shipped part of (f), and X11 (o).
@@ -10,6 +10,17 @@
 - Thread: "Simulated common cause (X82 part F)", cmsg_01SGEzGjUnRawkmyRzYxJfL9YAS5cwiACDNo8cn2m1KS1M.
 - Studies: none. Section 7.1 of `X82-plan.md`: "No study reads the replay (n3)". Every output
   stays descriptive (L0), as the shipped surface is. No interval claim.
+
+## Revision 3
+
+Rev 3 (2026-10-22) records two changes from the X82 planning thread, made after F2 merged
+(cleverly-tmle #399).
+
+| change | where |
+| --- | --- |
+| F3 splits into F3a, the estimator gate of (e) and (g), (a) and (b), and F3b, the (i) off-axis rows | 2 |
+| (d) moves to the new roadmap row X85. A risk-ratio tilt has no typed study request, so no fit carries the backdoor identification that the surface reads. The typed requests are a study-API feature, not an X82 gap. F3a rewords `_refuse_risk_ratio_tilt` to name that blocker and cite X85. X85 lifts it and adds the policy-reading replay of section 6, row (d) | 1, 2, 6 |
+| An (i) row whose fit has no typed study request upstream follows the rule of (d): a refusal that names the blocker, and its own roadmap row | 6.1 |
 
 ## Revision 2
 
@@ -52,10 +63,10 @@ The rows of part F lift these refusals:
 | `_INTERMEDIATE_REFUSAL` | point (f) | F1b |
 | per-cell failure when a Gaussian shift leaves `q_bounds` | point (g) | F1b |
 | `_LONGITUDINAL_REFUSAL` | longitudinal latent | F2 |
-| MSM link refusal and regime-class refusal in `fixed_replay_refusal` | further (a), (b) | F3 |
-| `_refuse_risk_ratio_tilt` | further (d) | F3 |
-| `_refuse_binary_estimator`, `fixed_replay_refusal` non-TMLE branch | further (e), (g) | F3 (gate), Part I (witness) |
-| `check_only_declared_axis` and target-set refusals off the arm and policy axes | further (i) | F3 |
+| MSM link refusal and regime-class refusal in `fixed_replay_refusal` | further (a), (b) | F3a |
+| `_refuse_risk_ratio_tilt` | further (d) | X85 (rev 3); F3a rewords it |
+| `_refuse_binary_estimator`, `fixed_replay_refusal` non-TMLE branch | further (e), (g) | F3a (gate), Part I (witness) |
+| `check_only_declared_axis` and target-set refusals off the arm and policy axes | further (i) | F3b |
 | `_refuse_learned_rule`, `LEARNED_RULE_REFIT_REFUSAL` in `refute` | learned rules (o) | F4 |
 
 ## 2. PR split and order
@@ -65,8 +76,9 @@ The rows of part F lift these refusals:
 | F1a | point laws (a) to (d) | main |
 | F1b | point laws (e) to (g) | F1a (shares the request and cell changes) |
 | F2 | longitudinal time-fixed latent | the longitudinal replay that part C adds (asked in the part C thread 2026-10-22); F1b |
-| F3 | further replays (a), (b), (d), (i); the estimator gate of (e) and (g) | F1b |
-| F4 | frozen-rule replay for learned rules: `simulated_confounding` and the `refute` tests that refit | F3 |
+| F3a | further replays (a), (b); the estimator gate of (e) and (g) | F2 |
+| F3b | further replays (i) | F3a |
+| F4 | frozen-rule replay for learned rules: `simulated_confounding` and the `refute` tests that refit | F3b |
 
 Each PR: fast unit tests with a witness and a mutation control per row, refusal constants and
 roadmap rows changed in the same commit, the user-guide and technical-reference sentences that
@@ -224,7 +236,7 @@ draw: censoring, survival, repeated outcome, a block after node 1, a known later
 | --- | --- |
 | (a) MSM link | any registered `msm.LINKS` link; the replay refits under the fit's own link; movement on the stored coefficient scale. `MSMSet` stays as today if it is refused upstream |
 | (b) regime class | any `Intervention` whose density is declared known (`density_kind="known"`, or a known `Rule`), frozen on the original baseline rows as `_FrozenRegime` freezes `Static`, `Rule` and `Stochastic` today |
-| (d) risk-ratio tilt | **choose the policy reading**: the tilt is a known rule on the natural value (the `lmtp` `ipsi` rule with a known two-point randomizer), so the replay applies the known rule to each cell's perturbed treatment. The incremental reading (rebuild the mechanism) belongs to an odds tilt, whose rule reads `g`. The reading text names that contrast with `ipsi` (review m5, and the M1 table below) |
+| (d) risk-ratio tilt | **moved to X85 (rev 3).** X85 ships this contract with its typed study requests. **Choose the policy reading**: the tilt is a known rule on the natural value (the `lmtp` `ipsi` rule with a known two-point randomizer), so the replay applies the known rule to each cell's perturbed treatment. The incremental reading (rebuild the mechanism) belongs to an odds tilt, whose rule reads `g`. The reading text names that contrast with `ipsi` (review m5, and the M1 table below) |
 | (e), (g) other estimators | the gate becomes "a point estimator that declares `simulated_confounding_replay = True` and a `refit`", instead of the class set. The same PR adds an enumeration test (review M2): it collects every point-estimator class that declares the attribute (`TMLE`, `CTMLE` and `DRTMLE` today) and runs, for each, the zero-strength reproduction and one nonzero cell on a small law. A class added later, such as `AdaptiveIPTW` in part I, enters the test automatically. Mutation control: a stub class that declares the attribute and whose refit ignores the perturbed column fails the nonzero cell. DR-TMLE and C-TMLE regimes stay in X50 and X51 |
 | (i) off-axis parameters | the enumeration step of F3 lists every target and axis the validator still refuses (registry: `arm`, `regime`, `msm`, `ipsi`, `policy`, `rr_tilt`, `learned_rule`) and, for each refusal that is not a joint-axis fit (X66 (c)) or a learned rule (F4), adds the replay with a declared reading and a nonzero witness |
 
@@ -246,7 +258,10 @@ on main after F1a. The F3 enumeration test confirms each refusal before the row 
 | `msm` in a baseline stratum (`msm`) | continuous | fixed policy | the policies and the stratum rows | as the marginal continuous MSM replay | as the marginal witness, inside the stratum |
 | `ey_regime`, `ate_regime` (`regime`) with a known stochastic density | continuous | fixed policy: the known density is frozen on the baseline rows | the density values per row | the outcome regression and the targeting | the cell equals the plug-in under the frozen density on a finite law |
 
-Out of scope: joint-axis fits (X66 (c)), learned rules (F4), the risk-ratio tilt (F3 (d)), and
+An (i) row whose fit has no typed study request upstream gets a refusal that names that blocker,
+and its own roadmap row, as (d) does (rev 3).
+
+Out of scope: joint-axis fits (X66 (c)), learned rules (F4), the risk-ratio tilt (X85), and
 DR-TMLE and C-TMLE regimes and MSMs (X50, X51). F1a already lifts `ey_regime` on a multi-arm fit
 through the arm pair, with a run-and-move test.
 
