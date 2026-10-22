@@ -161,3 +161,51 @@ container.
   then censoring F13, then multi-level X66 (`_simulated_confounding_longitudinal.py:198-207`).
 - The (j) outcome choice (pair mean in grams, ATT, pair as the unit) is sound.
   `dbirwt_0 < dbirwt_1` on every row, with no missing values.
+
+## Rev 2 re-review (plan commit 7c1ed54)
+
+Verdict: **APPROVE WITH CHANGES.** Rev 2 resolves F1 to F10 and F12 as section 7 maps them. Two
+of its own claims need a fix before the threads start. Each fix is a one-line edit to the item
+row, and no gate or wave changes.
+
+**R1 MAJOR: the (g) claim does not hold as written.** The survival fit identifies
+`RegimeMean(plans, reference="never", horizons=(1, 2))` (notebook cell 15). Its stored summary
+reports only `cif_regimen[...]` levels. The always-minus-never differences come from
+`result.contrast(...)` (cell 21), and that derived estimate is not in `result.estimates`. `refute`
+refuses an unreported estimand (`_refuse_unreported_estimand`, `refute.py:1128-1132`). A level has
+no placebo null (`refute.py:1433-1444`, `1628-1651`). So neither "a plan difference" nor a level
+can take the Markov placebo on the current fit.
+The placebo itself is admitted. The nodes are binary, not mixed (`_refuse_placebo_kernel`,
+`refute.py:1231-1245`). The default mode on a panel is `"markov"`, and the plans `always=1` and
+`never=0` are static.
+Fix: (g) adds one in-sample fit of `RegimeContrast(plans, reference="never", horizons=(1, 2))`
+on the same study. The fit is cheap (GLM, in sample). Then (g) refutes an
+`ate_regimen[always vs never, <cause> @ t=<h>]` estimand of that fit with the Markov placebo,
+subset, `random_common_cause` (`noise_nodes=True`), and `bootstrap_stability`. Subset, noise and
+bootstrap also run on a level, if the item prefers to keep one fit for those tests.
+
+**R2 MAJOR (also a miss in my rev 1): (d) has no held-design truth for the nudge.** An incremental
+tilt refuses every generated test except the plasmode (`refute.py:2601-2610`, `API_REDIRECTION`:
+"Run tests=('plasmode',)"). Fix: in (d), the regimes and the raise keep the held-design generated
+outcome, and the nudge uses the point plasmode at small `R`. The nudge fit has no weights and
+none of a missing outcome, a missing treatment or an intermediate, so `_validate_plasmode_eligibility`
+admits it (`refute.py:2032-2060`). Its readings print at L1.
+
+**Claim 1, the (0) library fix: in scope, confirmed.**
+- The text `tests=('generated_outcome',)` occurs once, at `refute.py:2823`. No test, doc or
+  artifact pins it (grep over `src`, `tests` and `docs`).
+- The edit changes text only. It moves no study result.
+- `refute.py` is in the module list of `tests/studies/refuter_calibration_longitudinal.py`. Per
+  CLAUDE.md, no test gates a Python module hash, so the SP and SL manifests need no rewrite. If
+  the item wants a record, it adds a line to `tests/canonical/provenance-revisions.md`. It does not
+  re-stamp any manifest.
+- The guard test should scan the `tests=(...)` literals in the refusal texts of
+  `validation/refute.py` against `_KNOWN_TESTS`. One other literal exists, `tests=('plasmode',)`
+  at line 2607, and it is valid.
+
+**No new error elsewhere.**
+- (b): naming the fit for each check matches the code.
+- (f): omitting `simulated_confounding` matches F12.
+- (h), (i): the three generated-outcome grounds are cited correctly.
+- (j): section 2.2 matches the review.
+- Waves and gates: correct. The SP gate on (d), (e) and (f) and the removal of E4 match F4.
