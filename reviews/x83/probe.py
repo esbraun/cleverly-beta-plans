@@ -5,8 +5,30 @@ from tests.studies import canonical_drtmle as cd
 from sklearn.linear_model import LinearRegression
 from tests.studies.canonical_drtmle import ColumnLogistic, FixedFoldDRTMLE
 
+from sklearn.base import BaseEstimator, ClassifierMixin
+from scipy.special import expit
+
+class FixedOutcome(BaseEstimator, ClassifierMixin):
+    """Data-independent wrong outcome model: expit(0.2 A - W1), no W1*W2 term."""
+    def fit(self, X, y, sample_weight=None):
+        self.classes_ = np.array([0.0, 1.0]); return self
+    def predict_proba(self, X):
+        X = np.asarray(X, dtype=float); p = expit(0.2 * X[:, 0] - X[:, 1])
+        return np.column_stack([1 - p, p])
+
+class OracleMechanism(BaseEstimator, ClassifierMixin):
+    """The law's own mechanism expit(-W1 + 2 W1 W2), data-independent."""
+    def fit(self, X, y, sample_weight=None):
+        self.classes_ = np.array([0.0, 1.0]); return self
+    def predict_proba(self, X):
+        X = np.asarray(X, dtype=float); p = expit(-X[:, 0] + 2.0 * X[:, 2])
+        return np.column_stack([1 - p, p])
+
 def fit(frame, scenario, mode):
-    o, t = cd._learners(scenario)
+    if scenario == "c2only":
+        o, t = FixedOutcome(), OracleMechanism()
+    else:
+        o, t = cd._learners(scenario)
     cf = mode != "insample"
     kw = dict(outcome_learner=o, treatment_learner=t, reduced_outcome_learner=LinearRegression(),
         reduced_treatment_learner=ColumnLogistic(), cross_fit=cf, estimands=cd.ESTIMANDS,
@@ -24,7 +46,7 @@ def fit(frame, scenario, mode):
 scenario, n, start, stop, mode, out = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), sys.argv[5], sys.argv[6]
 rows=[]
 for rep in range(start, stop):
-    frame, tr = cd.draw_scenario(scenario, n, rep)
+    frame, tr = cd.draw_scenario("treatment_correct" if scenario == "c2only" else scenario, n, rep)
     t0=time.time()
     try:
         r = fit(frame, scenario, mode)
