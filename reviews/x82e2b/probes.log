@@ -1,0 +1,91 @@
+# X82 E2b plasmode witness probes, cleverly-tmle main 27edd5a1, OMP_NUM_THREADS=1
+
+## dr2_c2.log
+plasmode 110.11941027641296 0.5490802172817587 None
+BandReading(name='bias', estimate=0.02142869079902785, lower=-0.23160157157730416, upper=0.27445895317535984, band=(-0.2, 0.2), inside=False)
+BandReading(name='se_ratio', estimate=0.9646075741161381, lower=0.733399803744886, upper=1.2687046918898346, band=(0.85, 1.15), inside=False)
+BandReading(name='coverage', estimate=0.9, lower=0.7949422632919361, upper=0.962408730891434, band=(0.88, 0.99), inside=False)
+
+## dr2_c6.log
+plasmode 109.74554181098938 0.5490802172817587 None
+BandReading(name='bias', estimate=0.04650256502728416, lower=-0.20652769734904788, upper=0.2995328274036162, band=(-0.2, 0.2), inside=False)
+BandReading(name='se_ratio', estimate=0.9368763629808751, lower=0.716386848463695, upper=1.225228131134172, band=(0.85, 1.15), inside=False)
+BandReading(name='coverage', estimate=0.9666666666666667, lower=0.8847189555807483, upper=0.9959373753579065, band=(0.88, 0.99), inside=False)
+
+## dr2_c10.log
+plasmode 110.24247527122498 0.5490802172817587 None
+BandReading(name='bias', estimate=0.11700194352666494, lower=-0.13602831884966707, upper=0.37003220590299696, band=(-0.2, 0.2), inside=False)
+BandReading(name='se_ratio', estimate=0.9338784669327111, lower=0.7196140518145946, upper=1.2119399125147865, band=(0.85, 1.15), inside=False)
+BandReading(name='coverage', estimate=0.9333333333333333, lower=0.838013244802271, upper=0.9815382224241185, band=(0.88, 0.99), inside=False)
+
+## dr2_n2k_c2.log
+plasmode 117.81631016731262 0.5459673070277639 None
+BandReading(name='bias', estimate=-0.28177963867946526, lower=-0.5348099010557973, upper=-0.02874937630313325, band=(-0.2, 0.2), inside=False)
+BandReading(name='se_ratio', estimate=1.2188995712608504, lower=1.0511630038007018, upper=1.4134022596381002, band=(0.85, 1.15), inside=False)
+BandReading(name='coverage', estimate=0.9833333333333333, lower=0.910600949942513, upper=0.999578125547658, band=(0.88, 0.99), inside=False)
+
+## dr2_n2k_c4.log
+plasmode 121.44400358200073 0.5459673070277639 None
+BandReading(name='bias', estimate=-0.35489094271811805, lower=-0.60792120509445, upper=-0.10186068034178601, band=(-0.2, 0.2), inside=False)
+BandReading(name='se_ratio', estimate=1.2109136237799274, lower=1.0415736147299173, upper=1.4077850893295276, band=(0.85, 1.15), inside=False)
+BandReading(name='coverage', estimate=0.9833333333333333, lower=0.910600949942513, upper=0.999578125547658, band=(0.88, 0.99), inside=False)
+
+## dr2_n4k_c2.log
+plasmode 139.1352071762085 0.5472232394471894 None
+BandReading(name='bias', estimate=0.004319795794982145, lower=-0.24871046658134988, upper=0.2573500581713142, band=(-0.2, 0.2), inside=False)
+BandReading(name='se_ratio', estimate=0.9905853247292891, lower=0.8455585601749178, upper=1.1604864899789333, band=(0.85, 1.15), inside=False)
+BandReading(name='coverage', estimate=0.9666666666666667, lower=0.8847189555807483, upper=0.9959373753579065, band=(0.88, 0.99), inside=False)
+
+## dr3_n2000_c4.log
+plasmode 402.00085258483887 0.5459673070277639 None
+BandReading(name='bias', estimate=-0.13780488062586657, lower=-0.27639526306083434, upper=0.0007855018091012061, band=(-0.2, 0.2), inside=False)
+BandReading(name='se_ratio', estimate=1.0211209193141788, lower=0.9291230993217621, upper=1.1222279723991053, band=(0.85, 1.15), inside=True)
+BandReading(name='coverage', estimate=0.945, lower=0.9037223555660872, upper=0.9722277454479935, band=(0.88, 0.99), inside=True)
+
+## dr3_n4000_c2.log
+plasmode 459.37302589416504 0.5472232394471894 None
+BandReading(name='bias', estimate=-0.05057443863619369, lower=-0.18916482107116148, upper=0.0880159437987741, band=(-0.2, 0.2), inside=True)
+BandReading(name='se_ratio', estimate=0.9212684233144681, lower=0.8391474891453481, upper=1.01142590399781, band=(0.85, 1.15), inside=False)
+BandReading(name='coverage', estimate=0.94, lower=0.8975381686916755, upper=0.9686160461065165, band=(0.88, 0.99), inside=True)
+
+## dr3_n4000_c4.log
+plasmode 478.1495521068573 0.5472232394471894 None
+BandReading(name='bias', estimate=-0.10276976770959083, lower=-0.2413601501445586, upper=0.03582061472537696, band=(-0.2, 0.2), inside=False)
+BandReading(name='se_ratio', estimate=0.9394403444875867, lower=0.8553360420669118, upper=1.0318145353939325, band=(0.85, 1.15), inside=True)
+BandReading(name='coverage', estimate=0.935, lower=0.8914127634961848, upper=0.9649392913430209, band=(0.88, 0.99), inside=True)
+
+## dr4_n1000_c4_k0.log
+plasmode 185.72007775306702 0.5477839387822873 None
+BandReading(name='bias', estimate=-0.03310532302574184, lower=-0.22910172147974722, upper=0.16289107542826356, band=(-0.2, 0.2), inside=False)
+BandReading(name='se_ratio', estimate=0.996483404487881, lower=0.879474429763625, upper=1.1290597450191238, band=(0.85, 1.15), inside=True)
+BandReading(name='coverage', estimate=0.96, lower=0.9007428432873401, upper=0.9889955060138118, band=(0.88, 0.99), inside=True)
+
+## dr4_n2000_c4_k0.log
+plasmode 192.47427654266357 0.5459673070277639 None
+BandReading(name='bias', estimate=-0.11020212507376255, lower=-0.30619852352776794, upper=0.08579427338024287, band=(-0.2, 0.2), inside=False)
+BandReading(name='se_ratio', estimate=1.0350170899295257, lower=0.9057171196592503, upper=1.182775894585292, band=(0.85, 1.15), inside=False)
+BandReading(name='coverage', estimate=0.94, lower=0.8739700654191771, upper=0.9776651139286836, band=(0.88, 0.99), inside=False)
+
+## dr4_n2000_c4_k1.log
+plasmode 196.0802459716797 0.5459673070277639 None
+BandReading(name='bias', estimate=0.013847644321089491, lower=-0.18214875413291592, upper=0.20984404277509489, band=(-0.2, 0.2), inside=False)
+BandReading(name='se_ratio', estimate=1.0023898336569865, lower=0.8707602887086476, upper=1.1539173198963806, band=(0.85, 1.15), inside=False)
+BandReading(name='coverage', estimate=0.95, lower=0.8871650888945373, upper=0.9835681208179479, band=(0.88, 0.99), inside=True)
+
+## dr5_m16k.log
+plasmode 167.39839696884155 0.5460434231163448 None
+BandReading(name='bias', estimate=-0.0180077545382142, lower=-0.32790527069049497, upper=0.2918897616140666, band=(-0.2, 0.2), inside=False)
+BandReading(name='se_ratio', estimate=1.0446161708193404, lower=0.8330588498163881, upper=1.309898988022004, band=(0.85, 1.15), inside=False)
+BandReading(name='coverage', estimate=0.975, lower=0.8684141415172343, upper=0.9993672550679505, band=(0.88, 0.99), inside=False)
+
+## dr5_o16k.log
+plasmode 169.74503445625305 0.5460434231163448 None
+BandReading(name='bias', estimate=-0.23209428570031296, lower=-0.5419918018525938, upper=0.07780323045196784, band=(-0.2, 0.2), inside=False)
+BandReading(name='se_ratio', estimate=1.1705384201882234, lower=0.9571484700922482, upper=1.4315022548222727, band=(0.85, 1.15), inside=False)
+BandReading(name='coverage', estimate=1.0, lower=0.9119026971211976, upper=1.0, band=(0.88, 0.99), inside=False)
+
+## dr5_k16k.log
+plasmode 175.98909997940063 0.5460434231163448 None
+BandReading(name='bias', estimate=-0.002920726200487806, lower=-0.31281824235276856, upper=0.30697678995179295, band=(-0.2, 0.2), inside=False)
+BandReading(name='se_ratio', estimate=1.124889232402307, lower=0.925252639760259, upper=1.3676002972577534, band=(0.85, 1.15), inside=False)
+BandReading(name='coverage', estimate=0.975, lower=0.8684141415172343, upper=0.9993672550679505, band=(0.88, 0.99), inside=False)
