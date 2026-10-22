@@ -1,0 +1,3 @@
+h= 2.0: band-rank mean slope +0.001 (MC SE 0.004); restricted -0.018 (MC SE 0.004); plain permutation out-of-band share 0.297
+h= 0.5: band-rank mean slope +0.006 (MC SE 0.014); restricted +0.007 (MC SE 0.018); plain permutation out-of-band share 0.768
+h= 0.1: band-rank mean slope +0.100 (MC SE 0.073); restricted +0.394 (MC SE 0.159); plain permutation out-of-band share 0.949
