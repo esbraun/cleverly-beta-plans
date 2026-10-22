@@ -332,3 +332,19 @@ Branch `claude/project-thread-alognj`, commits `2292b2ac` (F1 and review-2 fixes
   refusal, inference-status, variable-importance, simulated-confounding and serialization tests,
   12,314 passed, 590 skipped, 1 failed (the builtin refusal scan, fixed in `9051a9a7`; rerun 71
   passed). Pushed at `9051a9a7`.
+
+## Review 3 fixes (fix3)
+- M1: `generate_property_rows` reindexes to `REPLICATE_COLUMNS + CONVERGENCE_COLUMNS`; test in
+  `test_adaptive_iptw_study_design.py::TestConvergenceColumnsReachTheOutput` runs the real path at budget 1
+  and reads the summary columns. `stamp`, `set_aside`, `reconcile`, `write_rows` accept the columns.
+- M2: `iptw.refuse_untrainable_mechanism_pairs` (called from `AdaptiveIPTW._preflight_training_support`,
+  after the folds are drawn, before any learner). Refusal type: `DataError`, because the same
+  preflight already raises `DataError` for an empty training class (`missing_training_support`). No RM42 code.
+  Tests: `tests/unit/test_adaptive_iptw_untrainable.py` (each factor, spy learners, zero fits).
+  NOTE for X83: its `refuse_untrainable_leave_two_out` (`_strata.py`, DR-TMLE, arm x observed outcome x
+  stratum) is a different predicate; X21's is not copied or imported. X83 may later merge the two.
+- m1: `TestNaturalCourseSlabIgnoresItsOwnFold` (foldwise tests). Mutation: natural-course fold slab
+  replaced by the production pi; 1 failed (log `/tmp/claude-0/x21/fix3-scratch/mut_nc.log`). iptw.py
+  sha256 105aac27... before and after, restored from a verified backup.
+- m2: S5 text, verdict part (ak) and plan Rev4.0 row say the finite step history (at most `max_iter`).
+- Nits n1, n2, n3 done (docstrings, user-guide cost sentence).
