@@ -1,4 +1,4 @@
-# X82 plan: refutation and sensitivity checks for every estimator, with evidence-gated interpretation (rev 3)
+# X82 plan: refutation and sensitivity checks for every estimator, with evidence-gated interpretation (rev 4)
 
 - Row: roadmap id X82 (next free after X81, TRACKER log 2026-10-21). TRACKER row 31 (new).
 - Requested by Eric, 2026-10-21 23:24Z, thread "Refutation and sensitivity checks plan"
@@ -17,8 +17,72 @@
   3 blockers, 7 majors, 12 minors). Rev 2 remediated it. Rev 2 had the review
   `X82-plan-review-rev2.md` (amend then implement: 0 blockers, 4 majors, 10 minors, 4 nits).
   Rev 3 remediates every rev 2 finding and applies Eric's scale-down of 2026-10-22 00:26Z.
-  Eric's section 12 decisions Q1 to Q4 stand. Q5 and Q6 are settled by the scale-down. Two new
-  questions (Q7, Q8) have defaults that let every part start.
+  Rev 4 applies Eric's refit cap of 2026-10-22 01:02Z and closes Q7 and Q8. Every question in
+  section 12 is answered.
+
+## Rev 4: the default refit cap (2026-10-22)
+
+Eric, 2026-10-22 01:02Z (verbatim): "fake outcome check just should not run as a default option;
+any checks that requires over 5 refits should be opt in. Q8 is no".
+
+Where rev 3 text and this section disagree, this section holds.
+
+**Rule.** A check runs by default only when it costs at most 5 refits of the user's fit. Every
+other check runs only when the caller names it. A computed quantity that refits nothing (the
+E-value, the omitted-variable bound, the tipping gamma) is not a refit check.
+
+| check | refits | by default | change from rev 3 |
+| --- | --- | --- | --- |
+| `placebo` | `R`; default 5 | yes, at `R = 5` | rev 3 set the default `R` to 20. `R = 20` is now opt-in (`n_replicates=20`) |
+| `subset` | `R`; default 5 | yes, at `R = 5` | as for the placebo |
+| `random_common_cause` | `R`; default 5 | yes, at `R = 5` | rev 3 paired each noise refit with a same-seed baseline refit (M6), so it cost `2R`. Rev 4 refits each noise draw with the original fit's seed, so the original fit is the paired baseline and no baseline refit runs. The seed-only spread becomes opt-in (`seed_spread=True`, `R` more refits) |
+| `negative_control_outcome`, pre-treatment and time-order controls | 1 per declared control | yes, when the caller declares a control | none |
+| `dummy_outcome`, `simulated_outcome`, plasmode | `R`; 400 when requested | no: opt-in only | rev 3 left the generated-outcome readings at a default `R = 400` (Q7). They leave the default set. When requested, `R` defaults to 400 and a smaller `R` prints at L1 (4.2.1) |
+| `bootstrap_stability`, `bootstrap_measurement_error` | `R` | no: opt-in only | none; already opt-in |
+| simulated common cause (Part F) | one per strength value and draw | no: opt-in only | none; already a separate call |
+| E-value, omitted-variable bound, tipping gamma, Γ bounds (Part H) | none (Part H fits its own quantile nuisances once, and refits nothing) | computed where the fit's report asks for them today | none |
+
+`DEFAULT_TESTS` stays `("placebo", "random_common_cause", "subset")`, and
+`_DEFAULT_PERTURBATION_REPLICATES` stays 5 (`refute.py:93`, `:98`). Part A adds a fast-suite test
+that the default set costs at most 5 refits per check on every sweep kind. The mutation control is
+a default set that includes `dummy_outcome`, or a `random_common_cause` that refits a baseline.
+
+**Verdicts at `R = 5`.** The `t` reference of 5.1.3 and the chi-square reference of 5.3 hold at
+any `R`, so the rules stay the same with `R - 1 = 4` degrees of freedom. Power falls. Command:
+`/home/user/cleverly-tmle/.venv/bin/python -I reviews/x82/rev4/r5_power.py` (exit 0). Output:
+
+```text
+placebo R=5: shift for per-trial power 0.95 = 2.204 permutation SD
+  subset R=5, reported SE x0.5: per-trial power 0.596
+  subset R=5, reported SE x2: per-trial power 0.253
+  subset R=5, reported SE x0.25: per-trial power 0.952
+  subset R=5, reported SE x4: per-trial power 0.899
+  subset R=5, reported SE x0.2: per-trial power 0.979
+  subset R=5, reported SE x5: per-trial power 0.983
+placebo R=20: shift for per-trial power 0.95 = 0.850 permutation SD
+  subset R=20, reported SE x0.5: per-trial power 0.984
+  subset R=20, reported SE x2: per-trial power 0.988
+```
+
+| rule | default `R = 5` detects (per-trial power 0.95 or more) | opt-in `R = 20` detects |
+| --- | --- | --- |
+| placebo `t` | a conditional shift of 2.204 permutation SD | 0.850 permutation SD |
+| subset `rho` | a reported SE off by a factor of 5 (0.2 or 5 times) | a factor of 2 (0.5 or 2 times) |
+
+So the default checks detect gross faults only. The report's scope sentence states the `R` and
+the defect size its power cell used, and the docs name `n_replicates=20` as the stronger check.
+
+**Studies.** Each size cell already runs 20 draws per trial. The `R = 5` reading uses the first 5
+draws of the same trial, so it costs no fits. Each configuration gets one more 50-trial placebo
+power cell at `R = 5`, with the stale-row share `q` sized for a 2.204 permutation SD shift. The
+`R = 5` subset power reading rescales the recorded `rho` by 0.2 and 5, as 8.2 does for 0.5 and 2.
+The registry gets one row per `R` value, and a fit matches a row only at that `R`. The added
+placebo power cells cost about one quarter of the rev 3 placebo power cost (5 refits against 20
+per trial), about 0.6 CPU-hours. The total stays about 15 CPU-hours.
+
+**Q7 and Q8.** Q7 is closed by the rule: the generated-outcome readings leave the default set,
+and `R = 400` applies only when a caller requests them. Q8 is answered no: the LTMLE booster
+cell is not added, and booster LTMLE fits stay descriptive.
 
 ## Rev 3: Eric's scale-down and the rev 2 review (2026-10-22)
 
@@ -321,7 +385,7 @@ wording only where a limit is read on a configuration without coverage evidence.
 | `negative_control_outcome` | `z = (psi_nc - null) / se_nc`, and the fit's own interval | `N(0, 1)` under the declared negative-control assumptions | the fit's interval; its size equals one minus its coverage on the control law |
 | `dummy_outcome`, `simulated_outcome` (held design) | bias `mean_r psi_r - T` with Monte Carlo SE. SE ratio and coverage only where the covariate part of the target's influence curve is identically 0 on the generated law (5.5). Each reading is judged against its equivalence band (4.2.1) | exact: draws are i.i.d. given `(W, A)` | the generated law |
 | plasmode (new) | bias, SE ratio `mean se_r / sd psi_r` with its delta-method interval, coverage with the exact Clopper-Pearson interval, each against its band (4.2.1) | exact: draws are i.i.d. | the generated law, `W` resampled (5.6) |
-| `random_common_cause` | paired shift `mean_r (psi_r^noise - psi_r^base) / SE`, its spread, and the seed-only spread `sd_r psi_r^base / SE` | none claimed | descriptive (5.2). The noise-column generated-outcome report is the calibrated option |
+| `random_common_cause` | paired shift `mean_r (psi_r^noise - psi_n) / SE`, each noise refit run with the original fit's seed (Rev 4), and its spread. The seed-only spread `sd_r psi_r^base / SE` is opt-in (`seed_spread=True`) | none claimed | descriptive (5.2). The noise-column generated-outcome report is the calibrated option |
 | `bootstrap_stability`, `bootstrap_measurement_error` | movement against a same-seed full-data refit, and the spread | none claimed | descriptive (5.4) |
 
 #### 4.2.1 Equivalence bands for the generated-outcome and plasmode readings (N1)
@@ -368,13 +432,13 @@ b2.py plasmode reading (SE ratio 0.9714, 95% delta interval [0.9495, 0.9938]) in
 
 | decision | value | reason |
 | --- | --- | --- |
-| default `R` (`DEFAULT_OUTCOME_REPLICATES`, now 100) | 400 | joint pass 0.931 for a calibrated fit. `R = 300` gives 0.771 |
+| default `R` when requested (`DEFAULT_OUTCOME_REPLICATES`, now 100; opt-in per Rev 4) | 400 | joint pass 0.931 for a calibrated fit. `R = 300` gives 0.771 |
 | below `R = 400` | the readings print at L1, with the reason "R below the calibrated minimum of 400" | at `R = 100` a calibrated fit passes with probability 0.003 |
 | calibrated defects | SE ratio 0.85 and 1.20; bias 0.35 SD | joint pass 0.018, 0.0009 and 0.0000 |
 | what the band tolerates | SE ratio 0.97 passes with probability 0.90; bias 0.10 SD passes with probability 0.50 | the readings check gross miscalibration, not ±0.02 |
 
-The cost moves to the user: `R = 400` refits of the user's fit. Part A's docs state it, and Q7
-records the choice.
+The cost moves to the user: `R = 400` refits of the user's fit. These readings are opt-in (Rev 4),
+and Part A's docs state the cost.
 
 With these bands, the generated-outcome and plasmode readings reach L2 in Part A without a family
 study, because their reference is exact on the generated law. Their scope sentence says so: "on
@@ -502,7 +566,7 @@ observed treatment is; and two mutation controls: the whole-trajectory permutati
 #### 5.1.3 Statistic and reference (M2, R1)
 
 **Rule.** `t = mean_r d_r / (sd_r d_r / sqrt R)` against `t_{R-1}`, two-sided at `alpha = 0.05`,
-`R = 20`.
+`R = 5` by default and `R = 20` on request (Rev 4).
 
 **What is exact.** Given the data and the fit's seed, the permutations are i.i.d., so the `d_r` are
 i.i.d. The t reference then holds exactly for normal draws, and the t-test is robust to moderate
@@ -574,11 +638,11 @@ MSM coefficient is `beta_null = argmin_beta sum_a E[h(a, V) (q(V) - phi(a, V) be
 
 **Target.** Unchanged exactly.
 
-**Statistic (M6).** For each `r`, two refits share the seed `s_r` and therefore the folds: one
-with the noise column and one without. The paired shift is
-`mean_r (psi_r^noise - psi_r^base) / SE`, with its spread. The seed-only spread
-`sd_r psi_r^base / SE` prints beside it, so the reader can see how much of the movement is fold
-noise. The cost doubles to `2R` fits.
+**Statistic (M6, Rev 4).** Each noise refit `r` uses the original fit's seed and therefore its
+folds, with a fresh noise draw. The original fit is the paired baseline, so the default costs `R`
+refits, not `2R`. The paired shift is `mean_r (psi_r^noise - psi_n) / SE`, with its spread. With
+`seed_spread=True` the check adds `R` baseline refits at fresh seeds and prints the seed-only
+spread `sd_r psi_r^base / SE`, so the reader can see how much movement fold noise alone gives.
 
 **Why descriptive.** The efficient influence function with the noise column equals the one
 without it, so the shift has a degenerate limit. Its finite-sample law is set by the learner's
@@ -1014,7 +1078,7 @@ lands", and the follow-up PR edits that label.
 
 | part | content | depends on | absorbs |
 | --- | --- | --- | --- |
-| A | the evidence ladder, registry with calibration scopes (data-shape axes, resolved learner parameters), tri-state verdicts, replaced statistics (t placebo with its degenerate cases, subset reference and fold slice, paired shift, bootstrap fold rule), the placebo with a known mechanism (n2), the MSM tensor placebo (5.1.4) and the learned-rule placebo (5.1.1) (n3), held-design generated-outcome readings with the covariate-part check, point plasmode, the equivalence bands and the `R = 400` design test (4.2.1), scope-containment and empty-registry tests, docs audit | - | - |
+| A | the default refit cap and its test (Rev 4), the evidence ladder, registry with calibration scopes (data-shape axes, resolved learner parameters), tri-state verdicts, replaced statistics (t placebo with its degenerate cases, subset reference and fold slice, paired shift, bootstrap fold rule), the placebo with a known mechanism (n2), the MSM tensor placebo (5.1.4) and the learned-rule placebo (5.1.1) (n3), held-design generated-outcome readings with the covariate-part check, point plasmode, the equivalence bands and the `R = 400` design test (4.2.1), scope-containment and empty-registry tests, docs audit | - | - |
 | C | longitudinal refute adapter: Markov placebo (5.1.2), random common cause (baseline and per node), subset, bootstrap stability, held-history generated outcomes with recoded exit (5.5.2), negative-control outcome, pre-treatment control, future-treatment exposure with the N2 control and refusal (5.7.2); for LTMLE, SDR, IPSI, g-comp, IPW, g-formula, survival, competing, repeated, MSM | A | X67 (a) |
 | D | SNMM: `assessment_family`, one declaration per operation, the refute adapter (blip nulls), the linear-remainder audit row | A, C | X74 (a) |
 | E | generated processes: point families beyond Gaussian ATE (binomial, other arms, ratios, CDE, MSM, interventions, missing outcomes) and the longitudinal plasmode, all judged by the bands of 4.2.1; witnesses, including a DR-TMLE non-H1 estimated-index generated law | A, C | X67 (b) to (e) |
@@ -1094,7 +1158,7 @@ bands (4.2.1).
 | negative-control power | the confounded control, with `U` strength set so its bias is at least 3.605 control SE (power 0.95, `m1.out`). One fit per trial, on size trials 1 to 50 |
 | multiplicity (n6) | none. Each follow-up PR is its own declaration. A failed reading keeps its rule descriptive; it licenses nothing |
 | lower limit (m11) | each size reading also reports its rejection count's lower Clopper-Pearson limit. A conservative reading does not gate. Its power cell decides whether the rule detects its defect |
-| refits per trial | `R = 20` for placebo and subset (the Part A defaults); one negative-control fit |
+| refits per trial | `R = 20` for placebo and subset; the default `R = 5` readings use the first 5 draws of each trial (Rev 4); one negative-control fit |
 | controls | every power cell is the control of its size cell: the mutation must fail the rule |
 | red reading | declared before each run, per AGENT-BRIEF "Reading a red calibration row" and the red-cell rule. A size red is a defect suspect until diagnosed. A red with no defect goes to reporting with an owner, and its registry row stays descriptive. No rerun buys a pass |
 
@@ -1252,7 +1316,7 @@ hours of wall time (Q6).
 
 | configuration | cost of one placebo-only size cell | consequence |
 | --- | --- | --- |
-| the default learner library, point (30 to 120 s per fit) | 200 × 21 × 30 to 120 s = 35 to 140 CPU-hours | placebo, subset and negative control stay descriptive on default-library fits. The generated-outcome and plasmode readings run, at the user's cost of `R = 400` refits (Q5) |
+| the default learner library, point (30 to 120 s per fit) | 200 × 21 × 30 to 120 s = 35 to 140 CPU-hours | placebo, subset and negative control stay descriptive on default-library fits. The opt-in generated-outcome and plasmode readings give a verdict, at the user's cost of `R = 400` refits (Q5, Rev 4) |
 | the default learner library, longitudinal (about 920 s per fit, `tests/canonical/sequential_baselines_study/README.md:35`) | about 1,073 CPU-hours | same |
 | fits whose inference is the full-refit bootstrap (X39 BCa, `full_refit_bootstrap`) | one fit is about 500 refits, so one trial is about 21,000 refits | placebo and subset stay descriptive on those fits |
 | `ParametricGFormula` above a declared Monte Carlo size | decided in SL's declaration from a timing probe | calibrate at a declared Monte Carlo size and state it in the scope |
@@ -1263,7 +1327,7 @@ hours of wall time (Q6).
 | --- | --- | --- |
 | scope beyond the cell | each verdict covers only its cell's law, `n` bounds, learner and data-shape bounds (4.1). The scope sentence says so | a requested cell |
 | the axis cells (rev 2 A1 to A18, L18 to L24): ATT, ATC, multi-arm, ratios, PAR, PAF, regimes, stochastic, MTP, incremental, non-placebo MSM readings, CDE, missing outcome or treatment, clusters, weights, strata, learned-rule subset, `TimeToEvent`, LTMLE dynamic, stochastic, MTP, clustered, known node mechanisms, `T = 5` | those rules stay descriptive | one requested cell costs one 200-trial size cell and one power cell: under 1 CPU-hour at GLM rates |
-| learner cells: the LTMLE booster (27.8 CPU-hours), a DR-TMLE booster, C-TMLE per-arm `oat` | booster LTMLE, booster DR-TMLE and per-arm `oat` fits stay descriptive | a requested cell (Q8 for the LTMLE booster) |
+| learner cells: the LTMLE booster (27.8 CPU-hours), a DR-TMLE booster, C-TMLE per-arm `oat` | booster LTMLE, booster DR-TMLE and per-arm `oat` fits stay descriptive | a requested cell (Q8 answered no for the LTMLE booster) |
 | size resolution | a rule with true size 0.08 passes with probability 0.66, and one with true size 0.10 with probability 0.28. Only a rule with true size near 0.15 or above fails almost surely (0.996). The registry `theory` line states these numbers (8.5) | a larger cell for a rule that a user relies on |
 | power resolution | a rule with per-trial power 0.80 passes with probability 0.81, and one with 0.70 with probability 0.22 | as above |
 | no study-wide error bound | 30 size readings with true size 0.05 all pass with probability 0.9879^30 = 0.694. So about one run in three sends a correct rule to diagnosis. That costs a diagnosis, not a wrong verdict: the red rule stays descriptive | none in this design. The red-cell rule forbids a rerun that buys a pass. A later revision may declare a larger cell before it runs |
@@ -1317,8 +1381,9 @@ hours of wall time (Q6).
 
 Answered 2026-10-21 23:42Z: "this blocks beta and should be prioritized; agree with all the calls
 you made". Scale-down 2026-10-22 00:26Z: "dont gate this work behind studies [...] design short
-studies that check whats necessary only". Q5 and Q6 are settled by the scale-down. Q7 and Q8 are
-new in rev 3. Each has a default that lets work start, and no part waits on either.
+studies that check whats necessary only". Q5 and Q6 are settled by the scale-down. Refit cap
+2026-10-22 01:02Z: "fake outcome check just should not run as a default option; any checks that
+requires over 5 refits should be opt in. Q8 is no". That answers Q7 and Q8 (Rev 4).
 
 | id | question | answer or default |
 | --- | --- | --- |
@@ -1328,8 +1393,8 @@ new in rev 3. Each has a default that lets work start, and no part waits on eith
 | Q4 | Fold the known-calculation parts of X9, X11 (o), X47, X48, X49, X50 (e), X51 (f), X65, X67, X74 (a) into X82? | answered: yes. Rev 2 adds X66 under the same rule |
 | Q5 | Do default-library fits get placebo, subset or negative-control verdicts? | settled by the scale-down: no. One placebo-only cell costs 35 to 140 CPU-hours (point) or about 1,073 (longitudinal), so no cheap cell exists (8.7). Those fits get the descriptive statistics, and the generated-outcome and plasmode readings, which need no study |
 | Q6 | How many runner VMs? | moot: the short studies cost about 15 CPU-hours. One runner thread on one 4-vCPU VM runs them in about 4 hours of wall time (8.6) |
-| Q7 | The generated-outcome and plasmode readings need `R = 400` refits for a verdict (today's default is 100). Accept the larger default? | default: accept. `R = 400` is the smallest value at which a calibrated fit passes with probability at least 0.90 (0.931; 4.2.1). A user may pass a smaller `R` and get the readings at L1. A default-library point fit then costs 3.3 to 13 hours per report |
-| Q8 | Add the LTMLE booster cell (27.8 CPU-hours, about 1.9 times the rest)? | default: no. Booster LTMLE fits stay descriptive until a user needs the verdict (8.8) |
+| Q7 | The generated-outcome and plasmode readings need `R = 400` refits for a verdict (today's default is 100). Accept the larger default? | answered 2026-10-22 01:02Z: the generated-outcome check does not run by default, and every check above 5 refits is opt-in (Rev 4). When requested, `R` defaults to 400. Rev 3 default was: accept. `R = 400` is the smallest value at which a calibrated fit passes with probability at least 0.90 (0.931; 4.2.1). A user may pass a smaller `R` and get the readings at L1. A default-library point fit then costs 3.3 to 13 hours per report |
+| Q8 | Add the LTMLE booster cell (27.8 CPU-hours, about 1.9 times the rest)? | answered 2026-10-22 01:02Z: no. Booster LTMLE fits stay descriptive until a user needs the verdict (8.8) |
 
 ## 13. Open questions for the plan review
 
@@ -1339,8 +1404,9 @@ new in rev 3. Each has a default that lets work start, and no part waits on eith
    (5.1.3); the scale ratio prints beside it as a descriptive check.
 2. **Both tails of `subset`?** Yes, at `alpha/2` each. Fold redraw is removed at the source
    (5.3, m12).
-3. **`R = 20`?** Yes. At `R = 5` the placebo detects only a bias of 1.25 SE (80% power) against
-   0.63 SE at `R = 20`, and the subset power against a halved SE falls from 0.984 to 0.596.
+3. **`R = 20`?** Superseded by Eric's refit cap (Rev 4). The default is `R = 5`, which detects
+   gross faults only (a 2.204 permutation SD placebo shift, an SE off by a factor of 5).
+   `R = 20` is the opt-in stronger check, and both get registry rows.
 4. **Pre-treatment control.** The adjustment exclusion is not enough. The residual-variance floor
    and the in-adjustment-set refusal are added (5.7.1, m6). The declaration adds "the control does
    not affect treatment given `W`" (n8).
