@@ -137,3 +137,161 @@ settle Q26-Q31; Q32 (the id of "AdaptiveIPTW follow-ups", written `X81`) is open
   the composite mechanism only; row limit added.
 - M4: one row per configuration (`merge_rows` for P1 + P4, cross-fitted missing outcome).
 - No theory, study law or scope item changed.
+
+## 2026-10-21 — code stage (A2, B1-B4, C1, C3) implemented
+
+Branch `claude/project-thread-alognj` of cleverly-tmle (base `01d85381`). Commits `1e3c04c2`
+(estimator), `8a4ef9cb` (study wiring, docs rows), `ce38d1e4` (tests). Pushed. Out of scope and
+not done: C2/W9 R fixtures, registered study modules (D1+), docs pages E1-E3 beyond docstrings.
+
+### Validation (commands and results)
+
+- `.venv/bin/ruff format .` (1528 files unchanged) and `.venv/bin/ruff check .` (all passed) on the final tree.
+- `.venv/bin/mypy`: no issues in 141 source files.
+- `python -m tests.prose` reviewed; `--update` run; the ledger test passes in the fast suite.
+- `nox -s docs`: fails only on offline intersphinx warnings (environment). No other warning.
+- A2/B4 replay: `python -m tests.canonical.replay_committed replay --all --replicates 20 --jobs N --write DIR`
+  on base (git worktree of `01d85381`) and modified tree, then `compare A B --rtol 0`:
+  `compare: equal`. Default fits of shipped estimators are bit-identical.
+- Fast suite `pytest -q -n auto --dist loadgroup` on the tree before the commits: 31,015 passed,
+  620 skipped, 1 xfailed, 4 failed in 54 min. All 4 were mine: three `test_adaptive_iptw_composite`
+  tests (test-side `expit` overflowed, `error::RuntimeWarning` turns it into a failure; fixed with
+  `np.exp(-np.logaddexp(0, -x))`) and `test_estimator_contract::test_the_beginner_facing_root_is_pinned`
+  (`AdaptiveIPTWMethod` added to the pinned root). After the fixes: 337 adaptive tests plus the whole
+  `test_estimator_contract.py` pass (391 passed). The full suite was not run a second time. The
+  earlier baseline on main ended exit=124 at 61% with no failures (incomplete).
+- Tests added: `tests/unit/{_adaptive_iptw_support,test_adaptive_iptw_exact,_composite,_regimes,_status,_refusals,_api,_surface,_support}.py`.
+  Changed: `_capability_sweep_support`, `test_capability_row_predicates`, `test_inference_status_registry`,
+  `test_sequential_baselines_study`, `test_omitted_variable_refusals`, `test_simulated_confounding`,
+  `test_causal_study`, `test_estimator_contract`.
+
+### C3 mutation results (one at a time, sha256-verified restore, first failing test)
+
+M1 W2 score-solved (24 failed); M2 W4 one-step (8); M3 W1 shipped value (23); M4 W1 (10); M5 W1b GLM IRLS (5);
+M6 W4 initial nuisances (3); M7 W6 composite value, drop P(DeltaA=1|W) factor (8); M8 W8 clip applies at every step
+(1, after redefining the mutation as bounds `(1e-9, 1-1e-9)`: the first form `(0,1)` only crashed the solver
+guard with 30 failed + 29 errors, a crash kill, so it was replaced); M9 W4 (25); M10 W2 weights (17);
+M11 W10 strata (3); M12 W11 constant design (1); M13 W14 regime (6); M14 W15 natural course (2);
+M15 W14 mechanism at rule arm (6); M16 solver pin scalar vs joint ey_obs (2); M17 W16 stochastic arm key (1; first run
+died with `IndexError`, so the test now asserts `len(shipped) > 0` first and fails on that message);
+M18 W16 (1); M19 W17 out-of-fold product (4); M20 W17 status plugin (8); M21 W18 status routing (2).
+All 21 killed; all sources restored with matching hashes.
+
+### Decisions and deviations
+
+- W12: psi_1 > 1 was not found at convergence (corrected 2026-10-22; the first note said "not constructible"); the test uses the psi_0 = 0 variant plus a hand-set upper-side case.
+- Per-key solver epsilon differs from the armwise wrapper by 1 ulp (memory layout); the pin keeps `propensity` and the strided-layout `epsilon` bit-identical and pins the contiguous `epsilon` at rel=1e-14 (corrected 2026-10-22; the first note said 1e-15 abs).
+- W18(g) known g with `treatment_covariates` is refused by the data layer first; asserted there.
+- Support rows deferred: a row needs a registered evidence slug, so every estimate takes the `experimental` label
+  with the "no registered study" reason. The plumbing (key engine, `form` option, allowlist) is tested.
+- Complete-data `ey_obs` alone still fits the treatment learner once.
+- Roadmap/docs exception: minimal `docs/roadmap.md` headings (X81) and rows needed by the registry and refusal tests.
+- `g_bounds="auto"` clips on tiny n, so exact tests use explicit `g_bounds`.
+- Remainder identity uses Q_0 - Qr*, not Qr_{0,g*}.
+- R4 uses code IMPLEMENTATION_GAP, roadmap F5. Combined missingness_tilt operation record.
+- Test-side `expit` made overflow-safe (the repo turns RuntimeWarning into errors).
+
+### Still open
+
+Full fast suite on the three commits not rerun after the four fixes; C2/W9 R fixtures; registered studies D1+;
+docs pages E1-E3; support rows.
+
+## 2026-10-22 — review 1 remediation (commit 8bce9254, pushed)
+
+Review `X21-impl-review-1.md` (1 blocker, 2 majors, 4 minors, 2 nits). M2 (full fast suite) is the coordinator's.
+Checks: `ruff format .` and `ruff check .` clean, `mypy` no issues (141 files); tests run with -n 2: 8 adaptive
+files plus `test_estimator_contract`, `test_capability_row_predicates`, `test_inference_status_registry`,
+`test_omitted_variable_refusals`, `test_capability_row_sweep`, `test_variable_importance*` (1663 passed), and
+`test_documentation_links/prose`, `test_assessment_contract`, `test_refusal_codes`, `test_refusals_before_the_nuisance_fit`,
+`test_summary_and_message_accuracy` (all passed). `python -m tests.prose --update` left the ledger unchanged.
+
+- B1: `_inference_status(data, estimands=None)` reads the names a call reports; `_retarget_detailed` passes `requested`,
+  `_closed_form_only` is a static function of `(data, names)`. Hunt: the same pattern sat in `_apply_range_rule`
+  (`self.estimands is None or "all"`), so a `retarget` to `rr` on a default-constructed estimator dropped with a warning.
+  It now drops only when the call reports exactly the default names (`_resolved_names`), and raises otherwise.
+  `variable_importance.py:290` reads the template's own list for the same fit it then runs: consistent, unchanged.
+  W18 (k): `["ey_obs"]` estimator, `retarget(["ey1","ate"])` withholds with `std_error`/`ci`/`pvalue` raising;
+  the reverse call keeps the closed form. M22 (restore `self._inference_status(data)` in `_retarget_detailed`): killed by (k) alone.
+- M1: W4 (b) now runs on the W1b GLM sample against a test-side IRLS one-step (1e-7). Floor: |one-step - targeted
+  value at g*| > 1e-4 (measured gap 1.4e-3), and |one-step - naive| > 1e-3. Narrow M6 (one-step branch of
+  `_owner_values` reads the targeted terms): killed by the new test (`0.55358 == 0.55495 +- 1e-7`) and by the
+  W1b irls test, both against test-side values.
+- m1: W12 upper side with hand-set means (`or` 1.2, `rr` -0.1; a converged sample sits at `1 +- 1e-12`, so a sample
+  would decide the test by rounding). M23 (drop `psi < 1.0`): killed. Decision: keep the drop-with-warning for the default
+  list and `"all"` (neither names a target; an error on a default fit with one event-free arm would hide the arm means),
+  record as plan deviation from 2.3 step 6, tested (names removed, kept estimates equal the explicit fit, warning text).
+  M24 (drop condition ignores the call's names): killed by the new retarget test.
+- m2: row added to F5 table (heading kept, many anchors); m3: X55 row (d) merged into the table with four cells (the base
+  cell says no read source derives it); m4: `settings_refusal` refuses non-default `intermediate_learner` with R4, tested.
+- n1: left for E2. n2: left. Skipping the treatment fit for a complete-data `ey_obs` alone made `retarget` from that fit fail
+  (`UnfittedPropensity`), and the case (k) retarget needs the mechanism; the code comment says why.
+- Another agent's untracked `tests/studies/adaptive_iptw_laws.py` was left alone and not committed.
+
+## 2026-10-22 — stage 3: docs and roadmap (E1-E3, commit 8650f929, pushed)
+
+Checks: `python -m tests.prose` (5 findings fixed by splitting paragraphs; `--update` left `tests/prose-report.md`
+unchanged, 9 findings, 0 undecided); `nox -s docs` (`sphinx-build -W`) first failed with one warning, the new page
+missing from the toctree; after adding `adaptive-iptw` to `technical-reference/index.md` it passes with no warning
+(no offline-intersphinx warning appeared this time); `ruff format .`, `ruff check .`, `mypy` clean; with -n 2:
+`test_documentation_{runtime,examples,links,prose,api}`, `test_inference_status_registry`, `test_estimated_weight_status`,
+`test_refusal_codes`, `test_refusals`, `test_cluster_status` and the weight tests (3701 + 3147 passed).
+
+Written: `docs/technical-reference/adaptive-iptw.md` (what it solves with a runnable example, estimator and key
+kinds, contract, S1-S11 table, inherited conditions, "When an interval is reported" with the four-step derivation,
+the H1/H2 table, per-fit status, the "fits those keys on their own" sentence, the three WP302 defects, the
+working-paper-only sentence, result surface, D1-D8, validation); `inference.md` (X36 anchor, link to the page, sibling
+rows for `estimated_weight_plugin`, `few_cluster_plugin`, `no_cluster_variance_plugin`); `scope-and-refusals.md`
+("AdaptiveIPTW refusals", with codes, plus the operation refusals); `natural-extension-verdicts.md` (parts (ag)-(ao)
+cover S1-S11, S3 x S5, S9/S11 x S3, S9 x S5, S10 x S5, S10 x S2, S11 x S5 and the one-step form; each says "point
+estimate everywhere, interval under H2" or "no interval"; count 32 -> 41); `evidence.md`, `index.md` (matrix row,
+toctree), `references.md` (new section with the plan's locators, drtmle permalinks at `538a3a2`; unread notes on both
+van der Laan (2014) entries); `methods-learners.md` (method paragraph and a run fence); `capabilities.md`;
+`data/weighting.py` (docstring and report text now say the `estimated_weight_plugin` interval is shown and name
+AdaptiveIPTW); `tests/unit/test_documentation_runtime.py` (PRELUDES entry for the new page).
+Roadmap: BP row and X21 section removed (no other `#x21-adaptive-propensity-iptw` reference existed); F21 gets the shared
+term [B] / points-only / X53 (c) sentence and the triage question; X36 retitled "Projected variance for AdaptiveIPTW with
+a declared parametric mechanism" (plan n1) with the projected-variance content and a part (b) for `PARAMETER_STATUSES`; X81
+parts carry their base result; F5 and X55 (d) were done in the review round. Q26 owner parts X61 (d), X55 (d), X67 (f),
+X81 already existed from stage 1.
+
+Decisions: (1) No `validation-grid.md` row and no method-evidence page: `test_method_evidence.py` requires one grid row per
+registered study and one study per row, so a row without a study fails; the matrix and `evidence.md` rows say "Python
+property evidence, registered study pending". The study agent adds the grid row and the page. (2) The new page claims no
+mutation count (the mutation records live outside the repo). (3) The F5 heading is not widened (many anchors); the F5 row
+and a sentence carry the AdaptiveIPTW controlled-direct-effect claim. (4) `AdaptiveIPTWMethod` docstring example and the
+`study.py` doctest were done in stage 1 and still pass; the example does not fit data, since a fit costs too much for a
+fast doctest and the page example carries the fit.
+
+## 2026-10-22 D1 and D2 (Sonnet subagent)
+
+Commits on `claude/project-thread-alognj`: 4dd212ab (study package, design test, descriptions, test_method_evidence classification, driver, README) and a2516393 (property-differential subject and ten clause bindings).
+
+Design test (`tests/unit/test_adaptive_iptw_study_design.py`, 39 tests, all pass). Constants it fixes: R_CAL 2,000 (P(pass) 0.935; 1,800 gives 0.894), R_BIAS 400, R_LADDER 1,000, R_VL 1,200 (spread excludes 1 with 0.961; finite ratio 1.0885), R_RAISED = {m_rate 600, p_rate 600, rm 800}. Sizes verified: N_PD 2,000, N_P 3,000, ladder 500/1,500/4,500, N_M 2,000, N_CN 2,000, N_RM 3,000, N_MA 2,000, N_MA_CF 7,000, N_VL 2,000, N_CL 200, N_C 2,000, N_WT 2,000, N_ST 3,000.
+Items that failed at planning values: (1) rm_d displacement 1.11 SD gave P 0.893 at R 400, so the rm scene runs R 800 (0.961); (2) P `rate` b up to 0.126 at n 500 and 0.086 at n 3,000, so p_rate R 600 and ladder R 1,000; (3) law M `rate` ey[low] b -0.198 and ate[low vs high] b -0.196 pass at no R up to 1,600, so both are routed to reporting (`DESIGN_ROUTED`); (4) item 3 as written fails on the Gaussian tail of the quadrature grid (law M min g 0.0021), so the test bounds the expected clipped rows over a whole run (below 1e-3) instead of the grid minimum.
+N_MA_CF: 6,500 clears the bare 1.05 threshold (ratio 1.061 at 4 x 1,000 draws), 7,000 clears it with the 0.03 seed margin (1.096). The plan's 7,000 is kept.
+Roles: all rows follow the item 2 rule; controls: P wrong (3), VL1 level-set breaking (b -0.697), the seven untargeted necessity arms. No role override.
+Necessity rows (displacement, P at declared R): p_ey0 5.31, p_ey1 2.80, p_ate 6.04 (R 600), pd_d 2.12, pd_s 2.45, cn_ey_obs 3.31 (R 400), rm_d 1.11 (R 800, 0.961). All P >= 0.96.
+
+D2 smoke (R = 20 per cell, Python only, 1 process, OMP threads 1): 2,440 property rows, 123 summary cells equal to `STUDY.property_cells`, no failure records, 660 fits in 303 CPU-s. Projection of the full Python run from the declared counts: 3.81 CPU-h property phase + 0.20 primary = 4.0 CPU-h (28,600 fit calls). Largest: wt_known 0.58, st_known 0.50, pd_known four fits 0.91, p_flexible 0.20. Per-cell file: `/home/user/cleverly-beta-plans/X21-d2-smoke-breakdown.csv`.
+
+Checks run: ruff format and ruff check over the tree (clean); mypy (141 files, no issues); design test; test_study_provenance, test_canonical_runner_parity, test_oracle_independence, test_property_loops, test_study_drivers, test_python_phase_failures, test_replication, test_harness_failures, test_canonical_line_endings (1,578 passed, 3 skipped); test_method_evidence selected by -k (517 passed) and TestPropertyDifferential; tests/canonical/property_differential.py -k adaptive_iptw (75 passed). The whole test_method_evidence.py was started and stopped at 49% (no failure) because it ran about 10 minutes per percent.
+
+Deviations: a primary phase (known_arms on PD at R_CAL) that the plan budget does not list; about 14,000 known-g fits instead of 10,000 (the one-step cells need their own fits); simultaneous band over five names (ey0, ey1, ate, rr, or); per-scene R in place of one R_BIAS; law M and the finite laws use the unprojected SD; necessity variance bound assumes independent arms; the `flexible` learner has no computable b; the family-wise all-green probability over about 100 verdict rows is low. Open: R files and the pairing study, the docs page, registration, the declaration commit (D3) and the full run (D4).
+
+## 2026-10-22 Rev3.9: design review fixed (Sonnet subagent)
+
+Commit d8a423e4 on `claude/project-thread-alognj` (pushed). Plan: `X21-plan.md` rev 3.9 (rev 3.8 saved as `_x21_plan_rev38.md`), "Rev3.9" table at the top. Not committed to any repo.
+
+Corrections to the D1/D2 entry above: the claim "no role override" was inexact (the code rule differs from plan item 2; M1 below fixes the plan text and the code). Item 3 budget is 0.01 expected clipped rows (actual at most 1.3e-4), not 1e-3. Fit calls: 30,600 including the 2,000 primary fits; after B1, 30,400 (28,400 property + 2,000 primary), 3.99 CPU-h (breakdown CSV updated: `m_rate` at 400).
+
+- B1: law M `rate` learner is now `ShrunkMultinomial`: `(1 - e) p + e / 3`, `e = 2 n^(-1/3)`. A logit scale has no sum-to-one form on three arms (a renormalised scale couples the arms and breaks the level sets), so the mixture is the level-set-preserving form. `b` is below 1e-3 for all five keys at n = 2,000, 8,000, 32,000 (and 1.1e-5 to 2.9e-5 at 2,000). The untargeted mean is displaced by -0.14 to -0.22 SD, so the zero is the targeting. `m_rate` runs R_BIAS 400; `R_RAISED` = {p_rate 600, rm 800}; `DESIGN_ROUTED` is empty. Real-estimator check: 8 draws of the scene fit and give mean errors within 0.034 of truth.
+- M1: role rule in code and plan: middle band positive only with a reachable R (at most 1,600, P >= 0.90) and `|b(4n)| < |b(n)|`. Design test: `trend`, `routed_cells`, a test that every kept middle-band bias row falls, and a mutation control (VL1 `lsb` grows). The P `rate` rows and ladder rungs fall with n and stay positive.
+- M2: `RED_READING` (primary, calibration, bias, ladder, necessity, control) and `EXPECTED_CHANCE_REDS` {calibration 2.0, other 1.5, total 3.4} in the runner module and `CONFIGURATION`; the design test recomputes both. Also in the `regenerate.py` docstring and README.
+- M3: `regenerate.py` calls `declared_run.run(..., reference=REFERENCE)`. Checked: `--replicates 4 --output <scratch>` runs the smoke form; a declared form without a clean tree and thread variables refuses with the guard text. `pending_reason` carries the placeholder clause.
+- m2 descriptions, m5 and m1 in README, m7 exact paired variance in the design test (rm_d 0.999 vs 0.961), n1, n2, n3 done. m3, m4 accepted, no change.
+
+Checks: design test 44 passed; ruff format and check clean; mypy clean (141 files); test_study_provenance, test_canonical_line_endings, test_canonical_runner_parity, test_study_drivers, test_property_loops, test_evidence_property_helpers, test_omitted_variable_plugin_design: 1053 passed, 3 skipped; test_method_evidence selected by -k (incl. TestPropertyDifferential): 523 passed; property_differential.py -k adaptive_iptw: 75 passed.
+
+Run command (after the declaration commit is pushed):
+`cd /home/user/cleverly-tmle && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 && .venv/bin/python tests/canonical/adaptive_iptw/regenerate.py --output /tmp/adaptive-iptw-run-1 --jobs 4 > /tmp/adaptive-iptw-run-1.log 2>&1; echo "exit $?"`
+Resume: same commit, same command with a new empty `--output` (e.g. `/tmp/adaptive-iptw-run-2`); checkpoints are in `~/.cache/cleverly/runs/adaptive-iptw/<key>`; `--fresh` discards them; a container that loses `~/.cache` restarts (about 4 CPU-h). Then `.venv/bin/python -m tests.studies.evidence.document --slug adaptive-iptw`.
