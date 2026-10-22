@@ -1296,7 +1296,7 @@ Point cells use `n` = 2,000 and 5-fold cross-fitting. Longitudinal cells use `n`
 | S1 | SL | SDR, GLM | end-of-study | placebo, subset, negative control | the same as T1 |
 | I1 | SL | IPSI, GLM | end-of-study | placebo, subset, negative control | the same as T1 |
 | B1, B2, B3 | SL | g-computation, sequential IPW, parametric g-formula; GLM | end-of-study | placebo, subset, negative control | the same as T1 |
-| SN1 | SD | SNMM blips, GLM | as Part D's primary study | placebo; subset and negative control after the audit row | the same readings |
+| SN1 | SD | SNMM regimen contrast, GLM, five folds | law E of SL (SD declaration rev 2: the SNMM with intercept blips is correctly specified there) | placebo; subset and negative control after the audit row | the same readings |
 | AI1 | SI | AdaptiveIPTW, a non-H1 law with an estimated index | binary | placebo; subset and negative control where X21 ships an interval | the same readings |
 
 That is 30 size readings in SP and SL. The DR-TMLE booster (rev 2 P12) is gone, so its reduced

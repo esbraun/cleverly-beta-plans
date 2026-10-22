@@ -1,4 +1,4 @@
-# X82 follow-up SD declaration: SNMM cell SN1 in `refuter-calibration-longitudinal` (rev 1)
+# X82 follow-up SD declaration: SNMM cell SN1 in `refuter-calibration-longitudinal` (rev 2)
 
 - Row: X82 follow-up SD (X82-plan.md rev 5, sections 5.13, 7.1 row SD, 8.2, 8.5 row SN1).
 - Depends on: Part D (#401, merged) and SL (`refuter-calibration-longitudinal`, thread
@@ -6,6 +6,16 @@
   SD adds one cell to SL's study after SL merges. The SL thread agreed the split and asked for a
   full rerun of the study (690 s wall on 4 cores for SL alone).
 - Branch: `claude/project-thread-oewvq8` in both repos.
+
+## Rev 2 changes
+
+The X82 planning thread approved rev 1 with two notes. Rev 2 applies both, and amends plan 8.5.
+
+| note | change |
+| --- | --- |
+| 1: the misspecified `m_{2,1}` threatens the SE, so every SE-based reading | section 6 lists the subset and the control readings under that cause (the placebo `t` uses no SE). A pre-run check measured the SE first (section 2.1) |
+| 2: the design test pins the fingerprints | the design test asserts that the SN1 row of `cells.csv` carries the GLM fingerprint for the outcome, treatment and resolved regression learners |
+| amendment | X82-plan.md 8.5 row SN1 reads "law E of SL" in place of "as Part D's primary study" |
 
 ## 1. The cell
 
@@ -38,6 +48,19 @@ The exact SNMM contrast of `NCU` is `delta sum_w P(w) g(1-g) gap(w) / sum_w P(w)
 0.59073, against the static 0.59073 that `confounded_contrast` gives (g is near 0.5 in both
 strata). The design test asserts the SN1 probe rows and this value.
 
+### 2.1 Pre-run SE check
+
+400 draws of law E at `n` = 1,000 on seeds outside every declared stream
+(`reviews/x82-sd/sn1_se.py`, output `sn1_se.out`):
+
+| target | bias (MC SE) | MC SD | mean SE | SE ratio | coverage |
+| --- | --- | --- | --- | --- | --- |
+| `ate_regimen[always vs never]` | -0.0019 (0.0042) | 0.0845 | 0.0873 | 1.033 | 0.953 |
+| the same on the valid control `NC` | +0.0004 (0.0042) | 0.0831 | 0.0834 | 1.003 | 0.940 |
+
+The SE ratio's Monte Carlo SD is about 0.035, so both ratios are within one SD of 1. The
+omitted `q`-estimation term of the misspecified `m_{2,1}` does not show at this `n`.
+
 ## 3. Budget
 
 One trial (fit, placebo, subset, control, and on trials 0 to 49 the stale placebo and the
@@ -58,14 +81,15 @@ contrast only.
 | --- | --- | --- |
 | each rule rejects its defect | the power cells (stale rows, half and double SE, `NCU`) | the size cells: a rule that always rejects fails them |
 | SN1 fits the declared configuration | `cells.csv` row of SN1 from `fit_configuration`; the run stops if an axis other than the event count varies | - |
+| the scope matches the run | the design test asserts the GLM fingerprint of all three learners in the SN1 `cells.csv` row | - |
 | the fingerprint covers the fit | unit test: the resolved regression learner equals the outcome learner, never `default-library`; reverting `ac913478` fails it | - |
 
 ## 6. Red reading (declared before the run)
 
 As SL: a size red is a defect suspect until diagnosed; a red with no defect goes to reporting
 with an owner, and the rule's SNMM registry row stays descriptive. No rerun buys a pass. A red
-SN1 subset cell has one candidate cause to test first: the unweighted instrument's SE under the
-misspecified `m_{2,1}` nuisance (`E[A2 | W, A1]` is not logistic-linear once `L2` is
+SN1 subset or control cell has one candidate cause to test first: the influence-curve SE omits
+the `q`-estimation term, which is nonzero when the `m_{2,1}` nuisance is misspecified (`E[A2 | W, A1]` is not logistic-linear once `L2` is
 integrated out; the point stays consistent because every remainder term holds the own-node
 treatment error).
 

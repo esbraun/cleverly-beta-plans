@@ -1,0 +1,2 @@
+contrast: draws 400  bias -0.0019 (MC SE 0.0042)  MC SD 0.0845  mean SE 0.0873  SE ratio 1.033 (SD of ratio ~0.035)  coverage 0.953
+valid control: draws 400  bias +0.0004 (MC SE 0.0042)  MC SD 0.0831  mean SE 0.0834  SE ratio 1.003 (SD of ratio ~0.035)  coverage 0.940
