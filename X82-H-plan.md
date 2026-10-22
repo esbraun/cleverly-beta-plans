@@ -1,4 +1,4 @@
-# X82 part H plan: marginal sensitivity model (Γ) bounds for the point-treatment ATE and arm means (rev 1.2)
+# X82 part H plan: marginal sensitivity model (Γ) bounds for the point-treatment ATE and arm means (rev 2)
 
 - Row: X82 part H (TRACKER row 31). Thread "Gamma sensitivity bounds (X82 part H)"
   (cmsg_01SGEzGjUnRawkmyRzYxJfL92srm2Wwou2fjop7Tmi2BH4), started 2026-10-22 19:30Z.
@@ -110,7 +110,19 @@ The influence curve of the side is the summand minus `ψ̂⁺_1`. Its standard e
 | argument | default | reason |
 | --- | --- | --- |
 | `quantile_learner` | a discrete selector by cross-validated pinball loss over `QuantileRegressor(alpha=0, solver="highs")` (linear) and `HistGradientBoostingRegressor(loss="quantile", quantile=τ, max_depth=3, max_iter=200, early_stopping=True)` | sharpness needs a consistent quantile; the linear member is right on linear-location laws, the booster on others. The selector picks by the loss the quantile minimizes, so it is the standard discrete super learner with the pinball loss |
-| `pseudo_outcome_learner` | `default_library("regression")` super learner with squared loss | `ρ` is a conditional mean. The fit's own outcome learner works on the `[0, 1]` scale with a bounded loss, and `R(q)` leaves that range |
+| `pseudo_outcome_learner` | the same two-member discrete selector by squared loss: `LinearRegression()` and the same `HistGradientBoostingRegressor` configuration with squared loss (review M2) | `c` is a conditional mean; the fit's own outcome learner works on the `[0, 1]` scale and the pseudo-outcome leaves it. A default super-learner library would cost about 60 fits of 30-120 s per call |
+
+Selection: each candidate is cross-fitted on the fit's folds, the candidate with the lower
+out-of-fold loss (pinball for `q`, squared for `c`) is kept, and its out-of-fold predictions are
+used. The selection and its two risks are recorded in the result.
+
+**Nested quantile for the pseudo-outcome's training rows (review recommendation, adopted).** `ĉ`
+trains on `q̂ + (Y - q̂)₊/(1 - τ)`. If that `q̂` were fitted on the same rows, an overfitted `q̂` would
+bias the training pseudo-outcome. So for outer fold `k` and each training fold `j ≠ k`, the
+pseudo-outcome on fold `j` uses `q̂^{(-k,-j)}`, fitted on the folds outside `{k, j}`. The evaluation
+fold `k` uses `q̂^{(-k)}`. Cost: `K (K - 1)` quantile fits of the selected learner per side, arm and
+`Γ`. A witness test shows the nested and the single-split pseudo-outcomes differ on an overfitting
+learner (a 1-nearest-neighbour quantile).
 
 A user learner is cloned per fold. The fitted quantile and pseudo-outcome learners are recorded
 in the result (resolved parameters, as in A1's fingerprints).
@@ -174,14 +186,23 @@ what has no known calculation. Every composition below with a standard step ship
 | known mechanism | the declared `e`; validity then rests on `e` alone | H1 |
 | multi-arm treatment: arm means, pairwise differences | indicator reduction: the model on the odds of `A = a` against `A ≠ a`, per arm. The docs state the per-arm model | H2 |
 | ATT, ATC | `E[Y(0) | A = 1] = E[A ρ_0(W)] / P(A = 1)` with the arm-0 curve restricted to the conditioning arm and the share's influence (delta method) | H2 |
-| RR, OR | the ratio of arm bounds, monotone in each arm (`RR⁺ = ψ⁺_1 / ψ⁻_0` for a positive outcome); log-scale delta-method limits | H2 |
+| RR (binary or nonnegative outcome) | the ratio of arm bounds, monotone in each arm: `RR⁺ = ψ⁺_1 / ψ⁻_0`, `RR⁻ = ψ⁻_1 / ψ⁺_0`; validity follows from the arm bounds; log-scale delta-method limits per end. No sharpness claim until R8 (as for the ATE) | H2 |
+| OR | refused: the odds of each arm bound are monotone too, but `OR` mixes `E[Y(a)]` and `1 - E[Y(a)]` of one arm and the review counts it as a new derivation. X87 | - |
 | sampling weights | weighted means in every summand, weighted regressions (weighted estimating equation) | H2 |
 | strata (stratum-conditional estimands) | the indicator `1{S = s}` times the curve over its share | H2 |
-| missing outcome (MAR given `A, W`; `U` acts on `A` only) | the correction term reads `Δ / P(Δ = 1 | A, W)` from the fit's response mechanism; `q̂`, `ĉ` fit on observed rows | H2 |
+| missing outcome | refused: it needs an added assumption that `U` does not act on the response `Δ`, which the model does not state and no read source pairs with it. X87 | - |
 | `CTMLE`, `AdaptiveIPTW` | their mechanism is selected or targeted, so `ê` does not estimate `e(W)`. One refit of the fit's treatment learner on every mechanism covariate, on the fit's folds, as part G2b-2 does (`omitted_variable._full_mechanism`) | H2 |
 | intermediate (CDE) | refused: the model restricts `U` on `A` only; a bound for `Z`-`Y` confounding needs a second sensitivity parameter that no read source defines. `IMPLEMENTATION_GAP`, owner X87 (new, after beta) | - |
 | longitudinal fits | refused: Tan (2025) gives population bounds only (parent 5.12). `IMPLEMENTATION_GAP`, owner X87 | - |
 | missing treatment | refused: `U` acting on both `Δ_A` and `A` needs a joint model no read source defines. X87 | - |
+
+**Review M1 and the rule (rev 2).** The review (plans #364 comment 6349617173) moves RR/OR, missing
+outcome and C-TMLE/AdaptiveIPTW to X87. Rev 2 keeps two of them in H under the project rule "fix
+within the row": RR is the ratio of two valid arm bounds (validity by monotonicity, interval by the
+log delta step), and the C-TMLE/AdaptiveIPTW case needs only the full-mechanism refit that part
+G2b-2 already ships (`omitted_variable._full_mechanism`), after which the H1 estimator applies
+unchanged. OR and missing outcomes go to X87 with the reasons in the table. The implementation
+review checks this choice.
 | continuous treatment, `policies=`, regimes, shifts, MSM | refused: the marginal sensitivity model is stated for a discrete treatment; a dose model is a different estimand. `DIFFERENT_ESTIMAND`, `NO_ALTERNATIVE` | - |
 | fit with no inference | refused, as the E-value does | - |
 
@@ -212,6 +233,10 @@ clustered fit).
 
 ## 6. Docs
 
+- No sharpness claim for the ATE (or RR) set until R8 confirms it (review). The arm-mean bounds are
+  sharp by 2.1. The docs name the Imbens and Manski (2004) interval for the parameter as the
+  alternative that is not shipped.
+
 - A new section in the sensitivity technical reference: the model (Tan 2006), the dual form, the
   estimator, the interval, the binary margin condition, the scope table, and "descriptive until
   study SH lands". Numpydoc on the new public objects, with an Example (explicit learners, `n=200`).
@@ -238,7 +263,7 @@ locator, is the fast-tier check. It never blocks (Theory and comparators).
 | configuration | `TMLE`, `n = 2,000`, 5-fold cross-fitting, GLM nuisances, linear `QuantileRegressor` and linear pseudo-outcome learner (correctly specified, so the cell reads the interval and not learner bias) |
 | reading | joint coverage of the sharp ATE set; per-endpoint one-sided coverage descriptive |
 | pass | covers in ≥ 180 of 200 trials (parent 8.3) |
-| control | the same trials' interval at Γ = 1.25 against the Γ = 1.5 set must fail: per-trial non-coverage ≥ 0.95, computed in the design test from the declared law and the efficiency SD |
+| control | the same trials' interval at Γ = 1.25 against the Γ = 1.5 set must fail: per-trial non-coverage ≥ 0.95, computed in the design test from the declared law and the efficiency SD, and read from the run's own Γ = 1.25 intervals (review Q4) |
 | budget | about 1 fit plus 4 quantile and 4 pseudo-outcome fits per trial per Γ; probed before declaration |
 | registry rows | `msm_bound_limit` / `continuous` and `binary`, each only if its cell passes |
 
@@ -249,3 +274,11 @@ locator, is the fast-tier check. It never blocks (Theory and comparators).
 - Q3. The default quantile learner (3.3): is the two-member pinball selector enough, or should the
   default add a quantile forest-like member?
 - Q4. Two SH cells instead of the parent's one: accepted cost (about 2 × 14 CPU-seconds per trial)?
+
+## 10. Change log
+
+| rev | change |
+| --- | --- |
+| 1.1 | authors' code read and mapped (section 1); CVaR decomposition of `ρ` |
+| 1.2 | scope widened per the fix-within-row rule; H1/H2 split |
+| 2 | review (plans #364 comment 6349617173, approve after M1, M2): M1 adopted with the RR and C-TMLE/AdaptiveIPTW exception argued in section 4; M2 adopted (two-member selector for `c`); nested quantile adopted; no ATE sharpness claim before R8; SH control reads the run's intervals; Imbens-Manski named in docs |
