@@ -1,4 +1,4 @@
-# X82 part H plan: marginal sensitivity model (Γ) bounds for the point-treatment ATE and arm means (rev 1)
+# X82 part H plan: marginal sensitivity model (Γ) bounds for the point-treatment ATE and arm means (rev 1.1)
 
 - Row: X82 part H (TRACKER row 31). Thread "Gamma sensitivity bounds (X82 part H)"
   (cmsg_01SGEzGjUnRawkmyRzYxJfL92srm2Wwou2fjop7Tmi2BH4), started 2026-10-22 19:30Z.
@@ -27,11 +27,23 @@
 | Dorn and Guo (2023), *JASA* 118(544) | preprint read only (R4) | the sharp conditional bound (their Thm 1) as the quantile-balancing weight; plan reasoning only |
 | Dorn, Guo and Kallus (2025), *JASA* 120(549), doi:10.1080/01621459.2024.2335588 | preprint read only (R4, arXiv v2) | the estimator of section 3; plan reasoning only, uncitable until R8 |
 | R8: the DOI version of Dorn, Guo and Kallus | requested 2026-10-22 through the coordinator for the local research session | theorem numbers, conditions, the binary-outcome question (section 3.5) |
-| the authors' code, `CausalML/DoublyValidDoublySharpSensitivity` | outside this session's repository scope | comparator (parent 11). Not blocking. Section 7 |
+| the authors' code, `CausalML/DoublyValidDoublySharpSensitivity` @ 26cbbf6e (2024-03-22), files `simplified_dvds.R`, `DVDS.R` | read 2026-10-22 (public, cloned read-only) | confirms the formulas of 3.1 term by term (below), ships the binary branch, and is the comparator (section 7) |
 
 The cloud session cannot reach arXiv or the publisher (proxy 403). Every formula below is
 derived in this plan from standard steps (linear-programming duality, the AIPW influence function
 of a mean of a fixed regression), so the code and tests do not depend on a locator.
+
+The authors' replication code agrees with every formula here:
+
+| this plan | authors' code (`simplified_dvds.R` @ 26cbbf6e) |
+| --- | --- |
+| curve `A Y + (1 - A) ρ + A (1 - e)/e (R(q) - ρ)` | `phi.continuous`: `Z*Y + (1-Z)*kappa + (1-e)/e*Z*(pseudo - kappa)` |
+| `R(q) = q + Γ (Y - q)₊ - Γ^{-1} (Y - q)₋` | `pseudo = Y/Λ + (1 - 1/Λ) (Q + (Y - Q)₊/(1 - τ))`, the same function (`(1 - 1/Λ)(1 + Λ) = Λ - 1/Λ`) |
+| `ρ = μ/Γ + (1 - 1/Γ) c(W)`, `c` the regression of the CVaR pseudo-outcome `q + (Y - q)₊/(1 - τ)` | `kappa = mu/Λ + (1 - 1/Λ) cvar` |
+| lower side as the upper side of `-Y`; arm 0 with `1 - A`, `1 - e` | `phi1mins = -phi.continuous(X, -Y, Z, -mu1, e, Λ)`; `phi0plus = phi.continuous(X, Y, 1 - Z, mu0, 1 - e, Λ)` |
+| binary `q = 1{μ > 1 - τ}`, `ρ = min(Γ μ, 1 - (1 - μ)/Γ)` | `dvds.binary`: `Q1plus = (mu1 > 1-tau)`, `kappa1plus = pmin(1 - 1/Λ + mu1/Λ, mu1*Λ)` |
+| interval `[lower - z σ⁻, upper + z σ⁺]`, `z = Φ^{-1}(1 - α/2)` | `c = qnorm(1 - alpha/2)/sqrt(n)`, `lower.CI = mean - c sd`, `upper.CI = mean + c sd` |
+| ATE upper `= ψ⁺_1 - ψ⁻_0` | `ATEplus = phi1plus - phi0mins` |
 
 ## 2. The model and the sharp bound
 
@@ -77,7 +89,7 @@ The estimator is cross-fitted, on the fit's folds:
 | --- | --- | --- |
 | `ê` | the fit's out-of-fold propensity, bounded at the fit's `g_bounds` | the fit (no refit) |
 | `q̂` (continuous `Y`) | the conditional `τ`-quantile of `Y` given `W` among arm `a`, cross-fitted on the fit's folds | `quantile_learner=` (3.3) |
-| `ρ̂` (continuous `Y`) | regression of `R(q̂)` on `W` among arm `a`, squared loss, cross-fitted on the same folds, with `q̂` from the same training fold | `pseudo_outcome_learner=` (3.3) |
+| `ρ̂` (continuous `Y`) | `μ̂/Γ + (1 - 1/Γ) ĉ(W)`: `μ̂` is the fit's out-of-fold initial outcome regression at arm `a` (unscaled), and `ĉ` regresses the CVaR pseudo-outcome `q̂ + (Y - q̂)₊/(1 - τ)` on `W` among arm `a`, squared loss, cross-fitted on the same folds, with `q̂` from the same training fold. This is the authors' decomposition; it reuses the fit's `μ̂`, so only the tail term is new | `pseudo_outcome_learner=` (3.3) |
 | `q̂`, `ρ̂` (binary `Y`) | closed forms from the fit's out-of-fold initial `Q̂(a, W) = p̂`: `q̂ = 1{1 - p̂ < τ}`, `ρ̂ = Γ p̂` when `q̂ = 0`, `1 - (1 - p̂) / Γ` when `q̂ = 1`, i.e. `ρ̂ = min(Γ p̂, 1 - (1 - p̂)/Γ)` | the fit (no new learner) |
 
 The influence curve of the side is the summand minus `ψ̂⁺_1`. Its standard error is
@@ -137,9 +149,11 @@ plug-in quantile `1{1 - p̂ < τ}` jumps where `p(a, W) = 1 - τ`. Under a margi
 from the plug-in value of an optimal-rule threshold. Without that condition the bound stays valid
 (any `q̄`) but may not be sharp, and the interval may cover a set wider than the sharp one.
 
-Proposal: ship binary outcomes with the margin condition stated in the docs. If R8 shows the paper
-excludes discrete outcomes for a reason this plan misses, the binary branch is refused with that
-reason in the same PR. Review question Q1.
+Proposal: ship binary outcomes with the margin condition stated in the docs. The authors' code
+ships the same binary branch (`dvds.binary`) and its simulations include a binary design
+(`Simulations/dvds_output/binary_dvds.csv`), so the authors treat it as in scope. If R8 shows the
+paper's theorem excludes discrete outcomes, the docs say the binary interval rests on the margin
+argument above and on SH2, not on that theorem. Review question Q1.
 
 ### 3.6 Linear-remainder audit (M3)
 
@@ -196,9 +210,13 @@ clustered fit).
 
 ## 7. Comparator
 
-The authors' repository is out of this session's GitHub scope. If the coordinator can add it, H
-pins a commit and adds a parity fixture generated outside the fast tier (a JSON of the bounds on
-one shared data set). It never blocks (Theory and comparators).
+The authors' code is R (`simplified_dvds.R`, which needs `grf`, `dplyr`). H adds a parity
+fixture: a shared data set and the nuisance arrays (`μ̂`, `ê`, `q̂`, `ĉ`) written by the Python test,
+and the authors' `dvds.binary` and the curve of `phi.continuous` evaluated on those same arrays
+(their learners replaced by the supplied arrays, so the comparison checks the estimator and not
+grf). The R side runs in the R container as a queue item after H merges, and the fixture lands in
+a follow-up. Until then a Python transcription of `dvds.binary` in the test, with its source
+locator, is the fast-tier check. It never blocks (Theory and comparators).
 
 ## 8. Study SH (declaration after H merges)
 
