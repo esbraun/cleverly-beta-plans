@@ -140,7 +140,7 @@ holds. The rev 2 table below stays as history; its M1 and M7 rows are superseded
 | n8 | the pre-treatment control may affect treatment | the declaration adds "the control does not affect treatment given `W`" | 5.7 |
 | n9 | probe gaps | P12 is gone. A DR-TMLE booster is not calibrated. `TimeToEvent` (0.815 s) has no cell. The LTMLE cell declares its folds | 8.5 |
 | n10 | Markov kernel gaps | the value-matched donor is stated as a resampled trajectory. Vector and mixed treatment nodes are refused with a reason. The "unrecorded node" case is deleted | 5.1.2 |
-| z1 | recoded exit node | the generated `Y'_{t_e}` is drawn, and censoring starts at `t_e + 1` | 5.5.2 |
+| z1 | recoded exit node | revised in C3b: the unit is censored at `t_e` (`C_{t_e} = 0`), because the container has no slot for an observed `Y'_{t_e}` without `L_{t_e+1}`, `A_{t_e+1}` | 5.5.2 |
 | z2 | the family pass multiplied dependent readings | moot: no family product. The joint N1 pass is simulated, not multiplied | 4.2 |
 | z3 | script location | rev 2 scripts are in `reviews/x82/rev2/`; rev 3 scripts are in `/tmp/claude-0/x82-rev3/` and go to `reviews/x82/rev3/` in this revision's commit | 8.3, 8.4 |
 | z4 | one `cells.csv` row per estimand | adopted | 4.1 |
@@ -780,9 +780,14 @@ therefore changes the observation process, not only the outcome:
 
 1. Recode the original exit as censoring. In cleverly the censoring row at `t` means "still under
    observation after time `t`" (`longitudinal/data.py:15`, `:399`). A unit whose original record
-   ends by an event at node `t_e` keeps node `t_e`: its generated `Y'_{t_e}` is drawn. It is
-   censored from `t_e + 1` on, and its later nodes stay `nan` (z1). This keeps one more node, and
-   the censoring stays at random. Original censoring is kept.
+   ends by an event at node `t_e` is censored at node `t_e` (`C_{t_e} = 0`). It keeps `L_{t_e}`
+   and `A_{t_e}`, its generated outcome is not observed at `t_e`, and its later nodes stay `nan`
+   (z1, revised). The container needs `L_{t+1}` and `A_{t+1}` for a unit uncensored after `t`,
+   and an evented unit has neither, so the earlier "draw `Y'_{t_e}`, censor from `t_e + 1`"
+   form has no slot (part C3b finding). The recode drops one node per original event. The
+   report gives the uncensored share per node, and the scope text names the dropped node.
+   An enumerated-law witness checks that the truth with the recode equals the truth without
+   censoring. Original censoring is kept.
 2. Generate the event at each node while the unit is under observation, from a declared hazard
    `λ_t(W, ā_{1:t})` (survival), cause-specific hazards `λ_{j,t}(W, ā_{1:t})` (competing risks),
    or an outcome `f_t(W) + τ_t · ā_{1:t} + ε_t` (repeated). The generated process reads only `W`
