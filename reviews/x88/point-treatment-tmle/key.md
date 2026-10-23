@@ -131,7 +131,9 @@ the maintainer with the pull request. Fixes in the fourth draft:
   glance says what the strength measures ("sway who got the offer").
 - R2: the flexible-model caveat is restored in the failure-reading Details.
 - R3: "at most 0.0578 over the strengths tried".
-- The robustness value is read ("a confounder would need both strengths that large to erase the effect").
+- The robustness value is read (first as "a confounder would need both strengths that large to erase the effect", which
+  is false: one strong side can erase it. Corrected in cleverly-tmle #458 to "a confounder weaker than that on both
+  sides cannot erase the effect", after interventions accuracy-1 E1).
 - `cf_d` is the share of the weights' variation that only the confounder adds.
 - "required nuisances" reads as helper models: outcome and offer.
 - The protocol cell's comment gives each field a plain meaning.
