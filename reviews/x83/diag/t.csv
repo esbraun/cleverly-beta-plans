@@ -1,0 +1,2 @@
+arm,r,error,se,init_error,seconds,fail,exit,rounds,converged,failure
+c_glm_fw,999,-0.007896458241244741,0.018278191184002233,0.20589846831181885,3.520556926727295,,tolerance,16,True,None
