@@ -62,3 +62,12 @@ bound (L1 by theorem, as in G2b-2).
 
 - Confidence limits for any consistent-mechanism bound: they keep the #408 refusal.
 - A mechanism learner for `DRTMLE`, and the composite mechanism under missing treatment.
+
+## 6. Review (plans #371) and how it is applied
+
+| finding | applied |
+| --- | --- |
+| P1: name the covariate set | the refit reads `data.mechanism_covariates`, which equals the full adjustment set `data.covariates` on a per-arm fit. A recording learner checks the width it is fitted on |
+| P2: which `nu^2` | the path uses the caller's `nu2_estimator` (default doubly robust). The witness compares both estimators against the ordinary TMLE with the declared learner as its mechanism |
+| P3: g bounds and provenance | the representer reads the fit's `g_bounds`, as before. The ordinary-TMLE witness uses the same declared bounds. `SensitivityBounds.mechanism_learner` and `to_dict()` record the learner fingerprint |
+| P4: the printed assumption | it says the bound holds only if the declared learner is consistent, and the package does not check it. The refusal's `alternative` names `mechanism_learner=` and the ordinary TMLE |
