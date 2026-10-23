@@ -1,4 +1,4 @@
-# X82 part H plan: marginal sensitivity model (Γ) bounds for the point-treatment ATE and arm means (rev 2.5)
+# X82 part H plan: marginal sensitivity model (Γ) bounds for the point-treatment ATE and arm means (rev 2.6)
 
 - Row: X82 part H (TRACKER row 31). Thread "Gamma sensitivity bounds (X82 part H)"
   (cmsg_01SGEzGjUnRawkmyRzYxJfL92srm2Wwou2fjop7Tmi2BH4), started 2026-10-22 19:30Z.
@@ -210,6 +210,24 @@ differences are componentwise sets with no sharpness claim.
 Each refusal runs before any learner is fitted. H1 ships first; H2 follows in its own PR. SH's
 cells use H1 configurations, so SH can run after H1.
 
+**H2 as implemented (rev 2.6, cleverly-tmle branch `claude/x82-h2`).** Three departures from the
+table above, each for review:
+
+| item | table above | implemented | reason |
+| --- | --- | --- | --- |
+| `AdaptiveIPTW` | refit of the mechanism | `API_REDIRECTION` to `TMLE` (`OPERATION_REFUSALS["marginal_bounds"]`) | the fit has no outcome regression, and `ρ` needs `μ̂`. A refit of the mechanism alone does not supply it |
+| ATT, ATC on more than two arms | H2 | `IMPLEMENTATION_GAP`, X87 (c) | the one-against-rest model bounds `E[Y(b) | A ≠ b, W]`. `att[a vs b]` needs `E[Y(b) | A = a, W]`, which that model does not restrict |
+| a selecting `CTMLE` | refit | refit, and the bound waives the fit's `working_mechanism_plugin` or `generated_design_plugin` status | those statuses withhold the fit's interval because of its selected mechanism. The bound's curve reads the refitted mechanism and the fit's out-of-fold `μ̂`, so it does not read the selection. A per-arm outcome-adaptive fit has no learner on every covariate, so it is refused (`IMPLEMENTATION_GAP`, X82), as the omitted-variable bound refuses it |
+
+Further choices: the summand is written once as `o_a + (1 - T_a) ρ + T_a w_Δ (1 - e)/e (R - ρ)`, with
+`o_a = T_a (μ + w_Δ (Y - μ))` the observed-arm part and `w_Δ = Δ / P(Δ = 1 | A, W)` (one on
+complete data). ATT is `E[o_1 - (s_0 - o_0)] / P(A = 1)`, ATC `E[(s_1 - o_1) - o_0] / P(A = 0)`.
+Every mean is `E[m num] / E[m den]` with `m` the weight times the stratum indicator, and the curve
+is `m (num - ψ den) / E[m den]`. A ratio's standard errors are on the log scale (`scale="log"`).
+`estimand=None` on more than two arms reads the first reported contrast or mean. The limit rule
+appends one feature per composition (`+multi_arm`, `+conditional`, `+ratio`, `+stratum`,
+`+weighted`, `+missing_outcome`, `+refit_mechanism`), so no SH row covers a composition.
+
 ## 5. Tests (`tests/unit/test_marginal_sensitivity.py`)
 
 | test | witness | mutation control |
@@ -308,6 +326,7 @@ SH2 bias at `n = 2,000` was −0.096 and +0.126 SD.
 | --- | --- |
 | 1.1 | authors' code read and mapped (section 1); CVaR decomposition of `ρ` |
 | 1.2 | scope widened per the fix-within-row rule; H1/H2 split |
+| 2.6 | H2 as implemented: AdaptiveIPTW redirected (no outcome regression), multi-arm ATT/ATC to X87 (c), selecting CTMLE status waived after the refit |
 | 2.5 | re-review S1 (cleverly-tmle #441 comment 6353892521): 2,000 primary replicates from the joint primary and property pass probability (0.960) |
 | 2.4 | design review of cleverly-tmle #427: M1 `n = 8,000` with its pilot; M2 6,800 property draws from the predictive pass probability, SH2 bias recorded; M3 `covariates_per_row_max` 0.0025 in the registry scope; M4 witness test of the `wrong_gamma_control` clause (merged in #427) |
 | 2.3 | SH declared on the SG registry design: endpoint calibration cells (1,600 primary, 4,000 property draws), a wrong-gamma control kind, Gaussian-index law with quadrature truth, default learners and the `continuous+custom_learners` rule; pilot recorded |
