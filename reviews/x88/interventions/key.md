@@ -143,3 +143,4 @@ cell), moved to a linked page, dropped (reason). Old cells refer to b0a533eb.
 ## Revisions
 
 - Round 1 (accuracy-1): Q4 overlap wording, Q6 bound wording corrected; Q2 and Q6 claims (sampling variation only; not a dose-response value) restored on the page.
+- Round 3 (accuracy-3): key still holds. Touch-ups: Q1/Q7 read "unit"/"intensity" for "level" and "unless that would pass the limit of 5"; Q5 adds the failure-mode comment; Q6 adds that the interval omits the error of a fitted odds model, and "one simulated sample" now sits in nudge-model; Q7 adds the two-thirds evidence in why-not-ate. Stale ledger rows are listed in accuracy-2 section 4 and accuracy-3.
