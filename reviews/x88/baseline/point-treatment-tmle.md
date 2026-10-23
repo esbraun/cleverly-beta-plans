@@ -1,200 +1,494 @@
-# Reader review: point-treatment-tmle.ipynb
+# X88 (0b) baseline: point-treatment-tmle.ipynb
 
-Persona: data scientist, 5 years of Python, pandas, scikit-learn and regression, no formal causal inference, has never used cleverly, has to explain a program's effect to a manager tomorrow.
+- Page: cleverly-tmle main b20827c6, `docs/examples/point-treatment-tmle.ipynb`, before any X88 rewrite.
+- Mechanical report: `python scripts/render_for_reader_review.py docs/examples/point-treatment-tmle.ipynb`
+  (guide `docs/development/writing-for-readers.md`, "The mechanical report").
+- Persona review: one fresh Opus 5.5 medium reviewer, isolated (it read only the rendered reader's
+  view and a packet with the data-scientist card, the tells table, and the persona prompt from the
+  guide, plus two baseline additions: say whether each flag sits in prose, code, or output, and
+  group repeated instances). Its text follows verbatim, unedited.
+- Baseline Q7 (set by (0b) for this round; not an approved key). The owning thread writes its own
+  key, claim ledger, and Q7 before its first persona round, as the guide says.
+  > Why not just fit a regression of the experience score on the offer and the covariates? What happens to each estimate on the page when one of the models is wrong?
+- Quiz answers below are the persona's own and are not graded; grading needs the owner's key.
+- Library-output flags are collected, with a recommendation each, in
+  [`../library-output.md`](../library-output.md).
 
-Overall: I could not get the answer quickly. The page has **no "At a glance" section**, and the answer (0.167, 95% CI 0.156 to 0.177) first shows up in Step 6's output, roughly 400 lines down. Step 12 states it in plain words. The parts between are thick with terms I was never given (estimand, nuisance, influence curve, logit, expit, Riesz representer, ν², Kish, clever covariate, rung). Steps 9 to 11 read like a validation report, not a tutorial. I would read Steps 1 to 6 and Step 12 and skip everything else.
+## Mechanical report
 
----
+Gated measures: FAIL: repeated bold opener, step numbers, main-path words.
 
-## 1. Flags
+| measure | value | pass |
+| --- | --- | --- |
+| repeated bold openers | 1 | no |
+| step numbers | 35 | no |
+| main-path words | 5274 of 2000 | no |
+| dropdowns | 0 | reviewed |
+| tables with fewer than three rows | 6 | needs a reason |
+| "on this draw" | 5 | judged as a tell |
+| "X, not Y" | 6 | judged as a tell |
 
-### Blocking
+## Bold openers
 
-| # | cell | quoted text | why it blocks |
-|---|---|---|---|
-| B1 | title | "writes the question as an estimand and fits a targeted maximum likelihood estimator (TMLE)" | The opening paragraph defines neither "estimand" nor what TMLE does. "Estimand" is only defined later, in a Terms table at the end of the plan cell. TMLE is never explained in plain words anywhere. |
-| B2 | title | "gives the parameter, the influence curve, and the algorithm" | This is the second sentence of the page and "influence curve" has not been defined. |
-| B3 | title | (whole page) | No "At a glance" summary or opening answer. I have to read 11 steps to learn the result and whether I can trust it. |
-| B4 | title | "the observed variables from the counterfactual ones"; "$Y^1$ and $Y^0$ ... $Y = Y^A$" | "Counterfactual" and the potential-outcome notation are used with no plain introduction. The table row helps a little, but $Y = Y^A$ is never explained. |
-| B5 | title | "all four covariates enter g ... enter Q" | Q and g turn up in the DAG table before they are defined. Q is defined in identify-reading (Step 5), g in the same place. |
-| B6 | title | "All four covariates are confounders, because each opens a path A ◀── W ──▶ Y. The analysis must block these paths." | "Confounder", "opens a path" and "block" are graph jargon with no plain meaning. |
-| B7 | title | "The outcome mean is the expit of a sum. On the score scale, every covariate therefore modifies the effect. ... change the effect on the logit scale." | "Expit" and "logit scale" are undefined. "Modifies the effect" (effect modification) is undefined. I don't know why I need this. |
-| B8 | title | "Step 11 asks how strong it would need to be." | Points forward to sensitivity analysis without saying what that is. |
-| B9 | plan | "the ATT ... the ATC" | Spelled out only as "the effect among the patients who received the offer". Acceptable, but the abbreviations then appear everywhere with no reminder. |
-| B10 | plan | "It equals the ATE when the regression model is correct and has no effect modification." | This is the key reason my usual approach (a regression coefficient) is wrong, and it rests on an undefined term. |
-| B11 | plan | "identification assumption" table: consistency, no interference, positivity | "Identification" is never defined. "Consistency" here is not the statistical meaning of consistency I know, and the page uses both meanings (Step 7, "consistent through g"). |
-| B12 | plan (Why this method) | "point-treatment TMLE ... longitudinal TMLE"; "a stochastic or modified policy"; "nuisance functions"; "logistic fluctuation"; "Wald interval from the targeted influence curve" | Almost every row uses a term the reader doesn't have. "Nuisance" is defined only in the next table. "Fluctuation" is never defined. I can't use this table to understand the choices. |
-| B13 | plan (Terms) | "targeting: a small update to Q, weighted by g, that removes the first-order bias of the plug-in estimate" | "First-order bias" and "plug-in estimate" are undefined. The definition is circular for a newcomer. "Targeting" is library and method vocabulary. |
-| B14 | plan (Terms) | "influence curve: each row's contribution to the estimate's error" | Better, but it still doesn't connect to anything I know (e.g. a per-row residual-like term). |
-| B15 | data | "`navigation_data` draws the rows of the generator `make_nonlinear_bounded`" | Doesn't tell me what to swap in for my own data: frame plus truth comes from a helper. There is no hint that I would use `pd.read_csv` and drop `truth`. |
-| B16 | data-reading | "the choice of estimand changes the answer" | Fine as a statement, but nowhere does the page tell me which estimand to report to my manager in my own case. |
-| B17 | association-reading | "Two mechanisms of this law raise the unadjusted difference" | "Law" is abstract vocabulary here (it means the simulated data-generating process) and is used throughout without definition. |
-| B18 | protocol-heading | "A `StudyProtocol` records the scientific design ... target-trial terms ... Every result fitted from it carries its fingerprint." | "Protocol", "target trial" and "fingerprint" are library or field vocabulary. Why I need this step, and whether it is optional, is unclear. "the same ten fields" are never listed for me to fill in on real data. |
-| B19 | protocol-reading | "The outcome field is the evidence for the score support that Step 6 declares. ... The typed estimand in the next step owns it." | "Score support" and "typed estimand ... owns it" are library-internal language. |
-| B20 | identify-heading | "## Step 5: design and identification"; "Identification writes the estimand as a quantity of the observed data" | The heading is jargon. The definition is abstract and I can't tell what the code step does in practice (it states which columns are outcome, treatment and covariates). |
-| B21 | identify | `effect = study.identify(ATE(reference=0))` | `identify` is library vocabulary. I can't tell what `reference=0` means beyond guessing "control arm is 0". |
-| B22 | identify-reading | "The formula needs two nuisances" | "Nuisance" again, plus `E_W[...]` notation with no plain reading ("average over patients of predicted score if offered minus if not"). |
-| B23 | estimate-heading | "`CrossFitting(n_folds=5)` ... `Targeting(q_bounds=(0.0, 1.0))` ... fixes the outcome scale from the protocol" | Which of these settings I would change for my data (e.g. q_bounds for an outcome that isn't 0 to 1, or a binary outcome) is not said. |
-| B24 | estimate-heading | "Do not use the default `HistGradientBoostingClassifier` as a treatment learner below 10,000 rows ... The [rules for code cells](../development/example-notebooks.md...)" | Useful warning, but the evidence link points to a contributor page. It doesn't say what I *should* use on my own data, beyond copying `shallow_booster`. |
-| B25 | estimate (output) | "stacked CV-TMLE (Levy) ... targeting: pooled ... propensity truncated to [0.0114, 0.9886] ... outcome family: gaussian; fluctuation: logistic (iterative)" | The summary output is mostly unreadable to me. The reading doesn't say which line to look at. It should say "look at the `ate` row: psi, CI, p_value". |
-| B26 | estimate-reading | "The summary names the construction as stacked CV-TMLE. The nuisances are cross-fitted over 5 folds, and one targeting step runs on the pooled out-of-fold predictions. The propensity truncation bound is [0.0114, 0.9886]." | The first lines after the key output restate machinery. The plain conclusion ("the offer raises the score by about 0.17 on a 0 to 1 scale, 95% CI 0.156 to 0.177") is not given here in words a manager understands. "Propensity" and "truncation" are not yet defined. |
-| B27 | estimate-reading | "asymptotically valid under positivity, the declared independence of the rows, and a rate condition on the nuisances ... shrink faster than $1/\sqrt{n}$" | The condition my CI depends on is stated in jargon. I cannot tell whether it holds for my data or how I would check it. |
-| B28 | failure-heading | "Double robustness means that the TMLE point estimate stays consistent when *either* Q *or* g is consistent. The reason is the remainder of the estimator" | "Consistent" (statistical sense) and "remainder" are undefined. This collides with "consistency" the assumption. |
-| B29 | failure-mode | `from cleverly.learners import thread_limit` / `with thread_limit():` | Unexplained step: why is a thread limit needed around a LinearRegression fit? |
-| B30 | failure-reading | "Neither of its nuisances is consistent, so targeting cannot remove the product of their errors." | Conclusion in jargon. A plain version would be "if both models are too simple, the estimate is biased and its interval can miss the truth". |
-| B31 | failure-reading (caution table) | "the influence-curve interval need not be valid. [DR-TMLE] addresses this only in [the listed cases]" | DR-TMLE is undefined and I don't know what to do about it. |
-| B32 | assessment-heading / assessment | "The assessment ... holds its diagnostic reports ... support report ... score check confirms that targeting solved its equation." | "Support", "score equation" and "solved its equation" are undefined. Why I care isn't said. |
-| B33 | assessment (output) | the Kish table, "residual-multiplier load", "clever covariate", "Bonferroni", VERDICT paragraphs | Huge output with no guide to what to look at. The reading picks some numbers but doesn't say which ones I would check on my own data or what a bad value looks like (beyond calibration slope). |
-| B34 | assessment-reading | "The effective-sample-size ratio is 0.869 ..." | ESS is not defined, and no threshold or interpretation is given. Is 0.87 good? |
-| B35 | assessment-reading | "The report gives no positivity verdict, because no universal cutoff applies." | So what do I conclude about overlap? The page leaves me with no decision. |
-| B36 | truncation-heading | "Truncation clips each fitted propensity into a bound ... The code retargets the estimate" | "Propensity" was used many times before this, and the plain meaning (probability of getting the offer given the covariates) is never stated. "Retargets" is library vocabulary. |
-| B37 | truncation-reading | "from the default rule $5 / (\sqrt{n} \log n)$" | A formula with no purpose for my task. Fine for a Details block. |
-| B38 | refutation-heading | "## Step 10: refutation, what a refit can show" | "Refutation" in this sense is library or field vocabulary. The purpose of running 60 refits is unclear for my deliverable. |
-| B39 | refutation (output) | "rung L0", "verdict descriptive" | "Rung" is library vocabulary. "Descriptive" as a verdict is meaningless to me. |
-| B40 | refutation-reading | "The registry of evidence behind a verdict holds no row for this configuration. Its scope sentence names the field that differs, the method `TMLE`." | Pure library internals. I cannot tell why a TMLE fit isn't covered when the page is about TMLE. |
-| B41 | generated-outcomes | `BoundedAdjustmentOutcome(intercept=-0.5, effect=0.4, adjustment_scale=0.5)`; "a Beta draw"; "plasmode" | What this is for, and how I would choose these numbers on my data, is not explained. "Plasmode" is undefined. |
-| B42 | generated-outcomes-reading | "bias in SD units ... band (-0.2, 0.2) ... level `L1` ... `L2` ... The bands are calibrated at 400 draws." | Library vocabulary (level, band). The outcome is "no verdict", so what did I learn? |
-| B43 | sensitivity-heading | "`cf_d` — the share of the Riesz representer's second moment"; "$\nu^2$"; "gain statistics"; "Chernozhukov et al. ... Remark 8" | The Terms table for this step defines one jargon word with another. Riesz representer and ν² are unusable for me. |
-| B44 | sensitivity-reading | "A share cannot exceed 1, so the benchmark clips `cf_y` to 1.0000. This strength means that the hidden confounder explains all of the remaining outcome variation." | Confusing: the benchmark says a confounder like discharge_risk would explain *all* outcome variation, yet the bound is fine. I can't turn this into a sentence for a manager. |
-| B45 | sensitivity-reading | "The analysis supports one statement. On this draw, a hidden confounder as strong as `discharge_risk`, at the worst alignment, does not move either one-sided limit to zero." | This is the closest the page gets to a plain sensitivity conclusion, but "one-sided limit" and "worst alignment" are jargon. |
-| B46 | evalue | E-value output and reading | The E-value isn't defined in plain words before use. "Risk-ratio association of 3.23" has no anchor. The page itself says it cannot tell whether 3.23 is large. |
-| B47 | simulated-confounding / reading | "a latent variable whose recorded offer the call flips"; "induced treatment association"; "misclassification" | I can't follow what this surface does. The page concludes I should not read the treatment axis, and that the surface is "qualitative" and doesn't bound bias. So why is it here? The purpose of the step is unclear. |
-| B48 | method-evidence | "registered study", "review probe" | Library or project vocabulary. A review probe path (`reviews/notebook-review/probes/...`) is cited as evidence repeatedly. As a user I cannot see or run it. |
-| B49 | estimate-reading, failure-reading, assessment-reading, sensitivity-reading | references to `reviews/notebook-review/probes/...` scripts and `summary.log` | Evidence points into a review directory a user doesn't have. "`summary.log` labels the TMLE fits as 'Step 8'" is a contributor note. |
-| B50 | interpret | "raise the mean score by 0.167 of the maximum score" | Close, but it would help to say "16.7 percentage points of the maximum score" and to put this in the opening. |
-| B51 | whole page | code to change | No cell says "for your own data, change these lines". I had to infer it: `frame` loading, the column names in `PointTreatment`, `covariates`, `q_bounds`, the protocol, and removing every `truth[...]` line. |
-| B52 | where-next | "for the same question at network scale, where patients share navigator teams" | "Network scale" is unexplained. Does it mean interference or clustering? |
+| label | uses | cells |
+| --- | --- | --- |
+| What this output tells you. | 14 | setup-reading, data-reading, association-reading, protocol-reading, identify-reading, estimate-reading, failure-reading, assessment-reading, truncation-reading, refutation-reading, generated-outcomes-reading, sensitivity-reading, evalue-reading, simulated-confounding-reading |
+
+## Step numbers
+
+- title: ph cannot show whether a real U exists. Step 11 asks how strong it would need to be.
+- plan: er and the score \| scientific judgment. Step 11 measures how strong a violation would n
+- plan: nd of usual support \| partly checkable. Step 8 describes the fitted overlap \| ## Why
+- plan: linear \| flexible learners for Q and g. Step 7 shows what misspecified linear models d
+- setup-heading: ## Step 1: set up Every fit below passes its lea
+- data-heading: ## Step 2: the data The data come from a synthet
+- association-heading: ## Step 3: association first The graph predicts
+- protocol-heading: ## Step 4: write the protocol A `StudyProtocol`
+- protocol-reading: the evidence for the score support that Step 6 declares. A fit cannot recover that sup
+- identify-heading: ## Step 5: design and identification The design
+- estimate-heading: ## Step 6: estimate the ATE The method follows t
+- estimate-heading: code-cells) state this requirement, and Step 8 checks the calibration of the fitted pr
+- failure-heading: ## Step 7: what targeting can repair, and what it
+- failure-heading: th the same identification formula from Step 5. Name the mechanism before reading the
+- failure-heading: e prints none. Each TMLE fit copies the Step 6 method and changes only the learners.
+- failure-reading: `summary.log` labels the TMLE fits as "Step 8". \| estimator \| mean error over 200 dr
+- failure-reading: s can change the pattern \| This is why Step 6 uses flexible learners for both nuisanc
+- assessment-heading: ## Step 8: diagnostics, what the fit can check T
+- assessment-heading: he fit can check The assessment of the Step 6 fit holds its diagnostic reports. The c
+- assessment-reading: d offer rates. The default booster that Step 6 avoids produces that pattern below 10,0
+- truncation-heading: ## Step 9: truncation, does the bound drive the e
+- refutation-heading: ## Step 10: refutation, what a refit can show Ste
+- refutation-heading: 10: refutation, what a refit can show Step 8 checked the fit as it stands. A refutat
+- refutation-heading: its by default, so this cell refits the Step 6 fit 60 times.
+- refutation-reading: tells you.** The three tests refit the Step 6 estimator on altered data. The Step 6 e
+- refutation-reading: e Step 6 estimator on altered data. The Step 6 estimate is 0.1666. Each test prints at
+- refutation-reading: estimator recovers a null, not that the Step 6 estimate is unconfounded. At 20 draws,
+- generated-outcomes-reading: on a law that the analyst states. The Step 6 fit declares `q_bounds=(0.0, 1.0)`, so
+- sensitivity-heading: ## Step 11: sensitivity, what the fit cannot check
+- method-evidence: aw of the study \| \| --- \| --- \| --- \| \| Step 6, CV-TMLE \| [Stacked point-treatment CV-
+- interpret: ## Step 12: answer the question The sponsor asked
+- interpret: upporting evidence \| the diagnostics of Step 8, the flat truncation curve of Step 9, t
+- interpret: of Step 8, the flat truncation curve of Step 9, the descriptive refutation tests of St
+- interpret: 9, the descriptive refutation tests of Step 10, and the bounds and the E-value of Step
+- interpret: p 10, and the bounds and the E-value of Step 11. The registered study supports the cros
+
+## Dropdowns
+
+None.
+
+## First use of each library word
+
+| term | cell | context |
+| --- | --- | --- |
+| estimand | title | onal data. It writes the question as an estimand and fits a targeted maximum likelihood |
+| protocol | title | fers a **standard transition-navigation protocol** to adults when a discharge home is or |
+| influence curve | title | tment-tmle.md) gives the parameter, the influence curve, and the algorithm. ## The situation |
+| design | plan | the capacity and access controls of the design \| \| no unmeasured confounding \| the rec |
+| identify | plan | odification. In general it does not. \| identification assumption \| what it means for this pro |
+| nuisance | plan | e model and no censoring model \| \| both nuisance functions are nonlinear \| flexible lear |
+| targeting | plan | -reference/point-treatment-tmle.md) \| \| targeting \| a small update to Q, weighted by g, t |
+| fluctuation | plan | \| `q_bounds=(0.0, 1.0)` and a logistic fluctuation, so the targeted predictions stay on th |
+| positivity | plan | strong a violation would need to be \| \| positivity \| each baseline profile has some chance |
+| overlap | plan | checkable. Step 8 describes the fitted overlap \| ## Why this method Each choice belo |
+| cross-fitting | plan | rner can overfit the rows it predicts \| cross-fitting. [Method evidence](#method-evidence) li |
+| CV-TMLE | plan | mes from models fit without that row \| [CV-TMLE](../technical-reference/cv-tmle.md) \| \| |
+| q_bounds | plan | es between 0 and 1 by its definition \| `q_bounds=(0.0, 1.0)` and a logistic fluctuation, |
+| registered study | plan | hod evidence](#method-evidence) links a registered study of this choice \| \| the score lies betwe |
+| method evidence | plan | the rows it predicts \| cross-fitting. [Method evidence](#method-evidence) links a registered s |
+| ATE | plan | stimand \| the average treatment effect (ATE), $\psi = E[Y^1] - E[Y^0]$ \| The spons |
+| ATT | plan | he patients who received the offer (the ATT) answers a question about the past roll |
+| ATC | plan | llout. The effect among the others (the ATC) answers a question about an extension |
+| folds | setup-heading | p Every fit below passes its learners, fold count, and random seed explicitly. A re |
+| fingerprint | protocol-heading | Every result fitted from it carries its fingerprint. `navigation_protocol()` in `cleverly.d |
+| truncation | estimate-reading | out-of-fold predictions. The propensity truncation bound is [0.0114, 0.9886]. The estimat |
+| review probe | estimate-reading | w. One draw is not a coverage result. A review probe, `reviews/notebook-review/probes/point- |
+| double robustness | failure-heading | rgeting can repair, and what it cannot Double robustness means that the TMLE point estimate stay |
+| support report | assessment-heading | t need attention and three reports. The support report describes overlap, the sample view of p |
+| verdict | assessment-reading | 4, with a standard error of 0.0662. The verdict reads `nuisance fits look reasonable` \| |
+| refute | refutation-heading | ## Step 10: refutation, what a refit can show Step 8 checked |
+| placebo | refutation-heading | what it reads \| \| --- \| --- \| --- \| \| `placebo` \| permutes the offer across patients \| |
+| random_common_cause | refutation-heading | stimates against the exact null, 0 \| \| `random_common_cause` \| adds a column of noise to the adjust |
+| subset | refutation-heading | estimate moves, in standard errors \| \| `subset` \| refits on 70% of the rows \| the scat |
+| L0, L1, L2 | refutation-reading | e is 0.1666. Each test prints at level `L0` with the verdict `descriptive`, so the |
+| registry | refutation-reading | the output states no pass or fail. The registry of evidence behind a verdict holds no r |
+| plasmode | generated-outcomes-reading | ed_outcome` keeps the recorded offers. `plasmode` also draws the offer from a frozen pro |
+| generated outcome | generated-outcomes-reading | **What this output tells you.** A generated outcome replaces the score with a draw from a l |
+| sensitivity analysis | sensitivity-heading | s cannot see an unmeasured confounder. [Sensitivity analysis](../user-guide/results-assessment.md#se |
+| robustness value | sensitivity-heading | ts align. `rho=1` is the worst case \| \| robustness value \| the equal `cf_y` and `cf_d` that move |
+| cf_y, cf_d | sensitivity-heading | term \| plain meaning \| \| --- \| --- \| \| `cf_y` \| the share of the remaining outcome v |
+| nu squared | sensitivity-heading | adds to the outcome regression and to $\nu^2$ \| A benchmark makes the strengths con |
+| Riesz representer | sensitivity-heading | explains \| \| `cf_d` \| the share of the Riesz representer's second moment that only t |
+| benchmark | sensitivity-heading | e point estimate to zero at `rho=1` \| \| benchmark \| a refit without one recorded covariat |
+| E-value | evalue-reading | **What this output tells you.** The E-value asks the same question as the robustnes |
+
+## Tables in prose
+
+| cell | rows | columns |
+| --- | --- | --- |
+| title | 4 | 4 |
+| title | 5 | 3 |
+| plan | 4 | 2 |
+| plan | 4 | 3 |
+| plan | 7 | 2 |
+| plan | 6 | 3 |
+| protocol-reading | 3 | 2 |
+| estimate-heading | 6 | 3 |
+| failure-heading | 4 | 4 |
+| failure-reading | 4 | 4 |
+| failure-reading | 3 | 2 |
+| assessment-reading | 3 | 3 |
+| refutation-heading | 3 | 3 |
+| refutation-reading | 3 | 3 |
+| generated-outcomes-reading | 2 | 4 |
+| sensitivity-heading | 5 | 2 |
+| sensitivity-reading | 2 | 7 |
+| sensitivity-reading | 3 | 2 |
+| evalue-reading | 2 | 2 |
+| simulated-confounding-reading | 2 | 2 |
+| simulated-confounding-reading | 2 | 3 |
+| method-evidence | 1 | 3 |
+| interpret | 5 | 2 |
+
+## Persona review (verbatim)
+
+
+Persona: data scientist, five years of Python, pandas and scikit-learn, knows regression, CV, CIs and
+p-values, no formal causal inference, never used cleverly, needs to explain a program's effect to a
+manager tomorrow.
+
+Overall: I could find the answer (0.167, interval 0.156 to 0.177) only by reading the Step 6 output
+and then the Step 12 table at the very bottom. Everything between the title and Step 12 assumes I
+already know TMLE vocabulary (Q, g, nuisance, targeting, influence curve, logistic fluctuation,
+Riesz representer, ν², rung, registry). The page reads as a validation report for a statistician,
+not as a how-to for me.
+
+## Flags
+
+### Blocking (most important first)
+
+**B1. No plain answer up front; the page opens on jargon.** cell `title`, prose.
+"It writes the question as an estimand and fits a targeted maximum likelihood estimator (TMLE).
+It then checks the fit ... gives the parameter, the influence curve, and the algorithm."
+I do not learn what the program did, or what TMLE is in plain words, until Step 12. There is no
+"At a glance" or summary block. "Estimand", "targeted maximum likelihood", "influence curve" are
+all undefined at first use.
+
+**B2. Q and g used everywhere, defined late and only in notation.** cells `title` (DAG table:
+"all four covariates enter g", "enter Q"), `plan` ("Why this method": "flexible learners for Q
+and g"; Terms: "the outcome regression Q and the treatment mechanism g"), `identify-reading`
+("$Q(a, W) = E(Y \mid A = a, W)$ ... $g(W) = P(A = 1 \mid W)$"), `estimate`, `failure-heading`,
+`failure-reading`; prose. First uses in cell `title` come before any definition. A plain "Q =
+model predicting the score from offer + covariates; g = model predicting who gets the offer
+(propensity)" is never given where they first appear. "Treatment mechanism" is library
+vocabulary for what I would call a propensity model.
+
+**B3. Library vocabulary with no plain meaning: nuisance, targeting, protocol, identify,
+review probe, registry, rung.** cells `plan` (Terms table: "nuisance", "targeting ... removes the
+first-order bias of the plug-in estimate"), `identify-heading` ("design and identification"),
+`identify-reading` ("The formula needs two nuisances"), `protocol-heading` ("A `StudyProtocol`
+... target-trial terms ... fingerprint"), `estimate-reading` ("A review probe ... The probe is not
+a registered study"), `refutation-reading` ("prints at level `L0` with the verdict
+`descriptive` ... The registry of evidence behind a verdict holds no row for this configuration.
+Its scope sentence names the field that differs"), `method-evidence`; prose. The Terms
+definitions themselves use undefined words ("first-order bias", "plug-in estimate").
+"Rung"/"level L0/L1/L2", "registry", "scope sentence", "review probe" are never explained at
+all.
+
+**B4. Step 4 (protocol) has no clear purpose for me.** cells `protocol-heading`, `protocol`,
+`protocol-reading`; prose and output. "Every result fitted from it carries its fingerprint." I
+don't know why I need a protocol object, whether it changes any number, or whether I can skip it.
+"A real analysis calls `StudyProtocol(...)` with the same ten fields" names no fields and shows no
+code. The only operational consequence (it supplies the 0–1 score bounds) is buried in
+"The outcome field is the evidence for the score support that Step 6 declares."
+
+**B5. Step 6 configuration is opaque; no hint which knobs matter.** cells `estimate-heading`,
+`estimate`; prose and code. "`Targeting(q_bounds=(0.0, 1.0))` | the declared score support |
+fixes the outcome scale from the protocol"; "logistic fluctuation" (cell `plan`); "Do not use the
+default `HistGradientBoostingClassifier` as a treatment learner below 10,000 rows" with a link
+into `../development/` (a contributor page). I can't tell which of the six settings I must think
+about for my data and which are boilerplate. Why is a custom `shallow_booster` needed and how
+would I choose its settings?
+
+**B6. The main fit's summary output is a wall of internals.** cell `estimate` output.
+"outcome family: gaussian; fluctuation: logistic (iterative)", "stacked CV-TMLE (Levy):
+nuisances cross-fitted over 5 folds; targeting: pooled", "propensity truncated to [0.0114,
+0.9886]; ATT/ATC to [0.025, 0.975]", "data 67649085bf54f0fd | folds 01ad882979feb330". The
+reading (cell `estimate-reading`) repeats "stacked CV-TMLE" and the truncation bound but never
+says in plain words "the offer raises the score by about 17 points out of 100". The one line I
+need (ate 0.167, CI) is at the bottom with 5-decimal precision.
+
+**B7. Reading of the main estimate gives conditions, not a conclusion.** cell
+`estimate-reading`, prose. "The interval is asymptotically valid under positivity, the declared
+independence of the rows, and a rate condition on the nuisances. The rate condition asks that the
+errors of Q and g, multiplied together, shrink faster than $1/\sqrt{n}$." I cannot turn this into
+anything for my manager. Also "contains the true ATE ... on this draw. One draw is not a
+coverage result." (coverage undefined here).
+
+**B8. Step 8 diagnostics output is unreadable and the reading doesn't say what to look at.**
+cell `assessment` output: the Kish table ("Kish-equivalent rows", "residual-multiplier load",
+"max |w h|", "score-mask rows", "structural zeros", "max |clever covariate|"), the support
+VERDICT paragraph ("This is concentration, not estimator information, and no threshold is applied
+because none is derived ... It excludes the residual and is not estimator effective sample size,
+information, actual influence, precision, or a positivity test."), "PASS: the targeting step
+solved the estimated efficient score equation." The reading (cell `assessment-reading`) skips the
+Kish table entirely and never says which number would have worried me. "effective-sample-size
+ratio", "calibration slope", "efficient score equation", "clever covariate" undefined. Output.
+
+**B9. Step 9 truncation: why it exists and what a bad curve would look like.** cells
+`truncation-heading`, `truncation-reading`; prose. "Truncation clips each fitted propensity
+into a bound ... retargets the estimate ... without refitting the nuisances." "default rule
+$5 / (\sqrt{n} \log n)$". "A flat curve does not verify positivity." I don't know what
+"propensity" means here (first plain use), what "retargets" means, or what I'd do if the curve
+were not flat.
+
+**B10. Step 10 refutation verdicts mean nothing to me.** cells `refutation` output
+("rung ... L0 descriptive", "scatter ~ 0.00359", "paired shift in standard errors", "scatter ratio
+rho"), `refutation-reading` ("prints at level `L0` with the verdict `descriptive`, so the output
+states no pass or fail. The registry of evidence behind a verdict holds no row for this
+configuration. Its scope sentence names the field that differs, the method `TMLE`."); output and
+prose. So did it pass? The page says "no number shows a defect" only after a paragraph of
+caveats. "Leakage in the pipeline" undefined.
+
+**B11. Generated-outcome tests (simulated_outcome, plasmode) unexplained.** cells
+`generated-outcomes` (code comment "A declared law, not a claim about the data ... Beta draw on
+those bounds"), output ("level L1, verdict descriptive ... band (-0.2, 0.2)"),
+`generated-outcomes-reading` ("plasmode also draws the offer from a frozen propensity model",
+"bias in SD units", "The bands are calibrated at 400 draws"); code, output, prose. Purpose of the
+step for my analysis is unclear; "law", "plasmode", "band", "level L1/L2" undefined. The reading
+then reports results from a script I can't see ("The review probe `generated.log`").
+
+**B12. Sensitivity (Step 11) terms defined in terms I don't have.** cells `sensitivity-heading`
+("`cf_d` | the share of the Riesz representer's second moment that only the hidden confounder
+adds", "$\nu^2$", "gain statistics ... Chernozhukov et al. ... Remark 8"),
+`sensitivity` output ("nu^2, doubly robust estimate: 4.418", "gain in outcome variation 1.3360;
+cf_y 1.0000"), `sensitivity-reading` (limitations table on "the fitted representer"); prose and
+output. I can follow "robustness value 0.445" only roughly: 0.445 of *what*? What would a
+small/worrying value be? The bottom line ("a hidden confounder as strong as discharge_risk ...
+does not move either one-sided limit to zero") is the one thing I need and it's at the end.
+
+**B13. Simulated-confounding surface: long step that concludes it shouldn't be read.** cells
+`simulated-confounding`, output, `simulated-confounding-reading`: "Do not read the treatment-axis
+moves as the effect of a hidden confounder." "The surface is qualitative. The omitted-variable
+bound above is the analysis of this page that bounds the bias." "latent variable", "flips",
+"misclassification", "induced association" undefined. If the result is not to be interpreted, why
+is it in the tutorial? Prose and output.
+
+**B14. No hint which lines to change for my own data.** cells `data`, `protocol`, `identify`,
+`estimate`; code. `navigation_data` and `navigation_protocol` are canned; nothing says "replace
+`frame` with your DataFrame, set `outcome=`, `treatment=`, `adjustment=` to your columns, and set
+`q_bounds` to your outcome's range (or drop it)". Not clear whether `protocol=` is required, or
+what happens with a binary or unbounded outcome.
+
+**B15. Effect size scale never translated.** cells `interpret`, `estimate-reading`; prose.
+"raise the mean score by 0.167 of the maximum score". Is that big? No baseline (control mean
+0.387 is in Step 3 output only) or relative change offered for a manager.
 
 ### Tells
 
-| # | cell | quoted text | tells row |
-|---|---|---|---|
-| T1 | setup-reading, data-reading, association-reading, protocol-reading, identify-reading, estimate-reading, failure-reading, assessment-reading, truncation-reading, refutation-reading, generated-outcomes-reading, sensitivity-reading, evalue-reading, simulated-confounding-reading | "**What this output tells you.**" (14 times) | fixed boilerplate opener |
-| T2 | plan | "## Why this method" table of features and choices | a table where a sentence fits |
-| T3 | plan | "Each choice below follows from a feature of the problem." | generic signpost |
-| T4 | failure-reading | one-row-ish "caution / why" table | a table where a sentence fits |
-| T5 | interpret | "The table gives the answer and its limits." | narration of the page |
-| T6 | failure-heading | "Name the mechanism before reading the numbers." | narration of the page |
-| T7 | data | "The table gives the variables in time order" (title cell) | narration of the page |
-| T8 | estimate-heading | "The configuration is written out in full." | narration and abstract vocabulary |
-| T9 | assessment-heading | "The code prints the rows that need attention and three reports." | narration |
-| T10 | association-heading | "The code compares the arms before any adjustment." | narration |
-| T11 | refutation-reading | "The Step 6 estimate is 0.1666." plus per-test restatement tables | output restated digit by digit |
-| T12 | generated-outcomes-reading | table restating true value, mean, bias, interval already printed; the 400-draw paragraph with many decimals | output restated digit by digit |
-| T13 | sensitivity-reading | the benchmark table restating every printed number | output restated digit by digit |
-| T14 | simulated-confounding-reading | "the estimate falls from 0.1666 to 0.1591, 0.1433 and 0.1088 as the outcome association rises from -0.0019 to -0.3899, -0.6338 and -0.8208" | output restated digit by digit |
-| T15 | evalue-reading | quantity/value table repeating 3.2345 and 3.0720 | output restated, and a table where a sentence fits |
-| T16 | truncation-reading | "From 0.0010 to 0.0500 the truncated fraction is 0.0000 ... estimate stays at 0.1666 ... 0.0417 ... 0.1674" | output restated |
-| T17 | estimate-reading, failure-reading, assessment-reading, sensitivity-reading (x3), refutation-reading, interpret | "One draw is not a coverage result", "One draw shows a pattern, not a property", "on this draw" (6+ times), "one law is not a general result", "a general performance claim ... from one synthetic draw" | repeated defensive caveats |
-| T18 | estimate-reading | "asymptotically valid under positivity, the declared independence of the rows, and a rate condition on the nuisances" | stacked qualifiers (the exact example in the tells table) |
-| T19 | association-reading | "The arms differ before the offer. The mean `discharge_risk` is 0.226 among offered patients and -0.219 among the others." | runs of one-idea sentences (the exact example) |
-| T20 | protocol-reading | "A fit cannot recover that support from the data. The protocol does not store the contrast. The typed estimand in the next step owns it." | runs of one-idea sentences |
-| T21 | sensitivity-reading | "The analysis supports one statement." | generic signpost or summary closer |
-| T22 | interpret | "The analysis does not support these conclusions:" with 6 bullets | checklist of what is not concluded |
-| T23 | throughout | "the law", "the synthetic law", "this law", "the mechanism", "the configuration", "the reading" | abstract vocabulary |
-| T24 | refutation-reading, simulated-confounding-reading, failure-reading, plan | "the treatment axis moves the estimate by misclassification of the offer and not by confounding"; "a bias, not sampling variation"; "the effect of offering navigation, not of receiving it"; "a reference and not an equivalence"; "concentration, not estimator information"; "not from a hidden confounder"; "that the estimator recovers a null, not that ..." | "X, not Y" as a habit |
-| T25 | throughout | backticks on output tokens: `L0`, `descriptive`, `t`, `623fc2c240615d26`, `P(g < t)`, `nuisance fits look reasonable`, `L1`, `L2`, `passed` | backticks on every output token |
-| T26 | headings | "Step N: ..." numbered method steps; the "What this output tells you" mold | same template on every page |
-| T27 | title | "## The situation", "## The question", "## Why this method", "## Terms" in a fixed mold | same template (likely) |
+**T1. Fixed boilerplate opener "**What this output tells you.**"** cells `setup-reading`,
+`data-reading`, `association-reading`, `protocol-reading`, `identify-reading`, `estimate-reading`,
+`failure-reading`, `assessment-reading`, `truncation-reading`, `refutation-reading`,
+`generated-outcomes-reading`, `sensitivity-reading`, `evalue-reading`,
+`simulated-confounding-reading` (14×). Prose.
+
+**T2. Tables where sentences fit.** cells `plan` ("Why this method" feature/choice table; the
+identification assumption table), `protocol-reading` (protocol field table),
+`estimate-heading` (settings table), `failure-reading` (one-row-per-caution "caution | why"
+table), `assessment-reading`, `refutation-reading`, `generated-outcomes-reading` (two-row table
+repeating the output), `sensitivity-reading` (benchmark table repeating output; "limitation |
+effect" table), `evalue-reading` (two-row quantity/value table), `simulated-confounding-reading`
+(axis table; covariate table repeating output), `interpret` (answer table). Prose.
+
+**T3. Narration of the page.** cell `title` ("The table gives the variables in time order";
+"The graph states the causal assumptions"), `plan` ("Each choice below follows from a feature of
+the problem."), `failure-heading` ("Name the mechanism before reading the numbers."),
+`estimate-heading` ("The configuration is written out in full."), `interpret` ("The table gives
+the answer and its limits."), `association-heading` ("The code compares the arms before any
+adjustment."). Prose.
+
+**T4. Output restated digit by digit.** cells `refutation-reading` ("`t` = 0.0208 on 19 degrees
+of freedom ... The placebo `t` is 0.3074 on 99 degrees of freedom. The paired shift is 0.0740 ...
+scatter ratio is 1.1121, from a subsample scatter of 0.0039922"), `assessment-reading` ("smallest
+fitted propensity is 0.070385 ... 0.869 ... 0.903 ... 0.9564, with a standard error of 0.0662"),
+`truncation-reading`, `generated-outcomes-reading` (every bias interval twice plus the 400-draw
+numbers), `sensitivity-reading`, `evalue-reading`, `simulated-confounding-reading` ("falls from
+0.1666 to 0.1591, 0.1433 and 0.1088 as the outcome association rises from -0.0019 to -0.3899,
+-0.6338 and -0.8208"). Prose.
+
+**T5. Repeated defensive caveats about "one draw".** cells `estimate-reading` ("on this draw.
+One draw is not a coverage result."), `failure-reading` ("One draw shows a pattern, not a
+property."; "one law is not a general result"), `assessment-reading` ("on this draw"),
+`refutation-reading` ("on this draw" ×3), `sensitivity-reading` ("on this draw" ×2; "a benchmark
+is one draw"), `method-evidence` ("one draw of a synthetic law"), `interpret` ("from one synthetic
+draw"). Prose.
+
+**T6. Stacked qualifiers in the main reading.** cell `estimate-reading` ("asymptotically valid
+under positivity, the declared independence of the rows, and a rate condition on the
+nuisances"); cell `assessment` output VERDICT ("not estimator effective sample size,
+information, actual influence, precision, or a positivity test"); cell `evalue` output (Chinn
+conversion sentence). Prose and output.
+
+**T7. "X, not Y" habit.** cells `plan` ("not the causal estimand"), `protocol-reading` ("the
+effect of offering navigation, not of receiving it"), `assessment-reading`, `failure-reading`
+("a bias, not sampling variation"), `refutation-reading` ("recovers a null, not that the Step 6
+estimate is unconfounded"), `generated-outcomes-reading` ("not the page's law"),
+`simulated-confounding-reading` ("by misclassification of the offer and not by confounding";
+"a reference and not an equivalence"; "not from a hidden confounder"), `evalue-reading` ("not a
+bound on the bias"), `method-evidence` ("not a registered study"), `assessment` output ("This is
+concentration, not estimator information"). Prose and output.
+
+**T8. Runs of one-idea sentences.** cells `association-reading` ("The arms differ before the
+offer. The mean `discharge_risk` is 0.226 among offered patients and -0.219 among the others."),
+`title` ("The outcome mean is the expit of a sum. On the score scale, every covariate therefore
+modifies the effect."), `estimate-reading`, `refutation-reading`, `generated-outcomes-reading`.
+Prose.
+
+**T9. Generic signposts / summary closers.** cells `sensitivity-reading` ("The analysis supports
+one statement."), `association-reading` ("The next two steps state that comparison and the
+assumptions that make it possible."), `plan` ("Each choice below follows..."). Prose.
+
+**T10. Checklist of what is not concluded.** cell `interpret`: six-bullet "The analysis does not
+support these conclusions" list. Prose.
+
+**T11. Abstract vocabulary: "law", "the mechanism", "the reading", "the configuration".**
+cells `title` ("in the synthetic law of this page", "in this law"), `data-heading`,
+`failure-heading` ("Name the mechanism"), `association-reading` ("Two mechanisms of this law"),
+`refutation-reading` ("this configuration"), `generated-outcomes-reading` ("a law that the
+analyst declares"), `sensitivity-reading` ("effect on the reading"), `method-evidence`. Prose.
+
+**T12. Backticks on output tokens.** cells `refutation-reading`, `generated-outcomes-reading`,
+`sensitivity-reading` (`` `cf_y` ``, `` `rho=1` ``, `` `L0` ``, `` `descriptive` ``, `` `P(g < t)` ``). Prose.
+
+**T13. Numbered method-step template headings.** cells `setup-heading` … `interpret` ("Step 1"
+through "Step 12"), plus the method-evidence section wedged between Step 11 and Step 12. Prose.
 
 ### Minor
 
-| # | cell | quoted text | issue |
-|---|---|---|---|
-| M1 | title | "transition-navigation protocol" | "Protocol" here means the program and later means a library object. Confusing double use. |
-| M2 | title | "They used a recorded risk process" | It isn't clear what a "risk process" is. |
-| M3 | data | `frame, truth = navigation_data(n=3_000, seed=21)` | It isn't obvious that `truth` exists only for simulated data. |
-| M4 | data-reading | "a negative `age` is below the average age" | Odd. It would help to say the covariates are standardized. |
-| M5 | estimate | `n_jobs=1` | No word on whether I can raise it. |
-| M6 | estimate (output) | "p_value <1e-4" | Never interpreted. |
-| M7 | refutation-heading | "Each test runs 20 refits by default, so this cell refits the Step 6 fit 60 times." | No runtime estimate. Is it slow? |
-| M8 | generated-outcomes-reading | "Each test takes about 20 minutes at 400 draws" | Useful, but buried. |
-| M9 | sensitivity-reading | "the law's value is about 4.83 ... the robustness value would be 0.431" | Detail that slows reading. It belongs in a Details block. |
-| M10 | simulated-confounding-reading | the explanatory paragraph sits before the "**What this output tells you.**" label | Inconsistent with the other cells. |
-| M11 | method-evidence | placed between Step 11 and Step 12 | It interrupts the path to the answer. |
-| M12 | interpret | "the review probe supports this configuration on this law" | Jargon in the final answer. |
-| M13 | where-next | `result.save()` and `cleverly.load()` | Fine. Could note saving is optional. |
+**M1.** cell `title`: "The outcome mean is the expit of a sum." "expit", "logit scale" undefined. Prose.
+**M2.** cell `title`: "Step 11 asks how strong it would need to be" refers forward before I know what the steps are. Prose.
+**M3.** cell `plan`: ATT/ATC introduced with brief definitions in a dense paragraph; fine, but "rollout"/"extension" framing slows me. Prose.
+**M4.** cell `plan`: "a static contrast ... a stochastic or modified policy is not needed", "longitudinal TMLE" name things I don't need to know aren't used. Prose.
+**M5.** cell `data-heading`: "draws the rows of the generator `make_nonlinear_bounded`" is an internal name I'll never use. Prose.
+**M6.** cell `setup-reading`: a whole reading cell for the version print. Prose.
+**M7.** cell `failure-mode`: `thread_limit()` appears without explanation; I'd wonder if I need it. Code.
+**M8.** cell `failure-mode` output: plug-in line has no CI column; alignment fine but the output is split across three output blocks. Output.
+**M9.** cell `failure-reading`: "`summary.log` labels the TMLE fits as 'Step 8'" is internal bookkeeping. Prose.
+**M10.** cell `refutation-heading`: link and test names are code identifiers (`random_common_cause`) with no plain names. Prose.
+**M11.** cell `evalue` output: "Chinn's log(OR) / 1.81 step maps the standardised mean difference ..." Output.
+**M12.** cell `identify` output: "required nuisances: ['outcome_regression', 'treatment_mechanism']", "explicit-adjustment", "almost surely". Output.
+**M13.** cell `where-next`: "for the same question at network scale" — I don't know what network scale means here. Prose.
+**M14.** Inconsistent precision: 0.167 vs 0.16658 vs 0.1666 for the same number across cells `estimate`, `truncation-reading`, `refutation-reading`. Prose/output.
 
-Counts: **blocking 52, tell 27, minor 13.**
+## Quiz answers
 
----
+**Q1. What decision or question does this analysis answer?** Whether the health plan should
+offer transition navigation to every eligible discharge: how much the average 30-day transition
+score would change if everyone got the offer versus usual support. (cells `plan`, `interpret`)
 
-## 2. Quiz
+**Q2. The answer, with uncertainty, for a manager.** Offering navigation to everyone would raise
+the average 30-day score by about 0.17 on a 0–1 scale (about 17 points out of 100), with a 95%
+interval of 0.156 to 0.177. The interval reflects sampling noise only, not hidden confounding.
+(cells `estimate` output, `interpret`) I had to compute "points out of 100" myself; the page
+doesn't say whether that is large.
 
-**Q1. What decision or question does this analysis answer?**
-The program sponsor must decide whether to offer transition navigation to every eligible discharge. The question is how much the mean 30-day transition score would change if every eligible discharge got the offer instead of usual support (the ATE). Cells: plan, interpret.
+**Q3. Why is the simple comparison wrong?** Discharge teams offered navigation more often to
+patients with higher `discharge_risk`, which also affects the score, so the groups differed
+before the offer (mean risk 0.226 vs -0.219). The raw difference is 0.198 against a true 0.163,
+partly because offered patients would score higher anyway and partly because they gain more from
+the offer. (cells `association-heading`, `association` output, `association-reading`)
 
-**Q2. What is the answer, with its uncertainty, in words a manager understands?**
-Offering navigation to everyone would raise the average 30-day transition score by about 0.167 on a 0 to 1 scale (about 17% of the maximum score). The 95% confidence interval is 0.156 to 0.177, and that interval reflects sampling variation only. Cells: estimate, interpret. (The manager wording is mine, but the numbers and "share of maximum" come from interpret and the title cell's variable table.)
+**Q4. What must be true, and what can't the data check?** Consistency (an offer always means the
+same bedside plan and two contacts), no interference (one patient's offer doesn't affect
+another's score), no unmeasured confounding (recorded covariates capture all common causes of
+offer and score), and positivity (every kind of patient had some chance of each arm). The data
+cannot check the first three; positivity is partly checkable (Step 8 overlap). Sensitivity
+analysis (Step 11) only says how strong a hidden confounder would have to be. Also the interval
+needs the models to be accurate enough, stated only in jargon. (cells `plan` assumption table,
+`identify-reading`, `estimate-reading`, `interpret`)
 
-**Q3. Why is the simple comparison wrong here?**
-Discharge teams gave the offer more often to patients with higher `discharge_risk` (mean 0.226 vs -0.219), and that covariate also changes the score. The raw difference (0.198) therefore mixes the effect with baseline differences. It also overstates the average effect because the offered patients gain more than average. Cells: association-heading, association, association-reading, title (confounder sentence).
+**Q5. Which lines would I change for my own data?** My guess, not stated by the page: replace
+`navigation_data(...)` with my DataFrame (cell `data`), the `covariates` list (cell
+`association`), `outcome=`, `treatment=`, `adjustment=` in `PointTreatment` (cell `identify`),
+the protocol (cell `protocol`, but the page shows no `StudyProtocol(...)` call), and
+`q_bounds=(0.0, 1.0)` in `Targeting` (cell `estimate`). Learners maybe, given the warning about
+the default booster below 10,000 rows (cell `estimate-heading`). The page gives no explicit
+guidance, so this answer is partly inferred.
 
-**Q4. What must be true for the answer to be trusted, and which of those conditions can the data not check?**
-- Consistency: the offer always means the same bedside plan and two contacts.
-- No interference: one patient's offer doesn't change another's score.
-- No unmeasured confounding: the recorded baseline variables capture every common cause of offer and score.
-- Positivity: every kind of patient has some chance of each arm.
-- For the interval: independent rows, and models of score and offer that are accurate enough (the rate condition).
+**Q6. What not to conclude?** Not the effect of actually completing navigator contacts (only the
+offer); not the effect among those who were offered (ATT); not that it holds at other
+hospitals/eligibility rules; not robustness to a hidden confounder stronger than
+`discharge_risk` on the offer; not that the refutation tests "passed"; not a general claim about
+the estimator from one synthetic draw. (cell `interpret`; also `refutation-reading`,
+`sensitivity-reading`)
 
-The data cannot check consistency, no interference, or no unmeasured confounding. Positivity is only partly checkable through fitted overlap. Cells: plan (assumption table), identify-reading, estimate-reading, assessment-reading, interpret.
+**Q7. Why not just fit a regression of the score on the offer and covariates? What happens to
+each estimate when one model is wrong?** The offer coefficient from a regression equals the
+average effect only if the regression model is correct and the effect doesn't vary across
+patients; here the effect varies with the covariates and the true relationships are nonlinear
+(cells `plan`, `failure-heading`). On this draw the linear regression ("plug-in, linear Q",
+which equals the regression coefficient) gives 0.148, missing the truth 0.163 by 0.015, and has
+no interval; over 200 draws its mean error is -0.018 (cells `failure-mode` output,
+`failure-reading`). TMLE with a wrong (linear) outcome model but a flexible offer model gives
+0.164, interval contains the truth (195/200 over repeats). TMLE with a flexible outcome model but
+a wrong (logistic) offer model gives 0.167, interval contains the truth (190/200). TMLE with both
+models wrong gives 0.144, interval (0.130, 0.158) misses the truth, and over 200 draws covers it
+only 30 times, worse than the plain regression (cells `failure-mode` output, `failure-reading`).
+The page also warns that with one model wrong the point estimate can stay right while the
+interval need not be valid (cell `failure-reading` caution table). I could answer this, but only
+after translating "Q", "g", "consistent", "nuisance" and "product remainder" myself; the
+"double robustness" explanation in cell `failure-heading` is too technical for me to repeat to a
+manager.
 
-**Q5. Which lines would you change to run this on your own data?**
-The page never says. Inferred:
-- Replace `navigation_data(...)` with my own DataFrame and drop `truth` and every `truth[...]` print (cells data, association, estimate, failure-mode).
-- Change `covariates` (cell association).
-- Change the `outcome=`, `treatment=` and `adjustment=` column names in `PointTreatment` (cell identify).
-- Replace `navigation_protocol()` with my own `StudyProtocol(...)` (cell protocol-heading says "A real analysis calls `StudyProtocol(...)` with the same ten fields", but never lists them).
-- Set `q_bounds` to my outcome's range (cell estimate-heading).
-- Possibly change the learners (cell estimate-heading's warning about the default classifier below 10,000 rows).
+## Structure
 
-Partially supported. This is mostly my inference.
+From the headings alone: Title → The situation → The question → Why this method → Terms →
+Step 1 set up → Step 2 the data → Step 3 association first → Step 4 write the protocol → Step 5
+design and identification → Step 6 estimate the ATE → Step 7 what targeting can repair, and what
+it cannot → Step 8 diagnostics, what the fit can check → Step 9 truncation, does the bound drive
+the estimate? → Step 10 refutation, what a refit can show → Step 11 sensitivity, what the fit
+cannot check → Method evidence → Step 12 answer the question → Where to go next.
 
-**Q6. What should you not conclude from this page?**
-Not the effect of completing the navigator contacts (only of offering them). Not the effect among those who got the offer (ATT). Not the effect at other hospitals or under other eligibility rules. Not robustness to a hidden confounder that changes the offer more than `discharge_risk` does. Not a pass from the refutation tests. Not a general performance claim from one simulated draw. Also, from the diagnostics: a flat truncation curve doesn't verify positivity, and the placebo doesn't show the estimate is unconfounded. Cells: interpret, truncation-reading, refutation-reading.
+Headings that did not predict their content (or that I couldn't parse):
+- "Step 4: write the protocol": I expected a study plan in prose; got a library object with a
+  fingerprint and no stated effect on the numbers.
+- "Step 5: design and identification": "identification" is a term of art; I didn't know this
+  meant "tell the library which column is which and list the assumptions".
+- "Step 7: what targeting can repair, and what it cannot": "targeting" is library vocabulary; it
+  is really "what if one of the models is wrong / why not plain regression".
+- "Step 9: truncation, does the bound drive the estimate?": no idea what is truncated or what
+  bound.
+- "Step 10: refutation, what a refit can show": also contains the generated-outcome
+  (simulated_outcome / plasmode) tests, which the heading doesn't predict.
+- "Step 11: sensitivity, what the fit cannot check": also contains E-value and simulated
+  confounding surface; three methods under one heading.
+- "Method evidence": sits between Step 11 and Step 12, interrupts the flow, and is about the
+  library's validation bookkeeping, not my analysis.
+- "Why this method" and "Terms" come before any code and are full of terms I can't use yet.
 
-**Q7. What happens to the estimate when only one of the two models is too simple, and what happens when both are?**
-When only one is too simple (linear outcome model with a flexible treatment model, or flexible outcome with logistic treatment), TMLE still lands close to the truth: misses 0.002 and 0.005, intervals contain 0.163, and over 200 draws the mean error is about 0 with coverage 195/200 and 190/200. The interval is not guaranteed valid in that case. When both are too simple, the estimate is biased: it misses by 0.019 with an interval that excludes the truth, and covers only 30/200 over repeated draws. That is worse than the plain linear plug-in, so targeting with a wrong treatment model can push a wrong outcome model further off. Cells: failure-heading, failure-mode, failure-reading.
+"At a glance": there is no "At a glance" section. Nothing gives me the answer before code; the
+answer appears first in the Step 6 output and in plain words only in Step 12.
 
----
+## Top five changes
 
-## 3. Structure from the headings alone
+1. Open with a short plain-language summary: the question, the answer (offer raises the average
+   30-day score by about 0.17 on a 0–1 scale, 95% CI 0.156–0.177, from a control average of about
+   0.39), and the one-sentence caveat (trustworthy only if no unrecorded factor drove both the
+   offer and the score).
+2. Replace library/TMLE vocabulary with plain words at first use: "outcome model" for Q,
+   "propensity (offer) model" for g, "the two helper models" for nuisances, a one-sentence
+   explanation of the targeting step; drop or explain protocol, identify, rung/level, registry,
+   review probe, ν², Riesz representer, Kish, clever covariate.
+3. Rename headings to landmarks I recognize (e.g. "The data", "Compare the groups naively",
+   "Tell the library which column is which", "Estimate the effect", "Why not plain regression?",
+   "Check overlap and model fit", "How strong would a hidden confounder have to be?", "What to
+   tell your manager") and say which steps are optional for a first analysis (protocol,
+   truncation curve, refutation, generated outcomes, simulated confounding).
+4. Cut every reading down to the conclusion plus the one number that carries it; drop the 14
+   "What this output tells you." openers, the tables that repeat output, the repeated "one draw"
+   caveats, and the probe/400-draw side results. Trim library summaries (or print only the
+   needed lines) so outputs like the Kish table and the support VERDICT paragraph don't appear in
+   the tutorial, or fix them in the library.
+5. Add an explicit "use this on your own data" block: which lines to change (DataFrame, outcome,
+   treatment, covariates, outcome bounds, learners), whether the protocol is required, and what
+   to do for a binary or unbounded outcome.
 
-Headings in order:
-1. Point-treatment TMLE: did transition navigation improve the experience score?
-2. The situation
-3. The question
-4. Why this method
-5. Terms
-6. Step 1: set up
-7. Step 2: the data
-8. Step 3: association first
-9. Step 4: write the protocol
-10. Step 5: design and identification
-11. Step 6: estimate the ATE
-12. Step 7: what targeting can repair, and what it cannot
-13. Step 8: diagnostics, what the fit can check
-14. Step 9: truncation, does the bound drive the estimate?
-15. Step 10: refutation, what a refit can show
-16. Step 11: sensitivity, what the fit cannot check
-17. Method evidence
-18. Step 12: answer the question
-19. Where to go next
-
-From the headings alone I would describe the page as: a problem setup, then a 12-step method recipe (setup, data, raw comparison, some protocol, some identification, estimate, a technical aside, three kinds of checks, sensitivity), then the answer at the end. It reads as a method procedure, not landmarks for a newcomer.
-
-Headings that did not predict their content, or that I couldn't predict at all:
-- **Title, "experience score"**: the page calls it a "transition score" everywhere else.
-- **"Point-treatment TMLE"** (title): meaningless to me before reading.
-- **"Terms"**: sits inside the plan cell after "Why this method", which already used the terms. It comes too late.
-- **"Step 3: association first"**: really "the naive comparison and why it's wrong". "Association" undersells it.
-- **"Step 4: write the protocol"**: I expected the program's protocol (the navigation protocol from the situation) and got a library object with a fingerprint.
-- **"Step 5: design and identification"**: unpredictable jargon. The content is "tell the library which columns are outcome, treatment and covariates, and list the assumptions".
-- **"Step 7: what targeting can repair, and what it cannot"**: "targeting" is library or method vocabulary. The content is "what happens when the models are too simple", which a heading like that would predict.
-- **"Step 9: truncation, does the bound drive the estimate?"**: neither "truncation" nor "bound" means anything to me before reading.
-- **"Step 10: refutation, what a refit can show"**: also includes the generated-outcome (simulated and plasmode) tests, which the heading does not suggest.
-- **"Step 11: sensitivity, what the fit cannot check"**: the gist is OK, but it hides three different tools (bounds, E-value, simulated confounding surface).
-- **"Method evidence"**: unclear. It is project-internal provenance and sits awkwardly before the answer.
-- **"Step 12: answer the question"**: accurate, but it should be first.
-
-**"At a glance"**: the page has **no "At a glance" section**. Nothing before the code gives the answer. The first time the estimate appears is the Step 6 output, and the first plain-words answer is Step 12.
