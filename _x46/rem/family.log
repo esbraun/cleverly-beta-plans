@@ -1,6 +1,0 @@
-S h2 RD at 8,000: (np.float64(0.01242350782059319), np.float64(1.0088815475776833), 2000)
-3600 D-LTMLE static=0.995 D-LTMLE dynamic=0.992 D-SDR static=0.997 D-SDR dynamic=0.985 I x2=0.921 I x0.5=0.998 S h2=0.995 C static=0.998 M slope=0.907 | independent 0.802 effective 0.811
-4800 D-LTMLE static=1.000 D-LTMLE dynamic=0.999 D-SDR static=1.000 D-SDR dynamic=0.998 I x2=0.979 I x0.5=1.000 S h2=1.000 C static=1.000 M slope=0.973 | independent 0.949 effective 0.950
-6000 D-LTMLE static=1.000 D-LTMLE dynamic=1.000 D-SDR static=1.000 D-SDR dynamic=1.000 I x2=0.995 I x0.5=1.000 S h2=1.000 C static=1.000 M slope=0.993 | independent 0.988 effective 0.988
-7200 D-LTMLE static=1.000 D-LTMLE dynamic=1.000 D-SDR static=1.000 D-SDR dynamic=1.000 I x2=0.999 I x0.5=1.000 S h2=1.000 C static=1.000 M slope=0.998 | independent 0.997 effective 0.997
-8000 D-LTMLE static=1.000 D-LTMLE dynamic=1.000 D-SDR static=1.000 D-SDR dynamic=1.000 I x2=1.000 I x0.5=1.000 S h2=1.000 C static=1.000 M slope=0.999 | independent 0.999 effective 0.999

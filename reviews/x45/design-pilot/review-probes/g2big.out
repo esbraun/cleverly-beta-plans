@@ -1,4 +1,0 @@
-ey_regimen[treat_all] bias/sd=0.0286 (se 0.0408) abs=0.00124 ratio=0.9902 cov=0.960
-ey_regimen[treat_none] bias/sd=0.0717 (se 0.0408) abs=0.00340 ratio=1.0184 cov=0.957
-ate_regimen[treat_all vs treat_none] bias/sd=-0.0386 (se 0.0408) abs=-0.00216 ratio=1.0337 cov=0.958
-secs 1123.9502401351929

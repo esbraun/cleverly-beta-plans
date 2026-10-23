@@ -1,3 +1,0 @@
-['pilot3_g01_S_8000.csv.gz', 'pilot3_g01b_S_8000.csv.gz'] ('psi0', 'se0') n 2000 se_ratio 1.0387 mcse 0.0158 cov 0.959
-['pilot3_g01_S_8000.csv.gz', 'pilot3_g01b_S_8000.csv.gz'] ('psi_med', 'se_med') n 2000 se_ratio 1.0481 mcse 0.0158 cov 0.960
-['pilot_S_8000.csv.gz'] ('psi', 'se') n 600 se_ratio 1.0690 mcse 0.0289 cov 0.960

@@ -1,6 +1,0 @@
-ref 0 par sd stacked 0.8455 shipped 0.833 ratio 0.985
-  stacked: critical 2.4953 joint coverage band 0.9505 pointwise 0.8259
-  shipped: critical 2.4920 joint coverage band 0.8670 pointwise 0.6884
-ref 1 par sd stacked 0.9306 shipped 0.6792 ratio 0.73
-  stacked: critical 2.4913 joint coverage band 0.9497 pointwise 0.8261
-  shipped: critical 2.4869 joint coverage band 0.8614 pointwise 0.6843

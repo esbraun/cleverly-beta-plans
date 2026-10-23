@@ -1,6 +1,0 @@
-50 c=0.256 one=0.9425 sqrt2=0.9349
-100 c=0.217 one=0.9446 sqrt2=0.9391
-500 c=0.161 one=0.9470 sqrt2=0.9440
-1000 c=0.145 one=0.9476 sqrt2=0.9452
-22026 c=0.100 one=0.9489 sqrt2=0.9477
-full-curve ratio (sd1+sd0)/sd_ate = 10.09 ; worst-case b at c=0.1: 1.009 ; coverage bound 0.8277

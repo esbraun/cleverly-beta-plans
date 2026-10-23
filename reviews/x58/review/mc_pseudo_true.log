@@ -1,8 +1,0 @@
-P1 n=1500 reps=3000 eps*=(-1.005e-05,1.005e-05) psi*=[0.40409 0.59591 0.19183] psi0=[0.4407  0.5593  0.11859]
-  ey0: SE ratio 1.0132 (MC SE of ratio ~0.013)  cover psi* 0.9537  cover psi0 0.5537  bias vs psi* -0.00048
-  ey1: SE ratio 1.0217 (MC SE of ratio ~0.013)  cover psi* 0.9533  cover psi0 0.5570  bias vs psi* -0.00036
-  ate: SE ratio 1.0152 (MC SE of ratio ~0.013)  cover psi* 0.9593  cover psi0 0.2997  bias vs psi* +0.00012
-P2 n=1500 reps=3000 eps*=(-1.023e-01,6.310e-15) psi*=[0.45821 0.5593  0.10109] psi0=[0.4407  0.5593  0.11859]
-  ey0: SE ratio 1.0206 (MC SE of ratio ~0.013)  cover psi* 0.9587  cover psi0 0.8033  bias vs psi* -0.00050
-  ey1: SE ratio 1.0151 (MC SE of ratio ~0.013)  cover psi* 0.9497  cover psi0 0.9497  bias vs psi* -0.00032
-  ate: SE ratio 1.0126 (MC SE of ratio ~0.013)  cover psi* 0.9560  cover psi0 0.8927  bias vs psi* +0.00018

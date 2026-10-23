@@ -6,7 +6,7 @@ Per row: branch from origin/main -> plan -> plan review -> plan remediation -> i
 Python studies gate, R studies follow (Eric, 2026-10-14): a row merges and unblocks downstream rows once its Python studies pass with the expected properties. Its R comparator studies stay in the Study queue with status `pending (not blocking)`; the row's thread registers each result in a follow-up PR as it lands and fixes any issue it finds then. Until then the docs label the evidence as Python property evidence with the comparator runs pending.
 Each step's subagent prompt and its model and effort: `STEP-PROMPTS.md` (effort follows the usage control in the project instructions).
 Merge: local thread `gh pr merge N --merge --admin`; cloud sessions merge their own green PRs (user rule 2026-10-11) with the REST merge in HANDOFF.md section 4 ("Cloud sessions"), because `gh pr` is blocked there.
-
+ Files of finished rows were removed on 2026-10-23; rows below may still name them (HANDOFF.md section 5 says how to read them from git history).
 Plans live in this plans repo (esbraun/cleverly-beta-plans), NOT in cleverly-tmle: `<ID>-plan.md`, `<ID>-plan-review.md`, `<ID>-impl-review.md`, `<ID>-progress.md`.
 Shared agent brief: `AGENT-BRIEF.md`. HANDOFF.md section 4 "Cloud sessions" overrides every local-only line here.
 Branches: `agent/beta-<id>`. Local thread only: worktrees at `C:/Users/erics/Documents/Projects/cleverly-tmle-beta-<id>`; only `-rrunner`, `-rm40a` and `-x17` exist (2026-10-11); "removed" in the table means the worktree was deleted. Cloud sessions work in their own clone.

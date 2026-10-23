@@ -1,1 +1,0 @@
-{"law": "D2", "n": 1000, "draws": 2000, "fits": [["ice", null], ["hajek", null], ["ice", "w"], ["hajek", "w"]], "failures": [11, 0, 11, 0], "any": 11, "seconds": 434.2462578929999}

@@ -1,3 +1,0 @@
-[x46run 07:41:05] UV_PROJECT_ENVIRONMENT=/home/claude/cleverly-beta-plans/_x46/dr_fix/smoke/venv uv sync --frozen --extra dev --python 3.13.16 --no-progress
-[x46run 07:41:10] scratch /home/claude/cleverly-beta-plans/_x46/dr_fix/smoke/lad/cleverly/runs/longitudinal-repeated-crossfit/220b272ea8ac
-[x46run 07:41:10] key 220b272ea8ac: {"declaration": "3296dde572e4fd08fcd60d591765040d1cd5b79d52a532079a9cc69231dd9f72", "git": {"clean": true, "head": "ce0c8018cca14931fe8378a0ca6344f0d47cc552"}, "n": 8000, "replicates": 1600, "versions": {"numpy": "2.4.6", "pandas": "3.0.5", "python": "3.13.16", "scikit_learn": "1.9.0", "scipy": "1.18.0"}}

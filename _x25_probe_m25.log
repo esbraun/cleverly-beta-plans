@@ -1,3 +1,0 @@
-m=25 reps=300 row_folds=False status=influence_curve 44.3s
-ey_regimen[always]: bias/sd=+0.063 cluster SE/SD=1.006 iid SE/SD=0.886 cov_cluster=0.940 cov_iid=0.913
-ate_regimen[always vs never]: bias/sd=+0.053 cluster SE/SD=0.970 iid SE/SD=0.842 cov_cluster=0.933 cov_iid=0.907

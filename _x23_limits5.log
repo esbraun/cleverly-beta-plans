@@ -1,9 +1,0 @@
-7 roll_roll_wrong {'ate[low vs high]': 0.015, 'ate[mid vs high]': 0.0169} cap 101
-7 roll_uniform_wrong {'ate[low vs high]': 0.0264, 'ate[mid vs high]': 0.0113} tolerance 38
-7 roll_outcome_only {'ate[low vs high]': -0.0017, 'ate[mid vs high]': -0.0007} tolerance 45
-7 roll_mechanism_only {'ate[low vs high]': -0.0001, 'ate[mid vs high]': -0.0016} tolerance 64
-8 roll_roll_wrong {'ate[low vs high]': -0.0027, 'ate[mid vs high]': 0.0001} cap 101
-8 roll_uniform_wrong {'ate[low vs high]': 0.026, 'ate[mid vs high]': 0.0081} cap 101
-8 roll_outcome_only {'ate[low vs high]': 0.0001, 'ate[mid vs high]': 0.0001} cap 101
-8 roll_mechanism_only {'ate[low vs high]': 0.0001, 'ate[mid vs high]': 0.0005} cap 101
-done
