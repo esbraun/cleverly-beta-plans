@@ -1,7 +1,0 @@
-regenerating clustered cross-fitted end-of-study longitudinal TMLE: 1600 x n=4000
-reporting policy: published scientific failures:
-statistical property:
-             property                                  cell     role    n  replicates  failed_replicates  truth  mean_estimate     bias  bias_se  bias_ci_lower  bias_ci_upper  bias_margin  standardized_bias  bias_equivalent  bias_discriminated  root_n_bias  empirical_se  mean_std_error  se_ratio  coverage  coverage_ci_lower  coverage_ci_upper  rejection_rate  rejection_ci_lower  rejection_ci_upper  nominal_size  rate_sizes  slope  slope_ci_lower  slope_ci_upper  se_ratio_ci_lower  se_ratio_ci_upper  coverage_gain_ci_lower  coverage_gain_ci_upper  passed  property_passed
-simultaneous_coverage clustered_regimens__simultaneous_band positive 4000        2400                  0    0.0       1.334357 1.334357 0.013329       1.299996       1.368717     0.163245           2.043492            False                True    84.392128      0.652979        2.386771  3.655204  0.933333           0.919128           0.945786        0.066667            0.054214            0.080872          0.05         NaN    NaN             NaN             NaN                NaN                NaN                     NaN                     NaN   False            False
-wrote 6 artefacts and a manifest to C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x25\tests\canonical\lmtp_clustered_ltmle
-exit 0

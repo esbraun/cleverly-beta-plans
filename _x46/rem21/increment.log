@@ -1,6 +1,0 @@
-h2 samples 2000 increment +0.0014 bootstrap SE 0.0010 control +0.0518; SE-numerator part +0.0006, spread-denominator part +0.0008; median displacement share 0.0003
-   R 4800: SE 0.0006 pass 1.0000 predictive pass 1.0000 control power 1.0000; pass at a true increment of 0.015 1.0000, of 0.02 1.0000
-   R 6000: SE 0.0006 pass 1.0000 predictive pass 1.0000 control power 1.0000; pass at a true increment of 0.015 1.0000, of 0.02 1.0000
-h3 samples 2000 increment +0.0094 bootstrap SE 0.0041 control +0.0618; SE-numerator part +0.0025, spread-denominator part +0.0066; median displacement share 0.0021
-   R 4800: SE 0.0027 pass 1.0000 predictive pass 0.9975 control power 1.0000; pass at a true increment of 0.015 0.9989, of 0.02 0.8825
-   R 6000: SE 0.0024 pass 1.0000 predictive pass 0.9988 control power 1.0000; pass at a true increment of 0.015 0.9999, of 0.02 0.9487

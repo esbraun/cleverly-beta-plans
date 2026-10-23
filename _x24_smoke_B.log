@@ -1,8 +1,0 @@
-property seconds 288.2 rows 2391 failed 2
-cells with failures: ['tmle_cv_evaluation__equal10__j4__t_reference', 'tmle_cv_evaluation__equal10__j4__iid_t_control', 'tmle_cv_evaluation__equal10__j4__normal_reference', 'ltmle_in_sample__equal10__j4__t_reference', 'ltmle_in_sample__equal10__j4__iid_t_control', 'ltmle_in_sample__equal10__j4__normal_reference']
-primary seconds 0.3 rows 60
-                                                          covered
-scenario                    estimand                             
-few_unequal_informative_j20 ate_regimen[always vs never]     0.95
-                            ey_regimen[always]               0.95
-                            ey_regimen[never]                1.00

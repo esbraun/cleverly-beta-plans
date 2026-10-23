@@ -1,5 +1,0 @@
-4 failures
-competing replicate 189 seed 1641125195: RuntimeError: quasibinomial IRLS did not converge
-competing replicate 1008 seed 3233662805: RuntimeError: quasibinomial IRLS did not converge
-competing replicate 1302 seed 4164774934: RuntimeError: quasibinomial IRLS did not converge
-competing replicate 1398 seed 4088554151: RuntimeError: quasibinomial IRLS did not converge

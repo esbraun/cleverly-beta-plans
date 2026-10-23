@@ -1,9 +1,0 @@
-oracle 0.09607233957412631 0.03371880497286451 0.08599822683689878 0.021120454984352884
-# draw seed 917000001, n=1000, noise=True; TreeDoseHazard(bin_design="index") as the dose hazard in both arms
-# leaf  crossfit_psi  crossfit_se  control_psi  control_se
-1(full) seed 917000000: crossfit psi 0.0685 se NaN (Newton step not finite: infinite clever covariate); control psi 0.5295
-5    0.5425  5.4e21  0.0884  0.021067
-20   0.1231  4.2e19  0.0902  0.020964
-50   0.0619  4.6e19  0.0951  0.021063
-200  0.1979  1.1e17  0.0882  0.021061
-oracle hazard (run-2 design): crossfit 0.0961 se 0.03372; control 0.0860 se 0.021120

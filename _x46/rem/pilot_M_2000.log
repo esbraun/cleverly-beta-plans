@@ -1,3 +1,0 @@
-law M n 2000 reps 1000 wall 20s cpu/fit median 0.07s
-  msm_regimen[(intercept)]: truth 0.26270 bias/sd +0.019 (mcse 0.032) se_ratio 1.008 coverage 0.959
-  msm_regimen[duration]: truth 0.18012 bias/sd -0.012 (mcse 0.032) se_ratio 1.028 coverage 0.963

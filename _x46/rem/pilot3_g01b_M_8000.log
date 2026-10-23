@@ -1,3 +1,0 @@
-law M n 8000 samples 1400 (3 draws each) wall 241s cpu/draw median 0.22s
-  msm_regimen[(intercept)] (mcse 0.027): draw0: bias/sd +0.011 se_ratio 0.997 cov 0.948 | median: bias/sd +0.013 se_ratio 1.002 cov 0.946 | disp share 0.003 sd(med)/sd(draw0) 0.997
-  msm_regimen[duration] (mcse 0.027): draw0: bias/sd -0.018 se_ratio 0.998 cov 0.953 | median: bias/sd -0.021 se_ratio 1.006 cov 0.956 | disp share 0.004 sd(med)/sd(draw0) 0.994

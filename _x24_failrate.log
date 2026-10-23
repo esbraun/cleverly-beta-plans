@@ -1,2 +1,0 @@
-6 Counter({('unequal_informative', 'tmle_cv_evaluation', 'CapabilityError'): 300, ('equal10', 'tmle_cv_evaluation', 'CapabilityError'): 300, ('unequal_informative', 'ltmle_in_sample', 'RuntimeError'): 2, ('equal10', 'ltmle_in_sample', 'LongitudinalError'): 2, ('unequal_informative', 'ltmle_in_sample', 'LongitudinalError'): 1, ('equal10', 'ltmle_in_sample', 'RuntimeError'): 1})
-10 Counter()

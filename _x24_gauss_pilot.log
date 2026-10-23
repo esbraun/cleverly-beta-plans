@@ -1,4 +1,0 @@
-J=200 gamma=0.5 gap=0.2449 sd=0.2243 gap/sd=1.09 meanse/sd=0.925 mean=1.2641 t=7s
-J=200 gamma=1.0 gap=0.4899 sd=0.2271 gap/sd=2.16 meanse/sd=0.948 mean=1.4957 t=5s
-J=200 gamma=1.5 gap=0.7348 sd=0.2277 gap/sd=3.23 meanse/sd=1.014 mean=1.6966 t=6s
-J=200 gamma=2.0 gap=0.9798 sd=0.2239 gap/sd=4.38 meanse/sd=1.102 mean=1.9858 t=5s

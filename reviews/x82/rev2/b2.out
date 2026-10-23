@@ -1,3 +1,0 @@
-held: bias -0.00025 (MC SE 0.00079); SD 0.05000; mean SE 0.05949; SE ratio 1.190; coverage 0.9782
-plasmode: bias +0.00115 (MC SE 0.00098); SD 0.06168; mean SE 0.05993; SE ratio 0.972; coverage 0.9457
-held-design prediction sqrt(1 + Var_n(W)/E_n[A/g^2]) = 1.182

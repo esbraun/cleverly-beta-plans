@@ -1,1 +1,0 @@
-DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause is separation or a design cell with no row

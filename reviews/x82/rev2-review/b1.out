@@ -1,2 +1,0 @@
-placebo (independent Markov): risk(always)=0.497468068021 risk(never)=0.497468068021 risk(1,0)=0.497468068021 contrast=+0.000e+00
-mutant (A1 law depends on follow-up pattern): risk(always)=0.689537532486 risk(never)=0.305906818414 risk(1,0)=0.689537532486 contrast=+3.836e-01

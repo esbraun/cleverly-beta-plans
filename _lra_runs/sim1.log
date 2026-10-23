@@ -1,6 +1,0 @@
-cleverly: c:\users\erics\appdata\local\temp\lra_audit\src\cleverly\__init__.py Qbar_lim: [0.0267, 0.2936, -0.6687] truth: {'ey[1]': 0.5422909862431271, 'ey[0]': 0.471775617142411, 'ate': 0.0705153691007161}
-pislow n=1000 R=300 done in 160s -> _lra_runs/sim1_pislow_1000.csv
-cleverly: c:\users\erics\appdata\local\temp\lra_audit\src\cleverly\__init__.py Qbar_lim: [0.0267, 0.2936, -0.6687] truth: {'ey[1]': 0.5422909862431271, 'ey[0]': 0.471775617142411, 'ate': 0.0705153691007161}
-pislow n=4000 R=200 done in 180s -> _lra_runs/sim1_pislow_4000.csv
-cleverly: c:\users\erics\appdata\local\temp\lra_audit\src\cleverly\__init__.py Qbar_lim: [0.0267, 0.2936, -0.6687] truth: {'ey[1]': 0.5422909862431271, 'ey[0]': 0.471775617142411, 'ate': 0.0705153691007161}
-pislow n=16000 R=60 done in 168s -> _lra_runs/sim1_pislow_16000.csv

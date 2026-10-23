@@ -1,4 +1,0 @@
-(A): one 1.5% atom, unrounded, n=2,000              : (A) 1.000  (B) 0.000  (C') 0.000  (D) 0.000 of 300
-(B): 0.02 grid, no atom, n=1,000                    : (A) 0.000  (B) 1.000  (C') 0.000  (D) 0.000 of 300
-(C'): 0.1 grid, no atom, n=1,000 (classifier route: (B) does not apply): (A) 0.000  (B) 1.000  (C') 1.000  (D) 0.000 of 300
-(D): 200 list points of 0.2%, cent-rounded, n=2,000 : (A) 0.000  (B) 0.000  (C') 0.000  (D) 1.000 of 300

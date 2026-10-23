@@ -1,8 +1,0 @@
-n=    2,000 unrounded                  lam=     1.0 c*=    13 atom rows needed ~   13.0 = share 0.00650 (x sqrt(n): 0.29)
-n=    2,000 cent-rounded, at the mode  lam=     5.6 c*=    25 atom rows needed ~   19.4 = share 0.00971 (x sqrt(n): 0.43)
-n=   10,000 unrounded                  lam=     1.0 c*=    13 atom rows needed ~   13.0 = share 0.00130 (x sqrt(n): 0.13)
-n=   10,000 cent-rounded, at the mode  lam=    27.9 c*=    65 atom rows needed ~   37.1 = share 0.00371 (x sqrt(n): 0.37)
-n=  100,000 unrounded                  lam=     1.0 c*=    14 atom rows needed ~   14.0 = share 0.00014 (x sqrt(n): 0.04)
-n=  100,000 cent-rounded, at the mode  lam=   278.6 c*=   384 atom rows needed ~  105.4 = share 0.00105 (x sqrt(n): 0.33)
-n=1,000,000 unrounded                  lam=     1.0 c*=    15 atom rows needed ~   15.0 = share 0.00002 (x sqrt(n): 0.01)
-n=1,000,000 cent-rounded, at the mode  lam=  2786.4 c*=  3105 atom rows needed ~  318.6 = share 0.00032 (x sqrt(n): 0.32)
