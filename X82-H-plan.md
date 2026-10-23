@@ -326,7 +326,7 @@ SH2 bias at `n = 2,000` was −0.096 and +0.126 SD.
 | --- | --- |
 | 1.1 | authors' code read and mapped (section 1); CVaR decomposition of `ρ` |
 | 1.2 | scope widened per the fix-within-row rule; H1/H2 split |
-| 2.6 | H2 as implemented: AdaptiveIPTW redirected (no outcome regression), multi-arm ATT/ATC to X87 (c), selecting CTMLE status waived after the refit |
+| 2.6 | H2 as implemented: AdaptiveIPTW redirected (no outcome regression), multi-arm ATT/ATC to X87 (c), selecting CTMLE status waived after the refit. Review (approve after H1-H2): closed-form Gamma = 2 witnesses for ATT and missing outcomes; a test that a selecting CTMLE's response model equals the ordinary fit's; an undefined ratio names the last defined gamma |
 | 2.5 | re-review S1 (cleverly-tmle #441 comment 6353892521): 2,000 primary replicates from the joint primary and property pass probability (0.960) |
 | 2.4 | design review of cleverly-tmle #427: M1 `n = 8,000` with its pilot; M2 6,800 property draws from the predictive pass probability, SH2 bias recorded; M3 `covariates_per_row_max` 0.0025 in the registry scope; M4 witness test of the `wrong_gamma_control` clause (merged in #427) |
 | 2.3 | SH declared on the SG registry design: endpoint calibration cells (1,600 primary, 4,000 property draws), a wrong-gamma control kind, Gaussian-index law with quadrature truth, default learners and the `continuous+custom_learners` rule; pilot recorded |
