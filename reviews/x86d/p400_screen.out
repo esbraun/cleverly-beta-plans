@@ -1,0 +1,21 @@
+screen 1624s
+Refutation tests for 'ate_regime[screen on risk vs offer to none]'
+----------------------------------
+test               original  refuted (mean)  sd        expected                                     rung  ok 
+-----------------  --------  --------------  --------  -------------------------------------------  ----  ---
+simulated_outcome  0.11473   0.051377        0.003131  readings inside their bands around 0.049828  L2    NO 
+dummy_outcome      0.11473   -6.6956e-05     0.00351   readings inside their bands around 0         L2    yes
+
+simulated_outcome: process=bounded_beta_adjustment_dependent; family=gaussian; effect=0.049828; successful=400; failed=0
+reading: bias 0.495 [0.397, 0.593] outside [-0.2, 0.2]; standard-error ratio and coverage withheld (covariate part of the curve)
+  bias = 0.495, 95% interval [0.397, 0.593], band [-0.2, 0.2]: outside
+  On the generated law named here, the bias lies inside its equivalence band. Your own outcome law is not this one. Generated law: bounded_beta_adjustment_dependent (phi 20), 400 draws on the held design, truth 0.049828.
+
+dummy_outcome: process=bounded_beta_adjustment_dependent; family=gaussian; effect=0; successful=400; failed=0
+reading: bias -0.01908 [-0.1171, 0.07892] inside [-0.2, 0.2]; se_ratio 0.9984 [0.934, 1.067] inside [0.85, 1.15]; coverage 0.9425 [0.915, 0.9632] inside [0.88, 0.99]
+  bias = -0.01908, 95% interval [-0.1171, 0.07892], band [-0.2, 0.2]: inside
+  se_ratio = 0.9984, 95% interval [0.934, 1.067], band [0.85, 1.15]: inside
+  coverage = 0.9425, 95% interval [0.915, 0.9632], band [0.88, 0.99]: inside
+  On the generated law named here, the bias lies inside its equivalence band. Your own outcome law is not this one. On the generated law named here, the standard-error ratio lies inside its equivalence band. Your own outcome law is not this one. On the generated law named here, the 95% interval coverage lies inside its equivalence band. Your own outcome law is not this one. Generated law: bounded_beta_adjustment_dependent (phi 20), 400 draws on the held design, truth 0.
+
+VERDICT: at least one refutation test failed.

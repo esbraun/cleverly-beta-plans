@@ -1,0 +1,15 @@
+nudge 838s
+Refutation tests for 'ate_ipsi[double odds vs current odds]'
+----------------------------------
+test      original  refuted (mean)  sd         expected                                     rung  ok
+--------  --------  --------------  ---------  -------------------------------------------  ----  --
+plasmode  0.024976  0.016479        0.0006993  readings inside their bands around 0.016329  L2    NO
+
+plasmode: process=bounded_beta_adjustment_dependent; family=gaussian; effect=0.016329; successful=400; failed=0
+reading: bias 0.2136 [0.1156, 0.3116] outside [-0.2, 0.2]; se_ratio 0.9578 [0.8944, 1.026] inside [0.85, 1.15]; coverage 0.925 [0.8947, 0.9488] inside [0.88, 0.99]
+  bias = 0.2136, 95% interval [0.1156, 0.3116], band [-0.2, 0.2]: outside
+  se_ratio = 0.9578, 95% interval [0.8944, 1.026], band [0.85, 1.15]: inside
+  coverage = 0.925, 95% interval [0.8947, 0.9488], band [0.88, 0.99]: inside
+  On the plasmode law named here, the bias lies inside its equivalence band. The plasmode resembles your data and does not estimate its truth. On the plasmode law named here, the standard-error ratio lies inside its equivalence band. The plasmode resembles your data and does not estimate its truth. On the plasmode law named here, the 95% interval coverage lies inside its equivalence band. The plasmode resembles your data and does not estimate its truth. Generated law: bounded_beta_adjustment_dependent (phi 20), 400 draws on resampled covariates and a frozen treatment model clipped to [0.0114018, 0.988598], truth 0.016329.
+
+VERDICT: at least one refutation test failed.

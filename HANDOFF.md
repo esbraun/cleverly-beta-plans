@@ -179,7 +179,7 @@ role bypass the approval. It is not verified whether the proxy credential carrie
 minutes. Run long commands in the background, for example the fast suite (15 minutes locally on
 16 cores) or a docs build.
 
-**Network policy.** Use "Trusted" plus the paper domains, not a bare custom list. It must
+**Network policy.** `cloud-setup.sh` in this repo is the environment setup script. Use "Trusted" plus the paper domains, not a bare custom list. It must
 allow:
 
 | host group | why |

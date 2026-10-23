@@ -1,3 +1,0 @@
-n=300 outcome=linear D=2000: SE-free t size 0.0510; zbar size 0.0510; mean(se*)/sd(psi*) median 1.010
-n=1000 outcome=linear D=2000: SE-free t size 0.0475; zbar size 0.0425; mean(se*)/sd(psi*) median 1.017
-n=1000 outcome=misspecified D=2000: SE-free t size 0.0450; zbar size 0.0460; mean(se*)/sd(psi*) median 1.014
