@@ -10,9 +10,9 @@ Base: cleverly-tmle main b20827c6. Rewrite branch: claude/project-thread-dzkeym.
 | Q2 | It would raise the average score by about 0.167 on the 0-to-1 scale, 95% interval 0.156 to 0.177 (sampling variation only). | title, estimate, estimate-reading, interpret |
 | Q3 | The teams offered navigation more often to patients with higher discharge_risk, who would score higher anyway and also gain more, so the raw difference (0.198) exceeds the true effect (0.163). | association, association-reading |
 | Q4 | Consistency, no interference, no unmeasured confounding (none checkable from data); overlap/positivity (partly checkable). Plus models reasonably accurate for the interval. | identify-reading, estimate-reading, interpret |
-| Q5 | The data cell (load own frame, drop truth lines); the protocol (StudyProtocol fields); the three column names in PointTreatment; the learners and q_bounds in the estimate cell. | data-heading, protocol-heading, identify-heading, estimate-heading |
-| Q6 | Not the effect of completing the calls; not the ATT; not other hospitals; not robust to a confounder that drives the offer more than discharge_risk; one simulated sample is not a general performance claim; refutation checks give no pass/fail. | interpret, refutation-reading, sensitivity-reading |
-| Q7 | (The page fits deliberately simple linear models: what happens when only one of the two models is too simple, and when both are?) With one model flexible, TMLE stays close (misses 0.002 and 0.005, intervals contain the truth); with both linear it misses by 0.019 and the interval excludes the truth; the plain regression misses by 0.015. | failure-heading, failure-reading |
+| Q5 | The data cell (load own frame, drop truth lines); the `covariates` list in the association cell; the protocol (StudyProtocol, ten fields); the outcome and treatment names in PointTreatment; the learners and q_bounds in the estimate cell; the benchmark names in the sensitivity cell. | data-heading, association-heading, protocol-heading, identify-heading, estimate-heading, sensitivity-heading |
+| Q6 | Not the effect of completing the calls; not the ATT; not other hospitals; the checks that try to break the result cannot detect a missing confounder; a confounder that changes the weights far more than any recorded characteristic could overturn it; one simulated sample is not a general performance claim; the refutation checks give no pass or fail. | interpret, refutation-heading, refutation-reading, sensitivity-reading |
+| Q7 | Q7 (amended by the accuracy review, round 1): "The main fit uses gradient boosting for both models. What happens to the estimate and its interval if you replace one of them, or both, with a plain linear or logistic model, and what does that mean for choosing models on your own data?" Answer: with one model flexible, TMLE stays close (misses 0.002 and 0.005, both intervals contain 0.163); with both linear it misses by 0.019 and the interval excludes the truth; a plain regression misses by 0.015. A real analysis cannot tell which model is right, so use flexible models for both. | failure-heading, failure-reading |
 
 ## Claim ledger
 
@@ -94,3 +94,28 @@ Fates: kept, simplified (new sentence or cell), moved to Details (dropdown in th
 | interpret | answer, uncertainty, population and intervention, supporting evidence, unverified assumptions | simplified |
 | interpret | does not support: completing contacts; ATT; other hospitals; stronger confounder; pass verdict; general performance | simplified (pass verdict in refutation-reading) |
 | where-next | cross-fitting at network scale; collaborative for assignment variables; estimands; save/load; index | simplified |
+
+## Round-1 accuracy findings and their fixes
+
+Accuracy review 1 (REVISE; key APPROVE WITH CHANGES) is in `accuracy-1.md`. Fixes in the second draft:
+plasmode draws offers from a logistic model fitted once (go-deeper); sensitivity strengths defined per side,
+the benchmark condition in the main sentence, the tipping weight-side strength (about 0.24 at cf_y = 1) printed
+by the sensitivity cell and asserted in check_refits; method-evidence rewritten to the registered study's actual
+cells and moved under Go deeper (budget); weight cap, weights and effective sample size defined on the main path,
+the PASS line read; L1 explained by the 400-refit minimum; "may not keep its 95% coverage"; "when the linear model
+is right"; subset "for samples of that size"; covariates list named; the estimands link restored; truth.py named;
+overlap added to the conclusion; "from the influence curve" restored in Details.
+
+## Round-2 findings and their fixes
+
+Persona 2 (9 blocking, 10 tells) and accuracy re-check 2 (APPROVE WITH CHANGES: N1 to N4). Fixes in the third draft:
+the "for your own data" hints became code comments (data, protocol with the ten StudyProtocol keywords, identify,
+estimate, sensitivity), which also frees main-path words; the protocol says it records the score's range, which
+you pass to the fit as q_bounds (N4); the remaining protocol fields are read; "propensity" is defined; the
+overlap reading says why the thin-edge gap matters little (true probabilities stay above 0.05); the outcome
+model's R^2 is printed and read; the robustness value is compared with the benchmarks; rho = 1 is named as the
+worst case (N2); the 0.2198 sentence is removed (N1) and the cf_y cap explained; nu^2 and gain are named as
+inputs; "either benchmarked characteristic" (N3); At a glance states the sensitivity finding; one repeated
+one-sample caveat removed from the estimate and failure Details; the stress surface states its purpose and
+takeaway; headings "How strong would a confounder be on a risk-ratio scale?" and the grouped-patients link.
+Retained tells: probe numbers in Details dropdowns (the guide puts probe numbers there).
