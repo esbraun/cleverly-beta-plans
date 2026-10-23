@@ -119,3 +119,29 @@ inputs; "either benchmarked characteristic" (N3); At a glance states the sensiti
 one-sample caveat removed from the estimate and failure Details; the stress surface states its purpose and
 takeaway; headings "How strong would a confounder be on a risk-ratio scale?" and the grouped-patients link.
 Retained tells: probe numbers in Details dropdowns (the guide puts probe numbers there).
+
+## Round-3 findings and their fixes
+
+Persona 3 (8 blocking, 2 of them under Go deeper; 12 tells; quiz Q1 to Q7 correct) and accuracy re-check 3
+(APPROVE WITH CHANGES: R1 to R3). Round 3 is the last persona round under the guide, so the open flags go to
+the maintainer with the pull request. Fixes in the fourth draft:
+
+- R1 and the At a glance flag: the tipping strength is compared with all four recorded characteristics ("more
+  than three times as much as any recorded characteristic"), with a test witness over the four benchmarks; At a
+  glance says what the strength measures ("sway who got the offer").
+- R2: the flexible-model caveat is restored in the failure-reading Details.
+- R3: "at most 0.0578 over the strengths tried".
+- The robustness value is read ("a confounder would need both strengths that large to erase the effect").
+- `cf_d` is the share of the weights' variation that only the confounder adds.
+- "required nuisances" reads as helper models: outcome and offer.
+- The protocol cell's comment gives each field a plain meaning.
+- The "estimate with it left out" print line is removed.
+- The generated-outcomes comment says how to choose the declared outcome's parameters for your own data.
+- The simulated-confounding section states its question.
+- Narration tells cut: "This cell compares", "Below,", "Three fields fix what the answer means.", "which
+  Details explains"; one repeat of the missing-confounder caveat removed from the sensitivity heading.
+
+Retained, with reasons in the pull request: the missing-confounder caveat at the plan, identify, refutation and
+conclusion (each states what that step cannot show); probe numbers in Details (the guide puts them there);
+backticked output tokens (they are the strings the reader searches for in the output); the simulated-confounding
+grid numbers (Go deeper, read against the printed grid).
