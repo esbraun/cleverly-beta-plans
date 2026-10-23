@@ -1,6 +1,0 @@
-law I n 40000 reps 400 wall 663s cpu/fit median 6.51s
-  ey_regimen[odds x0.5]: truth 3.44719 bias/sd -0.004 (mcse 0.050) se_ratio 0.989 coverage 0.953
-  ey_regimen[natural course]: truth 4.42446 bias/sd +0.023 (mcse 0.050) se_ratio 0.998 coverage 0.958
-  ey_regimen[odds x2]: truth 5.41858 bias/sd +0.061 (mcse 0.050) se_ratio 0.997 coverage 0.940
-  ate_regimen[odds x0.5 vs natural course]: truth -0.97727 bias/sd -0.071 (mcse 0.050) se_ratio 0.995 coverage 0.958
-  ate_regimen[odds x2 vs natural course]: truth 0.99412 bias/sd +0.093 (mcse 0.050) se_ratio 0.975 coverage 0.945

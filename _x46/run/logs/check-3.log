@@ -1,7 +1,0 @@
-replicates: (41600, 14), max float |delta| 1.78e-15, problems 0
-property-replicates outside ('simultaneous_coverage', 'repeat_increment'): identical, (880800, 12)
-summary.csv: (26, 18), max float |delta| 1.99e-14, problems 0
-performance-tests.csv: (26, 26), max float |delta| 9.77e-15, problems 0
-equivalence.csv: (0, 36), max float |delta| 0, problems 0
-properties (unchanged families): (51, 47), max float |delta| 0, problems 0
-PASS

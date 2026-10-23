@@ -1,46 +1,10 @@
 # Scratch, caches, backups, run artifacts and downloaded sources stay local.
+# Files already tracked under _x39/ (the open X39 row) stay tracked.
 _*/
 __pycache__/
 *.pyc
 
-# Re-included: code, probe scripts and small text logs that the pending plans cite.
-# Papers, PDFs, extracted paper texts, binaries and files over 1 MB stay ignored by the rules
-# below. HANDOFF.md section 6 gives the refetch source for each excluded file that a plan cites.
-!_x16_ctmle_src/
-!_x19_kim_src/
-!_x19_review/
-!_x21_src/
-_x21_src/**
-!_x21_src/**/
-!_x21_src/drtmle-*/R/*.R
-!_x21_src/drtmle-*/tests/**/*.R
-!_x21_src/drtmle-*/vignettes/*.Rmd
-!_x21_src/drtmle-*/DESCRIPTION
-!_x21_src/drtmle-*/NAMESPACE
-!_x21_src/drtmle-*/LICENSE
-!_x21_src/drtmle-*/NEWS.md
-!_x14_src/
-_x14_src/**
-!_x14_src/**/
-!_x14_src/moss/R/*.R
-!_x14_src/moss/DESCRIPTION
-!_x14_src/moss/NAMESPACE
-!_x14_src/moss/LICENSE
-!_x14_src/moss/README.md
-!_x17_rprobe/
-_x17_rprobe/**
-!_x17_rprobe/*.R
-!_x17_rfail/
-!_drdr_runs/
-_drdr_runs/**
-!_drdr_runs/**/
-!_drdr_runs/**/*.log
-!_drdr_runs/**/*.sh
-!_lra_runs/
-_lra_runs/**
-!_lra_runs/*.log
-
-# Binary or bulky outputs (these rules come last so they win inside re-included folders)
+# Binary or bulky outputs
 *.csv.gz
 *.gz
 *.tgz
@@ -50,43 +14,8 @@ _lra_runs/**
 *.npy
 *.npz
 *.prof
-_x8_prof
 *.pdf
 *.html
 *.png
 *.err
 *.rds
-
-# Extracted full texts of copyrighted papers, and two HTTP 500 bodies saved as .xml.
-# Git history before 2026-10-11 still holds them (HANDOFF.md section 6).
-_f4_diaz2017.txt
-_x12_diaz2012.txt
-_x12_diaz2023_arxiv.txt
-_x12_hoffman2024_arxiv.txt
-_x13_benkeser2018.txt
-_x17_bcvdl.txt
-_x18_diaz.txt
-_x18_diaz2.txt
-_x18_wang.txt
-_x19_kim2021_arxiv.txt
-_x4_luedtke2017.txt
-_x4_rotnitzky2017.txt
-_x8_kennedy.txt
-_x12_diaz2012.xml
-_x13_benkeser2018.xml
-
-# Local validation notes, not shared state
-HANDOFF-VALIDATION.md
-
-# Logs over 1 MB (run transcripts); summaries live in the progress files
-_x12_run_s1.log
-_x12_run_s1b.log
-_x12_run_s1f.log
-_x12_run_s2d.log
-_x13_targeted.log
-_x15_unit2.log
-_x15_unit3.log
-_x24_framework.log
-_x8_subset2.log
-_x8_subset3.log
-_x17_rerun2.err

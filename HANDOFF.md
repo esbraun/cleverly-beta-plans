@@ -12,7 +12,7 @@ runs in two places:
 Read order: this file, then `TRACKER.md` (the canonical per-row table and log), then
 `AGENT-BRIEF.md` (the rules every subagent follows), then `STEP-PROMPTS.md` (the subagent
 prompt template for each step), then the row's own files:
-`<ID>-plan.md`, `<ID>-*-review*.md`, `<ID>-progress.md` and `<ID>-pr-body.md`. Git is the final
+`<ID>-plan.md`, `<ID>-*-review*.md`, `<ID>-progress.md`, `handoffs/<ID>.md` and `reviews/<id>/` where they exist. Git is the final
 authority. Before acting on a branch, run `git status -sb` and `git log origin/main..HEAD`.
 
 **First steps of every cloud session**, before reading anything else:
@@ -37,31 +37,6 @@ Control thread of the cloud project. It has two clones:
 It coordinates with the cloud sessions only through the plans repo. It works the `## Study queue`
 in TRACKER.md (section 1). It runs `git pull --rebase` in the plans clone before each queue
 action, and it commits and pushes the plans repo after each status change.
-
-## 0. Transition prerequisites (do these once, before any cloud session starts)
-
-**Status as of 2026-10-11:**
-
-| step | state |
-| --- | --- |
-| P1 | Done. A private repo, https://github.com/esbraun/cleverly-beta-plans, is pushed from this folder. It has `.gitignore` (scratch `_*/` folders, caches, binaries, paper texts and logs over 1 MB stay local; cited code, probes and small logs are re-included) and `.gitattributes` (LF). Its local clone sets `core.autocrlf=false`. |
-| P2 | **Pending, user action (it cannot be automated from here: on 2026-10-11 the permission check blocked script-driven browser control as an auto-mode bypass):** install the Claude GitHub App on both repos and add both to the Claude Code project (see P2 below). |
-| P3 | Script written: `cloud-setup.sh` in this repo. **Pending, user action, for the same reason:** paste it into the cloud environment's setup script and set the network policy. |
-| P4 | Done. AGENT-BRIEF.md has a section "Durable rules carried over from local memory". |
-| P5 | Done for RM40a (`agent/beta-rm40a`, 0c95386c). **X17 is held**: its red set differs from the declaration, as explained in section 3. |
-| P6 | Done 2026-10-11 on #280: the REST merge works. The user's rule: cloud sessions merge their own green PRs (section 4). |
-
-Cloud sessions clone only the repositories attached to the project. They cannot see local caches,
-local worktrees or `~/.claude` memory. So the shared state lives in the plans repo.
-
-| # | step | who | notes |
-| --- | --- | --- | --- |
-| P1 | Put this plans folder under git in a **private** repository, `esbraun/cleverly-beta-plans`, and push it. | Done | Plans must never enter the cleverly-tmle PRs. A separate private repo keeps them out of the public repo. |
-| P2 | Install the Claude GitHub App on **both** `esbraun/cleverly-tmle` and `esbraun/cleverly-beta-plans`. In the Claude Code project, add `esbraun/cleverly-beta-plans` as a second repository next to `cleverly-tmle` (Project settings > Environment). | The user | The cloud GitHub proxy serves only the repositories attached to the session; any other repo gets 403 "is not enabled for this session". A `git clone` or `gh repo clone` of the plans repo from the setup script therefore fails. "Read and write access" alone is not enough. With two repos, no repo's `.claude/settings.json` rules or hooks load, so put standing rules in the project instructions (16,000-character limit). |
-| P3 | Paste `cloud-setup.sh` into the cloud environment's setup script, and set the network policy (section 4, "Cloud sessions"). | The user | Docs: https://code.claude.com/docs/en/claude-code-on-the-web and https://code.claude.com/docs/en/cloud-environments |
-| P4 | Copy the durable rules out of local memory into `AGENT-BRIEF.md`, since cloud sessions do not load `~/.claude` memory. | Done | |
-| P5 | Push all local-only state (section 3, first table). | The local thread | Until this is done, the cloud cannot take over those rows. |
-| P6 | Open a trivial PR from a cloud session with the REST commands of section 4, then merge it with the REST merge. | The first cloud session | This checks whether the proxy credential carries the admin bypass of the `main` ruleset. If the merge fails, cloud sessions stop at a green PR and the local thread or the user merges. Record the result in TRACKER.md's log. |
 
 ## 1. The coordination protocol
 
@@ -156,33 +131,10 @@ Orchestrator decisions, already recorded in the plan files; do not re-litigate:
 - RM39 is split into a1, a2 and b. RM40 is split into a and b.
 - R is sized for a pass probability of at least 0.90, and red rows are read by the brief's rule.
 
-## 3. Current state and assignment
+## 3. Current state
 
-### Local-only state to push first (P5)
-
-| row | local state | local thread action |
-| --- | --- | --- |
-| RM40a | Pushed: `agent/beta-rm40a` at 0c95386c. It is 5 commits behind main, so merge origin/main first. | Done. Hand the branch to the cloud. The targeted evidence and documentation tests did not finish; the cloud session re-runs them. |
-| X17 | Resolved 2026-10-11. `EXPECTED_RED` was a transcription error: the two oracle-design rows are red only by the joint clause, and `REVERT_CELLS` listed them before the first run. Corrected declaration acfaceb2. The re-run's artifacts are committed at 2b5627f9 and pushed. Its red set equals `EXPECTED_RED` (30 truth plus 13 property rows; `_x17_rerun2_check.log`). The property tables match the gated run byte for byte. Other tables differ by at most 1.7e-14 absolute, with every verdict equal. | Done. Hand the branch to the cloud. Delete `_x17_cache`, `_x17_run_artifacts/` and `_x17_rerun1_artifacts/` after the merge. |
-
-### Assignment going forward
-
-| row | branch | next work | executor |
-| --- | --- | --- | --- |
-| RM39a1 | `agent/beta-rm39a1`, PR #277 (open at cdafe2e9; CI green, 9 of 9 checks) | Re-run the Opus high implementation review (the earlier review died on the rate limit), remediate, merge. | Cloud. A remediation that touches R behaviour needs its Docker smoke tests re-run locally, through the queue. |
-| RM39a2 | merged #281 (227cf50b, 2026-10-12) | Done. | - |
-| RM39b | new, from main (a2 merged) | Implement from plan section 5, the Python phase. | Cloud. Local only if a check needs the machine. |
-| RM40a | `agent/beta-rm40a` at 0c95386c (pushed; no PR yet) | Merge origin/main, finish the targeted tests, open the PR from `RM40a-pr-body.md`, run the Opus implementation review, remediate, merge. | Cloud |
-| RM40b | new, after RM40a merges. Plan final. | Run the pre-declaration arm-0 bias check (a light probe), write the declaration, then the witness study (about 2.95 CPU-hours) and the drift probe. Then the tutorial redesign and re-execution. | Cloud for code, declaration and tutorial. Local for the study, through the queue. |
-| X17 | `agent/beta-x17` at 2b5627f9 (merge origin/main first) | Publish under `reporting`: F19 claims for the 13 property red rows in red_cells.py, the grid row and the evidence page. Run the checks, open the PR from `X17-pr-body.md`, run the post-run review, merge. | Cloud |
-| X29 | branch: none yet | Re-run the points-only replan (rev 3, with a keep-or-defer recommendation); the earlier run was killed and `X29-plan.md` is still rev 2. Then a plan review. | Cloud |
-| Plan screen | — | Re-run the linear-remainder screen of X16, X30, X4, X14, X19, X22/X33, X26 and X29, writing `PLAN-SCREEN-LINEAR-REMAINDER.md`. The earlier run was killed. | Cloud, before any of those rows is implemented |
-| X21 | branch: none yet | Plan final at rev 3.6. Implement when it reaches the front of the queue. | Cloud for code; local for its study |
-| X16, X30, X4, X14, X19, X22, X33, X26 | branch: none yet. Branch each from main when it starts. | Implement in queue order after the screen. | Cloud for code; local for studies |
-| X32, X31 | branch: none yet | Plan, then a plan review. | Cloud |
-
-The queue order and dependencies are in TRACKER.md. Two candidate follow-ups need triage at the
-end: X29 Q10 and X21 Q14.
+TRACKER.md holds the current state of every row, the Study queue and the log. This file holds
+the protocol and the standing rules.
 
 ## 4. Executor-specific rules
 
@@ -227,7 +179,7 @@ role bypass the approval. It is not verified whether the proxy credential carrie
 minutes. Run long commands in the background, for example the fast suite (15 minutes locally on
 16 cores) or a docs build.
 
-**Network policy** (P3). Use "Trusted" plus the paper domains, not a bare custom list. It must
+**Network policy.** `cloud-setup.sh` in this repo is the environment setup script. Use "Trusted" plus the paper domains, not a bare custom list. It must
 allow:
 
 | host group | why |
@@ -258,72 +210,20 @@ allow:
 - PR bodies end with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
 - Beyond those required trailers, put no model identifiers in code, docs, commit text or PR text.
 
-## 5. Merged this session
+## 5. Files removed in the 2026-10-23 cleanup
 
-#269 (X12), #270 (X13), #271 (root pin), #272 (RM39 row), #274 (X13 follow-up), #275 (X12-s2) and
-#276 (X15). Main is at 9e8bfefa: #273 (release 0.1.2, docs only) merged on 2026-10-10 and is
-tagged `v0.1.2`; main CI on it is green. This is why RM40a, RM39a1 and X17 are 5 commits behind
-main.
+The repo keeps only files that open rows, pending Study queue items or these core files still use.
+The plans, reviews, progress notes, PR bodies, probes, logs and scratch of finished rows, the
+superseded plan revisions, the local queue scripts and the handoffs of finished rows were removed
+on 2026-10-23. TRACKER rows and log lines still name some of those files. Read one from the last
+commit before the cleanup, `669391b9e6`:
 
-## 6. Cleanup and local-only material
+    git show 669391b9e6:<path>
 
-Done on 2026-10-11, with the user's approval:
-- Removed 24 local worktrees: the merged rows f1, f20, f4, rm36, rm37, x8, x12, x13, x15, x18, x20,
-  x23, x24, x25 and x27, and the stale unstarted x4, x14, x16, x19, x21, x22, x26, x29 and x30.
-  Each was first checked clean, with nothing unpushed and its HEAD contained in origin/main.
-- Local branches: the merged `agent/beta-x12`, `agent/beta-x13`, `agent/beta-x13-rootpin` and
-  `agent/beta-rrunner` were safe-deleted (`git branch -d`) after a check that each is in
-  origin/main. The remaining local beta branches are `agent/beta-rm39a1`, `agent/beta-rm40a` and
-  `agent/beta-x17`, one per remaining worktree.
-- Remote branches were not touched. The nine unstarted rows never had remote branches, and
-  `agent/beta-x13` was deleted on GitHub when its PR merged.
-- Deleted `_drdr/wp356.html`, `_drdr/wp356.pdf`, `_drdr/eq/` and then the empty `_drdr/`.
-- Untracked (kept on disk, now ignored): 13 extracted full texts of copyrighted papers, two .xml
-  HTTP 500 bodies, and the binaries `_x12_lmtp_src.tgz`, `_x12_lmtp_ife.tgz`, `_x13_survtmle.tgz`,
-  `_x8_prof`, `_x23_tmp.joblib`, `_x13_postrun_probe3.npy` and `_drdr_limits.npz`.
+## 6. Local-only material
 
-**Git history (done 2026-10-11, user-approved).** The 13 copyrighted paper extracts and the two HTTP-500 `.xml` bodies were purged from every commit with `git filter-branch` and force-pushed (main 7e878d2). Old objects were pruned locally. The final tree is unchanged. The small binaries (`.tgz` and the profiler and array files) remain in early history; they carry no copyright concern. Any other clone made before 7e878d2 must be re-cloned.
-
-Done on 2026-10-12: `_x17_cache`, `_x17_run_artifacts/`, `_x17_rerun1_artifacts/` and the
-`cleverly-tmle-beta-x17` worktree are deleted.
-
-Still to do:
-- RM39a1 scratch after RM39a1 merges: `%LOCALAPPDATA%/Temp/rm39a1det`, `rm39a1smoke`, and the
-  empty `/cache/harness-fixture-smoke` directory in the `cleverly-cache` volume.
-- The remaining local worktrees after their rows merge: `cleverly-tmle-beta-rrunner` (RM39a1),
-  `-rm40a` and `-x17`.
-- Beta-era scratch outside this folder, all under `C:/Users/erics/Documents/Projects/`:
-  `x24_scratch_A/`, `x24_scratch_B/`, `x23-run/`, `x23-docs.log`, `x23-fast.log`, `x23-post.log`
-  and `x23-run.log`. Also `cleverly-regen/` and `cleverly-smoke/`, dated 2026-10-01, the day
-  before the tracker started; confirm nothing cites them before you delete them.
-
-### Local-only sources that the plans cite
-
-The plans repo tracks the cited code and probes (R sources, `.py`, `.sh` and small logs). The
-other cited files stay local because they are papers, PDFs, page images, binaries or raw rows. A
-cloud session refetches them from the pinned source below. Rows marked "tracked" give the pin of
-tracked code.
-
-Re-included by `.gitignore` on 2026-10-11: `_x16_ctmle_src/` (all), `_x19_kim_src/` (all),
-`_x19_review/fallback.py`, `_x21_src/drtmle-538a.../` (`R/`, `tests/`, the vignette `.Rmd`,
-`DESCRIPTION`, `NAMESPACE`, `LICENSE`, `NEWS.md`), `_x14_src/moss/` (`R/`, `DESCRIPTION`,
-`NAMESPACE`, `LICENSE`, `README.md`), `_x17_rprobe/*.R`, the text files of `_x17_rfail/`,
-`_drdr_runs/**/*.log` and `*.sh`, and `_lra_runs/*.log`.
-
-| local path | why it is not tracked | source |
-| --- | --- | --- |
-| `_x21_src/wp302.txt`, `wp302_wb.pdf` | paper text | van der Laan (2012), UC Berkeley Division of Biostatistics Working Paper 302, bepress, or its Wayback Machine copy |
-| `_x21_src/drtmle.tgz` | binary; its sources are tracked | `gh api repos/benkeser/drtmle/tarball/538a3a264c1ca984b6d88978ca7f96165f43152c > drtmle.tgz` |
-| `_x16_ctmle_src/` | tracked | ctmle 0.1.2 at `18de559`: `gh api repos/jucheng1992/ctmle/contents/R/<file>?ref=18de559 --jq .content \| base64 -d` |
-| `_x19_kim_src/` | tracked | `kwangho-joshua-kim/Incremental-dropout` at `6dc23fb4` (GitHub) |
-| `_x14_src/*.pdf`, `*.txt`, `*.html`, `*.xml`, `moss.tgz` | papers and a binary; the `moss` R sources are tracked | the identifiers in `X14-plan.md` section 0: Moore and van der Laan (2009), PMC2895464; Cai and van der Laan, arXiv:1802.09479v3; Rytgaard and van der Laan, arXiv:2107.01537v2; Westling et al. from arXiv |
-| `_x13_survtmle/`, `_x13_survtmle.tgz` (cited by `X14-plan.md`) | a binary and an extracted package | R `survtmle` 1.1.1 from the CRAN archive, sha256 recorded in `X14-plan.md` section 0 |
-| `_x30_pages/*.png` | rendered paper pages | render `classo_p<k>` from arXiv:1706.10029 and `jcv_p<k>` from arXiv:1804.00102. `X30-plan.md` lines 20-21 list the pages read |
-| `_x21_verify_src/` (including `bk_eq/` equation images) | paper texts, PDFs and images | Benkeser et al. (2017), PMC5793673, from Europe PMC; arXiv:1901.05056 and arXiv:2005.11303; Williamson et al. (2014) from Europe PMC |
-| `_drdr_runs/*.csv` | raw rows, about 10 MB | re-run `_drdr_runs/run_all.sh` and `run_round2.sh`; the committed probes are `reviews/rm40/drdr_*.py` on `agent/beta-rm40a` |
-| `_lra_runs/*.csv` | raw rows | `reviews/rm40/lra_mar_sim.py` on `agent/beta-rm40a` (commit 4da8ce36) gives the commands and seeds; `lra_summary.log` there is the committed copy of `_lra_runs/summary.log` |
-| `_x17_rprobe/*.csv`, `_x17_rfail/*.csv.gz` | raw rows and binaries | re-run `_x17_rprobe/probe.R` and `probe2.R`; see `X17-progress.md` |
-| the 13 copyrighted paper texts | copyright | the DOI or arXiv identifier in the citing plan |
+Scratch folders (`_*/`), caches, paper texts and binaries stay out of the repo (`.gitignore`).
+Papers are refetched from the DOI or arXiv identifier in the citing plan.
 
 ## 7. Session handoffs (optional)
 

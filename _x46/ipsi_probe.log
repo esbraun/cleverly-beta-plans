@@ -1,2 +1,0 @@
-IPSI n=2000: cpu s/fit median 0.350; names ['ey_regimen[odds x0.5]', 'ey_regimen[natural course]', 'ey_regimen[odds x2]', 'ate_regimen[odds x0.5 vs natural course]', 'ate_regimen[odds x2 vs natural course]']
-IPSI n=8000: cpu s/fit median 1.308; names ['ey_regimen[odds x0.5]', 'ey_regimen[natural course]', 'ey_regimen[odds x2]', 'ate_regimen[odds x0.5 vs natural course]', 'ate_regimen[odds x2 vs natural course]']

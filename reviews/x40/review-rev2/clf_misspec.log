@@ -1,5 +1,0 @@
-E[r0] 1.0021, E[r_hat] 1.0008; relative L2 error 0.030
-  lower [l, 1.12 l): share 0.107; mean r0 0.000; mean r_hat 0.000
-  shifted: share 0.697; mean r0 0.784; mean r_hat 0.781
-  held [u/1.12, u]: share 0.196; mean r0 2.325; mean r_hat 2.326
-wrong-GLM plug-in bias +0.0529 (3.9 SE); DR bias with the fitted degree-2 classifier -0.0006 (0.04 SE); SE at n=2000 0.0135

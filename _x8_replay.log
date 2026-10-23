@@ -1,7 +1,0 @@
-canonical_incremental_interventions: 25 rows, max abs difference 9.8879238130678e-17
-canonical_point_msm: 15 rows, max abs difference 2.498001805406602e-16
-canonical_drtmle: 45 rows, max abs difference 9.71445146547012e-17
-canonical_multi_arm_drtmle: 45 rows, max abs difference 0.0
-canonical_mar_drtmle: 15 rows, max abs difference 0.0
-canonical_mar_natural_course: 10 rows, max abs difference 5.551115123125783e-17
-canonical_stratified_tmle: 45 rows, max abs difference 0.0

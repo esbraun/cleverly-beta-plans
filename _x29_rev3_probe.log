@@ -1,9 +1,0 @@
-['Y', 'A', 'W1', 'W2', 'W3', 'Delta', 'S']
-strata complete in-sample: 
-strata, complete, insample: ValueError: this result contains multiple parameters; index the one you want from ['ate', 'ate[S=2]', 'ate[S=1]', 'ate[S=0]', 'ey1', 'ey1[S=2]', 'ey1[S=1]', 'ey1[S=0]', 'ey0', 'ey0[S=2]', 'ey0[S=1]', 'ey0[S=0]']
-strata, complete, cf: CapabilityError: a cross-fitted fit of a continuous outcome (Y, family='gaussian') needs a declared q_bounds. With q_bounds=None the outcome scale is taken from every observed outcome, held-out rows included, so each fold's nuisance is fitted on a scale the rows it predicts helped set, and no shipped result covers t
-delta insample: ValueError: this result contains multiple parameters; index the one you want from ['ate', 'ey1', 'ey0']
-delta cf: CapabilityError: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV-TMLE contract; C-TMLE (CTMLE, or CollaborativeTMLEMethod) has no audited selection and inference result with cross-fitted arm-indexed missing outcomes. Use the ordinary TMLE (TMLE, or TMLEMetho
-delta insample ey_obs: CapabilityError: NaturalCourseMean, PAR and PAF with missing outcomes currently support ordinary TMLE under their audited implementation contracts; use ordinary TMLE; collaborative and doubly robust estimator variants need separate targeting and inference results
-delta+strata insample: ValueError: this result contains multiple parameters; index the one you want from ['ate', 'ate[S=2]', 'ate[S=1]', 'ate[S=0]', 'ey1', 'ey1[S=2]', 'ey1[S=1]', 'ey1[S=0]', 'ey0', 'ey0[S=2]', 'ey0[S=1]', 'ey0[S=0]']
-treatment_delta insample: CapabilityError: A is missing on 46 row(s). A missing treatment is supported for arm means and their contrasts (ey, ate, rr, or) on in-sample TMLE and DRTMLE fits, and for regime means and arm-indexed MSM coefficients on in-sample TMLE fits, through the composite indicator Delta_A * Delta * 1{A = a}. C-TMLE selects 

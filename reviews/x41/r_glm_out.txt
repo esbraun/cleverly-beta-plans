@@ -1,1 +1,0 @@
-reps=300 max gap 1.45e-09 median 8.76e-14 share > 1e-8: 0.00 share > 1e-6: 0.00

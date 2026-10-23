@@ -1,5 +1,0 @@
-W-b U-shaped, linear-logit G: kappa=(0.930,1.158)  kappa forced to 1 -> SE ratio ey0 1.000 ey1 1.000 ate 1.000;  beta dropped -> ey0 0.987 ey1 0.973 ate 0.976
-W-b U-shaped, cubic-logit G: kappa=(0.937,1.010)  kappa forced to 1 -> SE ratio ey0 1.020 ey1 0.999 ate 1.010;  beta dropped -> ey0 0.955 ey1 0.979 ate 0.965
-W-c steep g, bounds (0.05,0.95): kappa=(1.058,1.062)  kappa forced to 1 -> SE ratio ey0 0.992 ey1 0.991 ate 0.990;  beta dropped -> ey0 0.959 ey1 0.958 ate 0.954
-W-c steep g, bounds (0.10,0.90): kappa=(1.092,1.098)  kappa forced to 1 -> SE ratio ey0 0.992 ey1 0.991 ate 0.991;  beta dropped -> ey0 0.954 ey1 0.952 ate 0.947
-binary_active, cubic G: kappa=(1.000,1.000)  kappa forced to 1 -> SE ratio ey0 1.000 ey1 1.000 ate 1.000;  beta dropped -> ey0 0.845 ey1 0.845 ate 0.845

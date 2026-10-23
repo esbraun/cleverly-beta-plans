@@ -1,2 +1,0 @@
-true ratios = 1 + 0.5 x (X32a pilot - 1), pilot 4000: P(R > 50,000) = 0.060; median R 12000.0; P(R <= 12,000) = 0.636
-true ratios = 1 + 1.0 x (X32a pilot - 1), pilot 4000: P(R > 50,000) = 0.698; median R inf; P(R <= 12,000) = 0.036
