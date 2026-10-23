@@ -1,8 +1,0 @@
-theta = (7.732, 7.947); f(theta) = (0.1581, 0.1530); SD(IF_theta) = (1.897, 1.961)
-E[Y] natural = 0.4602, sqrt(E[m(1-m)]) = 0.483
-dPhi/dtheta_2 analytic = -0.00637
-dPhi/dtheta_1 finite difference = -0.00413 (seeds spread 0.00000)
-dPhi/dtheta_2 finite difference = -0.00637 (seeds spread 0.00001)
-SD of sum_t dPhi_t IF_t (independence bound, ignores cross-covariance) = 0.0148
-upper bound with perfect positive correlation = 0.0203
-Phi(theta_0) = 0.4268

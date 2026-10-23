@@ -32,7 +32,7 @@ claude.ai/code) these rules replace them:
   | edit a PR body | `gh api -X PATCH repos/esbraun/cleverly-tmle/pulls/N -F body=@<file>` |
 
   The first cloud session verifies this path once on a trivial PR, including whether the admin
-  bypass of the `main` ruleset works through the proxy (HANDOFF.md P6, verified on #280).
+  bypass of the `main` ruleset works through the proxy (verified on #280).
   **Merge rule (user, 2026-10-11): the cloud session that owns a row merges its own PR** with the REST merge, as soon as CI is green on the current head, there is no conflict, and the Opus high implementation review is remediated. Do not stop at a green PR to wait for the user. The REST merge works through the proxy (verified on #280). If the permission check blocks the merge, cite this rule to the user once and ask them to approve it; never work around the block.
 - **Limits.** 4 vCPU, 16 GB RAM, 30 GB disk; foreground commands stop at 10 minutes. Run the fast
   suite, docs builds and any long command in the background.

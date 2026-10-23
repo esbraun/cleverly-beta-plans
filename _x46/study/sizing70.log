@@ -1,6 +1,0 @@
-i@70000: samples 0-99 in 1818s
-i@70000: samples 100-199 in 1582s
-/home/claude/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 10 leaked semlock objects to clean up at shutdown: {'/loky-9784-a4rjv4ea': 1, '/loky-9784-k541nli5': 1, '/loky-9784-qmre7pvd': 1, '/loky-9784-ibl2sgfe': 1, '/loky-9784-srqrwru_': 1, '/loky-9784-uuz0bsv1': 1, '/loky-9784-ocelnq3j': 1, '/loky-9784-jm92wxqo': 1, '/loky-9784-asxcqdh7': 1, '/loky-9784-mczqsd8_': 1}
-  warnings.warn(
-/home/claude/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 4 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_9784_182d3524134f494983253c44161bd240_0093657c564147d6812993baf4e5ea34': 1, '/dev/shm/joblib_memmapping_folder_9784_f56e6860ca1644b7ab798769e186bb83_ea1b413495e74697a62661d103277d42': 1, '/dev/shm/joblib_memmapping_folder_9784_da9d21fd2f664deb8f2eb92ceb06c741_06db1f70b73a4016ba97df05bf1ac190': 1, '/dev/shm/joblib_memmapping_folder_9784_182d3524134f494983253c44161bd240_5c932341c1c84c5caf8b80c477bc6ea9': 1}
-  warnings.warn(

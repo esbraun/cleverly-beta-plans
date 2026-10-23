@@ -1,6 +1,0 @@
-{'ate': 'influence_curve', 'ey[0]': 'influence_curve', 'ey[1]': 'influence_curve'}
-{'ate': 'stack_failure_plugin', 'ey[0]': 'stack_failure_plugin', 'ey[1]': 'stack_failure_plugin'}
-{'ate': 'stack_failure_plugin', 'ey1': 'stack_failure_plugin', 'ey0': 'influence_curve'}
-contrast KeyError "unknown parameter(s) [1, -1]; this result reports ['ate', 'ey1', 'ey0']"
-[[4.11047787e-04 2.19199425e-07]
- [2.19199425e-07 3.08162418e-04]]

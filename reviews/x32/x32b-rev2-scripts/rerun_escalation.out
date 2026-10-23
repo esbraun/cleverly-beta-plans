@@ -1,6 +1,0 @@
-one scenario (15 cells), true bias 0.0: P(fire, 80% bound) = 0.883; P(fire, point estimate) = 0.329
-one scenario (15 cells), true bias 0.03: P(fire, 80% bound) = 0.979; P(fire, point estimate) = 0.584
-two independent scenarios (30 cells), true bias 0.0: P(fire, 80% bound) = 0.986; P(fire, point estimate) = 0.551
-two independent scenarios (30 cells), true bias 0.03: P(fire, 80% bound) = 1.000; P(fire, point estimate) = 0.826
-scenarios=1: 95th pct of max(|b|+0.84 se) at zero bias = 0.181
-scenarios=2: 95th pct of max(|b|+0.84 se) at zero bias = 0.193

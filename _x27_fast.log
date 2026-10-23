@@ -1,6 +1,0 @@
-tests/unit/test_assessment_contract.py::test_an_ambiguous_evalue_row_says_it_is_deferred_rather_than_passed
-  C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x27\src\cleverly\longitudinal\estimator.py:2851: UserWarning: 3 of 200 bootstrap replicates failed and were dropped
-tests/unit/test_simulated_confounding_attributable.py::test_zero_observed_risk_retains_a_failed_fraction_cell
-tests/unit/test_simulated_confounding_populations.py::test_empty_perturbed_conditioning_population_retains_a_failed_cell[att]
-tests/unit/test_simulated_confounding_populations.py::test_empty_perturbed_conditioning_population_retains_a_failed_cell[atc]
-15996 passed, 247 skipped, 277 warnings in 819.83s (0:13:39)

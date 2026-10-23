@@ -1,4 +1,0 @@
-intercept: samples 2000 bias +0.011 SD; primary bias pass at 1,600 1.000
-duration: samples 2000 bias -0.018 SD; primary bias pass at 1,600 1.000
-centred intercept (approx: b0_med + m b1_med): samples 2000 bias -0.016 SD; primary bias pass at 1,600 1.000
-corr(b0_med, b1_med) -0.941; corr(centred, b1) 0.007
