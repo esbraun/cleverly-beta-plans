@@ -1,4 +1,4 @@
-# X88 plan: rewrite the example notebooks for a data scientist who is new to causal inference (rev 2)
+# X88 plan: rewrite the example notebooks for a data scientist who is new to causal inference (rev 2.1)
 
 - Ask (Eric, 2026-10-23 00:15Z): "review and rewrite the examples. consider the audience to be a
   data scientist who is not familiar with the technical material and just wants to quickly grasp
@@ -16,7 +16,8 @@
   their callbacks under `tests/unit/tutorial_semantics/`, `docs/examples/index.md`, and
   `docs/development/example-notebooks.md`.
 - Rev 2 adopts every finding of the Opus medium review `X88-plan-review.md` (REVISE: 9 major,
-  6 minor). Section 10 maps each finding to its change.
+  6 minor). Rev 2.1 adopts the re-review (APPROVE WITH CHANGES: 2 major, 4 minor). Section 10
+  maps each finding to its change.
 - This thread plans only. Per-notebook threads do the rewrites.
 
 ## 0. What the survey found
@@ -27,7 +28,7 @@
 | The reader meets theory before code. Point-treatment reaches its first fit after a situation table, a five-row graph table, a four-row identification table, a seven-row "why this method" table and a terms table | `point-treatment-tmle.ipynb`, cells `title` and `plan` |
 | Library and theory jargon runs through the prose without a plain meaning: nuisance, targeting, influence curve, clever covariate, Riesz representer, $\nu^2$, `cf_y`, `cf_d`, rung `L0`, registry, `Covered:`, protocol fingerprint, review probe, registered study, stacked CV-TMLE (Levy), OAT, plasmode | every notebook; for example the refutation reading of `collaborative-tmle.ipynb` explains why a `Covered:` sentence names a longitudinal row |
 | The "AI smell" Eric names has concrete, repeated forms | section 1.4 lists them with examples from these notebooks |
-| Some jargon comes from library output, not from the prose. `refute(...).summary()` prints `rung`, `L0`, `ok -`, and a `Covered: methods ['LTMLE'] ...` sentence that names a row unrelated to the fit | stored output of cell `refutation` in `collaborative-tmle.ipynb`; built in `src/cleverly/_interpretation.py:1340-1348` |
+| Some jargon comes from library output, not from the prose. `refute(...).summary()` prints `rung`, `L0`, `ok -`, and a `Covered: methods ['LTMLE'] ...` sentence that names a row unrelated to the fit | stored output of cell `refutation` in `collaborative-tmle.ipynb`; built in `src/cleverly/validation/_interpretation.py:1340-1348` |
 | The house rules cause part of the problem. `CLAUDE.md` asks for one idea per sentence, a table wherever content is parallel, and Simplified Technical English. `example-notebooks.md` makes every reading start with `**What this output tells you.**` and fixes a 14-row outline that puts the protocol, identification, and theory before the estimate | `CLAUDE.md` "Documentation writing"; `docs/development/example-notebooks.md` lines 44 to 64 and 186 |
 | The headings are method steps, not reader landmarks: "Step 5: design and identification", "Step 10: refutation, what a refit can show", "Step 12: consent exchangeability, how much a recorded cause moves the estimate". The prose refers to steps by number about 350 times | heading list of each notebook; count of "Step N" in markdown |
 | Eight cross-notebook links point at heading anchors of `point-treatment-tmle.ipynb`, from six other notebooks. All ten notebooks, `docs/getting-started/quickstart.md:11` and `example-notebooks.md` (lines 59, 134) link to `index.md#the-program`, `#the-shared-study-design` or `#the-retailer-program` | `grep -rno "ipynb#" docs`; `grep -rn "index.md#" docs` |
@@ -45,7 +46,7 @@ change a rule without a plans change.
 | --- | --- | --- |
 | `docs/examples/`, `docs/getting-started/`, `docs/user-guide/`, `README.md`, `docs/index.md`, `docs/workflow.md` | the data scientist below | every rule of 1.2 to 1.4 |
 | `docs/technical-reference/` | a statistician who knows causal inference and wants the exact conditions | terms of art and formulas stay; tables stay the main device where the reader compares rows; the tells of 1.4 and rules R5, R10, R13, R14 apply |
-| `docs/development/` | contributors | the tells of 1.4; no persona review |
+| `docs/development/` and other pages under `docs/` (`docs/README.md`, `architecture-invariants.md`, `roadmap.md`, `references.md`) | contributors | the tells of 1.4; no persona review |
 
 The data scientist:
 
@@ -75,7 +76,7 @@ first sentence after each output. They come back to the details only if somethin
 | R10 | State a caveat once, where it matters, in its strongest true form. Say once, in "What we can and can't conclude", that the page shows one simulated draw | repeated caveats teach the reader to skip them |
 | R11 | Use the program's own words: "patients", "the navigation offer", "the experience score", "customers", "price". Use symbols ($A$, $W$, $Y$) only beside a formula or inside Details | the reader thinks in the business problem |
 | R12 | Print only the part of a library summary the reader needs, with plain labels, unless the page teaches the summary itself. Show a full `summary()` once per notebook and say which lines matter | 40 lines of output bury the two the reading uses |
-| R13 | Write headings as landmarks a newcomer recognizes: a question, a task, or a plain noun phrase in sentence case. No "Step N:" prefixes and no theory terms in headings. Refer to another section by its name, not a number | the sidebar is the reader's map |
+| R13 | Write headings as landmarks a newcomer recognizes: a question, a task, or a plain noun phrase in sentence case. No "Step N:" prefixes and no theory terms in headings, except a method's plain name where the page compares methods ("standard TMLE", "collaborative TMLE"), defined in the first sentence under it. Refer to another section by its name, not a number | the sidebar is the reader's map |
 | R14 | Link to another notebook's file, not to its heading anchors, and name the section in words. The link test resolves a fragment only against a heading (`tests/unit/test_documentation_links.py:143`), so the only safe anchor is a heading that is meant to stay, such as the three index headings section 2 keeps | headings change in this rewrite and later |
 | R15 | Use backticks only for code, column names, and an output token the reader must find. Do not backtick every printed word | backticks everywhere read as machine output |
 
@@ -229,8 +230,9 @@ shown. The second is a report:
 | measure | pass |
 | --- | --- |
 | `**What this output tells you.**` and any other repeated bold opener | 0 |
-| headings or prose that number steps ("Step 7") | 0 |
+| headings or prose that number steps: "Step 7", or a numbered heading such as `## 1. Setup` (`^#+ \d+\.`) | 0 |
 | words of prose on the main path (before "Go deeper", excluding dropdowns and code) | at most 2,000; at most 2,600 for interventions, sequential-offers, and sequential-pricing, which carry two or three analyses |
+| words inside dropdowns, per dropdown | reported; the accuracy reviewer confirms each dropdown holds only formulas, exact conditions, derivations, and probe numbers (R7), not main-path explanation |
 | first occurrence of each 1.3 left-column term in prose outside code and Details | each listed with its cell id; the persona and accuracy reviewers confirm a plain definition at or before it |
 | tables in prose | listed with row and column counts; a table with fewer than three rows needs a reason |
 | "on this draw" and "X, not Y" counts | reported; the persona judges them as tells |
@@ -275,7 +277,8 @@ and these instructions. It has no repository access. It returns:
 A second Opus medium reviewer, with repository access, checks every claim in the rewritten prose
 against the stored output, the code, the technical reference, and the registered study it cites.
 It checks the claim ledger: no claim lost without a reason, no simplification that makes a claim
-false, every condition a claim needs still present in plain words or in Details. It grades the
+false, every condition a claim needs still present in plain words or in Details. It confirms
+that no main-path explanation hides in a dropdown to meet the word budget. It grades the
 quiz answers against the key, using the cited cells.
 
 ### 3.5 Pass criteria
@@ -314,7 +317,7 @@ X88 thread, which then owns every later edit to it, including the remaining X86 
 
 | notebook | X86 state (coordinator, 2026-10-23 00:15Z) | X88 thread starts when | remaining X86 work it takes over |
 | --- | --- | --- | --- |
-| point-treatment-tmle (pilot) | (a) in progress | (0a) merged and X86 (a) merged | (a2) Γ bounds, when X82 part H and study SH merge. If they merge before the rewrite PR, (a2) goes in it; otherwise the same thread lands (a2) as a follow-up PR written to the guide |
+| point-treatment-tmle (pilot) | (a) in progress | (0a) merged and X86 (a) merged. Its PR also waits until collaborative-tmle's two links to point-treatment anchors are file links: the coordinator asks the X86 (c) thread to make that markdown-only edit in its own branch; if X86 (c) merges first, the pilot makes it under the exception below | (a2) Γ bounds, when X82 part H and study SH merge. If they merge before the rewrite PR, (a2) goes in it; otherwise the same thread lands (a2) as a follow-up PR written to the guide |
 | cross-fitting | (b) merged | the pilot merged | none |
 | collaborative-tmle | (c) in progress | the pilot and X86 (c) merged | none |
 | interventions | (d) merged | the pilot merged | none |
@@ -336,12 +339,12 @@ execution stamp. The thread brings in main first and touches nothing else in tho
 
 | item | what | model | waits on |
 | --- | --- | --- | --- |
-| (0a) | cleverly-tmle PR. (1) `docs/development/writing-for-readers.md`: section 1, the procedure of section 3, the reviewer prompts. (2) `scripts/render_for_reader_review.py` with a unit test. (3) The `CLAUDE.md` change of section 6, the matching edit of `docs/development/contributing.md` "Write documentation", the `tests/prose.py` docstring, and `SENTENCE_WORDS` 25 to 30 (report only). (4) `docs/development/example-notebooks.md` disposed section by section (table 4.3). (5) The X88 roadmap entry, and X69's line "Keep a table where the content is parallel" (`docs/roadmap.md:832`) changed to point at the guide. (6) The eight point-treatment anchor links turned into file links in the notebooks with no open X86 branch (cross-fitting, msm, longitudinal, offers, pricing); collaborative waits for its X88 thread | Opus medium writes and reviews | this plan merged |
+| (0a) | cleverly-tmle PR. (1) `docs/development/writing-for-readers.md`: section 1, the procedure of section 3, the reviewer prompts. (2) `scripts/render_for_reader_review.py` with a unit test. (3) The `CLAUDE.md` change of section 6, the matching edit of `docs/development/contributing.md` "Write documentation", the `tests/prose.py` docstring, and `SENTENCE_WORDS` 25 to 30 (report only). (4) `docs/development/example-notebooks.md` disposed section by section (table 4.3). (5) The X88 roadmap entry, and X69's line "Keep a table where the content is parallel" (`docs/roadmap.md:832`) changed to point at the guide. (6) The eight point-treatment anchor links turned into file links in the notebooks with no open X86 branch (cross-fitting, msm, longitudinal, offers, pricing); collaborative's two links are changed by the X86 (c) thread, or by the pilot if (c) merges first (4.1) | Opus medium writes and reviews | this plan merged |
 | (0b) | baseline of 3.6, plans repo only; `reviews/x88/library-output.md` lists the library-output problems, with a recommendation for each: print selected fields (R12) in the notebook, or change the library | Opus medium | (0a) |
 | (P) pilot | point-treatment-tmle rewrite, full section 3. The pilot may amend the guide in its PR when a rule does not work in practice; wave B starts after that merges | Opus medium writes and reviews | (0a); X86 (a) merged |
 | (B) | the other nine notebooks, one thread each, in parallel under the 4.1 gates | Opus medium writes and reviews | (P) merged; (0b) for its notebook |
 | (z) | `docs/examples/index.md` (2.1), the toctree captions, a persona review of the index, and a cross-page check: the reviewer reads the "At a glance" cells and heading lists of all ten notebooks side by side and flags template sameness (1.4) | Opus medium | all of (B) merged |
-| (L) | only if (0b) recommends a library change: plain wording of the summary strings the notebooks print (for example `refute(...).summary()`: `rung`, `ok`, `Covered:`). It is a code change with a design note: `src/cleverly/_interpretation.py:1340-1348`, `refute.py:800`, and about eight unit tests assert the strings; the longitudinal-survival code cell `refute-checks` parses `Covered:`; `collaborative_tmle.py:229-230` asserts "This fit differs on method 'TMLE'". It updates those tests, callbacks, code cells, and the prose that quotes the tokens, and re-executes every affected notebook | Opus medium | X82 parts H and J merged (they change the same code); (z) merged, so it is the only writer of the notebooks it touches |
+| (L) | only if (0b) recommends a library change: plain wording of the summary strings the notebooks print (for example `refute(...).summary()`: `rung`, `ok`, `Covered:`). It is a code change with a design note: `src/cleverly/validation/_interpretation.py:1340-1348`, `refute.py:800`, and about eight unit tests assert the strings; the longitudinal-survival code cell `refute-checks` parses `Covered:`; `collaborative_tmle.py:229-230` asserts "This fit differs on method 'TMLE'". It updates those tests, callbacks, code cells, and the prose that quotes the tokens, and re-executes every affected notebook | Opus medium | X82 parts H and J merged (they change the same code); (z), (a2), and (i2) merged or explicitly abandoned, so it is the only writer of the notebooks it touches. Re-executing twins needs network access to raw.githubusercontent.com |
 
 Model choice: the rewrites are judgment work (deciding what a claim can lose and stay true), so
 Opus medium writes them, under the project rule "pick the option that is best on its merits,
@@ -358,7 +361,7 @@ in the meantime, so no rewrite waits for (L).
 | "Comparisons" (87 to 98) | keep the content rules; the comparison goes under "Go deeper" unless it is the page's point |
 | "The data step", "The protocol step" (100 to 160) | keep the rules; the protocol prints once, read in plain words (1.3) |
 | "Rules for code cells" (162 to 179) | keep; add R12 |
-| "Rules for markdown cells" (181 to 202) | rewrite: the reading rules become R5, R6, R10; keep the accuracy rules (seed sweep before "sampling variation", source of repeated-draw numbers, `contrast` for two estimates, sensitivity only where derived, "not defined" only with a source); replace "says on this draw" with R10's one statement plus a plain qualifier where a sentence states a draw-specific relation; R15 replaces the backtick rule |
+| "Rules for markdown cells" (181 to 202) | rewrite: the reading rules become R5, R6, R10; keep the accuracy rules (seed sweep before "sampling variation", source of repeated-draw numbers, `contrast` for two estimates, sensitivity only where derived, "not defined" only with a source; a support or calibration reading names the fitted model it comes from and what that model cannot see); replace "says on this draw" with R10's one statement plus a plain qualifier where a sentence states a draw-specific relation; R15 replaces the backtick rule |
 | concept table (204 to 216) | replace with section 1.3 |
 | anchor note (218 to 219) | replace with R14 |
 | sensitivity table (221 to 249) | keep the content; the refutation row's "quote the scope sentence" becomes "say in plain words whether a study backs a pass or fail" |
@@ -366,7 +369,7 @@ in the meantime, so no rewrite waits for (L).
 | "Write the callback" (264 to 282) | keep; add: keep markdown cell ids and the `text` graph fence that callbacks read |
 | "Convert a tutorial" (284 to 339) | keep as the execution procedure; add the section 3 checks |
 | "Share one machine" (341 to 350) | scope to local machines; in the cloud each thread runs `nox -s docs` once before its PR |
-| "Do not edit shared files" (352 to 366) | replace with the ownership rule of 4.1 and the shared-file rules of section 5 |
+| "Do not edit shared files" (352 to 366) | replace the notebook part with the ownership rule of 4.1 and the shared-file rules of section 5. Keep the rule that a thread reports, and does not edit, shared infrastructure: `tests/unit/test_documentation_runtime.py`, `tests/unit/tutorial_semantics/__init__.py`, `tests/documents.py`, `tests/notebooks.py`, `tests/conftest.py`, `scripts/execute_notebook.py`, `docs/conf.py`, `pyproject.toml`, `uv.lock`. The report goes to the coordinator |
 
 ### 4.4 Order with X68 and X69
 
@@ -421,11 +424,11 @@ Replace the "Documentation writing" section of cleverly-tmle's `CLAUDE.md` with:
 > | --- | --- |
 > | `README.md`, `docs/examples/`, `docs/getting-started/`, `docs/user-guide/`, `docs/index.md`, `docs/workflow.md` | a data scientist who knows Python and regression but not causal inference or `cleverly`, and who wants to run the analysis and explain the result |
 > | `docs/technical-reference/` | a statistician who wants the exact estimand, conditions, and evidence. Terms of art and formulas stay; the table stays the main device where rows are compared |
-> | `docs/development/` | contributors |
+> | `docs/development/` and other pages under `docs/` (`docs/README.md`, `architecture-invariants.md`, `roadmap.md`, `references.md`) | contributors |
 >
 > The points agents miss most:
 >
-> - Lead with the answer. Put the main path first and theory after it, or in a Details dropdown.
+> - On the data-scientist pages, lead with the answer. Put the main path first and theory after it, or in a Details dropdown.
 > - For the data-scientist pages, define each technical term in plain words where it first
 >   appears, and do not lean on `cleverly`'s own vocabulary (protocol, identify, nuisance,
 >   targeting, rung, registry, review probe). Say what the code does, then give the API name.
@@ -514,3 +517,9 @@ None for Eric. Two choices the plan makes, which Eric may overrule:
 | 13 landmarks | point-treatment Step 7 and msm failure mode on the main path; "each treatment model"; heading levels |
 | 14 six notebooks | section 0 |
 | 15 stale baselines; handover | 3.6 baseline only for merged notebooks; handover recorded in X86 plan and TRACKER |
+| re-review 1 pilot breaks collaborative links | 4.1 pilot gate; (0a)(6) |
+| re-review 2 (L) against (a2), (i2) | (L) gate; twins network note |
+| re-review 3 path | `validation/_interpretation.py` |
+| re-review 4 mechanical gaps | 3.1 numbered headings, dropdown words; 3.4 |
+| re-review 5 dropped rules | 4.3 calibration-reading rule; shared-infrastructure report list |
+| re-review 6 scope | section 6 and 1.1 rows for other docs pages; first bullet scoped; R13 method names |

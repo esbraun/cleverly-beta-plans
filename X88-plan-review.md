@@ -48,3 +48,21 @@ section 10 maps each finding to its change.
 14. Minor. Anchor links come from six notebooks, not five.
 15. Minor. (0b) baselines of a, c, f, j go stale; record the (a2)/(i2) handover in X86 plan and
     TRACKER.
+
+## Re-review of rev 2 (Opus 5.5 medium)
+
+Verdict: APPROVE WITH CHANGES. All 15 findings resolved; 1.3 replacements and 4.3 line ranges
+verified. Rev 2.1 adopts every remaining finding:
+
+1. Major. The pilot's heading rename breaks collaborative-tmle's two anchor links
+   (`collaborative-tmle.ipynb:1210`, `:1274`) while X86 (c) owns it. Have X86 (c) make them file
+   links, or the pilot after (c) merges.
+2. Major. (L) can run alongside the (a2)/(i2) follow-ups. Gate (L) on them; twins re-execution
+   needs network.
+3. Minor. Path is `src/cleverly/validation/_interpretation.py`.
+4. Minor. Count numbered headings (`## 1. Setup`, twins); report dropdown words so content cannot
+   hide in Details.
+5. Minor. Keep the calibration-reading rule (example-notebooks.md:199) and the
+   shared-infrastructure report list (352-366).
+6. Minor. Section 6 leaves other docs pages without a reader; scope the first bullet; allow method
+   names in headings where the page compares methods.
