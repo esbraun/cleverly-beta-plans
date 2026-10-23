@@ -1,8 +1,0 @@
-correct c=0.0 n=3000 arm=0 bias(naive,os,tmle)=[0.0003 0.0002 0.0002] sd=[0.0145 0.0134 0.0134] bias/sd=[0.02 0.01 0.02] se_t/sd_t=1.020 cov_t=0.953 cov_os=0.954 cov_naive_knownG_se=0.999
-correct c=0.0 n=3000 arm=1 bias(naive,os,tmle)=[0.0003 0.0003 0.0003] sd=[0.0131 0.0131 0.0131] bias/sd=[0.02 0.02 0.02] se_t/sd_t=1.061 cov_t=0.961 cov_os=0.960 cov_naive_knownG_se=0.989
-correct c=0.0 n=3000 arm=0 bias(naive,os,tmle)=[0.0005 0.0006 0.0006] sd=[0.0148 0.0136 0.0136] bias/sd=[0.04 0.04 0.04] se_t/sd_t=1.009 cov_t=0.941 cov_os=0.941 cov_naive_knownG_se=1.000
-correct c=0.0 n=3000 arm=1 bias(naive,os,tmle)=[0.0001 0.0001 0.0001] sd=[0.0143 0.0142 0.0142] bias/sd=[0.01 0.01 0.01] se_t/sd_t=0.976 cov_t=0.946 cov_os=0.946 cov_naive_knownG_se=0.980
-rate c=2.0 n=3000 arm=0 bias(naive,os,tmle)=[ 0.0732  0.0001 -0.0005] sd=[0.0175 0.0138 0.0133] bias/sd=[ 4.19  0.01 -0.04] se_t/sd_t=1.028 cov_t=0.949 cov_os=0.969 cov_naive_knownG_se=0.110
-rate c=2.0 n=3000 arm=1 bias(naive,os,tmle)=[-0.0388  0.0006  0.0006] sd=[0.0128 0.014  0.0142] bias/sd=[-3.03  0.04  0.04] se_t/sd_t=0.981 cov_t=0.941 cov_os=0.916 cov_naive_knownG_se=0.233
-rate c=2.0 n=3000 arm=0 bias(naive,os,tmle)=[ 0.0729 -0.0002 -0.0009] sd=[0.0171 0.0136 0.0132] bias/sd=[ 4.27 -0.02 -0.07] se_t/sd_t=1.038 cov_t=0.949 cov_os=0.971 cov_naive_knownG_se=0.106
-rate c=2.0 n=3000 arm=1 bias(naive,os,tmle)=[-0.0387  0.0008  0.0008] sd=[0.0118 0.013  0.0132] bias/sd=[-3.29  0.06  0.06] se_t/sd_t=1.061 cov_t=0.959 cov_os=0.933 cov_naive_knownG_se=0.219

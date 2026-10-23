@@ -1,4 +1,0 @@
-law C n 8000 reps 600 wall 141s cpu/fit median 0.91s
-  ey_regimen[always]: truth 7.27275 bias/sd +0.011 (mcse 0.041) se_ratio 0.970 coverage 0.942
-  ey_regimen[never]: truth 1.71712 bias/sd -0.048 (mcse 0.041) se_ratio 0.986 coverage 0.952
-  ate_regimen[always vs never]: truth 5.55562 bias/sd +0.049 (mcse 0.041) se_ratio 0.988 coverage 0.943

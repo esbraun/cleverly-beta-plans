@@ -1,4 +1,0 @@
-B equal40 J20 ate_regimen[always vs never]: kept 600/600 fails 0 cluster/SD 0.982 iid/SD 0.642 (91s)
-B equal40 J30 ate_regimen[always vs never]: kept 600/600 fails 0 cluster/SD 0.987 iid/SD 0.640 (90s)
-B unequal40 J20 ate_regimen[always vs never]: kept 600/600 fails 0 cluster/SD 0.973 iid/SD 0.618 (87s)
-B unequal40 J30 ate_regimen[always vs never]: kept 600/600 fails 0 cluster/SD 0.972 iid/SD 0.611 (96s)

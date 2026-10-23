@@ -1,6 +1,0 @@
-ey_regimen[odds x0.5]: truth 3.4472 bias/sd -0.237 (mc se 0.058) se_ratio 1.021 coverage 0.963
-ey_regimen[natural course]: truth 4.4245 bias/sd -0.081 (mc se 0.058) se_ratio 1.023 coverage 0.950
-ey_regimen[odds x2]: truth 5.4186 bias/sd +0.107 (mc se 0.058) se_ratio 1.027 coverage 0.963
-ate_regimen[odds x0.5 vs natural course]: truth -0.9773 bias/sd -0.426 (mc se 0.058) se_ratio 1.084 coverage 0.943
-ate_regimen[odds x2 vs natural course]: truth 0.9941 bias/sd +0.482 (mc se 0.058) se_ratio 1.057 coverage 0.960
-reps 300 n 2000 wall 105s

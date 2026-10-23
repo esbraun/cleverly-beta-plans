@@ -1,6 +1,0 @@
-never_t2: limit 0.4131, truth 0.2718, gap +7.0 SE@2000, +13.9 SE@8000
-never_t3: limit 0.5727, truth 0.3950, gap +5.9 SE@2000, +11.9 SE@8000
-always_t2: limit 0.2327, truth 0.1198, gap +7.6 SE@2000, +15.2 SE@8000
-always_t3: limit 0.3315, truth 0.1661, gap +6.9 SE@2000, +13.9 SE@8000
-rule_t2: limit 0.3186, truth 0.2057, gap +6.8 SE@2000, +13.5 SE@8000
-rule_t3: limit 0.4919, truth 0.2678, gap +8.1 SE@2000, +16.2 SE@8000

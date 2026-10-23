@@ -1,7 +1,0 @@
-SN1 probe on law E (SL's x82_sl_sizing.run.probe), SIZE = 200,000, 4 draws, stale share 0.10, control delta 1.25
-quantity    mean shift   SD over draws
-stale       1.195859     0.048086   (needs >= 0.850 placebo SD)
-confounded  4.479405     0.110327   (needs >= 3.605 control SE)
-control     0.029930     0.026211   (valid control, ~0)
-analytic SNMM contrast of NCU: 0.5907285 (g-estimation weights g(1-g)); static: 0.5907334
-seconds per probe draw: 12.3, 9.6, 10.1, 9.2. One n = 1,000 trial (fit + placebo, subset, control refute): about 1.5 s

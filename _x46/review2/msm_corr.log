@@ -1,6 +1,0 @@
-samples 2000 corr(b0,b1) -0.941
-pointwise joint coverage at this corr (Gaussian) 0.9342
-m* 1.2274; corr after centring 0.000; pointwise joint 0.9025
-pointwise joint at |corr| 0.3: 0.9049
-pointwise joint at |corr| 0.5: 0.9093
-pointwise joint at |corr| 0.7: 0.9165
