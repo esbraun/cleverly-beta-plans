@@ -194,3 +194,9 @@ thread may change it only with a stated reason in its PR.
 | F12 shared files | section 4 |
 | re-review R1 (rev 2.1) | (g) refutes a `RegimeContrast` estimand of an added in-sample fit |
 | re-review R2 (rev 2.1) | (d) nudge uses the point plasmode |
+
+## 8. Handover to X88 (2026-10-23)
+
+X88 (plain-language notebook rewrite, `X88-plan.md` section 4.1) takes over each notebook when its
+X86 PR merges. Items (a2) and (i2) move to the X88 threads of point-treatment-tmle and
+sequential-pricing, which write them to the X88 guide. No X86 thread starts (a2) or (i2).
