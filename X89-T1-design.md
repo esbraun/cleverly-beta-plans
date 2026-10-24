@@ -295,3 +295,24 @@ LinearRegression, candidates=3)`.
 | 17 | Labels go into note texts; one note per code, "At Z = z: ..." parts joined. |
 | 18 | New frames use `emit_frame`; `RepeatSpread.__str__` is its summary text, so the longitudinal.md print shows the table; methods-learners.md:91 listed under describe(); `SimultaneousBands.to_frame()`; CVTargeting frame gains `fold_min`/`fold_max`. |
 | 19 | `NuisanceEstimates`, `RepeatFit`, `LogisticPlugin`: unchanged data holders (reached for programs, not printed). ReducedFit prints, per regression, the best candidate of the first diagnostics entry and the count of entries. Refusal reasons are paraphrased through `plain_support_reason`. |
+
+## 12. Where the implementation departs from this note
+
+- **`rounds_capped` names no rows.** `AdaptiveIPTWFit` stores the rounds and the stop reason,
+  not each key's last score, so the warning names the round limit and the rounds run.
+- **The CV report prints two tables.** The fold SD and fold range would push one table past
+  78 characters, so they print in a second table, "Estimates of the single folds, first
+  split".
+- **DR-TMLE regression names are shorter** (for example "outcome error on treatment
+  probability"), for the same width reason. The header names the guard as "wrong outcome
+  model, wrong treatment model".
+- **Missing numbers are stored as `None`.** A table cell holding `nan` never equals another
+  cell, so the contract's short-equals-full check failed. `_summary/_cells.number_cell` (a new
+  T1 file) stores `None` and prints the missing mark.
+- **The ensemble's optimism is a note** (`ensemble_risk`) rather than a parenthesis in the
+  header, which wrapped to four lines.
+- **The withheld `RepeatSpread` column reads "plug-in SE"**, without "(diagnostic)", to fit
+  the width. The note already says it is a diagnostic.
+- **Fixtures:** 23 in `tests/unit/summary_fixtures/point_methods.py`, number readers in
+  `_point_readers.py`, witnesses and mutation controls in
+  `tests/unit/test_point_method_summaries.py`.
