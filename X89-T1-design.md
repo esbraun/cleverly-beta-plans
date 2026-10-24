@@ -316,3 +316,18 @@ LinearRegression, candidates=3)`.
 - **Fixtures:** 23 in `tests/unit/summary_fixtures/point_methods.py`, number readers in
   `_point_readers.py`, witnesses and mutation controls in
   `tests/unit/test_point_method_summaries.py`.
+
+## 13. Implementation review (Opus medium, 2026-10-24), and what changed
+
+| finding | change |
+| --- | --- |
+| DR-TMLE regression names wrong (gr1 and the missing-outcome five) | Names rewritten from `reduced.py` (`reduced_designs`, `_roles`); a bivariate gr1 name; fixtures for the bivariate and randomized missing-outcome fits; the reader keeps its own map |
+| Guard header contradicted the note; Q sentence overstated | Header "Extra equations for: a wrong outcome model or a wrong treatment model"; Q sentence now says valid for known probabilities, conservative for a correct parametric model, not established for a flexible learner |
+| "neg log likelihood" on every classification super learner | `neg_log_likelihood` in `LOSS_WORDS`; the fixture is a fitted classification super learner |
+| One-level `TMLEResultSet` repr over 100 characters | Falls back to `TMLEResultSet(levels=1, method=...)`; one-level fixture added |
+| Readers never checked header facts | `check_header` compares each count with the object and checks it prints; a control shows a wrong count fails |
+| "Replicates" meant two counts | Both bootstrap summaries print "Replicates asked for" and "Failed"; the failed note says "can be too narrow" |
+| Arm labels made up from indices | `CTMLEDerivativeFit.arm_labels` (new field) and IPTW keys labelled by axis |
+| Best candidate's scope unstated | Table title when a regression has more than one fit |
+| `left_out`, band and p-value wording | "cross-validated criterion"; band sentence only when a band exists; a transformed estimate without a default test says so |
+| Jargon ("score", raw keys) | "converged"; derivative table "Each arm's extra equation, before and after the adjustment (0 = solved)"; constant-design line uses arm labels |
