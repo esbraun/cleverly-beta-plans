@@ -356,3 +356,42 @@ in the pages that state a longitudinal summary line: `docs/user-guide/longitudin
 `long panel:` line", "prints `[experimental]`", "prints `bootstrap sd`", "a `support` column and
 the reason"), and the technical-reference pages that quote a removed line, each to the new place of
 the fact (Settings line, support cell, note). Prose ledger per CLAUDE.md for each changed page.
+
+## 10. Design review (Opus medium) and what changed
+
+Verdict: approve with changes. Every MAJOR finding is taken; the MINOR ones are taken unless
+listed otherwise.
+
+- M1: `weights_capped` fires only for LTMLE, SDR, IPSI and IPW. G-computation and the g-formula
+  print no weight columns in the plan table and no Treatment or Censoring model fact.
+- M2: SDR and IPSI read `step.bound_binding` ("the probability limits moved {share} of the
+  followed paths of plan {plan} that start at time {t}"). The others read the cumulative share,
+  worded "limited ... to [{low}, {high}] for {share} of the units still following it then". The
+  largest share over every split, with ", in one split" on a repeated fit. The fit's
+  "Cumulative mechanism truncation exceeded" warning is restated by the note.
+- M3: "so the estimate and its interval may be off".
+- M4, M5 (SNMM wording), M6 (g-formula models), M7 (IPW with known factors), M10, M11: as the
+  review says. `outside_declared_support` is dropped.
+- M8: `two_mechanisms`, `mean_ratio` and `tilt_bound` become "How to read" lines in the full
+  detail of the support reports, not notes.
+- M9: the score-load cell is built in T2's code from the load row, as two numbers; no edit to
+  `data/weighting.py`.
+- Minor 7: the meanings drop `rr`, `survival`, `rmst` and `rmtl`, which never appear in
+  `result.estimates`. Censoring and competing causes are stated once, in the header (Censoring:
+  "{C}; each plan keeps every unit observed", Outcome: "... (competing causes)"), not in every
+  row meaning.
+- Minor 9: "Units" on a long-panel fit. Minor 10: Out-of-fold predictions reads "{V} folds" as
+  T0's does; the repeats note says how splits combine.
+- Shared layer, two small changes found while probing: `without_roadmap` also removes
+  "(roadmap X20)" and "(roadmap X57 part d)"; the table renderer wraps a long row name (at
+  spaces and after `[`, keeping "@ t=2" whole) when the table would pass the width, and the
+  estimates table drops its support column when every row of several is experimental (the note
+  then says "every row").
+
+## 11. Two PRs
+
+PR A: `LongitudinalResult` (sections 2, 7, 8 and 9 for it), `LongitudinalConfig.describe` folded
+(its byte-for-byte copy moves to `tests/unit/_longitudinal_repeats_support.py` for the golden and
+the configuration tests), `FittedTuner.describe` deleted. PR B: sections 3 to 6, with
+`StructuralConfig.describe` and `GFormulaReport.describe` folded and `LearnedRuleRecord.describe`
+reworded.
