@@ -580,3 +580,17 @@ the models", "score new data", "rerun the same settings on changed data"; `missi
 `unreconstructible` items, each mapped to plain words by a small table (`estimator
 configuration` "the estimator's settings", the declaration constants "a declaration the refit
 needs").
+
+### 10.1 Re-review of rev 2 (APPROVE WITH CHANGES) and rev 2.1
+
+| # | finding | handled |
+| --- | --- | --- |
+| N1 | Overlap Result words wrong for the mechanism branch; literal thresholds | The Result is worded from the branch that fired, with numbers from the constants the tiers read (positivity.py gains named constants `STRAIN_SHARE = 0.01`, `SERIOUS_SHARE = 0.05`, `MECHANISM_ESS_SHARE = 0.6` in place of the literals, values unchanged): treatment branch "{share} of units capped" (the fraction the tier reads, marginal or group, with its limits in the reading); mechanism branch "{share} of {plain name} values capped" or "{plain name} weights concentrated". |
+| N2 | Plasmode purpose false | Adopted the reviewer's sentence: "cleverly resamples your covariates, draws treatment from a frozen treatment model and the outcome from the process you declared, with a known effect, and checks the bias, the std. error and the coverage against it." |
+| N3 | Battery "Rows in full" prints details with internal terms | The interpreter strings in `assessment.py` are rewritten in plain words (alpha: the `detail` data column may change; tests that pin them move to the new facts). The next step `result.repeats[*].fluctuations['mean'].reduction.ill_conditioned` becomes "inspect result.diagnostics.score_equations() for the reduced regression's conditioning". A battery fixture on a DR-TMLE fit and one on a missing-outcome fit reach the nuisance, correction and conditioning rows. |
+| N4 | `PUBLIC_CALL` broad | Matches only `result.diagnostics.<op>(...)` and `result.sensitivity.<op>(...)` with `<op>` in the declared capability operation names, and `report.<m>(...)` with `<m>` in {`to_frame`, `next_steps`, `report`, `reports`, `draws_frame`, `summary`}. |
+| N5 | Failed reading assumes a simulation study | "...a correct fit also fails by chance, at about the rate its evidence measured or its exact reference sets." |
+| N6 | `dr_curve` vs `equations_only` | Exclusive: `equations_only` on a status that withholds inference, `dr_curve` otherwise. |
+| N7 | Influence pointer and flag wording | Pointer only when the result recorded a `fit_warning_sparse_influence` record (the facade passes the flag into the report's summary context; the report gains `warned: bool = False`, set by the facade). Flag text: "{names}: the variance estimate is itself noisy (relative SD {v}, above the {threshold} that triggers the warning), so a Wald interval can miss its level." |
+| N8 | Row-swap mutation can run on nothing; effective-share wording | A witness asserts at least one fixture per check family reaches the mutation with two differing rows. Mechanism wording: "...leaves an effective {share} of the rows it weights, below the {threshold} share at which this check reports it." |
+| 9, 10, 19 | partly | 9 by N1; 10: "incomplete" when any check is DEFERRED or UNAVAILABLE (every item counts, as `_BLOCKING`); 19 by N2. |
