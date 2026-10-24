@@ -379,3 +379,31 @@ Every test that asserts an old TMLEResult summary line moves to the structured f
 value, a cell, a `Note.code`), with a positive witness beside each negative. Tests of the
 longitudinal and identification summaries change only for the protocol lines. No validation test
 is weakened, and no study, threshold, seed or artifact changes.
+
+## 12. Review and remediation (Opus medium, 2026-10-24)
+
+Verdict APPROVE WITH CHANGES, 19 findings (none blocking). Handling:
+
+| # | finding | handled |
+| --- | --- | --- |
+| 1 | `weights_capped` misfires (unfitted propensity raises, ATT/ATC bound, targeted mechanism, missingness bound, dose policy) | guard on `fits_treatment`, known mechanism and the dose-policy case; count through `sensitivity/positivity.py`'s own truncation helpers per reported group, using `g_bounds_conditional` for att/atc; say "not retained" where positivity omits; the missingness bound gets its own sentence in the note |
+| 2 | ratio rows show a log-scale std. error | `spread_scale` note on ratio and transformed rows; rr fixture |
+| 3 | generic `experimental` text drops facts in `support.reason` | plain sentence chosen by reason kind (no row, family-limited row, shortfall, condition, shown status); the full reason with ids removed prints under Settings at full detail; user-guide row updated |
+| 4 | `stopping_rule` level, precision and rounding | level from `1 - alpha_sig`; `b` at `.3g`; bound floored to one decimal of a percent; says it assumes the standard error is right |
+| 5 | fit-warning messages contain internal terms and repeat | one note per category, one sentence per distinct message with "(k times)", at most 3 messages then "and m more"; warning texts are X88's wording, so the internal-term check exempts the quoted message (the contract test strips it before checking) |
+| 6 | "Method details" lines | kept verbatim at full detail; the C-TMLE fixture's full-detail internal-term check is an `xfail(strict=True)` owned by T1 with the reason |
+| 7 | fixtures leave note codes unexercised | a fixture or literal-text check per T0 code; a mixed table (one withheld row); each fixtures module asserts non-empty `FIXTURES`; the three mutation controls named (row swap, estimate/spread swap, data hash in header); fidelity parses the rendered text against `result.to_frame()` |
+| 8 | missing "Write a summary" contributing section and the cache-key test | both added in T0 |
+| 9 | band and bootstrap labels lost | band experimental and left-out rows in the `simultaneous_bands` note; bootstrap experimental note; one plain sentence per bootstrap diagnostic source |
+| 10 | `iptw.py:446` is a learner; data warnings outside `CausalStudy` | line 446 dropped; validation warnings recorded on the data object at construction and merged by every fit; no `CausalStudy` special case |
+| 11 | recorder tests need witnesses | adopted as worded |
+| 12 | frozen results, `score_verdict` order, no-estimator case | `object.__setattr__` on each result before the verdict read; no learner record means no model facts and no `in_sample_flexible` note |
+| 13 | `in_sample_flexible` gaps | missingness and intermediate learners checked; `penalty` l1/elasticnet counts as flexible |
+| 14 | `plain_reason` and note wording | revised as asked; numbers in notes come from constants |
+| 15 | `or`, `ey_obs`, Question form | fixed; short form in the header, long form in the key table |
+| 16 | label test scope | only the spread names `TMLEResult` renders |
+| 17 | golden facts | propensity bounds and `NO_T_REFERENCE_BANDS` asserted in Settings against the parsed golden |
+| 18 | `protocol=` removal cost | adopted: split. PR 1 removes `protocol=` (four signatures, `summary_lines`, `protocol_summary_lines`, the 19 notebook cells, the three docs pages, the `protocol="short"` refusal tests dropped) and re-executes the 10 notebooks against today's summaries, checking that no estimate moved. PR 2 is the summary layer and pilot. `protocol.py` is a T5 file; the edit is to `protocol_summary_lines` only |
+| 19 | weighted share label, treatment restriction, recording model, `<script>` arm label | adopted |
+
+PR 1 detail: `summary(detail="short" | "full")` replaces `protocol=`. Short prints no protocol line; full prints the protocol fields without the schema-and-fingerprint line, or "causal study protocol: absent". The fingerprint line no longer prints anywhere in a summary.
