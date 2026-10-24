@@ -48,23 +48,18 @@ lose the roadmap pointer ("No stacked interval (X58)") in T1; T3 decides how its
 
 ## 2. Shared-layer additions (in T1's PR, with tests)
 
-- `SummaryTable.sources: tuple[str | None, ...] = ()`: for each column, the `to_frame()` (or
-  `to_dict()`) column its raw values come from, the row-label column first. The contract test
-  gains one parametrized item: for every table with `sources`, each printed number equals the
-  frame's value for that row within half a unit of its last place, rows matched on the row-label
-  cell's raw value. A source whose vocabulary label is known (`estimate`, `std. error`, the CI)
-  must agree with `_column_of(label)`, so a table cannot point a "std. error" column at `psi`. The
-  row-swap and estimate/spread-swap controls run on a T1 sourced table too.
-- `estimates_table(..., labels=None)`: an optional mapping from row key to printed label, so the
-  result-set and variable-importance tables can label rows without renaming estimates.
-- Vocabulary additions (each used by a T1 summary, each in `NOTE_CODES`/`NOTE_TEXTS` or a label
-  constant, each fired by a fixture): header labels `ESTIMAND`, `NULL_VALUE`, `SCALE`, `REFERENCE`,
-  `RESAMPLING`, `REPLICATES`, `FOLDS`, `SPLITS`, `CANDIDATES`, `CHOSEN`, `CRITERION`, `SEARCH`,
-  `ADJUSTMENT`, `LOSS`, `GUARD`, `REDUCTION`, `FORM`, `ROUNDS`, `INTERMEDIATE`; method names for
-  the C-TMLE strategies; spread labels `cv_std_err` "CV std. error", `cv_plugin_std_err` "CV SE
-  (diagnostic)"; note codes in sections 3 to 9.
-- Contract test generalised for objects without `.data` or `.fit_warnings` (`getattr` with empty
-  defaults); header-count check only where the object has data.
+Superseded after review (finding 9) and the agreement with T3: no production `sources` field and
+no `estimates_table(labels=)`. Fidelity for a table without an `estimand` frame is a per-fixture
+reader, `Case(build, names=(), fidelity=None)` in `tests/unit/summary_fixtures/__init__.py` (T3
+commit 146121f8, which T1 cherry-picks; whoever merges first lands it). The label-to-column map
+lives in the test, so the builder cannot certify itself. `Case.names` supplies the user names
+(candidates, covariates) the id and escaping checks read for objects without `.data`.
+
+- Vocabulary additions (each used by a T1 summary, each fired by a fixture): the header labels,
+  titles, column labels and note codes of sections 3 to 9, in one "point-estimate objects (T1)"
+  block of `vocabulary.py`; spread labels for `cv_std_err`, `cv_plugin_std_err`,
+  `pooled_std_err`, `pooled_plugin_std_err` with no "pooled" in the printed text.
+- `inference/multiplier.py` (no owning thread) is claimed by T1 for `SimultaneousBands`.
 
 ## 3. Method hooks (`_summary_facts` overrides)
 
@@ -276,3 +271,27 @@ LinearRegression, candidates=3)`.
   run the slow notebook test for any notebook that calls them (none found so far). Printed outputs
   of other notebooks stay for T6. Docstrings numpydoc; `python -m tests.prose` if a doc page
   changes.
+
+## 11. Review (Opus medium, 2026-10-24): APPROVE WITH CHANGES, and what changed
+
+| # | change |
+| --- | --- |
+| 1 | DR-TMLE: guard Q reads "The fit solved extra equations meant to keep the interval valid when the outcome model is wrong. That protection is shown only for a known or correctly specified parametric treatment model, not for a flexible learner." Guard g adds "When the treatment model is wrong, no result shows the interval keeps its coverage." (drtmle.py:96-105) |
+| 2 | C-TMLE criterion: "the candidate whose adjusted outcome predictions had the lowest cross-validated {loss}{, penalized for variance and bias}". Header Chosen uses `reported`; with a final step it reads "candidate {k} (final step)". |
+| 3 | Outcome-adaptive stacked sentence keeps "pointwise", the weights condition, and says "while a limit on the treatment probabilities binds". |
+| 4 | VI: BH note adds "if the tests are independent or positively dependent, which these fits do not guarantee"; count is the entry count; header "Multiple testing". |
+| 5 | VI: note `fit_cautions` names the candidates whose fit carries a warning note and points to `result.fits[c].summary()`. |
+| 6 | `cv_two_reports` and `split_spread` are worded from the inference status; withheld-status fixtures for both. |
+| 7 | `bootstrap_failed`: "{k} of {n} replicates gave no usable estimate and are left out. If those were the resamples where a treatment group was rarest, the remaining spread, and any interval from it, is too narrow." |
+| 8 | `BootstrapSummary` labels its limits as a diagnostic range when `diagnostic` or `below_floor`. |
+| 9 | Section 2 rewritten (Case.fidelity, map in the test). |
+| 10 | Every object gets a full Settings section; fidelity is per-Case; a single-entry `TMLEResultSet` repr is `TMLEResultSet(TMLEResult(...))`; `Case.names` for user names. |
+| 11 | test_support_label.py, test_structural_support.py:139 and test_derived_scale_and_bootstrap.py:157 restated on `to_dict()` numbers and the new repr's mark; the golden file is not regenerated. |
+| 12 | `RepeatSpread` is a `dict[str, float]` subclass, so T2's annotation holds with no edit. Contract hooks via T3's commit. multiplier.py claimed. Plain method facts dispatch on `result.extra` records (`estimators/_method_summary.py`), so the estimator-less path prints the same summary. |
+| 13 | Rename callers: results.py:828, 838, 1051, 1059; test_bootstrap_intervals.py; test_derived_scale_and_bootstrap.py; e2e/test_public_api_parity.py; tests/studies/known_mechanism_properties.py (Python module hashes are not gated; result-neutral, no regeneration). |
+| 14 | `WaldTest` gains `transform`; repr prints `statistic=`. |
+| 15 | Wording fixes (bivariate = two regressions; "equal fold weight mass", "can differ"; spread_missing covers non-finite values; "The interval is at level"; ensemble risk labelled "(same folds as the weights)"; learners order from `treatment_risk_increases`). |
+| 16 | `rounds_capped` joins `RESTATED_WARNINGS`; keys printed through a key-to-row map. |
+| 17 | Labels go into note texts; one note per code, "At Z = z: ..." parts joined. |
+| 18 | New frames use `emit_frame`; `RepeatSpread.__str__` is its summary text, so the longitudinal.md print shows the table; methods-learners.md:91 listed under describe(); `SimultaneousBands.to_frame()`; CVTargeting frame gains `fold_min`/`fold_max`. |
+| 19 | `NuisanceEstimates`, `RepeatFit`, `LogisticPlugin`: unchanged data holders (reached for programs, not printed). ReducedFit prints, per regression, the best candidate of the first diagnostics entry and the count of entries. Refusal reasons are paraphrased through `plain_support_reason`. |
