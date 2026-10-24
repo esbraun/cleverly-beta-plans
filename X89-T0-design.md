@@ -407,3 +407,31 @@ Verdict APPROVE WITH CHANGES, 19 findings (none blocking). Handling:
 | 19 | weighted share label, treatment restriction, recording model, `<script>` arm label | adopted |
 
 PR 1 detail: `summary(detail="short" | "full")` replaces `protocol=`. Short prints no protocol line; full prints the protocol fields without the schema-and-fingerprint line, or "causal study protocol: absent". The fingerprint line no longer prints anywhere in a summary.
+
+## 13. Implementation notes (PR 2)
+
+Where PR 2 departs from or adds to the sections above:
+
+- A note that states what a recorded warning says replaces it: `vocabulary.RESTATED_WARNINGS`
+  maps `weights_capped` to the positivity truncation warning and `folds_reduced` to the fold
+  reduction warning. When the note prints, the warning leaves the Warnings block and the note
+  prints there in its place. `weights_capped` now points to `result.diagnostics.truncation_curve()`.
+- `_assessment_cache._normalize` keys an object with a `_cache_token()` by that content.
+  `TMLEResult` and `ParameterEstimate` define one, so two results with one rounded repr key
+  apart. Configuration objects still key by their generated repr.
+- Tables narrow to fit 78 columns (drop the 8-character number minimum, then close the gap to 2).
+  HTML left-aligns text columns.
+- Plain words for support axes (`vocabulary.SUPPORT_AXES`), per-stratum row meanings, and an
+  all-diagnostic bootstrap table labelled `bootstrap SD (diagnostic)` and `percentile range
+  (diagnostic)`.
+- Shared texts reworded: `T_REFERENCE_NOTE` takes `{stratum}` (`T_REFERENCE_STRATUM` on a fit
+  with strata, empty otherwise); `NO_SIMULTANEOUS_BANDS` and `NO_T_REFERENCE_BANDS` start with a
+  capital and drop "reads"; the ATT/ATC positivity assumption drops `g_ref(W)` and states the
+  fixed 0.025 automatic bound.
+- The C-TMLE full-detail internal-term check passes as written ("greedy" is not an internal term),
+  so it is a plain test, not an `xfail`.
+- Plan 8.2 asks for two distinct rows in every estimates fixture. Single-row fixtures stay (they
+  pin the one-row header question); the row-swap control runs on the five-row canonical fit.
+- `fit_warning_positivity` no longer fires on a point fit (its warning is restated by
+  `weights_capped`), so the pilot's fit-warning code witness is `fit_warning_other` (a dropped
+  constant covariate).
