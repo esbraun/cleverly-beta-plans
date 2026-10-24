@@ -325,13 +325,13 @@ the study description's fingerprint when a protocol is attached.
 
 ## 7. Decisions
 
-### 7.1 For Eric (cards posted 2026-10-23 23:47Z)
+### 7.1 Eric's decisions (cards answered 2026-10-24 00:16Z to 00:17Z, all as recommended)
 
-| id | question | recommended | plan follows |
+| id | question | recommended | Eric chose |
 | --- | --- | --- | --- |
-| D1 | What should `summary()` return? | a summary object with text and HTML | recommended until Eric answers |
-| D2 | How much should `summary()` print by default? | short default, `detail="full"` on request | recommended until Eric answers |
-| D3 | What should typing a result's name show? | notebook: HTML summary; console: one line | recommended until Eric answers |
+| D1 | What should `summary()` return? | a summary object with text and HTML | the recommended option |
+| D2 | How much should `summary()` print by default? | short default, `detail="full"` on request | the recommended option |
+| D3 | What should typing a result's name show? | notebook: HTML summary; console: one line | the recommended option |
 
 ### 7.2 Taken in the plan
 
