@@ -1,7 +1,9 @@
 # X89 plan: readable result summaries (statsmodels-style output for every result seam)
 
-Revision 1, 2026-10-23. Planning thread: cloud thread pxm3c4 ("Readable result summaries"),
-plans branch `claude/project-thread-pxm3c4`. Base: cleverly-tmle main b276350 (after #471).
+Revision 2, 2026-10-24 (rev 1 2026-10-23; review X89-plan-review.md, verdict REVISE, findings
+1 to 18 handled as its remediation table says). Planning thread: cloud thread pxm3c4 ("Readable
+result summaries"), plans branch `claude/project-thread-pxm3c4`. Base: cleverly-tmle main b276350
+(after #471). X89 is a TRACKER row (row 36), not a `docs/roadmap.md` row.
 
 ## 1. The ask
 
@@ -28,42 +30,63 @@ statsmodels (0.10 to 0.14) `results.summary()` returns a `Summary` object, not a
   `_repr_html_` makes a notebook render the HTML.
 - The first table is a two-column header of `label: value` facts (Dep. Variable, Model, Method,
   Date, Time, No. Observations, Df Residuals, converged, Pseudo R-squ., Log-Likelihood, LLR p-value).
-- The second is the parameter table: `coef`, `std err`, `z`, `P>|z|`, `[0.025`, `0.975]`.
-- Notes follow under "Notes:" or "Warnings:", numbered `[1]`, `[2]`, each a sentence about a
-  condition that applies to this fit (for example, a covariance assumption or a quasi-separation
-  warning). Python warnings raised during the fit are separate.
-- Secondary results (`get_margeff().summary()`, test results) reuse the same `Summary` class, so
-  every printed object looks alike.
-- `summary2()` gives the same content with the tables as DataFrames.
+- The second is the parameter table: `coef`, `std err`, `z`, `P>|z|`, `[0.025`, `0.975]`, with
+  fixed decimals per column.
+- Notes follow under "Notes:" or "Warnings:", numbered `[1]`, `[2]`, each about a condition that
+  applies to this fit. Python warnings raised during the fit are separate.
+- Secondary results (`get_margeff().summary()`, test results) reuse the same class, so every
+  printed object looks alike. `summary2()` gives the tables as DataFrames.
 
-We take: the `Summary` object with `tables`, notes, `as_text()` and `as_html()`; the two-column
-header; one parameter table layout everywhere; numbered notes that apply to this fit only; one
-class for every seam. We change three things for our reader (`docs/development/writing-for-readers.md`,
-a data scientist new to causal inference): plain column labels (`estimate`, `std. error`,
-`95% CI`, `p-value`) instead of `coef`/`P>|z|`; notes in plain words with the library words of
-that guide replaced; and cleverly-specific facts in the header (what is estimated, the comparison,
-the support label, whether predictions are out of fold). We also record fit-time cleverly warnings
-on the result and show them as notes, so a summary printed later still carries them.
+We take: the summary object with `tables`, notes, `as_text()` and `as_html()`; the two-column
+header; one parameter-table layout everywhere with fixed decimals per column; numbered notes that
+apply to this fit only; one class for every seam. We change four things for our reader
+(`docs/development/writing-for-readers.md`, a data scientist new to causal inference): plain
+column labels instead of `coef`/`P>|z|`; notes in plain words with that guide's library words
+replaced; cleverly-specific header facts (what is estimated, the comparison, whether predictions
+are out of fold); and fit-time cleverly warnings recorded on the result and shown as notes, so a
+summary printed later still carries them. The one-line console repr replaces statsmodels'
+`<object at 0x...>`.
 
 ## 3. Inventory of the seams (cleverly-tmle main b276350)
 
 Observed by running the README quickstart, the longitudinal user-guide example, and every
-`result.diagnostics.*` and `result.sensitivity.*` call on the quickstart fit
-(scripts in the planning thread's scratch; outputs quoted in section 4).
+`result.diagnostics.*` and `result.sensitivity.*` call on the quickstart fit, plus an AST scan of
+classes defining `summary`, `to_frame`, `__repr__` or `describe`. 486 `.summary(` calls in 123
+test files assert on today's strings.
 
 | group | objects | today | main problems |
 | --- | --- | --- | --- |
-| A. setup | `CausalStudy`, `IdentifiedEffect`, `effect.available_methods()` (`MethodAvailability` tuple), `StudyProtocol`, `CausalData`, `LongitudinalData`, `SplitPlan`, `CrossFitPlan`, `Provenance` | `IdentifiedEffect.summary()` is a bare line list; `repr(IdentifiedEffect)` dumps every dataclass field on one 1,400-character line; `CausalStudy` has the default `<object at 0x...>` repr; `available_methods()` is a bare tuple of dataclasses | no header, no table of methods, no readable repr |
-| B. point estimates | `TMLEResult` (TMLE, C-TMLE, DR-TMLE, adaptive IPTW, IPSI, g-computation, IPW, parametric g-formula), `TMLEResultSet`, `ParameterEstimate`, `CVTargeting`, `CTMLESelection`, `CTMLEDerivativeFit`, `CTMLEOutcomeAdaptiveFit`, `BootstrapResult`, `result.ratio(...)`/`contrast(...)` returns, `coefficients()`, `VariableImportanceResult` | `TMLEResult.summary()` prints 12 header lines as a run-on list (all four assumptions on one line, fold and data hashes, outcome scaling) before a one-row table; `repr()` is the whole summary; no support label in the table; `VariableImportanceResult` has no summary | the answer is at the bottom; long lines (up to 330 characters); jargon (fluctuation, nuisances); support label missing |
-| C. longitudinal estimates | `LongitudinalResult` (LTMLE, SDR, survival, MSM, incremental, regimes), `StructuralNestedMeanResult`, `StructuralModelCheck`, `GFormulaReport`, `HazardBounds`, `LearnedRuleValue` output, `SupportReport`, `PolicySupport`, `IncrementalSupport`, `curve()`, `rmst()`/`rmtl()`, `bootstrap_band()` | layout differs from group B: the table comes first, then indented facts; column names differ (`estimate`/`std. error`/`p-value` here, `psi`/`std_err`/`p_value` in B); `support_limits` text carries a roadmap id "(X20)" | two layouts for one kind of object |
-| D. checks of the fit | `AssessmentReport`, `ValidationReport`, `DiagnosticReport`, `ScoreCheck`, `CorrectionCheck`, `NuisanceDiagnostics`, `PositivityReport`, `WeightReport`, `InfluenceReport`, `truncation_curve()` (a bare DataFrame), `LongitudinalDiagnostics`, `LongitudinalNuisanceDiagnostics`, `LongitudinalScoreDiagnostics` | most have a summary with a title, tables and a `VERDICT:` line; the support table has 12 columns and a 300-character footnote; `InfluenceReport`, `truncation_curve()` and the three longitudinal diagnostics have no summary; `repr(AssessmentReport)` dumps nested dataclasses | inconsistent verdict wording (`VERDICT:`, `PASS:`, `Validation: PASS`); unexplained columns (`cal_slope`, `reg_slope`, `Kish / target`) |
-| E. refutations | `RefutationResult`, `RefutationTest`, `PlaceboReading`/`SubsetReading`/`BandReading` text | a table with `rung` and `ok` columns, then one paragraph per test, then `VERDICT: none` | library words (`rung L0`, `ok -`, scatter ratio rho); paragraph lines of 250+ characters |
-| F. sensitivity | `SensitivityBounds`, `BenchmarkResult`, `robustness_value()` (bare dict), `elements()` (`SensitivityElements`, no summary), `contour()` (bare DataFrame), `EValue`, `MarginalSensitivityBounds`, `tipping_gamma()`, `missingness()`, `SimulatedConfoundingResult` | mixed: some summaries, some bare dicts and frames; `MarginalSensitivityBounds` prints `breakdown gamma (bounds): None`; symbols (`cf_y`, `nu^2`, Riesz representer) in the main text | no common layout; the question each analysis answers is never stated |
-| G. simulation and tooling | `StudyResult` (`cleverly.validation.simulation`), `EstimandSummary`, `PhaseProfile` | summary exists | lower priority; follow the shared layout |
+| A. setup | `CausalStudy`, `IdentifiedEffect` (`summary`, `summary_lines`), `CausalResult` (Protocol), `effect.available_methods()` (tuple of `MethodAvailability`, `methods.py`), `StudyProtocol`, `CausalData`, `LongitudinalData`, `SplitPlan`, `CrossFitPlan`, `Provenance`, `Replayability` (`assessment.py:1328`) | `IdentifiedEffect.summary()` lists assumptions one per line but has no header; `repr(IdentifiedEffect)` dumps every field on one 1,231-character line; `CausalStudy` has the default `<object at 0x...>` repr; `available_methods()` is a bare tuple | no header, no table of methods, no readable repr |
+| B. point estimates | `TMLEResult` (TMLE, C-TMLE, DR-TMLE, adaptive IPTW, IPSI, g-computation, IPW, parametric g-formula), `TMLEResultSet`, `ParameterEstimate` (also what `ratio()`, `contrast()` return), `BootstrapSummary`, `CVTargeting`, `CTMLESelection`, `CTMLEDerivativeFit`, `CTMLEOutcomeAdaptiveFit`, `AdaptiveIPTWFit`, `ReducedFit`, `coefficients()`, `influence_frame()`, `repeat_spread()` (dict), `VariableImportanceResult`, `SuperLearnerDiagnostics` | `TMLEResult.summary()` prints 11 fact lines as a run-on list (all four assumptions on one line, fold and data hashes, outcome scaling) before a one-row table; `repr()` is the whole summary; `BootstrapResult.summary(name, alpha, ...)` is a computation, not a printout; `VariableImportanceResult` has no summary | the answer is at the bottom; lines up to 330 characters; jargon (fluctuation, nuisances) |
+| C. longitudinal estimates | `LongitudinalResult` (LTMLE, SDR, survival, MSM, incremental, regimes), `MSMRegimenFit`, `StructuralNestedMeanResult`, `StructuralModelCheck`, `StructuralDiagnostics`, `GFormulaReport`, `HazardBounds`, `LearnedRuleValue` results, `SupportReport`, `RegimeSupport`, `PolicySupport`, `IncrementalSupport`, `curve()`, `rmst()`/`rmtl()`, `incidence_total()`, `bootstrap_band()`, `repeat_spread()` | layout differs from group B: the table comes first, then indented facts; column names differ (`estimate`/`std. error`/`p-value` here, `psi`/`std_err`/`p_value` in B); `support_limits` text carries "(X20)" from `_support_rows.py:2203, 2234` | two layouts for one kind of object |
+| D. checks of the fit | `AssessmentReport`, `ValidationReport`, `DiagnosticReport`, `AssessmentItem`, `AssessmentCapability` (`result.diagnostics.capabilities`), the two facades (`DiagnosticsFacade`, `SensitivityFacade`, default repr), `ScoreCheck`, `CorrectionCheck`, `NuisanceDiagnostics`, `NuisanceModelReport`, `PositivityReport`, `WeightReport`, `InfluenceReport`, `truncation_curve()` (bare DataFrame), `LongitudinalDiagnostics`, `LongitudinalNuisanceDiagnostics`, `LongitudinalScoreDiagnostics` | most have a title, tables and a verdict line; the overlap table has 12 columns and a 300-character footnote; `InfluenceReport`, `truncation_curve()` and the three longitudinal diagnostics have no summary; `repr(AssessmentReport)` dumps nested dataclasses | inconsistent verdict wording (`VERDICT:`, `PASS:`, `Validation: PASS`); unexplained columns (`cal_slope`, `reg_slope`, `Kish / target`) |
+| E. refutations | `RefutationResult`, `RefutationTest`, the reading texts (`validation/_readings.py`) | a table with `rung` and `ok` columns, then one long paragraph per test, then `VERDICT: none` | library words (`rung L0`, `ok -`, scatter ratio rho); lines of 250+ characters |
+| F. sensitivity | `SensitivityBounds`, `BenchmarkResult`, `robustness_value()` (dict), `elements()` (`SensitivityElements`, no summary), `contour()` (DataFrame), `EValue`, `MarginalSensitivityBounds`, `tipping_gamma()` (bare `float \| None`, `sensitivity/missingness.py:917`), `missingness()`/`missingness_tilt()` (DataFrame, `:432`), `SimulatedConfoundingResult` | some summaries, some bare dicts, floats and frames; `MarginalSensitivityBounds` prints `breakdown gamma (bounds): None`; symbols (`cf_y`, `nu^2`, Riesz representer) in the main text | no common layout; the question each analysis answers is never stated |
+| G. simulation and tooling | `StudyResult`, `EstimandSummary` (`validation/simulation.py`), `PhaseProfile` | summary exists | follow the shared layout |
 
-Out of scope: exception and refusal messages (RM37, RM42a own their wording and codes), the
-`warnings` text itself beyond recording it on the result (X88 (L) owns the current wording pass),
-and plotting.
+Out of scope: exception and refusal messages (RM37 and RM42a own them), the wording of warning
+messages beyond recording them (X88 (L) owns the current pass), and plotting.
+
+### 3.1 Per-object decision
+
+"Summary" means `summary()` returns the shared summary and the class gets the one-line repr and
+the notebook HTML. "Repr" means one-line repr and notebook HTML only (a component reached through
+a parent whose summary shows it). "Object" means the bare return becomes a small result object
+that keeps the old access (mapping keys, `float()`, or frame methods the docs use) and adds
+`summary()` and `to_frame()`. "Fold" means the parallel text API is removed and its callers read
+the summary.
+
+| decision | objects |
+| --- | --- |
+| Summary | `CausalStudy`, `IdentifiedEffect`, `TMLEResult`, `TMLEResultSet`, `ParameterEstimate`, `CVTargeting`, `CTMLESelection`, `VariableImportanceResult`, `LongitudinalResult`, `StructuralNestedMeanResult`, `StructuralModelCheck`, `GFormulaReport`, `HazardBounds`, `SupportReport`, `PolicySupport`, `IncrementalSupport`, every group D report, `RefutationResult`, every group F result, `StudyResult`, `PhaseProfile`, `StudyProtocol`, `Replayability` |
+| Repr | `MethodAvailability`, `CTMLEDerivativeFit`, `CTMLEOutcomeAdaptiveFit`, `AdaptiveIPTWFit`, `ReducedFit`, `SuperLearnerDiagnostics`, `MSMRegimenFit`, `StructuralDiagnostics`, `RegimeSupport`, `NuisanceModelReport`, `AssessmentItem`, `AssessmentCapability`, `RefutationTest`, `BootstrapSummary`, `EstimandSummary`, `CausalData`, `LongitudinalData`, `SplitPlan`, `CrossFitPlan`, `Provenance`, the two facades (repr lists the operations available on this fit) |
+| Object | `available_methods()` (tuple subclass `MethodAvailabilities`, so iteration and indexing keep working), `robustness_value()` (mapping access to `rv`, `rva`, `max_bias`), `contour()`, `truncation_curve()`, `missingness_tilt()` (each a `Frame`-holding object with `to_frame()`; T6 updates the doc cells that call frame methods on them), `tipping_gamma()` (object with `value`, `float()`, and a summary saying what the value means and when it is `None`), `repeat_spread()` (mapping access) |
+| Unchanged return | `ratio()`, `contrast()`, `rmst()`, `rmtl()` keep returning `ParameterEstimate` (which gains `summary()`); `curve()`, `incidence_total()`, `influence_frame()`, `coefficients()`, `bootstrap_band()` keep returning frames (their parent summary shows them at `detail="full"`) |
+| Fold | `IdentifiedEffect.summary_lines()`, `CTMLESelection.describe()`, `GFormulaReport.describe()`, `TMLEConfig.describe()`, `LongitudinalConfig.describe()`, `StructuralConfig.describe()` (folded into the owning summary's sections; `CalibrationScope.describe()` and the `Provenance.describe()` lines stay as internal builders) |
+| Rename | `BootstrapResult.summary(name, alpha, ...)` becomes `BootstrapResult.interval(...)`, since it computes a `BootstrapSummary`; `BootstrapResult` gains a printing `summary()` |
+
+A seam thread that finds an object this table misses (new since b276350, or overlooked) decides it
+under the same rules in its design note.
 
 ## 4. Today's output, for reference
 
@@ -94,7 +117,7 @@ facts after it, indented, with different column names.
 
 ## 5. Target output
 
-The same quickstart fit, default detail (section 7, decision D2):
+The same quickstart fit, default detail (decision D2):
 
 ```text
                          Effect estimate (TMLE)
@@ -102,41 +125,52 @@ The same quickstart fit, default detail (section 7, decision D2):
 Question:      average effect of A    Rows:                         2,000
                (1 compared with 0)    Treated share:                0.507
 Outcome:       Y (continuous)         Out-of-fold predictions:         no
-Adjusted for:  W1, W2, W3, W4         Support label:            supported
-Method:        targeted maximum       Date:                   23 Oct 2026
-               likelihood (TMLE)      cleverly:                     0.1.6
+Adjusted for:  W1, W2, W3, W4         Date:                   23 Oct 2026
+Method:        targeted maximum       cleverly:                     0.1.6
+               likelihood (TMLE)
 ==========================================================================
-          estimate   std. error         95% CI        p-value
+           estimate   std. error           95% CI    p-value
 --------------------------------------------------------------------------
-ate          1.513       0.0461   [1.422, 1.603]       <0.0001
+ate           1.513        0.046   [1.422, 1.603]    <0.0001
 ==========================================================================
-Notes:
-[1] The outcome and treatment models were fitted and evaluated on the same
-    rows. With flexible learners this can make the interval too narrow; pass
-    cross_fit=True for out-of-fold predictions.
-[2] The estimate is causal only if W1, W2, W3, W4 include every common cause
-    of A and Y. result.sensitivity shows how strong a missing one would need
-    to be to change the answer.
 ```
 
-`summary(detail="full")` adds sections after the notes, each a two-column block or a bullet
-list: Assumptions (one per line), Settings (outcome scaling, weight caps, fluctuation, learners),
-Study description (the protocol fields or its fingerprint), and Record (data and fold hashes,
-timestamp). Nothing that prints today is lost; it moves to the full detail.
+No note prints here, because no note's condition holds: the fit is supported, every estimate
+supplies inference, no cleverly warning was raised, and no cap on extreme weights moved a unit.
+Examples of conditional notes (T0 and the seam threads fix the final wording and triggers):
 
-The exact header labels and note wording are set per seam by the implementing thread under the
-rules in section 6, and checked by the reviews in section 9. The mock-up fixes the layout.
+- `experimental` (an estimate is experimental): "No validation study covers this kind of fit, so
+  `cleverly` marks ate experimental. The numbers are computed the same way; treat the interval with
+  more caution." The row keeps its per-row mark (section 6.3).
+- `in_sample_flexible` (cross-fitting off and a learner outside the parametric set that T0
+  defines from the existing learner classification): "The outcome and treatment models were
+  fitted and evaluated on the same rows. With flexible learners this can make the interval too
+  narrow; pass cross_fit=True for out-of-fold predictions." It does not fire on the quickstart's
+  linear and logistic regressions.
+- `weights_capped` (the cap on extreme weights clipped at least one unit), `no_inference` (a
+  status that withholds or replaces the interval; wording from `STATUS_RECORDS`), and one note per
+  recorded fit-time warning.
+
+The unmeasured-confounding assumption is not a note: it holds for every fit, so it prints in the
+Assumptions section at `detail="full"`, one assumption per line, with a pointer to
+`result.sensitivity` only when that fit's capability table reports an available sensitivity
+operation.
+
+`summary(detail="full")` adds sections after the notes: Assumptions, Settings (outcome scaling,
+weight caps, fluctuation, learners), Study description (the protocol fields, or its fingerprint),
+and Record (data and fold hashes, timestamp). Nothing that prints today is lost; it moves to the
+full detail.
 
 ## 6. The shared layer: `cleverly._summary` (thread T0)
 
-A new private module, public through the returned objects only.
+A new private module. Users meet it through the returned objects only.
 
-### Objects
+### 6.1 Objects
 
 ```python
 @dataclass(frozen=True)
 class Note:
-    code: str          # stable id, e.g. "in_sample_nuisances"; tests and users match on it
+    code: str          # stable id from the vocabulary (6.4); tests and programs match on it
     text: str          # plain-language sentence(s); no markup
     kind: Literal["warning", "note"]   # warning: changes how to read a number
 
@@ -146,202 +180,248 @@ class SummaryTable:
     rows: tuple[tuple[Cell, ...], ...]  # Cell holds the raw value and its display string
     title: str | None = None
     index: str | None = None            # name of the first (row label) column
-    def to_frame(self) -> Any: ...      # raw values, caller's backend (pandas when installed)
+    def to_frame(self) -> Any: ...      # raw values; pandas when installed, else a dict of lists
 
-@dataclass(frozen=True)
-class Summary:
+class Summary(str):
+    """The printed summary. Its str value is as_text() at the default width."""
     title: str
     header: tuple[tuple[str, str], ...]          # (label, value) facts, rendered in two columns
     tables: tuple[SummaryTable, ...]
-    notes: tuple[Note, ...] = ()
-    reading: str | None = None                   # one verdict sentence, for checks only
-    sections: tuple[SummarySection, ...] = ()    # detail="full" extras
+    notes: tuple[Note, ...]
+    reading: str | None                          # one verdict sentence, for checks only
+    sections: tuple[SummarySection, ...]         # detail="full" extras
     def as_text(self, width: int = 78) -> str: ...
     def as_html(self) -> str: ...
-    def __str__(self) -> str: ...                # as_text()
     def _repr_html_(self) -> str: ...            # as_html()
-    def __repr__(self) -> str: ...               # one line: <Summary: title, k tables, m notes>
-    def __contains__(self, text: str) -> bool    # substring of as_text(), so `"x" in summary` reads naturally in tests
 ```
 
-Decision D1 (Eric's card) fixes the return type. If Eric picks "keep a plain string", `summary()`
-returns `as_text()` and each result gains `_repr_html_` from the same `Summary`; the module is
-unchanged.
+`Summary` subclasses `str` (review finding 15): `print(result.summary())`, `in`, `re.search`,
+`.splitlines()` and `==` on text keep working, so the 486 test calls change only where the text
+changes, and a user who wants a string has one. Under decision D1's alternative ("keep a plain
+string") the same class serves, minus `_repr_html_` on the summary itself. In docs the object is
+called "the summary"; the class name stays private to avoid a clash with `BootstrapSummary` and
+`EstimandSummary`.
 
-### Rendering rules (T0 implements, one place)
+### 6.2 Rendering rules
 
 - Width 78 by default (statsmodels' width). Header facts and notes wrap to the width with
-  `textwrap`; a value that is too long wraps inside its column. Tables never wrap; a table wider
-  than the width widens the rules to the table's width.
-- Numbers: one formatter, `format_number(value, kind)`, kinds `estimate` (4 significant figures),
-  `std_error` (3 significant figures), `p_value` (`format_pvalue`: 4 decimals, floor `<0.0001`),
-  `count` (thousands separator), `share` (3 decimals), `ratio`. Numeric cells right-aligned,
-  labels left-aligned. Every cell keeps its raw value for `to_frame()`.
-- Intervals print as `[lower, upper]` with the estimate's figures; the column label names the
-  level (`95% CI`, or `90% CI` when `alpha=0.1`).
-- A withheld value prints `-` and the summary adds the note that says why (the existing
-  `inference_status` text, reworded under section 6.4).
-- Rules: `=` above and below the header and around the parameter table, `-` under column labels,
-  as statsmodels.
-- HTML: one `<table>` per block, `html.escape` on every string, no CSS beyond `text-align` and a
-  class name (`cleverly-summary`), so it reads in light and dark notebook themes. Notes are an
-  `<ol>`.
-- `utils/text.py` keeps its helpers (`format_table` and the residue formatters); T0 moves the
-  table drawing into `_summary` and leaves thin wrappers only where a caller still needs them,
-  then deletes the wrappers when the last seam thread migrates (T6 checks).
+  `textwrap`; a long value wraps inside its column. Tables never wrap; a wider table widens the
+  rules to the table's width.
+- Numbers: fixed decimals per column, as statsmodels. For an estimates table the decimals of the
+  estimate, the interval and the spread come from the spread's magnitude (enough decimals to show
+  two significant figures of the smallest spread in the table, within 2 to 6 decimals), so an
+  estimate and its interval always share decimals. P-values use `format_pvalue` (4 decimals,
+  floor `<0.0001`). Counts get a thousands separator. Diagnostic residue keeps the existing
+  `format_negligible`/`format_within` rules pinned by `tests/unit/test_diagnostic_summary_stability.py`.
+  Every cell keeps its raw value for `to_frame()`.
+- Spread columns take their names from `spread_name` and `spread_columns()`, mapped to plain words
+  by one table in `_summary.vocabulary` (`std_err` to "std. error", `bootstrap_sd` to "bootstrap
+  SD (diagnostic)", the plug-in interval to "plug-in range (diagnostic)", and so on). A table that
+  mixes inferential and non-inferential estimates keeps the star rule of
+  `docs/architecture-invariants.md` (inference status section): the non-inferential rows are
+  starred, their spread prints under the diagnostic label, and a `no_inference` note gives the
+  status text from `STATUS_RECORDS`. T0 amends that invariant's paragraph to name `_summary` as
+  the single place that applies it.
+- The interval column label names its level from the estimate (`95% CI`, `90% CI`). `summary()`
+  takes no `alpha=` in this row.
+- Rules: `=` above and below the header and around the parameter table, `-` under column labels.
+- HTML: one `<table>` per block, `html.escape` on every string (labels, user column names,
+  estimand names, notes), no CSS beyond `text-align` and the class `cleverly-summary`, so it reads
+  in light and dark notebook themes. Notes are an `<ol>`.
+- `_repr_html_` renders a summary built from fields the result already holds. It computes no new
+  diagnostic and raises no warning (the current `TMLEResult.summary()` calls `score_verdict`,
+  `estimators/base.py:1808`; T0 caches that verdict at fit time or reads the stored check).
+- `utils/text.py` keeps the residue formatters; T0 moves table drawing into `_summary`, and T6
+  deletes `format_table` once nothing calls it.
 
-### Note rules
+### 6.3 Support labels
 
-- A note appears only when its condition holds for this fit (statsmodels' rule). No standing
-  caveat prints on every summary.
-- Each note is in plain words under the replacement table in `writing-for-readers.md` ("outcome
-  model", "treatment model", "out-of-fold predictions", "a cap on extreme weights"). It names the
-  API argument that changes the situation when one exists.
-- No roadmap or registry ids (`X20`, `F19`, `RM42`, `G39`, `T18`), no `" -- "`, no em dash, no
-  repeated caveat within one summary.
-- Every statistical claim in a note is checked against code, tests or a source by the Opus
-  statistical-claim review of the thread that writes it (section 9). A note never claims more than
-  the result's own fields support.
-- Notes are data: `summary.notes` and a `notes()` method on each result return the same tuple, so a
-  program can test `"in_sample_nuisances" in {n.code for n in result.notes()}`.
+The support-label contract stays (`docs/user-guide/results-assessment.md`, "support" section;
+`tests/unit/test_support_label.py::TestAGoldenCopy`): a supported estimate is unmarked, an
+experimental one carries its mark in its row and in `repr(estimate)`, and its explanation prints
+as an `experimental` note. No header fact states the label, because one fact is wrong for a
+result that mixes supported and experimental estimates. T0 restates the golden witness on the
+structured summary (same numbers; no label cell or note on a supported fit; label cell and note on
+an experimental one). It does not regenerate the golden file to fit new text. The user-guide table
+changes in the same PR.
 
-### Fit-time warnings
+### 6.4 Shared vocabulary
 
-The estimators raise `PositivityWarning`, `ConvergenceWarning`, `WeightingWarning`,
-`SparseInfluenceWarning` and others through `warnings.warn`. T0 adds a small recorder: the fit
-entry points (`IdentifiedEffect.estimate`, `CausalStudy.estimate`, the estimator `.fit()`s) record
-each cleverly warning class and message issued during the fit on the result, deduplicated by
-(class, message). The warnings still go through `warnings.warn` unchanged. Each result's summary
-shows the recorded ones as `warning` notes. T0 implements the recorder and wires it for
-`TMLEResult`; T2 wires it for the longitudinal results. The recorder must not swallow, filter or
-reorder the user's own warning filters (`warnings.catch_warnings(record=True)` is not usable for
-this, because it hides the warnings from the user; use a `showwarning`-preserving wrapper or record
-at the cleverly call sites; T0 chooses and tests both "user still sees it" and "result records it").
+`_summary.vocabulary` holds every shared string as constants: header labels ("Question",
+"Outcome", "Adjusted for", "Method", "Rows", "Out-of-fold predictions", "Date", "cleverly", and
+the longitudinal and sensitivity additions T0 can foresee), the spread-label map (6.2), the note
+codes with their kinds, and the evidence words for checks (6.6). Seam threads use these constants
+and add new ones only through a PR that changes `vocabulary` and its test, which the next thread
+takes from main. This keeps parallel threads from inventing two words for one thing (AGENT-BRIEF,
+"Parallel agents").
 
-### One-line repr (decision D3)
+### 6.5 Fit-time warnings
+
+cleverly raises 45 `warnings.warn` calls in 22 files, some as its own classes (`PositivityWarning`,
+`ConvergenceWarning`, `WeightingWarning`, `SparseInfluenceWarning`, `MonteCarloWarning`,
+`ParameterSpaceWarning`) and some as plain `UserWarning`. A `showwarning` wrapper cannot record
+them reliably (filters and the once-per-location registry hide repeats, it is process-global, and
+warnings raised in joblib workers never reach it). T0 instead:
+
+1. Adds `cleverly._warnings.warn(message, category, *, stacklevel)`. It appends
+   `(category, message)` to the recorder in a `ContextVar` when one is active, then calls
+   `warnings.warn` with the stack level adjusted so the location users see is unchanged. It reuses
+   `_caller_outside_package()` (`inference/sparse.py:422`) where that site uses it today.
+2. Converts every `warnings.warn` in `src/cleverly` to the helper, and converts the plain
+   `UserWarning` sites to the matching cleverly class only where one exists already (no new
+   classes in this row). All 45 sites count; a site whose warning is not about the fit (an import
+   or configuration warning) is marked `record=False`.
+3. Activates the recorder in the fit entry points (`IdentifiedEffect.estimate`,
+   `CausalStudy.estimate`, each estimator's `fit`) and stores the deduplicated records on the
+   result.
+4. In `utils/parallel.py:map_parallel`, runs each task under its own recorder and returns the
+   records with the result, and the parent merges them in task order, so `n_jobs=1` and `n_jobs=2`
+   record the same set.
+
+Tests (T0): the same fit twice under default filters records the same notes; `n_jobs=1` and
+`n_jobs=2` record the same notes; under `simplefilter("ignore")` the result still records and the
+user sees nothing; under `simplefilter("error")` the fit raises as today; the warning's reported
+file and line are unchanged; a deliberate-mutation control that drops the recorder call fails the
+"records" test.
+
+### 6.6 Checks and refutations vocabulary (used by T3)
+
+One mapping from rung to plain evidence words, for the column that replaces `rung` and `ok`:
+L0 "description only, no pass or fail", L1 "compared with a stated reference, accuracy not
+measured", L2 "pass or fail from an exact reference or a simulation study of this kind of fit",
+L3 "as L2, with an external package's result beside it". The reading sentence of a test is worded
+per rung from the same mapping (`validation/refute.py:12-14`).
+
+### 6.7 One-line repr (decision D3)
 
 `short_repr(obj, **facts)` renders `ClassName(key=value, ...)` within 100 characters, for example
-`TMLEResult(ate=1.513, 95% CI [1.422, 1.603], n=2000, method=TMLE)`. Every result and report class
-in section 3 uses it for `__repr__` and uses `Summary._repr_html_` for notebooks. Dataclasses that
-are configuration (methods, specs) keep their generated repr.
+`TMLEResult(ate=1.513, 95% CI [1.422, 1.603], n=2000, method=TMLE)`. Every class marked Summary or
+Repr in 3.1 uses it. Configuration dataclasses (methods, specs, grids, learner settings) keep their
+generated repr, because `_assessment_cache.py:86` keys operation arguments by `repr(value)`; T0
+adds a test that two different argument objects of every type the cache sees produce different
+keys.
 
-### Detail levels (decision D2)
+### 6.8 Detail levels (decision D2)
 
-`summary(detail="short" | "full")`, default `"short"`. The existing `protocol="full" |
-"fingerprint"` argument on `TMLEResult`, `LongitudinalResult`, `CausalResult` and
-`IdentifiedEffect` folds into the full detail: `detail="full"` prints the protocol fields, and the
-short detail prints the support label and, when a protocol is attached, one line naming its
-fingerprint. The keyword `protocol=` is removed (alpha: no compatibility), with its callers,
-tests and notebooks updated in the same PR.
+`summary(detail="short" | "full")`, default `"short"`. The `protocol="full" | "fingerprint"`
+argument on `TMLEResult`, `LongitudinalResult`, `CausalResult` and `IdentifiedEffect` is removed in
+T0, in one PR for all four so the Protocol stays consistent, with its 25 call sites in src, tests
+and docs: `detail="full"` prints the protocol fields, and the short detail prints one line naming
+the study description's fingerprint when a protocol is attached.
 
-## 7. Decisions for Eric (cards posted 2026-10-23 23:47Z)
+## 7. Decisions
+
+### 7.1 For Eric (cards posted 2026-10-23 23:47Z)
 
 | id | question | recommended | plan follows |
 | --- | --- | --- | --- |
-| D1 | What should `summary()` return? | a `Summary` object with text and HTML | recommended until Eric answers |
+| D1 | What should `summary()` return? | a summary object with text and HTML | recommended until Eric answers |
 | D2 | How much should `summary()` print by default? | short default, `detail="full"` on request | recommended until Eric answers |
 | D3 | What should typing a result's name show? | notebook: HTML summary; console: one line | recommended until Eric answers |
 
-Decisions the plan takes without a card, because one option is clearly better on the merits or
-the project rules settle it:
+### 7.2 Taken in the plan
 
-- Plain column labels, not `coef`/`P>|z|` (the reader rule in `writing-for-readers.md`).
-- No `z` column. The p-value already carries it, and `z` is one more symbol for a reader who knows
-  p-values. The `to_frame()` data keeps every field it has today; T1 adds `z` there only if it is
-  missing and cheap.
-- `to_frame()` keeps today's column names. It is the data interface, and its consumers are
-  programs; renaming it would churn about 120 tests for no reader gain. (The `Summary` tables'
-  own `to_frame()` uses the printed labels.)
-- No LaTeX output in this row. `as_latex()` can follow later inside `_summary` without touching
-  any seam.
+- Plain column labels, not `coef`/`P>|z|` (`writing-for-readers.md`).
+- No `z` column in the printed table; the p-value carries it. `to_frame()` keeps every field it
+  has today.
+- `to_frame()` keeps today's column names. It is the data interface for programs.
+- No LaTeX output in this row; `as_latex()` can follow inside `_summary` alone.
+- Reviews are Opus medium. AGENT-BRIEF's merge rule names an Opus high implementation review, but
+  Eric's project instructions, which are newer and govern, assign implementation reviews to Opus
+  medium and forbid Opus high (review finding 13).
 
 ## 8. Threads
 
 All threads start from main after the X88 (L) library-wording PR (branch
 `claude/project-thread-2awiof`, expected to merge 2026-10-24 01:00 to 02:00Z) and build on its
-wording. T0 merges first; T1 to T5 then run in parallel; T6 runs last.
+wording. T0 merges first; T1 to T5 then run in parallel; T6 runs last, after T1 to T5 merge.
 
-| thread | model | scope | files (main) |
+### 8.1 Ownership
+
+| thread | model | scope | files it owns |
 | --- | --- | --- | --- |
-| T0 foundation and pilot | Opus medium | `cleverly._summary` (section 6), the warning recorder, `short_repr`, the contract test (below), the pilot migration of `TMLEResult.summary()` and `__repr__`, `docs/architecture-invariants.md` entry "Printed summaries", a contributor section in `docs/development/contributing.md` ("Write a summary") | new `src/cleverly/_summary.py`, `utils/text.py`, `estimators/base.py` (TMLEResult only), `tests/unit/test_summary_contract.py` |
-| T1 point estimates (rest of group B) | Opus medium | `TMLEResultSet`, `ParameterEstimate.__repr__`, `CVTargeting`, C-TMLE selection and fits, `BootstrapResult`, `ratio`/`contrast`/`coefficients` views (return a small result object with `summary()` and `to_frame()`), `VariableImportanceResult`; method-specific header facts and notes for C-TMLE, DR-TMLE, adaptive IPTW, IPSI, g-computation, IPW and parametric g-formula | `estimators/base.py` (not TMLEResult's summary), `estimators/ctmle.py`, `drtmle.py`, `iptw.py`, `inference/bootstrap.py`, `inference/results.py`, `inference/influence.py`, `variable_importance.py` |
-| T2 longitudinal (group C) | Opus medium | `LongitudinalResult` into the group B layout, `StructuralNestedMeanResult` and `StructuralModelCheck`, `GFormulaReport`, `HazardBounds`, `LearnedRuleValue` results, `SupportReport`/`PolicySupport`/`IncrementalSupport`, `curve()`/`rmst()`/`rmtl()` views, warning recorder wiring | `longitudinal/estimator.py`, `structural.py`, `gformula.py`, `hazard.py`, `interventions/support.py`, `policy.py`, `incremental.py`, `study.py` (LearnedRuleValue output only) |
-| T3 checks and refutations (groups D, E) | Opus medium | assessment, validation and diagnostic reports, score, correction, nuisance, positivity, weight and influence reports, `truncation_curve()` as an object, the three longitudinal diagnostics, `RefutationResult`; one verdict vocabulary across all of them (`reading` field: "passes", "fails", or "no pass or fail: no simulation study covers this kind of fit"); the `rung` and `ok` columns become a plain "backed by a simulation study" column | `assessment.py` (report classes), `validation/*.py`, `sensitivity/positivity.py`, `data/weighting.py`, `inference/sparse.py` |
-| T4 sensitivity (group F) | Opus medium | every `result.sensitivity.*` return gets a `Summary`: the header states the question the analysis answers ("How strong would a missing confounder need to be to change the answer?"), the table gives the numbers, the notes give the assumptions in plain words; `robustness_value()` and `contour()` return small result objects (with `to_frame()` and mapping access to their current keys where a program reads them); `elements()` gets a summary; symbols move to `detail="full"` | `sensitivity/*.py` (not positivity), `assessment.py` facade return annotations only |
-| T5 setup and tooling (groups A, G) | Sonnet medium | `CausalStudy` repr and a `summary()` (data rows, columns by role, design), `IdentifiedEffect.summary()` and repr, `available_methods()` returning a `MethodAvailabilityTable` with a summary, `StudyProtocol`/`Provenance`/`SplitPlan` summaries or reprs, `CausalData`/`LongitudinalData` repr, `StudyResult`, `PhaseProfile` | `study.py` (not LearnedRuleValue), `protocol.py`, `provenance.py`, `learners/crossfit.py`, `data/causal_data.py`, `longitudinal/data.py`, `validation/simulation.py`, `utils/phases.py` |
-| T6 docs and notebooks | Sonnet medium, Opus medium accuracy review | re-execute every notebook and doc page whose printed output changed; `docs/user-guide/results-assessment.md` gets a "Reading a summary" section; README quickstart output; where a notebook hand-builds a print that the library summary now gives with the same plain labels, replace it with the summary call and run the X88 reader review on that page; delete leftover `utils/text.py` wrappers | `docs/`, `README.md`, notebooks |
+| T0 foundation and pilot | Opus medium | `_summary` (6.1 to 6.4, 6.7, 6.8), `_warnings` and the conversion of all 45 warning sites with recorder wiring in every fit entry point and `map_parallel` (6.5), `protocol=` removal in all four signatures, the contract test framework (8.2), the `TMLEResult` summary and repr including the hook `_summary_facts()` that method classes override, the support-label witness restatement and the user-guide support table, the invariant amendment, a contributor section "Write a summary" in `docs/development/contributing.md` | new `src/cleverly/_summary.py`, `src/cleverly/_warnings.py`, `utils/text.py`, `utils/parallel.py`; in `estimators/base.py` the `TMLEResult` output methods; the warning call sites and fit entry points wherever they sit (one-line edits only); the `summary` signatures in `study.py` and `longitudinal/estimator.py`; `tests/unit/test_summary_contract.py`, `tests/unit/summary_fixtures/__init__.py` and `.../point_tmle.py` |
+| T1 point estimates (group B) | Opus medium | the rest of group B per 3.1: method-specific `_summary_facts()` and notes for C-TMLE, DR-TMLE, adaptive IPTW, IPSI, g-computation, IPW and parametric g-formula; `TMLEResultSet`; `ParameterEstimate.summary()` and repr; `BootstrapResult` rename and summary; `repeat_spread()`; `VariableImportanceResult`; `SuperLearnerDiagnostics`; the roadmap ids in `_support_rows.py` user text (moved into code comments, wording kept) | `estimators/*.py` except `TMLEResult` output, `inference/bootstrap.py`, `inference/results.py`, `inference/influence.py`, `variable_importance.py`, `learners/super_learner.py`, `_support_rows.py` (user-facing text only), `summary_fixtures/point_methods.py` |
+| T2 longitudinal (group C) | Opus medium | group C per 3.1, in the group B layout | `longitudinal/*.py` (except `data.py`), `interventions/support.py`, `policy.py`, `incremental.py`, `learned.py`, `study.py` (`LearnedRuleValue` output only), `summary_fixtures/longitudinal.py` |
+| T3 checks and refutations (D, E) | Opus medium | group D and E per 3.1, one verdict vocabulary (6.6), `truncation_curve()` object, facade and capability reprs | `assessment.py` (report classes, items, capabilities, facades, `Replayability`), `validation/*.py` except `simulation.py`, `sensitivity/positivity.py`, `data/weighting.py`, `inference/sparse.py`, `summary_fixtures/checks.py` |
+| T4 sensitivity (F) | Opus medium | group F per 3.1: each summary states the question the analysis answers, the table gives the numbers, the notes give the assumptions in plain words; symbols at `detail="full"` | `sensitivity/*.py` except `positivity.py`; in `assessment.py` only the facade methods' return annotations; `summary_fixtures/sensitivity.py` |
+| T5 setup and tooling (A, G) | Opus medium (identification wording and simulation verdicts are statistical-claim judgment) | group A and G per 3.1: `CausalStudy` summary (rows, columns by role, design), `IdentifiedEffect` summary in plain words (the question, the conditions, which the data can check), `available_methods()` object, protocol and provenance summaries, data and plan reprs, `StudyResult`, `PhaseProfile` | `study.py` (except `LearnedRuleValue` output and the T0 signature change), `methods.py` (`MethodAvailability`), `protocol.py`, `provenance.py`, `learners/crossfit.py`, `data/causal_data.py`, `longitudinal/data.py`, `validation/simulation.py`, `utils/phases.py`, `summary_fixtures/setup.py` |
+| T6 docs and notebooks | Sonnet medium, Opus medium accuracy review | re-execute every notebook and doc page whose printed output changed; `docs/user-guide/results-assessment.md` gets a "Reading a summary" section; README quickstart output; where a notebook hand-builds a print that the library summary now gives with the same plain labels, replace it with the summary call and run the X88 reader review on that page; remove `format_table`; add the coverage check (8.2 item 8) | `docs/`, `README.md`, notebooks, `utils/text.py` |
 
-T3 and T4 both touch `assessment.py`: T3 owns the report classes, T4 changes only facade return
-annotations. Whichever merges second rebases. T1 and T2 share nothing but `_summary`. A thread that
-needs a new feature in `_summary` adds it in its own PR with a test; a second thread needing the
-same feature takes it from main (serialize, per the parallel-agents rule).
+T3 and T4 meet in `assessment.py` only at facade annotations; whichever merges second rebases. A
+thread that needs a new `_summary` feature or vocabulary entry adds it in its own PR with a test,
+and the others take it from main.
 
-Each seam thread (T1 to T5):
+### 8.2 The contract test
 
-1. Lists every object in its row of the section 3 table and checks the list against the code (new
-   objects since b276350 join the scope).
-2. Writes a short design note on its plans branch (header facts per object, table columns, every
-   note with its trigger condition and plain wording), gets an Opus medium review on the branch,
-   and fixes the findings.
-3. Implements, registers each object in the contract test's fixture registry, updates every
-   test that asserts on its old strings (assert on `Note.code`, table cells and header values
-   rather than whole lines where possible), and runs the checks in CLAUDE.md.
-4. Gets the Opus medium implementation review (statistical claims in notes included), fixes the
-   findings, opens its PR once ready to merge, and admin-merges on green.
+`tests/unit/test_summary_contract.py` discovers fixtures from the modules in
+`tests/unit/summary_fixtures/`, one module per thread, so parallel PRs do not edit one file. Each
+fixture builds its object on compact data with explicit learners (fast tier). Every estimates
+table fixture has at least two rows with distinct values. For every fixture:
 
-T1 to T5 do not re-execute notebooks (their code cells are unchanged, so the notebook gate passes);
-T6 re-executes all of them once at the end, after the last seam merges.
-
-### The contract test (T0, extended by each seam thread)
-
-`tests/unit/test_summary_contract.py` holds a registry of fixtures, one per object in section 3,
-each built on compact data with explicit learners (fast tier). For every entry it checks:
-
-1. `summary()` returns a `Summary` (or a string, under D1's alternative) with a non-empty title,
-   at least one table, and `as_text()` lines no wider than the width outside tables.
-2. Fidelity: every number in the estimates table equals the object's own attribute at display
-   precision (the test parses the cell's raw value; it does not reformat). A deliberate-mutation
-   control swaps two rows' values and must fail this check.
-3. `as_html()` parses with `html.parser`, and a string field containing `<script>` comes out
-   escaped.
-4. No `" -- "`, em dash, or roadmap or registry id (regex `\b(X|F|RM|G|T|S)\d+[a-z]?\b` outside
-   the record section) in `as_text()` at either detail level.
+1. `summary()` returns the summary with a non-empty title and at least one table, and every
+   `as_text()` line outside tables fits the width.
+2. Fidelity: the test parses each displayed number from the display string and compares it with
+   the value read independently through the object's `to_frame()` (or the documented attribute),
+   within half a unit of the displayed last place, matching rows by estimand name. Two
+   deliberate-mutation controls must fail it: a renderer that swaps two rows' values, and one that
+   swaps the estimate and spread columns.
+3. HTML: `as_html()` parses with `html.parser`; a fixture whose covariate and estimand names
+   contain `<script>` shows them escaped in the HTML and verbatim in the text.
+4. House style on cleverly-authored strings only (title, labels, note texts, reading, section
+   headings, with user-supplied names replaced by a placeholder before the check): no `" -- "`, no
+   em dash, no roadmap, registry or rung id (pattern covering `X`, `F`, `RM`, `G`, `T`, `S`, `B`
+   and `L` followed by digits, and `BP`). A fixture with a user covariate named `X1` passes.
 5. `repr()` is one line of at most 100 characters.
-6. Each `Note.code` is unique within the summary, and each note's text appears once.
+6. Each `Note.code` is unique within a summary and comes from the vocabulary; each note text
+   appears once.
 7. `detail="full"` contains every header fact of `detail="short"`.
+8. (T6) Coverage: every class in `cleverly.__all__` and every public class in `src/cleverly`
+   that defines `to_frame` or `to_dict` or is marked Summary or Repr in 3.1 has a fixture; every
+   `Note` code in the vocabulary is produced by at least one fixture, so a note's text is checked
+   by items 4 and 6.
 
-T0 seeds the registry with `TMLEResult`; each seam thread adds its objects. T6 adds a check that
-the registry covers every public class in section 3 that has a `summary()` (an AST scan like the
-one used for this inventory), so a new result class without a summary fails the fast suite.
+Rewritten tests: a test that asserted a whole line now asserts the same fact on the structured
+summary (`Note.code`, a table cell, a header value). Each negative assertion (`"x" not in s`) is
+paired with a positive witness in the same test that would fail if the summary lost the section
+the negative looks in. Validation tests are never weakened.
+
+### 8.3 Each seam thread (T1 to T5)
+
+1. Checks its rows of 3 and 3.1 against the code; new objects join under the same rules.
+2. Writes a short design note on its plans branch: header facts per object, table columns, every
+   note with its trigger condition and plain wording, and any return-type change with the docs
+   cells it breaks. Gets an Opus medium review on the branch and fixes the findings.
+3. Implements, adds its fixtures, updates the tests that assert its old strings, and runs the
+   CLAUDE.md checks. A thread that changes a return type greps `docs/` and runs
+   `pytest -q tests/unit/test_documentation_runtime.py -k <stem> -m slow` for each notebook that
+   calls it, and fixes the doc code in the same PR. Otherwise it leaves notebook outputs to T6.
+4. Gets the Opus medium implementation review (every note read for statistical accuracy), fixes
+   the findings, opens its PR when ready to merge, and admin-merges on green.
 
 ## 9. Reviews and gates
 
-- This plan: Opus medium review on the plans branch before the plans PR.
-- Each seam thread: design note review and implementation review, both Opus medium. The
-  implementation review reads every note for statistical accuracy (CLAUDE.md "Keep every
-  statistical claim accurate"; `writing-for-readers.md` R7).
-- No study runs or reruns. No threshold, seed, study artifact, or verdict changes: summaries
-  display existing fields only. Any change that moves a registered study's result is out of scope
-  and is a defect in the thread that made it.
-- Validation tests are never weakened to fit a new layout. A test that asserted a whole line is
-  rewritten to assert the same fact on the structured object (`Note.code`, a table cell, a header
-  value), not deleted.
-- Fast suite, ruff, mypy, `python -m tests.prose` (for doc changes), `nox -s docs` before each
+- This plan: Opus medium review on the plans branch (done, X89-plan-review.md), then the plans PR.
+- No study runs or reruns. No threshold, seed, study artifact, or verdict changes. Any change that
+  moves a registered study's result is a defect in the thread that made it.
+- Fast suite, ruff, mypy, `python -m tests.prose` for doc changes, `nox -s docs` before each
   handoff, per CLAUDE.md.
 
 ## 10. Risks
 
 | risk | handling |
 | --- | --- |
-| 512 `summary()` calls across 125 test files assert old strings | each seam thread rewrites its own; assertions move to structured fields where possible |
-| a note simplifies a statistical condition into something false | Opus statistical-claim review per thread; the note rules in section 6; notes only state conditions the result's fields support |
-| conflicts with X88 (L) and with notebooks | start after (L) merges; seam threads leave notebooks to T6 |
-| header facts that are wrong for some method (for example "Treated share" on a continuous dose) | each header fact is computed by the seam's own code with a "not applicable, omit" rule; the contract fixtures cover each method |
-| HTML that breaks in a dark theme or leaks unescaped user strings | no colors; `html.escape` everywhere; contract check 3 |
-| fit-time warning recording changes what the user sees | contract test in T0 checks the user still receives each warning once with filters respected |
+| 486 `summary()` test calls assert old strings | `Summary` is a `str`; each seam thread rewrites only the asserts its text change breaks, moving them to structured fields |
+| a note simplifies a statistical condition into something false | Opus statistical-claim review per thread; notes state only conditions the result's own fields support |
+| a printed spread reads as inference when it is a diagnostic | labels from `spread_name`/`STATUS_RECORDS` (6.2); diagnostic-status fixture |
+| the warning recorder changes what users see or depends on `n_jobs` | call-site helper, worker records returned as data, four tests and a mutation control (6.5) |
+| conflicts with X88 (L) and between threads | start after (L) merges; ownership table; shared vocabulary; per-thread fixture modules |
+| header facts wrong for some method (a treated share on a continuous dose) | each fact computed by the seam's `_summary_facts()` with an omit rule; fixtures per method |
+| HTML that leaks user strings or breaks in dark themes | `html.escape` everywhere; no colors; contract item 3 |
+| return-type changes break doc cells | 3.1 keeps old access; slow notebook tests per affected stem in the changing thread |
 
 ## 11. Done when
 
-Every object in section 3 returns a `Summary` from `summary()`, renders in notebooks, has a one-line
-repr, and is in the contract registry; the coverage check passes; notebooks and docs are
-re-executed and reviewed; X89 leaves `docs/roadmap.md` if it was added there.
+Every object in 3.1 has its decided form; every summary-bearing object is in the contract fixtures
+and the coverage check passes; notebooks and docs are re-executed and pass their reader and
+accuracy reviews; TRACKER row 36 reads DONE.
