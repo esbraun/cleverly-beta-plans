@@ -1,6 +1,6 @@
 # X89 plan: readable result summaries (statsmodels-style output for every result seam)
 
-Revision 2.1, 2026-10-24 (rev 1 2026-10-23, review REVISE; rev 2 re-review APPROVE WITH CHANGES,
+Revision 2.2, 2026-10-24 (Eric 00:17Z: no library internals in summaries, section 5). Rev 2.1, 2026-10-24 (rev 1 2026-10-23, review REVISE; rev 2 re-review APPROVE WITH CHANGES,
 new findings N1 to N5 and minors applied here; both in X89-plan-review.md). Planning thread: cloud thread pxm3c4 ("Readable
 result summaries"), plans branch `claude/project-thread-pxm3c4`. Base: cleverly-tmle main b276350
 (after #471). X89 is a TRACKER row (row 36), not a `docs/roadmap.md` row.
@@ -125,9 +125,9 @@ The same quickstart fit, default detail (decision D2):
 Question:      average effect of A    Rows:                         2,000
                (1 compared with 0)    Treated share:                0.507
 Outcome:       Y (continuous)         Out-of-fold predictions:         no
-Adjusted for:  W1, W2, W3, W4         Date:                   23 Oct 2026
-Method:        targeted maximum       cleverly:                     0.1.6
-               likelihood (TMLE)
+Adjusted for:  W1, W2, W3, W4         Outcome model:   linear regression
+Method:        targeted maximum       Treatment model:          logistic
+               likelihood (TMLE)                                regression
 ==========================================================================
            estimate   std. error           95% CI    p-value
 --------------------------------------------------------------------------
@@ -157,10 +157,21 @@ Assumptions section at `detail="full"`, one assumption per line, with a pointer 
 `result.sensitivity` only when that fit's capability table reports an available sensitivity
 operation.
 
-`summary(detail="full")` adds sections after the notes: Assumptions, Settings (outcome scaling,
-weight caps, fluctuation, learners), Study description (the protocol fields, or its fingerprint),
-and Record (data and fold hashes, timestamp). Nothing that prints today is lost; it moves to the
-full detail.
+`summary(detail="full")` adds sections after the notes: Assumptions (one per line, in plain
+words), Settings that change how to read the numbers (the cap on extreme weights and how many rows
+it touched, the outcome's declared range, the learners, the number of folds), and Study
+description (the protocol fields themselves).
+
+**No library internals in any summary, at either detail (Eric, 2026-10-24 00:17Z: "dont include
+library arcana like hashes etc - just the parts relevant to the analysis").** A summary prints
+only facts about the question, the data, the method choices a reader made, the numbers, and the
+caveats that apply. It never prints data or fold hashes, protocol fingerprints, the cleverly
+version, timestamps, seeds, internal names of the targeting step (fluctuation family,
+"iterative", pooled targeting), registry or rung ids, or cache keys. These stay on the object
+(`result.provenance`, `result.protocol`, `result.split_plan`, `replayability`) for programs and
+for saving. The contract test (8.2 item 4) adds a check: no hex string of 12 or more characters,
+no version string, no ISO timestamp, and no vocabulary-listed internal term in `as_text()` at
+either detail.
 
 ## 6. The shared layer: `cleverly._summary` (thread T0)
 
@@ -254,7 +265,7 @@ changes in the same PR.
 ### 6.4 Shared vocabulary
 
 `_summary.vocabulary` holds every shared string as constants: header labels ("Question",
-"Outcome", "Adjusted for", "Method", "Rows", "Out-of-fold predictions", "Date", "cleverly", and
+"Outcome", "Adjusted for", "Method", "Rows", "Out-of-fold predictions", "Outcome model", "Treatment model", and
 the longitudinal and sensitivity additions T0 can foresee), the spread-label map (6.2), the note
 codes with their kinds, and the evidence words for checks (6.6). Seam threads use these constants
 and add new ones only through a PR that changes `vocabulary` and its test, which the next thread
@@ -320,8 +331,8 @@ keys.
 `summary(detail="short" | "full")`, default `"short"`. The `protocol="full" | "fingerprint"`
 argument on `TMLEResult`, `LongitudinalResult`, `CausalResult` and `IdentifiedEffect` is removed in
 T0, in one PR for all four so the Protocol stays consistent, with its 25 call sites in src, tests
-and docs: `detail="full"` prints the protocol fields, and the short detail prints one line naming
-the study description's fingerprint when a protocol is attached.
+and docs: `detail="full"` prints the protocol fields, and the short detail prints none of it (no
+fingerprint at either detail; section 5).
 
 ## 7. Decisions
 
@@ -386,6 +397,9 @@ table fixture has at least two rows with distinct values. For every fixture:
    headings, with user-supplied names replaced by a placeholder before the check): no `" -- "`, no
    em dash, no roadmap, registry or rung id (pattern covering `X`, `F`, `RM`, `G`, `T`, `S`, `B`
    and `L` followed by digits, and `BP`). A fixture with a user covariate named `X1` passes.
+   No library internals (section 5): no hex string of 12 or more characters, no version string,
+   no ISO timestamp, no vocabulary-listed internal term, at either detail. A mutation control that
+   adds the data hash to the header fails it.
 5. `repr()` is one line of at most 100 characters.
 6. Each `Note.code` is unique within a summary and comes from the vocabulary; each note text
    appears once.
