@@ -1,7 +1,7 @@
 # X89 plan: readable result summaries (statsmodels-style output for every result seam)
 
-Revision 2, 2026-10-24 (rev 1 2026-10-23; review X89-plan-review.md, verdict REVISE, findings
-1 to 18 handled as its remediation table says). Planning thread: cloud thread pxm3c4 ("Readable
+Revision 2.1, 2026-10-24 (rev 1 2026-10-23, review REVISE; rev 2 re-review APPROVE WITH CHANGES,
+new findings N1 to N5 and minors applied here; both in X89-plan-review.md). Planning thread: cloud thread pxm3c4 ("Readable
 result summaries"), plans branch `claude/project-thread-pxm3c4`. Base: cleverly-tmle main b276350
 (after #471). X89 is a TRACKER row (row 36), not a `docs/roadmap.md` row.
 
@@ -80,9 +80,9 @@ the summary.
 | --- | --- |
 | Summary | `CausalStudy`, `IdentifiedEffect`, `TMLEResult`, `TMLEResultSet`, `ParameterEstimate`, `CVTargeting`, `CTMLESelection`, `VariableImportanceResult`, `LongitudinalResult`, `StructuralNestedMeanResult`, `StructuralModelCheck`, `GFormulaReport`, `HazardBounds`, `SupportReport`, `PolicySupport`, `IncrementalSupport`, every group D report, `RefutationResult`, every group F result, `StudyResult`, `PhaseProfile`, `StudyProtocol`, `Replayability` |
 | Repr | `MethodAvailability`, `CTMLEDerivativeFit`, `CTMLEOutcomeAdaptiveFit`, `AdaptiveIPTWFit`, `ReducedFit`, `SuperLearnerDiagnostics`, `MSMRegimenFit`, `StructuralDiagnostics`, `RegimeSupport`, `NuisanceModelReport`, `AssessmentItem`, `AssessmentCapability`, `RefutationTest`, `BootstrapSummary`, `EstimandSummary`, `CausalData`, `LongitudinalData`, `SplitPlan`, `CrossFitPlan`, `Provenance`, the two facades (repr lists the operations available on this fit) |
-| Object | `available_methods()` (tuple subclass `MethodAvailabilities`, so iteration and indexing keep working), `robustness_value()` (mapping access to `rv`, `rva`, `max_bias`), `contour()`, `truncation_curve()`, `missingness_tilt()` (each a `Frame`-holding object with `to_frame()`; T6 updates the doc cells that call frame methods on them), `tipping_gamma()` (object with `value`, `float()`, and a summary saying what the value means and when it is `None`), `repeat_spread()` (mapping access) |
-| Unchanged return | `ratio()`, `contrast()`, `rmst()`, `rmtl()` keep returning `ParameterEstimate` (which gains `summary()`); `curve()`, `incidence_total()`, `influence_frame()`, `coefficients()`, `bootstrap_band()` keep returning frames (their parent summary shows them at `detail="full"`) |
-| Fold | `IdentifiedEffect.summary_lines()`, `CTMLESelection.describe()`, `GFormulaReport.describe()`, `TMLEConfig.describe()`, `LongitudinalConfig.describe()`, `StructuralConfig.describe()` (folded into the owning summary's sections; `CalibrationScope.describe()` and the `Provenance.describe()` lines stay as internal builders) |
+| Object | `available_methods()` (tuple subclass `MethodAvailabilities`, so iteration and indexing keep working), `robustness_value()` (mapping access to `rv`, `rva`, `max_bias`), `contour()`, `truncation_curve()`, `missingness_tilt()` (each a frame-holding object with `to_frame()`; the thread that changes the return type fixes the doc cells that call frame methods on them, per 8.3), `robustness_value()` mapping keeps its full status-dependent key set (the second key is `spread_name("rva", status)`, for example `rv_plugin_interval`, `sensitivity/omitted_variable.py:3236`), `repeat_spread()` (mapping access) |
+| Unchanged return | `tipping_gamma()` keeps returning `float | None` (statsmodels returns bare scalars for scalar tests; `docs/examples/survey-nonresponse.ipynb` and `test_post_fit_assessment_battery.py` read `is None` and format it), and the parent sensitivity report's summary explains the value and the no-crossing case; `ratio()`, `contrast()`, `rmst()`, `rmtl()` keep returning `ParameterEstimate` (which gains `summary()`); `curve()`, `incidence_total()`, `influence_frame()`, `coefficients()`, `bootstrap_band()` keep returning frames (their parent summary shows them at `detail="full"`) |
+| Fold | `IdentifiedEffect.summary_lines()`, `CTMLESelection.describe()`, `GFormulaReport.describe()`, `TMLEConfig.describe()`, `LongitudinalConfig.describe()`, `StructuralConfig.describe()`, `FittedTuner.describe()` (`interventions/tuning.py`, owned by T2) (folded into the owning summary's sections; `CalibrationScope.describe()` and the `Provenance.describe()` lines stay as internal builders) |
 | Rename | `BootstrapResult.summary(name, alpha, ...)` becomes `BootstrapResult.interval(...)`, since it computes a `BootstrapSummary`; `BootstrapResult` gains a printing `summary()` |
 
 A seam thread that finds an object this table misses (new since b276350, or overlooked) decides it
@@ -142,8 +142,9 @@ Examples of conditional notes (T0 and the seam threads fix the final wording and
 - `experimental` (an estimate is experimental): "No validation study covers this kind of fit, so
   `cleverly` marks ate experimental. The numbers are computed the same way; treat the interval with
   more caution." The row keeps its per-row mark (section 6.3).
-- `in_sample_flexible` (cross-fitting off and a learner outside the parametric set that T0
-  defines from the existing learner classification): "The outcome and treatment models were
+- `in_sample_flexible` (cross-fitting off and a learner outside a parametric allow-list that T0
+  defines in `_summary.vocabulary`, seeded from `PER_ARM_PARAMETRIC_OPTIONS`,
+  `estimators/ctmle.py:699`, the only classification today; an unknown learner counts as flexible): "The outcome and treatment models were
   fitted and evaluated on the same rows. With flexible learners this can make the interval too
   narrow; pass cross_fit=True for out-of-fold predictions." It does not fire on the quickstart's
   linear and logistic regressions.
@@ -193,12 +194,17 @@ class Summary(str):
     def as_text(self, width: int = 78) -> str: ...
     def as_html(self) -> str: ...
     def _repr_html_(self) -> str: ...            # as_html()
+    def __repr__(self) -> str: ...               # the text, as statsmodels' Summary
 ```
 
 `Summary` subclasses `str` (review finding 15): `print(result.summary())`, `in`, `re.search`,
 `.splitlines()` and `==` on text keep working, so the 486 test calls change only where the text
 changes, and a user who wants a string has one. Under decision D1's alternative ("keep a plain
-string") the same class serves, minus `_repr_html_` on the summary itself. In docs the object is
+string") the same class serves, minus `_repr_html_` on the summary itself. `Summary.__repr__` returns the text, so typing `result.summary()` in a
+console prints the table rather than one quoted, escaped line; contract item 5 (one-line repr)
+applies to result objects, not to `Summary`. Attributes are set once in `__new__` and kept
+read-only through properties over a private tuple; `__getnewargs_ex__` makes it pickle, and T0
+tests a pickle round trip and equality. In docs the object is
 called "the summary"; the class name stays private to avoid a clash with `BootstrapSummary` and
 `EstimandSummary`.
 
@@ -267,9 +273,8 @@ warnings raised in joblib workers never reach it). T0 instead:
    `(category, message)` to the recorder in a `ContextVar` when one is active, then calls
    `warnings.warn` with the stack level adjusted so the location users see is unchanged. It reuses
    `_caller_outside_package()` (`inference/sparse.py:422`) where that site uses it today.
-2. Converts every `warnings.warn` in `src/cleverly` to the helper, and converts the plain
-   `UserWarning` sites to the matching cleverly class only where one exists already (no new
-   classes in this row). All 45 sites count; a site whose warning is not about the fit (an import
+2. Converts every `warnings.warn` in `src/cleverly` to the helper and keeps each warning's
+   category unchanged (reclassifying plain `UserWarning` sites is out of scope). All 45 sites count; a site whose warning is not about the fit (an import
    or configuration warning) is marked `record=False`.
 3. Activates the recorder in the fit entry points (`IdentifiedEffect.estimate`,
    `CausalStudy.estimate`, each estimator's `fit`) and stores the deduplicated records on the
@@ -278,7 +283,15 @@ warnings raised in joblib workers never reach it). T0 instead:
    records with the result, and the parent merges them in task order, so `n_jobs=1` and `n_jobs=2`
    record the same set.
 
-Tests (T0): the same fit twice under default filters records the same notes; `n_jobs=1` and
+5. Adds `_warnings.suppressed()`, a context that both silences warnings and suspends recording, and
+   uses it at the four places that silence warnings on purpose today: bootstrap replicates
+   (`inference/bootstrap.py:758`, reached inside `TMLE.fit`), simulation replications
+   (`validation/simulation.py:898`), structural refits on perturbed panels
+   (`longitudinal/structural.py:1744`, `:2538`), and the re-draw in `learners/crossfit.py:838`. A
+   nested fit (a bootstrap replicate, a C-TMLE inner fit, a refutation or sensitivity refit)
+   records only on its own result, never on the parent's.
+
+Tests (T0): a bootstrap fit whose replicates warn records only the main fit's warnings; the same fit twice under default filters records the same notes; `n_jobs=1` and
 `n_jobs=2` record the same notes; under `simplefilter("ignore")` the result still records and the
 user sees nothing; under `simplefilter("error")` the fit raises as today; the warning's reported
 file and line are unchanged; a deliberate-mutation control that drops the recorder call fails the
@@ -287,8 +300,9 @@ file and line are unchanged; a deliberate-mutation control that drops the record
 ### 6.6 Checks and refutations vocabulary (used by T3)
 
 One mapping from rung to plain evidence words, for the column that replaces `rung` and `ok`:
-L0 "description only, no pass or fail", L1 "compared with a stated reference, accuracy not
-measured", L2 "pass or fail from an exact reference or a simulation study of this kind of fit",
+L0 "description only, no pass or fail", L1 "compared with a stated reference; how often it fails a
+correct fit is not measured, so no pass or fail" (a verdict needs L2 or above,
+`validation/refute.py:508`), L2 "pass or fail from an exact reference or a simulation study of this kind of fit",
 L3 "as L2, with an external package's result beside it". The reading sentence of a test is worded
 per rung from the same mapping (`validation/refute.py:12-14`).
 
@@ -340,12 +354,12 @@ wording. T0 merges first; T1 to T5 then run in parallel; T6 runs last, after T1 
 
 | thread | model | scope | files it owns |
 | --- | --- | --- | --- |
-| T0 foundation and pilot | Opus medium | `_summary` (6.1 to 6.4, 6.7, 6.8), `_warnings` and the conversion of all 45 warning sites with recorder wiring in every fit entry point and `map_parallel` (6.5), `protocol=` removal in all four signatures, the contract test framework (8.2), the `TMLEResult` summary and repr including the hook `_summary_facts()` that method classes override, the support-label witness restatement and the user-guide support table, the invariant amendment, a contributor section "Write a summary" in `docs/development/contributing.md` | new `src/cleverly/_summary.py`, `src/cleverly/_warnings.py`, `utils/text.py`, `utils/parallel.py`; in `estimators/base.py` the `TMLEResult` output methods; the warning call sites and fit entry points wherever they sit (one-line edits only); the `summary` signatures in `study.py` and `longitudinal/estimator.py`; `tests/unit/test_summary_contract.py`, `tests/unit/summary_fixtures/__init__.py` and `.../point_tmle.py` |
-| T1 point estimates (group B) | Opus medium | the rest of group B per 3.1: method-specific `_summary_facts()` and notes for C-TMLE, DR-TMLE, adaptive IPTW, IPSI, g-computation, IPW and parametric g-formula; `TMLEResultSet`; `ParameterEstimate.summary()` and repr; `BootstrapResult` rename and summary; `repeat_spread()`; `VariableImportanceResult`; `SuperLearnerDiagnostics`; the roadmap ids in `_support_rows.py` user text (moved into code comments, wording kept) | `estimators/*.py` except `TMLEResult` output, `inference/bootstrap.py`, `inference/results.py`, `inference/influence.py`, `variable_importance.py`, `learners/super_learner.py`, `_support_rows.py` (user-facing text only), `summary_fixtures/point_methods.py` |
-| T2 longitudinal (group C) | Opus medium | group C per 3.1, in the group B layout | `longitudinal/*.py` (except `data.py`), `interventions/support.py`, `policy.py`, `incremental.py`, `learned.py`, `study.py` (`LearnedRuleValue` output only), `summary_fixtures/longitudinal.py` |
+| T0 foundation and pilot | Opus medium | `_summary` (6.1 to 6.4, 6.7, 6.8), `_warnings` and the conversion of all 45 warning sites with recorder wiring in every fit entry point and `map_parallel` (6.5), `protocol=` removal in all four signatures, the contract test framework (8.2), the `TMLEResult` summary and repr including the hook `_summary_facts()` on the estimator side (`estimators/*.py`, which T1 owns) that each estimator overrides, the support-label witness restatement and the user-guide support table, the invariant amendment, a contributor section "Write a summary" in `docs/development/contributing.md` | new `src/cleverly/_summary.py`, `src/cleverly/_warnings.py`, `utils/text.py`, `utils/parallel.py`; in `estimators/base.py` the `TMLEResult` output methods; the warning call sites and fit entry points wherever they sit (one-line edits only); the `summary` signatures in `study.py` and `longitudinal/estimator.py`; `tests/unit/test_summary_contract.py`, `tests/unit/summary_fixtures/__init__.py` and `.../point_tmle.py` |
+| T1 point estimates (group B) | Opus medium | the rest of group B per 3.1: method-specific `_summary_facts()` overrides (in `estimators/*.py`, not `methods.py`) and notes for C-TMLE, DR-TMLE, adaptive IPTW, IPSI, g-computation, IPW and parametric g-formula; `TMLEResultSet`; `ParameterEstimate.summary()` and repr; `BootstrapResult` rename and summary; `repeat_spread()`; `VariableImportanceResult`; `SuperLearnerDiagnostics`; the roadmap ids in `_support_rows.py` user text (moved into code comments, wording kept) | `estimators/*.py` except `TMLEResult` output, `inference/bootstrap.py`, `inference/results.py`, `inference/influence.py`, `variable_importance.py`, `learners/super_learner.py`, `_support_rows.py` (user-facing text only), `summary_fixtures/point_methods.py` |
+| T2 longitudinal (group C) | Opus medium | group C per 3.1, in the group B layout | `longitudinal/*.py` (except `data.py`), `interventions/support.py`, `policy.py`, `incremental.py`, `learned.py`, `tuning.py`, `study.py` (`LearnedRuleValue` output only), `summary_fixtures/longitudinal.py` |
 | T3 checks and refutations (D, E) | Opus medium | group D and E per 3.1, one verdict vocabulary (6.6), `truncation_curve()` object, facade and capability reprs | `assessment.py` (report classes, items, capabilities, facades, `Replayability`), `validation/*.py` except `simulation.py`, `sensitivity/positivity.py`, `data/weighting.py`, `inference/sparse.py`, `summary_fixtures/checks.py` |
 | T4 sensitivity (F) | Opus medium | group F per 3.1: each summary states the question the analysis answers, the table gives the numbers, the notes give the assumptions in plain words; symbols at `detail="full"` | `sensitivity/*.py` except `positivity.py`; in `assessment.py` only the facade methods' return annotations; `summary_fixtures/sensitivity.py` |
-| T5 setup and tooling (A, G) | Opus medium (identification wording and simulation verdicts are statistical-claim judgment) | group A and G per 3.1: `CausalStudy` summary (rows, columns by role, design), `IdentifiedEffect` summary in plain words (the question, the conditions, which the data can check), `available_methods()` object, protocol and provenance summaries, data and plan reprs, `StudyResult`, `PhaseProfile` | `study.py` (except `LearnedRuleValue` output and the T0 signature change), `methods.py` (`MethodAvailability`), `protocol.py`, `provenance.py`, `learners/crossfit.py`, `data/causal_data.py`, `longitudinal/data.py`, `validation/simulation.py`, `utils/phases.py`, `summary_fixtures/setup.py` |
+| T5 setup and tooling (A, G) | Opus medium (identification wording and simulation verdicts are statistical-claim judgment) | group A and G per 3.1: `CausalStudy` summary (rows, columns by role, design), `IdentifiedEffect` summary in plain words (the question, the conditions, which the data can check), `available_methods()` object, protocol and provenance summaries, data and plan reprs, `StudyResult`, `PhaseProfile` | `study.py` (except `LearnedRuleValue` output and the T0 signature change), `methods.py` (`MethodAvailability` and `available_methods` only), `protocol.py`, `provenance.py`, `learners/crossfit.py`, `data/causal_data.py`, `longitudinal/data.py`, `validation/simulation.py`, `utils/phases.py`, `summary_fixtures/setup.py` |
 | T6 docs and notebooks | Sonnet medium, Opus medium accuracy review | re-execute every notebook and doc page whose printed output changed; `docs/user-guide/results-assessment.md` gets a "Reading a summary" section; README quickstart output; where a notebook hand-builds a print that the library summary now gives with the same plain labels, replace it with the summary call and run the X88 reader review on that page; remove `format_table`; add the coverage check (8.2 item 8) | `docs/`, `README.md`, notebooks, `utils/text.py` |
 
 T3 and T4 meet in `assessment.py` only at facade annotations; whichever merges second rebases. A

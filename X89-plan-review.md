@@ -53,3 +53,18 @@ labels, dropped `z` and one-line repr justified.
 | 16 | Adopted: section 6.2 |
 | 17 | Adopted: configuration dataclasses keep their generated repr; T0 test on the cache key |
 | 18 | Adopted: `_repr_html_` renders a cached summary and computes no new diagnostic; no `alpha=` on `summary()` in this row; class named `Summary` is private-module and the public name in docs is "the summary"; X89 is a TRACKER row, not a `docs/roadmap.md` row |
+
+## Re-review of rev 2 (174b5a8), Opus medium, 2026-10-24
+
+Verdict: **APPROVE WITH CHANGES**. Findings 1 to 18 resolved (13 accepted as stated: the newer
+project instructions assign implementation reviews to Opus medium). New findings, all applied in
+rev 2.1:
+
+| # | level | finding | handled |
+| --- | --- | --- | --- |
+| N1 | MAJOR | The recorder would capture warnings the library silences on purpose (bootstrap replicates `inference/bootstrap.py:758`, simulation `validation/simulation.py:898`, structural refits `longitudinal/structural.py:1744, 2538`, crossfit re-draw `learners/crossfit.py:838`), turning resample warnings into notes on the main fit | `_warnings.suppressed()` at the four sites; nested fits record only on their own result; bootstrap test (6.5 item 5) |
+| N2 | MAJOR | `_summary_facts()` on method classes lands in `methods.py`, a T5 file, while T1 writes the overrides | hook on the estimator side in `estimators/*.py` (T1); T5 keeps only `MethodAvailability`/`available_methods` in `methods.py` |
+| N3 | MAJOR | A `tipping_gamma()` object breaks `is None` and `:.3f` callers (survey notebook, battery test); `robustness_value()` keys depend on the inference status | `tipping_gamma()` keeps `float | None`, explained in the parent report; mapping keeps the full status-dependent keys |
+| N4 | MAJOR | A `str` subclass echoes as a quoted escaped line in a console | `Summary.__repr__` returns the text; exempt from the one-line repr check; read-only attributes, pickle round trip test |
+| N5 | MINOR | Reclassifying `UserWarning` sites is scope creep | dropped; categories unchanged |
+| minor | MINOR | 3.1 vs 8.3 on who fixes doc cells; `interventions/tuning.py` unowned; L1 wording; no general parametric-learner classification | 3.1 follows 8.3; `tuning.py` to T2; L1 says no pass or fail; allow-list in the vocabulary, unknown learners count as flexible |
