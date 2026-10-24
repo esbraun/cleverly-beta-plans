@@ -393,3 +393,39 @@ old-line assert moves to the structured fact (a header value, a table cell, a `N
 section line), each negative paired with a positive witness in the same test. Assertions on
 `to_dict()`, `to_frame()`, mapping keys, accessor refusals and computed values do not change. No
 validation test is weakened.
+
+## 9. Departures
+
+- **A standing `sensitivity_assumption` note.** Plan section 5 and T0 section 5.3 say a note fires
+  only when its condition holds. Each sensitivity summary instead always prints one note that says
+  what its strengths or parameter mean. statsmodels does the same: OLS prints "[1] Standard Errors
+  assume..." on every fit. A sensitivity table cannot be read without that sentence, and each text
+  is specific to its analysis and carries its numbers. No text repeats the generic
+  unmeasured-confounding assumption, and each stays within three sentences.
+- **`reading` for the verdict.** The bounds, the robustness value and the E-value put their one
+  verdict sentence (what strength would move the estimate to the null) in `reading`, the slot T0
+  gives a check's verdict.
+
+## 10. Design review remediation (Opus medium, APPROVE WITH CHANGES)
+
+| # | finding | resolution |
+|---|---|---|
+| 1 | E-value note dropped conditions | `EValue.note_parts` holds `(kind, text)` parts; `note` is their join. Codes `approximate_scale`, `censoring_conditions`, `per_arm_conditions`, `bound_truncated` print plain at short detail; the formal parts print under Assumptions at full. A derived ratio prints only under Settings, in plain words (the formal text names internals). |
+| 2 | Marginal coverage overstated | "In large samples the interval contains the true range with probability at least {level}" prints only when the reading is licensed; otherwise `limits_descriptive`. Gamma = 1 reads "the bound's own doubly robust estimate, close to the fit's". Adds "if this confounder is all the adjustment missed". |
+| 3 | Breakdown read as exact | A "Where the range reaches {null}" table prints the first grid gamma that includes the null and the last that excludes it, for the range and for the interval. |
+| 4 | Tilt dropped the reused SE | The note says each interval reuses the main analysis's standard error; "average outcome"; the per-arm multiplier; `tilt_diagnostic` says "on the log scale" for ratio estimands (`MissingnessTilt.ratios`). |
+| 5 | `limits_withheld` wrong for some causes | Text chosen by `limit_refusal.key`: learner, configuration, correction failures, `consistent_mechanism`, zero scale; each ends with the refusal's `alternative`. "qualifying scikit-learn LogisticRegression". `limits_descriptive` gated on `_limits_derived`. |
+| 6 | OVB wording | "could, at worst"; "at alignment {rho}"; one sentence each for RVa (`rv_limit`), the one-sided limits and a stated rho (`alignment_stated`). Benchmark: "a common calibration (Chernozhukov et al.) takes these as the strengths"; the `benchmark=` pointer drops when cf_d is clipped. |
+| 7 | Surface caveats hidden | Short-detail notes `incremental_reading`, `learned_rule_reading`, `observation_reads`, `bounded_rows`, `redrawn_folds`, each when it holds. Plain treatment and outcome laws per family (binary, categorical, continuous, vector, longitudinal, intermediate; Gaussian, binomial, bounded logit, normal score); formulas under full Assumptions. The association definition stays. `population_lines()` unchanged. |
+| 8 | `_pack_cached` | Only `_frame_payload` changes; tests check `sensitivity.missingness()` twice and `assess().report("missingness")` return `MissingnessTilt`. |
+| 9 | Standing note undeclared | Section 9. |
+| 10 | `no_inference` template | `no_inference_sensitivity` for bounds and the robustness value; the tilt, which has an SE column, keeps `no_inference`. SPREAD_LABELS gains the robustness-value limit names. |
+| 11 | `consistent_mechanism` text | Plain sentence at short detail; the formal assumption, with object addresses removed, under full Assumptions. |
+| 12 | Long header values | Short values and questions, `header_split` per summary; the definitions live in the notes. |
+| 13 | Contour grid, elements draw | Grid prints both maxima; no "which draw" claim. |
+| 14 | Surface table width | "Movement" and "Associations" tables, rows labelled by cell number; `surface.failures`; the population lines the `population_moves` note covers are dropped from `association_reading`. |
+| 15 | Fixture specs | As section 6, with `rho=0` for the unreachable value, one definite code per fixture, a `no_inference` witness, and explicit linear learners for the marginal bounds. |
+| 16 | Frame-method callers | Listed as `.to_frame()` edits; no `__getattr__` delegation. |
+| 17 | Component reprs | `MarginalSensitivityRow`, `SimulatedConfoundingCell` and `ObservedConfounderCalibration` get a `short_repr`; `ConfounderStrengthGrid` keeps its generated repr. |
+| 18 | gamma, rung, wording | Lowercase `gamma` defined in words; "rung" removed from `SHORT_DETAIL_SYMBOLS`; "no validation study licenses the {what}"; coverage detail under full Settings without ids. |
+| 19 | Ownership | T3 told about the facade docstrings; `BenchmarkResult` joins T0's cache-key test; prose ledger and the survey slow test run. |
