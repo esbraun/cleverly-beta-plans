@@ -594,3 +594,27 @@ needs").
 | N7 | Influence pointer and flag wording | Pointer only when the result recorded a `fit_warning_sparse_influence` record (the facade passes the flag into the report's summary context; the report gains `warned: bool = False`, set by the facade). Flag text: "{names}: the variance estimate is itself noisy (relative SD {v}, above the {threshold} that triggers the warning), so a Wald interval can miss its level." |
 | N8 | Row-swap mutation can run on nothing; effective-share wording | A witness asserts at least one fixture per check family reaches the mutation with two differing rows. Mechanism wording: "...leaves an effective {share} of the rows it weights, below the {threshold} share at which this check reports it." |
 | 9, 10, 19 | partly | 9 by N1; 10: "incomplete" when any check is DEFERRED or UNAVAILABLE (every item counts, as `_BLOCKING`); 19 by N2. |
+
+## 11. As built (PR 3)
+
+Where the code departs from sections 5 and 4.7, the code and its tests decide. The departures:
+
+- **Assessment order.** `AssessmentReport.summary()` prints `Results`, then `Checks`, then `Not
+  run`, keeping the recorded result-first decision of cleverly-tmle PR 198. The header's `Need
+  attention` count and the reading name every failed or warned check.
+- **Finding.** A table prints the first sentence of the retained report's reading; `Rows in full`
+  prints it whole. A row that retained no report, and an omission, print the first clause of
+  `detail`. The interpreter `detail` texts are not printed, so their terms of art stay in
+  `to_frame()`.
+- **Words.** `STATUS_WORDS` are "done", "on request", "not available"; `CHECK_NAMES` are shorter
+  ("refutation tests", "influential rows", "robustness value", "covariate benchmark",
+  "worst-case bounds", "missing not at random", "missing-data tipping point") so the three-column
+  table fits 78 characters.
+- **Labelled inference.** A retained nuisance report under a labelled inference status adds the
+  status's `plain_reason` as the note `inference_status`.
+- **Facades.** The display's `available` column is yes/no; the note `why_not` names each check
+  that cannot run with its status words and points at `capability(name).reason`.
+- **Replayability.** The reading names only what the record cannot redo.
+- **TruncationCurve.** Identity equality, dunder lookups stay on the object, `run_all()` and the
+  cache keep the frame. The reading divides by the fitted pair's `std_err` and prints the change
+  alone for `plugin_std_err` or a longitudinal curve (note `no_spread`).
