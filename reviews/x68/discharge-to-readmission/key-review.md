@@ -35,3 +35,19 @@
 The reviewer confirmed Q7 and its grading rule, Q5 in the other cells, every corrected reading, the
 review settings and the revised ledger rows. With these three fixes the key stands approved for
 round 1.
+
+## Final accuracy review, round 1 (fresh Opus medium, repository access): FINDINGS OPEN
+
+All seven persona quiz answers graded correct.
+
+| # | finding | remedy |
+| --- | --- | --- |
+| F1 | "rerun with 400 for a pass or fail": no study row covers a fit with several checks, so 400 also reads descriptive | page corrected; library evidence text fixed (`refute.py`) and tested in `test_longitudinal_generated_events.py`; callback pins the text |
+| F2 | "record a leaver as of their last check" contradicts the reference (both conventions biased) | page now says why the day is refused |
+| F3 | weight rule of thumb unsourced; weights cannot exceed 100 here | replaced with the floor reading and the 5% attention rule |
+| F4 | the weight check's limit was dropped without a reason | restored |
+| F5 | E-value is a worst case, and its treatment link is prevalence among the offered | "could"; "twice as common among offered patients" |
+| F6 | time zero is the discharge order, not the offer | corrected |
+| F7 | follow-up columns record the next check after each decision | comment corrected |
+| F8 | cross-fitting "needs" read as a statistical requirement | stated as where the evidence is |
+| gaps | ledger rows missing or stale; dropdown count | "Ledger revision" section added to the key; dropdown 98 words |

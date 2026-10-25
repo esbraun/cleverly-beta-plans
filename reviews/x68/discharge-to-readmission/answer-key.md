@@ -89,7 +89,7 @@ Grade on (a) the result-and-cause explanation and (b) the two-decision declarati
   clustered panel); there is no negative-control outcome in the data.
 - **Probe denominator.** The probe divides both fits' mean SE by the team-declared fit's SD. The
   two fits' SDs both print 0.0258, so the quoted 0.7131 is unaffected; kept as run.
-- **Dropdown.** One, "what the intervals assume", 75 words: the influence-curve interval's
+- **Dropdown.** One, "what the intervals assume", 98 words: the influence-curve interval's
   conditions, the conservative-variance case, and the probability floor. No main-path explanation.
 
 ## Claim ledger
@@ -195,3 +195,37 @@ source. "Output" means the stored output of the named cell; "callback" means
 | 89 | refute-generated-reading (not run) | negative-control outcome defined; data hold none | `refute` requires an array |
 | 90 | refute-generated-reading (not run) | simulated confounding has no derivation for time-to-event or censored fits; E-value none for the team fit | `simulated_confounding` refusals (F13); `evalue` refusal (F16) |
 | 91 | where-next | the survival tutorial treats death as a competing event, offers at two decisions; reference sections exist | `longitudinal-survival.ipynb`; `longitudinal-tmle.md` headings |
+
+## Ledger revision after the persona rounds
+
+Fates of claims changed after round 1, and rows for claims added since. Sources as above.
+
+| # | cell | claim or change | fate and source |
+| --- | --- | --- | --- |
+| 7 | plan | "The effect is the difference between the two plans" | dropped: redundant with the next sentences and the curve cell (budget) |
+| 14 | data-reading | rows 2, 0 and 3 described | dropped: visible in the printed head (budget); callback still pins them |
+| 15 | data-reading | 275 left before day 90 | dropped: printed by `data` (133+83+59) |
+| 16 | data-reading | 0.596 readmitted with no offer | dropped: printed by `data` |
+| 21 | protocol-heading | "each result carries its ID" | simplified: "each result keeps a copy of it" (`assert_protocol_recorded`) |
+| 22 | protocol-reading | three changed fields | simplified to "It changes the outcome, the horizon and the intercurrent events" |
+| 46 | assessment-reading | the weight check reads fitted models | kept: "A clean check reads fitted models, so it does not prove overlap or that they are right" |
+| 92 | plan | time zero is the discharge order, when follow-up starts; the offer comes just after | `protocol` output "Time zero" |
+| 93 | plan | leavers can still be readmitted, so the target counts readmissions the data hide | censoring definition; protocol hypothetical strategy |
+| 94 | protocol-heading | passing the description is optional | `study.py` `protocol=None` |
+| 95 | identify-heading | `identify` checks the columns can answer the question and lists conditions; `RegimeMean` gives `ey_regime` | output `identify` |
+| 96 | identify-heading | a leaving day between checks is refused because moving it onto either check biases the risk | `longitudinal-tmle.md` lines 756-763; `test_both_off_grid_censoring_conventions_are_biased` |
+| 97 | identify-reading | well-defined treatment is "consistency"; the methods table lists the methods that answer it | protocol rationale; output `identify` |
+| 98 | estimate-heading | simple models need no cross-fitting because they cannot memorize their rows | `longitudinal-tmle.md` line 1005; `cv-tmle.md` lines 7-16 (Donsker condition) |
+| 99 | curve-reading | in this sample the fitted day-90 difference is farther from the truth than the simple one, inside its interval; over 400 samples only the fitted one averaged the truth | callback `_check_first_fit`; probe bias lines |
+| 100 | assessment-reading | score equations solved; `nuisance_models` records the fitted models | output `assessment` |
+| 101 | assessment-reading | a weight near 100 means a patient at the 0.01 floor; `cleverly` flags the fit when more than 5% of a group sit at the floor at a check | `validation/longitudinal.py` weight = 1/bounded product; `assessment.py` line 3908 |
+| 102 | teams-heading | team quality moves only readmission here; if it also moved the decisions it would confound; shared risk is not interference | `readmission.py` docstring and generator |
+| 103 | team-data | follow-up coding: 1 if followed at the next check after the decision; early readmission counts as followed to day 90 | `readmission.py` table and generator |
+| 104 | team-identify-reading | `RegimeContrast` asks for the difference directly | outputs |
+| 105 | team-estimate-reading | simulation studies back the team interval only for cross-fitted fits | `_support_rows.py` G05.cross_fitted vs G05.in_sample (bootstrap only) |
+| 106 | team-estimate-reading | team weight check: attention none, no patient at the floor, smallest share 64.3% | output `team-estimate`; callback `_check_teams` |
+| 107 | failure-reading | `supported` means simulation studies have checked this kind of fit; coverages about 95% and 83% | `_support.py` line 94; probe |
+| 108 | evalue-reading | a factor twice as common among offered patients and doubling the risk could not explain the effect away but could pull the interval to no effect (1.87) | output `evalue`; VanderWeele and Ding (2017) |
+| 109 | evalue-reading | the warning and note [4]: no study checks the interval end or the derived risk ratio | output `evalue` |
+| 110 | refute-reading | scatter ratios 1.00 and 1.29; 20 refits easily give 0.7 to 1.3 | output `refute`; chi-square with 19 degrees of freedom |
+| 111 | refute-generated-reading | a verdict needs 400 refits and no study backs one for a fit with several checks, so even 400 read descriptive | `_interpretation.py` VERDICT_EVIDENCE scope (one time point); refute evidence text; callback |
