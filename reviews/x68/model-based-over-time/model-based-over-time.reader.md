@@ -11,15 +11,13 @@ day 10, and on day 20. What would the average day-30 recovery score be if every 
 three offers, against none? And how much does each single offer add?
 
 Offering all three times raises the average score by an estimated 10.66 points (95% confidence
-interval 9.51 to 11.82), from 49.37 to 60.03 on a scale of 0 to 100. The discharge offer adds most
-for patients who live alone, about 13.39 points against 2.00 for the others; the later offers add
-about 2 to 4 points each.
+interval 9.51 to 11.82), from 49.37 to 60.03 on a scale of 0 to 100. This answer comes from the
+parametric g-formula, which simulates each patient's symptoms and score under each plan. A second
+method, the blip model, estimates each offer's effect: the discharge offer adds about 13.39 points
+for patients who live alone against 2.00 for the others, and the later offers about 2 to 4 each.
 
-The first method builds the answer from models of how symptoms and the score respond to the
-offers; the second from models of who is offered and a simple form for each offer's effect. Each
-answer is only as right as its models. With symptom models that are too simple, the first method
-reports 12.32 points, and its interval misses the truth. The data are
-simulated, and the true effect is 11.22 points.
+Both answers depend on their models. With symptom models that are too simple, the g-formula
+reports 12.32 points and misses the truth; the blip model reveals the problem. The data are simulated, and the true effect is 11.22 points.
 
 [cell plan: text]
 
@@ -50,7 +48,8 @@ The symptom flags are the trap. A flag is a reason for the next offer and it low
 each later offer must be compared among patients with the same flags. But the earlier offer
 changed the flag: part of the discharge offer's effect works by preventing symptoms. One regression
 of the score on the three offers and both flags would hold the flags fixed and cut off that part of
-the effect.
+the effect. Both methods below adjust each offer for the flags recorded before it and keep the
+early offers' effect through the later flags.
 
 [DETAILS, collapsed until the reader opens it: Details: what each arrow and missing arrow asserts]
 | arrow or absent arrow | what it asserts | role |
@@ -108,6 +107,7 @@ from cleverly.datasets import make_recovery_score
 # (1 offered, 0 not), and the day-30 score last.
 # Real data have no `truth`, so drop every line that uses it.
 frame, truth = make_recovery_score(4_000, seed=3100)
+OFFERS = ["offer_discharge", "offer_day10", "offer_day20"]  # the offer columns, in time order
 print("rows and columns:", frame.shape)
 print(list(frame.columns))
 print(frame.head(5).round(2).to_string())
@@ -127,6 +127,11 @@ for name in ("ey_regimen[never]", "ey_regimen[always]", "ate_regimen[always vs n
 ```text
 rows and columns: (4000, 8)
 ['lives_alone', 'discharge_risk', 'offer_discharge', 'symptoms_day10', 'offer_day10', 'symptoms_day20', 'offer_day20', 'recovery_day30']
+```
+
+[cell data: output]
+
+```text
    lives_alone  discharge_risk  offer_discharge  symptoms_day10  offer_day10  symptoms_day20  offer_day20  recovery_day30
 0          1.0            0.53              1.0             1.0          1.0             0.0          0.0           42.42
 1          0.0            0.92              0.0             1.0          1.0             0.0          1.0           48.16
@@ -152,7 +157,8 @@ Each row is one patient: `lives_alone` (1 or 0), `discharge_risk` (0 to 1, highe
 in time order the discharge offer, the day-10 symptom flag and offer, the day-20 flag and offer, and
 the day-30 score. The second table shows how unequal the offers are: 0.624 of the patients who live
 alone got the discharge offer, against 0.132 of the others. A name such as `ey_regimen[always]`
-reads: the expected (mean) score under the plan (`regimen`) `always`.
+reads: the expected (mean) score under the plan (`regimen`) `always`, and
+`ate_regimen[always vs never]` is the average effect, the difference of the two means.
 
 [cell association-heading: text]
 
@@ -165,7 +171,6 @@ got none.
 
 ```python
 # This cell only shows why a simple comparison misleads, so you can skip it on your own data.
-OFFERS = ["offer_discharge", "offer_day10", "offer_day20"]
 groups = {
     "offered all three times": frame[(frame[OFFERS] == 1).all(axis=1)],
     "never offered": frame[(frame[OFFERS] == 0).all(axis=1)],
@@ -218,8 +223,8 @@ under any plan.
 ## Write down the study design
 
 The study description (`StudyProtocol`) says who is in the study, when follow-up starts, the
-plans, the outcome, and how events after the start count. It is optional; `CausalStudy` stores it
-with every result, so a later reader sees what was estimated.
+plans, the outcome, and how events after the start count. It is optional, but `CausalStudy` stores
+it with every result, so whoever reads your result later sees exactly what was estimated.
 
 [cell protocol: code]
 
@@ -251,18 +256,20 @@ Rationale: The navigator reads only the recorded discharge risk, living situatio
 [cell protocol-reading: text]
 
 Follow-up starts at discharge ("time zero"), before the first offer, so no offer changes who is in
-the study. Every patient completes the day-30 score, and a death before day 30 would count as a
-score of 0; nobody dies in the simulated data. The rationale names the condition the next section
-calls no hidden confounding: the navigator reads only what the record holds.
+the study. "Intercurrent events" are events after the start that could change what the score means:
+every patient completes the score, and a death before day 30 would count as a score of 0 (nobody
+dies in the simulated data). "Versions" says what one offer is, so that every patient's offer means
+the same contact; the rationale gives the reason to believe each condition the next section lists.
 
 [cell identify-heading: text]
 
 ## Columns, plans, and what must hold
 
 `LongitudinalTreatment` names the columns of the wide table: one offer per decision, and the
-columns recorded before each one. A plan is a tuple with one offer per decision. `study.identify`
-with `RegimeMean` asks for the mean score under each plan and lists what must hold for the answer
-to be causal.
+columns recorded before each one. A plan (a "regime" or "regimen" in the output) is a tuple with
+one offer per decision. `study.identify` with `RegimeMean` checks which methods can estimate the
+mean score under each plan from these columns, and lists what must hold for the answer to be
+causal. A "unit" in the output is a patient.
 
 [cell identify: code]
 
@@ -352,16 +359,16 @@ Notes:
 
 [cell identify-reading: text]
 
-The day-10 offer is adjusted for the day-10 flag, and the day-20 offer for both flags, as the
-table "What each treatment time adjusts for" shows.
+The second table shows each offer adjusted for the flags recorded before it.
 
-In this page's words, the conditions are that each offer is one declared contact, and that one
-patient's offers do not change another's score. At each decision, given the record so far, nothing
-unrecorded may drive both the offer and the score. Overlap means that patients with every record
-the two plans can produce had a real chance of the plan's offer. The first three need judgment;
-"Check the weights" probes overlap. This page fits the parametric g-formula (`parametric_gformula`
-in the methods table) and, below, a model of each offer's effect that the table does not list,
-because it is a separate tool.
+In this page's words, the conditions are that an offer means the same contact for every patient,
+and that one patient's offers do not change another's score. At each decision, given the record so
+far, nothing unrecorded may drive both the offer and the score. Overlap means that patients with
+every record the two plans can produce had a real chance of the plan's offer. The first three need
+judgment; "Check overlap" probes the fourth. Of the listed methods, this page fits the parametric
+g-formula (`parametric_gformula`), which models how the symptoms evolve; the [weekly outcomes
+example](weekly-outcomes.ipynb) fits TMLE, which does not. The table omits the blip model, a separate
+tool (`snmm()`).
 
 [cell gformula-heading: text]
 
@@ -376,7 +383,9 @@ every route from an early offer to the score stays in the answer.
 
 The price is that every model must be right: the symptom models and the score model. Here the
 symptom models include every product of two record columns, so the effect of an offer on symptoms
-can differ by living situation.
+can differ by living situation. On your own data you do not know the right form, so allow such
+products and compare with a second method, as below. The offer models are not part of the
+simulation; the overlap check reads them.
 
 [cell gformula: code]
 
@@ -387,7 +396,7 @@ from cleverly.learners import GLM
 gformula = ParametricGFormulaMethod(
     models=ModelSpec(
         outcome_learner=GLM(family="gaussian"),  # the day-30 score: linear regression
-        treatment_learner=GLM(),  # each offer: logistic regression, read by the checks
+        treatment_learner=GLM(),  # each offer: logistic regression, read by the overlap check
     ),
     # Each symptom flag: logistic regression with every product of two record columns, so the
     # offer's effect on symptoms can differ by living situation.
@@ -454,10 +463,10 @@ Notes:
 
 [cell gformula-reading: text]
 
-The two rows are the plan means: 49.37 points under `never` and 60.03 under `always`. "Followed in
-data" counts the patients whose actual offers matched each plan: 812 and 495. The note under the
-table states the condition: every model the simulation reads must be correct. The simultaneous
-bands are not needed here, because the next cell compares the two plans directly.
+The two rows are the plan means. The p-values test a mean score of zero, which nobody asks, so
+ignore them here. "Followed in data" counts the patients whose actual offers matched each plan. The
+note under the table states the condition: every model the simulation reads must be correct. The
+simultaneous bands are not needed, because the next cell compares the two plans directly.
 
 [cell gformula-plans: code]
 
@@ -519,23 +528,23 @@ Against the truth, all three intervals hold, and the gain of `always` over `neve
 means, which share patients. Both rows read `supported`: a simulation study checks this kind of
 fit ("How we know the method works" at the end).
 
-The simulation itself adds noise, because each patient is copied only ten times (`n_draws=10`).
-The interval already includes that noise, and the last lines show its share of each variance: 2.7%
-and 1.2% for the plan means, and 0.5% for the difference. The difference has the smallest share
-because both plans reuse the same random draws, so most of the noise cancels. Above 10%, `cleverly`
-warns; raise `n_draws` then.
+The simulation adds noise, because each patient is copied only ten times (`n_draws=10`). The
+interval includes it, and the last lines show its share of each variance: 2.7% and 1.2% for the
+plan means, and 0.5% for the difference, where most of it cancels because both plans reuse the same
+random draws. Above 10%, `cleverly` warns; raise `n_draws` then.
 
 [DETAILS, collapsed until the reader opens it: Details: the page's 400 repeated draws]
 A simulation we ran for this page (script
 `reviews/notebook-review/probes/model-based-over-time/sweep.py` in the repository) repeats the
 page's fits on 400 draws, seeds 3100 to 3499. The g-formula intervals held the true value on 373
-of 400 draws for `never`, 381 for `always`, and 377 for the difference (95% would be 380). The
+of 400 draws for `never`, 381 for `always`, and 377 for the difference. A correct 95% interval
+gives about 380, and chance alone moves the count between about 371 and 389. The
 simulation's share of the variance was at most 3.0% for a plan mean and 0.7% for the difference.
 [END OF DETAILS]
 
 [cell failure-heading: text]
 
-## What goes wrong when a process model is wrong
+## What goes wrong when the symptom models are too simple
 
 The default symptom model (`covariate_learner=None`) is a logistic regression on the record
 columns with no products. It assumes the discharge offer changes the chance of symptoms by the same
@@ -576,7 +585,7 @@ With the default symptom models, all three intervals miss: the mean under `alway
 to 63.04) against a true 60.46, and the gain is 12.32 against 11.22. The fit still reads
 `supported`. That label says that a simulation study checks this kind of fit (this method, these
 model types, three decisions); it cannot say whether your models match your data. On real data no
-truth is printed, so the next section fits a second method that rests on different models.
+truth is printed, so you need a second method that rests on different models.
 
 [DETAILS, collapsed until the reader opens it: Details: the wrong models over 400 draws]
 In the page's simulation, the interval for the mean under `always` missed the truth on all 400
@@ -589,8 +598,8 @@ mean under `always` by 2.26 points on average.
 ## What each offer adds
 
 A structural nested mean model (`snmm()`, "the blip model" below) answers the second question. It
-estimates the effect of one offer with the later offers withheld, called a "blip", and lets that
-effect depend on columns you name, here living alone at the first two decisions. It fits models of
+estimates the effect of one offer with the later offers set to no offer, called a "blip", and lets
+that effect depend on columns you name, here living alone at the first two decisions. It fits models of
 the offers and of the score, but none of the symptom flags: at each decision it compares patients
 with the same record who were and were not offered. Each row's predictions come from models
 trained without that row (`n_folds=5`), as in cross-validation.
@@ -621,6 +630,8 @@ blips = snmm(
     n_folds=5,  # out-of-fold predictions, as in cross-validation
     random_state=3100,
 )
+# Each effect is named blip[offer column:offer value:column it depends on]; "intercept" is the
+# effect for a patient with that column at 0.
 effect_rows = []
 for column in OFFERS:
     names = [f"blip[{column}:1.0:intercept]"]
@@ -639,8 +650,19 @@ for column in OFFERS:
                 "truth": truth[names[0]] + alone * sum(truth[name] for name in names[1:]),
             }
         )
-print("effect of one offer, with the later offers withheld, in score points:")
-print(pd.DataFrame(effect_rows).set_index(["offer", "lives_alone"]).round(2).to_string())
+effects = pd.DataFrame(effect_rows).set_index(["offer", "lives_alone"])
+print("effect of one offer, with the later offers set to no offer, in score points:")
+print(effects.round(2).to_string())
+print()
+# The gain of always over never is the patients' average of the three effects, so each offer's
+# part is its effect weighted by the share of patients in each group.
+alone_share = frame["lives_alone"].mean()
+parts = effects["effect"].unstack().reindex(OFFERS) * [1 - alone_share, alone_share]
+print(f"share of patients who live alone: {alone_share:.3f}")
+print("part of the gain of always over never, by offer and group:")
+parts["both groups"] = parts.sum(axis=1)
+print(parts.round(2).to_string())
+print(f"total: {parts['both groups'].sum():.2f}")
 print()
 print("support:", sorted({estimate.support.label for estimate in blips.estimates.values()}))
 ```
@@ -648,7 +670,7 @@ print("support:", sorted({estimate.support.label for estimate in blips.estimates
 [cell snmm: output]
 
 ```text
-effect of one offer, with the later offers withheld, in score points:
+effect of one offer, with the later offers set to no offer, in score points:
                              effect  ci_low  ci_high  truth
 offer           lives_alone                                
 offer_discharge 0              2.00    0.63     3.36    2.0
@@ -658,22 +680,40 @@ offer_day10     0              2.15    1.57     2.73    2.0
 offer_day20     0              2.10    1.79     2.40    2.0
                 1              2.10    1.79     2.40    2.0
 
+share of patients who live alone: 0.350
+part of the gain of always over never, by offer and group:
+lives_alone         0     1  both groups
+offer                                   
+offer_discharge  1.30  4.69         5.98
+offer_day10      1.40  1.34         2.74
+offer_day20      1.36  0.73         2.10
+total: 10.82
+
 support: ['supported']
 ```
 
 [cell snmm-reading: text]
 
-The discharge offer adds about 2.00 points for a patient who does not live alone and 13.39 for one
-who does, because it prevents day-10 symptoms mainly among those patients. The day-10 offer adds
-2.15 and 3.84, and the day-20 offer 2.10 for everyone, as declared. Four of the five estimates hold
-their true values; the day-10 effect for patients who live alone, 3.00 to 4.67, misses the true
-4.8, which is ordinary sampling variation for one interval among several (Details). Every row
-reads `supported`.
+The discharge offer adds far more for a patient who lives alone, because it prevents day-10
+symptoms mainly among those patients. The day-20 offer has one effect for everyone, as declared, so
+its two rows repeat one estimate. Of the five distinct effects, four intervals hold their true
+values; the day-10 effect for patients who live alone (3.00 to 4.67) misses the true 4.8, ordinary
+sampling variation for one interval among several (Details).
+
+The second table splits the gain of `always` over `never` by offer and group. The discharge offer carries 5.98 of the 10.82 points, 4.69 of
+them from patients who live alone, though they are only 0.350 of the patients.
 
 [DETAILS, collapsed until the reader opens it: Details: the blip model over 400 draws]
 In the page's simulation, the six effect intervals held their true values on 373 to 384 of 400
 draws (95% would be 380), and the average error of each was within 0.05 points of zero.
 [END OF DETAILS]
+
+[cell compare-heading: text]
+
+## Compare the two methods
+
+The blip model also reports the two plan means, read from its effects. The table sets them beside
+both g-formula fits.
 
 [cell compare: code]
 
@@ -690,8 +730,11 @@ comparison = pd.DataFrame(
     index=[*LEVELS, "ate_regimen[always vs never]"],
 )
 print(comparison.round(2).to_string())
+gain = comparison.loc["ate_regimen[always vs never]"]
+for fit in ("g-formula", "g-formula, simple symptom models"):
+    print(f"gain of {fit} minus the blip model's: {gain[fit] - gain['blip model']:.2f}")
 print()
-check = blips.check_model(q_bounds=RECOVERY_BOUNDS)  # the score runs from 0 to 100
+check = blips.check_model(q_bounds=RECOVERY_BOUNDS)  # your score's known range, here (0, 100)
 print("always minus never, blip model:", f"{check.structural[0]:.2f}")
 print(
     "always minus never, method with no model of the effect (LTMLE):",
@@ -708,6 +751,8 @@ print("support:", check.support.label)
 ey_regimen[never]                 49.37                             50.05       49.46  49.24
 ey_regimen[always]                60.03                             62.38       60.29  60.46
 ate_regimen[always vs never]      10.66                             12.32       10.82  11.22
+gain of g-formula minus the blip model's: -0.16
+gain of g-formula, simple symptom models minus the blip model's: 1.50
 ```
 
 [cell compare: output]
@@ -721,19 +766,20 @@ support: experimental
 
 [cell compare-reading: text]
 
-The blip model also reports the two plan means, read from its effects, and they agree with the
-g-formula's to within 0.3 points. The g-formula with simple symptom models sits well above the blip
-model (12.32 against 10.82 for the gain), a gap you can see without the truth. The two methods lean on different
-models: the g-formula on the symptom and score models, the blip model on the offer models and the
-linear effects. Agreement is reassuring; a large gap shows that one of them is off.
+The two methods lean on different models: the g-formula on the symptom and score models, the blip
+model on the offer models and the linear effects. The blip model agrees with the right g-formula
+fit to within 0.3 points, and its gain differs by -0.16. The simple fit's gain sits 1.50 points
+higher, more than half the width of the g-formula's interval (9.51 to 11.82), a gap you can see
+without the truth. No exact test of the gap exists. A gap that large means one method is off: refit
+the g-formula with richer symptom models, and run the check below on the blip model. When they
+agree, report the g-formula's answer, as this page does.
 
 `check_model()` tests the blip model against longitudinal TMLE (LTMLE), a method that makes no
-assumption about the shape of the effects. It fits LTMLE on the same rows and folds, refits both
-methods on four more random fold splits, and compares the averages; LTMLE needs the score's known
-range (`q_bounds`, 0 to 100 here). The two gains, 10.80 for the blip model (its single fit gave
+assumption about the shape of the effects, and needs the score's known range (`q_bounds`). It fits
+both methods on the same rows and on five random fold splits, and compares the averages. The two gains, 10.80 for the blip model (its single fit gave
 10.82) and 10.41 for LTMLE, agree (p = 0.29). A small p-value would say that the linear effects are
-wrong; a large one does not prove them right. The check reads `experimental`, because no simulation
-study covers it for this kind of fit.
+wrong; a large one does not prove them right. The check reads `experimental`: no simulation study
+covers it for this kind of fit.
 
 [DETAILS, collapsed until the reader opens it: Details: the model check over 400 draws]
 In the page's simulation, where the linear effects are right, the check gave p below 0.05 on 23 of
@@ -742,11 +788,11 @@ In the page's simulation, where the linear effects are right, the check gave p b
 
 [cell assessment-heading: text]
 
-## Check the weights
+## Check overlap
 
-The g-formula needs no weights, but overlap still matters: where few patients followed a plan, the
-models must extrapolate. `assess()` reads how many patients followed each plan and how heavy their
-weights would be.
+Overlap still matters for the g-formula: where few patients followed a plan, its models must
+extrapolate. `assess()` uses the offer models from the g-formula cell to count how many patients
+followed each plan and how much weight each would need to stand in for all patients.
 
 [cell assessment: code]
 
@@ -790,19 +836,18 @@ Notes:
 
 [cell assessment-reading: text]
 
-Nothing needs attention. Overlap is thinnest for `always` at the third decision: 495 patients
-followed it, and their weights reach 63.48, worth about 206.5 equally weighted patients. On your own data, worry when the effective number falls to a few
-percent of the followers.
+Nothing needs attention. Overlap is thinnest for `always` at the third decision, where the
+heaviest weight is 63.48 and the 495 followers count as about 206.5 equally weighted patients, 42%
+of them. On your own data, worry when that share falls to a few percent.
 
 [cell refutation-heading: text]
 
 ## Try to break the result
 
 These checks change the data in a known way and refit the blip model's gain of `always` 20 times
-each. The placebo swaps in random offers, so the gain should be about zero. The random common cause
+each. The same call, `refute(result, ...)`, runs on the g-formula fit. The placebo swaps in random offers, so the gain should be about zero. The random common cause
 adds a column of pure noise, so the gain should barely move. The subset check refits on random 70%
-samples, whose gains should spread as the standard error predicts. None of them can detect a
-hidden cause.
+samples, whose gains should spread as the standard error predicts. None can detect a hidden cause.
 
 [cell refute: code]
 
@@ -915,27 +960,27 @@ without symptom flags            -7.36           -10.83
 [cell sensitivity-reading: text]
 
 Dropping either covariate moves the gain down a long way, for both methods: by -6.26 and -6.57
-standard errors without the discharge risk, and by -7.36 and -10.83 without the symptom flags. Both are strong confounders here,
-because the navigators read them. A hidden cause as strong as these could move the answer as far,
-so someone who knows how navigators decide must judge whether one exists. This comparison is not
-a bound.
+standard errors without the discharge risk, and by -7.36 and -10.83 without the symptom flags. Both
+are strong confounders, because the navigators read them. So the answer holds only if no
+unrecorded cause of the offers is nearly as strong. Someone who knows how navigators decide must
+judge that; the data cannot, and this comparison is not a bound.
 
 [cell interpret: text]
 
 ## What we can and can't conclude
 
 Had every patient been offered navigation at discharge, day 10 and day 20, the mean day-30
-recovery score would be about 11 points higher than with no offers. More than half of the gain
+recovery score would be about 10.7 points higher than with no offers. More than half of the gain
 comes from the discharge offer, most of that among patients who live alone, where one offer adds
-about 13 points against 2 to 4 elsewhere. A program with limited navigators would start there.
+about 13 points against 2 to 4 elsewhere. That points to where limited navigators might help most,
+but the page did not estimate a plan that offers navigation to some patients only.
 
-The intervals cover sampling variation (and, for the g-formula, its simulation noise) only. They assume that each decision's record holds
-everything that drove both the offer and the score, that each offer is the declared contact, and
-that one patient's offers do not change another's score. Each method also needs its models: the
-g-formula every symptom and score model, the blip model the offer models and effects that are
-linear in living alone. The section on a wrong process model shows how far a plausible wrong model
-moves the answer. The data cannot check the first three conditions, and the model check and the
-agreement between methods only partly check the models.
+The intervals cover sampling variation, and for the g-formula its simulation noise, only. The
+answer needs the four conditions of "Columns, plans, and what must hold", of which the data cannot
+check the first three. Each method also needs its models: the g-formula every symptom and score
+model, the blip model the offer models and effects that are linear in living alone. Simple symptom
+models moved the answer by 1.66 points, and the model check and the agreement between methods only
+partly check the models.
 
 This is one simulated sample with a known answer, so it says nothing about real patients or about
 how the methods perform in general.
@@ -956,8 +1001,8 @@ decisions and a continuous score.
 
 Neither study uses this page's data. The g-formula study fits main-terms symptom models, while this
 page's include products of two columns, and the blip-model study's three-decision scenario names
-no column in its effects, while this page names living alone. The page's own simulation checks the numbers this page reports;
-it does not validate the methods. The technical entries list each method's evidence and limits:
+no column in its effects, while this page names living alone. The page's own 400 draws show how often this page's intervals
+hold on its own simulated data; only the studies above test the methods more widely. The technical entries list each method's evidence and limits:
 [parametric g-formula](../technical-reference/parametric-gformula.md) and [structural dynamic
 effects](../technical-reference/structural-dynamic-effects.md).
 
