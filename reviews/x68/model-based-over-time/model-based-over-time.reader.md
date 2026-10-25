@@ -241,7 +241,7 @@ print("\n".join(protocol.summary_lines()))
 ```text
 Population: Adults discharged home from a participating hospital during the enrollment period
 Eligibility: Age 18 years or older; Discharged alive; Discharged home from a participating hospital
-Time zero: Hospital discharge, after baseline measurement and before first assignment
+Follow-up starts: Hospital discharge, after baseline measurement and before first assignment
 Strategies: Offer navigation at discharge, on day 10 and on day 20; Offer no navigation at any of the three decisions
 Versions: The declared navigation contact at each of the three decisions; Usual discharge support without navigation contacts
 Outcome: Patient-reported recovery score on day 30, on a scale from 0 to 100
@@ -569,11 +569,6 @@ print("support:", sorted({wrong[key].support.label for key in LEVELS}))
 
 ```text
 main-terms symptom models:
-```
-
-[cell failure-mode: output]
-
-```text
                               estimate  ci_low  ci_high  truth covers
 ey_regimen[never]                50.05   49.40    50.70  49.24  False
 ey_regimen[always]               62.38   61.71    63.04  60.46  False
