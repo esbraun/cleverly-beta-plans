@@ -1,0 +1,25 @@
+# Accuracy review of the answer key, round 1, and the implementation review
+
+## Key review (Opus medium, repository access): CHANGES NEEDED
+
+| # | finding | remedy |
+| --- | --- | --- |
+| 1 | Q7's "instead" half cited the first fit's recursion; the page never tied the backward fit to early readmission | page: `team-identify-reading` now says how the backward fit handles early readmission; key grades on that cell |
+| 2 | Q5: deleting "simulation only" lines broke the code (`horizons` below the marker; an unmarked `print` of `true_value`) | page: `horizons` moved above the marker; the print split and marked |
+| 3 | "515 offered patients reached day 90" misreads `n_followed` (at risk entering the last interval) | page: `estimate-reading`, `assessment-reading` and the `assessment` comment reworded; callback pins 515 = offered with day > 60 |
+| 4 | the binned survival cell fits saturated cell means, not logistic models | page: `method-evidence` reworded; ledger row 77 |
+| 5 | generated-outcome verdict is descriptive because 20 < 400 draws, not because intervals are wide | page: `refute-generated-reading` reworded; callback pins `minimum_draws == 400` |
+| 6 | weak sources on rows 29, 36, 37, 38 | ledger sources replaced with in-repo lines |
+| 7 | missing ledger claims (four conditions at each decision; `prior_admissions` range); `readmitted_30` called a characteristic | rows 12a, 56a, 56b added; page says "recorded variable" |
+| 8 | budget reason; why generated outcomes skip the team fit; plasmode also refuses clustered panels | review settings rewritten; page states the team-fit skip |
+| — | in passing: weight-size explanation; "the same too-narrow interval"; bands' experimental mark; models not exactly correct | page reworded in each place |
+
+## Implementation review (Opus medium): nothing blocking
+
+| # | finding | remedy |
+| --- | --- | --- |
+| 1 | no test ran the generator's own team component against the truth | `test_the_generated_outcome_has_the_late_risk_as_its_mean`, with signs {0, 1} as mutation control |
+| 2 | Monte Carlo tolerance ignored team clustering | tolerance from team means; comment corrected |
+| 3 | the earlier-node test could not fail for its stated property | it now flips every team's sign and checks the earlier columns |
+| 4 | inherited second strategy and rationale named a navigation decision, not the call | protocol overrides both; page and callback updated |
+| 5 | probe divides by the team fit's SD for both ratios | kept: both SDs print 0.0258, so 0.7131 is unaffected (recorded in the key) |
