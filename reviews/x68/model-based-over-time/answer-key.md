@@ -92,7 +92,7 @@ New page: every claim is new. Fate "kept" for all; source for each.
 | data-reading | `ate_regimen[...]` is the difference of the two means | `truth` construction |
 | protocol-reading | intercurrent events and versions defined; rationale covers three conditions, overlap probed from the data | `protocol` output |
 | identify-heading | regime/regimen = plan; unit = patient; identify checks which methods can estimate the plan means | `identify` output |
-| identify-reading | the two methods show how the offers work at the price of more models; TMLE needs its offer or its score models right and no effect form | `structural-dynamic-effects.md` consistency; `longitudinal-tmle.md` double robustness |
+| identify-reading | the two methods show how the offers work at the price of more models; TMLE needs all its offer models or all its score models right (not a mix across decisions) and no effect form | `structural-dynamic-effects.md` consistency; `longitudinal-tmle.md` "The sequentially doubly robust estimator" (LTMLE lacks sequential double robustness); `tests/unit/test_sdr_double_robustness.py` |
 | gformula-heading | fixed plans read no offer model; only the overlap check does | `gformula.py` `natural_nodes`; `_summary.py:160` |
 | gformula-reading | p-values test a mean of zero | `gformula` output |
 | gformula Details | chance range 371 to 388 for 400 draws | binomial(400, 0.95) quantiles |
@@ -100,9 +100,9 @@ New page: every claim is new. Fate "kept" for all; source for each.
 | snmm code, snmm-reading | gain = patients' average of the effects when effects depend on baseline only; each part with earlier offers given, later off; 5.98 of 10.82, 4.69 from patients who live alone, 0.350 share | `snmm` output; callback `_check_blips` |
 | compare-heading | `check_model()` tests the blip model against a third method | `compare` cell |
 | compare-reading | agreement within 0.3; simple fit 1.50 higher, above half the interval width; 400 draws separate the cases; agreement cannot catch a shared hidden cause; choose the method before looking; g-formula estimates plan means directly | `compare` output; `sweep.csv` |
-| compare-reading | LTMLE definition; needs q_bounds because, fitted in folds, it rescales the score to 0 to 1 | `check_model` docstring; `OutcomeScaler`; `estimator.py:6082-6105` |
+| compare-reading | LTMLE definition; needs q_bounds because it works on a 0-to-1 scale and, fitted in folds, cannot take that scale from the observed scores | `check_model` docstring; `OutcomeScaler`; `estimator.py:6082-6105` |
 | compare Details | 0.43, 0.96, 1.155, 382 of 400 | `sweep.csv`; callback `_check_probe_log` |
 | assessment-heading | `assess()` uses the g-formula's offer models | `ParametricGFormula` diagnostic mechanism |
 | refutation-heading | refute needs the gain as one estimate; on the g-formula it checks one plan mean at a time | g-formula `parameter_index` holds levels only; `CapabilityError` on the contrast |
-| sensitivity-reading | 6 to 11 SE for both methods; a cause a third as strong could move the estimate outside its interval (half-width about 2 SE) | `sensitivity` output |
+| sensitivity-reading | 6 to 11 SE for both methods; a cause whose omission moved the gain a third as far as the smallest move here could put the estimate outside its interval (half-width about 2 SE; smallest move 6.26 SE) | `sensitivity` output |
 | interpret | 10.7 (9.51 to 11.82); a targeted plan was not estimated; simple symptom models moved it 1.66 | `gformula-plans`, `failure-mode` outputs |

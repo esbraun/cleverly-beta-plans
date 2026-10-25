@@ -367,8 +367,8 @@ The first three need judgment; "Check overlap" probes the fourth.
 This page fits the parametric g-formula (`parametric_gformula`) and the blip model, a separate tool
 (`snmm()`) that gives each offer's effect. Both show how the offers work, at the price that more of
 their models must be right. For the plan means alone, TMLE (in the [weekly outcomes
-example](weekly-outcomes.ipynb)) needs only its offer models or its score models right, and no form
-for the effects.
+example](weekly-outcomes.ipynb)) needs only all its offer models or all its score models right, and
+no form for the effects.
 
 [cell gformula-heading: text]
 
@@ -523,7 +523,7 @@ share of each variance that comes from the simulation:
 [cell gformula-plans-reading: text]
 
 Against the truth, all three intervals hold, and the gain of `always` over `never` is 10.66 points
-(9.51 to 11.82); `result.contrast` accounts for the two means sharing patients. All three read `supported`: a simulation study checks this kind of
+(9.51 to 11.82); `result.contrast` accounts for the two means sharing patients. The means and their difference read `supported`: a simulation study checks this kind of
 fit ("How we know the method works" at the end).
 
 The simulation adds noise, because each patient is copied only ten times (`n_draws=10`). The
@@ -545,10 +545,10 @@ simulation's share of the variance was at most 3.0% for a plan mean and 0.7% for
 ## What goes wrong when the symptom models are too simple
 
 The default symptom model (`covariate_learner=None`) is a logistic regression on the record
-columns with no products. It assumes the discharge offer changes the chance of symptoms by the same
-amount, on the log-odds scale, for every patient. In these data the offer prevents symptoms mainly
-among patients who live alone, and those are the patients who were offered. So the default model
-learns the offer's effect from them and carries it to everyone.
+columns with no products. It assumes the discharge offer changes the log-odds of symptoms equally
+for every patient. In these data the offer prevents symptoms mainly
+among patients who live alone, who were also the ones offered, so the default model carries their
+effect to everyone.
 
 [cell failure-mode: code]
 
@@ -776,8 +776,8 @@ reports the g-formula, which estimates the plan means directly.
 
 `check_model()` tests the blip model against longitudinal TMLE (LTMLE). LTMLE fits models of the
 offers and the score, then corrects the score model's answer with the offer models; it assumes no
-form for the effects, and it needs the score's known range (`q_bounds`) because, fitted in
-folds, it rescales the score to 0 to 1. It fits
+form for the effects, and it needs the score's known range (`q_bounds`) because it works on a 0-to-1
+scale and, fitted in folds, cannot take that scale from the observed scores. It fits
 both methods on the same rows and on five random fold splits, and compares the averages. The two gains, 10.80 for the blip model (its single fit gave
 10.82) and 10.41 for LTMLE, agree (p = 0.29). A small p-value would say that the linear effects are
 wrong; a large one does not prove them right. The check reads `experimental`: no simulation study
@@ -890,8 +890,8 @@ random_common_cause: paired shift in standard errors = -0.003
 
 None of the three raises a concern. The placebo refits average about zero (`t` 1.065, well inside
 2), the noise column leaves the gain unchanged to two decimals, and the 70% refits spread about as
-predicted (`rho` 1.028, ideal 1). `descriptive` in the `verdict` column means no simulation study
-backs a pass or fail here, so you judge the numbers yourself.
+predicted (`rho` 1.028, ideal 1). `descriptive` means no simulation study backs a pass or fail, so
+you judge the numbers.
 
 [cell sensitivity-heading: text]
 
@@ -966,8 +966,8 @@ without symptom flags            -7.36           -10.83
 
 Dropping either covariate moves the gain down by 6 to 11 standard errors, for both methods,
 because the navigators read them. An unrecorded cause of the offers and the score would bias the answer too:
-the interval spans about 2 standard errors on each side, so even a cause a third as strong could
-move the estimate outside it. Someone who knows how
+the interval spans about 2 standard errors on each side, so a cause whose omission moved the gain a
+third as far as the smallest move here could put the estimate outside it. Someone who knows how
 navigators decide must judge whether one exists; this comparison is not a bound.
 
 [cell interpret: text]

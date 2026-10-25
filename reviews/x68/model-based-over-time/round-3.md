@@ -24,3 +24,11 @@ Retained: four "over 400 draws" Details blocks (each holds the evidence for its 
 "symptom models" / `covariate_learner` naming (the gformula code comment maps them); headings "Try
 to break the result" (the reading says why it refits the blip model) and "Compare the two methods"
 (the heading cell names the third method).
+
+## Final accuracy check (after Eric chose "fix the three, then PR")
+
+One medium and two low findings, applied: the sensitivity sentence now measures "strength" by the
+size of the move; the q_bounds reason is corrected (LTMLE always works on 0 to 1; in folds it cannot
+take the range from the observed scores); TMLE needs all its offer models or all its score models
+right, not a mix across decisions. Optional: "the means and their difference read `supported`".
+Code PR: esbraun/cleverly-tmle#512.
