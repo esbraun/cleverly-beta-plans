@@ -102,8 +102,8 @@ effect remains when the patient's primary-care visit within 7 days is held fixed
 
 | part | families | API | support |
 | --- | --- | --- | --- |
-| current practice and the population gain | 4 | `NaturalCourseMean`, `PopulationAttributableRisk`, `PopulationAttributableFraction` | T01.binary, T02.binary, in sample and cross-fitted |
-| relative scales | 1 | `RiskRatio`, `OddsRatio` on the same fit | T01.binary |
+| current practice and the population gain | 4 | `NaturalCourseMean`, `PopulationAttributableRisk`, `PopulationAttributableFraction` | T26.binary, cross-fitted (page probe; T01.binary and T02.binary on complete data) |
+| relative scales | 1 | `RiskRatio`, `OddsRatio` with the same method | T26.binary, cross-fitted (in sample with missing outcomes they read `experimental`) |
 | the controlled direct effect with the 7-day visit held fixed | 5 | `ControlledDirectEffect` with `PointTreatment(intermediate=..., missingness=...)`, in sample | T30 |
 
 The two PAR readings name their reference arm. PAR is E(Y) minus E(Y under a0)
@@ -125,7 +125,9 @@ transition (exchangeability for the intermediate).
 The only supported controlled-direct-effect configuration is T30: binary outcome, binary
 intermediate, outcomes missing at random under a declared `missingness=` column, fitted in sample.
 So N1's law has a binary top-box outcome, a binary intermediate and unreturned surveys under
-missing at random, and every N1 fit is in sample. A complete-data controlled direct effect reads
+missing at random, and the controlled direct effect is fitted in sample. The page's label probe
+(`reviews/x68/population-impact/label-probe.md`) found that the ratios with missing outcomes read
+`experimental` in sample, so the population parts are cross-fitted with ten folds (T26.binary). A complete-data controlled direct effect reads
 `experimental`, and a cross-fitted fit with missing outcomes is refused; the page shows neither.
 `make_missing_outcome_binary` and `make_cde` are the starting points; a new generator follows 3.4.
 The evidence is the comparator-backed study `method-evidence/controlled-direct-effect-tmle.md`
