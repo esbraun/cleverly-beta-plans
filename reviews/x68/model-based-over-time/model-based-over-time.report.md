@@ -6,7 +6,7 @@ Gated measures: PASS.
 | --- | --- | --- |
 | repeated bold openers | 0 | yes |
 | step numbers | 0 | yes |
-| main-path words | 2594 of 2600 | yes |
+| main-path words | 2596 of 2600 | yes |
 | dropdowns | 5 | reviewed |
 | tables with fewer than three rows | 1 | needs a reason |
 | "on this draw" | 0 | judged as a tell |
@@ -27,8 +27,8 @@ None.
 | plan | Details: what each arrow and missing arrow asserts | 171 |
 | gformula-plans-reading | Details: the page's 400 repeated draws | 86 |
 | failure-reading | Details: the wrong models over 400 draws | 44 |
-| snmm-reading | Details: the blip model over 400 draws | 35 |
-| compare-reading | Details: the two methods and the model check over 400 draws | 77 |
+| snmm-reading | Details: the blip model over 400 draws | 34 |
+| compare-reading | Details: the two methods and the model check over 400 draws | 80 |
 
 ## First use of each library word
 
@@ -38,8 +38,8 @@ None.
 | design | protocol-heading | ## Write down the study design The study description (`StudyProtocol` |
 | overlap | protocol-reading | the next section lists, and the fourth, overlap, is probed from the data. |
 | identify | identify-heading | ple with one offer per decision. `study.identify` with `RegimeMean` checks which methods |
-| folds | compare-reading | ods on the same rows and on five random fold splits, and compares the averages. The |
-| q_bounds | compare-reading | and it needs the score's known range (`q_bounds`) because it works on a 0-to-1 scale. I |
+| folds | compare-reading | n range (`q_bounds`) because, fitted in folds, it rescales the score to 0 to 1. It fi |
+| q_bounds | compare-reading | and it needs the score's known range (`q_bounds`) because, fitted in folds, it rescales |
 | experimental | compare-reading | not prove them right. The check reads `experimental`: no simulation study covers it for thi |
 | LTMLE | compare-reading | e blip model against longitudinal TMLE (LTMLE). LTMLE fits models of the offers and t |
 | refute | refutation-heading | ese checks need; on the g-formula fit, `refute(result, ...)` checks one plan mean at a |
