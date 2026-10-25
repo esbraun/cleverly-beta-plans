@@ -21,3 +21,43 @@ Open blocking flags from this round:
 
 Per the writing guide, three persona rounds without a pass go to the maintainer with a
 recommendation.
+
+## Round 3 quiz answers (as given by the persona, condensed)
+
+- Q1: would offering navigation to every patient rather than none change readmission by day 30, 60
+  and 90, had everyone stayed in follow-up; and in a team-run program, the day-90 effect of offer
+  plus call against neither, with honest uncertainty. Cells: text, plan.
+- Q2: about 17.5 fewer per 100 by day 90 (CI -22.2 to -12.9); 9.4 by day 30 (5.6 to 13.2), 13.6 by
+  day 60 (9.1 to 18.1); team program about 13.2 fewer (8.2 to 18.1); simulated, intervals contain
+  -15.4 and -13.0. Cells: text, curve, curve-reading, team-estimate-reading, interpret.
+- Q3: offer went to higher-risk patients (living alone, more prior admissions), pulling the
+  difference toward zero; leavers counted as not readmitted; across 400 samples -0.1294 vs -0.1539,
+  not closed by more data. Cells: association, association-reading, plan.
+- Q4: well-defined treatment (consistency), no interference, no hidden confounding (offer, dropout,
+  readmission), overlap; for intervals, roughly correct treatment and censoring models, independent
+  units (teams), at least 20 teams. Data cannot check the first three; overlap partly through the
+  weights. E-value 2.15 / 1.87; team answer leans on discharge_risk (4.1 SEs). Cells: identify,
+  identify-reading, Details, assessment-reading, failure-reading, evalue-reading,
+  sensitivity-reading, interpret.
+- Q5: data (load, rename map, simulation-only lines, checks and horizons; flagged the unmarked day
+  conversion), protocol (StudyProtocol), identify (TimeToEvent names, grid, baseline, plans),
+  estimate (learners, drop cross_fitting for flexible ones), evalue, sensitivity, team-data and
+  team-identify (load, LongitudinalTreatment columns, cluster=). Gap flagged: off-grid dropout days.
+- Q6: not the call's share of the effect; not other schedules; not death as a competing event; not
+  general performance from one sample; not that refutation rules out a missing confounder; not that
+  clean weights prove the models; not that `supported` means clustering was handled; not beyond
+  adults discharged home. Cells: interpret, refutation-heading, assessment-reading, failure-reading.
+- Q7: readmitted_30 is a result of the offer and a confounder of the call; adjusting hides part of
+  the offer's effect, omitting leaves the call confounded; the page declares both decisions with
+  `time_varying=` placing readmitted_30 before the call only, and fits backward from day 90 to the
+  call to discharge. Cells: team-data-reading, team-identify, team-identify-reading.
+
+## Remediation after round 3 (maintainer asked; working on the recommended option)
+
+Each flag in the table above was fixed in place: time zero defined; curve-reading explains the
+fitted-vs-simple distance on this sample (callback pins it); the off-grid rule says to record a
+leaver at their last check; cross-fitting reason; `psi` commented; weight guidance with a stated
+rule of thumb; team quality as a possible confounder; the E-value interval reading at 1.87; the
+rename and day conversion commented as simulator-specific. Not changed: the protocol output's terms
+(explained in the next section's conditions), and the reason the method works backward (Q7 cells
+cover it for the team fit). Main-path words: 2,597 of 2,600.

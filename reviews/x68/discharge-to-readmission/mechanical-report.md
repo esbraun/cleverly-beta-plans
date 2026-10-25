@@ -6,7 +6,7 @@ Gated measures: PASS.
 | --- | --- | --- |
 | repeated bold openers | 0 | yes |
 | step numbers | 0 | yes |
-| main-path words | 2594 of 2600 | yes |
+| main-path words | 2597 of 2600 | yes |
 | dropdowns | 1 | reviewed |
 | tables with fewer than three rows | 0 | needs a reason |
 | "on this draw" | 0 | judged as a tell |
