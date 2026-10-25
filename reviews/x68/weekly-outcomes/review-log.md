@@ -162,3 +162,16 @@ follow-up named in the PR. New findings and fixes:
 | N10 ledger rows for claims added in rounds 1 to 3 | added to `answer-key.md` |
 
 Round-3 quiz graded Q1 to Q7 correct against the key. Main path 2,586 of 2,600 words.
+
+## Band note follow-up (fixed in the same PR)
+
+The coordinator asked that the band-note mismatch be fixed within the row. Finding: support row G27
+omitted the `band` kind, although the repeated LTMLE study's C4 `simultaneous_coverage/all_reported`
+cell gates the default band of the in-sample fits over all fifteen parameters (joint coverage 0.934
+to 0.948, a pass). G27 now lists `band` and `all_reported`, so the engine's own band reads supported.
+The page's band is a `CausalStudy` band narrowed to six contrasts, which no study measures, so it
+stays experimental; its support reason now says the band covers a subset of the fit's parameters.
+The page sentence reads "They are marked experimental, because no study checks a band over just
+these six rows." `tests/unit/test_repeated_band_support.py` holds a nonzero witness: two of its three
+tests fail with the G27 change reverted. The accuracy check reported no open finding. Main path
+2,597 of 2,600 words.

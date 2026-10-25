@@ -6,7 +6,7 @@ Gated measures: PASS.
 | --- | --- | --- |
 | repeated bold openers | 0 | yes |
 | step numbers | 0 | yes |
-| main-path words | 2586 of 2600 | yes |
+| main-path words | 2597 of 2600 | yes |
 | dropdowns | 7 | reviewed |
 | tables with fewer than three rows | 0 | needs a reason |
 | "on this draw" | 0 | judged as a tell |
@@ -41,7 +41,7 @@ None.
 | identify | identify-heading | he columns recorded up to then). `study.identify` lists what must hold for the answer to |
 | overlap | identify-reading | code, or tracking loss, and the order. Overlap means every kind of customer had a real |
 | LTMLE | ltmle-heading | targeted maximum likelihood estimation (LTMLE), uses each earlier order only to adjus |
-| experimental | ltmle-reading | .0915, holds the truth. They are marked experimental. |
+| experimental | ltmle-reading | .0915, holds the truth. They are marked experimental, because no study checks a band over ju |
 | placebo | refutation-heading | of a code every week 20 times each. The placebo swaps in random codes, so the estimate |
 | subset | refutation-heading | so the estimate should barely move. The subset check refits on random 70% samples, who |
 | verdict | refutation-reading | s cannot resolve. `descriptive` in the `verdict` column means no simulation study backs |

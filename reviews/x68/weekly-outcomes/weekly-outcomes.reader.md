@@ -591,7 +591,8 @@ Against the truth (last table), five of the six intervals hold. Win-back's week-
 0.080, misses the true 0.091, which is ordinary sampling variation for one interval among six
 (Details). To read the whole curve at once, use the simultaneous bands at the bottom of the summary,
 which are built to cover all six rows together with 95% probability; win-back's week-3 band, 0.0000
-to 0.0915, holds the truth. They are marked experimental.
+to 0.0915, holds the truth. They are marked experimental, because no study checks a band over just
+these six rows.
 
 [DETAILS, collapsed until the reader opens it: Details: the models, and the page's 400 repeated draws]
 The outcome models are logistic regressions on main terms, so they miss the interaction of two codes
