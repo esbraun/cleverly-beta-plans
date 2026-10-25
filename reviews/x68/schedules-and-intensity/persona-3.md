@@ -61,3 +61,9 @@ interpret, assessment, dose-support. Q5 data, association, protocol, identify, e
 dose-identify, dose-estimate, failure-mode, sensitivity. Q6 interpret, refutation-heading,
 sensitivity-reading, failure-reading. Q7 failure-heading, failure-mode, failure-reading and its
 Details, dose-association-reading, dose-support-reading.
+
+## Disposition
+
+Every blocking flag and tell above was fixed before accuracy review 2, which checked the fixes
+(`accuracy-2.md`). No flag is retained. No fourth persona round ran: the decision card's
+recommended option was to fix round 3, run the accuracy check and open the PR.
