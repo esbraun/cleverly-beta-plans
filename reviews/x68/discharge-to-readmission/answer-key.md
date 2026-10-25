@@ -155,7 +155,7 @@ source. "Output" means the stored output of the named cell; "callback" means
 | 51 | team-data-reading | row 3 left between day 30 and 90, day-90 outcome missing | output `team-data`; callback |
 | 52 | team-data-reading | the offer lowers early readmission; early readmission makes the call more likely | `readmission.py` `_LAW` (early: offer −0.5; call: early +0.6) |
 | 53 | team-data-reading | one regression on both decisions fails either way | Robins (1986) g-methods; `longitudinal-tmle.md` "What this solves" |
-| 54 | team-identify-reading | protocol adapts the two-decision description and changes five fields | callback `changed_fields` |
+| 54 | team-identify-reading | protocol adapts the two-decision description and changes six fields, the condition reasons included | callback `changed_fields` |
 | 55 | team-identify-reading | `time_varying=` places `readmitted_30` before the call only | `team-identify` code; output `team-estimate` "later: readmitted_30" |
 | 56 | team-identify-reading | `cluster="team"` makes the team the unit; SE from team totals | `longitudinal-tmle.md` "Clusters" |
 | 56a | team-identify-reading | the fit works backward: models day-90 readmission at the call, then carries the prediction back to discharge; early readmission adjusts the call without hiding the offer's effect through it | `longitudinal-tmle.md` "End-of-study regimen means" (sequential regression) |

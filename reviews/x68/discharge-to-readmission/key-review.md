@@ -23,3 +23,15 @@
 | 3 | the earlier-node test could not fail for its stated property | it now flips every team's sign and checks the earlier columns |
 | 4 | inherited second strategy and rationale named a navigation decision, not the call | protocol overrides both; page and callback updated |
 | 5 | probe divides by the team fit's SD for both ratios | kept: both SDs print 0.0258, so 0.7131 is unaffected (recorded in the key) |
+
+## Key review, round 2: CHANGES NEEDED on three small items, everything else approved
+
+| # | finding | remedy |
+| --- | --- | --- |
+| 1 | `team-data`'s bare `# simulation only` left an unmarked line that reads `team_truth` | marker now says "to the end of the cell" |
+| 2 | deleting `association`'s marked lines joined the output onto one line | the true value is appended to the printed line by one marked line |
+| 3 | ledger row 54 said five changed fields | six, the condition reasons included |
+
+The reviewer confirmed Q7 and its grading rule, Q5 in the other cells, every corrected reading, the
+review settings and the revised ledger rows. With these three fixes the key stands approved for
+round 1.
