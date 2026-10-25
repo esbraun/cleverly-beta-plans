@@ -51,3 +51,22 @@ All seven persona quiz answers graded correct.
 | F7 | follow-up columns record the next check after each decision | comment corrected |
 | F8 | cross-fitting "needs" read as a statistical requirement | stated as where the evidence is |
 | gaps | ledger rows missing or stale; dropdown count | "Ledger revision" section added to the key; dropdown 98 words |
+
+## Final accuracy review, round 2: PASS
+
+The reviewer confirmed F1 to F8, the 0.7 to 1.3 range, ledger rows 92 to 111 and the fates of the
+changed rows, and that a fit a study row covers keeps the old evidence text (now pinned in
+`tests/unit/test_check_summaries.py`). Row 46 was dropped in round 3's edits and restored here.
+
+## Pass criteria
+
+| criterion | state |
+| --- | --- |
+| mechanical report | gates pass, 2,597 of 2,600 main-path words |
+| blocking flags | round 3's flags remediated without a fourth round, on the recommended option of the card put to Eric after three rounds |
+| tells | retained instances and reasons in persona-round-1.md and persona-round-2.md |
+| quiz | Q1 to Q7 correct in all three rounds, graded against the key by the accuracy reviewer |
+| At a glance | the answer was found there in all three rounds |
+| accuracy review | no finding open |
+| claim ledger | every claim has a fate; dropped claims have reasons |
+| tests | targeted fast and slow runtime tests, the link test and the dataset and refutation tests pass; CI runs the fast suite and `nox -s docs` |
