@@ -1,6 +1,6 @@
-# X11 plan: learned-policy follow-ups (rev 2)
+# X11 plan: learned-policy follow-ups (rev 2.1)
 
-Rev 2 applies every finding of `reviews/x11/X11-plan-review.md` (REVISE: 1 blocker, 7 majors, 7 minors, 2 nits). Section 6 maps each finding to its fix.
+Rev 2 applies every finding of `reviews/x11/X11-plan-review.md` (REVISE: 1 blocker, 7 majors, 7 minors, 2 nits). Section 6 maps each finding to its fix. Rev 2.1 applies the rev 2 re-review (APPROVE WITH CHANGES, R1 to R9; section 7).
 
 Row: TRACKER row 37, milestone B5 (later beta releases). Owner: cloud thread 6siw1b
 ("Deliver learned-policy follow-ups (X11)"). Eric chose to start it on 2026-10-30 14:08Z.
@@ -29,7 +29,7 @@ reuses:
 | `id=`: whole-cluster folds, centred cluster-total fold variance, $t$ reference below 40 clusters with $\min(J-2, J-V)$ df, refusal of a fold with 1 cluster | `cv-tmle.md`, `tests/unit/test_fold_evaluated_cluster_variance.py` |
 | `targeting_scheme="fold"`: one fluctuation per validation fold | `cv-tmle.md` Variations |
 | `repeats`: median rule only, no mean option | `cv-tmle.md` "The repeat rule is median-only" |
-| strata: refused with `cv_evaluation=True` (X28) | `estimators/tmle.py:1810` |
+| strata: refused with `cv_evaluation=True` (X28) | `TMLE` preflight, the "baseline strata are not implemented with cv_evaluation=True" refusal |
 | omitted-variable bound on the regime axis (X82 part G) | `sensitivity/omitted_variable.py` |
 
 ## 1. Readiness of each part, and the waves
@@ -90,7 +90,7 @@ unchanged.
 
 Witnesses:
 - W-h1 (exact, nonzero): on a fixed draw, each fold's targeted score $\sum_{i\in v} H_i(Y_i - \bar Q^*_{nv})$ is below the solver tolerance; on the same draw the pooled scheme leaves a per-fold score above a declared floor in at least one fold. This also serves as the mutation: forcing the pooled $\varepsilon$ into the fold path fails W-h1.
-- W-h2 (reduction): an outcome learner whose blip sign is fixed by construction (a stub that adds a large constant to arm 1), so every fold learns the same rule $d$ ("treat all"). `TMLE(learned_rule=..., targeting_scheme="fold", cv_evaluation=True)` equals `TMLE(interventions=[Rule(d, rule_kind="known")], targeting_scheme="fold", cv_evaluation=True)` in point and SE on the same `split_plan`.
+- W-h2 (reduction): a stub outcome learner whose blip sign is exactly $\mathrm{sign}(W1)$ in every fold, so every fold learns $d(w) = 1\{W1 > 0\}$ (not "treat all", so a row-misalignment bug shows). `TMLE(learned_rule=..., targeting_scheme="fold", cv_evaluation=True)` equals `TMLE(interventions=[Rule(d, rule_kind="known")], targeting_scheme="fold", cv_evaluation=True)` in point and SE on the same `split_plan`.
 
 **(k) observation weights.** Known, fixed observation weights $w_i$. Target: the fold-average
 value in the tilted law $P_{0,w}$ that the shipped weighted contract defines
@@ -108,9 +108,9 @@ data row citing X11 (k).
 Witnesses:
 - W-k1 (nonzero): law `misspecified_limit` fitted with `outcome_learner()` (which lacks $W1^2$) and weight $w = 1 + 1.5\cdot 1\{W1 > 0\}$. The weighted and unweighted population projections of the blip give limiting rules that disagree on a share declared from the projections before any run (computed in the witness module by population quadrature). The fit's rule equals the weighted refit rule.
 - W-k2 (smoke): constant weights reproduce the unweighted fit (normalisation removes the constant; kept as a smoke test only).
-- W-k3 (fold-local normalisation, nonzero): frozen rule, weights constant within each fold and different across folds. Fold-local normalisation gives the unweighted point and SE; the global-normalisation mutation changes the SE.
+- W-k3 (fold-local normalisation, nonzero): frozen rule and the same nuisances injected into the fold-evaluated step, weights constant within each fold and different across folds. Fold-local normalisation gives the unweighted point and SE; the global-normalisation mutation changes the SE.
 - W-k4 (Gateaux): the weighted curve matches a numerical Gateaux derivative of the frozen-rule weighted functional on a discrete law (pattern of `tests/unit/test_influence_gateaux.py`).
-- W-k5 (mutation): fitting the rule unweighted with a weighted fluctuation moves the treated share on W-k1's law by more than the declared disagreement share minus a tolerance.
+- W-k5 (mutation): fitting the rule unweighted with a weighted fluctuation moves the treated share by more than the declared disagreement share minus a tolerance, on a fixed draw of 400,000 rows (or at the population level). The re-review measured the disagreement at 1.7% of rows (2.5% in the weighted law) and the value gap at 0.0017, about 0.1 SE at n = 2,000, so the choice is shown at unit level only, not by a coverage control.
 
 **(l) clusters.** `id=` makes the cluster the unit. Folds move whole clusters
 (`random_partition(cluster=...)`, shipped), so each fold's rule is learned on training clusters
@@ -130,8 +130,9 @@ Witnesses:
 - W-l4 (mutation): row-level variance under clusters under-covers in the study's necessity cell.
 
 Refusal-table edits: rows 7 (weights), 8 (id), 12 (fold targeting) go. New data row: estimated
-weights (X11 (k)). `strata=` with `targeting_scheme="fold"` keeps its X61 (b) refusal
-(`tmle.py:1802`), tested in PR A. A weighted clustered fit is admitted with the experimental label
+weights, citing a residual roadmap part X11 (k2) "estimated observation weights" that PR A adds
+when it deletes part (k). `strata=` with `targeting_scheme="fold"` keeps its X61 (b) refusal
+(the `TMLE` preflight's strata-with-fold-targeting refusal), tested in PR A. A weighted clustered fit is admitted with the experimental label
 (no study cell). Prose row numbers are removed (section 1).
 
 ### 2.2 PR B: mean over splits (i)
@@ -151,8 +152,9 @@ of the per-split variance estimates on every draw; that is a statement about the
 and the SE-ratio cell measures the true variance. With rows, the degrees-of-freedom loss from
 averaging curves centred on different partitions is about $(2V - V/R - 1)/n$ and is ignored.
 
-Clusters: `repeats > 1` with `id=` stays refused in wave 1 (new scheme row citing X11 (i) and
-(l), remedy `repeats=1`, placed after the data rows). The averaged curve loses about
+Clusters: `repeats > 1` with `id=` stays refused in wave 1 (new scheme row citing a residual
+roadmap part X11 (i2) "the mean over splits with clusters", which PR B adds when it deletes
+part (i); remedy `repeats=1`, placed after the data rows). The averaged curve loses about
 $2V - V/R - 1$ cluster degrees of freedom (review finding 2), and no finite correction is derived
 here.
 
@@ -177,14 +179,16 @@ weighted-classification losses. The doubly robust pseudo-outcome below is the pa
 to be confirmed against the source in the PR (or kept as the package's choice and labelled so):
 
 $\tilde D_i = \frac{2A_i - 1}{g(A_i\mid W_i)}(Y_i - \bar Q(A_i, W_i)) + \bar Q(1, W_i) - \bar Q(0, W_i)$,
-with $g$ truncated by the fit's `g_bounds` and $\bar Q$ on the outcome's own (probability) scale.
+with $g$ truncated by the fit's `g_bounds`, and $Y$ and $\bar Q$ on the fit's scaled $[0, 1]$ outcome
+(`nuisance.scaler`).
 
 - `"blip"`: regress $\tilde D$ on $W$ with the declared learner; rule $1\{\hat b_v(w) > 0\}$.
 - `"weighted_classification"`: classify $\mathrm{sign}(\tilde D)$ with sample weights $|\tilde D|$. A learner without `sample_weight` support is refused (`supports_sample_weight`), not passed to the shipped warn-and-fit path.
 
 Construction inside each outer training fold $T_v$: the pseudo-outcome nuisances come from an
-inner cross-fit inside $T_v$ (new routine: inner partition of $T_v$, random, grouped by cluster
-under `id=`, weighted fits under `weights=`, with a recorded seed so rule-L4 refits reproduce it).
+inner cross-fit inside $T_v$ (new routine: inner partition of $T_v$ into 5 folds, random, grouped by
+cluster under `id=`, weighted fits under `weights=`, with a recorded seed so rule-L4 refits
+reproduce it). The inner nuisances use the fit's own outcome and treatment learner templates.
 This is a rule-quality choice, not a validity condition: Theorem 6 holds for any rule that is a
 function of $T_v$ with a limit. The validity hazard is reusing the outer out-of-fold predictions
 (`nuisance.outcome.arms`) as pseudo-outcome nuisances, because at a row of $T_v$ those come from a
@@ -199,7 +203,7 @@ Witnesses:
 - W-g1 (nonzero): on `misspecified_limit` with the main-terms `outcome_learner()`, the plug-in rule and the blip-learner rule with a basis containing $W1^2$ differ on a declared share of rows (declared from population projections); the blip rule's value is higher.
 - W-g2 (exact identity): discrete $W$ with saturated learners; in each cell the blip rule is $\mathrm{sign}(\mathrm{mean}\,\tilde D)$ and the weighted-classification rule is $\mathrm{sign}(\sum|\tilde D|\mathrm{sign}\tilde D) = \mathrm{sign}(\sum\tilde D)$; they agree exactly. Mutation: unweighted classification (majority sign) differs on a declared cell.
 - W-g3 (fold locality, mutation): the learned rule at fold $v$'s validation rows is unchanged when any fold-$v$ validation $Y$ is perturbed. Mutation: pseudo-outcomes from the outer cross-fitted predictions; then perturbing a fold-$v$ validation $Y$ changes $d_{nv}$.
-- W-g4 (inner leakage): the pseudo-outcome at a training row is unchanged when that row's $Y$ is perturbed in its own inner fold's nuisance fit (inner cross-fit check).
+- W-g4 (inner leakage, exact): perturbing $Y_i$ by $\Delta Y_i$ at a training row changes its pseudo-outcome by exactly $(2A_i - 1)\Delta Y_i/g_i$ (its own inner nuisances did not see it).
 
 ### 2.4 PR D: omitted-variable bound (n), point bound only
 
@@ -214,9 +218,12 @@ rate C3 does not give. A conservative cross-fittable option,
 $\nu^2_{\rm diag} = V^{-1}\sum_v E[1\{A = d_v\}/g^2] \ge \nu^2$ on validation rows only, is recorded
 for later, not built.
 
-The fit stores the $n\times V$ blip matrix at fit time (each fold's outcome model predicts every
-row while it is in memory), so the bound reads stored rules and never refits; its diagonal is the
-realized rule (checked). The benchmark stays refused (its short-model refits would need the
+The fit stores the $n\times V$ boolean rule matrix at fit time (each fold's rule, from the outcome
+model or from PR C's rule learner, predicts every row while it is in memory), so the bound reads
+stored rules and never refits; its diagonal is the realized rule (checked). Booleans, not float64
+blips, to bound memory. The bound also refuses a learned-rule fit with `weights=`, `id=`, strata or
+fold targeting unless X82 part G's regime bound already covers that configuration (checked in the
+PR). The benchmark stays refused (its short-model refits would need the
 $n\times V$ rules frozen, which `FrozenLearnedRule` does not hold). The bound refuses $R > 1$.
 
 Evidence: no study cell (SG's regime cell O3 is licensed only without cross-fitting,
@@ -227,14 +234,16 @@ Evidence: no study cell (SG's regime cell O3 is licensed only without cross-fitt
 
 ### 2.5 PR E1: X28, then PR E2: strata (m)
 
-**E1 (X28).** Lifts `tmle.py:1810` for the arm-indexed target groups (counterfactual means and
-linear arm contrasts: `ey`, `ate` and the regime means); every other group of the fold-evaluated
+**E1 (X28).** Lifts the `cv_evaluation=True` strata refusal by a whitelist of target groups: counterfactual means and
+linear arm contrasts (`ey`, `ate`) and the regime means. Every other group of the fold-evaluated
 engine (nonlinear aggregates already refused under `cv_evaluation=True`, natural course, MSM,
 policies, IPSI, missing outcomes) keeps a refusal citing X28. Per stratum $s$ and fold $v$:
 $\psi_{s,v}$ is the mean over the fold-$v$ validation rows with $S = s$; the report is
 $V^{-1}\sum_v\psi_{s,v}$; the curve normalises by the fold-local share $P_{n,v}(S=s)$; the pooled
 stratified update uses fluctuation weights $1/(V n_{v,s})$ so each reported stratum score is solved
-exactly. New data refusal: a validation fold with no rows of stratum $s$ (or no row of an arm the
+exactly. The weighted form: weights $w_i/(V \sum_{j\in v, S_j=s} w_j)$. The marginal estimate is
+reported as $\sum_s \hat P_n(S=s)\hat\psi_s$ with its curve from the stratum curves; its own score
+is not solved exactly under fold-local stratum weights, and the contract says so. New data refusal: a validation fold with no rows of stratum $s$ (or no row of an arm the
 target reads in that stratum). `strata=` with fold targeting keeps X61 (b), tested. X28 acceptance
 (roadmap): fold average of per-fold stratum plug-ins equals the reported stratum estimates; an
 exact-law test of each stratum curve; a registered calibration cell. Nonzero witness: with unequal
@@ -254,10 +263,10 @@ under-cover (`method-benchmarking.md`).
 
 | study | cells | controls that must fail |
 | --- | --- | --- |
-| `learned-rule-compositions` (PR A) | fold targeting on `non_exceptional`; weights on `misspecified_limit` with `outcome_learner()` and $w = 1 + 1.5\cdot1\{W1>0\}$; clusters J = 200 of size 10 with an outcome random effect (ICC declared on the curve scale), equal sizes; few-cluster property cell J = 30 of size 34 (n = 1,020) | fold targeting: untargeted fold plug-in (the `targeting_necessity` pattern on the fold path); weights: rule learned unweighted (expected to miss the weighted target, by the declared disagreement); clusters: row-level variance (expected to under-cover) |
+| `learned-rule-compositions` (PR A) | fold targeting on `non_exceptional`; weights on `misspecified_limit` with `outcome_learner()` and $w = 1 + 1.5\cdot1\{W1>0\}$; clusters J = 200 of size 10 with an outcome random effect (ICC declared on the curve scale), equal sizes; few-cluster property cell J = 30 of size 34 (n = 1,020) | fold targeting: untargeted fold plug-in with the misspecified `drop_w1_learner()` (the `targeting_necessity` pattern on the fold path); clusters: row-level variance (expected to under-cover). Weights: no coverage control (value gap too small, R1); W-k1 and W-k5 carry the choice |
 | `learned-rule-split-mean` (PR B) | `non_exceptional` and `misspecified_limit`, R = 5 splits, rows only | invalid inference: SE = single-split SE / $\sqrt R$ (treats splits as independent; must under-cover); median aggregate is descriptive only |
 | `learned-rule-learners` (PR C) | `misspecified_limit`, main-terms $\bar Q$ learner, blip learner with a $W1^2$ basis, and weighted classification | fold locality: the blip learner fitted on fold $v$'s validation rows (the `ValidationRowRule` pattern; must under-cover); a reported value-gain row versus plug-in |
-| X28 / strata (PR E1, E2) | arm targets with 3 strata; learned rule with 3 strata | global-share curve mutation; untargeted stratum plug-in |
+| X28 / strata (PR E1, E2) | arm targets with 3 strata; learned rule with 3 strata | untargeted stratum plug-in with `drop_w1_learner()`; invalid inference: the stratum curve without the $1/P_{n,v}(S=s)$ normalisation. The global-share mutation is a unit witness only (moves the curve mean by about 1/n) |
 
 Truth: weights integrate the tilted-law value with the known weight function on the grid; clusters
 integrate the random effect out of $\bar Q_0$ by Gauss-Hermite quadrature with 64 nodes (declared).
@@ -307,3 +316,17 @@ the notebook cell and run the slow test for that stem. Prose ledger per CLAUDE.m
 | 15 MINOR (g) compositions | 2.3 compositions; `learner=` with `plug_in` refused; vague row dropped |
 | 16 NIT facts | section 0 corrected |
 | 17 NIT (h) control | section 3 untargeted fold plug-in control |
+
+## 7. Rev 2 re-review findings and their fixes
+
+| finding | fix in rev 2.1 |
+| --- | --- |
+| R1 MAJOR weights coverage control cannot fail | section 3: dropped; W-k5 on 400,000 rows or population level |
+| R2 MAJOR E1/E2 controls | section 3: misspecified untargeted control, unnormalised-curve invalid control, global-share as unit witness; PR A control names `drop_w1_learner()` |
+| R3 MINOR W-k3 | injected nuisances |
+| R4 MINOR W-h2 | stub with blip sign = sign(W1) vs `Rule(1{W1 > 0})` |
+| R5 MINOR residual parts | X11 (k2) and (i2) added by PRs A and B |
+| R6 MINOR (g) details | scaled outcome, 5 inner folds, fit's templates, exact W-g4; study control uses the outer cross-fitted nuisances of the fit plus `ValidationRowRule`-pattern blip fit |
+| R7 MINOR (n) matrix | boolean rule matrix from the rule learner; refusals for weights, id, strata, fold targeting unless part G covers |
+| R8 MINOR E1 | whitelist, marginal reporting, weighted solving weight |
+| R9 NIT line numbers | refusals named by function and message |

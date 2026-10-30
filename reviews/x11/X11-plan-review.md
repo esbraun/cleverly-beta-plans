@@ -355,3 +355,171 @@ Each wave-2 rev must re-check the refusals that wave 1 adds:
 - (e): `cv_evaluation=False` with the (i) mean rule. The stacked report has no fold-average target
   per split.
 - (c): a contrast beside `repeats > 1`.
+
+## Rev 2 re-review
+
+### Verdict: APPROVE WITH CHANGES
+
+Rev 2 applies findings 1 to 17 correctly in substance. These hold and need no further change:
+
+- the (i) cluster refusal and the SE/√R control. At R = 5 the control covers about
+  P(|Z| < 0.877) ≈ 0.62, so it must fail;
+- the (n) point-only bound;
+- the (g) leakage mutation;
+- the E1 fluctuation weights 1/(V n_{v,s}). They make Σ_v (V n_{v,s})⁻¹ Σ_{i∈v, S=s} H(Y − Q*) = 0,
+  which is the score term of the reported stratum estimate;
+- serial order.
+
+Two new MAJOR findings concern study controls that cannot fail. Both are fixable at design review
+without another plan revision, provided the fixes below go into the design.
+
+### R1. MAJOR: the (k) "rule learned unweighted" study control cannot fail on `misspecified_limit`
+
+**Location:** §3 `learned-rule-compositions`, weights control.
+
+**Problem:** The rules now disagree in the limit, as needed. But the value gap between the two
+rules is second order in that disagreement, because it integrates |blip| over a strip next to the
+crossing. I computed it by Monte Carlo on n = 400,000 from the population law, fitting
+`outcome_learner()` with and without w = 1 + 1.5·1{W1 > 0}:
+
+| quantity | value |
+| --- | --- |
+| disagreement share, P_0 | 0.017 |
+| disagreement share, P_{0,w} | 0.025 |
+| tilted-law value gap | 0.0017 |
+
+The SE at n = 2,000 is about 0.011 to 0.016, so the gap is about 0.1 to 0.15 SE. Coverage of the
+weighted target by the unweighted-rule fit stays about 0.95, so the control will pass.
+
+**Fix:** Do one of the following.
+
+- (a) Drop the coverage control. The contract choice is checked exactly at unit level by W-k1
+  ("the fit's rule equals the weighted refit rule") and by W-k5, which is the mutation.
+- (b) Design a law and weight whose tilted-law value gap is declared by quadrature at 1.5 SE or
+  more. This needs a weight that depends on Y, or a much stronger misspecification.
+
+Also state that W-k5 runs on a large fixed draw (n ≥ 10⁵) or at the population projections. At
+n = 2,000 the noise in the fitted crossing is comparable to a 1.7% disagreement share.
+
+### R2. MAJOR: the E1/E2 study controls cannot fail as written
+
+**Location:** §3 X28 / strata row.
+
+**Problem:**
+- The global-share mutation changes the curve mean by O_P(n⁻¹). It is a unit witness, as §2.5
+  already uses it, not a coverage control.
+- "Untargeted stratum plug-in" fails only if the outcome learner is misspecified. The
+  `targeting_necessity` pattern uses `drop_w1_learner()`, but this row does not say so.
+- There is no deliberately invalid inference control (`method-benchmarking.md:411-416`).
+
+**Fix:**
+- Move the global-share mutation to the unit witnesses.
+- Declare the untargeted control with a misspecified Q̄, for example `drop_w1_learner()` restricted
+  to a stratum, with its declared bias.
+- Add an invalid-inference control that must under-cover, for example the stratum curve without
+  the 1/P_{n,v}(S = s) normalisation. That SE is smaller by about √P(S = s).
+- The PR A fold-targeting control should also name `drop_w1_learner()` explicitly.
+
+### R3. MINOR: (k) W-k3 fails as written
+
+**Location:** §2.1 W-k3.
+
+**Problem:** Weights that are constant within each fold still vary inside each training set,
+because a training set spans V − 1 folds. So the weighted Q̄_nv and g_nv differ from the
+unweighted ones, and the point will not equal the unweighted fit's. A frozen rule fixes only the
+rule.
+
+**Fix:** Test at the level of the fold-evaluated step with injected nuisances: the same Q̄, g and
+rule, with fold-constant weights against unit weights. Alternatively, compare the weighted fit
+with an unweighted fit that is handed the weighted fit's nuisances.
+
+### R4. MINOR: (h) W-h2 stub is feasible but too degenerate
+
+**Location:** §2.1 W-h2.
+
+**Problem:** "Treat all" is feasible. The fold path of `_solve_by_fold` (`tmle.py:4896-4913`) is
+generic over the submodel, so the regime target with `targeting_scheme="fold"` runs. But with
+d ≡ 1, a row-misalignment bug in the rule density cannot show. Adding a large constant to arm 1
+also pushes Q̄(1, ·) towards the bounds.
+
+**Fix:** Use the stub Q̄(a, W) = expit(f(W) + a·c·s(W)), with f fitted ignoring A, a small c > 0
+and s(W) = sign(W1). Its blip sign is exactly s(W) on any data, so every fold learns
+d = 1{W1 > 0}. Compare it with `Rule(lambda W: W1 > 0, rule_kind="known")`.
+
+### R5. MINOR: refusals cite X11 parts that the same PRs delete from the roadmap
+
+**Location:** §2.1 (estimated-weights row "citing X11 (k)"); §2.2 (`repeats > 1` with `id=`
+"citing X11 (i) and (l)").
+
+**Problem:** PRs A and B delete parts (k), (i) and (l) from `docs/roadmap.md`, so these refusals
+would cite parts that no longer exist.
+
+**Fix:** Add residual X11 parts in the same PRs, for example (o) "estimated observation weights"
+and (p) "the mean over splits with clusters", each with its step and readiness. The refusals cite
+them.
+
+### R6. MINOR: (g) scale, inner routine and the C study control are underspecified
+
+**Location:** §2.3 and §3.
+
+**Problems:**
+- "Q̄ on the outcome's own (probability) scale" does not settle continuous outcomes. Positive
+  rescaling leaves the sign of D̃ unchanged but scales |D̃| and b̂, so penalized learners change.
+- The inner fold count K and the learners used for the inner Q̄ and g are not named.
+- W-g4 is confused as written. A row is never in its own inner nuisance fit, so "perturbed in its
+  own inner fold's nuisance fit" names nothing.
+- The C study control does not say which nuisances produce the validation-row pseudo-outcomes.
+- W-g1's "value is higher" is not tied to a population computation.
+
+**Fix:**
+- Declare D̃ on the fit's scaled [0, 1] outcome, the `nuisance.scaler` scale.
+- Name K and state that the inner fits use the declared outcome and treatment learners.
+- Restate W-g4 as: perturbing Y_i leaves every inner nuisance prediction at row i unchanged, and
+  changes D̃_i by exactly (2A_i − 1)ΔY_i/g_i.
+- State the nuisances for the C control's validation-row pseudo-outcomes.
+- Declare W-g1's value comparison by population quadrature.
+
+### R7. MINOR: the (n) stored matrix must be the rule learner's score, and its size declared
+
+**Location:** §2.4.
+
+**Problems:**
+- "Each fold's outcome model predicts every row" is right only for `loss="plug_in"`. After PR C,
+  the stored matrix must be the rule learner's output: b̂_v, or the classifier's decision.
+- n × V float64 values on the result grow every saved learned-rule fit, to 80 MB at n = 10⁶.
+  Predicting V models on all n rows costs V times the prediction of a flexible learner.
+- The plan does not say whether the bound covers learned-rule fits with weights, `id=`, strata or
+  fold targeting. Part G's `bound_features` has no weights feature
+  (`omitted_variable.py:1255-1265`).
+
+**Fix:**
+- Store the n × V boolean rule matrix, or float32 scores, from the rule learner.
+- State the prediction cost.
+- Refuse the bound on each composition that part G does not cover.
+
+### R8. MINOR: E1 admitted groups need a whitelist and a marginal-estimate rule
+
+**Location:** §2.5 E1.
+
+**Problems:**
+- The refused list omits ATT/ATC, conditional-population effects, regime contrasts and PAR/PAF,
+  all of which are stratum groups of the shipped table (`point-treatment-tmle.md:513-521`).
+- With fold-local stratum weights, the marginal fold-evaluated score is not solved exactly. Each
+  stratum's fold means vanish only on V-average, so the mixture Σ_s Σ_v (n_{v,s}/(V n_v)) m_{v,s}
+  is generally nonzero.
+
+**Fix:**
+- Implement admission as a whitelist, `ey`, `ate`, `ey_regime` and `ate_regime` if intended, with
+  every other group refused citing X28.
+- State how the marginal estimate is reported in a stratified fold-evaluated fit, for example the
+  P_n(S = s) mixture of the stratum estimates with the matching curve, and add an exact test.
+- With observation weights, write the solving weight as w_i / Σ_{j∈v, S_j=s} w_j.
+
+### R9. NIT: line numbers (correcting finding 16 of this review)
+
+Finding 16 of this review was wrong, and rev 2 copied it. At df13329:
+
+- `cv_evaluation=True` with strata refuses at `tmle.py:1793`, as rev 1 had it, not 1810.
+- Strata with fold targeting (X61) refuses at `tmle.py:1784`, not 1802.
+
+Fix §0, §2.1 and §2.5. Better still, cite the functions or messages rather than line numbers.
