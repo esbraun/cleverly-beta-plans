@@ -165,10 +165,9 @@ Branches: `agent/beta-<id>`. Local thread only: worktrees at `C:/Users/erics/Doc
 - 2026-10-22 23:30: X82 part J (cloud y7ra5x, Eric 22:40Z via coordinator): plan X82-J-plan.md rev 2 (Opus medium review X82-J-plan-review.md: APPROVE WITH CHANGES, all adopted). The placebo on a dose whose declared band reads the covariates or history (refused since cleverly-tmle #428) becomes a band-rank draw: permute each dose's position within its band and map it into the receiving unit's band; exact null, point and longitudinal. Code part J (Opus medium implements), study SJ (cells PJ1, LJ1, about 3 to 4 CPU-h, Sonnet runner), then X86 (i2) adds the placebo to the pricing notebook. Not started.
 - 2026-10-22: X82 part H (cloud 8khsvc): plan X82-H-plan.md rev 2.1 merged (plans #364), rev 2.2 records the implementation adjustments. H1 (Tan marginal sensitivity bounds for binary-treatment TMLE/DR-TMLE on the ATE and arm means) in cleverly-tmle PR #425. Next: H2 compositions, study SH (Sonnet runner).
 - 2026-10-30 14:10: cloud thread 6siw1b claimed X11 (row 37; Eric picked "Start X11 (B5) now" after the X90 check found X90 is only the next free ID). Next free X90, F39.
+- 2026-10-31 20:45: Eric lifted the local queue pause (20:40Z). The local thread resumes the Study queue in order: rows 20 and 21 (X14 at 3828b2a8), then 31 (X31 at 40a39a1a); 14(c), 45 and 46 still wait for their rows to name a commit.
 
 ## Study queue (cloud -> local thread; see HANDOFF.md section 1)
-
-**LOCAL QUEUE PAUSED (Eric, 2026-10-21T14:43Z):** start no new run on the Windows machine until Eric lifts the pause; run studies in cloud threads where possible. Nothing local was running at the pause (the X46 rerun finished at 8da46231).
 
 **Local run order (2026-10-16, Eric):** gating Python items already running first (row 38 X40 S2, then row 35 X46 resume); then the X39 Python study work (about 1,290 CPU-h at B = 199, pilots first, the SDR bootstrap pilot as a stop gate; items and commits come from the X39 thread); then every R or Docker comparator phase (items 9, 18, 14(c), 20, 21, 39, 40 and the rest).
 
