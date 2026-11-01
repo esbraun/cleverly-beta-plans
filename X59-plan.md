@@ -1,4 +1,4 @@
-# X59 plan: long-horizon comparator parity for `LTMLE` and `SDR` (rev 2)
+# X59 plan: long-horizon comparator parity for `LTMLE` and `SDR` (rev 2.1)
 
 Row X59 (after beta) adds the R comparator readings that X39 deferred on 2026-10-14. Rev 1 was
 written 2026-11-01 against cleverly-tmle `origin/main` `3a17ea5f`; rev 2 remediates its Opus
@@ -10,6 +10,31 @@ of wall time on the laptop (about 12 free cores). Full pairing of every committe
 take 3,652 to 5,335 CPU-h (rev 1 section 7, confirmed by the review), so rev 2 pairs a declared
 prefix of replicates and adds small-n parity scenarios. Eric sees the reviewed budget before
 anything is queued.
+
+**Rev 2.1 (2026-11-01 13:2xZ, after Eric asked why the non-exact pairs differ from R).** None of
+the three non-exact pairs is a different estimand (thread reply of 13:2xZ). Two changes:
+
+1. **Path-interacted `lmtp` learner (adopted).** `lmtp` cannot stratify a label node; it fits one
+   GLM on all units with the arm as a covariate. A new R learner,
+   `lmtp_path_interacted_learner.R` (in `extra_files`, dispatched through the hook of
+   `lmtp_sdr_adapter.R:142-166`), fits the node GLM separately in each observed treatment path
+   `(A_1..A_t)` (quasibinomial at every node for S2; least squares on the transform before the
+   horizon for S3, as each module declares) and predicts each row from its own path's fit. For a
+   GLM, the fit within the plan's path equals `cleverly`'s stratified fit on that plan's followers,
+   and predictions at other paths reach the estimate only through rows whose ratio is zero.
+   Rows whose path has no training rows get a declared finite filler; G0 asserts the filler never
+   reaches a row with a nonzero cumulative ratio. If G0 confirms the identity on the exact frame
+   (max abs difference at most 1e-10 for every label, rule, `mixlast` and `taper` plan at K = 3
+   to 5) and on the smoke set, those cells move from descriptive margins to G1, and their
+   per-replicate cost is measured in smoke. If it fails, they stay descriptive and the
+   declaration states why.
+2. **Logit MSM parity cell (to audit).** The parity study `long-horizon-ltmle-parity` may add a
+   logit-link duration MSM cell paired with R `ltmleMSM` (weighted quasibinomial pooled
+   projection). It enters only if the design audit shows `ltmleMSM`'s pooled fluctuation is the
+   same update as `cleverly`'s at the logit link and declared weights; otherwise it is not added.
+
+The five-fold `cleverly`/`lmtp` pair keeps no exact counterpart: `cleverly` fits the pooled update
+of Diaz et al. (2023, Section 5.2 Step 3) and has no per-fold longitudinal option (roadmap X61).
 
 ## 0. Sources read
 
