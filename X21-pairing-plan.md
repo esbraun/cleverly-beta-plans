@@ -182,13 +182,12 @@ Policy `reporting`; `comparison = "matching implementation"`; `reference = "drtm
   different solutions of the same score, heavy-tailed (section 9). Their one-step forms read the
   same folds and the same initial `Qr` and carry the verdict at 1e-4. The similarity rule (mean difference inside 0.15
   pooled SD) and the NI legs still run, but they cannot see a dropped tilt whose mean is near 0.
-- Truth rows and SEs of estimated-mechanism keys (review M3): **decision with Eric** (card in
-  thread u07id6). Recommended: restore rev 3.4, the estimated scenarios are point-only (truth
-  rows read bias only; paired rows read similarity, RMSE and agreement), through a small
-  `point_only_scenarios` field in the evidence framework (a shared edit). Fallback: keep the
-  legs, name the columns' source (`plugin_std_error`) on the page, predict each estimated
-  cell's SE ratio and pre-declare the expected red cells by name. Until the answer, the H2
-  scenarios (`pd_known_*`, `st_known`) are the only ones whose SE legs carry a claim.
+- Truth rows and SEs of estimated-mechanism keys (review M3): **decided by Eric 2026-11-01**
+  (option A). The evidence framework gains `point_only_scenarios`: a point-only scenario's truth
+  rows pass on bias alone and its paired rows run no calibration leg (similarity, RMSE and
+  agreement still run). The study declares every scenario except `pd_known_*` and `st_known`
+  point-only, so only the H2 scenarios carry SE and coverage claims. Declared at cleverly-tmle
+  698fdaa8.
 - Design test `tests/unit/test_adaptive_iptw_pairing_design.py` (no R; review M5): (a) the dealt
   folds equal `split(perm, rep(1:K, length = n))` and `order(position)` returns `perm`; (b) the
   runner's tables (degree, one-step, cross-fitted, arm labels, gate constants) equal the
@@ -235,7 +234,7 @@ validation grid row, technical page D9 and Validation, red-cell ledger if any re
 1. Plan review (Opus medium), fix findings.
 2. Implement; cloud: design test, the 30-replicate pilot with a local R 4.3 and drtmle 538a3a2
    (section 9), the Python bias pilot, targeted tests, ruff, mypy.
-3. Eric's answer on M3; declaration commit; second Opus medium review of the declared study.
+3. Eric's answer on M3 (done: option A); declaration commit 698fdaa8; second Opus medium review (done, review-2).
 4. Local queue item A (smoke, disposable): the declared driver with `--replicates 20` in the
    pinned image. Reads: the fatal checks hold, zero nuisance-gate failures, the measured cost.
 5. Local queue item B: the declared run. Results back to this thread; register; PR; merge.
@@ -246,7 +245,7 @@ validation grid row, technical page D9 and Validation, red-cell ledger if any re
 | --- | --- |
 | M1 fold check against the converged fit | Fixed: the fold check compares drtmle with a default-control `glm` rebuilt on the supplied folds (1e-10, fatal); the nuisance gate compares the package with the converged `glm` (1e-8). |
 | M2 paired rows blind to a targeting defect | Fixed: per-replicate agreement statistic with declared bounds (section 4); witness as a multiple of the bound with a label (section 3 item 6); `p_rate_insample` and `m_rate_insample` added. |
-| M3 estimated-key SE and coverage | Open: decision card to Eric (section 4). |
+| M3 estimated-key SE and coverage | Decided by Eric (option A): `point_only_scenarios`, declared at 698fdaa8 (section 4). |
 | M4 D9 too wide | Fixed: effective degree in every R call; cross-fitted cells with data-independent learners added (C l1, C l3, C l1 one-step, CN with a fixed response table, MA); D9 reworded (section 5). |
 | M5 mutation control backwards | Fixed: mutations that must move the pair (section 4, design test c); in-sample bound 1e-4. |
 | M6 recodes not independent | Fixed: R composes each key's mechanism from the raw factors; composition check 1e-12, fatal. |
@@ -315,7 +314,7 @@ Coverage in the pilot ranges 0.93 to 0.97 on every arm and contrast key.
 | Major 2: agreement not in the run; a lost replicate reddens a key | `extra_artifacts` writes `agreement.csv`; `account_failures` counts lost fits against each side's bound; quantiles over replicates both sides returned. No `scientific_failures` hook (that would need an `EXCLUDED_HOOKS` entry). |
 | Major 3: no convergence check | Python: a targeted fit that stops at the cap raises (recorded failure). R: final score within `tolIC`, else recorded failure. |
 | Major 4: manifest module list | Added `discrete_law_mar.py`, `discrete_law_multi.py`, `failures.py` and the four `src/` modules. |
-| M3 | Still with Eric; declaration waits on the answer; the 20-replicate smoke goes ahead. |
+| M3 | Decided (option A), declared at 698fdaa8. |
 | m1 stale text | Fixed (module docstring, `not_paired`, README, runner comments). |
 | m2 range check | Initial and final mechanism strictly inside `(tolg, 1 - tolg)`; a miss is a recorded failure (it is a data event, not a defect). |
 | m3 pilot overlap | Seeds moved to 20262103 / 2026210301, so no pilot draw is a declared draw. |
