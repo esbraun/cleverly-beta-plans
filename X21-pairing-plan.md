@@ -100,9 +100,11 @@ the gate's construction (`_estimator`: `DesignBasisGLM(degree)`, `g_bounds=(0.01
 | `rm` | RM (gate learners), 3,000, in | regimes | `ey_regime[d]`, `ey_regime[s]`, `ate_regime[s vs d]` | `d` recode with `Y` `NA`; `s` per arm (gaussian) | point |
 | `ma_arms`, `ma_regime` | MA oracle factors, 2,000, in (same draws) | arms; regime `d` | `ey0`, `ey1`, `ate`; `ey_regime[d]` | composite call with `A` `NA` where `DeltaA = 0`; `d` recode | point |
 | `c_l1_crossfit`, `c_l3_crossfit` | C oracle factors, 2,000, cf | arms | gate's C keys | composite call, `cvFolds = 10` | point |
-| `c_l1_crossfit_one_step` | same draws as `c_l1_crossfit` | arms, one-step | same | `iptw_os` | point |
+| `c_l1_crossfit_one_step`, `c_l3_crossfit_one_step` | same draws as the targeted cell | arms, one-step | same | `iptw_os` | point |
 | `cn_crossfit` | C l1 oracle treatment, fixed response table moved by `2 n^-1/3 (1 + a)` on the logit, 2,000, cf | natural course | `ey_obs`, `ey0`, `par`, `paf` | as `cn_insample`, `cvFolds = 10` | point |
+| `cn_crossfit_one_step` | same draws as `cn_crossfit` | natural course, one-step | same | `iptw_os` | point |
 | `ma_crossfit` | MA oracle factors, 2,000, cf | arms | `ey0`, `ey1`, `ate` | as `ma_arms`, `cvFolds = 10` | point |
+| `ma_crossfit_one_step` | same draws as `ma_crossfit` | arms, one-step | same | `iptw_os` | point |
 
 Every R call passes `glm_Qr` equal to the scenario's `DesignBasisGLM` basis, `"qlogis(gn) +
 I(qlogis(gn)^2) + ..."`, at cleverly's **effective** degree: `min(degree, distinct - 1)` on the
@@ -174,7 +176,11 @@ Policy `reporting`; `comparison = "matching implementation"`; `reference = "drtm
   relative SE difference must stay under the scenario's bound; every package replicate needs a
   drtmle pair; initial estimates agree to 1e-10. Bounds: `AGREEMENT_EXACT = 1e-4` in sample and
   for every one-step form; `AGREEMENT_CROSSFIT = 0.05` for a cross-fitted targeted fit (D9: the
-  order-`1/n` gap after the first round). The similarity rule (mean difference inside 0.15
+  order-`1/n` gap after the first round). The four composite cross-fitted targeted cells
+  (`c_l1_crossfit`, `c_l3_crossfit`, `cn_crossfit`, `ma_crossfit`, set `DESCRIPTIVE`) report
+  their gaps with no verdict: on a composite with three to six values the two loops reach
+  different solutions of the same score, heavy-tailed (section 9). Their one-step forms read the
+  same folds and the same initial `Qr` and carry the verdict at 1e-4. The similarity rule (mean difference inside 0.15
   pooled SD) and the NI legs still run, but they cannot see a dropped tilt whose mean is near 0.
 - Truth rows and SEs of estimated-mechanism keys (review M3): **decision with Eric** (card in
   thread u07id6). Recommended: restore rev 3.4, the estimated scenarios are point-only (truth
@@ -255,3 +261,66 @@ validation grid row, technical page D9 and Validation, red-cell ledger if any re
 | n2 quote `ey0` and `ey1` | `ey0` at most 0.0032 SE, `ey1` 0.0072 SE (mean -0.0006 SE) in `_x21p_d9_probe.log`. |
 | n3 `iptw_tmle_nuisance` fields | `gn` and `QrnStar` (`adaptive_iptw.R:305`). |
 | n4 R from memory | Cited from the pilot (section 9). |
+
+## 9. Cloud pilot (2026-11-01, before declaration)
+
+Local R 4.3.3 with drtmle 538a3a2 sources (stubbed SuperLearner, real `trimLogit`), the study's
+Python phase and runner unchanged, 30 replicates of the 20 scenarios then defined, plus 10
+replicates of the four one-step composite cross-fitted cells. Every fatal check held; no
+nuisance-gate miss; 2,370 drtmle rows for 2,370 package rows.
+
+| class | 99th-percentile `\|cleverly - drtmle\| / SE` | relative SE gap |
+| --- | --- | --- |
+| in sample, every call kind | at most 1.9e-6 | at most 1e-7 |
+| one-step, cross-fitted (PD known; C l1, C l3, CN, MA composites) | at most 2e-8 | at most 3e-9 |
+| targeted, cross-fitted, PD known (arms, regimes) and ST | 0.003 to 0.013 | at most 0.0012 |
+| targeted, cross-fitted, C l1 composite | 0.015 | 0.003 |
+| targeted, cross-fitted, C l3, CN, MA composites | 0.07 to 0.22 (`c_l3` `ey[low]`), heavy-tailed | up to 0.02 |
+
+The last row decided `DESCRIPTIVE` (section 4), for C l3, CN and MA only (rev 2.1: C l1 keeps its
+verdict at 0.05). Review 2 (`X21-pairing-plan-review-2.md`) pinned the gap on D9: on the worst
+C l3 replicates the numpy transcription of drtmle's loop matches R to every printed digit, and a
+numpy slab loop matches the package. Two conditions make it larger than order `1/n`: close
+mechanism levels (C l3 arm `low`: 0.1375, 0.15, 0.17), where drtmle's per-row tilts nearly merge
+the clusters its degree-2 `Qr` reads (31 rounds against the package's 4), and a large first
+step (CN, -0.20 against about -0.05 on PD). (An earlier note here said the transcription
+differed from both by about 1 SE; that comparison used draws that no longer matched the pilot's,
+because scenarios had been inserted before it.) The set was chosen after the pilot, against the
+bound declared before it; the page says so. The fast tier pins the package's side: the design
+test's slab loop reproduces the package on a C l3 draw, and the per-row rule does not. Witness: one key under ten times its bound
+(`pd_known_regimes` `ey_regime[s]`, mean movement 0.48 SE against 0.5); in sample the smallest
+movements are `p_insample` `ey1` (0.0075 SE) and `m_insample` (0.07 SE), both well above
+10 x 1e-4.
+
+Cost: Python 8 s per replicate of every scenario on one core (about 2.5 CPU-hours at
+R = 1,000 with the one-step cells); R 2.8 CPU-s per scenario-replicate (about 19 CPU-hours at
+24 scenarios). Samples file about 1.7 GB. R workers hold about 0.9 GB each.
+
+**Python bias pilot** (review m5, n4; 300 replicates of the 20 pre-one-step-composite scenarios,
+on replicate indices 100,000 and up so no declared draw is reused; script
+`_x21p_bias_pilot.py`). Over 82 cells the largest `|b|` is 0.116 (`pd_known_regimes`
+`ate_regime[s vs never]`), with Monte Carlo SE 0.058, so every cell is consistent with `|b| <=
+0.1`; 5 cells exceed 0.1 in the point estimate and none 0.2. The bias leg passes when the 99%
+interval of the standardized bias lies inside +-0.25 (`Margins.standardized_bias`); at R = 1,000
+the half-width is about 0.081, so a row with `b = 0.1` passes with probability 0.985 and one with
+`b = 0` with probability above 0.9999. The family is dominated by `b` near 0, and drtmle's rows
+carry the same `b` (the pilot gaps are at most 0.24 SE on any replicate). **R = 1,000 stands.**
+Coverage in the pilot ranges 0.93 to 0.97 on every arm and contrast key.
+
+## 10. Review of rev 2: dispositions (rev 2.1)
+
+| finding | disposition |
+| --- | --- |
+| Major 1: composite gap is D9; C l1 needlessly dropped | Minimum fix: C l1 keeps its 0.05 verdict; `DESCRIPTIVE` = C l3, CN, MA; section 9, module, README and D9 wording corrected; fast-tier slab-loop witness added. The preferred fix (an R slab loop from drtmle's own `estimateQrn` and `fluctuateG`, paired at 1e-4) is a follow-up, not a precondition. |
+| Major 2: agreement not in the run; a lost replicate reddens a key | `extra_artifacts` writes `agreement.csv`; `account_failures` counts lost fits against each side's bound; quantiles over replicates both sides returned. No `scientific_failures` hook (that would need an `EXCLUDED_HOOKS` entry). |
+| Major 3: no convergence check | Python: a targeted fit that stops at the cap raises (recorded failure). R: final score within `tolIC`, else recorded failure. |
+| Major 4: manifest module list | Added `discrete_law_mar.py`, `discrete_law_multi.py`, `failures.py` and the four `src/` modules. |
+| M3 | Still with Eric; declaration waits on the answer; the 20-replicate smoke goes ahead. |
+| m1 stale text | Fixed (module docstring, `not_paired`, README, runner comments). |
+| m2 range check | Initial and final mechanism strictly inside `(tolg, 1 - tolg)`; a miss is a recorded failure (it is a data event, not a defect). |
+| m3 pilot overlap | Seeds moved to 20262103 / 2026210301, so no pilot draw is a declared draw. |
+| m4 composition overstated | Module docstring now says the check verifies the arithmetic; the truncation constants are inputs. |
+| m5 mutation limits | Accepted: controls run on one draw and target systematic defects; the runner's own ratio, `paf` and ST pooling algebra has no mutation control (noted here). |
+| m6 clip budget for new in-sample cells | The Python precondition raises on any binding bound; the 300-replicate bias pilot raised none on any scenario. |
+| m7 | Bias pilot cited (section 9). |
+| nits | `all.names` check added; scope note: the stub scope holds `sample` and the call counter `calls`. |
