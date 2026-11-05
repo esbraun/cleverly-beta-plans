@@ -375,3 +375,62 @@ Timing per fit with (ii), each fit on one core, 4 fits running in parallel:
   10-fold SuperLearner of 3 candidates; the lasso's `LogisticRegressionCV(saga)` is the
   slowest candidate. Budget for T3: about 250 s per cv fit and 85 s per pooled fit, per core,
   at n = 2,000.
+
+## Stage T2: design, estimand, method, result, family wiring (2026-11-05)
+
+Branch claude/project-thread-if3miw of cleverly-tmle. No engine statistic changed; the engine's
+API is unchanged (the wrapper passes `folds=`, `observed=` and resolved learners).
+
+### T2 decisions
+
+1. F id is **F39** (TRACKER "Next free F39"; F37 is held by X40 outside the roadmap). Heading
+   `### F39. Adaptive TMLE: the oracle-approximation condition and the underived scope`, with a
+   grid row in Future investigations. Rows: testable oracle condition (adaptive-optimum
+   inference), more than two levels / dose / vector (regularity), ratio scale (regularity). The
+   plan's "roadmap none" for the binary refusal breaks `test_refusal_codes` (an
+   IMPLEMENTATION_GAP must name an id), so the binary and ratio refusals name F39.
+2. No TARGETS registration (plan 3.2): TARGETS is the point engine's compute registry. T4 adds
+   the evidence row.
+3. The functional reuses `BackdoorMeanContrast(axis="trial", target="ate_trial"|"ate_pooled")`.
+4. Contrast = second sorted level against the first, alias `ate`; ParameterKey axis "arm".
+5. `estimate(method=None)` resolves to "atmle" on the trial axis, "tmle" otherwise.
+6. AdaptiveTMLEMethod defaults to n_folds=5; `runtime.n_jobs` is off the allowlist (engine is
+   serial).
+7. `g_bounds="auto"` resolves with `resolve_g_bounds(spec, n)` at fit time; `None` learners
+   resolve to the default SuperLearner by task; `random_state=None` draws `_fresh_seed()`.
+8. Result in new `estimators/atmle_result.py` (+ `_atmle_summary.py`); `atmle.py` stays numpy.
+9. ParameterEstimate.variance = engine `std_error**2` (keeps the engine's per-fold variance
+   mean exactly); covariance_rule "centered" (cv) / "second_moment" (pooled).
+10. Support: experimental, "No registered study covers this configuration." + shown_reason,
+    evidence ("F39",). Status `working_model_projection` sits last in precedence.
+11. Binary-treatment check at prepare time (CapabilityError, IMPLEMENTATION_GAP F39); a vector
+    treatment refuses at declaration.
+12. Reports are plain frozen dataclasses (no summary/to_frame, so no summary fixtures):
+    AdaptiveTMLESupport, AdaptiveTMLEScoreReport, AdaptiveTMLENuisanceReport (+WorkingModelFold),
+    AdaptiveTMLECorrections. The nuisance report holds the resolved learners and each fold's
+    selection (columns, penalty, min CV risk); the engine keeps no held-out nuisance loss, and
+    adding one would change the engine API, so it is not reported.
+13. score_equations gates |P_n D| against the engine's own stopping rule sd(D)/(sqrt(n) log n)
+    and ignores `tolerance=`; the three component scores are reported beside it.
+14. `assessment_capabilities` returns the family's six rows untouched (no point/longitudinal
+    gate reads this fit). corrections is available on the family (the drtmle gate is skipped).
+15. truncation_curve refused with a new "truncation" kind (INFERENCE_GAP): each bound's refit
+    selects its own working model. refute refused with the "refutation" kind.
+16. All ten sensitivity rows refused with `augmented_trial_refusal(op, "bound")` (INFERENCE_GAP,
+    UNAVAILABLE), the tilt rows included.
+17. Every public sensitivity/validation function with `result` first (16) calls
+    `refuse_augmented_trial` first; positivity_report, score_check, nuisance_diagnostics and
+    correction_check use the "report" kind (API_REDIRECTION to result.diagnostics).
+18. n4 sites: explicit branches in `_simulated_confounding_request._refuse_longitudinal`,
+    `marginal.marginal_bound_refusal`, `refute.refute_refusal`, `_interpretation` fit
+    configuration, the facade's support/nuisance/score/corrections/influence/refute gate,
+    `_capability_for_arguments` (evalue), benchmark argument check and `_dispatch`.
+    assessment.py:725 and `_structural_refute.is_structural` need none (family-gated already).
+19. Replayability: summarize + rerun_configuration only.
+20. "pooled" is an internal summary term (`INTERNAL_TERMS`), so DESIGN_WORDS, CONDITION_WORDS,
+    TrialATE.definition and the summary say "combined"/"every row".
+21. Stratified folds: `CrossFitting` itself raises the fold-strata refusal (F32), so the method
+    adds no check.
+22. `StudyDesign` alias in study.py for the CausalStudy annotations.
+23. PointTreatment now lists `atmle` as refused, so the point notebooks' stored "N other methods
+    cannot" lines rise by one on re-execution; left to T4.
