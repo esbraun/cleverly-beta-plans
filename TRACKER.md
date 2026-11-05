@@ -79,6 +79,7 @@ Branches: `agent/beta-<id>`. Local thread only: worktrees at `C:/Users/erics/Doc
 | 37 | B5 (Eric chose 2026-10-30 14:08Z on the X90 thread card; X90 is not a row) | X11 learned-policy follow-ups, parts (a) to (n) | CLAIMED 2026-10-30 14:10Z by cloud thread 6siw1b ("Deliver learned-policy follow-ups (X11)"). Plan X11-plan.md next; source reads for (a), (b), (c), (d), (e), (f), (j) go to the research session via the coordinator | cloud:6siw1b | claude/project-thread-6siw1b (both repos) | |
 | 38 | tier 1, rank 1 to 3 (PRIORITIES.md) | P1 EP learner: part A CATE contract, part B EP learner (arXiv:2402.01972v2), part C EP curve as declared rule learner | CLAIMED 2026-11-05 03:10Z by cloud thread r45xys ("Propose roadmap prioritization criteria"). Source read requested from a local session via the coordinator (P1-sources.md); plan P1-plan.md next | cloud:r45xys | claude/project-thread-r45xys (both repos) | |
 | 39 | tier 1, rank 4 (PRIORITIES.md) | X90 adaptive TMLE for the ATE from an RCT augmented with real-world data (arXiv:2405.07186) | RESERVED 2026-11-05; source read requested from a local session (X90-sources.md); a row thread starts once the notes land | - | - | |
+| 40 | tier 2, rank 5 (PRIORITIES.md) | X91 survival targets on as many shipped estimators as possible, taking in X56 | RESERVED 2026-11-05 (Eric 03:06Z) | - | - | |
 
 ## Log
 - 2026-10-02: tracker created; main at 8ec68865 (PR 255 merged).
@@ -430,3 +431,4 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 - 2026-11-01 11:2x: X14 comparator registration merged as cleverly-tmle #541 (24fb4731; queue rows 20 and 21). Branch claude/project-thread-njvfas can be deleted.
 - 2026-11-01: X59 (thread 70tw4k) queued row 50, the smoke of the long-horizon R comparators (plan X59-plan.md rev 2.1; Eric capped the main run at 24 h wall). X39's R phases are no longer deferred.
 - 2026-11-05 03:10: Eric approved the post-0.2.0 order (PRIORITIES.md). ID reservation (cloud r45xys): X90 (adaptive TMLE, arXiv:2405.07186). Next free X91, F39. P1 claimed by r45xys (row 38).
+- 2026-11-05 03:30: ID reservation (cloud r45xys, Eric request): X91 (survival targets across the estimators, taking in X56). Next free X92, F39.
