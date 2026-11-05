@@ -1,4 +1,12 @@
-# X90 plan: adaptive TMLE for a trial augmented with external data (rev 2.1)
+# X90 plan: adaptive TMLE for a trial augmented with external data (rev 2.2)
+
+## Rev 2.2
+
+T1 found the rev 2.1 CV form unstable (X90-progress.md). The CV form now refits beta on the
+training fold and targets it on the validation folds along one direction with a pooled epsilon
+(SR(1) step 4(b), section 2.5 step 3), and both forms screen dictionary columns by external
+and trial support (3.3). Theory is unchanged; T1 remeasures on scratch draws, and the T3 design
+review covers the change.
 
 ## Rev 2.1
 
@@ -281,14 +289,21 @@ For each v:
    flexible learners there, a row of outer fold u != v takes nuisances fitted on the folds other
    than u and v. Every fit therefore reads training rows of fold v only (SR(1) step 3: the
    initial estimator is "based on P_{n,v}").
-3. beta_A and beta_S are refitted by least squares on the validation rows V_v, with T_v's
-   nuisances evaluated there. This is a per-fold targeting of all beta directions (SR(1) step
-   4(a)) rather than step 5's MLE "not using an initial estimator" (N3). A refit whose selected columns are
-   rank deficient on V_v, or exceed |V_v| / 10, raises a `CapabilityError` naming the fold and
-   advising fewer folds or `form="pooled"`; the source requires that n/V suffice for the working
-   model's parameters.
+3. beta_A,v and beta_S,v are the relaxed least-squares refits on T_v of the columns selected on
+   T_v (rev 2.2). On the validation rows each beta is then targeted along its one target
+   direction, with one epsilon pooled over all validation folds (SR(1) step 4(b)):
+   beta_A,v(e) = beta_A,v + e I_A,v^{-1} m_A,v with H_A = (A - g) phi' I_A,v^{-1} m_A,v and e_A the
+   closed-form solution of sum_v sum_{i in V_v} H_A (r_A - e H_A) = 0; likewise beta_S with m_S,v
+   (and the S-weighted m's for Psi_2). The direction (I_v, m_v) comes from T_v, so it is fixed
+   before the validation rows are read. This solves (1/V) sum_v P^1_{n,v} D_v = 0 in the target
+   directions, which is what Theorem 2 needs (SR(1)). Rev 2.1's full validation-fold refit
+   (step 5, "if n/V is large enough") is dropped: the T1 scratch check (X90-progress.md) showed
+   it unstable at n = 2,000, V = 5, with refit coefficients near -856 on columns that 1 to 3
+   external treated rows support, coverage 0.63. A refit on T_v whose selected columns are rank
+   deficient raises a `CapabilityError` naming the fold.
 4. Pi is targeted by one epsilon pooled over all validation folds (SR(1) step 4 option (b)), each
-   fold with its own C_v and T_v's initial Pi, alternating with the fold refits of beta_S as above.
+   fold with its own C_v and T_v's initial Pi, alternating with the beta_S epsilon (m_S,v moves
+   with Pi) until the stopping rule.
 5. psi*_n = (1/V) sum_v Psi_{M_{w,n,v}}(P*_{n,v}) (SR(1) step 6), with SE
    sqrt((1/V) sum_v sigma-hat^2_v / n), sigma-hat^2_v the validation-fold empirical variance of
    D_v (SR(1) step 7; the paper gives no estimator, and this plug-in matches its average-of-SDs
@@ -402,6 +417,14 @@ its IPCW slope-1 mutation (n2).
   rule builds psi, and the QR still runs. Each fold stores its fitted transformer, its QR keep
   list and its selected column indices (needed for the study truth, M5). The dictionary is a
   declared function class, not HAL.
+- Support screen (rev 2.2), both forms, before the lasso: a column of psi is kept only if its
+  nonzero support holds at least k_min external rows and k_min trial rows within the arm it lives
+  in (A columns: A = 1 rows; other columns: all rows), and a column of phi only if its support
+  holds k_min rows of each arm, with k_min = max(10, ceil(sqrt(n_sel)/2)) and n_sel the selection
+  rows. Dropped columns are recorded per fold. A column whose external variation rests on a
+  handful of rows cannot identify tau_S there (a local positivity failure of the working model);
+  this generalizes atmle's 1/sqrt(n) support screen (SR(6)) to the rows that inform the
+  coefficient. The comparator names the difference.
 - Lasso scaling (m8): the penalty applies to the coefficients of phi standardized by the
   (A - g)^2-weighted (bias model: (S - Pi)^2-weighted) SD of each phi column over the selection
   rows, as `cv.glmnet` does with those weights; the Frisch-Waugh partialling of the unpenalized
@@ -606,7 +629,7 @@ smallest multiple of 400) from the pilot's SE ratios. The efficiency contrast is
 through `tests/studies/evidence/property_verdicts.py:99` (`power_cell_pass_probability`) and
 sets no margin.
 
-Refusals and failures (M2). A replicate whose fit raises (for example the validation-fold rank
+Refusals and failures (M2). A replicate whose fit raises (for example the training-fold rank
 check of 2.5 step 3) counts as a failed, non-covering replicate and is reported, never dropped.
 The pilot measures the refusal rate per cell; above 1%, V and the n/V condition are revisited in
 review on the source's condition ("n/V large enough"), not on study time.
