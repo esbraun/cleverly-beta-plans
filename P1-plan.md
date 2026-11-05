@@ -1,4 +1,4 @@
-# P1 plan: EP learner, parts (a) to (c) (rev 2.1)
+# P1 plan: EP learner, parts (a) to (c) (rev 2.4)
 
 Row P1 of `docs/roadmap.md` ("P1. EP learner", parts (a) to (c)). Code read at `b7e799cb` (the
 working branch `claude/project-thread-r45xys` differs only in `docs/roadmap.md`; roadmap line
@@ -1475,3 +1475,159 @@ CRR generators (5.2, 5.3).
 - Review 3 verdict: implement. Minor 2 is fixed in the ep-crr oracle paragraph (a non-positive-definite Hessian marks that replicate's oracle as failed and is reported).
 - Minor 3: if hte3's d=3 or CRR generator differs from this plan's reading when the declaration commit reads it, the declared margins and thresholds stay fixed; only R is recomputed by the N2 rule, and the law follows hte3's code.
 - Minor 1 is accepted as stated: on the CRR ensemble cells the oracle comparison says little about debiasing; the rescue cell carries that claim.
+
+
+## Amendment rev 2.4 (PR-b declarations; declared before any run)
+
+Coordinator rulings on PR-b's first report. The declarations in `tests/studies/ep_cate.py`,
+`ep_crr.py` and `ep_assessment.py` (branch `p1-prb`) supersede 5.2 to 5.4 where they differ.
+
+**5.2 `ep-cate`: the rescue gate moves to App B.2's noise.** This departs from rev 2.2 minor 3,
+which made hte3's code the law and kept the margins.
+
+- *Why.* The first pilot (stream `ise_ratio_pilot`, 20 replicates per cell) used hte3's noise
+  SD 1. It read the misspecified-learner EP at a mean log ISE ratio of 1.456 (SD 0.37,
+  moderate overlap) and 1.448 (SD 0.43, limited) at 4k, against the margin `log 3 = 1.099`, so
+  the gate passes with probability about 0 at any R.
+- *Mechanism.* The 5.2 margin came from a probe of App B.2's law (noise variance 4). With a
+  wrong outcome regression, the residual `Y - mu_n` enters EP's variance but not the oracle's.
+  With little outcome noise the residual dominates, and EP's ISE is about four times the
+  oracle's rather than twice. The rescue claim therefore depends on the noise level, and the
+  paper makes it at App B.2's noise.
+- *Change.* The margin stays at `log 3`. Two rescue laws, `d3_complex_{moderate,limited}_noise2`,
+  are the code laws with noise SD 2 truncated at `+-8` (tail mass 6.3e-5). They fit only the
+  misspecified learner (with the ensemble `pi`), at 1k and 4k, and carry the rescue gate, its
+  growth gate and the T-learner control.
+- *Code-law rows.* The code-law `d3_complex` laws keep the misspecified fit at 4k as an ungated
+  diagnostic row. The technical reference says the rescue claim is conditional on the noise
+  level.
+- *Rescue pilot* (stream `rescue_noise_pilot`, 40 replicates per cell, about 0.7 CPU-h):
+
+  | overlap | EP at 1k | EP at 4k | T-learner at 4k |
+  | --- | --- | --- | --- |
+  | moderate | 0.756 (0.468) | 0.709 (0.374) | 3.174 (0.371) |
+  | limited | 0.759 (0.440) | 0.639 (0.371) | 2.833 (0.334) |
+
+  At R = 300 the rescue, rescue-growth and control pass probabilities are 1.000, >0.9999 and
+  1.000.
+- *Cost.* The code-law `d3_complex` laws drop from R = 600 to the sized 300 (Thm 5 and growth:
+  1.000). The d = 3 2k groups feed only the ungated rate report (finding 8), so they run 100
+  replicates. Declared run about 89 CPU-hours (22 h on 4 vCPU). Every law is powered at the
+  smallest candidate R: 300 (d = 3 and rescue) and 200 (d = 20).
+
+**5.2 and 5.3: four implementation choices** (accepted by the coordinator).
+
+- The 4.3 equality of EP with the weighted-form projection TMLE is not testable, because the
+  engine refuses `target_weights` with more than one column per row. It is replaced by three
+  checks: the projection estimating equation (both parts < 1e-10), exact equality at the
+  oracle, and TMLE closeness on a learned law.
+- The harness's primary rows need an interval, which an EP curve lacks. The primary phase of
+  each EP study is therefore the projection TMLE of `obs_4k` (PR-a's design) on that study's
+  own seed.
+- The hte3 comparator is a declared `Comparator` record beside the `StudyRecord`, not
+  `pending_reference`, which pairs the primary rows. Its R runners are untested.
+- Every bound is one-sided 99% Student, except ep-assessment's calibration interval, which is
+  two-sided 99%.
+
+**5.3 `ep-crr`.**
+
+- *Law.* hte3's `generate_data_RR.R` settles the baseline:
+  `logit mu0 = -1 + 0.3 (sum w + sum sin 4w)`. Under rev 2.2 minor 3 the code is the law. The
+  largest `mu(1, w)` is 0.79, so nothing is clipped.
+- *Sizes.* n is {1k, 4k}. The CV-size reporting cell is `d3_complex_moderate` at 1k with
+  R = 100 (5.3 named no n).
+- *Hessian check.* A replicate whose oracle Hessian is not positive definite is excluded from
+  its group's comparisons. A gated row is red when its group excluded more than
+  `floor(0.01 R)` replicates.
+- *Pilot* (stream `crr_ise_ratio_pilot`, 24 replicates per cell, about 3 CPU-h).
+  - EP mean log ratio at 4k: -0.024, -0.034, -0.051 and -0.081.
+  - Intercept-learner EP at 4k: -0.085 (SD 0.100). Its T-learner reads 1.023 (SD 0.537); the
+    5.3 probe read 1.053 (0.448).
+  - Every gate passes with probability > 0.999 at R = 300.
+  - The nuisance-product slopes run from -0.89 to -0.95.
+  - No non-positive-definite Hessian in 240 checks. P(a group stays within the bound) is
+    0.996 at the Jeffreys rate and 0.78 at the 95% upper rate; the pilot cannot resolve a
+    rate near 1%.
+- *Cost.* About 34 CPU-hours.
+
+**5.4 `ep-assessment`.**
+
+- *Laws.* The strong law is `ep-cate`'s code-law `d3_complex_moderate` (noise SD 1). The weak
+  law is the same law with CATE 0.1.
+- *Sharing.* The strong stability replicates are the first 100 calibration replicates and
+  share their EP fit. Calibration and the risk comparison read the same out-of-fold refits.
+- *No alternative basis.* The default sieve is additive over modifiers, so `stability()`
+  reports no alternative basis family. The "two basis families" clause is moot.
+- *Pilot* (stream `assessment_pilot`, 10 replicates per law, about 2.1 CPU-h):
+  - calibration slope 0.987 (SD 0.005), with the stretched control at 0.658;
+  - sign share 10/10;
+  - pass probabilities 1.0 for calibration, the control, the strong stability share and the
+    sign share.
+- **Stability is reported only** (ruling: option (a)). The weak-law share claim and the
+  strong-law share claim are withdrawn. No stability cell is gated. The run reports
+  `relative_sd` and whether it exceeds 0.5 at both laws.
+  - *Reason.* At the weak law the pilot reads `relative_sd` at 0.088 (SD 0.027), against the
+    0.5 threshold. At the strong law it reads 0.009. The refits under other split seeds reuse
+    the same draw, and a curve of noise at a constant effect varies with the draw, not with the
+    split. A claim on the weak law therefore fails at any R, and no control could make the
+    warning fail.
+  - *The reading stays as it is.* The 0.5 warning stays and is now described as a
+    split-sensitivity warning. The docstrings of `stability()` and `CurveStability`, the user
+    guide and the technical reference say it measures sensitivity to the cross-fitting split on
+    the same data, not sampling noise. They also say a low value does not mean the curve is well
+    determined, and point to `heterogeneity_test()` and the projection's intervals.
+- *Cost.* About 33 CPU-hours at the plan's R: calibration 300 x 214 s, stability 100 x 178 s
+  extra, weak law 100 x 368 s, primary 0.2 CPU-h.
+
+## Amendment rev 2.5 (PR-b design review B1, B2, S1 to S6; declared before any run)
+
+**Sizing reads assurance (B2).** The N2 rule (target 0.9) reads each gate's pass probability
+averaged over the pilot's uncertainty: 20,000 draws of the mean (normal) and the SD (scaled
+chi-squared) per gate. The margins do not move.
+
+**Reading (a), declared before data.** A growth row that is red while its 1k mean log ratio is
+below 0 and the same estimator's 4k gate is green reads as EP approaching the oracle from below.
+It is reported, not a defect suspect, and the 4k verdict stands. Each growth gate's design
+numbers give `pass`, `reading_a` and `suspect`. The family numbers are `pass` (every gate green)
+and `no_suspect` (every gate green or under reading (a)).
+
+**5.2 `ep-cate`.** R stays 300 (d = 3 and rescue laws) and 200 (d = 20). Family pass 0.926,
+no suspect 0.967. The weakest gates are noise-2 moderate rescue growth (suspect 0.032) and
+`d3_simple_moderate` growth (reading (a) 0.037). Cost 89.0 CPU-h.
+
+**5.3 `ep-crr`.**
+
+- *Growth pilot* (stream `crr_growth_pilot`, `d3_simple_limited`, 100 replicates per end, about
+  2.2 CPU-h): EP -0.139 (SD 0.285) at 1k and -0.080 (0.151) at 4k. Pooled with the first pilot,
+  its growth assurance at R = 300 is 0.999 (it was 0.833 before this pilot).
+- *The intercept rescue is restated (B1).* It shows that the debiasing corrects an
+  intercept-only `mu` at this law. It does not witness the `1 / pi` weight: a debiasing without
+  it is a consistent per-arm sieve regression here (a 6-replicate probe read -0.16).
+- *Offset rescue cell (B1), gated.* Learner `OffsetOutcome`: the true regression with the
+  treated arm's logit off by `2 {(sum W)^2 - 1}`; its cross terms (about 83% of the variance)
+  lie outside the additive sieve. Its T-learner is the control. Pilot `b1_offset_pilot_scale2`,
+  31 replicates per end:
+  - at 4k: EP 0.246 (SD 0.344), T 1.346 (0.351), unit-weight mutation 1.717 (0.341);
+  - at 1k: EP 0.162 (0.463), T 0.232 (0.520), mutation 0.833 (0.592).
+
+  At R = 300 the rescue gate's assurance is 0.954, the control's 1.0, and the mutation fails
+  the rescue gate with probability above 0.999.
+- *A first pilot at scale 1 was underpowered.* Its control read T 0.476 (SD 0.447) at 4k
+  against the margin 0.405, so the scale moved to 2 on a new stream. Total B1 pilot cost is
+  about 1 CPU-h.
+- *The offset growth row is reported, not gated.* The EP ratio rises from 0.16 to 0.25. With
+  `mu` wrong outside the sieve, the remainder is first order in the error of `pi`, so no
+  theorem bounds the growth. Gated, its assurance would be 0.78 even at R = 600.
+- *Hessian (S1).* The oracle-only pilot made 24,000 checks (3,000 per law and n) and found 0
+  that were not positive definite. At that rate the 1% exclusion bound leaves every group green
+  with family probability above 0.9999, and also at the 95% upper rate (8e-5).
+- *Totals.* R = 300 for every law. Family pass 0.930, no suspect 0.953. Cost 36.9 CPU-h.
+
+**5.4 `ep-assessment`.** Continuous cells read their mean through `mean_interval` (S4). The
+limits of the sign claim are stated (S5). Family pass is about 1.
+
+**S2 and S3.** A red that comes only from a failed replicate is read from the recorded
+exception. The shared bias, coverage and rejection columns are blank on ratio rows.
+
+**Runner brief.** One run per study. Run `ep-cate` on at least 16 vCPU (about 5.6 h of wall
+time). With fewer, resume from checkpoints with a new empty `--output` and no `--fresh`.
