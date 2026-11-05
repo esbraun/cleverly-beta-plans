@@ -1,4 +1,22 @@
-# X90 plan: adaptive TMLE for a trial augmented with external data (rev 2)
+# X90 plan: adaptive TMLE for a trial augmented with external data (rev 2.1)
+
+## Rev 2.1
+
+Resolves X90-plan-review-2.md (0 blockers, 2 majors, 7 minors, 4 nits; verdict amend then
+implement, T1 and T2 may start). All adopted: X1 K5b replaced by the section-4 witness (5); X2
+K2 unpenalized, criterion from sd(D_w) at P0 (5); n1 (2.5); n2, t1 (2.8); n3 quadrature breaks
+(5); n4 family branches and namespace-enumerated test (3.5); n5 citation wording (0, 6); n6 B1y
+law (5); n7 K3 fallback and positive control (5); t2 cv.glmnet weight normalization (sum to n)
+and lambda_max in the comparator parity (5); t3 corrections and refute texts (3.5); t4 E1 is a
+label test (5). No theory or scope change, so no third review; the T3 design review checks
+section 5 again before any run.
+
+hapc (Eric 04:14Z; hapc-sources.md, plans PR #475): pending Eric's choice on the thread card.
+The source read says hapc fits as an optional nuisance learner and, through its kernel PC scores,
+as a basis generator for `working_basis`; cleverly's lasso, refit, EIF and targeting stay. It has
+no sample weights or offsets, wheels for 3.8-3.12 only, and pins numpy<2.3, so it cannot join
+the `dev` extra and needs its own CI job (contributing.md, "Add an optional dependency").
+`ate_hapc` is not a comparator (no coverage claim).
 
 ## Rev 2
 
@@ -67,7 +85,7 @@ p = P(S = 1). tau_A(W) = Qt(W, 1) - Qt(W, 0); tau_S(W, A) = Q(1, W, A) - Q(0, W,
 
 | source | locator | gives |
 | --- | --- | --- |
-| van der Laan, Qiu, Tarp, van der Laan, arXiv:2405.07186v2 (preprint, no journal) | Sec 2.1-2.4 | data, SCM, A1-A3, Psi and Psi_2 |
+| van der Laan, Qiu, Tarp, van der Laan, *J. Causal Inference* 14(1):20240025, DOI 10.1515/jci-2024-0025 (journal text not read); read as arXiv:2405.07186v2 | Sec 2.1-2.4 | data, SCM, A1-A3, Psi and Psi_2 |
 | same | Sec 2.5, Lemma 1 | EIFs of Psi and Psi_2 in the model that restricts at most g(A given S, W) |
 | same | Sec 3, Lemma 2 | Psi = Psi~ - Psi# |
 | same | Sec 4.1, Lemmas 3-5 | working model for tau_A, R-loss, EIF of beta and of Psi~_w |
@@ -274,8 +292,8 @@ section-4 remainder test checks the product form numerically.
 The second gap is the working-model bias Psi_w(P0) - Psi(P0). Theorem 1 (Theorem 2 for the CV
 form, SR(1)) makes it o_P(n^{-1/2}) under the oracle-approximation condition, which no data check
 can verify. Ref [9] v2 supplies no lasso-specific theorem; with the fixed default dictionary the
-interval is for the projection onto the limiting selected span, which equals Psi only when tau_A
-and tau_S lie in that span (SR(7)). Theorem 10 of ref [9] covers the post-lasso R-learner step for
+interval is for the projection onto the limiting selected span, which equals Psi for example when tau_A
+and tau_S lie in that span (SR(7)), or when the representers do (2.3). Theorem 10 of ref [9] covers the post-lasso R-learner step for
 Psi~ (conditions E2-E7, which typically need a finite-dimensional working class); Psi# is covered
 only by the general Theorems 3, 5 and 6. The docs state both.
 
@@ -316,14 +334,14 @@ term that the method estimates. theta and Qt are the P^Delta regressions, built 
 Qt = sum_s Pi(s | W, A) Q(s, W, A) and theta = sum_a g(a | W) Qt(W, a) from Q fitted on recorded
 rows. With an estimated g^Delta, the purely inverse-weighted residual Delta/g^Delta r_A leaves a
 term E[(Delta/g^Delta - Delta/g^Delta_0)(Q(S, W, A) - theta - (A - g) beta_A'phi)] that is linear in
-the error of g^Delta (the residual is not a nuisance error), which is the linear-remainder
-pattern. So this plan uses the augmented form: each residual r becomes
+the error of g^Delta (the residual is not a nuisance error): plain non-orthogonality of IPCW in
+g^Delta, not the index pattern of LINEAR-REMAINDER-AUDIT.md (t1). So this plan uses the augmented form: each residual r becomes
 Delta/g^Delta (Y - Q(S, W, A)) + (Q(S, W, A) - theta - (A - g) beta_A'phi) in U_A, and likewise
 Delta/g^Delta (Y - Q) + (Q - Qt - (S - Pi) beta_S'psi) in U_S and in the R-loss responses. Its
 remainder gains only (g^Delta - g^Delta_0)(Q - Q0) products. This departs from App B's literal
 IPCW form as transcribed; the review checks it, and the docs say so. The exact-law tests of
-section 4 run once with Delta, including a remainder-slope test with g^Delta perturbed (slope 2
-for the augmented form, slope 1 for the IPCW mutation).
+section 4 run once with Delta, including section 4's joint (g^Delta, Q) remainder-slope test and
+its IPCW slope-1 mutation (n2).
 
 ## 3. Code (anchors at b7e799cb)
 
@@ -426,15 +444,22 @@ New module `src/cleverly/estimators/atmle.py` (numpy core, no dataframe):
     operations that `tests/unit/test_assessment_contract.py:261-282` requires per family:
     `support` available (pi_n(W) on external rows, g_n in the trial), `score_equations` available
     (P_n U_A, P_n U_S, P_n C(S - Pi*)), `nuisance_models` available (the fold fits),
-    `corrections` available (the Pi epsilon and the passes), `truncation_curve` and `refute`
-    unavailable with reasons; a sensitivity table modelled on `_STRUCTURAL_SENSITIVITY` in
+    `corrections` available with its own interpretation text ("the Pi fluctuation epsilon and
+    the Pi/beta_S passes", t3), `truncation_curve` unavailable with a reason, and `refute`
+    unavailable with the reason "no refutation is derived for an adaptive working-model fit" (t3); a sensitivity table modelled on `_STRUCTURAL_SENSITIVITY` in
     `_declared` (:4414-4417) with omitted-variable bounds, E-value and simulated confounding
     unavailable ("no bound is derived for an adaptive working-model fit"); a `replayability`
     record (:1486-1499: settings and split kept, reruns on changed data).
   - `src/cleverly/sensitivity/marginal.py:341-350` and
     `src/cleverly/validation/_interpretation.py:265-267`: explicit branches that refuse.
   - `tests/unit/test_assessment_contract.py`: the family set gains `"augmented_trial"`.
-  - A new test parametrized over every public sensitivity and validation entry point: an
+  - Further equality branches whose fall-through is point code (review 2, n4):
+    `assessment.py:725`, `:2781`, `:2871`, `:2969`, `:3093`, `:5125`;
+    `sensitivity/_simulated_confounding_request.py:218`, `:486`, `:493`;
+    `sensitivity/simulated_confounding.py:1746`; `validation/refute.py:1098`;
+    `validation/_structural_refute.py:81`.
+  - A new test over every public sensitivity and validation entry point, enumerated from the
+    package namespaces (not a hand list, so a missed branch fails): an
     `AdaptiveTMLEResult` is refused with a reason and never reaches point code; a mutation that
     sets the family to `"point"` must fail it.
 
@@ -496,8 +521,10 @@ Truths.
   transformer (knots, standardization, QR keep list) and its selected column indices. The truth
   applies those to the same quadrature nodes, never refitting the transformer there, and solves
   the selected-column weighted Gram systems with the true g, Pi and tau. The CV form averages the
-  fold projections. Quadrature makes the truth exact to the rule's error, which the design test
-  bounds by doubling the node count (target below 0.01 SE).
+  fold projections. The quadrature places node breaks at every stored fold's spline knots and at
+  each law's indicator thresholds (E1: W2 = 0.3 and W2 = 0), so the spline factors integrate
+  exactly and only the smooth mechanisms carry rule error, which the design test bounds by
+  doubling the node count (target below 0.01 SE) (n3).
 - The truth's seconds per replicate enter the pilot's budget (M5).
 
 Study A, `adaptive-tmle-trial` (gated, with reporting rows). Cell sizes: n_rct = 1,000 and
@@ -513,7 +540,7 @@ the split, the replication count or the truths (SR(5)), so this study sets them.
 | A3 | positivity stress, alpha = 0.5 (S depends on W; constant effect, so Psi = Psi_2) | default | Psi coverage and SE ratio |
 | A4 | (b) with controls-only external data | default | Psi coverage and SE ratio |
 | A5 | (b) with missing outcomes: MAR given (W, A) in the trial, and an external mechanism that depends on Y | default | Psi coverage and SE ratio |
-| B1y | binomial outcome: logistic trial law, external bias linear in W on the logit-free risk scale, in the default span | default | Psi coverage and SE ratio (M6) |
+| B1y | binomial outcome (n6): W ~ N(0, 1)^2, S ~ Bern(0.4); trial P(Y = 1 given S = 1, W, A) = expit(-0.5 + 0.8 A + 0.5 W1 - 0.3 W2); external risk Q(0, W, a) = Q(1, W, 1) for a = 1 and 0.8 Q(1, W, 0) + 0.1 for a = 0, which stays in [0.1, 0.9]; the design test reports its projection bias | default | Psi coverage and SE ratio (M6) |
 | H2 | **heterogeneous-effect law** (below), population "trial" and "pooled" | default | Psi_2 coverage and Psi coverage, each against its own truth |
 | F1 | (a), (b) with `form="pooled"` | default | Psi coverage (Theorem 1 path); red reading declared below |
 
@@ -522,10 +549,13 @@ covariate: W ~ U(-1, 1)^3; S ~ Bern(expit(a_S (W2 - c_S))); external A ~ Bern(ex
 trial A ~ Bern(0.5); Y = 1 + 1.5 A + W1 + W2 + W3 + U_Y + I(S = 0) B with
 B = b_0 + b_1 I(W2 > 0.3)(1 - A) + b_2 sign(W2) A. The design test chooses (a_S, c_S, a_A, b_0,
 b_1, b_2) and n_rct before declaration, from exact-law computations only (never from estimator
-runs), so that (i) inf pi(W) >= 0.02, (ii) |Psi_w(P0) - Psi| >= 3 SE for the main-terms
-dictionary of K2 at K2's n, with SE the A-TMLE's own SE from the pilot, and (iii) the default
-dictionary's projection bias is computed and reported (whatever its size). If no parameter set in
-the box |a| <= 6, |b| <= 2 meets (i) and (ii) at n_total <= 16,000, the plan returns to review.
+runs), so that (i) inf pi(W) >= 0.02, (ii) |Psi_w(P0) - Psi| >= 3 sd(D_w)/sqrt(n) at K2's n for
+K2's unpenalized main-terms working model, with sd(D_w) at P0 (the pilot only confirms it), and
+(iii) the default dictionary's projection bias is computed and reported (whatever its size).
+Review 2 found such points (e.g. a_S = 3, c_S = 0, a_A = -6, b = (-2, -2, 2): bias 0.322, sd(D_w)
+4.85, 3 SE at n_total about 2,050; `/tmp/claude-0/x90-review/e1_probe.log`). On E1 the A-TMLE is
+less efficient than the regular TMLE (sd 4.85 against 4.18), so E1 tests the status label, not
+efficiency, and the evidence page says so (t4).
 
 Heterogeneous-effect law H2 (B2). W ~ N(0, 1)^3; S ~ Bern(expit(-0.3 + 1.0 W1)); trial
 A ~ Bern(0.5); external A ~ Bern(expit(0.5 W1)); Y = 2 + (1.5 + gamma W1) A + W1 + W2 + U_Y +
@@ -538,17 +568,23 @@ Controls, each with its power computed in the design test before declaration (at
   coverage must fall below the floor. The reviewer measured Psi# of 0.100 at p = 0.5, about 2 SE
   at n = 2,000 (review "Checks with no finding"); the design test raises n or uses 3x until power
   reaches 0.90. Target: the bias term matters.
-- K2 main-terms dictionary on E1. Projection coverage passes, Psi coverage fails. Target: the
-  status label; the two truths separate.
+- K2 main-terms working model on E1, fitted unpenalized with no lasso step (a declared option of
+  the study driver, not of the public method), so its projection is the one criterion (ii)
+  computes (X2). Projection coverage passes, Psi coverage fails. Target: the status label.
 - K3 "no Pi fluctuation" mutation on A3. With a near-correct Pi, the mutation moves the variance,
   not the bias (m6). The design test computes the expected SE ratio under the mutation (var D
   against var of D minus the projection of C(S - Pi) on the Pi model's score) and requires the
-  SE-ratio rule to reject with probability at least 0.90; otherwise K3 runs on a law with a
-  misspecified Pi learner, where the step removes bias.
+  SE-ratio rule to reject with probability at least 0.90. Otherwise K3 runs on a fallback law
+  where only the Pi learner is misspecified (g and Qt stay correct, because the Pi step removes
+  first-order bias only when g is consistent and beta_S is orthogonal only when Qt is), with power
+  from the exact limit bias E[C (Pi0 - Pi_lim)], and a positive-control cell (the targeted A-TMLE
+  on the same law) that must pass (n7).
 - K4 ladder on E1 at three n_total values ending at the K2 size: |Psi bias| / SE grows like
   sqrt(n) while projection bias / SE stays bounded. Reporting rows.
-- K5 Psi_2 mutation on H2: S/p replaced by 1 (pooled averaging) and, separately, the pi(W)/p
-  factor dropped from C and D_2. Each must fail Psi_2 coverage with power at least 0.90.
+- K5 Psi_2 mutation on H2: S/p replaced by 1 (pooled averaging) must fail Psi_2 coverage with
+  power at least 0.90 (review 2: |Psi - Psi_2| = 0.233 at gamma = 0.5, 3 SE at n_total about
+  1,600). The pi(W)/p factor moves the SE by under 0.2% and no bias on H2 (X1), so its evidence
+  is section 4's Gateaux test with that component dropped, not a study control.
 
 Replications. Calibration cells are sized with
 `tests/studies/repeated_sizing.py:calibration_replicates` (family-wise pass at least 0.95,
@@ -569,7 +605,9 @@ Comparator. atmle @ `845280889d2fb7d929adb494759b1588ab776f43`, R in Docker, loc
 declared `pending_reference="atmle"` with `comparison="matching implementation"` for
 `form="pooled"`. The runner writes its basis matrix, folds and nuisance predictions; the Python
 side refits from those inputs, so parity checks selection, refit, targeting and variance on
-identical inputs, then an end-to-end distributional comparison on shared draws. Pins:
+identical inputs, then an end-to-end distributional comparison on shared draws. The Python side
+copies cv.glmnet's weight normalization (weights rescaled to sum to n) and lambda_max formula
+(t2). Pins:
 `target_method = "relaxed"` (atmle's default `"tmle"` takes one step from the shrunken lasso
 coefficients and solves only the target-direction score, SR(6)), `n_lambda = 1`, `force_A = TRUE`,
 fold ids passed from Python, nuisance predictions passed in (atmle predicts in sample with one
@@ -590,7 +628,10 @@ CV fit plus about 2 s of quadrature truth, about 14 gated cells x 3,000 plus con
   working models, EIFs, Theorems 1-2 and the oracle condition, the status, the reductions, the
   refusals, the product form of the projection bias (2.3); the citation follows the third
   source read (M4): the JCI version (DOI 10.1515/jci-2024-0025) with its own locators if it
-  exists and was read, otherwise arXiv:2405.07186v2 and a fix to `docs/references.md:1136-1145`.
+  was read; until then the published entry in `docs/references.md:1136-1145` stays, locators are
+  given as "arXiv:2405.07186v2, Sec X", and the page records that the published text was not
+  read (n5). If the published App C turns out to differ from SR(1), T1's CV engine changes; the
+  T1 and T2 start accepts that risk.
 - New `docs/technical-reference/method-evidence/adaptive-tmle-trial.md`, grid row in
   `validation-grid.md`, toctree in `method-evidence/index.md`, rows in `technical-reference/index.md`
   and `evidence.md`, `scope-and-refusals.md`, `natural-extension-verdicts.md` (Psi_2 EIF, the
