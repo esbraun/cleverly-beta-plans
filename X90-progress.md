@@ -434,3 +434,56 @@ API is unchanged (the wrapper passes `folds=`, `observed=` and resolved learners
 22. `StudyDesign` alias in study.py for the CausalStudy annotations.
 23. PointTreatment now lists `atmle` as refused, so the point notebooks' stored "N other methods
     cannot" lines rise by one on re-execution; left to T4.
+
+### T2 review remediation (2026-11-05)
+
+An Opus review of the T2 diff found fifteen items. Each was checked before the fix.
+
+1. `form="pooled"` with `CrossFitting(enabled=False)` crashed in `random_partition(n, 1)`. It now
+   fits on `Folds.single(n)`; the engine's one-fold case trains on every row. `form="cv"` with
+   `enabled=False` is refused in `__post_init__` (`ATMLE_CV_OFF_REFUSAL`: the CV form needs
+   folds), and `n_folds < 3` keeps `ATMLE_CV_FOLDS_REFUSAL`. Tests for both.
+2. A null in the trial-membership column of any dtype is a `DataError` in `from_frame`
+   (object and boolean columns were already refused; the float NaN path was the hole).
+3. A3 is reported only for `population="pooled"`. The PositivityWarning is not issued for
+   `"trial"`; `AdaptiveTMLESupport` carries `population` and `adequate` is true for the trial
+   effect; the summary uses a neutral `atmle_overlap_trial` note and `assess()` support passes.
+   The shares stay on the record as information.
+4. `score_equations(tolerance=None)`: the default is a sentinel resolved to `DEFAULT_TOLERANCE`
+   for the shipped families (cache key unchanged); an explicit tolerance on the
+   `augmented_trial` family is refused (INVALID_DECLARATION) naming `|P_n D| <= sd/(sqrt(n) log
+   n)`.
+5. `ATMLE_ASSUMPTIONS` is split into the trial items, the coverage item (pooled only) and the
+   missing-outcome item (design `missingness` only, MAR in the trial, nothing assumed about
+   external outcomes). The identification record drops the `with delta=` wording and the item
+   appears only when `design.missingness` is set.
+6. Tests: (a) the fold-role test spies `target_directions` and asserts every call reads a
+   training complement `T_v` (mutation to the validation units fails it, checked and
+   reverted); (b) the pooled-step spy asserts the recorded `Pi` for the two unfluctuated steps;
+   (c) the data fingerprint changes with membership and equals the pre-change digest form when
+   `source` is None; (d) no existing test replayed a shipped path against a frame with an
+   unused extra column, so a cheap PointTreatment fingerprint and estimate test was added.
+7. Each refused group has its true reason (`_ATMLE_UNREAD_REASONS`): ModelSpec, split and
+   targeting scheme, no fluctuation, no bootstrap or simultaneous band, serial engine.
+   `cross_fitting.split_plan` is now supported (verified against the data, one repeat, passed
+   as `folds=`), with a test. `runtime.n_jobs` stays refused (engine is serial).
+8. `trial_treatment_range` is now `trial_row_treatment_range`, documented as the combined-data
+   `g(1 | W)` read on the trial rows; the assess text says "treatment probability on trial rows".
+9. `ATMLE_SETTINGS_BOUNDS` states that treatment and trial-membership probabilities are clipped
+   and the observation probability is bounded below.
+10. `result.covariance()` returns the fit's own variance (`std_error ** 2`), the mean of the
+    fold variances for the CV form. Test for both forms.
+11. The `lasso_solutions` docstring now describes the feature-sign search.
+12. The KKT failure keeps INVALID_DECLARATION (the declared dictionary cannot be solved on these
+    rows; no other code fits a solver failure on a declared basis) and now carries the
+    alternative of a smaller or less collinear `basis=`.
+13. Engine warnings go through a helper that sets the stacklevel to the first frame outside the
+    package, so they point at the user's call. Test for the PositivityWarning location.
+14. An arm of the trial or the external rows whose outcomes are all missing is a `DataError`
+    (Q(arm, .) would be extrapolation). Tests for each of the four groups, plus the passing
+    case with one observed row.
+15. A custom method named "atmle" that is not `AdaptiveTMLEMethod` raises `CapabilityError`
+    (INVALID_DECLARATION, alternative named) instead of reaching an assert. Test.
+
+Plan: the binary-treatment and ratio refusals now say roadmap F39 (`test_refusal_codes`
+requires an id for an IMPLEMENTATION_GAP), and the cross-fitting refusal rows reflect item 1.

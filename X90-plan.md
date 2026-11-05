@@ -163,11 +163,12 @@ M-estimation with orthogonal nuisances) and is checked by an exact-law test in s
 | --- | --- |
 | `ATE()`, `ATT()`, `RiskRatio()`, any other estimand on the design | "A trial pooled with external data identifies the trial's effect, not a population effect of the external rows. Request TrialATE(population='pooled') or TrialATE(population='trial')." (DIFFERENT_ESTIMAND) |
 | `TrialATE` on `PointTreatment` | "TrialATE needs the trial-membership column. Declare TrialWithExternalData(source=...)." (INVALID_DECLARATION) |
-| a treatment with more than two levels, a continuous or vector treatment | "Adaptive TMLE for a trial with external data is derived for a binary treatment (arXiv:2405.07186v2, Sec 2)." (IMPLEMENTATION_GAP, roadmap none) |
-| ratio scales | "Only the difference scale is derived; the source gives no working model for a ratio." (IMPLEMENTATION_GAP) |
+| a treatment with more than two levels, a continuous or vector treatment | "Adaptive TMLE for a trial with external data is derived for a binary treatment (arXiv:2405.07186v2, Sec 2)." (IMPLEMENTATION_GAP, roadmap F39) |
+| ratio scales | "Only the difference scale is derived; the source gives no working model for a ratio." (IMPLEMENTATION_GAP, roadmap F39) |
 | `weights=`, `cluster=`, `strata=`, `intermediate=`, `treatment_missingness=` (no such fields on the design; listed so the docs page names them) | not accepted by the design; the scope page says no source derives them |
 | `CrossFitting(repeats > 1)` | "No source combines adaptive working-model fits across repeated splits; a median of fits with different working models has no derived variance." (INFERENCE_GAP) |
-| `CrossFitting(enabled=False)` or `n_folds < 3` with `form="cv"` | "The adaptive CV-TMLE selects each fold's working model with nuisances that read neither that fold nor the row's own fold, which needs at least three folds. Use n_folds=3 or more, or form='pooled'." (INVALID_DECLARATION) |
+| `CrossFitting(enabled=False)` with `form="cv"` | "The adaptive CV-TMLE selects and targets each fold's working models on the other folds, so it needs folds; cross-fitting is off." Alternative: three or more folds, or form='pooled'. (INVALID_DECLARATION; `form="pooled"` with `enabled=False` fits one fold that trains on every row) |
+| `n_folds < 3` with `form="cv"` (no `split_plan`) | "The adaptive CV-TMLE selects each fold's working model with nuisances that read neither that fold nor the row's own fold, which needs at least three folds. Use n_folds=3 or more, or form='pooled'." (INVALID_DECLARATION) |
 | `stratify_by` other than `"none"` | the package's existing fold-strata refusal (`learners/crossfit.py:155`) |
 | a trial with one arm, or no external rows | DataError at design/data time |
 | every TMLE-only option (fluctuation, isotonic, stopping, step_bound, node_bounds, ratio, density_bins, outcome_by_arm, screening, survival_model, hazard_pooling, targeting_scheme, fold_evaluation) | one refusal per field naming the field: "adaptive TMLE fits no outcome fluctuation; <field> does not apply." (INVALID_DECLARATION) |
