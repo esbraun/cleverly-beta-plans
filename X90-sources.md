@@ -6,9 +6,11 @@ arXiv:2405.07186 **v2** (posted 2025-01-18; v1 2024-05-12). Files on Eric's mach
 `cleverly-references\X90\` (`2405.07186.pdf` = v2, `2405.07186v2.html`, text extract `x90u.txt`).
 Released code read at the commit named in section 8.
 
-Citation status: **preprint**. No journal named anywhere (arXiv comments empty; the Berkeley CTML
-listing says "Journal Article" with no venue; web search 2026-11-05). Locators are v2's. Docs must
-cite `arXiv:2405.07186v2` and not present it as peer reviewed. The general A-TMLE theory it rests
+Citation status: ~~preprint; no journal version~~ **[Corrected by the third read below]** The
+paper **is published**: Journal of Causal Inference 14(1), article 20240025 (2026),
+doi:10.1515/jci-2024-0025, CC BY 4.0, online 2026-02-02 (Crossref). The first read's web search
+missed it. The locators in this file are arXiv v2's; the journal text has not yet been read
+first-hand (see "Third read"). The general A-TMLE theory it rests
 on is reference [9], L. van der Laan, Carone, Luedtke and M. van der Laan, "Adaptive debiased
 machine learning using data-driven model selection techniques", arXiv:2307.12544; **not read in
 this session**. **[derivation]** marks this session's own reasoning.
@@ -411,3 +413,116 @@ scenario, and 4.2 in (c), (d).
   and 6 apply.
 - Ref [9]'s own simulations use relaxed HAL working models, implemented in the R package `causalHAL`
   (Sec 7.1). I did not read that package.
+
+## Third read (publication status, Karim 2026)
+
+Third session, 2026-11-05.
+
+### (1) Journal version: JCI 2026
+
+**The article exists.** doi:10.1515/jci-2024-0025 resolves to De Gruyter Brill. Crossref metadata
+(api.crossref.org, 2026-11-05) gives:
+- title "Adaptive-TMLE for the average treatment effect based on randomized controlled trial
+  augmented with real-world data";
+- authors van der Laan, Qiu, Tarp, van der Laan;
+- *Journal of Causal Inference* vol 14, issue 1, article number 20240025;
+- published in print 2026-01-23 and online 2026-02-02;
+- licence CC BY 4.0, funder Novo Nordisk.
+
+OpenAlex records it as gold open access, with the arXiv version as the submitted version.
+`docs/references.md` in cleverly-tmle (PR #493) is right, and the first read's "no journal
+version" was wrong. That statement is corrected at the top of this file.
+
+**The full text was not read.** The publisher's site answers automated requests with a bot check
+(HTTP 202, empty body), and getting around it was refused. So **no locator comparison with arXiv
+v2 was possible**. Here is what can be said without the text:
+- The Crossref reference list has 39 entries, in the same order as arXiv v2's 39. It includes
+  [9] = adaptive debiased ML, [18] = Dang et al. ES-CVTMLE, [38] = Hubbard et al., and
+  [39] = Wang et al. Reference numbers are therefore unchanged.
+- The Crossref abstract opens with the same text as the v2 abstract.
+
+Until someone reads the journal PDF, a doc citing a section, lemma, theorem, algorithm or appendix
+should cite the DOI for the paper and give the locator as "arXiv:2405.07186v2, Sec X". It should not
+assume the journal numbering matches.
+
+To finish this item, save the PDF from https://doi.org/10.1515/jci-2024-0025 by hand into
+`cleverly-references\X90\jci\`. A later read can then compare sections 2-10, Lemmas 1-8,
+Theorems 1-3, Algorithm 1 and Appendices A-D.
+
+### (2) Karim (2026), arXiv:2607.02787
+
+The paper exists. Its actual title is "When Does Trial-Real-World Data Fusion Improve Precision?
+Model Auditing and Selection-Aware Inference for Adaptive-TMLE". The author is M. Ehsan Karim
+(UBC), and the version read is **v2** (2026-07-28; v1 2026-07-02). It is a preprint. The file is
+`cleverly-references\X90\karim\2607.02787.pdf`. The code is `ehsanx/atmle-efficiency` (MIT, head
+`64a21a5f39afbb15ab176c93ce1c9187b04a233b`), which vendors atmle `Version: 0.1.1` inside each
+compute bundle. The Web Appendices (A-G) are supplementary material and were **not** read; the main
+text points to them for the estimator defaults, the DGPs and the SE-method definitions.
+
+**Setting (Sec 2).** O = (S, W, A, Y). The estimand is the **trial-population ATE**
+E[Y(1) - Y(0) given S=1], i.e. Psi_2, computed as atmle's "average over S=1" (S/mean(S) reweighting).
+In the main DGPs the effect is homogeneous and enrollment is completely at random, so Psi and Psi_2
+coincide. Karim states trial-enrollment positivity as **two-sided**, 0 < P(S=1 given W) < 1, and
+for two-arm external data also requires P(A=1 given S=0, W) in (0,1).
+
+**Estimator studied (Sec 3.1).** The atmle package itself: the full-sample Algorithm 1 form with
+iterated (Pi, tau_S) fluctuations and a single tau_A fluctuation, R-learner working models on a
+lasso-screened HAL basis refit unpenalized, and the treatment main-effect basis forced into tau_S.
+It is **not** the App C adaptive CV-TMLE. Nuisances are main-terms GLMs by default, with HAL at
+5 knots. The variance is the empirical influence-curve variance of D = D_A - D_S.
+
+**DGP (Sec 4.1).** It is the paper's scenario (a)/(b) frame:
+- Y = 2.5 + 0.9W1 + 1.1W2 + 2.7W3 + 1.5A + U_Y + 1{S=0} B; trial P(A=1) = 0.67; external A ~ expit(0.5 W1);
+  true ATE 1.5.
+- The bias B = m s(W,A)/sd0(s), with magnitude m in {0, 0.5, 1, 2, 4} (bias SD in residual-SD units)
+  and shape linear, interaction or wiggly, giving 15 cells.
+- n_rct = n_ext = 250 in the main grid; ladders n_rct in {250, 400, 800, 1600}; the external
+  multiple ranges over 1x-3x.
+- The efficiency reference is a correctly specified, cross-fitted main-terms GLM AIPW on the trial.
+
+**Coverage of A-TMLE's own ATE interval.**
+- Main grid (random enrollment): 95% Wald coverage **0.936-0.970** over 15 cells at n_rct = 250,
+  B = 1000 (Sec 4.3, Table 5), and 0.926-0.986 on the reference panel up to n_rct = 800 (Table 6).
+- Selective enrollment (Sec 4.5, Table 7), with S ~ Bern(Pi(W)) where 1.4% of the W-mass has
+  Pi(W) outside [0.05, 0.95]:
+  - The **wiggly surface at m = 4** drops from 0.81 to 0.73, 0.64 and **0.47** at n_total = 500, 800,
+    1600 and 3200 with GLM nuisances, a persistent relative bias of about -13% while the SD
+    shrinks at root-n.
+  - With a Super Learner nuisance fit (GLM, MARS, GAM, HAL) the same data give 0.91, 0.91, 0.94
+    and 0.94.
+  - At n_total = 3200 under random enrollment the same surface gives 0.97.
+  - More HAL knots (5 to 20) and relaxing lambda (n_lambda 1-5) do not restore coverage (0.50-0.70).
+  - Karim's diagnosis: a misspecified theta enters the R-learner pseudo-outcome
+    (Y - theta)/(A - g), which makes the working-model approximation error first order.
+
+**What the block jackknife is for.** It is **not** an ATE interval. Karim's "selection-aware"
+problem is inference on the **efficiency gain** R = var(D_rct)/var(D_atmle), a data-adaptive
+estimand, with SEs for log R (Sec 3.3, 4.6, Table 8; B = 500 per cell, 7,500 datasets):
+
+| method | coverage of R against a fixed truth |
+| --- | --- |
+| naive IF-SE | 0.70-0.87 (about 0.28 in large-n no-bias cells) |
+| cross-fit | 0.15-0.52 |
+| ridge variants | 0.00-0.84 |
+| CV-TMLE | 0.18-0.51 |
+| HulC | 0.07-0.57 |
+| delete-a-fold block jackknife | 0.984-0.998, conservative (SE/MC-SD 1.6-2.2) |
+
+The block jackknife uses **S-stratified folds, deletes one fold, re-runs atmle including working-
+model reselection, and centres on the full-data gain**. Karim says consistency of the jackknife
+"is not established". His CV-TMLE comparator is his own reconstruction (`se_methods.R`): it
+re-solves one epsilon for tau_A and one for tau_S on each held-out fold, refitting GLM nuisances on
+the training fold. It is not the paper's App C.
+
+**Recommendation (Sec 3.2).** Report R with its block-jackknife interval, and claim an efficiency
+gain over the RCT-only analysis only when overlap is adequate and the lower jackknife limit
+exceeds 1. In the six real-data fusions only one clears this, marginally.
+
+**[derivation] Relevance to X90.**
+- A-TMLE's own Wald interval for the ATE was near nominal under random enrollment. The documented
+  failure needs selective enrollment, a non-decaying large bias and misspecified (GLM) nuisances.
+  This supports flexible nuisances and a W-dependent-enrollment, large-bias cell in X90's study.
+- The jackknife result concerns a claim cleverly need not make (an efficiency-gain ratio). If X90
+  reports a gain over the trial-only estimator, it should not attach a naive IF interval to it.
+- Karim's CV-TMLE failure is for the gain ratio under his reconstruction. It does not test App C
+  for the ATE.
