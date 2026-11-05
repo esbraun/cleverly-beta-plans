@@ -432,3 +432,4 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 - 2026-11-01: X59 (thread 70tw4k) queued row 50, the smoke of the long-horizon R comparators (plan X59-plan.md rev 2.1; Eric capped the main run at 24 h wall). X39's R phases are no longer deferred.
 - 2026-11-05 03:10: Eric approved the post-0.2.0 order (PRIORITIES.md). ID reservation (cloud r45xys): X90 (adaptive TMLE, arXiv:2405.07186). Next free X91, F39. P1 claimed by r45xys (row 38).
 - 2026-11-05 03:30: ID reservation (cloud r45xys, Eric request): X91 (survival targets across the estimators, taking in X56). Next free X92, F39.
+- 2026-11-05 04:2x: local research session landed P1-sources.md (EP-learner, arXiv:2402.01972v2) and X90-sources.md (A-TMLE, arXiv:2405.07186v2). Both are preprints; neither needs HAL. EP gives no intervals for the contrast; A-TMLE inference rests on an untestable oracle-approximation condition. Comparators: hte3 eac64673, atmle 84528088.
