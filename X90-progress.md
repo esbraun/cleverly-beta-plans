@@ -238,3 +238,70 @@ group the coefficient is identified on, without dropping edge splines that the s
 example, keep the full spline block of a covariate or drop it whole); and separately find the
 remaining cv/pooled bias, for example by computing the working-model truth Psi_w for this law
 with the dictionary fixed, to tell projection bias from estimation bias.
+
+## Stage T1, rev 2.2 dictionary change (2026-11-05)
+
+Decision 20 is replaced as the coordinator directed. `WorkingBasis` gives each covariate with
+at least 9 distinct values (`CONTINUOUS_LEVELS`) its standardized linear term and first-order
+hinges `(z - k_j)_+` at 5 interior quantile knots of z on the selection rows. Tied knots are
+merged by `np.unique`, and the pivoted QR removes any hinge left collinear. Few-valued
+covariates keep their indicators. Pairwise products of the standardized covariates stay. The
+screen counts nonzero rows against k_min = max(10, ceil(sqrt(n_sel)/2)); the effective-support
+measure is gone.
+
+23. **Unscreened columns.** The basis marks its linear terms in `unscreened_`. The
+    dictionary always keeps them, their A products, the constant and A. A declared
+    transformer without `unscreened_` gets every non-constant column screened. Products of
+    linear terms are screened (not named in the directive). The new witness shows A*product
+    is dropped when external treated rows are below k_min, while A*x stays.
+24. **Tests.** The full-rank test now asserts that linear + hinges is full rank and that
+    neither the screen nor the QR drops a column on a generic continuous covariate (n = 500).
+    The screen witness puts 9 or 11 external treated rows above the top knot of `x0_hinge4`:
+    `A*x0_hinge4` is dropped at 9 and kept at 11. A second witness leaves 5 external treated
+    rows: every A hinge and `A*x0*x1` is dropped, while `A`, `A*x0` and `A*x1` are kept.
+
+### Scratch check with projection truth (cv/pooled still biased against Psi_w; stopped)
+
+Same law, 200 replicates, n = 2,000, V = 5. Psi_w(P0) is computed per fold from that fold's
+selected columns. It uses the true g, Pi, tau_A and tau_S on a 2 x 10^5 panel (seed 12345):
+population R-loss projections, integrated analytically over A and S given W. For the CV form
+it is averaged over folds. Lemma 2 at the truth gives 1.5 on the panel. Script
+`/tmp/claude-0/x90-t1/check_v2.py` (scratch). Every fit converged in one pass.
+
+| cell | bias vs Psi | bias vs Psi_w | mean Psi_w | sd | mean SE | cover Psi | cover Psi_w |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| cv / pooled | +0.057 | +0.056 | 1.501 | 0.085 | 0.086 | 0.900 | 0.920 |
+| cv / trial | +0.043 | +0.046 | 1.497 | 0.066 | 0.069 | 0.920 | 0.910 |
+| pooled / pooled | +0.049 | +0.050 | 1.499 | 0.081 | 0.081 | 0.920 | 0.920 |
+| pooled / trial | +0.035 | +0.037 | 1.498 | 0.068 | 0.068 | 0.915 | 0.915 |
+| cv / pooled, screen off | +0.057 | +0.056 | 1.501 | 0.085 | 0.086 | 0.900 | 0.920 |
+
+The Monte Carlo SE of each bias is about 0.006, so every cell is biased by 5 to 10 MC SEs.
+The bias is about 0.6 sd in all four cells, not only in the CV form.
+
+Diagnostics:
+- **The screen costs nothing here.** It dropped no column in any fold of any replicate, and
+  screen-off cv/pooled is identical. With the hinge dictionary the working model holds the
+  truth: Psi_w is within 0.003 of 1.5.
+- **The bias is in the estimated betas, not the plug-in.** Fold-averaged decomposition for
+  cv/pooled, with true nuisances on the panel:
+  - beta error, Psi_w at the fit's targeted betas minus Psi_w: +0.057;
+  - plug-in error, fit estimate minus that value: -0.001.
+  The pooled form splits the same way (+0.051 and -0.002).
+- **Selected sizes and steps.** cv/pooled selects 9.1 effect and 11.6 bias columns per fold
+  on average (pooled form: 9.4 and 11.6). e_A is mean -0.0002 (sd 0.001); the last e_S is
+  mean -0.003 (sd 0.003). The targeting steps are small.
+- **No T_v vs V_v gap** (40 replicates, `/tmp/claude-0/x90-t1/gap.py`). The T_v plug-in at the
+  targeted betas, with T_v's fluctuated nuisances, is 1.5685; the V_v plug-in is 1.5687. The
+  gap is +0.0003 (sd 0.004), so this is not over-fitting carried from T_v to V_v.
+- **Reading.** A bias common to both forms and both populations, located in the betas, points
+  to the nuisance fits rather than to the targeting:
+  - On this law every learner is misspecified. g is a mixture, 0.5 s1 + (1 - s1) expit(0.5 W1),
+    not logistic. Pi(W, a) = 0.5 s1 / P(a | W) is not logistic in (W, A). Qt and theta mix
+    the arm means with Pi weights, so they are not linear.
+  - The R-loss betas are consistent when g (for beta_A) or Pi (for beta_S) is correct, or
+    when theta / Qt is. Here neither is, so they are biased at a product rate that n = 2,000
+    does not hide.
+  - Untested: rerun with correctly specified or flexible nuisance learners. If the bias then
+    vanishes, the engine is fine and the scratch law's learners were the issue. The earlier
+    tables used the same learners, so their bias shares this source.
