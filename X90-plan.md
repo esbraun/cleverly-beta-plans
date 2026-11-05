@@ -11,7 +11,20 @@ and lambda_max in the comparator parity (5); t3 corrections and refute texts (3.
 label test (5). No theory or scope change, so no third review; the T3 design review checks
 section 5 again before any run.
 
-hapc (Eric 04:14Z; hapc-sources.md, plans PR #475): pending Eric's choice on the thread card.
+Flexible learner (Eric 04:21-04:22Z: "doesn't have to be HAL... pick a best alternative flexible
+learner that's compatible with cleverly"). Decision: no hapc wrapper in this row (the card closed on
+"Docs only"). The flexible nuisance learner for X90's docs, example and the S6 cell is the shipped
+`cleverly.SuperLearner` with a compact library: a spline GLM (`SplineTransformer` + logistic or
+linear regression), a shallow regularized `HistGradientBoosting` (max_depth 3, learning_rate 0.05,
+l2_regularization 1.0, early stopping off), and the lasso; `meta_learner="nnloglik"` for the
+probability models and `clip` from `g_bounds`. Reason: the Super Learner's oracle inequality makes
+it as good as its best candidate up to a log term, the boosted candidate covers the wiggly laws
+where Karim (2026) saw GLM nuisances fail, the spline GLM keeps the probabilities calibrated at a
+few thousand rows (AGENT-BRIEF "Coverage readings": a bare booster propensity is miscalibrated
+below 10k rows), and it adds no dependency. The docs also say any scikit-learn-compatible learner
+(XGBoost, LightGBM, a HAL wrapper) can be passed. The note below is kept for the record.
+
+hapc (Eric 04:14Z; hapc-sources.md, plans PR #475): not wrapped in this row.
 The source read says hapc fits as an optional nuisance learner and, through its kernel PC scores,
 as a basis generator for `working_basis`; cleverly's lasso, refit, EIF and targeting stay. It has
 no sample weights or offsets, wheels for 3.8-3.12 only, and pins numpy<2.3, so it cannot join
@@ -61,7 +74,7 @@ Third source read (plans PR #474, `64b14b43`; X90-sources.md "Third read"), appl
   condition (misspecified g, Pi, theta, Qt), not a selection term, so `form="pooled"` keeps the
   shown status. Its block jackknife is for the efficiency-gain ratio, not the ATE interval.
   Plan changes: (i) cell S6, a selective-enrollment, large-wiggly-bias law in the (b) frame, with
-  the studies' spline learners, gates Psi coverage for both forms; control K6, the same law with
+  the Super Learner nuisances of the "Flexible learner" note, gates Psi coverage for both forms; control K6, the same law with
   main-terms GLM nuisances, must under-cover (power computed); (ii) no interval for an efficiency
   gain over the trial-only fit is reported in code or docs, since nothing here derives one;
   (iii) F1's red reading is the brief's ordinary rule.
