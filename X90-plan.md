@@ -404,6 +404,14 @@ its IPCW slope-1 mutation (n2).
   (:1648 pattern; `_ratio_refusal` class vars, `estimator_kwargs`). Fields: `form`,
   `working_basis`, `source_learner`, `name="atmle"`. Its `__post_init__` refuses every
   non-default TMLE-only field (section 1 table) and `repeats > 1`.
+- Rev 2.2 dictionary change (T1, X90-progress.md decisions 20, 23, 24): per continuous covariate
+  the standardized linear term plus first-order hinge columns (x - k_j)_+ at 5 interior quantile
+  knots of the selection rows, replacing the cubic B-splines below. Reason: B-splines without a
+  main term carry a linear function only through several penalized columns, so the lasso and the
+  support screen shrank or broke the linear span, where the T1 law's bias lives. Linear terms,
+  their A products, the constant and A are never screened; the screen counts nonzero rows.
+  This is a declared single-covariate spline dictionary with a few knots, not HAL's tensor basis.
+  The paragraph below is superseded where it says B-splines.
 - Default dictionary (rev 2, M1, m9), new module `src/cleverly/estimators/_working_basis.py`,
   fitted on the selection rows: for a covariate with at least knots + degree + 1 = 9 distinct
   values, cubic B-splines with 5 quantile knots and `include_bias=False`, and no separate main
