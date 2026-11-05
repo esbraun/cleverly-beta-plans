@@ -1,0 +1,80 @@
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+d=3 n=2000 classification: SuperLearner(3 candidates, 5 inner folds) fit 3.43 s
+d=3 n=2000 regression: SuperLearner(3 candidates, 5 inner folds) fit 1.98 s
+d=3 n=4000 classification: SuperLearner(3 candidates, 5 inner folds) fit 3.56 s
+d=3 n=4000 regression: SuperLearner(3 candidates, 5 inner folds) fit 2.29 s
+d=20 n=2000 classification: SuperLearner(3 candidates, 5 inner folds) fit 9.56 s
+d=20 n=2000 regression: SuperLearner(3 candidates, 5 inner folds) fit 9.08 s
+d=20 n=4000 classification: SuperLearner(3 candidates, 5 inner folds) fit 12.25 s
+d=20 n=4000 regression: SuperLearner(3 candidates, 5 inner folds) fit 10.85 s

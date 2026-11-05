@@ -1,0 +1,1 @@
+mean log(ISE_T / ISE_oracle_dr) = 0.397 (ratio 1.49), SD 0.177, 40 reps; control needs 99% lower bound > log 2 = 0.693

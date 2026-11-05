@@ -1,0 +1,8 @@
+d=3 n=2000 spline: 0.021 s
+d=3 n=2000 hgb: 0.256 s
+d=3 n=2000 lasso_saga: 0.160 s
+d=3 n=2000 lasso_liblinear: 0.128 s
+d=20 n=2000 spline: 0.028 s
+d=20 n=2000 hgb: 0.243 s
+d=20 n=2000 lasso_saga: 0.271 s
+d=20 n=2000 lasso_liblinear: 0.144 s
