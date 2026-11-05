@@ -1193,7 +1193,7 @@ the schedule `k(n)`, EP CV size (reporting), the T-learner on each learner, and 
 `theta_n0`: the ERM over `F` of the one-step log-CRR risk with the true nuisances (eq (4) with
 eq (3)), solved by Newton from the plug-in fit. A positive-definite Hessian at the solution is
 checked and recorded, since the DR CRR loss is not convex in general (EPL Sec 3.2). It held in
-every probe replicate. No DR-learner (EPL Sec 3.2), no IPW E-learner. Metric ISE of the log-CRR.
+every probe replicate. A replicate whose Hessian is not positive definite records the oracle as failed for that replicate, counts against the failure bound, and is excluded from the oracle comparison; the count is reported. No DR-learner (EPL Sec 3.2), no IPW E-learner. Metric ISE of the log-CRR.
 
 Gates as in 5.2: the Thm 5 comparison below `log 1.5` and the growth gate below `log 1.25` on the
 ensemble cells. The DR rescue gate uses `log 1.5` here, because EP stays at the oracle's level
@@ -1442,3 +1442,10 @@ Answered since rev 2:
 
 No question is open for the owner in rev 2.1. The declaration commits still read hte3's d = 3 and
 CRR generators (5.2, 5.3).
+
+
+## Rev 2.2 note (review 3 minors)
+
+- Review 3 verdict: implement. Minor 2 is fixed in the ep-crr oracle paragraph (a non-positive-definite Hessian marks that replicate's oracle as failed and is reported).
+- Minor 3: if hte3's d=3 or CRR generator differs from this plan's reading when the declaration commit reads it, the declared margins and thresholds stay fixed; only R is recomputed by the N2 rule, and the law follows hte3's code.
+- Minor 1 is accepted as stated: on the CRR ensemble cells the oracle comparison says little about debiasing; the rescue cell carries that claim.
