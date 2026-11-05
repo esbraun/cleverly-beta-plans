@@ -1,0 +1,8 @@
+d=3 n=2000 classification: SuperLearner(3 candidates, 5 inner folds) fit 2.88 s
+d=3 n=2000 regression: SuperLearner(3 candidates, 5 inner folds) fit 2.20 s
+d=3 n=4000 classification: SuperLearner(3 candidates, 5 inner folds) fit 3.41 s
+d=3 n=4000 regression: SuperLearner(3 candidates, 5 inner folds) fit 2.32 s
+d=20 n=2000 classification: SuperLearner(3 candidates, 5 inner folds) fit 9.90 s
+d=20 n=2000 regression: SuperLearner(3 candidates, 5 inner folds) fit 8.65 s
+d=20 n=4000 classification: SuperLearner(3 candidates, 5 inner folds) fit 11.90 s
+d=20 n=4000 regression: SuperLearner(3 candidates, 5 inner folds) fit 9.09 s

@@ -1,0 +1,7 @@
+calibration pass prob R=2400 SE ratio=1.0 bias/SD=0.0: 0.953
+calibration pass prob R=2400 SE ratio=0.99 bias/SD=0.0: 0.963
+calibration pass prob R=2400 SE ratio=0.98 bias/SD=0.0: 0.877
+calibration pass prob R=2400 SE ratio=0.965 bias/SD=0.0: 0.507
+calibration pass prob R=2400 SE ratio=1.0 bias/SD=0.07: 0.970
+calibration pass prob R=2400 SE ratio=1.0 bias/SD=0.1: 0.953
+type-I pass prob (shipped rule, ceiling 0.10, CP 0.995) R=2400 size=0.05: 1.000
