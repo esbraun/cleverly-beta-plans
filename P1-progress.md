@@ -220,3 +220,52 @@ Gates:
 - tests.prose: exit 0.
 - nox -s docs: only python:/numpy:/sklearn cross-reference warnings remain (102), because the
   proxy refuses docs.python.org and the other intersphinx hosts. None is structural.
+
+## Re-review of PR-a (P1-rereview-a.md): RB1 to RB3 and should-fix
+
+cleverly-tmle commit `ecc2f862`, pushed to claude/project-thread-r45xys. The plan amendment
+is rev 2.3, in section 5.1.
+
+- **RB1.** `iid_se` publishes the `(intercept)` and `W1` rows only. Its ratio is computed per
+  term from the pilot: 0.785, 0.772 and 0.972 (W3). The new witness test asserts that a W3 row
+  would detect with P < 0.01 and the published rows with P > 0.99. The tech-ref sentence is
+  updated.
+- **RB2, option (a).** The three `slow_*` groups have `calibration=False`, so the
+  calibration family has 33 rows. The ladder claims bias, reports the slope, and publishes
+  coverage ungated. The plan's 5.1 amendment records why: deliberately wrong nuisances give a
+  conservative variance.
+- **RB3.** New `tests/studies/conditional_projection_pilot.py`, on the disjoint stream
+  `se_ratio_pilot`. It ran 2,400 fits per GLM group (31 min on 4 cores) and 240 of
+  `weighted_sl_2k` (40 min), with thread variables at 1 and no failures. Its summary is
+  `tests/studies/conditional_projection_pilot.csv`, declared as a pilot.
+  - GLM rows: ratios 0.974 to 1.022. Cochran's Q is 22.8 on 29 df (p = 0.79), tau^2 = 0, and
+    the common ratio is 1.002.
+  - Ensemble rows: 1.039, 0.986 and 1.027 (bootstrap SE about 0.05). Q has p = 0.71, and the
+    common ratio is 1.013.
+  - Each ratio's SE cv is 0.007 to 0.06 and its kurtosis 2.8 to 3.7. The declared 0.1 and 3
+    are used as floors.
+  - Family-wise pass rate:
+
+    | read at | rate |
+    | --- | --- |
+    | ratio 1 | 0.996 |
+    | the common ratios (DerSimonian-Laird shrinkage; tau^2 = 0) | **0.949** |
+    | each row's own piloted ratio | 0.242 |
+
+    The row-by-row reading is low mostly because of the three ensemble rows: the intercept
+    at 1.039 passes with P = 0.34 at R = 3,600. The design test asserts all three numbers.
+  - The rate is below 0.95, so nothing else changed. The options are with the coordinator.
+- **Should-fix S1 to S5.**
+  - S1: the `weighted_sl_2k` pilot ran (240 fits).
+  - S2: the `weights_ignored` claim says "with the spline GLM", in code and tech ref.
+  - S3: the plan wording is amended.
+  - S4: the module docstring says the missing-outcome calibration rows see a lost 1/Pi
+    through the variance.
+  - S5: seconds per fit are 0.54 and 0.69 for the missing cells.
+  - S6: moot under RB2 (a).
+- **Smoke.** The budget-capped property route (the re-review's `smoke.py`, 6 replicates per
+  group) ran in 84 s on 4 cores at `ecc2f862`'s tree and wrote every artifact.
+- **Gates.**
+  - design, provenance, declared-run and link tests: 4035 passed;
+  - ruff, and mypy on the touched study files;
+  - tests.prose: exit 0.

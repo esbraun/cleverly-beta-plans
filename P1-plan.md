@@ -987,6 +987,29 @@ exact arm-summed population debiasing.
 
 ### 5.1 `conditional-projection` (part (a); gated)
 
+**Amendment rev 2.3 (re-review of PR-a, RB1 to RB3; declared before any run).** The declaration
+in `tests/studies/conditional_projection.py` supersedes this section's sizes. The re-review
+leaves the table's rows in place and amends three points:
+
+- **The ladder claims bias, not interval calibration.** The `slow_*` rows drop
+  `interval_calibration`. Their claim is the standardized bias inside `+-0.25` at each rung,
+  with the slope over the rungs reported. Why: the ladder's nuisances are wrong on purpose, and
+  with a deliberately wrong estimated treatment model the plug-in variance overstates the
+  spread. The re-review's pilot read SE ratios of 1.035 to 1.06 at 1k, with coverage 0.953 to
+  0.961. That is conservative variance, not a defect, but the band would read it as one.
+  Coverage is still computed and published on the bias rows, ungated. The 0.953 figure in the
+  table was computed at ratio 1.
+- **The ladder's outcome learner** is one pooled logistic GLM with arm interactions, on
+  `[A, W1, W2, W3, A W1, A sin(pi W3)]`, which contains the true logit exactly. The original
+  text said "per arm"; the pooled form is the same correct family.
+- **The `iid_se` control** publishes the intercept and `W1` rows only. `W3` varies within
+  clusters, so its row-level SE ratio is 0.97, and its row could not fail. The ratio is
+  computed per term from the pilot (0.785, 0.772, 0.972), not copied from `clus.py`.
+
+The pass probabilities of the calibration rows are read at piloted SE ratios
+(`tests/studies/conditional_projection_pilot.csv`, stream `se_ratio_pilot`). The pilot ran
+2,400 fits per GLM group and 240 of `weighted_sl_2k`. R and the margins are unchanged.
+
 Laws (all `W` independent, bounded; binary `Y` unless stated; `V = (W1, W3)`,
 `model = Linear(V)`, three coefficients):
 
@@ -995,8 +1018,9 @@ Laws (all `W` independent, bounded; binary `Y` unless stated; `V = (W1, W3)`,
   linear in `W3`, so the BLP is a genuine projection. H2 for `pi`.
 - `observational`: same `mu`; `logit pi = 0.4 W1 - 0.5 W2 + 0.3 W3`; `pi` in about `[0.3, 0.7]`.
 - `slow_both` (replaces rev 1's `dr_outcome_wrong`, finding 2): `observational`, with
-  nuisances supplied by a declared slow learner: the correct-family logistic GLM (per arm for
-  `mu`), then a logit offset `c n^{-1/3} h(W)` for `pi` and `c n^{-1/3} (h(W) + W1)` for the arm-1
+  nuisances supplied by a declared slow learner: the correct-family logistic GLM (for `mu`, one
+  pooled GLM with arm interactions on `[A, W1, W2, W3, A W1, A sin(pi W3)]`, which contains the
+  true logit exactly; amendment rev 2.3), then a logit offset `c n^{-1/3} h(W)` for `pi` and `c n^{-1/3} (h(W) + W1)` for the arm-1
   `mu`, with `h = W1^2 - 1/3 + W1 W3` and `c = 5`. Both nuisances are consistent at rate
   `n^{-1/3}`; `h` breaks the level sets of both true indices (2.4).
 - `noweight_law`: `W ~ U(-1, 1)^3`, `logit pi = 2.5 W1` (`pi` in `[0.076, 0.924]`), the `trial`
@@ -1039,13 +1063,13 @@ Cells (finding 31: ten calibration cells, nine with the spline GLM and one with 
 | `clustered_4k` | clustered | 4,000 | 2,400 | `interval_calibration`, cluster unit | same |
 | `obs_missing_4k` | missing | 4,000 | 2,400 | `interval_calibration`, both scales | same |
 | `assess_score_2k` | assess | 2,000 | 2,400 | `interval_calibration` of the risk difference and of the `(1, s)` coefficients | same |
-| `slow_1k`, `slow_4k`, `slow_16k` | slow_both | 1,000; 4,000; 16,000 | 2,400 each | per rung: standardized bias inside `+-0.25` (shipped margin) for each coefficient, and `interval_calibration`; bias slope reported | bias bound 0.998, 1.000, 1.000 (worst coefficient bias/SD 0.138 at 1k, Method 1); calibration 0.953 at bias/SD 0.14 |
+| `slow_1k`, `slow_4k`, `slow_16k` | slow_both | 1,000; 4,000; 16,000 | 2,400 each | per rung: standardized bias inside `+-0.25` (shipped margin) for each coefficient; bias slope reported; coverage published, not gated (amendment rev 2.3) | bias bound 0.998, 1.000, 1.000 (worst coefficient bias/SD 0.138 at 1k, Method 1) |
 | `null_2k` | hetero_trial, `s = 0` | 2,000 | 2,400 | shipped `type_i` (CP 99.5% upper end at most 0.10) | 1.000 |
 | `power_4k` | hetero_trial, `s = 0.10` | 4,000 | 1,000 | shipped `power` (`MINIMUM_POWER` 0.80, `power_cell_pass_probability`) | power 0.932, pass 1.000 (n = 2,000 would give power 0.664 and pass 0.000) |
 | control `t_learner` | slow_both, `beta = 0` | 4,000 | 500, shared fits | must fail the bias bound | bias/SD 2.29, coverage 0.369, P(fail) 1.000 |
 | `ep_fixed_obs_4k` (finding m7) | observational, the `obs_4k` replicates | 4,000 | 2,400 (shared fits) | EP fixed `k` (`Linear(V)` basis, default final stage, the shipped covariate-form targeting elsewhere): standardized bias of each coefficient inside `+-0.25` | 1.000 (EP and the projection share the score equations; the cell measures the supported row's own estimator) |
 | control `ipw` (finding m1) | slow_both, IPW projection (no outcome fit) | 1,000; 4,000; 16,000 | 500 each, shared fits | must fail the bias bound at every rung | bias/SD 0.65, 0.78, 0.96; P(fail) 1.000 |
-| control `iid_se` (finding m5) | clustered, the same fits with the iid SE | 4,000 | 2,400 (shared) | must fail the SE-ratio band: 99% interval below 0.93 | ratio 0.78, P(fail) 1.000 |
+| control `iid_se` (finding m5) | clustered, the same fits with the iid SE, intercept and `W1` only (amendment rev 2.3) | 4,000 | 2,400 (shared) | must fail the SE-ratio band: 99% interval below 0.93 | ratio 0.78, P(fail) 1.000 |
 | control `no_weight` | noweight_law, unit debiasing weights | 4,000 | 500 | must fail the coverage floor | bias 4.14 SE, coverage 0.015, P(fail) 1.000; the weighted fit's bias is at most 0.07 SE |
 
 The rev 1 `naive_se` control moved to the unit tier (4.2): on these laws the term's variance is too
