@@ -487,3 +487,15 @@ An Opus review of the T2 diff found fifteen items. Each was checked before the f
 
 Plan: the binary-treatment and ratio refusals now say roadmap F39 (`test_refusal_codes`
 requires an id for an IMPLEMENTATION_GAP), and the cross-fitting refusal rows reflect item 1.
+
+## T3 design review (2026-11-05)
+
+- Engine fix 2c4a4b06: bias working model penalizes A (only the constant is unpenalized). Root cause of
+  efficiency ratio ~1. Comparator pin force_A=FALSE. Witness test added. Efficiency gate on a0 only;
+  a1a/a1b report the ratio (gain needs selection to drop A and A-hinge columns, not guaranteed).
+- a5 instability came from the study's spline nuisance learners (missingness and Q badly off at
+  an extreme W1); learners changed to correctly specified linear/logistic in cells. Re-pilot SE ratio 0.95.
+- h2_trial bias was noise (+0.075 sd at 240 reps). Watch a1b (-0.26 sd raw, paired excess -0.16 sd).
+- Sizing follows the guide's 80% lower-bound rule (e10a1166); needs an 800-rep pilot (trial) and a
+  400-rep pilot (selective) first, then PRIMARY_REPLICATES pinned. Runs go to the local queue.
+- K6 stays a reporting row (no cheap failing law).
