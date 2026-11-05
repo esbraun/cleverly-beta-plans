@@ -1008,7 +1008,9 @@ leaves the table's rows in place and amends three points:
 
 The pass probabilities of the calibration rows are read at piloted SE ratios
 (`tests/studies/conditional_projection_pilot.csv`, stream `se_ratio_pilot`). The pilot ran
-2,400 fits per GLM group and 240 of `weighted_sl_2k`. R and the margins are unchanged.
+2,400 fits per GLM group and 960 of `weighted_sl_2k`, the last 720 an extension on the same
+stream. The family-wise pass rate at the pooled common ratios is 0.962. R and the margins are
+unchanged.
 
 Laws (all `W` independent, bounded; binary `Y` unless stated; `V = (W1, W3)`,
 `model = Linear(V)`, three coefficients):
