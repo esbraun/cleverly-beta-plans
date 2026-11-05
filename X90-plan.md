@@ -1,4 +1,38 @@
-# X90 plan: adaptive TMLE for a trial augmented with external data (rev 1)
+# X90 plan: adaptive TMLE for a trial augmented with external data (rev 2)
+
+## Rev 2
+
+Resolves X90-plan-review.md (rev 1: 2 blockers, 6 majors, 11 minors, 4 nits). Rev 1 is kept as
+`_x90_plan_rev1.md`. All findings adopted; none rejected.
+
+| finding | change | section |
+| --- | --- | --- |
+| B1 projection equals Psi on App B laws | product form of the projection bias; separating law E1 with a pre-declaration exact-law check of >= 3 SE; K2, K4 on E1; A2c/A2d relabelled | 2.3, 5 |
+| B2 Psi_2 gate blind | heterogeneous-effect law H2 with |Psi - Psi_2| >= 3 SE; mutation K5; A3 row fixed | 5 |
+| M1 rank-deficient dictionary | splines without a main term, indicators for few-valued covariates, pivoted QR, psi without the duplicated constant; full-rank unit test | 3.3, 4 |
+| M2 V = 2, refit cap, refused replicates | n_folds >= 3 for the CV form; V = 5 declared; refused replicate = failed, reported; pilot refusal rate | 1, 5 |
+| M3 family wiring | every family branch named, six diagnostic operations mapped, contract test, entry-point refusal test with a "point" mutation | 3.5 |
+| M4 publication status, Karim (2026) | third source read requested 2026-11-05 04:10Z; citation and the F1 red reading follow it | 5, 6, 7 |
+| M5 truth cost, fold transformers | quadrature truths on stored fold transformers; truth seconds in the budget | 3.3, 5 |
+| M6 binomial without a cell | cell B1y | 5 |
+| m1 | joint perturbations; exact slope-1 mutation | 4 |
+| m2 | MAR wording | 2.8 |
+| m3 | option refusals by allowlist | 3.3, 4 |
+| m4 | method catalog and vocabulary | 3.3 |
+| m5 | status registry fields, doc pages | 6 |
+| m6 | K3 power from the SE ratio | 5 |
+| m7 | efficiency contrast declared before the pilot | 5 |
+| m8 | lasso scaling | 3.3 |
+| m9 | psi constant duplicated | 3.3 |
+| m10 | few external treated rows | 3.6 |
+| m11 | p and pi per validation fold | 3.6 |
+| N1 | gradient, not the restricted model's EIF | 2.4 |
+| N2 | remainder terms in beta form | 2.5 |
+| N3 | per-fold targeting attribution | 2.5 |
+| N4 | stopping-rule difference named | 5 |
+
+Superseded: rev 1 section 5 entirely; the rev 1 default dictionary of 3.3; the "n_folds of 2 or
+more" refusal text. Because the study laws and scope changed, rev 2 goes to a second review.
 
 Row: TRACKER row 39, tier 1 rank 4 (PRIORITIES.md). Thread: cloud if3miw ("Add adaptive TMLE for
 trials with real-world data"). Base: cleverly-tmle main `b7e799cb`; the roadmap section lands with
@@ -77,7 +111,7 @@ M-estimation with orthogonal nuisances) and is checked by an exact-law test in s
 | ratio scales | "Only the difference scale is derived; the source gives no working model for a ratio." (IMPLEMENTATION_GAP) |
 | `weights=`, `cluster=`, `strata=`, `intermediate=`, `treatment_missingness=` (no such fields on the design; listed so the docs page names them) | not accepted by the design; the scope page says no source derives them |
 | `CrossFitting(repeats > 1)` | "No source combines adaptive working-model fits across repeated splits; a median of fits with different working models has no derived variance." (INFERENCE_GAP) |
-| `CrossFitting(enabled=False)` with `form="cv"` | "The adaptive CV-TMLE needs folds. Use n_folds of 2 or more, or form='pooled'." (INVALID_DECLARATION) |
+| `CrossFitting(enabled=False)` or `n_folds < 3` with `form="cv"` | "The adaptive CV-TMLE selects each fold's working model with nuisances that read neither that fold nor the row's own fold, which needs at least three folds. Use n_folds=3 or more, or form='pooled'." (INVALID_DECLARATION) |
 | `stratify_by` other than `"none"` | the package's existing fold-strata refusal (`learners/crossfit.py:155`) |
 | a trial with one arm, or no external rows | DataError at design/data time |
 | every TMLE-only option (fluctuation, isotonic, stopping, step_bound, node_bounds, ratio, density_bins, outcome_by_arm, screening, survival_model, hazard_pooling, targeting_scheme, fold_evaluation) | one refusal per field naming the field: "adaptive TMLE fits no outcome fluctuation; <field> does not apply." (INVALID_DECLARATION) |
@@ -124,9 +158,21 @@ For a selected index set (J* subset, containing 0; K* containing 0 and 1):
     Psi_w   = E[beta_A'phi(W)] - E[Pi(0 | W, 0) beta_S'psi(W, 0) - Pi(0 | W, 1) beta_S'psi(W, 1)],
     Psi_2,w = E[S {beta_A'phi(W) - tau#_beta(W)}] / p.
 
-When tau_A is in span(phi) and tau_S in span(psi), Psi_w = Psi and Psi_2,w = Psi_2.
+When tau_A is in span(phi) and tau_S in span(psi), Psi_w = Psi and Psi_2,w = Psi_2. That is
+sufficient, not necessary (rev 2, B1): with w = g(1 | W) g(0 | W),
+Psi~_w - Psi~ = E[w (Proj_w tau_A - tau_A)(1/w - Proj_w(1/w))], a product of the tau_A error and
+the error of the representer 1/w, and Psi#_w - Psi# has the same form with its own representer
+(the shape of ref [9] v2 Theorem 4, SR(7)). So the projection equals Psi whenever either factor
+lies in the span. When g(1 - g) and Pi(1 - Pi) are nearly constant, as on every App B law with S
+independent of W, the representer is nearly in any span and the two truths coincide for any
+dictionary; they separate only where the mechanisms vary steeply with the same covariates as the
+bias. The contract page states this, and section 5 uses it.
 
-### 2.4 Efficient influence functions of the projection parameters
+### 2.4 Influence functions of the projection parameters
+
+These are the nonparametric-model gradients and the estimators' influence functions. The model
+that knows the trial randomization has a smaller tangent space, and D_w is not orthogonal to its
+scores, so D_w is a gradient there and not that model's EIF (N1).
 
 **[derivation]**, matched term by term against Lemmas 4, 5, 7, 8 as transcribed in SR(3): the
 beta-components E[phi]'D_beta^A and sum_j D_beta,j^S {E[Pi(0|W,0) phi_j(W,0)] - E[Pi(0|W,1) phi_j(W,1)]}
@@ -188,7 +234,8 @@ For each v:
    than u and v. Every fit therefore reads training rows of fold v only (SR(1) step 3: the
    initial estimator is "based on P_{n,v}").
 3. beta_A and beta_S are refitted by least squares on the validation rows V_v, with T_v's
-   nuisances evaluated there (the MLE option of SR(1) step 5). A refit whose selected columns are
+   nuisances evaluated there. This is a per-fold targeting of all beta directions (SR(1) step
+   4(a)) rather than step 5's MLE "not using an initial estimator" (N3). A refit whose selected columns are
    rank deficient on V_v, or exceed |V_v| / 10, raises a `CapabilityError` naming the fold and
    advising fewer folds or `form="pooled"`; the source requires that n/V suffice for the working
    model's parameters.
@@ -200,7 +247,7 @@ For each v:
    normalization when the fold variances agree).
 
 Remainder **[derivation]**: R = Psi_w(P) - Psi_w(P0) + P0 D_w(P) is a sum of products,
-(g - g0)(theta - theta0), (g - g0)^2 tau_A, (Pi - Pi0)(Qt - Qt0), (Pi - Pi0)^2 tau_S,
+(g - g0)(theta - theta0), (g - g0)^2 beta_A'phi, (Pi - Pi0)(Qt - Qt0), (Pi - Pi0)^2 beta_S'psi,
 (Pi - Pi0)(g - g0)/g tau_S, and squared beta errors, plus exact P_W terms. No regression is fitted
 on an estimated index (g_n or Qbar_n): every nuisance conditions on (W) or (W, A). **Verdict: not
 the linear-remainder pattern** (LINEAR-REMAINDER-AUDIT.md test: no reduced regression on a fitted
@@ -240,8 +287,10 @@ laws inside the dictionary's span.
 
 ### 2.8 Missing outcomes (App B)
 
-Delta = 1 when Y is recorded. Assumption: Y independent of Delta given (S = 1, W, A) in the trial
-(the App B MAR, which the design prints). App B multiplies both R-losses and the Y-components of
+Delta = 1 when Y is recorded. Assumption: Y independent of Delta given (S = 1, W, A) in the trial,
+which the design prints. App B as transcribed states (Y1, Y0) independent of Delta given (W, S = 1);
+once Delta may depend on A neither implies the other, and the (W, A) form is what the fitted
+g^Delta(S, W, A) uses, so the docs state this one and note the difference (m2). App B multiplies both R-losses and the Y-components of
 the EIFs by Delta / g^Delta, with g^Delta(S, W, A) = P(Delta = 1 given S, W, A) fitted on the pooled
 rows with `missingness_learner`. **[derivation]** The external rows need no MAR assumption: the
 IPCW-reweighted law P^Delta keeps the trial's full-data regressions Q(1, W, a), Lemma 2 holds
@@ -292,13 +341,34 @@ for the augmented form, slope 1 for the IPCW mutation).
   (:1648 pattern; `_ratio_refusal` class vars, `estimator_kwargs`). Fields: `form`,
   `working_basis`, `source_learner`, `name="atmle"`. Its `__post_init__` refuses every
   non-default TMLE-only field (section 1 table) and `repeats > 1`.
-- Default dictionary, new module `src/cleverly/estimators/_working_basis.py`: per covariate the
-  standardized main term and a cubic B-spline basis with 5 quantile knots fitted on the rows the
-  model is selected on (`sklearn.preprocessing.SplineTransformer`), plus pairwise products of the
-  standardized main terms; constant columns dropped. Bias dictionary psi(W, A) = [1, A, phi(W),
-  A phi(W)]. Unpenalized: phi_0 = 1 in the tau_A model, psi_0 = 1 and psi_1 = A in the bias model
-  (atmle's "A main effect unpenalized" guard, Sec 7 remark). A declared transformer replaces
-  phi; the same rule builds psi from it. The dictionary is a declared function class, not HAL.
+- Default dictionary (rev 2, M1, m9), new module `src/cleverly/estimators/_working_basis.py`,
+  fitted on the selection rows: for a covariate with at least knots + degree + 1 = 9 distinct
+  values, cubic B-splines with 5 quantile knots and `include_bias=False`, and no separate main
+  term (the spline span already contains the linear function); for a covariate with fewer distinct
+  values, indicator columns of its levels minus a reference level; pairwise products of the
+  standardized covariates. Then a pivoted QR on the selection rows drops exactly collinear columns
+  (relative tolerance 1e-10), and the fit records what was dropped. phi(W) = [1, those columns].
+  The bias dictionary is psi(W, A) = [1, A, phi_-0(W), A phi_-0(W)], phi_-0 without its constant,
+  then the same QR. Unpenalized: phi_0 = 1 in the tau_A model, psi_0 = 1 and psi_1 = A in the
+  bias model (atmle's `force_A`). A declared transformer replaces the columns of phi_-0; the same
+  rule builds psi, and the QR still runs. Each fold stores its fitted transformer, its QR keep
+  list and its selected column indices (needed for the study truth, M5). The dictionary is a
+  declared function class, not HAL.
+- Lasso scaling (m8): the penalty applies to the coefficients of phi standardized by the
+  (A - g)^2-weighted (bias model: (S - Pi)^2-weighted) SD of each phi column over the selection
+  rows, as `cv.glmnet` does with those weights; the Frisch-Waugh partialling of the unpenalized
+  columns is done after that scaling, so penalty scales are unchanged.
+- `available_methods` (m4): `atmle` is listed on every design. On `PointTreatment` it is
+  unavailable with "adaptive TMLE needs trial membership; declare TrialWithExternalData(source=)";
+  on the new design it is the only available method and the default `method=`. Updates
+  `_summary/vocabulary.py:186-209`, `tests/unit/test_capability_row_predicates.py:2236-2259` and
+  `tests/unit/test_causal_study.py:948-957`.
+- Field refusals by allowlist (m3): `AdaptiveTMLEMethod.__post_init__` compares every field of
+  `ModelSpec`, `CrossFitting`, `Targeting`, `Inference` and `Runtime` with its default, except an
+  allowlist of the fields the engine reads (`outcome_learner`, `treatment_learner`,
+  `missingness_learner`, `enabled`, `n_folds`, `learner_folds`, `g_bounds`, `alpha`,
+  `random_state`, `run_id`, `n_jobs`), and refuses each other changed field by name. A test
+  enumerates `dataclasses.fields` of each group, so a new field is refused until allowlisted.
 
 ### 3.4 Engine
 
@@ -332,11 +402,24 @@ New module `src/cleverly/estimators/atmle.py` (numpy core, no dataframe):
 - Summary through `src/cleverly/_summary` (X89 layer): header (rows in trial and external,
   external arms), estimate table, notes (status note, A3 overlap reading, working-model size).
 - `src/cleverly/estimators/serialize.py` (`load` :188, `loads` :246): register the type.
-- `src/cleverly/assessment.py`: family `"augmented_trial"` in `_FAMILY_METHODS` (:317) with
-  `("atmle",)` and a capability table following the `"structural"` entries (:493-571): overlap
-  (the distribution of pi_n(W) on external rows, the trial g range) is available; omitted-variable
-  bounds, E-value, simulated confounding, refutations and bootstrap are unavailable with reasons
-  ("no bound is derived for an adaptive working-model fit").
+- Family wiring (rev 2, M3). The code treats every family other than `"longitudinal"` and
+  `"structural"` as point and reads `result.data`/`result.config`, so each branch gets an explicit
+  `"augmented_trial"` case:
+  - `src/cleverly/assessment.py`: `_FAMILY_METHODS` (:317) with `("atmle",)`; the six diagnostic
+    operations that `tests/unit/test_assessment_contract.py:261-282` requires per family:
+    `support` available (pi_n(W) on external rows, g_n in the trial), `score_equations` available
+    (P_n U_A, P_n U_S, P_n C(S - Pi*)), `nuisance_models` available (the fold fits),
+    `corrections` available (the Pi epsilon and the passes), `truncation_curve` and `refute`
+    unavailable with reasons; a sensitivity table modelled on `_STRUCTURAL_SENSITIVITY` in
+    `_declared` (:4414-4417) with omitted-variable bounds, E-value and simulated confounding
+    unavailable ("no bound is derived for an adaptive working-model fit"); a `replayability`
+    record (:1486-1499: settings and split kept, reruns on changed data).
+  - `src/cleverly/sensitivity/marginal.py:341-350` and
+    `src/cleverly/validation/_interpretation.py:265-267`: explicit branches that refuse.
+  - `tests/unit/test_assessment_contract.py`: the family set gains `"augmented_trial"`.
+  - A new test parametrized over every public sensitivity and validation entry point: an
+    `AdaptiveTMLEResult` is refused with a reason and never reaches point code; a mutation that
+    sets the family to `"point"` must fail it.
 
 ### 3.6 Diagnostics recorded on every fit
 
@@ -345,11 +428,21 @@ the selected J* and K* sizes per fold, lambda per fold, the trial-only and poole
 and the share of external treated rows. A3 below a floor warns (`PositivityWarning`) and is
 printed; it does not refuse (the source gives no floor).
 
+Controls-only rule (m10): the external data are controls only when no external row has A = 1.
+With between 1 and max(20, 1% of external rows) external treated rows, the fit warns
+(`PositivityWarning`: "the bias of the external treated rows is learned from only k rows") and
+prints the count; it keeps the both-arms path, because dropping those rows would change the data.
+
+Psi_2 in the CV form (m11): p_v is the validation-fold mean of S and pi is T_v's fit evaluated
+on V_v, so every fold quantity reads its own validation rows only.
+
 ## 4. Tests (exact-law witnesses and controls)
 
 New `tests/unit/test_atmle_exact.py`, `test_atmle_refusals.py`, `test_atmle_workflow.py`.
 Finite law F: W in {0, 1, 2} x {0, 1}, S given W non-constant, A given (S, W) with the external
-arm share differing from the trial's, Y given (S, W, A) with nonzero tau_S(W, 0) != tau_S(W, 1).
+arm share differing from the trial's, Y given (S, W, A) with nonzero tau_S(W, 0) != tau_S(W, 1). F declares its own non-saturated
+dictionary, phi = [1, W1, W2] and psi = [1, A, W1, W2, A W1] (the default spline dictionary
+does not apply to discrete W, M1).
 
 | check | witness / control |
 | --- | --- |
@@ -357,79 +450,133 @@ arm share differing from the trial's, Y given (S, W, A) with nonzero tau_S(W, 0)
 | controls-only branch | F with P(A = 1 given S = 0) = 0: the formula drops tau_S(W, 1); a mutation that keeps it fails |
 | projection at saturated dictionary | indicator dictionary of F's cells: Psi_w = Psi and Psi_2,w = Psi_2 exactly |
 | EIFs D_w, D_2 | Gateaux derivative on F along three score directions (perturb Y, S given (W, A), A given W, W) at a fixed non-saturated dictionary: d/de Psi_w(P_e) = E[D_w h] to 1e-8. Each component checked nonzero: m_A'U_A, m_S'U_S, (S - Pi) C, pi(W)/p factor (S not independent of W in F). Mutation: drop each component in turn; each must break the identity |
-| remainder is second order | on F, R(P0 + t delta) / t -> 0 as t -> 0 (slope of log R on log t about 2) for perturbations of g, theta, Pi, Qt, and a mutation that uses g in place of Pi's clever covariate denominator shows slope 1 |
+| remainder is second order | on F, slope of log R on log t about 2 for joint perturbations along one t of (g, theta), (Pi, Qt), (g, Pi) and, with Delta, (g^Delta, Q) (a single nuisance alone gives R = 0 and no slope, m1). Mutations with slope 1: g(a given S = 1, W) in place of the pooled g(a given W) in C (the external arm share differs in F); App B's plain IPCW residual with g^Delta perturbed |
 | relaxed refit solves the beta scores | P_n U_A, P_n U_S below 1e-10 relative on random draws |
 | Pi targeting solves its score | P_n (S - Pi*) C below 1e-10; for Psi_2 with the pi weight |
 | lasso with unpenalized columns | at lambda = 0 equals least squares; at lambda >= lambda_max only the unpenalized columns are nonzero; KKT residual below tolerance at every grid point; equals a direct coordinate-descent solve with the penalty factor 0 on U |
 | Lemma 1 reduction | regular-TMLE EIF of Psi (Lemma 1) equals the shipped missing-outcome EIF with Delta = S on F |
 | CV form fold roles | a spy learner records which rows each fit saw: no validation row of fold v enters fold v's nuisance or selection fits |
 | defaults keep shipped paths | no shipped estimator changes: the A/B replay of `architecture-invariants.md` ("Option defaults keep the shipped code path") over the committed replay set, since `CausalData` gains a field |
-| refusals | one pre-fit test per row of the section-1 refusal table |
+| refusals | one pre-fit test per row of the section-1 refusal table; the allowlist test of 3.3 |
+| default dictionary | a frame with a continuous, a binary and a three-level covariate: phi and psi have full column rank after the QR, and the binary and three-level covariates get indicator columns |
+| family wiring | the parametrized entry-point refusal test and its `"point"` mutation (3.5) |
 | persistence | save/load round-trip; `VersionMismatchWarning` contract unchanged |
 
 ## 5. Studies
 
-All Python. Learners in every study: explicit and fast (GLM for g, Pi with spline terms; linear
-regression with the default dictionary's spline columns for theta and Qt), so a fit costs a few
-seconds. Truths: Psi = Psi_2 = 1.5 in (a), (b) and the positivity law and 4.2 in (c), (d), since B
-enters only through I(S = 0) (SR(5), checked by quadrature in the design test); the projection truth Psi_w(P0) per
-replicate from the replicate's selected columns, computed on a fixed truth panel of 10^6 draws from
-a named seed stream (selected-column Gram matrices only; App C: average over folds of each fold's
-projection). The panel error is below 0.1 SE at the declared sizes; the design test computes it.
+Rewritten in rev 2 (B1, B2, M2, M5, M6, m6, m7, N4).
 
-Study A, `adaptive-tmle-trial` (gated). Laws from App B with the gaps filled (the paper states
-neither the S mechanism nor replication counts nor truths): S independent of W in (a)-(d) with
-n_rct = 1,000 and n_rwd in {1,000, 3,000}.
+All Python. Learners in every study are explicit and fast: logistic GLMs with spline terms for g,
+Pi and pi, and linear regression on spline terms for theta, Qt and Q. `form="cv"` cells use
+V = 5 outer folds and 5 inner lambda folds; `form="pooled"` cells use V = 5 nuisance folds.
 
-| cell | law | dictionary | gate |
+Truths.
+- Psi and Psi_2 come from the law by quadrature: tensor Gauss-Legendre on the U(0,1)^3 and
+  U(-1,1)^3 laws, with a node break at every indicator threshold, and Gauss-Hermite on the normal
+  laws. On (a), (b) and the positivity law Psi = Psi_2 = 1.5; on (c) and (d) both are 4.2 (SR(5)).
+  The design test checks both values.
+- The projection truth Psi_w(P0) is computed per replicate. Each fold stores its fitted
+  transformer (knots, standardization, QR keep list) and its selected column indices. The truth
+  applies those to the same quadrature nodes, never refitting the transformer there, and solves
+  the selected-column weighted Gram systems with the true g, Pi and tau. The CV form averages the
+  fold projections. Quadrature makes the truth exact to the rule's error, which the design test
+  bounds by doubling the node count (target below 0.01 SE).
+- The truth's seconds per replicate enter the pilot's budget (M5).
+
+Study A, `adaptive-tmle-trial` (gated, with reporting rows). Cell sizes: n_rct = 1,000 and
+n_rwd in {1,000, 3,000} unless a row says otherwise. The paper does not state the S mechanism,
+the split, the replication count or the truths (SR(5)), so this study sets them.
+
+| cell | law | dictionary | rows that gate |
 | --- | --- | --- | --- |
-| A0 | (a) with B = 0 | default | Psi coverage, SE ratio; RMSE ratio to trial-only TMLE below 1 |
-| A1a, A1b | (a), (b): bias linear in W | default | Psi coverage, SE ratio; RMSE ratio below 1 at 3x |
-| A2c, A2d | (c), (d): indicator and W2^2 W3 bias | default | projection coverage gates; Psi coverage reported |
-| A3 | positivity stress, alpha = 0.5 (S depends on W, Psi != Psi_2) | default | Psi and Psi_2 coverage |
-| A4 | (b) with controls-only external data | default | Psi coverage |
-| A5 | (b) with missing outcomes: MAR given (W, A) in the trial, and an external missingness that depends on Y (allowed, section 2.8) | default | Psi coverage |
-| P2 | Psi_2 on A1b and A3 | default | Psi_2 coverage |
-| F1 | (a)/(b) with `form="pooled"` | default | Psi coverage (Theorem 1 path) |
+| A0 | (a) with B = 0 | default | Psi coverage and SE ratio; RMSE ratio to trial-only TMLE below 1 at 3x |
+| A1a, A1b | (a), (b): bias linear in W | default | Psi coverage and SE ratio; RMSE ratio below 1 at 3x |
+| A2c, A2d | (c), (d) as published | default | projection coverage gates. Psi coverage is reported, labelled "bias outside the span, projection bias below 0.1 SE (computed)", because on these laws the two truths coincide (B1) |
+| E1 | **separating law** (below) | default | projection coverage gates; Psi coverage reported |
+| A3 | positivity stress, alpha = 0.5 (S depends on W; constant effect, so Psi = Psi_2) | default | Psi coverage and SE ratio |
+| A4 | (b) with controls-only external data | default | Psi coverage and SE ratio |
+| A5 | (b) with missing outcomes: MAR given (W, A) in the trial, and an external mechanism that depends on Y | default | Psi coverage and SE ratio |
+| B1y | binomial outcome: logistic trial law, external bias linear in W on the logit-free risk scale, in the default span | default | Psi coverage and SE ratio (M6) |
+| H2 | **heterogeneous-effect law** (below), population "trial" and "pooled" | default | Psi_2 coverage and Psi coverage, each against its own truth |
+| F1 | (a), (b) with `form="pooled"` | default | Psi coverage (Theorem 1 path); red reading declared below |
 
-Controls, each with power computed in the design test:
+Separating law E1 (B1). S, the external treatment and the bias all vary steeply in the same
+covariate: W ~ U(-1, 1)^3; S ~ Bern(expit(a_S (W2 - c_S))); external A ~ Bern(expit(a_A W2));
+trial A ~ Bern(0.5); Y = 1 + 1.5 A + W1 + W2 + W3 + U_Y + I(S = 0) B with
+B = b_0 + b_1 I(W2 > 0.3)(1 - A) + b_2 sign(W2) A. The design test chooses (a_S, c_S, a_A, b_0,
+b_1, b_2) and n_rct before declaration, from exact-law computations only (never from estimator
+runs), so that (i) inf pi(W) >= 0.02, (ii) |Psi_w(P0) - Psi| >= 3 SE for the main-terms
+dictionary of K2 at K2's n, with SE the A-TMLE's own SE from the pilot, and (iii) the default
+dictionary's projection bias is computed and reported (whatever its size). If no parameter set in
+the box |a| <= 6, |b| <= 2 meets (i) and (ii) at n_total <= 16,000, the plan returns to review.
 
-- K1 naive pooled TMLE of the ATE on (b) (treats external rows as exchangeable): coverage of Psi
-  must fall below the floor. Targets: the bias term matters.
-- K2 main-terms-only dictionary on (d): projection coverage passes, Psi coverage fails. Targets:
-  the status label; the two truths separate.
-- K3 mutation "no Pi fluctuation" on A3: coverage or SE ratio fails. Targets: the targeting step.
-- K4 ladder on A2d at n_rct in {500, 1,000, 4,000}: |bias for Psi| / SE grows with n while
-  projection bias / SE stays bounded. Targets: the convergence claim of each truth.
+Heterogeneous-effect law H2 (B2). W ~ N(0, 1)^3; S ~ Bern(expit(-0.3 + 1.0 W1)); trial
+A ~ Bern(0.5); external A ~ Bern(expit(0.5 W1)); Y = 2 + (1.5 + gamma W1) A + W1 + W2 + U_Y +
+I(S = 0)(0.3 + 0.8 W1 (1 - A)). gamma is set in the design test so that |Psi - Psi_2| >= 3 SE
+at the cell's n, by quadrature.
 
-Replications: calibration cells sized with `tests/studies/repeated_sizing.py:calibration_replicates`
-(family-wise pass at least 0.95, smallest multiple of 400) from a pilot's SE ratios; expected
-about 2,400 to 4,000 per cell. The efficiency gate's margin is set from the pilot and powered at
-0.90 or more (`property_verdicts.py:99`). Red-cell reading: AGENT-BRIEF "Reading a red
-calibration row", declared before the run. A2c/A2d Psi coverage and K4 are `reporting` rows.
+Controls, each with its power computed in the design test before declaration (at least 0.90):
 
-Comparator: atmle @ `845280889d2fb7d929adb494759b1588ab776f43`, R in Docker, local queue, declared
-`pending_reference="atmle"` with `comparison="matching implementation"` for `form="pooled"`. The
-runner writes its basis matrix, folds and nuisance predictions; the Python side refits from those
-inputs, so parity checks selection, refit, targeting and variance on identical inputs, then an
-end-to-end distributional comparison on shared draws. Pins: dictionary arguments,
+- K1 naive pooled TMLE of the ATE on (b), which treats external rows as exchangeable. Psi
+  coverage must fall below the floor. The reviewer measured Psi# of 0.100 at p = 0.5, about 2 SE
+  at n = 2,000 (review "Checks with no finding"); the design test raises n or uses 3x until power
+  reaches 0.90. Target: the bias term matters.
+- K2 main-terms dictionary on E1. Projection coverage passes, Psi coverage fails. Target: the
+  status label; the two truths separate.
+- K3 "no Pi fluctuation" mutation on A3. With a near-correct Pi, the mutation moves the variance,
+  not the bias (m6). The design test computes the expected SE ratio under the mutation (var D
+  against var of D minus the projection of C(S - Pi) on the Pi model's score) and requires the
+  SE-ratio rule to reject with probability at least 0.90; otherwise K3 runs on a law with a
+  misspecified Pi learner, where the step removes bias.
+- K4 ladder on E1 at three n_total values ending at the K2 size: |Psi bias| / SE grows like
+  sqrt(n) while projection bias / SE stays bounded. Reporting rows.
+- K5 Psi_2 mutation on H2: S/p replaced by 1 (pooled averaging) and, separately, the pi(W)/p
+  factor dropped from C and D_2. Each must fail Psi_2 coverage with power at least 0.90.
+
+Replications. Calibration cells are sized with
+`tests/studies/repeated_sizing.py:calibration_replicates` (family-wise pass at least 0.95,
+smallest multiple of 400) from the pilot's SE ratios. The efficiency contrast is declared now
+(m7): RMSE(A-TMLE) / RMSE(trial-only TMLE) < 1 on A0 and A1a/A1b at 3x. The pilot sizes R for it
+through `tests/studies/evidence/property_verdicts.py:99` (`power_cell_pass_probability`) and
+sets no margin.
+
+Refusals and failures (M2). A replicate whose fit raises (for example the validation-fold rank
+check of 2.5 step 3) counts as a failed, non-covering replicate and is reported, never dropped.
+The pilot measures the refusal rate per cell; above 1%, V and the n/V condition are revisited in
+review on the source's condition ("n/V large enough"), not on study time.
+
+Red-cell reading, declared before the run: AGENT-BRIEF "Reading a red calibration row". F1 (the
+pooled form) has an extra declared reading once the third source read (Karim 2026, M4) lands: if
+that source reports undercoverage of the selection-unaware pooled interval, a red F1 is read as
+the predicted selection term, and the plan's review decides before the run whether
+`form="pooled"` keeps the shown status or takes a withholding one.
+
+Comparator. atmle @ `845280889d2fb7d929adb494759b1588ab776f43`, R in Docker, local queue,
+declared `pending_reference="atmle"` with `comparison="matching implementation"` for
+`form="pooled"`. The runner writes its basis matrix, folds and nuisance predictions; the Python
+side refits from those inputs, so parity checks selection, refit, targeting and variance on
+identical inputs, then an end-to-end distributional comparison on shared draws. Pins:
 `target_method = "relaxed"` (atmle's default `"tmle"` takes one step from the shrunken lasso
 coefficients and solves only the target-direction score, SR(6)), `n_lambda = 1`, `force_A = TRUE`,
-the fold ids passed from Python, and nuisance predictions passed in (atmle predicts in sample with
-one learner). Declared differences that move numbers at second order: atmle's two-epsilon
-weighted Pi step (`target_gwt = TRUE`) versus one epsilon here, atmle's denominator bound and
-Pi clip, and atmle's dropping of basis columns with support below 1/sqrt(n). atmle has no App C
-form, so `form="cv"` has no comparator. Non-blocking.
+fold ids passed from Python, nuisance predictions passed in (atmle predicts in sample with one
+learner). Declared differences that move numbers at second order: atmle's two-epsilon weighted Pi
+step (`target_gwt = TRUE`) against one epsilon here; atmle's denominator bound and Pi clip;
+atmle's dropping of basis columns with support below 1/sqrt(n); atmle's stopping rule
+1e-4 sd/(sqrt(n) log n) against sd/(sqrt(n) log n) here (N4). atmle has no App C form, so
+`form="cv"` has no comparator. Non-blocking.
 
-Budget (to be replaced by the pilot's measured seconds per fit): about 3 s per CV fit, about
-12 gated cells x 3,000 + controls ~ 40 CPU-hours; on the 4-vCPU cloud VM about 10-12 hours, so it
-runs in a Sonnet runner thread in the cloud.
+Budget. To be replaced by the pilot's seconds per replicate, fit plus truth. Rough: about 3 s per
+CV fit plus about 2 s of quadrature truth, about 14 gated cells x 3,000 plus controls, so about
+70 CPU-hours, or about 18 to 20 hours on the 4-vCPU cloud VM. If the pilot puts the total above
+24 cloud hours, the run goes to the local queue rather than shrinking a cell.
 
 ## 6. Docs
 
 - New `docs/technical-reference/adaptive-tmle.md` (statistician): estimand, A1-A3, decomposition,
   working models, EIFs, Theorems 1-2 and the oracle condition, the status, the reductions, the
-  refusals; preprint citation arXiv:2405.07186v2 with v2 locators.
+  refusals, the product form of the projection bias (2.3); the citation follows the third
+  source read (M4): the JCI version (DOI 10.1515/jci-2024-0025) with its own locators if it
+  exists and was read, otherwise arXiv:2405.07186v2 and a fix to `docs/references.md:1136-1145`.
 - New `docs/technical-reference/method-evidence/adaptive-tmle-trial.md`, grid row in
   `validation-grid.md`, toctree in `method-evidence/index.md`, rows in `technical-reference/index.md`
   and `evidence.md`, `scope-and-refusals.md`, `natural-extension-verdicts.md` (Psi_2 EIF, the
@@ -439,12 +586,25 @@ runs in a Sonnet runner thread in the cloud.
   page row (`capabilities.md:73` names transport and EP as proposals; update). An example notebook
   `docs/examples/trial-with-external-data.ipynb` (working workflow: fit, trial-only comparison,
   reading the status note) with fast explicit learners.
-- `docs/references.md`: the preprint. `docs/roadmap.md`: remove the X90 section and its rows.
+- `docs/references.md`: settle the A-TMLE entry (M4) and record Karim (2026) with its reading.
+  `docs/roadmap.md`: remove the X90 section and its rows; add the F-id heading of the new status
+  (Q6), which stays.
+- Also (m5): `docs/technical-reference/inference.md` (the "Inference status" table, in
+  precedence order), `docs/api/methods.md`, `docs/api/estimands.md`,
+  `docs/api/results-assessment.md`, `docs/examples/index.md`. The "transport" sentences in
+  `capabilities.md:73-75`, `architecture-invariants.md:176-178`, `scope-and-refusals.md` and
+  `point-treatment-tmle.md` stay (X90 is not transport); `capabilities.md` gains the new row.
+- Status record (m5): `src/cleverly/_inference_status.py` gets every `StatusRecord` field
+  (`bootstrap_note`, `diagnostic_noun`, `alternative`, `code`), a `reason` ending "<F id> in
+  docs/roadmap.md" and an `assessment_note` naming "<F id> in the roadmap", and the `PRECEDENCE`
+  and `SHOWN` tuples of `tests/unit/test_inference_status_registry.py:42-57`.
 - Prose ledger, `nox -s docs`, numpydoc rules (CLAUDE.md).
 
 ## 7. Order of work and dependencies
 
-1. After PR #556 merges (roadmap section). Plans: this plan, its review, remediation.
+1. After PR #556 merges (roadmap section). Plans: this plan, its review, remediation, and the
+   third source read (M4), which must land before T4 (citations) and before the F1 reading is
+   declared; T1 and T2 do not wait for it.
 2. Stage T1 engine and exact tests (section 3.4, 4) on synthetic arrays.
 3. Stage T2 public workflow (3.1-3.3, 3.5-3.6) and refusals.
 4. Stage T3 study drivers, design test, pilot; Opus design review; runner thread; registration.
@@ -454,6 +614,9 @@ No other row touches these files, except P1 part A (CATE contract) in `study.py`
 X90 adds its own classes in their own sections to avoid conflicts.
 
 ## 8. Open questions (recommendations)
+
+Review answers (X90-plan-review.md): the reviewer agreed with Q1-Q7, with Q3 conditional on B2,
+Q5 on m1 and m2, Q7 on M1. All three conditions are adopted in rev 2.
 
 - Q1 Design name. Recommend `TrialWithExternalData` (plain for the data-scientist reader).
 - Q2 `population` default. Recommend required, no default: the two targets differ when S depends
@@ -467,5 +630,5 @@ X90 adds its own classes in their own sections to avoid conflicts.
 - Q6 `reopened_by` of the new status. Recommend a new future-investigation entry "a testable
   oracle-approximation condition for adaptive TMLE" (next free F id), since no source supplies
   one; the status is otherwise permanent theory, not a gap this row can close.
-- Q7 Default dictionary. Recommend the spline + pairwise dictionary of 3.3; main terms only is too
-  small for the oracle condition and would make the Psi claim rarely hold.
+- Q7 Default dictionary. Recommend the spline + pairwise dictionary of 3.3 as revised (M1); main
+  terms only is too small near the positivity edge, where the representer error is large (B1).
