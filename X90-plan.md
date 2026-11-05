@@ -31,6 +31,23 @@ Resolves X90-plan-review.md (rev 1: 2 blockers, 6 majors, 11 minors, 4 nits). Re
 | N3 | per-fold targeting attribution | 2.5 |
 | N4 | stopping-rule difference named | 5 |
 
+Third source read (plans PR #474, `64b14b43`; X90-sources.md "Third read"), applied in rev 2:
+- M4 citation: the paper is published, *Journal of Causal Inference* 14(1):20240025,
+  DOI 10.1515/jci-2024-0025 (online 2026-02-02); `docs/references.md:1136-1145` is right and the
+  first read was wrong. The journal text was not readable, so the docs cite the DOI and give
+  locators as "arXiv:2405.07186v2, Sec X" until the PDF is read. No references.md fix is needed.
+- Karim (2026), arXiv:2607.02787v2: atmle as shipped (Algorithm 1, no App C) with main-terms GLM
+  nuisances under selective (W-dependent) enrollment and a large wiggly bias covers 0.81 falling
+  to 0.47 as n_total grows from 500 to 3,200 (about -13% bias); Super Learner nuisances restore
+  0.91 to 0.94; more knots or a smaller lambda do not. Reading here: that failure is the rate
+  condition (misspecified g, Pi, theta, Qt), not a selection term, so `form="pooled"` keeps the
+  shown status. Its block jackknife is for the efficiency-gain ratio, not the ATE interval.
+  Plan changes: (i) cell S6, a selective-enrollment, large-wiggly-bias law in the (b) frame, with
+  the studies' spline learners, gates Psi coverage for both forms; control K6, the same law with
+  main-terms GLM nuisances, must under-cover (power computed); (ii) no interval for an efficiency
+  gain over the trial-only fit is reported in code or docs, since nothing here derives one;
+  (iii) F1's red reading is the brief's ordinary rule.
+
 Superseded: rev 1 section 5 entirely; the rev 1 default dictionary of 3.3; the "n_folds of 2 or
 more" refusal text. Because the study laws and scope changed, rev 2 goes to a second review.
 
@@ -545,11 +562,8 @@ check of 2.5 step 3) counts as a failed, non-covering replicate and is reported,
 The pilot measures the refusal rate per cell; above 1%, V and the n/V condition are revisited in
 review on the source's condition ("n/V large enough"), not on study time.
 
-Red-cell reading, declared before the run: AGENT-BRIEF "Reading a red calibration row". F1 (the
-pooled form) has an extra declared reading once the third source read (Karim 2026, M4) lands: if
-that source reports undercoverage of the selection-unaware pooled interval, a red F1 is read as
-the predicted selection term, and the plan's review decides before the run whether
-`form="pooled"` keeps the shown status or takes a withholding one.
+Red-cell reading, declared before the run: AGENT-BRIEF "Reading a red calibration row", for every
+cell including F1 (see the third-read note in Rev 2).
 
 Comparator. atmle @ `845280889d2fb7d929adb494759b1588ab776f43`, R in Docker, local queue,
 declared `pending_reference="atmle"` with `comparison="matching implementation"` for
