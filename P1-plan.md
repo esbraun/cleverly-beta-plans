@@ -1,15 +1,49 @@
-# P1 plan: EP learner, parts (a) to (c) (rev 2)
+# P1 plan: EP learner, parts (a) to (c) (rev 2.1)
 
 Row P1 of `docs/roadmap.md` ("P1. EP learner", parts (a) to (c)). Code read at `b7e799cb` (the
 working branch `claude/project-thread-r45xys` differs only in `docs/roadmap.md`; roadmap line
 numbers below are the branch's). Author: planning subagent, rev 1 and rev 2 on 2026-11-05. Rev 1
-is kept at `_p1_plan_rev1.md`; its review is `P1-plan-review.md` (34 findings). Reviewer and
+is kept at `_p1_plan_rev1.md`; its review is `P1-plan-review.md` (34 findings). Rev 2's review is
+`P1-plan-review-2.md` (0 blockers, 4 majors, 7 minors, 2 nits); rev 2.1 answers it. Reviewer and
 implementer read this file with no other context.
+
+## Change log, rev 2 to rev 2.1
+
+Owner and coordinator inputs:
+- **hapc dropped.** Eric, 2026-11-05 05:18Z: "we can drop hapc as a requirement". Removed: the
+  `cleverly[hapc]` and `hapc-test` extras, the adapter, the Python 3.12 CI job, the uv conflicts,
+  refusal R14 and its tests, and the review's N3 and N4 fixes, which no longer apply. Recorded as
+  out of scope (1.5). The ensemble of 5.0 is unchanged. PR-b loses those steps; no study changes.
+- **Q9 and Q10 answered** from the paper and hte3's code (`P1-sources.md` addendum, plans PR #478,
+  `e572096f`). `theta_n0` is the oracle DR-learner, and Thms 4 and 5 carry little-o terms. The
+  d = 20 law is hte3's `sim.CATEHighDim` with `positivity=FALSE`.
+- **Rulings.** The bias rate stays ungated. Q11: run the budget as planned. Q12: keep the RM30 GLMs.
+
+New probes are in `_p1_probes/`, with the review's `tctrl.py` and `ipw_ladder.py` copied there.
+
+| review 2 finding | fix | where |
+| --- | --- | --- |
+| N1 (major) the T-learner control cannot fail with the ensemble | declared misspecified outcome learners (CATE: per-arm main-terms linear on `d3_complex`; log-CRR: per-arm intercept, limited overlap). DR-rescue gate below `log 3` (CATE) or `log 1.5` (CRR), and the T-learner on the same learner must fail it. Probe: rescue 1.000, controls fail 1.000. The ensemble cells keep the Thm 5 gate (1.000) | 5.2, 5.3 |
+| N2 (major) gate downgraded to reporting | R sized in the declaration (300, 450 or 600 for d = 3; 200, 300 or 400 for d = 20). If no allowed R powers the gates, the schedule row stays experimental; no gate is ever downgraded | 2.6, 5.2, 5.3 |
+| N3, N4 (major) hapc weights; uv numpy forks | withdrawn with hapc (owner decision). Probe kept: conflicts against every extra would leave every extra at numpy 2.4.6 and only the bare fork at 2.2.6 (`uv_numpy.log`) | 1.5 |
+| m1 ladder pi-side control; DR wording | `ipw` control (bias/SD 0.65 to 0.96, fails 1.000); "consistent if either nuisance is, root-n only at the product rate" | 2.4, 2.5, 2.6, 5.1 |
+| m2 Method 2 in the ladder probe | recomputed with the shipped Method 1: worst bias/SD 0.138 at 1k, bound 0.998, calibration 0.953 | 2.4, 5.0, 5.1 |
+| m3 learned-rule sizing not executable | 2,000-replicate sizing pilot; R = 4,800 or 7,200 by stated thresholds; below 0.96 the rows stay experimental; pre-planned split run | 5.5 |
+| m4 C2 fallback triggered by the run | fallback fixed in the declaration from the pilot's nuisance-error slope at 1k, 2k, 4k | 5.0, 5.2 |
+| m5 clustered cell without control | cluster-level `W1` and treatment, `u` SD 1 (iid-to-cluster SE ratio 0.78); `iid_se` control fails 1.000 | 5.1 |
+| m6 R13 misses user-fitted scores | required `score_kind="external"` | 1.4, 3.5, 5.1 |
+| m7 fixed-size row measured on another form | cell `ep_fixed_obs_4k` on the `obs_4k` replicates | 2.6, 5.1 |
+| n1, n2 | `Pi` in `[0.60, 0.89]`; the stretched curve is labelled a deterministic resolution check | 5.1, 5.4 |
+| Q9 theta_n0 (and the review's warning on the plug-in oracle) | oracle DR-learner on both scales (log-CRR by Newton with a convexity check); interim labels and the plug-in comparator dropped; the Thm 5 gate re-checked (pass 1.000) | 0, 2.5, 5.2, 5.3, 8 |
+| Q10 d = 20 law | hte3 code law, `positivity=FALSE`, noise SD 1 truncated at `+-4`, plus the baseline's sine terms; re-sized by probe (pass 1.000 at R = 200) | 5.2, 8 |
+
+Budget: about 235 CPU-hours at the planned R, up to about 340 if the sizing rules call for the
+largest R (5.6).
 
 ## Change log, rev 1 to rev 2
 
 Owner inputs folded in: the review's answers to Q1 to Q8 (adopted, including Q5 and Q7); the hapc
-decision (Eric, 2026-11-05 04:14Z: `cleverly[hapc]`, pinned, experimental, PR-b); the nuisance
+decision (Eric, 2026-11-05 04:14Z; withdrawn at 05:18Z, see rev 2.1); the nuisance
 learner X90 picked (plans PR #477, X90-plan.md "Flexible learner"), which replaces rev 1's bare
 gradient boosting. Every design number is recomputed by a script in `_p1_probes/`; section 5.0
 gives the command and the output for each.
@@ -86,11 +120,11 @@ Shorthand used throughout:
 | EPL | Sec 4 Example 1 | with a linear class and fixed `k`, the debiasing regression is a TMLE of the best linear projection (BLP) of the CATE |
 | EPL | Sec 4 after eq (6) | 1/pi weights: instability under weak overlap |
 | EPL | Sec 5.1 C1 to C4, Thm 2, Lemmas 12 and 14 | rate and sieve conditions (C3a Lebesgue constant and C3b approximation rate of a **deterministic** sieve); uniform risk efficiency; risk DR when the loss is linear in `mu` (CATE and log-CRR are) |
-| EPL | Sec 5.2 Thms 3 to 5, C5, C6 | oracle rate; ERM EP within `O_p(eps_n)` of the oracle learner; oracle efficiency `||theta*_n - theta_n0|| = O_p(E||theta_n0 - theta_0||)`. `P1-sources.md` does not define `theta_n0` (Q9) |
+| EPL | Sec 5.2 Thms 3 to 5, C5, C6; eq (4); `P1-sources.md` addendum A1 (plans PR #478) | the oracle learner `theta_n0 = argmin_F R_{n,pi_0,mu_0}`, the ERM of the one-step risk with the true nuisances (for the CATE, least squares of the true-nuisance DR pseudo-outcome: an oracle DR-learner); Thm 3 `||theta_n0 - theta_0|| = O_p(n^{-alpha/(2alpha+1)})`; Thm 4 `O_p(eps_n) + o_p(n^{-alpha/(2alpha+1)})`; Thm 5 `||theta*_{n,k(n)} - theta_n0|| = o_p(E||theta_n0 - theta_0||)` (little-o, correcting `P1-sources.md` section 4 and rev 2) |
+| `P1-sources.md` addendum A2 (plans PR #478) | hte3 `sim.CATEHighDim` | the d = 20 law as the code draws it (`W = Z/2`, `Z` TMVN on `[-2, 2]`), and its three departures from App B.2 |
 | EPL | Sec 5.1 after C3; Sec 7.1 | no theorem for CV-chosen `k` ("it can be shown"); GAM at fixed tuning is the only ERM among experiment learners; MARS, RF, xgboost are greedy and outside the theorems |
 | EPL | Sec 7.1, App B.2 | simulation laws (d=3 and d=20 CATE, d=3 log-CRR), 1,000 datasets per cell, `n` 500 to 5,000, additive cosine sieve, first six frequencies by CV |
 | EPL | Sec 8; `P1-sources.md` section 8 | `hte3` at `eac64673f6fdf75f130275646657f08d1cb198e9` (`Lrnr_cate_EP`, `Lrnr_crr_EP`); CATE debiasing is Method 2 (ridge, lambda 1e-8, offset `mu_n`); comparator settings: `targeting_style="dr"`, no lasso screening, declared `basisN`, declared interaction order |
-| `hapc-sources.md` (hapc 2.7.1 and its two preprints) | sections 1, 3, 5, 6 | what hapc offers (`cv_hapc` gaussian and binomial, `design_hapc`), its limits (no weights, no offsets, wheels for CPython 3.8 to 3.12, `numpy<2.3`), and where it fits P1 |
 | X90-plan.md "Flexible learner" (plans PR #477, as the coordinator relays it) | | the shared nuisance learner (section 5.0) |
 | AGENT-BRIEF.md | "Coverage readings"; "Power-cell sizing"; "Calibration cells need R sized for pass probability"; "Reading a red calibration row" | a bare HGB propensity is miscalibrated below 10k rows; the sizing and red-cell rules |
 | shipped point-treatment theory | `docs/technical-reference/point-treatment-tmle.md` "What this solves"; `src/cleverly/targets/builtin.py:64-80` (`_POSITIVITY`, `_NO_INTERFERENCE`, `_POINT_TREATMENT`) | identification: consistency, no interference, conditional exchangeability given `W`, positivity |
@@ -147,7 +181,7 @@ Part (c) makes the EP curve a rule learner of the shipped learned-rule value.
    training fold), the one-step DR risk against declared comparison curves (the constant ATE, the
    T-learner, the DR-learner), stability over splits and bases, modifier stability, and support
    (overlap). Plus the inferential assessment of a **fixed external score**:
-   `effect.assess_score(column, computed_from=...)` (risk difference of the score against the
+   `effect.assess_score(column, computed_from=..., score_kind="external")` (risk difference of the score against the
    constant with an interval, and its calibration projection with an interval).
 6. The registered study `conditional-projection` (section 5.1).
 
@@ -158,10 +192,8 @@ Part (c) makes the EP curve a rule learner of the shipped learned-rule value.
    the final-stage learner seam; the sieve size, fixed, by declared schedule `k(n)`, or chosen by
    EPL Algorithm 4 with nuisances refitted inside each CV training fold; the curve as an
    `EffectCurveResult`, with no interval.
-2. The optional extra `cleverly[hapc]` and the experimental adapter `cleverly.learners.hapc`
-   (section 3.8).
-3. The support rows and status labels of section 2.6.
-4. The registered studies `ep-cate`, `ep-crr` and `ep-assessment` (sections 5.2 to 5.4), with the
+2. The support rows and status labels of section 2.6.
+3. The registered studies `ep-cate`, `ep-crr` and `ep-assessment` (sections 5.2 to 5.4), with the
    `hte3` comparator registered as pending.
 
 **Part (c): the EP curve as a rule learner.**
@@ -273,24 +305,22 @@ message (Definition of done). The texts:
   adjustment columns (R6 applied to the score's inputs): "The score must be a known function of
   adjustment columns for its calibration to be identified from the outcome regression given W."
   Alternative: "Pass computed_from=[...] naming the adjustment columns the score was computed
-  from." Detection in (i) is best effort; the docs say so and name the declaration.
-- **R14. hapc where it does not fit** (PR-b, section 3.8). A weighted fit with an hapc learner
-  anywhere (as a nuisance, inside an ensemble, or as the final learner): "hapc 2.7.1 fits no
-  sample weights, so this learner would fit the unweighted law." `scale="log_ratio"` with an hapc
-  final learner: "The log-ratio final stage is a weighted logistic regression, with weight
-  mu*(1, W) + mu*(0, W), and hapc 2.7.1 fits no weights." An hapc object or PC scores as the sieve
-  falls under R3. Alternatives: "Use a learner that accepts sample_weight", "use the default final
-  stage".
-
+  from." (iii) `score_kind` not given as `"external"` (finding m6; the pattern of `design_kind`,
+  `src/cleverly/msm.py:80-90`): "assess_score gives an interval only for a score that was not
+  fitted on this study's outcomes or treatments, and the score's source cannot be read from the
+  column." Alternative: "Pass score_kind='external' when the score was fitted on other rows; for a
+  score fitted on these rows, use effect.assess('calibration')." Detection in (i) is best effort;
+  the declaration in (iii) is what the interval rests on, and the docs say so.
 ### 1.5 Out of scope
 
 Lasso screening of the basis (an `hte3` option EPL does not cover). Losses other than CATE and
 log-CRR (roadmap P1 text: other losses need their own derivations). The R-learner targeting
 style. KNN final stage (EPL Thm 6) as a named option; a user can pass a KNN regressor through the
-seam and it reads experimental. Policy learning beyond part (c). Longitudinal designs. HAL
-beyond the optional hapc adapter: no HAL code ships in the package, hapc is not the sieve, and
-`ate_hapc` and `hapc.ate.tmle` are not comparators (owner decision; `hapc-sources.md` section 6
-item 3: no coverage claim).
+seam and it reads experimental. Policy learning beyond part (c). Longitudinal designs. HAL in
+any form, including the optional `hapc` learner of rev 2: out of scope by owner decision (Eric,
+2026-11-05 05:18Z, "we can drop hapc as a requirement"). P1 adds no extra, adapter, CI job or uv
+conflict for it, and `hapc-sources.md` stays a source read only. A user can still pass any
+sklearn-compatible learner through `ModelSpec`, and it gets the shipped learner handling.
 
 ### 1.6 PR sequence
 
@@ -300,18 +330,13 @@ gate):
 | PR | content | merges when |
 | --- | --- | --- |
 | PR-a | part (a): estimands, `cleverly.bases` with `Modifiers`, projection targets (with weights, clusters, missing outcomes), curve result, assessment, `assess_score`, `conditional-projection` study, docs | the `conditional-projection` study passes |
-| PR-b | part (b): `EPMethod`, the `hapc` extra and adapter, its CI job, `ep-cate`, `ep-crr`, `ep-assessment` studies, the pending `hte3` fixture and comparator record, docs | its three studies pass |
+| PR-b | part (b): `EPMethod`, `ep-cate`, `ep-crr`, `ep-assessment` studies, the pending `hte3` fixture and comparator record, docs | its three studies pass |
 | PR-c | part (c): `loss="ep"`, `learned-rule-ep` study, docs; P1 leaves the roadmap | its study passes |
 
 The projection estimator, which uses the debiasing regression, lands in part (a) (Q1, agreed by
 the review): a result contract with no producer cannot be tested end to end, persisted or
 assessed, and the projection is the row's only output with intervals. Part (b) reuses the same
 debiasing code for the curve.
-
-The hapc adapter lands in **PR-b**, not PR-a. It is a nuisance and final-stage learner for the EP
-fit; PR-a's projection cells use the shipped learners, and nothing in PR-a would exercise or
-gate it. In PR-b the EP fit's learner seams, its refusals (R14) and the extra's CI job land
-together. X90 can import it once PR-b merges (section 7).
 
 ## 2. Theory
 
@@ -450,10 +475,14 @@ average of the product along each fold's rule). The rule is a function of the tr
 nuisance that breaks the level sets of the true index, and a predicted term (audit section 2, last
 paragraph). Cell family `slow_both` (5.1) does that: both nuisances are the correct family with a
 declared logit offset `c n^{-1/3} h(W)`, `h = W1^2 - 1/3 + W1 W3`, which is not a function of
-either true index. The predicted EP bias falls like the product, `n^{-2/3}` (predicted log-bias
-slope -0.626 across 1k, 4k, 16k), so bias/SD falls (0.054, 0.046, 0.038). A linear term would fall
-like `n^{-1/3}` (the T-learner's predicted slope is -0.306), so its bias/SD would grow (1.74, 2.29,
-2.98). The cell gates each rung on the bias bound and calibration.
+either true index. The predicted EP bias falls like the product, `n^{-2/3}`, so with the shipped
+Method 1 fluctuation the `W1`-slope bias/SD falls (0.071, 0.060, 0.050 across 1k, 4k, 16k;
+`slow_m1.py`, finding m2). A term first order in the `mu` error falls like `n^{-1/3}`, so its
+bias/SD grows: the T-learner reads 1.74, 2.29, 2.98. A term first order in the `pi` error grows
+too: the IPW projection reads 0.65, 0.78, 0.96 (finding m1). The cell gates each rung on the bias
+bound and calibration, with both as controls. As review 2 notes, with both nuisances consistent
+the audit's index term is itself a product, so the ladder shows that no term first order in
+either error survives; the interval claims only the both-consistent case.
 
 ### 2.5 The EP curve: what the theory claims and what it does not
 
@@ -471,12 +500,14 @@ like `n^{-1/3}` (the T-learner's predicted slope is -0.306), so its bias/SD woul
   logistic regression of `mu*1 / (mu*1 + mu*0)` on `V` with weight `mu*1 + mu*0`.
 - At a **fixed** size `k` with the default final stage, the CATE curve is `phi_k' beta_n` with
   `beta_n` equal to the part (a) projection TMLE's coefficients in its weighted form (EPL Sec 4
-  Example 1; unit test 4.3). It estimates the projection onto `span(phi_k)` at root-n, doubly
-  robust, with no interval exposed (R1). The log-CRR curve at a fixed `k` estimates the log-CRR
+  Example 1; unit test 4.3). It estimates the projection onto `span(phi_k)`: consistent if either
+  nuisance is consistent, and root-n only when both converge at the product rate (finding m1).
+  No interval is exposed (R1), and nothing claims a one-wrong interval. The log-CRR curve at a fixed `k` estimates the log-CRR
   projection, but its two-block debiasing does not solve the projection's efficient score
   `phi [expit(eta) - A]` (that covariate is not in the span of `(phi, -A phi)` unless
   `expit(eta) phi` is), so no root-n claim is made for it.
-- Thms 4 and 5 (rates, oracle efficiency) need a deterministic `k(n)` growing at their stated
+- Thms 4 and 5 (rates, oracle efficiency: `||theta*_n - theta_n0|| = o_p(E||theta_n0 -
+  theta_0||)`, with `theta_n0` the oracle DR-learner) need a deterministic `k(n)` growing at their stated
   rates, ERM over a convex `F`, and C1 to C6. The package claims them only for a declared schedule
   `Sieve(size=schedule)` (a function of `n` given before the fit), under those conditions, which
   the user must judge (finding 14).
@@ -496,13 +527,12 @@ its inference"). Each curve result carries `status` and `status_reason`, from ne
 | projection with `missingness=` | supported once `obs_missing_4k` passes | as above, under MAR and `Pi > 0` |
 | projection on a multi-arm pair | supported once `multi_4k` passes | as above |
 | `assess_score` risk difference and calibration | supported once `assess_score_2k` passes | as above, for an external score (R13) |
-| EP curve, CATE, fixed size `k`, default final stage | supported once `conditional-projection` passes and the equality test of 4.3 holds | the projection onto `span(phi_k)`, root-n and doubly robust; no interval (R1); not Thms 4 and 5 |
+| EP curve, CATE, fixed size `k`, default final stage | supported once `conditional-projection` (including `ep_fixed_obs_4k`) passes and the equality test of 4.3 holds | the projection onto `span(phi_k)`, consistent if either nuisance is, root-n only when both converge at the product rate; no interval (R1); not Thms 4 and 5. Measured by cell `ep_fixed_obs_4k` (finding m7) |
 | EP curve, log-CRR, fixed size `k` | experimental, reason "at a fixed size the log-ratio debiasing does not solve the projection's efficient score, and no study measures it" | the measured readings only |
-| EP curve, declared schedule `k(n)`, default final stage | supported once `ep-cate` / `ep-crr` pass | EPL Thms 4 and 5 under their stated conditions for the declared schedule, and the measured oracle comparison at the studied laws. No interval |
+| EP curve, declared schedule `k(n)`, default final stage | supported once the gated cells of `ep-cate` / `ep-crr` pass at an R the sizing rule powers (5.2); if the largest allowed R cannot power them, experimental with the reason "the oracle comparison is not powered within the study budget" (finding N2) | EPL Thms 4 and 5 under their stated conditions for the declared schedule, the measured comparison with the oracle DR-learner `theta_n0`, and the measured rescue of a misspecified outcome learner. No interval |
 | EP curve, sieve size chosen by CV (the default) | experimental, reason "the sieve size is chosen by cross-validation, which EPL's theorems do not cover (Sec 5.1)" | the measured readings only |
 | EP curve with a user final learner | experimental, reason "the theorems cover empirical risk minimization over a declared convex class, and the package cannot check that this learner is one (EPL Sec 7.1)" | the measured readings only |
 | EP curve with weights, clusters or missing outcomes | experimental, reason "implemented (weighted law; cluster as the unit with cluster-grouped folds; the Delta/(pi Pi) debiasing weight) and not measured by a study" | none beyond the implementation |
-| any fit with an hapc learner | experimental, reason "hapc's rates rest on preprints (arXiv:2602.10613v2, arXiv:2603.18204v1) under conditions the package cannot check, and no cleverly study measures a fit that uses it" | none beyond the implementation |
 | learned-rule value, `loss="ep"`, fold-evaluated, unweighted, pooled targeting, `repeats=1` | supported once `learned-rule-ep` passes | the shipped CV-TMLE interval under C1 to C6, C3 read on the EP curve |
 | `OptimalRuleValue` with `loss="ep"`, modifiers equal to the adjustment set | supported with known `pi` once `ep_optimal_4k` passes; otherwise experimental | the shipped X11 (f) reading. Narrower modifiers: R12 |
 
@@ -682,7 +712,7 @@ All anchors at `b7e799cb`. "New" means a new file or symbol.
   - `score_equations`: for the projection, the shipped report; for the EP curve, the debiasing
     score residuals per basis column.
   - Every sensitivity and refute operation: unavailable with R9.
-- **New `IdentifiedEffect.assess_score(column, *, computed_from, scale=...)`** for a fixed external
+- **New `IdentifiedEffect.assess_score(column, *, computed_from, score_kind, scale=...)`** for a fixed external
   score: refuses under R13, then fits the part (a) projection with basis `(1, s)` and the
   risk difference against the constant with the corrected IC of 2.3, with intervals. To support
   R13 (i), each `EffectCurveResult` produced from an identified effect registers a digest of its
@@ -715,8 +745,7 @@ All anchors at `b7e799cb`. "New" means a new file or symbol.
     CATE (`GLM(family="gaussian")`, `src/cleverly/learners/glm.py:75`) and weighted fractional
     logistic for the log ratio (`logistic_newton`); a user learner is cloned and fitted with
     `fit_learner` (`src/cleverly/learners/_fitting.py`), with `sample_weight` required for the log
-    ratio (the same check as `_unweighted_member`, `src/cleverly/interventions/learned.py:482`;
-    an hapc learner gets R14's text).
+    ratio (the same check as `_unweighted_member`, `src/cleverly/interventions/learned.py:482`).
   - **Sieve size by CV (EPL Algorithm 4), without leakage.** The CV folds are the outer nuisance
     folds. For CV fold `j`: refit `mu` and `pi` by an inner cross-fit of the training rows
     `T_j` (the shipped `INNER_FOLDS = 5`, `src/cleverly/interventions/_rule_learners.py:68`, with
@@ -734,7 +763,7 @@ All anchors at `b7e799cb`. "New" means a new file or symbol.
   (`src/cleverly/study.py:4806-4825`).
 - Support rows for the curve: **new `EFFECT_CURVE_ROWS`** in `src/cleverly/_support_rows.py`,
   keyed by `(scale, sieve_mode in {"fixed","schedule","cv"}, final in {"default","declared"},
-  mechanism in {"known","estimated"}, weights, clusters, missingness, hapc)`, with the labels of
+  mechanism in {"known","estimated"}, weights, clusters, missingness)`, with the labels of
   2.6, read by `fit_ep`; their cases join `tests/studies/support_cases.py`.
 - `docs/architecture-invariants.md:167` already names `ep` as unavailable-with-reason; update
   that paragraph when `ep` becomes available (`ep` is named, never chosen).
@@ -769,50 +798,6 @@ All anchors at `b7e799cb`. "New" means a new file or symbol.
 - Qualifier `rule_learner_ep` keys new support rows `T49` and `T49.optimal` (finding 19; `T40` to
   `T48` are taken, `_support_rows.py:894-1409`).
 - `src/cleverly/_summary/vocabulary.py:457` gains `"rule_learner_ep": "a rule learner"`.
-
-### 3.8 The optional hapc learner (part (b))
-
-Owner decision (Eric, 2026-11-05 04:14Z); facts from `hapc-sources.md` sections 1, 3 and 5.
-
-- **Extra.** `pyproject.toml` gains
-  `hapc = ["hapc==2.7.1; python_version < '3.13'"]` and
-  `hapc-test = ["cleverly[hapc]", "pytest>=7.4", "pytest-xdist>=3.5"]`. Neither joins `all` or
-  `dev`. The marker keeps `pip install cleverly[hapc]` installable on 3.13 (it installs nothing
-  there, since hapc ships wheels for CPython 3.8 to 3.12 only and its sdist needs C++17, CMake and
-  Eigen).
-- **numpy.** hapc requires `numpy<2.3`; the lock holds numpy 2.4.6 today (`uv.lock:1711`). The
-  default install keeps `numpy>=1.24` with no cap: the cap applies only where hapc is installed.
-  `pyproject.toml` gains `[tool.uv] conflicts = [[{ extra = "hapc" }, { extra = "dev" }],
-  [{ extra = "hapc" }, { extra = "docs" }], [{ extra = "hapc-test" }, { extra = "dev" }],
-  [{ extra = "hapc-test" }, { extra = "docs" }]]`, so `uv lock` forks the resolution: the `dev` and
-  `docs` environments keep the current numpy, and only the hapc environments resolve below 2.3.
-  The PR checks `uv lock --check` and that the `dev` fork's numpy is unchanged.
-- **CI.** A new job `hapc` in `.github/workflows/ci.yml` on Python 3.12 uses the setup-env action
-  with `EXTRA=hapc-test` (`uv sync --locked --extra hapc-test`) and runs
-  `pytest -q tests/unit/test_learners_hapc.py`. That satisfies contributing.md "Add an optional
-  dependency" (an extra outside `dev` gets a CI job that installs it and runs its tests). The
-  tests matrix (3.11 to 3.13, `dev`) and the typecheck job do not install hapc;
-  `[[tool.mypy.overrides]] module = ["hapc", "hapc.*"]` sets `ignore_missing_imports = true`.
-- **Adapter.** New `src/cleverly/learners/hapc.py`, public as `cleverly.learners.hapc`, with
-  `HAPCRegressor` (`cv_hapc`, `family="gaussian"`) and `HAPCClassifier` (`cv_hapc`,
-  `family="binomial"`, `norm="1"`, which the hapc README recommends for the binomial path at
-  n near 2,000), sklearn-compatible (`get_params` round trip, `fit`, `predict`,
-  `predict_proba`), with `max_degree`, `npcs`, `nfolds` and the lambda grid as constructor
-  arguments. `hapc` is imported inside `fit`, so importing cleverly never needs it; a missing
-  package raises with the install line. `fit(X, y, sample_weight=None)` raises R14 when weights
-  are given, which makes a weighted fit refuse even when the adapter sits inside a
-  `SuperLearner` (the ensemble passes weights to every member that accepts them,
-  `src/cleverly/learners/super_learner.py:308-316`).
-- **Where it may be used.** As a nuisance learner for `mu` and `pi` (alone or as an ensemble
-  member), and as an unweighted CATE final-stage learner. Each such fit reads experimental with
-  the 2.6 reason. Not as the log-CRR final stage (R14), not as the sieve (R3: a PC basis computed
-  from the rows is neither known nor deterministic, so it falls outside Theorem 2's C3a and C3b),
-  not as a comparator. The debiasing regression stays in cleverly, since hapc has no weights or
-  offsets.
-- **Tests.** `tests/unit/test_learners_hapc.py` calls `pytest.importorskip("hapc")` for the fitting
-  tests, so they run only in the `hapc` job and skip on 3.13 and in `dev`. The refusals (weights,
-  log-CRR final stage, sieve) are raised before hapc is imported, so they live in a separate
-  fast-tier file that runs everywhere. No study cell uses hapc; it stays experimental.
 
 ## 4. Tests (fast tier)
 
@@ -897,7 +882,7 @@ mutation (function patched in the test) that must make the witness fail.
   projection curve and an EP curve (fast learners).
 - `predict` refuses missing modifier columns, an unknown level, an out-of-domain row under
   `"refuse"`, and clips under `"clip"`. `Linear` evaluates with no domain.
-- Every refusal R1 to R14 has a pre-fit test pinning its record and message, and a test that no
+- Every refusal R1 to R13 has a pre-fit test pinning its record and message, and a test that no
   learner ran (spy learner).
 - Assessment contract: every operation declares an `effect_modification` row
   (`tests/unit/test_assessment*` contract tests).
@@ -954,9 +939,12 @@ roughly the best candidate's error plus `O(log 3 / n)`. Plausible at `n` 1k to 4
 a fixed knot count the spline GLM's bias does not vanish, so C2 holds asymptotically only if a
 consistent candidate (HGB is not proven to be one) carries the weight. Each EP study therefore
 reports the measured L2 errors of `mu` and `pi` against the truth at every `n`, and their
-product's slope. **Fallback**: if that product does not fall faster than `n^{-1/2}`, the declared
-fallback is the spline GLM alone with a knot schedule growing as `ceil(2 n^{1/5})` (a GAM-type
-sieve, EPL's one ERM learner), under a fresh declaration. For the log-CRR, `logit mu1 = logit(mu0
+product's slope. **Fallback, decided before declaration** (finding m4): the pilot runs every EP
+law at n = 1k, 2k and 4k, and the design test reads the slope of the product of the measured
+`mu` and `pi` L2 errors. If it does not fall faster than `n^{-1/2}`, the declaration fixes the
+fallback learner, the spline GLM alone with a knot schedule growing as `ceil(2 n^{1/5})` (a
+GAM-type sieve, EPL's one ERM learner), for that law. The run's own report never triggers a
+re-run. For the log-CRR, `logit mu1 = logit(mu0
 e^theta)` is not exactly additive; HGB covers the departure, and the same report and fallback
 apply.
 
@@ -984,7 +972,14 @@ exact arm-summed population debiasing.
 | type-I pass, size 0.05, R = 2,400 | `py probes.py calib` | `type-I pass prob (shipped rule, ceiling 0.10, CP 0.995) R=2400 size=0.05: 1.000` |
 | heterogeneity power, df 2 | `py probes.py hetero` | `slope=0.1 n=4000: ... lambda=14.25 power(df=2)=0.932 P(pass shipped power rule, R=1000)=1.000`; `slope=0.1 n=2000: ... power(df=2)=0.664 P(pass ...)=0.000` |
 | `no_weight` control | `py probes.py noweight` | `pi range: [0.076 0.924]`; `n=4000 1/pi-weighted bias/SE=[ 0.01 -0.07  0.06] unit-weight bias/SE=[ 4.14 -1.63  0.16] ...`; `unit-weight worst \|bias\|/SE=4.14: coverage of that term=0.015` |
-| slow ladder biases and slopes | `py probes.py slow2 5` | `EP n=1000 bias/SD=0.0541 coverage=0.9497`, `n=4000 ... 0.0459 ... 0.9498`, `n=16000 ... 0.0382 ... 0.9498`; `EP W1-slope predicted log\|bias\| slope: -0.626`; `T W1-slope ... -0.306`; worst EP coefficient `bias/SE=[0.1305 0.0541 0.1075]` at n = 1,000 |
+| slow ladder, shipped Method 1 (used by rev 2.1) | `py slow_m1.py` | `n=1000: Method-1 EP bias/SD=[0.1383 0.0714 0.1206] P(worst inside +-0.25, R=2400)=0.998`; `n=4000: ... [0.117  0.0604 0.0993] ... 1.000`; `n=16000: ... [0.0966 0.0499 0.0806] ... 1.000`; IPW bias/SD `[ 0.002 -0.652 -0.644]`, `[ 0.029 -0.782 -0.777]`, `[ 0.05  -0.96  -0.956]`, `P(IPW control outside +-0.25, R=500)=1.000` at every rung |
+| calibration at the ladder's worst bias | `py calib5.py` | `calibration pass prob R=2400 SE ratio=1.0 bias/SD=0.14: 0.953` |
+| clustered control | `py clus.py` | `m=5 s=1.0: iid/cluster SE ratio per coefficient=[0.776 0.78  1.002]; W1 slope: P(iid-SE control's 99% interval lies below 0.93, R=2400)=1.000` |
+| EP rescue, Thm 5 gate, d = 20 | `py n1.py cate 60`, `py n1.py crr 60`, `py n1.py d20 30 200` | 5.2, 5.3 |
+| learned-rule 4k sizing, low ratios | `py calib6.py` | `R=7200 SE ratio=0.965: 0.975`; `R=7200 SE ratio=0.96: 0.920` |
+| T-learner with a spline nuisance (review 2) | `py tctrl.py` | `mean log(ISE_T / ISE_oracle_dr) = 0.397 (ratio 1.49), SD 0.177, 40 reps` |
+| IPW ladder (review 2, Method 2 reference) | `py ipw_ladder.py` | as `slow_m1.py`'s IPW column |
+| slow ladder, linear Method 2 (rev 2, superseded) | `py probes.py slow2 5` | `EP n=1000 bias/SD=0.0541 coverage=0.9497`, `n=4000 ... 0.0459 ... 0.9498`, `n=16000 ... 0.0382 ... 0.9498`; `EP W1-slope predicted log\|bias\| slope: -0.626`; `T W1-slope ... -0.306`; worst EP coefficient `bias/SE=[0.1305 0.0541 0.1075]` at n = 1,000 |
 | bias-rate gate (not adopted) | same | `P(EP passes rate gate, 99% upper end of bias slope < -0.45, R=2400 per rung): 0.030` |
 | slow ladder bias bound and T-learner control | `py probes.py ctrl 5` | `c=5.0 n=1000: EP W1 bias/SD=0.0541 P(EP inside +-0.25, R=2400)=1.000 \| T-learner W1 bias/SD=1.737 coverage=0.588 P(control outside +-0.25, R=500)=1.000`; n = 4,000: `2.294 coverage=0.369 ... 1.000`; n = 16,000: `2.975 coverage=0.155 ... 1.000` |
 | log-CRR `assess_score` IC | `py probes.py crr_score` | `... Gateaux max error at eps=1e-05: 4.81e-05`, `1e-06: 4.81e-06`, `1e-07: 4.83e-07` |
@@ -1011,12 +1006,15 @@ Laws (all `W` independent, bounded; binary `Y` unless stated; `V = (W1, W3)`,
 - `multi_arm`: three arms, pair `(2, 0)`, multinomial `pi` correct.
 - `weighted`: `observational` with sampling weights `w = 0.5 + 1.5 expit(2 W1)` and `weights=`;
   the truth is the weighted-population projection.
-- `clustered`: `observational` with 800 clusters of 5 rows sharing a cluster effect `u ~ N(0,
-  0.5^2)` on the logit of `mu` (the projection is of the marginal law); `id=` declared.
-- `missing`: `observational` with `logit Pi(a, W) = 1.5 + 0.6 W1 - 0.5 a` (`Pi` in about
-  `[0.7, 0.9]`), `missingness=` declared, MAR.
+- `clustered` (finding m5): 800 clusters of 5 rows; `W1` and the treatment are cluster level
+  (`logit pi = 0.6 W1`, one draw per cluster), `W2`, `W3` row level, the `observational` `mu`
+  with a cluster effect `u ~ N(0, 1)` on its logit (the projection is of the marginal law); `id=`
+  declared. Rev 2's row-level treatment and `u` SD 0.5 gave an iid-to-cluster SE ratio of 1.00, so
+  ignoring the clusters could not fail; here it is 0.78 on the `W1` slope (`clus.py`).
+- `missing`: `observational` with `logit Pi(a, W) = 1.5 + 0.6 W1 - 0.5 a` (`Pi` in
+  `[0.60, 0.89]`, nit n1), `missingness=` declared, MAR.
 - `assess`: `observational`, `s(V) = 0.2 + 0.3 W1` (a declared, non-optimal score of `V`),
-  `computed_from=["W1"]`.
+  `computed_from=["W1"]`, `score_kind="external"`.
 - `hetero_trial`: `W ~ U(-1, 1)^3`, `A ~ Bern(0.5)` known, `mu(a, W) = 0.4 + 0.1 W2 + a (0.2 +
   s W1)` on the risk scale, `s = 0` (null) or `0.10` (power). Model `Linear(W1, W3)`, test df 2
   (the `W1` and `W3` slopes; intercept excluded).
@@ -1041,10 +1039,13 @@ Cells (finding 31: ten calibration cells, nine with the spline GLM and one with 
 | `clustered_4k` | clustered | 4,000 | 2,400 | `interval_calibration`, cluster unit | same |
 | `obs_missing_4k` | missing | 4,000 | 2,400 | `interval_calibration`, both scales | same |
 | `assess_score_2k` | assess | 2,000 | 2,400 | `interval_calibration` of the risk difference and of the `(1, s)` coefficients | same |
-| `slow_1k`, `slow_4k`, `slow_16k` | slow_both | 1,000; 4,000; 16,000 | 2,400 each | per rung: standardized bias inside `+-0.25` (shipped margin) for each coefficient, and `interval_calibration`; bias slope reported | bias bound 1.000 at every rung (worst coefficient bias/SD 0.13 at 1k); calibration 0.953 at bias/SD 0.13 |
+| `slow_1k`, `slow_4k`, `slow_16k` | slow_both | 1,000; 4,000; 16,000 | 2,400 each | per rung: standardized bias inside `+-0.25` (shipped margin) for each coefficient, and `interval_calibration`; bias slope reported | bias bound 0.998, 1.000, 1.000 (worst coefficient bias/SD 0.138 at 1k, Method 1); calibration 0.953 at bias/SD 0.14 |
 | `null_2k` | hetero_trial, `s = 0` | 2,000 | 2,400 | shipped `type_i` (CP 99.5% upper end at most 0.10) | 1.000 |
 | `power_4k` | hetero_trial, `s = 0.10` | 4,000 | 1,000 | shipped `power` (`MINIMUM_POWER` 0.80, `power_cell_pass_probability`) | power 0.932, pass 1.000 (n = 2,000 would give power 0.664 and pass 0.000) |
-| control `t_learner` | slow_both, `beta = 0` | 4,000 | 500 | must fail the bias bound | bias/SD 2.29, coverage 0.369, P(fail) 1.000 |
+| control `t_learner` | slow_both, `beta = 0` | 4,000 | 500, shared fits | must fail the bias bound | bias/SD 2.29, coverage 0.369, P(fail) 1.000 |
+| `ep_fixed_obs_4k` (finding m7) | observational, the `obs_4k` replicates | 4,000 | 2,400 (shared fits) | EP fixed `k` (`Linear(V)` basis, default final stage, the shipped covariate-form targeting elsewhere): standardized bias of each coefficient inside `+-0.25` | 1.000 (EP and the projection share the score equations; the cell measures the supported row's own estimator) |
+| control `ipw` (finding m1) | slow_both, IPW projection (no outcome fit) | 1,000; 4,000; 16,000 | 500 each, shared fits | must fail the bias bound at every rung | bias/SD 0.65, 0.78, 0.96; P(fail) 1.000 |
+| control `iid_se` (finding m5) | clustered, the same fits with the iid SE | 4,000 | 2,400 (shared) | must fail the SE-ratio band: 99% interval below 0.93 | ratio 0.78, P(fail) 1.000 |
 | control `no_weight` | noweight_law, unit debiasing weights | 4,000 | 500 | must fail the coverage floor | bias 4.14 SE, coverage 0.015, P(fail) 1.000; the weighted fit's bias is at most 0.07 SE |
 
 The rev 1 `naive_se` control moved to the unit tier (4.2): on these laws the term's variance is too
@@ -1061,34 +1062,37 @@ estimator. The record states the absence (Theory and comparators).
 
 ### 5.2 `ep-cate` (part (b); gated)
 
-Laws (EPL App B.2, with declared changes: the Gaussian noise of variance 4 is truncated at `+-8`
-and `q_bounds` covers the outcome range, so C1 holds; symmetric truncation keeps the CATE):
+Laws. The d = 3 laws follow EPL App B.2 with one declared change: the Gaussian noise of variance
+4 is truncated at `+-8` and `q_bounds` covers the outcome range, so C1 holds (symmetric
+truncation keeps the CATE). The d = 20 laws follow hte3's generator, not App B.2 (P1-sources
+addendum A2: the code produced the paper's figures, and the comparator then matches).
 
-- `d3_simple`, `d3_complex` x `moderate`, `limited` overlap (EPL App B.2 d = 3), domains `[-1, 1]`;
-- `d20_simple`, `d20_complex` (EPL App B.2 d = 20, 5 active, the one propensity it gives),
-  with `W = Z/2`, `Z` a truncated MVN on `[-2, 2]` (variance 1, covariance 0.4), so `W` lies in
-  `[-1, 1]` and `1/(1.5 + w)` stays finite (finding 6; owner to confirm the reading, Q10); modifier
-  domains `[-1, 1]`.
+- `d3_simple`, `d3_complex` x `moderate`, `limited` overlap (EPL App B.2 d = 3), domains `[-1, 1]`.
+  The P1-sources addendum did not check hte3's d = 3 generator (`generate_data_CATE.R`) against
+  App B.2. The declaration commit reads it, and if it differs, the study uses the code's law,
+  records the difference, and the design test recomputes every number below.
+- `d20_simple`, `d20_complex`: hte3 `sim.CATEHighDim` at `eac64673`, recorded with
+  `positivity=FALSE`. `W = Z/2`, `Z` a truncated MVN on `[-2, 2]` (unit variances, covariances 0.4),
+  so `W` lies in `[-1, 1]` (Q10, now confirmed). `logit pi = (W1 + W5 + W9 + W11 + W19)/1.3`.
+  The baseline is App B.2's `mu0(0, w)` plus `(sin 5W1 + sin 5W5 + sin 5W9)/2`. The noise SD is 1,
+  truncated at `+-4` here for C1, which moves the law by `P(|e| > 4) = 6e-5`; that is a declared
+  difference from the comparator. The CATEs are the paper's. Modifier domains `[-1, 1]`.
 
-Learners: the ensemble of 5.0 for `mu` (per arm) and `pi`. Folds: 5 outer, 5 inner.
+Learners: the ensemble of 5.0 for `mu` (per arm) and `pi`, and, on `d3_complex` (both overlaps),
+a **declared misspecified outcome learner** beside it (finding N1): per-arm main-terms
+`LinearRegression`, with the ensemble's `pi` from the same replicate. Folds: 5 outer, 5 inner.
 
 Estimators per replicate, sharing nuisances:
 
 - EP with the declared schedule `k(n)` = 3, 4, 5 at n = 1,000, 2,000, 4,000 (the gated curve);
 - EP with CV size (the default; one descriptive cell);
-- the T-learner (`beta = 0`, the control);
+- the T-learner (`beta = 0`) on each outcome learner;
 - the DR-learner (regression of `Dtilde` on the same basis), descriptive;
-- **oracle comparators** (finding 5), each with the same final stage and basis:
-  - `oracle_dr`: fitted to `Dtilde` built from the true `mu` and `pi` ("against the
-    oracle-nuisance fit");
-  - `oracle_plugin`: fitted to the true `tau(W)` (the ERM of the plug-in risk with the true `mu`,
-    "against the plug-in oracle").
-
-Which comparator is EPL Thm 5's `theta_n0` is the owner's question Q9. Until the owner adds the
-definition with its v2 locator to `P1-sources.md`, the gate reads `oracle_dr` and is labelled
-"against the oracle-nuisance fit", not "Thm 5"; `oracle_plugin` is reported. If the owner's
-definition is the plug-in oracle, the gate switches comparator under a fresh declaration with the
-same margins, and the label names it.
+- **the oracle learner** `theta_n0` of EPL Thms 3 to 5 (P1-sources addendum A1, Sec 5.2, eq (4)):
+  the ERM over `F` of the one-step risk with the true nuisances. For the CATE that is least squares
+  of `chi_0 = mu_0(1, W) - mu_0(0, W) + (2A - 1)/pi_0(A | W) (Y - mu_0(A, W))` on the same basis:
+  an oracle DR-learner. Rev 2's interim label is dropped, and so is the plug-in comparator, which is
+  not Thm 5's.
 
 Final stage: the default least squares on the sieve (ERM); a greedy HGB final learner fitted on
 the first 100 replicates' nuisances of `d3_complex` moderate, descriptive.
@@ -1096,43 +1100,67 @@ the first 100 replicates' nuisances of `d3_complex` moderate, descriptive.
 Metric: integrated squared error `ISE = int (theta_hat - theta_0)^2 dP_V` by Monte Carlo on 20,000
 fresh `V` draws (MC error recorded).
 
-Claims and controls (margins fixed here, finding 29):
+Claims and controls (margins fixed here, finding 29). Each gate reads the mean log ratio
+`log ISE(EP) - log ISE(theta_n0)`, paired within replicate:
 
-- **Oracle comparison** (schedule `k(n)`, ERM): the mean log ratio `log ISE(EP) - log
-  ISE(oracle_dr)`, paired within replicate. Pass when its 99% upper bound at n = 4,000 is below
+- **Thm 5 oracle comparison** (ensemble, schedule `k(n)`, every law). Thm 5 says
+  `||theta*_n - theta_n0|| = o_p(E||theta_n0 - theta_0||)` (little-o, addendum A1), so the ratio
+  tends to 1 when the nuisances meet C2. Pass when its 99% upper bound at n = 4,000 is below
   `log 1.5`.
-- **No growth with n** (finding 9): the one-sided 99% upper bound of the change in mean log ratio
-  from n = 1,000 to n = 4,000, from an independent-samples interval (the cells are independent
-  datasets), is below `log 1.25`.
-- Pass probabilities of both gates are computed in the design test from the pilot's per-replicate
-  SD of the log ratio; the declaration refuses below 0.90 for either. If a gate is underpowered at
-  R = 300, it becomes `reporting` under the declaration; no margin moves.
-- **Control that must fail**: the T-learner's mean log ratio against `oracle_dr` has a 99% lower
-  bound above `log 2` at n = 4,000 on `d3_complex` moderate; its power is computed from the pilot
-  and the declaration requires at least 0.90.
-- **Rate** (finding 8): no gate. The log-ISE slope across 1k, 2k, 4k is reported per law beside
-  its prediction from the exact bias of `phi_k` and the oracle variance, computed in the design
-  test (the review's check3 gave -0.63 on `d3_simple` and -1.39 on `d3_complex` under a schedule
-  starting at n = 500, the latter driven by the `k = 2` bias; the schedule here starts at 1k).
-- **Nuisance errors**: the L2 errors of `mu` and `pi` and their product, reported per `n` (the C2
-  check of 5.0).
-- CV-size cell (`d3_complex` moderate, n = 2,000, R = 100): same readings, experimental, reporting.
+- **No growth with n** (finding 9), ensemble: the one-sided 99% upper bound of the change in mean
+  log ratio from n = 1,000 to n = 4,000, from an independent-samples interval, is below `log 1.25`.
+- **DR rescue** (finding N1), misspecified learner, `d3_complex`, both overlaps: pass when the 99%
+  upper bound at n = 4,000 is below `log 3`, and the growth gate holds as above. The margin is wider
+  than Thm 5's because an inconsistent outcome fit leaves EP consistent but not oracle efficient: the
+  residual `Y - mu_n` inflates the DR variance (the probe reads EP at about twice the oracle's ISE).
+- **Control that must fail**: the T-learner on the misspecified learner must fail the rescue gate.
+  Its 99% lower bound at n = 4,000 is above `log 3`. With the ensemble, the T-learner cannot fail
+  any gate, because the spline candidate is near the right family (review 2's `tctrl.py`: log
+  ratio 0.397). So the rescue cells, not the ensemble cells, are what show that debiasing does
+  work. A broken debiasing would read like the T-learner and fail the rescue gate.
+- **Sizing** (finding N2). The design test computes each gate's pass probability and the control's
+  power from the pilot's per-replicate SDs. The declaration sets R per cell to the smallest of
+  300, 450 and 600 (d = 3) or 200, 300 and 400 (d = 20) at which every gate and control reaches
+  0.90. If the largest does not, the schedule row of 2.6 stays experimental, with the reason "the
+  oracle comparison is not powered within the study budget", and the gate still runs as declared.
+  No gate is ever downgraded to reporting.
+- **Rate** (finding 8, ruling: ungated). The log-ISE slope across 1k, 2k, 4k is reported per law
+  beside its prediction from the exact bias of `phi_k` and the oracle variance.
+- **Nuisance errors**: the L2 errors of `mu` and `pi` and their product, from the pilot at 1k, 2k
+  and 4k, fix the learner in the declaration (finding m4, 5.0). The run reports them again.
+- CV-size cell (`d3_complex` moderate, n = 2,000, R = 100): declared `reporting` from the start,
+  experimental row.
 - DR-learner and greedy final learner: descriptive.
+
+Design numbers (`py n1.py cate 60`, `py n1.py d20 30 200`; per-arm spline GLM as the ensemble's
+proxy, a correct logistic `pi`, Method 1 debiasing, 60 or 30 replicates per cell):
+
+| cell | EP mean log ratio (SD) at 1k; 4k | T-learner at 4k | pass probabilities at the planned R |
+| --- | --- | --- | --- |
+| `d3_complex` moderate, spline | 0.043 (0.115); 0.030 (0.082) | 0.083 | Thm 5 gate 1.000, growth 1.000 (R = 300) |
+| `d3_complex` limited, spline | 0.070 (0.214); 0.031 (0.102) | -0.132 | 1.000, 1.000 |
+| `d3_complex` moderate, main terms | 0.647 (0.434); 0.730 (0.386) | 3.153 (0.395) | rescue gate 1.000, growth 0.967, control fails 1.000 |
+| `d3_complex` limited, main terms | 0.751 (0.506); 0.708 (0.358) | 2.893 (0.341) | rescue 1.000, growth 1.000, control 1.000 |
+| `d20` limited (`positivity=FALSE`), spline | 0.384 (0.264); 0.094 (0.103) | -0.229 | Thm 5 gate 1.000, growth 1.000 (R = 200) |
+
+The d = 20 probe used the complex CATE only. On d = 20 the main-terms T-learner beats the oracle
+(-0.330 at 4k): the d = 20 CATE's heterogeneity is small, so the d = 20 laws carry no rescue cell.
+The pilot replaces these numbers with the ensemble's.
 
 Cells and budget:
 
 | block | cells | n | R | per-replicate cost (est.) | CPU-h |
 | --- | --- | --- | --- | --- | --- |
-| d = 3, gated | 2 CATEs x 2 overlaps | 1,000; 2,000; 4,000 | 300 | about 35 s (5 folds x 3 ensemble fits) | 35 |
-| d = 3, CV size | `d3_complex` moderate | 2,000 | 100 | about 210 s (25 inner refits added) | 6 |
+| d = 3, gated | 2 CATEs x 2 overlaps (rescue cells share the `d3_complex` replicates) | 1,000; 2,000; 4,000 | 300 | about 37 s (5 folds x 3 ensemble fits, plus the linear fits) | 37 |
+| d = 3, CV size | `d3_complex` moderate | 2,000 | 100 | about 210 s | 6 |
 | d = 20, gated | 2 CATEs | 1,000; 4,000 | 200 | about 105 s (1k) to 150 s (4k) | 28 |
 | greedy final | `d3_complex` moderate | 1,000; 4,000 | 100 | shares nuisances | under 1 |
-| pilots (excluded) | all laws | 2,000 | 50 | | 6 |
+| pilots (excluded) | d = 3 laws at 1k, 2k, 4k; d = 20 at 2k | | 50 | | 9 |
 
-About 76 CPU-hours: two runs, the d = 3 block (about 44 CPU-hours, 11 hours wall) and the d = 20
-block (about 32 CPU-hours, 8 hours wall), each under 24 hours on 4 vCPU. Cloud. Rev 1 started at
-n = 500 and ran R = 500; the ensemble's cost is why this design drops n = 500 and runs R = 300
-(d = 3) and 200 (d = 20), with the gates' pass probabilities computed at those R.
+About 81 CPU-hours at the planned R, in two runs: the d = 3 block (about 49 CPU-hours, 12 hours
+wall) and the d = 20 block (about 32, 8 hours). At the largest R the sizing rule allows, the d = 3
+block is about 80 CPU-hours (20 hours wall) and the d = 20 block about 60 (15 hours). Each run
+stays under 24 hours on 4 vCPU.
 
 Comparator (finding 24): `hte3` at `eac64673f6fdf75f130275646657f08d1cb198e9`, `Lrnr_cate_EP` with
 `targeting_style="dr"`, no lasso screening, `basisN` and additive interaction order declared to
@@ -1146,7 +1174,7 @@ invariant "Comparator fixtures ship pending") and reports the difference without
 tolerance. Whether hte3's `Sieve` cosine scales by the sample range is not in the source record;
 the fixture script checks it by evaluating hte3's basis on a frame whose range differs from the
 domain, and the run feeds both packages the same declared-domain basis matrix either way. The run
-uses the declared d = 20 and CRR readings.
+uses `sim.CATEHighDim(positivity=FALSE)` for d = 20 and the declared CRR reading.
 
 ### 5.3 `ep-crr` (part (b); gated)
 
@@ -1154,18 +1182,37 @@ Law: EPL App B.2 log-CRR d = 3, `simple` and `complex`, `moderate` and `limited`
 printed baseline formula's summation scope is ambiguous (P1-sources section 6); the study declares
 `logit mu0(0, w) = -1 + 0.3 sum_k w_k + sum_k sin(4 w_k) / 3` and records the choice (Q8), and
 clips nothing (a declared check over the domain keeps `mu(1, w) = mu0 exp(theta)` below 1; if it
-fails, the declaration scales `theta` down and records it before any run). Learners: the ensemble
-(classification, per arm) and the ensemble for `pi`. Estimators: EP with the schedule `k(n)`, EP
-CV size (descriptive), T-learner, and `oracle_plugin` (the weighted logistic of `mu1/(mu1 + mu0)`
-with weight `mu1 + mu0` at the true `mu`). No DR-learner and no DR-type oracle exist for the CRR
-(EPL Sec 3.2: the DR loss is nonconvex), so the gate is labelled "against the plug-in oracle", not
-"Thm 5" (finding 5). The IPW E-learner of EPL Sec 7.1 is not built. Metric ISE of the log-CRR.
-Margins and rules as in 5.2 (`log 1.5`, `log 1.25`, control `log 2`, pass probabilities from the
-pilot, reporting if underpowered), and the same nuisance-error report.
+fails, the declaration scales `theta` down and records it before any run). The declaration commit
+also reads hte3's `generate_data_RR.R` (unchecked by the addendum). If it settles the scope or
+differs, the code's law is used and the difference recorded.
+
+Learners: the ensemble (classification, per arm) and the ensemble for `pi`. On `complex` with
+limited overlap, a declared misspecified outcome learner sits beside it: per-arm intercept only
+(`DummyClassifier(strategy="prior")`), which ignores `W` and is confounded. Estimators: EP with
+the schedule `k(n)`, EP CV size (reporting), the T-learner on each learner, and the oracle learner
+`theta_n0`: the ERM over `F` of the one-step log-CRR risk with the true nuisances (eq (4) with
+eq (3)), solved by Newton from the plug-in fit. A positive-definite Hessian at the solution is
+checked and recorded, since the DR CRR loss is not convex in general (EPL Sec 3.2). It held in
+every probe replicate. No DR-learner (EPL Sec 3.2), no IPW E-learner. Metric ISE of the log-CRR.
+
+Gates as in 5.2: the Thm 5 comparison below `log 1.5` and the growth gate below `log 1.25` on the
+ensemble cells. The DR rescue gate uses `log 1.5` here, because EP stays at the oracle's level
+even with the intercept learner (the probe reads -0.074). The control is the intercept-only
+T-learner's 99% lower bound above `log 1.5`. The sizing rule is as in 5.2 (R 300, 450 or 600, or
+the row stays experimental), with the same nuisance-error report.
+
+Design numbers (`py n1.py crr 60`): spline proxy, EP mean log ratio -0.010 (moderate) and -0.072
+(limited) at 4k; Thm 5 gate and growth gate 1.000 at R = 300 in both. Intercept learner, limited,
+4k: EP -0.074 (SD 0.126), T-learner 1.053 (SD 0.448); rescue gate 1.000, control fails 1.000. The
+moderate-overlap intercept cell would give a control power of only 0.903, and the other
+misspecified learners tried (main terms, `W1` only) do not fail the control at all. With a
+noise-carrying oracle and a weak log-CRR signal, the T-learner often beats `theta_n0`. So the
+rescue claim is made only at limited overlap.
 
 Cells: 2 x 2 laws x n in {1,000, 4,000} x R = 300 = 2,400 replicates at about 40 s: 27
-CPU-hours, plus a 2 CPU-hour pilot. About 29 CPU-hours, 7.5 hours wall. Cloud. Comparator
-`Lrnr_crr_EP`, pending, comparison kind "different estimator", as in 5.2.
+CPU-hours, plus a 3 CPU-hour pilot. About 30 CPU-hours, 7.5 hours wall. At the largest R, about 57
+CPU-hours (14 hours). Cloud. Comparator `Lrnr_crr_EP`, pending, comparison kind "different
+estimator", as in 5.2.
 
 ### 5.4 `ep-assessment` (part (b); gated)
 
@@ -1174,7 +1221,9 @@ Measures the assessment diagnostics of a curve, each with a control that can fai
 
 - **Calibration**: 300 replicates. The mean out-of-fold calibration slope of the EP curve has a
   99% interval inside `[0.85, 1.15]`. Control (finding 10): the stretched curve
-  `m + 1.5 (theta_hat - m)`, `m` the curve's mean, assessed on the same folds. Its out-of-fold
+  `m + 1.5 (theta_hat - m)`, `m` the curve's mean, assessed on the same folds. It is a
+  deterministic resolution check, a mutation of the reading rather than an independent failure
+  (nit n2). Its out-of-fold
   slope is exactly `1/1.5` of the EP curve's on every replicate (a least-squares slope scales
   inversely with the predictor), so it must read a 99% upper bound below 0.85. That holds whenever
   the EP curve's upper bound is below 1.275, so the control fails whenever the EP claim passes;
@@ -1207,8 +1256,8 @@ learned-rule-learners study used, not the ensemble. Two reasons. The cells then 
 with the shipped blip study, whose pilot SE ratios size them. And the ensemble would multiply the
 cost: a replicate holds 10 outer folds x (5 inner + 25 inner-inner) nuisance pairs plus the L4
 truth refits, several hundred fits, which at about 3 s per ensemble fit would put one replicate
-near an hour. The ensemble's use in a rule learner is left to the part (b) studies; Q12 asks the
-owner to confirm.
+near an hour. The ensemble's use in a rule learner is left to the part (b) studies (Q12, ruled: keep
+the RM30 GLMs).
 
 Cells (finding 7, declared as the learned-rule-learners study declared its own):
 
@@ -1225,32 +1274,43 @@ Sizing of the 4k cells: the blip study's pilot SE ratios were 0.946, 0.955 and 1
 2k and 4k (`tests/canonical/learned_rule_learners/README.md`), and an EP curve is more variable
 than a linear blip, so the cells are sized at a ratio of 0.97 to 0.98, not 1. At R = 4,800 the
 calibration rule passes with probability 0.997 at 0.98 and 0.930 at 0.97 (at R = 2,400 it would
-be 0.877 at 0.98). The design test recomputes it from the pilot's ratio; if that ratio is below
-0.97, R becomes 7,200 (0.995 at 0.97) in the declaration, before any run.
+be 0.877 at 0.98). The rule is executable (finding m3). A pilot of 2,000 replicates of
+`ep_nonexc_4k` on its own seeds (ratio SE about 0.016, about 5.6 CPU-hours) runs first, and the
+declaration reads its ratio minus one SE:
+- at least 0.975: R = 4,800;
+- 0.96 to 0.975: R = 7,200 (0.995 at 0.97, 0.975 at 0.965, 0.920 at 0.96; `calib6.py`);
+- below 0.96: R = 7,200 still, and the `T49` rows stay experimental with the reason "the
+  calibration cells are not powered at the measured SE deficit". The cells run as declared and
+  are never downgraded.
 
 Value gain over the plug-in rule and the blip learner: descriptive paired comparison.
 
 Budget (finding 25): per replicate about 7 s at n = 2,000 (the review's scaling of the blip study's
 1.25 CPU-s with 25 inner-inner pairs per outer fold and the L4 repeats), about 10 s at 4k and
 5 s at 1k. 4k cells 3 x 4,800 x 10 s = 40; 2k 2 x 2,000 x 7 s = 8; 1k 2 x 2,000 x 5 s = 5.6;
-exceptional 4.7; control 1; pilot 2. About 61 CPU-hours, 15 hours wall. Cloud.
+exceptional 4.7; control 1; sizing pilot 5.6. About 65 CPU-hours (16 hours wall) at R = 4,800,
+about 85 (21 hours) at R = 7,200. These rest on the review's unmeasured 7 s per replicate. If the
+smoke run measures more than 1.5 times that, the 4k cells run as a second run of their own,
+declared in advance.
 
 ### 5.6 Totals
 
 | study | CPU-hours | wall on 4 vCPU | runs |
 | --- | --- | --- | --- |
 | `conditional-projection` | 30 | 8 h | 1 |
-| `ep-cate` | 76 | 19 h | 2 |
-| `ep-crr` | 29 | 7.5 h | 1 |
+| `ep-cate` | 81 (up to 140 at the largest R) | 20 h | 2 |
+| `ep-crr` | 30 (up to 57) | 7.5 h | 1 |
 | `ep-assessment` | 29 | 7.5 h | 1 |
-| `learned-rule-ep` | 61 | 15 h | 1 |
-| total | about 225 | about 57 h | 6 |
+| `learned-rule-ep` | 65 (up to 85) | 16 h | 1 or 2 |
+| total | about 235 at the planned R (up to about 340) | about 59 h | 6 or 7 |
 
+Rev 2.1 adds the rescue cells (shared replicates, cheap outcome fits), the three-size pilots, and
+the learned-rule sizing pilot; the controls of 5.1 share fits. The hapc removal changes no study.
 Rev 1 estimated 56 CPU-hours. The increase comes from the ensemble (about 2 to 12 s per fit against
 0.08 s), the projection's weighted ensemble cell, the larger learned-rule cells and the corrected
 learned-rule cost. Every run fits under 24 hours on 4 vCPU. R comparator runs (`hte3`, two studies
-plus the fixture) go to TRACKER's study queue for the local thread and never block. Q11 lists the
-cost levers if the owner wants a smaller budget.
+plus the fixture) go to TRACKER's study queue for the local thread and never block. The
+coordinator's ruling on Q11 is to run this budget as planned.
 
 ## 6. Docs
 
@@ -1271,7 +1331,7 @@ Part (a):
 - **New** `docs/technical-reference/conditional-effects.md` (statistician): estimands 2.1,
   identification 2.2 (with missing outcomes), the projection curves and remainders 2.3 and 2.4
   with the linear-remainder verdict, refusals, status table; linked from
-  `docs/technical-reference/index.md` (a row for part (a)) and `scope-and-refusals.md` (R1 to R14).
+  `docs/technical-reference/index.md` (a row for part (a)) and `scope-and-refusals.md` (R1 to R13).
 - **New** `docs/technical-reference/method-evidence/conditional-projection.md`; its row in
   `docs/technical-reference/method-evidence/validation-grid.md` (`tests/unit/test_method_evidence.py:2384`
   requires one per registered study) and its toctree entry in `method-evidence/index.md`; a row in
@@ -1295,25 +1355,18 @@ Part (b):
 
 - `docs/user-guide/conditional-effects.md`: the EP curve workflow (predict for targeting,
   out-of-fold calibration before acting on it), the experimental label in plain words.
-- `docs/user-guide/methods-learners.md`: one section on `EPMethod`, and a short "Optional hapc
-  learner" section: install line `pip install "cleverly[hapc]"` on Python 3.11 or 3.12, the numpy
-  cap it brings, the experimental label and why, and where it is refused (weights, log-ratio final
-  stage, sieve).
-- `docs/user-guide/capabilities.md` and `README.md` (`:43`): the EP curve; the optional hapc
-  learner.
-- `docs/getting-started/` installation page (the extras list): `cleverly[hapc]`.
+- `docs/user-guide/methods-learners.md`: one section on `EPMethod`.
+- `docs/user-guide/capabilities.md` and `README.md` (`:43`): the EP curve.
 - **New** example notebook `docs/examples/conditional-effects.ipynb` (marketing uplift and a trial
   subgroup), executed by `scripts/execute_notebook.py`, with a slow-tier refit cell; registered in
   `docs/examples/index.md`. Shows working workflows only; uses the ensemble with small `n`.
 - `docs/technical-reference/conditional-effects.md`: the EP algorithm, Algorithm 4 with nuisance
-  refits, final-stage seam, the schedule versus fixed-size claims, status table, theorems' scope,
-  the hapc adapter's scope.
+  refits, final-stage seam, the schedule versus fixed-size claims, status table, theorems' scope.
 - **New** evidence pages `ep-cate.md`, `ep-crr.md`, `ep-assessment.md`, each labelled "Python
   property evidence, with comparator runs pending" for `hte3`; their `validation-grid.md` rows and
   `method-evidence/index.md` entries; `evidence.md` rows; a `docs/technical-reference/index.md`
   row.
-- `docs/api/methods.md` (`EPMethod`), `docs/api/learners.md` (`cleverly.learners.hapc`).
-- `docs/development/contributing.md` is unchanged; the hapc CI job follows it.
+- `docs/api/methods.md` (`EPMethod`).
 - Roadmap: part (b) row removed.
 
 Part (c):
@@ -1336,8 +1389,7 @@ Part (c):
 1. PR-a: `cleverly.bases` with `Modifiers` first (no dependency), then the estimand and
    identification, the projection targets (with weights, clusters, missing outcomes), the curve
    result, assessment and `assess_score`, the study declaration, the run, docs.
-2. PR-b on PR-a: `EPMethod`, debiasing reuse, CV size with inner refits, the `hapc` extra, adapter
-   and CI job, studies, docs.
+2. PR-b on PR-a: `EPMethod`, debiasing reuse, CV size with inner refits, studies, docs.
 3. PR-c on PR-b: the rule-learner seam and its study.
 
 **What X90 can reuse.** X90 needs a declared dictionary (main terms, splines, pairwise
@@ -1351,12 +1403,6 @@ interactions) and lasso working-model selection with a refit (`X90-sources.md`, 
   `L1Logistic`, `src/cleverly/learners/_l1_logistic.py:826`, is the binomial path only); P1 adds no
   lasso.
 - The **ensemble** of 5.0 is X90's pick, used unchanged; P1 adds no learner code for it.
-- The **hapc adapter** lands in **PR-b**: X90 can use `HAPCRegressor` and `HAPCClassifier` as
-  nuisance learners once PR-b merges, with the experimental label and R14's weight refusal. Its
-  R-loss fits are weighted, so hapc cannot be its fitter; the source read's route (PC scores from
-  `design_hapc` as a basis under X90's own weighted lasso, `hapc-sources.md` section 4) would be
-  X90's code, not part of `cleverly.bases`, which stays declared. The X90 thread decides its own
-  use of hapc.
 
 Other rows: none blocks P1. X11 shares `LearnedRule` with part (c); serialize any concurrent edit
 of `src/cleverly/interventions/learned.py`.
@@ -1380,19 +1426,19 @@ Resolved by the review (rev 2 adopts each answer):
   grouped by cluster.
 - **Q8. CRR baseline reading.** Agreed: the declared reading of 5.3, used by the `hte3` run too.
 
-Open, for the owner:
+Answered since rev 2:
 
-- **Q9. EPL Thm 5's `theta_n0`.** `P1-sources.md` states the theorem but not the definition. Please
-  add it with its v2 locator. Until then the CATE gate is "against the oracle-nuisance fit" and the
-  CRR gate "against the plug-in oracle" (5.2, 5.3).
-- **Q10. The d = 20 covariate law.** Please confirm from the HTML LaTeX that `W = Z/2` with `Z` a
-  truncated MVN on `[-2, 2]`, so `W` lies in `[-1, 1]` (the review's check5 found a pole on
-  `[-2, 2]`). The `hte3` run uses the same reading.
-- **Q11. Study budget.** About 225 CPU-hours (57 hours wall, 6 runs) against rev 1's 56, driven by
-  the ensemble. Levers if that is too much, each a departure from X90's pick or from this design:
-  3 inner ensemble folds instead of 5 (about 0.6x per fit); HGB `max_iter=100` (HGB is most of
-  each fit); the d = 20 block as `reporting` at R = 100 (saves about 16 CPU-hours).
-  Recommendation: run as planned.
-- **Q12. Learners of `learned-rule-ep`.** The plan keeps the shipped RM30 GLMs rather than the
-  ensemble (5.5: comparability with the blip study's sizing, and a replicate cost near an hour with
-  the ensemble). Recommendation: confirm.
+- **Q9. EPL Thm 5's `theta_n0`.** Answered from the paper (P1-sources addendum A1, plans PR
+  #478): the oracle DR-learner, the ERM over `F` of the one-step risk with the true nuisances
+  (eq (4), Sec 5.2), and Thm 5 is little-o. 5.2 and 5.3 use it as the comparator on both scales.
+  The interim labels and the plug-in comparator are gone.
+- **Q10. The d = 20 covariate law.** Answered from hte3's code (addendum A2): `W = Z/2` with `Z`
+  a TMVN on `[-2, 2]`, as rev 2 read it. The study uses the code's law with
+  `positivity=FALSE`, and the hte3 run uses the same.
+- **Q11. Study budget.** Ruling: run as planned, after N1 (5.6).
+- **Q12. Learners of `learned-rule-ep`.** Ruling: keep the shipped RM30 GLMs (5.5). The
+  `misspecified_limit` law already exercises the EP rule with a misspecified outcome GLM and a
+  correct treatment GLM.
+
+No question is open for the owner in rev 2.1. The declaration commits still read hte3's d = 3 and
+CRR generators (5.2, 5.3).

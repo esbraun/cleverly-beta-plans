@@ -1,0 +1,9 @@
+cate moderate n=1000 k=3: ep_main_terms mean=0.647 sd=0.434  t_main_terms mean=2.290 sd=0.364  ep_spline mean=0.043 sd=0.115  t_spline mean=0.027 sd=0.148
+cate moderate n=4000 k=5: ep_main_terms mean=0.730 sd=0.386  t_main_terms mean=3.153 sd=0.395  ep_spline mean=0.030 sd=0.082  t_spline mean=0.083 sd=0.226
+cate limited n=1000 k=3: ep_main_terms mean=0.751 sd=0.506  t_main_terms mean=2.169 sd=0.434  ep_spline mean=0.070 sd=0.214  t_spline mean=-0.137 sd=0.216
+cate limited n=4000 k=5: ep_main_terms mean=0.708 sd=0.358  t_main_terms mean=2.893 sd=0.341  ep_spline mean=0.031 sd=0.102  t_spline mean=-0.132 sd=0.301
+pass probabilities at R=300 per cell (normal approximation, one-sided 99%); oracle gate margin log 1.5, rescue gate margin log 3, growth margin log 1.25:
+  moderate learner=main_terms: EP P(upper < log 1.5)=0.000 P(upper < log 3)=1.000 P(growth gate)=0.967 | T-learner P(fails log 1.5 gate)=1.000 P(fails log 3 gate)=1.000
+  moderate learner=spline: EP P(upper < log 1.5)=1.000 P(upper < log 3)=1.000 P(growth gate)=1.000 | T-learner P(fails log 1.5 gate)=0.000 P(fails log 3 gate)=0.000
+  limited learner=main_terms: EP P(upper < log 1.5)=0.000 P(upper < log 3)=1.000 P(growth gate)=1.000 | T-learner P(fails log 1.5 gate)=1.000 P(fails log 3 gate)=1.000
+  limited learner=spline: EP P(upper < log 1.5)=1.000 P(upper < log 3)=1.000 P(growth gate)=1.000 | T-learner P(fails log 1.5 gate)=0.000 P(fails log 3 gate)=0.000

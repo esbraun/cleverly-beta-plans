@@ -1,0 +1,13 @@
+crr moderate n=1000 k=3: ep_main_terms mean=-0.006 sd=0.165  t_main_terms mean=-0.737 sd=0.518  ep_arm_mean mean=-0.011 sd=0.161  t_arm_mean mean=-0.519 sd=0.593  ep_w1_only mean=-0.011 sd=0.165  t_w1_only mean=-0.636 sd=0.564  ep_spline mean=0.018 sd=0.197  t_spline mean=0.002 sd=0.210
+crr moderate n=4000 k=5: ep_main_terms mean=-0.015 sd=0.089  t_main_terms mean=-0.669 sd=0.439  ep_arm_mean mean=-0.017 sd=0.090  t_arm_mean mean=0.373 sd=0.542  ep_w1_only mean=-0.016 sd=0.090  t_w1_only mean=0.044 sd=0.544  ep_spline mean=-0.010 sd=0.085  t_spline mean=-0.136 sd=0.201
+crr limited n=1000 k=3: ep_main_terms mean=-0.070 sd=0.273  t_main_terms mean=-1.057 sd=0.636  ep_arm_mean mean=-0.090 sd=0.271  t_arm_mean mean=0.121 sd=0.618  ep_w1_only mean=-0.080 sd=0.272  t_w1_only mean=-0.272 sd=0.660  ep_spline mean=-0.024 sd=0.309  t_spline mean=-0.321 sd=0.381
+crr limited n=4000 k=5: ep_main_terms mean=-0.073 sd=0.128  t_main_terms mean=-0.872 sd=0.435  ep_arm_mean mean=-0.074 sd=0.126  t_arm_mean mean=1.053 sd=0.448  ep_w1_only mean=-0.074 sd=0.126  t_w1_only mean=0.578 sd=0.471  ep_spline mean=-0.072 sd=0.141  t_spline mean=-0.321 sd=0.317
+pass probabilities at R=300 per cell (normal approximation, one-sided 99%); oracle gate margin log 1.5, rescue gate margin log 3, growth margin log 1.25:
+  moderate learner=main_terms: EP P(upper < log 1.5)=1.000 P(upper < log 3)=1.000 P(growth gate)=1.000 | T-learner P(fails log 1.5 gate)=0.000 P(fails log 3 gate)=0.000
+  moderate learner=arm_mean: EP P(upper < log 1.5)=1.000 P(upper < log 3)=1.000 P(growth gate)=1.000 | T-learner P(fails log 1.5 gate)=0.903 P(fails log 3 gate)=0.000
+  moderate learner=w1_only: EP P(upper < log 1.5)=1.000 P(upper < log 3)=1.000 P(growth gate)=1.000 | T-learner P(fails log 1.5 gate)=0.000 P(fails log 3 gate)=0.000
+  moderate learner=spline: EP P(upper < log 1.5)=1.000 P(upper < log 3)=1.000 P(growth gate)=1.000 | T-learner P(fails log 1.5 gate)=0.000 P(fails log 3 gate)=0.000
+  limited learner=main_terms: EP P(upper < log 1.5)=1.000 P(upper < log 3)=1.000 P(growth gate)=1.000 | T-learner P(fails log 1.5 gate)=0.000 P(fails log 3 gate)=0.000
+  limited learner=arm_mean: EP P(upper < log 1.5)=1.000 P(upper < log 3)=1.000 P(growth gate)=1.000 | T-learner P(fails log 1.5 gate)=1.000 P(fails log 3 gate)=0.709
+  limited learner=w1_only: EP P(upper < log 1.5)=1.000 P(upper < log 3)=1.000 P(growth gate)=1.000 | T-learner P(fails log 1.5 gate)=1.000 P(fails log 3 gate)=0.000
+  limited learner=spline: EP P(upper < log 1.5)=1.000 P(upper < log 3)=1.000 P(growth gate)=1.000 | T-learner P(fails log 1.5 gate)=0.000 P(fails log 3 gate)=0.000
