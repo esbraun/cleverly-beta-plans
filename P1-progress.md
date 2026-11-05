@@ -269,3 +269,27 @@ is rev 2.3, in section 5.1.
   - design, provenance, declared-run and link tests: 4035 passed;
   - ruff, and mypy on the touched study files;
   - tests.prose: exit 0.
+
+### weighted_sl_2k pilot extension (coordinator: option 1)
+
+cleverly-tmle commit `00a9c839`, pushed.
+
+- The pilot gained `--start`, which appends replicates on the same `se_ratio_pilot` stream
+  after checking that the existing records are exactly replicates 0 to start-1. That rules out
+  overlapping seeds.
+- 720 more fits ran: replicates 240 to 599 and 600 to 959, 64 and 66 min on 4 cores, with no
+  failures. The group now has 960.
+- Ensemble ratios: 1.017 (intercept), 1.002 (W1), 1.018 (W3), each with a bootstrap SE of
+  about 0.023. Q has p = 0.86, tau^2 = 0, and the common ratio is 1.012.
+- Family-wise pass rate:
+
+  | read at | rate |
+  | --- | --- |
+  | ratio 1 | 0.996 |
+  | the pooled common ratios | **0.962** (was 0.949) |
+  | each row's own pilot ratio | 0.779 (was 0.242) |
+
+  The pooled rate is at least 0.95, so no further declaration change. The design test asserts
+  it, and the tech-ref paragraph is updated.
+- Gates: the design, provenance, declared-run and link tests (4035 passed); ruff; tests.prose
+  (exit 0).
