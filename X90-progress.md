@@ -135,3 +135,106 @@ direction only, instead of the full refit on V_v;
 (d) a smaller default bias dictionary, for example without A x spline columns.
 The plan's pilot refusal-rate gate (section 5, M2) would not see this, because nothing is
 refused.
+
+## Stage T1, rev 2.2 changes (2026-11-05)
+
+Code: `fit_adaptive_tmle(form="cv")` follows plan 2.5 rev 2.2 (SR(1) step 4(b)); a support
+screen runs on both dictionaries in both forms. `ROWS_PER_COLUMN` and its refusal are gone. A
+rank-deficient refit on T_v raises `CapabilityError` naming the fold.
+
+### Decisions
+
+17. **Directions from T_v.** `I_A,v`, `I_S,v`, `m_A,v` and `m_S,v` are computed on T_v under its
+    empirical measure, with the pair-excluded nuisances used for the T_v selection and refit
+    (`target_directions(train_unit, population)`). So the direction is fixed before V_v is
+    read, which is the property the plan states. For Psi_2 the means are `E_T[S .] / p_T`.
+    No reason found to prefer validation versions: they would make the step a function of V_v
+    twice (direction and score), and with V_v at n/V rows the `I_S` inverse is the unstable
+    piece the old refit exposed.
+18. **m_S,v follows Pi on T_v too.** Each pass fluctuates Pi on V_v and on T_v by the same
+    pooled epsilon, each with its own clever covariate (its own g, its own tau_S at the current
+    targeted beta_S, and for Psi_2 its own pi(W) / p). The bias direction `I_S,v^{-1} m_S,v` is
+    then recomputed on T_v, and `e_S` is re-solved from the T_v refit
+    `beta_S,v(e) = beta_S,v + e d_S,v` (not accumulated across passes). The T_v refit itself is
+    not repeated: it runs once, at T_v's initial Pi. `e_A` is solved once (`I_A`, `m_A` do not
+    involve Pi). Order: e_A, e_S, then per pass {Pi epsilon, fluctuate both units, e_S, check
+    the stopping rule}.
+19. **Pooled steps.** `pooled_epsilon` solves `sum_v P_{V_v} H (r - e H) = 0` with weights
+    1/(V n_v) on validation rows; the bias step uses the bias-model rows (controls when the
+    external data are controls only). The fit records `epsilon_effect` and `epsilon_bias`
+    (one per solve). `ScoreResiduals` is now the pooled mean of each `InfluenceParts`
+    component in both forms, so `effect_model` and `bias_model` are the target-direction
+    scores; the old per-unit `max |P_n U|` is gone (the cv refit no longer solves V_v's
+    full normal equations, by design).
+20. **Support measure: effective support, not nonzero support (deviation from plan 3.3 rev
+    2.2 wording).** A column's support in a group is `(sum x^2)^2 / sum x^4` over the group's
+    rows: the nonzero count for a 0/1 column, and for a smooth column the number of rows that
+    carry its variation. The plan's "nonzero support" does nothing on the default dictionary:
+    B-splines with quantile knots are nonzero on at least a quarter of the rows, and
+    extrapolate as constants, so the scratch check of the earlier finding dropped no column
+    with a nonzero count. The lower-edge spline of N(0, 1) has effective support about n/100
+    (2.4 at 250 rows, 13.6 at 1,600), so with k_min = max(10, ceil(sqrt(n)/2)) it is dropped
+    in a group of fewer than about 2,500 rows and kept above. Reviewer: confirm or replace.
+21. **Screen order and fixed columns.** The phi screen runs on the raw `[1, basis(W)]` columns
+    before the phi QR; the psi screen runs on `bias_columns` of the kept phi before the psi QR.
+    The unpenalized columns (1; and A when the external data hold treated rows) are always
+    kept. psi groups are external (S = 0) and trial rows of the bias-model rows; A columns count
+    only the A = 1 rows of each group. phi groups are the A = 1 and A = 0 selection rows.
+    k_min uses the rows each screen runs on (all selection rows for phi, bias-model rows for
+    psi). Dropped columns are on `WorkingDictionary.phi_unsupported` / `psi_unsupported` and
+    by name on `WorkingModel.unsupported_columns`.
+22. **k_min.** Kept as specified. A kept coefficient estimated from k effective rows has
+    variance of order 1/k, so a k_min that grows without bound is what makes each kept
+    coefficient consistent; sqrt(n)/2 rows is the rate of atmle's 1/sqrt(n) share screen
+    (n x 1/sqrt(n)). No theory found that fixes the constant, so no change proposed.
+
+### Tests added or changed
+
+- `test_no_validation_row_reaches_its_folds_nuisance_or_selection_fits` now also spies
+  `relaxed_refit` (each refit reads exactly T_v, with nuisances fitted without v and without the
+  row's own fold) and `pooled_epsilon` (each step reads exactly V_v per fold, with nuisances
+  fitted without v). Selection is forced to keep every column so the row-id column is present.
+- `test_the_pooled_steps_solve_the_target_direction_scores` (cv, both populations, both
+  external designs): each pooled step solves its score to 1e-10 relative, with a witness that
+  the refit alone leaves it above 1e-6; the fit's pooled effect and bias scores are below 1e-10.
+- `test_the_support_screen_drops_a_bias_column_few_external_treated_rows_carry`: `A*x1==1` on 9
+  external treated rows is dropped, on 11 kept (k_min = 10 at 400 rows).
+- Removed `test_a_fold_too_small_for_its_working_model_is_refused` (the cap is gone).
+- The full-rank dictionary test now accounts for screened columns.
+
+### Scratch check after rev 2.2 (coverage still off for the pooled population; stopped here)
+
+Same law as the earlier finding (Psi = Psi_2 = 1.5), 200 replicates, n = 2,000, V = 5, inner
+5, linear and logistic learners; every fit met the stopping rule in one pass. Script
+`/tmp/claude-0/x90-t1/check200.py` (scratch, not committed).
+
+| form / population | bias | sd | mean SE | cover |
+| --- | --- | --- | --- | --- |
+| cv / pooled | +0.097 | 0.088 | 0.085 | 0.795 |
+| cv / trial | +0.048 | 0.067 | 0.069 | 0.905 |
+| pooled / pooled | +0.072 | 0.082 | 0.079 | 0.865 |
+| pooled / trial | +0.036 | 0.068 | 0.068 | 0.915 |
+
+The variance problem is gone: the cv/pooled SE now matches the sd (0.085 vs 0.088; it was
+0.167 vs 0.408). What is left is bias. Diagnostics, without tuning:
+
+- The screen drops the lower-edge spline of every covariate from phi (`x0_spline0`,
+  `x1_spline0`, `x2_spline0` in rep 0; 3 phi and 3 to 4 psi columns per fold on average). The
+  effect-model groups (A = 1, A = 0 on 1,600 rows) are below the about 2,500 rows at which the
+  edge spline passes k_min. Without its edge spline the remaining splines no longer span the
+  linear function, and the true bias 0.3 + 0.8 W1 is linear in W1 in the lower tail, where the
+  external rows are (S ~ expit(-0.3 + W1)). So the screen adds working-model bias
+  Psi_w - Psi there.
+- Evidence, 40 replicates with the screen off (k_min = 0, scratch monkeypatch): pooled/pooled
+  bias +0.032, sd 0.104, SE 0.099, cover 0.925; cv/pooled bias +0.127, sd 0.135, SE 0.236,
+  cover 0.85. So the screen roughly doubles the pooled-form bias (+0.032 to +0.072), and the cv
+  form carries a bias of about +0.1 with or without the screen. With the screen off its SE
+  overstates the sd (the T_v directions are unstable on unscreened tail columns); with it on,
+  SE and sd agree.
+- The estimate is uncorrelated with the number of dropped psi columns (r = 0.02).
+
+Candidate next steps for the reviewer (not tried): screen phi columns by the support of the
+group the coefficient is identified on, without dropping edge splines that the span needs (for
+example, keep the full spline block of a covariate or drop it whole); and separately find the
+remaining cv/pooled bias, for example by computing the working-model truth Psi_w for this law
+with the dictionary fixed, to tell projection bias from estimation bias.
