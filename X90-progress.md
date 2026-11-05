@@ -305,3 +305,73 @@ Diagnostics:
   - Untested: rerun with correctly specified or flexible nuisance learners. If the bias then
     vanishes, the engine is fine and the scratch law's learners were the issue. The earlier
     tables used the same learners, so their bias shares this source.
+
+### Nuisance check: the bias came from misspecified learners, not the engine (T1 done)
+
+Same law, n = 2,000, V = 5, projection truth as above. Script `/tmp/claude-0/x90-t1/check_v3.py`
+(scratch). Every fit converged.
+
+(i) Correctly specified nuisances. Model classes derived from the law, with
+s1 = expit(-0.3 + W1) and a0 = expit(0.5 W1):
+- `g = 0.5 s1 + (1 - s1) a0`: the 4-parameter mixture `0.5 expit(b0 + b1 W1) + (1 - expit(b0 + b1 W1)) expit(c0 + c1 W1)`, fitted by MLE (BFGS, best of three starts).
+- `Pi(W, a)`: logit Pi(W, 1) = log 0.5 + logit s1 - log a0 = b + W1 + softplus(-0.5 W1), and
+  logit Pi(W, 0) = b + W1 + softplus(0.5 W1). An unpenalized logistic regression on
+  `[W, A, A softplus(-0.5 W1), (1 - A) softplus(0.5 W1)]` contains it.
+- `pi(W) = s1`: an unpenalized logistic regression on W.
+- `Qt(W, a) = 2 + 1.5 a + W1 + W2 + 0.3 (1 - Pi(W, a)) + 0.8 W1 (1 - a)(1 - Pi(W, 0))`: OLS on
+  `[W, A, 1 - Pi(W, A), W1 (1 - A)(1 - Pi(W, 0))]`.
+- `theta(W) = 2 + W1 + W2 + 1.5 g + 0.3 (1 - s1) + 0.8 W1 (1 - s1)(1 - a0)`: OLS on
+  `[W, g, 1 - s1, W1 (1 - s1)(1 - a0)]`.
+The Qt and theta features use the true functional forms of Pi, g and s1, which are known
+transforms of W. Q is not needed, because no outcome is missing.
+
+(ii) The agreed flexible library: `cleverly.SuperLearner` with three candidates, with
+`n_folds` (10) and `random_state=0` at their defaults. For probabilities the meta-learner is
+"nnloglik" with clip = g_bounds = (0.01, 0.99); for outcomes it is the default NNLS.
+- spline GLM: `SplineTransformer(n_knots=5, degree=3)` + `LogisticRegression(max_iter=2000)`
+  or `LinearRegression`;
+- HistGradientBoosting: `max_depth=3, learning_rate=0.05, l2_regularization=1.0,
+  early_stopping=False`, other settings at sklearn defaults;
+- the lasso of `default_library(task)`.
+
+Because of run time, (ii) has 40 replicates, not 200: 200 would take about 9.5 h on the VM's
+4 cores. Its Monte Carlo SE is about 0.013 on a bias and 0.035 on a coverage. For (i) these
+are 0.006 and 0.016.
+
+| nuisances | cell | bias vs Psi | bias vs Psi_w | beta err | plug-in err | sd | mean SE | cover Psi | cover Psi_w |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| misspecified (above, 200) | cv / pooled | +0.057 | +0.056 | +0.057 | -0.001 | 0.085 | 0.086 | 0.900 | 0.920 |
+| (i) correct, 200 | cv / pooled | +0.003 | +0.001 | +0.003 | -0.001 | 0.081 | 0.083 | 0.940 | 0.945 |
+| (i) correct, 200 | cv / trial | -0.001 | +0.002 | +0.003 | -0.001 | 0.066 | 0.069 | 0.940 | 0.945 |
+| (i) correct, 200 | pooled / pooled | +0.016 | +0.016 | +0.017 | -0.001 | 0.079 | 0.078 | 0.930 | 0.925 |
+| (i) correct, 200 | pooled / trial | +0.002 | +0.005 | +0.006 | -0.001 | 0.067 | 0.068 | 0.930 | 0.935 |
+| (ii) flexible, 40 | cv / pooled | +0.040 | +0.039 | +0.040 | -0.001 | 0.080 | 0.084 | 0.950 | 0.950 |
+| (ii) flexible, 40 | cv / trial | +0.027 | +0.030 | +0.031 | -0.001 | 0.071 | 0.068 | 0.900 | 0.900 |
+| (ii) flexible, 40 | pooled / pooled | +0.038 | +0.038 | +0.039 | -0.002 | 0.080 | 0.079 | 0.950 | 0.950 |
+| (ii) flexible, 40 | pooled / trial | +0.022 | +0.024 | +0.024 | +0.001 | 0.073 | 0.068 | 0.900 | 0.900 |
+
+Reading:
+- **(i) removes the bias in the CV form.** cv bias is within 0.003 of Psi_w, under 0.5 MC SE,
+  and coverage is 0.94 to 0.945. So the targeting and CV construction are sound, and the
+  earlier bias was nuisance misspecification. No engine defect.
+- **The pooled/pooled residual.** It keeps +0.016 (about 2.7 MC SE, 0.2 sd), cover 0.93. It is
+  in the betas. One plausible source, not tested: the pooled form selects and refits on the
+  same rows whose nuisances it uses.
+- **(ii) removes about a third of the bias.** cv/pooled goes from +0.057 to +0.040,
+  pooled/pooled from +0.050 to +0.038, and the trial cells from about +0.045 / +0.037 to
+  +0.030 / +0.024. The bias is still in the betas; it is about 3 MC SE and 0.3 to 0.5 sd.
+  Coverage is 0.90 to 0.95, within MC error of 0.95 for the pooled population and about 1.4
+  MC SE low for the trial population.
+- So the flexible library reduces the bias but does not remove it at n = 2,000 on this law.
+  The likely cause is the mixture forms of g and Pi, which none of the three candidates
+  represents exactly. Whether this counts as "mostly" is for the reviewer.
+
+Timing per fit with (ii), each fit on one core, 4 fits running in parallel:
+- form="cv": median 254 s (cv/pooled) and 249 s (cv/trial);
+- form="pooled": median 86 s and 84 s.
+- For comparison: (i) took 6.5 s (cv) and 1.7 s (pooled) per fit; linear/logistic about 3 s
+  per cv fit.
+- The cv cost is the 5 cross-fits plus the 10 pair fits for each of 5 nuisances, each a
+  10-fold SuperLearner of 3 candidates; the lasso's `LogisticRegressionCV(saga)` is the
+  slowest candidate. Budget for T3: about 250 s per cv fit and 85 s per pooled fit, per core,
+  at n = 2,000.
