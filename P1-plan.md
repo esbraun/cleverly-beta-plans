@@ -1631,3 +1631,109 @@ exception. The shared bias, coverage and rejection columns are blank on ratio ro
 
 **Runner brief.** One run per study. Run `ep-cate` on at least 16 vCPU (about 5.6 h of wall
 time). With fewer, resume from checkpoints with a new empty `--output` and no `--fresh`.
+
+## Amendment rev 2.6 (learned-rule-ep resized after its pilots; declared before any declared draw)
+
+**Reason.** The 5.5 sizing pilot (2,000 draws of `ep_nonexc_4k`) read an SE ratio of 0.970 and
+an oracle-SE ratio of 0.969: the reported SE is right for the realized rules, and rule learning
+adds about 6.5% to the error variance at n = 4,000. Ratio less one SE is 0.953, below 0.96, so
+under rev 2.5 the run could not add the `T49` rows; the assurance of the three 4k cells was 0.74,
+0.81 and 0.85. The maintainer chose to pilot a larger n and redeclare. This changes the cells'
+size and count only; no margin, band, law, learner, control or red-cell reading moves.
+
+**Size pilot** (`tests/studies/learned_rule_ep_size_pilot.py`, record seed 20261131, streams
+`se_ratio_size_pilot_1` and `se_ratio_size_pilot_1_folds`, disjoint from every declared seed and
+the first pilot; about 10 CPU-h). Each draw also fits the limit-rule fit (rule fixed at the EP
+limit rule, same sample and folds), whose error correlates with the learned fit's at 0.95 to
+0.97.
+
+| cell | n | draws | SE ratio | oracle-SE ratio | coverage | variance ratio to limit fit | paired SE ratio |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| non_exceptional | 8,000 | 600 | 1.018 | 1.018 | 0.950 | 0.974 (0.023) | 1.014 (0.012) |
+| non_exceptional | 16,000 | 1,400 | 0.997 | 0.996 | 0.953 | 0.993 (0.015) | 1.004 (0.008) |
+| misspecified_limit | 16,000 | 1,400 | 1.011 | 1.010 | 0.942 | 1.008 (0.014) | 0.997 (0.007) |
+| optimal_known_g | 16,000 | 1,400 | 1.009 | 1.008 | 0.955 | 1.034 (0.015) | 0.983 (0.007) |
+
+Excess error variance at `non_exceptional`: 0.13 (0.09) at 2k, 0.065 (0.033) at 4k, -0.026
+(0.023) at 8k, -0.007 (0.015) at 16k. The 4k-to-16k drop is 0.072 (0.037). Four sizes do not pin
+a power-law rate.
+
+**Redeclaration.** `ep_nonexc`, `ep_misspec` and `ep_optimal` calibration cells move from
+n = 4,000 to n = 16,000. The 5.5 rule, read on the 16k `non_exceptional` cell (0.997 - 0.020 =
+0.977), gives R = 4,800 and admits the `T49` rows. At 4,800 the `misspecified_limit` cell's
+assurance is 0.85 (B2 target 0.9), so R = 7,200, the rule's other count. At 7,200 every gated
+cell reaches the target on the unpaired reading (0.965, 0.917, 0.953) and on the paired reading
+(1.000, 0.972, 0.996), which takes the limit-rule fit's SE ratio as 1. Every other cell is
+unchanged: the primary phase at 2k (2,000 per law), the 1k diagnostic, the 2k exceptional
+report, and the 500-draw 2k control. The record seed is 20261481 (the rev 2.5 search rule at
+R = 7,200, also clear of the size pilot).
+
+**Cost.** Calibration about 89 CPU-h, the rest about 23, about 112 CPU-h in all: about 29 h of
+wall time on 4 vCPU, or 7 h on 16. One run, which resumes from its checkpoints. This replaces
+the 5.5 budget line (65 to 85 CPU-h) and the 5.6 row for `learned-rule-ep`.
+
+## Amendment rev 2.7 (PR-c reviews; declared before any declared draw)
+
+**Reason.** The PR-c implementation review (M2) and design review (S1 to S5) found the limit
+misnamed, the family-wise assurance unstated, a likely red without a reading, and the `T49`
+scope silent on the size move. No declared draw has happened. No margin, band, law, learner,
+control, count or seed moves.
+
+**Limit (impl M2).** The EP limit is the P0 projection of the effect onto the span of the
+default sieve's largest member (six cosines of `W1` plus the indicator of `W2`, 8 columns), not
+the additive projection. At a fixed size the doubly robust convergence to that member's span
+holds (EP paper). With the size chosen by CV over the finite family, convergence of the chosen
+size to the largest member is the package's own argument; the EP paper proves no limit for a
+selected size. A declared final learner carries no limit claim. Recomputed:
+
+| quantity | `non_exceptional` | `misspecified_limit` |
+| --- | --- | --- |
+| thresholds (W2 = 0, W2 = 1) | -0.077024, -0.116253 | 0.284089, 0.260469 |
+| limit-rule SD of the EIF (efficiency bound) | 0.664747 | 0.663107 |
+| gap to the additive projection (sup) | 0.008 | 0.016 |
+
+Against `d0` at `non_exceptional` the limit rule differs on 0.975% of the population, regret
+2.4259e-5, about 0.005 SE at n = 16,000. The size pilot's paired fit ran with the additive rule;
+its paired truths are that rule's value, so its readings stand.
+
+**Family assurance (design S1).** At R = 7,200 (`test_learned_rule_ep_design.py` computes each):
+
+| reading | `non_exceptional` | `misspecified_limit` | `optimal_known_g` | family |
+| --- | --- | --- | --- | --- |
+| unpaired | 0.965 | 0.917 | 0.953 | 0.84 |
+| pooled: paired x pooled limit-fit ratio 1.011 (SD 0.012) | 0.973 | 0.965 | 0.994 | 0.94 |
+| paired, limit-fit ratio = 1 | 1.000 | 0.972 | 0.996 | 0.97 |
+
+The per-cell 0.9 target (rev 2.5 B2) holds on every reading. The paired reading assumes the
+limit-rule fit's SE ratio is 1, which theory does not give at `misspecified_limit`. The unpaired
+family reaches 0.90 only at about R = 9,600 (0.94 at 14,400). The 5.5 rule allows only 4,800 or
+7,200, so R stays at 7,200. The predicted false-red rate (16% unpaired, 6% pooled) is absorbed by
+the readings below.
+
+**Limit-rule paired fit and its reading (design S2).** Every calibration replicate also fits the
+limit-rule fit (same estimator, sample and folds, rule fixed at the EP limit rule; about
+1.5 CPU-h) and publishes `limit_estimate`, `limit_std_error` and `limit_truth` as descriptive
+columns. New reading: a `<law>__declared` or `optimal_known_g__declared` cell red above the band
+whose limit-rule fit's SE ratio is above 1 by about the same amount reads as the fixed-rule
+CV-TMLE's conservative variance; published red under `reporting` with owner P1, no `T49` row
+for that law, not a rule-learner defect. Reading 1 (below the band with the oracle-SE ratio
+below one alike) now covers `optimal_known_g__declared` too. "Error variance within about 1.5%
+of the limit fit" holds for the learned-value cells only; the optimal cell reads 3.4% (SD 1.5%).
+
+**Exceptional reading (S3).** `summarize_properties` publishes the declared reading of the
+exceptional cell in a `reading` column (the smoke label off budget, rule L9).
+
+**Rule quality (S4).** Only `optimal_known_g__declared` sees the learned rule's quality; the EP
+curve's `1/g` term is seen only by unit witness W-c1. Stated in the study docstring and the
+technical reference.
+
+**`T49` scope (S5).** Every `T49` and `T49.optimal` row's limits carry
+`learned_rule_ep_properties.T49_LIMITS`: calibrated at n = 16,000 at these laws, and the
+n = 4,000 pilot's SE ratio 0.970, coverage 0.9365, about 6.5% excess error variance, whatever
+the run shows.
+
+**Roadmap (impl m8).** Plan 1.6 says P1 leaves the roadmap at PR-c. It stays instead: the
+refusals still route to it and the `learned-rule-ep` run has not happened. P1 leaves when the
+studies run; the coordinator reserves a successor ID for the remaining compositions then.
+
+**Cost.** About 114 CPU-h (calibration 90, the rest 23), replacing rev 2.6's 112.
