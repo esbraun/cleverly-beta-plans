@@ -1,6 +1,10 @@
 # X91 plan: survival targets across the estimators
 
-Revision 2.1, 2026-11-07. Rev 2 re-review `X91-plan-review-2.md` (amend then implement: 0
+Revision 2.2, 2026-11-07. Rev 2.2 adds part G (continuous-time survival and competing-risks
+TMLE) and moves the PyTorch learners to a new row X94, after Eric asked to consider the dltmle and
+pytmle packages (code review `X91-external-code-review.md`; papers sent to the local paper
+thread); it also updates part B against the Stitelman and van der Laan (2010) read (plans #496)
+and records PR-A progress. Revision 2.1: rev 2 re-review `X91-plan-review-2.md` (amend then implement: 0
 blockers, 2 majors, 5 minors, 1 nit), all adopted (section 12). Rev 1 review `X91-plan-review.md` (Opus medium, amend then implement:
 2 blockers, 6 majors, 8 minors, 2 nits); every finding adopted, section 12 maps them. Sources:
 `X91-sources.md` (local read, plans #493) folded in. Planning thread: cloud thread 9h4v0k
@@ -13,7 +17,10 @@ X56.
 Eric, 2026-11-05 03:06Z: survival estimands on as many current algorithms as possible.
 2026-11-07 03:31Z (TMLE first): "the point of the library is to provide tmle estimators. users
 will expect included methods are tmle related." 03:42Z: "lets do more work in parallel as
-possible".
+possible". 04:44Z: "make sure to consider https://github.com/shirakawatoru/dltmle and
+https://github.com/SCAI-BIO/pytmle. deep learning methods should use pytorch and be a package
+optional install". 04:45Z: "look up associated papers and review code. update survival and
+competing risk plans based on findings."
 
 Reading: X91 adds survival targets that change what a trial or observational survival analysis
 can answer, on the TMLE engines first. Engines that are not TMLEs inherit a target only where
@@ -46,12 +53,14 @@ estimand by hand today, with both within-node orders.
 | part | target | engine | readiness | PR |
 | --- | --- | --- | --- | --- |
 | A | risk under eliminated competing events (X56 a; roadmap part a) | every longitudinal engine | published identification (Young et al. 2020, read); estimator is the shipped censored TMLE with one more retention factor | PR-A |
-| B | collaborative TMLE for a time-to-event outcome with a baseline treatment (roadmap part b) | hazard `LTMLE` on a held design, collaborative selector | waits on source item 1 (Stitelman and van der Laan 2010, not yet read: bot check; Eric asked to save the PDF) | PR-B |
+| B | collaborative TMLE for a time-to-event outcome with a baseline treatment (roadmap part b) | hazard `LTMLE` on a held design, collaborative selector | source read (X91-sources.md section 1, plans #496); section 5 revised against it | PR-B |
 | C | simulated common-cause replay on censored and survival fits (roadmap part d; F13 (b) and the censoring stop) | `simulated_confounding` | design pending (section 6) | PR-C |
 | D | separable effects with baseline covariates (X56 b; roadmap part e) | hazard `LTMLE` on a held design | identification published (Stensrud et al. 2022, read); TMLE derived by the chain rule (natural extension) | PR-D |
 | E | separable effects with time-varying common causes (X56 c) | - | refused: no source gives an efficient influence curve (Stensrud et al. 2021 names one as future work) | refusal in PR-D |
 | F | doubly robust inference for a survival TMLE (roadmap part c, `DRTMLE` half) | hazard `LTMLE` on a held design, Díaz (2019) drift-corrected TMLE | source read; needs a linear-remainder audit first (section 8) | PR-F |
-| - | `AdaptiveIPTW` survival, structural nested failure-time model (roadmap parts c, f) | non-TMLE | recommended drop (decision card 2026-11-07); no source extends adaptive truncation to survival (sources 6b) | none; refusals kept |
+| G | cause-specific absolute risks in continuous time, every cause and many times targeted at once, with a simultaneous band (the estimand of pytmle and R `concrete`) | new continuous-time engine on a `TimeToEvent` design with a baseline treatment | code reviewed (`X91-external-code-review.md`); waits on the Rytgaard and van der Laan papers and the state learner (local paper thread, 2026-11-07) | PR-G1 (engine, scikit-survival learners), PR-G2 (state learner) |
+| - | PyTorch learners: an MLP, a discrete-time cause-specific hazard network for part G, and the Deep LTMLE joint sequential learner (Shirakawa et al. 2024) | optional extra `cleverly[torch]` | new row X94 (section 8b); waits on the Shirakawa et al. read | X94 |
+| - | `AdaptiveIPTW` survival, structural nested failure-time model (roadmap parts c, f) | non-TMLE | DROPPED (Eric, 2026-11-07 04:16Z); refusals kept and point to `LTMLE` | none |
 
 The longitudinal sensitivity bounds (omitted-variable bound, longitudinal E-value, censoring
 missingness tilt) stay with F16. The roadmap's part (d) row gains an F13 link for the replay.
@@ -242,34 +251,52 @@ Numbers are fixed by the pre-queue Opus design review before declaration.
 
 ## 5. Part B: collaborative TMLE for a time-to-event outcome
 
-Source item 1 is not read. This section records the intended shape; it is revised against the
-read before PR-B starts, and PR-B does not start without it.
+Source read (X91-sources.md section 1, plans #496). Stitelman and van der Laan (2010) target
+$\psi_a(t_k) = P(T_a > t_k) = E_W S(t_k \mid a, W)$ (their eq. 4) and the risk difference, risk
+ratio and log-log survival ratio (5)-(7), for a point treatment with baseline $W$ only and no
+competing events. The TMLE is Moore and van der Laan's: a logistic fluctuation of the discrete
+event hazard, $\operatorname{logit} Q_2 + \varepsilon h$ (16), with clever covariate (11), iterated to
+convergence, $g$ not updated, one $t_k$ per fit. C-TMLE holds $\hat Q_2$ fixed and builds a greedy
+sequence that adds one main term per move to either the treatment mechanism $g_1$ or the
+censoring mechanism $g_2$, scored by the log-likelihood penalized by an influence-curve variance
+term conditional on $A = a$ (24)-(25); V-fold cross-validation picks the number of moves. Within
+an interval the event comes before censoring, the reverse of Young et al.'s order. The paper states
+no theorem (it appeals to collaborative double robustness and offers the bootstrap).
 
-- **Home.** Hazard `LTMLE` on a held baseline-treatment design (`TimeToEvent`): that path targets
-  the hazards with the Moore and van der Laan clever covariate (`hazard.py:1214`). A collaborative
-  selector chooses the treatment and censoring covariates (or learners) feeding $g$ and $G$, using
-  the strategy vocabulary of point `CTMLE` (`greedy`, `ordered`, `discrete`, `learners`) as far as
-  the source supports. A shared selector core is factored out of `ctmle.py:_Selector` (:3803)
-  only if the point C-TMLE A/B replay stays bit-identical.
-- **Selection target.** One selection per horizon and contrast (arm risks or risk difference),
-  as the source targets one time point. Joint selection across horizons is refused. `curve()`
-  and `rmst()` on a collaborative fit report per-horizon points from separate selections and say
-  so; a curve-level monotonicity guarantee is not claimed.
-- **Inference.** Points with the `plugin_` spread names, no interval claim (F18), unless the read
-  shows a stated condition that covers the selection; then the plan is revised first.
-- **Competing risks and part A.** Ship only if the read confirms the loss is a sum over hazard
-  factors (then a finite sum); otherwise refused pre-fit. An eliminated cause's $D$ factor is one
-  more factor the selector may choose covariates for.
+- **Home.** Hazard `LTMLE` on a held baseline-treatment design (`TimeToEvent`), which already
+  targets the hazards with the same clever covariate (`hazard.py:1214`). The selector adds main
+  terms of the baseline covariates to $g_1$ and to $g_2$ (one shared candidate list, each move
+  names its mechanism), as the source does. Strategy `greedy` only; `ordered`, `discrete` and
+  `learners` (point `CTMLE` vocabulary) have no survival source and are refused with that reason.
+  A shared selector core is factored out of `ctmle.py:_Selector` (:3803) only if the point
+  C-TMLE A/B replay stays bit-identical.
+- **Within-node order.** The wide container reads censoring before the event at a node, the
+  source reads the event first. PR-B states which order each input path (wide, long panel,
+  `TimeToEvent` coarsening) encodes before it starts, and tests the selector under both: the
+  selector only changes which covariates enter $g_2$, so the order changes the clever covariate's
+  censoring factor, not the selection procedure.
+- **Selection target.** One selection per horizon $t_k$ and per arm-risk or contrast, as in the
+  source. Joint selection across horizons is refused. `curve()` and `rmst()` on a collaborative
+  fit report per-horizon points from separate selections and say so; no monotone curve is
+  claimed.
+- **Penalty.** The loss is the source's (24)-(25): the hazard log-likelihood plus the variance of
+  the influence curve among units with $A = a$, computed on the validation fold.
+- **Inference.** Points with the `plugin_` spread names, no interval claim (F18): the source gives
+  no theorem for the selected fit, and its simulations show undercoverage when $Q$ is misspecified
+  under strong positivity violation (Wald coverage 0.89 to 0.95 for C-TMLE at $n = 500$).
+- **Competing risks and part A.** Refused pre-fit: the source has one event type, and an eliminated
+  cause would add a third mechanism the source's loss does not cover.
 - **Refusals.** Time-varying treatment or covariates, known mechanisms, `targeting="one_step"`,
-  cross-fitting beyond what point C-TMLE supports.
+  strategies other than `greedy`, cross-fitting beyond what point C-TMLE supports.
 - **Checks.** With the candidate sequence fixed at the full set, the collaborative fit equals the
   hazard `LTMLE` fit. Selection witness on a law with an instrument-like covariate: on one exact
   sample, the plug-in influence-curve variance of the collaborative fit is below the full-$g$
   fit's, and the true selection is not the first candidate, so a mutation that scores candidates
-  by the untargeted loss (all ties) visibly changes the selection.
-- **Study `survival-ctmle`.** Bias and spread against hazard `LTMLE` on a near-positivity law
-  with an instrument (the source's setting if the read gives it), primary $n \ge 1{,}000$; the
-  plugin spread is reported, not gated. No packaged comparator exists; none is planned.
+  by the untargeted loss (all ties) visibly changes the selection. A mutation that drops the
+  variance penalty changes the selected count on the same sample.
+- **Study `survival-ctmle`.** Bias and spread against hazard `LTMLE` on the source's setting
+  (a near-positivity law with odds ratios 1, 10 and 15 for the violation), primary
+  $n \ge 1{,}000$; the plugin spread is reported, not gated. No packaged comparator exists.
 
 ## 6. Part C: simulated common-cause replay on censored and survival fits
 
@@ -367,6 +394,75 @@ TMLE, so it replaces the "DRTMLE on a `TimeToEvent` design" request.
   estimated index so the term can show).
 - `AdaptiveIPTW` survival is dropped if Eric confirms (no source; non-TMLE).
 
+## 8a. Part G: continuous-time survival and competing-risks TMLE
+
+The target of pytmle (Python port of R `concrete`; code review `X91-external-code-review.md`
+section 2): for a baseline treatment $A$ and baseline covariates $W$, the cause-specific absolute
+risk $F_j(\tau \mid \mathrm{do}(A=a)) = E_W\,F_j(\tau \mid a, W)$ for every cause $j$ and every
+target time $\tau$ in a set, with right censoring, in continuous time (the grid is the observed
+event times), plus differences and ratios. Sources: Rytgaard, Eriksson and van der Laan (2023,
+Biometrics), Rytgaard and van der Laan (2024, Lifetime Data Analysis), Chen et al. (`concrete`),
+Munch and Gerds (2024, state learner). They are with the local paper thread; this section is
+revised against that read (EIF, update, stopping rule, the conditions for the Wald interval and a
+simultaneous band) before PR-G1 starts, and PR-G1 does not start without it.
+
+What it adds over the shipped hazard `LTMLE` on a `TimeToEvent` design: no coarsening grid (the
+shipped path fits one hazard model per declared node, which does not scale to every event time),
+hazard learners that fit the whole curve in one model (Cox, random survival forest, a hazard
+network), every cause and every target time updated together, and a band over times.
+
+- **Home.** A new engine on a `TimeToEvent` design with a baseline treatment (binary first;
+  categorical if the read allows) that is not binned: today `grid=None` bins integer times, so
+  PR-G1 names the switch (for example `method="continuous_tmle"`). Binned designs keep the hazard
+  `LTMLE`.
+- **Hazard learners.** A small protocol: fit on (time, cause, $A$, $W$), return each cause's and
+  the censoring hazard on a time grid. Adapters for scikit-survival Cox and random survival forest
+  in a new optional extra `survival` (lazy import, refused with an install hint when missing); a
+  discrete-time cause-specific hazard network comes from X94 (`cleverly[torch]`). PR-G2 adds the
+  state learner (Munch and Gerds 2024) as the selector over a library, cross-fitted on seeded,
+  shuffled folds.
+- **Targeting.** The one-step update of the sources over all $(j, \tau)$ at once (pytmle
+  `tmle_update.py`: hazards times $\exp(\varepsilon\, \sum P_n D_{j,\tau} h_{j,\tau} / \lVert P_n D\rVert)$,
+  step halving, stop when every $|P_n D_{j,\tau}| \le \hat\sigma_{j,\tau}/(\sqrt n \log n)$), with
+  the fixes the review names: every cause's hazard moves (p2), one clever covariate for the
+  update and the curve (p3), the all-cause survival as the product limit
+  $\prod (1 - \sum_j \lambda_j)$ so the incidences add to $1 - S$ (p1), vectorised curves (p5).
+  Denominator bounds through `g_bounds` on $g(a \mid W)\,S_c(t^- \mid a, W)$, reported.
+- **Inference.** Pointwise Wald and the sup-t multiplier band the longitudinal engines already
+  build (p6), under the conditions the read states; until then points only.
+- **Compositions.** `curve()`, `ratio()`, `rmst()`, the E-value for the risk ratio (as the shipped
+  `TimeToEvent` path), the bootstrap. Part A's elimination in continuous time is the same move
+  (the eliminated cause becomes censoring and its hazard joins $S_c$); it ships in G only if the
+  read gives the continuous-time EIF in that form, otherwise refused with that reason.
+- **Checks.** Reduction: with every event time on a declared grid and saturated hazard learners,
+  the engine equals the shipped hazard `LTMLE` (discrete time) to 1e-10, on the two-cause exact
+  law; that is why p1 matters. Influence curve equals the Gateaux derivative on the exact law.
+  Mutations: freezing a non-reported cause's hazard (p2) breaks the curve; clipping $h$ in the
+  update only (p3) breaks the score identity; `exp(-\Lambda)` survival (p1) breaks the reduction.
+- **Study `continuous-time-survival`.** Primary $n \ge 1{,}000$, two causes, informative
+  censoring, a misspecified-$g$ cell and a misspecified-hazard cell; coverage of the pointwise
+  interval and the band. Comparators (never blocking): pytmle 0.7.0 in its own environment
+  (Python; avoid its subset-of-causes path, p2) and R `concrete` (local).
+
+## 8b. X94: PyTorch learners (optional extra `cleverly[torch]`)
+
+Eric 2026-11-07 04:44Z: deep learning methods use PyTorch and are an optional install. These are
+not survival-specific, so they get their own row, X94, with its own plan after the Shirakawa et
+al. (2024) read. What X91 needs from it:
+
+- `torch` only (no lightning, optuna, pycox, tensorboard): plain training loops, seeded, CPU by
+  default, imported lazily inside `cleverly.learners.torch`; a missing `torch` raises an install
+  hint. A CI job installs the extra; the fast suite skips those tests without it.
+- An MLP classifier and regressor with the sklearn interface (any nuisance), and a discrete-time
+  cause-specific hazard network for part G's library (our own DeepHit-style code, not pycox).
+- The Deep LTMLE joint sequential learner (Shirakawa et al. 2024; dltmle reviewed): one transformer
+  fits every node's sequential regression by the temporal-difference loss and the treatment and
+  censoring heads. In cleverly it plugs into the iterated-mean `LTMLE` as a joint learner,
+  cross-fitted by outer fold (dltmle fits in sample, finding d1), bounded by `g_bounds` (d2), and
+  targeted by cleverly's own step unless the read shows the common-epsilon form is needed (d3).
+  Comparator: dltmle in its own environment (it pins `numpy<2`, d5); its odds-ratio interval is
+  not read (d4).
+
 ## 9. Order, parallel work and dependencies
 
 | PR | waits on | parallel with | shared files |
@@ -375,7 +471,10 @@ TMLE, so it replaces the "DRTMLE on a `TimeToEvent` design" request.
 | PR-C | design note reviewed; PR-A merged | PR-D, PR-F | `sensitivity/_simulated_confounding_longitudinal.py`, `validation-methods.md` |
 | PR-D | PR-A merged | PR-C | `hazard.py` (new functions), `study.py`, docs |
 | PR-F | audit note; PR-A merged | PR-C, PR-D (separate functions in `hazard.py`) | `hazard.py`, `methods.py` |
-| PR-B | source item 1 read; PR-A merged | the others | `hazard.py`, new `longitudinal/collaborative.py`, `methods.py` |
+| PR-B | PR-A merged (source read, plans #496) | the others | `hazard.py`, new `longitudinal/collaborative.py`, `methods.py` |
+| PR-G1 | the Rytgaard / `concrete` read; section 8a revised and reviewed | PR-B, PR-C, PR-D, PR-F | new `survival/` engine module, `study.py` (`TimeToEvent`), `methods.py`, `pyproject.toml` (extra `survival`) |
+| PR-G2 | PR-G1; the state-learner read | X94 | the learners module |
+| X94 | the Shirakawa et al. read; its own plan | X91 parts | new `learners/torch/`, `pyproject.toml` (extra `torch`), CI |
 
 Tier-1 conflict check: X90 and P1 PR-c touch no longitudinal engine code, so PR-A can start in
 parallel. They share `docs/roadmap.md`, `scope-and-refusals.md`, `evidence.md`,
@@ -397,9 +496,31 @@ pre-fit refusal test whose text names what is missing. R comparator runs follow 
 
 ## 11. Open questions (recommendations)
 
-1. Drop `AdaptiveIPTW` survival and the structural nested failure-time model? Recommended yes
-   (decision card to Eric, 2026-11-07).
-2. Stitelman and van der Laan (2010) needs Eric to save the open-access PDF locally; PR-B waits.
+1. Resolved: `AdaptiveIPTW` survival and the structural nested failure-time model are dropped
+   (Eric, 2026-11-07 04:16Z).
+2. Resolved: Stitelman and van der Laan (2010) is read (plans #496); part B is revised.
+3. Part G's continuous-time elimination (part A in continuous time): ship if the read gives the
+   EIF in the censoring form, else refuse. Recommended.
+4. X94 as its own row rather than a part of X91: recommended, since the MLP and the Deep LTMLE
+   learner serve end-of-study outcomes too.
+
+## 11a. PR-A progress (2026-11-07)
+
+Pushed on cleverly-tmle `claude/project-thread-9h4v0k`: `eliminate=` on the data, `fit()` and
+the three longitudinal designs; the two-factor retention on every engine; the stacked IPW block;
+exact-law checks with influence curve equal to the Gateaux derivative on six engines and the
+mutation controls; refusals (E-value, simulated confounding, structural nested means, generated
+outcomes and plasmode); the setup and result summaries ("probability of relapse by time 1 if every
+unit followed plan a0, had death been prevented"); `competing_learner=` on every engine; the
+support key `missing=("censoring", "eliminated")`; compositions (RMST, ratios, curve, truncation
+replay, saturated working model, bootstrap). Deviations from 4.2/4.3, for the implementation
+review: parameter names stay `risk_regimen[...]` (the summary and the result's `eliminated` carry
+the elimination, since the name parsers are shared); learned regimens refuse the fit through their
+existing survival refusal (X11 b2); variable importance has no longitudinal path, so nothing to
+compose; IPSI has no exact check, because IPSI refuses a held baseline treatment and the only
+two-cause exact law has one; the frequency-weighted bootstrap never takes a survival fit. A
+pre-existing crash fixed on the way: `ParametricGFormula` raised IndexError on every held design.
+Left: docs, the notebook, the implementation review, the study.
 
 ## 12. Review record (rev 1 review, X91-plan-review.md)
 
