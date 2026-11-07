@@ -6,14 +6,13 @@ First-hand read on Eric's machine for the brief `X91-research-brief.md` (branch
 means only the abstract was read (via OpenAlex or arXiv metadata), never the paper.
 
 **Access.** The De Gruyter, PMC and bepress copies sit behind bot-check pages ("Just a moment",
-"Preparing to download"). This session did not try to get around them. Item 1 is therefore
-**not read**, and items 2 and 3 are read from arXiv, not the DOI version. To finish item 1, save
-the open-access PDF from https://doi.org/10.2202/1557-4679.1249 (De Gruyter marks it open access)
-in a browser to `cleverly-references\X91\stitelman2010.pdf`. A local session can then add section 1.
+"Preparing to download"). This session did not try to get around them, so items 2 and 3 are read
+from arXiv, not the DOI version. Eric downloaded item 1's open-access PDF in his browser
+(`cleverly-references\X91\stitelman2010.pdf`), and section 1 is read from it.
 
 | # | source | version read | published version | TMLE? |
 | --- | --- | --- | --- | --- |
-| 1 | Stitelman and van der Laan (2010), C-TMLE for time to event data | **not read** (blocked) | Int J Biostat 6(1), Art. 21 (2010), doi:10.2202/1557-4679.1249 (open access, not reachable here) | yes by title (C-TMLE); unverified |
+| 1 | Stitelman and van der Laan (2010), C-TMLE for time to event data | **published version** | Int J Biostat 6(1), Art. 21 (2010), doi:10.2202/1557-4679.1249 | **yes**: TMLE and C-TMLE |
 | 2 | Young, Stensrud, Tchetgen Tchetgen and Hernán (2020) | arXiv:1806.06136**v3** (7 Nov 2019) | Stat Med 39(8):1199-1236, doi:10.1002/sim.8471; author manuscript PMC7811594 (blocked) | **no**: parametric g-formula and IPW |
 | 3 | Stensrud, Young, Didelez, Robins and Hernán (2022) | arXiv:1901.09472**v3** (13 Feb 2020) | JASA 117(537):175-183, doi:10.1080/01621459.2020.1765783 | **no**: parametric g-formula and two IPW estimators |
 | 4 | Stensrud, Hernán, Tchetgen Tchetgen, Robins, Didelez and Young (2021) | **published version** (Springer open access; Lifetime Data Anal 27(4):588-631) | doi:10.1007/s10985-021-09530-8 | **no**: g-formula and weighted estimators; EIF estimators named as future work |
@@ -28,7 +27,7 @@ move (memory note "preprint-and-published-section-numbers-differ").
 
 | brief item | finding |
 | --- | --- |
-| 1 Stitelman and van der Laan 2010 | Not read: the publisher, bepress and PMC copies are all behind bot checks. Nothing is recorded from it. |
+| 1 Stitelman and van der Laan 2010 | Target ψ_a(t_k) = Pr(T_a > t_k) (4), with RD, RR and RH contrasts (5)-(7). The TMLE fluctuates the logit event hazard with the clever covariate h_a (11), iterated (16); g is not updated. The C-TMLE greedily adds main terms to the treatment **or** the censoring mechanism; its loss is a penalized log-likelihood (24), and V-fold CV chooses the number of moves. Inference: the empirical variance of the EIF (19)-(20), with no theorem; bootstrap offered. Simulations: n = 500, 500 replications, positivity (ETA) violations. Node order: the event comes before censoring within an interval. |
 | 2 Young et al., eliminated competing events | Risk under elimination, eq (5); direct effect (6); identification (20)-(22); g-formula (23); IPW form (24)-(25), treating the competing event exactly like loss to follow-up; estimators (36) and (37) in Sec 8.1. Node order: (C_{k+1}, D_{k+1}, Y_{k+1}) then L_{k+1}. Not a TMLE. For DR estimators, Sec 8.1 points to earlier work that treats the competing event "like loss to follow-up". |
 | 3 Stensrud et al. 2022, separable effects | In arXiv v3 the separable-effect g-formula is **(8)** in Sec 5.2; **(5) is the estimand** Pr(Y^{aY,aD}_{k+1} = 1). With censoring, (10) in Sec 5.4. Conditions: exchangeability, consistency, positivity (6) and (7), dismissible components Δ1, Δ2 (Sec 5.1). The treatment is split into A_Y and A_D (A ≡ A_Y ≡ A_D observed). Baseline L only. Not a TMLE. |
 | 4 Stensrud et al. 2021, time-varying common causes | Confirmed in the published text: Sec 6.2, eq **(19)**, with a user-chosen partition L_k = (L_{Y,k}, L_{D,k}) under the assumed order (L_{D,k}, L_{Y,k}); dismissible conditions (14)-(17); strong positivity (18); censoring version (20); weighted estimators (21) and (22), Sec 7; sensitivity analysis Sec 7.3 and App F. Not a TMLE. |
@@ -36,6 +35,95 @@ move (memory note "preprint-and-published-section-numbers-differ").
 | 6a DR inference (Benkeser et al. 2017) on censored survival | **Exists**: Díaz (2019) gives a drift-corrected TMLE of the treatment-specific survival P(T¹ > τ) in discrete time with right censoring, asymptotically normal at √n when one of {propensity and censoring} or {hazard} is consistent at o_P(n^{−1/4}) (Thms 1-3; cross-fitted version Thm 3). Point treatment, one arm, no competing events. |
 | 6b adaptive truncation (Ju, Schwab and van der Laan 2019) on censored survival | **Nothing found.** No citing work of Ju et al. (OpenAlex, 37 citing works) extends it to censored survival. Gruber et al. (2022, AJE, doi:10.1093/aje/kwac087) gives a fixed n-based truncation rule (weights ≤ √n·ln n/5) that "naturally extends to data structures with missing outcomes" (abstract only). Collaborative selection for survival is item 1 itself (unread). |
 | 7 sensitivity analysis for survival fits | Díaz and van der Laan (2013) is general (it can be used "in conjunction with any existing asymptotically linear estimator", abstract only) and does not specifically cover survival. Survival-specific sources found: Stensrud et al. 2021 Sec 7.3/App F (violations of the dismissible conditions); Amoafo, Xu, Platz and Scharfstein, arXiv:2403.02539 (unmeasured confounding with time-to-event outcomes, influence-function based, not TMLE; abstract only); Jin and Fang, arXiv:2601.06296 (TMLE of an RMST difference via pseudo-observations, with a copy-reference sensitivity analysis **for censoring**; abstract only); Scharfstein, Rotnitzky and Robins (1999), cited by item 2 for sensitivity bounds under violations of (20) (not read). |
+
+## 1. Stitelman and van der Laan (2010), C-TMLE for time to event data
+
+Read from the published PDF (Int J Biostat 6(1), Art. 21, in the 2010 bepress layout; page
+numbers are the article's). Eric downloaded it on 2026-11-07.
+
+**Data and order (Secs 4-5).** O = (W, A, T̃, Δ): binary A, baseline W only, discrete T in
+{1, …, K}. In long form, N1(t) is the event indicator and N2(t) the censoring indicator. The
+likelihood (1) factors as P(W) P(A \| W) Π_t P(N1(t) \| N1(t − 1), N2(t − 1), A, W)
+P(N2(t) \| **N1(t)**, N2(t − 1), A, W). So **within an interval the event comes before censoring**,
+the reverse of Young et al.'s (C, D, Y). Q = (Q1 = P(W), Q2(t, A, W), the event hazard given no event
+yet); g = (g1 = P(A \| W), g2(t, A, W), the censoring hazard). S0(t_k \| A, W) = Π_{t ≤ t_k}[1 − Q2(t, A, W)] (2).
+Identification: consistency and coarsening at random, read off the causal graph (Fig 2); CAR holds
+if T ⊥ C \| A, W. Positivity is discussed as the "ETA" (experimental treatment assignment) assumption.
+
+**Estimands (Sec 6).** ψ_a(t_k) = Pr(T_a > t_k) = E_W S0(t_k \| A = a, W) (4), via the g-computation
+formula (3). Contrasts: RD (5); RR (6); and the log of the ratio of log survivals,
+RH = log{log ψ1 / log ψ0} (7). Averages over time points are allowed. Footnote 5: the mean of RH over
+all time points equals the Cox coefficient if the Cox model holds.
+
+**Comparators (Sec 7).** IPW (8)-(9), and the AIPW of Hubbard, van der Laan and Robins (1999),
+which solves the EIF equation (12). The EIF is (10):
+D_a = Σ_{t ≤ t_k} h_a(t, A, W)[I(T̃ = t, Δ = 1) − I(T̃ ≥ t) Q2(t, A = a, W)] + S0(t_k \| A = a, W) − ψ_a(t_k).
+Its **clever covariate** is (11):
+h_a(t, A, W) = − I(A = a) / [g1(a \| W) Π_{i=1}^{t−1}(1 − g2(i \| A, W))] × S0(t_k \| A, W)/S0(t \| A, W) × I(t ≤ t_k).
+
+**TMLE (Sec 8; Moore and van der Laan 2009).**
+- Fluctuate the event hazard on the logit scale, logit Q2(ε) = logit Q2 + ε h(t, A, W) (16), with a
+  pooled logistic regression on the long-form rows using the initial fit as offset.
+- g1 and g2 are fitted once (Super Learner suggested) and **not updated**.
+- h depends on Q2, so iterate until ε̂ falls below a tolerance (e.g. 0.001).
+- The estimate (13) is the substitution estimator (1/n) Σ_i Ŝ*(t_k \| a, W_i).
+- One t_k per fit, because h carries I(t ≤ t_k).
+
+**Inference (Sec 9).**
+- The TMLE solves the EIF equation (17)-(18). The variance estimate is the empirical variance of D
+  at (Q̂*, ĝ) (19), and the interval is the Wald interval ψ̂ ± 1.96 σ̂/√n (20).
+- Justification: when g is consistent and Q possibly misspecified, the estimator is
+  asymptotically linear with IC D(Q, g0) + D1 (van der Laan and Robins 2003, Sec 2.3.7); van der
+  Laan and Gruber (2010) generalize this to "collaborative consistency" of (Q̂, ĝ). Using D alone is
+  then conservative.
+- Bootstrap intervals are offered as an alternative, which "in certain situations … produce better
+  coverage in finite samples".
+- Delta-method ICs for RD, RR and RH are (21)-(23). As printed, (22) divides by 1 − ψ̂; check it
+  before reuse.
+- The paper states no theorem.
+
+**C-TMLE (Sec 10).**
+- Hold the initial Super Learner fit Q̂2 fixed.
+- Build a sequence of moves M0, …, MJ, J = 2·(number of covariates) + 1. Each move is a pair: a
+  main-term logistic g1 and a main-term pooled logistic g2. M0 has an intercept-only g1 and a g2
+  with a nonparametric time term only.
+- Each step adds one main term to **either** g1 (from W) **or** g2 (from A, W): whichever most
+  increases the penalized log-likelihood of the resulting TMLE. A term used in one mechanism leaves
+  that mechanism's candidate set.
+- When no addition increases the penalized log-likelihood, the current TMLE becomes the new initial
+  Q̂2 and a new clever covariate is started.
+- Loss: the log-likelihood of the hazard, penalized by the variance term (24)-(25). That term is a
+  version of the IC variance that conditions on A = a and averages over all observed W, so it grows
+  where A = a is unlikely even if no such row is observed ("sensitive to … theoretical
+  non-identifiability").
+- The number of moves is chosen by **V-fold cross-validation** of the penalized log-likelihood
+  (Fig 7, steps 1-6). The sequence is then rerun on the full data to that number of moves.
+- Variations tried: trimming and truncation at a fixed X% (little effect); quantile-binarized
+  covariates (the largest gain; used in the simulations, split at the 33rd and 66th percentiles);
+  MSE loss (worse than the log-likelihood).
+- A dimension-reduction step drops covariates with an FDR-adjusted p > 0.10 in an offset univariate
+  regression before sequencing.
+
+**C-TMLE inference (Sec 11).** As in Sec 9: the C-TMLE and its ĝ solve the EIF equation (van der
+Laan and Gruber 2010), so intervals are IC-based Wald intervals. No separate theorem.
+
+**Simulations (Secs 12-14).**
+- Design: W1-W5 multivariate normal (covariance 0.2, truncated at ±2);
+  P(A = 1 \| W) = expit(0.4 + 0.4 W1 + 0.4 W2 − 0.5 W3 + log(ETA OR)·W4), ETA OR ∈ {1, 10, 15}; event
+  hazard expit(0.25 − 0.6 W1 − 0.6 W2 − 0.6 W3 − A); censoring hazard expit(−3 − 0.1(W1 + W2 + W3 + A)).
+- 500 datasets of n = 500; the target is ψ1(2). Q is either correct or misspecified (A and the noise
+  covariate W5 only).
+- Compared: IPW, MLE, AIPW and TMLE (all given the true g model), AIPW and TMLE without W4, and
+  C-TMLE. A second scenario makes W4 also a confounder.
+- Results: Wald coverage for C-TMLE ranges from 0.89 to 0.95 (Table 7). TMLE and C-TMLE coverage
+  falls below 95% when Q is misspecified under high ETA. AIPW keeps its coverage with wider
+  intervals, up to 67% wider than C-TMLE's in the confounder scenario.
+
+**TMLE: yes.** TMLE and C-TMLE for the treatment-specific survival curve with right censoring.
+Scope: point treatment, baseline covariates, no competing events, one time point per fit.
+**[derivation]** Selecting g1 and g2 jointly in one greedy sequence is the C-TMLE route to adaptive
+selection of the censoring mechanism that brief item 6 asks about. Adaptive truncation itself
+(Ju et al.) is not in this paper; only fixed-percentage truncation was tried, as a variation.
 
 ## 2. Young, Stensrud, Tchetgen Tchetgen and Hernán (2020)
 
@@ -234,7 +322,8 @@ propensity bound 5/(√n ln n/5)), extended in its abstract to missing outcomes,
 in causal inference with collaborative targeted minimum loss-based estimation", Biometrics
 76(1):145-157 (2019), doi:10.1111/biom.13135 (first 700 characters of the abstract only; it
 selects confounders for longitudinal LTMLE, and that part says nothing about censoring or survival). The C-TMLE for survival with collaborative
-selection of the treatment and censoring mechanisms is item 1 (unread).
+selection of the treatment and censoring mechanisms is item 1 (section 1); it tries only
+fixed-percentage truncation, as a variation.
 
 ## 7. Source audit: sensitivity analysis covering survival
 
