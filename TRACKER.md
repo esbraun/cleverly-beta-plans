@@ -81,6 +81,7 @@ Branches: `agent/beta-<id>`. Local thread only: worktrees at `C:/Users/erics/Doc
 | 39 | tier 1, rank 4 (PRIORITIES.md) | X90 adaptive TMLE for the ATE from an RCT augmented with real-world data (arXiv:2405.07186) | CLAIMED 2026-11-05 03:41Z by cloud thread if3miw ("Add adaptive TMLE for trials with real-world data"). Sources: X90-sources.md incl. second read (#473). Plan X90-plan.md rev 1, review next | cloud:if3miw | claude/project-thread-if3miw (both repos) | |
 | 40 | tier 2, rank 5 (PRIORITIES.md) | X91 survival targets on as many shipped estimators as possible, taking in X56 | RESERVED 2026-11-05 (Eric 03:06Z) | - | - | |
 | 41 | between tier 1 and tier 2 (PRIORITIES.md rank 4b; Eric 2026-11-07 02:23Z) | X92 plots and visualizations: a `cleverly.plotting` layer of 19 plots chosen for unique insight, plus TOC and Qini targeting curves with intervals | PLAN rev 1 (X92-plan.md), plan review next; implementation waits for P1 (a-c) and X90. Source read X92-sources.md pending (local research thread) | cloud:jis85z (planning) | - | |
+| 42 | after X92 (PRIORITIES.md rank 4c; Eric 2026-11-07 03:06Z) | X93 smooth dose-response curve for a continuous treatment (Kennedy, Ma, McHugh and Small, JRSS-B 2017, arXiv:1507.00747; npcausal `ctseff` comparator; also a TMLE-style candidate, van der Laan, Bibaut and Luedtke 2018, CV-TMLE for a non-pathwise-differentiable kernel-smoothed curve, to be read first-hand) | RESERVED; source read requested with X92-sources.md (local research thread) | - | - | |
 
 ## Log
 - 2026-10-02: tracker created; main at 8ec68865 (PR 255 merged).
@@ -174,6 +175,7 @@ Branches: `agent/beta-<id>`. Local thread only: worktrees at `C:/Users/erics/Doc
 - 2026-10-31 21:15: X32a (x0xkyt) queue item 14(c) is runnable at cleverly-tmle claude/project-thread-x0xkyt 3e19f2a6 (ltmle moved to `reference`, Opus medium design review: ready). Run after rows 20, 21 and 31.
 - 2026-11-01 04:55: X32a item 14(c) done (b7ac5f78) and registered as cleverly-tmle #538 (5ddd57b4). X32a is done.
 - 2026-11-07 02:45: ID reservation (cloud jis85z, Eric request via coordinator): X92 (plots and visualizations; plan X92-plan.md; ordered after tier 1 and before X91). Next free X93, F39.
+- 2026-11-07 03:10: ID reservation (cloud jis85z, Eric decision card 03:06Z): X93 (smooth dose-response curve for a continuous treatment, its own row right after X92). Next free X94, F39.
 
 ## Study queue (cloud -> local thread; see HANDOFF.md section 1)
 
