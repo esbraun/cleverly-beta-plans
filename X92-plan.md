@@ -1,7 +1,8 @@
 # X92 plan: plots and visualizations
 
-Revision 2, 2026-11-07 (rev 1 the same day; Opus medium review X92-plan-review.md: REVISE, 3
-blockers, 9 majors, 7 minors, all adopted here, section 11). Planning thread: cloud thread jis85z ("Plan plots and visualizations
+Revision 3, 2026-11-07. Rev 1 review `X92-plan-review.md` (Opus medium, REVISE: 3 blockers, 9
+majors, 7 minors); rev 2 re-review `X92-plan-review-2.md` (APPROVE WITH CHANGES: 6 new majors,
+9 minors, partly resolved items). All findings adopted; section 11 maps them. Planning thread: cloud thread jis85z ("Plan plots and visualizations
 roadmap row"), plans branch `claude/project-thread-jis85z`. Base: cleverly-tmle main fd2bfb5e
 (after #562). X92 is a TRACKER row (row 41) and a PRIORITIES.md entry between X90 (rank 4) and
 X91 (rank 5). Its first cleverly-tmle PR adds the `docs/roadmap.md` section and the priority-order
@@ -79,7 +80,8 @@ What we take from the survey:
 A plot ships only when all three hold, and the plan records the answer per plot:
 
 1. **Question.** It answers a question the reader of the result asks ("does the conclusion depend
-   on the truncation bound?"), stated as the plot's title.
+   on the truncation bound?"). The title states the question, or the quantity where a question
+   reads oddly (a forest, a survival curve), and the subtitle names the estimand.
 2. **Shape.** It shows something a table of the same numbers hides: a shape over an axis, a tail,
    a trade-off between two parameters, or where along an axis the data run out.
 3. **No overlap.** No other kept plot answers the same question for the same object.
@@ -93,25 +95,25 @@ targeting curves of section 5.1.
 
 | id | title (the question) | object and data | draws | why it earns a place | seen in |
 | --- | --- | --- | --- | --- | --- |
-| V1 | "Estimated effects" | `TMLEResult`, `TMLEResultSet`, `LongitudinalResult`, `ParameterEstimate`s from several fits or methods, `RefutationResult` tests with their expectation (holds) | forest plot: one row per estimate, point and interval, a null line (0, or 1 on a log axis for ratios), the numbers in a right-hand text column | compares several estimates, contrasts, methods or refutation tests on one scale; shows overlap with the null at a glance | zepid `EffectMeasurePlot`, tmle3, doubleml |
-| V2 | "Risk over time" / "Survival over time" / "Mean outcome over time" | `LongitudinalResult.curve(scale=)`, `simultaneous` (multiplier band), `bootstrap_band` (studentized sup-t band), `isotonic_moves` (holds); counts from `LongitudinalDiagnostics.rows[].n_followed` per regimen and node (holds) | step curves per regimen with pointwise ribbon and, where the fit has one, a lighter band at the horizons; a second panel (shared x) with the difference between regimens and its band; a count row under the axis labelled "Following the regimen, uncensored" (not "at risk": it can include rows that already had the event) | shows when the regimens separate and where the data thin out; the table cannot show the shape or the thinning | concrete, adjustedCurves, survminer, survtmle |
-| V3 | "Restricted mean survival up to each horizon" | `rmst()` / `rmtl()` over the fitted horizons (holds) | RMST per regimen over the horizon with pointwise intervals; difference panel | the horizon choice drives RMST; the curve shows how | adjustedCurves `plot_rmst_curve` |
-| V4 | "Mean outcome by dose" | counterfactual means per declared level of a multi-level treatment (holds) and an `MSMProjection` fit over them; the working model's fitted value at each level with its pointwise interval is derived (5.3) from the coefficients' influence curves | the per-level means as points with intervals; the working-model line with "95% pointwise interval of the working model" | shows how well the working model summarises the means, which the coefficient table cannot | npcausal `plot.ctseff` (different estimator) |
-| V5 | "Effect of shifting the treatment" / "Effect of raising the odds of treatment" | one fit whose request holds a sequence of modified treatment policies or IPSI δ values (`study.py:2307-2320`, `2371-2412`) (holds); its `SimultaneousBands` when that fit computed them | the effect against the shift or δ (log axis for δ), pointwise intervals, the joint band only from that one fit's bands (refused on repeated fits today, `estimators/tmle.py:553`), a null line; separate fits are never joined into a band | shows the policy-response shape (Kennedy 2019 draws exactly this for IPSI); one number per shift hides the shape | npcausal ipsi figures, lmtp users by hand |
+| V1 | "Estimated effects" (quantity title) | `TMLEResult`, `TMLEResultSet`, `LongitudinalResult`, `ParameterEstimate`s from several fits or methods (holds) | forest plot: one row per estimate, point and interval, a null line (0, or 1 on a log axis for ratios), the numbers in a right-hand text column | compares several estimates, contrasts or methods on one scale; shows overlap with the null at a glance | zepid `EffectMeasurePlot`, tmle3, doubleml |
+| V2 | "Risk over time" / "Survival over time" / "Mean outcome over time" (quantity titles) | `LongitudinalResult.curve(scale=)`, `simultaneous` (multiplier band), `bootstrap_band` (studentized sup-t band), `isotonic_moves` (holds); counts from `LongitudinalDiagnostics.rows[].n_followed` per regimen and node (holds) | step curves per regimen with pointwise ribbon and, where the fit has one, a lighter band at the horizons; a second panel (shared x) with the difference between regimens and its band; a count row under the axis labelled "Following the regimen, uncensored" (not "at risk": it can include rows that already had the event) | shows when the regimens separate and where the data thin out; the table cannot show the shape or the thinning | concrete, adjustedCurves, survminer, survtmle |
+| V3 | "Restricted mean survival up to each horizon" (quantity title) | `rmst()` / `rmtl()` at the integer horizons of a fit that reports every node (holds; `rmst` refuses otherwise) | RMST per regimen as points joined by a thin line at integer horizons, pointwise intervals only (no fit computes a band for RMST over the horizon); difference panel | the horizon choice drives RMST; the curve shows how | adjustedCurves `plot_rmst_curve` |
+| V4 | "How does the mean outcome change with the dose?" | counterfactual means per declared level of a multi-level treatment (holds) and a point-treatment `MSMProjection` fit over them (`cleverly.msm`); the working model's fitted mean at each level with its pointwise interval is derived (5.3) from the coefficients' influence curves | the per-level means as points with intervals; the working-model line on the outcome scale with "95% pointwise interval of the working model"; a model with baseline-modifier terms draws one line per declared modifier value, or refuses | shows how well the working model summarises the means, which the coefficient table cannot | npcausal `plot.ctseff` (different estimator) |
+| V5 | "How does the effect change as the policy shifts?" | one fit whose request holds a sequence of modified treatment policies or IPSI δ values (`study.py:2307-2320`, `2371-2412`) (holds); its `SimultaneousBands` when that fit computed them | the effect against the policy parameter, pointwise intervals, the joint band as marks at the policies only from that one fit (refused on repeated fits today, `estimators/tmle.py:553`), a null line. An axis is drawn only when every policy is one family with one scalar parameter (all `Shift` deltas with one cap, stated in the subtitle; all `Scale` factors; scalar δ on a log axis); otherwise the plot falls back to V1. Separate fits are never joined into a band | shows the policy-response shape (Kennedy 2019 draws exactly this for IPSI); one number per shift hides the shape | npcausal ipsi figures, lmtp users by hand |
 | V6 | "Conditional effect by <modifier>" | `EffectCurveResult` (projection or EP curve), `CurveBand`, `predict(..., interval=True)` (holds) | the curve over one modifier with pointwise interval (projection only; an EP curve carries none and the note says so), the band as marks at its declared grid points only, a rug of the modifier's distribution, the ATE as a reference line; other continuous modifiers must be held at declared values (`at={...}`), otherwise the plot refuses; small multiples for a categorical second modifier | shows where the effect changes and where data are thin | EconML CATE interpreters |
 | V7 | "How much does targeting by this score gain?" (TOC) and "Extra outcomes from targeting by this score" (cumulative gain) | new: `TargetingCurve` (section 5.1) | TOC(q) with reference 0, or the cumulative gain G(q) = q · E[τ(X) \| top q by score] with reference q · ATE, over the treated fraction q on the declared grid; pointwise intervals and the uniform band as marks at the grid points; the area (AUTOC, or the Qini RATE) with its interval in the subtitle; up to three scores on one axes | answers "is the score finding people who benefit more, and how much is gained at each budget"; the main CATE validation plot in grf, EconML and causalml | grf, EconML DRTester, causalml, scikit-uplift |
-| V8 | "Do the predicted effects match the measured ones?" | `CurveCalibration` bins (holds, descriptive) | the bin's doubly robust contrast against the mean predicted effect, the 45-degree line, calibration slope and intercept in the subtitle; no interval, with the note "descriptive: bins of out-of-fold refits"; intervals come only for a held-out score from `TargetingCurve` group effects (5.1) | shows where along the prediction range the curve over- or under-states the effect | EconML `plot_cal`, scikit-uplift `plot_uplift_by_percentile` |
+| V8 | "Do the predicted effects match the measured ones?" | `CurveCalibration` bins (holds, descriptive) | the bin's doubly robust contrast against the mean predicted effect, the 45-degree line, "linear calibration slope and intercept" (the projection on (1, s), not the slope of the drawn bins) in the subtitle; no interval, with the note "descriptive: bins of out-of-fold refits"; intervals come only for a held-out score from `TargetingCurve` group effects (5.1) | shows where along the prediction range the curve over- or under-states the effect | EconML `plot_cal`, scikit-uplift `plot_uplift_by_percentile` |
 | V9 | "Predicted probability of treatment, by group" | `result.repeats[r].nuisance.propensity` (out-of-fold, untruncated, `estimators/_nuisance.py:561-568`), `PositivityReport` bounds and tail mass (holds); weighted by the data's weights | mirrored histograms (treated above, untreated below) on a shared probability axis, the truncation bounds as vertical lines with the share of rows beyond each, one panel per arm against the rest when there are more than two arms; with repeats, the first repeat, and the note says so; refused for a continuous treatment | the standard overlap check; shows where one group has no counterparts | tmle3, MatchIt, cobalt `bal.plot`, causallib, twins notebook |
-| V10 | "Size of the largest weights, by time point" | per-row raw and bounded cumulative weights per node and regimen, derived (5.3) from `cumulative(data, plan, bounds)` (`longitudinal/sequential.py:401-421`); `LongitudinalStageRow.effective_n`, `share_truncated` (holds) | per node a box of log raw cumulative weights with the declared bound marked and the share beyond it, and a second panel of the effective sample size over nodes | shows at which decision point positivity breaks down, which a single summary hides | concrete weight distribution |
+| V10 | "At which time point do the weights grow too large?" | per row and node, the weight the fit used (`obs_weights * clever` on `trained_on`, `validation/longitudinal.py:776`, `810-813`) and the raw and bounded cumulative probabilities (`RegimenFit.cumulative_unbounded`, `cumulative`, `longitudinal/sequential.py:814`, `825`), read by a thin derived accessor (5.3); `LongitudinalStageRow.effective_n`, `share_truncated` (holds) | per node a box of the log used weights with the declared bound marked and the share beyond it (no bound line at an IPSI tilt node, whose factor is never bounded), and a second panel of the effective sample size over nodes; the largest horizon of a curve fit and the first repeat by default, named in the note | shows at which decision point positivity breaks down, which a single summary hides | concrete weight distribution |
 | V11 | "Covariate balance before and after weighting" | new descriptive computation (5.2) | love plot: absolute SMD per covariate, two markers (unweighted, weighted), a 0.1 reference line, sorted by unweighted SMD | checks the propensity model on the covariates the reader knows; standard in every weighting package | cobalt, causallib, causalml, zepid |
 | V12 | "Does the estimate depend on <parameter>?" | `TruncationCurve` (bound), `MarginalSensitivityBounds` (Γ), `MissingnessTilt` (tilt) (holds) | the estimate (or the bounds interval for Γ) with its interval against the parameter; a null line; the breakdown or tipping value marked; for truncation, a second panel with the truncated share | one family for every "estimate across a declared parameter" analysis: shows where the conclusion changes | sensemakr extreme plot, concrete |
-| V13 | "How strong would hidden confounding need to be?" | `SensitivityContour` / `contour_data` cells over (cf_d, cf_y) partial R² (`omitted_variable.py:3448-3481`), `BenchmarkResult`, `RobustnessValue` (holds) | filled contour of the cells; the colour-bar label says which end of the bias-adjusted interval the cells hold and whether it includes sampling error (it does not under `assume_consistent_mechanism=True`, which the note says); the null contour bold; benchmark covariates marked at their multiples; the robustness value of the matching kind (point RV, or RV at level α) on the diagonal | the standard sensitivity figure: shows the trade-off between the two strengths, which a single robustness value cannot | sensemakr, dowhy |
-| V14 | "Estimate under simulated confounding" | `SimulatedConfoundingResult` cells over its own `ConfounderStrengthGrid` (signed perturbation strengths and flip probabilities) and its `calibrations` (holds) | a heat map of the estimate over the two strengths in their own units, the null crossing outlined, the observed-covariate calibrations marked; never on V13's axes | covers the estimators the omitted-variable bound does not (longitudinal, learned rules, incremental), so for those fits it is the only answer to V13's question | dowhy simulated confounders |
+| V13 | "How strong would hidden confounding need to be?" | `SensitivityContour` / `contour_data` cells over (cf_d, cf_y) partial R² (`omitted_variable.py:3448-3481`), each the median over draws of the bias-adjusted bound with no sampling error (`_edge`, `:2746-2749`); `BenchmarkResult`; `RobustnessValue["rv"]` (holds) | filled contour of the cells with the colour-bar label "Bias-adjusted lower (or upper) bound, no sampling error"; the null contour bold; benchmark covariates marked at their multiples; the point robustness value on the diagonal, with ρ and the bound side in the subtitle. A confidence-limit contour is not drawn: the limit (`_limit`, `:2752-2768`) is not on the grid, and the plot does not compute it | the standard sensitivity figure: shows the trade-off between the two strengths, which a single robustness value cannot | sensemakr, dowhy |
+| V14 | "How far does the estimate move under a simulated common cause?" | `SimulatedConfoundingResult` cells over its own `ConfounderStrengthGrid` (signed perturbation strengths and flip probabilities), `movement_scale`, `calibrations` (holds) | a heat map of the estimate over two strength axes in their own units, the null crossing outlined; a grid with more axes (vector-treatment components, a direct-effect intermediate) draws small multiples over the extra axis at declared values, or refuses; failed cells hatched and counted in the note; calibrations marked on an axis only when their scale matches it, listed in the note otherwise; the note says "qualitative: not a bound or an interval" | covers the estimators the omitted-variable bound does not (longitudinal, learned rules, incremental), so for those fits it is the only answer to V13's question | dowhy simulated confounders |
 | V15 | "Which learners carry the fit?" | `SuperLearnerDiagnostics.cv_risk`, `weights` (holds); `CTMLESelection.cv_risk` along the candidate sequence (`estimators/ctmle.py:1255`) (holds) | two panels: cross-validated risk per candidate and the ensemble weights; no ensemble-risk line, because `ensemble_cv_risk` scores weights on the predictions they were fitted to (`learners/super_learner.py:318`); for C-TMLE, the cross-validated risk along the sequence with the chosen step marked | shows whether one learner dominates the ensemble and which ones fail; for C-TMLE, whether the selection was sharp | SuperLearner, sl3 |
-| V16 | "Are the predicted probabilities calibrated?" | `NuisanceModelReport.calibration` bins of the cross-fitted propensity and binary-outcome predictions (`validation/nuisance.py:1340-1362`) (holds) | weighted mean observed against mean predicted per bin, point size by bin count, the 45-degree line, calibration slope in the subtitle; no interval ("descriptive") | miscalibrated propensities distort the weights; the slope alone hides where | causallib, riskRegression |
+| V16 | "Are the predicted probabilities calibrated?" | `NuisanceModelReport.calibration` bins of the cross-fitted propensity and binary-outcome predictions (`validation/nuisance.py:1340-1362`) (holds) | weighted mean observed against mean predicted per bin, point size by bin count, the 45-degree line, "logistic calibration slope (1 = calibrated)" in the subtitle; no interval ("descriptive") | miscalibrated propensities distort the weights; the slope alone hides where | causallib, riskRegression |
 | V17 | "Estimates across cross-fitting repeats" and "Bootstrap distribution" | `result.repeats[r].psi` (holds, points only), the reported combined estimate and interval; `BootstrapResult.draws` (holds) | a strip of per-repeat points with the reported estimate and interval as the reference; a histogram of the draws with the normal approximation overlaid and the percentile limits marked | shows split sensitivity, and skew that would make a Wald interval wrong | none found in the surveyed packages |
 | V18 | "Simulation intervals, sorted" | `StudyResult` replications; interval limits added to `ReplicationRecord` (5.3), with a check that each drawn interval agrees with `covered` | zipper plot per estimand: intervals sorted by their centred position, misses coloured, coverage and the target level in the subtitle | shows whether misses are one-sided (bias) or symmetric (variance), which a coverage number hides | zepid `zipper_plot` |
-| V19 | "How concentrated is the uncertainty?" | `ParameterEstimate.influence_curve` (holds); `PositivityReport.group_score_load` where present | the share of the estimate's variance carried by the top k% of rows (sorted squared influence values), against k, with the even-spread diagonal, the share of the top 1% in the subtitle | shows when a few rows carry the standard error, the estimator-side reason a Wald interval can mislead even without a bootstrap | none found in the surveyed packages |
+| V19 | "How concentrated is the uncertainty?" | `ParameterEstimate.influence_curve` (holds), summed within clusters on a clustered fit | the share of the sum of squared influence values carried by the top k% of rows (or clusters, labelled "share of clusters"), against k, with the even-spread diagonal and the top 1% share in the subtitle; on a repeated or fold-evaluated fit the note says this is not the reported variance; an estimate whose inference is not from the influence curve draws nothing and says why | shows when a few rows carry the standard error, the estimator-side reason a Wald interval can mislead even without a bootstrap | none found in the surveyed packages |
 
 ### 3.3 Plots considered and dropped
 
@@ -131,6 +133,9 @@ targeting curves of section 5.1.
 | ROC and precision-recall of the propensity | causallib | separation of the propensity measures overlap badly and is shown better by V9; high AUC is not a defect |
 | functional form, L'Abbé, spaghetti plots | zepid | exploratory data plots, outside a results library |
 | counterfactual densities | npcausal `cdensity` | no shipped estimator |
+| refutation tests on the forest | (rev 1 V1) | a `RefutationTest` holds no interval and its expectation is text (`validation/refute.py:430-460`); the printed report already states each verdict |
+| point-treatment weight histogram | WeightIt, causallib | covered by V9's truncation lines and the summary's effective sample size |
+| longitudinal covariate balance per node | cobalt | out of scope until the point-treatment V11 exists; a later row can extend it |
 
 ### 3.4 What the coverage looks like by audience
 
@@ -154,7 +159,7 @@ validation (all): V15 to V19.
 
   | PR | `plot()` methods |
   | --- | --- |
-  | PR-1 | `TMLEResult`, `TMLEResultSet`, `RefutationResult` (V1); `TruncationCurve`, `MarginalSensitivityBounds`, `MissingnessTilt` (V12) |
+  | PR-1 | `TMLEResult`, `TMLEResultSet` (V1); `TruncationCurve`, `MarginalSensitivityBounds`, `MissingnessTilt` (V12) |
   | PR-2 | `LongitudinalResult` (V2 when the fit has horizons, else V1); `EffectCurveResult` (V6) |
   | PR-3 | `CurveCalibration` (V8), `NuisanceModelReport` (V16), `SuperLearnerDiagnostics`, `CTMLESelection` (V15), `BootstrapResult` (V17), `StudyResult` (V18), `CovariateBalance` (V11, new) |
   | PR-4 | `SensitivityContour` (V13), `SimulatedConfoundingResult` (V14) |
@@ -179,21 +184,22 @@ validation (all): V15 to V19.
   manager for users who want their own plots to match. The figure face is opaque white, so a
   figure reads on the docs site's dark theme too.
 - Colours: the validated categorical palette of the data-visualization reference (slots in fixed
-  order: blue `#2a78d6`, orange `#eb6834`, aqua `#1baf7a`), committed as a constant. One cap
+  order: blue `#2a78d6`, orange `#eb6834`, aqua `#1baf7a`), committed as a constant. A series is
+  one coloured entity (a regimen, arm, score or method). Rows of a forest, bars of one encoding,
+  the ribbons and markers of one entity, and grey references are not separate series. One cap
   everywhere: at most three series on one axes, the three slots that pass the colour-vision
-  checks for every pair; a fourth series (a fourth regimen, arm or score) folds the plot into
-  small multiples that keep each entity's colour. PR-1 runs the palette validator
-  (`validate_palette.js --pairs all --mode light`, against the white face) and commits its output
-  beside the constant. Reference lines (null, ATE,
+  checks for every pair. With four or more entities the plot becomes small multiples, one panel
+  per entity, drawing that entity in its slot-1 colour and the others as grey context. PR-1 runs
+  the palette validator (`validate_palette.js --pairs all --mode light`, against the white face)
+  and commits its output beside the constant. Reference lines (null, ATE,
   random targeting, 45 degrees) are neutral grey and dashed. A regimen or arm keeps its colour
   across every plot of one result (colour follows the entity).
-- Identity never rests on colour alone: each series also differs by marker or line style and is
-  named in a legend, and also carries a direct end label.
+- Identity never rests on colour alone: each series also differs by marker or line style and
+  carries a direct end label. The legend lists only interval kinds and reference lines.
 - Intervals: the pointwise interval is a ribbon (alpha about 0.25) or error bars; a band is a
   lighter, wider ribbon (alpha about 0.12) behind it over a curve the fit evaluates on a fine
   grid, and bracket marks at the grid points over a finite grid (V6, V7, V5), never a ribbon
-  that suggests a claim between grid points. A discrete-time survival or repeated-outcome curve
-  (V2, V3) is constant between horizons, so its band is a step ribbon. The legend names each with its level and kind:
+  that suggests a claim between grid points. The one exception is in rule 2. The legend names each with its level and kind:
   "95% pointwise interval", "95% simultaneous band (multiplier)", "95% simultaneous band
   (bootstrap sup-t)". A fit with both bands draws the one its summary reports as primary and
   names the other in the note.
@@ -215,8 +221,13 @@ validation (all): V15 to V19.
 2. Draw a simultaneous band only when the fit computed one (`simultaneous`, `bootstrap_band`,
    `CurveBand`, a `TargetingCurve` band); never widen a pointwise interval into a band, never
    join pointwise limits or separate fits into a band, and never draw a band between the grid
-   points it covers.
-3. A result labelled `experimental` says so in the note line, with the support reason.
+   points it covers. The one exception: a discrete-time curve (V2) from a fit that reports every
+   node is constant between nodes, so its pointwise ribbon and band are step ribbons, with the x
+   axis in node units (or time units through `time_label`). A fit that reports a declared subset
+   of horizons draws points and bracket marks at those horizons only.
+3. A result labelled `experimental`, or a band whose own `support` is experimental
+   (`SimultaneousBands.support`, the bootstrap band's support), says so in the note line, with the
+   support reason.
 4. Descriptive quantities (calibration bins, learner risks, balance, per-repeat points) carry no
    interval unless the object holds one, and the note says "descriptive".
 5. Survival levels and contrasts come from `curve(scale=...)`, never from `1 - x` in the plot
@@ -227,8 +238,8 @@ validation (all): V15 to V19.
    with the same reason; no plot invents a view.
 8. A quantity optimistic by construction is not drawn as a comparison (the in-sample ensemble
    risk, V15).
-9. Each sensitivity figure says which quantity it maps: the bias-adjusted point bound or the
-   confidence limit (V13), and the units of its own strength axes (V14).
+9. Each sensitivity figure says which quantity it maps: the bias-adjusted bound without sampling
+   error (V13), and the units of its own strength axes with "qualitative" (V14).
 
 ## 5. New computations
 
@@ -277,12 +288,28 @@ evaluation rows, ranked by S, averaged within ties.
 
 **Inference.** At a fixed q the estimated quantile adds the term -μ(s_q) (1{S ≥ s_q} - q) / q to
 the influence function, with μ(s) = E[τ(X) | S = s]. Estimating its variance needs μ at a point,
-a local regression with a tuning choice, so it is not a routine delta step. The default is the
-source's route: grf's half-sample bootstrap for the pointwise intervals, the band over the
-declared grid (a sup over the grid points, never interpolated between them) and the two areas.
-The influence-function route ships only if `X92-sources.md` gives a theorem for it, including
-how μ(s_q) is estimated; atoms in S then need their own rule. Whatever ships, the band is
-"uniform over the drawn grid" and V7 marks it at the grid points only.
+a local regression with a tuning choice, so it is not a routine delta step. The default is what
+the source supports: grf's half-sample bootstrap standard errors for the pointwise intervals and
+the two areas, and no band. grf draws pointwise bars only, and EconML's uniform band is built on
+its fixed-threshold estimand. A uniform band over the declared grid ships only if
+`X92-sources.md` licenses one (for example a sup-t from the same bootstrap draws, with a theorem
+for the evaluation-quantile estimand); it then excludes the q = 1 anchor, which has zero
+variance, and V7 marks it at the grid points only. The influence-function route ships only if
+the source gives a theorem for it, including how μ(s_q) is estimated.
+
+**Questions for `X92-sources.md`.** Besides the routes above: whether the claim "targeting beats
+random" calls for a one-sided interval or band (EconML ships `ucb1`); how sampling weights and
+clusters enter (`score_assessment` reads `data.weights` and `data.cluster`,
+`effect_curves.py:747-750`; grf bootstraps by cluster); the difference scale only, with ratio
+scales refused; which arm pair a multi-arm fit uses; and the paired comparison of two scores.
+
+**Route 2's reading.** The split route assesses the curve fitted on the training part, not the
+curve the user fitted on all rows; the summary and the V7 subtitle say so.
+
+**Paired comparison of two scores.** TOC_A(q) - TOC_B(q) and the difference of the areas, from
+one set of paired bootstrap draws as grf does (`rank_average_treatment.R:237`, `251`), drawn as a
+second panel of V7. Overlapping curves cannot answer "does the model score beat a simple risk
+score?"; this does. Gated on the same source read, with study cell C below.
 
 **Group effects for V8.** For a score from route 1 or 2, the effect within each quantile group of
 S is a difference of two cumulative terms and gets intervals from the same inference. These are
@@ -310,6 +337,7 @@ under the TOC convention must fail) and a score fitted in-sample. The registered
 | N | no heterogeneity | coverage and the type-I rate of the band | |
 | D | discrete score with atoms at grid quantiles | coverage under random tie-breaking | the tie rule is wrong |
 | S | route 2, the curve fitted on an independent training part per replicate | coverage on the evaluation part | the split leaks |
+| C | two scores with a known TOC difference | coverage of the paired difference and of the area difference | the pairing is lost (an unpaired variance) |
 
 Sizing follows the rules in `AGENT-BRIEF.md` ("Calibration cells need R sized for pass
 probability", 0.90 or more for each calibration cell, computed in the design test) and the
@@ -337,8 +365,8 @@ The plotting layer only reads them.
 
 | accessor | module | test |
 | --- | --- | --- |
-| working-model fitted values and pointwise intervals at each level (V4) | `msm.py` | the value equals φ(a)ᵀβ̂ and the variance equals φᵀ Σ φ from the coefficients' influence curves, with clusters and the reference distribution the fit uses |
-| per-row raw and bounded cumulative weights per node and regimen (V10) | `cleverly.longitudinal` | equals the products `cumulative()` uses in the fit, per fold and repeat; the Kish effective n recomputed from them equals `LongitudinalStageRow.effective_n` |
+| working-model fitted means and pointwise intervals at each level (V4) | `msm.py` (point treatment; the longitudinal MSM is out of V4's scope) | the interval is computed on the link scale from φ(a)ᵀβ̂ and φᵀ Σ φ (Σ from the coefficients' influence curves, with clusters and the fit's reference distribution) and both limits are mapped through the inverse link; tested on an identity and a logit MSM |
+| per row and node, the used weight and the raw and bounded cumulative probabilities (V10) | `cleverly.longitudinal` | a thin read of `RegimenFit` and the diagnostics' weights, naming the horizon and repeat; the Kish effective n of the returned weights equals `LongitudinalStageRow.effective_n` |
 | `lower` and `upper` on `ReplicationRecord` (V18) | `validation/simulation.py` | each record's limits reproduce its `covered` flag on difference, ratio, t-reference and bootstrap inference |
 
 ## 6. Tests
@@ -355,10 +383,17 @@ The plotting layer only reads them.
 - Style tests: the palette in use equals the validated constant in order; no two axes in a
   figure share the same position (a twin overlays its parent; `sharex` siblings are allowed);
   every figure has a non-empty title and axis labels; the face colour is opaque; no axes holds
-  more than three series.
+  more than three coloured entities (counted as in 4.2, not as artists).
 - Reference tests: each reference line sits at its defined value (0 for TOC, q · ATE for the
   cumulative gain, the null for effects), with a mutation control for the wrong convention; V13's
   bold contour sits at the null and its robustness value matches the contour's kind.
+- One test per remaining honesty rule, each with a mutation control: a descriptive plot without
+  its "descriptive" note fails (rule 4); binding isotonic draws without hollow raw markers fail
+  (rule 6); a refused view raises the fit's own reason (rule 7); an ensemble-risk artist on V15
+  fails (rule 8); a fit with horizons (3, 6) draws no step artist between 3 and 6 (rule 2's
+  exception); V13's colour-bar label names "no sampling error" (rule 9).
+- V19: an exact check on a hand influence curve, and a mutation control that ranks rows instead
+  of clusters on a clustered fit, which must fail.
 - Dependency test: in the minimal-install CI job (`.github/workflows/ci.yml`, no `plot` extra),
   `import cleverly` does not import matplotlib, and a plot call raises the named `ImportError`.
 - A render smoke for every function writes a PNG to `tmp_path` and closes the figure.
@@ -374,12 +409,16 @@ The plotting layer only reads them.
 
 ## 7. Documentation
 
-- A user-guide page, "Plot results", written as a myst-nb notebook with stored outputs
-  (`docs/user-guide/plots.ipynb`), because the docs build does not execute pages
+- A tutorial notebook, "Plot results", with stored outputs at `docs/examples/plots.ipynb`
+  (linked from the user guide), with a `check(namespace)` callback in
+  `tests/unit/tutorial_semantics/` that asserts the printed values, so the slow refit test
+  (`pytest -q tests/unit/test_documentation_runtime.py -k plots -m slow`, run in PR-6) covers it
+  like the other tutorials (`tests/unit/tutorial_semantics/__init__.py:93-101`). It is a
+  notebook because the docs build does not execute pages
   (`docs/conf.py:51`, `nb_execution_mode = "off"`) and the repo commits no image files. One short
   section per question, each with the code, the figure, the printed values (the image-cell rule)
   and how to read it, with the honesty rules in plain words, and the E-value explainer figure
-  (3.3). The slow-marker refit test covers it like the other notebooks. The reader review of
+  (3.3). The reader review of
   `docs/development/writing-for-readers.md` runs on it.
 - Technical reference: the TOC and cumulative-gain estimand, estimator, inference and evidence go
   in `docs/technical-reference/conditional-effects.md` (statistician reader), with the study page.
@@ -461,4 +500,26 @@ Rev 1 review (`X92-plan-review.md`, Opus medium, REVISE). Every finding is adopt
 | 17 E-value plot | explainer figure only (3.3, 7) |
 | 18 PR gaps | `calibration` and V8 in PR-3, dependency check in PR-1, `plot()` methods listed (4.1, 8) |
 | 19 influence plot | added as V19 |
+
+Rev 2 re-review (`X92-plan-review-2.md`, Opus medium, APPROVE WITH CHANGES; it judged that rev 3
+needs no further review if it changes only what the findings list). Every finding is adopted:
+
+| finding | change in rev 3 |
+| --- | --- |
+| N1 V19 sources | influence curve only, summed within clusters, relabelled, refusal without influence inference, tests (V19, 6) |
+| N2 V13 cells | cells are the bound without sampling error; point RV only; no limit contour (V13, rule 9) |
+| N3 default band | default is pointwise intervals and areas with no band; band only if the source licenses it; the source-read question list (5.1) |
+| N4 refit coverage | the page is `docs/examples/plots.ipynb` with a tutorial callback and the slow refit test (7) |
+| N5 step ribbon | exception written into rule 2 for fits that report every node; V3 has no band; test (4.3, V3, 6) |
+| N6 refutations on V1 | dropped from V1 and recorded in 3.3 |
+| N7 series cap | series defined as a coloured entity; small multiples with slot 1 and grey context; legend for interval kinds only (4.2, 6) |
+| N8 V10 accessor | a thin read of the used weights and `RegimenFit` probabilities (V10, 5.3) |
+| N9 V5 axis | one scalar family or fall back to V1 (V5) |
+| N10 V4 link | link-scale interval mapped through the inverse link; identity and logit tests; point MSM only (V4, 5.3) |
+| N11 V14 grids | two axes, small multiples or refusal, failed cells hatched, calibrations only on matching scales, "qualitative" (V14) |
+| N12 paired comparison | paired TOC and area differences with study cell C (5.1) |
+| N13 rule tests | one test per rule 2, 4, 6, 7, 8, 9; rule 3 covers band support (4.3, 6) |
+| N14 titles | rule 1 allows quantity titles with the estimand in the subtitle; questions where natural (3.1, V4, V5, V10) |
+| N15 slopes | V8 linear and V16 logistic slopes labelled (V8, V16) |
+| partly resolved rev-1 items 4, 5, 8, 12, 15, 19 | closed by N2, N8 and N10, N3, N4, N7, N1 |
 
