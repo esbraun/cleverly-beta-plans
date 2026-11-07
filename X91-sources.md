@@ -334,3 +334,230 @@ fixed-percentage truncation, as a variation.
 | Amoafo, Xu, Platz and Scharfstein, arXiv:2403.02539 | yes (unmeasured confounding, time-to-event, censoring mapped through the influence function) | influence-function based, not TMLE | abstract only |
 | Jin and Fang, arXiv:2601.06296 | yes, but for **censoring** (copy-reference), not confounding | TMLE on pseudo-observations, RMST difference | abstract only |
 | Scharfstein, Rotnitzky and Robins (1999), JASA | yes (informative censoring) | cited by item 2, Sec 8.1, for bounds under violations of (20) | not read |
+
+## 8. Second read (2026-11-07): continuous-time TMLE, the state learner, dltmle and pytmle
+
+Brief relayed from the X91 thread (Eric 04:44Z and 04:45Z: consider dltmle and pytmle, deep
+learning in PyTorch as an optional install, update the survival and competing-risk plans). Files in
+`cleverly-references\X91\` (PDFs, `pdftotext -enc UTF-8` extracts) and `cleverly-references\X91\repos\`
+(shallow clones: `dltmle` 2a27886, `pytmle` 1ea45c8 of 2026-11-06, CRAN mirror `concrete` 1.0.5,
+`lida-appendix` = Rytgaard's web appendix to the Lifetime Data Analysis paper). **[derivation]**
+marks this session's own reasoning; "abstract only" means only the abstract was read.
+
+**Access.** The Hage et al. published PDF and supplement came from PMC through the browser (the
+direct PDF URL returns a bot page to scripts). Two Rytgaard papers are closed access and were not
+read in their published form; their arXiv versions were read instead, as the table says. The
+Lifetime Data Analysis paper has no preprint, so only its abstract and its R web appendix were read.
+
+| # | source | version read | published version | TMLE? |
+| --- | --- | --- | --- | --- |
+| 8 | Shirakawa, Li, Wu, Qiu, Li, Zhao, Iso and van der Laan, "Longitudinal TMLE with Temporal-Difference Heterogeneous Transformer" | **published** PMLR 235 (ICML 2024) PDF; arXiv:2404.04399v2 (6 Jun 2025) checked, identical text | PMLR 235, 2024 | **yes**: LTMLE with a transformer initial fit |
+| 9 | Rytgaard, Eriksson and van der Laan, "Estimation of time-specific intervention effects on continuously distributed time-to-event outcomes by TMLE" | arXiv:2106.11009**v1** (21 Jun 2021) | Biometrics 79(4) (2023), doi:10.1111/biom.13856 (closed; OpenAlex lists only the arXiv copy as open) | **yes**: iterative continuous-time TMLE |
+| 10 | Rytgaard and van der Laan, "One-step TMLE for targeting cause-specific absolute risks and survival curves" | arXiv:2107.01537**v2** (1 Sep 2021, "tech report") | **Biometrika 111(1):129-145 (2024)**, doi:10.1093/biomet/asad033 (closed) | **yes**: one-step TMLE |
+| 11 | Rytgaard and van der Laan, "TMLE for causal inference in survival and competing risks analysis" | **abstract only** + web appendix code (`helenecharlotte/Web-appendix-TMLE-causal-inference-survival-analysis`) | Lifetime Data Anal 30(1):4-33 (2024), doi:10.1007/s10985-022-09576-2 (closed, no preprint) | yes |
+| 12 | Chen, Rytgaard, Fong, Tarp, Petersen, van der Laan and Gerds, "concrete" | arXiv:2310.19197**v2** (21 Mar 2025) + CRAN `concrete` 1.0.5 source | not found in a journal | **yes**: one-step TMLE software |
+| 13 | Munch and Gerds, "The joint survival super learner" (v1 title: "The state learner") | arXiv:2405.17259**v2** (4 Sep 2025) | not found | no (a nuisance selector) |
+| 14 | van Hage, le Cessie, van Maaren, Putter and van Geloven, "Doubly robust estimation of marginal cumulative incidence curves for competing risk analysis" | **published** Stat Med 44:e70066 (2025) + supplement (PMC12333911) | doi:10.1002/sim.70066 | **no**: AIPW on pseudo-observations |
+| 15 | Guski, Aborageh and Fröhlich, "PyTMLE" | medRxiv 2025.07.02.25330730 **v1** (3 Jul 2025, not peer reviewed) + repo 0.7.0 | none found | yes (port of `concrete`) |
+
+**Correction to the brief.** The brief's "Rytgaard and van der Laan (2024, Lifetime Data
+Analysis), one-step TMLE" conflates two papers. The one-step paper (item 10) is in **Biometrika**;
+the Lifetime Data Analysis paper (item 11) is the applied guide with super learning of the hazards.
+`concrete`'s DESCRIPTION cites items 9 and 11; its paper cites item 10's arXiv version for the
+algorithm.
+
+### Answers in brief
+
+| question | answer |
+| --- | --- |
+| estimand (items 9, 10, 12, 15) | Ψ_{j,k}(P) = E_W F_j(t_k ∣ a*, W) = E_W ∫_0^{t_k} S(s− ∣ a*, W) Λ_j(ds ∣ a*, W): the cause-j absolute risk at each target time under a baseline intervention on binary A, with no censoring; differences and ratios are built from it. Item 9 allows a stochastic π*; `concrete` static and dynamic rules; pytmle static rules only. |
+| EIF | D*_{j,k} = Σ_l ∫ h_{j,l,k,t} (N_l(dt) − 1{T̃ ≥ t} Λ_l(dt ∣ A, W)) + F_j(t_k ∣ a*, W) − Ψ_{j,k}, with h_{j,l,k,t} = [1{A=a*} 1{t ≤ t_k} / (π(A∣W) S_c(t− ∣ A, W))] · (1{l=j} − (F_j(t_k) − F_j(t))/S(t)). Every cause l has a term, so targeting one cause's risk moves every cause's hazard (item 10 Sec 3.1; matches finding p2). |
+| update | Iterative (item 9 Sec 5.1): λ_l(t; ε) = λ_l(t) exp(ε w_t h_t), one ε per cause, solved by its score equation, repeated. One-step (item 10 Def 1, Sec 3.4): λ_{l,ε} = λ_l exp(∫_0^ε ⟨P_n D*(λ_x), h_l(λ_x)⟩_Σ / ‖P_n D*(λ_x)‖_Σ dx), run in small recursive steps dx along the local path. The MLE along it solves every (j, k) score at once, so the cause risks and the survival add to one and the curves are monotone (Tables 1-2). |
+| stopping rule | max over targets of ∣P_n D*_t∣ / σ̂_t ≤ 1/(√n log n) (item 10 Sec 4.3, Lemma 1). Item 9 states s_n = σ̂_n/(n^{−1/2} log n), which **[derivation]** is a typo for σ̂_n/(√n log n), the form every other source and both packages use. |
+| Wald conditions | Pointwise (item 9 Sec 4.1): P_n D*(P̂*) = o_P(n^{−1/2}); remainder R = o_P(n^{−1/2}); D*(P̂*) in a Donsker class with L2 consistency. The remainder is a product of (G_0 − G)/G, G = S_c π, and (λ_0 − λ) (Sec 4.2), so G and λ each at o_P(n^{−1/4}) in L2(π*⊗µ⊗Lebesgue) suffice. Assumption 5: càdlàg nuisances with finite sectional variation norm (HAL gives the Donsker class and the rate), positivity S_c(τ ∣ a, L) π(a ∣ L) > η, and S(τ) > η′. No cross-fitting anywhere in items 9-12. |
+| band conditions | Item 10 Sec 4.1-4.2: (i) sup_t ∣P_n D*_t∣ = o_P(n^{−1/2}); (ii) {D*_t} Donsker with sup_t L2 consistency; (iii) sup_t ∣R_{2,t}∣ = o_P(n^{−1/2}). Theorem 1: targeting on a grid with mesh O_P(n^{−1/3−η}) solves (i) on all of [0, τ] given A1 (L2 continuity) and A2 (h Hölder-1/2 in t, verified for the absolute risk in App B). Then √n(ψ̂ − ψ_0) converges to a Gaussian process; the band uses the simulated quantile of max_k ∣ψ̂_k − ψ_k∣/(σ̂_k/√n). |
+| `concrete` defaults | Propensity: SuperLearner with `xgboost` and `glmnet`. Hazards: discrete super learner over two Cox models (treatment only, main terms), cross-validated partial likelihood; coxnet available. Folds: `origami`, stratified by event type, from 2 (n > 10,000) to LOOCV (n < 30). `OneStepEps = 0.1` (the roxygen text says 1; the code says 0.1), halved when the norm does not fall; `MaxUpdateIter = 500`; `MinNuisance = 5/(√n log n)` on π(a∣W) S_c(t−∣a,W); stop at ∣P_n D∣ ≤ σ̂/(√n log n); Wald and a simultaneous band from the multivariate normal with the EIC covariance. |
+| state learner | Loss: integrated Brier score over the four observed states (at risk and uncensored, cause 1, cause 2, censored). Library: Cartesian product of learners for Λ_1, Λ_2 and the censoring hazard Γ; discrete selector. Proper scoring (Prop 5.1); finite-sample oracle inequality (Prop 5.2); near-parametric or oracle rate if the library grows polynomially (Cor 5.3). The guarantee is on the observed-data state probabilities F, not on Λ_j or G separately (Sec 8 says so). |
+| Hage et al. | AIPW of the treatment-specific CIF with Andersen-Perme pseudo-observations from Aalen-Johansen, plus weighted Aalen-Johansen (IPW) and cause-specific Cox standardization (OR). Scenarios 1-4, N = 4,000, M = 1,000, censoring independent of everything. Truth in closed form (constant hazards). Not a TMLE; bootstrap-only intervals. |
+| PyTMLE paper | Yes: medRxiv preprint (item 15). A port of `concrete` with an open nuisance library (scikit-survival Cox and RSF, pycox DeepHit), the state learner fitted out of fold (no refit, so the nuisances are cross-fitted), a bootstrap of the targeting stage only, and E-values. |
+| dltmle targeting (finding d3) | Both forms solve the EIF equation: the common-ε loss has derivative equal to the EIF sum (Thm 4.2, Cor 4.3), and sequential per-node fluctuations from the transformer's initial Q̂_t also solve it (Lemma 4.4, Alg 3). Their simulations show the two alike (Table 5). cleverly's per-node step needs no common-ε option. |
+
+### 8.1 Shirakawa et al. (2024), Deep LTMLE (item 8)
+
+| item | content | locator |
+| --- | --- | --- |
+| data | O = (W, L_1, A_1, Y_1, ..., L_τ, A_τ, Y_τ); with censoring, (L_t, A_t, C_t, Y_t) per period; nodes freeze after an event or censoring | Sec 3.1, App I |
+| estimand | E Y^g for a dynamic rule g on the full history; in survival Y_τ = 1{T ≤ τ} (cumulative incidence by τ, one cause) | (2), (6) |
+| identification | positivity g ≪ π (3); sequential randomization (4); g-formula (5) | Sec 3.2 |
+| sequential means | Q_t = E_g[Y ∣ L_{1:t}, A_{1:t}, Y_{1:t−1}], V_t = E_g[Y ∣ L_{1:t}, A_{1:t−1}, Y_{1:t−1}], V_{t+1} = E_{A_{t+1}∼g} Q_{t+1} | (8), (9) |
+| initial fit | one decoder-only transformer over typed tokens (type and positional embeddings); heads give π̂_t after each L token and Q̂_t after each A token; temporal-difference loss L_t^Q = BCE(Q̂_t, V̂_{t+1}) for all t at once, plus α·BCE(π̂_t, A_t) (and β times a censoring loss) | (11)-(17), Alg 1, Fig 1 |
+| TD convergence | with variation-independent Q_t spaces containing the truth, the fixed-point iteration recovers Q in τ + 2 steps (an argument, not a rate) | App D |
+| EIF | D* = (V_1 − ψ) + Σ_t I_t (V_{t+1} − Q_t), I_t = Π_{s≤t} dg_s/dπ_s | Thm 4.1, (18), (35) |
+| TD targeting | logit Q_{t,ε} = logit Q̂_t + ε, one ε for all t; minimize Σ_t I_t BCE(Q_{t,ε}, V_{t+1,ε}); iterate until ∣P_n D*∣ < σ̂_n/log n with σ̂_n² = n^{−1} P_n D*², that is ∣P_n D*∣ < SE/log n | (19)-(22), Alg 2 |
+| sequential targeting | per-node ε_t backward from τ, starting from the transformer's Q̂_t (no re-regression) | (23)-(24), Lemma 4.4, Alg 3 |
+| remainder | R_2 = Σ_t ∫ (dg_{1:t}/dπ̂_{1:t}) (∫V_{t+1}(η̂)dη_{t+1} − Q_t(η̂)) d(π_{1:t} − π̂_{1:t}) dη_{1:t}; o_P(n^{−1/2}) when δ = sup dg/dπ̂ is finite and ‖Q̂_t − Q_t‖ ‖ê_s − e_s‖ = o_P(n^{−1/2}) for s ≤ t | Thm C.1, C.2 |
+| inference | Wald from the EIF variance; Donsker plus L2 consistency assumed (App C.3); **no cross-fitting** (a 30% validation split is used only to tune hyperparameters, App F); no theorem that the transformer meets the conditions | Alg 2-3, App C, F |
+| simulations | 100 replications per cell. Continuous outcome n = 500, τ = 10. Complex survival DGP n = 1,000, τ = 10/20/30: TD-targeted coverage 0.99 / 0.95 / 0.78, sequential 0.99 / 0.97 / 0.78 (Table 1). Simple survival n = 1,000: 0.91 / 0.92 / 0.90 TD, 0.91 / 0.91 / 0.92 sequential, untargeted 0.82 / 0.87 / 0.73 (Table 5). Semi-synthetic with unmeasured confounding: 1.00 / 0.95 / 1.00 | Tables 1, 2, 5 |
+| limits stated | no competing risks, no visit process, discrete time only | Sec 6 |
+
+**[derivation]** With 100 replications the Monte Carlo SE of a 0.95 coverage is about 0.022, so
+the tables cannot separate 0.93 from 0.97; the τ = 30 shortfall (0.75-0.78) is real. The
+"robust under unmeasured confounding" claim (Sec 6) rests on one semi-synthetic design whose
+outcomes come from an XGBoost fit (App H.1), so it is not evidence about confounding, and cleverly
+should not repeat it. The censoring version (App I) adds a censoring head and weight; how the
+"simultaneous confidence intervals" of Fig 3 are built is not stated.
+
+Code (dltmle 0.0.11) beyond `X91-external-code-review.md` d1-d6: `fit()` returns one estimate at τ
+per call, for a fixed array `a` of treatment values (binary A only, static or precomputed rules);
+the TD loss is semi-gradient (the counterfactual pass is detached), the initial Q_0 is set to the
+sample mean of V_0, and `tune()` selects on `val/GQ`, the unweighted sum of the Q, A and C losses,
+not the α/β-weighted training loss. The code's stopping rule is ∣mean(ic)/se∣ < 1/log n, matching
+Alg 2.
+
+### 8.2 Rytgaard, Eriksson and van der Laan (Biometrics 2023; arXiv v1) (item 9)
+
+| item | content | locator |
+| --- | --- | --- |
+| data | O = (L, A, T̃, Δ), A ∈ {0,1}, continuous T̃; competing risks in App A | Sec 2 |
+| estimand | Ψ_τ(P) = 1 − ∫ Σ_a S(τ ∣ a, ℓ) π*(a ∣ ℓ) dµ(ℓ), stochastic π* allowed; the ATE as a contrast of two static π* | (8), (9) |
+| identification | consistency; T ⊥ C ∣ A, L; no unmeasured confounding; positivity P(C ≥ τ ∣ a, L) π(a ∣ L) > η | Assumptions 1-4 |
+| EIF | D* = ∫ w_t h_t (N(dt) − Λ(dt ∣ A, L)) + 1 − Σ_a S(τ ∣ a, L) π*(a ∣ L) − Ψ; clever weight w_t = 1{T̃ ≥ t} π*(A∣L)/π(A∣L) · 1{t ≤ τ}/S_c(t− ∣ A, L); clever covariate h_t = S(τ ∣ A, L)/S(t ∣ A, L) | Defs 1-2, (16) |
+| update | λ(t; ε) = λ(t) exp(ε w_t h_t), ε from score equation (20), iterated; stop at ∣P_n D*∣ ≤ s_n (see the typo note above) | (19), (20), Sec 5.1 |
+| competing risks | separate ε_1, ε_2; h_{1,t} = 1 − (F_1(τ) − F_1(t))/S(t), h_{2,t} = −(F_1(τ) − F_1(t))/S(t); both hazards updated | App A, (A.2)-(A.4) |
+| remainder | exact form with factor (S_c,0 π_0 − S_c π)/(S_c π) times (λ_0 − λ); zero if (π, S_c) or λ is right; Cauchy-Schwarz gives the n^{−1/4} product rate | Sec 4.2 |
+| initial fit | HAL for the log hazard f(t, A, L), fitted as L1-penalized Poisson regression on a time grid with exact risk-time offsets; CV over the variation bound | Sec 6.1, App B |
+| one-step | sketched only (App D), developed in item 10 | App D |
+| simulation | randomized A, L ∈ R^3, Weibull baselines, change-point treatment effect at 0.7, τ = 1.2; HAL-TMLE, misspecified-Cox TMLE and KM; coverage 0.954 / 0.950 / 0.932 (dependent censoring), 0.936 / 0.932 / 0.930 (independent); n and replications are not stated in v1 | Sec 7, Table 1 |
+
+### 8.3 Rytgaard and van der Laan, one-step TMLE (Biometrika 2024; arXiv v2) (item 10)
+
+| item | content | locator |
+| --- | --- | --- |
+| estimand | Ψ_{j,k} = E F_j(t_k ∣ a*, L), J causes × K times (multivariate), or the curve t ↦ E F_1(t ∣ a*, L) on [0, τ] (infinite-dimensional) | (3), Sec 4 |
+| EIF | D*_{j,t_k} with h_{j,l,k,t} as in the answers table; a term for every cause l | Sec 3.1 |
+| universal submodel | Def 1: λ_{l,ε} = λ_l exp(∫_0^ε ⟨P_n D*(λ_x), h_l(λ_x)⟩_Σ/‖P_n D*(λ_x)‖_Σ dx); d/dε P_n L(λ_ε) = ‖P_n D*(λ_ε)‖_Σ, so the MLE ε̂ solves every score | (4)-(7) |
+| implementation | recursive small steps dx along the local least favourable path | Sec 3.4 |
+| norms | Euclidean (Remark 1), diagonal EIF variances, "σ_n-weighted" (Remark 2), full EIF covariance, "Σ_n-weighted" (Remark 3); Σ_n converged much faster in their runs | Remarks 1-3, Sec 6 |
+| conditions | Assumption 1: càdlàg finite-variation nuisances, S_c(τ ∣ a, L) π(a ∣ L) > κ, S(τ ∣ A, L) > κ | Sec 3.2 |
+| band | (i)-(iii) of Sec 4.1; Theorem 1 (grid mesh O_P(n^{−1/3−η}), A1, A2); Lemma 1 (a bounded likelihood along the path lets the maximum standardized score reach 1/(√n log n)); App C: the covariance norm needs c_n = √M_n | Sec 4.1-4.3, Thm 1, Lemma 1, App A-C |
+| practical grid | grow the grid until the EIC equation holds at 100 random times; n = 1,000, one replicate: grid 20 solves 72%, grid 120 solves 99% | Sec 5.2, Table 4 |
+| simulation | n = 200, M = 500. Survival ATE at 10 times: marginal coverage 0.943-0.982, simultaneous 0.941 (Fig 1). Relative MSE of the σ_n-weighted, Σ_n-weighted and unweighted one-step and the iterative TMLE within about 0.98-1.26 (Tables 3, 5) | Sec 5 |
+| data example | PBC (n = 312), transplant and death, 10 times; one-step state probabilities sum to 1.0000 at every time, iterative ones to 0.9989-1.0082 | Tables 1-2 |
+
+### 8.4 Rytgaard and van der Laan, Lifetime Data Analysis 2024 (item 11)
+
+Abstract only: TMLE for survival and competing risks in continuous time, univariate and
+multidimensional targets, and an extension to loss-based cross-validated (super learner)
+estimation of the hazards, shown on the colon cancer trial. Web appendix `R/contmle.R` defaults:
+iterative targeting (`one.step = FALSE`; a comment says one-step is the default for competing
+risks), `deps.size = 0.1`, `no.small.steps = 200`, censoring-survival truncation
+`cut.off.cens = 1e-3`, and a library of Cox models and HAL variants with CV over the HAL knot grids.
+
+### 8.5 `concrete` (item 12)
+
+| item | content | locator |
+| --- | --- | --- |
+| scope | binary baseline A, static and dynamic rules (an `intervention` and a `g.star` function), right censoring, J competing risks, many target times; not clustering, delayed entry or interval censoring | Sec 1, 3.1 |
+| target | J × K × M vector of absolute risks, jointly targeted; RD and RR derived | (9)-(10) |
+| update | λ_l^{b+1} = λ_l^b exp(⟨P_n D*(λ^b), h_{l,s}(λ^b)⟩/‖P_n D*(λ^b)‖ · ε_b), Euclidean norm, ε_b halved when the norm does not fall | (11) |
+| stop | every ∣P_n D*∣ ≤ sqrt(P_n D*²)/(√n log n) | (12); `R/doTmleUpdate.R` |
+| variance, band | Wald from P_n D*²; band by simulating the 1 − α quantile of a multivariate normal with the EIC covariance; bootstrap suggested under sparsity | Sec 2.3, "Estimating variance" |
+| defaults | see the answers table; `MinNuisance` is a lower bound with a mirrored 1 − MinNuisance upper bound (paper), code default `5/sqrt(n)/log(n)` (`R/formatArguments.R:156`) | Sec 3.1; source |
+| diagnostics | unconverged targets listed with their ratio to the cutoff; share of bounded nuisance weights; weight density plot | Sec 3.5 |
+
+**[derivation]** `concrete` uses super learning to *select* each nuisance and then fits it on the
+full sample. Nothing in the paper cross-fits, so the Wald interval leans on the Donsker condition
+of the selected Cox model, which holds for a fixed finite library of Cox models.
+
+### 8.6 Munch and Gerds, the joint survival super learner (item 13)
+
+| item | content | locator |
+| --- | --- | --- |
+| observed process | η(t) ∈ {−1, 0, 1, 2} (censored, at risk, cause 1, cause 2); state probabilities F(t, l, x) from (Λ_1, Λ_2, Γ) by (7) | Sec 4, (6), (7) |
+| loss | B̄_τ(F, O) = ∫_0^τ Σ_l (F(t, l, X) − 1{η(t) = l})² dt; needs no censoring model as input and yields one as output | Sec 4 |
+| library | Φ = A_1 × A_2 × B (Cartesian product); any survival learner, including KM-type estimators and forests that the partial-likelihood loss cannot score | (8), Sec 3 |
+| theory | strictly proper (Prop 5.1); E‖φ̂_n − F_P‖² ≤ (1 + 2δ) E‖φ̃_n − F_P‖² + (1 + δ) 16Kτ (13 + 12 log(1 + ∣Φ_n∣))/(δ n) (Prop 5.2); rates in Cor 5.3; T ⊥ C ∣ X and bounded cumulative hazards assumed | Sec 2, 5 |
+| simulation | synthesized prostate-cancer data, n = 512 / 1,024 / 2,048, 1,000 replications; beats IPCW(KM) under covariate-dependent censoring, matches IPCW(Cox) with a correct censoring model, matches or beats `survSL` | Sec 6, Figs 1-3 |
+
+**[derivation]** TMLE needs rates on λ_j and on G = S_c π, while Prop 5.2 bounds the error in F
+(the observed-data state probabilities). F determines (Λ_1, Λ_2, Γ) through (3)-(4), but the paper
+gives no rate transfer from ‖F̂ − F‖ to the hazards, so cleverly should cite it for the selector's
+oracle property and not as a rate for the hazards.
+
+### 8.7 Hage et al. (2025) (item 14)
+
+| item | content | locator |
+| --- | --- | --- |
+| estimand | I_k^z(t) = P(T^z ≤ t, Δ^z = k), z ∈ {0, 1} | Sec 2.2 |
+| estimators | crude Aalen-Johansen; IPW (weighted Aalen-Johansen, logistic propensity); OR (cause-specific Cox, standardized); DR = (1/n) Σ [y*_{ik}(t) 1{Z=z} − Î_k(t, X_i, z)(1{Z=z} − P̂(z ∣ X_i))]/P̂(z ∣ X_i), with y* the Andersen-Perme pseudo-value | Sec 2.3-2.5 |
+| DGP | X_1, X_2 indicators of a 3-level factor (1/3 each), X_3 ∼ N(0,1); constant cause-specific hazards exp(λ_{k,0}) exp(Xβ_k + Zθ_k); θ = (−1, −0.5), β_1 = (1, −1, 0.5), β_2 = (−1, 1, −0.5); propensity logit ω = (1, −1, 1); C ∼ U(P_20(T), P_95(T)), about 25% censored, independent of X and Z | Sec 3.1.1 |
+| scenarios | 1 both correct; 2 treatment model wrong (treated kept from scenario 1, controls drawn from a Bern(0.5) population); 3 outcome wrong (λ_{k,0} = 2 with a −4·1{X_3 < 1} term); 4 both; S2 positivity violation with ω = (6, −1, 1) | Sec 3.1.2; Suppl S2 |
+| truth | I_k^z(t, x) = (λ_k^z/λ^z)(1 − e^{−tλ^z}) integrated over X numerically; in scenarios 2 and 4 the integral is over the **control-group** covariate law | Suppl S1 |
+| performance | N = 4,000, M = 1,000, bias and RMSE at about mid follow-up; DR unbiased when either model is right and no worse than the others when both are wrong; OR most efficient when right | Sec 3.2-3.4 |
+| inference | bootstrap (B = 250) only; an analytic DR variance is named as future work | Sec 4, 5 |
+| censoring | pseudo-observations need covariate-independent censoring, so the DR estimator is sensitive to dependent censoring | Sec 5 |
+
+**[derivation]** Two cautions for using these scenarios as checks. (1) Supplement S1 calls
+1 − exp(−tλ) "the all-cause survival function"; the formula is right only read as the all-cause
+distribution function. (2) In scenarios 2 and 4 the realised sample is a mixture (selected treated
+plus marginal controls), while the published truth integrates over the control (marginal) law.
+pytmle's harness measured that OR and DR track the realised mixture to 0.00085 and miss the
+marginal target by 0.052 (`simulation-study/VALIDATION.md`, rung 2b; not re-run here). A cleverly
+check built on Hage's DGP should use scenarios 1 and 3, where the two targets coincide, or state the
+mixture as its truth.
+
+### 8.8 PyTMLE (item 15) and the pytmle repository
+
+Paper: the targeting is `concrete`'s (eqs (10)-(15)). The differences are the open nuisance
+library (scikit-survival Cox and RSF, pycox DeepHit with 15 quantile cuts, a discrete state learner
+with the same learner for every cause, out-of-fold predictions without a refit), a propensity
+`StackingClassifier` through `cross_val_predict`, deterministic interventions only, and a bootstrap
+of the second stage with the initial fits held fixed. Section 2.5 converts a risk difference to an
+approximate risk ratio by RR ≈ exp(0.91·RD) for E-values. **[derivation]** That conversion is
+VanderWeele and Ding's for a standardized mean difference of a continuous outcome, not for a risk
+difference. The 0.7.0 code returns E-values only on the RR scale (`predict_ate.py`; RD rows are
+NaN), so the paper's formula is not in the code.
+
+Code 0.7.0 beyond `X91-external-code-review.md` p1-p7: `min_nuisance` is a lower bound only (no
+upper mirror, unlike `concrete`'s paper); an update is rejected and ε halved when any CIF exceeds
+1.1 (`cif_within_bounds`); `target_times` defaults to the last event time; `fit()` defaults to 10
+folds, `max_updates = 500` and `one_step_eps = 0.1`.
+
+The repository's `simulation-study/` (added 2026-11-06: `FINDINGS.md`, `STUDY_A/B/C.md`,
+`VALIDATION.md`) is a large study of pytmle itself. It was read, not re-run, and the numbers are its
+authors'. The parts that bear on cleverly's design:
+
+| finding | content | file |
+| --- | --- | --- |
+| a misspecification must reach the contrast | a covariate term entering both arms equally moved the cumulative hazard 12-fold and the RD by 0.002; an arm-specific (treatment × term) misspecification is needed | FINDINGS 2 |
+| propensity misspecification by an omitted confounder | shape distortions of a logistic propensity push e(W) to the boundary before they bias anything; dropping a confounder works | FINDINGS 6 |
+| `concrete` agreement | with byte-identical nuisances the two packages solve the same score to their own tolerance; CIF levels differ by about 1e-3 from the time grid, the targeting increment (tmle − gcomp) by about 2e-4; seEIC agrees to about 1e-4 | FINDINGS 7, 11 |
+| Wald coverage | with a correct propensity, SE/SD 1.004 and coverage 0.946 at n = 1,000; with a wrong propensity 0.91-0.92 (the EIF variance is not the estimator's influence function then) | FINDINGS 8 |
+| stress | treatment positivity is a variance failure (coverage 0.703, SE/SD 0.61 at the worst level, not improved by n); rare events at early τ fail on one side; dependent censoring over-covers early and under-covers late, fixed by an oracle censoring model | STUDY_B 3-5 |
+| remedies | raising `min_nuisance` lowers coverage under poor overlap; more update steps change nothing; a percentile bootstrap of the second stage recovers coverage under positivity stress (0.733 to 0.960) but is worse than Wald under rare events; bias-corrected is never better | STUDY_B 8-11, FINDINGS 9, 15 |
+| bootstrap filter | dropping unconverged resamples was selection on the outcome; removed upstream | FINDINGS 9 |
+| `min_nuisance` bug | the user's bound was dropped after the first step; fixed upstream in c43539e | FINDINGS 1 |
+
+**[derivation]** The second-stage-only bootstrap holds the nuisance fits fixed, so it measures the
+targeting step's variability and not the first stage's. That it repairs the positivity failure fits
+the diagnosis that the failure is in the weights, which each resample redraws; it is not a general
+interval for the estimator.
+
+### 8.9 What this means for X91 (for the plan, not decided here)
+
+- **Part G engine.** Item 10 states the EIF, the one-step update with the Σ_n (covariance) norm
+  option, the stopping rule, and both the pointwise Wald interval and the sup-t band with their
+  conditions. Section 8a of the plan can cite item 10 (Biometrika) for these and item 9 for the
+  iterative form and the remainder. Every cause's hazard moves (item 10 Sec 3.1). Both items assume
+  a Donsker initial fit (HAL). Cross-fitting is cleverly's choice, not the sources', and the band
+  then rests on the cross-fitted version of conditions (ii)-(iii) (**[derivation]**: standard, but
+  no source here proves it for this estimator).
+- **Grid.** Item 10 Theorem 1 justifies targeting on a grid of mesh O_P(n^{−1/3−η}) for the curve,
+  and its Table 4 gives a practical check (solve at random off-grid times).
+- **State learner.** Cite Munch and Gerds for the selector's oracle inequality on F only.
+- **Deep LTMLE.** d3 is settled: per-node targeting is valid (Lemma 4.4). The paper has no
+  cross-fitting and no rate for the transformer, so cleverly's cross-fitted joint learner is the
+  safer composition. Their coverage evidence is 100 replications per cell and falls short at τ = 30.
+- **Studies.** pytmle's FINDINGS 2 and 6 are design rules for the misspecified-g and
+  misspecified-hazard cells. Hage scenarios 1 and 3 work as truth-known checks; 2 and 4 only with the
+  mixture truth.
