@@ -6,9 +6,8 @@ methods should use pytorch and be a package optional install." 04:45Z: "look up 
 and review code. update survival and competing risk plans based on findings."
 
 Code read at the default branches cloned 2026-11-07 (depth 1). The papers behind both packages
-went to the local paper thread (arxiv is blocked in the cloud); their findings land in
-`X91-sources.md`, and the plan sections that depend on them (G, X94) are revised against that read
-before any PR starts.
+were read by the local paper thread (X91-sources.md section 8, plans #498), which adds findings on
+both codebases beyond the ones below (sources 8.1 and 8.8). Plan rev 2.3 folds them in.
 
 ## 1. dltmle (Deep LTMLE)
 
@@ -45,7 +44,7 @@ ratio and odds ratio.
 | --- | --- | --- | --- |
 | d1 | No sample splitting: the transformer, the propensity heads, the targeting and the influence curve all use the same rows. A transformer is not a Donsker class, so the Wald interval has no stated cover condition. | `function/fit.py` (one `trainer.fit`, then `trainer.predict` on the same loader) | cleverly cross-fits the joint learner (one model per outer fold), as the shipped `LTMLE(n_folds>1)` does. |
 | d2 | The cumulative inverse weight is clipped at 100 silently (`torch.clip(g, 0, 100)`), a fixed truncation in weight units that depends on the number of nodes. | `model/dltmle.py`, `forward` | Use cleverly's `g_bounds` on the cumulative product, which the diagnostics report. |
-| d3 | Common-epsilon targeting solves the stacked score `sum_t P_n[g_t r_t (V_{t+1}-Q_t)] = 0`, not each node's score. That is enough for the efficient influence curve equation (the EIF is the sum over nodes), so it is a valid targeting choice, but it differs from cleverly's per-node backward fluctuation. Whether the paper's theory needs the common form is a question for the source read. | `solve_canonical_gradient_common_eps` | cleverly's targeting stays; a common-epsilon option is added only if the read shows a reason. |
+| d3 | Common-epsilon targeting solves the stacked score `sum_t P_n[g_t r_t (V_{t+1}-Q_t)] = 0`, not each node's score. That is enough for the efficient influence curve equation (the EIF is the sum over nodes), so it is a valid targeting choice, but it differs from cleverly's per-node backward fluctuation. Settled by the read: the paper's sequential (per-node) targeting solves the EIF too (Lemma 4.4, sources 8.1). | `solve_canonical_gradient_common_eps` | cleverly's per-node targeting stays; no common-epsilon option. |
 | d4 | `RALEstimate.__rsub__` with a number returns the influence curve of `x` instead of its negative, so `1 - psi` carries the wrong sign. The standard error of `1 - psi` alone is unaffected (it squares the curve), but any product or ratio built from it is wrong, which includes the README's odds ratio `psi/(1-psi)`. | `ral.py:63-65` | A test in our comparator study must not read dltmle's odds-ratio interval. |
 | d5 | Pins `numpy<2` and needs `torch`, `lightning`, `optuna`, `tensorboard`; writes TensorBoard logs under `./artifact` on every fit. | `pyproject.toml`, `function/fit.py` | Do not depend on it. As a comparator it runs in its own environment. Our own code needs `torch` only. |
 | d6 | The DGP leaves `Y_t = 0` after censoring and resets `C_t = 0` after an event, which encodes the monotone coarsening by hand. | `function/dgp.py` | Our containers already carry `uncensored` and the event masks. |
@@ -53,10 +52,10 @@ ratio and odds ratio.
 ## 2. pytmle
 
 SCAI-BIO (Fraunhofer), "A Flexible Python Implementation of Targeted Estimation for Survival and
-Competing Risks Analysis". Apache-2.0. Version 0.7.0 on PyPI, 4,582 lines, tests and a
+Competing Risks Analysis" (paper: medRxiv 2025.07.02.25330730, not peer reviewed). Apache-2.0. Version 0.7.0 on PyPI, 4,582 lines, tests and a
 simulation-study folder. It is a Python port of the R package `concrete` (comment at
 `estimates.py:145` links `imbroglio-dc/concrete`), which implements the continuous-time TMLE of
-Rytgaard and van der Laan.
+Rytgaard and van der Laan (one-step form: Biometrika 111(1):129-145, 2024).
 
 **What it estimates.** Counterfactual cause-specific absolute risks (cumulative incidence)
 `F_j(tau | do(A=a))` for every observed cause `j` and every target time `tau`, a binary baseline
@@ -64,7 +63,7 @@ treatment, right censoring, baseline covariates only; risk differences and ratio
 intervals; bootstrap and an observed-covariate E-value benchmark (McGowan and Greevy 2020). Time is
 continuous: the grid is the set of observed event times.
 
-**Nuisances.** Cause-specific and censoring hazards from a "state learner" (Munch and Gerds 2024,
+**Nuisances.** Cause-specific and censoring hazards from a "state learner" (Munch and Gerds, now titled "The joint survival super learner",
 arXiv 2405.17259, `get_initial_estimates.py:128`) over a library of a DeepHit network (pycox,
 PyTorch; optional), scikit-survival Cox and random survival forest, selected by an integrated Brier
 score of the state probabilities, cross-fitted with `StratifiedKFold` (no shuffle). Propensity:
