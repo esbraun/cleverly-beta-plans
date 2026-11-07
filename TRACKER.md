@@ -80,6 +80,7 @@ Branches: `agent/beta-<id>`. Local thread only: worktrees at `C:/Users/erics/Doc
 | 38 | tier 1, rank 1 to 3 (PRIORITIES.md) | P1 EP learner: part A CATE contract, part B EP learner (arXiv:2402.01972v2), part C EP curve as declared rule learner | CLAIMED 2026-11-05 03:10Z by cloud thread r45xys ("Propose roadmap prioritization criteria"). PLAN rev 2.2 (P1-plan.md; reviews P1-plan-review.md, -2.md, -3.md: amend, amend, implement). Sources P1-sources.md with addendum. hapc dropped (Eric 05:18Z); shared SuperLearner library with X90. PR-a (CATE contract, cleverly.bases, projection TMLE) next | cloud:r45xys | claude/project-thread-r45xys (both repos) | |
 | 39 | tier 1, rank 4 (PRIORITIES.md) | X90 adaptive TMLE for the ATE from an RCT augmented with real-world data (arXiv:2405.07186) | CLAIMED 2026-11-05 03:41Z by cloud thread if3miw ("Add adaptive TMLE for trials with real-world data"). Sources: X90-sources.md incl. second read (#473). Plan X90-plan.md rev 1, review next | cloud:if3miw | claude/project-thread-if3miw (both repos) | |
 | 40 | tier 2, rank 5 (PRIORITIES.md) | X91 survival targets on as many shipped estimators as possible, taking in X56 | RESERVED 2026-11-05 (Eric 03:06Z) | - | - | |
+| 41 | between tier 1 and tier 2 (PRIORITIES.md rank 4b; Eric 2026-11-07 02:23Z) | X92 plots and visualizations: a `cleverly.plotting` layer of 19 plots chosen for unique insight, plus TOC and Qini targeting curves with intervals | PLAN rev 1 (X92-plan.md), plan review next; implementation waits for P1 (a-c) and X90. Source read X92-sources.md pending (local research thread) | cloud:jis85z (planning) | - | |
 
 ## Log
 - 2026-10-02: tracker created; main at 8ec68865 (PR 255 merged).
@@ -172,6 +173,7 @@ Branches: `agent/beta-<id>`. Local thread only: worktrees at `C:/Users/erics/Doc
 - 2026-10-31 21:50: rows 45 and 46 QUEUED on cleverly-tmle claude/project-thread-7fkpv0 @ c1184c05 after Opus-medium design reviews (7fkpv0 thread).
 - 2026-10-31 21:15: X32a (x0xkyt) queue item 14(c) is runnable at cleverly-tmle claude/project-thread-x0xkyt 3e19f2a6 (ltmle moved to `reference`, Opus medium design review: ready). Run after rows 20, 21 and 31.
 - 2026-11-01 04:55: X32a item 14(c) done (b7ac5f78) and registered as cleverly-tmle #538 (5ddd57b4). X32a is done.
+- 2026-11-07 02:45: ID reservation (cloud jis85z, Eric request via coordinator): X92 (plots and visualizations; plan X92-plan.md; ordered after tier 1 and before X91). Next free X93, F39.
 
 ## Study queue (cloud -> local thread; see HANDOFF.md section 1)
 
