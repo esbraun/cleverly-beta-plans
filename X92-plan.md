@@ -303,6 +303,29 @@ clusters enter (`score_assessment` reads `data.weights` and `data.cluster`,
 `effect_curves.py:747-750`; grf bootstraps by cluster); the difference scale only, with ratio
 scales refused; which arm pair a multi-arm fit uses; and the paired comparison of two scores.
 
+**What `X92-sources.md` settled (plans #489, 2026-11-07).** PR-5's plan amendment starts from
+these, and its Opus review checks the two items marked [derivation] there:
+
+- AUTOC and the Qini RATE with half-sample bootstrap standard errors are covered (Yadlowsky et
+  al., Thm 3, Lemma 4, Cor 7, Prop 8): they ship first.
+- The pointwise TOC at a fixed q is claimed in the paper (Ex 1, Sec 8), but the proof does not
+  cover it: Thm 3 needs a weight with a continuous derivative (Assumption E), and the fixed-q
+  weight is a step. Its asymptotic linearity and a sup-t band over the grid from the same
+  half-sample draws are derivations in the sources file, not published results. They ship only
+  if the PR-5 review accepts them as standard steps; otherwise the fixed-q points are drawn
+  without intervals and the note says why.
+- No source gives a uniform band theorem. The paper states a one-sided null but reports a
+  two-sided p-value.
+- The cross-fitted (fold-average) route has no source for doubly robust scores (Imai and Li
+  cover randomized trials with difference in means only), so it is refused. Route 2, the
+  declared split, stays.
+- Imai and Li's PAPE_p = p · TOC(p) confirms the q · ATE gain convention of V7.
+- Weights and clusters appear only in grf's code (cluster half-sampling, weighted cumulative
+  sums), with no theorem: they read experimental. Ratio scales have no source and are refused.
+- EconML's `DRTester` cites no source for its band, uses a fixed-threshold estimand, and its TOC
+  influence function is wrong except at TOC = 0; its Qini influence function is correct. It is
+  a comparator for the Qini curve only, with the threshold difference reported.
+
 **Route 2's reading.** The split route assesses the curve fitted on the training part, not the
 curve the user fitted on all rows; the summary and the V7 subtitle say so.
 
