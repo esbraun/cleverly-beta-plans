@@ -478,7 +478,8 @@ Python studies gate PR-5; nothing else has a study.
 - **Smooth dose-response curve for a continuous treatment** (Kennedy, Ma, McHugh and Small,
   JRSS-B 2017; npcausal `ctseff`). It is a new estimator (not pathwise differentiable, with a
   bandwidth and its own interval theory), not a plot. Eric chose 2026-11-07 03:06Z (decision
-  card): its own row, X93, right after X92. X92 excludes the estimator; X93's result gets a
+  card): its own row, X93, right after X92, using the TMLE approach to the smooth curve, with
+  Kennedy's estimator as a comparator only (Eric 03:34Z). X92 excludes the estimator; X93's result gets a
   `plot()` through V4's curve plotter when it lands.
 - **Interactive plots** (plotly or an HTML backend): not now. Static matplotlib figures render in
   notebooks, the docs site and papers. A later row can add a backend behind the same functions.
