@@ -43,6 +43,12 @@ claude.ai/code) these rules replace them:
   stop and report it.
 
 User policy (binding):
+- TMLE first (Eric, 2026-11-07 03:31Z): the point of the library is TMLE estimators (and the
+  related EP learner); users expect the included methods to be TMLE-related. When a row chooses
+  an estimator, prefer a TMLE or EP form. Non-TMLE estimators (IPW, g-computation, one-step or
+  pseudo-outcome regressions, comparators) enter only as utility or auxiliary methods where a
+  TMLE method needs them (baselines, nuisances, diagnostics, comparators), and the plan says
+  which role they play.
 - Be GENEROUS with natural theory extensions (roadmap "Eligibility"): when every step is a standard
   step (linearity, delta method, fixed-dimension stack, chain rule, indicator reduction, finite
   partition, cluster as unit, stacked estimating equation) the extension qualifies unless a source
