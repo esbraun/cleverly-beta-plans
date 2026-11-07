@@ -1,6 +1,7 @@
 # X91 plan: survival targets across the estimators
 
-Revision 2, 2026-11-07. Rev 1 review `X91-plan-review.md` (Opus medium, amend then implement:
+Revision 2.1, 2026-11-07. Rev 2 re-review `X91-plan-review-2.md` (amend then implement: 0
+blockers, 2 majors, 5 minors, 1 nit), all adopted (section 12). Rev 1 review `X91-plan-review.md` (Opus medium, amend then implement:
 2 blockers, 6 majors, 8 minors, 2 nits); every finding adopted, section 12 maps them. Sources:
 `X91-sources.md` (local read, plans #493) folded in. Planning thread: cloud thread 9h4v0k
 ("Plan survival estimands row"), plans branch `claude/project-thread-9h4v0k`. Base: cleverly-tmle
@@ -72,8 +73,8 @@ Young, Stensrud, Tchetgen Tchetgen and Hernán (2020), *Stat Med* 39(8), read fr
 form (24) to (25) with the competing event weighted exactly like loss to follow-up, node order
 $C_{k+1}, D_{k+1}, Y_{k+1}, L_{k+1}$. The target is the risk of cause $j$ by horizon $t$ under the
 regimen and an intervention that prevents every eliminated cause. Identification needs
-exchangeability (20) for $(C_{k+1}, D_{k+1})$ jointly given the measured past, positivity (21) for
-$P(C_{k+1}=0, D_{k+1}=0 \mid \cdot) > 0$, and consistency (22), which needs a well-defined
+exchangeability (20) for $(C_{k+1}, D_{k+1})$ jointly given the measured past, positivity (21), in the library's coding
+$P(C_t=1, D_t=0 \mid \text{history}) > 0$ (Young et al. code $C=0$ as uncensored), and consistency (22), which needs a well-defined
 intervention that prevents the competing event. The contract and summary state these in plain
 words ("prevented deaths would have the same relapse risk as similar patients who did not die")
 and say that no data check verifies them; Young et al. note exchangeability given baseline
@@ -97,18 +98,21 @@ The docs state the convention; the tutorial keeps its dropdown that shows both o
   - `uncensored`, the composite retention indicator $1\{C_t=1, D_t=0\}$, read by every mask
     (`RegimenMasks` data.py:3635, `following` :2814, `at_risk` :2789) so the risk sets need no
     per-engine change;
-  - a new `(n, T)` matrix `followed` holding $C_t$ alone (all true when the design has no
+  - a new `(n, T)` matrix `retained` holding $C_t$ alone (all true when the design has no
     censoring), and `eliminated: tuple[str, ...]`.
   The eliminated causes leave `cause_event` and `cause_labels`; a unit whose event is an
-  eliminated cause at node $t$ has `uncensored[:, t] = False`, `followed[:, t] = True`, and is
-  event-free. A design with no censoring gets censoring names created as `with_events` does
+  eliminated cause at node $t$ (column `t-1`) has `uncensored[:, t-1] = False`,
+  `retained[:, t-1] = True`, and is event-free. Rule: every `LongitudinalData` method that copies,
+  slices, hashes or deduplicates rows (`subset`, the `with_*` copies, the long-panel export
+  `panel.py:895-905`, the frequency-weighted bootstrap's row merge `frequency.py:150-160`, the
+  provenance fingerprint `estimator.py:6045-6055`) carries `retained` and `eliminated`. A design with no censoring gets censoring names created as `with_events` does
   (`data.py:2658-2660`). With one remaining cause the fit is a single-cause survival fit
   (`curve()`, `ratio()` work); with two or more it stays a competing-risk fit.
 - **Mechanism: two factors per node.** The node retention is
   $P(C_t=1\mid H_t)\,P(D_t=0\mid H_t, C_t=1)$.
-  - $C$ factor: fit rows `at_risk`, target `followed[:, t]` (not the composite; fixes the double
+  - $C$ factor: fit rows `at_risk`, target `retained[:, t-1]` (not the composite; fixes the double
     count).
-  - $D$ factor: fit rows `at_risk & followed[:, t]`, target `uncensored[:, t]`, design
+  - $D$ factor: fit rows `at_risk & retained[:, t-1]`, target `uncensored[:, t-1]`, design
     `history_design(t, include_current=True)`.
   - `Mechanism` (sequential.py:349-358) gains `competing`, `competing_observed`,
     `competing_diagnostics`, `competing_models` and `no_competing_nodes`. The product enters
@@ -118,23 +122,26 @@ The docs state the convention; the tutorial keeps its dropdown that shows both o
     consistent too, but hides which factor is extreme and mixes two mechanisms; not the better
     choice.
   - Options: under `hazard_pooling="pooled"` the $D$ factor is pooled across nodes like the
-    censoring factor (its own pooled model); `node_bounds` and `g_bounds` bound the product as
-    today and each factor separately; `ratio_trim=` trims the composite ratio. Positivity
-    diagnostics report each factor and the product.
+    censoring factor (its own pooled model); `g_bounds` bound the running cumulative product as
+    today (no per-factor clip, so the no-eliminated-event reduction stays exact); `ratio_trim=`
+    trims the composite ratio. Positivity diagnostics report each factor and the product.
   - Known mechanisms: a declared censoring mechanism covers $C_t$ only; a declared $D$ factor is
     refused before any fit.
 - **Readers of `data.uncensored`** (review M1), each with its decision:
 
   | reader | decision |
   | --- | --- |
-  | censoring learner, `sequential.py:1468` | reads `followed` |
+  | censoring learner, `sequential.py:1468` | reads `retained` |
   | `_retains_every_eligible_unit`, :1472 | per factor |
-  | pooled censoring, `_pooled_censoring` :1349 | reads `followed`; new pooled $D$ factor |
-  | stacked IPW factor, `baselines.py:462-466` | reads `followed`; third block (below) |
+  | pooled censoring, `_pooled_censoring` :1349 | reads `retained`; new pooled $D$ factor |
+  | stacked IPW factor, `baselines.py:462-466` | reads `retained`; third block (below) |
   | `ParametricGFormula` hazard rows, `gformula.py:1240` | reads the composite (correct risk set) |
   | plasmode refit, `validation/_longitudinal_plasmode.py:160,188` | refused on eliminated fits in PR-A (table 4.3) |
   | mechanism diagnostics, `validation/longitudinal.py:1291` | report both factors |
   | `refute` recode, `validation/refute.py:2584` | refused on eliminated fits in PR-A (table 4.3) |
+  | frequency-weighted bootstrap row merge, `frequency.py:150-160` | keys on `retained` too; test: replicate equals the materialized refit when a C exit and a D exit share a covariate pattern |
+  | provenance fingerprint, `estimator.py:6045-6055` | hashes `retained` and `eliminated`; test: C-exit and D-exit versions of a dataset differ |
+  | `subset`, `with_*` copies, long-panel export `panel.py:895-905` | carry both fields; round-trip test |
 
 - **Engines.** Iterated-mean `LTMLE`, hazard `LTMLE`, `SDR`, `IPSI`, and the baselines read the
   composite masks and the factor product. The hazard path refits only the remaining causes'
@@ -143,7 +150,7 @@ The docs state the convention; the tutorial keeps its dropdown that shows both o
   denominator; the remainder is a product of the outcome error and the composite retention
   error, with no regression on an estimated index (LINEAR-REMAINDER-AUDIT pattern absent;
   review confirmed). `SequentialIPW` with GLM factors: its stacked curve (`baselines.py:438-495`)
-  gains a third projected score block for the $D$ factor (rows `at_risk & followed`, label
+  gains a third projected score block for the $D$ factor (rows `at_risk & retained`, label
   $1-D_t$), and the score-equation guard (:484-489) covers it.
 - **Results.** Parameter names carry the elimination (form fixed in implementation from
   `_level_head`, estimator.py:891); the summary (X89 vocabulary) says "risk of relapse if deaths
@@ -157,14 +164,14 @@ The docs state the convention; the tutorial keeps its dropdown that shows both o
 | declared $D$-factor mechanism | refused pre-fit |
 | `StructuralNestedMean`, point engines | refused pre-fit (already refuse survival) |
 | E-value (`evalue.py:492-543`) | refused: its bound covers unmeasured $A$–$Y$ confounding, not an unmeasured common cause of $D$ and $Y$, which elimination needs absent (F16) |
-| `simulated_confounding` | refused (censored fits are refused until PR-C; PR-C decides) |
+| `simulated_confounding` | refused by a new eliminated-fit stop with its own text (the replay has no generation step for a prevented cause); the censoring stop's treatment-flip text does not apply |
 | `refute` held-history generated outcomes (`refute.py:2507-2670`) | refused, names the missing $D$ generation step |
 | longitudinal plasmode | refused, same reason |
 | learned regimens (`learned.py:1118`) | composes (the learner reads the targeted engine); test |
 | `truncation_curve()` | composes, replays the product; test |
 | longitudinal MSM | composes (the MSM score reads the same clever covariate); test |
 | variable importance | composes if it refits through the design; else refused; implementation decides and tests |
-| targeted bootstrap | composes (resamples units, refits both factors); test |
+| targeted bootstrap | composes (resamples units, refits both factors); test covers the frequency-weighted path |
 | `curve()`, `ratio()`, `rmst()`, `incidence_total` | compose from the remaining curves; test |
 
 ### 4.4 Exact-law checks and controls
@@ -269,13 +276,19 @@ read before PR-B starts, and PR-B does not start without it.
 Readiness: design pending. The implementation thread writes a design note, reviewed by Opus
 medium before any code (review M5). The note must:
 
-- define a coupled replay: draw the latent $U$ per person-node conditional on the observed
-  indicators, keep the observed data wherever the perturbation does not reach, and use fitted
+- keep the shipped per-unit latent $U_i$ (one standard normal per unit, shared by every node,
+  `_simulated_confounding_longitudinal.py:3-5`) and name a separate coupling uniform $V_{ik}$
+  per person-node, drawn conditional on the observed indicators;
+- define a coupled replay: keep the observed data wherever the perturbation does not reach, and use fitted
   hazards and fitted censoring only beyond observed follow-up (a lowered hazard removes an
   observed event and puts the unit at risk at later nodes with no data; a redrawn censoring can
   retain a unit past its follow-up);
-- redraw a later censoring indicator only on rows whose history changed, so coarsening at random
-  holds in the replayed law and zero strength reproduces the original estimate exactly;
+- choose one of two readings, because exact coarsening at random and an exact zero-strength
+  identity cannot both hold (whether a row changed depends on $U$): (i) exact zero-strength
+  identity with CAR only up to the censoring-model error, with a calibration caveat and a
+  control whose censoring model is correct; or (ii) exact CAR from a full redraw under the
+  fitted law, with the zero-strength replay cell as the anchor in place of the original
+  estimate. The note states what the surface then means;
 - state the replayed law as that mixture of observed and fitted conditionals, and show it is a law
   on the support (absorbing events preserved);
 - act on each node's event log-odds among those at risk (per cause on competing risks, default the
@@ -284,9 +297,9 @@ medium before any code (review M5). The note must:
   person-nodes) so a benchmark reads one fit;
 - say whether repeated outcomes (F13 keeps them) and eliminated fits are covered.
 
-Checks: zero-strength identity on every outcome kind; a law where the latent is a real omitted
-cause shows movement in the known direction; mutation: a replay that leaves changed-history
-censoring unredrawn fails a CAR check on the replayed data. Docs: `validation-methods.md` stop
+Checks: the chosen anchor (identity or zero-strength cell) on every outcome kind; a law where the latent is a real omitted
+cause shows movement in the known direction; the CAR mutation is written for the chosen
+reading. Docs: `validation-methods.md` stop
 table (`outcome_kind` and `censoring` rows), F13 (b) in `hard-stop-review.md`.
 
 ## 7. Parts D and E: separable effects
@@ -340,7 +353,11 @@ TMLE, so it replaces the "DRTMLE on a `TimeToEvent` design" request.
   shipped DR-TMLE. Before PR-F, an Opus audit note (`X91-F-audit.md`) applies
   LINEAR-REMAINDER-AUDIT.md to Theorem 1 and states in which cases (H1, H2, both consistent, a
   known mechanism) the interval holds. The PR ships points everywhere and intervals only there,
-  mirroring the shipped `DRTMLE` status; elsewhere a withholding status.
+  mirroring the shipped `DRTMLE` status; elsewhere a withholding status. A known treatment with
+  an estimated censoring mechanism is not an H2 case (LINEAR-REMAINDER-AUDIT section 1,
+  randomized missing-outcome row), so PR-F may ship as points with a withholding status almost
+  everywhere. What it then adds over hazard `LTMLE` is point consistency when either nuisance
+  set is consistent; the docs say so.
 - **Home.** Hazard `LTMLE` on a held binary-treatment `TimeToEvent` design, exposed as
   `method="drtmle"` on that design (the `methods.py:1785` refusal narrows to the cases Díaz does
   not cover: competing risks, time-varying covariates, more than two arms).
@@ -406,3 +423,15 @@ pre-fit refusal test whose text names what is missing. R comparator runs follow 
 | m8 part B checks | 5 checks and `curve()` note |
 | n1 SDR, IPSI role | 1 |
 | n2 line number | 2 (791) |
+
+Rev 2 re-review (X91-plan-review-2.md):
+
+| finding | resolution |
+| --- | --- |
+| N1 row copy, hash, dedup readers | 4.2 rule and reader rows with tests; 4.3 bootstrap test |
+| N2 replay readings conflict | 6: per-unit $U_i$, coupling $V_{ik}$, choose reading (i) or (ii) |
+| N3 per-factor clip | 4.2: bound the cumulative product only; `node_bounds` dropped |
+| N4 name, index, coding | renamed `retained`; column `t-1`; library coding in 4.1 |
+| N5 part F outcome | 8: may ship as points; states the added value |
+| N6 replay refusal text | 4.3: own eliminated-fit stop |
+| n1 wording | kept; 4.3 lists the non-engine consumers |
