@@ -1,4 +1,4 @@
-# X91 part D: separable effects with baseline covariates (design, rev 2)
+# X91 part D: separable effects with baseline covariates (design, rev 2.1)
 
 Owner: the X91 thread (`claude/project-thread-9h4v0k`). Plan: `X91-plan.md` section 7. Source:
 Stensrud, Young, Didelez, Robins and Hernán (2022), read in `X91-sources.md` section 3 (arXiv v3
@@ -21,6 +21,12 @@ before any code is written.
   refusals (finding 4), the engine is a separate module so the shipped path is untouched
   (findings 5 and 6), the targeting checks start from a non-oracle fit (finding 7), the study
   cells match the claim (finding 8), and minor findings 9 to 14 are fixed in place.
+
+**Rev 2.1** answers the re-review of rev 2 (approve with changes): the initial fit follows the
+declared order (R1), the controls avoid saturation (R2), the record shape is chosen (R3), the
+`RegimenFit` fields are spelled out (R4), stale rev 1 text is gone (R5), held cells are defined
+(R6), section 4 gains its missing rows (R7), the study gates the static levels (R8), and the
+score scale reads each factor's rows (R9).
 
 ## 1. Estimand and identification
 
@@ -126,15 +132,8 @@ $$H_D(k, a_D) = \frac{\tilde S(k-1)}{g(a_D) G_k(a_D) S(k-1 \mid a_D)}\,
 for $k \le t$, summed when $a_Y = a_D$, and
 $D = \sum_k \sum_l H_l(k, A)\,R_k\,(dN_l(k) - \lambda_l(k \mid A)) + \tilde F_j(t) - \psi$.
 Unlike the static case, $\tilde S(k-1)/S(k-1 \mid a)$ does not cancel: it is the composed
-survival over the factual survival at that level, and is zero where a held full cell leaves
-no factual survivor (as `_per_survivor` already handles).
-
-**The fluctuation.** The shipped submodel adds $\sum_m \epsilon_m H^m_l(k, a, W)$ to each
-softmax logit $\eta_l(k, a, W)$; its score is $\sum_l H^m_l R_k (dN_l - \lambda_l)$, the
-hazard part of $D^m$. So both shipped algorithms (per-horizon Newton and the one-step walk)
-solve the separable targets' score equations unchanged, once the clever covariates are
-supplied. At a bounded node (`node_bounds=`) the score is the same with the fixed scale, as the
-module docstring states.
+survival over the factual survival at that level, and a held full cell can make the
+denominator zero while the numerator is not (positivity, below).
 
 **Positivity.** The separable target reads the factual hazards at both $a_Y$ and $a_D$.
 Wherever $\tilde S(k-1 \mid W) > 0$ it needs $g(a \mid W)\,G_k(a, W)\,S(k - 1 \mid a, W) > 0$
@@ -180,23 +179,56 @@ and $\beta_Y = \operatorname{logit} h_Y$, shape `(n, T, L)` each, clipped into
 $[\operatorname{logit}(1-\alpha), \operatorname{logit}\alpha]$. The initial values come from the
 shipped `fit_hazards` (the cause-specific hazards at every level), converted once.
 
+**Initial fit in the declared order (R1).** `fit_hazards` is already sequential: cause $j$ is
+regressed on the rows at risk with no event of an earlier cause, giving $\rho_j$, in cause-code
+order. A fit holding a `Separable` fits the causes in the declared order instead, the `first`
+cause first, so $\rho_{\text{first}} = \lambda_D$ and $\rho_{\text{second}} = h_Y$, and fills
+$\beta_D$ and $\beta_Y$ straight from the two fitted pieces. Otherwise a wrong learner for the
+second cause would make both factors wrong and lose the robustness. Every `Separable` in one fit
+must declare the same `first`; a mix is refused. Per-factor learners: `outcome_learner=` accepts
+a mapping from cause label to learner on a separable fit, so the tests and the study can make one
+factor wrong (the shipped single learner is the default for both).
+
 **Clever covariates per factor.** For target $m$ (a regimen, a cause $j$, a horizon $t$), the
-chain rule of section 2 in factor coordinates gives two covariates at each level $a$:
-$H^m_{D}(k, a) = \partial\Phi^m/\partial\lambda_D(k \mid a) / (g\,G_k\,S(k-1 \mid a))$ with
-$\lambda_Y$ replaced by $h_Y(1 - \lambda_D)$ before differentiating, and
-$H^m_{Y}(k, a) = \partial\Phi^m/\partial h_Y(k \mid a) / (g\,G_k\,S(k-1 \mid a)\,(1 - \lambda_D(k \mid a)))$.
+chain rule of section 2 in factor coordinates gives $H^f_Y = H_Y$ and
+$H^f_D = H_D - h_Y H_Y$ level by level. Because $\Phi$ reads only $h_Y(\cdot \mid a_Y)$ and
+$\lambda_D(\cdot \mid a_D)$, there is one covariate per level when $a_Y \ne a_D$:
+
+$$H^f_Y(k, a_Y) = \frac{\tilde S(k-1)\,(1 - \lambda_D(k \mid a_D))\,c_Y(k)}
+{g(a_Y)\,G_k(a_Y)\,S(k-1 \mid a_Y)\,(1 - \lambda_D(k \mid a_Y))},\qquad
+H^f_D(k, a_D) = \frac{\tilde S(k-1)\,\bigl(c_D(k) - h_Y(k \mid a_Y)\,c_Y(k)\bigr)}
+{g(a_D)\,G_k(a_D)\,S(k-1 \mid a_D)},$$
+
+and $H^f_D(\cdot, a_Y) = H^f_Y(\cdot, a_D) = 0$ (the reviewer checked both numerically). At equal
+levels both apply at the one level. So a separable target never moves $\lambda_D(\cdot \mid a_Y)$
+or $h_Y(\cdot \mid a_D)$; those enter only through $S(k-1 \mid a)$, the $Y$-factor risk set and
+$\rho$. The two factor scores sum exactly to the raw hazard score.
 The influence curve is unchanged (it does not depend on the coordinates); its hazard part splits
 as $\sum_k H^m_D R_k (dN_D - \lambda_D) + \sum_k H^m_Y R_k (1 - dN_D)(dN_Y - h_Y)$, the two
 factor scores.
 
 **Fluctuation.** $\beta_D \mathrel{+}= \sum_m \epsilon_{mD} H^m_D$ and
 $\beta_Y \mathrel{+}= \sum_m \epsilon_{mY} H^m_Y$: each factor is a logistic submodel with its own
-coefficient vector, and its loss is that factor's binomial log-likelihood on its own rows (at
-risk for $D$; at risk and $D$-free for $Y$). Solving both score sets on their own leaves a correct
+coefficient vector, and its loss is that factor's binomial log-likelihood on its own rows (the rows
+at risk, $R_k$, for $D$; the rows at risk and $D$-free, $R_k(1 - dN_D(k))$, for $Y$). Solving both score sets on their own leaves a correct
 factor where it is to first order and gives the robustness of section 2a. The one-step walk
 (Rytgaard and van der Laan 2024, Section 3.4, the algorithm `walk_curve` implements) runs over
 the $2M$ components with $\Sigma = \operatorname{diag}(P_n D_{mD}^2, P_n D_{mY}^2)$ from the
-initial fit, and stops when every component's relative score reaches `tol`.
+initial fit, and stops when every component's relative score reaches `tol`. Each score's scale
+is the mean of $|w\,H^f_D|$ over the rows at risk, or of $|w\,H^f_Y|$ over the rows at risk and
+$D$-free (R9).
+
+**Held cells (R6).** Per factor and level: $\beta_D = -\infty$ for an empty $D$ cell;
+$\beta_D = +\infty$ where every event is $D$ (refused at $a_Y$; at $a_D$ it zeroes $\tilde S$ after
+the node, which is fine); $\beta_Y = -\infty$ for an empty $Y$ cell among the $D$-free;
+$\beta_Y = +\infty$ for a full $Y$ cell. None moves under the fluctuation. Every other logit is
+clipped so that $\lambda_D \le \alpha$ and $h_Y \le \alpha$.
+
+**Saturation (R2).** One coefficient per target and factor means that when the targets reading a
+factor at a level reach that factor's $(W, k)$ cells, and their covariates have full rank,
+solving the scores forces the factor to the truth from any start. That is harmless for an
+estimate but would let a robustness check pass for the wrong reason, so the checks of section 6
+and the study's robustness cells use few targets (section 6).
 
 **Scope of the module.** When a fit holds any `Separable`, every regimen of that fit goes through
 this module, static arms as `Separable` with equal levels. So the shipped hazard path is not
@@ -211,15 +243,27 @@ products $h_Y(1-\lambda_D)\tilde S$ and $\lambda_D \tilde S$, reduced in one ord
 every horizon, so a curve is non-decreasing in floating point (a case is added to
 `test_survival_monotone.py`).
 
-**What the module provides to the shipped plumbing.** `target_separable(...)` returns the same
-`dict[(label, cause, t), RegimenFit]` as `target_regimens`. Each `RegimenFit` gets
-`assignment` = the observed treatment on the rows at $a_Y$ or $a_D$ (so the diagnostics read the
-followers of either level), `policy=()`, `hazard_clever` = the separable weight
-$\tilde S(k-1)/(g\,G_k\,S(k-1 \mid A))$ on those rows, per node (the larger of the two causes'
-factors), `hazard_constant_nodes` = the nodes with an empty or full cell that the target reads
-(only $\lambda_D$ and $h_Y$ at $a_Y$, $\lambda_D$ at $a_D$, and full cells at both), and a
-`HazardFit` record with `algorithm="one_step"`, the $2M$ scores and their scales
-(mean of $|H_D| + |H_Y|$ at the observed level over the rows at risk).
+**What the module provides to the shipped plumbing (R4).** `target_separable(...)` returns the
+same `dict[(label, cause, t), RegimenFit]` as `target_regimens`. Each `RegimenFit` gets:
+
+- `regimen` = the `SeparablePlan` (its `label` is read by the diagnostics; `_node_kind` falls
+  back to `"label"` for a plan without `is_mtp`, `is_tilt` or `is_rule`);
+- `cumulative` and `cumulative_unbounded` = the observed level's $g\,G_k$, as today;
+- `obs_weights`, `steps=()`, `policy=()`;
+- `assignment` = the observed level code on every row. The diagnostics read it only where
+  `hazard_clever` is nonzero, so on a categorical treatment the assigned column shows the shares
+  of $a_Y$ and $a_D$ among the followers; the docs say so;
+- `hazard_clever` = the separable weight $\tilde S(k-1)/(g\,G_k\,S(k-1 \mid A))$ on the rows at
+  risk with $A \in \{a_Y, a_D\}$ and $\tilde S(k-1) > 0$, zero elsewhere, so `scored_nodes`,
+  `leverage`, `max_weight` and `effective_n` read a weight as they do today;
+- `hazard_constant_nodes` = the nodes with an empty or full cell the target reads ($h_Y$ at
+  $a_Y$, $\lambda_D$ at $a_D$, and full cells at both levels);
+- `hazard` = a `HazardFit` with `algorithm="one_step"`.
+
+**Record shape (R3).** `HazardFit.targets` gains a factor entry: the $2M$ targets are recorded
+as `(label, cause, horizon, factor)` with `factor` in `{"competing", "event"}`, in score order,
+so `targets`, `score`, `score_scale` and `sigma` stay aligned. The shipped records keep their
+three-entry tuples; the readers that unpack targets accept both.
 
 **Plan objects.** `resolve_regimens(..., allow_separable=False)` refuses a `Separable` in one
 place for every other estimator, with one text naming `LTMLE(survival_model="hazard")`. LTMLE
@@ -238,10 +282,15 @@ says: "risk of relapse by time 3 if treatment's effect on relapse were that of a
 effect on death that of arm 0; within a time step, death is counted before relapse". The result
 summary carries one sentence on the dismissible-component conditions.
 
-**Algorithms.** One-step only. `targeting="iterative"` (the per-horizon algorithm) on a separable
-fit is refused with the reason: the per-horizon solve restarts from the initial hazards at each
+**Algorithms.** One-step only. Because `targeting="iterative"` is the default, a separable fit
+with default settings would meet that refusal, so it is an API redirection whose text says to
+set `targeting="one_step"`: the per-horizon solve restarts from the initial hazards at each
 horizon, and its factor-wise form is not built. `node_bounds=` is refused for now (the bounded
 parametrization of `hazard.py` is for the softmax logits).
+
+**Truncation replay.** `_refit_bound` calls `_run_hazard`; when the recipe holds a
+`SeparablePlan`, `_run_hazard` dispatches to `target_separable`, and a test checks that the
+replay at the fitted bound reproduces the fit.
 
 **Support key.** The regimen kind `"separable"` enters the support key, so no static row covers a
 separable fit. It reads experimental until the study of section 7 registers rows `G49.*`.
@@ -261,7 +310,13 @@ Each row gets a test.
 | composition | outcome |
 | --- | --- |
 | `targeting="one_step"` | the algorithm (section 3a) |
-| `targeting="iterative"` (per-horizon) | refused: its factor-wise form is not built |
+| `targeting="iterative"` (per-horizon, the default) | API redirection to `targeting="one_step"`: its factor-wise form is not built |
+| `step_size=`, `max_iter=`, `tol=` | compose |
+| `stopping=` other than `"relative"`, `iterate="best"` | refused in PR-D: their factor-wise rule state is not built |
+| `isotonic=True` | composes as a no-op: a one-step curve is already monotone (stated in the docs) |
+| a declared or known treatment mechanism (`treatment_probabilities=`) | composes: it enters only $g$ |
+| a known rule or stochastic policy beside a `Separable` | refused in PR-D (a mixture form follows the same chain rule but is not built) |
+| `Separable`s with different `first` in one fit | refused: one fit holds one factor order |
 | censoring, `g_bounds=`, `hazard_pooling="pooled"` | compose: they act on the initial hazards and the weights |
 | `node_bounds=` | refused: the bounded parametrization is for the softmax logits |
 | observation weights, clusters, `repeats=`, bootstrap | compose through the shipped influence-curve plumbing (each gets a test on a separable fit) |
@@ -270,7 +325,8 @@ Each row gets a test.
 | one cause (no competing event) | refused |
 | more than two causes | refused: (8) is stated for one competing event; an order for three causes is a new identification |
 | `arms` keys that are not exactly the fit's two cause labels, a level the data do not hold, `first` not one of the two causes | refused before the fit |
-| a full cell at $a_D$ with $\tilde S > 0$ after it, a full cell at $a_Y$ where every event is $D$ | refused before targeting (section 2, positivity) |
+| a full cell at $a_Y$ where every event is $D$ | refused before targeting (section 2, positivity) |
+| a full cell at $a_D$ at node $s$ with $\tilde S(s) > 0$ | the horizons after $s$ are dropped from that regimen with a warning naming them; earlier horizons are reported (late full cells are common in finite samples) |
 | `eliminate=` | refused: elimination removes $D$, so no $A_D$ remains to act on |
 | time-varying covariates (part E) | refused before the fit: no source gives an efficient influence curve for (19) of Stensrud et al. (2021), which names it as future work |
 | `survival_model="iterated_mean"`, `SDR`, `SequentialIPW`, `SequentialGComputation`, `ParametricGFormula`, `IPSI`, `StructuralNestedMean`, `LearnedRegimen` | refused in `resolve_regimens(allow_separable=False)`: separable targets need the hazard factorization; the IPW estimators (11), (12) are non-TMLE and not built |
@@ -298,9 +354,10 @@ truth and targeting barely moves):
   horizon.
 - **Influence curve equals the Gateaux derivative** along point-mass contaminations of the law
   (the device of `test_eliminated_competing_law.py`).
-- **Reduction through the module.** `Separable` with equal levels, run through the factor engine
-  directly (not the resolve-to-static shortcut, which the module does not have), gives the static
-  estimate and curve to rounding.
+- **Reduction through the module.** `Separable` with equal levels, run through the factor engine,
+  gives the static estimate and curve to rounding. This holds at the oracle start only: from a
+  non-oracle start the factor engine's static estimate is a different TMLE from the shipped one
+  (R8).
 - **Order.** The reversed `first=` gives the order-$Y$-then-$D$ functional of the law, and differs
   from the declared one by more than the floor.
 - **Nonzero witness.** At $a_Y \ne a_D$ the cross-level covariates are nonzero on the law, and the
@@ -310,7 +367,10 @@ truth and targeting barely moves):
   (iii) drop $\rho(k)$; (iv) cancel $\tilde S(k-1)/S(k-1 \mid a)$ as in the static case; (v) the
   other order.
 
-**Targeting from a non-oracle start** (review finding 7):
+**Targeting from a non-oracle start** (review finding 7). Every check here uses a single
+`Separable`, the last horizon only and per-factor learners, and asserts that the stacked factor
+covariates at each level have rank below that factor's $(W, k)$ cell count, so no check passes by
+saturation (R2):
 
 - **Loss derivative.** At an unsolved state, the central difference of each factor's loss along
   the walk direction of a coefficient vector $c$ equals $-n\,c \cdot s$ for that factor's scores
@@ -325,7 +385,9 @@ truth and targeting barely moves):
 - **Score-scale and constant-node mutations.** A scale built from the static formula, and a
   constant-node rule that flags every cell at both levels, each change a recorded output.
 - **Monotone curve** in floating point (`test_survival_monotone.py` gains a separable case).
-- **Refusal tests** for each refused row of section 4, with the text matched.
+- **Refusal tests** for each refused row of section 4, with the text matched, and a test of the
+  dropped-horizon warning.
+- **Truncation replay** at the fitted bound reproduces the fit.
 
 **The shipped path.** No shipped hazard code changes, so the A/B replay
 (`tests.canonical.replay_committed replay --all ... compare --rtol 0`, single-threaded BLAS) is
@@ -343,8 +405,10 @@ few cells as a cheap cross-check inside the study).
   the separable risks differ from both static risks by several standard errors, censoring
   present, and the truth computed exactly by (8) in the declared order. The docs say the law is
   built so that $\Delta 1$ and $\Delta 2$ hold; the statistical truth does not need them.
-- **Arms.** $\psi_Y$ and $\psi_D$ at $(1,0)$ and $(0,1)$ at three horizons, and the separable
-  direct and indirect effects against the static arms, in-sample and cross-fitted.
+- **Arms.** $\psi_Y$ and $\psi_D$ at $(1,0)$ and $(0,1)$ at three horizons, the static levels
+  $a_0$ and $a_1$ of the same fit (estimated by the factor engine, so the shipped static evidence
+  does not cover them, R8), and the separable direct and indirect effects, in-sample and
+  cross-fitted.
 - **Gates.** Bias, coverage and SE calibration by the shared rules (`primary_replicates` at
   `PRIMARY_CLAUSE_SHARE`, the pooled calibration rule on an 8,000-draw pilot), with the
   shrunken-SE and noise controls.
@@ -353,7 +417,9 @@ few cells as a cheap cross-check inside the study).
   $\lambda_D$ wrong with $h_Y$ right, mechanism right; (c) hazards right, mechanism wrong. An
   untargeted control in (a) shows the targeting step moves the estimate, and a both-wrong control
   ($\lambda_D$ and $h_Y$ wrong) shows the miss. Each cell is sized against its bias margin at the
-  binding confidence bound.
+  binding confidence bound. The robustness cells fit a single `Separable` at the last horizon on
+  a law whose $W$ has more cells than those cells' targets, and the design test asserts the rank
+  condition (R2).
 - **Size.** n and replicates follow the pilot under the design review (Opus) before the run, at
   the same rule (smallest multiple of 400 reaching the pass share). Seed streams distinct from
   every other study.
