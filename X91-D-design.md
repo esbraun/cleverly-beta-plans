@@ -500,7 +500,9 @@ every registered study.
 - **Robustness** (n = 16,000, R = 1,000), all on `cif_regimen[sep10, relapse @ t=3]`:
   `event_hazard_wrong` and `competing_hazard_wrong` (positive; exact-law limit = truth to
   8e-11), `both_hazards_wrong` (control; limit 0.036 off, 2.9 efficient SEs), and
-  `mechanism_wrong` (positive; `LTMLE` with a prior-only treatment model). The first three run
+  `mechanism_wrong` (positive; cross-fitted `LTMLE` with a prior-only treatment model; in
+  sample the saturated hazards already solve every score, so the estimate equals the
+  correct-mechanism one, and the design test pins that identity). The first three run
   the factor engine with the exact mechanism and one target, because `LTMLE` takes one hazard
   learner for both causes and so cannot declare one wrong factor; the primary scenarios
   measure the wiring. The declared shifts (`SHIFT_D = (1.5, -1.0, 0.5)`, `SHIFT_Y = (0.8, 2.0,
@@ -510,6 +512,16 @@ every registered study.
 - **Exactness.** The in-sample fit on the exact sample returns every truth to 1e-10. Its
   cross-fitted fit misses by at most 0.13 efficient SEs, because a fold of the exact sample is
   not exact.
+- **Failures.** A fit whose targeting record is not converged (`newton_stalled`,
+  `line_search_exhausted`, `max_iter_reached`) raises a recordable error in the study and counts
+  against the 1% failure bound, although the shipped fit only warns. The pilot writes
+  convergence into every row. A dropped horizon raises `KeyError` and stops the run; it cannot
+  happen at n = 16,000 on this law.
+- **Design review** (Opus, before the pilot): ready after fixes; the three pre-pilot fixes
+  (empty mechanism cell, invisible convergence, module list) and the text fixes landed in
+  cleverly-tmle 5cae531b. Deferred to the sizing change: the control's discrimination check
+  by `bias_discriminated_probability`, the post-pilot size tests, and no calibration claim for
+  the positive robustness cells (their IC understates the spread a little).
 - **Calibration** (n = 16,000): the separable direct effect `ate_regimen[sep10 vs a0, relapse
   @ t=3]` in sample, and `cif_regimen[sep01, death @ t=3]` cross-fitted.
 - **Sizes.** `PRIMARY_REPLICATES` and `CALIBRATION_REPLICATES` are placeholders (2,800 and
