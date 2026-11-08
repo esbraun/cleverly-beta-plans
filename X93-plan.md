@@ -1,4 +1,4 @@
-# X93 plan: smooth dose-response curve for a continuous treatment (rev 2, 2026-11-08)
+# X93 plan: smooth dose-response curve for a continuous treatment (rev 3, 2026-11-08)
 
 Row: TRACKER row 42. Owner: cloud thread "Add smooth dose-response curves".
 Decision (Eric, 2026-11-07 03:34Z): the estimator is the TMLE approach, the CV-TMLE line of
@@ -9,14 +9,14 @@ Sources: X93-sources.md (plans #505, first-hand: Bibaut and van der Laan v2 with
 Díaz and van der Laan 2013 JCI; Neugebauer and van der Laan WP 134, 2003) and X92-sources.md
 sections 3 and 4 (Kennedy et al.). Chapter 25 of *Targeted Learning in Data Science* is unread
 (purchase or institutional login only). **[derivation]** marks this plan's own reasoning.
-Rev 1 review: X93-plan-review.md (approve with changes; findings 1 to 12 are addressed below and
-listed in section 10).
+Reviews: X93-plan-review.md on rev 1 (findings 1 to 12) and X93-plan-review-2.md on rev 2
+(R1 to R4, m1 to m7), both approve with changes; section 10 maps every finding to its resolution.
 
 ## 1. The open theory, settled
 
 | claim | status | why |
 | --- | --- | --- |
-| point estimate and interval for the **kernel-smoothed curve** $\theta_h(a_0)$ at a declared bandwidth $h$ and dose $a_0$ | ships | route: **established method**. For fixed $h$ the parameter is pathwise differentiable. Neugebauer and van der Laan (WP 134, Sec 2.3, p 6) name exactly this kind of parameter, "$E_{F_X}[\sum_{\bar a} m^*(\bar a, V)\lambda(\bar a, V)]$, where λ can be defined as $\frac1h K(\frac{v - v_0}{h})$", and the projection $\beta_{m,\lambda}$ with weight λ ("causal kernel smoother", Sec 2.1 eq (1)); 4b gives the canonical gradient of $\Psi_{a_0,\delta}$ under known $g$ (Sec 1.3, p 5). The CV-TMLE theory is Zheng and van der Laan (2011, WP 273, Theorems 1 and 2), already cited in `cv-tmle.md`. Two written steps carry it to this package: the sum over regimes becomes an integral over doses, as the shipped continuous-dose MSM already does, and the canonical gradient under an estimated $g$ (section 3.1 **[derivation]**, with its own witness, check C1c) |
+| point estimate and interval for the **kernel-smoothed curve** $\theta_h(a_0)$ at a declared bandwidth $h$ and dose $a_0$ | ships | route: **established method (the generic CV-TMLE theorem) with two written derivation steps**. Theorem: Zheng and van der Laan (2011, WP 273, Theorems 1 and 2), already cited in `cv-tmle.md`; its inputs are a canonical gradient and a second-order remainder. Parameter, base 1: Neugebauer and van der Laan (WP 134, Sec 2.1, eq (1)), the projection $\beta_{m,\lambda} = \arg\min E\sum_{\bar a}(Y_{\bar a} - m)^2\lambda$ with a known non-negative weight λ; $\theta_h(a_0)$ is its intercept under the working model $m(a) = \beta_0 + \beta_1(a - a_0)/h$ with $\lambda(a) = K_h(a - a_0)1\{a \in D\}$, at interior and boundary doses (section 3.4). WP 134 supplies the parameter, not the estimator (its estimators are IPTW and DR estimating equations). Base 2: 4b Sec 1.3, p 5, the kernel-in-dose parameter $\Psi_{a_0,\delta}$ and its gradient under known $g$, equal to $\theta_h$ at interior pairs. (WP 134 p 6 also gives a known-kernel linear functional, but its kernel is in the effect modifier $v$ around $v_0$, not in the dose.) Derivation step 1 **[derivation]**: the finite sum over regimes becomes a Lebesgue integral over doses, as the shipped continuous-dose MSM already does; witnessed by C1. Derivation step 2 **[derivation]**: the canonical gradient under an estimated $g$ (section 3.1); witnessed by C1c. The remainder is section 3.2, witnessed by C2 |
 | a simultaneous band over a declared finite set of doses **and** bandwidths | ships | a fixed-dimension stack (Eligibility standard step) with the shipped multiplier band |
 | reading the band at a bandwidth chosen after seeing the data | ships, through the band only | the band covers every declared pair at once, so it covers $\theta_{\hat h}(a_0)$ for any data-dependent $\hat h$ in the set, by inclusion of events (review finding 13). A pointwise interval at a chosen $\hat h$ has no such guarantee, and the result and docs say so |
 | a bandwidth selector | not in X93 | review finding 5: the guarantee above needs no selector, and the obvious criterion (Kennedy et al.'s LOOCV on a pseudo-outcome) has no analogue for this estimand. X93 ships the comparison across declared bandwidths |
@@ -25,22 +25,30 @@ listed in section 10).
 
 **What F39 records** (from X93-sources.md section 1):
 
-- With an **estimated** $g$, no result exists. 4b's Example 3, Section 5.3 and Corollary 4 hold
+- With an **estimated** $g$, no source read gives a result (Chapter 25, unread, may). 4b's Example 3, Section 5.3 and Corollary 4 hold
   $g_0$ known, where "$\Psi_{a_0, \delta}$ is linear in $P$ and thus the remainder term $R_\delta$
   ... is zero" (p 24). The Discussion defers the unknown mechanism to "a forthcoming article"
   (p 32). The remainder conditions A3, A5, A7, A8 and A10 become rate conditions on a product that
-  nobody has verified. Missing-argument kind: adaptive-optimum inference.
+  4b leaves unverified. Missing-argument kind: adaptive-optimum inference; asymptotic.
 - 4b's CV-TMLE (Theorem 3, p 20) rests on A9 and A12, of which the authors write "we conjecture
   that assumptions A9 and A12 hold in the case where the approximating family is obtained by kernel
-  smoothing" (p 20). Its hypotheses are also inconsistent: it cites "lemma 1, i.e. A1 through A4"
+  smoothing" (p 20). In this project's reading (X93-sources 1.3,
+  **[derivation]**) its hypotheses are also inconsistent: it cites "lemma 1, i.e. A1 through A4"
   while Lemma 1 assumes A1 through A5, and its proof reuses Theorem 1's remainder argument, which
   used A7, not A10. Section 4 never defines how $\hat\delta_n$ is chosen for the CV-TMLE.
-- With a **known** $g_0$ (a randomized dose trial), 4b's Theorem 1 one-step is published:
-  Corollary 4 verifies A2 to A8 for the dose example, under positivity and a uniform rate for
-  $\hat{\bar Q}$, and A1 (a power law in δ for the bias and the variance) is assumed. That
+- With a **known** $g_0$ (a randomized dose trial), 4b's Theorem 1 one-step is published.
+  Corollary 4 (p 25) verifies A3, A5, A7 and A8 outright, and A2 and A6 under three conditions:
+  positivity $\lVert g_0^{-1}\rVert_\infty < \infty$, a uniform rate
+  $\lVert\hat{\bar Q}_n - \bar Q_\infty\rVert_\infty = O_P(n^{-r_Q})$, and the ratio condition
+  $\lVert(\hat{\bar Q}_n - \bar Q_\infty)^2/\{\bar Q_0(1 - \bar Q_0) + (\bar Q_\infty - \bar
+  Q_0)^2\}\rVert_\infty = o_P(1)$. A4 enters only through the p 24 remark "A3 and A4 are trivially
+  verified" (A4 is not a remainder condition), and the corollary's text carries copy slips from
+  Corollary 3 ("example 2", "A = 1"). A1 (a power law in δ for the bias and the variance) is
+  assumed. That
   estimator is excluded by the TMLE-first rule, as a non-TMLE primary estimator, not by missing
-  theory. Its simulations show coverage near 1.00, consistent with the conservative interval CI'
-  (Theorem 2, "coverage ... converges to one"), not calibrated 95% intervals (X93-sources 1.6).
+  theory. Its simulations show coverage near 1.00; the figures do not say whether CI or CI' was plotted,
+  nor the replication count. In this project's reading that is consistent with the conservative
+  CI' (Theorem 2, "coverage ... converges to one"), not calibrated 95% intervals (X93-sources 1.6).
 - Díaz and van der Laan (2013) give a CV-TMLE of the **risk** of candidate curve estimators and an
   oracle selector. They give no interval for the curve, and they say an aggressively estimated $g$
   "will usually" break their condition (4) (Sec 3.1, p 180). Nothing there supplies the unsmoothed
@@ -166,7 +174,7 @@ nuisances consistent at the product rate.
    `cv-tmle.md` and of 4b Section 4 ("one ε pooled over the splits", X93-sources 1.4). The joint
    covariance and the band come from the stacked per-pair influence curves (fixed-dimension stack).
    `targeting="one_step"` (the shipped universal path, `fluctuation/one_step.py`) is accepted as an
-   option. A joint $J \times L$ fluctuation is not offered.
+   option and runs one universal path **per pair**. No fluctuation is shared between pairs.
 3. The submodel is one function of $(a, W)$: $\text{logit}\,\bar Q^*_{lj}(a, W) =
    \text{logit}\,\bar Q(a, W) + \varepsilon_{lj} H_{lj}(a, W)$ with $\hat g$ at every $a$. The
    plug-in reads it at quadrature nodes, so the score equation $P_n D(\hat P^*) = 0$ holds exactly
@@ -190,8 +198,8 @@ For one pair, $\theta_h(a_0)$ is the intercept of the identity-link continuous M
 $(1, (a - a_0)/h)$ and known weight $K_h(a - a_0)$ over a grid spanning $D$, and its influence
 curve is the MSM intercept curve (review finding 4 checked the algebra). The **targeted** estimates
 differ by $o_P(n^{-1/2})$, because the MSM fluctuates in two dimensions. Check C3 therefore
-compares the untargeted plug-in and the influence curve at fixed nuisances, on a grid containing
-$a_0 \pm h$ and $D$'s endpoints. The shipped MSM has no registered study and only a linear-truth
+compares the untargeted plug-in and the influence curve at fixed **smooth** nuisances (an analytic
+$\bar Q$ and the exact $g$), on a grid containing $a_0 \pm h$ and $D$'s endpoints. The shipped MSM has no registered study and only a linear-truth
 test, so C3 is a cross-check; C1 is the oracle. The new code does not route through `MSM`, whose
 single shared weight would need one fit per pair.
 
@@ -203,7 +211,10 @@ single shared weight would need one fit per pair.
   piece and $1/\hat g$ is constant there, so the only integration error is that of $\bar Q$ and of
   the logistic map. The nodes are shared by all pairs.
 - **Doubling diagnostic.** The fit recomputes with $2q$ and records the largest change relative to
-  each pair's SE. It warns when that exceeds 0.05, and the fast test C5 checks it.
+  each pair's SE. It warns when that exceeds 0.05, and the fast test C5 checks it. A tree-based
+  $\bar Q$ puts its own jumps inside pieces, where $q$ nodes converge only at $O(1/q)$. S1 records
+  the diagnostic in every replication, and if the smoke run shows it warning often the default $q$
+  rises before the declaration, not after (review 2, m2).
 - **Memory.** Predictions are stored, not designs: the fit builds counterfactual designs in chunks
   of nodes, predicts, and keeps an $(n, \text{nodes})$ array for $\bar Q$ and for $\hat g$. A
   preflight, in the style of `_refuse_unaffordable` in `learners/density.py`, refuses with the
@@ -242,26 +253,41 @@ cleverly.plotting.curve(res)  # one line per bandwidth, the band as a ribbon
 - The fit refuses, naming the failing doses, when the fitted density is zero at an observed dose or
   node where a weight is positive (the continuous-MSM rule). The binned density is zero outside the
   sample's dose range (`bin_edges`, `density_at`), so the user docs say that $D$ must lie inside the
-  observed dose range, and the refusal says the same (review finding 2).
+  observed dose range, advise declaring it with a margin inside the expected range so the first fit
+  runs, and the refusal says the same (review finding 2; review 2, m6). Moving an endpoint toward the
+  sample minimum or maximum after a refusal is $O_P(1/n)$ and harmless; moving it to a quantile is
+  not (section 2).
 
-### Support report (review finding 10)
+### Support report (review finding 10; review 2, R2)
 
 Per pair: the rows with $w(A_i) \ne 0$; the Kish effective size $(\sum |H_i|)^2 / \sum H_i^2$; the
-smallest $\hat g$ over observed doses and nodes in the support; the largest $|H|$. A pair below a
-declared floor (default: Kish size below 50) is labelled through `_support_rows` (the
-experimental-standard rows) and the summary warns. `diagnostics.support()` dispatches to a new
-dose-response support question, replacing the "no implemented dose-grid support diagnostic" note
-in `assessment.py`.
+smallest $\hat g$ over observed doses and nodes in the support; the largest $|H|$.
+`diagnostics.support()` dispatches to a new dose-response support question, replacing the "no
+implemented dose-grid support diagnostic" note in `assessment.py`.
 
-### Compositions
+A pair whose Kish size falls below the floor (default 50) gets a **data-dependent inference
+status**, `low_dose_support_plugin`, in `_inference_status.py`, modelled on `few_cluster_plugin`
+(stamped from the cluster count in `inference/cluster.py`): interval `"shown"`, the experimental
+label, a `STATUS_RECORDS` entry, stamped per pair at fit time. The status keeps
+`supplies_inference` true, so the band still forms over the whole declared set (keeping the
+selection-through-the-band guarantee); the band carries the label and the summary names the pairs
+below the floor. The floor is validated by S1's tail cell, placed just above it (section 7).
+
+### Compositions (review 2, R3)
+
+The `_support_rows` entries make only measured configurations read `supported`: cross-fitted,
+unweighted, unclustered, bounded or unbounded $Y$, with or without strata. Every other accepted
+configuration reads `experimental` with its reason.
+
 
 | composition | X93 | reason |
 | --- | --- | --- |
-| cross-fitted and in-sample fits | both | cross-fit is the default |
-| baseline strata | **yes** | a finite partition (Eligibility standard step); the continuous MSM already stratifies (`test_stratified_continuous_msm_exact.py`) (review 12b) |
-| observation weights, clusters | as the continuous MSM supports them; the implementation lists the exact set from `msm.py` and the fit-time refusals, and each one either works with a test or refuses by name | weights enter the empirical measure; a cluster as the unit is a standard step |
+| cross-fitted and in-sample fits | both; the in-sample fit reads `experimental` | cross-fit is the default and the only splitting S1 measures |
+| baseline strata | **yes**, `supported` through S1's two-stratum cell | a finite partition (Eligibility standard step); the continuous MSM already stratifies (`test_stratified_continuous_msm_exact.py`) (review 12b) |
+| observation weights, clusters | as the continuous MSM supports them, reading `experimental`; the implementation lists the exact set from `msm.py` and the fit-time refusals, and each one either works with a test or refuses by name | weights enter the empirical measure; a cluster as the unit is a standard step |
 | missing outcome, intermediate | refused, `implementation_gap`, roadmap X10 | the second mechanism must be evaluated at the nodes, the continuous-MSM gap |
 | sensitivity, simulated confounding, the X82 assessments | refused by name, `implementation_gap`, listed in the contract | each needs a representer on a continuous dose |
+| unbounded outcome (linear submodel) | yes, `supported` through S1's unbounded-Y cell | |
 | `CausalStudy` | yes | a dose-response estimand declaration and its refusal wiring in `study.py`, beside `MSMProjection` (review 12e) |
 
 ## 5. New code
@@ -287,7 +313,7 @@ in `assessment.py`.
 | C4 | equivalent-kernel identities at interior and boundary doses: $\int w = 1$, $\int w(a)(a - a_0) = 0$, $w \ge 0$ in the interior, $\min w < 0$ at the boundary; the plain kernel fails the second (mutation control); the uniform kernel's break points at $a_0 \pm h$ | a boundary weight error |
 | C5 | quadrature: the composite rule is exact for a piecewise-polynomial integrand with breaks at the declared points; the doubling diagnostic stays below tolerance on a nonlinear truth; a rule that ignores the bin edges fails | an integration error |
 | C6 | every pair's score is solved to `tol`, including the smallest-$h$ pair and a 200-pair declaration | an unsolved pair |
-| C7 | mutation controls, each must fail C1 or C2: drop $1/g$; evaluate $g$ at $a_0$ instead of $A$; omit the integral term; the plain kernel at a boundary dose | terms that vanish at the truth |
+| C7 | mutation controls, each must fail C1 or C2: drop $1/g$; evaluate $g$ at $a_0$ instead of $A$; omit the integral term. (The plain-kernel mutation targets a consistent other estimand, so it fails C4 only, where it is listed.) | terms that vanish at the truth |
 | C8 | declaration: $w$ is a function of $(K, h, a_0, D)$ only and the fit never reads $A$ to build it; parameter names do not collide; positivity and composition refusals raise before any learner fits; the memory preflight refuses | silent extrapolation; a data-chosen weight |
 | C9 | save, load, `CausalStudy` round trip; strata reproduce the per-stratum fits | serialization; the partition |
 | C10 | support report values on a fixed small fit | the diagnostic |
@@ -318,11 +344,13 @@ design test before the declaration commit.
 | --- | --- | --- |
 | correct nuisances (flexible learners) | pointwise coverage of $\theta_h(a_0)$, SE ratio, band coverage | pass rules of the SE-ratio and coverage gates, R sized for family-wise pass ≥ 0.95 |
 | band control: `pointwise_joint_control` | joint coverage of the unadjusted pointwise intervals over the family | must fall below 0.95, power computed from the family's correlation (`default-simultaneous-bands.md`) |
-| smallest bandwidth at the smallest $n$, tail dose | coverage and SE ratio at the worst normal approximation the defaults allow | gated as above; failing it moves the default smallest fraction or the support floor, not the gate |
+| smallest bandwidth at the smallest $n$, tail dose, placed so its expected Kish size (computed in the design test) sits just above the floor | coverage and SE ratio at the worst normal approximation the defaults allow, and so the floor itself | gated as above. Declared red-cell response, written into the declaration commit as a scope change: raise the floor or the default smallest fraction and re-run under a fresh declaration; never move the gate |
+| two baseline strata, correct nuisances | pointwise coverage and SE ratio | gated as the main cell |
+| unbounded (Gaussian) $Y$, linear submodel, correct nuisances | pointwise coverage and SE ratio | gated as the main cell |
 | $\bar Q$ misspecified, $g$ flexible | bias across the three sizes | bias shrinks with $n$; coverage `reporting` only (review finding 3) |
 | $g$ misspecified (marginal density, ignores $W$), $\bar Q$ flexible | the same | the same |
 | both misspecified | bias | stays away from zero; exact-law bias from the 3.2 product, sized by the power-cell rule |
-| claim-boundary control: the pointwise interval read for the unsmoothed $\theta(a_0)$ at the curvature dose | coverage | expected coverage $\Phi(1.96 - b/\mathrm{SE}) - \Phi(-1.96 - b/\mathrm{SE})$, $b = \theta_h - \theta$, computed before the run at the widest $h$ and at a bandwidth a user would pick from the comparison figure; must under-cover |
+| claim-boundary control: the pointwise interval read for the unsmoothed $\theta(a_0)$ at the curvature dose | coverage | expected coverage $\Phi(1.96 - b/\mathrm{SE}) - \Phi(-1.96 - b/\mathrm{SE})$, $b = \theta_h - \theta$, computed before the run at the widest $h$ and at the declared bandwidth closest to the exact-law MSE-optimal bandwidth at the curvature dose (computed in the design test); must under-cover |
 | refusal rate | refusals per cell | recorded; a cell never conditions on non-refusal silently |
 
 Each control has its own cells and seed stream. Replications follow the calibration-cell rule
@@ -367,4 +395,9 @@ on Opus; mechanical parts (docs tables, refusal wiring) may go to a Sonnet worke
 | 9 data-chosen D | D is a declaration; C8 declaration test |
 | 10 support | per-pair support report, floor, assessment dispatch; relative rate condition |
 | 11 study controls | band control, tail cell, computed claim-boundary coverage, declared learners, truth MC error, sizing; selection cell removed |
+| R1 route | rewritten: generic CV-TMLE theorem, WP 134 eq (1) projection and 4b Sec 1.3 as bases, two derivation steps with witnesses; p 6 described correctly |
+| R2 support label | `low_dose_support_plugin` inference status; band keeps the pair; floor validated by the tail cell; red-cell response pre-declared |
+| R3 compositions | two-stratum and unbounded-Y cells added; in-sample, weights, clusters read `experimental` |
+| R4 F39 wording | restated against X93-sources: "no source read", "unverified in 4b", Corollary 4 conditions listed, project readings marked, kind "adaptive-optimum inference; asymptotic" |
+| m1 to m7 | per-pair `one_step`; tree jumps and the doubling diagnostic; smooth nuisances in C3; plain-kernel mutation in C4 only; claim-boundary bandwidth defined; D margin advice; route label |
 | 12a to 12g | variance cited as 4b's statement and used as a scale; strata in X93; route named; uniform-kernel breaks; `CausalStudy` wiring; name format; `ctseff` bandwidth pinned |
