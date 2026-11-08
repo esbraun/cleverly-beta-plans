@@ -561,3 +561,177 @@ interval for the estimator.
 - **Studies.** pytmle's FINDINGS 2 and 6 are design rules for the misspecified-g and
   misspecified-hazard cells. Hage scenarios 1 and 3 work as truth-known checks; 2 and 4 only with the
   mixture truth.
+
+## 9. Third read (2026-11-08): separable effects in continuous time (part D)
+
+Brief relayed by the coordinator on 2026-11-08 for X91 part D. Files in `cleverly-references\X91\`:
+`martinussen2023_arxiv.pdf` (+ LaTeX source in `ms_src\`) and `breum2024_lida.pdf`. Quotes are
+verbatim; mathematics in the Martinussen and Stensrud quotes is copied from the arXiv LaTeX source.
+**[derivation]** marks this session's own reasoning.
+
+| # | source | version read | published version |
+| --- | --- | --- | --- |
+| 16 | Martinussen and Stensrud, "Estimation of separable direct and indirect effects in continuous time" | arXiv:2008.13126**v1** (30 Aug 2020; the only arXiv version) and its LaTeX source | Biometrics 79(1):127-139 (2023), doi:10.1111/biom.13559. The accepted manuscript on the Copenhagen repository sits behind a Cloudflare bot check that did not clear, and Wiley is closed, so the published text was **not** read. Locators are arXiv v1 pages. |
+| 17 | Breum, Munch, Gerds and Martinussen, "Estimation of separable direct and indirect effects in a continuous-time illness-death model" | **published** Lifetime Data Anal 30:143-180 (2024; online 4 Jun 2023), doi:10.1007/s10985-023-09601-y (Springer open access) | same. Locators are journal pages. |
+
+The brief named item 17 "the 2024 Lifetime Data Analysis illness-death extension"; its authors are
+Breum, Munch, Gerds and Martinussen (not Stensrud).
+
+### 9.1 Answers in brief
+
+| question | item 16 (competing risks) | item 17 (illness-death) |
+| --- | --- | --- |
+| target | δ_1(t, 1) = P_1(t, 1, 1) − P_1(t, 0, 1), P_1(t, a_Y, a_D) = E ∫_0^t e^{−Λ_1(s∣a_Y,W) − Λ_2(s∣a_D,W)} dΛ_1(s∣a_Y, W) (cause-specific hazards; Y is cause 1, D cause 2) | SDE(τ, a_I) and SIE(τ, a_D) of P(T_2 ≤ τ) built from the three transition hazards Λ_12, Λ_13, Λ_23 |
+| influence function | nonparametric EIF, eq (Del1_infl_expr3) and observed-data form (Obs_infl_expr3), pp 5-6 | full-data EIF (8), p 152; observed-data EIF (9), p 154 |
+| robustness | "consistent if the following models are correctly specified: (i) and (ii), or (i), (iii) and (iv), or (ii), (iii) and (iv)", with (i) λ_1, (ii) λ_2, (iii) P(A=1∣W), (iv) λ_C (Sec 3.1, p 6; App, pp 16-18) | Lemma 3 (p 154): mean-zero EIF if π and censoring are right and **two of the three** transition hazards are right, or if **all three** transition hazards are right |
+| rate conditions | **none stated.** Robustness is consistency under the limits of possibly misspecified working models; variance by "the non-parametric bootstrap" | **none stated.** "compatible with data adaptive estimation of nuisance parameters provided certain rate conditions hold" (pp 151, 165), never written out |
+| one-step | eq (EIF-est): δ̂_1e(t,1) = n^{-1} Σ {δ̂_1(t,1,W_i) + φ̂(t, D_i)} (p 6) | eq (11): n^{-1} Σ φ(π̂, Λ̂_12, Λ̂_13, Λ̂_23, Λ̂_C)(O_i), φ = EIF + ψ (pp 155-156) |
+| TMLE | iterative TMLE sketched in the Appendix (multiplicative hazard fluctuations, propensity not fluctuated), p 19 | none |
+| discrete time | only that earlier work was discrete: "So far the theory on the separable effects has been restricted to settings in discrete time" (Sec 1, p 2) | only that other mediation work measures the mediator "at discrete time-points" (p 145) |
+| cause order within a time step | **not discussed** (continuous time, no ties) | **not discussed** |
+
+### 9.2 Martinussen and Stensrud (item 16)
+
+**Identification** (Sec 2.3, pp 3-4): conditional exchangeability $(T^a, \epsilon^a) \perp\!\!\!\perp A
+\mid W$; consistency; positivity of A and of remaining uncensored among the event-free; dismissible
+components "$\mathbf{\Delta1:\;} \lambda_1^{a_Y,a_D=1}(t|W=w) = \lambda_1^{a_Y,a_D=0}(t|W=w)$" and
+"$\mathbf{\Delta2:\;} \lambda_2^{a_Y=1,a_D}(t|W=w) = \lambda_2^{a_Y=0,a_D}(t|W=w)$". The hazards
+$\lambda_j(t \mid A=a, W=w)$ are "the conditional cause specific hazard function with $j=1, 2,$
+denoting the $j$th cause", so λ_1 is the hazard of Y among those still free of **both** events.
+
+**Efficient influence function** (Sec 3, p 5), without censoring:
+$\tilde \psi(t,Z) = \int h_1(s,t,A,W)dM^T_1(s|A,W) + \int h_2(s,t,A,W)dM^T_2(s|A,W) + \delta_1(t,1,W) -
+E\{\delta_1(t,1,W)\}$ with
+$h_1 = I(s\leq t)g(A,W)\frac{e^{-\Lambda_2(s|1,W)}}{e^{-\Lambda_2(s|A,W)}}\{ 1- \frac{F_1(t|A,W)-F_1(s|A,W)}{P(T>s|A,W)}\}$,
+$h_2 = I(s\leq t)\frac{g(A,W)}{P(T>s|A,W)} \{P_1(t,0,1,W)-P_1(s,0,1,W)- \frac{e^{-\Lambda_2(s|1,W)}}{e^{-\Lambda_2(s|A,W)}}\{F_1(t|A,W)-F_1(s|A,W)\}\}$,
+$g(A,W)= \frac{A}{P(A=1|W)}-\frac{1-A}{P(A=0|W)}$. With censoring (p 6), each integrand is divided by
+$K_C(s \mid A, W)$ and the martingales become the observed ones (via Tsiatis 2006, formula 10.76, and
+Lu and Tsiatis 2008, Lemma A.2). The indirect effect's EIF (Sec 5, p 8) replaces the ratio
+$e^{-\Lambda_2(s|1,W)}/e^{-\Lambda_2(s|A,W)}$ by one minus it.
+
+**[derivation]** Both hazards enter at both treatment levels: Λ_2 through the ratio at a = 1 and
+a = A and through $dM_2(\cdot \mid 0, W)$ and $dM_2(\cdot \mid 1, W)$; Λ_1 through F_1(· ∣ A, W)
+and $dM_1(\cdot \mid A, W)$.
+
+**One-step estimator** (eq (EIF-est), p 6): "The one-step estimator based on the efficient influence
+function is thus given by $\hat \delta_{1e}(t,1)=n^{-1}\sum_{i=1}^n \{\hat \delta_1(t,1,W_i)+ \hat
+\phi(t,D_i)\}$, where $\hat \delta_1(t,1,W_i)$ is defined analogously to $\delta_1(t,1,W_i)$, except
+that the unknown quantities are replaced with estimated counterparts, and similarly for $\hat \phi$.
+This part requires working models". No sample splitting or cross-fitting.
+
+**Robustness** (Sec 3.1, p 6): "Let $H$ denote the unknown parameters that goes into the efficient
+influence function $\tilde \psi(t,Z)$, i.e. $H=\{\Lambda_1(\cdot|A,W),\Lambda_2(\cdot|A,W),P(A=1|W)\}$.
+... We show in the Appendix that the resulting estimator is consistent if two out of the three
+possible working models are correctly specified. ... Let $G$ denote the unknown parameters ... i.e.
+$G=\{\Lambda_1(\cdot|A,W),\Lambda_2(\cdot|A,W),P(A=1|W),\Lambda_C(\cdot|A,W)\}$ so there are now four
+models, which we denote (i) to (iv) in the order indicated in the definition of $G$. We show in the
+Appendix that $\hat\delta_{1e}(t,1)$ is consistent if the following models are correctly specified:
+(i) and (ii), or (i), (iii) and (iv), or (ii), (iii) and (iv). Hence, in a randomized study with the
+censoring being independent of $W$ then we obtain consistency if one of the two cause specific hazard
+models is correctly specified, but not necessarily both."
+
+The Appendix proof (pp 16-18) states the hazard cases at both levels: "Assume first that
+$\lambda_1(t| j,W)$ and $\lambda_2(t| j,W)$, $j=0,1$, are correctly specified"; "We now assume that
+$P(A=j|W)$ and $\lambda_2(t| j,W)$ are correctly specified but $\lambda_1(t| j,W)$ may be
+mis-specified"; "We now assume that $P(A=j|W)$ and $\lambda_1(t| j,W)$ are correctly specified but
+$\lambda_2(t| j,W)$ may be mis-specified", concluding "Hence, $\hat \delta_{1e}(t,1)$ is consistent if
+two of the three models (i): $\lambda_1(t|j,w)$; (ii): $\lambda_2(t|j,w)$ and (iii): $P(A=j|W)$, are
+correctly specified." For censoring: "the mean of the latter term ... is zero if either models (i)
+and (ii) are correctly specified or if model (iv) is correctly specified."
+
+**Asymptotics and variance** (Sec 4.2, p 7): the expansion "following \citet{10.2307/25734118}"
+leaves a term $E n^{1/2}\{\tilde \phi(t,D,G_n)-\tilde \phi(t,D,G)\}$ whose form "depends on the
+specific chosen working models $G_n$ ... Instead we recommend using the non-parametric bootstrap
+procedure to estimate the variance". Concluding remarks (p 10): "It is, however, not straightforward
+to estimate the variance of the resulting estimator, because it depends on the working models".
+
+**Simulation** (Sec 6, pp 8-9, Table 2 p 21): n = 400, 1,000 replicates, 250 bootstrap replicates;
+Cox working models for both cause-specific hazards, logistic propensity, Cox censoring with A only.
+Scenarios A1 (all right), A2 (censoring wrong), B1 (propensity wrong), B2 (propensity and censoring
+wrong), C1 (λ_1 not proportional; propensity and censoring right), C2 (λ_1 not proportional; censoring
+wrong). In C1 the one-step is near the truth (0.064 / 0.114 / 0.118 / 0.105 / 0.091 against 0.065 /
+0.120 / 0.120 / 0.110 / 0.092) while the plug-in is biased; in C2 it is "slightly biased". Scenario D
+("Neither $\lambda_1$ nor $\lambda_2$ are proportional hazards") is **defined but has no rows in
+Table 2** of v1. No scenario has λ_2 wrong with λ_1 right.
+
+**[derivation]** Two typos to avoid copying: the Appendix TMLE plug-in integrates
+$d\hat\Lambda^{(k)}_2(s|0,W_i)$ in its second term where the identifying formula needs
+$d\hat\Lambda^{(k)}_1(s|0,W_i)$; and the proof writes $P^*(T>u|j,w) = e^{-\Lambda^{*}_{2}-\Lambda^{*}_{2}}$
+where $e^{-\Lambda^{*}_{1}-\Lambda^{*}_{2}}$ is meant.
+
+### 9.3 Breum, Munch, Gerds and Martinussen (item 17)
+
+- **Setting** (Sec 2, pp 145-148): irreversible illness-death model, states 1 (healthy), 2 (ill), 3
+  (dead); transition hazards λ_12(t ∣ a, w), λ_13(t ∣ a, w), λ_23(t, t − r ∣ a, w) (the last depends
+  on the time r of illness); censoring hazards α_{C,1}, α_{C,2}; treatment components A_D (direct) and
+  A_I (through illness).
+- **Identification** (Lemma 1, pp 150-151): A.0-A.3 plus dismissible components Δ1 (λ_12 free of
+  a_D), Δ2 (λ_13 free of a_I), Δ3 (λ_23 free of a_I).
+- **EIF** (8) full data, p 152, and (9) observed data, p 154: one martingale integral per transition,
+  weighted by $I(A = a_I)/\pi(a_I \mid W)$ for 1→2 and $I(A = a_D)/\pi(a_D \mid W)$ for 1→3 and 2→3,
+  divided by $K_{C,1}$ or $K_{C,2}$, plus $P_{13}(\tau, a_D, a_I, W) - \psi$.
+- **Lemma 2** (p 153), full data: "$E\{\tilde\psi(Q^*)(Z)\} = \psi(Q) - \psi(Q^*)$ if one of the
+  following holds (i) $\pi^*= \pi$, $\Lambda^*_{12} = \Lambda_{12}$ and $\Lambda^*_{23} = \Lambda_{23}$
+  ... (ii) $\pi^* = \pi$, $\Lambda^*_{13} = \Lambda_{13}$ and $\Lambda^*_{23} = \Lambda_{23}$ ... (iii)
+  $\pi^* = \pi$, $\Lambda^*_{12} = \Lambda_{12}$ and $\Lambda^*_{13} = \Lambda_{13}$ ... for all t
+  ∈ [0, τ], a ∈ {0, 1} and almost all w." Then: "The multiple robustness properties stated in the
+  lemma above imply that the full-data influence function ... is a consistent estimating function of
+  ψ(Q) when at most one of the transition intensities is inconsistently estimated."
+- **Lemma 3** (p 154), observed data: (i)-(iii) as Lemma 2 with the censoring hazard also correct, and
+  "(iv) $\Lambda^*_{12} = \Lambda_{12}$, $\Lambda^*_{13} = \Lambda_{13}$ and $\Lambda^*_{23} =
+  \Lambda_{23}$". "This means that when the censoring distribution is correctly specified the same
+  multiple robustness properties hold as in the full-data case. The censoring model and propensity
+  score are allowed to be misspecified when all three transition intensites are correctly specified."
+- **Note on Lemma 2 versus the text.** Each case of Lemma 2 requires π correct, so the lemma does not
+  cover "all three transitions right, π wrong" in full data; Lemma 3 (iv) does, with censoring too.
+- **One-step** (eq (11), pp 155-156): "Since the EIF in equation (9) is linear in the parameter of
+  interest, this results the estimator: $\hat\Psi^{one-step}_n(\tau, a_D, a_I) = n^{-1}\sum
+  \varphi(\hat\pi_n, \hat\Lambda_{12,n}, \hat\Lambda_{13,n}, \hat\Lambda_{23,n},
+  \hat\Lambda_{C,n})(O_i;\tau, a_D, a_I)$" with $\varphi = \tilde\psi + \psi$, equal to the
+  G-computation estimate plus the mean EIF. "The estimator in (11) is multiply robust. In particular
+  it is consistent under misspecification of (i) Λ12, (ii) Λ13, (iii) Λ23 or (iv) [π] and ΛC̃ as
+  shown in Lemma 3."
+- **Variance** (Sec 4.3, p 156): the EIF variance is consistent only when all nuisance models are
+  correct; with Cox models "deriving an explicit estimator of the variance goes beyond the scope of
+  this paper"; the simulations and application use the bootstrap (250 and 500 resamples).
+- **Simulation** (Sec 5.1 and App G, pp 157-160, 178): n = 400, 1,000 datasets, Cox working models
+  with main effects (Λ_23 by delayed entry), logistic propensity, censoring Cox with no covariates.
+  Scenarios (iii)-(v) misspecify one transition hazard each: "the one-step estimator provides a bias
+  reduction over the plug-in estimator". (vi) misspecifies Λ_12 **and** Λ_13, (vii) the censoring
+  model and Λ_23, (viii) the propensity and Λ_23: "In scenarios (vi)–(viii) where we consider
+  misspecifications that go beyond the robustness properties of lemma 3 both the plug-in estimator
+  and the one-step estimator are biased, except in scenario (vi) where the plug-in estimator
+  surprisingly appears unbiased."
+
+### 9.4 Check of the implementation's claim
+
+Claim under review: "with the treatment and censoring mechanisms correct, the estimator is consistent
+when either the competing hazard is correct at both treatment levels or the event hazard among the
+competing-free is correct at both levels, and it is not consistent when both are wrong."
+
+| part of the claim | verdict | evidence |
+| --- | --- | --- |
+| propensity and censoring correct, competing hazard (λ_2) correct at both levels ⇒ consistent | **matches** item 16 case "(ii), (iii) and (iv)" | Sec 3.1, p 6; App p 17 ("$P(A=j|W)$ and $\lambda_2(t| j,W)$ are correctly specified but $\lambda_1(t| j,W)$ may be mis-specified", j = 0, 1) |
+| propensity and censoring correct, event hazard (λ_1) correct at both levels ⇒ consistent | **matches** case "(i), (iii) and (iv)" | same; App pp 17-18 |
+| "the event hazard among the competing-free" | **matches in continuous time, with a wording caution.** Item 16's λ_1 is the cause-specific hazard among those free of both events, $\lambda_1(t \mid a, w) = \lim h^{-1}P(t \le T < t+h, \epsilon = 1 \mid T \ge t, a, w)$. **[derivation]** In discrete time the hazard of Y "among the competing-free" depends on whether D in the same interval is counted before Y; neither paper says anything about that ordering, so a discrete-time implementation must fix the order itself and test that its λ_1 is the one the identifying formula $P_1(t,a_Y,a_D)$ uses. | Sec 2.3, p 4 |
+| "at both treatment levels" | **matches** the theorem's hypotheses: the proof assumes each model correct for "j = 0, 1". **[derivation]** The EIF uses Λ_2 at a = 0 and a = 1 and Λ_1 at a = A, so a model right at one level only is not covered. | App pp 16-17 |
+| "not consistent when both are wrong" | **not a theorem.** Item 16 states sufficient conditions only and never asserts inconsistency. **[derivation]** With π and C right but λ_1 and λ_2 both wrong, the cancellation in the proof needs one of them exact; the leftover is a product of the two hazard errors, which is nonzero in general, so the estimator is **not guaranteed** consistent and is generically biased. Item 16's v1 has no simulation of that case (scenario D has no results). Item 17's scenario (vi), two transition hazards wrong in the illness-death analogue, shows the one-step biased. | Sec 3.1; App; item 17 Sec 5.1 |
+| rates | **the claim and both papers are silent.** The robustness results are about consistency under misspecified working-model limits, with no rate conditions and no √n theory for the data-adaptive case. **[derivation]** For √n inference with flexible learners the remainder is a sum of products of errors (propensity or censoring error times hazard error, and the λ_1-error times λ_2-error term); a cross-fitted one-step or TMLE needs each product to be $o_P(n^{-1/2})$, which neither paper proves. | |
+
+**Suggested wording** (**[derivation]**): "With the treatment and censoring mechanisms correctly
+specified, the estimator is consistent if the cause-specific hazard of the competing event, or the
+cause-specific hazard of the event of interest (both among those free of either event), is correctly
+specified at both treatment levels (Martinussen and Stensrud 2023, Sec 3.1 and Appendix). Consistency
+is not guaranteed when both hazards are misspecified; the theorem gives sufficient conditions only."
+
+### 9.5 What this means for X91 part D (for the plan, not decided here)
+
+- The EIF and one-step of item 16 are in continuous time; part D's discrete-time engine must derive
+  its own EIF for the discrete hazards and fix the within-interval order of Y and D, because neither
+  source covers it.
+- The robustness statement cleverly documents should cite item 16's three-way condition with
+  censoring, and item 17's Lemma 3 if the illness-death form is shipped. Neither paper gives rate
+  conditions or cross-fitting; interval claims rest on cleverly's own remainder argument, or on the
+  bootstrap as both papers do.
+- A mutation-style check is available from the sources: right propensity and censoring, one hazard
+  wrong (consistent) against both wrong (biased), mirroring item 16 C1 and item 17 (vi).
