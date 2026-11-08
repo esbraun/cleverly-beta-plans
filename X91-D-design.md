@@ -499,11 +499,17 @@ every registered study.
   Smoke: 0.8 s and 5.7 s per fit.
 - **Robustness** (n = 16,000, R = 1,000), all on `cif_regimen[sep10, relapse @ t=3]`:
   `event_hazard_wrong` and `competing_hazard_wrong` (positive; exact-law limit = truth to
-  3e-11), `both_hazards_wrong` (control; limit 0.0275 off, 1.8 efficient SEs), and
+  8e-11), `both_hazards_wrong` (control; limit 0.036 off, 2.9 efficient SEs), and
   `mechanism_wrong` (positive; `LTMLE` with a prior-only treatment model). The first three run
   the factor engine with the exact mechanism and one target, because `LTMLE` takes one hazard
   learner for both causes and so cannot declare one wrong factor; the primary scenarios
-  measure the wiring.
+  measure the wiring. The declared shifts (`SHIFT_D = (1.5, -1.0, 0.5)`, `SHIFT_Y = (0.8, 2.0,
+  -1.0)` by level, scaled by `W`) put each one-factor start 2.2 efficient SEs from the truth, so
+  the targeting step has to move it. They were enlarged before any pilot draw, when the design
+  test found the first relapse shift only 0.58 SE off.
+- **Exactness.** The in-sample fit on the exact sample returns every truth to 1e-10. Its
+  cross-fitted fit misses by at most 0.13 efficient SEs, because a fold of the exact sample is
+  not exact.
 - **Calibration** (n = 16,000): the separable direct effect `ate_regimen[sep10 vs a0, relapse
   @ t=3]` in sample, and `cif_regimen[sep01, death @ t=3]` cross-fitted.
 - **Sizes.** `PRIMARY_REPLICATES` and `CALIBRATION_REPLICATES` are placeholders (2,800 and
