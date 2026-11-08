@@ -460,3 +460,52 @@ few cells as a cheap cross-check inside the study).
    $\psi_D$ is the quantity that shows the $A_D$ component at work.
 4. **Three-level $A$.** Supported by the derivation; recommended to allow it with any two levels,
    since the hazard engine already fits every level.
+
+## 11. Implementation record (2026-11-08)
+
+Branch `claude/project-thread-9h4v0k` of cleverly-tmle. Deviations from sections 3 to 8, each
+judged by the Opus implementation review (verdict: approve with changes; fixes applied):
+
+- **Newton handover.** The one-step walk stalled near a relative score of 1e-4 on cross-fitted
+  starts and ran for over ten minutes. When its relative score has not halved over 50 accepted
+  steps, the walk continues with Newton steps on the same factor-wise logistic submodel at the
+  current covariates (the classical iterative TMLE) and reports the state with the smallest
+  relative score; the record ends at that state and a stall reads `newton_stalled`. Both phases
+  solve the same factor scores, so section 2a is unchanged. Robustness witnesses run through
+  both phases.
+- `n_bootstrap=` is refused rather than composed. The positivity refusal and the dropped
+  horizons happen inside `target_separable`, after the learners.
+- A `separable` regimen kind on the support key keeps every static-arm row off these fits,
+  whose static arms come from the factor engine (R8).
+- Time-varying covariates are refused with `inference_gap` before the fit (section 4, part E).
+- Docs state section 2a as sufficient conditions (Martinussen and Stensrud 2023, Sec 3.1; Breum
+  et al. 2024, Lemma 3; `X91-sources.md` section 9), not as a claim that both-wrong is
+  inconsistent.
+
+## 12. Study declaration (before the pilot)
+
+Code: `tests/studies/separable_effects{,_law,_properties,_pilot}.py`,
+`tests/unit/test_separable_effects_design.py`. Seeds 20261194 and 2026119401, distinct from
+every registered study.
+
+- **Law.** `survival_law(causes=2)`: binary `W`, three-level held `A`, three nodes, censoring,
+  relapse and death; truths by identification (8) with death first, computed by the law.
+  Every separable incidence at `t = 3` sits more than three efficient SEs at n = 16,000 from
+  both static incidences.
+- **Primary.** `a0`, `a1`, `sep10` (relapse 1, death 0), `sep01` (relapse 0, death 1); both
+  causes at `t = 1, 2, 3` and the contrasts against `a0` (41 estimands; `sep10` vs `a0` for death
+  at `t = 1` is identically zero and left out). Scenarios `in_sample` (one fold) and
+  `cross_fitted` (two folds, which reaches the Newton phase), n = 16,000, saturated learners.
+  Smoke: 0.8 s and 5.7 s per fit.
+- **Robustness** (n = 16,000, R = 1,000), all on `cif_regimen[sep10, relapse @ t=3]`:
+  `event_hazard_wrong` and `competing_hazard_wrong` (positive; exact-law limit = truth to
+  3e-11), `both_hazards_wrong` (control; limit 0.0275 off, 1.8 efficient SEs), and
+  `mechanism_wrong` (positive; `LTMLE` with a prior-only treatment model). The first three run
+  the factor engine with the exact mechanism and one target, because `LTMLE` takes one hazard
+  learner for both causes and so cannot declare one wrong factor; the primary scenarios
+  measure the wiring.
+- **Calibration** (n = 16,000): the separable direct effect `ate_regimen[sep10 vs a0, relapse
+  @ t=3]` in sample, and `cif_regimen[sep01, death @ t=3]` cross-fitted.
+- **Sizes.** `PRIMARY_REPLICATES` and `CALIBRATION_REPLICATES` are placeholders (2,800 and
+  4,800) until the pilot (`separable_effects_pilot.py`, about 17 core-hours) sets them by the
+  shared rules; the design review reads the pilot first.
