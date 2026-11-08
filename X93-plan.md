@@ -401,3 +401,19 @@ on Opus; mechanical parts (docs tables, refusal wiring) may go to a Sonnet worke
 | R4 F39 wording | restated against X93-sources: "no source read", "unverified in 4b", Corollary 4 conditions listed, project readings marked, kind "adaptive-optimum inference; asymptotic" |
 | m1 to m7 | per-pair `one_step`; tree jumps and the doubling diagnostic; smooth nuisances in C3; plain-kernel mutation in C4 only; claim-boundary bandwidth defined; D margin advice; route label |
 | 12a to 12g | variance cited as 4b's statement and used as a scale; strata in X93; route named; uniform-kernel breaks; `CausalStudy` wiring; name format; `ctseff` bandwidth pinned |
+
+## 11. Implementation deviations (rev 4, 2026-11-08)
+
+Recorded after the implementation review (approve with changes; five major findings, all fixed).
+
+| plan | as built | why |
+| --- | --- | --- |
+| a `TMLE(dose_response=...)` axis | a standalone `cleverly.estimators.DoseResponseTMLE`, which reuses the `TMLE` engine's preparation, folds, scaler and the cross-fitted outcome-scale refusal | the `TMLE` axis machinery is large; the review found that bypassing its hooks skipped two refusals, now called explicitly |
+| `CausalStudy` wiring | not wired; documented in the composition table | a convenience layer only; a later item |
+| `targeting="one_step"` per pair | not offered | optional in the plan; each pair keeps its own one-dimensional fluctuation |
+| C3, cross-check against the continuous MSM | replaced by an exact test of the estimator's own targeting: true density, wrong outcome regression, the law's support as weighted rows; the targeted plug-in equals the truth to 1e-10, with three mutation controls | review M4: C1, C2 and C7 rebuild the terms in the test and never reach `_target` |
+| weights and clusters as the continuous MSM accepts them | weights accepted with an `experimental:` note; clusters (`id=`) refused, roadmap X95 part (b) | the few-cluster status and t reference do not compose with the multiplier band yet |
+| (new) | a dose with fewer than 20 distinct values refused, `invalid_declaration` | review M3: a discrete dose has no density between its values |
+| `nodes_per_piece` default 4 | 8 | the tutorial's tree outcome model moved estimates 0.14 SE when the nodes doubled at 4 |
+| `diagnostics.support()` dispatch | the per-pair report lives on the result as `pair_support` | the result is not a `TMLEResult` |
+| S1 law (location-scale, scale unspecified) | sigma = 1.5, m(W) = 2.5 + 0.7 tanh W1 + 0.4 tanh(W2 - W3) | at sigma = 1.1 the edge pairs' Kish size at n = 4,000 was about 30 with the true density |
