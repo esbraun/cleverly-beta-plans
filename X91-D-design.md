@@ -527,3 +527,26 @@ every registered study.
 - **Sizes.** `PRIMARY_REPLICATES` and `CALIBRATION_REPLICATES` are placeholders (2,800 and
   4,800) until the pilot (`separable_effects_pilot.py`, about 17 core-hours) sets them by the
   shared rules; the design review reads the pilot first.
+
+## 13. Pilot and sizing (after the pilot, before any declared draw)
+
+Pilot: cleverly-tmle a734b24e (runner, 4h15m on 4 cores). No refusal in any label. Coverage
+0.951 in sample and 0.949 cross-fitted over 41 estimands × 1,000 draws; calibration cells
+SE ratio 0.995 and 1.012 at 8,000 draws.
+
+- **Unconverged fits.** None in sample; 2.6% of cross-fitted fits (26/1,000 primary, 177/8,000
+  calibration) and 10/300 of the cross-fitted wrong-mechanism cell stop short of `tol = 1e-10` at
+  relative scores near 1e-3, covering at 0.953. At such a state the Jacobian of the 48 factor
+  scores has rank 42 (four identically zero event-factor scores for death at t = 1, two
+  duplicated targets) and singular values down to 1e-6, with the residual along those
+  directions; a root needs coefficients of order 10^2. Damped Newton, a finite-difference
+  Jacobian Newton with backtracking, and walks of 20,000 steps did not reach `tol` on the worst
+  draws (two of six reached it by walking alone). Reading: 12 targets per factor and level
+  against 6 saturated cells, with fold-specific starts, leave a second-order residual.
+  Decision: the study keeps these fits (the shipped estimator returns them with a
+  `ConvergenceWarning`) instead of counting them as failures, declared in the study docstring
+  and the red-cell readings; the technical reference states the behaviour. The engine is
+  unchanged.
+- **Sizes.** Primary 8,400 (`primary_replicates`, PRIMARY_CLAUSE_SHARE; the cross-fitted lowest
+  coverage 0.924 sets it), calibration 4,400 (pooled rule at SIZED_SHARE), robustness 2,000 (the
+  event-hazard cell's 80% upper pilot bias 0.144 needs it). cleverly-tmle 1756a124.
