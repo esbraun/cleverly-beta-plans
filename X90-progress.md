@@ -536,3 +536,45 @@ Comparator pins updated in `X90-plan.md` (force_A matches force_arm on both side
 `target_method = "relaxed"`, multi-learner stack or the in-sample note). Docs: "Differences from
 the published algorithm and the atmle package" in `adaptive-tmle.md`; `references.md` records that
 the journal text was read and matches v2's locators.
+
+## S6 red-cell diagnosis: s6_cv SE ratio 1.160 (2026-11-09)
+
+Run: branch `claude/x90-selective-red-run` @ 7be1f9b2 (from bd99bbd4), R = 2,400, n = 3,200.
+s6_cv SE ratio 1.160 (99% 1.114 to 1.209, margin 1.2), coverage 0.9675, bias 0.026 (inside).
+s6_pooled passes (0.959).
+
+Artifacts (replicates.parquet; no fold columns). The CV SE is heavy tailed (median 0.150, p99
+0.38, max 0.66; pooled max 0.19). Over-estimation runs through every SE decile (z sd 0.92 in the
+lowest, 0.71 in the highest; overall 0.853), so it is not a few positivity outliers. The CV
+estimator's empirical sd (0.141) exceeds the pooled form's (0.125): the SE is too large, the sd
+is not too small.
+
+Proxy: 140 s6_cv replicates (0 to 139) refitted with the study's seeds on Linux, reproducing the
+committed estimates on 138 of 140 (|diff| < 0.01; mean SE 0.1678 against the committed 0.1687),
+with each fold's influence-curve parts captured (scratch spy on `atmle._assemble`).
+- n var(D) per fold: 105 on average; the bias-model term m_S'U_S carries 97 (pooled form on the
+  same draws: 35 of 40). Per replicate the median fold reads 56 and the largest 134 (median),
+  so one fold per replicate drives the excess.
+- Cause: decision 17's T_v direction d_S = I_S,Tv^{-1} m_S,Tv (pair-excluded nuisances, 37
+  selected psi columns) is used on V_v with coefficient 1 in D. Out of sample
+  d'I_S,Vv d exceeds d'I_S,Tv d (largest fold ratio median 1.56, max 4.9). The pooled bias step
+  then moves the estimate by rho_S = -sum_v m_S,Vv'd_v / sum_v d_v'I_S,Vv d_v times the
+  validation score, not by 1: rho_S mean 0.83 (0.55 to 0.98). The effect model reads
+  rho_A = 0.996. Sanity: with V_v directions both rhos are 1.0000.
+- Theory: Theorem 2's sigma^2_v is P0 D^2 at d0 = I0^{-1} m0. The current plug-in estimates
+  sigma^2 d_tr'I0 d_tr = sigma_0^2 + E[delta'I0 delta] (delta = d_tr - d0): consistent, but
+  biased upward by a nonnegative term that is large here (37 columns, (S - Pi)^2 weights).
+  Centring (np.var) only lowers it; the IC is post-targeting; cross terms match the pooled
+  form. No positivity defect: the pooled form, with the same cross-fitted g and Pi, is
+  calibrated.
+- Alternatives on the same 140 draws (mean ratio to the current SE, 99% bootstrap; projected
+  SE ratio = 1.160 x ratio):
+  V_v directions in D (I, m on the validation measure): 0.847 [0.773, 0.912] -> 0.983 [0.896, 1.057];
+  rho-scaled D (pooled rho_A, rho_S): 0.828 [0.798, 0.856] -> 0.961 [0.926, 0.992];
+  per-fold rho: 0.799 -> 0.927. Point estimates unchanged by any of them.
+
+Reading: the reported influence curve is neither D at one P* (it mixes T_v's I and m with V_v's
+scores and mean) nor the linearization of the pooled step the engine performs. This is the T1
+finding ("with the screen off its SE overstates the sd; the T_v directions are unstable"),
+reappearing with 37 bias columns under the flexible library. No engine change committed;
+route decision with the owner.
