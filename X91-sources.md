@@ -622,6 +622,47 @@ thread's derivation is right.**
 
 Item 8 above quotes the printed items correctly; read it with this correction.
 
+#### 6a.3 The product functions U, V, B and D in eq (9) (2026-11-09)
+
+The paper defines them once, in Sec 4 right after (8) and before Theorem 1 (LaTeX source of
+arXiv:1709.00401v3; the PDF prints the same). Verbatim:
+
+"and the corresponding time-to-event functions
+$D_{k,0}(t) = \prod_{m=0}^{t-1}\{1 - d_{k,0}(m)\}$, $B_{k,0}(t) = \prod_{m=1}^{t}\{1-b_{k,0}(m)\}$,
+$U_{k,0}(t) = \prod_{m=0}^{t-1}\{1-u_{k,0}(m)\}$, $V_{k,0}(t) = \prod_{m=1}^t\{1 - v_{k,0}(m)\}$."
+
+They are survival-type products of the (8) probabilities. The **first subscript k fixes the
+conditioning index**; the argument and the product variable m run over the **event or censoring
+time**. The appendix uses them but adds no other definition. (The name $D_{k,0}$ clashes with the
+scores $D_{A}, D_{R}, D_{L}$ and with the EIF D; it is a product of censoring probabilities.)
+
+| function | built from | index it conditions on (8) | product range in m | where eq (9) uses it, with the (k, t) range |
+| --- | --- | --- | --- | --- |
+| $U_{k,0}(t)$ | $u_{k,0}(m) = P_0[R_m = 1 \mid J_m=1, A=1, C_g(k,W)]$ | $C_g(k,W)$, read as $G_g(k,W) = g_{A,1}(W)G_1(k,W)$ (6a.1 note (c)) | m = 0, …, t − 1 | $H_A$: $U_{t,0}(t)$ for t = 1, …, τ; $H_R$: $U_{t,0}(t)/U_{t,0}(k) = \prod_{m=k}^{t-1}\{1-u_{t,0}(m)\}$ for k = 0, …, τ − 1 and t = k + 1, …, τ |
+| $V_{k,0}(t)$ | $v_{k,0}(m) = P_0[L_m = 1 \mid I_m=1, A=1, C_g(k,W)]$ | $C_g(k,W)$ | m = 1, …, t | $H_A$: $V_{t,0}(t-1)$ for t = 1, …, τ; $H_R$: $V_{t,0}(t-1)/V_{t,0}(k) = \prod_{m=k+1}^{t-1}\{1-v_{t,0}(m)\}$ for k = 0, …, τ − 1 and t = k + 1, …, τ |
+| $B_{k,0}(t)$ | $b_{k,0}(m) = P_0[L_m = 1 \mid I_m=1, A=1, C_h(k,W)]$ | $C_h(k,W) = S_1(\tau,W)/S_1(k,W)$ | m = 1, …, t | $H_L$ first sum: $B_{k,0}(k)/B_{k,0}(t-1) = 1/\prod_{m=k+1}^{t-1}\{1-b_{k,0}(m)\}$ for t = 1, …, τ and k = 0, …, t − 1; second term: $B_{t,0}(t-1)$ for t = 1, …, τ |
+| $D_{k,0}(t)$ | $d_{k,0}(m) = P_0[R_m = 1 \mid J_m=1, A=1, C_h(k,W)]$ | $C_h(k,W)$ | m = 0, …, t − 1 | $H_L$ first sum: $D_{k,0}(k)/D_{k,0}(t) = 1/\prod_{m=k}^{t-1}\{1-d_{k,0}(m)\}$ for t = 1, …, τ and k = 0, …, t − 1; second term: $D_{t,0}(t)$ for t = 1, …, τ |
+
+Notes **[derivation]**:
+- **Which index.** In $H_A$ and $H_R$ the first subscript of U and V is the event time t of
+  $e_{L,0}(t)$, not the censoring time k: the u and v regressions there condition on
+  $C_g(t, W) = g_{A,1}G_1(t)$, the same index as $e_{L,0}(t)$. In the first sum of $H_L$ the
+  subscript is the censoring time k of $e_{R,0}(k)$, so b and d condition on $C_h(k)$, the index of
+  $e_{R,0}(k)$; in its second term (the $e_{A,0}$ part) the subscript is t, so b and d condition on
+  $C_h(t)$.
+- **Edge indices.** $C_h(0, W) = S_1(\tau, W)$ (since $S(0) = 1$), the same index as $q_0$, and
+  $C_h(\tau, W) = 1$ is constant, so $b_{\tau,0}$ and $d_{\tau,0}$ (used in $H_L$'s second term at
+  t = τ) are the unconditional at-risk probabilities among A = 1. $B_{k,0}(k)$ with k = 0 is an
+  empty product, 1.
+- **What they stand for.** In the proof $V_{t,0}(t-1)U_{t,0}(t)$ replaces the at-risk indicator
+  $I_t$: it is $P_0(I_t = 1 \mid A = 1, C_g(t))$ built sequentially (no censoring at m = 0, …, t − 1 and
+  no event at m = 1, …, t − 1), matching the event-before-censoring order of item 1. The ratios
+  in $H_R$ and $H_L$ are the same probabilities from node k on.
+- **How many regressions.** Each (index time, node m) pair is a separate univariate regression of
+  R_m or L_m on one scalar index in its at-risk set among A = 1: u and v for index times 1, …, τ,
+  b and d for index times 0, …, τ, each over the m ranges in the table. None is pooled over m or
+  over the index time in the paper.
+
 **What this means for part F (for the plan, not decided here).** Items 4 and 5 decide scope:
 the auxiliary regressions are **one per t (and per (k, t) for the probabilities), on scalar indices,
 in the A = 1 at-risk subpopulation, unweighted**, and the proof's swap from the estimated index to
