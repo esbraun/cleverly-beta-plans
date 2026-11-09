@@ -1,6 +1,7 @@
 # X91 part C: simulated common-cause replay on survival and competing-risk fits
 
-- Rev 2, 2026-11-09. Cloud thread 9h4v0k.
+- Rev 2.1, 2026-11-09. Cloud thread 9h4v0k. Section 13 records where the implementation departs
+  from rev 2.
 - Rev 1 was reviewed by Opus medium: "ready after fixes", 4 HIGH, 7 MEDIUM, 8 LOW. Section 12
   maps each finding.
 - Plan: `X91-plan.md` section 6.
@@ -373,3 +374,16 @@ None blocking. The implementation review checks:
 | L6 grid validation | section 8 |
 | L7 plan deviation | section 4.3 |
 | L8 fit settings | section 4.2 |
+
+## 13. Rev 2.1: implementation deviations
+
+| item | rev 2 | as built | why |
+| --- | --- | --- | --- |
+| degenerate node (section 4.2) | a model with an empty node makes every nonzero cell a failure | a node whose observed rows show one class is held at that class (clipped to $[10^{-6}, 1-10^{-6}]$ on a binary model); a node with no observed rows reads the pooled fit with a zero node coefficient; the cell runs | an event-free first node is common on short follow-up, and the clip is the fitted value a separated logistic fit tends to |
+| fit tolerance (section 4.2) | lbfgs, `max_iter=1000` | adds `tol=1e-8` | the default tolerance left the benchmark coefficient $6 \times 10^{-5}$ from the IRLS reference of check 7 |
+| check 3 | quadrature over $U$, exact over the $V$s | an exact chain over joint states at fixed $U$, to $10^{-12}$ (`_chain`), plus the coded coupling checked against the closed-form transition on stratified uniforms | at fixed $U$ the law is a finite chain, so integrating over $U$ adds nothing the per-$U$ identity does not already pin |
+| check 4 | five mutations on the exact law | the exact chain carries the kept-censoring mutation; the Monte Carlo checks carry the event-model-at-$A'$ mutation; cause-share and named-cause checks carry the cause mutations | each mutation sits where its witness has power |
+| check 5 | regression of $C'_k$ on $U$, sized by a power run | true-model replay (`_True` models) with arm-split $\lvert t \rvert$ witnesses: the correct construction stays below 4, each mutation exceeds 8 | splitting by arm stops opposite flip directions from cancelling; the margins replace the power run |
+| check 6 (direction) | monotone sign on a confounded law | dropped | the surface moves treatment labels in the latent tail as the shipped point and end-of-study surfaces do, so a treatment-only cell already attenuates the contrast. A probe at $n = 800$ over three seeds was not monotone in the outcome strength. No sign claim is made, and the docs make none |
+| regression pin (check 1) | bit-identical end-of-study surface | the existing end-of-study hand-value tests at $10^{-10}$ to $10^{-12}$ | the end-of-study path is untouched |
+| hard-stop source | F13 (b) | F13 (b) cites this note; new (d) row for the X91 (c) boundary | traceability |
