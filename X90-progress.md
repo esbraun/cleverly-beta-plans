@@ -578,3 +578,35 @@ scores and mean) nor the linearization of the pooled step the engine performs. T
 finding ("with the screen off its SE overstates the sd; the T_v directions are unstable"),
 reappearing with 37 bias columns under the flexible library. No engine change committed;
 route decision with the owner.
+
+## Decision: CV-form variance directions (2026-11-09)
+
+Code `3b29c757` on `claude/project-thread-if3miw` of `cleverly-tmle` (item 1 of
+`X90-canonical-diff.md`; follows the S6 red-cell diagnosis above).
+
+- **Change (variance only).** Each fold's `D_v` for the variance takes `d = I^{-1} m` estimated on
+  **every row**, with each row's targeted cross-fitted nuisances (the folds' validation units
+  stacked) and fold v's selected columns; `sigma^2_v` is the centred variance of that `D_v` over
+  `V_v`. The estimate, the scores, the stopping rule and the targeting keep the `T_v` directions
+  (decision 17 stands). Covariate and `Pi` components hold no direction and are unchanged.
+- **Why not `V_v` alone** (the diagnosis' proposal): it fixes s6 but inflates the variance where
+  the selected columns are nearly collinear (e1: effect-model fold variance up to 8x; `I` on
+  800 rows, scaled condition number ~7e4). Every row gives n rather than n/V rows to an estimate
+  of `d0` that reads no outcome, with nuisances that match `D_v`'s residuals; the selection rows'
+  share is a second-order effect on `I` and `m`.
+- **Guard.** Fewer than `VARIANCE_ROWS_PER_COLUMN = 10` rows with nonzero `m phi` per selected
+  column, or collinear columns by the refit's rank rule: the fold's component falls back to the
+  `T_v` direction with a UserWarning (consistent, can be too large). Not a refusal (the estimate is
+  valid); not ridge (no rule for the penalty, bias of unknown sign). Recorded in
+  `WorkingModel.variance_fallback` / `variance_directions`. `ScoreResiduals.threshold` added so
+  `score_report` keeps the engine's own stopping threshold.
+- **Proxy (scratch, not a study).** s6_cv, 100 draws with the study's seeds and fold seeds: SE
+  ratio 1.233 (T_v) / 1.044 (V_v) / 0.993 (every row), paired new/old mean SE 0.805; coverage
+  0.95 / 0.91 / 0.91, 0.94 on the centred error (this sample's bias 0.046 against the committed
+  0.026). Trial study, 200 draws per CV cell: new/old mean SE 0.95 to 1.00; e1 1.045 -> 0.995; no
+  cell moved more than 2% except e1 (-5%) and a4 (-3%). Cells under 0.9 or 0.93 coverage (a1b,
+  a3, h2_trial, b1y) read the same with the old SE (paired ratios 0.98 to 1.00) and pass at 2,800
+  committed replicates; 200-draw noise, not this change.
+- **Studies.** Result-determining for every CV-form row: the trial and selective studies need a
+  rerun (already pending from the stratified-folds change). The trial notebook's printed numbers
+  do not move.
