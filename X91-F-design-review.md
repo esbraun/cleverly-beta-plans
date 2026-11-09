@@ -31,3 +31,22 @@ Checked against the audit (3.3, 8, 9), X91-sources.md 6a, 6a.1 and 6a.2 (plans #
 Sound: stopping and cap, Sec 5.1 cross-fitting, single reduction fit, option A, check 5 as drift witness.
 
 **Verdict: ready after fixes.** H1 needs the hold-fixed departure or a derivation. M1 to M3 come before coding.
+
+## Rev 2 re-check
+
+Rev 2 (`ac08e0f`) checked against 6a.2 and 6a.3. Eq. (9) in 4.3 and the 4.2 ranges match the source. My M1 range was incomplete: $H_L$'s second term reads $b_t(m)$ and $d_t(m)$ for $m < t$. Rev 2's table is right, so drop "the review's M1 range".
+
+**4.5a.** Row 2 is right. With $\tilde\pi = \pi_0$, $R(\tilde\eta) = 0$ for any $\tilde h$, and $Z$ solves $P_n D = 0$, so the curve is $D$. $e_A$ and $e_R$ are exactly zero, so $H_L \equiv 0$. The binding-floor caveat is stated. The rows with $g_A$ estimated are right. Row 3 has a gap: $D_R$ must sum over estimated nodes only. At a declared node $k$, the term $A J_k H_R(k)\{R_k - g_{R,0}(k)\}$ has mean zero but is not zero, and (15) leaves it unsolved, so keeping it inflates $\hat\sigma$. State this in 4.5a and `curve_terms`, and test it in check 9.
+
+H1, M1 to M5 and L1 to L7 are otherwise resolved.
+
+**New (MEDIUM).**
+
+- **Check 4 witnesses are vacuous.** $H_A$ and $H_R$ are functions of $W$. So with exact $g$, $P_0 D_A = P_0 D_R = 0$, and with exact $h$, $P_0 D_L = 0$. The threshold "$> 10^{-3}$" fails by construction. Witness $\|H_\cdot\|_{L_2}$ instead, or $P_0 D_\cdot$ at a perturbed nuisance.
+- **Check 9's mutation is vacuous at the population level.** The population $\varepsilon_R$ is 0 at $g_{R,0}$. Run the loop on a finite sample of declared size and assert $\varepsilon_R \ne 0$ first.
+- **Check 5 needs ties in $s(W)$.** If the 200 points have distinct $s$, every function of $W$ is a function of $s$. The estimated-index regressions saturate, (b) breaks no level set, and $r = 0$. Use a grid where each $s$ level holds points with different $W_2 - W_1$. Do the same for $\hat C_h$ in the mirror pair.
+- **The floor of 0.01 binds on legitimate values.** $B$, $D$, $U$ and $V$ are survival and retention products, which fall below 0.01 at long horizons (Law P at $\tau = 10$). Floor them for underflow only (for example $10^{-8}$), and keep 0.01 for $g_A G$.
+
+**LOW.** The must-fail tolerance "within 0.5 of the predicted term/SD" should come from the pilot's MC error.
+
+**Verdict: ready after fixes.** The estimator's theory is sound once row 3's $D_R$ is restricted. The rest are test-design and floor fixes.

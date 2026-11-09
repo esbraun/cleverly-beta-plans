@@ -1,8 +1,11 @@
 # X91 part F: the drift-corrected survival TMLE of Díaz (2019) (design)
 
-Rev 2, 2026-11-09. Cloud thread 9h4v0k. Code read at cleverly-tmle `57024984` (main after #586;
+Rev 2.1, 2026-11-09. Cloud thread 9h4v0k. Code read at cleverly-tmle `57024984` (main after #586;
 read through `git show HEAD:`, since part B is being implemented in that checkout).
 
+- Rev 2.1 answers the review's "Rev 2 re-check" (ready after fixes): $D_R$ over estimated nodes
+  only, check 4, 5 and 9 witnesses, product floors, the must-fail tolerance (section 13, second
+  table).
 - Rev 2 answers `X91-F-design-review.md` (Opus: "ready after fixes", 1 HIGH, 5 MEDIUM, 7 LOW;
   section 13 maps each) and folds in eq. (9) (`X91-sources.md` 6a.2, plans #513) and the product
   functions $U$, $V$, $B$, $D$ (6a.3, plans #514). The eq. (9) blocker of rev 1 is lifted. Main
@@ -168,8 +171,8 @@ computed once from the initial fits and **held fixed** through the loop (6a.1 it
 | $q$ | $A$ | $\hat S(\tau)$ | all rows | once |
 
 The first subscript of $u$, $v$, $b$, $d$ fixes the index; the argument is the event or censoring
-time (6a.3). This is the review's M1 range, $k \le t \le \tau$ in the index-and-horizon pairs that
-eq. (9) reads, written per regression. Each regression is univariate, fitted separately per index
+time (6a.3). The ranges are those eq. (9) reads, including $b_t(m)$ and $d_t(m)$ for $m < t$ in
+$H_L$'s second term. Each regression is univariate, fitted separately per index
 and per $m$, unweighted, never pooled (6a.1 note (a); 6a.3). A cache keyed by (family, index, $m$)
 fits each once. Count per arm and horizon: at most $3\tau^2 + 3\tau + 2$. At $k = \tau$ the index
 is constant, so $b_\tau$, $d_\tau$ are the subpopulation means (the degenerate branch of section
@@ -232,13 +235,18 @@ logits are clipped by `alpha` as in `hazard.py`, and $\tilde G_g$ is re-bounded 
 covariate identically zero (for example $H_L$ when every $g$ factor is held) drops its
 $\varepsilon$ from the fit.
 
-**Bounded denominators (Departure).** The source states none. $q$, $D_k(t)$, $B_k(t)$, $U_k(t)$,
-$V_k(t)$ and the cumulative $g_A G$ in eq. (9) and $Z$ are floored at $\delta =$ `g_bounds[0]`
-(0.01 by default) before division; $q$ is also capped at $1 - \delta$. Reason: a Gaussian kernel fit
-at a small bandwidth can underflow to zero in a sparse index region, making $H_L$ infinite and
-Newton fail. `DriftRecord.denominator_hits` counts the floored values per function and node. The
-floor changes no estimate when it does not bind; the docs say a binding floor makes the drift
-covariate an approximation.
+**Bounded denominators (Departure).** The source states none. Two floors, applied before division:
+
+- the cumulative $g_A G$ in eq. (9) and $Z$, and $q$, at $\delta =$ `g_bounds[0]` (0.01 by default),
+  $q$ also capped at $1 - \delta$: these are positivity quantities, bounded as every hazard fit
+  bounds $g G$;
+- the products $D_k(t)$, $B_k(t)$, $U_k(t)$, $V_k(t)$ at $10^{-8}$, for underflow only. They are
+  survival and retention products that legitimately fall below 0.01 at long horizons (Law P at
+  $\tau = 10$), so a 0.01 floor would bind on correct values.
+
+Reason: a Gaussian kernel fit at a small bandwidth can underflow to zero in a sparse index region,
+making $H_L$ infinite and Newton fail. `DriftRecord.denominator_hits` counts the floored values per
+function and node. The docs say a binding floor makes the drift covariate an approximation.
 
 **Stopping.** Stop when $\max |\hat\varepsilon| < 10^{-4} n^{-3/5}$ over the fitted
 $\varepsilon$'s (the source's rule, with both $h$ coefficients), $n$ the number of rows.
@@ -272,7 +280,11 @@ in 6a.1 item 5 becomes $O_P(n^{-1/2})$ and missing from the curve. So:
   because the outcome $(A - g_{A,0})/g_{A,0}$ or $R_k - g_{R,0}(k)$ has conditional mean zero given
   $W$, hence given any index of $W$;
 - its score is **not subtracted** from the curve: it is not solved, and the factor has no
-  estimation error to linearize.
+  estimation error to linearize. For censoring this holds node by node: $D_R$ in the curve is
+  $-\sum_{k \in \mathcal E} A J_k H_R(k)\{R_k - \tilde g_R(k)\}$ over the set $\mathcal E$ of
+  **estimated** nodes only. At a declared or held node the term $A J_k H_R(k)\{R_k - g_{R,0}(k)\}$
+  has mean zero but is not zero, and (15) leaves it unsolved, so keeping it would inflate
+  $\hat\sigma$. $H_R(k)$ itself is still evaluated with the declared $G$ in its products.
 
 **Which terms remain [derivation].** The exact remainder is $R(\tilde\eta) = \sum_{t \le \tau}
 P_0[(\tilde\pi_t - \pi_{0,t})/\tilde\pi_t \cdot S_0(t-1) \tilde S(\tau)/\tilde S(t) \cdot (h_0 -
@@ -282,9 +294,9 @@ error to $\tilde\pi_t - \pi_{0,t}$.
 | $g_A$ | censoring at nodes $0, \ldots, \tau - 1$ | fluctuated | set to zero | reported curve | remainder with $h$ wrong | audit row |
 | --- | --- | --- | --- | --- | --- | --- |
 | declared | all declared or held | $h$ ($\varepsilon_{L,2}$ only, since $H_L \equiv 0$) | $e_A$, every $e_R$ | $D$ (the $D_L$ block is kept and is identically zero) | **exactly zero** | 2 |
-| declared | estimated (some or all nodes) | $g_R$ at estimated nodes, $h$ | $e_A$; $e_R$ at held nodes | $D - D_L - D_R$ | linear in $\tilde G - G_0$ through the estimated nodes | 3 |
+| declared | estimated (some or all nodes) | $g_R$ at estimated nodes, $h$ | $e_A$; $e_R$ at held nodes | $D - D_L - D_R$, $D_R$ over estimated nodes | linear in $\tilde G - G_0$ through the estimated nodes | 3 |
 | estimated | all declared or held | $g_A$, $h$ | every $e_R$ | $D - D_L - D_A$ | linear in $\tilde g_A - g_{A,0}$, index $g_A G_0$ | 6 or 5 |
-| estimated | estimated | $g_A$, $g_R$, $h$ | none | $D - D_L - D_R - D_A$ | the full case table | 1, 4 to 10 |
+| estimated | estimated (some or all nodes) | $g_A$, $g_R$ at estimated nodes, $h$ | $e_R$ at held nodes | $D - D_L - D_R - D_A$, $D_R$ over estimated nodes | the full case table | 1, 4 to 10 |
 
 **Row 2 is exact [derivation].** With $\tilde\pi = \pi_0$ at every iteration, $R(\tilde\eta) = 0$
 for any $\tilde h$, so $\tilde\theta - \theta_0 = -P_0 D(\tilde\eta) = (P_n - P_0) D(\tilde\eta)$ once
@@ -369,7 +381,8 @@ statuses through the existing precedence. No new status record.
 
 **Record.** `LongitudinalResult.drift: dict[tuple[str, int], DriftRecord] | None` (keyword-only,
 precedent part B's `selection`), keyed by (arm, horizon). `DriftRecord` (frozen): `guard`,
-`held_factors`, `curve_terms` (which of $D_L$, $D_R$, $D_A$ the curve subtracts), `n_iter`,
+`held_factors`, `curve_terms` (which of $D_L$, $D_R$, $D_A$ the curve subtracts, and for $D_R$ the
+tuple of estimated nodes it sums over), `n_iter`,
 `converged`, `threshold`, the $\varepsilon$ path, the score means at the stop, `bandwidths` and
 `degenerate` per reduction, `denominator_hits`, `g_floor_hits`, `n_folds`; `to_frame()`,
 `summary()`, serialized.
@@ -434,13 +447,18 @@ All in `tests/unit/test_survival_drtmle.py` and `tests/unit/test_kernel_smoother
 4. **Vanishing pattern (corrected Theorem 2).** Population reductions by enumeration (no smoother):
    exact $g$ and a wrong $h$ table give $H_L \equiv 0$ and $H_A$, $H_R$ nonzero at some node; exact
    $h$ and a wrong $g$ (constant censoring hazard) give $H_A \equiv H_R \equiv 0$ and $H_L$ nonzero.
-   **Nonzero witnesses:** each live block has $|P_0 D_\cdot| > 10^{-3}$. **Mutations:** the printed
+   **Nonzero witnesses:** each live covariate has $\lVert H_\cdot \rVert_{L_2(P_0)} > 10^{-2}$, and
+   $|P_0 D_\cdot| > 10^{-3}$ at a perturbed nuisance (the exact $g$ or $h$ moved by a declared
+   logit shift), since at the exact nuisance $P_0 D_\cdot = 0$ by construction. **Mutations:** the printed
    Theorem 2 assignment (zeroing $D_A$, $D_R$ under exact $g$) fails; reading $B_k$, $D_k$ on
    $\hat C_h(t)$ in place of $\hat C_h(k)$ in $H_L$'s first sum fails; $U_k(t)$ with $m$ from 1 fails.
 5. **Drift identity (Theorem 1) and the linear term (the audit's witness).** Law W5: $W = (W_1,
-   W_2)$ on 200 support points; $g_A$ and $g_R$ depend on $W$ only through $s(W) = W_1 + 0.5 W_2$, so
-   $C_g(t)$ is a function of $s$ at every $t$ and a level-set-preserving $\Delta = \delta\,\phi(s)$
-   exists at every node; $h$ depends on $W_2 - W_1$. At $\hat\eta_\delta = \eta_1 + \delta\Delta$,
+   W_2)$ on a grid with **ties**: 20 levels of $s(W) = W_1 + 0.5 W_2$, each holding 10 points with
+   distinct $W_2 - W_1$ (200 points). $g_A$ and $g_R$ depend on $W$ only through $s$, so $C_g(t)$ is a
+   function of $s$ at every $t$ and a level-set-preserving $\Delta = \delta\,\phi(s)$ exists at every
+   node; $h$ depends on $W_2 - W_1$, so $e_L$ varies inside each level set and the estimated-index
+   regressions do not saturate. For the mirror pair the grid is built the same way around the
+   level sets of $C_h(k)$ (ties in the $h$ index, distinct values of the $g$ input inside each). At $\hat\eta_\delta = \eta_1 + \delta\Delta$,
    $\delta \in \{0.1, 0.05, 0.025\}$, compute $r(\delta) = \beta(\hat\eta_\delta) - P_0\{D_A + D_R +
    D_L\}(\hat\eta_\delta)$ exactly, with reductions fitted on the **estimated** index by enumeration.
    - (a) $\Delta = \delta\phi(s)$, $h$ wrong: $r(\delta)/r(\delta/2) \in [3.5, 4.5]$ (second order).
@@ -463,8 +481,14 @@ All in `tests/unit/test_survival_drtmle.py` and `tests/unit/test_kernel_smoother
 9. **Declared factors (4.5a).** For each of the four rows on a finite law with $h$ wrong: the held
    factor equals its declared values after the loop at `rtol=0`; the zeroed $e$'s are exactly zero;
    `curve_terms` is the row's; in row 2, $P_0 D(\tilde\eta)$ plus the estimation error is zero to
-   `1e-12` with population reductions, and $H_L \equiv 0$. **Mutation:** fluctuating the declared
-   censoring factor makes row 2's identity fail by more than $10^{-4}$. Plus the observed-arm test
+   `1e-12` with population reductions, and $H_L \equiv 0$. **Partial censoring declaration:** with
+   nodes 1 and 2 declared and node 3 estimated, `curve_terms` lists node 3 only and the curve's
+   $D_R$ equals the hand sum over node 3; **mutation:** summing over every node changes
+   $\hat\sigma$ by more than $10^{-6}$ relative. **Fluctuation mutation:** on a finite sample of
+   $n = 500$ from that law (the population $\varepsilon_R$ is zero at $g_{R,0}$, so a population
+   check is vacuous), the test first asserts that the loop with the declared factor fluctuated
+   fits $|\varepsilon_R| > 10^{-6}$, then that the declared values move and row 2's sample identity
+   ($\tilde\theta - \theta_0 = (P_n - P_0) D(\tilde\eta)$ with exact $P_0$) fails by more than $10^{-6}$. Plus the observed-arm test
    of section 6 and the `TimeToEvent(censoring_probabilities=)` container test.
 10. **Denominators.** A sample with one sparse index region drives a $u$ fit to underflow: $H_A$
     stays finite, `denominator_hits` is positive, Newton converges. **Mutation:** without the floor
@@ -522,7 +546,9 @@ runs on the same draws in every cell.
   (a `_predict.py` module, as `_lra_mar_predict.py`), and the paired difference to plain `LTMLE`.
   The arm risks are the witnesses (contrasts can cancel, RM40 law M). L-trial-slow and L-hslow are
   must-fail controls: their verdict passes only if the arm-risk bias/SD grows from 1,000 to 16,000
-  and its 16,000 value is within 0.5 of the predicted term/SD. No "not detected" outcome is
+  and its 16,000 value lies within the pilot-derived tolerance of the predicted term/SD: twice
+  the Monte Carlo SE of bias/SD at the declared replicate count, computed from the pilot and
+  declared with the replicate counts. No "not detected" outcome is
   allowed; a control that does not fail is a study failure to diagnose before registration.
 - **Seeds.** `SEED = 2026911901`, `RESAMPLING_SEED = 2026911902` (unused in `tests/` at
   `57024984`; re-check at the PR), study name `survival-dr-tmle`; `replicate_seed(STUDY, cell, r)`;
@@ -571,3 +597,15 @@ rev 1 marks are lifted.
 | L5 check 5a law | check 5: law W5 with $g_A$, $g_R$ through one scalar $s(W)$ |
 | L6 seeds; must-fail escape | 10: integer seeds 2026911901 and 2026911902; offset constant set so the predicted term/SD is at least 2 at 16,000; the "not detected" outcome removed |
 | L7 `cumulative`, `replay_recipe`, part B branches | 2: `cumulative` holds the initial $\hat g$; the hook returns the inherited `replay_recipe`; the part B overlap is one branch per shared function (8) |
+
+**Rev 2 re-check (rev 2.1).**
+
+| finding | resolution |
+| --- | --- |
+| row 3: $D_R$ over estimated nodes only | 4.5a states it node by node with the reason ($\hat\sigma$ inflation); the table's estimated-censoring rows say so; `curve_terms` lists the summed nodes (7); check 9 tests a partial declaration with a mutation |
+| check 4 witnesses vacuous | check 4: $\lVert H_\cdot \rVert_{L_2}$ witness, and $P_0 D_\cdot$ at a perturbed nuisance |
+| check 9 mutation vacuous at the population | check 9: finite sample of 500, asserts $\lvert\varepsilon_R\rvert > 10^{-6}$ before the mutation's assertion |
+| check 5 needs ties in $s(W)$ | check 5: 20 tied $s$ levels with 10 distinct $W_2 - W_1$ each; the mirror pair tied in $C_h(k)$ |
+| 0.01 floor binds on products | 4.4: $B$, $D$, $U$, $V$ floored at $10^{-8}$ for underflow only; 0.01 kept for $g_A G$ and $q$ |
+| must-fail tolerance | 10: twice the pilot's MC SE of bias/SD at the declared replicate count |
+| drop "the review's M1 range" | 4.2: the ranges are stated as those eq. (9) reads |
