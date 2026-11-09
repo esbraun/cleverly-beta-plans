@@ -310,3 +310,21 @@ policy and populate the docs' case table. Design review (Opus) before queueing.
    cell uses a data-adaptive consistent nuisance, and the reported coverage.
 10. Whether the paper discusses known treatment or censoring mechanisms, and any differences in
     the published Stat Med version (journal access was not available to the 6a read either).
+
+## 8. Paper check (plans #510, X91-sources.md section 6a)
+
+The local read of arXiv:1709.00401v3 and its LaTeX source answered every item of section 7.
+
+| item | finding | effect on this note |
+| --- | --- | --- |
+| 1 | $R_t = 1$ means censored at $t$; the event precedes censoring at $t$; $G(t) = \prod_{m<t}(1 - g_R(m))$ | the order matches the source of part B, the reverse of the wide container; PR-F must state the conversion |
+| 2, 3 | the EIF (5) and the exact remainder match $D(\eta)$ and $R(\hat\eta)$ here, sign included | none |
+| 4 | each auxiliary regression uses one scalar index on the $A = 1$ at-risk subpopulation, unweighted, one per node (or per node pair), never pooled over $t$; $C_g$ in the paper is $G_g$ | the [confirm] marks on section 2 are lifted |
+| 5 | Theorem 1's proof drops $\sum_t E[A I_t \{\hat e_L - e_L\}/(\hat g_A \hat G(t))]$ as zero by iterated expectation while $\hat e_L$ is fitted on the estimated index. That term is first order in $\hat g - g_0$ when $h_1 \neq h_0$; the $h_1 = h_0$ branch drops an analogous term linear in $\hat h - h_0$ | the audit's verdict stands and the gap is located: the one-nuisance-consistent interval is not established outside H1 or level-set-preserving estimates |
+| 6 | C1 to C4 quoted; C4 is a smoothing rate against the estimated-index target, and nothing ties it to the true index; the Donsker condition is C2 | none beyond item 5 |
+| 7 | $g_A$, $g_R$ and $h$ are all fluctuated; the reductions are fitted once; stop at $\max\lvert\varepsilon\rvert < 10^{-4} n^{-3/5}$ | PR-F fluctuates all three, unlike hazard LTMLE, which holds the mechanism fixed |
+| 8 | Theorem 2's IF is $D - D_L - D_R - D_A$; Theorem 3 cross-fits only the first iteration's steps 2 and 3 | the reported influence curve is the corrected one |
+| 9 | simulation: continuous $W$ ($d = 10$), $n$ 400 to 4,900, 1,000 datasets; right nuisance is $\ell_1$ logistic on a rich dictionary, wrong is main terms; coverage only in a figure | the registered study can reuse this design |
+| 10 | known mechanisms are not discussed beyond randomization by design | the known-mechanism row stays this note's own derivation |
+
+The recommended scope of section 4 is unchanged. The status choice between mirroring `DRTMLE` (option A) and withholding is Eric's.
