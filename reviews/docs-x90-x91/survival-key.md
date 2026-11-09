@@ -63,3 +63,15 @@ Ledger additions: input-rules row on zero risk simplified ("nothing to vary, so 
 its maximum-likelihood-hazard reason and the `msm=` refusal moved to the linked
 technical-reference section "A node with no event". Summary-wording sentence for eliminated fits
 dropped (redundant with the printed summary).
+
+## Rounds 2 and 3
+
+Round 2: quiz all answered from the page (Q4/Q5 minor gaps); 7 blocking flags (pseudo_learner purpose,
+censoring_learner, TMLE unexpanded, separable effect vs reference, RegimeMean vs RegimeContrast,
+`.psi`, "surface" undefined), all fixed; headings renamed to predict content.
+Round 3: Q1, Q3, Q6, Q7 correct; Q2, Q4, Q5 partial (event binning direction, censoring off the grid,
+what goes in `baseline=`; three of the four general conditions sit behind a link). Fixed after the
+round: binning rule and grid advice, `baseline=` = confounders in the code comment, learner hint,
+Settings wording. The four general conditions stay on the linked examples-index section (word
+budget); the uncheckable one is named on the page. Three rounds without a formal pass: reported to
+Eric with the recommendation to merge (guide page, open items are budget trade-offs).
