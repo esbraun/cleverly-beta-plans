@@ -299,19 +299,210 @@ searches. Citation lists can be incomplete; this is a search, not a proof of abs
 
 ### 6a. Díaz (2019), DR inference for survival (read)
 
+Read twice: first for the original brief (table below), then on 2026-11-09 for the ten passages of
+`X91-F-audit.md` section 7 (branch `claude/project-thread-9h4v0k`, 0b0901c), from the arXiv v3 PDF
+and its LaTeX source (`cleverly-references\X91\diaz2019.pdf`, `X91\diaz_src\paper.tex`). Equation
+and condition numbers are the PDF's: (1) data, (5) EIF, (6) expansion, (7) error functions, (8)
+conditional probabilities, (9) clever covariates, (10) kernel example, (14)-(16) submodels; C1-C4.
+The Stat Med version (38(15):2735-2748) is closed access and was not read; OpenAlex lists the arXiv
+copy as the only open one. **[derivation]** marks this session's reasoning.
+
 | item | content | locator |
 | --- | --- | --- |
-| data | O = (W, A, Δ, T̃), discrete T in {1, …, K}, censoring C; coded longitudinally as (W, A, R0, L1, R1, …, R_{K−1}, L_K), R_t censoring and L_t event indicators | Sec 2, eq (1) |
+| data | O = (W, A, Δ, T̃), discrete T in {1, …, K}, censoring C in {0, …, K}; coded longitudinally as (W, A, R0, L1, R1, …, R_{K−1}, L_K), R_t censoring and L_t event indicators | Sec 2, eq (1) |
 | estimand | θ0 = P0(T¹ > τ), the survival curve at τ under A = 1 with censoring set to K; A = 0 symmetric | Sec 2 |
 | nuisances | g_A(w) = P(A = 1 \| W), censoring hazard g_R(t, w), event hazard h(t, w) | Sec 2 |
-| problem | DR consistency does not give DR asymptotic normality: if one nuisance is inconsistent, the drift term is not √n | Sec 3, Remark 1 |
-| Theorem 1 | the drift term equals a sum of scores in the tangent spaces of g_A, g_R and h with weights built from auxiliary univariate regressions (eqs (7), (8)) plus o_P(n^{−1/2}), under C3: ‖ĝ_A − g_{A,1}‖, ‖ĝ_R − g_{R,1}‖, ‖ĥ − h_1‖ = o_P(n^{−1/4}) toward their limits | Sec 4, Thm 1 |
-| estimator | "drift-corrected" TMLE: iterative targeting that also solves the extra score equations (Sec 5) | Sec 5 |
-| Theorem 2 | asymptotic distribution of the drift-corrected TMLE under C2-C4 (C4 a Donsker condition): √n-normal if (g_A, g_R) or h is consistent | Thm 2 |
-| Theorem 3 | cross-fitted version without Donsker, under C3 and C4 | Sec 5.1, Thm 3 |
-| scope | binary point treatment, right censoring, one survival probability; no competing events, no time-varying covariates | |
+| problem | DR consistency does not give DR asymptotic normality: if one nuisance is inconsistent, the drift term β(η̂) = P0 D_{η̂,θ0} is not O_P(n^{−1/2}) in general; Remark 1 adds that Gaussianizing β may reduce bias under double inconsistency | Sec 3, eq (6), Remark 1 |
+| Theorem 1 | β(η̂) = P0{D_{A,ĝ} + D_{R,ĝ} + D_{L,ĥ}} + o_P(n^{−1/2}) under C3, with clever covariates (9) built from the auxiliary regressions (7) and (8) | Sec 4, Thm 1 |
+| estimator | drift-corrected TMLE: logistic fluctuations of g_A, g_R and h, iterated (Sec 5, Steps 1-5) | Sec 5 |
+| Theorem 2 | √n-normal with variance var{D_{η1,θ0} − D_{L,h1} − D_{R,g1} − D_{A,g1}} under **C2 (Donsker) and C3 for the targeted η̃, and C4 (auxiliary smoothing rate) for λ̂** | Sec 5, Thm 2 |
+| Theorem 3 | cross-fitted version, same variance, without C2 (C3 for η̃, C4 for λ̂) | Sec 5.1, Thm 3 |
+| scope | binary point treatment, right censoring, one survival probability; no competing events, no time-varying covariates (the Discussion names time-dependent confounding of censoring as future work) | Sec 8 |
+
+**Correction to the first read.** It said Theorem 2 holds "under C2-C4 (C4 a Donsker condition)".
+C2 is the Donsker condition; C4 is the rate of the auxiliary smoothing. The table above has the
+corrected statement.
 
 **TMLE: yes.** This is the survival extension of Benkeser et al. (2017) the brief asks about.
+
+#### 6a.1 The ten audit passages (`X91-F-audit.md` section 7)
+
+**Item 1: coding and order within a time step.** "$R_t = \one\{\tilde T = t, \Delta=0\}$ and
+$L_t= \one\{\tilde T = t, \Delta=1\}$" (Sec 2, after eq (1)), with $\Delta = \one\{T\leq C\}$ and
+$\tilde T=\min(C,T)$. So **R_t = 1 means censored at t**. The order is
+$R_0, L_1, R_1, L_2, \ldots$: the event at t comes **before** censoring at t (if T = C = t the event
+is observed, since Δ = 1). The at-risk indicators are "$I_t=\one\{\bar R_{t-1}=0, \bar L_{t-1}=0\}$"
+(at risk of an observed event at t) and "$J_t=\one\{\bar R_{t-1}=0, \bar L_t=0\}$" (at risk of
+censoring at t), with $J_0 = 1$. Retention is $G_0(t,w)=P_0(C\geq t\mid A=1,W=w)=\prod_{m=0}^{t-1}\{1-g_{R,0}(m,w)\}$
+(eqs (3), (4)), uncensored through t − 1, so the audit's `π_k = g_A G_k` is the paper's
+$g_A(W)G(t, W)$ with G indexed so that censoring at t does not remove the event at t.
+
+**Item 2: the EIF and its sign.** Eq (5):
+$$D_{\eta,\theta}(O)=-\sum_{t=1}^\tau\frac{\one(A=1)I_t}{g_A(W)G(t,W)}\frac{S(\tau,W)}{S(t,W)}\{L_t-h(t,W)\} + S(\tau,W) - \theta.$$
+It **matches** the audit's `D(η)` (section 1 there) term by term, with `R_k` ↔ `I_t` and
+`π_k` ↔ `g_A(W)G(t,W)`.
+
+**Item 3: the exact remainder.** Not in Remark 1 (which is about bias under double inconsistency).
+The proof of Theorem 1 (Supplementary Material) opens with Lemma 1 of the supplement of Díaz et al.
+(2018): "$P_0 D_{\hat\eta,\theta_0}=\sum_{t=1}^\tau E_0\left[-\frac{\hat S(\tau)}{\hat g_A\hat S(t)\hat G(t)}S_0(t-1)\{h_0(t)-\hat h(t)\}\left\{g_{A,0} G_0(t)- \hat g_A\hat G(t)\right\}\right]$".
+**[derivation]** This equals the audit's `R(η̂) = Σ_k P0[(π̂_k − π_{0,k})/π̂_k · S0(k−1) Ŝ(τ)/Ŝ(k) · (h0 − ĥ)(k)]`
+exactly (same sign). The paper calls it β(η̂) = P0 D_{η̂,θ0} (Sec 3, after eq (6)).
+
+**Item 4: eqs (7) and (8), verbatim (Sec 4).** With "$G_g(t,w) = g_{A,1}(w)G_1(t,w)$,
+$C_h(k,w)=S_1(\tau,w)/S_1(k,w)$, and ... $M(w)=\sum_{t=1}^\tau S_1(t,w)$, where $G_1$ and $S_1$ denote
+the censoring and survival probabilities under the limits $g_{R,1}$ and $h_1$ of the estimators":
+
+(7) "$e_{R,0}(k, w) = E_0\left[\frac{R_k-g_{R,1}(k,W)}{G_g(k+1, W)}\midd J_k=1, A=1,C_h(k, W) = C_h(k, w)\right]$,
+$e_{L,0}(t, w) =E_0\left[C_h(t, W)\{L_t- h_1(t)\}\midd I_t=1, A=1, G_g(t, W) = G_g(t, w)\right]$,
+$e_{A,0}(w)=E_0\left[\frac{A-g_{A,1}(W)}{g_{A,1}(W)} \midd M(W) = M(w)\right]$."
+
+(8) "For each $k$, ... $d_{k,0}(t, w) = P_0\left[R_t = 1\mid J_t = 1, A = 1, C_h(k, W) = C_h(k,w)\right]$,
+$b_{k,0}(t, w) = P_0\left[L_t = 1\mid I_t = 1, A = 1, C_h(k, W) = C_h(k,w)\right]$,
+$u_{k,0}(t, w) = P_0\left[R_t = 1\mid J_t = 1, A = 1, C_g(k, W) = C_g(k,w)\right]$,
+$v_{k,0}(t, w) = P_0\left[L_t = 1\mid I_t = 1, A = 1, C_g(k, W) = C_g(k,w)\right]$,
+$q_0(w) = P_0\left[A=1\mid S_1(\tau, W) = S_1(\tau,w)\right]$."
+
+| regression | outcome | conditioning index | subpopulation | weights | how many |
+| --- | --- | --- | --- | --- | --- |
+| e_{R,0}(k) | (R_k − g_{R,1}(k, W)) / {g_{A,1}(W) G_1(k+1, W)} | C_h(k, W) = S_1(τ, W)/S_1(k, W) (hazard side) | J_k = 1, A = 1 | none | one per k = 0, …, τ − 1 |
+| e_{L,0}(t) | C_h(t, W) {L_t − h_1(t, W)} = S_1(τ)/S_1(t) · (L_t − h_1(t)) | G_g(t, W) = g_{A,1}(W) G_1(t, W) (mechanism side, the product, not g_A and G separately) | I_t = 1, A = 1 | none | one per t = 1, …, τ |
+| e_{A,0} | (A − g_{A,1}(W)) / g_{A,1}(W) | M(W) = Σ_{t≤τ} S_1(t, W) | everyone | none | one |
+| d_{k,0}(t) | R_t | C_h(k, W) | J_t = 1, A = 1 | none | one per pair (k, t) |
+| b_{k,0}(t) | L_t | C_h(k, W) | I_t = 1, A = 1 | none | one per pair (k, t) |
+| u_{k,0}(t) | R_t | C_g(k, W) | J_t = 1, A = 1 | none | one per pair (k, t) |
+| v_{k,0}(t) | L_t | C_g(k, W) | I_t = 1, A = 1 | none | one per pair (k, t) |
+| q_0 | A | S_1(τ, W) | everyone | none | one |
+
+Notes. (a) **No pooling over t**: each regression is fitted separately for its t (and k); the kernel
+example (10) for $\hat b_k(t,w)$ smooths on $\hat C_h(k,W_i)$ among rows with $I_{t,i}A_i = 1$,
+unweighted. (b) The indices are the **limits** (g_{A,1}, G_1, S_1); in practice they are replaced by
+estimates $\hat C_g$, $\hat C_h$, $\hat M$ (C4). (c) **[derivation]** $C_g$ in (8) is never defined;
+it appears again in the proof (with $M_0$) and as $\hat C_g = \hat g_A \hat G$ in Lemma A, so
+$C_g \equiv G_g = g_{A,1}G_1$. (d) The at-risk subpopulation is part of the conditioning event
+(I_t = 1 or J_k = 1, and A = 1), not a weight. **[derivation]** In the proof the regression is used
+only inside $E_0[A I_t \cdot]$ (or $E_0[A J_k \cdot]$), so the at-risk tilt the audit worried about
+(its section 2, feature 2) is absorbed exactly; it produces no separate first-order term. (e) The
+branch structure: the g-side drift (h inconsistent) runs through e_{L,0}, u, v on the
+**mechanism index** G_g; the h-side drift (g inconsistent) runs through e_{R,0}, e_{A,0}, d, b, q on
+**hazard indices** C_h, M, S_1(τ).
+
+**Item 5: the step that swaps the estimated index for the true one (proof of Theorem 1).** In the
+branch $g_1 = g_0$ the proof defines the estimated-index regressions
+"$\hat e_{L,0}(t, w) =E_0\left[\frac{S_1(\tau)}{S_1(t)}\{L_t- h_1(t)\}\midd I_t=1, A=1, \hat C_g(t, W) = \hat C_g(t, w)\right]$,
+where the expectation is taken with respect to $P_0$ taking $\hat C_h$ and $\hat C_g$ as fixed
+functions", then writes the third line of the display as
+$\sum_t E_0[-AI_t e_{L,0}(t)\{\frac{1}{\hat g_A \hat G(t)} - \frac{1}{g_{A,0}G_0(t)}\}] - \sum_t E_0[\frac{AI_t}{\hat g_A \hat G(t)}\{\hat e_{L,0}(t) - e_{L,0}(t)\}]$
+and drops the second sum with: "where we get
+$\sum_{t=1}^\tau E_0\left[\frac{AI_t}{\hat g_A \hat G(t)}\{\hat e_{L,0}(t) - e_{L,0}(t)\}\right]=0$
+using the law of iterated expectation."
+
+- **What it conditions on:** the estimated index $\hat C_g$ alone in $\hat e_{L,0}$ and the true
+  index $G_g$ alone in $e_{L,0}$. It **does not condition on the pair** $(\hat C_g, C_g)$, and it does
+  not cite Díaz and van der Laan (2017) eq (21) or a kernel lemma.
+- **What order it claims:** **exactly zero**, not $O_P(\|\hat g - g_0\|^2)$.
+- **[derivation] The claim does not hold in general.** Because $1/(\hat g_A \hat G(t)) = 1/\hat C_g(t)$
+  is a function of the estimated index, iterated expectation gives
+  $E_0[AI_t \hat e_{L,0}/\hat C_g] = E_0[AI_t C_h(L_t - h_1)/\hat C_g]$. But
+  $E_0[AI_t e_{L,0}(G_g)/\hat C_g]$ equals that only if $1/\hat C_g$ is a function of the **true**
+  index $G_g$. In general the dropped sum is
+  $\sum_t E_0[A I_t \{\delta_t - E_0(\delta_t \mid G_g, AI_t = 1)\}\{C_h(t)(L_t - h_1(t)) - e_{L,0}(t)\}]$
+  with $\delta_t = 1/\hat C_g(t) - 1/G_g(t)$. Its first factor is $O_P(\|\hat g - g_0\|)$; its second
+  factor is not small in the branch where it matters ($h_1 \ne h_0$, so
+  $E_0[C_h(L - h_1)\mid W]$ varies with W beyond $G_g$). The term is therefore **linear** in
+  $\hat g - g_0$, first order, which is the LINEAR-REMAINDER-AUDIT pattern. It vanishes when the
+  first-order part of $\delta_t$ is a function of $G_g$ (for example, a parametric $\hat g$ whose
+  error is a function of the index) or when the conditional mean of $C_h(L-h_1)$ given W is a
+  function of $G_g$.
+- The same move appears in the branch $h_1 = h_0$: the display adds
+  $E_0[\sum_k A J_k \frac{\hat S(\tau)}{\hat S(k)}\{\hat e_{R,0}(k) - e_{R,0}(k)\}]$ and the next line
+  drops it **without comment**. **[derivation]** $\hat S(\tau)/\hat S(k) = \hat C_h(k)$, so the same
+  argument applies with the hazard index: the dropped term is linear in $\hat h - h_0$.
+- A second swap in the g-branch is handled differently: the proof introduces
+  $\tilde u_{k,0}, \tilde v_{k,0}$ conditioning on the pair $(C_g(k,W), M_0(k,W))$ with
+  $M_0(k) = \{g_{R,0}(k) - \hat g_R(k)\}G_0(k)/G_0(k+1)$, states
+  "$P_0\{\tilde v_{k,0}(t) - v_{k,0}(t)\}=O_P(||\hat g_R - g_{R,0}||)$", and concludes a remainder
+  "$O_P(||\hat g_R - g_{R,0}||^2)$" because the difference multiplies $\{g_{R,0} - \hat g_R\}$. That
+  is the pair-conditioning device, here with the error itself as the second index.
+- Lemma A (Supplementary Material, behind Theorem 2) treats the estimated-to-true gap of
+  $\hat v_{k,0}, \hat u_{k,0}, \hat e_{L,0}$ as "converges as $||\hat C_g- C_g||$" and uses it only
+  inside the product $O_P(\|\hat g_R - g_{R,0}\| \cdot \|\hat H_R - H_R\|)$, which is second order.
+  The first-order gap is the one in Theorem 1's proof.
+
+**Item 6: C1-C4, verbatim (Secs 3-4).**
+- "C1 (Doubly robust consistency of $\hat \eta$). ... Assume $||\hat g_A - g_{A,1}||=o_P(1)$,
+  $||\hat g_R - g_{R,1}||=o_P(1)$, and $||\hat h - h_1||=o_P(1)$, where either
+  $(g_{A,1}, g_{R,1}) = (g_{A,0}, g_{R,0})$, or $h_1=h_0$."
+- "C2 (Donsker). Assume the class of functions
+  $\{(g_A,g_R,h):||g_A-g_{A,1}||<\delta,||g_R-g_{R,1}||<\delta,||h-h_1||<\delta\}$ is Donsker for some
+  $\delta > 0$."
+- "C3 (Consistency rate for $\hat \eta$). Assume C1. In addition, assume that
+  $||\hat g_A - g_{A,1}||=o_P(n^{-1/4})$, $||\hat g_R - g_{R,1}||=o_P(n^{-1/4})$, and
+  $||\hat h - h_1||=o_P(n^{-1/4})$."
+- "C4 (Convergence rate for auxiliary nuisance parameter estimators). Let $\hat \lambda_0$ denote (7)
+  and (8) with the auxiliary covariates $G_g$, $C_h$, and $M$ replaced by estimates $\hat C_g$,
+  $\hat C_h$, and $\hat M$. ... Assume that the smoothing method used to obtain $\hat \lambda$
+  satisfies $||\hat\lambda - \hat\lambda_0||=o_P(n^{-1/4})$." The text adds: "the above assumption is
+  purely about the consistency of the smoothing method ... because the covariates ... are the same in
+  $\hat\lambda$ and $\hat\lambda_0$."
+- **No condition is placed on the convergence of $\hat\lambda_0$ (estimated index) to $\lambda_0$
+  (true index).** That gap is handled only inside the proofs (item 5).
+
+**Item 7: Sec 5, the algorithm.** Step 1 fits $\hat g_A, \hat g_R, \hat h$ and, **once**, the
+univariate regressions $\hat e_A, \hat e_R, \hat e_L$ and the (k, t)-indexed probabilities (the text
+repeats "$d_{k,0}$" five times for d, b, u, v, q). Step 2 computes $\hat H_A, \hat H_R, \hat H_L$ from
+(9) and "$\hat Z(t, W_i)=\frac{\hat S(\tau,W_i)}{\hat g_A(W_i)\hat S(t,W_i)\hat G(t,W_i)}$". Step 3 fits
+three logistic submodels (14)-(16): $g_A$ with $\epsilon_A\hat H_A$ on the short form; $g_R$ with
+$\epsilon_R \hat H_R$ among $(J_t, A) = (1,1)$ in the long form; $h$ with
+$\epsilon_{L,1}\hat H_L + \epsilon_{L,2}\hat Z$ among $(I_t, A) = (1,1)$. **So g_A and g_R are
+updated**, and h carries both the drift covariate and the EIF covariate. Step 4: "Repeat steps 2-4
+until convergence. In practice, we stop the iteration once
+$\max\{|\hat\epsilon_R|, |\hat\epsilon_A|, |\hat\epsilon_L|\}< 10^{-4}n^{-3/5}$." **The reductions are
+not refitted between steps**: the loop repeats Steps 2-4 only, so the H's are recomputed from the
+updated η with the Step 1 $\hat\lambda$ held fixed. Step 5: plug-in
+$\frac{1}{n}\sum_i \prod_{m\le\tau}\{1-\tilde h(m,W_i)\}$.
+
+**Item 8: Theorems 2 and 3.** Theorem 2: "Assume C2 and C3 hold for $\tilde \eta$, and C4 holds for
+$\hat\lambda$. Then $n^{1/2}(\dtmle - \theta_0)\to N(0, \sigma^2)$, where $\sigma^2 = \var\{\infun(O)\}$
+and $\infun(O)=D_{\eta_1, \theta_0}(O) - D_{L,h_1}(O) - D_{R,g_1}(O) - D_{A,g_1}(O)$"; "(i) if
+$(g_{A,1}, g_{R,1}) = (g_{A,0}, g_{R,0})$ then $D_{R,g_1}(O)= D_{A,g_1}(O)=0$, and (ii) if $h_1=h_0$,
+then $D_{L,h_1}(O)=0$"; Wald interval with $\hsigma^2$ "the empirical variance of $\widehat \infun(O)$".
+Theorem 3: same $\sigma^2$ under C3 for $\tilde\eta$ and C4, without C2; cross-fitting replaces
+$\hat\eta$ "in steps 2 and 3 of the first iteration of the TMLE algorithm" (Sec 5.1). The scores are
+$D_{A,\hat g} = -H_A(w)\{a-\hat g_A(w)\}$, $D_{R,\hat g} = -\sum_{k=0}^{\tau-1}a\,j_k H_R(k,w)\{r_k - \hat g_R(k,w)\}$,
+$D_{L,\hat h} = -\sum_{t=1}^\tau a\,i_t H_L(t,w)\{l_t - \hat h(t,w)\}$ (Thm 1). The reported curve is
+**D − D_L − D_R − D_A**, the sign the audit marked [confirm]. Lemma A uses C2 even for Theorem 2's
+pieces.
+
+**Item 9: simulation (Sec 6).** d = 10, W ~ multivariate normal truncated to (−1.5, 1.5) per margin,
+Toeplitz Σ with first row (10, …, 1)/10, so **W is continuous**; nonlinear scores
+$U_1 = |W_1W_2|^{1/2}-|W_{10}|^{1/2} + \cos(W_5)-\cos(W_6)\cos(W_5)$ and
+$U_2 = |W_1W_{10}|^{1/2}-|W_9|^{1/2} + \cos(W_5)-\cos(W_7)\cos(W_6)$;
+$g_{A,0}(u) = \expit(-2u)$, $g_{R,0}(t,a,u) = \expit\{-4 + a + a\cos(t) - aut^{1/2}\}$,
+$h_0(t,a,u) = \expit\{-3 + a - 2u\log(t) + 0.5au - 0.6(a+1)u\sin(t)\}$. n ∈ {400, 900, 1600, 2500,
+3600, 4900}, 1000 datasets each. Consistent nuisances: $\ell_1$-penalized logistic regression on a
+rich dictionary (sqrt, cosine, two-way interactions; time as categorical crossed with A for $g_R$, h),
+so **the consistent nuisance in a one-wrong cell is data-adaptive**; inconsistent ones: main-terms
+logistic regression. Scenarios (a) all consistent, (b) only h, (c) only (g_A, g_R); the all-wrong
+case "results are uninformative and are not presented". τ and K are not stated in the text.
+**Coverage is reported only graphically** (Fig 1: Cov(0.90), Cov(0.95), Cov(0.99), bias, sd, SE
+estimate); the text says the drift-corrected coverage is "closer to the nominal level for all sample
+sizes and all three scenarios" and that $\hsigma$ "seems to consistently estimate the standard
+error". **[derivation]** The figure was not read numerically (the PDF has no data table). The
+scores $U_1, U_2$ make the true indices continuous, nonlinear functions of W.
+
+**Item 10: known mechanisms and the published version.** The paper never treats a known g_A or
+g_R; it notes only that randomization "holds by design in a randomized trial" (Sec 2). No discussion
+of a known censoring mechanism. The Stat Med version was not read (closed access, see the top of
+this section); the arXiv v3 (29 Jan 2019) is the version posted after acceptance and is the text
+used here.
+
+**What this means for part F (for the plan, not decided here).** Items 4 and 5 decide scope:
+the auxiliary regressions are **one per t (and per (k, t) for the probabilities), on scalar indices,
+in the A = 1 at-risk subpopulation, unweighted**, and the proof's swap from the estimated index to
+the true one is asserted **exactly zero by iterated expectation**, without the pair conditioning.
+**[derivation]** That swap is first order in general (item 5), so Theorem 1 as proved does not cover
+data-adaptive g or h on the inconsistent-index side; the audit's verdict that the linear-remainder
+pattern applies to Theorem 1 stands, with the specific step now located.
 
 ### 6b. Adaptive propensity truncation
 
