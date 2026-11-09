@@ -78,8 +78,8 @@ h_a(t, A, W) = − I(A = a) / [g1(a \| W) Π_{i=1}^{t−1}(1 − g2(i \| A, W))]
   then conservative.
 - Bootstrap intervals are offered as an alternative, which "in certain situations … produce better
   coverage in finite samples".
-- Delta-method ICs for RD, RR and RH are (21)-(23). As printed, (22) divides by 1 − ψ̂; check it
-  before reuse.
+- Delta-method ICs for RD, RR and RH are (21)-(23). As printed, (22) divides by 1 − ψ̂ and does not
+  match (6); see section 1.1.
 - The paper states no theorem.
 
 **C-TMLE (Sec 10).**
@@ -124,6 +124,91 @@ Scope: point treatment, baseline covariates, no competing events, one time point
 **[derivation]** Selecting g1 and g2 jointly in one greedy sequence is the C-TMLE route to adaptive
 selection of the censoring mechanism that brief item 6 asks about. Adaptive truncation itself
 (Ju et al.) is not in this paper; only fixed-percentage truncation was tried, as a variation.
+
+### 1.1 Second check for part B (2026-11-09)
+
+Seven questions relayed from the survival thread, answered from the same published PDF. The
+equations were read from page images rendered from the PDF (pdf.js), because the text layer
+scrambles the fractions; quotes are as printed. Article page numbers as above. **[derivation]**
+marks this session's reasoning.
+
+**Eq (24) and (25), as printed (p 24).**
+
+(24) $\frac{1}{n}\sum_{i}^{n}\sum_{t}^{t_k}\frac{1}{\hat g_1(A=a\mid W)\prod_{i=1}^{t-}[1-\hat g_2(i\mid A,W)]}\,\frac{\hat S(t_k\mid A,W)}{\hat S(t\mid A,W)}\,I(t\le t_k)\,\lambda(1-\lambda)$,
+"where" (25) $\lambda = \hat Q_2(N_1(t) = 1, A = a, W)$.
+
+The text before it: "we use an alternative version of the variance of the influence curve which first
+conditions on A and then averages over all levels of W observed in the data set".
+
+| question | answer |
+| --- | --- |
+| node range | t runs up to t_k (the upper limit of the inner sum, with I(t ≤ t_k) repeated); the censoring product runs from 1 to "t−" (the index i is reused for both the subject sum and the product) |
+| summed or averaged | **averaged over subjects** (1/n Σ_i over all n rows, with no at-risk or A = a indicator) and **summed over t** |
+| targeted or initial Q2 | as printed, $\hat Q_2$ and $\hat S$ carry no star. In Sec 10 "$\hat Q_2$ ... is fit on all the data and held fixed" (p 21) and the candidate TMLEs are written $\hat Q_2^{j*}$, so by the paper's notation **λ and Ŝ are the initial fit**. The text does not say so explicitly. **[derivation]** Since the penalty is meant to score each candidate g along the sequence, the g's vary across candidates while (by the notation) Q does not. |
+| scaling | the penalty itself is (24), with the 1/n. **How it is added to the log-likelihood is not stated anywhere in the paper**: it says only "the log-likelihood loss function penalized by equation 24" (p 25) and reports "penalized log-likelihood" values such as −3,364 in Fig 6. No weight, no n factor, no sign convention is given. |
+| conditional on A = a? | yes in intent ("first conditions on A"): g1 is evaluated at A = a and λ at A = a, while the printed $\hat g_2(i\mid A,W)$ and $\hat S(\cdot\mid A,W)$ keep a bare A. **[derivation]** For a conditional-on-A = a penalty they must be read at A = a. |
+| is it the IC variance? | **[derivation]** Not exactly. The conditional variance of the EIF's hazard term at A = a is Σ_t (1/(g1 G(t−))) (S(t_k)/S(t))² λ(1 − λ) S(t−1), with the ratio **squared** and an at-risk factor S(t−1). The printed (24) has the ratio unsquared and no at-risk factor. It is a variance-like penalty, not the IC variance, so reuse should state which form it implements. |
+
+**Contrasts.** Selection is described and run for one arm only: (24) fixes a, Sec 10 builds one
+sequence, and the simulation targets ψ1(2) alone ("the treatment specific survival curve for A = 1 at
+time 2", p 28). **The paper does not say how a contrast (RD, RR, RH) is selected**, once for the
+contrast or once per arm. **[derivation]** With (24) indexed by a, the natural reading is one
+selection per arm, then a delta-method contrast (21)-(23); a single selection for the contrast would
+need a penalty for the contrast's IC, which the paper does not give.
+
+**Fig 7 and the CV algorithm (pp 25-27).**
+- Q2 refit in each fold: **no.** Step 1 is "Estimate Q20 on the full data", and Sec 10 says Q̂2 "is
+  fit on all the data and held fixed". The training-fold sequences start from this full-data fit.
+- Training predictions in sample: **yes, for Q̂2** ([derivation]: the full-data fit has seen the
+  test rows). Only the moves (step 3) and the sequence of TMLEs (step 4) are built on each training
+  set.
+- CV penalty per fold or pooled: **per fold, then summed.** Step 5: "Calculate cross-validated
+  penalized log-likelihood (LLp) of each TMLE in sequence on test set"; the figure: "Sum of penalized
+  log-likelihoods over test sets for each number of moves is the cross-validated penalized
+  log-likelihood." Step 6: choose the number of moves that maximizes it. Step 7: rerun the sequence
+  on the full data to that number.
+- V: **not stated.**
+- Ties: **no tie rule** is stated, neither for the greedy move choice nor for the CV maximum. The
+  greedy step stops "until none of the possible steps increase the penalized log-likelihood" (p 22),
+  a strict-increase rule.
+
+**g2 at the starting model.** **A is not in g2 at M0.** "M0 is composed of an estimate for g10 using
+the logistic intercept model and for g20 using a logistic regression non-parametrically fitting
+time": $g_{2M0} = \text{logit}[P(N_2(t) = 1\mid A, W_1, \ldots, W_K)] = \alpha_0 + \alpha_1 I(t = 2) + \ldots + \alpha_L I(t = L)$
+(pp 21-22). A is a candidate move for g2 only: "the set of possible g2M1 are constructed by adding a
+main term from the set {A, W1, …, WK}" (p 22). In Fig 6 A enters g2 at move M5.
+
+**Simulation details (Secs 12-14, pp 27-29).**
+- Intervals: **not stated.** The event and censoring hazards are constant in t ("at each point in
+  time, t"), and the target is ψ1(2), so only t = 1, 2 enter the estimator ([derivation]; Data
+  Structure IV builds rows t = 1, …, t_k). The truth is 0.462 (Table 1).
+- W: "multivariate normal with mean = 0, variance = 1, and covariance = .2", so **marginal variance 1**
+  before truncation.
+- Truncation of W: "If any W were greater than 2 or less than -2 they were set to 2 or -2,
+  respectively" (censoring at ±2, not rejection).
+- Truncation of g (a variation, p 26): "All subjects who had a treatment mechanism which predicted
+  treatment less than X percent of the time ... were set to X percent. X could be say 5 or 10
+  percent." It "had little effect" and is **not** part of the reported C-TMLE.
+- Binarized covariates: **C-TMLE only.** "All C-TMLE estimates presented in the remainder of this
+  paper include the dimension reduction step and use binary covariates for the secondary sequencing
+  step" (p 26), split "at the 33rd and 66th precentile" (p 28). The comparators (IPW, AIPW, TMLE)
+  use the true g model on the original W.
+- 500 datasets of n = 500 for each ETA level; the confounder variant sets the W1 odds ratio to 15
+  (p 29).
+
+**Code.** **No code is released or mentioned**; the article has no software or availability
+statement.
+
+**Eq (22), as printed (p 20):**
+$D^*_{RR}(\hat P^*)(t_k) = -\frac{1}{1-\hat\psi^*_1(t_k)}D^*_1(\hat P^*)(t_k) + \frac{1}{1-\hat\psi^*_0(t_k)}D^*_0(\hat P^*)(t_k)$.
+With RR defined in (6) as $\Psi_1(P_0)(t_k)/\Psi_0(P_0)(t_k)$ (survival ratio, p 13):
+**[derivation]** the IC of RR is $D_1/\psi_0 - \psi_1 D_0/\psi_0^2$, and of log RR is
+$D_1/\psi_1 - D_0/\psi_0$. The printed (22) is the IC of $\log\{(1-\psi_1)/(1-\psi_0)\}$, the log ratio
+of the **event** probabilities, so it matches neither (6) nor its log. Likewise (23) as printed,
+$-\frac{1}{\hat\psi_1\log\hat\psi_1}D_1 + \frac{1}{\hat\psi_0\log\hat\psi_0}D_0$, has the opposite sign
+of the IC of (7), $D_1/(\psi_1\log\psi_1) - D_0/(\psi_0\log\psi_0)$; the sign does not change a variance
+but does change a covariance with other ICs. Do not reuse (22) or (23); derive the contrast ICs from
+(5)-(7).
 
 ## 2. Young, Stensrud, Tchetgen Tchetgen and Hernán (2020)
 
