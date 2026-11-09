@@ -328,3 +328,7 @@ The local read of arXiv:1709.00401v3 and its LaTeX source answered every item of
 | 10 | known mechanisms are not discussed beyond randomization by design | the known-mechanism row stays this note's own derivation |
 
 The recommended scope of section 4 is unchanged. The status choice between mirroring `DRTMLE` (option A) and withholding is Eric's.
+
+## 9. Eric's status choice (2026-11-09)
+
+Eric chose option A: PR-F reports intervals as the shipped `DRTMLE` does (`influence_curve`), and the docs carry this note's case table. Withholding is not adopted.
