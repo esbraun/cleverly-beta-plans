@@ -35,3 +35,21 @@ Read against plan §5, sources §1, and cleverly-tmle `57024984`.
 ## Verdict
 
 **Ready after fixes.** Resolve H1–H2 and M1–M7 before code.
+
+## Rev 2 re-check
+
+**Resolved.** H1: `_hazard_block` spans the mechanism fit through `_run_hazard`, and `result.mechanism` is defined. H2: check 1 now uses a per-level `Mechanism` with an observed-A mutation. M1: the held cells come from the full data, and a recorded clip backs them up. M2 is moot under per-arm selection, and the contrasts are derived from (5)–(7), not the printed (22) and (23). M3, M4, M5 (checks 3, 6 and 8), M6, M7 and L1–L3 are each addressed as §12 says. Rev 2 matches §1.1 on M₀, Q̂₂, the per-fold CV sum, per-arm selection, RR (6) and the strict rule, and it states its departures.
+
+The rev-2 changes bring in no new problem in the fold solves. `replace(inputs, weights=w*train)` is sound: `scores` and `scale` shrink by the same factor, so the relative score is unchanged; `levels` uses `np.average`; the `_newton` maximizer does not depend on scale; and the held cells from the full data are a superset of the training cells.
+
+**N1 (MEDIUM, §5 penalty).** The formula divides by ĝ₁(a | W)·G_k(a, W), and then calls G_k "the candidate's bounded cumulative product, the one the TMLE divides by". That bounded product already contains g₁ (`bound(g₁∏c)`). *Failure:* g₁ is counted twice, or g₁ and G are bounded separately, which is not the TMLE's denominator. *Fix:* use `inputs.inverse[i, k, a]` (one over the jointly bounded prefix) as the factor. Add a check-5 case where the bound binds.
+
+**N2 (MEDIUM, check 8).** Q̂₂ and the held cells now come from the full data, so permuting the validation outcomes changes both. *Failure:* the fold's ε moves and the test fails, or it gets loosened until it is blind to the weight mask. *Fix:* hold Q̂₂ and `empty`/`full` fixed (inject them) and permute only `events` on the validation rows.
+
+**N3 (LOW).**
+- In the assembled `result.mechanism`, `treatment[t]` must hold ones at nodes 2 and later, and the regimen and level labels must both be filled, because `_cumulative_with_unbounded` multiplies every node under every label.
+- The signature defaults to `n_folds=10`, while the source and `G50.in_sample` are in sample. Default to 1, or state the choice.
+- `_variant_roadmap` returns F5 for every longitudinal functional (study.py:3706). Its change for the X62 rows needs a line.
+- `long_row`'s `engine` is a `str` today.
+
+**Verdict: ready after N1 and N2.** The N3 items can be settled in the PR.

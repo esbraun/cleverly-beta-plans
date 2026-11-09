@@ -1,6 +1,6 @@
 # X91 part B: collaborative TMLE for a time-to-event outcome (design, rev 2)
 
-Rev 2, 2026-11-09. Cloud thread 9h4v0k. Code read at cleverly-tmle `57024984` (current main,
+Rev 2.1, 2026-11-09 (re-check N1, N2 fixed; N3 settled in the PR). Cloud thread 9h4v0k. Code read at cleverly-tmle `57024984` (current main,
 after PR-A and PR-D). Plan: `X91-plan.md` section 5 (scope) and 9 (PR-B waits on PR-A, merged).
 Source: Stitelman and van der Laan (2010), `X91-sources.md` sections 1 and 1.1 (the second read,
 plans #512); equation numbers are the paper's as recorded there. **[derivation]** marks this
@@ -233,12 +233,12 @@ person-nodes per candidate.
 source's $\prod_{i<t}(1 - g_2)$ by section 4) and $\hat\lambda$, $\hat S$ the **initial** fit (the
 second read: no star in (24); $\hat Q_2$ held fixed):
 
-$$\text{pen}_a(V) = \frac{1}{|V|}\sum_{i \in V}\sum_{k \le t}\frac{1}{\hat g_1(a \mid W_i)\,G_k(a, W_i)}\,
+$$\text{pen}_a(V) = \frac{1}{|V|}\sum_{i \in V}\sum_{k \le t}\frac{1}{\pi_k(a, W_i)}\,
 \frac{\hat S(t \mid a, W_i)}{\hat S(k \mid a, W_i)}\,\hat\lambda_k(a, W_i)\bigl(1 - \hat\lambda_k(a, W_i)\bigr),$$
 
 over every row of $V$ (no at-risk or $A = a$ indicator, as printed), with $g_2$ and $\hat S$ read
 at $A = a$ (the printed bare $A$ read as $a$, the paper's stated intent "first conditions on A").
-$G_k$ is the candidate's bounded cumulative product, the one the TMLE divides by. The original
+Here $\pi_k(a, W) = \operatorname{bound}(\hat g_1(a \mid W) G_k(a, W))$ is the candidate's jointly bounded prefix, the one the TMLE divides by: the code reads `inputs.inverse[i, k, a]` and never multiplies a separate $\hat g_1$ in (re-check N1). Check 5 includes a case where `g_bounds` binds. The original
 $\hat Q_2$ stays in the penalty after a restart (the notation fixes it). The penalty depends on the
 candidate only through $g$, so it is cheap. `conditional_variance` is renamed `source_penalty`.
 
@@ -346,8 +346,10 @@ All in `tests/unit/test_survival_ctmle.py`, on `tests/discrete_law_point_surviva
    container holds $c_1 \equiv 1$; the engine's $h$ equals (11) computed with the source's indexing.
    **Order mutation:** replacing $G_k$ by $G_{k-1}$ fails $P_0 D(P_0) = 0$ by more than $10^{-3}$ on a
    wide-path exact law with $W$-dependent censoring at nodes 2 and 3, and fails the (11) comparison.
-8. **Fold solves (M5).** Permuting the validation rows' outcomes leaves each fold's fitted $\epsilon$
-   unchanged at `rtol=0` (the weight mask works) and changes the fold's test loss. The CV `argmin`
+8. **Fold solves (M5).** With $\hat Q_2$ and the held `empty`/`full` cells injected and held fixed,
+   permuting only `events` on the validation rows leaves each fold's fitted $\epsilon$ unchanged at
+   `rtol=0` (the weight mask works) and changes the fold's test loss (re-check N2: the full-data
+   $\hat Q_2$ and held cells would otherwise move with the permutation). The CV `argmin`
    differs from the training-risk `argmin` on the check 2 sample; selecting on training risk fails.
 9. **Contrast ICs.** RR (6) and RD curves equal the hand formulas of section 1 from the two arm curves.
 10. **Influence curve, refusals, determinism.** The plugin curve equals `hazard.influence(...)` at the
