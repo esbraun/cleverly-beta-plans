@@ -555,7 +555,7 @@ Theorem 3: same $\sigma^2$ under C3 for $\tilde\eta$ and C4, without C2; cross-f
 $\hat\eta$ "in steps 2 and 3 of the first iteration of the TMLE algorithm" (Sec 5.1). The scores are
 $D_{A,\hat g} = -H_A(w)\{a-\hat g_A(w)\}$, $D_{R,\hat g} = -\sum_{k=0}^{\tau-1}a\,j_k H_R(k,w)\{r_k - \hat g_R(k,w)\}$,
 $D_{L,\hat h} = -\sum_{t=1}^\tau a\,i_t H_L(t,w)\{l_t - \hat h(t,w)\}$ (Thm 1). The reported curve is
-**D − D_L − D_R − D_A**, the sign the audit marked [confirm]. Lemma A uses C2 even for Theorem 2's
+**D − D_L − D_R − D_A**, the sign the audit marked [confirm]. **The printed items (i) and (ii) have the pair swapped; see 6a.2.** Lemma A uses C2 even for Theorem 2's
 pieces.
 
 **Item 9: simulation (Sec 6).** d = 10, W ~ multivariate normal truncated to (−1.5, 1.5) per margin,
@@ -580,6 +580,47 @@ g_R; it notes only that randomization "holds by design in a randomized trial" (S
 of a known censoring mechanism. The Stat Med version was not read (closed access, see the top of
 this section); the arXiv v3 (29 Jan 2019) is the version posted after acceptance and is the text
 used here.
+
+#### 6a.2 Eq (9) and the pairing in Theorem 2 (2026-11-09)
+
+Follow-up from the survival thread, whose derivation pairs the drift terms with the consistency
+cases the opposite way from item 8's quote. Transcribed from the LaTeX source of arXiv:1709.00401v3
+and checked against the PDF text (the PDF prints the same items).
+
+**(a) Eq (9), in full** (Theorem 1, Sec 4):
+$$H_A(w) = \sum_{t=1}^\tau \frac{U_{t,0}(t,w)}{G_0(t,w)} \frac{V_{t,0}(t-1,w)}{g_{A,0}(w)} e_{L,0}(t,w),$$
+$$H_R(k,w) = \frac{1}{g_{A,0}(w)G_0(k+1,w)}\left\{\sum_{t=k+1}^{\tau} \frac{V_{t,0}(t-1,w)}{V_{t,0}(k,w)} \frac{U_{t,0}(t,w)}{U_{t,0}(k,w)} \frac{G_0(k,w)}{G_0(t,w)}e_{L,0}(t,w) \right\},$$
+$$H_L(t,w)=\frac{S_0(\tau,w)}{S_0(t,w)}\left\{\sum_{k=0}^{t-1}\frac{S_0(t-1,w)}{S_0(k,w)} \frac{B_{k,0}(k,w)}{B_{k,0}(t-1,w)} \frac{D_{k,0}(k,w)}{D_{k,0}(t,w)} e_{R,0}(k,w) + \frac{e_{A,0}(w)}{q_0(w)D_{t,0}(t,w)}\frac{S_0(t-1,w)}{B_{t,0}(t-1,w)}\right\},$$
+with scores $D_{A,\hat g}(o) = -H_A(w)\{a-\hat g_A(w)\}$,
+$D_{R,\hat g}(o) = -\sum_{k=0}^{\tau-1}a\,j_k H_R(k,w)\{r_k - \hat g_R(k,w)\}$ and
+$D_{L,\hat h}(o) = -\sum_{t=1}^\tau a\,i_t H_L(t,w)\{l_t-\hat h(t,w)\}$.
+
+**(b) Theorem 2's items, verbatim** (Sec 5): "(i) if $(g_{A,1}, g_{R,1}) = (g_{A,0}, g_{R,0})$ then
+$D_{R,g_1}(O)= D_{A,g_1}(O)=0$, and (ii) if $h_1=h_0$, then $D_{L,h_1}(O)=0$."
+
+**Verdict: the quote in item 8 was right; the paper's Theorem 2 has the pair swapped; the survival
+thread's derivation is right.**
+- H_A and H_R are both proportional to $e_{L,0}$. By (7),
+  $e_{L,0}(t) = E_0[C_h(t)\{L_t - h_1(t)\} \mid I_t=1, A=1, G_g(t)]$, which is **zero when $h_1 = h_0$**
+  (the conditioning index is a function of W, and $E_0[L_t \mid I_t=1, A=1, W] = h_0(t, W)$). So
+  **$D_{A,g_1} = D_{R,g_1} = 0$ when h is consistent**, case (ii), not case (i).
+- H_L is built from $e_{R,0}$ and $e_{A,0}$, which are **zero when $(g_{A,1}, g_{R,1}) = (g_{A,0}, g_{R,0})$**:
+  $e_{R,0}$ has outcome $R_k - g_{R,1}(k)$ given $J_k=1, A=1$ and an index of W, and $e_{A,0}$ has outcome
+  $(A - g_{A,1})/g_{A,1}$ given an index of W. So **$D_{L,h_1} = 0$ when g is consistent**, case (i).
+- The paper's own proofs agree with this, not with Theorem 2's statement. Lemma A (Supplementary
+  Material): "If $h_1=h_0$, then $e_L(t,w)=0$, which implies $H_R(t,w)=0$. Thus,
+  $D_{R,\hat g}(o)=D_{R,g_1}(o)=0$". The proof of Theorem 1 derives the $D_A$ and $D_R$ terms in the
+  branch "Assume first that $g_1=g_0$" (where h may be inconsistent, so $e_{L,0} \ne 0$) and the $D_L$
+  term in the branch "Assume now $h_1=h_0$".
+- **[derivation]** This is also what the drift argument needs: when g is consistent and h is not, the
+  drift is linear in $\hat g - g_0$ and is Gaussianized by the g-tangent scores $D_A, D_R$, which are
+  then nonzero; when h is consistent and g is not, the h-tangent score $D_L$ carries it.
+- **Corrected statement:** (i) if $(g_{A,1}, g_{R,1}) = (g_{A,0}, g_{R,0})$ then $D_{L,h_1}(O) = 0$;
+  (ii) if $h_1 = h_0$ then $D_{R,g_1}(O) = D_{A,g_1}(O) = 0$. The influence function
+  $D_{\eta_1,\theta_0} - D_{L,h_1} - D_{R,g_1} - D_{A,g_1}$ and the efficiency remark ("if $\eta_1=\eta_0$
+  then IF $= D_{\eta_0,\theta_0}$") are unaffected, since all three terms vanish when both hold.
+
+Item 8 above quotes the printed items correctly; read it with this correction.
 
 **What this means for part F (for the plan, not decided here).** Items 4 and 5 decide scope:
 the auxiliary regressions are **one per t (and per (k, t) for the probabilities), on scalar indices,
