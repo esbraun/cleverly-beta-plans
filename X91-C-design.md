@@ -181,7 +181,7 @@ cause_event)`. It:
 - writes `uncensored` in the observed panel's own encoding and column names, adding no recoded
   columns;
 - writes the cumulative `event` and `cause_event` arrays from $E'$ and the causes;
-- leaves the outcome NaN for replay-censored units;
+- writes the outcome as the last event column, as the observed panel encodes it (rev 2.1; rev 2 said NaN for replay-censored units);
 - runs the same validators the panel builder runs (`_read_followup`). `LongitudinalData` has no
   `__post_init__`, so the method calls them explicitly. A replayed panel that fails them is a
   package defect, and the cell records it as a failure.
@@ -386,4 +386,5 @@ None blocking. The implementation review checks:
 | check 5 | regression of $C'_k$ on $U$, sized by a power run | true-model replay (`_True` models) with arm-split $\lvert t \rvert$ witnesses: the correct construction stays below 4, each mutation exceeds 8 | splitting by arm stops opposite flip directions from cancelling; the margins replace the power run |
 | check 6 (direction) | monotone sign on a confounded law | dropped | the surface moves treatment labels in the latent tail as the shipped point and end-of-study surfaces do, so a treatment-only cell already attenuates the contrast. A probe at $n = 800$ over three seeds was not monotone in the outcome strength. No sign claim is made, and the docs make none |
 | regression pin (check 1) | bit-identical end-of-study surface | the existing end-of-study hand-value tests at $10^{-10}$ to $10^{-12}$ | the end-of-study path is untouched |
+| implementation review | | M1: `outcome_cause` on a one-cause competing fit is a malformed argument (ValueError). M2: named-cause witness and mutation on flipped units. M3: real-fit refusals for separable, declared censoring and repeated. L1: a model with no fitted node reads the nearest held node, not one half. L2: a failed replay fit has its own calibration method text. L3, L4: docs witness and held-node wording | review of commit `39bb6e71` |
 | hard-stop source | F13 (b) | F13 (b) cites this note; new (d) row for the X91 (c) boundary | traceability |
