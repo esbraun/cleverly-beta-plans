@@ -422,7 +422,8 @@ its IPCW slope-1 mutation (n2).
   (relative tolerance 1e-10), and the fit records what was dropped. phi(W) = [1, those columns].
   The bias dictionary is psi(W, A) = [1, A, phi_-0(W), A phi_-0(W)], phi_-0 without its constant,
   then the same QR. Unpenalized: phi_0 = 1 in the tau_A model and psi_0 = 1 in the bias model; A is
-  penalized like any other column (T3 design review: forcing A in, as atmle's `force_A` does,
+  penalized like any other column by default; `force_arm=True` (rev 2.3) leaves A unpenalized like
+  atmle's `force_A = TRUE` and makes `arm_hierarchy` a no-op (T3 design review: forcing A in,
   gives each external arm a free mean shift, so the efficiency bound equals the trial-only one;
   exact-law sd ratio on a0 is 0.996 forced against 0.484 penalized). A declared transformer replaces the columns of phi_-0; the same
   rule builds psi, and the QR still runs. Each fold stores its fitted transformer, its QR keep
@@ -654,11 +655,16 @@ declared `pending_reference="atmle"` with `comparison="matching implementation"`
 side refits from those inputs, so parity checks selection, refit, targeting and variance on
 identical inputs, then an end-to-end distributional comparison on shared draws. The Python side
 copies cv.glmnet's weight normalization (weights rescaled to sum to n) and lambda_max formula
-(t2). Pins:
+(t2). Pins (rev 2.3, canonical-diff closure):
 `target_method = "relaxed"` (atmle's default `"tmle"` takes one step from the shrunken lasso
-coefficients and solves only the target-direction score, SR(6)), `n_lambda = 1`, `force_A = FALSE`,
-fold ids passed from Python, nuisance predictions passed in (atmle predicts in sample with one
-learner). Declared differences that move numbers at second order: atmle's two-epsilon weighted Pi
+coefficients and solves only the target-direction score, SR(6); without this pin the run measures
+atmle's shrinkage), `n_lambda = 1`, and `force_A` equal to `force_arm` on the cleverly side, on
+both sides of every comparison (`force_A = FALSE` with `force_arm=False`, the shipped default;
+`force_A = TRUE` with `force_arm=True`, which is atmle's own default and the setting that
+reproduces it). Fold ids passed from Python (the engine's default outer split is now stratified by
+S, and by S and Y for a binary outcome, as atmle's is). Nuisance predictions passed in, or a
+multi-learner sl3 stack whose predictions are out of fold, or the in-sample difference noted:
+atmle with a single learner predicts in sample. Declared differences that move numbers at second order: atmle's two-epsilon weighted Pi
 step (`target_gwt = TRUE`) against one epsilon here; atmle's denominator bound and Pi clip;
 atmle's dropping of basis columns with support below 1/sqrt(n); atmle's stopping rule
 1e-4 sd/(sqrt(n) log n) against sd/(sqrt(n) log n) here (N4). atmle has no App C form, so

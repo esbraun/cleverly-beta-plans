@@ -499,3 +499,40 @@ requires an id for an IMPLEMENTATION_GAP), and the cross-fitting refusal rows re
 - Sizing follows the guide's 80% lower-bound rule (e10a1166); needs an 800-rep pilot (trial) and a
   400-rep pilot (selective) first, then PRIMARY_REPLICATES pinned. Runs go to the local queue.
 - K6 stays a reporting row (no cheap failing law).
+
+## Canonical diff closure (2026-11-09)
+
+Source: `X90-canonical-diff.md`. Code `a779f233`, docs `e605b0fb` on `claude/project-thread-if3miw`
+in `cleverly-tmle`. Item 1 (CV-form standard error) is diagnosed in a separate session and is not
+touched here.
+
+| diff row | disposition |
+| --- | --- |
+| data and fold roles, pooled form | no difference; kept |
+| CV form | atmle has none; documented as App C option (b), "none to compare" |
+| nuisances: what is fit, controls-only | numerical; kept; documented |
+| nuisances: cross-fitting | kept (matches the paper); comparator pin: multi-learner stack or note in-sample prediction |
+| nuisances: bounds | numerical; kept; documented (`g_bounds`, no division) |
+| pseudo-outcomes and R-loss weights | kept |
+| dictionary, effect model | kept (linear + hinge at 5 knots + pairwise products, not HAL); documented with the projection consequence; HAL is outside this library's scope, a user passes a transformer through `basis=` |
+| dictionary, bias model, arm column | done: `force_arm: bool = False` on `fit_adaptive_tmle` and `AdaptiveTMLEMethod`; True leaves A unpenalized (atmle `force_A = TRUE`) and `arm_hierarchy` is a no-op; moot with controls-only external data (no arm column; the fit records `force_arm=False`); tests: forced selects A where the penalized fit drops it, mutation ignoring the flag fails, controls-only, method-to-engine, save/load; reason for the default documented (sd ratio 0.48 vs 1.00 on a0). Convex combination not ported |
+| arm hierarchy | kept; skipped when `force_arm=True` |
+| lambda choice | kept; inner folds are now stratified like the outer ones |
+| undersmoothing sequence | not offered; atmle's path defect noted in the diff, not ported |
+| targeting the coefficients | kept (relaxed refit, as the paper); documented that atmle defaults to `"tmle"`; comparator pin `target_method = "relaxed"` |
+| information matrix | kept (empirical, exact score identity); documented |
+| Pi targeting: clever covariate | kept (one epsilon along C); documented |
+| Pi targeting: stopping | kept; documented (atmle uses 1e-4 times the threshold) |
+| Psi~ targeting | no difference |
+| estimate assembly | no difference |
+| variance, pooled form | kept uncentred (Alg 1 line 18); documented |
+| variance, CV form | not touched here (item 1, separate session) |
+| missing outcomes | kept AIPCW; documented as extending App B's IPCW; atmle has none |
+| Psi_2 | no difference |
+| defaults: folds | done: the default outer split and the inner selection folds are stratified by S (and S by Y for a binary outcome), falling back to S alone, then to unstratified, when a stratum has fewer rows than folds; a supplied `split_plan` is unchanged; test: every fold's trial share is within one row of n_trial/V (two for S by Y). Result-determining: the trial notebook was re-executed (standard error 0.51 to 0.46) and the registered studies are to be rerun |
+| defaults: `target_method`, `force_A` | see the two rows above |
+
+Comparator pins updated in `X90-plan.md` (force_A matches force_arm on both sides,
+`target_method = "relaxed"`, multi-learner stack or the in-sample note). Docs: "Differences from
+the published algorithm and the atmle package" in `adaptive-tmle.md`; `references.md` records that
+the journal text was read and matches v2's locators.
