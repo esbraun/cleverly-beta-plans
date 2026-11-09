@@ -560,6 +560,22 @@ two-cause exact law has one; the frequency-weighted bootstrap never takes a surv
 pre-existing crash fixed on the way: `ParametricGFormula` raised IndexError on every held design.
 Left: docs, the notebook, the implementation review, the study.
 
+## 11b. PR-A merged (2026-11-08)
+
+cleverly-tmle #580 merged at 03:58Z. Deviations from this plan, beyond those of 11a:
+
+- **Study.** The declared run used discrete laws with saturated learners at n = 16,000, 2,800
+  primary and 4,800 calibration replications (shared `primary_replicates` rule; pooled rule on an
+  8,000-draw pilot). 31/31 primary tests and 10/10 property cells passed. Support rows `G48.*`.
+- **Comparator.** None at merge. The R `lmtp` run with a composite censoring column follows in
+  a later PR (local queue), per section 10.
+- **SDR** composes with an exact-law check but has no study cell, so it reads experimental.
+- **Untested experimental compositions:** known censoring probabilities with `eliminate=`,
+  `ParametricGFormula` with a time-varying covariate, and more than one remaining cause.
+- **Part G** is roadmap X6 in the shipped docs.
+
+Part D's design note is `X91-D-design.md` (rev 1, awaiting the Opus review).
+
 ## 12. Review record (rev 1 review, X91-plan-review.md)
 
 | finding | resolution |
