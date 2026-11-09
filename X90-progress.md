@@ -605,8 +605,9 @@ Code `3b29c757` on `claude/project-thread-if3miw` of `cleverly-tmle` (item 1 of
   0.95 / 0.91 / 0.91, 0.94 on the centred error (this sample's bias 0.046 against the committed
   0.026). Trial study, 200 draws per CV cell: new/old mean SE 0.95 to 1.00; e1 1.045 -> 0.995; no
   cell moved more than 2% except e1 (-5%) and a4 (-3%). Cells under 0.9 or 0.93 coverage (a1b,
-  a3, h2_trial, b1y) read the same with the old SE (paired ratios 0.98 to 1.00) and pass at 2,800
-  committed replicates; 200-draw noise, not this change.
+  a3, h2_trial; b1y the reported stress row) read the same with the old SE (paired ratios 0.98 to
+  1.00); a1b, a3 and h2_trial pass at 2,800 committed replicates, so 200-draw noise, and b1y's
+  0.84 / 0.905 matches its committed 0.885 / 0.890 (the known super-efficiency cost).
 - **Studies.** Result-determining for every CV-form row: the trial and selective studies need a
   rerun (already pending from the stratified-folds change). The trial notebook's printed numbers
   do not move.
