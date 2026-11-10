@@ -1,14 +1,14 @@
 # Codex deep review findings
 
-- Reviewer: Codex, GPT-6 Astra lead and four area reviewers; Sol for setup and mechanical checks
+- Reviewer: Codex, GPT-6 Astra lead, four initial area reviewers and four fresh follow-up reviewers; Sol for setup and mechanical checks
 - Date: 2026-11-10
 - cleverly-tmle commit: c632a8b6a77dfc56e0c19688a66426b9711d07e2
-- Time spent: approximately 0.25 wall-clock hours, with parallel review
+- Time spent: initial review approximately 0.25 wall-clock hours; follow-up at least 0.20 hours from the first retained check at 20:02 UTC to final adjudication at 20:13 UTC (its actual start was not separately logged); parallel review
 - Brief: external-review/codex-deep-review.md
 
 ## Summary
 
-Seven confirmed defects were found in the reviewed paths. The most serious is the missingness sensitivity curve's reuse of MAR standard errors as confidence intervals at nonzero tilt: an exact-law calculation gives a standard error 2.24 times the reported one. Narrower defects corrupt competing-risk full-cell point estimates, return the wrong declared dose's result, retain stale SuperLearner predictions after a refit, and accept an inferior stationary point as a nonlinear MSM projection. An unordered sensitivity grid produces a misleading backtracking plot, and the default regression SuperLearner does not satisfy its unconditional best-candidate risk guarantee. Core influence-curve and variance algebra checked closely looked sound, and five registered studies had active controls and meaningful verdict recomputation; their documented limits were not reported as new defects. This was a targeted review, not an exhaustive audit of the library or a rerun of its validation studies.
+This report records a rapid parallel targeted review and a subsequent independent recheck, not completion of every deep-review question in the brief. All seven original findings survived the recheck; the intentional-NNLS documentation claim is downgraded to S4, and a new S4 support-provenance defect is added. The most serious defect remains the missingness sensitivity interval: its first-order standard error can be 2.24 times the reported MAR error. The follow-up adds discriminating controls for each finding and fresh public core fits with independently reconstructed nuisances, influence curves, variance, scaling and stopping rules. Five study families were traced through their principal stages, with representative independent truths and controls; additional independent arithmetic agrees with 90 primary and 167 scalar property cells. The checked core compositions survived, but full option coverage, the complete support-to-inference mapping, refuter calibration and every method's primary theory remain unaudited.
 
 | id | severity | confidence | area | title |
 | --- | --- | --- | --- | --- |
@@ -18,7 +18,8 @@ Seven confirmed defects were found in the reviewed paths. The most serious is th
 | CDR-004 | S2 | confirmed | API | Dose-response lookup returns a different declared pair when doses are relatively close |
 | CDR-005 | S2 | confirmed | EST | Nonlinear MSM solver reports an inferior local minimum as the least-squares projection |
 | CDR-006 | S3 | confirmed | PLOT | Missingness curves connect points in input order instead of sensitivity-parameter order |
-| CDR-007 | S3 | confirmed | DOC | The unconditional Super Learner oracle guarantee does not hold for default regression stacking |
+| CDR-007 | S4 | confirmed | DOC | The unconditional Super Learner oracle guarantee does not hold for default regression stacking |
+| CDR-008 | S4 | confirmed | SUPPORT | Transforming a repeated longitudinal contrast discards its support provenance |
 
 ## Findings
 
@@ -104,6 +105,43 @@ MAR SE: 0.00774635; ratio correct/reported: 2.2448
 
 Expected: at gamma=2 the delta-method interval is approximately [0.311515, 0.379680], or inference should be withheld. The actual rendered PNG was inspected: its legend says "95% confidence interval" and its footer repeats the erroneous fixed-gamma sampling-error claim. The committed outputs of `docs/examples/plots.ipynb` (cell 36) and `docs/examples/survey-nonresponse.ipynb` (cell 27), using zero-based notebook cell indexes, display the same claim with off-MAR confidence intervals; both stored images were inspected.
 
+The independent follow-up changed the nuisance learners to saturated trees and perturbed q and pi separately. The fitted points still equal the specified functional while the reported error remains unchanged across gamma; this checks that the derivation describes the actual fitted sweep. These are deterministic n=4,000 laws, not coverage simulations. Append the following code to the reproduction script above and run the same command:
+
+```python
+from sklearn.tree import DecisionTreeClassifier
+
+def check_tilt(q, pi):
+    rows = []
+    for arm in [0, 1]:
+        for w in [0, 1]:
+            observed = round(1000*pi)
+            cases = round(observed*q)
+            rows += [(arm,w,1,1)]*cases
+            rows += [(arm,w,1,0)]*(observed-cases)
+            rows += [(arm,w,0,np.nan)]*(1000-observed)
+    data = pd.DataFrame(rows, columns=['A','W','D','Y'])
+    tree = lambda: DecisionTreeClassifier(random_state=0)
+    fit = TMLE(outcome_learner=tree(), treatment_learner=tree(),
+               missingness_learner=tree(), cross_fit=False, estimands=('ey1',),
+               simultaneous=False, random_state=1).fit(
+                   data, outcome='Y', treatment='A', covariates=['W'], delta='D').single()
+    table = missingness_tilt(fit, [0,2]).to_frame()
+    expected = pi*q+(1-pi)*expit(logit(q)+2)
+    print(q, pi, 'point', round(float(table.iloc[-1].psi), 9),
+          'functional', round(expected, 9),
+          'unchanged SE', bool(table.std_err.iloc[0] == table.std_err.iloc[1]))
+for q_control, pi_control in [(.1,.3),(.11,.3),(.1,.31)]:
+    check_tilt(q_control, pi_control)
+```
+
+Additional observed output:
+
+```text
+0.1 0.3 point 0.345597142 functional 0.345597142 unchanged SE True
+0.11 0.3 point 0.367131195 functional 0.367131195 unchanged SE True
+0.1 0.31 point 0.342088612 functional 0.342088612 unchanged SE True
+```
+
 **Impact.** Supported missing-outcome analyses of arm means, ATE, ATT and ATC can present substantially anti-conservative sensitivity intervals and incorrect confidence-limit tipping points. The plot faithfully copies the bad interval, so presentation propagates the statistical defect rather than creating it.
 
 **Suggested fix.** Derive and validate the tilted estimator's influence function, including the response-mechanism and outcome-regression derivatives; until then use diagnostic spread names at nonzero gamma for all targets, suppress confidence-interval drawings there, and refuse the corresponding confidence-limit tipping search.
@@ -173,6 +211,27 @@ fresh classes: [0.0, 1.0]
 ```
 
 Expected: the refit has classes `[0.0, 1.0]` and the same two-column predictions as `fresh`.
+
+The follow-up checks adjacent refit transitions. Binary-to-binary and binary-to-multiclass refits agree with fresh fits, isolating the failure to leftover multiclass state on the reverse transition. Append the following code to the reproduction script above and run the same command:
+
+```python
+def new_sl():
+    return SuperLearner(library=[LogisticRegression()], task='classification',
+                        n_folds=3, random_state=1)
+control = new_sl().fit(x, y2).fit(x, 1-y2)
+print('binary-to-binary agrees fresh:', np.allclose(
+    control.predict_proba(x), new_sl().fit(x, 1-y2).predict_proba(x)))
+control.fit(x, y3)
+print('binary-to-multiclass agrees fresh:', np.allclose(
+    control.predict_proba(x), new_sl().fit(x, y3).predict_proba(x)))
+```
+
+Additional observed output:
+
+```text
+binary-to-binary agrees fresh: True
+binary-to-multiclass agrees fresh: True
+```
 
 **Impact.** Direct users of the public `SuperLearner` who reuse a fitted object across classification problems receive predictions from an obsolete dataset without a warning. The standard TMLE nuisance-fitting path clones templates, so this probe does not establish corruption of ordinary fresh TMLE fits.
 
@@ -275,6 +334,46 @@ converged [True, True, True, True]
 
 Expected: the initial state preserves the 0.2/0.8 conditional proportions; cause risks remain 0.5 in either arm and contrasts remain zero. The iterative fit issues a convergence warning (relative score 0.18); the one-step fit reports convergence. Both emit the existing `constant_node_plugin` DataWarning, which says inference is withheld and “the point estimate stands.” That warning does not diagnose the destroyed conditional cause distribution.
 
+The follow-up uses the default step_size=.001 and compares a correct propensity with a ratio-preserving initialization control. The control monkeypatch exists only in the probe process, is restored in finally, and edits no library file. Restoring the original conditional cause proportions recovers truth even with the wrong propensity; the existing DataWarning remains explicitly disclosed. Append the following code to the reproduction script above and run the same command:
+
+```python
+import warnings
+original = HazardState.from_hazards.__func__
+def preserve_ratios(cls, hazards, bounds, empty=None, full=None, node_bounds=None):
+    state = original(cls, hazards, bounds, empty, full, node_bounds)
+    if full is None:
+        return state
+    with np.errstate(divide='ignore'):
+        held = np.log(hazards)
+    logits = np.where(np.asarray(full)[None,...,None], held, state.logits)
+    return cls(logits, full, node_bounds)
+try:
+    for corrected, correct_g in [(False,False),(False,True),(True,False)]:
+        HazardState.from_hazards = classmethod(preserve_ratios if corrected else original)
+        mechanism = (DecisionTreeClassifier(random_state=0) if correct_g
+                     else DummyClassifier(strategy='prior'))
+        with warnings.catch_warnings(record=True) as caught:
+            fit = LTMLE({'a0':0,'a1':1}, n_folds=1, survival_model='hazard',
+                targeting='one_step', outcome_learner=DecisionTreeClassifier(random_state=0),
+                treatment_learner=mechanism, censoring_learner=DummyClassifier(strategy='prior')
+                ).fit(data)  # default step_size=.001
+        risks = [fit[f'cif_regimen[{a}, one @ t=1]'].psi for a in ['a0','a1']]
+        print('preserve ratios', corrected, 'correct g', correct_g,
+              'risks', np.round(risks, 8).tolist(),
+              'converged', all(f.hazard.converged for f in fit.fits.values()),
+              'warning classes', sorted({type(w.message).__name__ for w in caught}))
+finally:
+    HazardState.from_hazards = classmethod(original)
+```
+
+Additional observed output:
+
+```text
+preserve ratios False correct g False risks [0.32, 0.68] converged True warning classes ['DataWarning']
+preserve ratios False correct g True risks [0.5, 0.5] converged True warning classes ['DataWarning']
+preserve ratios True correct g False risks [0.5, 0.5] converged True warning classes ['DataWarning']
+```
+
 **Impact.** Competing-risk hazard fits with a full node/arm cell, especially correctly estimated cause hazards and misspecified treatment/censoring mechanisms. The demonstrated converged one-step point estimates have material bias despite a correct initial outcome fit; the iterative path can fail to converge. This is narrower than ordinary non-boundary survival fits, and no claim is made that the deliberately withheld intervals should be shown.
 
 **Suggested fix.** Give full cells a finite event-only logit representation preserving their cause ratios, respecting zero-cause holds, and test full cells with multiple unequal cause probabilities and a wrong propensity mechanism.
@@ -335,6 +434,33 @@ same object? True
 ```
 
 Expected: `estimate(.4,100000.5).psi` equals the direct second-pair value `0.513082`; the final identity check is False.
+
+The follow-up holds the outcome, covariate, dose spacing and bandwidth fixed while shifting only the dose coordinate origin. Fitted values agree to numerical precision; only numeric retrieval changes. Append the following code to the reproduction script above and run the same command:
+
+```python
+rng = np.random.default_rng(7)
+base = np.linspace(-2.,3.,1000)
+w = rng.normal(size=base.size)
+y = base+rng.normal(scale=.1,size=base.size)
+for origin in [0.,100000.]:
+    data = pd.DataFrame({'A':base+origin,'W':w,'Y':y})
+    declaration = DoseResponse(doses=(origin,origin+.5), bandwidths=(.4,),
+                               support=(origin-1,origin+2))
+    fit = DoseResponseTMLE(declaration, outcome_learner=LinearRegression(),
+        treatment_learner=DummyClassifier(strategy='prior'), n_folds=2,
+        fluctuation='linear', q_bounds=(-5,5), n_replicates=100, random_state=7
+        ).fit(data,outcome='Y',treatment='A',covariates=['W'])
+    print('origin', origin,
+          'direct', [round(fit[pair_name(.4,d)].psi,9) for d in declaration.doses],
+          'lookup', [round(fit.estimate(.4,d).psi,9) for d in declaration.doses])
+```
+
+Additional observed output:
+
+```text
+origin 0.0 direct [-0.003638037, 0.513082102] lookup [-0.003638037, 0.513082102]
+origin 100000.0 direct [-0.003638037, 0.513082102] lookup [-0.003638037, -0.003638037]
+```
 
 **Impact.** Users retrieving declared pairs by numeric arguments receive the wrong point estimate, standard error, interval, and metadata. Direct dictionary lookup and the fitted estimator values are correct in this reproduction. The same issue affects sufficiently close bandwidths and any doses within the default tolerance; it can also accept an undeclared pair as though declared.
 
@@ -423,9 +549,35 @@ ProjectionFluctuation(beta=array([-0.83001974,  0.11355275]), trace=((1, 8.38356
 
 Expected: the declared projection must have loss no greater than the explicit candidate's `0.04413908911320811`; otherwise the library must refuse or explicitly identify a different local-root target. Correct nuisance estimates and vanishing targeting scores do not repair an incorrect projection solve.
 
+The follow-up independently differentiates the scalar loss and perturbs every risk by plus/minus .001. The returned Hessian is positive definite, so checking local curvature alone cannot repair selection of this root. The strict loss gap persists under these interior perturbations; none of this asserts a globally certified optimizer or measured coverage. Append the following code to the reproduction script above and run the same command:
+
+```python
+m = expit(phi@sol.beta)
+slope = m*(1-m)
+diagonal = slope**2 + (m-q)*slope*(1-2*m)
+hessian = 2*phi.T@(diagonal[:,None]*phi)/len(q)
+print('local Hessian eigenvalues:', np.round(np.linalg.eigvalsh(hessian),8).tolist())
+for perturbation in [-.001,0.,.001]:
+    shifted = q+perturbation
+    check = solve_projection(phi[None,:,:], np.ones((1,8)), shifted[None,:],
+                             np.ones(1), link='logit')
+    gap = np.mean((shifted-expit(phi@check.beta))**2)-np.mean((shifted-expit(phi@other))**2)
+    print('risk perturbation', perturbation, 'converged',check.converged,
+          'loss gap to fixed competitor',round(float(gap),8))
+```
+
+Additional observed output:
+
+```text
+local Hessian eigenvalues: [0.05147776, 0.20321049]
+risk perturbation -0.001 converged True loss gap to fixed competitor 0.00941568
+risk perturbation 0.0 converged True loss gap to fixed competitor 0.00921976
+risk perturbation 0.001 converged True loss gap to fixed competitor 0.00902176
+```
+
 **Impact.** Nonlinear MSM projections of misspecified working models. The demonstrated case uses the shipped logit link, no missingness, no clustering, no propensity truncation problem, and a full-rank fixed design. Both point coefficients and inference concern the wrong solution relative to the promised argmin target. The shared solver also serves longitudinal projections, but no separate longitudinal public reproduction was run. Identity-link projections are unaffected, and this finding does not claim every nonlinear projection has multiple minima.
 
-**Suggested fix.** Distinguish score convergence from the declared objective's minimization; use objective-based optimization with multiple starts and suitable checks, and refuse or explicitly restrict configurations where the intended projection cannot be established. Include a nonsaturated nonmonotone response example with a strictly better competing coefficient vector in validation.
+**Suggested fix.** Distinguish score convergence from minimization of the declared objective. Objective-based search and multiple starts can expose this failure, but do not certify a global minimum for arbitrary nonlinear models. Impose sufficient restrictions or use a justified minimization strategy with explicit limits; refuse or explicitly change the target contract where the advertised projection cannot be established. Include a nonsaturated response with a strictly better competing coefficient vector in validation.
 
 **Related.** No local-root, global-minimum, or unique-root restriction was found in the method page, scope-and-refusals, hard-stop-review, natural-extension-verdicts, or a search of the source/docs. The generic full-rank design check does not make a nonlinear least-squares objective convex. The projection Hessian correctly includes the curvature term; this defect concerns which root the solver selects.
 
@@ -492,6 +644,38 @@ Guide y: [np.float64(0.1), np.float64(0.4), np.float64(0.2)]
 
 Expected ordered vertices: x=[0,1,2], y=[.1,.2,.4]. The rendered image was inspected: the outgoing segment at gamma=1 lies at .25 while the plotted estimate there is .2, and the returning segment overlaps the same gamma region.
 
+The follow-up reaches the plot through a new fitted 800-row missing-outcome analysis, without manually constructing the result object. Increasing and decreasing grids give the same geometric curve; the nonmonotone grid alone backtracks. Point estimates and their individual error bars remain correctly paired. Append the following code to the reproduction script above and run the same command:
+
+```python
+import numpy as np
+import pandas as pd
+from sklearn.linear_model import LogisticRegression
+from cleverly.estimators import TMLE
+from cleverly.sensitivity import missingness_tilt
+rows = []
+for arm in [0,1]:
+    for w in [0,1]:
+        rows += [(arm,w,1,1.)]*10 + [(arm,w,1,0.)]*90 + [(arm,w,0,np.nan)]*100
+frame = pd.DataFrame(rows,columns=['A','W','D','Y'])
+lr = lambda: LogisticRegression(C=np.inf,tol=1e-12,max_iter=500)
+fit = TMLE(cross_fit=False,outcome_learner=lr(),treatment_learner=lr(),
+    missingness_learner=lr(),estimands=('ey1',),simultaneous=False).fit(
+        frame,outcome='Y',treatment='A',covariates=['W'],delta='D').single()
+for grid in [[0.,2.,1.],[0.,1.,2.],[2.,1.,0.]]:
+    figure = missingness_tilt(fit,grid).plot(estimand='ey1')
+    guide = next(a for a in figure.axes[0].lines if a.get_gid()=='cleverly-guide')
+    print('grid',grid,'guide x',guide.get_xdata().tolist(),
+          'guide y',np.round(guide.get_ydata(),8).tolist())
+```
+
+Additional observed output:
+
+```text
+grid [0.0, 2.0, 1.0] guide x [0.0, 2.0, 1.0] guide y [0.1, 0.27542653, 0.16598466]
+grid [0.0, 1.0, 2.0] guide x [0.0, 1.0, 2.0] guide y [0.1, 0.16598466, 0.27542653]
+grid [2.0, 1.0, 0.0] guide x [2.0, 1.0, 0.0] guide y [0.27542653, 0.16598466, 0.1]
+```
+
 **Impact.** Users supplying a nonmonotone sensitivity grid receive a misleading curve shape even though the points themselves are correct. The ordinary default grid is sorted and is unaffected.
 
 **Suggested fix.** Sort the selected rows by gamma before deriving every plotted array, retaining the pairing of estimates and interval endpoints.
@@ -502,7 +686,7 @@ Expected ordered vertices: x=[0,1,2], y=[.1,.2,.4]. The rendered image was inspe
 
 ### CDR-007: The unconditional Super Learner oracle guarantee does not hold for default regression stacking
 
-- **Severity:** S3
+- **Severity:** S4
 - **Confidence:** confirmed
 - **Area:** DOC
 - **Component:** SuperLearner module documentation / regression meta-learner
@@ -563,11 +747,133 @@ ensemble MSE: 2.5
 
 Expected under the stated guarantee: asymptotic population risk no greater than 0.005. On this law the simplex risk minimum is f2 itself, with weights (0,1). Repeating the support does not change the population or fitted solution.
 
-**Impact.** Users can incorrectly rely on the stated protection against an inferior nuisance learner when using the default regression ensemble. This probe establishes poor prediction risk and a false guarantee; it does not establish a wrong TMLE interval or estimate.
+The follow-up uses a bounded noisy law: X is .2 or .4, and Y=X plus independent noise taking -.01 or .01. Both candidate functions and Y lie in [0,1], so clipping cannot explain the result. The population NNLS coefficients are (.5,0), then normalize to (1,0); risks are .1001 versus .0003 for the near candidate. The discrete learner is a control. Repeated sizes illustrate the same population argument rather than establishing an asymptotic result by simulation. Append the following code to the reproduction script above and run the same command:
+
+```python
+class BoundedFixed(RegressorMixin, BaseEstimator):
+    def __init__(self,scale=1.,bump=0.):
+        self.scale=scale
+        self.bump=bump
+    def fit(self,X,y,sample_weight=None):
+        return self
+    def predict(self,X):
+        return self.scale*X[:,0]+self.bump*(X[:,0]==.4)
+for n in [100,1000]:
+    xx=np.tile([[.2],[.2],[.4],[.4]],(n//4,1))
+    yy=xx[:,0]+np.tile([-.01,.01,-.01,.01],n//4)
+    for method in ['auto','discrete']:
+        fit=SuperLearner(library=[('twice',BoundedFixed(2.,0.)),
+            ('near',BoundedFixed(1.,.02))],task='regression',meta_learner=method,
+            clip=(0.,1.),n_folds=5,random_state=3).fit(xx,yy)
+        print(n,method,'weights',np.round(fit.coef_,6).tolist(),
+              'candidate risks',np.round(fit.cv_risk_,6).tolist(),
+              'ensemble risk',round(fit.diagnostics_.ensemble_cv_risk,6))
+```
+
+Additional observed output:
+
+```text
+100 auto weights [1.0, 0.0] candidate risks [0.1001, 0.0003] ensemble risk 0.1001
+100 discrete weights [0.0, 1.0] candidate risks [0.1001, 0.0003] ensemble risk 0.0003
+1000 auto weights [1.0, 0.0] candidate risks [0.1001, 0.0003] ensemble risk 0.1001
+1000 discrete weights [0.0, 1.0] candidate risks [0.1001, 0.0003] ensemble risk 0.0003
+```
+
+**Impact.** Users can incorrectly rely on the stated protection against an inferior nuisance learner when using the default regression ensemble. This establishes a false module-docstring guarantee, not a mistaken implementation of the documented normalized-NNLS algorithm or a wrong TMLE estimate/interval. The follow-up therefore classifies it S4 under the brief's misleading-docstring example. Qualifying the statement is a complete remedy; replacing the intentional algorithm is a separate design choice.
 
 **Suggested fix.** Qualify the oracle statement to the CV-risk-minimizing procedures and explicitly state that normalized NNLS is a heuristic without this unconditional guarantee. If the guarantee is intended for the default, solve squared error with both nonnegativity and sum-to-one constraints, with a tested fallback.
 
 **Related.** CDR-002 is separate fitted-state handling. No exception to the module's guarantee was found in its class documentation or the relevant learner/point-treatment documentation.
+
+---
+
+### CDR-008: Transforming a repeated longitudinal contrast discards its support provenance
+
+- **Severity:** S4
+- **Confidence:** confirmed
+- **Area:** SUPPORT
+- **Component:** transform_estimate; repeated LongitudinalResult.contrast
+- **Location:** `src/cleverly/inference/results.py:345-358`, `src/cleverly/inference/results.py:427-447`, `src/cleverly/inference/influence.py:1305-1318`, `src/cleverly/_support.py:113-116`
+
+**What is wrong.** The repeated-contrast transform path reconstructs each estimate without carrying its support record. It replaces the specific experimental-support explanation with “This estimate was built outside a classified fit,” even though the estimate came from a classified public fit. The false reason appears in the result and its serialized dictionary. Both the ordinary and transformed outputs in the witness remain experimental.
+
+**Why it is wrong.** A transformation of the inference scale does not erase where the estimate came from. The ordinary `smooth_contrast` path explicitly combines support before attaching a transform (`src/cleverly/inference/results.py:265-270`), but the repeated path calls `transform_estimate`, whose `make_estimate` call omits `support=` and therefore takes `UNCLASSIFIED`. The identity transform proves this loss does not require any change in the estimand or inference. The built-in logit transform reproduces it too, so it is not a general refusal to trust user-supplied transforms. This is a provenance/reporting defect, not a claim that the unvalidated configuration should be labelled supported.
+
+**Evidence.**
+
+```python
+# results.py:345-358 (selected arguments)
+mapped = make_estimate(
+    estimate.name,
+    estimate.psi,
+    slope * estimate.influence_curve,
+    # n, cluster, scale, alpha, log_psi and covariance_rule are passed
+    inference=estimate.inference,
+    reference_df=estimate.reference_df,
+    # support=estimate.support is omitted
+)
+return replace(mapped, transform=transform)
+# influence.py:1318 and _support.py:114-116
+support: Support = UNCLASSIFIED
+UNCLASSIFIED = Support("experimental", "This estimate was built outside a classified fit.")
+```
+
+**Reproduction.** Run `source /tmp/cdr-probes/env.sh && python /tmp/cdr-recheck/core_transform_support_standalone.py`. This seeded n=600 public fit uses no test helpers and produced no warnings.
+
+```python
+import numpy as np
+import pandas as pd
+from scipy.special import expit
+from sklearn.linear_model import LinearRegression, LogisticRegression
+from cleverly.inference import Transform
+from cleverly.longitudinal import LTMLE
+
+rng = np.random.default_rng(463)
+n = 600
+w = rng.binomial(1, .5, n)
+a = rng.binomial(1, expit(-.2 + .4*w))
+y = rng.binomial(1, expit(-.8 + .5*w + .7*a))
+frame = pd.DataFrame({'W':w, 'A':a, 'Y':y})
+result = LTMLE(
+    {'never':0, 'always':1}, reference='never',
+    outcome_learner=LogisticRegression(max_iter=1000),
+    pseudo_learner=LinearRegression(),
+    treatment_learner=LogisticRegression(max_iter=1000),
+    n_folds=3, repeats=3, random_state=12, simultaneous=False,
+).fit(frame, outcome='Y', treatment=['A'], baseline=['W'])
+names = ['ey_regimen[always]', 'ey_regimen[never]']
+mean = lambda p: (p[0] + p[1]) / 2
+plain = result.contrast(mean, names, scale='level')
+identity = Transform('identity', lambda x:x, lambda x:x, lambda x:1.)
+mapped = result.contrast(mean, names, scale='level', transform=identity)
+logit = result.contrast(mean, names, scale='level', transform=Transform.logit())
+print('source:', result[names[0]].support.reason)
+print('plain:', plain.support.reason)
+print('identity:', mapped.support.reason)
+print('built-in logit:', logit.support.reason)
+print('serialized identity reason:', mapped.to_dict()['support_reason'])
+np.testing.assert_equal((plain.psi,plain.variance,plain.ci), (mapped.psi,mapped.variance,mapped.ci))
+print('identity point/variance/CI unchanged:', plain.psi, plain.variance, plain.ci)
+```
+
+Observed:
+
+```text
+source: No registered study covers this configuration. Nearest row: G06 (clustered-few-cluster-tmle), differing on splitting, dependence.
+plain: No registered study covers this configuration. Nearest row: G06 (clustered-few-cluster-tmle), differing on splitting, dependence.
+identity: This estimate was built outside a classified fit.
+built-in logit: This estimate was built outside a classified fit.
+serialized identity reason: This estimate was built outside a classified fit.
+identity point/variance/CI unchanged: 0.460770362609334 0.00042088978697886936 (0.4205605281812983, 0.5009801970373697)
+```
+
+Expected: preserve the plain contrast's support provenance, or give an accurate transformation-specific restriction. The identity point, variance and confidence interval must remain unchanged; they already do.
+
+**Impact.** Users of transformed contrasts on repeated longitudinal fits receive a wrong support explanation and lose provenance. This witness establishes no incorrect numerical estimate, interval, inference status or promotion to supported status. That limited impact is why the finding is S4.
+
+**Suggested fix.** Carry the input support record when rebuilding the transformed estimate, consistent with the ordinary contrast path. If a transformation requires a different classification, preserve its origin and state the actual restriction. Check support reason/evidence alongside numerical equality in repeated-transform tests.
+
+**Related.** None. This was found during the follow-up; it is separate from the MSM projection and missingness-inference findings.
 
 ---
 
@@ -576,11 +882,32 @@ Expected under the stated guarantee: asymptotic population risk no greater than 
 | area | files or components reviewed in depth | skimmed | not reviewed |
 | --- | --- | --- | --- |
 | Estimators | Core arm/conditional/natural-course targets and clever covariates; selected `inference/influence.py`, full `delta.py` and `cluster.py`; score criteria and iterative targeting; nuisance `cross_fit_predictions`/`cross_fit_companion`; full `SuperLearner`; outcome-adaptive C-TMLE fold-specific design; selected DR correction/reduction paths; dose-response moments/quadrature/targeting/EIF and accessor; EP debiasing/final-stage/CV; IPSI mechanism terms/fold recursion; selected sequential pseudo-outcomes/weights/EIF, hazard state/conversion/targeting, and MSM projection/Jacobian | TMLE fit/preflight/scale/fold/estimate orchestration; crossfit fold origin/group policy and nuisance routing; selector C-TMLE selection/status paths; DR pooled/foldwise dispatch; longitudinal weights and MSM orchestration | Exhaustive estimator-option compositions; full SDR, separable and specialized intervention implementations; all nested third-party learner group routing; complete longitudinal estimator orchestration; independent proof of every estimator's asymptotic conditions |
-| Validation and studies | End-to-end audit of `tests/canonical/tmle3`, `tests/canonical/ltmle`, `tests/canonical/ltmle_survival`, `tests/canonical/ep_cate`, `tests/canonical/dose_response`: declarations, representative independently calculated truths, controls, property rules and committed artifacts; selected shared evidence inference/schema/performance/property rules and `test_method_evidence.py` recomputation | Support/inference registries, failure policies, score diagnostics; selected exact-law hazard and marginal-sensitivity test logic | Other registered study families; every inference-support row; complete failure-accounting optimizer; full refuter implementation; regeneration of any study |
+| Validation and studies | Principal-stage traces for `tests/canonical/tmle3`, `tests/canonical/ltmle`, `tests/canonical/ltmle_survival`, `tests/canonical/ep_cate`, `tests/canonical/dose_response`: declarations, representative independently calculated truths, controls, property rules and committed artifacts; selected shared evidence inference/schema/performance/property rules and `test_method_evidence.py` recomputation | Support/inference registries, failure policies, score diagnostics; selected exact-law hazard and marginal-sensitivity test logic | Other registered study families; every inference-support row; complete failure-accounting optimizer; full refuter implementation; regeneration of any study |
 | Sensitivity | Ordinary E-value formulas/conversions; OVB residual scale, DR Riesz norm, bias multiplier, ordinary score/benchmark/limit/robustness algebra; binary/continuous DVDS contributions and split isolation; missingness functional/interval/tipping routes; balance weighted moments/standardizers | Positivity/truncation routing; simulated-confounding latent/perturbation/calibration/refit paths; specialized E-value targets; OVB mechanism-stack/second-order routing | Exhaustive longitudinal/survival/separable/natural-effect/density/missing-treatment compositions; all plug-in mechanism derivatives; independent derivation and coverage calibration of every extension |
 | Plots | Inference-status gate; forest ratio/difference scales and nulls; sensitivity point/curve flow; major policy/dose/longitudinal interval-versus-band distinctions; all 24 stored PNG outputs in 11 example notebooks; both new sensitivity probe figures | Weight/cumulative-cap distinctions; diagnostic/targeting/overlap/confounding/zipper implementations; palette-validation report and function tables | Full plotting option/backend matrix; notebook regeneration; quantitative accessibility remeasurement; every plotting module line by line |
 
-The review used Python 3.13.5 and cleverly 0.2.1 from the pinned source. All seven finding probes were rerun independently by the lead adjudicator. Three scoped existing-test runs produced **103 passes**, with **5 explicit nonapplicable skips** and **41 deselected tests**: 72 core checks, 20 evidence checks, and 11 marginal-sensitivity checks. No full suite or registered study was run, and the library was not edited.
+The review used Python 3.13.5 and cleverly 0.2.1 from the pinned source. All seven original finding probes were rerun independently by the lead adjudicator; the new CDR-008 probe was also independently rerun. Three scoped existing-test runs produced **103 selected pre-existing test items passed**, with **5 explicit nonapplicable skips** and **41 deselected tests**: 72 core checks, 20 evidence checks, and 11 marginal-sensitivity checks. No full suite or registered study was run, and the library was not edited.
+
+The initial 0.25-hour pass should be read as a rapid targeted review with deep checks on selected paths. Four fresh follow-up reviewers challenged the finding interpretations, coverage claims and core compositions. An additional mechanical recheck extracted every original published reproduction block from the report: all seven ran and matched their recorded stdout exactly. The same three existing-test selections again gave 72 passes, 20 passes/5 nonapplicable skips, and 11 passes/41 deselections. These repeats are not added as new coverage, and 103 test items are not 103 independent public estimator configurations or statistical validations.
+
+The follow-up controls printed within each finding were separately executed, including a ratio-preserving hazard initialization, shifted dose coordinates, a bounded noisy NNLS law, and actual fitted unordered-grid plots. The original warnings and limitations remain stated. No Monte Carlo coverage experiment was performed. CDR-007's lower severity reflects the intentional documented algorithm and the narrow false-docstring claim; CDR-008 adds only a wrong support reason.
+
+The public TMLE path received a deeper, still selected composition check in the follow-up. Fresh probes used explicit linear/logistic nuisances, n=424 with 61 unequal clusters, and n=613 for a three-arm MAR fit with active treatment and response truncation. They independently rebuilt Q/g/pi from training complements and observed-outcome masks, reconstructed each arm's full weighted EIF, summed curves within clusters, checked ATE/log-ratio derivatives and intervals, and refitted under Y'=-7+13Y with correspondingly transformed declared support. Perturbing only fold 0's outcomes left its initial nuisance predictions unchanged; this checks learner isolation, not invariance of intentionally validation-targeted predictions. A separate eight-cluster fit retained its t_6 reference under nonlinear and decreasing transforms. Deliberate one-iteration targeting failure produced a ConvergenceWarning and the documented experimental status.
+
+These probes traced `estimators/tmle.py` public fitting, scaler, nuisance/targeting orchestration and estimate assembly; `_nuisance.py` masking, companion fitting and mechanism bounds; `fluctuation/submodel.py`, `iterative.py` and `_score.py`; original-unit EIF conversion; cluster variance; and transformed contrasts. Independently reconstructed scores and `scaled_var` thresholds agreed, including the weighted score-only D4 convention. Aggressive componentwise truncation was checked as implemented, not claimed to preserve causal coverage. The cross-fitted iid continuous MAR example was supported; the weighted/clustered and few-cluster examples were recorded as experimental. These are a handful of deliberate compositions with algebraic checks, not an exhaustive option grid or a fresh theory/coverage study.
+
+The follow-up also independently checked committed-artifact arithmetic using NumPy/Pandas/SciPy without importing cleverly or its study verdict helpers:
+
+| artifact check | TMLE | longitudinal | survival | EP | dose response | total |
+| --- | --- | --- | --- | --- | --- | --- |
+| primary performance cells: bias/coverage endpoints and displayed verdict conjunction | 34 | 10 | 16 | 3 | 27 | 90 |
+| raw scalar property cells: Student and exact-binomial endpoints, replication uniqueness/counts | 10 | 28 | 48 | 72 | 9 | 167 |
+
+All these reconstructed values agreed. The primary SE gate used the published bootstrap endpoints; those intervals were not independently regenerated. EP oracle and derived growth/rate cells without ordinary scalar endpoints are outside the 167. Six calibration-control pairs preserved estimates while multiplying SEs by 0.70, or preserved SEs while adding nonzero separately seeded noise. Such controls establish the instrument's response to those perturbations; they do not prove sensitivity to every possible production EIF error. The five selected artifact directories had no failure files, so the general worst-case missing-replication optimizer remains unaudited.
+
+Exact binomial calculations illustrate the coverage gate's power: at a true coverage of .95, the probability of clearing the .90 floor with a 99% Clopper-Pearson lower endpoint is .84898 at 400 replications, .99774 at 800, and .99998 at 1,200. Thus 99% confidence is not a 99% pass probability. No familywise simultaneous guarantee was established. A conjunction of predeclared tolerance claims has an intersection-union structure, so absence of a generic Bonferroni adjustment alone is not a demonstrated defect; separate alternative passing routes need their own analysis.
+
+The original shared-code recomputation catches artifact drift and verdict corruption, but can share an erroneous formula with publication. The independent 90/167 arithmetic checks reduce that common-code risk only for the endpoints and clauses they reconstruct. Neither effort reran estimators or external comparators, independently audited every truth, proved seed independence, or exercised every mutation/failure route. The support registry mapping, full refuter calibration, nested third-party learner routing, comprehensive sparse-fold/missingness/weight compositions and every method's primary-source conditions remain open coverage gaps. Primary-source access and version limitations stated below remain unchanged.
 
 The 72 core checks ran the following from the library root with `PYTHONDONTWRITEBYTECODE=1` and the source on `PYTHONPATH`:
 
@@ -612,7 +939,7 @@ Primary-source checks were selective. Ordinary E-value formulas were compared wi
 - **Selected specialized algebra.** Dose-response equivalent-kernel moments reproduce constants and linear functions, and observed/quadrature predictions share the targeted fluctuation. IPSI's binary and categorical mechanism terms agree with direct differentiation. EP debiasing/final-stage equations and inner nuisance refits were consistent with their stated construction; EP curve intervals are not claimed. Inspected sequential survival pseudo-outcomes retain absorbing events and all-cause survival. The MSM Hessian includes the necessary link-curvature term; CDR-005 concerns selecting the wrong root, not that derivative.
 - **Sensitivity and plot components.** Ordinary E-values invert protective ratios and return one for a confidence interval crossing the null. Inspected OVB paths use the DR Riesz norm, reject nonpositive norm estimates, and retain `cf_d/(1-cf_d)` and the source's benchmark directions. Selected DVDS independent LP/dual and split-isolation checks pass; its gamma-one AIPW convention is documented. Common plotting gates respect withheld inference; inspected forest/CATE outputs explain omissions, and policy/dose/weekly/MSM figures distinguish pointwise intervals from simultaneous bands. These statements exclude the two reported sensitivity-plot defects and do not certify every registry decision.
 
-The following five-study audit followed each family from declaration and law through truths, active controls and verdict machinery. Independent numerical checks generated no new fitted study replications; the largest new integration grid was 8,000 points.
+The following five-study review traced each family from declaration and law through representative truths, selected active controls and verdict machinery. It did not independently rederive every scenario, truth, comparator or property row. Independent numerical checks generated no new fitted study replications; the largest new integration grid was 8,000 points.
 
 - **Ordinary point-treatment TMLE (`tests/canonical/tmle3`).** `tests/studies/canonical_tmle.py:156-187` integrates arm means, ATT/ATC with the correct treatment-population weights, observed mean, PAR/PAF, marginal RR and marginal OR. The continuous sampler at lines 143-153 uses Beta draws with exactly its declared mean rather than clipping Gaussian outcomes. Independently integrating the binary logistic-normal law with 80 Hermite nodes gave risks 0.376428386123 and 0.562652611068 and ATE 0.186224224945. The committed Sobol truths differ by 9.86e-8, -1.63e-7, and -2.62e-7 respectively; RR/OR discrepancies are 8.24e-7/2.31e-6, negligible against study margins. The double-robustness law's contrast is analytically `2 + .7 W1 - .5 I(W2 > 0)`, hence ATE 1.75; the committed truth is 1.749999472878. `canonical_properties.py:107-142` bounds the treatment logit while preserving that contrast; its deterministic nonconstant-contrast witness guards against an accidentally correct main-effects learner. The both-wrong control is clearly active: bias -0.292615, 99% interval [-0.301726, -0.283503], versus margin 0.030587. All 12 property rows pass their declared instruments, including one control. No independent efficiency-bound claim is made by its historically named `root_n_and_efficiency` family.
 
@@ -624,7 +951,7 @@ The following five-study audit followed each family from declaration and law thr
 
 - **Smoothed dose response (`tests/canonical/dose_response`).** The sampler and curve law in `dose_response_law.py:1-181` target a kernel-smoothed curve on [0,5], not an unsmoothed point-dose mean. Independent calculation of Epanechnikov moments `mu_j=integral u^j K(u) du` and local-linear weight `K(u)(mu_2-mu_1 u)/(mu_0 mu_2-mu_1^2)` confirms an interior and two boundary truths: (h,a)=(1,2.5): 0.585339520852; (.5,.25): 0.258084127468; (1.5,4.75): 0.369157620049. Each agrees within 7e-16 with committed truths without importing the implementation's kernel. The both-wrong control bias interval [0.037933, 0.040463] lies far outside its 0.003464 margin. The separately gated targeting gains are 3.338014 and 2.651548, both above 1.5, so an outcome-correct positive alone is not being mistaken for evidence that targeting works. The shrunken-SE ratio interval [0.690512, 0.718514] and noisy empirical-efficiency interval [1.391674, 1.447885] fail calibration in their intended directions. Joint coverage of pointwise intervals is 0.679375, with upper bound 0.692768 below 0.95. All nine property rows satisfy their declared roles (three positives, four controls, two diagnostics). The docs explicitly disclose the outcome-wrong/density-declared arm as a gain claim, not a fully correct-density double-robustness positive.
 
-The shared verdict machinery does meaningful recomputation. `schema.py:145-176` validates finite estimates, ordered intervals and coverage indicators against each row's own interval and truth. `performance.py:172-236` computes standardized-bias equivalence, an exact Clopper-Pearson lower coverage bound and a bootstrap SE-ratio interval; the positive verdict is their conjunction except for declared point-only cells. `test_method_evidence.py:723-751` reconstructs Student and binomial endpoints, lines 754-791 reconstruct verdicts from endpoints and failure accounting, and lines 887-903 compare raw-property-row summaries with published tables. Shared calibration controls at `property_verdicts.py:886-953` change SEs or add independently seeded bound-scale noise and rebuild interval columns; they do not merely alter stored verdicts. The broad 90% coverage floor and 0.25-SD bias margin are explicitly declared, with tighter calibration gates distinguished. They support those tolerance claims rather than exact 95% coverage; no new defect was inferred from their breadth alone.
+The inspected shared verdict paths do meaningful recomputation within these limits. `schema.py:145-176` validates finite estimates, ordered intervals and coverage indicators against each row's own interval and truth. `performance.py:172-236` computes standardized-bias equivalence, an exact Clopper-Pearson lower coverage bound and a bootstrap SE-ratio interval; the positive verdict is their conjunction except for declared point-only cells. `test_method_evidence.py:723-751` reconstructs Student and binomial endpoints, lines 754-791 reconstruct verdicts from endpoints and failure accounting, and lines 887-903 compare raw-property-row summaries with published tables. Shared calibration controls at `property_verdicts.py:886-953` change SEs or add independently seeded bound-scale noise and rebuild interval columns; they do not merely alter stored verdicts. The broad 90% coverage floor and 0.25-SD bias margin are explicitly declared, with tighter calibration gates distinguished. They support those tolerance claims rather than exact 95% coverage; no new defect was inferred from their breadth alone.
 
 
 Support classification is deliberately coarser than the simulation design for many methods. The sampled code attaches measured learner/n limits separately; `OPTION_ALLOWLIST` explicitly excludes most learner tuning and seeds from keys. For EP and dose response the specialized measured registries are correctly exempted from ordinary point-support rows (`_support_rows.py:5170-5193`). This audit did not establish a configuration receiving unsupported inference that was not already disclosed as a limitation.
@@ -635,3 +962,18 @@ Known or disproved candidates were excluded: weighted score thresholds use the d
 ## Open questions
 
 Q1. The dose-response oracle says “The implementation never enters this module” (`tests/studies/dose_response_law.py:29`) but imports and calls the shipped `equivalent_kernel` (lines 40, 163, 238, 270); the second-quadrature test imports the same helper (`tests/unit/test_dose_response_design.py:24,67`). The present truths independently checked correctly, and separate kernel moment tests provide protection, so this is not submitted as a substantive defect. Would maintainers prefer an independently implemented kernel for the truth/bound instrument, or a narrower statement explaining the shared target-definition dependency? This is an independence/wording question, not a claim that existing dose-response estimates or verdicts are wrong.
+
+
+Q2. Is the claim that adding replications cannot lose a verdict intended only for fixed empirical summaries? `docs/technical-reference/method-evidence/how-to-read.md:27-30` and `tests/unit/test_evidence_framework.py:593-605` use unconditional wording, while the tests hold empirical bias/SD or coverage rates fixed. It is not a sample-path guarantee: the 99% Clopper-Pearson lower bound passes .90 for 376/400 covered replications but fails after adding one miss (376/401). This is a wording clarification, not a finding that the coverage rule or a published verdict is wrong. For a property strictly inside its margin, increasing replication count can establish it with probability tending to one while a realized verdict can still change either way.
+
+```python
+from scipy.stats import beta
+for n, covered in [(400,376),(401,376)]:
+    lower = beta.ppf(.005, covered, n-covered+1)
+    print(n, covered, lower, lower >= .90)
+```
+
+```text
+400 376 0.9025959242204717 True
+401 376 0.8997982245735395 False
+```
