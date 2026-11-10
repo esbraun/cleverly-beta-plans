@@ -8,6 +8,7 @@ Fates: kept, simplified, moved, linked (the claim stands on the linked page), dr
 | cell | claim | fate |
 | --- | --- | --- |
 | protocol-heading | the protocol records decisions; results store its fingerprint | linked: point-treatment-tmle protocol step |
+| identify-heading | `study.identify(...)` states the question, lists the conditions, shows the methods | linked: point-treatment-tmle |
 | protocol-reading | death before day 30 counts as worst score | linked: point-treatment-tmle protocol-reading |
 | identify-reading | four conditions, with definitions; only overlap checkable | simplified (names kept, definitions linked) |
 | sensitivity-heading | definitions of cf_y, cf_d, robustness value | simplified, definitions linked to point-treatment |
@@ -22,12 +23,14 @@ Fates: kept, simplified, moved, linked (the claim stands on the linked page), dr
 | bounded-reading | placebo skipped because point-treatment runs it; no negative-control outcome in these data | moved: refutation-reading |
 | bounded Details | 400 refits pass, bias -0.03615 in (-0.1341, 0.06185) | moved: refutation Details |
 | evalue-reading | E-value 3.09 / 2.94, continuous conversion 1.844 | dropped: point-treatment shows the continuous E-value on the same law |
+| surface-heading | declaring the team column does not remove confounding by team practice | moved: one sentence in team-clusters-heading |
 | surface-reading | team-level latent moves estimate at most 0.02645 < 1 team SE; induced association <= 0.0142; grid says little about confounding | dropped: the reading itself says the grid says little; RV is the page's answer |
 
 ## collaborative-tmle
 
 | cell | claim | fate |
 | --- | --- | --- |
+| evalue-intro | E-value definition | dropped with the E-value; point-treatment defines it |
 | evalue-reading | standard TMLE RR 1.397, E-value 2.14 (1.74); collaborative close | dropped: point-treatment and population-impact show the E-value; the bound and surface remain the page's sensitivity |
 | evalue-reading | collaborative fit's E-value limit carries no calibration | dropped with the E-value |
 | stress (kept) | diagonal flips barely move either estimate | kept |
