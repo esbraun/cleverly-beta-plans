@@ -11,7 +11,7 @@ the cited source, not on the probe alone.
 
 | id | reviewer severity | verdict | triage severity | fix group | fixed by |
 | --- | --- | --- | --- | --- | --- |
-| CDR-001 | S1 | confirmed, and wider than reported (the tilted point estimate is an untargeted plug-in too) | S1 | A | open |
+| CDR-001 | S1 | confirmed, and wider than reported (the tilted point estimate is an untargeted plug-in too) | S1 | A | A1 cleverly-tmle #603 (merged 2026-11-10: off-MAR intervals withheld, false claim removed); A2 (targeted tilt + study) open |
 | CDR-002 | S2 | confirmed | S3 | C | open |
 | CDR-003 | S2 | confirmed | S2 | D | cleverly-tmle #602 (merged 2026-11-10) |
 | CDR-004 | S2 | confirmed | S3 | C | open |
