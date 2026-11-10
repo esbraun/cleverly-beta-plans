@@ -698,11 +698,11 @@ $-E_0\left[\frac{e_{A,0}}{q_0}A\sum_{t=1}^\tau\frac{S_0(\tau)}{S_0(t)}\frac{S_0(
 which it reaches only through "Similar arguments can be used to show". $D_{k,0}$ and $B_{k,0}$
 condition on $C_h(k,W) = S_1(\tau,W)/S_1(k,W)$ (see 6a.3).
 
-**(4) $R_t$ and $g_R$, verbatim (Sec 2):** "$R_t = \mathbb{1}\{\tilde T = t, \Delta=0\}$ and
-$L_t= \mathbb{1}\{\tilde T = t, \Delta=1\}$ ... consists of all 0's until the first time that either the
+**(4) $R_t$ and $g_R$, verbatim (Sec 2):** "$R_t = \one\{\tilde T = t, \Delta=0\}$ and
+$L_t= \one\{\tilde T = t, \Delta=1\}$ ... consists of all 0's until the first time that either the
 event is observed or censoring occurs. In the former case $L_t=1$; otherwise $R_t=1$." So
 **$R_t = 1$ means censored at t**. "$g_{R,0}(t,w)=P_0(R_t=1\mid J_t=1, A=1, W=w)$" is the
-**censoring hazard**, with $J_t=\mathbb{1}\{\bar R_{t-1}=0, \bar L_t=0\}$, $J_0 = 1$, and
+**censoring hazard**, with $J_t=\one\{\bar R_{t-1}=0, \bar L_t=0\}$, $J_0 = 1$, and
 $G_0(t,w)=\prod_{m=0}^{t-1}\{1-g_{R,0}(m,w)\}$ (the probability of staying uncensored through t − 1).
 
 **Where the signs go wrong in the proof.** The paper's telescoping lemma is stated correctly:
