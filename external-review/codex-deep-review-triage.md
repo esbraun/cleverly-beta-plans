@@ -13,7 +13,7 @@ the cited source, not on the probe alone.
 | --- | --- | --- | --- | --- | --- |
 | CDR-001 | S1 | confirmed, and wider than reported (the tilted point estimate is an untargeted plug-in too) | S1 | A | open |
 | CDR-002 | S2 | confirmed | S3 | C | open |
-| CDR-003 | S2 | confirmed | S2 | D | open |
+| CDR-003 | S2 | confirmed | S2 | D | cleverly-tmle #602 (merged 2026-11-10) |
 | CDR-004 | S2 | confirmed | S3 | C | open |
 | CDR-005 | S2 | confirmed | S2 | B | open |
 | CDR-006 | S3 | confirmed | S3 | C | open |
@@ -77,6 +77,14 @@ walk converges from that wrong start to cause risks 0.32 and 0.68 where both tru
 single-cause full cell is unaffected (one cause takes the whole event whatever its logit), which
 is why `tests/unit/test_hazard_full_cells.py` passes. Whether any registered competing-risk study
 draw contains a multi-cause full cell is not yet known; the fix group measures it.
+
+Fixed by cleverly-tmle #602 (merged 2026-11-10). Full cells and units with no event mass left
+take the largest cause at the upper clip (`softmax_logits`); the `_newton` fallback reads full
+cells over the causes; the upper clip shifts all of a unit's cause logits by one constant
+(`clip_logits`, agreed with the planning thread as an addition to plan step D1). One cause is
+unchanged bit for bit. A sampled shadow comparison of every hazard-model registered study (old
+and new state on every `from_hazards`, `moved` and `_newton` call) found no changed hazard, so no
+study was regenerated; the counts are in the PR body.
 
 ### CDR-004: `DoseResponseResult.estimate` matches by default `np.isclose`
 
