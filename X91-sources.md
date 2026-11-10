@@ -671,6 +671,83 @@ the true one is asserted **exactly zero by iterated expectation**, without the p
 data-adaptive g or h on the inconsistent-index side; the audit's verdict that the linear-remainder
 pattern applies to Theorem 1 stands, with the specific step now located.
 
+#### 6a.4 Signs and indices in eq (9), checked against the proof (2026-11-10)
+
+This section answers four questions from the survival thread. Its exact finite-law check of the
+drift identity holds to second order only after three changes: flip the sign of $D_R$, flip the
+sign of the $e_R$ sum inside $H_L$, and use the k = 0 index for the products in the $e_A$ term.
+I transcribed the definitions from the LaTeX source of arXiv:1709.00401v3 and checked them against
+the PDF text, which prints the same signs and subscripts. I then traced each one through the
+paper's own proof (Supplementary Material, "Theorem 1"). **Verdict: all three are defects in the
+source, not transcription slips.** The paper prints the forms the thread had before its changes,
+and the proof shows where each one comes from. **[derivation]** marks this session's reasoning.
+
+**(1) $D_R$, verbatim (Theorem 1):**
+$D_{R,\hat g}(o) = -\sum_{k=0}^{\tau-1}a\,j_k H_R(k,w)\{r_k - \hat g_R(k,w)\}$, with a **minus**. The
+other two scores carry a minus as well:
+$D_{A,\hat g}(o) = -H_A(w)\{a-\hat g_A(w)\}$ and
+$D_{L,\hat h}(o) = -\sum_{t=1}^\tau a\,i_tH_L(t,w)\{l_t-\hat h(t,w)\}$.
+
+**(2) $H_L$, verbatim (eq (9)):**
+$$H_L(t,w)=\frac{S_0(\tau,w)}{S_0(t,w)}\left\{\sum_{k=0}^{t-1}\frac{S_0(t-1,w)}{S_0(k,w)}\frac{B_{k,0}(k,w)}{B_{k,0}(t-1,w)}\frac{D_{k,0}(k,w)}{D_{k,0}(t,w)}e_{R,0}(k,w) + \frac{e_{A,0}(w)}{q_0(w)D_{t,0}(t,w)}\frac{S_0(t-1,w)}{B_{t,0}(t-1,w)}\right\}.$$
+The $e_R$ sum and the $e_A$ term carry the **same sign (+)**.
+
+**(3) Subscripts in the $e_A$ term:** $D_{t,0}(t,w)$ and $B_{t,0}(t-1,w)$, so the first subscript is
+**t**, the same as the argument. The proof repeats this: "(betaA) equals
+$-E_0\left[\frac{e_{A,0}}{q_0}A\sum_{t=1}^\tau\frac{S_0(\tau)}{S_0(t)}\frac{S_0(t-1)}{B_{t,0}(t-1)}\frac{I_t}{D_{t,0}(t)}\{L_t-\hat h(t)\}\right]$",
+which it reaches only through "Similar arguments can be used to show". $D_{k,0}$ and $B_{k,0}$
+condition on $C_h(k,W) = S_1(\tau,W)/S_1(k,W)$ (see 6a.3).
+
+**(4) $R_t$ and $g_R$, verbatim (Sec 2):** "$R_t = \one\{\tilde T = t, \Delta=0\}$ and
+$L_t= \one\{\tilde T = t, \Delta=1\}$ ... consists of all 0's until the first time that either the
+event is observed or censoring occurs. In the former case $L_t=1$; otherwise $R_t=1$." So
+**$R_t = 1$ means censored at t**. "$g_{R,0}(t,w)=P_0(R_t=1\mid J_t=1, A=1, W=w)$" is the
+**censoring hazard**, with $J_t=\one\{\bar R_{t-1}=0, \bar L_t=0\}$, $J_0 = 1$, and
+$G_0(t,w)=\prod_{m=0}^{t-1}\{1-g_{R,0}(m,w)\}$ (the probability of staying uncensored through t − 1).
+
+**Where the signs go wrong in the proof.** The paper's telescoping lemma is stated correctly:
+$\prod_{t=1}^{m}(1-a_t) - \prod_{t=1}^{m}(1-b_t) = \sum_{t}\prod_{k<t}(1-a_k)(b_t-a_t)\prod_{k>t}(1-b_k)$.
+Applied to $G_0 - \hat G$ with $a = g_{R,0}$ and $b = \hat g_R$, it gives
+$G_0(t) - \hat G(t) = \sum_{k=0}^{t-1}G_0(k)\{\hat g_R(k) - g_{R,0}(k)\}\hat G(t)/\hat G(k+1)$.
+- **$D_R$.** The proof's step for term (eq:term1) writes this sum with
+  $\{g_{R,0}(k) - \hat g_R(k)\}$, the opposite sign ("where the first equality follows from Lemma
+  telescope"). **[derivation]** Check at t = 1: $G_0(1) - \hat G(1) = \hat g_R(0) - g_{R,0}(0)$, while
+  the proof's form gives $g_{R,0}(0) - \hat g_R(0)$. Every later step carries the error, so the
+  printed $D_R$ has the wrong sign. The correct score is
+  $D_{R,\hat g} = +\sum_k a\,j_k H_R(k)\{r_k - \hat g_R(k)\}$. The term (eq:term2) behind $D_A$ does
+  not use the lemma, and its sign checks.
+- **$e_R$ in $H_L$.** The proof opens (betaR) with
+  $\frac{g_{A,0}}{g_{A,1}}\sum_{k=0}^{t-1}\{g_{R,0}(k) - g_{R,1}(k)\}\frac{G_0(k)}{G_1(k+1)}$ for
+  $\frac{g_{A,0}}{g_{A,1}}\{G_0(t)-G_1(t)\}/G_1(t)$, which is the same slip. **[derivation]** The
+  correct expansion is $-\sum_k\{g_{R,0}(k) - g_{R,1}(k)\}G_0(k)/G_1(k+1)$. The term (betaA),
+  $(g_{A,0}-g_{A,1})/g_{A,1}$, is correct. So the $e_R$ sum and the $e_A$ term should carry
+  **opposite** signs. The proof has a second sign slip further down, but it cancels: after the
+  correct telescope step $S_0(\tau) - \hat S(\tau) - \frac{\hat S(\tau)}{\hat S(k)}\{S_0(k)-\hat S(k)\}$
+  the proof writes $S_0(k)\{\hat S(\tau)/\hat S(k) - S_0(\tau)/S_0(k)\}$ where
+  $S_0(k)\{S_0(\tau)/S_0(k) - \hat S(\tau)/\hat S(k)\}$ is correct. It then turns this back into a sum
+  over t with the same reversed identity, so the two slips cancel. The only error left in (betaR)
+  is the $G$ one.
+- **The $e_A$ index.** **[derivation]** The W-function multiplying $(g_{A,0}-g_{A,1})/g_{A,1}$ in
+  (betaA) telescopes to $S_0(\tau) - \hat S(\tau)$. Its limiting index is
+  $S_1(\tau,W) = C_h(0,W)$, because $S(0) = 1$. That is the index of $q_0$, which is conditioned on
+  $S_1(\tau, W)$. The at-risk probability $P_0(I_t = 1\mid A=1, \text{index})$ that replaces $I_t$
+  must therefore condition on the same index. That makes it $D_{0,0}(t)B_{0,0}(t-1)$, not
+  $D_{t,0}(t)B_{t,0}(t-1)$, whose $C_h(t,W) = S_1(\tau)/S_1(t)$ is the index of the $e_R(t)$ terms,
+  not of $e_A$. This agrees with the thread's k = 0 fix.
+
+**Two more things seen while checking (not asked):**
+- $e_{A,0}$ is defined conditional on $M(W) = \sum_{t=1}^\tau S_1(t,W)$ (eq (7)), while $q_0$
+  conditions on $S_1(\tau,W)$. **[derivation]** $M(W)$ is the restricted-mean index; for
+  $\theta_0 = P_0(T_1>\tau)$ the argument above gives $S_1(\tau,W)$ for $e_A$ too. $M(W)$ looks
+  carried over from the restricted-mean version of the method. Worth checking with the finite-law
+  check: conditioning $e_A$ on $M$ instead of $S_1(\tau)$ can leave a first-order remainder, since $M$
+  does not in general determine $S_1(\tau)$.
+- The proof's last display for $D_L$ has $\frac{D_{k,0}(k)}{S_{k,0}(t)}$ where eq (9) has
+  $\frac{D_{k,0}(k)}{D_{k,0}(t)}$. This is a typo in the proof; eq (9) is the intended form.
+
+Item 8 and 6a.2 are unaffected: the pairing of the scores with the consistency cases does not
+depend on these signs.
+
 ### 6b. Adaptive propensity truncation
 
 Nothing extends Ju, Schwab and van der Laan (2019) to censored survival. Gruber et al. (2022, AJE
