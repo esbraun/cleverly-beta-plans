@@ -611,3 +611,64 @@ Code `3b29c757` on `claude/project-thread-if3miw` of `cleverly-tmle` (item 1 of
 - **Studies.** Result-determining for every CV-form row: the trial and selective studies need a
   rerun (already pending from the stratified-folds change). The trial notebook's printed numbers
   do not move.
+
+## S6 red-cell diagnosis 2: s6_cv bias leg (2026-11-10)
+
+Run: branch `claude/x90-selective-red-run-2` @ 8f2a91a5 (code 11e46810, declared at c6f9e51c),
+R = 2,400, n = 3,200. s6_cv bias 0.0290 (99% 0.0215 to 0.0364, margin 0.0355), standardized
+0.204; coverage 0.937 and SE ratio 0.953 pass. s6_pooled passes (bias 0.0129, 0.103 sd).
+
+**Reading: no defect; a finite-sample term of the CV form. Route: publish red under
+`reporting` with an owner row, declared before any repeat run.**
+
+Artifacts.
+- (i) Projection gap is small: mean projection truth 1.50352 (gap +0.0035, 0.025 sd) for s6_cv,
+  1.50327 for s6_pooled; projection coverage 0.939 [0.925, 0.951]. Against the projection the CV
+  bias is still 0.025 (0.18 sd).
+- (iv) Run 1 (bd99bbd4, unstratified folds) vs run 2 on the same draws: s6_cv per-replicate
+  correlation 0.76, mean shift +0.0032 (se 0.0020); s6_pooled shift +0.00003. The bias was
+  there in run 1 (0.0257) and passed only because its interval stopped at 0.0331 < 0.0352.
+- s6_cv and s6_pooled use different draws; CV minus pooled 0.0161 (se 0.0038).
+
+Proxy: replicates 0 to 99 of s6_cv refitted with the study's seeds (Linux, 1 core each;
+estimates match the committed ones to 5.3e-4), with the pooled form fitted on the same draws and
+folds (outer nuisances cached, so identical), and `_target_cv` inputs captured so the targeting
+replays offline. Committed bias of this sample is 0.0457 (the high-bias draws noted before), so
+read the paired columns. Scripts `/tmp/claude-0/x90-red2/{proxy,analyze,trial_proxy}.py`
+(scratch, deleted).
+
+| CV step direction | bias | minus current | minus pooled | sd | mean SE | SE ratio | cover |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T_v (current, decision 17) | +0.0457 | 0 | +0.0196 (0.0084) | 0.139 | 0.1375 | 0.99 | 0.91 |
+| every row (the variance's d) | +0.0401 | -0.0056 (0.0046) | +0.0140 (0.0046) | 0.115 | 0.139 | 1.21 | 0.94 |
+| V_v, empirical I | -0.0023 | -0.0480 (0.0128) | -0.0283 (0.0093) | 0.136 | 0.140 | 1.03 | 0.93 |
+| V_v, model I (App C's P*_{n,v}) | +0.0531 | +0.0074 (0.0066) | +0.0270 (0.0057) | 0.123 | 0.139 | 1.13 | 0.94 |
+| pooled form, same draws | +0.0261 | | | 0.112 | 0.120 | 1.07 | 0.96 |
+
+- (iii) The T_v step does leave the validation score unsolved: along the every-row direction
+  P_n D_bias = -0.089 SE on average (sd 0.36 SE), along the V_v empirical direction -0.40 SE
+  (se 0.09). rho_S = 0.89 (validation), 0.86 at P0. The every-row residual explains CV minus
+  pooled per draw (r = -0.93) and solving it moves the estimate by -0.77 x the residual
+  (r = 0.99). But it is mostly spread, not mean: solving it along a consistent direction
+  removes 17% of the sd and only 0.006 of the bias, and App C's literal P*_{n,v} direction
+  (model-based information on V_v) raises the bias.
+- The V_v empirical direction is exactly the validation-fold relaxed refit for the target
+  functional (m_V'(beta* - beta_0) = m_V' I_V^{-1} S_V(beta_0) identically), App C's option 5. Its
+  bias reduction is an O(K/n_v) term of the opposite sign (K = 36.8 bias columns, n_v = 640): it
+  sits 0.028 below the pooled form, whose beta remainder is also exactly zero. It is unstable
+  where the columns are nearly collinear: trial study e1, 200 draws, sd 0.0699 -> 0.0793, SE
+  ratio 0.97 -> 0.86, coverage 0.95 -> 0.89. Adopting it would pick a first-order-equivalent
+  variant by its finite-sample offset on the gated law.
+- (ii) T_v refit bias is close to the pooled refit's: -m0_S'(beta_S,refit - beta_S,0) = -0.026
+  (cv, fold mean) vs -0.022 (pooled); effect parts +0.012 both. Pair-excluded nuisances do not
+  make the selection-fold refit materially worse; the CV form's extra bias enters through the
+  targeting's K/n_v terms, not a first-order term.
+- Trial study, 200 draws per CV cell (a0, a1b, a3_pi, h2_trial, e1): every-row step changes
+  the estimate by <= 0.0014 and the sd by <= 1%; nothing there moves.
+
+Owner-row text proposal (not yet in the roadmap): `X90-cv-finite-sample` holds the s6_cv bias
+row: the CV form's targeting with ~37 selected bias columns on n/V = 640 validation rows carries
+an O(K/n_v) bias of about 0.2 sd (0.13 sd above the pooled form on the same draws); no defect;
+standing record of a reading. Follow-up worth an ask (not a fix of this cell): the every-row step
+direction removes 17% of the CV form's sd on S6 but then the SE overstates (ratio 1.21), so it
+needs its own variance reading before adoption.
