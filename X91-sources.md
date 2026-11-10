@@ -740,8 +740,8 @@ $G_0(t) - \hat G(t) = \sum_{k=0}^{t-1}G_0(k)\{\hat g_R(k) - g_{R,0}(k)\}\hat G(t
   conditions on $S_1(\tau,W)$. **[derivation]** $M(W)$ is the restricted-mean index; for
   $\theta_0 = P_0(T_1>\tau)$ the argument above gives $S_1(\tau,W)$ for $e_A$ too. $M(W)$ looks
   carried over from the restricted-mean version of the method. Worth checking with the finite-law
-  check: conditioning $e_A$ on $M$ instead of $S_1(\tau)$ leaves a first-order remainder unless $M$
-  determines $S_1(\tau)$.
+  check: conditioning $e_A$ on $M$ instead of $S_1(\tau)$ can leave a first-order remainder, since $M$
+  does not in general determine $S_1(\tau)$.
 - The proof's last display for $D_L$ has $\frac{D_{k,0}(k)}{S_{k,0}(t)}$ where eq (9) has
   $\frac{D_{k,0}(k)}{D_{k,0}(t)}$. This is a typo in the proof; eq (9) is the intended form.
 
