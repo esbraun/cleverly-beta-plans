@@ -1,0 +1,4 @@
+slope=0.0 n=2000: beta0=[ 0.2 -0.  -0. ] slope SDs=[1.686 1.685] lambda=0.00 power(df=2)=0.050
+slope=0.0 n=4000: beta0=[ 0.2 -0.  -0. ] slope SDs=[1.686 1.685] lambda=0.00 power(df=2)=0.050
+slope=0.1 n=2000: beta0=[0.2 0.1 0. ] slope SDs=[1.676 1.68 ] lambda=7.12 power(df=2)=0.664 P(pass shipped power rule, R=1000)=0.000
+slope=0.1 n=4000: beta0=[0.2 0.1 0. ] slope SDs=[1.676 1.68 ] lambda=14.25 power(df=2)=0.932 P(pass shipped power rule, R=1000)=1.000

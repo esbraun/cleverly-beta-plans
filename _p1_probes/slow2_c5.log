@@ -1,0 +1,11 @@
+c=5.0 n=1000 offset=0.500: EP bias/SE=[0.1305 0.0541 0.1075] T-learner bias/SE=[-0.231  1.737 -0.177] unit-weight bias/SE=[-0.156 -0.126 -0.068]
+c=5.0 n=4000 offset=0.315: EP bias/SE=[0.1126 0.0459 0.089 ] T-learner bias/SE=[-0.258  2.294 -0.201] unit-weight bias/SE=[-0.21  -0.173 -0.097]
+c=5.0 n=16000 offset=0.198: EP bias/SE=[0.0942 0.0382 0.0726] T-learner bias/SE=[-0.296  2.975 -0.232] unit-weight bias/SE=[-0.277 -0.231 -0.132]
+EP W1-slope predicted log|bias| slope: -0.626
+T W1-slope predicted log|bias| slope: -0.306
+UW W1-slope predicted log|bias| slope: -0.280
+P(EP passes rate gate, 99% upper end of bias slope < -0.45, R=2400 per rung): 0.030
+P(T-learner control fails the gate, R=2400 per rung): 1.000
+EP n=1000 bias/SD=0.0541 coverage=0.9497
+EP n=4000 bias/SD=0.0459 coverage=0.9498
+EP n=16000 bias/SD=0.0382 coverage=0.9498
