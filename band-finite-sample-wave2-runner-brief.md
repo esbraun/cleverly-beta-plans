@@ -127,7 +127,8 @@ nohup python "tests/canonical/$D/regenerate.py" --jobs "$JOBS" \
 echo $! > "$W/pid"
 ```
 
-Wait as in step 3. A restart resumes with the same command and `--cache`. Check: exit 0, and
+Wait as in step 3. A restart resumes with the same command and `--cache`. Write the driver's exit
+code to `$W/complete/$S/exit.json` as `{"command": ..., "returncode": N}`. Check: exit 0, and
 `$W/complete/$S/manifest.json`, `properties.csv` and `property-replicates.parquet` exist. Any
 traceback or refused gate: stop, keep everything, report the last 60 lines. Do not open
 `properties.csv` or read coverages. Push to `band-wave2/complete-$S`:
