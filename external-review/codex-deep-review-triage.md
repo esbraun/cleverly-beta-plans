@@ -19,6 +19,8 @@ the cited source, not on the probe alone.
 | CDR-006 | S3 | confirmed | S3 | C | cleverly-tmle #605 |
 | CDR-007 | S3 | confirmed | S3 | C | cleverly-tmle #605 |
 | Q1 | question | not a defect; the docstring is false and the independence should be tested | S4 | C | cleverly-tmle #605 |
+| CDR-008 | S4 | confirmed by reading `transform_estimate` on main 3fa0ff10: its `make_estimate` call omits `support=`, so the transformed estimate reads unclassified (added 2026-11-11; it came with the recheck and missed this table) | S4 | Fix-1 (PRIORITIES.md) | open |
+| Q2 | question | a wording fault, not a defect: `how-to-read.md` states the replication monotonicity without its fixed-summary condition (added 2026-11-11) | S4 | Fix-1 (PRIORITIES.md) | open |
 
 No finding was rejected.
 
