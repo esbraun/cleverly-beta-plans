@@ -177,3 +177,9 @@ Further fixed before the output exists (18:45Z):
 - The complete rerun runs on the uv-locked stack; the decision records its differences from the
   baseline's recorded stack and checks nothing about them.
 - Blocked, the whole complete rerun, non-band changes included, stays in the sidecar.
+
+Disclosure (20:23Z): the local runner saw the `covered_share` field of the
+`longitudinal-repeated-sdr` smoke report (20 keys per cell on the salted smoke stream, never the
+declared seeds). The smoke report carries that field for every study; no one deciding the wave has
+read it. The rule, the cells and the run commit were fixed before any run, the decision is computed
+by `--decide` alone, and smoke draws enter no reading, so this changes nothing.
