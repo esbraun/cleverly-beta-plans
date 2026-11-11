@@ -11,7 +11,7 @@ the cited source, not on the probe alone.
 
 | id | reviewer severity | verdict | triage severity | fix group | fixed by |
 | --- | --- | --- | --- | --- | --- |
-| CDR-001 | S1 | confirmed, and wider than reported (the tilted point estimate is an untargeted plug-in too) | S1 | A | A1 cleverly-tmle #603 (merged 2026-11-10: off-MAR intervals withheld, false claim removed); A2 (targeted tilt + study) open |
+| CDR-001 | S1 | confirmed, and wider than reported (the tilted point estimate is an untargeted plug-in too) | S1 | A | A1 cleverly-tmle #603 (merged 2026-11-10: off-MAR intervals withheld, false claim removed); A2 cleverly-tmle #610 (merged 2026-11-11: targeted tilt TMLE with its own influence curve, intervals licensed by the registered study missingness-tilt-inference; other configurations read descriptive) |
 | CDR-002 | S2 | confirmed | S3 | C | cleverly-tmle #605 |
 | CDR-003 | S2 | confirmed | S2 | D | cleverly-tmle #602 (merged 2026-11-10) |
 | CDR-004 | S2 | confirmed | S3 | C | cleverly-tmle #605 |
@@ -19,6 +19,8 @@ the cited source, not on the probe alone.
 | CDR-006 | S3 | confirmed | S3 | C | cleverly-tmle #605 |
 | CDR-007 | S3 | confirmed | S3 | C | cleverly-tmle #605 |
 | Q1 | question | not a defect; the docstring is false and the independence should be tested | S4 | C | cleverly-tmle #605 |
+| CDR-008 | S4 | confirmed by reading `transform_estimate` on main 3fa0ff10: its `make_estimate` call omits `support=`, so the transformed estimate reads unclassified (added 2026-11-11; it came with the recheck and missed this table) | S4 | Fix-1 (PRIORITIES.md) | open |
+| Q2 | question | a wording fault, not a defect: `how-to-read.md` states the replication monotonicity without its fixed-summary condition (added 2026-11-11) | S4 | Fix-1 (PRIORITIES.md) | open |
 
 No finding was rejected.
 
