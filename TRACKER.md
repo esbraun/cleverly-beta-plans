@@ -93,6 +93,7 @@ older references still resolve.
 | 50 | Fix-6 DR-TMLE one-correct bias on the pooled construction | queued; planning call first | none | decide whether the cells should measure the shipped default |
 | 51 | Fix-7 study-design faults | waiting on each study's next regeneration; no standalone run | none | fold into the next regeneration of each study |
 | 52 | Fix-8 X76 parts (a) to (g), studies of shipped options | queued | none | plan |
+| 53 | X97 CATE model comparison and selection by efficient risk (from the causaltune review): (B) paired risk difference of external scores, `assess_score(compare=)`; (C) cross-validated selection of the CATE learner by the one-step / EP risk | claimed (Eric chose option C 2026-11-11; C proceeds only if the source read finds a theorem, Eric 23:08Z) | cloud thread "Evaluate causaltune metrics for adoption" | local source read `rows/X97/research-brief.md`; plan part B meanwhile |
 
 ## Study queue
 
@@ -107,7 +108,7 @@ A finished item leaves this table in the PR that registers its result.
 
 ## IDs
 
-Next free: **X97**, **F41**, **Fix-9**, queue **56**, row order **53**. Take the next one and bump
+Next free: **X98**, **F41**, **Fix-9**, queue **56**, row order **54**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -119,3 +120,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-11 01:40: Fixes first (Eric 01:04Z): fix tier ahead of the 2026-11-05 order; Fix-1 to Fix-8 (rows 45 to 52); X54 (d, f, g) and X76 moved up from tier 3.
 - 2026-11-11 12:36: X91 part F merged as cleverly-tmle #618 (main f22208d8).
 - 2026-11-11: plans repo reorganized (thread "Reorganize plans repo and roadmap"): `README.md` and `guide/` replace HANDOFF, AGENT-BRIEF, STEP-PROMPTS and PRIORITIES; finished rows moved to `archive/`.
+- 2026-11-11 23:2x: X97 reserved (cloud guuuq5, Eric chose option C of the causaltune review, doc https://claude.ai/artifact/NWyBgTudfHpXfwNeUzVAhU). Source read briefed for the local research thread; part C waits on it. Next free X98, F41.
