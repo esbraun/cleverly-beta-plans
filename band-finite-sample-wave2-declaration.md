@@ -87,7 +87,8 @@ cell. It is never a failed replicate.
 | a red cell stays red (unblocked) | it keeps its owner with a rebuilt reading; it does not block |
 | either red-cell case, blocked | the committed cell and its ledger entries stay as they are; the sidecar records the new reading |
 
-**Blocking clause.** OWNER DECISION PENDING: either *strict* (any such cell blocks) or *paired*
+**Blocking clause: paired** (the owner chose it on 2026-11-11 at 16:00Z, over *strict*, under
+which any such cell blocks). *Paired*
 (such a cell blocks only when the exact one-sided McNemar test on its discordant pairs, b covered
 before only and c covered now only, gives p <= 0.01 in the direction of the breach: covers less for a
 lower limit below 0.92, covers more for an upper limit above 0.98, and the side it lost for a

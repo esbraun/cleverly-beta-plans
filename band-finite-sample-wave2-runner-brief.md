@@ -9,7 +9,7 @@ Declaration: plans repo `band-finite-sample-wave2-declaration.md` (branch
 
 ```bash
 RUN_BRANCH=claude/project-thread-obrtl5        # esbraun/cleverly-tmle
-RUN_COMMIT=<full sha, given in the message that starts you>
+RUN_COMMIT=91a56e7bfa463e4bfa56bbbadc081406cef9584b   # decision_rule "paired"
 SHARE=<A|B|C|L>
 STUDIES="<the slugs of your share, from the table below>"
 RESULTS_BRANCH=band-wave2/$SHARE               # or your session's designated branch, if it must be
