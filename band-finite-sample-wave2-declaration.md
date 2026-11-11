@@ -17,10 +17,9 @@ p-values, `CurveBand`/`effect_curve` (Rademacher, 1,000 draws) and `bootstrap_ba
 ## Scope (the audit)
 
 `tests/canonical/band-rerun-plan.json`, built from the code and validated against the tree by
-`tests/unit/test_band_rerun.py`: **32 studies, 79 positive band cells, 339,800 band fits**, and 81
-moved cells in all (the positive cells plus the negative controls
-`binary_population__shipped_curve_band_control` and `three_arm__shipped_curve_band_control` of
-the stacked studies). Each entry lists the property keys whose cells include a band cell, the moved
+`tests/unit/test_band_rerun.py`: **32 studies, 339,800 band fits, 81 moved cells**: 78 positive band cells,
+the negative controls `binary_population__shipped_curve_band_control` and
+`three_arm__shipped_curve_band_control` of the stacked studies, and the diagnostic `k5__ic_band`. Each entry lists the property keys whose cells include a band cell, the moved
 cells with their roles, R, n, the committed `passed` value of each cell, the reference, and the
 baseline hashes. The plan estimated 80 cells, 33 studies and about 383,000 fits before the code
 audit; the audit's counts replace them.
@@ -65,9 +64,14 @@ reported, nothing is installed, and the owner schedules a complete rerun. A 5-ke
 studies replayed within 4.7e-15, and `canonical-ltmle` ran end to end in scratch (7,200 non-band
 rows, largest difference 1.3e-14; summary rows outside the band cell within 1.1e-16).
 
-**Failures.** A key that fails is classified from its traceback. A failure inside the band (the
-band build, the refusal path, the joint-coverage rows) counts as not covered for that cell and is a
-Wave 2 reading. A failure outside the band is a replay miss. A key the baseline lost must fail again.
+**Failures.** A key that fails is classified from its traceback against an allowlist of band entry
+points at or below the raise site (the band build, the multiplier, the refusal path, the joint
+coverage rows). A failure inside the band counts as not covered for that cell and enters its
+interval test; it does not block on its own. A failure outside the band is a replay miss. A key the
+baseline lost must fail again.
+
+**Replay miss.** The wave waits. The study with the miss takes a complete rerun as a normal
+regeneration; its band cells are then read under this declaration's rule with the rest of the wave.
 
 **Refused bands.** A logit band refused because a bounded estimate sits on or outside its range
 counts as not covered (sentinel row, as in PR 1). The record carries the refused count and share per
@@ -85,8 +89,11 @@ cell. It is never a failed replicate.
 
 **Blocking clause.** OWNER DECISION PENDING: either *strict* (any such cell blocks) or *paired*
 (such a cell blocks only when the exact one-sided McNemar test on its discordant pairs, b covered
-before only and c covered now only, gives p <= 0.01 that the new band covers less, or for a control
-more; otherwise the cell turns red with an owner row and the flip proceeds). The tool implements
+before only and c covered now only, gives p <= 0.01 in the direction of the breach: covers less for a
+lower limit below 0.92, covers more for an upper limit above 0.98, and the side it lost for a
+control; otherwise the cell turns red with an owner row and the flip proceeds). The chosen clause is
+written into `band-rerun-plan.json` (`decision_rule`) before any wave fit; the tool refuses a wave
+fit or a decision while it is unset. The tool implements
 both (`--decide --rule strict|paired`) and records b, c and both p-values for every moved cell
 under either rule.
 
