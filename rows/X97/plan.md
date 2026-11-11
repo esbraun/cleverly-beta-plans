@@ -620,10 +620,13 @@ together.
 7. **Roadmap priority of X97.** Recommendation: tier 1b after X92, because it extends the same
    external-score tools; Eric decides.
 
-## 9. Part C (placeholder)
+## 9. Part C: dropped
 
 Part C, cross-validated selection of the CATE final-stage learner by the one-step (DR) or EP risk,
-is planned after `rows/X97/sources.md` lands from the local source read
-(`rows/X97/research-brief.md`). It proceeds only if that reading finds an oracle inequality that
-covers a nuisance-dependent loss (Eric, 2026-11-11 23:08Z), and it may be dropped. Nothing in B
-depends on it.
+is dropped (Eric, 2026-11-11 23:48Z, after the source read in `rows/X97/sources.md`). The only
+theorem with an estimated nuisance in the loss is van der Laan and Dudoit (2003), UC Berkeley
+Div. Biostat. WP 130, Theorems 1 and 2: unpublished, not worked out for the CATE pseudo-outcome
+loss, benchmarked against the oracle at training size, and with no interval. Nothing covers the EP
+risk. In Mahajan et al. (ICLR 2024) the best DR or TMLE selector is still about 56% above the best
+candidate's PEHE on ACIC 2016. X97 ships part B alone. The multi-score refusal text in section 1
+names no follow-up row.
