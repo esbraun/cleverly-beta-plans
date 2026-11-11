@@ -26,10 +26,10 @@ Rev 2 applies the rule the way X39 applies it, and applies it to the whole study
 1. **The n = 2,000 fit sets stay**, on their committed labels and seeds, with their verdicts
    computed exactly as now. Their bias clause and reported-error screen are gated claims; their
    coverage clause becomes a reporting clause because n < 2 $n_\kappa$.
-2. **Two gated coverage cells join**: `both_correct__n_4800` and `P_C__n_4800`, 1,500
+2. **Two gated coverage cells join**: `both_correct__n_4800` and `P_C__n_4800`, 1,600
    replications each, on the unchanged law.
 3. **One gated calibration cell joins** under the same rule study-wide:
-   `weighted_calibration/selection_weighted_n2400__correctly_specified`, 6,000 replications, with
+   `weighted_calibration/selection_weighted_n2400__correctly_specified`, 5,600 replications, with
    its two derived controls. The weighted cell at n = 2,000 sits at 0.86 of twice its tail size
    ($n_\kappa$ = 1,159). Every other computable Wald cell of the study already meets the rule.
 4. **Published end state of `both_correct__n_2000`: it stays red.** The rerun redraws its
@@ -44,7 +44,7 @@ Rev 2 applies the rule the way X39 applies it, and applies it to the whole study
    "the red row" to be fixed; he must be told plainly that it will still read red (open
    question 1).
 
-The three new gated cells pass together with probability **0.967** at the declared budgets
+The three new gated cells pass together with probability **0.956** at the declared budgets
 (section 4.3). The study goes from 56 to 61 verdicted cells. If every new cell passes it publishes
 59/61, with `both_correct__n_2000` (reporting, below the tail size) and the band
 (`band-finite-sample`) red.
@@ -202,46 +202,60 @@ n = 2,000 (`DESIGN_PROBE` before it: 0.933 and 0.964 on 1,500 draws).
 
 ### 4.3 Pass probabilities and replicates
 
+**The rule (design review, MAJOR 1).** Each new count is the smallest multiple of 400 at which
+the three new gated cells pass together with probability at least 0.95, and one step of 400 less
+on either count, with the other held, falls short. This is the sizing rule of the sibling design
+tests (`test_categorical_incremental_design.py`, `test_longitudinal_repeated_crossfit_design.py`).
+`tests/unit/test_longitudinal_sdr_design.py` computes every number in this section from the pilot
+counts (`COVERAGE_PILOT`: 1,884 of 2,000, 1,895 of 2,000 and 7,496 of 8,000) and asserts the rule
+(`test_the_new_gated_replications_follow_the_sizing_rule`).
+
 **SDR cells.** The coverage clause passes when the 99% Clopper-Pearson lower bound is at least
 0.90: at least 925 of 1,000, 1,380 of 1,500, or 1,835 of 2,000 covered. Probabilities average the
-binomial pass over a Jeffreys posterior for coverage from the pilot (point value in brackets).
+binomial pass over a Jeffreys posterior for coverage from the pilot.
 
 | R per SDR cell | `both_correct` 4,800 | `P_C` 4,800 |
 | --- | --- | --- |
-| 1,000 | 0.9666 (0.989) | 0.9931 |
-| **1,500** | 0.9953 (1.000) | 0.9995 |
+| 1,200 | 0.9857 | 0.9979 |
+| **1,600** | 0.9967 | 0.9997 |
 | 2,000 | 0.9989 | 0.9999 |
 
-The bias clause needs $|\bar b| / SD \le 0.25 - 2.576/\sqrt R$ (0.183 at R = 1,500); the pilots
+The bias clause needs $|\bar b| / SD \le 0.25 - 2.576/\sqrt R$ (0.186 at R = 1,600); the pilots
 read 0.012 and 0.011, so it passes with probability above 0.9999. The SE screen is (0.1, 10).
 
 **Weighted cell.** The positive passes when the 99% bootstrap interval of its SE ratio lies in
 (0.93, 1.07) and the 99% Clopper-Pearson interval of its coverage lies in (0.92, 0.98) (checked:
 the committed 3,751 of 4,000 gives 0.9273 to 0.9472, as published). Each derived control passes
 when its SE-ratio interval lies wholly below 0.93. The coverage clause binds: at a true coverage of
-0.937 the interval's lower end must clear 0.92, which needs 3,724 of 4,000 (0.931) or 5,574 of
-6,000 (0.929). `passprob2.py` averages the coverage clause over a Jeffreys posterior from the 8,000
-probe draws, and reads the SE clause and both controls by simulating 200 studies of R draws from
-the probe pool through the harness's own `se_ratio_interval`.
+0.937 the interval's lower end must clear 0.92. The design test averages the coverage clause over
+a Jeffreys posterior from the 8,000 probe draws. It reads the SE clause by a normal approximation
+(MINOR 6): the estimate's SD is $r / \sqrt{2(R - 1)}$, and the true ratio is itself normal about
+the probe's 0.985 with the probe's own sampling SD (0.0078), so the pool's ratio is not taken as
+the truth. The controls read the same approximation at 0.70 x 0.985 (shrunken) and
+0.985 / sqrt(1 + 1/1.044^2) (noise), and pass with probability 1.000 at every R below.
 
-| R, weighted 2,400 | coverage clause (Jeffreys) | SE clause, shrunken, noise (simulated) | weighted cell | family-wise, with both SDR cells at R = 1,500 |
-| --- | ---: | --- | ---: | ---: |
-| 4,000 | 0.901 | 0.995, 1.000, 1.000 | 0.896 | 0.891 |
-| **6,000** | 0.972 | 1.000, 1.000, 1.000 | 0.972 | **0.967** |
-| 8,000 | 0.990 | 1.000, 1.000, 1.000 | 0.990 | 0.985 |
+| R, weighted 2,400 | coverage clause (Jeffreys) | SE clause (normal) | weighted cell | family-wise, with both SDR cells at R = 1,600 |
+| --- | ---: | ---: | ---: | ---: |
+| 5,200 | 0.950 | 0.993 | 0.944 | 0.940 |
+| **5,600** | 0.964 | 0.995 | 0.959 | **0.956** |
+| 6,000 | 0.971 | 0.997 | 0.968 | 0.965 |
 
-The simulated SE clause and controls pass in every one of the 200 simulated studies at R = 6,000
-and 8,000 (199 of 200 for the SE clause at 4,000). R = 6,000 is the smallest of these that meets
-the family-wise target.
+With the weighted cell at 5,600 and the SDR cells one step down at 1,200, the family-wise pass is
+0.944. (The design review's Jeffreys figure of 0.961 at (1,600, 5,600) leaves the SE clause out;
+with it the figure is 0.956.)
 
-**Declaration.** R = 1,500 for each new SDR cell and R = 6,000 for the weighted 2,400 cell, fixed
-here from the probes before declaration. The brief's calibration rule (pass probability at least
-0.90 under perfect calibration) is met by any R above 2,400; the larger R is set because the cell
-is not perfectly calibrated in coverage (0.937 against nominal 0.95, inside the band) and the
-family-wise target is 0.95. R = 4,000, the sibling's count, would give 0.891, so it is not copied.
-At a true coverage below the band's floor a larger R lowers the pass probability, so this sizing
-cannot buy a pass. The committed verdicts are inherited (their fit sets redraw the same seeds), so
-the family-wise pass probability over the new gated cells is the product: **0.967**.
+**Declaration.** R = 1,600 for each new SDR cell and R = 5,600 for the weighted 2,400 cell, by the
+rule above. The brief's calibration rule (SE-clause pass probability at least 0.90 under perfect
+calibration) holds with 0.99999 at 5,600, also asserted in the design test
+(`test_the_weighted_se_clause_passes_under_perfect_calibration`). The larger R is set because the
+cell is not perfectly calibrated in coverage (0.937 against nominal 0.95, inside the band) and the
+family-wise target is 0.95. R = 4,000, the sibling's count, would fall well short, so it is not
+copied. At a true coverage of 0.95 each new coverage clause passes with probability above 0.999,
+and at a true coverage below the band's floor a larger R lowers the pass probability, so this
+sizing cannot buy a pass. The committed verdicts are inherited (their fit sets redraw the same
+seeds), so the family-wise pass probability over the new gated cells is the product: **0.956**.
+Rev 2 first declared R = 1,500 and 6,000 (0.967) from a probe grid; the design review found that
+off the project's rule, and the counts above replace them before any run.
 
 ### 4.4 Route (a) for the record
 
@@ -341,8 +355,8 @@ what X39 does:
 
 | family | change | verdicted cells |
 | --- | --- | --- |
-| `sequential_double_robustness` | `both_correct` and `P_C` at (2,000, 4,800, 8,000), R (1,000, 1,500, 1,000); `P_A`, `P_B`, `P_D` at (2,000, 8,000), R 1,000; controls unchanged | 14 (was 12) |
-| `weighted_calibration` | labels `selection_weighted` (n = 2,000, R = 4,000) and `selection_weighted_n2400` (n = 2,400, R = 6,000), each with its two derived controls | 6 (was 3) |
+| `sequential_double_robustness` | `both_correct` and `P_C` at (2,000, 4,800, 8,000), R (1,000, 1,600, 1,000); `P_A`, `P_B`, `P_D` at (2,000, 8,000), R 1,000; controls unchanged | 14 (was 12) |
+| `weighted_calibration` | labels `selection_weighted` (n = 2,000, R = 4,000) and `selection_weighted_n2400` (n = 2,400, R = 5,600), each with its two derived controls | 6 (was 3) |
 | every other family | unchanged | 41 |
 | total | | **61** verdicted cells (was 56), plus 3 diagnostic rows |
 
@@ -367,10 +381,16 @@ fresh too. The committed labels redraw their committed streams. The study seeds 
    `None` keeps the whole study) and run it on streams 0 to 1,999 of the three new fit sets only
    (6,000 fits, about 0.12 CPU-h). Record the counts in `FAILURE_PROBE`, and rewrite the
    design-test docstring: the 2026-10 probe covered every fit set declared then; the 2026-11 probe
-   covered the three new fit sets.
+   covered the three new fit sets. **Record (design review, MINOR 2):** the first 2026-11 probe left
+   no log, so it was rerun on 2026-11-11 at `58bba782`:
+   `failure_probe(2_000, n_jobs=4, fit_sets=NEW_FIT_SETS)`, 6,000 fits, 130 s wall on 4 cores,
+   0 failures in each of the three fit sets. The log and script are `_x4_failure_probe_2026-11.log`
+   and `_x4_failure_probe_2026-11.py` beside this plan, and the `FAILURE_PROBE` comment in the
+   design test records the command, wall time and counts. The probe reads each fit set's n and
+   streams 0 to 1,999, not its replication count, so the later move of R leaves it current.
 2. **Probe record.** Add the section 4.2 rows to `DESIGN_PROBE` (a record, not a check), keyed
    `both_correct__n_4800`, `P_C__n_4800` and `selection_weighted_n2400`, and pin the new pass
-   probabilities beside `TWO_SIZE_PASS` as records.
+   probabilities beside `TWO_SIZE_PASS`, checked equal to the values the design test computes.
 3. **Declaration commit**, with the study docstring's red-cell route paragraph rewritten
    (section 6.6); push the branch (run guard); then run.
 
@@ -387,7 +407,7 @@ redraw the same seeds and should reproduce their rows up to library rounding (ri
 | item | CPU-h |
 | --- | ---: |
 | committed property fit sets and the band (of which `mtp_up` 3.53, the overfitting pair 0.63) | 5.53 |
-| new fit sets: `both_correct__n_4800` 0.032, `P_C__n_4800` 0.033, `selection_weighted_n2400` 0.113 | 0.18 |
+| new fit sets: `both_correct__n_4800` 0.034, `P_C__n_4800` 0.035, `selection_weighted_n2400` 0.105 | 0.17 |
 | primary scenarios (5 x 1,000 draws, from `timing.csv`) | 0.21 |
 | filtered failure probe of the new fit sets | 0.12 |
 | **total for the implementer** | **6.0** |
@@ -430,7 +450,7 @@ needs no row.
 | file | change |
 | --- | --- |
 | `tests/studies/canonical_longitudinal_sdr.py` | replace `SDR_SIZES` with per-pattern sizes (`both_correct`, `P_C`: (2,000, 4,800, 8,000); others (2,000, 8,000)) and a named two-size pair; `PROPERTY_CELLS`; `SEPARATE_CALIBRATION["weighted_calibration"]` labels `("selection_weighted", "selection_weighted_n2400")`; the red-cell route paragraph: a dated re-declaration under the 2026-10-07 rule (a Wald reading below its tail size measured the wrong thing for a gated claim), what changed, why, that no committed cell moved, and section 6.6 |
-| `tests/studies/longitudinal_sdr_properties.py` | docstring table and rule text (three-size layout, the study-wide rule, the weighted 2,400 label); `WALD_GATED_STEP = 400`, `BELOW_TAIL_SIZE`, `WALD_GATED_CELLS`, `TAIL_SIZE_NOT_COMPUTED` (cell to reason); per-fit-set R (`SDR_GATED_REPLICATES = 1_500`, `WEIGHTED_GATED_REPLICATES = 6_000`); a per-label n for the separate calibration families; `FIT_SETS`; `declared_cells` (per-label n; both weighted labels read the law `weighted`); `TRUTH` and `NOISE_SD` entries for the new label; `_derived_arms` scales the noise by the label's own n, not `CALIBRATION_N`; `sequential_double_robustness_verdicts`, `PROPERTY_GROUPS` and `_sdr_rule` read the per-pattern sizes; `failure_probe` gains `fit_sets` |
+| `tests/studies/longitudinal_sdr_properties.py` | docstring table and rule text (three-size layout, the study-wide rule, the weighted 2,400 label); `WALD_GATED_STEP = 400`, `BELOW_TAIL_SIZE`, `WALD_GATED_CELLS`, `TAIL_SIZE_NOT_COMPUTED` (cell to reason); per-fit-set R (`SDR_GATED_REPLICATES = 1_600`, `WEIGHTED_GATED_REPLICATES = 5_600`); a per-label n for the separate calibration families; `FIT_SETS`; `declared_cells` (per-label n; both weighted labels read the law `weighted`); `TRUTH` and `NOISE_SD` entries for the new label; `_derived_arms` scales the noise by the label's own n, not `CALIBRATION_N`; `sequential_double_robustness_verdicts`, `PROPERTY_GROUPS` and `_sdr_rule` read the per-pattern sizes; `failure_probe` gains `fit_sets` |
 | `tests/studies/evidence/descriptions.py` | the SDR `CELLS` loop reads the per-pattern sizes; the 2,000 exact-ratio cells' required text says the coverage clause reports below the tail size; a label entry for `selection_weighted_n2400`. Check every reader that splits a separate-calibration cell on `__`: the new label has no double underscore, by design |
 | `tests/unit/test_longitudinal_sdr_design.py` | `FIT_SET_SIZES`; `FAILURE_PROBE` and its scope; `DESIGN_PROBE`; the docstring ("Every number here was fixed before any registered run" gains a dated exception for the 2026-11 re-declaration, MINOR 4); the guard and its witnesses (section 8); the pinned pass probabilities (records) |
 | `tests/discrete_law_longitudinal_sdr.py` | docstring only: the tail sizes, and that the exact-ratio cells gate coverage at 2 $n_\kappa$ and report it at 2,000 |
@@ -438,7 +458,7 @@ needs no row.
 | `tests/unit/test_sdr_shortfall_reading.py` | rename to `test_sdr_below_tail_size_reading.py`; keep `test_the_owned_cells_are_the_red_ones` (owners now `X39-below-tail-size` and `band-finite-sample`), `test_the_both_correct_cell_fails_on_coverage_alone` and the LTMLE-shared test; add a test that rebuilds `strata.csv` |
 | `tests/studies/evidence/red_cells.py` | move the `both_correct__n_2000` key from `OWNERS["X4-finite-sample"]` to `OWNERS["X39-below-tail-size"]` and delete the `X4-finite-sample` entry; generalise `REPORTING_TRUTH_ROWS` to `REPORTING_ROWS` and read it for property rows; re-word the comment above the X39 entry |
 | `tests/unit/test_long_horizon_design.py` | the reporting-row test reads the truth keys of `REPORTING_ROWS` (filter on `kind`, not assert) |
-| `tests/studies/evidence/support_dispositions.py` | remove `X4-finite-sample` from `LIMIT_OWNERS`; re-word the `both_correct__n_2000` `DISPOSITIONS` row (line 713) to `X39-below-tail-size: the Wald interval is not validated below the tail size of a quantity. Coverage of ate_regimen[always vs never] at n = 2,000, below its n_kappa of 2,326, is ...`, with the regenerated endpoints |
+| `tests/studies/evidence/support_dispositions.py` | remove `X4-finite-sample` from `LIMIT_OWNERS` (line 61), explicitly; re-word the `both_correct__n_2000` `DISPOSITIONS` row (line 713) to `X39-below-tail-size: the Wald interval is not validated below the tail size of a quantity. Coverage of ate_regimen[always vs never] at n = 2,000, below its n_kappa of 2,326, is ...`, with the regenerated endpoints |
 | `src/cleverly/_support_rows.py` | re-word the `X4-finite-sample` line of `MEASURED_LIMITS["G23.in_sample"]` (line 2505) to the same text; the band line stays |
 | `tests/canonical/longitudinal_sdr/*` | regenerated artifacts and manifest |
 | `docs/technical-reference/method-evidence/sequentially-doubly-robust-estimation.md` | regenerate the generated tables (`python -m tests.studies.evidence.document --slug longitudinal-sdr`); rewrite the family paragraph (three sizes, the study-wide tail-size rule, the weighted 2,400 cell), the red-cell section (two red cells: one reporting below the tail size, one band), the "both_correct at n = 2,000" subsection as the below-tail-size reading with the diagnostic's numbers and the stratum split, and the Limits row "two property cells are red" |
@@ -455,6 +475,32 @@ Checks: `ruff format` and `ruff check` over the tree, mypy, targeted tests
 `test_red_cell_ledger.py`, `test_long_horizon_design.py -k reporting`,
 `test_method_evidence.py -k sdr`, the support-row and disposition tests), the fast suite in the
 background, and `nox -s docs`.
+
+### 7.1 Stale `X4-finite-sample` sites at the declaration commit (post-run edits; design review MINOR 1)
+
+The declaration commit moved `both_correct__n_2000` to `X39-below-tail-size` in `red_cells.py`,
+deleted the `X4-finite-sample` owner from `CLAIMS` and regenerated `red-cells.md`. These sites
+still carry the old owner or reading, nothing ties them to the ledger yet, and the row thread
+edits every one after the run (line numbers at `58bba782`):
+
+- `tests/studies/evidence/support_dispositions.py` line 61 (`LIMIT_OWNERS` entry
+  `X4-finite-sample`) and line 713 (the `both_correct__n_2000` `DISPOSITIONS` text).
+- `src/cleverly/_support_rows.py` line 2505 (the `X4-finite-sample` line of
+  `MEASURED_LIMITS["G23.in_sample"]`).
+- `docs/roadmap.md` line 519 (the `X4-finite-sample` paragraph) and line 556 (its owner row); the
+  `X39-below-tail-size` paragraph (line 522) and owner row (line 557) still name only the
+  long-horizon row and must take the SDR row as well.
+- `docs/technical-reference/evidence.md` line 509 (the SDR row: counts and the
+  `X4-finite-sample` reading).
+- `docs/technical-reference/method-evidence/sequentially-doubly-robust-estimation.md` lines 221
+  (the red-cell paragraph) and 313 (the Limits row), besides the generated tables.
+- `docs/technical-reference/method-evidence/validation-grid.md` line 107 (the count and the
+  "finite-sample limits" sentence; section 7's row above).
+
+If a new gated cell is red and the declared route (section 6.6) sends it to `X4-finite-sample`
+with the reading `finite-sample at twice the tail size`, the owner must be re-added to `CLAIMS`
+in `red_cells.py`, to `LIMIT_OWNERS`, and to the roadmap with the new reading and the new cell's
+numbers, not kept from the old text.
 
 ## 8. The guard, its witnesses and mutation controls (MINOR 5)
 
@@ -515,7 +561,7 @@ it on mutated inputs. Each witness must fail under its mutation:
    numpy 2.5.4 and scikit-learn 1.9.1). Section 6.6 routes such a move.
 4. **Residual shortfall at 2 $n_\kappa$.** Coverage near 0.94 at 4,800 and 2,400 is a real
    finite-sample effect inside the floor and the band; the declared R keep the family-wise false
-   red near 3%.
+   red near 4.4%.
 5. **The study docstring's "no law or size moves after a verdict."** The declaration cites the
    2026-10-07 red-cell rule and states that no committed cell moved.
 6. **Optional follow-up, not in this fix.** A user-facing, outcome-blind sparsity diagnostic for
@@ -537,3 +583,4 @@ it on mutated inputs. Each witness must fail under its mutation:
 | MINOR 5: guard witnesses on the reporting side | Section 8: check 1 with the "gate the 2,000 coverage again" mutation, check 2 and the weighted witness (2,000 fails, 2,400 passes), and check 3 tying the ledger to the classification |
 | MINOR 6: no size move after a red at 4,800 | Section 6.6, stated in the declared route, for the weighted 2,400 cell too |
 | (planner) budget and counts | Section 6.4 recomputed from measured timings: complete Python regeneration with `--skip-reference` plus the filtered failure probe, 6.0 CPU-h; planning probes 0.48 CPU-h; cells 56 to 61 |
+| Design review (2026-11-11), MAJOR 1 and MINORs 1, 2, 6 | Section 4.3: R moves to 1,600 per new SDR cell and 5,600 for the weighted 2,400 cell, the smallest multiples of 400 with family-wise pass at least 0.95 (0.956; one step less on either count gives 0.944 or 0.940). The design test computes every pass probability from the pilot counts, with the weighted SE clause by a normal approximation that carries the probe's sampling error and its pass under perfect calibration. Sections 1, 6.1, 6.4, 7 and risk 4 follow. Section 6.3 records the rerun failure probe; section 7.1 lists every stale `X4-finite-sample` site for the post-run edits. The runner brief installs with `uv sync --frozen` and checks the stack against the manifest (MAJOR 2) |
