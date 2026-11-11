@@ -147,3 +147,22 @@ configuration, which the composite gate requires, and the composite's replacemen
 new band), the method-evidence
 pages that describe the old band, `test_arm_indexed_cvtmle_method_study.py`'s band draws, and the
 tutorial notebooks with stored band output (their slow-tier refit cells re-run).
+
+## Addendum, 2026-11-11 18:20Z: a replay miss and its complete rerun (before any coverage is read)
+
+`default-simultaneous-bands` missed the replay rule on share A
+(`missing_outcome_drtmle__pointwise_joint_control` r111, estimate 0.23632773808805274 →
+0.2363276754323077, 6.3e-8). The thread reproduced the same value on the run commit, on the
+recorded numpy 2.5.3 and pandas 3.0.6, and on code at `4fcc80d6` (the merge that committed the
+baseline), so the baseline replicate came from another platform, not from a code change. Under
+"Replay miss" the study takes a complete rerun: the study's own driver
+(`tests/canonical/default_bands/regenerate.py`) at the same run commit `91a56e7b`, written outside
+the repository. The targeted run is not repeated on another machine.
+
+How it is read, fixed before its output exists: `--decide` takes the complete rerun as the study's
+output (route `complete_rerun`, beside the targeted run's `replay-miss.json`, from the wave's one
+commit) and reads each moved band cell exactly as for a targeted study: interval test, b and c by
+replicate against the baseline rows, the paired clause in the direction of the breach. Non-band
+cells whose verdict changed are listed in the decision and do not block; they are ordinary
+regeneration results and take owners as usual. Unblocked, PR 2 installs the complete artifacts;
+blocked, they go to the study's sidecar and the committed artifacts stay byte-identical.
