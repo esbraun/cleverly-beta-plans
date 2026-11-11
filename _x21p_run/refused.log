@@ -1,3 +1,0 @@
-START Sat 10/31/2026 23:38:24.52 
-refused: a declared run takes --output, --jobs and --fresh only, not ['--reference-jobs', '6']
-EXIT 1 Sat 10/31/2026 23:38:26.72 

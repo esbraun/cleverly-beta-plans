@@ -1,0 +1,124 @@
+# Studies
+
+How a registered study is designed, reviewed, run and read. The cleverly-tmle pages
+`docs/development/method-benchmarking.md` and `docs/development/testing-strategy.md` hold the
+harness rules; this file holds the project's working rules on top of them. Eric's project
+instructions ("Studies", "Local runs") say who runs what on which model and win over this file.
+
+## The path of a study
+
+1. **Declare.** The row thread writes the study, its design test and the declaration commit.
+   Decide before the first run whether the study is `reporting` or gated, and declare the red-cell
+   reading (below).
+2. **Design review.** A review on the review model of the project instructions checks the design before any run or rerun: the law,
+   whether each control can show its failure, the ladder and cell sizes, replication counts and
+   pass probability, and whether every check has something to measure. Fix findings first.
+   `step-prompts.md` section 7 is the review template.
+3. **Smoke.** Smoke the shared driver on cheap cells before briefing a runner, with at least two
+   replicates per group.
+4. **Brief.** The row thread writes a mechanical runner brief (below) and asks the coordinator to
+   start a runner thread, or files a local queue item in `TRACKER.md` when the local machine is
+   faster.
+5. **Run.** A runner thread runs exactly the brief. It may commit the files the
+   declared run writes, push them to the named branch and open a results PR, without a further OK.
+   It never changes code, thresholds, seeds, tests or artifacts, and never reruns to change a
+   result.
+6. **Read and register.** The runner reports to the row thread, which reads the gates, routes red
+   cells, fixes defects and registers the result.
+
+## Runner briefs
+
+A brief is mechanical: a runner follows it without design judgment. It gives:
+
+- the branch and the exact commit (the run guard needs HEAD equal to a pushed upstream and a clean
+  tree);
+- the cells, the exact commands, and `nproc --all` for the job count;
+- `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS`, `VECLIB_MAXIMUM_THREADS` and
+  `NUMEXPR_NUM_THREADS` set to 1;
+- checkpoints, how to relaunch after a stop, and where results go;
+- the header "PRIORITY: fix study" when it is a fix row's study;
+- the keepalive rule: cloud runner machines restart when a session sits idle, killing background
+  jobs, so the runner keeps its session active for the whole run with foreground sleep-and-check
+  polling every few minutes, never ends its turn mid-run, and resumes from checkpoints after a
+  restart;
+- the relaunch trap: a regenerate run writes primary artifacts into `tests/canonical/<study>/`
+  before its property phase ends, and the run key hashes the tree. Before relaunching, move those
+  untracked files out of the tree, check `git status -s` is empty, and confirm the log reuses the
+  cached phase;
+- the push fallback: when `git push` fails server-side ("commit_refs"), push the files with the
+  GitHub `push_files` tool.
+
+## The local Study queue
+
+The "Run the local Study queue" thread owns the local queue. A local item is a row in
+`TRACKER.md` under "Study queue" with: row and study; branch and commit; the full command with
+`--jobs`, `--reference-jobs` and `--cache`; the CPU-hour budget; where the declared reading lives;
+and the status (`queued`, `running <PID> <start>`, `done <artifact commit>`, `failed <reason>`).
+Python phases that gate a merge run before R comparator phases. An R comparator item reads
+`pending (not blocking)` until it runs. A finished item leaves the queue table in the PR that
+registers its result and joins `archive/tracker-history.md`.
+
+## Red cells
+
+- Diagnose every red cell first. If it shows a genuine problem (an algorithm defect, an
+  inconsistent estimator, or a test or design bug that makes the cell measure the wrong thing),
+  fix it and rerun under a fresh declaration that records what changed and why.
+- Never game: no change whose effect is to make a test less meaningful or easier to pass (moving
+  margins, buying replications, weakening the law, dropping or relabelling cells, substituting an
+  oracle).
+- A red calibration row is a finite-sample red only when the 99% interval of its SE ratio
+  contains 1, its coverage is consistent with 0.95, and the diagnosis finds no defect. It then
+  goes to `reporting` with an owner in the roadmap's Red-cell owners table. Any other red row is a
+  defect suspect. An unfixed defect never ends as an owner row. Declare this reading before the
+  run.
+- Be choosy about reruns. Before rerunning, state the designed chance of a red row, run a cheap
+  targeted diagnosis (paired arms on fresh seeds), and rerun at most the affected cell, only when
+  the diagnosis points at a code defect.
+
+## Sizing
+
+- **Calibration cells.** The SE-ratio rule needs the 99% bootstrap interval of the SE ratio inside
+  [0.93, 1.07]. A perfectly calibrated cell passes with probability about 0.16 at R = 800, 0.80 at
+  R = 1,600 and 0.95 at R = 2,400. Size R so the pass probability under perfect calibration is at
+  least 0.90, computed in the design test. Never copy R from a sibling study.
+- **Calibration budgets across arms.** Use the arm-pooled predictive rule: the smallest multiple
+  of 400 with a family-wise pass probability of at least 0.95.
+- **Power cells.** Compute each power or rejection cell's exact-law power from the declared
+  contrast, efficiency SD and n in the design test, and reach the declared floor before the
+  declaration commit.
+- **Primaries.** Size primaries at 1,000 replications or more. A study record holds one n for all
+  rows.
+- **Coverage readings.** One 500-seed block can read 0.92 by chance, even for an oracle. Confirm
+  an under-coverage reading on at least 3,000 disjoint draws before narrating it.
+- Read calibration cells at the declared size before queuing. Binary W saturates regressions.
+
+## Design rules
+
+- Studies use distinct named seed streams. Check and control cases get their own cells with
+  distinct seeds, or the method cannot get a validation-grid row.
+- Declared smoke and exactness gates must be read by code, not by eye.
+- Influence-curve centring must match the comparator.
+- Any R comparator `stop()` sits inside `study_stage`. Match the package's prediction bounds (lmtp
+  LTMLE uses [1e-5, 1 − 1e-5]).
+- Commit every file a declared run writes; `declared_run` copies `property_artifacts` too. Commit
+  or stash between two studies' runs.
+- Run a long regeneration once, last, after every row that could move its inputs has landed.
+- Refitting inherited phases after source changes can shift floats by about 1e-15; use a
+  tolerance.
+- Near-zero comparisons never use `atol=0`; use a small named absolute floor and keep mutation
+  controls above it.
+- A refactor is not a reason to regenerate (cleverly-tmle `CLAUDE.md`, "Tests and tooling").
+- A bare `HistGradientBoostingClassifier` propensity or density is miscalibrated below 10,000
+  rows. Use a shallow regularized booster or a degree-2 logistic mechanism.
+
+## Comparator notes
+
+- R `ltmle`: use `gcomp=TRUE` as the reference. `stremr`: interact the node Qform with `Aprev`.
+- Read R `write.csv` output with `float_precision="round_trip"`.
+- `npcausal` 0.1.0: `nsplits=1` trains on an empty set.
+- `survtmle` CRAN 1.1.1: call `method="mean"` once per arm with `trtOfInterest`.
+- KernSmooth binning ties can differ by one bit between R and Python.
+- R package downloads are blocked in the cloud, so R runs go to the local queue.
+- A pending comparator sets `pending_reference=` and `pending_reason=` on the `StudyRecord`; the
+  fast tier asserts the pending state. Until its run lands, docs call the evidence "Python
+  property evidence, comparator runs pending".

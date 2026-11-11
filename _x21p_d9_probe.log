@@ -1,6 +1,0 @@
-           max_abs_tmle  mean_tmle_in_se  max_tmle_in_se    max_abs_os  max_abs_untargeted
-cross arm                                                                                 
-False ey0  1.629509e-08    -1.160728e-08    9.948002e-07  3.330669e-16                 0.0
-      ey1  4.283240e-13    -3.684646e-12    2.391328e-11  7.882583e-15                 0.0
-True  ey0  5.531421e-05    -2.706358e-05    3.206299e-03  1.310063e-14                 0.0
-      ey1  1.364709e-04    -5.549730e-04    7.155336e-03  5.107026e-15                 0.0

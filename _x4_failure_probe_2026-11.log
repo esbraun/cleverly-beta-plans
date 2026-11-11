@@ -1,7 +1,0 @@
-commit 58bba782da98bcdd72b6e8163ddd0eab9023789d
-command: failure_probe(2_000, n_jobs=4, fit_sets=NEW_FIT_SETS)  host cores 4 python 3.13.18
-{'sequential_double_robustness/both_correct__n_4800': (4800, 1500), 'sequential_double_robustness/P_C__n_4800': (4800, 1500), 'weighted_calibration/selection_weighted_n2400': (2400, 6000)}
-counts {'sequential_double_robustness/both_correct__n_4800': 0, 'sequential_double_robustness/P_C__n_4800': 0, 'weighted_calibration/selection_weighted_n2400': 0}
-wall 130 s
-library warnings filtered from this log: 5991 SparseInfluenceWarning lines (expected; not failures)
-script: _x4_failure_probe_2026-11.py beside this log, run 2026-11-11 at 58bba782 with OMP/OPENBLAS/MKL_NUM_THREADS=1 and PYTHONPATH at the clone. The probe reads streams 0 to 1,999 at each fit set's n; the replication counts printed above (pre design-review) do not enter it.
