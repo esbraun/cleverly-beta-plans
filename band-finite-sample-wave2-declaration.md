@@ -4,7 +4,8 @@ Status: declaration, 2026-11-11, written before any Wave 2 fit. Plan: `band-fini
 rev 2.2, sections 4.2, 4.4, 4.5 and 8. PR 1 (merged as cleverly-tmle #617, `cef2aa65`) shipped the
 options and the gated `longitudinal-sdr` cell, which passed at joint coverage 0.9419 (99% interval
 0.9366 to 0.9470). Code: cleverly-tmle branch `claude/project-thread-obrtl5`. The declared commit
-is named in each runner brief and must contain `62c966e9`.
+is named in each runner brief, must descend from `62c966e9` (review fixes `9ee6c9aa`), and is
+the same for every study of the wave (the tool refuses a mixed wave).
 
 ## What changes
 
@@ -16,15 +17,22 @@ p-values, `CurveBand`/`effect_curve` (Rademacher, 1,000 draws) and `bootstrap_ba
 ## Scope (the audit)
 
 `tests/canonical/band-rerun-plan.json`, built from the code and validated against the tree by
-`tests/unit/test_band_rerun.py`: **32 studies, 79 positive band cells, 339,800 band fits**. Each entry
-lists the property keys whose cells include a band cell, the moved cells, R, n, the committed
-`passed` value of each cell, the reference, and the baseline hashes.
+`tests/unit/test_band_rerun.py`: **32 studies, 79 positive band cells, 339,800 band fits**, and 81
+moved cells in all (the positive cells plus the negative controls
+`binary_population__shipped_curve_band_control` and `three_arm__shipped_curve_band_control` of
+the stacked studies). Each entry lists the property keys whose cells include a band cell, the moved
+cells with their roles, R, n, the committed `passed` value of each cell, the reference, and the
+baseline hashes. The plan estimated 80 cells, 33 studies and about 383,000 fits before the code
+audit; the audit's counts replace them.
 
 - Excluded: `longitudinal-sdr` (its band cells use explicit options; witness in the plan) and
   `targeting-curves` (no positive band cell).
 - Pinned draws: `composite-missing-drtmle` and `multi-arm-mar-drtmle` keep `N_MULTIPLIER = 1_000`
-  (fixed design); their kind and scale follow the new default. `point-survival-curve` and
-  `point-survival-curve-crossfit` read the defaults and move fully.
+  (fixed design); their kind and scale follow the new default, so their bands are Mammen on the
+  logit scale at 1,000 draws. `point-survival-curve` and `point-survival-curve-crossfit` read the
+  defaults and move fully.
+- Not moved: `long-horizon-categorical-ltmle:k5__simultaneous_band` is the bootstrap band; its row
+  keeps the identity-scale statistic and must replay.
 - Previously red (9): `canonical-ltmle-survival:all_reported`,
   `canonical-stratified-tmle:strata` and `crossfit_strata`,
   `clustered-cross-fitted-ltmle:clustered_regimens`, `ctmle-oat-per-arm:three_arm_active`,
@@ -45,31 +53,58 @@ the committed ones: Wave 2 measures the new band on the fits the old band was me
 comparison against the baseline verdicts is paired. The multiplier draws from its own generator
 (`random_state` as committed).
 
-**Replay rule.** Numeric fields of every non-band row of a refitted key (estimate, standard error,
-interval ends, statistics) agree with the committed row within `REPLAY_TOLERANCE = 1e-9`, absolute
-or relative, whichever is larger. Keys, counts, cell names, roles and the discrete fields (`covered`,
-`rejected`, failure flags) agree exactly. A study replays on the uv-locked stack and records any
-difference from its `generated_with.subject` under `declared_stack`. A replay miss stops that study's
-registration: it is reported, nothing is installed for it, and the owner schedules a complete
-rerun. A 5-key dry run on 9 studies replayed with a largest difference of 4.7e-15.
+**Replay rule.** Every column of every non-band row of a refitted key, and every column of a band
+row other than `truth`, `estimate`, `std_error`, `covered` and `rejected`, agrees with the committed
+row: numeric columns within `REPLAY_TOLERANCE = 1e-9`, absolute or relative, whichever is larger;
+keys, counts, cell names, roles and the discrete fields (`covered`, `rejected`, failure flags)
+exactly. Every `properties.csv` row outside the moved cells agrees with the baseline within 1e-12,
+with `passed` and `property_passed` exact. A study replays on the uv-locked stack, a deviation from
+"match the original runtime" (`testing-strategy.md`) that `declared_stack` records against
+`generated_with.subject`. A replay miss stops the wave's registration for that study: it is
+reported, nothing is installed, and the owner schedules a complete rerun. A 5-key dry run on 9
+studies replayed within 4.7e-15, and `canonical-ltmle` ran end to end in scratch (7,200 non-band
+rows, largest difference 1.3e-14; summary rows outside the band cell within 1.1e-16).
+
+**Failures.** A key that fails is classified from its traceback. A failure inside the band (the
+band build, the refusal path, the joint-coverage rows) counts as not covered for that cell and is a
+Wave 2 reading. A failure outside the band is a replay miss. A key the baseline lost must fail again.
 
 **Refused bands.** A logit band refused because a bounded estimate sits on or outside its range
 counts as not covered (sentinel row, as in PR 1). The record carries the refused count and share per
 cell. It is never a failed replicate.
 
-## Decision rule (plan section 8, unchanged)
+## Decision rule (plan section 8; the blocking clause is the owner's choice, below)
 
 | Wave 2 reading | action |
 | --- | --- |
 | every previously green band cell still passes | PR 2 installs the band rows in each study, keeps the flipped defaults, moves support rows through `BAND_CELLS` (plan 4.2) and merges |
-| any previously green band cell fails, on either side (a miss below 0.92, or an upper limit at or above 0.98), refused bands counted as not covered | the flip is blocked. Plan 4.4's blocked rule applies: every committed band row stays byte-identical, the regenerated readings go to `tests/canonical/<study>/band_rerun/` sidecars with would-be verdicts labelled diagnostic, the defaults revert to identity, Rademacher and 2,000 draws, and `("mammen", "logit")` stays supported only on `G23.cross_fitted`. Each failing cell's reading is recorded. No re-diagnosis changes this rule |
+| a previously green band cell fails (99% Clopper-Pearson lower limit < 0.92 or upper limit > 0.98, closed band as the code tests it; refused bands and in-band failures counted as not covered), or a moved negative control loses its declared side, **and the blocking clause fires** | the flip is blocked. Plan 4.4's blocked rule applies: every committed band row stays byte-identical, the regenerated readings go to `tests/canonical/<study>/band_rerun/` sidecars with would-be verdicts labelled diagnostic, commit `45441cd4` is reverted, and `("mammen", "logit")` stays supported only on `G23.cross_fitted`. Each failing cell's reading is recorded. No re-diagnosis changes this rule |
 | a red cell turns green (unblocked) | it leaves its owner row and the ledgers (`red-cells.md`, `MEASURED_LIMITS`, `support_dispositions.py`) |
 | a red cell stays red (unblocked) | it keeps its owner with a rebuilt reading; it does not block |
 | either red-cell case, blocked | the committed cell and its ledger entries stay as they are; the sidecar records the new reading |
 
-The rule is read over all 79 cells together, after every study has run. A study is installed only
-when the whole wave is read; until then each run's output stays outside the repository
-(`--output`), so no partial wave reaches `main`.
+**Blocking clause.** OWNER DECISION PENDING: either *strict* (any such cell blocks) or *paired*
+(such a cell blocks only when the exact one-sided McNemar test on its discordant pairs, b covered
+before only and c covered now only, gives p <= 0.01 that the new band covers less, or for a control
+more; otherwise the cell turns red with an owner row and the flip proceeds). The tool implements
+both (`--decide --rule strict|paired`) and records b, c and both p-values for every moved cell
+under either rule.
+
+**What the wave controls.** Wave 2 re-reads the committed replicates (paired), so it is not an
+independent replication, and "previously green" was selected on the same data. Each cell keeps the
+grid's per-cell 99% Clopper-Pearson rule with no multiplicity correction; the wave controls no
+family-wise error for false passes. Under the strict clause it also accepts a material probability
+of a block caused by Monte Carlo movement of the critical value alone: the review estimated 0.3 to
+0.5 before any fit, from six cells within ten replicates of the 0.92 floor and a per-replicate
+change of the critical value with SD about 0.04. Disclosure: before the owner chose the clause, the
+`canonical-ltmle` band cell was read once as the tool's end-to-end proof (0.945 to 0.954, b = 2,
+c = 23); no other cell has been read.
+
+The rule is read over all 81 moved cells together, after every study has run. Runs write to a wave
+directory outside the repository; `--decide WAVE --rule <clause>` checks every study's output (one
+commit, one plan hash, manifest gate, file hashes) and writes the decision, and `--install-wave`
+re-derives that decision and installs either every composite or every sidecar. A partial wave
+installs nothing.
 
 ## Smoke and timing (before the wave)
 
@@ -79,7 +114,8 @@ the minimum Kish count, the refused share, the count of out-of-range levels and 
 `--timing` measured 6 studies (about 0.45 s a fit); the heavy studies
 (`longitudinal-repeated-sdr`, `ctmle-oat-per-arm-parametric-extensions`,
 `default-simultaneous-bands`, the long-horizon and repeated-outcome studies) are timed first on
-their runner. Estimate: 40 to 150 CPU-h. Studies are independent and are split across cloud
+their runner, with `--timing` stratified by cell and weighted by band keys. Budget: the plan's 180
+to 460 CPU-h until the heavy studies are timed (the six timed studies average about 0.45 s a fit). Studies are independent and are split across cloud
 runners (about 4 cores each) and the local machine (16 cores).
 
 ## Support after the wave (unblocked)
@@ -94,6 +130,8 @@ except on `G23.cross_fitted`.
 
 ## Also in PR 2
 
-The four manifest description strings that name "2000 rademacher draws", the method-evidence
+The four study module strings that name "2000 rademacher draws" (the manifests keep the baseline
+configuration, which the composite gate requires, and the composite's replacement reason names the
+new band), the method-evidence
 pages that describe the old band, `test_arm_indexed_cvtmle_method_study.py`'s band draws, and the
 tutorial notebooks with stored band output (their slow-tier refit cells re-run).
