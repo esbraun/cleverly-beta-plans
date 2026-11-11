@@ -506,3 +506,22 @@ data), `TimeToEvent(grid="continuous")` and the `CausalStudy` route, and
 A 200-replicate run on a Hage-type law at n = 1,000 (`X91-G-proto/mc.py`, full-sample fits, the engine default at the time) gave
 bias below 0.004 everywhere, coverage 0.88-0.96 and 91.5% converged walks; two early-time rows
 read SE ratios near 0.9. The pilot looks at this before sizing.
+
+## 15. Study as built, before the pilot (2026-11-11)
+
+Implementation review fixes are in cleverly-tmle e0dc4fc2 and b74aec08. The study code is in `tests/studies/continuous_survival{,_law,_properties,_pilot}.py`. It follows part F's layout (a primary record, two property families and a reported cell) rather than the point-only cells of section 10.
+
+- **Law.** Section 10's law with $\beta = 1$ on $Z X_4$, where $X_4 = 1\{X_3 < 1\}$ is a column, so the Cox `"interaction"` model holds the truth. The target times are the observed event-time quartiles (0.46, 1.12, 2.32). The truth is computed by quadrature split at $X_3 = 1$, and it matches Monte Carlo to $10^{-4}$. The efficient spread uses a closed-form martingale term (`efficiency_sd`).
+- **Primary (gated).** `both_{fs,cf}_{1k,4k}` covers all 18 rows: risks of 2 arms x 2 causes x 3 times, plus 6 risk differences.
+- **double_robustness at n = 4,000, on the dependent-censoring law, cross-fitted.** All three cells read the treated arm's cause-1 risk at t = 1.12.
+  - `mechanism_correct`: the hazard is wrong.
+  - `outcome_correct`: the propensity and the censoring are wrong.
+  - `both_wrong`: the control.
+- **interval_calibration at n = 4,000.** It uses `both_cf_4k` and reads cause-1's risk difference at t = 1.12, with the shared controls.
+- **Reported.** `positivity_4k` uses Hage S2 with $\omega = (6, -1, 1)$.
+- **Departures from section 10.**
+  - The wrong cells are property cells at 4,000 rather than primary point-only rows.
+  - Without a user learner, full-sample mode has no wrong-propensity cell, because a user learner needs cross-fitting.
+  - The calibration pilot uses 2,000 draws, not the shared 8,000: a fit takes about 60 s and holds about 3.2 GB at 4,000.
+- **Memory.** Peak memory per fit at n = 4,000 is 3.2 GB, down from 6.7 GB in b74aec08. The pilot and the run take `--jobs` no more than RAM/3.5 GB.
+- **Smoke** (2 draws per cell, old layout): no refusals, every fit converged. The positivity cell had 15% of (unit, arm) pairs below the floor at $t_K$.
