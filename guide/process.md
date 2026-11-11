@@ -10,7 +10,7 @@ the study-run, merge, PR and testing rules, and are not repeated here.
 | --- | --- |
 | coordinator | talks with Eric in the project chat, starts threads on free rows, relays between threads and the local machine, keeps project memory, checks hourly for stalled threads |
 | row thread | owns one row from plan to merge: plan, reviews, implementation, study declaration and runner briefs, reading results, the PRs, the TRACKER row |
-| runner thread | runs one study brief on Sonnet medium and reports back to the row thread ([studies](studies.md)) |
+| runner thread | runs one study brief on the runner model of the project instructions and reports back to the row thread ([studies](studies.md)) |
 | local Study queue thread | runs local queue items on the 16-core machine through Remote Control |
 | local research thread | reads papers first-hand where the cloud is blocked and writes `<row>-sources.md` through a plans PR |
 | local release thread | tags and publishes releases (below) |
@@ -51,11 +51,20 @@ what is red there.
 - Pull before editing. Keep commits small. Edit only your own row's lines, and add to your own
   section rather than a shared spot, so parallel PRs do not conflict.
 - New row files go in `rows/<ID>/` (`python tools/plans.py new-row <ID>` makes it). Open rows
-  that started before 2026-11-12 keep their root files until they end.
+  that started before 2026-11-11 keep their root files until they end.
 - A TRACKER row's status and next step show the current state. History goes in the log, one dated
   line per event.
 - A rule has one home. To change a rule, edit it there and delete the old line in the same PR.
   `tools/plans_check.py` rejects known superseded phrasing.
+
+## Working habits
+
+- If the permission check denies a command, stop and report it. Never retry a variant, and never
+  run the denied action for another agent or session.
+- Commit and push before going idle: cloud containers are reclaimed.
+- No loose ends: finish, hand off in writing, or file a TRACKER item for what remains.
+- Put no model identifiers in code, docs, commit text or PR text beyond the trailers the harness
+  requires.
 
 ## Closing a row
 
@@ -65,7 +74,7 @@ and `python tools/plans.py close-row <ID>` does the mechanical part:
 1. moves the TRACKER row, its open queue items and its log lines to `archive/tracker-history.md`;
 2. adds a line to `archive/INDEX.md`: completion date, ID, title, cleverly-tmle PRs, and the plans
    commit that last held the row's files;
-3. deletes the row's files (`rows/<ID>/`, or its root files, `reviews/` folder and handoff).
+3. deletes the row's files (`rows/<ID>/`, or its legacy root files, and its handoff). It stops first if a live file still names one of them.
 
 Read an archived file with `git show <commit>:<path>`, using the commit in `archive/INDEX.md`.
 

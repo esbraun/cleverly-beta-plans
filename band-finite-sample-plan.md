@@ -10,7 +10,7 @@ first-hand read `band-finite-sample-sources.md`, under the owner's decision of 0
 band becomes the default, in two PRs; pointwise intervals stay on the identity scale; 10,000 draws.
 The rev 2 change log is section 13.1.
 
-Inputs: `band-finite-sample-diagnosis.md`, `X39-band-diagnosis.md`. Probe scripts (nothing written to
+Inputs: `band-finite-sample-diagnosis.md`, `X39-band-diagnosis.md` (now `git show 329f5d8:X39-band-diagnosis.md`). Probe scripts (nothing written to
 either repository): `/tmp/claude-0/-home-user/84f35838-a670-5983-9bce-7f0aa74adeb2/scratchpad/plan/`
 (`an1.py`, `an2.py`, `size.py`, `bench.py`; rev 2 adds `r2/refit.py`, `r2/an.py`, `r2/sparse.py`;
 rev 2.1 adds `r21/rows.py`, `r21/map2.py` for the support mapping and `r21/size21.py` for the joint

@@ -12,7 +12,7 @@ decision, edit its line here and delete the old one in the same plans PR.
 | --- | --- |
 | 2026-11-11 | Plans repo layout: sessions read `README.md`, then `TRACKER.md`. The priority order lives in `TRACKER.md`. Finished rows leave the tree and are listed in `archive/INDEX.md`. The layout is enforced by `tools/plans_check.py` in CI and by Claude Code hooks. |
 | 2026-11-11 | Fixes first: after the work in flight finishes, the fix rows take threads and study compute before any feature row (`TRACKER.md`, Priority). |
-| 2026-11-11 | Releases run on one local thread with no per-step approvals; Eric's standing OK covers the merge, tag, environment approvals and GitHub release. Eric's typed OK is still needed before the tag push. Release notes skip the examples. |
+| 2026-11-11 | Releases run on one local thread with no per-step approvals; Eric's standing OK covers the merge, the environment approvals and the GitHub release. The tag push alone waits for Eric's typed OK. Release notes skip the examples. |
 | 2026-11-10 | Do not repeat a long run just to re-register a known-acceptable result. |
 | 2026-11-09 | One thread per new tutorial. New tutorials follow "Which checks a page runs" in `docs/development/example-notebooks.md`. |
 | 2026-11-08 | CI must stay under 1.5 hours, and its checks must stay meaningful. |
@@ -35,6 +35,6 @@ decision, edit its line here and delete the old one in the same plans PR.
 | 2026-10-07 | Be generous with natural extensions built from standard steps, never with anything that needs a new fundamental proof ([science](science.md)). |
 | standing | Plans never enter a cleverly-tmle commit or PR: that repo is public and the plans are private. |
 | standing | Shared-test and allow-list edits by threads other than study runners need Eric's typed OK naming the action. |
-| standing | Never lower a registry floor or threshold to pass a draw without an Opus review. |
+| standing | A registry floor or threshold changes only when a review finds it wrong on its own terms, never to pass a draw ([studies](studies.md), red cells). |
 | standing | Never send the user's email or other identifiers to an external service. |
 | standing | Keep the tag `rm18-slopes-declaration`; it marks the RM18 slopes pre-registration. |

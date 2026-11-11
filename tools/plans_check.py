@@ -48,11 +48,11 @@ ROOT_DIRS = {
     ".github",
 }
 
-#: Pointers left at the old entry files for one week after the 2026-11-12 reorganization.
+#: Pointers left at the old entry files for one week after the 2026-11-11 reorganization.
 POINTERS = {"HANDOFF.md", "AGENT-BRIEF.md", "STEP-PROMPTS.md", "PRIORITIES.md"}
 POINTERS_EXPIRE = dt.date(2026, 11, 19)
 
-#: Rows open before 2026-11-12 keep their files at the root until they close. Each entry maps a
+#: Rows open before 2026-11-11 keep their files at the root until they close. Each entry maps a
 #: TRACKER row id to the root names (prefixes) its files use. Once the row leaves TRACKER's open
 #: rows, its root files become errors, so this list shrinks by itself. Never add an entry: new
 #: rows use ``rows/<ID>/``.
@@ -92,7 +92,7 @@ BANNED = (
     (re.compile(r"agent/beta-"), "branches are the harness branches, not agent/beta-<id>"),
     (re.compile(r"never Fable", re.I), "the project instructions allow Fable at medium for a problem two fixes failed on"),
     (re.compile(r"Opus,? high", re.I), "the project instructions put reviews on Opus medium; never name an effort here"),
-    (re.compile(r"\b(AGENT-BRIEF|HANDOFF|STEP-PROMPTS|PRIORITIES)\.md\b"), "replaced on 2026-11-12; link README.md or guide/ instead"),
+    (re.compile(r"\b(AGENT-BRIEF|HANDOFF|STEP-PROMPTS|PRIORITIES)\.md\b"), "replaced on 2026-11-11; link README.md or guide/ instead"),
     (re.compile(r"\bbeta milestone|\bB0 to B5\b|first beta", re.I), "no beta framing (Eric, 2026-11-04)"),
 )
 
@@ -227,6 +227,8 @@ def check_folders(files: list[str], open_ids: set[str]) -> list[Finding]:
             findings.append(Finding(f"rows/{row}/", "no open TRACKER row has this id; close it with "
                                                     f"`python tools/plans.py close-row {row}` or add its row"))
     for f in files:
+        if f.startswith("rows/") and f.count("/") == 1:
+            findings.append(Finding(f, "rows/ holds one folder per open row, rows/<ID>/, and no loose files"))
         if f.startswith("handoffs/") and f.endswith(".md"):
             stem = Path(f).stem
             if stem not in HANDOFF_ROLES and stem not in open_ids:

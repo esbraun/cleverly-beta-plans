@@ -15,6 +15,7 @@ cleverly-tmle PR merged (UTC).
 | 2026-11-11 | RELEASE-0.2.3 | release 0.2.3 (adaptive TMLE and the Codex fixes) | #616 | 329f5d8 |
 | 2026-11-11 | X93 | smooth dose-response curve for a continuous treatment, with the npcausal `ctseff` comparator (S2) | #587, #608 | 329f5d8 |
 | 2026-11-11 | Codex review | external review fix groups A to D | #607, #610 and others (see `external-review/codex-deep-review-triage.md`) | kept in `external-review/` |
+| 2026-11-11 | DOCS-X90-X91 | user-guide pages and tutorials for X90 and X91 (T1, T2) | #589, #593, #606 | 329f5d8 |
 | 2026-11-10 | X90 | adaptive TMLE for a trial augmented with external data | #604 | 329f5d8 |
 | 2026-11-10 | X96 | trim and differentiate the example notebooks | #590 | 329f5d8 |
 | 2026-11-08 | X92 | plots and visualizations (`cleverly.plotting`), its examples and targeting curves | #563, #564, #566 to #568, #570, #572, #575 to #579 | 329f5d8 |
@@ -23,6 +24,9 @@ cleverly-tmle PR merged (UTC).
 | 2026-11-04 | X11 wave 2 | learned-policy follow-ups, waves 1 and 2 (remaining parts stay roadmap item X11) | #546 to #549, #551, #553, #555 | 329f5d8 |
 | 2026-11-01 | X14 comparators | R survtmle and tmle3 comparator registration | #541 | 329f5d8 |
 | 2026-11-01 | X32a comparator | R ltmle comparator registration for `longitudinal-repeated-outcome` | #538 | 329f5d8 |
+| 2026-11-01 | X33 | fitting options d, e, i, j and the survival-node-bounds study | #380, #540 | 669391b9e6 |
+| 2026-11-01 | X31 | continuous vector components at a node | #335, #346, #536 | 669391b9e6 |
+| 2026-11-01 | X32 | repeated-outcome curves (X32a, LTMLE) | #305, #538 | 669391b9e6 |
 | 2026-10-30 | X69 | documentation review for new and changed methods | #518 to #528 | 329f5d8 |
 | 2026-10-30 | X68 | worked examples for the shipped methods | #499, #502, #505, #507, #509, #511, #512, #515, #516 | 329f5d8 |
 | 2026-10-25 | X89 | readable result summaries (`cleverly._summary`) | #474, #477, #478, #480 to #486, #503, #508, #514 | 329f5d8 |
@@ -34,7 +38,6 @@ cleverly-tmle PR merged (UTC).
 | 2026-10-22 | X84 | fold-leak audit of the other cross-fitted estimators (no leak found; no code change) | none | 669391b9e6 |
 | 2026-10-22 | X21 | adaptive-propensity IPTW (with X34 folded in) | #395 | 669391b9e6 |
 | 2026-10-22 | X79 | a `repeat_stability` control that can fail on its own | #387 | 669391b9e6 |
-| 2026-10-21 | X33 | fitting options d, e, i, j and the survival-node-bounds study | #380, #540 | 669391b9e6 |
 | 2026-10-21 | X32b | repeated-outcome curves for SDR and IPSI | #306, #354, #370, #382 | 669391b9e6 |
 | 2026-10-21 | X30 | C-TMLE0 (`ctmleGlmnet` type 3) | #312, #378 | 669391b9e6 |
 | 2026-10-21 | X16 | C-TMLE candidate sequences | #308, #376 | 669391b9e6 |
@@ -49,14 +52,12 @@ cleverly-tmle PR merged (UTC).
 | 2026-10-16 | RM42b | support label, support rows, the refusal shift | #344, #347, #350 | 669391b9e6 |
 | 2026-10-16 | X19 | incremental interventions over time | #342, #345 | 669391b9e6 |
 | 2026-10-16 | 25a | owner `survival-ltmle-h3-finite-sample` (not a defect) | none | 669391b9e6 |
-| 2026-10-15 | X31 | continuous vector components at a node | #335, #346, #536 | 669391b9e6 |
 | 2026-10-15 | X42 | applied tutorials: sequential offers and sequential pricing | #315 and the pricing PR | 669391b9e6 |
 | 2026-10-15 | RM47 | omitted-variable benchmark hand-off | #337 | 669391b9e6 |
 | 2026-10-15 | RM46 | DR-TMLE known-mechanism support report | #322 | 669391b9e6 |
 | 2026-10-15 | RM45 | three library defects found by X42a | #318 | 669391b9e6 |
 | 2026-10-15 | RM44 | truncation curve and the declared-mechanism bound refusal | #311 | 669391b9e6 |
 | 2026-10-15 | X41 | sequential g-computation and IPW baselines | #309 | 669391b9e6 |
-| 2026-10-15 | X32 | repeated-outcome curves (X32a, LTMLE) | #305 | 669391b9e6 |
 | 2026-10-15 | RM42a | refusal reason codes and the comparator-backed label | #303 | 669391b9e6 |
 | 2026-10-15 | RM39 | R-runner resilience | #272, #277, #281, #285, #304 | 669391b9e6 |
 | 2026-10-15 | X14 | hazard-based and monotone survival | #310 | 669391b9e6 |

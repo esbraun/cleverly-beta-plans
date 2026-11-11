@@ -500,7 +500,7 @@ Open the PR only when every item holds:
 1. Every study for the row has run, and its artifacts are committed and pushed. A PR opened earlier
    is closed with a one-line note and reopened once the results are in.
 2. The implementation review is remediated, and any re-review it triggered is done.
-3. Statistical claims in theory and method-property docs had an Opus review.
+3. Statistical claims in theory and method-property docs had a review on the review model of the project instructions.
 4. The fast checks pass on the branch, and GitHub shows no conflict with main.
 
 Open the PR with the repo's template (docs/development/pull-requests.md), assign Eric and request a

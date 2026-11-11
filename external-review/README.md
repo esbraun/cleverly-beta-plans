@@ -4,8 +4,8 @@ This folder holds independent, whole-library reviews of `esbraun/cleverly-tmle` 
 outside the Claude project (for example OpenAI Codex). It sits outside the roadmap: nothing here
 is a TRACKER row, and a review does not block any row, merge, or release.
 
-It is separate from `reviews/`, which holds the per-row plan, design, and implementation reviews
-written inside the roadmap process.
+It is separate from a row's own plan, design and implementation reviews, which live in
+`rows/<ID>/`.
 
 ## Files
 
@@ -31,7 +31,7 @@ what not to touch, and where to write the findings. A prompt such as this is eno
    study artifacts, and writes `codex-deep-review-triage.md` through a plans PR. A finding the
    reviewer marks `S1` or `S2` gets a probe or a deliberate-mutation check before it is called
    "not a defect".
-2. Confirmed defects are fixed in cleverly-tmle PRs under the usual rules (CLAUDE.md, AGENT-BRIEF.md):
+2. Confirmed defects are fixed in cleverly-tmle PRs under the usual rules (CLAUDE.md, `guide/`):
    a defect whose fix moves a registered study regenerates that study in the same PR; nothing is
    deferred to a new roadmap row unless the fix needs new theory.
 3. Each triage line names the PR that fixed it. The review is closed when every confirmed finding

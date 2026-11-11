@@ -10,7 +10,7 @@ instructions ("Studies", "Local runs") say who runs what on which model and win 
 1. **Declare.** The row thread writes the study, its design test and the declaration commit.
    Decide before the first run whether the study is `reporting` or gated, and declare the red-cell
    reading (below).
-2. **Design review.** An Opus medium review checks the design before any run or rerun: the law,
+2. **Design review.** A review on the review model of the project instructions checks the design before any run or rerun: the law,
    whether each control can show its failure, the ladder and cell sizes, replication counts and
    pass probability, and whether every check has something to measure. Fix findings first.
    `step-prompts.md` section 7 is the review template.
@@ -19,7 +19,7 @@ instructions ("Studies", "Local runs") say who runs what on which model and win 
 4. **Brief.** The row thread writes a mechanical runner brief (below) and asks the coordinator to
    start a runner thread, or files a local queue item in `TRACKER.md` when the local machine is
    faster.
-5. **Run.** A runner thread on Sonnet medium runs exactly the brief. It may commit the files the
+5. **Run.** A runner thread runs exactly the brief. It may commit the files the
    declared run writes, push them to the named branch and open a results PR, without a further OK.
    It never changes code, thresholds, seeds, tests or artifacts, and never reruns to change a
    result.
@@ -108,6 +108,8 @@ registers its result and joins `archive/tracker-history.md`.
 - Near-zero comparisons never use `atol=0`; use a small named absolute floor and keep mutation
   controls above it.
 - A refactor is not a reason to regenerate (cleverly-tmle `CLAUDE.md`, "Tests and tooling").
+- A bare `HistGradientBoostingClassifier` propensity or density is miscalibrated below 10,000
+  rows. Use a shallow regularized booster or a degree-2 logistic mechanism.
 
 ## Comparator notes
 
@@ -118,4 +120,5 @@ registers its result and joins `archive/tracker-history.md`.
 - KernSmooth binning ties can differ by one bit between R and Python.
 - R package downloads are blocked in the cloud, so R runs go to the local queue.
 - A pending comparator sets `pending_reference=` and `pending_reason=` on the `StudyRecord`; the
-  fast tier asserts the pending state.
+  fast tier asserts the pending state. Until its run lands, docs call the evidence "Python
+  property evidence, comparator runs pending".

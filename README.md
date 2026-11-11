@@ -47,8 +47,8 @@ tools/               plans_check.py (layout checker) and plans.py (new-row, clos
 cloud-setup.sh       the cloud environment's setup script
 ```
 
-Rows open before 2026-11-12 keep their files at the root until they close: the `X91-*` files,
-`x91-d-stall/`, `separable-fallback/` and the `band-finite-sample-*` files. `tools/plans_check.py`
+Rows open before 2026-11-11 keep their files at the root until they close: the `X91-*` files,
+`x91-d-stall/`, a `separable-fallback/` folder if the separable thread adds one, and the `band-finite-sample-*` files. `tools/plans_check.py`
 lists them and accepts no new ones.
 
 ## Keeping this repo in order

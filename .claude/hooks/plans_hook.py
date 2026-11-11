@@ -92,15 +92,17 @@ def pre_write() -> int:
     if len(parts) == 1:
         finding = plans_check.root_name_allowed(parts[0], open_ids, dt.date.today())
         reason = finding.message if finding else None
-    elif not (ROOT / parts[0]).exists():
-        finding = plans_check.root_name_allowed(parts[0] + "/", open_ids, dt.date.today())
-        reason = finding.message if finding else None
     elif parts[0] == "archive":
         reason = ("archive/ holds only INDEX.md and tracker-history.md; close a row with "
                   "`python tools/plans.py close-row <ID>`")
-    elif parts[0] == "rows" and len(parts) >= 3 and parts[1] not in open_ids:
+    elif parts[0] == "rows" and len(parts) == 2:
+        reason = "rows/ holds one folder per open row, rows/<ID>/, and no loose files"
+    elif parts[0] == "rows" and parts[1] not in open_ids:
         reason = (f"rows/{parts[1]}/ has no open TRACKER row; open it with "
                   f"`python tools/plans.py new-row {parts[1]} --title ...` first")
+    elif parts[0] not in plans_check.ROOT_DIRS and not (ROOT / parts[0]).exists():
+        finding = plans_check.root_name_allowed(parts[0] + "/", open_ids, dt.date.today())
+        reason = finding.message if finding else None
     if reason:
         print(f"plans repo layout: {rel}: {reason}. See README.md, 'Keeping this repo in order'.",
               file=sys.stderr)
