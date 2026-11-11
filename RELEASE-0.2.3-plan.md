@@ -14,7 +14,7 @@ check).
 
 ## 1. Gating list
 
-The release PR is cut only when every gate below holds. Each gate names how to check it.
+The release PR is cut only when every gate below holds (G7 included, by Eric's choice). Each gate names how to check it.
 
 | # | gate | state on 2026-11-11 01:30Z | how to check |
 | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ The release PR is cut only when every gate below holds. Each gate names how to c
 | G4 | Codex B, CDR-005 linked MSM | done, #607 (3fa0ff10) | merged |
 | G5 | Codex C, CDR-002/004/006/007 and Q1 | done, #605 | merged |
 | G6 | Codex D, CDR-003 | done, #602 | merged |
-| G7 | Fix-1: CDR-008 (support record lost on transformed repeated contrasts) and Q2 (wording in `how-to-read.md`) | taken 01:22Z by the "Fix the follow-up Codex reviews" thread as one cleverly-tmle PR, no study; Eric decides whether it gates 0.2.3 (decision card in the thread, recommended: include) | if included: PR merged with a test for the identity and logit transforms and the fixed-summary wording |
+| G7 | Fix-1: CDR-008 (support record lost on transformed repeated contrasts) and Q2 (wording in `how-to-read.md`) | taken 01:22Z by the "Fix the follow-up Codex reviews" thread as one cleverly-tmle PR, no study. Eric chose 2026-11-11 01:24Z: it gates 0.2.3 | PR merged with a test for the identity and logit transforms and the fixed-summary wording |
 | G8 | main CI green on the commit the release branch starts from | #608 run 42937402983 in progress | the `ci` run on that main SHA concluded `success` (not cancelled). If the latest main run was cancelled by a later merge, read the run on the newest SHA |
 | G9 | Codex triage table says "fixed by" for every finding that ships | partial | plans PR on `external-review/codex-deep-review-triage.md`. Not a code gate; do it before the GitHub release so the notes and the triage agree |
 
