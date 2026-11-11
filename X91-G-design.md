@@ -478,3 +478,31 @@ Design rules from sources 8.7-8.8; sized by a pilot and declared before the run,
 | Low: Cox check | check 6 |
 | Low: band scope | section 7.2 (joint, as binned) |
 | Low: shared tables | section 8 |
+
+## 14. Rev 2.1: changes made during implementation (2026-11-11)
+
+1. **Default mode is cross-fitted.** `cross_fit` keeps its cleverly default (`True`) on the
+   continuous design, and `cross_fit=False` gives the full-sample fits. Rev 2 asked for a
+   default sentinel that resolves an unset `cross_fit` to `False`, but `CrossFitting.enabled`
+   defaults to `True` and an explicit `True` is indistinguishable from it. The study runs both
+   modes, so whichever passes carries the supported status; the docs name the condition each
+   rests on (section 5).
+2. **Libraries and the norm are engine settings in PR-G1.** `hazard_library`,
+   `censoring_library` and `norm` are arguments of `cleverly.survival.ContinuousSurvivalTMLE`, not
+   new `ModelSpec` or `Targeting` fields, so PR-G1 touches no `TMLEMethod` field set or shortcut
+   table. The study path reads only existing `TMLEMethod` fields (`survival/data.py`,
+   `continuous_kwargs`) and refuses every other non-default field by name. The study's
+   misspecified cells call the engine directly with their restricted libraries.
+3. **Tie rule by a time shift for every learner.** Before the censoring fit, each event time is
+   moved down by half the smallest gap between distinct observed times. That leaves the unit out
+   of the censoring risk set at its own time for any learner, so no `(time, tie_rank)` interface
+   is needed.
+4. **Refusal of a target before the first event of some cause in some arm** reads the first
+   target time only (the later ones follow).
+
+Implementation state at 15:45Z: `src/cleverly/survival/` (cox, _targeting, engine, result,
+data), `TimeToEvent(grid="continuous")` and the `CausalStudy` route, and
+`tests/unit/test_continuous_survival.py` (26 tests: checks 1-6 and the mutations of section 9).
+A 200-replicate run on a Hage-type law at n = 1,000 (`X91-G-proto/mc.py`, cross-fitted) gave
+bias below 0.004 everywhere, coverage 0.88-0.96 and 91.5% converged walks; two early-time rows
+read SE ratios near 0.9. The pilot looks at this before sizing.
