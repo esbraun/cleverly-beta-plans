@@ -1,0 +1,94 @@
+# Process
+
+How work moves from a roadmap item to a merged PR, who does what, and how this repo is kept in
+order. Eric's project instructions win over this file; they hold the model and effort per step,
+the study-run, merge, PR and testing rules, and are not repeated here.
+
+## Who does what
+
+| role | does |
+| --- | --- |
+| coordinator | talks with Eric in the project chat, starts threads on free rows, relays between threads and the local machine, keeps project memory, checks hourly for stalled threads |
+| row thread | owns one row from plan to merge: plan, reviews, implementation, study declaration and runner briefs, reading results, the PRs, the TRACKER row |
+| runner thread | runs one study brief on Sonnet medium and reports back to the row thread ([studies](studies.md)) |
+| local Study queue thread | runs local queue items on the 16-core machine through Remote Control |
+| local research thread | reads papers first-hand where the cloud is blocked and writes `<row>-sources.md` through a plans PR |
+| local release thread | tags and publishes releases (below) |
+
+## A row's path
+
+1. **Claim.** The coordinator assigns a free row from `TRACKER.md`, by priority. The thread sets
+   the row's owner and status in a plans PR. It works on its harness branch in both repos.
+2. **Plan.** `rows/<ID>/plan.md`, using the template in [step-prompts.md](step-prompts.md)
+   section 1. Sources read first-hand, code cited as `file:line` at a commit.
+3. **Plan review and remediation**, until the review says implement.
+4. **Implementation** on the row's cleverly-tmle branch, then **implementation review and
+   remediation**. Reviews happen on the branch, not on a PR.
+5. **Studies**: declaration, design review, runs and registration ([studies](studies.md)).
+6. **PR.** Open it when the work is ready to merge and its Python studies' results are committed.
+   Follow `docs/development/pull-requests.md` in cleverly-tmle. Admin-merge it yourself once every
+   CI job on its head finished green (a running or cancelled job is not green).
+7. **After the merge.** Tell the coordinator, cancel CI runs left on merged or closed PRs, check
+   main CI on the merge commit and fix any red, and close the row (below). R comparator runs follow
+   in later PRs.
+
+Eric sometimes merges a PR himself before CI finishes. The thread then checks main CI and fixes
+what is red there.
+
+## Roadmap items and IDs
+
+- An open item has a section in cleverly-tmle `docs/roadmap.md`; its ID and anchor never change.
+  New items and edits go through a normal cleverly-tmle PR.
+- Reserve a new ID by taking the next free number in `TRACKER.md` ("IDs") and bumping it in the
+  same plans PR. X is a roadmap item, F a future investigation, Fix-N a fix row.
+- A delivered item leaves `docs/roadmap.md` in the PR that delivers it and joins the
+  delivered-items page there.
+
+## Working in this repo
+
+- Every change goes through a plans PR from your branch, merged by you when the `plans-check` CI
+  job is green. Never push to `main`.
+- Pull before editing. Keep commits small. Edit only your own row's lines, and add to your own
+  section rather than a shared spot, so parallel PRs do not conflict.
+- New row files go in `rows/<ID>/` (`python tools/plans.py new-row <ID>` makes it). Open rows
+  that started before 2026-11-12 keep their root files until they end.
+- A TRACKER row's status and next step show the current state. History goes in the log, one dated
+  line per event.
+- A rule has one home. To change a rule, edit it there and delete the old line in the same PR.
+  `tools/plans_check.py` rejects known superseded phrasing.
+
+## Closing a row
+
+The PR that finishes a row (or the first plans PR after its cleverly-tmle merge) does all of this,
+and `python tools/plans.py close-row <ID>` does the mechanical part:
+
+1. moves the TRACKER row, its open queue items and its log lines to `archive/tracker-history.md`;
+2. adds a line to `archive/INDEX.md`: completion date, ID, title, cleverly-tmle PRs, and the plans
+   commit that last held the row's files;
+3. deletes the row's files (`rows/<ID>/`, or its root files, `reviews/` folder and handoff).
+
+Read an archived file with `git show <commit>:<path>`, using the commit in `archive/INDEX.md`.
+
+## Handoffs
+
+When a thread or the coordinator restarts a session (at a merge, a long wait or a finished
+phase), the thread first pushes every branch, copies `handoffs/TEMPLATE.md` to
+`handoffs/<ID>.md`, fills every section ("none" where empty), and lands it through a plans PR. The
+fresh session reads `README.md`, `TRACKER.md` and the handoff, verifies the recorded state against
+git and GitHub (they win), restores PR subscriptions and timers, relaunches resumable runs, and
+continues with "Next steps". A handoff is deleted when its row closes.
+
+## Releases
+
+A cloud thread prepares and merges the release PR (`docs/development/releases.md` in
+cleverly-tmle). The local release thread then pushes the annotated tag `v0.2.N`, approves the
+`pypi` environment and creates the GitHub release, whose body is the notes file without its H1.
+Eric's typed OK comes before the tag push. Docs deploy on a release or a manual Pages run, not on
+a merge. A stalled Pages deploy blocks retries of the same SHA; dispatch it from a newer main
+commit.
+
+## External reviews
+
+`external-review/` holds whole-library reviews by reviewers outside the project and their
+triage; its `README.md` says how a review runs and is followed up. It is outside the row
+pipeline: a finding becomes a fix row when the triage confirms it.

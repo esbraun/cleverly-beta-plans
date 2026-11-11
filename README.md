@@ -1,0 +1,65 @@
+# cleverly plans
+
+Private planning repo for [esbraun/cleverly-tmle](https://github.com/esbraun/cleverly-tmle). It
+holds the tracker of open work, the working rules, open rows' plans and reviews, and an archive of
+finished rows. Plans never enter a cleverly-tmle commit.
+
+Authority, highest first: Eric's words in the thread; Eric's project instructions (project
+settings); the files under `guide/`; everything else. Git and GitHub are the final word on state.
+
+## First steps of a session
+
+1. `git -C <plans clone> pull --rebase`. The container snapshot can be a week old.
+2. Read `TRACKER.md`: priority, what is in flight, the open rows, the queue and the next free IDs.
+3. Open the guide file your task needs (table below), and your row's files.
+4. In cleverly-tmle, read `CLAUDE.md`, then build the venv
+   ([guide/environment.md](guide/environment.md#cloud-sessions)).
+5. When resuming from a handoff, follow [guide/process.md](guide/process.md#handoffs).
+
+## Where to look
+
+| question | file |
+| --- | --- |
+| What is open, who owns it, what is next, in what order? | [TRACKER.md](TRACKER.md) |
+| How does a row move from plan to merge? Who does what? How do I close a row? | [guide/process.md](guide/process.md) |
+| How do I design, review, brief, run or read a study? What do I do with a red cell? | [guide/studies.md](guide/studies.md) |
+| Is this extension allowed? Which estimator form? How do I cite? | [guide/science.md](guide/science.md) |
+| Why does this command fail here? What are the machine limits and traps? | [guide/environment.md](guide/environment.md) |
+| What prompt do I give a subagent for this step? | [guide/step-prompts.md](guide/step-prompts.md) |
+| What did Eric decide about X? | [guide/decisions.md](guide/decisions.md) |
+| Which model and effort for this step? | Eric's project instructions |
+| What is the spec of an open roadmap item? | cleverly-tmle `docs/roadmap.md` |
+| What happened to a finished row, and where are its files? | [archive/INDEX.md](archive/INDEX.md) |
+| What did an external reviewer find? | [external-review/](external-review/README.md) |
+
+## Layout
+
+```text
+README.md            this page
+TRACKER.md           open work only
+guide/               the working rules, one topic per file
+rows/<ID>/           plan, reviews, progress, briefs and sources of a row
+handoffs/            TEMPLATE.md and handoffs of open threads
+archive/             INDEX.md (finished rows, newest first) and tracker-history.md
+external-review/     whole-library reviews from outside the project and their triage
+tools/               plans_check.py (layout checker) and plans.py (new-row, close-row)
+.claude/             Claude Code hooks that run the checker during a session
+cloud-setup.sh       the cloud environment's setup script
+```
+
+Rows open before 2026-11-12 keep their files at the root until they close: the `X91-*` files,
+`x91-d-stall/`, `separable-fallback/` and the `band-finite-sample-*` files. `tools/plans_check.py`
+lists them and accepts no new ones.
+
+## Keeping this repo in order
+
+These rules are enforced: `tools/plans_check.py` runs in the `plans-check` CI job on every PR, in
+the session hooks, and in a weekly hygiene check.
+
+- New row files go in `rows/<ID>/` (`python tools/plans.py new-row <ID>`), never at the root.
+- The PR that finishes a row closes it: `python tools/plans.py close-row <ID>` moves its TRACKER
+  row and log lines to the archive, adds its `archive/INDEX.md` line and deletes its files.
+- `TRACKER.md` holds open work only. A row's status and next step show the current state; history
+  goes in the log.
+- A rule has one home. To change one, edit it there and delete the old line in the same PR.
+- Every change lands through a plans PR, merged by its author once `plans-check` is green.

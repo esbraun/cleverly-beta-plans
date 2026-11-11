@@ -1,0 +1,40 @@
+# Standing decisions
+
+Eric's decisions that still bind every thread, newest first. Each line gives the date, the
+decision and, where it helps, the reason. Eric's project instructions (project settings) hold
+the rules on models and effort, study runs, local runs, choices, pull requests, merging, testing,
+dependencies, upkeep and progression. They win over this file, and this file does not repeat them.
+
+A decision that applies to one row only lives in that row's plan, not here. When Eric changes a
+decision, edit its line here and delete the old one in the same plans PR.
+
+| date | decision |
+| --- | --- |
+| 2026-11-11 | Plans repo layout: sessions read `README.md`, then `TRACKER.md`. The priority order lives in `TRACKER.md`. Finished rows leave the tree and are listed in `archive/INDEX.md`. The layout is enforced by `tools/plans_check.py` in CI and by Claude Code hooks. |
+| 2026-11-11 | Fixes first: after the work in flight finishes, the fix rows take threads and study compute before any feature row (`TRACKER.md`, Priority). |
+| 2026-11-11 | Releases run on one local thread with no per-step approvals; Eric's standing OK covers the merge, tag, environment approvals and GitHub release. Eric's typed OK is still needed before the tag push. Release notes skip the examples. |
+| 2026-11-10 | Do not repeat a long run just to re-register a known-acceptable result. |
+| 2026-11-09 | One thread per new tutorial. New tutorials follow "Which checks a page runs" in `docs/development/example-notebooks.md`. |
+| 2026-11-08 | CI must stay under 1.5 hours, and its checks must stay meaningful. |
+| 2026-11-07 | Deep-learning methods use PyTorch through the optional extra `cleverly[torch]`, imported lazily; no lightning, pycox or optuna. |
+| 2026-11-07 | TMLE first. Non-TMLE estimators enter only as utilities or auxiliaries a TMLE method needs, and the plan names the role ([science](science.md)). |
+| 2026-11-05 | HAL is out of scope for this repo. No basis-learner row; the `hapc` requirement is dropped. |
+| 2026-11-05 | The roadmap gate "P1, R1 and R2 move forward only when they reduce a concrete implementation burden" is lifted. |
+| 2026-11-05 | Eric does not want a local copy of the JCI PDF; do not ask again. |
+| 2026-11-04 | No "alpha" or "beta" wording in README or docs; the 0.x version is enough. Releases are v0.2.N. |
+| 2026-10-30 | Example titles read "<plain subject>: <method>", under their sidebar section. |
+| 2026-10-23 | Be choosy about reruns of long studies. One red row in a family of about 20 gated rows has a designed chance of a few percent; diagnose cheaply first and rerun at most the affected cell, only for a code defect ([studies](studies.md)). |
+| 2026-10-23 | Notebooks run their refit cells in the slow test tier. |
+| 2026-10-23 | Open a pull request only when it is meant to merge. Reviews happen on branches. |
+| 2026-10-15 | Every estimate carries a support label, supported or experimental, with no opt-in. The standard is `SupportRows` in `src/cleverly/_support_rows.py`. |
+| 2026-10-14 | Python studies gate a merge; R comparator studies follow in later PRs and never block. |
+| 2026-10-14 | Theory and comparators: a missing comparator never blocks a method, study or release, and a comparator never replaces missing theory (`docs/architecture-invariants.md#theory-and-comparators`). |
+| 2026-10-12 | Changes reach `main` of either repo only through a pull request. |
+| 2026-10-12 | Cleanup of finished scratch, caches and merged worktrees is allowed without asking. Check that a worktree is clean and its HEAD pushed first. |
+| 2026-10-07 | Red cells: fix genuine defects and rerun under a fresh declaration; never game a test ([studies](studies.md)). |
+| 2026-10-07 | Be generous with natural extensions built from standard steps, never with anything that needs a new fundamental proof ([science](science.md)). |
+| standing | Plans never enter a cleverly-tmle commit or PR: that repo is public and the plans are private. |
+| standing | Shared-test and allow-list edits by threads other than study runners need Eric's typed OK naming the action. |
+| standing | Never lower a registry floor or threshold to pass a draw without an Opus review. |
+| standing | Never send the user's email or other identifiers to an external service. |
+| standing | Keep the tag `rm18-slopes-declaration`; it marks the RM18 slopes pre-registration. |

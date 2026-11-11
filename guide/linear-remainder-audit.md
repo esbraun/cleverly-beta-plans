@@ -1,5 +1,9 @@
 # Linear-remainder audit: every shipped estimator and inference path
 
+Reference for the rule in [science.md](science.md#the-linear-remainder-check). The files it cites
+(`X21-validity-verification.md`, `DRTMLE-dr-validity.md`, `X17-red-diagnosis.md`) left the tree in
+the 2026-10-23 cleanup; read them with `git show 669391b9e6:<file>`.
+
 Auditor report, 2026-10-08. Code read at `origin/main` = `572501b8`, in a temporary detached
 worktree that was removed afterwards. Follows `X21-validity-verification.md`,
 `DRTMLE-dr-validity.md` and `X17-red-diagnosis.md`.
