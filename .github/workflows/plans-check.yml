@@ -1,0 +1,29 @@
+name: plans-check
+
+# Runs tools/plans_check.py, the single definition of "in order" for this repo, on every pull
+# request, on every push to main, and weekly so drift on main (an expired pointer, an old log
+# line, a stale row) shows up even when nobody opens a PR.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  plans-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/plans_check.py

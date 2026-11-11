@@ -44,6 +44,10 @@ through Remote Control. The clones are `C:/Users/erics/Documents/Projects/clever
 - The Bash tool collapses `\` inside a heredoc, even with a quoted delimiter. Write generated code
   with backslashes using the Write tool.
 - Never use bare `git stash`.
+- The plans hooks reach a local session only when it starts in the plans clone (its
+  `.claude/settings.json`). To get them in a session that starts in the cleverly-tmle checkout,
+  copy the `hooks` block of `cloud-setup.sh` into that checkout's `.claude/settings.local.json`
+  with the local plans path.
 - Probes beside a running study stay under n = 8,000 and 4 GB: the binned-density design costs
   about n × bins² × 8 bytes.
 
