@@ -503,6 +503,6 @@ Design rules from sources 8.7-8.8; sized by a pilot and declared before the run,
 Implementation state at 15:45Z: `src/cleverly/survival/` (cox, _targeting, engine, result,
 data), `TimeToEvent(grid="continuous")` and the `CausalStudy` route, and
 `tests/unit/test_continuous_survival.py` (26 tests: checks 1-6 and the mutations of section 9).
-A 200-replicate run on a Hage-type law at n = 1,000 (`X91-G-proto/mc.py`, cross-fitted) gave
+A 200-replicate run on a Hage-type law at n = 1,000 (`X91-G-proto/mc.py`, full-sample fits, the engine default at the time) gave
 bias below 0.004 everywhere, coverage 0.88-0.96 and 91.5% converged walks; two early-time rows
 read SE ratios near 0.9. The pilot looks at this before sizing.
