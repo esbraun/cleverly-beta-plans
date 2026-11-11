@@ -26,17 +26,25 @@ The release PR is cut only when every gate below holds (G7 included, by Eric's c
 | G6 | Codex D, CDR-003 | done, #602 | merged |
 | G7 | Fix-1: CDR-008 (support record lost on transformed repeated contrasts) and Q2 (wording in `how-to-read.md`) | taken 01:22Z by the "Fix the follow-up Codex reviews" thread as one cleverly-tmle PR, no study. Eric chose 2026-11-11 01:24Z: it gates 0.2.3 | PR merged with a test for the identity and logit transforms and the fixed-summary wording |
 | G8 | main CI green on the commit the release branch starts from | #608 run 42937402983 in progress | the `ci` run on that main SHA concluded `success` (not cancelled). If the latest main run was cancelled by a later merge, read the run on the newest SHA |
+| G10 | Tutorial outputs still match under the new `cc_ls` default | #605 re-executed only `twins-causal-inference.ipynb` | list the notebooks whose fits use the default learner library (or a `SuperLearner` on `"auto"`) on a continuous nuisance; run `pytest -q tests/unit/test_documentation_runtime.py -k <stem> -m slow` for each, or record why none is affected. Re-execute any notebook whose narrated numbers move, in its own PR before the cut |
+| G11 | Main frozen from the cut to the tag push | n/a | the coordinator holds every cleverly-tmle merge from the moment the release branch is cut until `v0.2.3` is pushed (about the length of one CI run plus Eric's approval) |
 | G9 | Codex triage table says "fixed by" for every finding that ships | partial | plans PR on `external-review/codex-deep-review-triage.md`. Not a code gate; do it before the GitHub release so the notes and the triage agree |
 
-Not gates (they ship in a later 0.2.N if they land after the release PR is cut): X91 parts F and
-G, the X4-finite-sample (SDR n=2000) thread, the six-regimen band thread, Fix-2 onward, the X90 R
-atmle comparator pairing, docs-only roadmap PRs such as #609. Any PR that merges after the
-release PR is cut goes into 0.2.4; the release PR does not chase main.
+Not gates: X91 parts F and G, the X4-finite-sample (SDR n=2000) thread, the six-regimen band
+thread, Fix-2 onward, the X90 R atmle comparator pairing, docs-only roadmap PRs such as #609.
+They ship in 0.2.4 if they merge after the tag.
+
+Why G11: the repo merges with merge commits and `publish.yml` accepts only a tag inside main's
+history, so the release merge commit contains everything on main when it merges. A PR that merged
+between the cut and the release merge would ship in 0.2.3 without a line in the notes. If one
+slips through anyway, add its bullet to the notes on the release branch and re-run the notes
+review before merging.
 
 ## 2. Version bump
 
 One release PR from main, on a branch of the release thread, titled "Release 0.2.3". It changes
-exactly these files, as the 0.2.2 release PR (#601) did:
+these files, as the 0.2.2 release PR (#601) did, plus `tests/prose-report.md` if the prose
+ledger refresh touches it:
 
 | file | change |
 | --- | --- |
@@ -68,8 +76,8 @@ no installed behavior; they appear under Documentation only.
 # cleverly 0.2.3
 
 This release adds adaptive TMLE for a randomized trial augmented with external data, and fixes
-the findings of an external code review in the missingness tilt, linked marginal structural
-models, competing-risk hazards, the SuperLearner and dose-response lookups.
+the missingness tilt, linked marginal structural models, competing-risk hazards, the
+SuperLearner and dose-response lookups.
 
 ## Upgrade notes
 
@@ -78,10 +86,14 @@ models, competing-risk hazards, the SuperLearner and dose-response lookups.
 - A marginal structural model under a logit or log link now has a different coefficient: the
   minimiser of the link's quasi-likelihood (cumulant) loss, as in Rosenblum and van der Laan
   (2010) and R `ltmleMSM`, instead of mean-scale least squares. Identity-link MSMs are unchanged.
-  Refit linked MSMs; their coefficients and intervals change. ([#607](https://github.com/esbraun/cleverly-tmle/pull/607))
-- A regression `SuperLearner` with `meta_learner="auto"` now combines its candidates with
-  `"cc_ls"`, so its predictions, and the estimates built on them, can change slightly. Pass
-  `meta_learner="nnls"` to keep the earlier combination, which has no oracle guarantee.
+  Refit linked MSMs; their coefficients and intervals change. One fluctuation now solves the
+  scores, so `Fluctuation.stratified` is removed, stratum coefficients of a linked MSM come from
+  that pooled fluctuation, and `res.fluctuations["msm"].projection` is `None` where it held the
+  per-round trace. ([#607](https://github.com/esbraun/cleverly-tmle/pull/607))
+- `meta_learner="auto"`, the `SuperLearner` default, now combines regression candidates with
+  `"cc_ls"`. Every fit that uses the default learner library on a continuous nuisance goes through
+  it, so those estimates change. Pass a `SuperLearner(meta_learner="nnls")` to keep the earlier
+  combination, which has no oracle guarantee.
   ([#605](https://github.com/esbraun/cleverly-tmle/pull/605))
 - **[pending A2]** `missingness_tilt` rows off gamma = 0: state what A2 publishes (targeted point
   and its own interval) and whether `tipping_gamma(use_ci=True)` works again. If A2 does not ship,
@@ -91,32 +103,33 @@ models, competing-risk hazards, the SuperLearner and dose-response lookups.
 
 ## Added
 
-### Trials augmented with external data
-
 - Adaptive TMLE (van der Laan, Qiu, Tarp and van der Laan, J. Causal Inference 14(1):20240025)
   estimates the average treatment effect from a randomized trial pooled with external
   real-world rows. Declare the design with `TrialWithExternalData(source=...)` and the estimand
   with `TrialATE(population="pooled" | "trial")`; `CausalStudy.estimate()` picks
   `AdaptiveTMLEMethod` (`"atmle"`) on this design. Lasso-selected working models describe the
   effect and the external bias; `form="cv"` (default) is the paper's adaptive CV-TMLE and
-  `form="pooled"` its Algorithm 1. The interval covers the projection on the selected working
-  model, and covers the trial effect when that model contains the bias, so every estimate carries
-  the status `working_model_projection` and reads `experimental`. Sensitivity analyses,
-  refutations and truncation curves refuse on this design. Results are `AdaptiveTMLEResult`.
+  `form="pooled"` its Algorithm 1. The treatment is binary and the effect is a difference; other
+  treatments and ratio scales are refused. The interval covers the effect projected on the
+  working models the fit selected. It covers the pooled or trial effect only when those models
+  approximate both the treatment effect and the external bias closely enough, and no data check
+  confirms that, so every estimate carries the status `working_model_projection` and reads
+  `experimental`. Results are `AdaptiveTMLEResult`; the technical reference
+  (`technical-reference/adaptive-tmle.md`) lists what is refused.
   ([#604](https://github.com/esbraun/cleverly-tmle/pull/604))
 
-### Learners
-
 - `SuperLearner(meta_learner="cc_ls")` combines candidates by least squares on the simplex (R
-  `method.CC_LS`), the combination the oracle inequality covers for squared error. It falls back
-  to the discrete selector if the solver fails, and `"nnloglik"` falls back to it.
+  `method.CC_LS`), the combination the oracle inequality covers for squared error with a bounded
+  outcome. It falls back to the discrete selector if the solver fails or the ensemble's risk
+  exceeds the best single candidate's, and `"nnloglik"` falls back to it.
   ([#605](https://github.com/esbraun/cleverly-tmle/pull/605))
 
 ## Fixed
 
-- `missingness_tilt` no longer publishes, at gamma != 0, a confidence interval built from the MAR
-  standard error. The tilted parameter has its own sampling variance (2.2 times the MAR value on
-  the reviewer's law). ([#603](https://github.com/esbraun/cleverly-tmle/pull/603))
+- `missingness_tilt` no longer publishes, for arm means and linear contrasts at gamma != 0, a
+  confidence interval built from the MAR standard error. The tilted parameter has its own sampling
+  variance: with 5,000 rows per arm, an outcome mean of 0.1, 30% recorded and gamma = 2, its
+  standard deviation is 0.0174 against the MAR 0.0078. ([#603](https://github.com/esbraun/cleverly-tmle/pull/603))
 - **[pending A2]** the targeted tilt bullet, with its estimand, conditions and the registered
   study that measured it.
 - Linked MSM fits no longer stop at a stationary point that is not the declared minimiser. The
@@ -125,13 +138,14 @@ models, competing-risk hazards, the SuperLearner and dose-response lookups.
   `ConvergenceWarning`. ([#607](https://github.com/esbraun/cleverly-tmle/pull/607))
 - Hazard `LTMLE` with competing events keeps each cause's share in a cell where every follower has
   an event, and when the largest cause sits at the upper logit clip. Earlier versions split such
-  events equally among the causes. Single-cause fits are unchanged.
+  events equally among the causes in a full cell, and distorted the cause ratios at the clip.
+  Single-cause fits are unchanged; refit competing-risk hazard fits.
   ([#602](https://github.com/esbraun/cleverly-tmle/pull/602))
 - Refitting a `SuperLearner` on a binary outcome after a multiclass fit no longer predicts from
   the old classes. ([#605](https://github.com/esbraun/cleverly-tmle/pull/605))
 - `DoseResponseResult.estimate` matches a dose by exact value or by parameter name and raises
   `KeyError` otherwise. It used to return a nearby dose. The held-modifier band lookup in the
-  curve plot is exact too. ([#605](https://github.com/esbraun/cleverly-tmle/pull/605))
+  curve plot matches exactly, or within 1e-12 when one grid value does. ([#605](https://github.com/esbraun/cleverly-tmle/pull/605))
 - The missingness and truncation sensitivity plots join their points in order of the x value.
   ([#605](https://github.com/esbraun/cleverly-tmle/pull/605))
 - **[pending Fix-1]** A transformed repeated longitudinal contrast keeps its support record, so it
@@ -153,14 +167,15 @@ models, competing-risk hazards, the SuperLearner and dose-response lookups.
 
 Points for the release thread to check against the code before the notes are final:
 
-- #607 removed `MSMRegimenFit.alternation`, `max_outer` on the longitudinal MSM path,
-  `Fluctuation.stratified` and `solve_with_stratified_projection`. None was exported from
-  `cleverly` or `cleverly.longitudinal`, or named in the docs, at 3fa0ff10^1, so the notes need no
-  removal bullet. Recheck only if the release diff shows otherwise.
-- The adaptive TMLE bullet: confirm the refusals and the "more than two levels / ratio scale"
-  limits against `docs/technical-reference/adaptive-tmle.md` before adding them; link that page
-  rather than listing every refusal.
+- #607: `Fluctuation.stratified` (exported through `cleverly.fluctuation` and named in
+  `msm-projections.md` and `point-treatment-tmle.md` before #607) is covered in the MSM upgrade
+  note. `MSMRegimenFit.alternation`, the longitudinal `max_outer` and
+  `solve_with_stratified_projection` were internal; confirm none was documented.
+- #607 also removed a scope row, "one-shot non-identity-link MSM refused", that no code enforced.
+  No bullet: behavior did not change.
 - The `cc_ls` default: confirm `"auto"` picks it only for regression (not classification).
+- The CDR-003 fix keeps cause shares down to the lower clip (about (alpha/(1-alpha))^2 of the
+  largest cause). Say so only if the docs state it in user terms.
 
 ## 4. Publish steps
 
@@ -180,7 +195,8 @@ push tags and the GitHub tools here cannot create releases. Eric approves the `p
    `git fetch origin main && git tag -a v0.2.3 <merge-sha> -m "cleverly 0.2.3" && git push origin v0.2.3`.
    Check `remote_control_status` first; the device may be asleep.
 6. **publish.yml** runs on the tag: verify (tag = `_version.py`, SHA in main history), build once,
-   TestPyPI, then PyPI after Eric approves the `pypi` environment in Actions. If a job fails
+   TestPyPI, then PyPI. Review both publishing environments in Actions (releases.md step 6):
+   `pypi` needs Eric's approval, and `testpypi` may wait for one too. If a job fails
    after upload, resume with the existing artifact; never reuse or delete a published version.
 7. **Check PyPI**: https://pypi.org/project/cleverly/0.2.3/ lists the wheel and sdist, and in a
    clean venv `pip install "cleverly==0.2.3"` then
@@ -204,15 +220,16 @@ stalled SHA did not help.
 
 Steps:
 
-1. Within 10 minutes of `publish` succeeding, find the `pages` run whose `head_sha` is the
-   release SHA. Expect `build` in about 5 minutes and `deploy` in under 2.
+1. Within 10 minutes of `publish` succeeding, find the `pages` run with event `workflow_run`
+   created just after that publish run (`gh run list --workflow pages.yml --event workflow_run`,
+   or the Actions list). Its `head_sha` can show main's HEAD; the checkout step uses the publish
+   run's SHA. Expect `build` in about 5 minutes and `deploy` in under 2.
 2. When `deploy` succeeds, check the live site:
    `curl -fsS https://esbraun.github.io/cleverly-tmle/development/release-notes-0.2.3.html | grep -q "cleverly 0.2.3"`,
    and that the site header shows `0.2.3` (`docs/conf.py` reads `cleverly.__version__`).
-3. If `deploy` fails or sits past 10 minutes: do not re-run the same SHA. Dispatch `pages` by hand
-   on `main` once main has a commit newer than the release SHA (any merged PR will do; the
-   release thread can merge the next ready one, for example the G9 follow-up's cleverly-tmle
-   companion if there is one, or #609). The site then carries 0.2.3 plus that commit, which is
-   what happened at 0.2.2 and is acceptable. Never push to main directly to make a new SHA.
-4. If main has no newer commit within a few hours, re-run the failed deploy job once, and if that
-   fails, tell Eric in the thread with the run link.
+3. If `deploy` fails or sits past 10 minutes: do not re-run it on the same SHA. Lift the G11
+   freeze; once main has a commit newer than the release SHA from the normal flow of merges,
+   dispatch `pages` by hand on `main`. The site then carries 0.2.3 plus those commits, which is
+   what happened at 0.2.2 and is acceptable. Never push to main, or merge a PR only to make a new
+   SHA.
+4. If the dispatch from a newer commit also fails, tell Eric in the thread with the run links.
