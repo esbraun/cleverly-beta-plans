@@ -106,3 +106,38 @@ tool. Never push to `main` or `$RUN_BRANCH`, never force-push, open no PR.
 The results branch and SHA, core count and wall time per study, and per study: exit status, the
 smoke summary (minimum Kish, refused share, out-of-range count per cell), and the replay summary
 line from `run.log` (rows compared, largest difference). Nothing about coverages.
+
+## Complete rerun of a study with a replay miss
+
+The declaration sends a study whose targeted rerun missed the replay rule to a complete rerun, a
+normal regeneration at the same `RUN_COMMIT`, written outside the repository. Its band cells are
+read with the rest of the wave. As of 2026-11-11 one study takes it: `default-simultaneous-bands`
+(share A missed at `missing_outcome_drtmle__pointwise_joint_control` r111, 6.3e-8, which the
+thread reproduced on the same commit; the fit is identical on code at `4fcc80d6`, so the
+baseline's replicate came from a different platform, not from a code change).
+
+Same setup and run guard as above.
+Then, for `S=default-simultaneous-bands` (directory `default_bands`):
+
+```bash
+D=default_bands; S=default-simultaneous-bands
+mkdir -p "$W/complete/$S" "$W/complete-cache"
+nohup python "tests/canonical/$D/regenerate.py" --jobs "$JOBS" \
+    --cache "$W/complete-cache" --output "$W/complete/$S" > "$W/$S-complete.log" 2>&1 &
+echo $! > "$W/pid"
+```
+
+Wait as in step 3. A restart resumes with the same command and `--cache`. Check: exit 0, and
+`$W/complete/$S/manifest.json`, `properties.csv` and `property-replicates.parquet` exist. Any
+traceback or refused gate: stop, keep everything, report the last 60 lines. Do not open
+`properties.csv` or read coverages. Push to `band-wave2/complete-$S`:
+
+```bash
+git switch -c "band-wave2/complete-$S"
+mkdir -p wave2-complete && cp -r "$W/complete/$S" wave2-complete/
+git add wave2-complete && git commit -m "band-finite-sample Wave 2 complete rerun, $S (run at $RUN_COMMIT)"
+git push -u origin "band-wave2/complete-$S"
+```
+
+Report the branch and SHA, cores, wall time, exit status, and the regeneration's closing lines
+(gate summary only, no coverages). About 10 CPU-h.
