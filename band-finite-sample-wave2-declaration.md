@@ -121,8 +121,12 @@ the minimum Kish count, the refused share, the count of out-of-range levels and 
 `--timing` measured 6 studies (about 0.45 s a fit); the heavy studies
 (`longitudinal-repeated-sdr`, `ctmle-oat-per-arm-parametric-extensions`,
 `default-simultaneous-bands`, the long-horizon and repeated-outcome studies) are timed first on
-their runner, with `--timing` stratified by cell and weighted by band keys. Budget: the plan's 180
-to 460 CPU-h until the heavy studies are timed (the six timed studies average about 0.45 s a fit). Studies are independent and are split across cloud
+their runner, with `--timing` stratified by cell and weighted by band keys. Measured: 
+`longitudinal-repeated-sdr` 48.5 CPU-h, `long-horizon-categorical-ltmle` 32.4,
+`long-horizon-ltmle` 13.0, `default-simultaneous-bands` 11.0,
+`ctmle-oat-per-arm-parametric-extensions` 5.7; the six first-timed studies about 0.45 s a fit.
+Estimate for the wave about 175 CPU-h (untimed studies at 1.35 s a fit), split into three cloud
+shares and one local share (`band-finite-sample-wave2-runner-brief.md`). Studies are independent and are split across cloud
 runners (about 4 cores each) and the local machine (16 cores).
 
 ## Support after the wave (unblocked)
