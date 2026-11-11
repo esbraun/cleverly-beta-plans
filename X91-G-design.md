@@ -514,7 +514,7 @@ Implementation review fixes are in cleverly-tmle e0dc4fc2 and b74aec08. The stud
 - **Law.** Section 10's law with $\beta = 1$ on $Z X_4$, where $X_4 = 1\{X_3 < 1\}$ is a column, so the Cox `"interaction"` model holds the truth. The target times are the observed event-time quartiles (0.46, 1.12, 2.32). The truth is computed by quadrature split at $X_3 = 1$, and it matches Monte Carlo to $10^{-4}$. The efficient spread uses a closed-form martingale term (`efficiency_sd`).
 - **Primary (gated).** `both_{fs,cf}_{1k,4k}` covers all 18 rows: risks of 2 arms x 2 causes x 3 times, plus 6 risk differences.
 - **double_robustness at n = 4,000, on the dependent-censoring law, cross-fitted.** All three cells read the treated arm's cause-1 risk at t = 1.12.
-  - `mechanism_correct`: the hazard is wrong.
+  - `mechanism_correct`: the hazard is wrong. The wrong hazard is the Cox `"treatment"` model alone, not section 10's `"treatment"` and `"main"` library. On a draw of 20,000, `"main"` reads the treated cause-1 risk at t = 1.12 as 0.2367 against a truth of 0.2354, so that library would be wrong in name only. `"treatment"` alone reads it as 0.288 (about 5 SE at 4,000).
   - `outcome_correct`: the propensity and the censoring are wrong.
   - `both_wrong`: the control.
 - **interval_calibration at n = 4,000.** It uses `both_cf_4k` and reads cause-1's risk difference at t = 1.12, with the shared controls.
