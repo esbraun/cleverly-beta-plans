@@ -55,8 +55,8 @@ asserts `covered == (estimate <= std_error)` before it returns (tolerance 1e-9 r
 The failure accounting adds clause `S7s` (aligned fill: a lost band replicate uncovered, a lost
 identity-control replicate covered) for the scale control.
 
-**Gain clause.** At R = 13,600 the floor 1e-4 is 1.4 replicates, so the clause is in effect "the
-99% lower bound of the paired gain is above 0". It detects a null transform, which gains exactly
+**Gain clause.** At R = 13,600 the floor 1e-4 is 1.4 replicates, and the bootstrap means move in
+steps of 1/13,600, so the clause needs a lower bound of at least 2 net replicates. It detects a null transform, which gains exactly
 0 on every replicate. It is not the coverage gate and claims no size of gain. Rev 1's 0.002 floor
 was a planning value never declared; with it the clause would pass with about 0.977 and the
 family with about 0.93.
@@ -79,14 +79,23 @@ replay witness.
 primary replicate row, must equal the committed row at `3fa0ff10` (manifest commit `1510e6ff`) to
 1e-9 absolute on each numeric column, with identical `covered`, `rejected` and verdict columns.
 The cells that change are the six above and those the `X4-finite-sample` declaration names. A
-difference beyond the tolerance stops the run's registration and is reported, not committed.
+difference beyond the tolerance stops the run's registration and is reported, not committed. The
+comparison is scripted (`replay_witness.py` in the runner brief).
 Cost: about 12 CPU-h for the existing cells plus about 2.1 CPU-h for this cell (0.55 s a
 replicate measured on the branch), plus the X4 cells.
+
+A fit that raises stops the run as it did before (for example a band estimand under a
+constant-node status, which makes the harness's identity band refuse); the runner reports it and
+nothing is registered. A logit band refused for an out-of-range level is not a raise: the fit skips
+it and the harness counts it.
+
+The SDR band option on support row `G23.cross_fitted` is supported only at 10,000 draws or more
+(`BAND_OPTION_DRAWS`), the count the cell measures.
 
 ## Smoke (before the declared run, on its own stream)
 
 20 band replicates on the stream `"six_regimens/band-finite-sample-smoke"`, never the declared
-stream, merged with the committed rows of the other families and summarized by
+stream, in one process (the stream is set on the module, which worker processes would not see), merged with the committed rows of the other families and summarized by
 `summarize_properties` and the failure-accounting differential. Pass: the six cells appear, the
 summary handles the sentinel and the refused cell, the run-time assertions hold, the differential
 is empty. Report the refused count, any `ParameterSpaceWarning`, and timings.
