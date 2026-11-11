@@ -142,3 +142,30 @@ git push -u origin "band-wave2/complete-$S"
 
 Report the branch and SHA, cores, wall time, exit status, and the regeneration's closing lines
 (gate summary only, no coverages). About 10 CPU-h.
+
+### The two drtmle complete reruns (local machine only: they run the R comparator in Docker)
+
+`multi-arm-mar-drtmle` and `composite-missing-drtmle` missed on share A. Their drivers are the
+declared run form, which takes only `--output`, `--jobs` and `--fresh` and needs a clean tree
+whose `HEAD` equals its upstream. The branch `band-wave2/run-commit` is pinned at the run commit
+for this:
+
+```bash
+git fetch origin band-wave2/run-commit
+git switch -C band-wave2/run-commit --track origin/band-wave2/run-commit
+test "$(git rev-parse HEAD)" = "$RUN_COMMIT"
+# run guard as above, then for each pair:
+#   multi-arm-mar-drtmle      tests/canonical/drtmle_mar_multi_arm/regenerate.py
+#   composite-missing-drtmle  tests/canonical/drtmle_composite/regenerate.py
+python tests/canonical/drtmle_mar_multi_arm/regenerate.py \
+    --output "$W/complete/multi-arm-mar-drtmle" --jobs "$JOBS" > "$W/multi-arm-mar-drtmle-complete.log" 2>&1
+echo "{\"returncode\": $?}" > "$W/complete/multi-arm-mar-drtmle/exit.json"
+```
+
+The output directory must not exist or be empty before the run. Push each, as above, to
+`band-wave2/complete-<slug>` (create the results branch from the run commit; never push to
+`band-wave2/run-commit`). Run these two before share L.
+
+Share L after the 20:15Z re-cut: `longitudinal-repeated-sdr long-horizon-categorical-ltmle
+long-horizon-ltmle canonical-ltmle-competing` (the three `longitudinal-repeated-*` studies other
+than SDR moved to a cloud runner).
