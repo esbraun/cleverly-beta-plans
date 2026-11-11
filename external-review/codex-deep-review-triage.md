@@ -15,7 +15,7 @@ the cited source, not on the probe alone.
 | CDR-002 | S2 | confirmed | S3 | C | cleverly-tmle #605 |
 | CDR-003 | S2 | confirmed | S2 | D | cleverly-tmle #602 (merged 2026-11-10) |
 | CDR-004 | S2 | confirmed | S3 | C | cleverly-tmle #605 |
-| CDR-005 | S2 | confirmed | S2 | B | open |
+| CDR-005 | S2 | confirmed | S2 | B | cleverly-tmle #607 |
 | CDR-006 | S3 | confirmed | S3 | C | cleverly-tmle #605 |
 | CDR-007 | S3 | confirmed | S3 | C | cleverly-tmle #605 |
 | Q1 | question | not a defect; the docstring is false and the independence should be tested | S4 | C | cleverly-tmle #605 |
@@ -100,6 +100,18 @@ law has a converged stationary point whose loss (0.05336) exceeds that of an exp
 (0.04414). The module and `msm-projections.md` define the target as the global argmin, so the
 reported coefficient is not the declared estimand. Identity links are unaffected. The remedy
 changes how a linked projection is defined, so it went to Eric as a decision (see the plan).
+
+Fixed by cleverly-tmle #607 (merged 2026-11-11), on Eric's choice of the quasi-likelihood
+projection. A linked projection now minimises the link's cumulant loss
+$\sum_a h\{B(\eta) - \bar Q_a\eta\}$, which is strictly convex on a full-rank design
+(Rosenblum and van der Laan 2010, eq. 14; Petersen et al. 2014, eq. 5; read first-hand in
+`cdr-005-sources.md`). The clever covariate is $h\varphi/g$ under every link, so the
+fluctuation and projection alternation is gone, and separation reports non-convergence.
+`tests/unit/test_msm_quasi_likelihood.py` pins the reviewer's law. Three studies were
+regenerated. The cross-fitted longitudinal MSM study passes 41/41 and SDR passes 57/59; its two
+reds are unchanged and already owned. The stratified incremental MSM study passes 130/131:
+`logit_v1_a` turned green with no gate changed, and `logit_v2_a` stays red under
+`X8-logit-small-stratum`.
 
 ### CDR-006: missingness curve joins points in input order
 
