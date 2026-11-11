@@ -1,3 +1,0 @@
-S1 binary_k3                    n   4000 K 3 m 2 distinct    378 plans 4 fit 0.00s resample 0.002s skipped []
-S1 binary_k4                    n  16000 K 4 m 2 distinct   1491 plans 4 fit 0.01s resample 0.004s skipped []
-S1 binary_k5                    n  76000 K 5 m 2 distinct   5689 plans 6 fit 0.05s resample 0.029s skipped []
