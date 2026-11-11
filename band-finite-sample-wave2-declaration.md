@@ -183,3 +183,10 @@ Disclosure (20:23Z): the local runner saw the `covered_share` field of the
 declared seeds). The smoke report carries that field for every study; no one deciding the wave has
 read it. The rule, the cells and the run commit were fixed before any run, the decision is computed
 by `--decide` alone, and smoke draws enter no reading, so this changes nothing.
+
+Validation note (21:10Z, before any reading): the default-simultaneous-bands complete rerun
+(band-wave2/complete-default-simultaneous-bands, 31fef8d8) passes `validate_complete` once the
+tool accepts the primary `failure_bound` its study record now declares (0.01, absent from the
+baseline manifest); the tool accepts that key only at the declared value (code 49436eab). It
+bounds tolerated primary failures and changes no fit or row. Every other configuration key
+equals the baseline's.
