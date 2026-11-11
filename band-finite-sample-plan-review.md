@@ -273,3 +273,143 @@ validity plus Wave 2 non-regression.
 5. Section 4 lists `collaborative.py` 1649. Note that the refusal there compares against the
    literal defaults (`n_multiplier != 2000`, `multiplier_kind != "rademacher"`) and must also cover
    `band_scale`.
+
+---
+
+## Rev 2 re-review (plan commit 8c3ad61, 2026-11-11)
+
+Scope: rev 2 of `band-finite-sample-plan.md` (change log in section 13), the source read
+`band-finite-sample-sources.md`, and the owner's decision: the corrected band becomes the default,
+delivered in two PRs. Probes re-ran `plan/r2/an.py` on the 2,000 refits and recomputed the
+selected coverage and the sizing from `diag/`. Nothing was written to either repository.
+
+Verdict: **ready for PR 1 once the two MAJOR findings below have a written rule.** Rev 2's
+method change is statistically sound and its numbers reproduce. Every rev-1 BLOCKER and MAJOR is
+resolved or reduced to a narrower point. The open issues sit in the PR 1 / PR 2 split.
+
+Counts: 0 BLOCKER, 2 MAJOR, 5 MINOR, 4 NIT.
+
+### Rev-1 findings: status
+
+| rev-1 finding | status | evidence |
+| --- | --- | --- |
+| B1 bootstrap-t breaks on sparse curves | **resolved.** The bootstrap-t is dropped, and a fixed-SE multiplier keeps every unit in every draw with a fixed SE | probe, library `multiplier_critical_value`, 10,000 draws, n = 2,000: fixed-SE Mammen c against Rademacher c is 2.576 / 2.558 (1 carrier), 2.570 / 2.536 (2), 2.647 / 2.553 (3), 2.626 / 2.565 (5), 2.617 / 2.597 (10), 2.641 / 2.621 (40). All finite, within 0.1. The section 6 witness (within 0.2 at 3 carriers) is reachable and can fail on the restudentized mutant |
+| M1 calibrated statistic is not the inverted one | **resolved.** c is now the max-t quantile of a fixed-SE linear statistic, and the band is B(c) in transformed coordinates (MOPM Lemma 1 for smooth h, read first-hand). Per-column invariance is exact for the two-point kinds | `an.py` reproduces the transformed bootstrap-t: c 2.638 (empirical) and 2.628 (Mammen), coverage 0.9315 and 0.9295, paired 0/15 and 0/19 against Rademacher 10k. Declining it is supported on the draws, and the 30-candidate optimism replay covers that choice |
+| M2 out-of-range estimates and the refused band in the harness | **resolved**, apart from a schema detail (rev-2 MINOR 1) | 3.4 corrected (SDR, IPW, baselines); a zero-SE column at a bound is a point band; a refused band counts as not covered; smoke counts before Wave 2 |
+| M3 `targeting_curves` | **resolved** by keeping `CurveBand` and `effect_curve()` on Rademacher 1,000. `effect_curves.py:279-280` already passes `kind` explicitly, so a flip of a library default cannot reach it (rev-2 NIT 1) | 80 cells in 33 studies after excluding 4 cells; matches my count of 84 in 34 |
+| M4 support keyed on `multiplier_kind` | **design resolved.** The new mapping it needs is MAJOR R2-2 | `_support.py:734, 921, 1006`; `band_support` at `_support.py:1352` already takes a `kind`, so `band_options` fits the existing seam |
+| M5 replay tolerance; SDR route | **resolved** | 1e-9 with exact structural fields, as `seed_repair.replay_check`; stack recorded or noted under `declared_stack`; a miss sends the study to a complete rerun; the SDR rows replace the old 2,000 and are not pooled |
+| M6 Wave 2 rule; critical-value gate | **resolved** for the rule. Leaving the critical value ungated is acceptable as declared: Mammen and Rademacher tie, 2 replicates each way, and the default rests on first-order theory plus Wave 2 non-regression. Rev 2 makes no gain claim for it. The fallback branch has an evidence problem (MAJOR R2-1) | section 8 table |
+| rev-1 MINOR 1-9, NIT 1-5 | addressed or declined with a reason. The `INFERENCE_GAP` reason is acceptable as argued | section 13 |
+
+### Rev-2 numbers reproduce
+
+| claim | recomputed |
+| --- | --- |
+| chosen band (logit means, `atanh` contrasts, Mammen 20k from the diagnosis `c_mam`) | 0.9390; identity band at the same c 0.9295; paired 21 gained, 2 lost |
+| Rademacher 10k column, bootstrap-t columns (`an.py`) | 0.9285 / 0.9390; linear empirical 0.9325 / 0.9420; transformed rows as above; estimates equal the diagnosis to 0.0 |
+| predictive band pass, centre 0.938, SD 0.0068 | 12,000: 0.947; 12,800: 0.951; **13,200: 0.953**; 8,000: 0.917; centre 0.936: 0.919; centre 0.939: 0.965 |
+| gain clause at 13,200 (normal approximation to the paired interval) | 0.9965 with the floor at 1e-4 (plan: 0.998). See MINOR 2 for the floor |
+| levels range on the draws | 0.353 to 0.792 (plan 0.358 to 0.792); no level or contrast outside its range |
+
+Statistical soundness of the method. The logit and range-logit Wald bands are first-order valid by
+the delta method and are B(c) in transformed coordinates. A fixed-SE multiplier critical value for
+a maximum over a fixed k = 11 is covered by CCK 2013 Thm 3.2 (approximate means) and CCK 2017
+Cor 4.2. Choosing Mammen over Rademacher is a default between first-order-equivalent kinds, so no
+claim is blocked. The fresh run tests the finite-sample claim with a gated scale control that a
+null transform fails. Section 2's account of the residual is honest: the curves do not carry the
+node-regression variance, so no curve-based calibrator, bootstrap-t included, can recover it.
+
+### MAJOR
+
+#### R2-1. In both the PR 1 interim and a blocked PR 2, the shipped default band loses the cell that measured it
+
+**Evidence.**
+- PR 1 replaces the 2,000 rows of `six_regimens__simultaneous_band` in full with rows on explicit
+  non-default options (logit, Mammen, 10,000), while `band_scale="identity"` and Rademacher stay
+  the defaults. Between PR 1 and PR 2, the shipped SDR default band (identity, Rademacher, 2,000)
+  is measured only by the verdict-free `shipped_band_reporting` row. Rev 2 does not say what
+  support row `G23.in_sample` then gives the default band. Today it rests on a red shortfall cell
+  (`_support_rows.py` 2479-2527).
+- Section 8's blocked branch reads: "PR 2 ships the regenerated readings with the defaults
+  unchanged". The regenerated band rows would measure Mammen, logit and 10,000 draws in about 80
+  cells, while the shipped default stays Rademacher on the identity scale. Every band row in the
+  33 studies would then describe an opt-in option, and the shipped default would lose all of its
+  band evidence. The rows that keep `band_options = ("rademacher", "identity")` would license a
+  band no committed row measures.
+
+**Remediation.**
+- **PR 1:** state that the SDR default band is labelled experimental, with the shipped-band
+  reporting row's coverage as the shortfall sentence. That is the same disposition as now, read
+  from fresh draws.
+- **Blocked branch:** keep each study's committed band rows byte-identical. Publish the regenerated
+  readings as a separate diagnostic family (`DIAGNOSTIC_PROPERTIES`, no verdict) or as a sidecar
+  under the targeted record. Then the shipped default keeps its evidence and the option's
+  readings are still on record. Write this into the section 8 table before Wave 2.
+
+#### R2-2. PR 2's support move has no mapping for most band-licensing rows
+
+**Evidence.** Section 4.2 says each row's `band_options` moves to `("mammen", "logit")` "when its
+Wave 2 cell passes". A probe of `POINT_ROWS + LONGITUDINAL_ROWS` finds 65 rows that license `band`.
+**50 of them list no band cell** among their `cells`. Examples:
+- `G03`: evidence `weighted-ltmle`, cells `("interval_calibration",)`;
+- `G12`: `canonical-ltmle-survival-crossfit`, `("interval_calibration",)`;
+- `G14.survival`: `point-treatment-survival`, `("survival_t5", "rmst_5")`;
+- `G23.in_sample`: `longitudinal-sdr`, `("static",)`.
+
+`_support_rows.py:407-412` shows one inherited route: the point rows add `band` through
+`default-simultaneous-bands`. For most rows, "its Wave 2 cell" is therefore undefined. Each such row
+would either keep licensing the new default band with no measuring cell, or turn experimental for
+an unstated reason.
+
+**Remediation.** In PR 1, add an explicit table from each band-licensing row to the band cells that
+license its `band` kind; it can be generated from `_support_rows.py` and checked by a fast test. A
+row whose band is licensed by inheritance names the inherited cell, for example the
+`default-simultaneous-bands` shape. A row with no band cell behind it stops licensing `band`. The
+PR 2 rule then reads mechanically: a row moves when every mapped cell passes under the Wave 2
+rule, and a row with no mapped cell keeps no band licence.
+
+### MINOR
+
+1. **The `refused` flag is a schema change for every study.** Property rows share one fixed schema,
+   `REPLICATE_COLUMNS` (`tests/studies/evidence/properties.py:35-48`), which ten unit-test modules
+   import. `method-benchmarking.md` lists "the published schema" as result-determining. A
+   `refused` column on band rows (sections 4.1, 6, 7) would therefore stale every study. Carry the
+   count without a schema change: a `DIAGNOSTIC_ROLE` cell `six_regimens__refused_band` whose
+   `covered` is the refusal indicator, or a sidecar in the run record.
+2. **The gain floor moved from 0.002 (rev 1) to 1e-4, and the floor is what holds R at 13,200.**
+   With the floor at 0.002 the clause passes with about 0.976 at 13,200 (normal approximation),
+   so the family is about 0.93 and the rule would ask for a larger R. Since 1e-4 x 13,200 is about
+   1.3 replicates, the clause is effectively "the lower bound is positive". That still fails a null
+   transform exactly, which is the control's job, so this loosens no registered gate. Say so in the
+   declaration: the clause is a null-transform detector, the floor is "> 0" in practice, and it was
+   set before the run.
+3. **The Mammen moment test as worded cannot pass.** "Mean 0, variance 1, third moment 1 to 1e-9
+   over 10^7 draws": the sample mean of 10^7 draws has Monte Carlo SD of about 3e-4. Test the exact
+   moments implied by the integer threshold, `round(p * 2**32) / 2**32` in place of p, to 1e-9.
+   Test the sample moments to a Monte Carlo tolerance, about 5 SE. Update the Mammen pins that the
+   new stream moves in `tests/unit/test_inference.py`, `test_support_key.py` and
+   `_longitudinal_repeats_support.py`, which all reference `mammen`.
+4. **Wording of the Mammen preference (3.5).** CCKK 2022 Thm 2.2 puts Rademacher and Mammen on one
+   bound and does not need the unit third moment. Deng and Zhang's Thm 2 versus Thm 3 distinction is
+   for an unstudentized one-sided maximum. Their ranking evidence is a simulation on gamma data. So
+   "better-founded" rests on DZ's simulations plus X39's heavy-tail reading, not on a theorem. Say
+   that in one sentence. The choice still stands as a default between equivalent kinds.
+5. **PR 1 also changes fit classification for non-default kinds.** Moving `multiplier_kind` out of
+   the fit key makes a fit with `kind="normal"` or `"mammen"` supported for its pointwise intervals
+   where today it is unclassified. That is correct, because pointwise inference does not read the
+   multiplier, but it is a support change. List it in PR 1's ledger and support-disposition updates
+   and in the test of section 6.
+
+### NIT
+
+1. Section 4.2 flips the defaults "in `inference/multiplier.py`". State that
+   `multiplier_critical_value`'s own default either stays or flips, and confirm that every caller
+   passes `kind` explicitly (`effect_curves.py:309-316` does), so `targeting_curves` stays
+   byte-identical as 4.3 promises.
+2. Section 3.4: on the 2,000 draws the contrasts range from -0.148 to 0.360, not -0.04 to 0.36.
+   The levels' minimum is 0.353.
+3. The decision rule's "previously green band cell" should be read from the committed
+   `properties.csv` `passed` column at the baseline commit. Name that commit in the Wave 2 record.
+4. `_level_range` returns (0, 1) for the binomial branch only. The (-1, 1) bound of differences
+   comes from the target declaration. Say so, so nobody calls `_level_range` for a contrast.
