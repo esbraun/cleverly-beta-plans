@@ -1,8 +1,10 @@
 # Release plan: cleverly 0.2.3
 
 Status: plan, 2026-11-11. Planning thread "Plan the 0.2.3 PyPI release"
-(cmsg_01SGEzGjUnRawkmyRzYxJfL91Jy5qiH9y3AVDiuNEuuFfd). Nothing is tagged or published until Eric
-approves the release in that thread.
+(cmsg_01SGEzGjUnRawkmyRzYxJfL91Jy5qiH9y3AVDiuNEuuFfd). Eric approved the whole release in that
+thread on 2026-11-11 01:49Z: "the release should run on a local thread and proceed without
+requiring my approval at each step". One local thread runs every step below once the gates hold,
+with no stop for a per-step OK.
 
 Eric's ask (2026-11-11 01:17Z): "plan a pypi release for when the codex fixes and adaptive tmle
 land". 0.2.3 ships adaptive TMLE (X90) and the fixes for the Codex deep review
@@ -27,7 +29,7 @@ The release PR is cut only when every gate below holds (G7 included, by Eric's c
 | G7 | Fix-1: CDR-008 (support record lost on transformed repeated contrasts) and Q2 (wording in `how-to-read.md`) | taken 01:22Z by the "Fix the follow-up Codex reviews" thread as one cleverly-tmle PR, no study. Eric chose 2026-11-11 01:24Z: it gates 0.2.3 | PR merged with a test for the identity and logit transforms and the fixed-summary wording |
 | G8 | main CI green on the commit the release branch starts from | #608 run 42937402983 in progress | the `ci` run on that main SHA concluded `success` (not cancelled). If the latest main run was cancelled by a later merge, read the run on the newest SHA |
 | G10 | Tutorial outputs still match under the new `cc_ls` default | #605 re-executed only `twins-causal-inference.ipynb` | list the notebooks whose fits use the default learner library (or a `SuperLearner` on `"auto"`) on a continuous nuisance; run `pytest -q tests/unit/test_documentation_runtime.py -k <stem> -m slow` for each, or record why none is affected. Re-execute any notebook whose narrated numbers move, in its own PR before the cut |
-| G11 | Main frozen from the cut to the tag push | n/a | the coordinator holds every cleverly-tmle merge from the moment the release branch is cut until `v0.2.3` is pushed (about the length of one CI run plus Eric's approval) |
+| G11 | Main frozen from the cut to the tag push | n/a | the coordinator holds every cleverly-tmle merge from the moment the release branch is cut until `v0.2.3` is pushed (about the length of one CI run) |
 | G9 | Codex triage table says "fixed by" for every finding that ships | partial | plans PR on `external-review/codex-deep-review-triage.md`. Not a code gate; do it before the GitHub release so the notes and the triage agree |
 
 Not gates: X91 parts F and G, the X4-finite-sample (SDR n=2000) thread, the six-regimen band
@@ -179,24 +181,31 @@ Points for the release thread to check against the code before the notes are fin
 
 ## 4. Publish steps
 
-Roles: the release thread (cloud, Opus medium) does steps 1 to 3 and 7 to 9. The local Remote
-Control thread on eudaimonia does the tag and the GitHub release, because cloud sessions cannot
-push tags and the GitHub tools here cannot create releases. Eric approves the `pypi` environment.
+Roles: one local Remote Control thread on eudaimonia (Opus medium) runs every step, because only
+the local machine can push tags, create the GitHub release and approve the publishing
+environments with Eric's credentials. The notes review in step 1 is a separate Opus medium
+reviewer. Eric's 01:49Z approval covers the merge, the tag, the environment approvals and the
+GitHub release; the thread reports to the planning thread at the end, or when a step fails in a
+way this plan does not cover. It can run G10 (the tutorial reruns) before the other gates hold,
+since the local machine has the compute.
 
 1. **Cut the release PR** when section 1 holds: branch from the main SHA that passed G8, make the
    section 2 changes, write the notes. Opus medium review of the notes against the full diff;
    fix findings.
 2. **CI green** on the release PR (all jobs green, not cancelled), including the package gates.
-3. **Ask Eric for the release go-ahead** in the thread, with the PR link and the final notes.
-   Nothing past this step happens without his typed approval.
+3. **No stop here.** Eric approved the release ahead of time (01:49Z). Post the PR link and the
+   final notes in the thread and go on.
 4. **Merge** the release PR (admin merge). Record the merge SHA. That SHA is the release commit;
    later merges go to 0.2.4.
 5. **Tag** (local thread), on the merge SHA, annotated like v0.2.2:
    `git fetch origin main && git tag -a v0.2.3 <merge-sha> -m "cleverly 0.2.3" && git push origin v0.2.3`.
-   Check `remote_control_status` first; the device may be asleep.
+   The tag must point at the release merge commit and G11 must still hold.
 6. **publish.yml** runs on the tag: verify (tag = `_version.py`, SHA in main history), build once,
-   TestPyPI, then PyPI. Review both publishing environments in Actions (releases.md step 6):
-   `pypi` needs Eric's approval, and `testpypi` may wait for one too. If a job fails
+   TestPyPI, then PyPI. Approve each waiting environment (releases.md step 6) under Eric's
+   standing approval: find the pending deployment with
+   `gh api repos/esbraun/cleverly-tmle/actions/runs/<run-id>/pending_deployments`, then approve it
+   with `gh api -X POST repos/esbraun/cleverly-tmle/actions/runs/<run-id>/pending_deployments -F "environment_ids[]=<id>" -f state=approved -f comment="cleverly 0.2.3, approved by Eric 2026-11-11"`
+   (or the Review deployments button). `pypi` always waits; `testpypi` may. If a job fails
    after upload, resume with the existing artifact; never reuse or delete a published version.
 7. **Check PyPI**: https://pypi.org/project/cleverly/0.2.3/ lists the wheel and sdist, and in a
    clean venv `pip install "cleverly==0.2.3"` then
@@ -205,7 +214,8 @@ push tags and the GitHub tools here cannot create releases. Eric approves the `p
    `gh release create v0.2.3 --title "cleverly 0.2.3" --notes-file <notes without the H1 line>`.
    The v0.2.2 release body is the notes file minus its `# cleverly 0.2.2` heading.
 9. **Pages check** (section 5).
-10. **Close out**: tell the coordinator; plans PR updating HANDOFF/TRACKER release lines and the
+10. **Close out**: post the PyPI, release and site links in the planning thread; tell the
+    coordinator and lift G11; plans PR updating HANDOFF/TRACKER release lines and the
     triage "fixed by" column (G9); cancel any CI runs left on the merged release PR.
 
 ## 5. Pages check
