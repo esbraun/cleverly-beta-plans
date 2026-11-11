@@ -24,6 +24,8 @@ the cited source, not on the probe alone.
 
 No finding was rejected.
 
+Every fix in this table shipped in cleverly 0.2.3 (tag `v0.2.3`, release commit dbe07b1c, 2026-11-11).
+
 #611 also fixed a defect its implementation review found next to CDR-008: a repeated fit whose
 draws differ in a parameter status (a constant node or a failed OAT arm stack in one draw) kept
 each draw's own support record when the status was restamped, so under a row whose point and
