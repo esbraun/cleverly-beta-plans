@@ -1,4 +1,4 @@
-# X91 part D follow-up: stalled cross-fitted separable targeting (plan, rev 2)
+# X91 part D follow-up: stalled cross-fitted separable targeting (plan, rev 2.1)
 
 Owner: cloud thread "Fix stalled separable-effects targeting" (`claude/project-thread-vz3voh`).
 Code: `src/cleverly/longitudinal/separable.py` on cleverly-tmle (part D, #585). Study:
@@ -289,3 +289,31 @@ a run-only runner.
 4. Docs with the study numbers, prose ledger, `nox -s docs`.
 5. Implementation review (Opus medium), remediation.
 6. PR on cleverly-tmle; merge on green CI.
+
+## 11. Rev 2.1: what the first pilot rerun found (2026-11-11)
+
+The three cross-fitted pilot labels rerun at f2ff022f (local, 9,300 fits): 99.4% of
+`cross_fitted_16k`, 97.7% of `dr_mechanism_16k` and 99.45% of `calibration_cross_fitted_16k`
+converged (before: 97.4%, 96.7%, 97.8%). Ten fits ended `newton_stalled` above the 1e-6
+defect-suspect line of section 8, so they were diagnosed before declaring.
+
+- **A defect (one fit, calibration 6110, 4.6e-3, reported state from the walk).** The inner fit
+  of phase 2 read the clipped likelihood and gave rows at the clip no gradient. An out-of-fold
+  start puts a cell at the clip when its training fold had no event there; when that cell's own
+  rows hold events (22 rows, 9 deaths), phase 2 could not move it, while an empty neighbour cell
+  (20 rows, 0 deaths) ran to the clip. Fix: the inner fit reads the logits without the clip (the
+  state's clip still stops an empty cell), and stops on the Newton decrement rather than the loss
+  decrease, which falls below the loss's rounding. Witness:
+  `test_a_cell_that_starts_at_the_clip_moves_in_when_its_rows_hold_events` (one inner fit takes
+  the clipped cell to its empirical hazard; under the clipped likelihood it stays at the clip).
+- **A label miss (nine fits, 7e-6 to 1.5e-5).** Each had a cell with no event at the clip. The
+  rule of section 4 asked whether removing the heading rows' residuals took half the score away,
+  but the solver offsets those residuals by moving other cells, so the rest of the score stayed
+  comparable to the whole (draw 674: heading part 97% of the whole, rest 51%). The rule now reads
+  `cell_separated` when the heading rows' part has at least half of the whole score's
+  Sigma-norm. All nine now read `cell_separated`.
+
+All ten refit as `cell_separated` at 1.6e-5 or less; the earlier captured cases are unchanged in
+outcome and two to four times faster (draw 29: 2.0e-12; split 163: 6.0e-13; draws 467 and 837
+`cell_separated`). The first pilot's sizes (PRIMARY_REPLICATES 9,200 against 8,400) are not used:
+the pilot reruns at a9ea944 and the declaration reads that run.
