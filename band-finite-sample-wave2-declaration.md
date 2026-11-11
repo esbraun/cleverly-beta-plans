@@ -166,3 +166,14 @@ replicate against the baseline rows, the paired clause in the direction of the b
 cells whose verdict changed are listed in the decision and do not block; they are ordinary
 regeneration results and take owners as usual. Unblocked, PR 2 installs the complete artifacts;
 blocked, they go to the study's sidecar and the committed artifacts stay byte-identical.
+
+Further fixed before the output exists (18:45Z):
+
+- The complete rerun counts only if its driver exits 0. A driver that refuses the run is a failed
+  regeneration: the study goes back to its owner and the wave waits, as for a replay miss.
+- A replicate of a moved band cell that one side lost counts as not covered on that side, so a
+  baseline-covered replicate the rerun lost adds to b. The decision records the lost counts per
+  cell. (The targeted route keeps its own rule: a key the baseline lost must fail again.)
+- The complete rerun runs on the uv-locked stack; the decision records its differences from the
+  baseline's recorded stack and checks nothing about them.
+- Blocked, the whole complete rerun, non-band changes included, stays in the sidecar.
