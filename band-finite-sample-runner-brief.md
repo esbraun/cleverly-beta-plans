@@ -99,7 +99,16 @@ new = pd.DataFrame(rows)[list(REPLICATE_COLUMNS)]
 print(sorted(new["cell"].unique()))
 assert new["cell"].nunique() == 6 and len(new) == 6 * R
 old = pd.read_parquet("tests/canonical/longitudinal_sdr/property-replicates.parquet")
-merged = pd.concat([old.loc[old["property"] != "simultaneous_coverage"], new], ignore_index=True)
+# Stand-ins for the X4 cells the committed rows lack (summary plumbing only; never registered).
+stand = []
+for pattern in ("both_correct", "P_C"):
+    rows_ = old.loc[old["cell"] == f"{pattern}__n_2000"].assign(cell=f"{pattern}__n_4800", n=4800)
+    stand.append(rows_)
+for role in ("correctly_specified", "noise_control", "shrunken_se_control"):
+    rows_ = old.loc[old["cell"] == f"selection_weighted__{role}"]
+    stand.append(rows_.assign(cell=f"selection_weighted_n2400__{role}", n=2400))
+merged = pd.concat([old.loc[old["property"] != "simultaneous_coverage"], *stand, new],
+                   ignore_index=True)
 summary = p.summarize_properties(merged)
 joint = summary.loc[summary["property"] == "simultaneous_coverage"]
 print(joint[["cell", "role", "coverage", "coverage_ci_lower", "coverage_ci_upper",
@@ -111,7 +120,10 @@ print("refused", refused, "ParameterSpaceWarning", spaced,
       "seconds/replicate mean", round(sum(seconds) / R, 3), "max", round(max(seconds), 3))
 ```
 
-Paste the output in your report. It must list six cells, and the asserts must hold. If any assertion
+The X4 cells are not in the committed rows yet, so the smoke copies their `n = 2,000` rows in as
+stand-ins only to exercise the summary; nothing from the smoke is registered. On this branch it
+takes about 1 to 2 minutes. Paste the output in your report. It must list six cells, and the
+asserts must hold. If any assertion
 fails, stop and report; do not start the declared run. Then check that the tree is still clean
 (`git status --porcelain` prints nothing).
 
