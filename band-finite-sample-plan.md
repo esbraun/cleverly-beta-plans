@@ -1,6 +1,8 @@
 # band-finite-sample: plan for the six-regimen band of `longitudinal-sdr`
 
-Status: **rev 2.1**, 2026-11-11 (planning step, Opus high). Code base cleverly-tmle main `3fa0ff10`.
+Status: **rev 2.2**, 2026-11-11 (planning step, Opus high). Code base cleverly-tmle main `3fa0ff10`.
+Rev 2.2 corrects the Hall citations of section 3.5 after a first-hand read of Hall (1986) and its
+1988 rejoinder (`sources` section 3a). It changes no part of the design (change log 13.3).
 Rev 2.1 answers the rev 2 re-review (0 BLOCKER, 2 MAJOR, 5 MINOR, 4 NIT); its change log is section
 13.2.
 Rev 2 answers `band-finite-sample-plan-review.md` (1 BLOCKER, 6 MAJOR, 9 MINOR, 5 NIT) and the
@@ -174,12 +176,30 @@ estimate is reported, and what is missing is a band construction at that value.
 Rev 1 proposed a restudentized empirical bootstrap-t of the linearised identity-scale statistic. The
 review (M1) showed it calibrates a statistic the band does not invert, and the read sources give it no
 theory: none of CCK 2013, CCK 2017, Deng and Zhang 2020 or CCKK 2022 analyses a maximum with the SE
-re-estimated on each resample (`sources` sections 5 to 8), and Hall 1988 (AoS) shows equal-tailed
-two-sided errors of order n^-1 for every method. The coherent alternative, the bootstrap-t of the
+re-estimated on each resample (`sources` sections 5 to 8). Hall 1988 (AoS) and Hall 1986 give the
+plain equal-tailed two-sided percentile-t an error of order n^-1 (`sources` 3a: in Hall 1986 Thm 2.1
+the one-sided n^-1 term psi(z)phi(z) is odd in z, so the two tails add, with a coefficient
+proportional to kappa - 1.5 gamma^2 for a mean). Hall 1986 reaches O(n^-2) for a symmetric two-sided
+interval only after an explicit correction of the critical value built from the sample third and
+fourth moments (his eq 3.3), or with a comparison law matched on them (eq 3.4). The O(n^-2) result
+for the plain quantile-of-|t*| interval is in Hall (1988, *JRSS B*) and Hall (1992), which were not
+read, and this plan does not cite it. The coherent alternative, the bootstrap-t of the
 transformed statistic `|g(psi + m*) - g(psi)| / (lambda s* |g'(psi + m*)|)`, was computed on all 2,000
 draws: its c is lower, and it covers 0.9315 (empirical) and 0.9295 (Mammen), below the fixed-SE band
 (0.9390). Both forms are declined. Rev 2 makes no higher-order claim, which matches MOPM footnote 12
 (a simple bootstrap is not expected to refine the sup-t critical value).
+
+**What the Hall reading does and does not support.** Reproducing the sample moments in the
+resampling does not by itself remove the n^-1 two-sided term: Hall's empirical percentile-t matches
+every moment and still carries it. So no argument here rests on the empirical bootstrap matching a
+fourth cumulant; rev 1's version of that argument is withdrawn, and nothing in the read sources
+compares the empirical bootstrap with a Mammen multiplier. Hall (1986, p 1434) also notes that a
+bootstrap that keeps the variance fixed instead of re-estimating it leaves a one-sided term of order
+n^-1/2. The fixed-SE multiplier is of that kind, which is consistent with rev 2's first-order claim
+and is why rev 2 claims no refinement, even though the band is two-sided. The rejoinder (1988, p 981)
+favours percentile-t "after appropriate transformations to stablize variance or to put the parameter
+space into a more useful form", which agrees with transforming first (3.1, 3.3); the transform, not
+the multiplier, carries the fix the fresh run tests.
 
 That also removes review B1. The restudentized empirical bootstrap breaks on a column carried by a few
 units because a resample can omit all of them (`r2/sparse.py`: with 3 carriers, 4.9 percent of draws
@@ -564,12 +584,12 @@ Nothing loosens: no margin, R, law, n, label or seed changes, and no rerun on ne
 
 ## 12. Sources
 
-Read first-hand (`band-finite-sample-sources.md`): Brown, Cai and DasGupta (2001, 2002); Hall (1988,
-*Ann. Statist.*); Mammen (1993); Chernozhukov, Chetverikov and Kato (2013, 2017); Deng and Zhang
+Read first-hand (`band-finite-sample-sources.md`): Brown, Cai and DasGupta (2001, 2002); Hall (1986,
+*Ann. Statist.* 14(4), and the 1988 rejoinder); Hall (1988, *Ann. Statist.*); Mammen (1993); Chernozhukov, Chetverikov and Kato (2013, 2017); Deng and Zhang
 (2020); Chernozhukov, Chetverikov, Kato and Koike (2022); Montiel Olea and Plagborg-Møller (authors'
 2018 version of the 2019 paper).
 
-Not read, and no claim of rev 2 rests on them: van der Vaart (1998), chapters 3 and 23 (the standard
+Not read, and no claim of rev 2 or rev 2.2 rests on them: van der Vaart (1998), chapters 3 and 23 (the standard
 delta method and bootstrap validity; MOPM cite chapter 23 for the same); Hall (1988, *JRSS B*) and
 Hall (1992, section 3.6) (the symmetric percentile-t result, no longer used); Borgan and Liestøl
 (1990) and Bie, Borgan and Liestøl (1987) (background only: they compare log-minus-log and
@@ -626,3 +646,14 @@ arcsine-root transforms, so they are not evidence for the logit); Newcombe (1998
 | NIT 3 baseline for "previously green" | adopted. The `passed` column at the named Wave 2 baseline commit (8) |
 | NIT 4 `_level_range` for contrasts | adopted. The (-1, 1) bound comes from the target declaration (3.4) |
 | sizing | R = 13,200 to 13,600: family 0.9508 by product, 0.9513 by the joint model (7) |
+
+### 13.3 Rev 2.1 to rev 2.2 (Hall 1986 read first-hand)
+
+| item | resolution |
+| --- | --- |
+| Hall 1986 Thm 2.1: the plain two-sided equal-tailed percentile-t keeps an n^-1 error | stated in 3.5 with the source; matches the Hall 1988 (AoS) reading already there |
+| O(n^-2) needs an explicit moment correction (Hall 1986 eq 3.3, 3.4); the plain quantile-of-\|t*\| result is only in the unread JRSS B 1988 and 1992 | 3.5 no longer implies it is shown, and does not cite it |
+| moment matching does not remove the n^-1 term | 3.5 states it; rev 1's fourth-cumulant argument for the empirical bootstrap is withdrawn. Rev 2 already rested nothing on it (the bootstrap-t was declined on the draws), so no design change |
+| a fixed-variance bootstrap leaves an n^-1/2 one-sided term (p 1434) | 3.5 states the fixed-SE multiplier is of that kind; the claim stays first-order |
+| rejoinder supports transforming before percentile-t | noted in 3.5 as agreeing with 3.1 and 3.3 |
+| design | unchanged: logit and range-logit scale, fixed-SE Mammen at 10,000 draws, R = 13,600, the declaration and the running joint study stand. The Mammen preference rests on Deng and Zhang's simulations and X39, as before, not on Hall |
