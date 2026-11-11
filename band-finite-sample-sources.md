@@ -25,7 +25,7 @@ No shadow library was used. Eric can supply these through a library, if needed.
 | identity Wald fails for a proportion; the logit is the remedy (3.1) | BCD 2001, 2002 | **Partly supported.** Both papers document the Wald failure. BCD 2002 traces its systematic bias to the studentized statistic W_n = (p̂ − p)/√(p̂q̂/n), whose numerator and SE estimate are coupled. That is the plan's error-SE coupling. BCD evaluate the logit interval: good coverage away from 0 and 1, but "unnecessarily long". They **recommend Wilson, Jeffreys or Agresti–Coull, not the logit**. |
 | "logit and arcsine interval expansions" (12) | BCD 2002 | **Not supported.** BCD 2002 gives two-term expansions only for the Wald, recentred, Wilson, Agresti–Coull, likelihood-ratio and Jeffreys intervals. It sets the logit and arcsine intervals aside as "simply way too long". |
 | arcsine is worse near the edges (3.1, the draws) | BCD 2001 | Consistent. BCD 2001 says the arcsine interval's coverage "has steep downward spikes near the two edges" and "drops to zero when p is sufficiently close to the boundary". |
-| symmetric percentile-t has smaller-order coverage error than the normal interval (3.5) | Hall 1988 (AoS) | **Not the paper that shows it.** Hall 1988 AoS treats one-sided critical points and **equal-tailed** two-sided intervals. For the latter, every method, percentile-t and the normal interval alike, has coverage error of order n⁻¹ (eq. (4.15)). The symmetric percentile-t result is in Hall (1988, JRSS B, "On symmetric bootstrap confidence intervals") and Hall (1992, Sec. 3.6), neither read here. |
+| symmetric percentile-t has smaller-order coverage error than the normal interval (3.5) | Hall 1988 (AoS); Hall 1986 (AoS), section 3a | **Not the paper that shows it.** Hall 1988 AoS treats one-sided critical points and **equal-tailed** two-sided intervals. For the latter, every method, percentile-t and the normal interval alike, has coverage error of order n⁻¹ (eq. (4.15)). The symmetric percentile-t result is in Hall (1988, JRSS B, "On symmetric bootstrap confidence intervals") and Hall (1992, Sec. 3.6), neither read here. Hall 1986 (section 3a) gets O(n⁻²) for a two-sided interval only after an explicit skewness-kurtosis correction of the percentile-t; the plain equal-tailed percentile-t stays at n⁻¹. |
 | empirical bootstrap matches the third and fourth cumulants; wild two-point weights match the third at most (3.5) | Mammen 1993; Deng and Zhang 2020; CCKK 2022 | **The moment facts hold, but the ranking is not supported for maxima.** Mammen's weights match the first three moments, and **[derivation]** no weight with those three moments can match the fourth. But Deng and Zhang prove the same rate for the empirical and the Mammen wild bootstrap, with a slightly weaker moment condition for the wild one, and their simulations rank Mammen first and empirical "a close second". CCKK 2022 prove one bound for the empirical and for every multiplier with weights satisfying their condition (12): Gaussian, Rademacher and Mammen. |
 | multiplier and empirical bootstrap are valid for maxima of (studentized) sums (12) | CCK 2013, 2017; Deng and Zhang 2020; CCKK 2022 | **Valid for maxima of sums, which covers the plan's fixed k = 11 a fortiori. None of the four analyses a studentized maximum with the variance re-estimated on each resample** (the word "studentized" does not occur in any of them). CCK 2013 Theorem 3.2 covers a statistic that a maximum of exact means approximates, which is the route for an estimated SE in the original statistic. It does not cover the restudentized bootstrap. |
 | the sup-t band is a rectangle in chosen coordinates, calibrated by a max-t quantile, which argues against MOVER (3.3) | Montiel Olea and Plagborg-Møller (2018 authors' version) | **Supported for the first half, not for the MOVER argument.** Their footnote 9 defines the band as {θ : maxⱼ \|θⱼ − θ̂ⱼ\|/σ̂ⱼ ≤ c}, so c is the quantile of max-t. But their own bootstrap band (Algorithm 2) is **asymmetric** and calibrated directly on the bootstrap draws. So a band that is not of max-t form can still be calibrated exactly, and their footnote 12 doubts that the bootstrap gives refinements over the plug-in sup-t. **[derivation]** A MOVER band is still a rectangle, since any Cartesian product of intervals is one. What it is not is a member of the common-c class B(c) in any fixed coordinates. |
@@ -107,6 +107,48 @@ The paper is scanned; it was read from page images.
   symmetric result, so the citation should change to Hall (1988), *J. R. Statist. Soc. B* 50,
   "On symmetric bootstrap confidence intervals", or to Hall (1992), Sec. 3.6. Neither was read here.
   Hall 1988 AoS does support the weaker statement that percentile-t is second-order correct.
+
+## 3a. Hall (1986), "On the bootstrap and confidence intervals", *Ann. Statist.* 14(4):1431–1452, and the 1988 rejoinder (added 2026-11-11)
+
+Eric asked for an open Project Euclid substitute for the closed symmetric-interval sources. Both
+items are scanned and were read from page images. Hall (1988b), *Ann. Probab.* 16(4)
+("Rate of convergence in bootstrap approximations"), was also downloaded but not read for this
+question.
+
+- **Setting.** It takes the nonparametric percentile-t for the studentized statistic
+  g = {f(Ȳ) − f(μ)}/σ̂ of a smooth function of vector means (Sec 2), with t_α the bootstrap
+  α-quantile of the resampled studentized statistic.
+- **Theorem 2.1, eq (2.5).** P{n^{1/2}g ≤ t_α} = α + n⁻¹ψ{z(α)}φ{z(α)} + o(n⁻¹), uniformly in α.
+  For the mean, eq (3.2) gives ψ(z) = −(z/6)(1 + 2z²){μ₄ − 3 − (3/2)μ₃²}. "ψ(z) vanishes if
+  kurtosis and skewness are both zero ... the bootstrap approximation may be noticeably in error
+  for skew, platykurtic distributions. On the other hand, contributions of skewness and kurtosis
+  have some tendency to cancel in the case of skew, leptokurtic distributions."
+- **Bootstrapping with the true variance (p 1434).** If the bootstrapped statistic uses σ(·)
+  instead of σ̂ (not pivotal), "a term of order n^{−1/2} would be introduced".
+- **Two-sided intervals (Sec 3.3, p 1436–1437).** After a first-order correction of t_α by
+  n⁻¹ψ̂ (eq (3.3)), the remainder is α + n^{−3/2}ψ₁(z)φ(z) + O(n⁻²) with ψ₁ even, so the
+  corrected "symmetric, two-sided confidence interval" "covers f(μ) with probability
+  1 − α + O(n⁻²)". A smooth variant uses a comparison distribution matched on the third and fourth
+  moments (eq (3.4)). "a single correction which improves the bootstrap approximation to order
+  n^{−3/2}, actually gives an error as small as order n⁻² in the case of two-sided confidence
+  intervals."
+- **Rejoinder to the 1988 discussion (p 981).** "pivotal methods (e.g., percentile-t) will tend to
+  be favored for simple problems such as estimation of a mean ... and often after appropriate
+  transformations to stablize variance or to put the parameter space into a more useful form."
+- **For the plan [derivation].** This paper still does not prove the claim in 3.5 as written.
+  - **Plain percentile-t.** ψ is odd, so ψ(z)φ(z) is odd and the n⁻¹ terms add across the two
+    tails. The plain two-sided equal-tailed percentile-t keeps an n⁻¹ error, with coefficient
+    2ψ(z₁₋α/₂)φ(z₁₋α/₂) ∝ (κ − (3/2)γ²). Only the **corrected** interval reaches O(n⁻²).
+  - **The \|t\| construction.** That the plain symmetric interval built from the quantile of
+    \|t*\| reaches O(n⁻²) is the JRSS B (1988) and 1992 result, still unread.
+  - **What it says about the fourth moment.** The **empirical** percentile-t, which reproduces
+    every sample moment, still has the n⁻¹ error ψφ driven by κ − (3/2)γ². Hall removes it only
+    by an explicit correction built from μ̂₃ and μ̂₄, or from a comparison law matched on them. So
+    reproducing the fourth moment in the resampling does not by itself remove the n⁻¹ term.
+    This weakens the plan's 3.5 argument that the empirical bootstrap's fourth-cumulant match is
+    what the two-sided term needs. Nothing here compares the empirical bootstrap with a Mammen
+    wild bootstrap.
+  - The rejoinder supports transforming before percentile-t.
 
 ## 4. Mammen (1993), "Bootstrap and wild bootstrap for high dimensional linear models", *Ann. Statist.* 21(1):255–285
 
