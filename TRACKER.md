@@ -118,4 +118,3 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-11 12:36: X91 part F merged as cleverly-tmle #618 (main f22208d8).
 - 2026-11-11: plans repo reorganized (thread "Reorganize plans repo and roadmap"): `README.md` and `guide/` replace HANDOFF, AGENT-BRIEF, STEP-PROMPTS and PRIORITIES; finished rows moved to `archive/`.
 - 2026-11-12 16:0x: X91 part D stall fix merged as cleverly-tmle #626 (main 621294cf): iterative TMLE and full-Jacobian fallbacks, `cell_separated`; declared `separable-effects` rerun at 31f57eb (99.28% of cross-fitted fits converge); three near-tol `newton_stalled` fits investigated and recorded (Eric). Plans `X91-D-stall-*.md` (#543, #545, #552, #553).
-- 2026-11-12 16:5x: X97 closed: cleverly-tmle #627 merged (main dde1dc4); row files archived at plans 0cf9781.
