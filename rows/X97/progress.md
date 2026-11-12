@@ -226,3 +226,26 @@ One dated entry per step, newest last.
     The pilot had no failure, but the runner brief must check the scratch output for them.
   - **Validation.** Design test 56 passed (plus provenance 194 with it earlier); ruff check,
     ruff format --check, mypy (231 files) clean. Study not run.
+
+- **2026-11-12, plan section 7 step 6: conditional-projection fresh declaration.** Declared
+  commit **e958204** "Declare the conditional-projection rerun with the TMLE score assessment",
+  pushed on `claude/project-thread-guuuq5`; HEAD equals upstream, tree clean.
+  - **Pilot.** `assess_score_2k` (TMLE `assess_score`, no `compare=`) at 2,400 draws on
+    `se_ratio_pilot`, 0 failures. Summary written to scratch, its three rows spliced over lines
+    32-34 of `conditional_projection_pilot.csv`; `diff` shows only those three lines changed.
+    TMLE SE ratios 1.00854, 1.00609, 1.00494 (one-step 1.00829, 1.00585, 1.00456).
+  - **Design test.** Pooled family at R_GLM = 4,800: 0.9617 (was 0.962); row-by-row 0.7792
+    (was 0.779); spline common ratio 1.00168; family at calibration 0.9964. Test pins 0.9617,
+    0.7792 and the three ratios. R_GLM unchanged (pooled >= 0.95).
+  - **Budget.** 50.7 CPU-h by the module's model, 3.2 h wall at 16 cores. The TMLE assess fit
+    times 0.15 s single-thread here (declared 0.30; obs_4k times 0.19 against its declared
+    0.31), so the declared seconds stay.
+  - **Docstring.** `tests/canonical/conditional_projection/regenerate.py` names the change, its
+    reason (plan 2.4) and the re-read pilot rows; the red-cell reading is unchanged.
+  - **Smoke.** Verdict path at 2 replicates per group: 64 cells in 4 families, the three
+    `assess_score_2k` cells included, no failure records. Driver `--replicates 2` into scratch
+    wrote every artifact and stopped at the expected gate failure; run cache deleted.
+  - **Validation.** Design test plus provenance 171 passed; ruff check, ruff format --check,
+    mypy (231 files) clean. Study not run; no registry, descriptions or EXEMPT_STUDIES edit.
+  - **Still open.** Design review of this declaration (5.2 step 4) before queueing; the
+    TRACKER queue row only after every input-moving change has landed.
