@@ -86,7 +86,7 @@ older references still resolve.
 | 40 | X91 survival targets on as many shipped estimators as possible | parts A (#580), B (#597), C (#586), D (#585, stall fix #626) and F (#618) merged; E refused (no EIF in any source); AdaptiveIPTW survival and SNFTM dropped (Eric 2026-11-07). Plan rev 2.3: `X91-plan.md` | cloud thread "Plan survival estimands row" | part G study pilot |
 | 43 | X94 PyTorch learners in the optional extra `cleverly[torch]`: MLP for any nuisance, a discrete-time cause-specific hazard network, the Deep LTMLE joint learner | reserved; Shirakawa et al. read (`X91-sources.md` 8.1) | none | plan, alongside X91 part G |
 | 46 | Fix-2 the other five `band-finite-sample` cells | queued | none | starts when the six-regimen thread reports; apply its correction first |
-| 47 | Fix-3 Wald intervals in small strata and sparse arms | queued; source read first | none | local research thread reads the small-sample correction |
+| 47 | Fix-3 Wald intervals in small strata and sparse arms | claimed; joint source reading with Fix-2 requested (`rows/Fix-3/sources.md`) | cloud thread "Fix small-strata Wald intervals" | local research thread reads the small-sample corrections; then plan. The band thread carries `strata__simultaneous_band` |
 | 48 | Fix-4 X54 parts (d), (f), (g), owner `F28` | queued | none | plan |
 | 49 | Fix-5 heavy inverse weights (`X40-sdr-heavy-ratios`, `mtp-pricing-calibration`) | claimed 2026-11-12; planning | cloud thread "Fix heavy inverse-weight intervals" | plan (`rows/Fix-5/plan.md`), then plan review |
 | 50 | Fix-6 DR-TMLE one-correct bias on the pooled construction | queued; planning call first | none | decide whether the cells should measure the shipped default |
@@ -119,4 +119,5 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-11: plans repo reorganized (thread "Reorganize plans repo and roadmap"): `README.md` and `guide/` replace HANDOFF, AGENT-BRIEF, STEP-PROMPTS and PRIORITIES; finished rows moved to `archive/`.
 - 2026-11-12 16:0x: X91 part D stall fix merged as cleverly-tmle #626 (main 621294cf): iterative TMLE and full-Jacobian fallbacks, `cell_separated`; declared `separable-effects` rerun at 31f57eb (99.28% of cross-fitted fits converge); three near-tol `newton_stalled` fits investigated and recorded (Eric). Plans `X91-D-stall-*.md` (#543, #545, #552, #553).
 - 2026-11-12 17:2x: X98 reserved (cloud guuuq5): roadmap item "Score assessment compositions" in cleverly-tmle #628, the roadmap id the X97 score-assessment refusals name (main CI fix after #627). Roadmap only, no row.
+- 2026-11-12 20:10: Fix-3 claimed by cloud thread "Fix small-strata Wald intervals"; one joint reading request (Fix-2 and Fix-3) sent to the local research thread; `strata__simultaneous_band` stays with the band thread (Fix-2).
 - 2026-11-12 20:1x: Fix-5 claimed by cloud thread "Fix heavy inverse-weight intervals" (rjlmr8); planning.
