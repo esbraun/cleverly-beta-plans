@@ -436,3 +436,48 @@ shrink). The rulings, which supersede §5's record list where they differ:
   finite-sample rule (SE-ratio interval containing 1, coverage consistent with the pooled reading,
   no defect), it goes to `X8-drtmle-small-stratum` (Fix-3's owner) and `D13` names it as a limit;
   otherwise it is a defect suspect.
+
+## Rev 2.3: sizing rulings after the pilot (2026-11-12)
+
+The 200-replication pilot (`pilot/`) left every unit unsized at the 8,000 ceiling under the
+arm-pooled predictive rule (pass at 8,000: n1500 primary 0.45, n1500 cells 0.82, multi-arm primary
+0.35, multi-arm cell 0.80, stratified primary 0.24, ladder 0.77). The causes are pilot
+uncertainty (about 0.07 SD on bias, 0.015 on coverage, 0.045 on the SE ratio), rows drawn as
+independent although one fit estimates them, and a design choice in rev 2.2. No margin moves.
+
+- **R-a. The n1500 primary is the `both_correct` regime.** Rev 2.2 made the primary a second,
+  fresh-draw copy of the `outcome_correct` and `treatment_correct` measurement, which doubled the
+  one claim's exposure to a row that sits near the margin by design (`treatment_correct` 0.156 SD
+  at n = 1,500, between X83's 0.156 at 1,000 and 0.072 at 3,000). The claim RM18 needs is the two
+  paired cells on the red cells' own draws. The primary is now `both_correct` at n = 1,500 on fresh
+  seeds (gated truth, coverage and SE-ratio rows), and the RM18 acceptance clause reads "when both
+  paired cells of `drtmle-foldwise-n1500` pass, with the record's primary rows passing".
+- **R-b. Planning values.** Each pilot group is extended to 1,000 replications (ladder rungs to
+  600) on replicate indices that continue the pilot streams, disjoint from every declared stream.
+  The rule draws the rows of one fit jointly, with the pilot's per-replication correlations of
+  error, coverage indicator and SE (as X83's rule did for bias), and one planning draw serves
+  every unit that reads the same configuration.
+- **R-c. The ladder's slope gate reads the marginal ATE only.** Rev 2's acceptance named the
+  marginal and `v1`. At the pilot's values `v1`'s slope cannot reach a half-width of 0.25 at any
+  budget up to 8,000, because a second-order bias that halves in SD units per fourfold n has a
+  log whose relative error grows (the multi-arm ladder needed 73,000 replications for the same
+  reason, `multi_arm_drtmle_properties.py:73-80`). The marginal is the `P(V = v)`-weighted sum of
+  the stratum biases, so when the stratum biases share a sign, a second-order marginal bias bounds
+  each stratum's bias by `B_marg / p_v` at the same rate, which is what a stratum slope would
+  show. The sign is checked, not assumed: at each outer rung, no stratum's 99% bias interval may
+  lie wholly on the other side of zero from the marginal's (a gated clause). Every stratum slope
+  is still published at the width it reaches, and every rung's stratum rows are read on coverage
+  and the SE ratio. The X8 acceptance text of D4 is replaced, before any run, by: "The four cells
+  fit `reduced_crossfit=\"pooled\"` and keep their verdicts. The owner closes as a finite-sample
+  limit of the default when, in `stratified-drtmle-foldwise`, the 99% slope interval of log |bias|
+  on log n for the marginal ATE has its upper end below -1/2 and a half-width at most 0.25 (a wider
+  interval reads `not resolved`, and the owner does not close), no stratum's bias interval at
+  either outer rung lies wholly on the other side of zero from the marginal's, the `both_wrong`
+  control fails to contract, and no rung's SE-ratio or coverage row is a defect suspect under the
+  finite-sample rule. Otherwise the red is a defect suspect and is diagnosed, and this owner does
+  not close."
+- **R-d. Rows whose planning value sits at or past a gate.** After R-b, a row whose planning
+  interval puts it at or beyond its gate is not sized against; it is declared before the run as an
+  expected finite-sample row with the `ey[1][V=2]` reading (finite-sample rule, else defect
+  suspect) and named in the support row's limits if red. Budgets are never raised past the point
+  where only such rows bind, and margins are never widened.
