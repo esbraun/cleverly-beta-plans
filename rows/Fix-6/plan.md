@@ -481,3 +481,27 @@ independent although one fit estimates them, and a design choice in rev 2.2. No 
   expected finite-sample row with the `ey[1][V=2]` reading (finite-sample rule, else defect
   suspect) and named in the support row's limits if red. Budgets are never raised past the point
   where only such rows bind, and margins are never widened.
+
+## Rev 2.4: the review's ruling on rev 2.3 (2026-11-12)
+
+The review (`plan-review.md`, third pass) accepted R-a and R-b, and rejected R-c and an unbounded
+R-d. Applied:
+
+- **R-c withdrawn.** `v1` was dropped after the pilot showed it as the one stratum with an
+  unfavourable slope (about -0.75 raw, against -1.2 for the marginal), and the "unsizable" claim
+  was wrong: under second-order planning `v1` reaches a half-width of 0.25 at about 5,200
+  replications per outer rung, under the 8,000 ceiling (the multi-arm 73,000 was for biases of
+  0.02 to 0.06 SD, not comparable). The ladder gates the marginal and `v1` slopes as rev 2.1
+  declared, the X8 acceptance text of D4 (rev 2.1) stands unchanged, and the sign clause is not
+  added. The outer rungs are sized for both rows by the rule; planning cost about 45 CPU-hours for
+  them at the pilot's 14 to 16 s per fit.
+- **R-d bounded.** It applies only to coverage and SE-ratio rows, never to a bias row, and never to
+  a row an acceptance text reads (the two paired n1500 cells, the marginal and `v1` slopes, the
+  `both_wrong` control). Each such row is named in the declaration with its predictive pass at the
+  8,000 ceiling, and is set aside only when that pass is below 0.80, a threshold the design test
+  records.
+- **Diagnosis item.** The stratified `both_correct` primary's marginal ATE read 0.19 SD in the
+  200-draw pilot. In a both-correct fit the remainder is a product term, so if the 1,000-draw
+  extension still reads it above about 0.12 SD, it is diagnosed before the declaration.
+- The paired `treatment_correct` n1500 cell is sized by the rule (at 0.156 SD, R = 800 passes only
+  about half the time).
