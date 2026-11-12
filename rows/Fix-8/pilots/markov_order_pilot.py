@@ -1,6 +1,7 @@
 # Rev 2 pilot for rows/Fix-8/plan.md. Run from /home/user/cleverly-tmle with its .venv python and one BLAS thread;
 # arguments are read from sys.argv as the first lines of the script show.
 # It writes per-draw CSVs under /tmp/claude-0/fix8-plan; create that directory first.
+# Usage: markov_order_pilot.py <draws> <seed> <LF1|LF2|LF1b|LF2b> <n> <orders, e.g. 1,2,0,full>
 # Part F law: W ~ U(0,1), four nodes; L_t and Y linear-probability (LinearRegression is correct for
 # every iterated regression on the order-1 window), logistic A_t and C_t on the window.
 import warnings, sys, numpy as np, pandas as pd
@@ -9,7 +10,7 @@ sys.path.insert(0, "/home/user/cleverly-tmle")
 from sklearn.base import clone
 from sklearn.linear_model import LinearRegression, LogisticRegression
 from cleverly.longitudinal import LTMLE, LongitudinalData
-R = int(sys.argv[1]); seed0 = int(sys.argv[2]); law = sys.argv[3]
+R = int(sys.argv[1]); seed0 = int(sys.argv[2]); law = sys.argv[3]; N = int(sys.argv[4]); KS = sys.argv[5].split(",")
 def expit(x): return 1/(1+np.exp(-x))
 T = 4
 def pL(W, Lp, Ap): return 0.15 + 0.3*W + 0.3*Lp - 0.1*Ap
@@ -23,6 +24,10 @@ def draw(n, rng):
         L = rng.binomial(1, pL(W, Lp, Ap)).astype(float)
         if law == "LF1":
             A = rng.binomial(1, expit(-0.6 + 0.4*W - 0.5*L + 0.3*Ap + 1.5*Lp)).astype(float)
+        elif law == "LF1b":  # milder weights on both static paths: strong treatment persistence
+            A = rng.binomial(1, expit(-1.0 + 0.4*W - 0.5*L + 2.0*Ap + 1.5*Lp)).astype(float)
+        elif law == "LF2b":
+            A = rng.binomial(1, expit(-1.0 + 0.4*W - 0.5*L + 2.0*Ap)).astype(float)
         else:  # LF2: mechanisms read W, L_t and A_{t-1} only (an order-0 window)
             A = rng.binomial(1, expit(-0.1 + 0.4*W - 0.5*L + 0.3*Ap)).astype(float)
         C = rng.binomial(1, expit(2.8 + 0.3*W - 0.4*L)).astype(float)
@@ -51,11 +56,11 @@ def fit(fr, k):
                  g_bounds=(1e-8, 1.0), max_iter=100, tol=1e-10, random_state=0).fit(data)
 rows = []
 for rep in range(R):
-    fr = draw(2000, np.random.default_rng(seed0 + rep))
-    for k in ("full", "0", "1", "2"):
+    fr = draw(N, np.random.default_rng(seed0 + rep))
+    for k in KS:
         f = fit(fr, k)
         for nm, tv in TR.items():
             e = f.estimates[nm]; se = float(e.std_error); p = float(e.psi)
-            rows.append(dict(law=law, k=k, est=nm[:3], psi=p, se=se, err=p - tv, cv=abs(p - tv) <= 1.96*se))
-d = pd.DataFrame(rows); d.to_csv(f"/tmp/claude-0/fix8-plan/markov_{law}_{seed0}.csv", index=False)
+            rows.append(dict(law=law, n=N, k=k, rep=rep, est=nm[:3], psi=p, se=se, err=p - tv, cv=abs(p - tv) <= 1.96*se))
+d = pd.DataFrame(rows); d.to_csv(f"/tmp/claude-0/fix8-plan/mkF_{law}_{N}_{sys.argv[5].replace(",","")}_{seed0}.csv", index=False)
 print(TR)

@@ -1,9 +1,24 @@
 # Fix-8 plan: registered studies of the shipped targeting and fitting options (X76)
 
-Rev 2, 2026-11-12. Row: Fix-8 (TRACKER row 52), roadmap item X76
+Rev 2.1, 2026-11-12. Row: Fix-8 (TRACKER row 52), roadmap item X76
 (`docs/roadmap.md:1496-1516` at cleverly-tmle `1136744`). Every `file:line` below is at `1136744`
 unless it says otherwise. Pilot scripts are in `rows/Fix-8/pilots/`; the rev 2 readings are in
-`rows/Fix-8/pilots/rev2-results.txt`. The review of rev 1 is `rows/Fix-8/plan-review.md`.
+`rows/Fix-8/pilots/rev2-results.txt` (its last section holds the rev 2.1 readings). The review of
+rev 1 is `rows/Fix-8/plan-review.md`; the review of rev 2 is `rows/Fix-8/plan-review-2.md`.
+
+## Rev 2.1
+
+All 5 findings of the rev 2 review are adopted; none is rejected. One study law changed (Part F's
+treatment mechanism), so the plan needs another review of that change; the rest is wording,
+limits and declared design-test steps. Rev 2.1 supersedes the rev 2 text named in the last column.
+
+| finding | decision | sections changed | rev 2 text superseded |
+| --- | --- | --- | --- |
+| 1 (major) Part F EY cell reads about 0.93 | adopted. Read on 2,200 draws: the `markov_order=1` EY cell covered 0.919 (SE ratio 0.94). Diagnosis: no defect in the `markov_order` path (the full-history fit reads the same, 0.919; at n = 8,000 both read 0.953, SE ratio 1.02), so a finite-sample effect of the heavy-tailed cumulative ratio. The law's treatment mechanism changed to strong persistence; on 2,100 draws the K cells read 0.956, 0.948 and 0.947 with SE ratios 0.99-1.01, the control 1.36 SD and the DR positive 0.008 SD. The L4 K cells were read the same way (2,100 draws: widened 0.949 and 0.946, SE ratio 0.978): no change. 5.0 gains a pre-read rule for every calibration cell | 5.0, 5.2, 5.7 | 5.7 `LF1`/`LF2` treatment mechanisms and pilot numbers |
+| 2 (major) LC3 greedy bias unstated on the greedy rows | adopted. Diagnosis run: greedy selects W1 plus a varying subset of the instruments, and the plain TMLE with those propensity sets and the same wrong outcome regression has limit bias 0.78-1.07 SD at n = 400,000 (0.10-0.13 SD with the full, correct propensity). A law property when both selected nuisances are wrong, with no code cause, so no fix entry. `C12.greedy` and `C01.greedy` both state it as a limit, and the C-TMLE evidence page gains a limitation row | 1.1, 2.3, 3.4, 5.5, 6 | 2.3 "Also measured on `LC3`" paragraph; 3.4 limit text; 5.5 greedy row's last sentence |
+| 3 (minor) "no such law exists" | adopted: "no law we tried (8 laws, cell-mean and logistic GLM learners, in sample)", and flexible node-1 learners are named as untried | What the row is item 3, 2.7, 3.8, 6 | the same sentences |
+| 4 (minor) LC3 sizing takes b at its point estimate | adopted: the design test states b's 99% interval and takes its lower limit; the limit stays above 0.45 SD down to b = 1.0 (0.62 SD; 1.20 SD at b = 3.0) | 5.5 | none |
+| 5 (nit) "X91 part G takes G52-G54" | adopted: dropped. The reserved ids `T52`-`T54`, `C12`, `G55`-`G57` collide with nothing on main or remote branches; confirm with the X91 part G thread | 1.1, 7 | 1.1 first paragraph; 7 "takes `G52`-`G54`" |
 
 ## Rev 2
 
@@ -79,7 +94,8 @@ Three findings change what ships, decided on merits below:
    ordered fits stop before the confounder, with a standardized bias of 1.46.
 3. **(g) On the two-horizon iterated-mean design a binding projection moves the earlier level by
    less than 0.001 SE.** Part G measures that and rewords the limitation; it cannot test an
-   interval after a material move, because no such law exists on this design (2.7).
+   interval after a material move, because no law we tried (8 laws, cell-mean and logistic GLM
+   learners, in sample) produces one (2.7).
 
 ## 0. Sources read
 
@@ -119,15 +135,16 @@ sentence that would cite it):
 
 ### 1.1 What ships, per part
 
-Row ids reserved for this row: `T52`, `T53`, `T54`, `C12`, `G55`, `G56`, `G57`. `G52`-`G54` are
-left for X91 part G; confirm with that thread before PR 0 lands (open question 8).
+Row ids reserved for this row: `T52`, `T53`, `T54`, `C12`, `G55`, `G56`, `G57`. They collide with
+no row on main or on any remote branch; confirm with the X91 part G thread, which adds `G` rows,
+before PR 0 lands (open question 8).
 
 | part | study (slug) | new or changed support rows | label after the study passes |
 | --- | --- | --- | --- |
 | 0 | none | plumbing: four point options and `stopping` enter the keys; `step_bound` (with `step_search`) and `iterate` enter both keys under a declared rule; `markov_order` becomes a declared flag | no label changes |
 | A | `option-stopping-point`, `option-stopping-ltmle` | `T52.<rule>.<targeting>.<outcome>` (8 rows over the `T01` key: rule in {`scaled_var`, `sample_size`}, `targeting` in {`iterative`, `one_step`}, outcome in {binary, continuous}; `step_bound` none, `iterate="last"`); `G55.<rule>.end_of_study` (`G01` key) and `G55.<rule>.survival` (`G31.survival` key, hazard one-step) | `supported`. Kinds: Wald and derived (`point_row` adds `derived` to every P1/P2 row, `_support_rows.py:176-177`; derived estimates inherit the widening, 2.1); not band, not bootstrap. Limit names the widened interval and says the Newton cells measure a walk that lands inside the threshold. Every other composition with a declared rule (step bound, best iterate, DRTMLE, CTMLE, cross-fitted, weighted, clustered, strata, MSM, policies, bands, bootstrap) stays experimental through the key |
 | B | `option-outcome-by-arm` | `T53.in_sample.<outcome>`, `T53.stacked.<outcome>` (`T01`/`T02` keys with `outcome_by_arm=True`) | `supported`, Wald and derived. DRTMLE/CTMLE/multi-arm/weighted with `outcome_by_arm=True` stay experimental |
-| C | `option-patience` | `C12.greedy` (`C01.greedy` key with `patience` declared), kinds point | point `supported`; the interval stays withheld (`working_mechanism_plugin`, F18). Pre-ordered strategies with `patience` stay experimental permanently, with the text in 1.2 |
+| C | `option-patience` | `C12.greedy` (`C01.greedy` key with `patience` declared), kinds point; `C01.greedy` gains a limit | point `supported`, with the LC3 limit on both greedy rows (3.4); the interval stays withheld (`working_mechanism_plugin`, F18). Pre-ordered strategies with `patience` stay experimental permanently, with the text in 1.2 |
 | D | `option-treatment-adjustment` | `T54.in_sample`, `T54.stacked` (`T01`/`T02` binary keys with `treatment_adjustment` declared), families P1, P2 | `supported` under the declared restriction, limit states the restriction and the measured failure when it is false. Continuous outcome, DRTMLE, CTMLE, AdaptiveIPTW with the option stay experimental |
 | E | `option-ratio-trim` | `G56.ltmle.in_sample`, `G56.ltmle.cross_fitted`, `G56.sdr.in_sample`, `G56.sdr.cross_fitted` (`G01`, `G02`, `G23.in_sample`, `G23.cross_fitted` keys with `ratio_trim=True`), kinds point, `learners={"outcome": LinearRegression, "pseudo": LinearRegression}` | point `supported` with a limit (consistent when the outcome regressions are, and measured only with a parametric outcome regression); the interval stays withheld (`trimmed_ratio_plugin`, F30). A trimmed fit with any other outcome learner matches no row |
 | F | `option-markov-order` | `G57` (LTMLE, end of study, four binary nodes, censoring, in sample, `markov_order=True`) | `supported` under the declared restriction. SDR, gcomp, IPW, IPSI, cross-fitted and survival fits with `markov_order` stay experimental |
@@ -323,12 +340,21 @@ of the common SD), its standardized bias is p b / sqrt(1 + b^2 p (1 - p)), cappe
 sqrt(p/(1 - p)) however large b is. At the pilot's p = 0.74 and b = 3.9 the formula gives 1.456
 against 1.459 measured. 5.5 sizes the control with it.
 
-Also measured on `LC3`: the greedy whole-path fit has standardized bias 0.42 with or without
-patience. It selects the confounder alone, and a logistic regression of A on W1 alone is
-misspecified (the true propensity given W1 averages the logistic over the instruments), so with a
-wrong outcome regression the targeted fit keeps a bias. That is a property of the greedy
-selection on this law, not of `patience`; the design test confirms it with the weighted-law fit
-of the W1-only propensity, and 5.5 reads greedy patience against the greedy whole path.
+Also measured on `LC3`: the greedy fit has standardized bias 0.42 with or without patience
+(0.437 with patience 2). That path is the one `C01.greedy` and `C12.greedy` license, so the
+measurement is evidence about both rows, not only a reported diagnostic. Diagnosis (rev 2.1,
+`pilots/late_confounder_diagnosis.py`): the greedy path selects W1 in every draw and adds a
+varying subset of the instruments (40 draws: W1 alone 7, W1 and one instrument 13, two 10, all
+three 10). A logistic regression of A on such a subset is misspecified, because the true
+propensity given the subset averages the logistic over the omitted instruments. With the outcome
+regression also wrong, the targeted fit keeps a bias. The plain TMLE with the same propensity sets
+and the same outcome regression, at n = 400,000, has limit bias 1.04-1.07 SD (W1 alone),
+0.78-0.83 SD (W1 and Z1) and 0.10-0.13 SD (all four, the correct model; the design test finds whether this
+residual is the default `g_bounds` truncation on this strongly instrumented law). Averaged
+over the selected sets this is of the order of the measured 0.42 SD. The bias is
+therefore a property of the estimator when both selected nuisances are wrong, reproduced without
+the C-TMLE code; no code cause, so no fix entry. Both greedy rows state it as a limit (3.4), and
+5.5 still reads the effect of `patience` as the paired difference against the greedy whole path.
 
 ### 2.4 (d) `treatment_adjustment=`
 
@@ -437,7 +463,8 @@ the evidence):
   hazard 0 to 0.05 on the always path, node-2 retention 0.25 or 0.75), and the largest move was
   7.1e-4 SE (median 1.7e-4).
 
-So on this design a binding projection is immaterial. The review's suggestion of heavy censoring
+So on every law tried (8 laws, two learner families, in sample) a binding projection is
+immaterial; flexible node-1 learners, which `G31.isotonic`'s key admits, were not tried. The review's suggestion of heavy censoring
 before node 2 was tried (retention 0.25 on the always path) and changes neither mechanism. Part G
 therefore measures how often the projection binds and how far it moves, and the limitation says
 "binds, with moves of at most X SE; no cell measures an interval after a material move". Designs
@@ -503,7 +530,11 @@ Delete the arm-axis condition `_option_support.py:107-119` and the effect-modifi
 ### 3.4 Part C: `patience=`
 
 `_x76_patience_rows`: `C12.greedy` = `C01.greedy` key (`_support_rows.py:1904-1915`) with
-`options={"patience": True}`, kinds `_POINT`, limit "The selector plug-in interval is withheld."
+`options={"patience": True}`, kinds `_POINT`, limits "The selector plug-in interval is withheld."
+and the LC3 limit, which `C01.greedy` (`_support_rows.py:1904-1915`) also gains: "On a law where
+the outcome regression omits a confounder and the selected treatment model is misspecified given
+the selected set, the greedy point estimate keeps a bias (study option-patience, cell
+greedy_late_confounder: 0.42 SD at n = 2,000)."
 `_option_support.py:120-130`: the condition fires only when `estimator.strategy != "greedy"`, with
 the text of 1.2 and `roadmap=None`. Study files `canonical_option_patience.py`,
 `option_patience_properties.py`, `_option_patience_laws.py`, `tests/canonical/option_patience/`.
@@ -543,8 +574,9 @@ to delete. Study files `canonical_option_ratio_trim.py`, `option_ratio_trim_prop
 
 `G31.isotonic` (`_support_rows.py:3638-3646`): evidence `[curve, "isotonic-binding"]`, cells
 `["isotonic_t2", "binding_witness", "move_bound"]`, and a limit "On the isotonic-binding law the
-projection moves the horizon-1 level on {share} of draws, by at most {X} SE. No cell measures an
-interval after a material move." with the measured numbers. A red binding cell becomes a
+projection moves the horizon-1 level on {share} of draws, by at most {X} SE. No law tried (8
+laws, cell-mean and logistic GLM learners) moved it materially, and no cell measures an interval
+after a material move." with the measured numbers. A red binding cell becomes a
 shortfall instead (`SupportRow.shortfalls`, `_support.py:1034-1080`). Study files
 `canonical_isotonic_binding.py`, `isotonic_binding_properties.py`, `_isotonic_binding_law.py`
 (the two-node law of `tests/discrete_law_survival.py` with the always-path node-2 hazard and
@@ -605,6 +637,12 @@ control at the declared learners, and the pilot readings that fix declared param
   bias exceeds 0.12 SD the design test raises R. Controls: the exact-law limit of each control
   is at least 0.45 SD, which gives discrimination power above 0.9999 at R = 1,600; a control whose
   limit is not exact (LC3) is sized as 5.5 says.
+- Pre-read (rev 2.1): before declaration the design test reads every gated calibration cell's
+  coverage and SE ratio on at least 2,000 pilot draws at the declared n and learners. A cell that
+  reads coverage below 0.937 (where the band gate passes with probability below about one half at
+  the declared R) is diagnosed first: a defect in the option's path is fixed; a finite-sample
+  effect of the law (weights, skew) changes the law, with the reason recorded. Raising R is not a
+  remedy, and a cell is never declared knowing it will read red.
 - Rule cells: every cell under a declared rule records the share of fits that met the rule within
   `max_iter` and the residual distribution, as reported rows.
 - Seeds: each study its own `SEED` and named `stream_seed` per cell. Laws borrowed from a sibling
@@ -683,6 +721,14 @@ configuration reads SE ratio 0.974 and coverage 0.944 on `survival_t5` under the
 | N | L4 `mechanism_correct`, one-step `scaled_var`, threshold x 8, `risk_regimen[arm1 @ t=5]`: plain upper limit below 0.92 (control; pilot 0.85 at R = 240, mean b 0.85); widened lower limit at least 0.90 (positive; pilot 0.975) | gated pair |
 | reported | relative fits on the same draws; L4 N cell's contrast at t = 5 (pilot plain 0.76, widened 0.98); L4 `mechanism_correct` at K = 1 (pilot plain 0.95, widened 0.96); plain coverage of every K cell; rule-met share | diagnostic |
 
+Pre-read of the L4 K cells (rev 2.1, 2,100 draws, the study's learners, `pilots/l4_preread.py`):
+under `scaled_var` the t = 5 contrast's widened interval covers 0.949 (plain 0.946) with SE ratio
+0.978, and under `sample_size` 0.946 (plain 0.945), SE ratio 0.978; the arm-1 risk reads 0.954 and
+0.946 with SE ratio about 1.0. The rev 2 batch reading of 0.84 on 50 draws was noise. The share of
+draws with abs(score)/se above 0.01 is 0.82 for the contrast under `scaled_var` (the gated W cell)
+and 0.25 under `sample_size` (reported). The L3 K cells use `canonical-ltmle`'s registered
+configuration and are pre-read in the design test like every other cell.
+
 R = 2,800 (4 gated cells, 0.9922^4 = 0.969). N control at a true coverage of 0.87: probability of
 an upper limit below 0.92 is 1.0 to six places. Fits per replication: 5 hazard fits (two K, N,
 `mechanism_correct` K = 1, relative) at about 1.1-1.5 s plus 3 LTMLE fits at 0.05 s: about 7 s x
@@ -749,8 +795,8 @@ Laws.
 | `patience_witness` | the same | gated: share of draws stopped before the path end has lower limit >= 0.3 |
 | `ordered_late_confounder` | `LC3` ordered, patience 2 | gated control: bias beyond the margin (sizing below) |
 | `late_confounder_stop` | the same fits | gated witness: share of fits whose selection excludes W1 has lower limit >= 0.3 (pilot 0.74). The bias on those draws is reported (pilot 0.114, 3.9 SD) |
-| `ordered_whole_path` | `LC3` ordered, `patience=None`, same draws | gated positive: bias inside 0.25 SD (pilot 0.001 SD; W1 selected in 99.5%; SD 0.0305 against 0.0291 when W1 is selected, so the instruments do not break positivity) |
-| `greedy_late_confounder` | `LC3` greedy, patience 2, paired with greedy `patience=None` on the same draws | gated paired positive: the mean paired difference, in SDs of the whole-path cell, has its 99% interval inside [-0.25, 0.25] (pilot 0.012; identical on 99.25% of draws). The greedy whole-path bias is reported (pilot 0.42 SD, explained in 2.3) |
+| `ordered_whole_path` | `LC3` ordered, `patience=None`, same draws | gated positive: bias inside 0.25 SD (pilot 0.001 SD; limit about 0.10-0.13 SD from the n = 400,000 fit with the full propensity, where the bias pass probability at R = 1,600 is still 0.9997 at 0.10 SD; W1 selected in 99.5%; SD 0.0305 against 0.0291 when W1 is selected, so the instruments do not break positivity) |
+| `greedy_late_confounder` | `LC3` greedy, patience 2, paired with greedy `patience=None` on the same draws | gated paired positive: the mean paired difference, in SDs of the whole-path cell, has its 99% interval inside [-0.25, 0.25] (pilot 0.012; identical on 99.25% of draws). The greedy whole-path bias is reported and quoted in the limit of `C01.greedy` and `C12.greedy` (pilot 0.42 SD, diagnosed in 2.3) |
 | reported | `LC1` ordered and discrete with patience, `LC2` lasso and learners with patience, each with its whole-path fit: bias, stop share, paired displacement; plug-in diagnostic coverage of every cell | diagnostic |
 
 Sizing the LC3 control (finding 6). Its limit is not an exact-law number, because the stop share
@@ -759,7 +805,10 @@ comes from the CV noise. The design test takes the pilot's stop share at its 99%
 p b / sqrt(1 + b^2 p (1 - p)) = 1.29 SD, which must be at least 0.45 (the cap sqrt(p/(1 - p)) at
 p = 0.684 is 1.47). At 1.29 SD the discrimination power at R = 1,600 is 1.0 to six places. The
 stop-share witness and the whole-path positive make the reading two-sided: if the control fails
-to fail, the witness says whether the stop share or the conditional bias moved.
+to fail, the witness says whether the stop share or the conditional bias moved. The conditional
+bias is also a pilot estimate, so the design test states its 99% interval and takes its lower
+limit too. The limit is not sensitive to it: at p = 0.684 it is 1.20 SD at b = 3.0, 1.00 SD at
+b = 2.0 and 0.62 SD at b = 1.0, all above 0.45.
 
 R = 1,600 (bias cells; primaries >= 1,000). Fits per replication: LC1 2 greedy (2.4 s), LC3 2
 ordered and 2 greedy (3 s), reported LC1 and LC2 cells 8 at about 0.7 s (5.6 s): about 11 s x
@@ -802,28 +851,41 @@ about 2 s x 1,600 = 0.9 CPU-h; **budget 2 CPU-h**.
 Law `LF1` (Markov order 1, linear-probability outcome side): W ~ Uniform(0, 1); four nodes
 t = 1..4 with binary L_t, A_t and retention C_t; L_0 = A_0 = 0.
 L_t ~ Bernoulli(0.15 + 0.3 W + 0.3 L_{t-1} - 0.1 A_{t-1});
-A_t ~ Bernoulli(expit(-0.6 + 0.4 W - 0.5 L_t + 0.3 A_{t-1} + 1.5 L_{t-1}));
+A_t ~ Bernoulli(expit(-1.0 + 0.4 W - 0.5 L_t + 2.0 A_{t-1} + 1.5 L_{t-1}));
 C_t retention expit(2.8 + 0.3 W - 0.4 L_t);
 Y ~ Bernoulli(0.15 + 0.15 W + 0.15 L_4 + 0.35 L_3 - 0.05 A_4 - 0.05 A_3).
 Under a static regimen each iterated regression is linear in (W, L_{t-1}, L_t), so `LinearRegression`
 on the order-1 window contains it; the mechanisms are logistic in the order-1 window and fitted
 by logistic regression. Truths in closed form (everything is linear in W, so the g-formula at
 W = 0.5): EY(always) = 0.268365, ATE(always vs never) = -0.16635. `LF2` (one-sided violation):
-the same, with A_t ~ Bernoulli(expit(-0.1 + 0.4 W - 0.5 L_t + 0.3 A_{t-1})), so the mechanisms
+the same, with A_t ~ Bernoulli(expit(-1.0 + 0.4 W - 0.5 L_t + 2.0 A_{t-1})), so the mechanisms
 read only the order-0 window while Y still reads L_3. `g_bounds=(1e-8, 1.0)`.
+
+Why the treatment persistence is strong (rev 2.1). The rev 2 law had A_t persistence 0.3 and
+intercept -0.6, which made the cumulative ratio on both static paths heavy-tailed. On 2,200 pilot
+draws its `markov_order=1` EY(always) cell covered 0.919 with SE ratio 0.94, a skewed studentized
+statistic (skew -0.32, lower tail 0.056) and an SE correlated with the error (0.64). The diagnosis
+found no defect in the `markov_order` path: the full-history fit on the same draws read the same
+(coverage 0.919, SE ratio 0.93), and at n = 8,000 both read 0.953 with SE ratio 1.02 (300 draws).
+So it was a finite-sample effect of the weights, and the law changed instead of the cell. With
+persistence 2.0 a unit tends to stay on either static path, so both paths' ratios are milder; the
+truths do not depend on the mechanisms and are unchanged. `pilots/markov_order_pilot.py` runs
+both versions (`LF1`/`LF2` there are the rev 2 law, `LF1b`/`LF2b` the declared one).
 
 | family | cells | role |
 | --- | --- | --- |
-| K | `LF1`, `markov_order=1` on EY(always) and ATE(always vs never); `markov_order=2` on the ATE: 3 cells | gated positives with derived controls (pilot SE ratios 1.00, 1.01, 1.00; bias at most 0.07 SD) |
-| `order_necessity` | `LF1`, `markov_order=0` (both sides violated), ATE | gated control: bias beyond the margin (pilot 1.42 SD; EY 0.74 SD reported) |
-| `order_double_robustness` | `LF2`, `markov_order=0`: the outcome window is wrong, the mechanisms right | gated positive: bias inside 0.25 SD (pilot -0.03 SD ATE, 0.06 SD EY) |
-| reported | `LF1` with full history (`markov_order=None`): efficiency against the windowed fit; `LF2` SE ratios (pilot 0.93-0.95, not gated: a bias cell) | diagnostic |
+| K | `LF1`, `markov_order=1` on EY(always) and ATE(always vs never); `markov_order=2` on the ATE: 3 cells | gated positives with derived controls (pilot over 2,100 draws: coverage 0.956 EY and 0.948 ATE at order 1, 0.947 ATE at order 2; SE ratios 1.007, 0.993, 0.990; bias at most 0.03 SD) |
+| `order_necessity` | `LF1`, `markov_order=0` (both sides violated), ATE | gated control: bias beyond the margin (pilot 1.36 SD; EY 0.46 SD reported) |
+| `order_double_robustness` | `LF2`, `markov_order=0`: the outcome window is wrong, the mechanisms right | gated positive: bias inside 0.25 SD (pilot 0.008 SD ATE, 0.03 SD EY, R = 400) |
+| reported | `LF1` with full history (`markov_order=None`): efficiency against the windowed fit; `LF2` SE ratios (pilot 0.93 ATE, 0.97 EY, not gated: a bias cell) | diagnostic |
 
 The design test computes the exact-law limits of the K positives (0), the control and the DR
 positive by weighted fits on a quadrature law (Gauss-Legendre in W times the enumeration of the
 discrete path).
 
-R = 2,800 (3 cells, 0.977). Fits per replication 6 at about 0.12 s: 0.6 CPU-h; **budget 1.5 CPU-h**.
+R = 2,800 (3 cells, 0.977). The design test re-reads the K cells' coverage on at least 2,000 fresh
+pilot draws before declaration and stops the declaration if any reads below 0.937. Fits per
+replication 6 at about 0.12 s: 0.6 CPU-h; **budget 1.5 CPU-h**.
 
 ### 5.8 Part G, `isotonic-binding` (n = 2,000)
 
@@ -882,8 +944,9 @@ Each part edits its own sections; the shared pages get per-part rows or paragrap
 | `docs/technical-reference/dr-tmle/targeting.md:158-190` | A | DRTMLE under a rule: the interval widens; the fit stays experimental through the key |
 | `docs/technical-reference/conditional-effects.md:532` | B | `outcome_by_arm=True` on projections: the condition moves into the key, label unchanged |
 | `docs/technical-reference/collaborative-tmle.md:161-200` (patience) | C | the greedy row as a heuristic with its measured cells; the pre-ordered verdict with the LC3 numbers |
+| `docs/technical-reference/method-evidence/selector-based-point-treatment-c-tmle.md` | C | a limitation row for `C01.greedy`: the LC3 greedy bias when both selected nuisances are wrong (0.42 SD), with the diagnosis of 2.3 |
 | `docs/technical-reference/longitudinal-tmle.md:1359-1393`, `:1672-1722`, `:1724+` | E, F, G | G: the claim table gains the binding study and the immaterial-move explanation; E: the point row, its learner restriction and limit; F: the row, the restriction and the tangent-space sentence |
-| `docs/technical-reference/method-evidence/point-survival-curve.md:210-221`, `:281` | G | the limitation row is reworded to "binds on the isotonic-binding law, with moves of at most X SE; no cell measures an interval after a material move", pointing to the study |
+| `docs/technical-reference/method-evidence/point-survival-curve.md:210-221`, `:281` | G | the limitation row is reworded to "binds on the isotonic-binding law, with moves of at most X SE; no law tried (8 laws, cell-mean and logistic GLM learners) moved it materially, and no cell measures an interval after a material move", pointing to the study |
 | `docs/technical-reference/method-evidence/learned-regimen-ltmle.md:107`, `:218` | A | "a stopping rule ... experimental" stays true; the reason becomes the key, as in the `G47` limit (`_support_rows.py:4978-4980`) |
 | `docs/architecture-invariants.md:57-58` | A | the option-defaults list: `stopping`, `step_bound` and `iterate` under a rule are keyed; the widening applies only when `stopping != "relative"`, so the default branch is unchanged |
 | `docs/architecture-invariants.md:664-676`, `:786-794` | E, F, G | trim and Markov paragraphs gain the row and its limit; G: the "Reconsider when" line cites the study |
@@ -917,8 +980,7 @@ keyword touches 17 call sites across the package; it should land before any othe
 `make_estimate` call.
 
 Other rows touching the same files: band-finite-sample PR 2 (default band flip: `_support_rows.py`
-band cells, `point-survival-curve.md`); X91 part G (new `G` rows and longitudinal estimator code;
-takes `G52`-`G54`); Fix-3 (`inference/influence.py` interval code, if it ships a Wald
+band cells, `point-survival-curve.md`); X91 part G (new `G` rows and longitudinal estimator code); Fix-3 (`inference/influence.py` interval code, if it ships a Wald
 correction). None is a scientific dependency.
 
 Per PR: the fast suite (`pytest -q -n auto --dist loadgroup`), `nox -s docs`, the prose procedure,

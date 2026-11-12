@@ -98,3 +98,36 @@ iso_0.02_glm_0.25_7000.csv 300 bind 0.577 max 7.10e-04 q99 4.72e-04 median 1.74e
 iso_0.02_glm_0.75_7000.csv 300 bind 0.19 max 5.66e-04 q99 5.28e-04 median 1.79e-04
 iso_0.05_glm_0.25_7000.csv 300 bind 0.25 max 4.71e-04 q99 4.34e-04 median 1.86e-04
 iso_0.0_glm_0.25_7000.csv 300 bind 0.953 max 7.10e-04 q99 5.06e-04 median 1.68e-04
+
+# Rev 2.1 readings (2026-11-12)
+
+## markov_order_pilot.py, rev 2 law LF1, n = 2,000 (550 draws x 4 seeds) and n = 8,000 (300 draws)
+LF1 n 2000 k 1 ate R 2200 cov 0.935 se_ratio 0.9593 std_bias 0.003 stud_skew -0.134 lower_tail 0.0364 se_cv 0.09
+LF1 n 2000 k 1 ey_ R 2200 cov 0.9191 se_ratio 0.9387 std_bias -0.008 stud_skew -0.318 lower_tail 0.0564 se_cv 0.126
+LF1 n 2000 k full ate R 2200 cov 0.9323 se_ratio 0.9421 std_bias 0.003 stud_skew -0.14 lower_tail 0.0382 se_cv 0.093
+LF1 n 2000 k full ey_ R 2200 cov 0.9191 se_ratio 0.9282 std_bias -0.004 stud_skew -0.342 lower_tail 0.0555 se_cv 0.128
+LF1 n 8000 k 1 ate R 300 cov 0.9533 se_ratio 1.0206 std_bias -0.035 stud_skew -0.189 lower_tail 0.0333 se_cv 0.044
+LF1 n 8000 k 1 ey_ R 300 cov 0.9533 se_ratio 1.018 std_bias -0.075 stud_skew -0.49 lower_tail 0.0333 se_cv 0.063
+LF1 n 8000 k full ate R 300 cov 0.9567 se_ratio 1.0209 std_bias -0.033 stud_skew -0.227 lower_tail 0.03 se_cv 0.045
+LF1 n 8000 k full ey_ R 300 cov 0.9533 se_ratio 1.0148 std_bias -0.073 stud_skew -0.498 lower_tail 0.0333 se_cv 0.065
+LF1b n 2000 k 0 ate R 1000 cov 0.71 se_ratio 0.9649 std_bias 1.361 stud_skew -0.102 lower_tail 0.001 se_cv 0.036
+LF1b n 2000 k 0 ey_ R 1000 cov 0.918 se_ratio 0.962 std_bias 0.461 stud_skew -0.328 lower_tail 0.017 se_cv 0.06
+LF1b n 2000 k 1 ate R 2100 cov 0.9481 se_ratio 0.9926 std_bias 0.026 stud_skew -0.152 lower_tail 0.03 se_cv 0.048
+LF1b n 2000 k 1 ey_ R 2100 cov 0.9557 se_ratio 1.0065 std_bias 0.022 stud_skew -0.216 lower_tail 0.031 se_cv 0.054
+LF1b n 2000 k 2 ate R 2100 cov 0.9471 se_ratio 0.99 std_bias 0.025 stud_skew -0.147 lower_tail 0.03 se_cv 0.048
+LF1b n 2000 k 2 ey_ R 2100 cov 0.9548 se_ratio 1.0032 std_bias 0.022 stud_skew -0.209 lower_tail 0.031 se_cv 0.054
+LF1b n 2000 k full ate R 1000 cov 0.942 se_ratio 0.9732 std_bias 0.058 stud_skew -0.126 lower_tail 0.031 se_cv 0.05
+LF1b n 2000 k full ey_ R 1000 cov 0.947 se_ratio 0.9729 std_bias 0.017 stud_skew -0.289 lower_tail 0.036 se_cv 0.055
+LF2b n 2000 k 0 ate R 400 cov 0.94 se_ratio 0.9293 std_bias 0.008 stud_skew -0.452 lower_tail 0.0375 se_cv 0.046
+LF2b n 2000 k 0 ey_ R 400 cov 0.9475 se_ratio 0.9704 std_bias 0.03 stud_skew -0.466 lower_tail 0.0375 se_cv 0.067
+
+## l4_preread.py 700 {500000,600000,700000} (survival law, study learners, one-step hazard walk)
+sample_size ate_ R 2100 plain 0.9448 widened 0.9457 se_ratio 0.978 share_abs_b_gt_0.01 0.254
+sample_size risk R 2100 plain 0.9443 widened 0.9457 se_ratio 0.997 share_abs_b_gt_0.01 0.46
+scaled_var ate_ R 2100 plain 0.9457 widened 0.949 se_ratio 0.978 share_abs_b_gt_0.01 0.822
+scaled_var risk R 2100 plain 0.9467 widened 0.9543 se_ratio 1.002 share_abs_b_gt_0.01 0.89
+
+## late_confounder_diagnosis.py
+select: greedy selected sets over 40 draws: W1 alone 7; W1+one instrument 13; W1+two 10; all four 10
+limit 400000 5: g_W1_only bias +0.03106 (+1.071 SD of 0.029); g_all +0.00363 (+0.125); g_W1_Z1 +0.02414 (+0.832)
+limit 400000 6: g_W1_only bias +0.03020 (+1.041); g_all +0.00282 (+0.097); g_W1_Z1 +0.02271 (+0.783)
