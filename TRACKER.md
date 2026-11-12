@@ -88,7 +88,7 @@ older references still resolve.
 | 46 | Fix-2 the other five `band-finite-sample` cells | queued | none | starts when the six-regimen thread reports; apply its correction first |
 | 47 | Fix-3 Wald intervals in small strata and sparse arms | queued; source read first | none | local research thread reads the small-sample correction |
 | 48 | Fix-4 X54 parts (d), (f), (g), owner `F28` | queued | none | plan |
-| 49 | Fix-5 heavy inverse weights (`X40-sdr-heavy-ratios`, `mtp-pricing-calibration`) | queued | none | plan (the SDR n = 2,000 thread has reported) |
+| 49 | Fix-5 heavy inverse weights (`X40-sdr-heavy-ratios`, `mtp-pricing-calibration`) | claimed 2026-11-12; planning | cloud thread "Fix heavy inverse-weight intervals" | plan (`rows/Fix-5/plan.md`), then plan review |
 | 50 | Fix-6 DR-TMLE one-correct bias on the pooled construction | queued; planning call first | none | decide whether the cells should measure the shipped default |
 | 51 | Fix-7 study-design faults | waiting on each study's next regeneration; no standalone run | none | fold into the next regeneration of each study |
 | 52 | Fix-8 X76 parts (a) to (g), studies of shipped options | queued | none | plan |
@@ -119,3 +119,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-11: plans repo reorganized (thread "Reorganize plans repo and roadmap"): `README.md` and `guide/` replace HANDOFF, AGENT-BRIEF, STEP-PROMPTS and PRIORITIES; finished rows moved to `archive/`.
 - 2026-11-12 16:0x: X91 part D stall fix merged as cleverly-tmle #626 (main 621294cf): iterative TMLE and full-Jacobian fallbacks, `cell_separated`; declared `separable-effects` rerun at 31f57eb (99.28% of cross-fitted fits converge); three near-tol `newton_stalled` fits investigated and recorded (Eric). Plans `X91-D-stall-*.md` (#543, #545, #552, #553).
 - 2026-11-12 17:2x: X98 reserved (cloud guuuq5): roadmap item "Score assessment compositions" in cleverly-tmle #628, the roadmap id the X97 score-assessment refusals name (main CI fix after #627). Roadmap only, no row.
+- 2026-11-12 20:1x: Fix-5 claimed by cloud thread "Fix heavy inverse-weight intervals" (rjlmr8); planning.
