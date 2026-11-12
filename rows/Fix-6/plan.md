@@ -403,3 +403,36 @@ intervals, unit S is the study it re-reads.
   0.0018) need work here?** Recommendation: no. It belongs to the pooled option, RM19's
   localization design read `no increment at the declared resolution` on the binary law, and D1
   keeps the reading published. It stays in the X8 standing record.
+
+## Rev 2.2: structure rulings after phase 1 (2026-11-12)
+
+Phase 1 (cleverly-tmle `bc902079`) found that every record needs a primary phase and that a gated
+record with no property cells sits off the validation grid (`GATED_OFF_GRID`, which may only
+shrink). The rulings, which supersede §5's record list where they differ:
+
+- **Three records, all gated.**
+  1. `drtmle-foldwise-n1500`: primary = binary paper law at n = 1,500, `outcome_correct` and
+     `treatment_correct`, foldwise, on the record's own fresh seeds (gated truth, coverage and
+     SE-ratio rows); property cells = the two paired cells on the RM18 draws (gated bias, with the
+     paired displacement published). Fresh draws and the red cells' own draws both measure the
+     default, so selection on the red cells' draws cannot carry the closure. The RM18 acceptance
+     clause reads "when the primary rows and both paired cells of `drtmle-foldwise-n1500` pass".
+  2. `multi-arm-drtmle-foldwise`: primary as unit M; property cell
+     `double_robustness/outcome_correct`, foldwise, paired on the draws of
+     `canonical-multi-arm-drtmle`'s `double_robustness/outcome_correct` cell. With the X83
+     `treatment_correct` cell, both one-correct branches of the multi-arm default are measured,
+     and `D12`'s "no foldwise multi-arm `outcome_correct` cell" limit is dropped.
+  3. `stratified-drtmle-foldwise`: primary as unit S primary; the ladder becomes its contraction
+     property cells (the `stratified-drtmle-foldwise-ladder` record is folded in). Rung rows are
+     judged on coverage and SE ratio only, as `canonical-drtmle`'s ladder rungs are
+     (`drtmle_properties.py:46-50`); each rung's bias is published, not gated. The rate rows of the
+     marginal ATE and `v1` are gated by the §2.4 rule, and the `both_wrong` control by its
+     failure to contract. So `D13` rests on a gated record that includes the one-correct ladder,
+     and its `treatment_correct` limit line states the measured level bias.
+- **The `ey[1][V=2]` primary row.** Its pooled coverage puts the stratified primary out of reach of
+  any budget (the sizing rule leaves it unsized at 8,000). Buying replications cannot make a row
+  pass whose truth fails the gate, so the budget is sized over the other rows, and `ey[1][V=2]` is
+  declared before the run as an expected finite-sample row: if it is red and meets the
+  finite-sample rule (SE-ratio interval containing 1, coverage consistent with the pooled reading,
+  no defect), it goes to `X8-drtmle-small-stratum` (Fix-3's owner) and `D13` names it as a limit;
+  otherwise it is a defect suspect.
