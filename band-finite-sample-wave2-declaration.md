@@ -205,3 +205,23 @@ runs the main study at 91a56e7b. The thread ran the same smoke serially in its s
 fit code; the executor replaced by an in-process loop): 20 keys per cell, 0 failed, 0 refused,
 0 out-of-range levels, minimum Kish 366.2 (`all_reported`) and 393.8 (`curve_always`), estimate
 11.1 CPU-h. The smoke enters no reading.
+
+## Result (2026-11-12 15:20Z)
+
+The third replay miss, recorded here for completeness: `multi-arm-mar-drtmle`
+(`arms__pointwise_joint_control` r75, 0.20956897253666187 → 0.20956897828217974, 5.7e-9) and
+`composite-missing-drtmle` (`composite_observational__pointwise_joint_control` r855, 1.3e-9) also
+missed on the cloud; both took complete reruns on the local machine with the R comparator, at the
+run commit. With `default-simultaneous-bands`, three studies took the complete route and 29 the
+targeted one.
+
+`--decide` over all 32 studies (rule paired): **flip**. No previously green band cell lost its
+verdict and no control lost its side. Previously red cells that turned green:
+`canonical-ltmle-survival:all_reported`, `canonical-stratified-tmle:crossfit_strata`,
+`clustered-cross-fitted-ltmle:clustered_regimens`,
+`default-simultaneous-bands:categorical_ltmle_crossfit`, `multi-arm-mar-drtmle:arms`. Still red,
+owners kept: `canonical-stratified-tmle:strata`, `ctmle-oat-per-arm:three_arm_active`,
+`default-simultaneous-bands:categorical_ltmle` and `cde_z0`. Installed in cleverly-tmle 1fcb07ee
+(record `tests/canonical/band-rerun-decision.json`); PR #629. The cells that left their ledgers did
+so on a paired re-read of the same replicates, selected on the same data, without family-wise
+control, as "What the wave controls" says.
