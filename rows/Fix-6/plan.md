@@ -1,6 +1,6 @@
 # Fix-6 plan: DR-TMLE bias when only one nuisance is correct
 
-Rev 1, 2026-11-12. cleverly-tmle base `1136744` (main). Plans base `83d5664`.
+Rev 1.1, 2026-11-12 (rev 1 plus the coordinator's scope addition: D6, unit M, Q1 and Q3 resolved). cleverly-tmle base `1136744` (main). Plans base `83d5664`.
 
 Owners: `RM18-one-sided-bias` (three cells) and `X8-drtmle-one-sided-bias` (four cells), fix
 order 5 in `docs/roadmap.md:51`. TRACKER row 50 asks for a planning call first: should these
@@ -36,7 +36,7 @@ Reasons, on the merits:
    `treatment_correct` cell 0.060 SD at n = 2,000 (R = 3,600, its first 600 replications are the
    RM18 multi-arm cell's draws). Every one passes the 0.25 SD margin. Re-running the canonical
    cells on foldwise would mostly duplicate that study. What it does not cover is listed in D3
-   and D4, and only those gaps get new runs.
+   and D4, and only those gaps get new runs, with D6's support coverage.
 
 The call does not make the pooled reds harmless. They describe an option a user can still
 choose, so its docs and support rows keep the limit (the `LEAK` line, `_support_rows.py:1697`).
@@ -63,6 +63,18 @@ X83 sizing pilot (`pilot_b.csv`, 200 replications, one draw fitted both ways,
 halves the bias and leaves the marginal and `v1` outside the margin. The pilot's Monte Carlo SE is
 about 0.07 SD, so the reading is not established. This is the live part of Fix-6, and §2 says
 what it can be.
+
+**D6. Support rows for the multi-arm and stratified defaults, in this row.** A default
+cross-fitted multi-arm or stratified `DRTMLE` fit reads `experimental` today, while the same fit
+with `reduced_crossfit="pooled"` reads `supported` (checked at `1136744` on a 900-row toy fit:
+binary `supported` both ways; three arms and three strata `experimental` foldwise, `supported`
+pooled). X83 added a support row only for the binary default (`D11`,
+`_support_rows.py:1880-1889`). The coordinator ruled on 2026-11-12 that Fix-6 owns this (fix
+within the row; TRACKER fix table records it as found by and owned by Fix-6). So the new study
+adds the truth and coverage rows a support row needs, on the multi-arm law (unit M) and the
+stratified law (unit S's primary phase), and two support rows `D12` (three arms, stacked,
+foldwise) and `D13` (strata, stacked, foldwise) ship with whatever reading the evidence earns:
+their cells, and limit lines for any red row.
 
 **D5. No change to the stratified marginal's reduction.** The candidate correction is to target
 the stratified fit's marginal ATE with full-sample reduced regressions on `g_n` alone, which cuts
@@ -95,16 +107,11 @@ roadmap and the support-row limits.
 
 **Refused.** Nothing new is refused.
 
-**Out of scope, reported to the coordinator for the fix table (TRACKER rule for defects outside
-a fix row's cells).** A default cross-fitted multi-arm or stratified `DRTMLE` fit reads
-`experimental` today, while the same fit with `reduced_crossfit="pooled"` reads `supported`
-(checked at `1136744` on a 900-row toy fit: binary `supported` both ways; three arms and three
-strata `experimental` foldwise, `supported` pooled). X83 added a support row only for the binary
-default (`D11`). The label is honest, so the harm is tier f, but a user who keeps the default gets a
-weaker label than one who opts out of it. A support row for those defaults needs truth and
-coverage rows the X83 cells do not all carry; that is its own work. If D4's ladder registers the
-stratified default with truth and coverage rows, a stratified default support row can join this
-row (open question Q3).
+**Also ships (D6).** Support rows `D12` and `D13` for the default cross-fitted multi-arm and
+stratified `DRTMLE`, from unit M and unit S's primary phase.
+
+**Out of scope.** The pooled option's support rows `D01` to `D03` keep their keys; only their
+limit text changes.
 
 ## 2. Theory
 
@@ -158,8 +165,9 @@ either.
 No library code changes. Everything is in `tests/`, `docs/` and `src/cleverly/_support_rows.py`
 limit text.
 
-- **New study module** `tests/studies/drtmle_default_one_correct.py` (name open to review) with
-  its record, and `tests/studies/drtmle_default_one_correct_properties.py` for the cells. Reuse:
+- **New study modules**, one per record (§5): `tests/studies/drtmle_foldwise_n1500.py`,
+  `tests/studies/multi_arm_drtmle_foldwise.py`, `tests/studies/stratified_drtmle_foldwise.py`
+  and a properties module for the stratified ladder. Reuse:
   `canonical_drtmle.fit_cleverly` and `draw_from_seed` with `reduced_crossfit="foldwise"`
   (D3 must fit exactly the red cells' configuration except that one setting; the current
   `fit_cleverly` reads `CONFIGURATION["reduced_crossfit"]` at `canonical_drtmle.py:381`, so add
@@ -180,7 +188,12 @@ limit text.
   any new red cell of the new study gets an owner only under its declared reading.
 - **Support rows**: `D01` and `D02` limit text says the red one-correct cells read the pooled
   construction, and names the default's evidence (`D11`, the new study). `D03`'s pilot limit line
-  (`_support_rows.py:1744-1747`) is replaced by the registered reading.
+  (`_support_rows.py:1744-1747`) is replaced by the registered reading. New rows `D12`
+  (`treatment=("arms3",)`, stacked, `options={"reduced_crossfit": "foldwise"}`, cells of
+  `multi-arm-drtmle-foldwise` plus the X83 multi-arm cell) and `D13` (`qualifiers=["strata"]`,
+  stacked, foldwise, cells of `stratified-drtmle-foldwise` plus the X83 stratified cells), keyed
+  like `D11` (`_support_rows.py:1880-1889`). A fast test fits a toy default multi-arm and
+  stratified `DRTMLE` and checks each now resolves to its new row.
 
 ## 4. Tests
 
@@ -204,6 +217,10 @@ Every budget below is a planning value: the declaration commit fixes them by the
 predictive rule (`guide/studies.md`, "Sizing") from the pilots named, and the design review
 checks them before any run.
 
+Three study records (Q1): `drtmle-foldwise-n1500` (unit B, gated), `multi-arm-drtmle-foldwise`
+(unit M, gated) and `stratified-drtmle-foldwise` (unit S, `reporting`). Each declares one policy
+and one primary n.
+
 **Unit B (binary, gated).** Paper law, n = 1,500, the RM18 cells' learners and folds,
 `outcome_correct` and `treatment_correct`, foldwise, positive role, the shared 0.25 SD margin and
 coverage floor. Planning values: `treatment_correct` about 0.12 SD (between 0.156 at 1,000 and
@@ -213,7 +230,26 @@ pooled-minus-foldwise displacement on those draws is published, not gated. Cost 
 Red reading, declared: a red positive cell is a defect suspect, diagnosed and fixed under a fresh
 declaration; no replication is added after a verdict.
 
-**Unit S (stratified, `reporting`, with a gated control).** Stratified paper law,
+**Unit M (multi-arm, gated).** The `canonical-multi-arm-drtmle` law and primary configuration
+(its learners, five folds, `ALL_ESTIMANDS`: three arm means and the ATE, RR and OR contrasts
+against `high`) at n = 2,000 with `reduced_crossfit="foldwise"`, as a primary phase with truth,
+coverage and SE-ratio rows. Replications `r < 800` draw from that study's primary stream, so they
+pair with its registered rows; later ones continue the stream. Budget: the arm-pooled predictive
+rule over the estimands, planned from the registered pooled rows and the X83 multi-arm cell
+(SE ratio 1.007); the SE-ratio rule's 0.95 pass under perfect calibration needs about 2,400.
+One-correct evidence for `D12` is the registered X83 cell
+`double_robustness/multi_arm_drtmle__treatment_correct` (passes, 0.060 SD), cited beside unit M,
+so no new one-correct multi-arm cell runs. Cost about 2,400 x 1.6 s, about 1 to 2 CPU-hours with
+bootstraps. Red reading as unit B.
+
+**Unit S (stratified, `reporting`, with a gated control).** Its primary phase is the
+`canonical-stratified-drtmle` primary configuration (`stratified_both_correct`, the nine stratum
+names and the marginal ATE) at n = 2,000 with `reduced_crossfit="foldwise"`: truth, coverage and
+SE-ratio rows for `D13`, `r < 800` paired with that study's primary draws, budget by the same rule
+(about 2,400, about 8 CPU-hours). The `ey[1][V=2]` row may read red as it does pooled; that cell's
+interval belongs to Fix-3 (`X8-drtmle-small-stratum`), and a red row here is read under the same
+finite-sample rule and named in `D13`'s limits. `D13`'s one-correct evidence: the X83 stratified
+`outcome_correct` cells (pass) and this unit's ladder. Its properties are the ladder: stratified paper law,
 `treatment_correct`, foldwise, rungs n = 2,000, 4,000, 8,000 (smallest stratum 400 to 1,600 rows).
 Rows: the marginal ATE and the three stratum ATEs at every rung, with level (bias, coverage, SE
 ratio) and the rate family (log |bias| on log n). Control: `both_wrong` on the same rungs, which
@@ -226,15 +262,15 @@ weight, `drtmle_properties.py:66-70`). `v0` and `v2` are read at the same budget
 intervals are published at whatever width they reach. Planning cost, from X83's 11.8 s per fit at
 2,000 on four busy cores and linear scaling: 3,300 x 12 s + 800 x 24 s + 3,300 x 47 s, about
 60 CPU-hours, plus 400 per rung for the control (about 9), plus a sizing pilot (200 draws at 2,000
-and at 8,000, about 4). Total about 75 CPU-hours.
+and at 8,000, about 4). Total about 75 CPU-hours for the ladder, plus about 8 for unit S's primary phase.
 
 Declared reading for unit S, before the run: §2.4's table. A red level row with a second-order
 slope is a finite-sample limit and goes to `X8-drtmle-one-sided-bias` with that reading. Any other
 red row is a defect suspect. Calibration rows follow the finite-sample rule of
 `guide/studies.md` (SE-ratio interval containing 1 and coverage consistent with 0.95).
 
-**Where it runs.** Unit B runs in the cloud on one runner (an hour). Unit S at about 75
-CPU-hours is about 19 hours on four cloud cores and about 5 on the 16-core local machine; it goes
+**Where it runs.** Units B and M run in the cloud on one runner (about 3 CPU-hours). Unit S at
+about 85 CPU-hours is about 21 hours on four cloud cores and about 5 on the 16-core local machine; it goes
 to the local Study queue if that queue is empty when the declaration is ready, else to a cloud
 runner (under 24 hours). Both briefs carry "PRIORITY: fix study". No study is regenerated:
 `canonical-drtmle`, `canonical-multi-arm-drtmle`, `canonical-stratified-drtmle` and
@@ -270,19 +306,14 @@ intervals, unit S is the study it re-reads.
 
 ## 8. Open questions
 
-- **Q1. One study or two records?** Unit B is gated and unit S is `reporting`, and a study record
-  has one policy. Recommendation: two records in one module pair
-  (`drtmle-default-one-correct` gated, `stratified-drtmle-default-one-correct` reporting), so each
-  policy is declared once.
+- **Q1. Records.** Resolved: three records (§5), because each has its own law, primary n and
+  policy.
 - **Q2. Should unit S include a paired unstratified fit of the marginal, as a published (ungated)
   comparison?** It would show users the bias they avoid by not stratifying when they want the
   marginal only. Recommendation: no. D5 rejects it as the estimator, and as a side row it invites
   reading a non-H1 estimator's level as the better one.
-- **Q3. Add primary truth and coverage rows to unit S so a stratified default support row can
-  ship here?** Recommendation: yes for `both_correct` at n = 2,000 (2,000 replications, about 7
-  CPU-hours, the canonical-stratified calibration budget), because the support row is the user's
-  label and this row already pays for the law and the harness. The multi-arm default stays with
-  the coordinator.
+- **Q3. Support rows for the defaults.** Resolved by the coordinator (2026-11-12): in this row,
+  for both the multi-arm and the stratified default (D6, units M and S).
 - **Q4. Does the pooled option's package-versus-R excess in stratum 2 (X8 owner text: 0.0080, SE
   0.0018) need work here?** Recommendation: no. It belongs to the pooled option, RM19's
   localization design read `no increment at the declared resolution` on the binary law, and D1
