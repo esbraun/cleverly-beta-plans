@@ -129,4 +129,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-12 22:45: Fix-2 plan rev 3.1: rev 3 re-review addressed (2 majors, 4 minors); Fix-3's status split adopted (band refuses only on `constant_arm_cell_plugin`; `out_of_range_plugin` keeps today's band); declared R 5,200 with control clauses in the sizing; held-out cell a reporting row.
 - 2026-11-12 21:5x: Fix-4 plan review (amend then implement: 1 blocker, 2 majors, 8 minors) all adopted in plan rev 2.
 - 2026-11-12 22:xx: Fix-8 plan rev 2.1 reviewed (implement); support-row ids T52-T54, C12, G55-G57 reserved; PR 0 implementation next.
-- 2026-11-12 23:xx: Fix-5 plan rev 3.1 after three reviews (`rows/Fix-5/`): diagnosis is SE dispersion coupled with error below the tail size, not an estimator defect; fix is a `policy_weighted` variance option; sources `rows/Fix-5/sources.md` (#566).
+- 2026-11-12 23:14: Fix-5 plan rev 3.1 after three reviews (`rows/Fix-5/`): diagnosis is SE dispersion coupled with error below the tail size, not an estimator defect; fix is a `policy_weighted` variance option; sources `rows/Fix-5/sources.md` (#566).
