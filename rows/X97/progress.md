@@ -278,3 +278,33 @@ One dated entry per step, newest last.
     (python, numpy, sklearn inventories blocked by the egress proxy); none from a page here.
   - **Note.** `ScoreAssessment`'s docstring lists the span record without `reduced`; a fix
     needs an effect_curves.py edit, held back under the no-input-change rule.
+
+- **2026-11-12, implementation review 2 fixed** (impl-review-2.md): commits 2e88be5 (code) and c449be6 (docs), HEAD c449be6 equals upstream.
+  - **B1.** score-assessment.md: the R1 paragraph now gives the run's 1.004/1.017/1.006 against
+    the oracle's 1.015/1.013/1.004 "within about 0.01" (two are above), and says the sizing
+    read the pilot so R_CAL prices the excess. The n = 4,000 rationale (page, Limitations row,
+    conditional-effects.md Status) now rests on the pilot's 1.047 (oracle term 1.026 plus the
+    R1 excess) predicting no R up to 50,000 passes (0.920 at the cap), and says no interval was
+    measured at 2,000.
+  - **M1.** `heterogeneity_test`'s clustered branch reads the Hotelling law with nu = J - 2:
+    T (nu - q + 1)/(nu q) against F(q, nu - q + 1), the t(nu) square at q = 1; refuses q > nu
+    (was q > nu + 1). `__str__` and docstrings updated. Tests: the F-reference test rewritten to
+    the Hotelling form; refusal at nu = 0 and 1 with q = 2; q = 1 equals the two-sided t(3)
+    p-value; size simulation at J = 5, q = 3 over 4,000 null normal-cluster-total draws: new
+    reference rejects 0.003 (conservative, nu = J - 2 keeps duality with the t(J - 2)
+    intervals; the exact J - 1 reading gives 0.059), the old F(q, J - 2) reading 0.187.
+    conditional-effects.md (table row, curve section, new Refusals row) and the user guide no
+    longer say chi-square alone.
+  - **M2.** Read econml 0.16.0's sdist (`validate/drtester.py`, `score/rscorer.py`).
+    `evaluate_blp` fits OLS of the DR pseudo-outcomes on one model's predictions and returns the
+    slope, its SE and p-value: classical OLS SE for a binary treatment, HC1 per arm for a
+    categorical one (the review's "HC1" holds only for the categorical case). `RScorer.score`
+    is a point R-square analogue. The comparator sentence is corrected in score-assessment.md
+    (intro and Limitations), validation-grid.md, index.md and evidence.md.
+  - **Minors.** "six calibration groups" in three places; bias ranges 0.09-0.13 (calibration
+    log-ratio rows), 0.08-0.10 (dr rows), 0.03-0.05 (difference scale), "consistent" for
+    "correct"; reduced-span section gives 42/49 (99% CP 0.685-0.957, one-sided p 0.011),
+    calls it consistent with under-coverage on a selected subset, and says the gated cells
+    include these fits (0.18%, 0.32%, 7.8%) with removal moving a coverage by at most 0.003.
+  - **Nits.** `assess_score(compare=5)` raises a `DataError` naming the value (test added);
+    the Refusals row reads "a sequence of two or more columns".

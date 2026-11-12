@@ -93,7 +93,7 @@ older references still resolve.
 | 50 | Fix-6 DR-TMLE one-correct bias on the pooled construction | queued; planning call first | none | decide whether the cells should measure the shipped default |
 | 51 | Fix-7 study-design faults | waiting on each study's next regeneration; no standalone run | none | fold into the next regeneration of each study |
 | 52 | Fix-8 X76 parts (a) to (g), studies of shipped options | queued | none | plan |
-| 53 | X97 paired risk comparison of two external CATE scores, `assess_score(compare=)` (from the causaltune review) | plan rev 2.1 reviewed: implement (`rows/X97/plan.md`, `plan-review-2.md`); part C (CV learner selection) dropped by Eric 2026-11-11 23:48Z after the source read (`rows/X97/sources.md`) | cloud thread "Evaluate causaltune metrics for adoption" | implement on cleverly-tmle; studies: `score-assessment` (cloud, ~8 CPU-h) and the full `conditional-projection` rerun (local queue, ~60 CPU-h, behind fix studies) |
+| 53 | X97 paired risk comparison of two external CATE scores, `assess_score(compare=)` (from the causaltune review) | implemented and reviewed on cleverly-tmle `claude/project-thread-guuuq5` @ c449be6; `score-assessment` registered; part C dropped by Eric 2026-11-11 23:48Z (`rows/X97/sources.md`) | cloud thread "Add paired risk comparison of CATE scores" | wait for the `conditional-projection` rerun (queue 56), register it, open the PR |
 
 ## Study queue
 
@@ -105,10 +105,11 @@ A finished item leaves this table in the PR that registers its result.
 | 53 | X91 D / separable-effects stall-fix pilot | see the separable stall thread | in that thread's brief | in the brief | `X91-D-stall-plan.md` | queued on the local thread (2026-11-11) |
 | 54 | band-finite-sample wave 2 / share L | `band-wave2/run-commit` (91a56e7b) | `band-finite-sample-wave2-runner-brief.md` on plans branch `claude/project-thread-obrtl5` | in the brief | `band-finite-sample-wave2-declaration.md` | queued after row 53 |
 | 55 | X91 G / continuous-survival pilot (`--jobs 8`, about 7.5 h) | X91 thread branch | in the X91 thread's brief | 7.5 h × 8 cores | `X91-G-design.md` | queued after row 54 |
+| 56 | X97 / `conditional-projection` full rerun | `claude/x97-conditional-projection-run` (c449be6) | `rows/X97/conditional-projection-runner-brief.md` | 50.75 CPU-h (ceiling 60), about 3.2 h on 16 cores | `rows/X97/plan.md` 5.2, `design-review-conditional-projection.md` | queued after the fix studies and row 55 |
 
 ## IDs
 
-Next free: **X98**, **F41**, **Fix-9**, queue **56**, row order **54**. Take the next one and bump
+Next free: **X98**, **F41**, **Fix-9**, queue **57**, row order **54**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -124,3 +125,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-11 23:5x: X97 part C dropped (Eric, after `rows/X97/sources.md`: no published theorem for CV selection with a CATE pseudo-outcome or EP loss). Part B plan rev 1 on branch claude/project-thread-guuuq5, in review.
 - 2026-11-12 00:3x: X97 plan rev 2.1 reviewed twice (Opus medium): implement.
 - 2026-11-12 03:5x: X97 score-assessment declared at cleverly-tmle 804cfea (design review + re-review: queue as is); run branch `claude/x97-score-assessment-run`; cloud runner brief `rows/X97/score-assessment-runner-brief.md` (~4.1 CPU-h).
+- 2026-11-12 05:1x: X97 implementation review 2 fixed (cleverly-tmle c449be6); conditional-projection full rerun queued as item 56 on run branch `claude/x97-conditional-projection-run`.
