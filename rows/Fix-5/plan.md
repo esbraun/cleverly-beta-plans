@@ -1,8 +1,9 @@
 # Fix-5 plan: heavy inverse weights (`X40-sdr-heavy-ratios`, `mtp-pricing-calibration`)
 
-Rev 2, 2026-11-12. Planner: Opus (cloud thread "Fix heavy inverse-weight intervals", rjlmr8).
+Rev 3, 2026-11-12. Planner: Opus (cloud thread "Fix heavy inverse-weight intervals", rjlmr8).
 Code read at cleverly-tmle `1136744` (origin/main). Every `file:line` below is at that commit.
-Rev 1 review: [plan-review.md](plan-review.md) (replan: 1 blocker, 4 major, 5 minor).
+Reviews: [plan-review.md](plan-review.md) (rev 1, replan) and
+[plan-review-2.md](plan-review-2.md) (rev 2, amend then implement: 2 blocker, 4 major, 4 minor).
 
 Probe scripts and outputs are in `rows/Fix-5/probes/`. Rev 1 probes keep their names
 (`committed.py`, `varratio.py`, `kappa_b_quad*.py`, `kappa_p.py`, `k*.log`, `probe_ic_boot.py`,
@@ -11,11 +12,29 @@ Probe scripts and outputs are in `rows/Fix-5/probes/`. Rev 1 probes keep their n
 them from a scratch directory, so their paths need editing to rerun. `b1_diag_learners.parquet` came
 from the first version of `b1_diag_learners.py` (the d3, d5 and depth-8 learners, with and without
 gap features), and `b1_diag_learners2.parquet` from the saved version (the `Q_5 (1 - Q_5)`
-variants). The routes labelled `exact` and `learned` in the parquet files are d3. Section 4.7 commits a
-diagnostic that rebuilds every reading the docs cite. Probe compute for rev 2 is about 3.7
-CPU-hours on 4 vCPU, 0.6 of it lost to a start with oversubscribed threads (section 2.7).
+variants). The routes labelled `exact` and `learned` in the parquet files are d3. Rev 3 probes start
+`r3_`. `r3_maxstats.py` reads the `b1_` parquet files; `r3_screen.py` imports `b1_comvar.py` under
+the name `comvar`. The `.parquet` files are gitignored, so they live on the planning VM only.
+Section 4.7 commits a diagnostic that rebuilds every reading the docs cite. Probe compute: about
+3.7 CPU-hours for rev 2, 0.6 of it lost to oversubscribed threads, and about 1.1 for rev 3
+(section 2.7).
 
-## Changes from rev 1
+## Changes from rev 2
+
+| finding (plan-review-2.md) | rev 3 |
+| --- | --- |
+| B1: a fixed-capacity variance learner cannot meet 3.3's consistency condition | **The option's variance is `σ̂² = max(σ̂²_IC, σ̂²_pw)`** (3.3). Its interval contains the default Wald interval in every sample. So its coverage is at least the default's at every n, and asymptotically at least nominal, with no condition on the variance learner. Remedy (b), a growing-capacity learner, is not taken, because no consistency result for one has been read first-hand. The max on the probe draws (`r3_maxstats.py`): law B coverage 0.947 to 0.980, lowest SE quartile 0.955 to 0.995, SE ratio 1.04 to 1.10. Law P, d5: 0.982 to 0.986, 0.944 to 0.960, 1.13 to 1.17. Law P, d3: 0.993 to 0.995, 1.24 to 1.27. On laws the study does not gate (`r3_screen.py`), the max costs little: SE ratio 0.96 to 1.05 under d5, against 0.95 to 1.01 for Wald (2.6, probe 6) |
+| B2: no gate fails when the option is too wide | Every gated option row now has a declared SE-ratio clause on the 99% bootstrap interval of the SE ratio. A lower end below 0.93 reads red. A lower end above 1.25 reads red, too wide to license. An upper end above 1.07, with the floor met, reads `conservative`. Anything else reads calibrated. The license text is taken from the gated reading (6.4, 7.3), and the design test computes each reading's probability. On the probe numbers the expected readings are conservative on law P `tau5` and conservative or calibrated on law B. Law P `tau2` was not probed, and its pilot sets its expectation. The new `__inflated_se_control` (option SE × 1.40) shows the clause reading red-too-wide (6.3) |
+| M3: learned ratio with a misspecified outcome model | 3.3 states the condition: the coverage claim needs an exact or known ratio, or, with a learned ratio, a consistent outcome model. The `pricing_learned_*` cells become reporting, measuring the option outside the condition. The `G39` license text names the condition, because the key cannot tell a learned classifier from `OracleRatio` (7.3) |
+| M4: the shipped full form was never measured; no rule for a non-positive variance | Under the max, validity no longer rests on `σ̂²_pw`, so the shipped `σ̂²_pw` is the **diagonal form**, the one probe 5 measured. The full form stays in 3.2 as the representation and is not shipped (2.6, reasoned change). A non-positive or non-finite `σ̂²_pw`, or a non-positive quadratic form for a contrast, takes `σ̂²_IC`. The estimate records which variance won (4.2). Witness 4 forces that path. Measured: 0 non-positive contrast variances in 5,800 probe 5 draws and 1,800 probe 6 draws |
+| M5: the screen tuned on the gated laws | The screen now runs on configurations the study does not gate with the option: law P `price_down` at three nodes and `price_up` at five, and law B `p2` and `p3`. The gated laws (law P `price_down` at two and five nodes, law B `p4`) are held out. The `tau3` option cells leave the gated set. The screen's rule uses the band and caps of 6.4 (6.2). A preview on 300 and 150 draws picks d5: its worst-cell SE ratio under the max is 1.05, against 1.09 for d3 |
+| M6: consumers that recompute an SE from the curve | 4.9 lists each one by `file:line`, with its rule. Contrasts, ratios and transforms carry the max of the two quadratic forms. `covariance()`, `simultaneous_bands()` and the bootstrap refuse. The repeats median carries the stored variance. Diagnostics read the curve and say so. Each path gets a witness (5) |
+| m7: M2 reading not declared | Declared in 6.4: if the 99% RMS-ratio interval of the default Wald on `boundaries_*_p4` at R = 1,000 contains 1, the committed 0.93 is chance. If it excludes 1, the shortfall is confirmed, and the `G10` and `G24` Wald notes quote it |
+| m8: default-pseudo-learner cell decides on coverage alone | Fix-9 is filed if the default Wald's coverage upper bound is below 0.95 **or** its 99% SE-ratio interval lies wholly below 0.93, declared before the run (6.3, 7.3) |
+| m9: the warning edit silences a signal and over-advises | Under the option a short warning stays: "the estimate is driven by few rows; see result.diagnostics.influence()". The advice names the option as validated only on the rows the support label names (4.4) |
+| m10: the closure is a change of criterion | Open question 6 now asks Eric to change `mtp-pricing-calibration`'s criterion, with the facts. The owner text would read "closed by the option; the default Wald rows remain red standing records" |
+
+## Changes from rev 1 (history, kept from rev 2)
 
 | finding | rev 2 |
 | --- | --- |
@@ -70,43 +89,44 @@ happens to hold, removes that dispersion (section 2.6, probe 5).
 **What ships.**
 
 1. **`variance="policy_weighted"`**, a named option of `LTMLE` and `SDR` (default
-   `"influence_curve"`, unchanged). The option estimates `Var D` by the change-of-measure sequential
-   plug-in of section 3.2. It changes the standard error and interval of every level and contrast
-   of the fit, never the estimate. It is valid for in-sample (`n_folds=1`), end-of-study fits
-   without clusters, with plans whose nodes are static, dynamic, shift or modified treatment
-   policies. Section 4.2 lists the refusals.
+   `"influence_curve"`, unchanged). For every level and contrast of the fit the option reports the
+   standard error from `max(σ̂²_IC, σ̂²_pw)`, where `σ̂²_pw` is the change-of-measure sequential
+   plug-in of section 3.2 in its diagonal form. The estimate never changes, and the option's
+   interval always contains the default one (3.3). It applies to in-sample (`n_folds=1`),
+   end-of-study fits without clusters, with plans whose nodes are static, dynamic, shift or modified
+   treatment policies. Section 4.2 lists the refusals and 4.9 the downstream consumers.
 2. **A new registered study, `mtp-policy-variance`** (gated). Paired cells at the user n put the
-   option against the default Wald, which serves as the control, on law P at two, three and five
-   nodes (exact and learned ratio) and on law B `p4` (calibration and primary rows). It adds the
-   default-pseudo-learner reporting cell (M5) and the tail-size twins as large-n checks of both
-   variances (section 6).
+   option against the default Wald, which serves as the control: law P at two and five nodes
+   (exact ratio; the learned ratio as reporting) and law B `p4` (calibration and primary rows).
+   It adds the default-pseudo-learner reporting cell (M5), a variance-learner screen on held-out
+   configurations, and the tail-size twins as large-n checks of both variances (section 6).
 3. **The tail-size rule in `mtp-boundaries` and `mtp-pricing`** as bookkeeping. The rev 1 constants
    `BELOW_TAIL_SIZE`, `WALD_GATED_CELLS` and `TAIL_SIZE_NOT_COMPUTED` and the declared `n_kappa`
    computations stay, so the twins have sizes and a guard. No committed artifact or verdict moves.
-   The red rows keep their owners until Eric accepts (open question 6).
+   The red rows keep their owners until Eric decides (open question 6).
 4. **The `SparseInfluenceWarning` edit** (4.4) and a new support kind `wald_policy` on existing
    rows (7.3).
 5. **A committed diagnostic** `tests/diagnostics/fix5_heavy_ratios/` (4.7) and one test helper, a
    law-B exact-ratio classifier for the twins (4.6).
 
 **Default interval: why it stays the default, and the text it carries.** The option is not made
-the default in this row, for three reasons. Its level on five-node law P depends on the variance
-learner (SE ratio 1.08 to 1.39 across the three configurations probed). On light-tailed fits the
-influence-curve variance is already calibrated and needs no extra regressions. And a default change
-would move the committed SE of every MTP study. The heavy-ratio section of `longitudinal-tmle.md`
-replaces the rev 1 refusal with measured text:
+the default in this row, for three reasons. On heavy-ratio laws it errs wide by design (SE ratio
+1.04 to 1.17 under the max with d5). On light-tailed fits it adds regressions and gains nothing.
+And a default change would move the committed SE of every MTP study. The heavy-ratio section of
+`longitudinal-tmle.md` replaces the rev 1 refusal with measured text:
 
 > "The default interval reads its variance from the influence curve of the fitted rows. When a
 > few rows carry very large cumulative ratios, that variance is right on average but varies from
 > sample to sample with the error. On the five-node `price_down` plan at n = 5,000 it covers 0.916
 > to 0.923, and 0.70 in the quarter of samples with the smallest SE. `variance="policy_weighted"`
-> reads the same variance through the ratio at each row's policy dose. On these fits it covers
-> <study reading>, with SE ratio <study reading>."
+> also reads the variance through the ratio at each row's policy dose, and takes the larger of the
+> two. Its interval contains the default one. With an exact ratio on these fits it covers
+> <study reading>, with SE ratio <study reading> (<gated reading: calibrated or conservative>)."
 
-The probe numbers that stand in for `<study reading>` until the study runs are in 2.6. If the
-option fails its study, this text keeps the Wald numbers and states the option's measured failure
-in place of the second half. The option then ships no license, and the warning edit does not land
-(4.4).
+The probe numbers that stand in for `<study reading>` until the study runs are in 2.6. If an option
+cell reads red, this text keeps the Wald numbers and states the option's measured reading in place
+of the second half. The option then ships no license for that row, and the warning edit lands only
+its BCa half (4.4).
 
 **Refused, with the text the docs carry.**
 
@@ -114,7 +134,7 @@ in place of the second half. The option then ships no license, and the warning e
 | --- | --- |
 | BCa, percentile or bootstrap-t intervals as the fix for these fits | "On the five-node `price_down` plan at n = 5,000 the linearized BCa interval covers 0.908 to 0.923 and the full-refit BCa about 0.92, no better than Wald (tail-size study diagnostic). The BCa interval is not validated for these fits." |
 | weight truncation (`ratio_trim=`) as a fix | "Truncating the ratio changes the estimand; it is not a correction of the interval for the declared policy." |
-| the option on a cross-fitted, clustered, survival, simultaneous-band or bootstrap fit | `CapabilityError` naming what is missing (4.2) |
+| the option on a cross-fitted, clustered, survival, simultaneous-band, bootstrap or `ratio_trim=` fit | `CapabilityError` naming what is missing (4.2) |
 
 **Out of scope.** `mtp-pricing-learned-density` (conservative, not fix work). The R comparator:
 `lmtp` has no such variance, and a missing comparator blocks nothing
@@ -276,7 +296,8 @@ Readings:
 - **Hybrid variant** (empirical off-diagonal terms with the change-of-measure diagonal): equal to the
   diagonal form within 0.004 coverage on law P and on law B `LTMLE`. On law B `SDR` it went negative
   on some draws and its lowest quartile fell to 0.84 to 0.85. The shipped form estimates the
-  off-diagonal terms by change of measure too (3.2), not empirically.
+  off-diagonal terms with no empirical part: the shipped diagonal form drops them, and the full
+  form is not shipped (probe 6, last reading).
 - **M2.** On fresh draws the primary-learner `p4` configuration reads Wald RMS 0.998 to 1.016
   (R = 300, interval about ±0.08), so the committed RMS 0.93 to 0.94 is not reproduced. The option
   reads 0.990 to 0.999. **Disagreement with the jackknife or cross-fitted check:** a jackknife of
@@ -288,16 +309,63 @@ Readings:
   load (`b1_time_sl.py`). On that draw the contrast missed by 2.1 SE (estimate -0.069 against
   -0.111). One draw proves nothing; the cell of 6.1 measures it.
 
+**Probe 6 (rev 3: the maximum, and a screen preview on held-out configurations;
+`r3_maxstats.py`, `r3_screen.py`, `r3_screen_summary.py`).** The first table recomputes probe 5's
+draws with `σ̂ = max(σ̂_IC, σ̂_pw)`. A non-positive `σ̂²_pw` would take `σ̂²_IC`; none occurred.
+"share" is the fraction of draws where `σ̂_pw` was the larger.
+
+| cell (probe 5 draws) | coverage: Wald / max / `σ̂_pw` alone | lowest SE quartile, max | corr(error, SE), max | SE ratio: Wald / max | CV of SE, max | share |
+| --- | --- | --- | --- | --- | --- | ---: |
+| law P `tau5` exact d3, four rows | 0.916–0.923 / 0.993–0.995 / 0.980–0.986 | 0.996–1.000 | -0.47 to -0.52 | 0.93–0.95 / 1.24–1.27 | 0.09 | 0.88–0.89 |
+| law P `tau5` exact d5, four rows (500 draws) | 0.928–0.938 / 0.982–0.986 / 0.964–0.968 | 0.944–0.960 | -0.62 to -0.66 | 0.96–0.99 / 1.13–1.17 | 0.15 | 0.79 |
+| law P `tau5` learned d3 (300) | 0.933–0.943 / 0.997–1.000 / 0.987–0.993 | 0.987–1.000 | -0.46 to -0.52 | 0.99–1.03 / 1.36–1.42 | 0.09 | 0.90 |
+| law B `p4` `CorrectOutcome` d3 (800) | 0.929–0.946 / 0.951–0.971 / 0.938–0.956 | 0.955–0.995 | +0.07 to +0.13 | 0.94–0.98 / 1.04–1.10 | 0.19–0.20 | 0.69–0.76 |
+| law B `p4` primary d3 (300) | 0.940–0.960 / 0.947–0.980 / 0.937–0.957 | 0.960–0.987 | -0.17 to +0.11 | 0.97–0.99 / 1.06–1.07 | 0.17–0.18 | 0.66–0.67 |
+
+The second table reads fresh draws of configurations the study does not gate with the option,
+one fit per draw with both learners, under the max. These are law P at n = 5,000 (exact ratio,
+primary learners; 300 draws) and law B at n = 4,000 (`CorrectOutcome`, oracle hazard; 150 draws).
+Each range covers `LTMLE` and `SDR` and both quantities.
+
+| configuration | Wald coverage, SE ratio | max d3: coverage, SE ratio | max d5: coverage, SE ratio | `σ̂_pw` alone, SE ratio d3 / d5 |
+| --- | --- | --- | --- | --- |
+| law P `price_down`, three nodes | 0.920–0.950, 0.979–0.981 | 0.963–0.967, 1.083–1.092 | 0.947–0.960, 1.018–1.019 | 1.08–1.09 / 1.00 |
+| law P `price_up`, five nodes | 0.937–0.943, 0.987–1.006 | 0.950–0.953, 1.029–1.041 | 0.950–0.953, 1.037–1.050 | 1.01–1.02 / 1.02–1.04 |
+| law B `p2` | 0.913–0.953, 0.950–0.996 | 0.920–0.953, 0.966–1.009 | 0.913–0.953, 0.960–1.002 | 0.95–0.99 / 0.94–0.98 |
+| law B `p3` | 0.947–0.953, 0.968–0.996 | 0.953–0.960, 0.977–1.009 | 0.953–0.960, 0.976–1.006 | 0.97–1.00 / 0.97–1.00 |
+
+Readings:
+
+- **The max keeps what probe 5 gained and drops the learner condition.** Lowest-quartile coverage
+  stays at 0.94 to 1.00 on the heavy cells. On the light and moderate laws the max costs at most
+  0.11 in SE ratio (d3) or 0.05 (d5), and it never lowers coverage, since it nests the Wald
+  interval. It errs wide on the heavy cells: law P by 13% to 17% under d5. That is the price of a
+  guarantee that needs no variance-learner consistency. The B2 clause reads it as `conservative`,
+  not as calibrated.
+- **The screen preview picks d5.** Its worst-cell SE ratio under the max is 1.05, against 1.09 for
+  d3 (`price_down` at three nodes). The gated laws agree (1.13 to 1.17 against 1.24 to 1.27), but
+  6.2's rule does not read them.
+- **Non-positive variances.** None among 5,800 probe 5 contrast variances or 1,800 probe 6 draws.
+  The rule of 4.2 still applies.
+- **Full form not shipped (M4, reasoned).** Under the max, validity does not depend on `σ̂²_pw`
+  converging to `σ²`. The full form's `M` terms only change which limit `σ̂²_pw` has under a
+  misspecified outcome model. They add squared-loss regressions and double-shifted outcome
+  predictions that can drive a variance negative, as the hybrid did on law B `SDR`. So the shipped
+  `σ̂²_pw` is the measured diagonal form. Its limit `σ̃²` may differ from `σ²` either way, and the
+  max takes care of a `σ̃²` below `σ²`.
+
 **Verdict on each candidate.**
 
 | candidate | merit | verdict |
 | --- | --- | --- |
-| (b1) change-of-measure sequential plug-in of `Var D` | removes the dispersion and most of the coupling on every probed cell; calibrated on law B; on law P it errs wide by an amount the variance learner sets; consistency comes from standard steps (3.3); TMLE-first holds, since the point estimator is unchanged and the variance is an auxiliary nuisance functional | **chosen**, as a named option with its own study; variance learner declared by a pre-registered screen (6.2) |
-| (b1') Tran-type targeted variance extended to density ratios | the source has no theorem for it and no density-ratio form (sources.md §2, §3). Targeting buys a `sqrt(n)` rate for `σ̂²` that an interval does not need | not now; slots in under 3.4's conditions |
-| (a) tail-size rule only (rev 1) | changes no interval users get at n = 4,000 to 5,000 | kept as bookkeeping, and its twins become large-n checks |
-| (b2) BCa, percentile, bootstrap-t, logit/atanh | probes 1 and 2: at most 0.937, with the lowest quartile 0.70 to 0.81 | refused as the fix; the measured numbers go into the docs; no new cells |
+| (b1) `max(σ̂²_IC, σ̂²_pw)`, with `σ̂²_pw` the change-of-measure diagonal plug-in | nests the default interval, so it is valid wherever the default is, with no learner condition (3.3). It removes the low-SE failure (lowest quartile 0.94 to 1.00). It errs wide on heavy laws (SE ratio 1.04 to 1.17 under d5) and costs at most 0.05 on light ones. TMLE-first holds: the point estimator is unchanged, and the variance is an auxiliary functional | **chosen**, as a named option with its own study; variance learner fixed by a screen on held-out configurations (6.2) |
+| (b1-alone) `σ̂²_pw` without the max | calibrated on law B, but its level on law P is set by a fixed-capacity learner whose limit is not `σ²`, so its validity would need a consistency result not in hand (review 2, finding 1) | rejected |
+| (b1-growing) a variance learner whose capacity grows with n | would need a consistency theorem for that learner class, read first-hand; none has been read | not now |
+| (b1') Tran-type targeted variance extended to density ratios | the source has no theorem for it and no density-ratio form (sources.md §2, §3) | not now; slots in under 3.4 |
+| (a) tail-size rule only (rev 1) | changes no interval users get at n = 4,000 to 5,000 | kept as bookkeeping; its twins become large-n checks |
+| (b2) BCa, percentile, bootstrap-t, logit/atanh | probes 1 and 2: at most 0.937, lowest quartile 0.70 to 0.81 | refused as the fix; the measured numbers go into the docs |
 | (c1) estimator defect in the red cells | `LTMLE`, `SDR` and `lmtp` agree to 1e-8; the fixed-SD coverage is nominal | none found |
-| (c2) unprojected SDR pseudo outcome | probe 4 on `RichPseudo`; the default `SuperLearner` is not measured | reporting cell in 6.1, then a new fix row if confirmed (7.3) |
+| (c2) unprojected SDR pseudo outcome | probe 4 on `RichPseudo`; the default `SuperLearner` is not measured | reporting cell in 6.1; Fix-9 if confirmed (7.3) |
 | ratio truncation; more replications at the committed n | change the estimand; game nothing | refused |
 
 ### 2.7 Probe compute
@@ -312,7 +380,9 @@ Readings:
 | probe 5, law B primary d3, 300 × 2 | 600 | 0.40 h |
 | learner screen, 24 draws × 2 runs; timing at twin sizes; one Super Learner fit | | 0.5 h |
 | lost: first start with 16 OpenMP threads on 4 cores, killed | | 0.6 h |
-| total rev 2 | | about 3.7 h |
+| probe 6: maximum over probe 5 draws (no fits) | 0 | 0 |
+| probe 6: screen preview, law P 300 × 2 × 2 configurations, law B 150 × 2 × 2 | 1,800 | 1.1 h |
+| total: rev 2 about 3.7 h, rev 3 about 1.1 h; with rev 1, about 7.0 h | | about 7.0 h |
 
 ## 3. Theory
 
@@ -356,10 +426,11 @@ to which the lemma applies with `k = 1`.
 That holds at the truth, and at any limit whose sequential regressions are exact. The full form
 then reduces to `σ² = E[b^2] + E[r_1(A^d_1) S_1(A^d_1, H_1)]`, with
 `S_tau = E[e_tau^2 | A_tau, H_tau]` and
-`S_t = E[e_t^2 + r_{t+1}(A^d_{t+1}) S_{t+1}(A^d_{t+1}, H_{t+1}) | A_t, H_t]`. Probe 5 measured this
-form. Under a misspecified outcome model the `M` terms are not 0, and the diagonal form is
-consistent for a different number. The shipped estimator is the full form, and witness 4 (section 5)
-shows that the `M` terms matter.
+`S_t = E[e_t^2 + r_{t+1}(A^d_{t+1}) S_{t+1}(A^d_{t+1}, H_{t+1}) | A_t, H_t]`. Probes 5 and 6
+measured this form, and it is the `σ̂²_pw` that ships inside the max of 3.3. Under a misspecified
+outcome model the `M` terms are not 0, and the diagonal form converges, at best, to a different
+number `σ̃²`. The max of 3.3 keeps the interval valid when `σ̃² < σ²`. The full form is kept here as
+the representation and is not shipped (2.6, probe 6).
 
 **Contrasts.** For `D^d - D^{d'}`,
 `Var = σ²_d + σ²_{d'} - 2 Cov(D^d, D^{d'})`. The covariance takes the same recursion with the
@@ -371,31 +442,48 @@ same recursion with `r ≡ 1`.
 et al.'s displays (5)-(6) (sources.md §1, "What is targeted"). The density-ratio form above is
 derived here from the lemma. The source does not cover it (sources.md §3).
 
-### 3.3 Conditions and consistency
+### 3.3 The shipped variance, its guarantee, and its conditions
 
-`σ̂²` replaces each conditional expectation of the full form with a fitted regression on the
-observed `(A_t, H_t)` and evaluates it at `A^d_t`. It replaces `Q`, `r` with the fit's own `Q_n^*`
-(or SDR's `Q_n`) and `r_n`, and the outer expectation with the sample mean. `σ̂² -> σ²` in
-probability if:
+**Shipped.** `σ̂² = max(σ̂²_IC, σ̂²_pw)`. Here `σ̂²_IC` is the default's influence-curve variance, and
+`σ̂²_pw` is the diagonal form of 3.2 with each conditional expectation replaced by the declared
+regression. Each regression is fitted on the observed `(A_t, H_t)` and evaluated at `A^d_t`, with the
+fit's own `Q_n^*` (or SDR's `Q_n`) and `r_n`, and the outer expectation replaced by the sample mean.
+For a linear functional `λ` of the fit's levels (a contrast, or the gradient of a smooth contrast
+or ratio), the variance is `max(λᵀ Σ̂_IC λ, λᵀ Σ̂_pw λ)`, where `Σ̂_pw` holds the per-plan `σ̂²_pw` and
+the pairwise change-of-measure covariances. A non-positive or non-finite `σ̂²_pw` or `λᵀ Σ̂_pw λ`
+takes the IC value.
 
-1. `Q_n -> Q_inf` and `r_n -> r_0` (the point estimator's conditions; under an exact ratio,
-   `r_n = r_0`);
-2. each variance regression converges in `L1` under the law it is evaluated against. That law is
-   the intervened law of `(A^d_t, H_t)`, weighted by `r_t(A^d_t)` for `V`. Where `r` is unbounded,
-   this is stronger than `L2(P)` consistency, and it is exactly where probe 5 shows the
-   finite-sample bias;
-3. `σ² < infinity` (finite second moments of `omega_t e_t`), already needed for the Wald interval.
+**Guarantee (no condition on the variance learner).** In every sample, `σ̂ ≥ σ̂_IC`, so the option's
+interval contains the default Wald interval. Its coverage is therefore at least the default's at
+every n. Wherever the default is asymptotically valid (`σ̂²_IC → σ²` and
+`sqrt(n)(psi_n - psi_0) → N(0, σ²)`), the option's asymptotic coverage is at least nominal. That
+needs no limit for `σ̂²_pw` at all, only the nesting. If `σ̂²_pw` has a limit `σ̃²`, the
+interval is asymptotically exact when `σ̃² ≤ σ²` and conservative when `σ̃² > σ²`. Probe 5 shows
+`σ̃²` above `σ²` on law P and close to it on law B. No new limit theorem is needed, and the
+steps are standard (the lemma, iterated expectation, nesting, Slutsky). So this is a natural
+extension under `guide/science.md`.
 
-Then the continuous mapping theorem and the law of large numbers give consistency, and Slutsky gives
-asymptotic coverage of `psi_n ± z σ̂ / sqrt(n)`. No rate for `σ̂²` is needed, and no new limit theorem.
-The steps are standard: iterated expectation, change of variables for a push-forward, consistency of
-regressions, continuous mapping, Slutsky. So this is a natural extension under `guide/science.md`.
-Nothing in the probes or the source records any of these steps as open or defective.
+**What the max buys at finite n.** The default fails where `σ̂_IC` is small because the sample holds
+none of the rare large-ratio rows (2.1). `σ̂_pw` reads those rows' contribution through the ratio at
+every row's policy dose, so in exactly those samples the max lifts the SE. That is why the lowest
+SE quartile goes from 0.70 to 0.94 or more (2.6). This finite-sample benefit is measured, not
+proved. It is what the registered study tests, with the SE-ratio clause reading the cost in width
+(6.4).
+
+**Condition for the coverage claim (M3).** The guarantee inherits the default's own conditions.
+Under an exact or known ratio the remainder is 0 for any outcome model (3.1), and the default is
+asymptotically valid. With a **learned** ratio and a **misspecified** outcome model, the remainder
+`Σ P_0[(r_0 - r_n)(Q_0 - Q_inf)]` is first order in `r_n - r_0`. The estimator's influence curve
+then gains a ratio-estimation term that neither variance estimates. The coverage claim of the
+option, like the default's, therefore needs an exact or known ratio, or, when the ratio is learned,
+a consistent outcome model. The `pricing_learned_*` cells use the main-terms primary learners at
+nodes 1 to 4, which are misspecified. They measure the option outside the condition and are
+reporting (6.1).
 
 **Linear-remainder verdict** (`guide/linear-remainder-audit.md`): **not exposed.** The point
 estimator is unchanged ("Continuous and point MTP", "LTMLE ... longitudinal MTP", both "no"). The
-variance regressions regress on the observed `(A_t, H_t)`, never on an estimated index, and their
-error enters `σ̂²` only through consistency, not through the estimate's remainder.
+variance regressions use the observed `(A_t, H_t)`, never an estimated index, and they enter only
+the SE, through the max.
 
 ### 3.4 Tran et al. (2023), and when a targeted variant replaces the plug-in
 
@@ -423,35 +511,49 @@ regression at `A^d_t`. Witness 3 checks that (section 5).
 
 - `src/cleverly/longitudinal/estimator.py`: `LTMLE.__init__` and `SDR.__init__` (`:4382`, `:7310`)
   gain `variance: str = "influence_curve"`, validated in the init checks beside `ratio`
-  (`:4487-4491`) and documented in both docstrings (numpydoc, `name : type`). `GComputation` and
-  `SequentialIPW` do not take it.
+  (`:4487-4491`) and documented in both docstrings (numpydoc, `name : type`). The docstring says the
+  option reports the larger of the two variances and that its interval contains the default one.
+  `GComputation` and `SequentialIPW` do not take it, and the `CausalStudy.estimate` route does not
+  pass it.
 - `src/cleverly/longitudinal/policy_variance.py` (new): `policy_weighted_variance(data, fits,
-  plans, mechanism, outcome_regressions, *, learner, seed) -> dict[fit_key, PolicyVariance]`. It
-  holds the per-plan `σ̂²` and the pairwise covariances the contrasts need. The variance
-  regressions sit behind one private function, `_fit_variance_regression(design, target,
-  evaluate_at)`, so that a targeted variant can replace it (3.4).
-- `src/cleverly/longitudinal/estimator.py:4100-4165` (`_reported`): when the option is set, pass
-  each level's and contrast's `σ̂` to `make_estimate` (`src/cleverly/inference/influence.py:1349`)
-  in place of the curve's empirical variance, and keep the influence curve (diagnostics read it).
-  The interval is `psi ± z σ̂ / sqrt(n)` on the estimate's scale. The estimate carries
-  `variance_method="policy_weighted"`, so `summary()` and `to_frame()` print it.
+  plans, mechanism, *, seed) -> PolicyCovariance`. The result holds, for the fit's levels in report
+  order, the matrix `Σ̂_pw` of per-plan diagonal `σ̂²_pw` and pairwise change-of-measure
+  covariances (3.2, "Contrasts"). The variance regressions sit behind one private function,
+  `_fit_variance_regression(design, target, evaluate_at, loss)`, so that a targeted variant can
+  replace it (3.4).
+- `src/cleverly/inference/influence.py`: `CovarianceRule` (`:138`) gains `"policy_weighted"`.
+  `make_estimate` (`:1349`) gains `policy: PolicyCovariance | None` and an index into it. Under the
+  new rule, the stored `variance` (`:789`) is `max(influence_variance(curve), Σ̂_pw[i, i])`, with the
+  fallback of 4.2. `ParameterEstimate` gains `policy` (the shared `PolicyCovariance`) and
+  `variance_source`, which is `"influence_curve"` or `"policy_weighted"` and says which variance won.
+  It keeps the influence curve, which the diagnostics read (4.9).
+- `src/cleverly/longitudinal/estimator.py:4100-4165` (`_reported`): when the option is set, build
+  each level with the new rule. Build each reference contrast with `λ = e_d - e_ref`, whose
+  variance is `max(λᵀ Σ̂_IC λ, λᵀ Σ̂_pw λ)`. `summary()` and `to_frame()` print `variance_source`.
+  Saved results and `serialize.dumps()` carry the new fields; no compatibility code is written.
 
-### 4.2 What the variance function needs, and the refusals
+### 4.2 What the variance function needs, the fallback, and the refusals
 
 From each `RegimenFit` (`sequential.py:816-900`): `steps[t].pseudo_outcome` and `steps[t].targeted`
 for `e_t`, `steps[t].clever` (checked equal to the cumulative product of `node_ratio`), and the first
-node's policy value for `b`. From the mechanism: the ratio at `A^d_t`. On the classifier route that
-is the fitted classifier's odds at the stacked label-1 rows, already built. On the density route it
-is the fitted density evaluated at every preimage of `A^d_t` through each `Piece`'s inverse and
-Jacobian, the computation `node_ratio` already makes at `A_t`, now called at `A^d_t`. From the node
-outcome regressions: predictions at `d_{t+1}(A^d_{t+1})` for `ẽ_t`, and at `d_1(A^d_1)` for `b̃`.
-The fitted node models already predict at arbitrary doses.
+node's policy value for `b`. From the mechanism: each plan's ratio at `A^d_t`, and, for a covariance
+between two non-reference plans, the second plan's ratio at the first plan's `A^d_t`. On the
+classifier route these are the fitted classifier's odds at the stacked rows. On the density route
+they come from the fitted density evaluated at every preimage of the dose through each `Piece`'s
+inverse and Jacobian, the computation `node_ratio` already makes at `A_t`. No outcome prediction at
+a shifted dose is needed, because the diagonal form uses only the stored residuals.
 
-The variance learner is fixed, with no parameter: a Poisson-loss `HistGradientBoostingRegressor`
-for the non-negative `V` and `S` targets and a squared-loss one for `M` and the covariance targets.
-The hyperparameters are declared by the screen of 6.2 before the study runs, and `random_state` is
-the fit's. No `variance_learner=` is exposed in this row, because an unscreened learner would be an
-unvalidated variant of the interval.
+**Variance learner.** It is fixed in code, with no parameter. A Poisson-loss
+`HistGradientBoostingRegressor` fits the non-negative `S` targets, and a squared-loss one fits the
+covariance targets. Both use learning rate 0.1, l2 1.0 and no early stopping, with depth,
+iterations and leaf size set by the screen of 6.2 (d5 on the preview: depth 5, 200 iterations,
+leaves of at least 20). `random_state` is the fit's. No `variance_learner=` is exposed: under the
+max any learner is valid, but only the screened one is measured.
+
+**Fallback (M4).** If a per-plan `σ̂²_pw` or a contrast's `λᵀ Σ̂_pw λ` is not finite, or is not above
+`1e-12 · σ̂²_IC`, the estimate takes `σ̂²_IC`, with `variance_source = "influence_curve"`.
+`diagnostics.influence()` reports the share of estimates where each source won. No warning is raised
+for the fallback, because the reported interval is then exactly the default one.
 
 `CapabilityError` (new codes, refusal texts beside the existing ones near `estimator.py:370-420`)
 for `variance="policy_weighted"` with:
@@ -460,9 +562,10 @@ for `variance="policy_weighted"` with:
   registered study measures";
 - `cluster=`: "a cluster-level policy-weighted variance is not derived";
 - a survival or competing-risk outcome: "the hazard recursion has no policy-weighted variance here";
-- `simultaneous=True`: "a band needs the joint covariance of every estimate, which the option does
-  not form";
-- `n_bootstrap`: "the bootstrap interval does not read the variance option".
+- `simultaneous=True`: "a band needs a joint covariance matrix, and the option defines variances of
+  linear functionals, not a matrix";
+- `n_bootstrap`: "the bootstrap interval does not read the variance option";
+- `ratio_trim=`: "a trimmed ratio changes the estimand the variance is read for".
 
 The refusals run before any learner, as `_reject_plans` (`:7657`) does.
 
@@ -470,23 +573,30 @@ The refusals run before any learner, as `_reject_plans` (`:7657`) does.
 
 `src/cleverly/_support.py:87` gains the kind `"wald_policy"`, with label "Wald interval, policy-weighted
 variance" in the label table (`:1224`). `support_for` (`:1286-1290`) reads `kind="wald_policy"`
-when the estimate's `variance_method` is `"policy_weighted"`. A row licenses it only where 7.3 says
+when the estimate's `covariance_rule` (`influence.py:796`) is `"policy_weighted"`, whichever
+variance won, so a fallback estimate keeps the option's kind. A row licenses it only where 7.3 says
 so. Everywhere else the existing machinery labels it experimental with "No registered study covers
 this configuration" or the row's kind refusal.
 
 ### 4.4 `SparseInfluenceWarning`
 
-`src/cleverly/inference/sparse.py:365-391`: add `_POLICY_VARIANCE_ADVICE`, which reads: "For a
-modified treatment policy, refit with variance='policy_weighted' for a standard error that reads
-the ratio at each row's policy dose; on the registered heavy-ratio cells it covers <reading>, where
-the BCa interval covers 0.908 to 0.923." `warn_sparse_influence` gains `policy_variance: bool`. The
-call site (`estimator.py:5330-5352`) passes `True` for an in-sample, end-of-study, unclustered
-`LTMLE` or `SDR` fit with a policy node whose variance is the default. When the option is set, no
-warning is raised for the estimates it covers: the warning's premise, that the variance is read
-from a few rows, no longer holds, and the row's note carries the measured coverage. The other
-advice texts are unchanged. **Conditional:** this lands only if the option's gated cells pass. If
-they do not, the in-sample advice still loses BCa for these fits and quotes the measured BCa
-number, because probes 1 and 2 already show BCa no better than Wald here.
+`src/cleverly/inference/sparse.py:365-391` gains two texts, and `warn_sparse_influence` gains
+`policy_variance: Literal["available", "in_use", None]`. The call site (`estimator.py:5330-5352`)
+passes `"available"` for an in-sample, end-of-study, unclustered `LTMLE` or `SDR` fit with a policy
+node and the default variance, `"in_use"` when the option is set, and `None` otherwise.
+
+- `_POLICY_VARIANCE_ADVICE` (`"available"`): "For a modified treatment policy, variance=
+  'policy_weighted' adds a standard error that reads the ratio at each row's policy dose and
+  reports the larger of the two. It is validated only on the rows the support label names; on
+  those rows it covers <reading>, where the BCa interval covers 0.908 to 0.923. See
+  result.diagnostics.influence()."
+- `_POLICY_IN_USE_NOTE` (`"in_use"`, m9): the warning still fires at the same threshold, with the
+  text "The estimate is driven by few rows; the interval uses the larger of the influence-curve and
+  policy-weighted variances. See result.diagnostics.influence()."
+
+The other advice texts are unchanged. **Conditional:** the `"available"` text lands only if the
+option's gated cells read non-red (7.3). If they do not, the in-sample advice for these fits still drops BCa and
+quotes the measured BCa number, because probes 1 and 2 already show BCa no better than Wald here.
 
 ### 4.5 Tail-size machinery (from rev 1, unchanged in substance)
 
@@ -508,9 +618,10 @@ the twins at n = 104,400, where the density route needs 4,471 bins.
 
 `tests/diagnostics/fix5_heavy_ratios/` (`run.py`, `reading.csv`), the pattern of
 `tests/diagnostics/x4_both_correct/`. It holds the readings of 2.1, the law-B quadrature, probes 1
-and 2 (the BCa numbers the refusal quotes), probe 4, and the probe 5 learner screen.
+and 2 (the BCa numbers the refusal quotes), probe 4, the probe 5 learner screen, and probe 6 (the
+max over probe 5's draws, and the held-out screen preview whose d5 choice the docs cite).
 `tests/unit/test_heavy_ratio_reading.py` (new) rebuilds the cited numbers from `reading.csv` and
-the committed artifacts. `run.py` takes about 3 CPU-hours and runs once, outside the fast tier.
+the committed artifacts. `run.py` takes about 4 CPU-hours and runs once, outside the fast tier.
 
 ### 4.8 Tests that read the changed rows (m6)
 
@@ -524,40 +635,79 @@ the committed artifacts. `run.py` takes about 3 CPU-hours and runs once, outside
 - `tests/studies/support_cases.py:2726-2747`: add `wald_policy` cases for each row that gains the
   kind.
 
+### 4.9 Consumers that derive a variance from the curve (M6)
+
+The new covariance rule `"policy_weighted"` is the hook. `covariance_rule()`
+(`src/cleverly/inference/results.py:95-115`) already returns the one rule every selected estimate
+declares and refuses a mix. Each consumer below branches on it.
+
+| consumer | path | rule under the option | witness |
+| --- | --- | --- | --- |
+| reported levels and reference contrasts | `longitudinal/estimator.py:4100-4165` → `make_estimate` (`inference/influence.py:1349`) | carry: `max` of the two variances, fallback of 4.2 | 5.11 |
+| `LongitudinalResult.contrast()` | `estimator.py:1983-2060` → `smooth_contrast` (`results.py:198`), which builds the joint covariance of the curves (`results.py:178-195`) and reads `_reported_curve` (`results.py:768-785`) | carry: with gradient `λ`, variance `max(λᵀ Σ̂_IC λ, λᵀ Σ̂_pw λ)`, `Σ̂_pw` read from the estimates' shared `PolicyCovariance`; refuse if the selected estimates do not share one | 5.12 |
+| `LongitudinalResult.ratio()` | `estimator.py:2101-2250` → `ratio_contrast` (`results.py:795`) | carry, as `contrast()`, on the log or odds scale | 5.12 |
+| `transform=` on a contrast or ratio | `transform_estimate` (`results.py:315-355`), which rebuilds the estimate from `slope · curve` | carry: both variances scale by `slope²`, so the max and `variance_source` carry over | 5.13 |
+| repeated fits (`repeats > 1`) | the median rule (`influence.py:1690-1715`) reads each draw's stored `variance` (`_median_adjusted_variance`); `median_derived` (`results.py:373`) per draw | carry: each draw's stored variance is already the max | 5.14 |
+| `LongitudinalResult.covariance()` | `estimator.py:1951-1981` → `estimate_covariance` (`results.py:178-195`) | **refuse**, `CapabilityError`: "under variance='policy_weighted' the fit defines the variance of each linear functional as a maximum, which is not a covariance matrix; use contrast()" | 5.15 |
+| `simultaneous_bands()` on the fit's estimates | `inference/multiplier.py:576`, stacking curves at `:651`, `:710`, `:926`; also `study.py:2998` | **refuse**, beside the existing refusal texts at `multiplier.py:196-211` | 5.15 |
+| bootstrap BCa acceleration | `results.py:1207` | unreachable: `n_bootstrap` is refused at fit (4.2) | 5.7 |
+| `ParameterEstimate.wald_test()`, `.ci`, E-values | read `std_error`, which reads the stored `variance` (`influence.py:810-812`, `:949`) | carry automatically | 5.11 |
+| `LongitudinalResult.influence_curves` | `estimator.py:1941` → `estimate_curves` (`results.py:89-92`) | diagnostic: returns the curves; the docstring says they do not carry the option's variance | none needed |
+| `ParameterEstimate.score` | `influence.py:1065-1071` | diagnostic (mean of the curve) | none needed |
+| `diagnostics.influence()` | `inference/sparse.py:219-246` | diagnostic: adds a `variance_source` column and the share of each source | 5.16 |
+| cause totals | `estimator.py:2725-2745` | unreachable: survival is refused | 5.7 |
+| g-formula Monte Carlo share | `estimator.py:8850-8868` | unreachable: `GComputation` takes no option | none needed |
+| omitted-variable sensitivity | `sensitivity/omitted_variable.py:1244, 1281` | unreachable: it reads a `TMLEResult` (`:1285`), not a longitudinal result | none needed |
+
 ## 5. Tests
 
-Exact-law witnesses (fast tier unless marked):
+Exact-law witnesses and code paths (fast tier unless marked):
 
-1. **Identity by quadrature.** On law B with the true `Q`, the true `M ≡ 0` and the exact ratio, the
-   full form of 3.2 evaluated by quadrature equals `Var D` from `law_b_moments` to 1e-8 relative,
-   for `ey[p4]` (3.1357) and `ate[p4]` (2.8727), and for `p1` to `p3`. This checks the lemma, the
-   recursion and the two-branch push-forward.
-2. **Nonzero witness for the shifted evaluation.** Evaluating each `S_t` at `A_t` instead of `A^d_t`,
-   or dropping the `r(A^d)` factor, must move the quadrature value of `p4` by more than 50%. These
-   are terms that vanish if the shift is lost.
-3. **Residual at the observed dose (the closed-form issue of sources.md §1).** A mutation that
+1. **Identity by quadrature.** On law B with the true `Q` (so `M ≡ 0` and the diagonal form is
+   exact) and the exact ratio, the diagonal form of 3.2 evaluated by quadrature equals `Var D` from
+   `law_b_moments` to 1e-8 relative. That is 3.1357 for `ey[p4]` and 2.8727 for `ate[p4]`, and the
+   check also runs for `p1` to `p3`. It covers the lemma, the recursion and the two-branch
+   push-forward.
+2. **Nonzero witness for the shifted evaluation.** Evaluating each `S_t` at `A_t` instead of
+   `A^d_t`, or dropping the `r(A^d)` factor, must move the quadrature value of `p4` by more than 50%.
+   These are terms that vanish if the shift is lost.
+3. **Residual at the observed dose** (the closed-form issue of sources.md §1). A mutation that
    computes `e_t` from `Q_{t+1}` at `A^d_{t+1}` in place of the stored `pseudo_outcome` must move
-   `σ̂²` on a fixed 5,000-row law B sample by more than 5 SE of its Monte Carlo spread.
-4. **`M` terms matter.** Under `WrongOutcome` on law B (`mtp_boundaries_common.py:769-776`), compute
-   `Var D(Q_inf, r_0)` by quadrature at the population limit of the wrong model. The full form
-   matches it to 1e-6 relative. The diagonal form must miss it by more than 1% (declare the observed
-   miss). If law B's miss is below 1%, use `DoseBlindOutcome`, and if that is also below, construct
-   a law whose miss is at least 1% and state it.
-5. **Finite sample.** On one 200,000-row law B draw, `σ̂²` from the shipped code lies within 3
-   Monte Carlo SE of witness 1's value (`study_design` marker if over the fast budget).
+   `σ̂²_pw` on a fixed 5,000-row law B sample by more than 5 SE of its Monte Carlo spread.
+4. **Fallback path (M4).** With the variance regression monkeypatched to return a negative
+   constant, and separately NaN, every estimate's interval equals the default Wald interval exactly
+   and reads `variance_source == "influence_curve"`. A contrast whose `λᵀ Σ̂_pw λ` is forced
+   negative takes the IC value while its levels keep the max.
+5. **Finite sample.** On one 200,000-row law B draw with `CorrectOutcome`, `σ̂²_pw` from the shipped
+   code lies within 3 Monte Carlo SE of witness 1's value (`study_design` marker if over the fast
+   budget).
 6. **Equality with the probe.** On the 24 committed law-P draws of `b1_diag_learners.py`, the
-   shipped code's diagonal part with the probe's d5 hyperparameters reproduces the probe to 1e-10.
-   This pins the implementation to the measured numbers.
+   shipped code's `σ̂²_pw` under the probe's d5 hyperparameters reproduces the probe to 1e-10. This
+   pins the implementation to the measured numbers.
 7. **Refusals.** Each `CapabilityError` of 4.2 is raised before any learner fit.
 8. **Kind.** `support_for` reads `wald_policy` for an option estimate, and the label is
    experimental on every row before the study registers.
 9. **Rev 1 witnesses** for the tail-size machinery: quadrature convergence, the second `p4` branch
    (`mtp_boundaries_common.py:592-594`), the cumulative product, Monte Carlo against quadrature at
-   `tau = 2`, the own curve against `cleverly` to 1e-8, law-B `OracleRatio` against `node_ratio` to
-   1e-12 with its mutation control, and the guard that every gated twin size is the least multiple
-   of 400 at or above `2 n_kappa`.
+   `tau = 2`, the own curve against `cleverly` to 1e-8, the law-B `OracleRatio` against `node_ratio`
+   to 1e-12 with its mutation control, and the guard that every gated twin size is the least
+   multiple of 400 at or above `2 n_kappa`.
 10. **Controls can fail.** The design test computes that each control of 6.3 shows its target
-    failure with probability at least 0.95 under the pilot readings.
+    failure with probability at least 0.95 under the pilot readings. That includes
+    `__inflated_se_control` reading red-too-wide.
+11. **Nesting (3.3).** On a fixed law P fit, for every level and reference contrast, the option's
+    interval contains the default's, `variance == max(...)`, and `wald_test`, `ci` and `to_frame`
+    read the stored variance.
+12. **`contrast()` and `ratio()`** (4.9). The derived variance equals
+    `max(λᵀ Σ̂_IC λ, λᵀ Σ̂_pw λ)` with `λ` from the analytic gradient, on the difference and on the log
+    scale. A selection that mixes an option estimate with a default one is refused.
+13. **`transform=`.** The derived estimate's variance is `slope²` times the input's, and its
+    `variance_source` carries over.
+14. **Repeats.** With `repeats=3`, the median rule's variance reads each draw's stored max.
+15. **Refusals downstream.** `result.covariance()` and `simultaneous_bands()` over option estimates
+    raise `CapabilityError` with the texts of 4.9.
+16. **Diagnostics.** `diagnostics.influence()` reports `variance_source` and the share of each
+    source. Under the option `SparseInfluenceWarning` still fires, with `_POLICY_IN_USE_NOTE`.
 
 ## 6. Studies
 
@@ -570,81 +720,112 @@ diagnostic (4.7), never in the study.
 Every fit writes two rows per estimand: the default Wald (the **control** where marked) and the
 option (the **positive**). Truths come from `mtp_pricing_common.TRUTHS`
 (`mtp_pricing_common.py:340-363`) and the law-B quadrature `truth("p4", "B")` and `contrast("p4")`.
+"Gated option row" means bias, the coverage floor and the SE-ratio clause of 6.4.
 
 | family / scenario | law, fit | n | R | role |
 | --- | --- | --- | ---: | --- |
-| `policy_variance/pricing_{ltmle,sdr}_tau5` | law P, plans `natural_prices`, `price_down`, primary learners, `PRIMARY_ALPHA` for LTMLE, `OracleRatio` | 5,000 | 1,800 | option rows gated (bias, coverage floor, SE screen); Wald rows are the **below-tail control** (6.3) |
-| `policy_variance/pricing_{ltmle,sdr}_tau{2,3}` | same, two and three nodes | 5,000 | 1,000 | option rows gated; Wald rows reported |
-| `policy_variance/pricing_learned_{ltmle,sdr}_tau5` | law P, `QuadraticLogistic` on the classifier route (`SCREENED_CLASSIFIER`, `mtp_pricing_properties.py:206`) | 5,000 | 1,000 | option rows gated; Wald rows reported |
-| `interval_calibration/p4_{ltmle,sdr}__policy_variance` with `__shrunken_se_control`, `__noise_control` | law B `p4`, `CorrectOutcome`, oracle hazard, density route, SDR first node `UnitRangePseudo` (`mtp_boundaries_properties.py:285-298`) | 4,000 | pooled rule, about 2,800 | gated calibration of the option on the keys `G10.continuous` and `G24.mtp.in_sample`; Wald SE ratio reported per draw |
-| `policy_variance/boundaries_{ltmle,sdr}_p4` | law B, plans `natural`, `p4`, primary learners, oracle hazard | 5,000 | 1,000 | option rows gated; Wald rows reported (M2) |
-| `sdr_default_pseudo/p4_sdr__superlearner` | law B `p4`, `SDR`, `CorrectOutcome`, oracle hazard, pseudo learner `SuperLearner(task="regression", clip=None)` as `estimator.py:7378-7392` builds it | 4,000 | 600 | **reporting** (M5); both variances recorded |
-| `tail_coverage/pricing_{ltmle,sdr}_tau5_tail` | law P, as the first row | `N_P` = least multiple of 400 ≥ `2 n_kappa,upper` (planner 43,600 to 118,000) | 1,000 | large-n check: Wald rows gated, option rows gated |
-| `tail_coverage/p4_{ltmle,sdr}__primary` | law B, primary learners, law-B `OracleRatio` on the classifier route | `N_B` ≥ 104,400 | 1,600 | large-n check: both variances gated; cited for `G39.*.tau2` only (M4) |
+| `policy_variance/pricing_{ltmle,sdr}_tau5` | law P, plans `natural_prices`, `price_down`, primary learners, `PRIMARY_ALPHA` for LTMLE, `OracleRatio` | 5,000 | 1,800 | option rows gated; Wald rows are the **below-tail control** (6.3) |
+| `policy_variance/pricing_{ltmle,sdr}_tau2` | same, two nodes | 5,000 | 1,000 | option rows gated; Wald rows reported |
+| `policy_variance/pricing_learned_{ltmle,sdr}_tau5` | law P, `QuadraticLogistic` on the classifier route (`SCREENED_CLASSIFIER`, `mtp_pricing_properties.py:206`), main-terms outcome learners | 5,000 | 1,000 | **reporting**: outside 3.3's condition (learned ratio, misspecified outcome model; M3) |
+| `interval_calibration/p4_{ltmle,sdr}__policy_variance` with `__shrunken_se_control`, `__inflated_se_control`, `__noise_control` | law B `p4`, `CorrectOutcome`, oracle hazard, density route, SDR first node `UnitRangePseudo` (`mtp_boundaries_properties.py:285-298`) | 4,000 | pooled rule, about 2,800 | gated calibration of the option on the keys `G10.continuous` and `G24.mtp.in_sample`; Wald SE ratio reported |
+| `policy_variance/boundaries_{ltmle,sdr}_p4` | law B, plans `natural`, `p4`, primary learners, oracle hazard | 5,000 | 1,000 | option rows gated; Wald rows carry the declared M2 reading (6.4) |
+| `sdr_default_pseudo/p4_sdr__superlearner` | law B `p4`, `SDR`, `CorrectOutcome`, oracle hazard, pseudo learner `SuperLearner(task="regression", clip=None)` as `estimator.py:7378-7392` builds it | 4,000 | 600 | **reporting** (M5); both variances recorded; the Fix-9 trigger of 6.3 |
+| `tail_coverage/pricing_{ltmle,sdr}_tau5_tail` | law P, as the first row | `N_P` = least multiple of 400 ≥ `2 n_kappa,upper` (planner 43,600 to 118,000) | 1,000 | large-n check: Wald rows gated (coverage floor, SE screen); option rows gated |
+| `tail_coverage/p4_{ltmle,sdr}__primary` | law B, primary learners, law-B `OracleRatio` on the classifier route | `N_B` ≥ 104,400 | 1,600 | large-n check: Wald rows gated, option rows gated; cited for `G39.*.tau2` only |
 | `interval_calibration/p4_{ltmle,sdr}__twin` with controls | law B, `CorrectOutcome`, law-B `OracleRatio` | `N_B` | about 2,800 | large-n Wald calibration twin of `p4` and `p4_sdr` (Wald only) |
-| `interval_calibration/up_{oracle,learned_classifier}_tau5__twin` with controls | law P `price_up`, property learners | least multiple of 400 ≥ `2 n_kappa,upper` (planner 5,600) | about 6,400 | Wald twins of the passing below-rule cells (rev 1 open question 2, agreed by the review) |
-| `tail_coverage/price_up_tau5_*`, `price_down_tau3_*` | law P, primary learners | as computed | 1,000 | **only if** 4.5 puts the committed rows below the rule |
+| `interval_calibration/up_{oracle,learned_classifier}_tau5__twin` with controls | law P `price_up`, property learners | least multiple of 400 ≥ `2 n_kappa,upper` (planner 5,600) | about 6,400 | Wald twins of the passing below-rule cells |
+| `tail_coverage/price_up_tau5_*`, `price_down_tau3_*` | law P, primary learners | as computed | 1,000 | Wald only; **only if** 4.5 puts the committed rows below the rule |
 
-### 6.2 The variance-learner screen (declared before any study run)
+### 6.2 The variance-learner screen (held-out configurations, declared before any run)
 
-Candidates: d3 and d5 as in probe 5, and d5 with the gap features `A_s - c(L_s)`. The gap
-features are law P's own summaries, so they are a candidate only if the shipped code can build the
-same features for any law. It cannot, so they are dropped unless a law-free equivalent is found.
-That leaves d3 and d5. The screen runs on the `diagnostic` stream: 400 draws each of
-`pricing_{ltmle,sdr}_tau5` and `p4_{ltmle,sdr}__policy_variance`.
+The screen runs on the `diagnostic` stream, on configurations where the study gates no option row
+(M5). These are law P `price_down` at three nodes and `price_up` at five (n = 5,000, exact ratio,
+primary learners), and law B `p2` and `p3` (n = 4,000, `CorrectOutcome`, oracle hazard): 400 draws
+each, `LTMLE` and `SDR`, one fit per draw with both candidates. The gated laws (law P `price_down`
+at two and five nodes, law B `p4`) are held out. The conditional Wald-only `price_down_tau3` twin
+gates no option row.
 
-Declared rule: choose the candidate whose worst-cell SE ratio lies in [0.95, 1.15], whose
-lowest-SE-quartile coverage is at least 0.92 in every cell, and whose largest `|SE ratio - 1|` is
-smallest. If neither candidate qualifies, the option does not ship, and the refusal text carries the
-screen's numbers. On probe 5's readings d5 qualifies on law P (1.08 to 1.11, 0.94 to 0.96). Law B
-under d5 is not yet measured.
+Candidates: d3 (depth 3, 60 iterations, leaves ≥ 50) and d5 (depth 5, 200 iterations, leaves ≥ 20),
+both as in probe 5. The gap features are law P's own summaries and cannot be built for any law, so
+they are not a candidate.
+
+Declared rule, using 6.4's reading rules on the screen's draws under the max:
+
+1. drop a candidate if any screen cell's SE-ratio point estimate is below 0.93 or above 1.25;
+2. among the rest, choose the one with the smaller largest SE-ratio point estimate over the cells;
+3. a tie within 0.01 goes to d3, which is cheaper.
+
+If both are dropped, the option does not ship, and the docs carry the screen's numbers. The preview
+(probe 6, 300 and 150 draws) gives a worst cell of 1.092 for d3 and 1.050 for d5, so d5 is chosen.
 
 ### 6.3 Controls and their target failure
 
 | control | target failure | rule and power |
 | --- | --- | --- |
-| Wald rows of `pricing_{ltmle,sdr}_tau5` (same fits as the option) | the below-tail-size shortfall the option exists for | the 99% Clopper-Pearson upper bound of coverage lies below 0.95, which needs at most 1,684 of 1,800 covered. Pass probability 0.9992, 0.9945 and 0.9815 at true coverage 0.916, 0.920 and 0.923 (`binom.cdf`); the design test recomputes it from a Jeffreys posterior over the pilot and raises R by 400 until it is at least 0.95 |
-| `__shrunken_se_control` (option SE × 0.70) | an SE too small | the SE-ratio interval lies wholly below 0.93 |
-| `__noise_control` | an estimate noisier than its SE | the same; noise SD from 2.2 |
-| a coverage-floor control on each gated coverage row: the option SE × 0.70 | a coverage clause with no power | coverage's 99% upper bound below 0.90 |
-| `sdr_default_pseudo` | none (reporting) | R = 600 shows a shortfall (upper bound below 0.95, at most 554 covered) with probability 0.957 if the true coverage is probe 4's 0.904, and 0.788 at 0.915 |
+| Wald rows of `pricing_{ltmle,sdr}_tau5` (same fits as the option) | the below-tail-size shortfall the option exists for | the 99% Clopper-Pearson upper bound of coverage lies below 0.95, which needs at most 1,684 of 1,800 covered. Pass probability 0.9992, 0.9945 and 0.9815 at true coverage 0.916, 0.920 and 0.923 (`binom.cdf`). The design test recomputes it from a Jeffreys posterior over the pilot and raises R by 400 until it is at least 0.95 |
+| `__shrunken_se_control` (option SE × 0.70) | an SE too small | the SE-ratio interval lies wholly below 0.93, so it reads red under 6.4 |
+| `__inflated_se_control` (option SE × 1.40), new; rides on the `p4` calibration cells and on `pricing_*_tau5`, sharing their fits | a clause that cannot see an interval too wide | the SE-ratio interval's lower end lies above 1.25, so it reads red under 6.4. At the probed 1.13 to 1.17 (law P, d5) and 1.04 to 1.10 (law B), × 1.40 gives 1.46 to 1.64, whose lower end at a half-width of 0.05 is far above 1.25 |
+| `__noise_control` | an estimate noisier than its SE | the SE-ratio interval wholly below 0.93; noise SD from 2.2 |
+| a coverage-floor control on each gated coverage row (option SE × 0.70) | a coverage clause with no power | coverage's 99% upper bound below 0.90 |
+| `sdr_default_pseudo` (reporting; Fix-9 trigger, m8) | the unprojected default pseudo learner under heavy ratios | **Fix-9 is filed if either** the default Wald's coverage upper bound is below 0.95 (at most 554 of 600: probability 0.957 at probe 4's 0.904, 0.788 at 0.915) **or** its 99% SE-ratio interval lies wholly below 0.93 (half-width about 0.08 at R = 600, so a true ratio of 0.80 is detected with probability above 0.99). Declared before the run |
 
-### 6.4 Replications, pass probabilities, red-cell reading
+### 6.4 Replications, reading rules, pass probabilities
 
-- **Option truth rows.** The floor needs 1,653 of 1,800 or 925 of 1,000 (99% Clopper-Pearson lower
-  bound ≥ 0.90). Pass probability is at least 0.9976 at 0.935 for R = 1,800 and 0.909 at 0.935 for
-  R = 1,000; at the probed 0.964, both are 1.000. Bias `|bias| / SD ≤ 0.25 - 2.576 / sqrt(R)`. SE
-  screen 0.1 to 10.
-- **Option calibration (law B).** SE-ratio band [0.93, 1.07], with R from the pooled rule of
-  `mtp_study_tools.replicates_from_pilot`. A wide reading, SE-ratio interval above 1.07 with the
-  coverage floor met, is declared **conservative**: the cell publishes as reporting, and the kind is
-  licensed with a stated limit (7.3).
+**SE-ratio clause (B2), on every gated option row**, from the 99% bootstrap interval `[lo, hi]` of
+`mean(SE) / SD(estimate)` over replications:
+
+| reading | condition | consequence |
+| --- | --- | --- |
+| red: too narrow | `lo < 0.93` | defect suspect; no license for the row |
+| red: too wide | `lo > 1.25` | the option costs more than a 25% wider interval (about a third of the sample); no license |
+| `conservative` | not red, `hi > 1.07`, coverage floor met | license with the stated limit "conservative: SE ratio <point> (<lo>, <hi>)" |
+| calibrated | `0.93 ≤ lo` and `hi ≤ 1.07`, coverage floor met | license with no limit |
+
+Half-widths measured on the probe draws under the max are 0.039 to 0.050 scaled to R = 1,800. At
+the probed points, law P `tau5` (d5, 1.13 to 1.17) reads conservative with probability above 0.99
+and red-too-wide with probability below 0.01. Law B (1.04 to 1.10) reads conservative or calibrated,
+and red with probability below 0.01. The design test computes each reading's probability from the
+pilots, as `replicates_from_pilot` does for the band.
+
+- **Coverage floor.** 1,653 of 1,800, or 925 of 1,000 (99% Clopper-Pearson lower bound ≥ 0.90). At
+  the probed 0.982 to 0.986 (law P) and 0.95 to 0.98 (law B), the pass probability is 1.000. The
+  floor is not the tool for an undercovering option. A 0.93 floor at R = 1,800 passes only 0.82 of
+  the time at a true 0.95 (review 2, finding 2), so the SE-ratio clause's lower end does that job.
+- **Bias.** `|bias| / SD ≤ 0.25 - 2.576 / sqrt(R)` (the estimate is the default's).
 - **Twins.** As rev 1 6.3: 925 of 1,000; 1,835 of 2,000 or 1,380 of 1,500 at R = 1,600.
-- **Family-wise.** The design test states the joint pass probability of every gated clause, which
-  must be at least 0.95.
-- **Declared red-cell reading** (module docstring, before any run). A failed gated option row at the
-  user n is a defect suspect for the option: diagnose with paired arms on fresh seeds, never rerun
-  to change a verdict. The option then does not ship its license, and 4.4 lands only its BCa half.
-  A Wald control that covers at nominal means the study's premise is wrong; diagnose before
-  registering. The reporting cell's reading is stated before the run: probe 4 predicts 0.90 to 0.95.
+- **Family-wise.** The design test states the joint probability that every gated clause reads
+  non-red, which must be at least 0.95.
+- **Declared M2 reading (m7).** On `boundaries_{ltmle,sdr}_p4` at R = 1,000, the default Wald's 99%
+  RMS-ratio interval is read. If it contains 1, the committed 0.93 to 0.94 is recorded as chance. If
+  it lies below 1, the shortfall is confirmed, and the `G10.continuous` and `G24.mtp.in_sample` Wald
+  notes quote the reading.
+- **Declared red-cell reading** (module docstring, before any run). A red option row at the user n
+  is a defect suspect for the option. Diagnose it with paired arms on fresh seeds, and never rerun to
+  change a verdict. That row's key gets no `wald_policy` license, and 4.4 lands only its BCa half. A
+  Wald control that covers at nominal means the study's premise is wrong: diagnose before
+  registering. The reporting cells' readings are stated before the run: `sdr_default_pseudo` Wald
+  0.90 to 0.95 (probe 4), and `pricing_learned_*` option 0.99 or more with SE ratio near 1.4
+  (probe 6).
 
 ### 6.5 Budget and where it runs
 
-Per-fit seconds measured on one core (`b1_timing_large.py`, probe 5 outputs, `timing.py`). Law P
-`tau5` at 5,000: fit 0.21 s (LTMLE) and 0.20 s (SDR), option variance 2.1 s with d5 and 0.44 s with
-d3. The learned classifier fit takes 0.56 s. At 43,600: fit 1.1 s, variance 7.8 s. At 118,000: fit
-2.7 s, variance 19.2 s. Law B at 4,000 to 5,000 on the density route: fit 1.9 to 2.2 s, variance
-0.15 s (d3). At 104,400 on the classifier route: fit 1.3 s, variance 5.6 s. The `SuperLearner`
-pseudo learner fit takes 25 to 40 s.
+Per-fit seconds measured on one core (`b1_timing_large.py`, probe 5 and 6 outputs, `timing.py`).
+Law P `tau5` at 5,000: fit 0.21 s (LTMLE) and 0.20 s (SDR), option variance 2.1 s with d5 and 0.44 s
+with d3. The learned classifier fit takes 0.56 s. At 43,600: fit 1.1 s, variance 7.8 s. At 118,000:
+fit 2.7 s, variance 19.2 s. Law B at 4,000 to 5,000 on the density route: fit 1.9 to 2.2 s,
+variance 0.15 s (d3), about 0.7 s (d5). At 104,400 on the classifier route: fit 1.3 s, variance
+5.6 s. One screen draw with both learners: 1.5 s (law P, three nodes), 2.3 s (law P, five nodes),
+4.3 to 6.4 s (law B). The `SuperLearner` pseudo learner fit takes 25 to 40 s.
 
 | part | CPU-hours |
 | --- | ---: |
 | declared `n_kappa` computations | 4 |
-| learner screen and 400-draw pilots | 6 |
+| variance-learner screen, 400 draws × 4 configurations × 2 estimators | 3.2 |
+| 400-draw pilots of the gated cells | 3 |
 | `pricing_*_tau5`, R = 1,800, both estimators | 2.3 |
-| `pricing_*_tau{2,3}`, R = 1,000 | 1.4 |
-| `pricing_learned_*_tau5`, R = 1,000 | 1.5 |
-| `p4` option calibration, about 2,800 each | 4.5 |
+| `pricing_*_tau2`, R = 1,000 | 0.6 |
+| `pricing_learned_*_tau5`, R = 1,000 (reporting) | 1.5 |
+| `p4` option calibration, about 2,800 each, with the three SE controls (no refits) | 4.5 |
 | `boundaries_*_p4`, R = 1,000 | 1.8 |
 | `sdr_default_pseudo`, R = 600 | 6 |
 | `pricing_*_tau5_tail` at up to 118,000, R = 1,000, both variances | 12 |
@@ -664,15 +845,17 @@ brief is headed "PRIORITY: fix study". Memory stays below 1 GB per worker at 118
 
 - Line 50: the fix row's text names the option and the study.
 - Lines 463-468, 533 and 535: the two owners' texts state the option's readings and the default
-  Wald readings. They stay open until Eric accepts (open question 6).
+  Wald readings. They stay open until Eric decides on the criterion change of open question 6.
 - Lines 480-485 and 517 (`X39-below-tail-size`): add the tail-size classification and the twins'
   readings as large-n checks. No row moves there in this plan.
 
 ### 7.2 Technical reference and reader pages
 
 - `docs/technical-reference/longitudinal-tmle.md:2210-2222`: keep the heading. Rewrite the body
-  with: the change-of-measure representation and its conditions (3.2, 3.3); the option; the default
-  Wald text of section 1; the option's readings; the BCa refusal text; and the SDR caveat, qualified
+  with: the change-of-measure representation (3.2); the max, its nesting guarantee, and the
+  condition for a learned ratio (3.3); the option and the consumers that refuse it (4.9); the
+  default Wald text of section 1; the option's readings with their gated reading (calibrated or
+  conservative); the BCa refusal text; and the SDR caveat, qualified
   to unprojected pseudo learners, with probe 4's numbers and the `sdr_default_pseudo` reading.
   Add a row to "Choices that differ from LTMLE" (`:2226`) only if the reporting cell shows an SDR
   difference.
@@ -687,9 +870,12 @@ brief is headed "PRIORITY: fix study". Memory stays below 1 GB per worker at 118
 - `docs/technical-reference/method-evidence/red-cells.md` (owner table, rows, and `:232-240`):
   regenerates from `red_cells.py`.
 - `docs/user-guide/longitudinal.md:374-395` (data-scientist reader): the warning paragraph and
-  option table gain `variance="policy_weighted"`, with what it does in plain words: "reads the
-  standard error from every row at the price the policy would set, so a few extreme rows no longer
-  decide it". Its label comes from the support rows, linked to the owning page, not copied. Run the
+  option table gain `variance="policy_weighted"`, with what it does in plain words: "also works
+  out the standard error from every row at the price the policy would set, and reports the larger
+  of that and the usual one. The interval is never narrower than the default, and a few extreme
+  rows no longer make it too narrow. It can be wider than it needs to be." The condition stays in
+  plain words: the ratio is known exactly, or, when it is learned, the outcome model is right. Its
+  label comes from the support rows, linked to the owning page, not copied. Run the
   reader review on the changed section.
 - The `LTMLE` and `SDR` docstrings: the `variance` parameter. `Examples` are needed only if the
   classes are on `EXAMPLE_TARGETS` (`tests/unit/test_documentation_api.py`). If they are, a small
@@ -697,26 +883,35 @@ brief is headed "PRIORITY: fix study". Memory stays below 1 GB per worker at 118
 
 ### 7.3 Labels, stated plainly
 
-| row | kind | before | after (option cells pass) |
+"Reads non-red" means the row's gated cells pass bias and the coverage floor and the SE-ratio
+clause of 6.4 reads `calibrated` or `conservative`. The license text is taken from that reading,
+never chosen after the run.
+
+| row | kind | before | after (option cells read non-red) |
 | --- | --- | --- | --- |
-| `G39.ltmle.tau5`, `G39.sdr.tau5` | `wald` (default) | experimental (`SHORTFALLS`, `_support_rows.py:2408-2419`) | **experimental, unchanged** (M3); the shortfall sentence gains the measured numbers and names the option |
-| same | `wald_policy` | not a kind | supported; a stated limit "conservative: SE ratio <reading>" if the cell reads wide |
-| `G39.{ltmle,sdr}.tau{2,3}` | `wald_policy` | | supported per its own cells |
-| `G10.continuous` (LTMLE, two-node density) | `wald_policy` | | supported from `p4_ltmle__policy_variance` and `boundaries_ltmle_p4`, with a note naming the learners (`CorrectOutcome` or primary; oracle hazard) |
-| `G24.mtp.in_sample` (SDR, two-node density) | `wald` | supported, `NO_SHORTFALL` (`support_dispositions.py:1656-1660`) | a **measured note** only: `p4_sdr` at n = 4,000 reads 0.936 below the tail size; the classifier twin is not cited (M4) |
-| same | `wald_policy` | | supported from `p4_sdr__policy_variance` and `boundaries_sdr_p4`, the note naming `UnitRangePseudo` or `LinearRegression` first nodes. If `sdr_default_pseudo` reads a shortfall under either variance, a `SHORTFALLS` entry for the unclipped `SuperLearner` pseudo learner is not possible on this key, which declares no learners (`_support.py:1108-1125`). That gap goes to the new fix row |
+| `G39.ltmle.tau5`, `G39.sdr.tau5` | `wald` (default) | experimental (`SHORTFALLS`, `_support_rows.py:2408-2419`) | **experimental, unchanged** (rev 2, M3); the shortfall sentence gains the measured numbers and names the option |
+| same | `wald_policy` | not a kind | supported from `pricing_{ltmle,sdr}_tau5`. A `conservative` reading adds the stated limit "conservative: SE ratio <point> (<lo>, <hi>)". Every license note states the condition of 3.3: "validated with an exact or known ratio; with a learned ratio the outcome model must be consistent". The key cannot tell `OracleRatio` from a learned classifier, so the note carries the condition (M3), and it quotes the `pricing_learned_*` reporting reading |
+| `G39.{ltmle,sdr}.tau2` | `wald_policy` | | supported from `pricing_{ltmle,sdr}_tau2`, with the same condition note and the limit if conservative |
+| `G39.{ltmle,sdr}.tau3` | `wald_policy` | | **experimental**: no gated option cell at three nodes, because that configuration is in the held-out screen (6.2). The note quotes the screen reading and says it is not a gate |
+| `G10.continuous` (LTMLE, two-node density) | `wald_policy` | | supported from `p4_ltmle__policy_variance` and `boundaries_ltmle_p4`, with a note naming the learners (`CorrectOutcome` or primary; oracle hazard) and the limit if conservative |
+| `G24.mtp.in_sample` (SDR, two-node density) | `wald` | supported, `NO_SHORTFALL` (`support_dispositions.py:1656-1660`) | a **measured note** only: `p4_sdr` at n = 4,000 reads 0.936 below the tail size, plus the declared M2 reading of 6.4; the classifier twin is not cited (rev 2, M4) |
+| same | `wald_policy` | | supported from `p4_sdr__policy_variance` and `boundaries_sdr_p4`, the note naming `UnitRangePseudo` or `LinearRegression` first nodes and the limit if conservative. If `sdr_default_pseudo` triggers Fix-9, a `SHORTFALLS` entry for the unclipped `SuperLearner` pseudo learner is not possible on this key, which declares no learners (`_support.py:1108-1125`). That gap goes to Fix-9 |
 | `bootstrap_bca` on any G39 or G24 row | | not licensed | not licensed |
+
+A row whose option cell reads red gets no `wald_policy` license; its kind stays experimental with
+a note quoting the red reading.
 
 The option adds no support row, so the Fix-8 reservations (T52–T54, C12, G55–G57) are untouched.
 
-**`X40-sdr-heavy-ratios`** retires only if (a) `p4_sdr__policy_variance` passes, (b)
-`sdr_default_pseudo` shows no shortfall or its new fix row closes, and (c) Eric accepts. **If
-`sdr_default_pseudo` shows a shortfall** (upper bound below 0.95), file **Fix-9** "SDR default
-pseudo learner under heavy ratios" in TRACKER at the rank of "interval below level on an output
-labelled supported", above Fix-5's tier. Its scope: the unclipped default and a projected default
-with its own registered pair. Keep the caveat. **`mtp-pricing-calibration`** retires only on Eric's
-acceptance (open question 6). If an option cell fails, both owners stay as they are, and the docs
-state the measured failure.
+**`X40-sdr-heavy-ratios`** retires only if (a) `p4_sdr__policy_variance` reads non-red, (b)
+`sdr_default_pseudo` does not trigger Fix-9 or Fix-9 closes, and (c) Eric accepts. **Fix-9
+trigger** (declared in 6.3): the default Wald's coverage upper bound below 0.95 **or** its 99%
+SE-ratio interval wholly below 0.93. If it fires, file **Fix-9** "SDR default pseudo learner under
+heavy ratios" in TRACKER at the rank of "interval below level on an output labelled supported",
+above Fix-5's tier, quoting both readings. Its scope: the unclipped default and a projected default
+with its own registered pair. Keep the caveat. **`mtp-pricing-calibration`** changes only if Eric
+accepts the criterion change of open question 6. If an option cell reads red, both owners stay as
+they are, and the docs state the measured reading.
 
 ### 7.4 Procedure and the tutorial branch
 
@@ -733,20 +928,23 @@ review runs on any changed prose. If the rows classify as gated, the tutorial do
 
 ## 8. Order of work
 
-1. `policy_variance.py` with witnesses 1 to 7, and the API, refusals and kind (4.1 to 4.3).
+1. `policy_variance.py` with witnesses 1 to 8, the API, the max and its fallback, the refusals and
+   the kind (4.1 to 4.3); then the consumers of 4.9 with witnesses 11 to 16, and the warning texts
+   of 4.4 behind the study's reading.
 2. `mtp_tail_size_common.py` with the rev 1 witnesses; compute and pin every `n_kappa`.
 3. Law-B `OracleRatio`; the guard constants in the source studies (check that
    `git status -s tests/canonical/` is empty).
 4. `tests/diagnostics/fix5_heavy_ratios/` and its reading test.
-5. The study: module, properties, design test; the learner screen and pilots on the `diagnostic`
-   stream; sizes and R fixed by the design test; declaration commit; design review
+5. The study: module, properties, design test; the held-out learner screen (6.2) and its choice
+   recorded in the module docstring before any gated cell runs; pilots on the `diagnostic` stream; sizes and R fixed by the design test; declaration commit; design review
    (step-prompts section 7); smoke with two replicates per group; local-queue brief.
 6. Run, read, register. Then, on the readings: the warning edit (4.4, either branch); support kind
-   licenses and notes; `red_cells.py` text; docs; roadmap; the Fix-9 filing if the reporting cell
-   calls for it. One PR, which merges once the gated cells pass.
+   licenses and notes, with the text each row's gated reading names (7.3); `red_cells.py` text; docs; roadmap; the Fix-9 filing if the reporting cell
+   calls for it. One PR, which merges once the gated cells read non-red.
 
-Dependencies: none on other fix rows. Fix-8 part (e) (`ratio_trim=`) does not touch this design;
-with `ratio_trim=` set the option is refused or labelled experimental per 4.3.
+Dependencies: none on other fix rows. Fix-8 part (e) (`ratio_trim=`) does not touch this design:
+with `ratio_trim=` set, the option raises `CapabilityError` (4.2), because a trimmed ratio changes
+the estimand the variance is read for.
 
 ## 9. Open questions
 
@@ -754,11 +952,15 @@ with `ratio_trim=` set the option is refused or labelled experimental per 4.3.
    and file Fix-9 only if it confirms a shortfall, per the TRACKER rule (Eric, 2026-11-11). Do not
    write "not SDR-specific" anywhere.
 2. **Study-wide twins for passing below-rule cells.** *Recommendation:* keep them, as rev 1 had and
-   the review agreed. They cost 17 of the 63 CPU-hours. Dropping them would leave the X39 rule
-   applied to these studies with no in-regime evidence for those quantities.
-3. **The option as the default later.** *Recommendation:* not in this row. Revisit once a second law
-   with a different tail shape reads the option inside the band. Until then the learner dependence
-   on five-node law P (SE ratio 1.08 to 1.39) is too large for a default.
+   the review agreed. They cost about 16 of the 63 CPU-hours (the `price_up` calibration twins and
+   the conditional coverage twins). Dropping them would leave the X39 rule applied to these studies
+   with no in-regime evidence for those quantities.
+3. **The option as the default later.** *Recommendation:* not in this row. The max makes the
+   option valid wherever the default is, so the question is width, not validity. Its width still
+   depends on the variance learner on heavy laws (SE ratio under the max 1.13 to 1.17 with d5 and
+   1.24 to 1.27 with d3 on five-node law P, 1.36 to 1.42 on the learned ratio). Revisit once a
+   second law with a different tail shape reads `calibrated`, and once a growing-capacity learner
+   has a consistency result read first-hand.
 4. **Classifier route for the law-B twins.** *Recommendation:* exact ratio on the classifier route,
    as rev 1, cited for `G39.*.tau2` only (M4).
 5. **For Eric: a stated limit in place of experimental for the default Wald at `tau5`.** The facts:
@@ -768,11 +970,32 @@ with `ratio_trim=` set the option is refused or labelled experimental per 4.3.
    to 100% of these fits. Unlike the X4 precedent (`G23.in_sample` at 0.43 of the rule), a stated
    limit would sit on a fit whose interval does not change. *Recommendation:* keep experimental, and
    point users to the option.
-6. **For Eric: the owners.** The 8 pricing rows and the `p4_sdr` cell measure the default Wald, and
-   they stay published red as standing records. *Recommendation:* on green option cells, accept
-   `mtp-pricing-calibration` as closed by the option, and move the rows to `X39-below-tail-size`
-   with the default kind still experimental. That move needs `support_dispositions.py` to keep
-   these keys in `FLAGGED_EXPERIMENTAL` while the owner is a `LIMIT_OWNERS` member, so the
-   implementer adds an explicit per-key override and a test for it. Retire `X40-sdr-heavy-ratios`
-   only under 7.3's three conditions. Tell the owner plainly that the option changes the interval a
-   user can choose, and the default interval does not change.
+6. **For Eric: a change of `mtp-pricing-calibration`'s criterion.** The owner's criterion today
+   (`docs/roadmap.md:533`) reads: "The owner closes when a re-declared five-node `price_down` cell
+   passes, with its size fixed before its run." Its 8 rows are the `ey` and `ate` `price_down`
+   rows of `pricing_{ltmle,sdr}_tau5` for `cleverly` and for `lmtp`, all on the default Wald.
+   Closing the owner through the option would replace that criterion with "a different, validated
+   interval passes at the committed n". That is a change of criterion, so it is Eric's to decide,
+   not a closure this row can claim. The facts:
+   - The default Wald rows do not change: 0.916 to 0.923 coverage, and 0.70 in the lowest SE
+     quartile, at `n / (2 n_kappa)` of 0.04 to 0.11 (2.1, 2.3).
+   - The option's interval contains the default one in every sample (3.3). On the probe draws it
+     covers 0.982 to 0.986 with SE ratio 1.13 to 1.17 under d5, so its expected reading is
+     `conservative`, not calibrated (2.6, probe 6).
+   - The option is not the default (section 1), so a user who does not choose it gets the red
+     interval. The `G39` default kind stays experimental (7.3). The `lmtp` rows have no such
+     option and stay as they read.
+   - The criterion as written would be met by the `pricing_{ltmle,sdr}_tau5_tail` twins at
+     `N_P` (6.1), if their Wald rows pass, for `cleverly` only. That reading arrives in this row
+     either way.
+   - The coverage claim needs an exact or known ratio, or a consistent outcome model (3.3).
+   If the `tau5_tail` Wald rows pass, the `cleverly` rows meet the criterion as written, and the
+   question narrows to the `lmtp` rows and to whether the option also counts at the committed n.
+   *Recommendation:* on non-red option cells, accept the changed criterion, with owner text
+   "closed by the option; the default Wald rows remain red standing records". Move the rows to
+   `X39-below-tail-size` with the default kind still experimental. That move needs
+   `support_dispositions.py` to keep these keys in `FLAGGED_EXPERIMENTAL` while the owner is a
+   `LIMIT_OWNERS` member, so the implementer adds an explicit per-key override and a test for it.
+   If Eric keeps the criterion, the owner stays open with the option's readings added to its text.
+   `X40-sdr-heavy-ratios` retires only under 7.3's three conditions, and the `p4_sdr` cell stays
+   published red either way.
