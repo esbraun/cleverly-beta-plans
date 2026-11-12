@@ -308,3 +308,5 @@ One dated entry per step, newest last.
     include these fits (0.18%, 0.32%, 7.8%) with removal moving a coverage by at most 0.003.
   - **Nits.** `assess_score(compare=5)` raises a `DataError` naming the value (test added);
     the Refusals row reads "a sequence of two or more columns".
+
+- **2026-11-12, conditional-projection rerun registered.** Local run 44a4b6d (3 h 28 min, 16 cores, no relaunch): 3 of 3 primary, 64 of 64 property cells, no failed fit; equivalence.csv byte-identical. Only the assess_score_2k rows moved beyond rounding (coverage identical, SE-ratio endpoints within 0.0003), so these cells cannot tell the TMLE from the one-step. Evidence page regenerated and its score limitation row rewritten (c552e4b). Targeted pytest 7682 passed, 171 skipped; ruff, mypy clean; prose ledger unchanged. PR cleverly-tmle #627.
