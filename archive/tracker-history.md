@@ -458,3 +458,16 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X97 (closed 2026-11-12)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 53 | X97 paired risk comparison of two external CATE scores, `assess_score(compare=)` (from the causaltune review) | PR cleverly-tmle #627 open (head c552e4b); `score-assessment` registered; `conditional-projection` rerun passed and registered (44a4b6d); part C dropped by Eric 2026-11-11 23:48Z (`rows/X97/sources.md`) | cloud thread "Add paired risk comparison of CATE scores" | CI green, merge, close the row |
+
+- 2026-11-11 23:2x: X97 reserved (cloud guuuq5, Eric chose option C of the causaltune review, doc https://claude.ai/artifact/NWyBgTudfHpXfwNeUzVAhU). Source read briefed for the local research thread; part C waits on it. Next free X98, F41.
+- 2026-11-11 23:5x: X97 part C dropped (Eric, after `rows/X97/sources.md`: no published theorem for CV selection with a CATE pseudo-outcome or EP loss). Part B plan rev 1 on branch claude/project-thread-guuuq5, in review.
+- 2026-11-12 00:3x: X97 plan rev 2.1 reviewed twice (Opus medium): implement.
+- 2026-11-12 03:5x: X97 score-assessment declared at cleverly-tmle 804cfea (design review + re-review: queue as is); run branch `claude/x97-score-assessment-run`; cloud runner brief `rows/X97/score-assessment-runner-brief.md` (~4.1 CPU-h).
+- 2026-11-12 05:1x: X97 implementation review 2 fixed (cleverly-tmle c449be6); conditional-projection full rerun queued as item 56 on run branch `claude/x97-conditional-projection-run`.
+- 2026-11-12 16:4x: X97 conditional-projection rerun passed (local, 44a4b6d: 3 of 3 primary, 64 of 64 property cells); queue item 56 done. PR cleverly-tmle #627 opened.
+- 2026-11-12 16:5x: X97 closed: cleverly-tmle #627 merged (main dde1dc4); row files archived at plans 0cf9781.
