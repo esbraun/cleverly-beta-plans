@@ -79,3 +79,83 @@ One dated entry per step, newest last.
     scheme and `cv_evaluation` in `targeting_curve` too) is not built. Until both studies
     register, the support tables name `score-assessment` groups that have not run, and
     `assess_score_2k` reads `supported` on cells that measured the one-step.
+- 2026-11-12: stage-1 review remediation (`impl-review.md`, verdict "merge after fixes"),
+  cleverly-tmle `bf434dc` on `claude/project-thread-guuuq5`. Every finding adopted:
+  - **F1 (open question 5), adopted.** `targeting_curves.check_targeting_settings` runs
+    `check_targeting_spec`, then refuses `targeting_scheme="fold"` or `cv_evaluation=True`
+    (`TARGETING_SCHEME_REFUSAL`) and `n_bootstrap > 0` (`TARGETING_BOOTSTRAP_REFUSAL`), both
+    IMPLEMENTATION_GAP. It guards both routes (`study.targeting_curve` and the split route of
+    `_curve_assessment`). `NeverFit` tests in `test_targeting_curves.py` show each refusal fires
+    before any learner is fitted, on both routes. No estimate moves.
+  - **F2, adopted.** T7 mutation (c) is the plan's variant: with `DEFAULT_MAX_OUTER = 0` the
+    frozen pooled `q_t, q_r` are projected with `_log_ratio_projection` and compared with
+    `six_calibration`. The miss reproduces the reviewer's 0.0760 (`("S", "SB")`) and 0.0870
+    (`("S",)`), both above `MUTATION_FLOOR`; the exact fit misses by under 1e-8. Decision 1
+    above is superseded by this.
+  - **F3, adopted.** `score_assessment` builds one configuration dict and calls
+    `score_assessment_codes` and `score_assessment_support` with it (one source of the key).
+    Fitted tests: T10's missing-outcome fit reads `experimental` with "missing outcomes"; a
+    trial-design (known mechanism) difference fit reads `supported` with evidence
+    `score-assessment` and names `paired_trial_2k`; the log-ratio trial fit reads
+    `experimental`. Both of the reviewer's mutations now fail these tests.
+  - **F4, adopted (fixed, not withheld).** Theory: with a cluster-summed covariance from J
+    clusters the Wald statistic is a Hotelling-type quadratic form whose covariance has about
+    J degrees of freedom, so `stat / q` is referred to `F(q, J - 2)`, the multivariate
+    counterpart of the `t(J - 2)` the coefficients' own intervals already read (at q = 1 it is
+    exactly the square of that t). Stata's cluster Wald test uses `F(q, J - 1)`; `J - 2` keeps
+    the test dual to the package's own intervals and is the more conservative of the two. `heterogeneity_test` takes `reference_df` as the smallest stamped
+    `reference_df` of the tested coefficients (set from 3 to 39 clusters by
+    `cluster_reference_df`, `None` at 40 and above, where chi-square stays), reports it on
+    `HeterogeneityTest.reference_df`, and refuses (INFERENCE_GAP) when the q tested terms
+    exceed the covariance's rank J - 1. Below 3 clusters the coefficients are withheld and
+    `TMLEResult.heterogeneity_test` already refuses. Tests at 5 and 20 clusters (F reference),
+    at many clusters (chi-square) and at the rank guard. Study check: the only registered
+    reader of `heterogeneity_test` is `conditional-projection`'s `null_2k` / `power_4k`
+    (`hetero_trial` law), whose design has no cluster role, so no registered artifact moves.
+  - **Nits, all adopted.** (1) The T14 registry test skips only a pending `score-assessment`
+    and fails on any other unknown slug. (2) A comment in `_alternate_log_ratio` records that
+    its tolerance and cap exits behave as `solve_with_projection`'s. (3) `compare=["SB"]`
+    raises `DataError` "compare= takes one column name; got ['SB']. Pass the column itself."
+  - **Validation.** Targeted suites (12 modules, those changed and their importers, with
+    `test_documentation_api` and the e2e variants): 765 passed, 7 skipped;
+    `test_summary_contract -k "conditional or targeting"`: 156 passed; doctests 5 passed;
+    `ruff format .`, `ruff check .`, mypy (231 files) and the numpydoc checks clean.
+
+- **2026-11-12, plan section 7 step 4 (score-assessment declaration).** Commits 3c00484
+  "Declare the score-assessment study" and 8fb90bd "Settle the log-ratio alternation at a
+  collinear calibration slope", pushed; HEAD equals upstream, tree clean.
+  - **Declaration.** `tests/studies/score_assessment.py` (laws, scores, quadrature truths, nine
+    groups, 49 cells, primary phase, `STUDY` record, design numbers),
+    `score_assessment_properties.py` (property phase, ungated `comparison.csv`),
+    `score_assessment_pilot.py` with its two committed CSVs, `tests/canonical/score_assessment/`
+    (regenerate with the red-cell reading in its docstring), and
+    `tests/unit/test_score_assessment_design.py` (42 tests on computed numbers).
+    `Study.assess_score` now goes through a private twin `_assess_score_with_fit` that also
+    returns the fit and data; a test pins the twin equal to the public call.
+  - **Pilot finding and fix.** The 800-draw pilot on stream `se_ratio_pilot` failed 4/800
+    single_crr_2k and 8/800 paired_crr_2k fits: near the slope where e' = expit'(centre)/2
+    (about 0.5) the log-ratio numerators are collinear to second order, a span direction is
+    only third-order thin and flips as beta crosses it, and the alternation cycles. Rejected
+    after measurement: a global 1e-4 span cut (broke six-cell exactness, 0.056 miss), a fixed
+    rank after round one, Anderson acceleration and FD-Newton (3 draws each still unsettled).
+    Adopted: after the full-span rounds fail, retry from the best round dropping the thinnest
+    1, 2, ... directions (`span_basis(rank=)`), accepting shift <= `_UNSOLVED` and out-of-span
+    <= `_REDUCED_SPAN_BOUND` = 1e-3. Fits that settle in the full span are unchanged. Rerun:
+    0/800 failures in both groups. Witness test T7a on replicate 198 (fails with the bound
+    set to -1).
+  - **paired_2k SE ratio.** The pilot's 1.059 paired ratio was noise: replicates 800-2399 on
+    the same stream read 1.000, all 2,400 read 1.019.
+  - **Sizing and budget.** `repeated_sizing.calibration_replicates` gives R_CAL = 7,600
+    (family pass 0.950; 0.62 at the plan's 4,000); power 0.904; R_POWER = R_BIAS = 1,000.
+    Measured single-thread seconds per fit 0.06-0.167; total about 1.9 CPU-h, about 0.5 h
+    wall on 4 cores, against the 8 CPU-h budget.
+  - **Smoke.** Two replicates per group through `generate_property_artifacts` (49 cells) and
+    through the driver (`--replicates 2 --output <scratch>`): artifacts and manifest written
+    outside the repo, expected gate failure at R=2; run cache deleted. Declared study not run.
+  - **Validation.** Targeted suites 714 passed, 7 skipped; `test_summary_contract -k
+    "conditional or targeting or score"` 289 passed; doctests, ruff, mypy (231 files) clean.
+  - **Still open.** Needs Eric's OK: register in `tests/studies/evidence/registry.py`, cell
+    descriptions in `tests/studies/evidence/descriptions.py`, an entry in
+    `_support_rows.EXEMPT_STUDIES` until the run lands. Also: design review (step 4), runner
+    brief (step 5), method-evidence page (step 8), comparator absence artifact; the log-ratio
+    risk-difference rows show standardized bias 0.13-0.20 at coverage 0.951-0.961 in the pilot.
