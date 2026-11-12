@@ -688,8 +688,11 @@ The full run also refreshes every group computed 543 commits ago. Cost does not 
    --groups assess_score_2k`, then `--summarize`. It runs the TMLE `assess_score` without
    `compare=` on the `assess` law at 2,400 replications, which `test_conditional_projection_design.py:234-243`
    requires of every GLM pilot row (`REPLICATES = 2_400`): about 2,400 × 0.35 s ≈ 0.25 CPU-hours.
-   Its three rows replace lines 32 to 34 of `tests/studies/conditional_projection_pilot.csv`,
-   which hold one-step ratios. The `score-assessment` pilot's `paired_2k` rows cannot stand in
+   `--summarize` writes only the groups found in the raw directory
+   (`tests/studies/conditional_projection_pilot.py:127-131, 184-185`), so it writes to a scratch
+   CSV, and its three rows are spliced over lines 32 to 34 of the committed
+   `tests/studies/conditional_projection_pilot.csv`, which hold one-step ratios; every other row
+   stays byte-identical (re-review N1). The `score-assessment` pilot's `paired_2k` rows cannot stand in
    for them: they come from a different fluctuation, along span $\{1,S,S_B\}$ instead of
    $\{1,S\}$.
 2. *Design test.* `tests/unit/test_conditional_projection_design.py` recomputes the arm-pooled
