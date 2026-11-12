@@ -16,7 +16,7 @@ def cp_ok(k, R, lo=0.92, hi=0.98):
     up = np.where(k < R, stats.beta.ppf(0.995, k + 1, R - k), 1.0)
     return (low >= lo) & (up <= hi)
 
-def family_pass(pilot_cov, pilot_R, R, draws=20000, seed=20261112, pooled=True):
+def family_pass(pilot_cov, pilot_R, R, draws=40000, seed=20261112, pooled=True):
     rng = np.random.default_rng(seed)
     y = np.asarray(pilot_cov, float); v = y * (1 - y) / np.asarray(pilot_R, float)
     if pooled and len(y) > 1:
