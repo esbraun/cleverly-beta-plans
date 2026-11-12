@@ -89,7 +89,7 @@ older references still resolve.
 | 47 | Fix-3 Wald intervals in small strata and sparse arms | queued; source read first | none | local research thread reads the small-sample correction |
 | 48 | Fix-4 X54 parts (d), (f), (g), owner `F28` | queued | none | plan |
 | 49 | Fix-5 heavy inverse weights (`X40-sdr-heavy-ratios`, `mtp-pricing-calibration`) | queued | none | plan (the SDR n = 2,000 thread has reported) |
-| 50 | Fix-6 DR-TMLE one-correct bias on the pooled construction | planning call made (`rows/Fix-6/plan.md` rev 1): pooled cells stay standing records, a new study measures the foldwise default | cloud thread "Fix DR-TMLE single-nuisance bias" | plan review |
+| 50 | Fix-6 DR-TMLE one-correct bias on the pooled construction | plan rev 2.1 reviewed (`rows/Fix-6/plan.md`): pooled cells stay standing records; four new records measure the foldwise default; support rows D12/D13 for the multi-arm and stratified defaults | cloud thread "Fix DR-TMLE single-nuisance bias" | implementation, then sizing pilot and design review |
 | 51 | Fix-7 study-design faults | waiting on each study's next regeneration; no standalone run | none | fold into the next regeneration of each study |
 | 52 | Fix-8 X76 parts (a) to (g), studies of shipped options | queued | none | plan |
 
