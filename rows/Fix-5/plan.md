@@ -1035,3 +1035,10 @@ of 3.3 is unchanged). The test is a statistic built the same way. Whichever of F
 Fix-5 PR lands second implements the composition and adds a unit test of the composed half-width
 on a bounded target and on a gaussian target. Study rows record both SEs, so bounded rows are
 recomputable without a refit after either order.
+
+## Decision (Eric, 2026-11-12 23:20Z)
+
+Open question Q6 is settled: `mtp-pricing-calibration` closes by the `variance="policy_weighted"`
+option once its gated five-node `price_down` cells read non-red under the SE-ratio clause; the default
+Wald rows stay published red as standing records. The roadmap owner text is rewritten to that
+criterion in the Fix-5 PR.
