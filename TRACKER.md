@@ -92,7 +92,6 @@ older references still resolve.
 | 50 | Fix-6 DR-TMLE one-correct bias on the pooled construction | queued; planning call first | none | decide whether the cells should measure the shipped default |
 | 51 | Fix-7 study-design faults | waiting on each study's next regeneration; no standalone run | none | fold into the next regeneration of each study |
 | 52 | Fix-8 X76 parts (a) to (g), studies of shipped options | queued | none | plan |
-| 53 | X97 paired risk comparison of two external CATE scores, `assess_score(compare=)` (from the causaltune review) | PR cleverly-tmle #627 open (head c552e4b); `score-assessment` registered; `conditional-projection` rerun passed and registered (44a4b6d); part C dropped by Eric 2026-11-11 23:48Z (`rows/X97/sources.md`) | cloud thread "Add paired risk comparison of CATE scores" | CI green, merge, close the row |
 
 ## Study queue
 
@@ -118,10 +117,5 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-11 01:40: Fixes first (Eric 01:04Z): fix tier ahead of the 2026-11-05 order; Fix-1 to Fix-8 (rows 45 to 52); X54 (d, f, g) and X76 moved up from tier 3.
 - 2026-11-11 12:36: X91 part F merged as cleverly-tmle #618 (main f22208d8).
 - 2026-11-11: plans repo reorganized (thread "Reorganize plans repo and roadmap"): `README.md` and `guide/` replace HANDOFF, AGENT-BRIEF, STEP-PROMPTS and PRIORITIES; finished rows moved to `archive/`.
-- 2026-11-11 23:2x: X97 reserved (cloud guuuq5, Eric chose option C of the causaltune review, doc https://claude.ai/artifact/NWyBgTudfHpXfwNeUzVAhU). Source read briefed for the local research thread; part C waits on it. Next free X98, F41.
-- 2026-11-11 23:5x: X97 part C dropped (Eric, after `rows/X97/sources.md`: no published theorem for CV selection with a CATE pseudo-outcome or EP loss). Part B plan rev 1 on branch claude/project-thread-guuuq5, in review.
-- 2026-11-12 00:3x: X97 plan rev 2.1 reviewed twice (Opus medium): implement.
-- 2026-11-12 03:5x: X97 score-assessment declared at cleverly-tmle 804cfea (design review + re-review: queue as is); run branch `claude/x97-score-assessment-run`; cloud runner brief `rows/X97/score-assessment-runner-brief.md` (~4.1 CPU-h).
-- 2026-11-12 05:1x: X97 implementation review 2 fixed (cleverly-tmle c449be6); conditional-projection full rerun queued as item 56 on run branch `claude/x97-conditional-projection-run`.
 - 2026-11-12 16:0x: X91 part D stall fix merged as cleverly-tmle #626 (main 621294cf): iterative TMLE and full-Jacobian fallbacks, `cell_separated`; declared `separable-effects` rerun at 31f57eb (99.28% of cross-fitted fits converge); three near-tol `newton_stalled` fits investigated and recorded (Eric). Plans `X91-D-stall-*.md` (#543, #545, #552, #553).
-- 2026-11-12 16:4x: X97 conditional-projection rerun passed (local, 44a4b6d: 3 of 3 primary, 64 of 64 property cells); queue item 56 done. PR cleverly-tmle #627 opened.
+- 2026-11-12 16:5x: X97 closed: cleverly-tmle #627 merged (main dde1dc4); row files archived at plans 0cf9781.
