@@ -190,3 +190,10 @@ tool accepts the primary `failure_bound` its study record now declares (0.01, ab
 baseline manifest); the tool accepts that key only at the declared value (code 49436eab). It
 bounds tolerated primary failures and changes no fit or row. Every other configuration key
 equals the baseline's.
+
+Note (01:25Z, 11-12): the multi-arm-mar-drtmle complete rerun (band-wave2/complete-multi-arm-mar-drtmle,
+af1ebeb8, run on the local machine with the R comparator) exited 0 and passes `validate_complete`.
+Its driver reported one non-band published failure (`interval_calibration`,
+`ate__correctly_specified`), which the local runner saw in its log tail; it is not a band cell and
+enters the decision only as a listed `complete_rerun_changes` entry, if it changed. The
+longitudinal-repeated-sdr targeted run replayed within 1.1e-16.
