@@ -93,7 +93,7 @@ older references still resolve.
 | 50 | Fix-6 DR-TMLE one-correct bias on the pooled construction | queued; planning call first | none | decide whether the cells should measure the shipped default |
 | 51 | Fix-7 study-design faults | waiting on each study's next regeneration; no standalone run | none | fold into the next regeneration of each study |
 | 52 | Fix-8 X76 parts (a) to (g), studies of shipped options | queued | none | plan |
-| 53 | X97 paired risk comparison of two external CATE scores, `assess_score(compare=)` (from the causaltune review) | plan rev 1 in review (`rows/X97/plan.md`); part C (CV learner selection) dropped by Eric 2026-11-11 23:48Z after the source read (`rows/X97/sources.md`) | cloud thread "Evaluate causaltune metrics for adoption" | remediate the plan review, then implement |
+| 53 | X97 paired risk comparison of two external CATE scores, `assess_score(compare=)` (from the causaltune review) | plan rev 2.1 reviewed: implement (`rows/X97/plan.md`, `plan-review-2.md`); part C (CV learner selection) dropped by Eric 2026-11-11 23:48Z after the source read (`rows/X97/sources.md`) | cloud thread "Evaluate causaltune metrics for adoption" | implement on cleverly-tmle; studies: `score-assessment` (cloud, ~8 CPU-h) and the full `conditional-projection` rerun (local queue, ~60 CPU-h, behind fix studies) |
 
 ## Study queue
 
@@ -122,3 +122,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-11: plans repo reorganized (thread "Reorganize plans repo and roadmap"): `README.md` and `guide/` replace HANDOFF, AGENT-BRIEF, STEP-PROMPTS and PRIORITIES; finished rows moved to `archive/`.
 - 2026-11-11 23:2x: X97 reserved (cloud guuuq5, Eric chose option C of the causaltune review, doc https://claude.ai/artifact/NWyBgTudfHpXfwNeUzVAhU). Source read briefed for the local research thread; part C waits on it. Next free X98, F41.
 - 2026-11-11 23:5x: X97 part C dropped (Eric, after `rows/X97/sources.md`: no published theorem for CV selection with a CATE pseudo-outcome or EP loss). Part B plan rev 1 on branch claude/project-thread-guuuq5, in review.
+- 2026-11-12 00:3x: X97 plan rev 2.1 reviewed twice (Opus medium): implement.
