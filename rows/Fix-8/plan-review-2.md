@@ -113,3 +113,68 @@ No plans file records that reservation. Keep the "confirm with that thread" word
 - The Part G gates.
 - Budgets (35 CPU-h).
 - Row ids.
+
+## Rev 2.1 review (plans commit c83811b)
+
+**Verdict: implement.** Blockers 0, majors 0, minors 2. Fold the two minors into the design tests
+before declaration; no further review is needed for them.
+
+### Resolution of the rev 2 findings
+
+| # | finding | resolved? | evidence |
+| --- | --- | --- | --- |
+| 1 | Part F EY cell at about 0.93 | yes | See "The Part F law change" below. The L4 pre-read on 2,100 draws (`rev2-results.txt`, `l4_preread.py`): widened coverage 0.949 and 0.954, SE ratio 0.978 and 1.002, so no change is needed there |
+| 2 | LC3 greedy bias unstated | yes | The limit text is on both `C12.greedy` and `C01.greedy` (3.4), with a C-TMLE evidence-page row. The diagnosis reproduces the bias with plain TMLE on the selected propensity sets (`late_confounder_diagnosis.py`), so no code cause |
+| 3 | "no such law exists" | yes | Reworded to the laws tried, and flexible node-1 learners are named as untried |
+| 4 | b at its point estimate | yes | The design test takes b's 99% lower limit. Checked: at p = 0.684 the limit is 0.62 SD at b = 1.0 |
+| 5 | G52-G54 note | yes | Dropped |
+
+### The Part F law change
+
+This is a legitimate change before declaration, not gaming. The diagnosis isolates the option.
+On the same 2,200 draws the full-history fit, which uses no `markov_order`, reads the same EY
+coverage (0.919) and SE ratio (0.93) as the order-1 fit. Both reach 0.953 at n = 8,000. So the
+shortfall belongs to LTMLE's heavy-tailed cumulative ratio at n = 2,000, not to the windowing.
+The cell is meant to measure the windowing.
+
+The new law LF1b keeps both checks meaningful:
+
+- The mechanism A_t = expit(-1.0 + 0.4 W - 0.5 L_t + 2.0 A_{t-1} + 1.5 L_{t-1}) still reads only
+  the order-1 window (A_{t-2}, A_{t-1}, L_{t-1}, L_t). The outcome side is unchanged, so history
+  beyond order 1 is truly irrelevant, and the truths, which do not depend on the mechanism, are
+  unchanged.
+- At order 0 the mechanism misses L_{t-1} (coefficient 1.5) and Q misses L_3, so the control
+  still fails: ATE standardized bias 1.36 on 1,000 draws.
+- Windowing changes the fit: the full-history fit is a separate reported cell with its own
+  readings.
+
+Spot-check on 600 fresh draws (`r21_markov.py 300 {70000,80000} LF1b 2000 1`):
+
+```text
+ate R 600 cov 0.9567 se_ratio 0.994 std_bias -0.001 skew -0.057 lower_tail 0.023
+ey_ R 600 cov 0.9450 se_ratio 0.999 std_bias -0.022 skew -0.146 lower_tail 0.030
+```
+
+This agrees with the plan's 2,100-draw reading (0.956 and 0.948).
+
+### Findings
+
+**1. Minor: the 5.0 pre-read rule needs the guard the Part F diagnosis actually used.** As
+written, "a finite-sample effect of the law changes the law" lets a cell be re-lawed until it
+passes. Remedy: allow a law change only when the option-free reference fit on the same pilot
+draws reads the same shortfall (as the full-history fit did here), or when a larger-n pilot
+clears it. On the method-evidence page, record the discarded law, its reading and the reason.
+For Part F that means writing on the page that on the rev 2 law both the windowed and the
+full-history fit cover 0.919 at n = 2,000. That is a finite-sample property of LTMLE weights
+which readers should see.
+
+**2. Minor: the "limit bias 0.10-0.13 SD with the correct propensity" (2.3, 5.5) is not a limit
+yet, but settling it can wait for the design test.** The figure comes from two single fits at
+n = 400,000 (`late_confounder_diagnosis.py limit 400000 {5,6}`). One such draw has an SD of
+sqrt(2,000 / 400,000) = 0.071 in n = 2,000 SD units, so the pair says 0.11 +/- 0.05. That is
+consistent with a small truncation effect from the default `g_bounds` or with noise. It does not
+change the plan: at a true 0.15 SD the `ordered_whole_path` positive still passes with
+probability 0.92, and the greedy limit (0.78-1.07 SD) is far outside this noise. Remedy, before
+declaration: the design test computes the correct-propensity limit by a weighted quadrature fit
+or about 20 replicated large-n draws. It declares `g_bounds` explicitly on LC3, and raises R by
+the 5.0 rule if that positive's limit exceeds 0.12 SD.

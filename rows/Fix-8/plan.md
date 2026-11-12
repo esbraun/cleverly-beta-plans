@@ -1,6 +1,6 @@
 # Fix-8 plan: registered studies of the shipped targeting and fitting options (X76)
 
-Rev 2.1, 2026-11-12. Row: Fix-8 (TRACKER row 52), roadmap item X76
+Rev 2.1, 2026-11-12 (review 2.1 minors folded into 5.0). Row: Fix-8 (TRACKER row 52), roadmap item X76
 (`docs/roadmap.md:1496-1516` at cleverly-tmle `1136744`). Every `file:line` below is at `1136744`
 unless it says otherwise. Pilot scripts are in `rows/Fix-8/pilots/`; the rev 2 readings are in
 `rows/Fix-8/pilots/rev2-results.txt` (its last section holds the rev 2.1 readings). The review of
@@ -641,8 +641,14 @@ control at the declared learners, and the pilot readings that fix declared param
   coverage and SE ratio on at least 2,000 pilot draws at the declared n and learners. A cell that
   reads coverage below 0.937 (where the band gate passes with probability below about one half at
   the declared R) is diagnosed first: a defect in the option's path is fixed; a finite-sample
-  effect of the law (weights, skew) changes the law, with the reason recorded. Raising R is not a
-  remedy, and a cell is never declared knowing it will read red.
+  effect of the law (weights, skew) changes the law only when the option-free fit on the same
+  draws shows the same shortfall, or a larger-n pilot clears it (review 2.1 minor 1). The
+  discarded law and its reading are recorded in the declaration and on the method-evidence page.
+  Raising R is not a remedy, and a cell is never declared knowing it will read red.
+- Part C late-confounder whole-path bias (review 2.1 minor 2): the 0.10-0.13 SD figure comes from
+  two single fits at n = 400,000 and is not a limit. Before declaration the design test computes
+  the limit properly, sets `g_bounds` explicitly on the late-confounder law, and raises R if the
+  bias exceeds 0.12 SD.
 - Rule cells: every cell under a declared rule records the share of fits that met the rule within
   `max_iter` and the residual distribution, as reported rows.
 - Seeds: each study its own `SEED` and named `stream_seed` per cell. Laws borrowed from a sibling
