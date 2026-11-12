@@ -267,3 +267,55 @@ scoped to what H3 tests. No new cell is required: rule (b) leaves those targets 
 ### B-4. NIT
 
 The upper leg of the composition falsifier cannot fire (A-5).
+
+## Rev 4 confirmation
+
+**Verdict: implement.** Every plan-review-3 finding is resolved. Rev 4 introduces two new minors and
+no blocker or major. Fix them in PR 1 or PR 2 when cheap. Neither needs a fifth plan revision.
+
+Reviewed: plan rev 4 (plans `024051d`), `tdensity.out`, `rev4_sizing.out`. I ran no estimator on any
+held-out law. Check script: `rows/Fix-3/exploratory/review3/rev4_checks.py`, run as
+`.venv/bin/python rev4_checks.py`.
+
+| finding | resolved | evidence |
+| --- | --- | --- |
+| A-1 | yes | The 2.4 table now carries `corr(se^2, err^2)`, the DR-TMLE rows and lognormal 1.2. The correlation claim is withdrawn. Binary DR-TMLE is a stated exception: on its range-logit scale the t adds nothing (0.929 against 0.927 and 0.930, `scale_compare.out`) |
+| A-2 | yes | `effective_df` applies the t only when `outcome_family == "gaussian"`. 3.1 gives a decision for every call site my review-3 grep listed. T25 tests both lists and scans for undecided sites. T2d covers the family-less contrast |
+| A-3 | yes | Neutral continuous studies store `B`, `c` and the refit df sample. The fast tier asserts distance from the margin. Per-row values are kept only where they exist |
+| A-4 | yes | `c = 1.5` against measured density ratios at most 1.18, and at most 1.28 for the mass just beyond 1.96 (`tdensity.out`), or the refits' own ratio if larger |
+| A-5, B-4 | yes | Docstring corrected; composition falsifier reads the lower leg only |
+| B-1 | yes | Empty cell counted as a failed fit: a miss in the lower leg, absent from the upper leg, both H2 cells sized at 0.0016. The harness already counts a lost positive arm at `covered = 0` (`method-benchmarking.md:173`) |
+| B-2 | yes | Rejection now for scope. A reported leverage red is diagnosed and routed through the coordinator |
+| B-3 | yes | Binary-coefficient claim scoped to a correct logit working model with discrete covariates under `fit_msm` |
+
+**Family pass probability.** `rev4_checks.py` printed:
+
+```text
+paired gain boundary_mean exact power (multinomial at rev 1 discordance rates): 0.9896
+H2 cell at w=.0016: 0.99524 ; 14 cells 0.9686 ; family with gain .987: 0.9523 ; with exact gain: 0.9548
+```
+
+The plan's 0.952 reproduces. It sits close to the guide's 0.95, so I replaced the bootstrap gain power
+(0.987, Monte Carlo SE about 0.002) with the exact multinomial power, 0.9896, at the same discordance
+rates. The family is then 0.955, so the 0.95 rule holds with margin. The product treats the two H2 cells
+as independent although they share the empty-cell fits. That makes the product conservative. No finding.
+
+### R4-1. MINOR: what `outcome_family` custom targets get at `tmle.py:6033` is not stated
+
+Evidence. 3.1 sets `outcome_family` "at the bounds site (`:6033`)". That site loops over every target
+`targets_for` returns, custom targets included, and stamps each built estimate. 3.1 also says custom
+targets (`targets/base.py:680, 716`) stay `None`. If the stamp at `:6033` applies to every target, a
+custom target on a continuous outcome becomes `"gaussian"` and takes the t, against the stated decision.
+T25's source scan checks call sites, not this loop.
+
+Remediation. Set the family at `:6033` only for built-in targets (those declaring `bounded`, or a stated
+list). Add a T25 case: a custom target fitted through `TMLE` on a gaussian fixture has `effective_df is
+None`.
+
+### R4-2. NIT: the noise-ratio sentence omits the continuous identity MSM
+
+Evidence. 2.4 says the noise ratio is "2.6 to 48 on the continuous ones". The same table shows the
+continuous identity MSM coefficients at 1.06 and 1.16, where the t is harmless (0.944, 0.954).
+
+Remediation. Say "2.6 to 48 on the continuous point-TMLE laws; about 1 on the identity MSM, where the t
+moves coverage by at most 0.005".
