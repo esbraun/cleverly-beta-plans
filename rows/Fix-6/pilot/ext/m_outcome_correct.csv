@@ -1,0 +1,2 @@
+group,n,estimand,replicates,standardized_bias,se_ratio,coverage,seconds_per_fit,seconds_per_fit_max,source
+m_outcome_correct,1000,outcome_correct,800,0.0735,0.9673,0.9363,0.7905025416212652,5.51711023200005,"Fix-6 sizing pilot, m_outcome_correct"
