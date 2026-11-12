@@ -1,9 +1,0 @@
-[none] numpy==2.2.6 
-[pandas] numpy==2.4.6 
-[polars] numpy==2.4.6 
-[plot] numpy==2.4.6 
-[all] numpy==2.4.6 
-[dev] numpy==2.4.6 
-[docs] numpy==2.4.6 
-[hapc] hapc==2.7.1 ; python_full_version < '3.13' numpy==2.2.6 
-[hapc-test] hapc==2.7.1 ; python_full_version < '3.13' numpy==2.2.6 

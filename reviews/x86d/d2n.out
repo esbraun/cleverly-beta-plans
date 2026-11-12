@@ -1,4 +1,0 @@
-time 35.723280906677246 declared 0.01632942200718049 mean 0.016403866357173606
-BandReading(name='bias', estimate=0.12221661944342933, lower=0.02421842021642662, upper=0.22021481867043205, band=(-0.2, 0.2), inside=False)
-BandReading(name='se_ratio', estimate=1.0144388164792497, lower=0.9389096828733166, upper=1.096043774125899, band=(0.85, 1.15), inside=True)
-BandReading(name='coverage', estimate=0.96, lower=0.9358539890609492, upper=0.9769666042594511, band=(0.88, 0.99), inside=True)

@@ -1,5 +1,4 @@
 # Scratch, caches, backups, run artifacts and downloaded sources stay local.
-# Files already tracked under _x39/ (the open X39 row) stay tracked.
 _*/
 __pycache__/
 *.pyc

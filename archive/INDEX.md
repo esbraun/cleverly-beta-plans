@@ -1,0 +1,88 @@
+# Archive index
+
+Finished rows, newest first. A row's plan, reviews, progress notes, briefs and probes left the
+tree when it closed; read them with `git show <commit>:<path>` at the commit in the last column
+(`git ls-tree -r --name-only <commit> | grep -i <id>` lists them). The old TRACKER rows, study
+queue items and log lines are in [tracker-history.md](tracker-history.md).
+
+`tools/plans.py close-row <ID>` adds a line at the top. Dates are the day the row's last
+cleverly-tmle PR merged (UTC).
+
+| completed | row | title | cleverly-tmle PRs | files at |
+| --- | --- | --- | --- | --- |
+| 2026-11-12 | X97 | paired risk comparison of two external CATE scores, `assess_score(compare=)` (from the causaltune review) | #627 | 0cf9781 |
+| 2026-11-11 | Fix-1 | Codex leftovers: CDR-008 support record on transformed repeated contrasts; Q2 wording | #611 | 329f5d8 |
+| 2026-11-11 | X4-finite-sample | SDR `both_correct__n_2000` cell of `longitudinal-sdr` (fix with the SDR correction; n = 2,000 row stays red under `X39-below-tail-size`) | #617 | 329f5d8 |
+| 2026-11-11 | RELEASE-0.2.3 | release 0.2.3 (adaptive TMLE and the Codex fixes) | #616 | 329f5d8 |
+| 2026-11-11 | X93 | smooth dose-response curve for a continuous treatment, with the npcausal `ctseff` comparator (S2) | #587, #608 | 329f5d8 |
+| 2026-11-11 | Codex review | external review fix groups A to D | #607, #610 and others (see `external-review/codex-deep-review-triage.md`) | kept in `external-review/` |
+| 2026-11-11 | DOCS-X90-X91 | user-guide pages and tutorials for X90 and X91 (T1, T2) | #589, #593, #606 | 329f5d8 |
+| 2026-11-10 | X90 | adaptive TMLE for a trial augmented with external data | #604 | 329f5d8 |
+| 2026-11-10 | X96 | trim and differentiate the example notebooks | #590 | 329f5d8 |
+| 2026-11-08 | X92 | plots and visualizations (`cleverly.plotting`), its examples and targeting curves | #563, #564, #566 to #568, #570, #572, #575 to #579 | 329f5d8 |
+| 2026-11-07 | P1 | EP learner: CATE contract, EP learner, EP curve as the declared rule learner | #556, #558 and the PR-b and PR-c PRs | 329f5d8 |
+| 2026-11-05 | X59 | long-horizon comparator parity for `LTMLE` and `SDR` | see the roadmap at `9de2da30` | 329f5d8 |
+| 2026-11-04 | X11 wave 2 | learned-policy follow-ups, waves 1 and 2 (remaining parts stay roadmap item X11) | #546 to #549, #551, #553, #555 | 329f5d8 |
+| 2026-11-01 | X14 comparators | R survtmle and tmle3 comparator registration | #541 | 329f5d8 |
+| 2026-11-01 | X32a comparator | R ltmle comparator registration for `longitudinal-repeated-outcome` | #538 | 329f5d8 |
+| 2026-11-01 | X33 | fitting options d, e, i, j and the survival-node-bounds study | #380, #540 | 669391b9e6 |
+| 2026-11-01 | X31 | continuous vector components at a node | #335, #346, #536 | 669391b9e6 |
+| 2026-11-01 | X32 | repeated-outcome curves (X32a, LTMLE) | #305, #538 | 669391b9e6 |
+| 2026-10-30 | X69 | documentation review for new and changed methods | #518 to #528 | 329f5d8 |
+| 2026-10-30 | X68 | worked examples for the shipped methods | #499, #502, #505, #507, #509, #511, #512, #515, #516 | 329f5d8 |
+| 2026-10-25 | X89 | readable result summaries (`cleverly._summary`) | #474, #477, #478, #480 to #486, #503, #508, #514 | 329f5d8 |
+| 2026-10-25 | X83 | DR-TMLE reduced-regression fold leak: foldwise reduced regressions by default | #492, #495 | 329f5d8 |
+| 2026-10-25 | X82 | refutation and sensitivity checks for every estimator, parts A, C to J, SL, SP, SG, H (remaining parts stay roadmap item X82) | #434, #468 and the part PRs | 329f5d8 |
+| 2026-10-24 | X88 | plain-language rewrite of the ten example notebooks | #455 to #470 | 329f5d8 |
+| 2026-10-24 | X39 | longitudinal evidence over three to five decisions | #358, #475 | 329f5d8 |
+| 2026-10-23 | X86 | tutorial notebooks show the X82 checks | #457, #469 | 669391b9e6 |
+| 2026-10-22 | X84 | fold-leak audit of the other cross-fitted estimators (no leak found; no code change) | none | 669391b9e6 |
+| 2026-10-22 | X21 | adaptive-propensity IPTW (with X34 folded in) | #395 | 669391b9e6 |
+| 2026-10-22 | X79 | a `repeat_stability` control that can fail on its own | #387 | 669391b9e6 |
+| 2026-10-21 | X32b | repeated-outcome curves for SDR and IPSI | #306, #354, #370, #382 | 669391b9e6 |
+| 2026-10-21 | X30 | C-TMLE0 (`ctmleGlmnet` type 3) | #312, #378 | 669391b9e6 |
+| 2026-10-21 | X16 | C-TMLE candidate sequences | #308, #376 | 669391b9e6 |
+| 2026-10-21 | X40 | continuous-policy validation | #359, #377 | 669391b9e6 |
+| 2026-10-19 | X46 | repeated cross-fitting for longitudinal fits | #372, #374 | 669391b9e6 |
+| 2026-10-17 | X26 | plug-in omitted-variable limits with a declared parametric mechanism | #368 | 669391b9e6 |
+| 2026-10-16 | X43 | categorical incremental policies | #367 | 669391b9e6 |
+| 2026-10-16 | X58 | per-arm outcome-adaptive C-TMLE intervals with a parametric outcome | #314, #357, #364 | 669391b9e6 |
+| 2026-10-16 | X44 | structural dynamic treatment effects (DynamicDML assessment) | #363 | 669391b9e6 |
+| 2026-10-16 | X22 | targeting and fitting options (a to c, f to h) | #353, #361 | 669391b9e6 |
+| 2026-10-16 | X45 | parametric forward-simulation g-formula | #352 | 669391b9e6 |
+| 2026-10-16 | RM42b | support label, support rows, the refusal shift | #344, #347, #350 | 669391b9e6 |
+| 2026-10-16 | X19 | incremental interventions over time | #342, #345 | 669391b9e6 |
+| 2026-10-16 | 25a | owner `survival-ltmle-h3-finite-sample` (not a defect) | none | 669391b9e6 |
+| 2026-10-15 | X42 | applied tutorials: sequential offers and sequential pricing | #315 and the pricing PR | 669391b9e6 |
+| 2026-10-15 | RM47 | omitted-variable benchmark hand-off | #337 | 669391b9e6 |
+| 2026-10-15 | RM46 | DR-TMLE known-mechanism support report | #322 | 669391b9e6 |
+| 2026-10-15 | RM45 | three library defects found by X42a | #318 | 669391b9e6 |
+| 2026-10-15 | RM44 | truncation curve and the declared-mechanism bound refusal | #311 | 669391b9e6 |
+| 2026-10-15 | X41 | sequential g-computation and IPW baselines | #309 | 669391b9e6 |
+| 2026-10-15 | RM42a | refusal reason codes and the comparator-backed label | #303 | 669391b9e6 |
+| 2026-10-15 | RM39 | R-runner resilience | #272, #277, #281, #285, #304 | 669391b9e6 |
+| 2026-10-15 | X14 | hazard-based and monotone survival | #310 | 669391b9e6 |
+| 2026-10-14 | X29 | OAT C-TMLE strata and missing outcomes | #283, #294 | 669391b9e6 |
+| 2026-10-14 | X4 | sequential doubly robust longitudinal | #284, #286, #292, #293 | 669391b9e6 |
+| 2026-10-14 | RM43 | review of the inherited hard stops | #298 | 669391b9e6 |
+| 2026-10-14 | X38 | long-panel adapter and policy history | #297 | 669391b9e6 |
+| 2026-10-14 | B0 roadmap update | beta milestones and acceptance routes | #296 | 669391b9e6 |
+| 2026-10-14 | RM41 | DR-TMLE bias with a boosted g and a wrong Q (a method property) | #291 | 669391b9e6 |
+| 2026-10-14 | RM40 | DR-TMLE inference claim correction | #278, #282 | 669391b9e6 |
+| 2026-10-12 | 8c | linear-remainder screen of the planned rows | none | 669391b9e6 |
+| 2026-10-11 | X17 | OAT C-TMLE per-arm intervals (points only) | #279, #280 | 669391b9e6 |
+| 2026-10-08 | X15 | known treatment mechanism | #276 | 669391b9e6 |
+| 2026-10-08 | X13 | point-treatment survival | #270, #271, #274 | 669391b9e6 |
+| 2026-10-08 | X12 | modified treatment policies beyond the additive shift | #269, #275 | 669391b9e6 |
+| 2026-10-07 | F1 | stochastic categorical longitudinal policies | #268 | 669391b9e6 |
+| 2026-10-04 | X27 | cross-fitted longitudinal MSM | #266 | 669391b9e6 |
+| 2026-10-04 | X25 | cross-fitted clustered longitudinal TMLE | #265 | 669391b9e6 |
+| 2026-10-04 | X24 | clustered intervals with unequal sizes and few clusters | #264 | 669391b9e6 |
+| 2026-10-04 | X8 | stratified incremental and MSM targeting | #263 | 669391b9e6 |
+| 2026-10-03 | F20 | missing-outcome PAR and PAF | #262 | 669391b9e6 |
+| 2026-10-03 | X23 | DR-TMLE with a missing outcome and a missing treatment | #261 | 669391b9e6 |
+| 2026-10-03 | F4 | multi-arm missing-outcome DR-TMLE | #260 | 669391b9e6 |
+| 2026-10-03 | X18 | natural-extension reviews | #259 | 669391b9e6 |
+| 2026-10-03 | X20 | contrast and test conveniences | #258 | 669391b9e6 |
+| 2026-10-03 | RM36 | inference outputs without a registered study | #257 | 669391b9e6 |
+| 2026-10-02 | RM37 | refusal texts | #256 | 669391b9e6 |

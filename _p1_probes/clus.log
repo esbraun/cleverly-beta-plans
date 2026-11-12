@@ -1,3 +1,0 @@
-m=5 s=0.5: iid/cluster SE ratio per coefficient=[0.91  0.913 0.998]; W1 slope: P(iid-SE control's 99% interval lies below 0.93, R=2400)=0.100
-m=5 s=1.0: iid/cluster SE ratio per coefficient=[0.776 0.78  1.002]; W1 slope: P(iid-SE control's 99% interval lies below 0.93, R=2400)=1.000
-m=10 s=0.5: iid/cluster SE ratio per coefficient=[0.824 0.828 1.   ]; W1 slope: P(iid-SE control's 99% interval lies below 0.93, R=2400)=1.000

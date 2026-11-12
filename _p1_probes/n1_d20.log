@@ -1,5 +1,0 @@
-d20 limited n=1000 k=3: ep_main_terms mean=0.505 sd=0.241  t_main_terms mean=-0.559 sd=0.235  ep_spline mean=0.384 sd=0.264  t_spline mean=0.091 sd=0.243
-d20 limited n=4000 k=5: ep_main_terms mean=0.433 sd=0.147  t_main_terms mean=-0.330 sd=0.210  ep_spline mean=0.094 sd=0.103  t_spline mean=-0.229 sd=0.155
-pass probabilities at R=200 per cell (normal approximation, one-sided 99%); oracle gate margin log 1.5, rescue gate margin log 3, growth margin log 1.25:
-  limited learner=main_terms: EP P(upper < log 1.5)=0.000 P(upper < log 3)=1.000 P(growth gate)=1.000 | T-learner P(fails log 1.5 gate)=0.000 P(fails log 3 gate)=0.000
-  limited learner=spline: EP P(upper < log 1.5)=1.000 P(upper < log 3)=1.000 P(growth gate)=1.000 | T-learner P(fails log 1.5 gate)=0.000 P(fails log 3 gate)=0.000

@@ -1,0 +1,533 @@
+# Step prompts
+
+Templates for the subagent prompts each step of a row uses. Fill every `{BRACE}` slot.
+`{PREAMBLE}` and `{SEVERITY}` stand for the two shared blocks in section 0. Delete a slot
+line that does not apply instead of leaving it empty.
+
+Authority: Eric's project instructions win over this file, then the other `guide/` files.
+These templates restate those rules for the step; they add none. The
+rationale for each template, and the prompts they replace, are on the comparison page
+linked from the plans PR that added this file.
+
+Sources: Anthropic's [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices),
+[multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system),
+[context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) and
+[Claude Code best practices](https://code.claude.com/docs/en/best-practices), read 2026-10-14.
+
+## Model and effort per step
+
+Eric's project instructions name the model and effort for each kind of step (planning,
+implementation, reviews, study runs, exploration, rote work, and the Fable exception). Set
+`model` and `effort` on every Agent call from there; this file does not repeat them.
+
+## How to write the slots
+
+- Give paths, commits and file:line anchors, not descriptions of where to look.
+- `{ACCEPTED}` lists decisions and earlier findings that are settled, so the agent does not reopen them.
+- `{ROW_CHECKS}` holds the row's own pointed questions. Keep them concrete: name the claim and how to test it.
+- Keep the reason when you add a rule. A rule with its reason generalizes; a bare rule is read literally.
+- Write plain sentences. Do not add capitals or extra emphasis; current models follow normal wording.
+
+## 0. Shared preamble
+
+When: Prepended to every subagent prompt below, with the braces filled in.
+
+`{PREAMBLE}`:
+
+```text
+<environment>
+Repo: /home/user/cleverly-tmle, branch {BRANCH}. It holds `cleverly`, a TMLE library.
+Venv: .venv/bin/python. Plans repo (private): /home/user/cleverly-beta-plans.
+Read the repo's CLAUDE.md and the plans repo's README.md first, then the guide/ file this step
+names. They hold the working rules; this prompt adds only the step.
+Machine: 4 vCPU and 16 GB RAM. A foreground command stops at 10 minutes, so run anything longer in
+the background with its output redirected to a file, then check its exit status. Do not pipe a run
+into tail or head: the pipe reports tail's exit status and hides a traceback.
+{EXTRA_LIMITS}
+Scratch files go under {SCRATCH}. Delete them at the end unless your report cites them.
+</environment>
+
+<boundaries>
+You report only to the session that started you, so do not call mcp__hearthbot__ tools: the
+parent thread is the single voice the user reads.
+Plan, review and progress files stay in the plans repo. Never add them to a cleverly-tmle commit,
+because that repo is public and the plans are private.
+If the permission check denies a command, stop and report it. Do not retry a variant.
+</boundaries>
+```
+
+`{SEVERITY}`:
+
+```text
+<severity>
+- blocker: the result is wrong, a claim is unsupported, or a gate can pass for the wrong reason.
+  It must be fixed before the next step.
+- major: a gap in correctness, evidence or the row's acceptance that does not invalidate the
+  result. It is fixed in this row.
+- minor: real but low impact. Fixed when cheap.
+- nit: wording or style. Optional.
+Report a finding only when it affects correctness, the evidence or the row's acceptance. A
+reviewer asked for gaps tends to find some even in sound work, so say "no finding" for a check
+that passes instead of filling it. Blockers and majors are fixed in the row, never deferred to a
+new roadmap item to save study time (Eric's best-option rule).
+</severity>
+```
+
+## 1. Planning
+
+When: A row is claimed and has no plan, or needs a replan.
+
+```text
+{PREAMBLE}
+
+<inputs>
+- Roadmap: docs/roadmap.md, the {ROW} details section, "Eligibility" and "Definition of done".
+- Rules: docs/development/contributing.md, testing-strategy.md, method-benchmarking.md and
+  docs/architecture-invariants.md. In the plans repo: guide/science.md ("Natural extensions",
+  "The linear-remainder check") and guide/studies.md ("Sizing").
+- Related material: {RELATED}  (for example sibling plans, or a sources file).
+- Decisions already made, not to reopen: {DECISIONS}
+</inputs>
+
+<task>
+Write the plan for roadmap row {ROW} ({ROW_TITLE}) and save it as
+/home/user/cleverly-beta-plans/rows/{ROW}/plan.md, rev 1. A reviewer and then an implementer read it
+with no other context, so it must stand alone.
+</task>
+
+<approach>
+Read the code you will change before you design against it, and cite it as file:line at {BASE_SHA}.
+Cite sources from the published (DOI) version at a locator you read. If you cannot read a source,
+say so instead of citing it.
+Where the design forks, choose the option that is best on theoretical and statistical merits, and
+give the reason. Study cost and rerun time never justify a weaker option or a new roadmap row.
+An extension built only from standard steps qualifies. One that needs a new limit theorem, or that
+a source records as open, is refused explicitly, with the refusal text in the plan.
+</approach>
+
+<plan_sections>
+0. Sources read: source, locator, what it gives.
+1. Scope: what ships, what is refused and with which text, what is out of scope.
+2. Theory: estimand, identification, influence curve, remainder. Say whether the remainder has the
+   linear-remainder form. If it does, name the cases where intervals ship (H1, H2 or a known
+   mechanism) and the withholding status elsewhere.
+3. Code: files and interfaces, with file:line anchors.
+4. Tests: exact-law witnesses. For each sign, mask, guard or counterfactual block that can vanish
+   at the truth, a nonzero witness or a mutation control that fails when it is wrong.
+5. Studies: per study, the law; each control and the failure it targets; the ladder and per-fit
+   cell sizes; replications with computed pass probability (at least 0.90 for calibration cells)
+   and control power; the comparator and its pinned version; the declared red-cell reading; the
+   CPU-hour budget.
+6. Docs: every page that changes, and the roadmap edit (a delivered row leaves docs/roadmap.md).
+7. Order of work and dependencies on other rows.
+8. Open questions, each with your recommended answer.
+</plan_sections>
+
+<output>
+Return at most 25 lines: scope in two sentences, the linear-remainder verdict, studies with
+budgets, and open questions with your recommendations.
+</output>
+```
+
+## 2. Plan review
+
+When: A plan revision is ready for review.
+
+```text
+{PREAMBLE}
+
+<context>
+Plan: /home/user/cleverly-beta-plans/rows/{ROW}/plan.md, rev {REV}. Code at {SHA}.
+Accepted already. Do not re-raise these unless you find one wrong, and then say what is new:
+{ACCEPTED}
+</context>
+
+<task>
+Review the plan as an adversarial statistician and code reviewer. Your verdict decides whether
+implementation starts, so look for what would make the code wrong, a study uninformative or a
+claim unsupported. Do not edit repository files. Write the review to
+/home/user/cleverly-beta-plans/rows/{ROW}/plan-review{REV_SUFFIX}.md.
+</task>
+
+<checks>
+1. Code claims: open every file:line the plan cites and check it. Never judge code you have not
+   opened.
+2. Theory: estimand, identification, influence curve and remainder are right. The linear-remainder
+   verdict passes the test in guide/linear-remainder-audit.md. Intervals ship only where the cited
+   theory holds.
+3. Sources: each locator says what the plan says. Preprint and published numbering differ.
+4. Scope: each extension is built from standard steps. Unsupported but well-posed compositions are
+   refused explicitly. No choice trades statistical quality for study time.
+5. Tests: every component that can vanish at the truth has a nonzero witness or a mutation control
+   that can fail.
+6. Studies: each control can show its failure and is powered; pass probabilities and cell sizes
+   are computed, not copied from a sibling; the red-cell reading is declared before the run.
+7. Docs: the page list is complete. Grep docs/ and tests/ for references to the row.
+8. Open questions: answer each.
+{ROW_CHECKS}
+You may run small checks to settle a claim: under 5 minutes, at most 2 processes, scratch only.
+Give the command and its output for every number you report.
+</checks>
+
+{SEVERITY}
+
+<output>
+In the file: a verdict line first (implement / amend then implement / replan), counts per
+severity, a table of verified plan claims (claim, verdict), then numbered findings. Each finding
+has a severity, evidence (file:line, or a command and its result) and a concrete remediation.
+Return at most 25 lines: the verdict, the counts, and each blocker and major finding in one line.
+</output>
+```
+
+## 3. Plan remediation
+
+When: A plan review is in.
+
+```text
+{PREAMBLE}
+
+<task>
+Revise /home/user/cleverly-beta-plans/rows/{ROW}/plan.md to rev {NEXT_REV} so that it resolves every
+finding in {REVIEW_FILE}. Git history keeps rev {REV}; do not copy it.
+</task>
+
+<approach>
+Adopt each finding, or reject it with a reason grounded in theory, code or a measurement. Study
+time is never a reason to reject one.
+When a finding changes the theory, a study law or the scope, re-read every section it touches,
+not only the paragraph it names.
+Open the plan with a "Rev {NEXT_REV}" section: each finding id, adopted or rejected, and the
+section that changed. Say which earlier sections it supersedes.
+</approach>
+
+<output>
+Return at most 15 lines: counts adopted and rejected, each rejection with its reason, and whether
+the plan needs another review. It does when the theory, a study law or the scope changed.
+</output>
+```
+
+## 4. Implementation
+
+When: The plan is final. One prompt per stage when the row is large.
+
+```text
+{PREAMBLE}
+
+<context>
+Plan: /home/user/cleverly-beta-plans/rows/{ROW}/plan.md, rev {REV} (final), and its review
+{REVIEW_FILE}. Progress log: rows/{ROW}/progress.md. Base: {SHA}.
+This prompt covers {STAGE}: {STAGE_SCOPE}
+Out of scope here: {OUT_OF_SCOPE}
+Existing code to follow as a pattern: {EXAMPLE_FILES}
+</context>
+
+<task>
+Implement {STAGE} as the plan specifies. Commit to {BRANCH} and push.
+End each commit message with these trailers: {TRAILERS}
+</task>
+
+<approach>
+- Read the code you change, and its tests, before you edit.
+- Build what the plan and correctness need, nothing more: no helpers for one-time use, no
+  migration code or aliases (CLAUDE.md "Compatibility").
+- Write the witnesses and mutation controls the plan names. Before you mutate source to prove a
+  witness, copy the file outside the repo with its sha256; restore it and check the hash after.
+- A test must check the behaviour for every valid input, not the cases at hand. If a test or a
+  plan step looks wrong, stop and report it instead of working around it.
+- Where the plan is silent or wrong, take the option best on theoretical and statistical merits.
+  Record the decision and its reason in rows/{ROW}/progress.md.
+- Do not run a registered study. It goes to a runner thread or the local queue after the design
+  review.
+</approach>
+
+<verify>
+Run each of these and record the command and its result: ruff format and ruff check over the tree;
+mypy; the tests you added or changed; the fast suite (pytest -q -n auto --dist loadgroup, in the
+background); when docs changed, python -m tests.prose (judge each finding in tests/prose-report.md)
+and nox -s docs. Fix root causes. Do not silence a check.
+</verify>
+
+<output>
+Append a dated entry to rows/{ROW}/progress.md. Return at most 25 lines under these headings:
+Commits; What it does; Validation (commands and results); Decisions to review; Still open.
+</output>
+```
+
+## 5. Implementation review
+
+When: A stage or the whole row is implemented.
+
+```text
+{PREAMBLE}
+
+<context>
+Diff: git diff {BASE}...{HEAD} on {BRANCH}. Ignore files that arrived by merging main.
+Plan: /home/user/cleverly-beta-plans/rows/{ROW}/plan.md, rev {REV}.
+Accepted already, not to re-raise unless wrong: {ACCEPTED}
+Known state, not to report: {KNOWN_STATE}  (for example: study not yet run, grid row missing)
+</context>
+
+<task>
+Review the implementation. You see the diff and the criteria below, not the reasoning that
+produced the change, and that fresh view is the point. Read only: no edits, commits or pushes.
+Write the review to {OUTPUT_FILE}.
+</task>
+
+<checks>
+1. Plan conformance: each plan item is built, and nothing outside the plan changed.
+2. Correctness: signs, masks, guards, fold handling, refusals and the computed estimand match the
+   plan's theory. Trace one realistic input through each changed path.
+3. Tests: each claim has a test that fails if the claim is false. Each component that can vanish
+   at the truth has a nonzero witness or a mutation control; run one or two to see them fail.
+4. Claims in docs and docstrings: each is backed by code, a test, an artifact or a cited source,
+   and states its conditions. Every number matches its artifact exactly.
+5. Project rules: CLAUDE.md (compatibility, numpydoc, documentation writing, provenance),
+   docs/architecture-invariants.md, Python 3.11 to 3.13 differences, rtol pins for Linux floats.
+6. Pattern: for each defect, search sibling modules for the same pattern and list every instance.
+{ROW_CHECKS}
+</checks>
+
+{SEVERITY}
+
+<output>
+In the file: a verdict line first (merge after fixes / needs another review), counts per
+severity, a short "verified, no finding" list, then findings. Each finding has a severity,
+file:line, the input or state that makes it fail, and the smallest fix.
+Return at most 25 lines: the verdict, the counts, and each blocker and major finding in one line.
+</output>
+```
+
+## 6. Review remediation
+
+When: An implementation review is in.
+
+```text
+{PREAMBLE}
+
+<task>
+Resolve every finding in {REVIEW_FILE} on {BRANCH}, commit and push.
+End each commit message with these trailers: {TRAILERS}
+</task>
+
+<approach>
+- Fix each blocker, major and minor finding. Fix a nit when it is plainly correct.
+- Reproduce a defect with a test that fails before the fix and passes after.
+- When the fix moves a registered study's results, regenerate that study in this row. Do not open
+  a roadmap item for it.
+- Reject a finding only with a reason from code, theory or a measurement.
+</approach>
+
+<verify>
+Run the same checks as the implementation step and record each command and its result.
+</verify>
+
+<output>
+Append to the review file a table: finding id, fixed in commit or rejected, and the reason.
+Return at most 15 lines: counts fixed and rejected, each rejection with its reason, and whether any
+fix touched theory, a study or a statistical claim. If one did, the parent runs another review.
+</output>
+```
+
+## 7. Pre-queue study design review
+
+When: Before any study is queued or re-queued (Eric's rule). Fix the findings before queuing.
+
+```text
+{PREAMBLE}
+
+<context>
+Study: {STUDY} (row {ROW}), declared at {SHA}. {HISTORY}  (for a re-queue: what each earlier run
+showed and what changed since)
+Modules: primary {PRIMARY}; properties {PROPERTIES}; law {LAW}; design test {DESIGN_TEST};
+R runner {RUNNER}; comparator {COMPARATOR} at {VERSION}.
+Rules a study must meet: docs/development/method-benchmarking.md and testing-strategy.md, and in
+the plans repo guide/studies.md ("Sizing", "Red cells", "Design rules") and guide/science.md
+("The linear-remainder check").
+Accepted already, not to re-raise unless wrong: {ACCEPTED}
+</context>
+
+<task>
+Review the study's design before it runs. A run takes a runner machine for hours, so a flaw found
+now saves a rerun and a delay for every other row.
+Read only on the repo. Probes go under {SCRATCH} and stay small: a few fits, never a whole study.
+</task>
+
+<checks>
+For every cell of the study:
+1. Law: the estimand is well defined. Truths and efficiency bounds are exact; recompute at least
+   two independently. Positivity holds. Expected events, followers or rows per node, arm and fold
+   cell are adequate at every rung.
+2. Controls: each control fails in the direction it targets, by a margin its replications can
+   detect. The misspecified nuisance sits on a term that matters, not on an instrument. Compute
+   each control's power.
+3. Ladder: the smallest rung is large enough for the learners and for each per-fit cell.
+4. Pass probability: for each gated cell, the probability it passes when the estimator is correct
+   (at least 0.90 for calibration cells), and across all gated cells the probability of at least
+   one false red. Compute them; never copy R from a sibling study.
+5. Something to measure: no check is vacuous on this law. Look for saturated regressions under
+   binary covariates, a projection that never binds, a contrast that is zero by construction,
+   weights that do not vary, and a reference equal to its plug-in. If the remainder has the
+   linear-remainder form, one cell sits on a non-H1 law with an estimated index.
+6. Comparator: same estimand, learners, bounds and tolerances. The paired rows can fail for a
+   cleverly that skips targeting or misorders a node.
+7. Declaration: the red-cell reading and the publication policy are declared before the run.
+</checks>
+
+<severity>
+- blocker: a check is vacuous, a gate can pass for the wrong reason, or the run would have to be
+  repeated.
+- should-fix: weakens the evidence without voiding it.
+- nit: optional.
+For each finding, say whether its fix changes the declaration.
+</severity>
+
+<output>
+Write the report to {SCRATCH}/design-review.md; the parent commits it to the plans repo as
+rows/{ROW}/design-review.md. Start with a verdict: queue as is / queue after fixes / redesign. Then a
+table with one row per gated cell: pass probability, control power, smallest cell size. Then
+findings with evidence (file:line and computed numbers) and the smallest fix.
+Return at most 25 lines: the verdict, the counts, and each blocker in one line.
+</output>
+```
+
+## 8. Local study queue request
+
+When: The design review is remediated, the declaration is pushed, and the local machine is the
+faster place to run (otherwise brief a runner thread: guide/studies.md, "Runner briefs").
+
+```text
+Before you add the row, confirm each of these:
+- The pre-queue design review is done, its findings are fixed, and it is committed as
+  rows/{ROW}/design-review.md.
+- The declaration commit is pushed, the tree is clean, and HEAD equals its upstream.
+- git ls-files --eol shows every hashed input as LF.
+- The red-cell reading is declared in the study module or the plan.
+
+Then add one row to TRACKER.md "## Study queue":
+| {N} | {ROW} / {STUDY} | {BRANCH} @ {SHA} | {FULL COMMAND with --jobs, --reference-jobs, --cache, and thread env vars} | {CPU-HOURS} | {WHERE THE READING LIVES}; design review: rows/{ROW}/design-review.md | queued |
+
+In the command cell, say what the local queue thread does on failure: stop, record the error and log
+path in the status cell, and do not edit artifacts or ledgers by hand.
+```
+
+## 9. Post-run review and red-cell diagnosis
+
+When: A study run is committed and any cell or gate is red.
+
+```text
+{PREAMBLE}
+
+<context>
+Study {STUDY} (row {ROW}). Declaration {DECL_SHA}; artifacts {ARTIFACT_SHA}.
+Declared reading: {READING}
+Red cells and failed gates: {RED_LIST}
+Run history: {HISTORY}
+</context>
+
+<task>
+Classify each red cell as an estimator defect, a design defect (the cell measures the wrong
+thing), or a finite-sample red. The class decides whether code is fixed and the study
+re-declared, or whether the cell goes to reporting with an owner, so the evidence must be strong
+enough to act on. Read only on the repo; probes under {SCRATCH}.
+</task>
+
+<approach>
+- Check git order first: the declaration and the reading precede the run.
+- For each red cell, write down competing explanations, then run the smallest probes that tell
+  them apart: fixed seeds, n at most 8,000, under 4 GB. Note how each result moves your view.
+- A calibration red is finite-sample only when its 99% SE-ratio interval contains 1, its coverage
+  is consistent with 0.95, and no defect is found. Confirm any under-coverage reading on at least
+  3,000 disjoint draws.
+- A defect is fixed and re-run under a fresh declaration. It never ends as an owner row.
+- Never propose a change whose effect is to make the test easier to pass: moved margins, more
+  replications to buy a pass, a weaker law, dropped or relabelled cells, oracle substitution.
+</approach>
+
+<output>
+Write rows/{ROW}/postrun-review.md in the plans repo: a verdict line, then one section per red cell with
+its class, the probes and their results, and the fix or the owner. Say whether a re-declaration
+is needed and what it changes.
+Return at most 25 lines: the verdict and each cell's class in one line.
+</output>
+```
+
+## 10. Sync with main
+
+When: GitHub shows a conflict, or a failing check needs main. Do not merge main into an open PR
+only because main moved: that cancels and requeues CI runs.
+
+```text
+{PREAMBLE}
+
+<context>
+Branch {BRANCH} (row {ROW}: {ROW_SUMMARY}). Main is at {MAIN_SHA}.
+What this row built, from rows/{ROW}/progress.md: {ROW_INVARIANTS}
+What main brought in: {MAIN_CHANGES}  (read git log -p ORIG_HEAD...MERGE_HEAD for each
+conflicting hunk)
+</context>
+
+<task>
+Merge origin/main into {BRANCH}, resolve every conflict, and complete the merge commit with these
+trailers: {TRAILERS}. Do not push; the parent pushes after it reads your summary. Use a merge, not
+a rebase, so that other checkouts of the branch stay valid.
+</task>
+
+<approach>
+- Keep both sides' behaviour in every hunk. When main adds a new reader or path that the row's
+  invariants cover, port it to the row's design.
+- When both sides changed the same logic and keeping both is impossible, choose on theoretical
+  merits, pin the choice with a test, and list it under Decisions.
+- Regenerate lockfiles and generated files with the repo's tooling, never by hand.
+</approach>
+
+<verify>
+Run ruff format and ruff check over the tree, mypy, the row's tests, main's new tests in the
+conflicting areas, then the fast suite in the background. Fix what the merge breaks.
+</verify>
+
+<output>
+Return at most 15 lines: the merge commit, each conflict file and how it was resolved, Decisions,
+and any test still failing by test id.
+</output>
+```
+
+## 11. Open the PR and merge
+
+When: Every study for the row has finished and its results are committed.
+
+```text
+Open the PR only when every item holds:
+1. Every study for the row has run, and its artifacts are committed and pushed. A PR opened earlier
+   is closed with a one-line note and reopened once the results are in.
+2. The implementation review is remediated, and any re-review it triggered is done.
+3. Statistical claims in theory and method-property docs had a review on the review model of the project instructions.
+4. The fast checks pass on the branch, and GitHub shows no conflict with main.
+
+Open the PR with the repo's template (docs/development/pull-requests.md), assign Eric and request a
+review from Eric. Watch it.
+
+Merge when every item holds:
+1. Every CI job on the current head finished green (running or cancelled is not green).
+2. The base PR this branch depends on is merged.
+3. GitHub reports the PR mergeable with no conflicts, read after the last push.
+Then merge it (admin merge). If the permission check blocks the merge, say so once in the thread.
+
+After the merge:
+- Tell the coordinator, and cancel CI runs left on merged or closed PRs.
+- Check main CI on the merge commit and fix any red.
+- Close the row in this repo (guide/process.md, "Closing a row") through a plans PR, and merge it.
+- Reply with the merge, and name the next unblocked row from TRACKER.md.
+```
+
+## 12. Coordinator brief for a new row thread
+
+When: The coordinator starts a thread on an unblocked, unclaimed row.
+
+```text
+Row {ROW} ({ROW_TITLE}) is unblocked and unclaimed in TRACKER.md (order {ORDER}).
+Deliver it end to end. Start with cleverly-beta-plans README.md. Use guide/step-prompts.md for each
+subagent step, and Eric's project instructions for gates and merges.
+Where it stands: {STATE}  (plan revision and review files, branch, which dependencies are merged)
+Default I'm picking: {FORK_AND_CHOICE}
+Shared files: {OWNERSHIP}  (who owns any TRACKER queue item or plans file this row touches)
+```
