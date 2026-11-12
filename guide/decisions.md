@@ -10,6 +10,7 @@ decision, edit its line here and delete the old one in the same plans PR.
 
 | date | decision |
 | --- | --- |
+| 2026-11-12 | Pointwise Wald intervals for every unclustered binary-outcome mean and difference default to the range-logit scale (the default band's map), library-wide, not only in small strata (Fix-3 decision E1; `rows/Fix-3/plan.md` 8.9). |
 | 2026-11-11 | From the causaltune review (X97): adopt none of its selection scores (energy distance, CODEC, Frobenius, BITE, policy risk; ERUPT, Qini and the R-score are already covered by TMLE forms), and do not add cross-validated selection of CATE learners by a DR or EP risk: no published theorem covers it and benchmarks find it unreliable (`rows/X97/sources.md`, now archived: see `archive/INDEX.md`). |
 | 2026-11-11 | Plans repo layout: sessions read `README.md`, then `TRACKER.md`. The priority order lives in `TRACKER.md`. Finished rows leave the tree and are listed in `archive/INDEX.md`. The layout is enforced by `tools/plans_check.py` in CI and by Claude Code hooks. |
 | 2026-11-11 | Fixes first: after the work in flight finishes, the fix rows take threads and study compute before any feature row (`TRACKER.md`, Priority). |
