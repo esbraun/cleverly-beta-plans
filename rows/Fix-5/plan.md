@@ -999,3 +999,20 @@ the estimand the variance is read for.
    If Eric keeps the criterion, the owner stays open with the option's readings added to its text.
    `X40-sdr-heavy-ratios` retires only under 7.3's three conditions, and the `p4_sdr` cell stays
    published red either way.
+
+## Amendments from plan-review-3 (rev 3.1)
+
+All four minors of `plan-review-3.md` are adopted; the implementer applies them as part of rev 3.
+
+1. The 1.25 too-wide cap of the SE-ratio clause was set after probes 5 and 6 (d3 read 1.24 to 1.27,
+   d5 1.13 to 1.17). The declaration and the study page say so.
+2. The `G39.*.tau5` license note states that on the learned-classifier route the measured option SE
+   ratio is about 1.4, above the 1.25 cap: coverage stays protected by the max, at a cost in width only,
+   and those cells are reporting.
+3. Section 4.9 gains two consumers: `LTMLE(msm=...)` under `variance="policy_weighted"` is refused at
+   fit with a message naming the missing piece (the option's variance is defined for levels and their
+   linear functionals, not for the MSM working-model coefficients); and `variance_source` plus the
+   shared covariance that `contrast()` reads survive `result.save()`/`cleverly.load()` and
+   `serialize.dumps()`/`loads()`, pinned by a round-trip witness that calls `contrast()` after a load.
+4. Every doc page that quotes the option's coverage keeps the learned-ratio condition of section 3.3
+   (an exact or known ratio, or a learned ratio with a consistent outcome model) next to the figure.
