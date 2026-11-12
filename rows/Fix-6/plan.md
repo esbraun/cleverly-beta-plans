@@ -1,6 +1,7 @@
 # Fix-6 plan: DR-TMLE bias when only one nuisance is correct
 
-Rev 1.1, 2026-11-12 (rev 1 plus the coordinator's scope addition: D6, unit M, Q1 and Q3 resolved). cleverly-tmle base `1136744` (main). Plans base `83d5664`.
+Rev 2, 2026-11-12: rev 1.1 (the coordinator's scope addition: D6, unit M) remediated for the plan
+review in `plan-review.md` (findings 1-11). cleverly-tmle base `1136744` (main). Plans base `83d5664`.
 
 Owners: `RM18-one-sided-bias` (three cells) and `X8-drtmle-one-sided-bias` (four cells), fix
 order 5 in `docs/roadmap.md:51`. TRACKER row 50 asks for a planning call first: should these
@@ -48,6 +49,30 @@ the default since #492, measured by `drtmle-foldwise`. The owner row stays in th
 table, because its three cells stay red, rewritten as a standing record of the pooled option with
 the acceptance reading. It leaves fix order 5.
 
+Context the closure rests on (review finding 4): `canonical-drtmle`'s own pooled contraction
+ladder already reads the RM18 binary bias contracting, `rate_treatment_correct` slope -1.32
+(99% interval -1.76 to -1.02) and `rate_outcome_correct` -0.92 (-1.53 to -0.48)
+(`tests/canonical/drtmle/properties.csv`). Its rung `double_robust_contraction/treatment_correct_n1500`
+is the same pooled effect at the same size; it is owned by `RM18-boundary`
+(`tests/studies/evidence/red_cells.py:376-380`), stays there, and `D01`'s limit text names it.
+
+**Why the standing record is not an unfixed defect** (red-cell rule, "An unfixed defect never ends
+as an owner row"). The pooled bias is the fold leak of the R `drtmle` `cvFolds` construction: fold
+`k`'s rows reach fold `k`'s reduced regressions through the other folds' designs. It is a property
+of that published construction, shared with R on the binary law (RM18 reading `shared`), measured
+by X83's leak control (0.400 against 0.156 SD on the same draws), contracting on its own ladder,
+and removed by the default. The pooled construction ships only as an opt-in for R parity. So the
+reds record a documented limit of an option, not a defect of the estimator users get.
+
+The new `RM18-one-sided-bias` acceptance text, verbatim, to be written into the declaration and
+then into the roadmap's owner row: "Standing record of `reduced_crossfit=\"pooled\"`, the R
+`drtmle` `cvFolds` construction. Corrected on the default: the foldwise reduced regressions (X83)
+pass on the binary law at n = 1,000 and 3,000 (`drtmle-foldwise`) and at n = 1,500 on these
+cells' own draws (`drtmle-foldwise-n1500`), and on the multi-arm law at n = 2,000 on this cell's
+draws (`drtmle-foldwise`). The three cells keep their verdicts." The disposition moves the owner
+from `FLAGGED_EXPERIMENTAL` to `LIMIT_OWNERS` (`tests/studies/evidence/support_dispositions.py:52-84`):
+`D01` and `D02` keep `supported with a stated limit`, the limit being the measured leak.
+
 **D3. The binary gap: the default at the red cells' own size.** The RM18 binary cells run at
 n = 1,500 (`tests/studies/drtmle_properties.py:156-168`); the default is measured at 1,000 and
 3,000 only. The bracket is strong for `treatment_correct` (0.156 at 1,000, 0.072 at 3,000) but
@@ -64,6 +89,18 @@ halves the bias and leaves the marginal and `v1` outside the margin. The pilot's
 about 0.07 SD, so the reading is not established. This is the live part of Fix-6, and §2 says
 what it can be.
 
+The roadmap's current `X8` acceptance ("a re-declared cell, with its law or size declared before
+its run, passes, or ... `RM18-one-sided-bias` closes with a correction that also covers the
+stratified fit") is replaced, before any run (review finding 5), by this text, written verbatim
+into unit S's declaration and, after the run, into the roadmap: "The four cells fit
+`reduced_crossfit=\"pooled\"` and keep their verdicts. The default carries a smaller bias of
+the same sign. The owner closes as a finite-sample limit of the default when, in
+`stratified-drtmle-foldwise-ladder`, the 99% slope interval of log |bias| on log n has its upper
+end below -1/2 for every row at the resolution target, the `both_wrong` control fails to contract,
+and no rung's SE-ratio or coverage row is a defect suspect under the finite-sample rule. Otherwise
+the red is a defect suspect and is diagnosed, and this owner does not close." `X8` stays in
+`FLAGGED_EXPERIMENTAL` until then, and moves to `LIMIT_OWNERS` only if that acceptance holds.
+
 **D6. Support rows for the multi-arm and stratified defaults, in this row.** A default
 cross-fitted multi-arm or stratified `DRTMLE` fit reads `experimental` today, while the same fit
 with `reduced_crossfit="pooled"` reads `supported` (checked at `1136744` on a 900-row toy fit:
@@ -74,7 +111,8 @@ within the row; TRACKER fix table records it as found by and owned by Fix-6). So
 adds the truth and coverage rows a support row needs, on the multi-arm law (unit M) and the
 stratified law (unit S's primary phase), and two support rows `D12` (three arms, stacked,
 foldwise) and `D13` (strata, stacked, foldwise) ship with whatever reading the evidence earns:
-their cells, and limit lines for any red row.
+their cells, and limit lines for any red row. `D12` also states that no foldwise multi-arm
+`outcome_correct` cell exists.
 
 **D5. No change to the stratified marginal's reduction.** The candidate correction is to target
 the stratified fit's marginal ATE with full-sample reduced regressions on `g_n` alone, which cuts
@@ -98,9 +136,9 @@ need none either; it is rejected on the existing theory.
 
 ## 1. Scope
 
-**Ships.** (a) A new registered study of the foldwise default's one-correct behaviour, with two
-units: the binary paper law at n = 1,500 on the RM18 cells' draws (D3), and the stratified paper
-law's `treatment_correct` regime on a size ladder (D4, §5). (b) The owner rewrites: `RM18`
+**Ships.** (a) Four registered study records of the foldwise default (§5): the binary paper law
+at n = 1,500 on the RM18 cells' draws (D3), the multi-arm primary (D6), the stratified primary
+(D6), and the stratified paper law's `treatment_correct` regime on a size ladder (D4). (b) The owner rewrites: `RM18`
 corrected on the default (D2), `X8` read on the default's ladder. (c) Docs that say which
 construction each one-correct cell measures, on the evidence pages, the validation grid, the
 roadmap and the support-row limits.
@@ -130,26 +168,35 @@ Theorem 1: `psi_n - psi = P_n D* + R_{Q,n} + R_{g,n} + R_{3,n} + R̃_{5,n} + o_P
 (Q wrong) conditions the reduced outcome regression on `(g_n, g_0)`; `R̃_5` (g wrong) conditions
 the reduced mechanism on `(Qbar_n, Qbar_0)`. **The remainder has the linear-remainder form**,
 in both one-wrong branches. Intervals already ship under status `influence_curve`, and this row
-changes neither the estimator nor its status. The laws here are H1: the paper law in both
-branches by symmetry (`tests/unit/test_drtmle_h1_symmetry.py`), the stratified law per stratum.
-So `R_3` and `R̃_5` vanish, and a one-correct cell measures only second-order terms. **A red
-one-correct cell on these laws is therefore either a second-order term that has not decayed, or an
-estimator defect.** The ladder of §5 tells the two apart. A ladder cannot see `R_3` on an H1 law;
-X83 and `drtmle-one-wrong` own the non-H1 witnesses, and this row adds none.
+changes neither the estimator nor its status. The binary paper law is H1 in both branches by
+symmetry (`tests/unit/test_drtmle_h1_symmetry.py`) and the stratified law is H1 per stratum.
+On those laws `R_3` and `R̃_5` vanish, and a one-correct cell measures only second-order terms.
+**A red one-correct cell on them is therefore either a second-order term that has not decayed, or
+an estimator defect.** The multi-arm law is not H1 (`guide/linear-remainder-audit.md:91`), so the
+multi-arm RM18 cell closes on its empirical pass alone, and no theory claim is made for it.
+
+What the ladder can and cannot read (review finding 6b). Under a regular `g_n`, a first-order
+linear term such as `R_3` is mean-zero to first order: it shows as SE miscalibration, not as a
+bias of slope -1/2. So the slope reads the bias rate only, and detection of a first-order term
+rests on each rung's SE-ratio and coverage rows. X83 and `drtmle-one-wrong` own the non-H1
+witnesses, and this row adds none.
 
 ### 2.3 Why the stratified marginal shows the bias most
 
-Write the stratum second-order terms as `b_v ~ c_v / n_v` with `n_v = p_v n`. The marginal's term
-is `sum_v p_v b_v ~ sum_v c_v / n`, about K times the unstratified fit's `c / n` when the
-`c_v` are alike, while its SD is the unstratified order `n^-1/2`. So the marginal's standardized
-bias is about `sqrt(K)` times the typical stratum's. The pilot fits that: the stratum mean of 0.17
-SD times `sqrt(3)` is 0.30, against 0.29 observed. This is arithmetic about a second-order term,
-not a defect, provided the ladder shows the second-order rate.
+The marginal is the mixture `sum_v p_v psi_v,n`, so its bias is `sum_v p_v b_v`. With equal
+per-stratum spread, its standardized bias is the identity `z_marg ~ sum_v sqrt(p_v) z_v`, which
+gives 0.27 from the pilot's stratum rows against 0.29 observed. This is mixture arithmetic and
+holds whatever the rate; it explains why the marginal reads worst, and it is not evidence that the
+term is second-order. If the stratum terms are second-order, `b_v ~ c_v / n_v` with
+`n_v = p_v n`, the marginal's term is about K times the unstratified fit's `c / n` while its SD is
+of the unstratified order, which is why stratifying costs a factor of about `sqrt(K)` in
+standardized bias. Only the ladder can say whether the terms are second-order.
 
 D5 records the alternative and why it is refused. A second alternative, one reduced regression
 pooled over strata with `V` as an additive covariate, is a reduced-learner choice the user already
-controls and would be non-H1 when the stratum changes the residual's shape. It is not shipped
-either.
+controls; a per-stratum linear reduction already equals a fully interacted pooled one, so pooling
+gains nothing unless it drops interactions, which breaks H1 when the stratum changes the
+residual's shape. It is not shipped either.
 
 ### 2.4 What the readings mean
 
@@ -157,8 +204,12 @@ either.
 | --- | --- | --- | --- |
 | binary n = 1,500 | both cells pass | the default removes the RM18 bias at the red cells' own size | `RM18` closes as corrected (D2) |
 | binary n = 1,500 | a cell is red | the default carries the bias at 1,500 | defect suspect: diagnose (gated reading, §5) |
-| stratified ladder | slope interval excludes -1/2 and includes -1, and the control fails to contract | second-order, contracting | `X8` is a standing record of a finite-sample limit, read on the default, and leaves the fix table |
-| stratified ladder | slope interval includes -1/2, or contains 0 | not shown to be second-order on an H1 law | defect suspect: diagnose before any owner text |
+| stratified ladder, rows at the resolution target (marginal, `v1`) | 99% slope interval upper end below -1/2 (an interval faster than -1 counts) | consistent with second order | with the control failing to contract and calibration rows clean: the `X8` acceptance above holds |
+| same rows | interval contains -1/2, upper end below 0 | contracting, rate not resolved | not shown: defect suspect, diagnose (paired arms on fresh seeds) before any owner text |
+| same rows | upper end at or above 0 | not shown to contract | defect suspect, diagnose |
+| rows below the resolution target (`v0`, `v2`) | slope published at the width it reaches | not read | read on coverage and SE ratio only, by the finite-sample rule |
+| any rung, any row | SE-ratio or coverage row red outside the finite-sample rule | possible first-order term | defect suspect, diagnose |
+| stratified primary (gated) | a red calibration row inside the finite-sample rule | finite-sample | `reporting` with an owner: `ey[1][V=2]` to `X8-drtmle-small-stratum` (Fix-3's), any other to a new owner named in the declaration |
 
 ## 3. Code
 
@@ -167,18 +218,22 @@ limit text.
 
 - **New study modules**, one per record (§5): `tests/studies/drtmle_foldwise_n1500.py`,
   `tests/studies/multi_arm_drtmle_foldwise.py`, `tests/studies/stratified_drtmle_foldwise.py`
-  and a properties module for the stratified ladder. Reuse:
-  `canonical_drtmle.fit_cleverly` and `draw_from_seed` with `reduced_crossfit="foldwise"`
-  (D3 must fit exactly the red cells' configuration except that one setting; the current
-  `fit_cleverly` reads `CONFIGURATION["reduced_crossfit"]` at `canonical_drtmle.py:381`, so add
-  a keyword the way `canonical_stratified_drtmle.py:282-310` already does);
-  `canonical_stratified_drtmle` fitting with `reduced_crossfit="foldwise"`; the contraction
-  summaries `summarize_contraction_properties` used by `drtmle_properties.py:306-308`.
+  and `tests/studies/stratified_drtmle_foldwise_ladder.py`. Reuse:
+  `drtmle_foldwise.fit_cleverly(frame, scenario, Fit())` (`tests/studies/drtmle_foldwise.py:142-258`),
+  which is the canonical binary configuration with foldwise, so `canonical_drtmle.fit_cleverly`
+  is not touched; `canonical_stratified_drtmle`'s fit with `reduced_crossfit="foldwise"`
+  (`:282-310`). The ladder needs its own verdict function: the shared
+  `summarize_contraction_properties` publishes `passed = slope upper < 0` for one parameter
+  (`tests/studies/evidence/property_verdicts.py:576-650`), while unit S reads §2.4 over four labels
+  per fit. Each rung's level rows are read at a declared verdict budget (800, the X8 cells' budget),
+  on the `CONTRACTION_VERDICT_REPLICATES` precedent (`drtmle_properties.py:96-130`); the extra
+  outer-rung replications serve the slope only.
 - **Pairing.** D3 draws each replication from the RM18 cell's stream:
   `stream_seed(canonical STUDY, "property", "double_robustness", scenario, str(r + offset))`
   with the offsets of `drtmle_properties.py:156-168`. D4's n = 2,000 rung draws from the X8 cells'
-  stream (`stratified_drtmle_properties.py:115`) for its first 800 replications; the other rungs,
-  and replications past 800, take fresh named streams. A design test pins the paired rows equal,
+  stream (`stream_seed(STUDY, "property_sample", "treatment_correct", r)`,
+  `stratified_drtmle_properties.py:115`) for its first 800 replications, and continues that stream
+  past 800, as X83 did for the multi-arm cell; the other rungs take fresh named streams. A design test pins the paired rows equal,
   as `tests/unit/test_drtmle_foldwise_study_design.py` does for X83.
 - **Registry and manifest**: register the study (`tests/studies/evidence/registry`), add its
   canonical directory and `regenerate.py`, as the other studies do; update the provenance module
@@ -192,8 +247,11 @@ limit text.
   (`treatment=("arms3",)`, stacked, `options={"reduced_crossfit": "foldwise"}`, cells of
   `multi-arm-drtmle-foldwise` plus the X83 multi-arm cell) and `D13` (`qualifiers=["strata"]`,
   stacked, foldwise, cells of `stratified-drtmle-foldwise` plus the X83 stratified cells), keyed
-  like `D11` (`_support_rows.py:1880-1889`). A fast test fits a toy default multi-arm and
-  stratified `DRTMLE` and checks each now resolves to its new row.
+  like `D11` (`_support_rows.py:1880-1889`). Each row's evidence list names `drtmle-foldwise`
+  too, because the X83 cells it cites live there. `point_row` cells are free strings checked only
+  for being non-empty (`tests/unit/test_support_rows.py:118`), so the real gate is a fast test that
+  fits a toy default multi-arm and stratified `DRTMLE`, checks each resolves to its new row, and
+  checks the row's key equals the key of unit M's and unit S's own configuration.
 
 ## 4. Tests
 
@@ -211,15 +269,26 @@ limit text.
 
 ## 5. Studies
 
-One new registered study, two units, Python only, no comparator (R `drtmle` has no foldwise
+New registered studies, Python only, no comparator (R `drtmle` has no foldwise
 construction; a zero-row equivalence artefact records the absence, as `drtmle-foldwise` does).
 Every budget below is a planning value: the declaration commit fixes them by the arm-pooled
 predictive rule (`guide/studies.md`, "Sizing") from the pilots named, and the design review
 checks them before any run.
 
-Three study records (Q1): `drtmle-foldwise-n1500` (unit B, gated), `multi-arm-drtmle-foldwise`
-(unit M, gated) and `stratified-drtmle-foldwise` (unit S, `reporting`). Each declares one policy
-and one primary n.
+Four study records (Q1): `drtmle-foldwise-n1500` (unit B, gated), `multi-arm-drtmle-foldwise`
+(unit M, gated), `stratified-drtmle-foldwise` (unit S's primary phase, gated) and
+`stratified-drtmle-foldwise-ladder` (unit S's ladder, `reporting`). Each declares one policy and
+one primary n. The support rows rest only on gated records, as `D11` does on `drtmle-foldwise`;
+the one `reporting` precedent licenses a point estimate only (`G50`, `_support_rows.py:5118-5128`).
+
+**The rule each primary row is judged by** (review finding 3): the shared `Margins()` of
+`performance-tests.csv`: bias equivalence inside 0.25 empirical SD by the 99% interval, coverage
+by its 99% exact interval above the 0.90 floor, and the SE ratio inside the 0.8 to 1.2 margin. Not
+the per-cell `[0.93, 1.07]` calibration rule of `guide/studies.md`, which these primaries do not
+carry. Each primary budget is the smallest multiple of 400, at least 1,000, whose family-wise
+predictive pass over all of the record's estimands reaches 0.95 under the arm-pooled predictive
+rule, with planning values from the registered pooled rows of the matching canonical study and
+the X83 foldwise rows; the design test recomputes it and records the result.
 
 **Unit B (binary, gated).** Paper law, n = 1,500, the RM18 cells' learners and folds,
 `outcome_correct` and `treatment_correct`, foldwise, positive role, the shared 0.25 SD margin and
@@ -234,26 +303,30 @@ declaration; no replication is added after a verdict.
 (its learners, five folds, `ALL_ESTIMANDS`: three arm means and the ATE, RR and OR contrasts
 against `high`) at n = 2,000 with `reduced_crossfit="foldwise"`, as a primary phase with truth,
 coverage and SE-ratio rows. Replications `r < 800` draw from that study's primary stream, so they
-pair with its registered rows; later ones continue the stream. Budget: the arm-pooled predictive
-rule over the estimands, planned from the registered pooled rows and the X83 multi-arm cell
-(SE ratio 1.007); the SE-ratio rule's 0.95 pass under perfect calibration needs about 2,400.
+pair with its registered rows; later ones continue the stream. Budget: the rule above; planning
+estimate 1,200 to 2,400.
 One-correct evidence for `D12` is the registered X83 cell
 `double_robustness/multi_arm_drtmle__treatment_correct` (passes, 0.060 SD), cited beside unit M,
 so no new one-correct multi-arm cell runs. Cost about 2,400 x 1.6 s, about 1 to 2 CPU-hours with
-bootstraps. Red reading as unit B.
+bootstraps. Red reading as unit B, with the finite-sample rule for calibration rows.
 
-**Unit S (stratified, `reporting`, with a gated control).** Its primary phase is the
-`canonical-stratified-drtmle` primary configuration (`stratified_both_correct`, the nine stratum
-names and the marginal ATE) at n = 2,000 with `reduced_crossfit="foldwise"`: truth, coverage and
-SE-ratio rows for `D13`, `r < 800` paired with that study's primary draws, budget by the same rule
-(about 2,400, about 8 CPU-hours). The `ey[1][V=2]` row may read red as it does pooled; that cell's
+**Unit S, primary (gated record `stratified-drtmle-foldwise`).** The
+`canonical-stratified-drtmle` primary configuration (`stratified_both_correct`, its nine stratum
+names) at n = 2,000 with `reduced_crossfit="foldwise"`, plus the marginal ATE as a new truth row
+(the canonical study excludes it, `canonical_stratified_drtmle.py:214-218`, because it has no R
+pair; here there is no comparator, and its exact truth is the law's mixture): truth, coverage and
+SE-ratio rows for `D13`, `r < 800` paired with that study's primary draws, budget by the rule
+above (planning 1,200 to 2,400, up to about 8 CPU-hours). The `ey[1][V=2]` row may read red as it does pooled; that cell's
 interval belongs to Fix-3 (`X8-drtmle-small-stratum`), and a red row here is read under the same
 finite-sample rule and named in `D13`'s limits. `D13`'s one-correct evidence: the X83 stratified
-`outcome_correct` cells (pass) and this unit's ladder. Its properties are the ladder: stratified paper law,
+`outcome_correct` cells (pass) and the ladder.
+
+**Unit S, ladder (`reporting` record `stratified-drtmle-foldwise-ladder`, with a control whose
+failure is a design failure).** Stratified paper law,
 `treatment_correct`, foldwise, rungs n = 2,000, 4,000, 8,000 (smallest stratum 400 to 1,600 rows).
 Rows: the marginal ATE and the three stratum ATEs at every rung, with level (bias, coverage, SE
 ratio) and the rate family (log |bias| on log n). Control: `both_wrong` on the same rungs, which
-must fail to contract (slope interval contains 0 or exceeds -1/2). Its failure to fail is a design
+must fail to contract (slope interval upper end at or above -1/2). Its failure to fail is a design
 failure. Resolution target, declared: the 99% slope interval half-width at most 0.25 for the
 marginal and for `v1`, the rows the pilot puts outside the margin, so the reading separates -1 from
 -1/2. With the pilot's 0.29 SD at n = 2,000 and a second-order 0.145 at 8,000, that needs about
@@ -264,7 +337,7 @@ intervals are published at whatever width they reach. Planning cost, from X83's 
 60 CPU-hours, plus 400 per rung for the control (about 9), plus a sizing pilot (200 draws at 2,000
 and at 8,000, about 4). Total about 75 CPU-hours for the ladder, plus about 8 for unit S's primary phase.
 
-Declared reading for unit S, before the run: §2.4's table. A red level row with a second-order
+Declared reading for unit S, before the run: §2.4's table and the `X8` acceptance text of D4. A red level row with a second-order
 slope is a finite-sample limit and goes to `X8-drtmle-one-sided-bias` with that reading. Any other
 red row is a defect suspect. Calibration rows follow the finite-sample rule of
 `guide/studies.md` (SE-ratio interval containing 1 and coverage consistent with 0.95).
@@ -272,7 +345,10 @@ red row is a defect suspect. Calibration rows follow the finite-sample rule of
 **Where it runs.** Units B and M run in the cloud on one runner (about 3 CPU-hours). Unit S at
 about 85 CPU-hours is about 21 hours on four cloud cores and about 5 on the 16-core local machine; it goes
 to the local Study queue if that queue is empty when the declaration is ready, else to a cloud
-runner (under 24 hours). Both briefs carry "PRIORITY: fix study". No study is regenerated:
+runner (under 24 hours). The sizing pilot times an n = 8,000 foldwise fit first: at about 83
+CPU-hours the ladder plus primary is about 21 hours on four cores against a 24-hour limit, and the
+linear scaling is unverified. If the timed cost passes 20 hours on four cores, unit S runs locally
+or is split over two cloud runners by rung. Both briefs carry "PRIORITY: fix study". No study is regenerated:
 `canonical-drtmle`, `canonical-multi-arm-drtmle`, `canonical-stratified-drtmle` and
 `drtmle-foldwise` keep their committed rows.
 
@@ -296,7 +372,7 @@ runner (under 24 hours). Both briefs carry "PRIORITY: fix study". No study is re
 3. Implement the study modules, design test, witnesses; smoke on two replicates per group.
 4. Sizing pilot for unit S (cloud, about 4 CPU-hours); fix budgets in the declaration commit.
 5. Design review of the declaration; fix findings.
-6. Runner briefs: unit B (cloud), unit S (local queue or cloud).
+6. Runner briefs: units B and M (cloud), unit S primary and ladder (local queue or cloud).
 7. Read results; owner rewrites, support-row limits, docs; implementation review.
 8. PR, green CI, admin merge; close the row.
 
@@ -306,14 +382,17 @@ intervals, unit S is the study it re-reads.
 
 ## 8. Open questions
 
-- **Q1. Records.** Resolved: three records (§5), because each has its own law, primary n and
-  policy.
+- **Q1. Records.** Resolved: four records (§5), because each has its own law, primary n and
+  policy, and support rows rest only on gated records.
 - **Q2. Should unit S include a paired unstratified fit of the marginal, as a published (ungated)
   comparison?** It would show users the bias they avoid by not stratifying when they want the
   marginal only. Recommendation: no. D5 rejects it as the estimator, and as a side row it invites
   reading a non-H1 estimator's level as the better one.
 - **Q3. Support rows for the defaults.** Resolved by the coordinator (2026-11-12): in this row,
   for both the multi-arm and the stratified default (D6, units M and S).
+- **Q5. Who rules the two acceptance rewrites?** They replace roadmap acceptance text before any
+  run (D2, D4). Recommendation: the plan review rules on them now; they are declared verbatim in
+  the declaration commit, and the design review checks the declaration carries them unchanged.
 - **Q4. Does the pooled option's package-versus-R excess in stratum 2 (X8 owner text: 0.0080, SE
   0.0018) need work here?** Recommendation: no. It belongs to the pooled option, RM19's
   localization design read `no increment at the declared resolution` on the binary law, and D1
