@@ -249,3 +249,32 @@ One dated entry per step, newest last.
     mypy (231 files) clean. Study not run; no registry, descriptions or EXEMPT_STUDIES edit.
   - **Still open.** Design review of this declaration (5.2 step 4) before queueing; the
     TRACKER queue row only after every input-moving change has landed.
+
+- **2026-11-12, score-assessment run merged, registered and documented.** Pushed on
+  `claude/project-thread-guuuq5`; HEAD **2cc4bd8** equals upstream, tree clean.
+  - **Merge.** `6f59118` merges b05e00a (the declared run at 804cfea, base 804cfea). Every
+    manifest `sha256` and `study_module_sha256`, and every run.log hash, verifies on the merged
+    tree. All 49 cells and the primary pass; 0 failed replicates.
+  - **Register** (`41afebd`, Eric's typed OK 2026-11-12 03:07Z). `registered()`, descriptions
+    for the primary and all 49 cells, `EXEMPT_STUDIES["score-assessment"]`, T14 reading every
+    group's cells from properties.csv, and a design test pinning the described groups to the
+    study's. The support tables name only registered, passing groups (T14, 9 groups).
+  - **Reduced-span fits.** single_crr_4k 27/15,200 (coverage 1.000/0.963/1.000);
+    paired_crr_4k 49/15,200 (S 0.918 each; SB 0.898/0.939/0.959; paired 0.857);
+    paired_crr_dr_4k 155/2,000 (S 0.981/0.942/0.974; SB 0.981/0.968/0.974; paired 0.948);
+    every other group 0.
+  - **Docs** (`2cc4bd8`). New method-evidence/score-assessment.md with R1 and N1, toctree,
+    grid row (nine declared limits); conditional-effects.md "What this solves", "Remainders",
+    "External scores", "Weights, clusters and missing outcomes", "Refusals", "Status and
+    evidence"; index.md, evidence.md, natural-extension (au), user guide compare= example (with
+    an `age_score` prelude column), api/results-assessment.md, references.md, one roadmap
+    sentence. Conditional-projection evidence page untouched. No roadmap X97 section: the
+    roadmap holds open items only (`test_roadmap_layout.py`) and X97 has none.
+  - **Checks.** prose: no new gated finding, ledger unchanged after --update. Targeted tests
+    5,567 passed (support rows, registry, documentation api/links/prose/examples, roadmap,
+    score-assessment design and TMLE, provenance, conditional contrast), summary contract -k
+    score 181, method evidence -k "score or grid" 1,336, doc runtime -k conditional 7. ruff
+    and mypy (231 files) clean. `nox -s docs` fails only on 361 intersphinx references
+    (python, numpy, sklearn inventories blocked by the egress proxy); none from a page here.
+  - **Note.** `ScoreAssessment`'s docstring lists the span record without `reduced`; a fix
+    needs an effect_curves.py edit, held back under the no-input-change rule.
