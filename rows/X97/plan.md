@@ -1,7 +1,10 @@
 # X97 part B: plan for the paired risk comparison of two external CATE scores
 
-Status: **rev 2**, 2026-11-12 (plan remediation of `rows/X97/plan-review.md`). Rev 1 was commit
-`8b38e84`. Code base cleverly-tmle main `f22208d8`; every `file:line` below is at that commit.
+Status: **rev 2.2**, 2026-11-12 (decisions on `rows/X97/design-review.md`, the design review of
+the `score-assessment` declaration; section "Rev 2.2"). Rev 2 remediated `rows/X97/plan-review.md`;
+rev 1 was commit `8b38e84`. Code base cleverly-tmle main `f22208d8`; every `file:line` below is at
+that commit unless it names the X97 branch (`claude/project-thread-guuuq5`, at `8fb90bd` when rev
+2.2 was written).
 X97 is part B only: Eric dropped part C on 2026-11-11 at 23:48Z (section 9).
 
 Decisions taken before this plan, not reopened: Eric chose option C of the causaltune review
@@ -9,6 +12,130 @@ Decisions taken before this plan, not reopened: Eric chose option C of the causa
 comparison of two external scores. No causaltune metric (energy distance, CODEC, Frobenius, BITE,
 policy_risk) is adopted. TMLE first (`guide/science.md`), with the one-step only as an auxiliary.
 B ships as one cleverly-tmle PR.
+
+## Rev 2.2
+
+The design review of the declared `score-assessment` study (`rows/X97/design-review.md`, at
+`8fb90bd`; verdict "queue after fixes": 2 blockers, 4 should-fix, 2 nits) found one thing the
+design left out. Both blockers come from it. Section 2.6 names the second-order term
+$O((c_n-c_0)^2)$ that estimating the log-ratio best constant adds, but the design never priced it.
+The reviewer's probes (`p2`, `p4`, `p5`, `p6`) measure it two ways, with the law's own nuisances
+and no learner:
+
+- a positive bias of the single-score log-ratio risk differences, 0.160 SD at $n=2{,}000$ and
+  0.119 SD at $n=4{,}000$ (analytic 0.167 and 0.123);
+- an SE ratio above 1 for the same rows: 1.027 (S) and 1.013 (SB) at $n=2{,}000$, from 40,000
+  oracle draws, $\pm0.004$.
+
+The paired log-ratio row does not have the term, because $c$ cancels (bias 0.002 SD, SE ratio
+1.0007). The difference scale has the analogous $(\widehat{\mathrm{ATE}}-\mathrm{ATE})^2$ term, but
+it is small: 0.04 to 0.05 SD. The term is large on these rows because S is close to the best
+constant, so the row's first-order spread is small (SD $1.6\times10^{-3}$) next to an $O(1/n)$
+term that does not depend on the score ($2.6\times10^{-4}$ at $n=2{,}000$).
+
+The implementer applies these decisions in a new declaration commit. This plan does not edit
+cleverly-tmle.
+
+### Point 1: keep the estimator, and price the term
+
+**Decision: keep the TMLE substitution estimator and the target $R_L(s)-R_L(c)$. Price the
+predicted bias and SE ratio before the run.** I weighed two other options.
+
+- *Target the constant jointly.* The constant is already targeted: the arm-mean columns $(1,0)$
+  and $(0,1)$ are in the span (2.4), so $c_n=\log(P_n\bar Q^*_t/P_n\bar Q^*_r)$ is the TMLE of
+  $c_0$. The term is not a nuisance remainder. It is the curvature of the target in $c$: the
+  plug-in of a minimum, $R_n(c_n)\le R_n(c_0)$, sits below the true minimum by about
+  $\operatorname{Var}(R_n'(c_0))/(2R''(c_0))$. The reviewer's oracle draws show it at the true
+  $\bar Q$ and $g$, where no targeting is needed. No choice of fluctuation removes it.
+- *Report the log-ratio comparison without the best-constant term.* For two scores, that report
+  already exists: the paired row, $R_L(s_1)-R_L(s_2)$, which is unaffected. The single-score
+  risk difference against the best constant is the shipped parameter. It is the one number that
+  says whether a score beats having no heterogeneity at all, and the KL reading of 2.1 rests on
+  it. Removing it, or removing its gated rows, because the theory predicts a finite-sample term
+  would drop cells to avoid a red. `guide/studies.md` ("Red cells") counts that as gaming.
+- *A second-order correction*, subtracting a plug-in estimate of
+  $R''(c_n)\widehat{\operatorname{Var}}(c_n)/2$, is also rejected. The corrected value is no
+  longer a functional of $\bar Q^*$, which loses merits 1 and 3 of 2.4. Coverage is already
+  nominal at the oracle (0.955 and 0.952 in `p4`), so the correction would buy about 3% of MSE
+  and nothing in coverage. And for coherence the difference scale's $\widehat{\mathrm{ATE}}^2$
+  would need the same correction.
+
+An SE ratio above 1 means the reported SE is conservative, not too small. The interval keeps its
+coverage. So the term is a finite-sample property of a sound estimator. It is not a defect, and
+it is priced as one would price any known finite-sample property.
+
+### Point 2: one n per study record
+
+The rule "a study record holds one n for all rows" (`guide/studies.md`, "Sizing", line 89) does
+not match the harness. `StudyRecord.n` is "the sample size of every scenario that `scenario_n`
+does not name" (`tests/studies/evidence/registry.py:135-136, 149`), and nine study modules
+set `scenario_n` (for example `tests/studies/canonical_long_horizon_ltmle.py:335`). Property
+groups declare their own `n` in every gated study: this study already runs its DR groups at
+4,000 beside groups at 2,000, and `conditional-projection` runs 1,000 and 4,000.
+`docs/development/method-benchmarking.md` asks a record to register "the sample size"
+(`:449`, `:684`) and does not forbid per-group sizes. So the rule can only bind the record's own
+`n`, the primary's size. The primary stays `paired_2k` at 2,000. A property group at another n
+is allowed. I recommend rewording the guide line to "A study record's `n` is its primary's size;
+`scenario_n` and property groups declare their own." The plans owner decides; this plan does not
+edit the guide.
+
+### Point 3: pricing, not buying
+
+Each remedy below is fixed before any run, from theory and from pilot draws on their own stream.
+None moves a margin, the law, a learner, a seed or a band after a verdict. Each one makes a gated
+cell test the claim it states, at the design point where the theory places it. A design that
+expects a predicted, non-defect term to fail its gate is the badly sized design, and pricing it
+corrects that. Buying a pass would mean changing replications, margins or cells after seeing a
+red, or choosing them to hide an excess the theory does not explain. Two rules below guard
+against that:
+
+- the pilot's excess must agree with the theory before any n changes (B2, step 3);
+- the red-cell route of S4 needs the excess to match an independent prediction in both sign and
+  size.
+
+### Decisions by finding
+
+| id | finding | decision | changes the declaration | sections |
+| --- | --- | --- | --- | --- |
+| B1 | the log-ratio DR bias rows are priced at zero bias; the predicted bias is about 0.12 SD | **adopted.** Every positive bias row, on both scales, is priced at its theory bias: the analytic second-order term at the design's nuisance limits (the formula of `p2_bias.py`, with the $g$ projection of `p6`). A first-principles oracle simulation checks it (below). The design test asserts a pass probability of at least 0.99 per row. $R_{\mathrm{BIAS}}$ for both DR groups becomes the smallest multiple of 400 that meets this, about 1,600 by my arithmetic: 0.996 and 0.998 for the two log-ratio rows, where 1,000 gives 0.941 and 0.963. The reviewer's 2,000 also passes; the rule, not a copied number, sets R | yes | 5.1 |
+| B2 | the calibration sizing pools the log-ratio rd rows with cells they are not exchangeable with | **adopted, with a declared n rule.** (1) The pilot of every calibration group goes to 2,400 draws, not only the log-ratio groups (S3). (2) The three log-ratio rd rows (`single_crr_2k` S, `paired_crr_2k` S and SB) form their own pool group in `calibration_groups`. (3) $R_{\mathrm{CAL}}$ is recomputed by the arm-pooled rule: family pass at least 0.95, and each of the three rows at least 0.90. (4) A committed oracle reference is the declared finite-sample prediction (below). (5) The n rule, decided by the design test before the run: if the pilot's pooled S-rd ratio exceeds the oracle reference by more than its 99% interval, the excess is not the theory term, so the work stops and a paired oracle-against-fitted diagnosis runs on fresh seeds; n does not change to absorb it. If the pilot agrees with the reference but no R up to the cap meets the declared calibration rule (each row at least 0.90 and family at least 0.95; design re-review, deviation 1), `single_crr_2k` and `paired_crr_2k` move to $n=4{,}000$ in full, with a fresh 2,400-draw pilot and the oracle reference at 4,000, and $R_{\mathrm{CAL}}$ is recomputed. That roughly halves the oracle's predicted SE-ratio excess; the pilot's excess over the oracle (about 0.02) does not halve (design re-review R1), and the sizing prices it. Otherwise both stay at 2,000. Never widen the band | yes | 5.1, 3.4 |
+| S1 | the declaration commit does not contain the retry its pilot used | **adopted.** The new declaration commit, made after every change in this table, is the declared commit. Its message and the `regenerate.py` docstring list what changed since `3c00484` and why: the retry (`8fb90bd`), the score test of S2, the 2,400-draw pilots, the separate pool group, $R_{\mathrm{CAL}}$ and $R_{\mathrm{BIAS}}$, the oracle reference, the n decision, and the red-cell route. `progress.md`, the runner brief and the method-evidence page name that commit | yes | 5.1, 7 |
+| S2 | the retry is a data-adaptive submodel whose score equations hold only to a fixed tolerance | **adopted, with a different fix.** The scope is recorded in 2.4 and 2.6. The acceptance test becomes n-aware by judging the scores themselves, not by the reviewer's `min(1e-3, 0.05/sqrt(n))`. A reduced-span fit is accepted only if `out_of_span` is at most $10^{-3}$ **and** every original numerator's score equation, the dropped ones included, meets the library's `scaled_var` threshold, $\widehat{sd}_j/(\sqrt n\min(\log n,\dots))$ (`src/cleverly/fluctuation/_score.py:406-418`, through `rule_ratio_at(..., "scaled_var") <= 1`). Otherwise the fit refuses with the 2.4 `DataError`. Reason: the residual score of a dropped equation is exactly what enters the estimate's remainder. A threshold of order $\widehat{sd}/(\sqrt n\log n)$ makes it $o_P(n^{-1/2})$ in SE units at every n, so 2.6 holds for every reported fit. A geometric bound controls only a proxy, whose link to the SE runs through the law-dependent $\lVert\text{column}\rVert\lVert\text{residual}\rVert$. At $n=2{,}000$ the $10^{-3}$ bound already implies about 0.045 SE, under the score test's 0.13 SE, so no pilot fit should change. The implementer checks this and reruns the log-ratio pilot from replicate 0 if any fit changes. A reduced-span fit is stamped in the span record (`reduced`, the number of directions dropped) and reads `experimental` (3.4). `comparison.csv` publishes, ungated, each group's count of reduced-span fits and their coverage | yes (bytes of the log-ratio path; `score_assessment_properties.py`) | 2.4, 2.6, 3.4, 4, 5.1 |
+| S3 | the committed pilot does not hold the `paired_2k` extension that progress cites | **adopted, wider.** The pilot CSV holds 2,400 draws (replicates 0 to 2,399 on `se_ratio_pilot`) for **every** calibration group. Extending only the groups that read high, as `paired_2k` was after its 1.059, pulls the pooled estimate toward 1 by regression to the mean and understates the heterogeneity. One pilot length removes that selection. Cost: about 1,600 more fits for each of the five groups not yet extended, roughly 0.3 CPU-h | yes | 5.1 |
+| S4 | the red-cell reading has no route for a theory-predicted finite-sample term | **adopted, narrowly.** It is declared in the `regenerate.py` docstring before the run, and it applies only to single-score risk-difference rows (either scale), the rows that carry the term. A red bias row, or a red calibration row whose SE-ratio interval excludes 1, is finite-sample, not a defect suspect, only when all three hold: (a) the excess has the predicted sign (bias above 0, SE ratio above 1); (b) its 99% interval contains the declared prediction (the analytic bias, or the oracle SE ratio); (c) the diagnosis finds no defect. It then goes to `reporting` with an owner in the Red-cell owners table. Any other red is a defect suspect. The route extends the finite-sample rule of `guide/studies.md`, which requires the SE-ratio interval to contain 1. I recommend the guide adopt it in general; Eric decides | yes (`regenerate.py` docstring) | 5.1 |
+| N1 | calibration rows on law H whose S is linear in $W_1$ cannot see the plug-in term | **adopted.** The method-evidence page says that the binary groups cover the plug-in term | no | 6 |
+| N2 | the power cell is robust | no change | no | — |
+
+**The oracle reference** (B1, B2, S4). A new script, `tests/studies/score_assessment_oracle.py`,
+writes `tests/studies/score_assessment_oracle.csv` from its own named stream. For each
+single-score log-ratio rd row (and, at $n=4{,}000$, the DR rows) it records the standardized
+bias, the SE ratio and the coverage of the one-step at the law's own $\bar Q$ and $g$, from
+40,000 draws. It is written from first principles, as `p4_oracle.py` is. It must not call the
+library's `_one_step_estimates`, so that the prediction does not share code with the estimator it
+judges. The design test reads the CSV, checks that the analytic bias lies inside its simulation
+interval, and uses the reference in the n rule of B2 and in the route of S4. A 75-second
+simulation does not belong in the fast tier, hence the committed CSV.
+
+**Budget.** The declaration's measured cost was about 1.9 CPU-h. Rev 2.2 adds:
+
+- the pilot extensions, about 0.3 CPU-h;
+- the oracle reference, a few CPU-minutes;
+- $R_{\mathrm{BIAS}}=1{,}600$, about +0.04 CPU-h;
+- if the n rule moves the two log-ratio calibration groups to 4,000, roughly +1.5 CPU-h.
+
+That makes about 2.3 to 3.8 CPU-h, inside the 8 CPU-h budget. Cost decided none of these points.
+
+**What the implementer does beyond the reviewer's smallest fixes:**
+
+- the pilot extension covers every calibration group, not only the log-ratio groups and
+  `paired_2k` (S3);
+- the retry's acceptance uses the `scaled_var` score test, not `min(1e-3, 0.05/sqrt(n))`, and
+  reduced-span fits read `experimental` (S2);
+- the oracle reference is first-principles code in a committed CSV, not a reuse of
+  `_one_step_estimates` (B1, B2);
+- $R_{\mathrm{BIAS}}$ comes from the 0.99 rule, not from the reviewer's 2,000 (B1);
+- a pilot excess beyond the theory stops the work for a diagnosis instead of moving n (B2);
+- the S4 route requires the predicted sign and size, and covers single-score rd rows only.
 
 ## Rev 2
 
@@ -228,6 +355,20 @@ The ATE fit supplies cross-fitted $\bar Q^0$, $g$ and $\Pi$, as now (`study.py:5
   calibration coefficients still moved by {shift:.1e} (relative) after {rounds} rounds", worded
   as the targeting curve's unsolved-fluctuation `DataError` (`targeting_curves.py:1000-1013`).
   On success it reports the $\beta$ the last covariate used, as the shipped loop does.
+  **Reduced-span retry** (branch `8fb90bd`; rev 2.2, S2). Near two calibration slopes, about 0.5
+  and 0 (where $e'=\operatorname{expit}'(\text{centre})/2$ and where $e'=0$), a score's numerators
+  are collinear to second order. The thinnest span direction flips as $\beta$ crosses the slope,
+  and the rounds cycle. A fit whose full-span rounds do not settle therefore reruns from its best
+  round along the span without its thinnest direction, then without its two thinnest, at most one
+  per score. It reports the first that settles **and** passes two tests: every numerator within
+  `_REDUCED_SPAN_BOUND = 1e-3` of the reduced span, and every original numerator's score equation,
+  the dropped ones included, inside the `scaled_var` threshold
+  $\widehat{sd}_j/(\sqrt n\min(\log n,\dots))$ at the accepted $\bar Q^*$. Otherwise it refuses
+  with the `DataError` above. The span is then chosen from the data. The second test is what keeps
+  the expansion of 2.6 valid at every n. A fixed $10^{-3}$ alone would leave each dropped equation
+  unsolved by about $10^{-3}\lVert\text{column}\rVert\lVert\text{residual}\rVert$, which is
+  0.045 SE at $n=2{,}000$ but not $o_P(n^{-1/2})$ as n grows. The span record carries `reduced`,
+  and such a fit reads `experimental` (3.4).
 
 Every reported value is the **substitution** estimate from $\bar Q^*$, for example
 $\hat\psi_{12}=P_n[w(s_1^2-s_2^2)]-2P_n[w(s_1-s_2)(\bar Q^*_t-\bar Q^*_r)]$ and
@@ -309,6 +450,26 @@ plus $(\widehat{\mathrm{ATE}}-\mathrm{ATE})^2$ for the single-score difference-s
 $O((c_n-c_0)^2)$ for the log-ratio constant (the derivative of $R_L(c)$ in $c$ vanishes at $c_0$),
 and $O(\lVert\beta_n-\beta_0\rVert^2)$ for the log-ratio calibration (a Z-estimator, as
 `conditional-effects.md` "Remainders" states for the log-CRR projection).
+
+**The best-constant term in finite samples** (rev 2.2). $c_n$ minimizes the estimated risk among
+constants, so $R_n(c_n)\le R_n(c_0)$. The single-score log-ratio risk difference is therefore
+biased upward by about $\operatorname{Var}(R_n'(c_0))/(2R''(c_0))=O(1/n)$, and the curve
+evaluated at $c_n$ overstates the SE slightly. These are $O(n^{-1/2})$ in SD units and vanish
+asymptotically. They are large only when the row's own spread is small, that is when the score
+is close to the best constant. The study's rows measure 0.16 SD of bias and an SE ratio of 1.027
+at $n=2{,}000$ with oracle nuisances, with coverage at 0.955. The paired row has no such term,
+because $c$ cancels. The difference scale's $(\widehat{\mathrm{ATE}}-\mathrm{ATE})^2$ is the
+same kind of term, at 0.04 to 0.05 SD. The study prices both (5.1), and the docs state the
+log-ratio one.
+
+**The reduced-span retry** (2.4). For a fit that the retry accepts, every original score equation
+holds to $o_P(n^{-1/2})$ in SE units by the `scaled_var` test, so the expansion above holds. At a
+true calibration slope at a collinear point the retry fires with a probability that does not
+vanish, and its acceptance or refusal depends on the data. Slope 0, a score that carries no
+information about the effect, is a realistic case. No cell measures coverage there: the study's
+true slopes are 0.734, 0.835 and 0.259, so there the retry's probability goes to 0 and the limit
+law is unchanged. A reduced-span fit therefore reads `experimental`, and the docs say that
+coverage at a true slope near 0 or 0.5 is not measured.
 
 **Verdict: not of the linear-remainder form**, by the test of `guide/linear-remainder-audit.md`.
 The estimator fits no reduced regression on an estimated index: the fluctuation features are
@@ -447,7 +608,11 @@ A single-score estimate reads `supported` when its key is in the first table and
 binary treatment, iid unweighted rows, complete outcomes and cross-fitted nuisances; the paired row
 needs its key in the second set as well. Each departure adds its reason, worded as
 `targeting_curves.REASONS` (`:139-162`): unmeasured configuration, weights, clusters, missing
-outcomes, a pair of a multi-arm treatment, not cross-fitted. The key ignores whether `compare=`
+outcomes, a pair of a multi-arm treatment, not cross-fitted, and (rev 2.2) a log-ratio fit that
+settled only on a reduced span ("the log-ratio fluctuation settled only after dropping a
+collinear direction; no study measures coverage there"). If the n rule of rev 2.2 moves the
+log-ratio calibration groups to $n=4{,}000$, the table's cell names change with them, and the
+docs state the size at which the log-ratio rows were measured. The key ignores whether `compare=`
 was passed for the single-score rows: the estimator is the same TMLE along a span that contains
 the row's features, and `single_crr_2k` measures the no-compare fit on the scale where the
 fluctuation alternates. `_support_rows.EXEMPT_STUDIES` (`src/cleverly/_support_rows.py:5296`)
@@ -534,6 +699,7 @@ New file `tests/unit/test_score_assessment_tmle.py` unless noted; refusals stay 
 | T15 | the refactor is bit-neutral: the pre-refactor arrays captured at `f22208d8` (section 3.1) equal the branch head's under `np.array_equal`, on the non-oracle fixture and one cell-H replicate, recorded in `rows/X97/progress.md`. The committed suite keeps `tests/unit/test_targeting_curves.py` green, including its non-oracle identity tests (`:424-475`), where $\epsilon\neq0$ | a refactor that moves the curve. Committed arrays are not used: a test must tolerate rounding changes from floating library versions (`CLAUDE.md`, "Tests and tooling"), so the bit-equality check is a one-time record |
 | T16 | `summary()`, `to_frame()` and `__repr__` structure, single and paired | — |
 | T17 | failure path: with the outer-round cap monkeypatched to 1 on the six-cell law, where $\beta$ moves between rounds, the log-ratio assessment raises the `DataError` of 2.4 | a loop that returns an unsettled $\beta$ |
+| T18 | reduced-span acceptance (rev 2.2, S2): on the witness draw of T7a, the accepted fit's every original score equation meets `scaled_var`, its span record reads `reduced >= 1`, and its estimates read `experimental` with the reduced-span reason. A monkeypatched acceptance that skips the score test, with the bound loosened so that a dropped equation's score exceeds its threshold, must be refused | a retry that accepts on the geometric bound alone; a reduced fit that reads `supported` |
 
 The existing Gâteaux, mutation and calibration tests of the single path
 (`test_conditional_contrast.py:585-679`) keep passing unchanged: with oracle nuisances on the
@@ -621,11 +787,21 @@ framework's primary verdicts.
   untargeted displacements need 0.33 own-SD units (0.25 plus the 99% half-width $2.576/\sqrt{1000}$)
   and read 7.2 and 4.1.
 - Bias rows: the half-width 0.081 leaves the positive rows a pass probability $\approx1$ at zero
-  bias.
+  bias. **Superseded by rev 2.2 (B1):** each positive bias row is priced at its theory bias, not at
+  zero, with at least 0.99 per row, and $R_{\mathrm{BIAS}}$ is the smallest multiple of 400 that
+  achieves it (about 1,600).
+- **Rev 2.2 (B2).** The three single-score log-ratio rd rows form their own pool group, with the
+  committed oracle reference as their declared finite-sample prediction, and the n rule of the
+  Rev 2.2 section decides before the run whether the two log-ratio calibration groups stay at
+  2,000 or move to 4,000. The declaration's $R_{\mathrm{CAL}}=7{,}600$ (`progress.md`) is
+  recomputed from the 2,400-draw pilots.
 
-**Pilot.** 800 fits of each calibration group on the pilot stream, committed as
-`tests/studies/score_assessment_pilot.csv` (SE ratios, kurtosis, seconds per fit), before the
-declaration commit. Then the design review, then a smoke of two replicates per group.
+**Pilot.** 2,400 fits of **every** calibration group on the pilot stream (rev 2.2, S3; the
+first declaration used 800, then extended `paired_2k` alone), committed as
+`tests/studies/score_assessment_pilot.csv` (SE ratios, kurtosis, seconds per fit, failures), at
+the code of the declaration commit, before it. Beside it is the oracle reference,
+`tests/studies/score_assessment_oracle.csv` (Rev 2.2). Then the design review of the new
+declaration, then a smoke of two replicates per group that also runs the driver's verdict path.
 
 **Comparator.** None. EconML 0.16.0's `RScorer` and `DRTester` (section 0) score one model at a
 time with no interval and no paired risk; grf's paired comparison is of a ranking functional
@@ -639,7 +815,11 @@ then goes to `reporting` with an owner. A red `type_i_error` or `power` cell, or
 bias row, is a defect suspect: the power and the truths are exact-law numbers. A control that
 does not fail is a red of the study, and the claim of the cell it guards is withheld until the
 control is repaired under a fresh declaration. No replicate count, law, learner, margin or seed
-moves after a verdict.
+moves after a verdict. **Rev 2.2 (S4):** one declared exception to "defect suspect". A red on a
+single-score risk-difference row, bias or SE ratio, is finite-sample when its excess has the
+predicted sign, its 99% interval contains the declared prediction (the analytic bias, or the
+oracle SE ratio of `score_assessment_oracle.csv`), and the diagnosis finds no defect. It then goes
+to `reporting` with an owner.
 
 **Budget** (single-thread seconds per fit are provisional, from the shipped 0.30 s of
 `assess_score_2k` plus the fluctuation; the pilot measures them):
@@ -655,6 +835,8 @@ moves after a verdict.
 | **total** | | | **3.8** |
 
 About 1 hour of wall time on the 4-core cloud runner; budget 8 CPU-hours (twice the estimate).
+The pilot measured 0.06 to 0.167 s per fit, and the declaration's total was about 1.9 CPU-h at
+$R_{\mathrm{CAL}}=7{,}600$. Rev 2.2 puts it at about 2.3 to 3.8 CPU-h (section "Rev 2.2").
 
 ### 5.2 Rerunning `conditional-projection` under a fresh declaration
 
@@ -735,7 +917,7 @@ in its manifest.
 | page | change |
 | --- | --- |
 | `docs/technical-reference/conditional-effects.md` | "What this solves" table row of the external score (`:17`): TMLE, paired row. "Remainders" (`:108-123`): the score paragraph of 2.6. "External scores" (`:205-230`): rewritten for the TMLE, the paired risk and its two scales, the arm-specific log-ratio weights, the KL reading, the one-step's role, the in-sample and out-of-fold limits, the selection caveat. "Weights, clusters and missing outcomes" (`:358-364`): the assessment inherits them, with the few-cluster rule. "Refusals" (`:394-420`): the new rows. "Status and evidence" (`:422-476`): the `score-assessment` study, the measured-configuration table, and the sentence that the external-score check reads experimental (`:440`) |
-| `docs/technical-reference/method-evidence/score-assessment.md` | new, from the registered results, and added to the toctree of `docs/technical-reference/method-evidence/index.md` (`:90`), without which `nox -s docs -W` fails |
+| `docs/technical-reference/method-evidence/score-assessment.md` | new, from the registered results; it names the declared commit (rev 2.2, S1), states the best-constant term and its measured size, the reduced-span counts and their coverage, the n of the log-ratio rows, and that the law-H rows whose S is linear in $W_1$ cannot see the plug-in part of the calibration curve, which the binary groups cover (N1); and added to the toctree of `docs/technical-reference/method-evidence/index.md` (`:90`), without which `nox -s docs -W` fails |
 | `docs/api/results-assessment.md` | `:41` and `:57`: the `ScoreAssessment` entry and `assess_score`, with the paired row and the new fields |
 | `docs/technical-reference/method-evidence/conditional-projection.md` | every row from the full rerun's artifacts (rows `:89-91` now measure the TMLE); the limitation at `:216`; the manifest and run-log links |
 | `docs/technical-reference/method-evidence/validation-grid.md` | a `score-assessment` row; the conditional-projection row's "the score check on one scale" (`:82`) |
@@ -772,6 +954,11 @@ Tests outside the new module that the change reaches (finding 7):
 3. Tests T1 to T17; fast suite (`pytest -q -n auto --dist loadgroup`).
 4. Study declaration, pilot, design test with computed numbers; design review
    (`guide/step-prompts.md` section 7); fix findings; smoke with two replicates per group.
+   Rev 2.2: the first declaration (`3c00484`, then `8fb90bd`) was reviewed. Next, in order: the
+   S2 acceptance test and T18; the 2,400-draw pilots of every calibration group; the oracle
+   reference; the design-test changes for B1, B2 and the n rule (applied, and a new pilot if
+   it moves n); the S4 route in the `regenerate.py` docstring. Then one new declaration commit,
+   named in `progress.md`, and a short design review of the changes before the runner brief.
 5. Push the branch; a runner brief for the `score-assessment` declared run (cloud), read and
    register it.
 6. The `conditional-projection` declaration of 5.2: pilot, design test, `regenerate.py` docstring,
