@@ -1,13 +1,41 @@
 # Fix-2 plan: a per-coordinate Student t reference for the simultaneous band
 
-Rev 2, 2026-11-12. Code read at cleverly-tmle `11367449` (main, the merge of #629, the Wave 2
-default band). Every `file:line` below is at that commit. The diagnosis this plan rests on is
+Rev 3, 2026-11-12. Code read at cleverly-tmle `1702164b` (main, the merge of #630). Every
+`file:line` below is at that commit; rev 2 read `11367449`, and the anchors that moved are
+re-read. The diagnosis this plan rests on is
 `rows/Fix-2/diagnosis.md` (same directory; scripts in `diag/`). Sources are only those read
 first-hand in `rows/Fix-2/sources.md` (plans #568), `rows/Fix-3/sources.md` and
-`band-finite-sample-sources.md`; anything else is marked **unread**. Fix-3's plan is read at plans
-branch `claude/project-thread-ehxpx0`, `rows/Fix-3/plan.md` (sections 1.2, 2.5, 2.8, 3.1, 7, 8.8,
-8.10). **[derivation]** marks this plan's own reasoning, **[guess]** a guess, **[estimate]** a
+`band-finite-sample-sources.md`; anything else is marked **unread**. Fix-3's plan is read at rev 2, plans
+branch `claude/project-thread-ehxpx0`, commit `f2f73f1`, `rows/Fix-3/plan.md`. **[derivation]** marks this plan's own reasoning, **[guess]** a guess, **[estimate]** a
 number not yet measured.
+
+## Rev 3
+
+The re-review of rev 2 found no blocker, three majors and thirteen minors. After it, Fix-3
+accepted D7 (22:10Z) and then wrote its rev 2 (plans `f2f73f1`), which withholds nothing on its df.
+Each finding, what this revision does, and where.
+
+| finding | verdict | what changed | sections |
+| --- | --- | --- | --- |
+| Major 1: the green-cell upper bound was misassigned and could not pass at the planned R; whether a failing clause blocks a licence | adopted | the two cross-fitted shapes join the nonzero-witness group (their expected gain is about 0.009 to 0.010); the 0.005 upper bound is dropped, and high-Kish cells rely on their own 0.98 ceiling, with paired gain against a predicted gain `sum_j 2 phi(c)(c_j - c)` reported; 1.1 item 4, 5.5 and test 9 state that a licence needs the cell and every clause of its paired controls | 1.1, 4, 5.2, 5.5 |
+| Major 2: keeping withheld estimates in the band conflicted with the band code; no concrete code | adopted, and shrunk by Fix-3 rev 2 | multiplier.py re-read on main `1702164b`. With nothing withheld on its df, the band's SE path is unchanged: `_band_endpoints` keeps its body and the `t` path calls it per estimate. The code rows name `CONSTANT_ARM_BAND_REFUSAL`, `constant_arm_members` (reading the status `"constant_arm_cell_plugin"`; no stored field), the check in `_checked_items` ahead of `refuse_inference`, the skip at each call site ahead of the member filter, the summary text in `_band_settings`, and the constant-cell check per shape | 1.1, 1.2, 3, 5.1 |
+| Major 3: the held-out cell may be designed to fail | adopted | `diag/heldout.py` fitted the strata law at n = 1,000 and 1,500 (2,000 planning draws each). n = 1,000: constant cells 1.95%, gated `t` coverage 0.9345 (0.953 on fits with no constant cell), unpooled pass probability 0.70 at R = 4,000. n = 1,500: 0.9565, but the default band already reads 0.945. **The cell stays at n = 1,000, declared at risk**, out of the sizing family and licensing no row, with a declared reading of a red verdict. No planning fit's coverage moves between floors 2, 5 and 10, so the floor arms carry a declared D4 rule but are not expected to move it | 1.1, 5.2, 5.3, 8, 11 |
+| D7 caveat: Fix-3's `K` is over carrying rows, the band's over all rows | moot | Fix-3 rev 2 withholds nothing on its df, so the df-floored case is gone | 2.5 |
+| minor 1: Kish cannot exceed n | adopted | test 4 tests the mapping at `nu = 1e11` and the infinite branch, and the band at n = 1,000,000 against the expansion | 4 |
+| minor 2: cell count; gain clauses outside the sizing family | adopted | eleven licensing cells; every gated clause enters the family pass probability | 5.3 |
+| minor 3: the expansion check is deterministic but ungated | adopted | asserted in the row module and in a fast-tier test on committed rows (test 12) | 4, 5.2 |
+| minor 4: the pilot could retune thresholds | adopted | magnitude threshold and witness assignment are declared formulas of pilot quantities | 5.1, 5.2 |
+| minor 5: `sparse.influence_row` duplicates the count | adopted | it calls `kish_count` | 1.1, 3 |
+| minor 6: no guard makes clustered, weighted or repeated `t` bands experimental | adopted | new `band_support` keyword `shape`, passed by each call site | 1.1, 3, 4 |
+| minor 7: T13 and T14 have no band kind; key form | adopted | the eight rows' changes are tabulated: two add the triple, six add the `band` kind; T14 also licenses its passing default cell (Q5); `strata__simultaneous_band` joins `UNMAPPED_BAND_CELLS`; keys use `_t_band` | 1.1, 3, 4, 11 |
+| minor 8: anchors | adopted | re-anchored at `1702164b` | throughout |
+| minor 9: `u` needs the infinite branch | adopted | stated | 2.2 |
+| minor 10: "conservative under shared SE noise" is heuristic | adopted | marked a guess, with the Slepian-type direction named and no result claimed | 2.3 |
+| minor 11: 0.96% against Fix-3's 1.2% | moot | the measurement was of the df-floored case, withdrawn with `diag/withheld.py` | 2.5 |
+| minor 12: make Fix-3's amendment a precondition | adopted, then met | Fix-3 accepted at 22:10Z and its rev 2 states the band rule, so step 3 has no remaining precondition | 7 |
+| minor 13: diagnosis.md stale | adopted | a paragraph says where the plan supersedes it (study name, control name, pointwise route, F28); the Kish-near-1 row is corrected (finite, about 48 times `c` at Kish 1 unfloored) | `diagnosis.md` |
+| review note: Kauermann-Carroll matching | adopted | 2.6 says display (9) is a one-sided quantile shift and checks `nu = 2/v` against their Example 5 | 2.6 |
+| Fix-3 rev 2 (plans `f2f73f1`) | adopted | 2.5, 2.6, 5.7, 7, D4, D6, D7 rewritten: no df withholding; the band refuses only for `"constant_arm_cell_plugin"`; bounded pointwise intervals move to the band's range-logit scale, so 5.7's containment is restated by target kind (exact on both kinds for the `t` band when `c >= 1.96`; the default band can invert only on unbounded targets) | 2.5, 2.6, 5.7, 7, 8 |
 
 ## Rev 2
 
@@ -48,8 +76,8 @@ Majors are M1 to M6 and minors m1 to m14, in the review's order.
 | why they are red | not the error-SE coupling of the six-regimen cell, which the logit scale already removed. In every cell each coordinate's tail beyond the band's critical value is 1.3 to 1.5 times its nominal mass. Two of the cells are driven mostly by an SE level 2.6 to 2.8% low, and `strata` by heavy tails of the estimates themselves on its low-Kish coordinates. No defect was found (diagnosis section 2) |
 | what ships | an opt-in band option `band_reference="t"`. The multiplier critical value `c` is unchanged. Estimate `j` is banded at `c_j = F_{t, nu_j}^{-1}(Phi(c))`, with `nu_j = max(Kish_j, 5)` and `Kish_j = (sum_i d_ij^2)^2 / sum_i d_ij^4` of the centred curve the multiplier draws from. The default stays `band_reference="normal"`. Support licenses the option only on the rows whose `band-t-reference` cells pass |
 | what it does on the red cells (post hoc, diagnostic) | 0.9421, 0.9458 and 0.9437 on the committed seeds (diagnosis section 4). The rule was chosen on those seeds |
-| registered study | `band-t-reference`, its own seed stream. A held-out strata cell at n = 1,000 is declared before a salted 800-replicate pilot, which plans R. Cells: the three shapes at n = 2,000 and 8,000, the held-out cell, two cross-fitted shapes, two high-Kish green shapes (one unbounded), and the `longitudinal-sdr` six-regimen fit as the other law. Paired normal-reference controls carry a 1e-4 nonzero witness, a 0.003 gain-magnitude clause on the red shapes, and a 0.005 upper bound on the green ones. R comes from the arm-pooled predictive rule, planned at 4,000 a cell [estimate]. About 16 CPU-h [estimate], ceiling 30 |
-| pointwise intervals (Fix-3) | unchanged by this row. The two rows share the function `kish_count`, not a df value or a floor: the band reads `max(K, 5)`, Fix-3's pointwise interval reads `2K / (1 - K/m)` and withholds below 5 (2.6, 5.7). An estimate Fix-3 withholds does not leave the band: it stays in on its plug-in SE, or, for a constant arm cell, the fit's band is refused with a named status (2.5). Fix-3's PR 2 must keep the band family, and this study is declared on code before that PR (7) |
+| registered study | `band-t-reference`, its own seed stream, declared on code before Fix-3's PR 2. A held-out strata cell at n = 1,000 is declared before a salted 800-replicate pilot, **at risk** (planning reading 0.9345, pass probability 0.70 at R = 4,000, the shortfall being constant-cell refusals) and licensing no row. Cells: the three shapes at n = 2,000 and 8,000, the held-out cell, two cross-fitted shapes, two high-Kish shapes (one unbounded), and the `longitudinal-sdr` six-regimen fit as the other law. Paired normal-reference controls carry a 1e-4 nonzero witness and, on the red shapes, a gain-magnitude clause at a threshold set by a declared formula of the pilot (at most 0.003); high-Kish cells rely on the 0.98 ceiling. R comes from the arm-pooled predictive rule over the eleven licensing cells with their control clauses, planned at 4,000 a cell [estimate]. About 16 CPU-h [estimate], ceiling 30 |
+| pointwise intervals (Fix-3) | unchanged by this row. The rows share `kish_count` and the cap at 5, not a df value: the band reads `max(K, 5)` on every coordinate; Fix-3's rev 2 puts bounded binary-outcome targets on the band's range-logit scale with no df, and every other unclustered target on a t at `max(2K / (1 - K/m), 5)` (2.6, 5.7). Fix-3 withholds only a constant-cell estimate, and such an estimate refuses the band under `"constant_arm_cell"`, counted not covered (2.5, D7, agreed with Fix-3) |
 | decisions for Eric | D1 option or default (card open; the plan proceeds on the option); D2 whether the red-cell owner closes on the option's study; D3 the df rule; D4 the floor; D5 a failed study; D6 the shared df function; D7 the band and Fix-3's withheld estimates (section 8) |
 
 ## 0. Sources read
@@ -62,7 +90,7 @@ Majors are M1 to M6 and minors m1 to m14, in the review's order.
 | `rows/Fix-3/sources.md` | Verdict; sections 2, 5a, 5b, 6, 7, 11 | Satterthwaite t references with a working-model df (Bell and McCaffrey 2002, published; Imbens and Kolesar 2016, NBER WP; Fay and Graubard 2001, author copy; Pustejovsky and Tipton 2018, arXiv v2); "feasible Welch" df from realised terms is noisy and conservative (Bell and McCaffrey §4; Imbens and Kolesar §2-3); conservative below about 5 df (Bell and McCaffrey, Discussion; Pustejovsky and Tipton §3.1); coverage set by the count of contributing units (Rothe 2017, IZA DP 8758); CCK bounds vacuous at this size (§11) | first-hand by the local research thread |
 | `band-finite-sample-sources.md` | sections 1 to 7 | CCK 2013 Theorems 3.1 and 3.2, CCK 2017 Corollary 4.2: first-order validity of multiplier critical values for a max over a fixed family; BCD 2001/2002 on the logit and arcsine intervals; Hall (1986, 1988) on two-sided percentile-t orders; no source analyses a max with the SE re-estimated per resample | first-hand by the local research thread |
 | `rows/Fix-2/sources.md` (plans #568) | Verdict 1 to 4; table of corrections; sections 1, 2, 4, 7; "Not read" | Pallmann, Ritz and Hothorn 2018 (author version) §2.3, §2.4, §3 and Figure 3: multivariate t with `nu_min = min_j (n_j - q_j)` held size in small Gaussian samples, the average df over-rejected even at `n_k >= 10`, comparison-specific critical values worked unless `n_k < 5`, and a normal or t copula on univariate t margins kept control below that, conservatively. Hothorn, Bretz and Westfall 2008 (LMU TR 19) §3: one df for every component, exact only for normal linear models (`nu = n - p - 1`), normal otherwise. Fay and Graubard 2001 (author copy) App. A: moment-matched `d`; App. B: the realised-term df `d_hat = R / (1 + (R - 1)/(K - 1)^2)` with `R` a Kish count of the squared centred terms, conservative in their simulations (size 0.034 against 0.055 at K = 20). Kauermann and Carroll (SFB 386 DP 189, 2000, the earlier version) Theorem 2, display (8): coverage deficit `phi(z_p) var(sigma_hat^2)(z_p^3 + z_p)/(8 sigma^4)`, under independence of `sigma_hat^2` and `theta_hat - theta`; display (9), the adjusted quantile | first-hand by the local research thread; the versions read are those named |
-| `rows/Fix-3/plan.md` (plans branch `claude/project-thread-ehxpx0`) | sections 1.2, 2.5, 2.8, 3.1, 7, 8.8, 8.10 | Fix-3's df `2K / (1 - K/m)` over the carrying rows; the withheld status `"sparse_influence_plugin"` below 5 df or for a constant arm cell; its proposal that a withheld estimate leave the band (8.8); its `kish_count` signature (3.1) | read here |
+| `rows/Fix-3/plan.md` rev 2 (plans branch `claude/project-thread-ehxpx0`, `f2f73f1`) | Rev 2 table; Decision summary; sections 1.2, 2.6, 2.7, 2.9, 3.1, 3.2, 7 | bounded binary-outcome means and differences take the range-logit Wald interval with the normal reference; every other unclustered interval takes a t at `max(2K / (1 - K/m), 5)`; nothing is withheld on its df; the one withheld status `"constant_arm_cell_plugin"` (a constant arm cell, or an estimate on or outside its bounds) refuses the band under this plan's `"constant_arm_cell"`; `kish_count(curve, *, rows=None, centered=True)` with no floor | read here |
 | Pipper, Ritz and Bisgaard (2012), *JRSS C* 61(2):315-326 | none; only through Pallmann et al. §2.1 and the `multcomp` `mmm` entry (`rows/Fix-2/sources.md` section 2) | stacked-IC covariance for a max over marginal models | **not read** |
 | Hall (1988), *JRSS B* 50(1):35-45; Hall (1992) §2.6, §3.6; Kish (1965) | none | symmetric percentile-t orders; the effective count | **not read** |
 | van der Laan (2017), arXiv:1708.09502 v1; Tran et al. (2023) Appendix B | `rows/Fix-2/sources.md` section 6 | no df or t-reference rule; Tran et al.'s Theorem 1 is bootstrap consistency for a fixed initial estimator | read; nothing here rests on them |
@@ -82,7 +110,7 @@ theory (2.3). Its finite-sample claim rests on the registered study alone, and s
    `band_scale` and `multiplier_kind`: `TMLE` (`src/cleverly/estimators/tmle.py:1150-1152`,
    `:1217-1219`, used at `:2351-2370`), `LTMLE` (`src/cleverly/longitudinal/estimator.py:6333-6350`,
    and the repeated path at `:5879`), the structural fits (`src/cleverly/longitudinal/structural.py:1869-1885`),
-   the dose-response band (`src/cleverly/estimators/dose_response.py:675`) and `CausalStudy`
+   the dose-response band (`src/cleverly/estimators/dose_response.py:687`) and `CausalStudy`
    re-banding (`src/cleverly/study.py:2998`).
 2. **The `t` band.** For a band over estimates `1..k` the critical value `c` is computed as now
    (`multiplier_critical_value`, `src/cleverly/inference/multiplier.py:429`). Each estimate gets
@@ -96,40 +124,57 @@ theory (2.3). Its finite-sample claim rests on the registered study alone, and s
 4. **Support.** `BandOption` (`src/cleverly/_support.py:123`) becomes a triple
    `(multiplier_kind, band_scale, band_reference)`, and `DEFAULT_BAND_OPTION`
    (`_support.py:127`) becomes `("mammen", "logit", "normal")`. A new mapping
-   `T_BAND_CELLS: Mapping[str, tuple[str, ...]]` in `src/cleverly/_support_rows.py`, separate from
-   `BAND_CELLS` (`:5526`, which maps default-band cells), names for each row the `band-t-reference`
-   cells that measure the `t` band on that row's key. A row lists `("mammen", "logit", "t")` in
-   its `band_options` only when every cell `T_BAND_CELLS` maps to it passed, and the row cites
-   `band-t-reference`. **Each licence covers the whole row key**, as a `BAND_CELLS` licence does:
-   for example `G08.in_sample` would license the `t` band for every in-sample categorical LTMLE fit
-   that row classifies, not only the five-regimen law measured. Rows the study would license if
-   its cells pass (row ids from `UNMAPPED_BAND_CELLS`, `_support_rows.py:5620-5650`, and
-   `BAND_CELLS`):
+   `T_BAND_CELLS: Mapping[str, tuple[str, ...]]` in `src/cleverly/_support_rows.py`, beside
+   `BAND_CELLS` (`:5543`, which maps default-band cells), names for each row the `band-t-reference`
+   cells that measure the `t` band on that row's key. Keys are row ids; cells are written by a
+   helper `_t_band(study, setting)` returning `"<study>:simultaneous_coverage/<setting>__t_band"`,
+   the form `_band` (`:5534`) gives a default cell, with `study = "band_t_reference"`. **A row
+   lists `("mammen", "logit", "t")` in its `band_options` only when every cell `T_BAND_CELLS` maps
+   to it passed and every clause of that cell's paired controls passed** (5.2, 5.5), and the row
+   cites `band-t-reference`. **Each licence covers the whole row key**, as a `BAND_CELLS` licence
+   does: for example `G08.in_sample` would license the `t` band for every in-sample categorical
+   LTMLE fit that row classifies, not only the law measured.
 
-   | row | cells |
-   | --- | --- |
-   | `G08.in_sample` | `categorical_ltmle__t_band`, `categorical_ltmle_n8000__t_band` |
-   | `G08.cross_fitted` | `categorical_ltmle_crossfit__t_band` |
-   | `T30` | `cde_z0__t_band`, `cde_z0_n8000__t_band` |
-   | `T13` (stratified, in sample) | `strata__t_band`, `strata_n8000__t_band`, `strata_n1000__t_band` |
-   | `T14` (stratified, stacked) | `crossfit_strata__t_band` |
-   | `T01.binary` | `ordinary_binary__t_band` |
-   | `T18` | `point_msm__t_band` |
-   | `G23.cross_fitted` | `six_regimens__t_band` |
+   `band_support` licenses an option only on a row whose `kinds` include `band`
+   (`_support.py:1428-1431`), and six of the eight rows have no `band` kind today. So the rows
+   change in three ways:
 
-   On every other row, and for every clustered, weighted or repeated fit, the `t` band reads
-   experimental through the existing `UNMEASURED_BAND_OPTION` path of `band_support`
-   (`_support.py:1379`). A row licensed only for the `t` triple keeps the default band
-   experimental, which is how an unlisted option already reads.
+   | row | `band` kind today | `T_BAND_CELLS` | change if its cells pass |
+   | --- | --- | --- | --- |
+   | `G08.in_sample` | yes (`BAND_CELLS`, with a band shortfall) | `categorical_ltmle__t_band`, `categorical_ltmle_n8000__t_band` | add the `t` triple to `band_options`; the default keeps its shortfall |
+   | `G23.cross_fitted` | yes (`BAND_CELLS`) | `six_regimens__t_band` | add the `t` triple |
+   | `G08.cross_fitted` | no | `categorical_ltmle_crossfit__t_band` | add `band` to `kinds`, `band_options = (t triple,)` |
+   | `T30` | no | `cde_z0__t_band`, `cde_z0_n8000__t_band` | the same |
+   | `T01.binary` | no | `ordinary_binary__t_band` | the same |
+   | `T18` | no | `point_msm__t_band` | the same |
+   | `T13` (`_support_rows.py:546-555`) | no (`kinds=_WALD`) | `strata__t_band`, `strata_n8000__t_band` (the held-out `strata_n1000__t_band` licenses nothing, 5.2) | the same; `canonical-stratified-tmle`'s `strata__simultaneous_band` (red) joins `UNMAPPED_BAND_CELLS` with a reason |
+   | `T14` (`:556-565`) | no (`kinds=_WALD`) | `crossfit_strata__t_band` | add `band`, `band_options = (default, t triple)`, and a `BAND_CELLS` entry for `canonical-stratified-tmle`'s `crossfit_strata__simultaneous_band`, which passed (0.9500): the default band on T14 then reads supported, a change this row declares |
+
+   On the five rows that gain only the `t` triple, the default band reads experimental through the
+   existing unlisted-option path of `band_support` (`:1434-1442`), as it does today through the
+   missing kind. Their default cells in `default-simultaneous-bands` stay in
+   `UNMAPPED_BAND_CELLS` under `_DEFAULT_BANDS_REASON` (`:5632`), which still holds: those rows
+   cite `band-t-reference`, not that study. On every other row the `t` band reads experimental by the same unlisted-option path.
+   **Clustered, weighted and repeated `t` bands** read experimental on every row, licensed or
+   not, through a new `band_support` keyword `shape: Literal["plain", "clustered", "weighted",
+   "repeated"] = "plain"`: with the `t` triple and any other shape, `band_support` adds the
+   reason "no band-t-reference cell measures a {shape} t band". Each call site passes it:
+   `"clustered"` when `data.cluster` is set, `"weighted"` when the fit carries observation
+   weights, `"repeated"` on the `median_bands` path.
 5. **A shared df function, not a shared df.** `kish_count(curve, *, rows=None, centered=True) ->
    float` in `src/cleverly/inference/influence.py`, exported from `cleverly.inference`, with the
    signature of Fix-3's plan (3.1). It moves the existing
    `kish_count` (`tests/studies/evidence/simultaneous.py:333`) into the package; whichever of
-   Fix-2 and Fix-3 lands first adds it and the other imports it. The band applies its own floor,
+   Fix-2 and Fix-3 lands first adds it and the other imports it. `cleverly.inference.sparse.
+   influence_row` (`src/cleverly/inference/sparse.py:248-318`) already computes the same count
+   as `n / kurtosis` of the centred cluster sums (`:310`); it is changed to call `kish_count`, so
+   the package holds one formula. The band applies its own floor,
    `BAND_DF_FLOOR = 5.0` in `multiplier.py`, as `max(K, 5)`. Fix-3 reads the same `K` into
-   `2K / (1 - K/m)` and withholds below 5. Section 2.6 says why the two uses differ (D6).
-6. **The band keeps its family when Fix-3 withholds an estimate** (2.5, D7). This changes the
-   default band's membership rule at `tmle.py:2310-2337` for one status, not its studentization.
+   `max(2K / (1 - K/m), 5)` on unbounded targets and reads no df on bounded ones. Section 2.6 says
+   why the two uses differ (D6).
+6. **A constant-cell estimate refuses the band, and does not leave it** (2.5, D7). This changes the
+   default band's membership rule at `tmle.py:2323-2329` for Fix-3's one new status, not its
+   studentization.
 
 ### 1.2 What is refused, and with which text
 
@@ -140,13 +185,21 @@ theory (2.3). Its finite-sample claim rests on the registered study alone, and s
   because Fix-4 owns F28 and changes `reference_df` for fold-evaluated fits (`rows/Fix-4/plan.md`
   1.1).
 - **A band member withheld for a constant arm cell** (after Fix-3's PR 2; 2.5). Under either
-  reference the fit builds no band and records the named band status `"constant_arm_cell"`;
-  `summary()` prints it, and a direct `simultaneous_bands()` call raises `ValueError` with the same
-  text: "No simultaneous band is reported: the estimate {name} reads a treatment arm whose
-  observed outcomes in its stratum take a single value, so its standard error leaves that arm's
-  variance out and no critical value can cover it. A band over the remaining estimates would be a
-  statement about a different family." The joint row of a study counts such a fit as not
-  covered, through the refused-band sentinel (2.5).
+  reference no band is built. A direct `simultaneous_bands()` or `median_bands()` call raises
+  `CapabilityError.from_refusal(CONSTANT_ARM_BAND_REFUSAL)` (a new `Refusal` beside
+  `T_REFERENCE_BAND_REFUSAL`, `multiplier.py:194`, code `INFERENCE_GAP`) from `_checked_items`
+  (`:675-714`). A fit's default band is skipped, and `summary()` prints the same text through
+  `_band_settings` (`src/cleverly/estimators/_point_summary.py:1056-1083`), as it does for the
+  t-reference and out-of-range skips. Text: "No simultaneous band is reported: the estimate
+  {name} reads a treatment arm whose observed outcomes in its stratum take a single value, so its
+  standard error leaves that arm's variance out and no critical value can cover it. A band over
+  the remaining estimates would be a statement about a different family." The status name is
+  `"constant_arm_cell"`. **Where it lives:** nowhere stored. Like `out_of_range` and
+  `has_t_reference`, it is derived from the estimates by a new public helper
+  `constant_arm_members(estimates) -> tuple[str, ...]` in `multiplier.py`, the names whose
+  `inference` is Fix-3's `"constant_arm_cell_plugin"` (7). The summary, the fit's band gate
+  and the study's joint row all call it, so no result class gains a field. The joint row counts
+  such a fit as not covered, through the refused-band sentinel (2.5).
 - **A value other than `"normal"` or `"t"`**: `ValueError("band_reference must be 'normal' or
   't'; got ...")`, beside `_check_band_scale` (`multiplier.py:740-743`).
 - **`band_reference="t"` with `kind="normal"`** is allowed: the df reads the curve, not the
@@ -214,7 +267,8 @@ one critical value per replicate and asserts `covered == (statistic <= critical)
 `u = max_j Phi^{-1}(F_{t, nu_j}(|T_j|))`, computed in the tail as `max_j norm.isf(t.sf(|T_j|, nu_j))`,
 
 where `T_j` is the standardized deviation on the band's scale (`standardized_deviation`,
-`simultaneous.py:155`). The critical value stays `c`. Because `x -> norm.isf(t.sf(x, nu))` is
+`simultaneous.py:155`). Where `nu_j` is infinite the term is `|T_j|` itself, by the same explicit
+branch as `c_j` (2.1 step 4), not `norm.isf(t.sf(|T_j|, inf))`. The critical value stays `c`. Because `x -> norm.isf(t.sf(x, nu))` is
 strictly increasing, `u <= c` if and only if `|T_j| <= t.isf(norm.sf(c), nu_j) = c_j` for every
 `j`, which is exactly "every truth inside its `t` band" **[derivation]**.
 
@@ -242,7 +296,10 @@ paired gain cannot: a wrong df still widens some band and still gains.
   `P(u <= c) = P(max_j |Z_j| <= c)`, the multiplier's own target, so the `t` band is exact up to
   the error of `c`. If the coordinates share SE noise (for example a marginal parameter and its
   stratum parameters, whose curves overlap), the copula has more positive tail dependence than
-  the Gaussian one, and the rectangle probability is larger: the band is conservative there.
+  the Gaussian one, and the rectangle probability is larger, so the band would be conservative
+  there **[guess]**: the direction is that of Slepian-type comparisons of rectangle probabilities
+  under positive dependence, but no comparison result was read for this case, and the common-df
+  arm below is the only numerical check.
   Neither premise holds exactly for a TMLE, and the study is the evidence.
 - **The df is a tuning choice, said plainly.** Plug-in Kish is `n / kappa_hat`, which is `n/3`
   under normal terms. The moment-matched Satterthwaite df for the variance of a mean,
@@ -252,7 +309,7 @@ paired gain cannot: a wrong df still widens some band and still gains.
   one reads 0.942 to 0.946 (diagnosis section 4). The shrinkage is chosen, not derived. The source
   read gives the rule a name and a known bias, not a derivation: it is Fay and Graubard's
   realised-term df (App. B), which they found conservative for a single interval, and which Fix-3
-  found over-covering for a single interval here (0.974; Fix-3 plan 2.8).
+  found over-covering for a single interval here (0.974; Fix-3 rev 1, 2.8).
 - **The per-coordinate mapping** (the same marginal tail on each coordinate's own reference,
   joined by the multiplier's Gaussian dependence) is the "normal copula on univariate t margins
   with comparison-specific df" of Pallmann, Ritz and Hothorn (2018, §2.4; `rows/Fix-2/sources.md`
@@ -311,101 +368,143 @@ paired gain cannot: a wrong df still widens some band and still gains.
   of 2 for the construction this plan uses. They do not support it either: their df is a known
   residual df, and ours is a plug-in count, itself noisy when small. Fix-3's fresh draws show a t
   interval at its own df below 5 covering 0.114, 0.819 and 1.000 across n on one law (Fix-3
-  plan 2.6). The floor stays 5, and the held-out cell's floor-2 arm is the test.
+  rev 1, 2.6), and Fix-3's rev 2 caps its pointwise df at 5 for the same reason. The floor stays
+  5. The held-out cell's floor arms are read, but on planning draws they do not move coverage
+  (5.2).
 
 ### 2.5 Withheld estimates and the band family
 
 A band is one joint statement over a family the fit fixes, and the joint row of a study asserts
 that family exactly (`joint_coverage_rows`, `simultaneous.py:367`, raises on "a band over a
-different family"). Fix-3's PR 2 adds the withheld status `"sparse_influence_plugin"` for an
-estimate whose moment df `2K / (1 - K/m)` is below 5 or that reads a constant arm cell, and under
-the existing rule (`tmle.py:2323-2329`) a withheld estimate leaves the band (Fix-3 plan 1.2, 8.8).
-That would make the band a statement over a family chosen by the data. This plan does not accept
-it, for either reference:
+different family"). Under the existing rule (`tmle.py:2323-2329`) a withheld estimate leaves the
+band, which would make the band a statement over a family chosen by the data.
 
-- **Withheld on the df floor: the estimate stays in the band.** The band reads its curve and its
-  plug-in SE (`plugin_std_error`, the same number `std_error` returns today, since Fix-3 changes
-  no SE) and its own floor. **[derivation]** Fix-3 withholds when `2K / (1 - K/m) < 5`, and that
-  df is at least `2K`, so every estimate it withholds has `K < 2.5`: the band's floor already binds
-  on it, and the `t` band gives it `c_j = t.isf(norm.sf(c), 5)`. Under the normal reference the
-  default band is then bit for bit what it is today on such a fit, so the committed default-band
-  cells keep measuring the shipped band.
-- **Withheld for a constant arm cell: the fit's band is refused** with the named band status
-  `"constant_arm_cell"` (1.2). No df sees a constant cell: its SE is about 1e-4 while its df reads
-  35 to 130, and Fix-3's 215 such intervals covered 0 times (Fix-3 plan 2.6). A band that kept the
-  member would be shown and would miss; a band that dropped it would change the family. The joint
-  row counts the refusal as not covered through the refused-band sentinel (`REFUSED_MARGIN`,
-  `simultaneous.py:62-64`), which a fit with such a member would almost always have missed anyway.
-- **Every other withheld status keeps the existing rule.** This plan changes membership for
-  `"sparse_influence_plugin"` only.
+Fix-3's plan rev 2 (plans `f2f73f1`, sections 1.2, 2.9, 7) withholds no estimate on its df. Its
+only new withheld status is `"constant_arm_cell_plugin"`: a treatment arm the estimate reads
+holds a single observed outcome value in its stratum, or the estimate lies on or outside its
+`bounds` (Fix-3 1.2). Contrasts and ratios that read such an estimate inherit the status. Under it
+`std_error` raises, `plugin_std_error` returns the plug-in number and `plugin_interval` returns
+`(nan, nan)`. Every other estimate keeps `std_error`, so the band reads its SE exactly as now.
 
-The band needs to know which trigger fired, and a df value cannot tell it (a constant cell can
-also sit below 5 df). Fix-3's PR 2 therefore records the trigger on the estimate (proposed: a
-field `sparse_trigger` in `{"df", "constant_cell"}`, or two statuses); the band refuses whenever
-the constant-cell trigger fired, whatever the df.
+**A fit whose band family holds a constant-cell estimate builds no band,** under either
+reference, with the named band status `"constant_arm_cell"` (1.2). No df sees a constant cell: its
+SE is about 1e-4 while its df reads 35 to 130, and Fix-3's 215 such intervals covered 0 times
+(Fix-3 rev 1, 2.6). A band that kept the member would be shown and would miss; a band that dropped
+it would change the family. The joint row counts the refusal as not covered through the
+refused-band sentinel (`REFUSED_MARGIN`, `simultaneous.py:62-64`), which a fit with such a member
+would almost always have missed anyway: on the planning draws of `diag/heldout.py` at n = 1,000,
+all 39 fits with a constant cell were missed by the `t` band before the rule was applied (5.2).
+Every other withheld status keeps the existing rule; this plan changes membership for
+`"constant_arm_cell_plugin"` only. Fix-3 accepted this rule (7).
 
-**Size of the change (post hoc, diagnostic; `diag/withheld.py`).** On the committed `strata` fits
-at n = 2,000, 0.96% of replicates (23 of 2,400) have some band member with moment df below 5 over
-all `n` rows, which bounds Fix-3's carrying-row df from below and so over-counts its withholding.
-Their `t` band covered 18 of 23 (0.78). Kept in, the cell reads 0.9437. Counted not covered, it
-would read 0.9363; dropped from the denominator, 0.9453. `cde_z0` and `categorical_ltmle` have no
-such replicate. The held-out n = 1,000 cell sees more (Fix-3 plan 7 reports more at n = 500). A
-rule that refused the band whenever any member is withheld, counted not covered, would cost
-`strata` about 0.007 at n = 2,000 and more at n = 1,000, which is why it is not the
-recommendation.
+The status carries the information the band needs, so no trigger field is required. An estimate
+outside its bounds already makes today's logit band refused (`out_of_range`, `multiplier.py:756`)
+and the joint row's sentinel count it not covered (`refused_scale`, `simultaneous.py:295`); under
+the new status the refusal names `"constant_arm_cell"` instead, with the same count.
+
+Rev 2's df-floored case (an estimate withheld below 5 moment df kept in the band on its plug-in SE)
+no longer arises, and rev 2's measurement of it (`diag/withheld.py`) is withdrawn.
 
 ### 2.6 One function, two uses: why the band and the pointwise interval read different df
 
-Fix-2 and Fix-3 share `kish_count`, and nothing else. **[derivation]** Both rules are one function
-of the same two numbers: with `K` over the `m` carrying rows, `kappa_hat = m / K`, Fix-3's df is
-`2K / (1 - K/m)` and the band's is `max(K, 5)`, about half of it, with a floor instead of a
-withholding. Three reasons for the difference:
+Fix-2 and Fix-3 share `kish_count` and the cap at 5, and nothing else. Fix-3's rev 2 reads no df on
+a bounded binary-outcome target, whose pointwise interval moves to the range-logit scale with the
+normal reference, and reads `max(2K / (1 - K/m), 5)` on every other unclustered target. The band
+reads `max(K, 5)` on every coordinate, bounded ones included. **[derivation]** With `K` over the
+`m` carrying rows, `kappa_hat = m / K`, so Fix-3's df is about twice the band's. Three reasons for
+the difference:
 
-1. **Each rule calibrates its own interval, on the evidence.** Kish as a pointwise df
-   over-covers (0.974 on the boundary arm mean, Fix-3 plan 2.8; logit plus t(Kish) 0.970 on
-   `v2_ey1` here, 5.7). The moment df as a band df under-covers (0.937 to 0.940 on the red cells,
-   diagnosis section 4). Neither rule passes the other's cells on the present exploratory reading.
-2. **A band cannot withhold one member.** A pointwise interval can be withheld at the cost of
-   that estimate alone. A band is one statement over a fixed family, so a sparse member is
-   floored, not dropped (2.5); a refusal at Kish below 5 would withhold about one `strata` band in
-   nine (2.4).
-3. **Why the band needs a smaller df is not derived.** Fix-3 plan 2.8 attributes it to tail depth:
+1. **Each rule calibrates its own interval, on the evidence.** On a bounded target the
+   range-logit pointwise interval alone covers (0.955 on the boundary arm mean, Fix-3 rev 2 2.8),
+   and adding any t over-covers (0.966 to 0.974 there; logit plus t(Kish) 0.970 on `v2_ey1` here,
+   5.7). The band is already on that scale by default, and it is the shipped logit band that reads
+   0.9333 to 0.9337 on the red cells, so the band needs a widening the pointwise interval does
+   not. On the band, the moment df under-covers (0.937 to 0.940, diagnosis section 4) and Kish
+   reads 0.942 to 0.946.
+2. **What the band claims is joint.** A pointwise over-coverage on one sparse coordinate is a
+   miscalibration of that interval; inside a band it nets against coordinates that are a little
+   short (2.3, "What is claimed"), and only the joint figure is gated.
+3. **Why the band needs a smaller df is not derived.** Fix-3's rev 1 attributed it to tail depth:
    the band's critical value near 2.3 to 2.9 reads a farther quantile than 1.96. The source read
-   qualifies that. **[derivation]** Kauermann and Carroll's display (8) puts the deficit at
-   `phi(z) v (z^3 + z)/8` with `v = var(sigma_hat^2)/sigma^4 = (kappa - 1)/n`, and the t quantile
-   is `z + (z^3 + z)/(4 nu) + O(nu^-2)`. Matching the two gives `nu = 2/v = 2n/(kappa - 1)` at every
-   depth `z`, to first order. So under their assumption (the variance estimate independent of the
-   estimate) the moment df corrects the variance-of-the-variance term at the band's depth as well.
-   The band's extra need must come from what display (8) leaves out: the dependence of
-   `sigma_hat^2` on `theta_hat` through the curve's skewness (`rows/Fix-2/sources.md` section 4,
-   "Limits"), and higher-order terms. That those weigh more at the band's depth is a **[guess]**;
-   the plan rests the band rule on its study, not on this account.
+   qualifies that. **[derivation]** Kauermann and Carroll's adjustment (display (9)) moves the
+   one-sided quantile by `z_p_tilde - z_p = v (z^3 + z)/8` to first order, with
+   `v = var(sigma_hat^2)/sigma^4 = (kappa - 1)/n`, and the t quantile is
+   `z + (z^3 + z)/(4 nu) + O(nu^-2)`. Matching the two gives `nu = 2/v = 2n/(kappa - 1)` at every
+   depth `z`. Their Example 5 checks the scaling: with `v = 2/(n - 1)` the adjusted quantile
+   reproduces `t_{n-1}` (Table 1), which is `nu = 2/v`. (Display (8) states the coverage deficit
+   per tail; read as a two-sided deficit the matching would give `4/v`, which Example 5 rules out.)
+   So under their assumption (the variance estimate independent of the estimate) the moment df
+   corrects the variance-of-the-variance term at the band's depth as well. The band's extra need
+   must come from what display (8) leaves out: the dependence of `sigma_hat^2` on `theta_hat`
+   through the curve's skewness (`rows/Fix-2/sources.md` section 4, "Limits"), and higher-order
+   terms. That those weigh more at the band's depth is a **[guess]**; the plan rests the band rule
+   on its study, not on this account.
 
 The Kauermann-Carroll adjusted quantile is not a separate arm: by the matching above it equals
 the moment df to first order, which is arm (c) (5.2).
 
 ## 3. Code
 
+Anchors at cleverly-tmle `1702164b`. "After Fix-3's PR 2" marks a row that needs Fix-3's status
+`"constant_arm_cell_plugin"`; it lands in whichever of Fix-2's PR and Fix-3's PR 2 merges second
+(7). Fix-3's rev 2 withholds nothing else, and every estimate without that status keeps
+`std_error`, so the band's SE path is unchanged.
+
+**`src/cleverly/inference/multiplier.py`**
+
 | file:line | change |
 | --- | --- |
-| `src/cleverly/inference/multiplier.py:229-242` | `BandReference = Literal["normal", "t"]`, `DEFAULT_BAND_REFERENCE = "normal"`, `_check_band_reference` beside `_check_band_scale` (`:740`) |
-| `multiplier.py:266-305` | `SimultaneousBands`: fields `reference`, `reference_df`, `critical_values`, each documented under `Parameters` (the frozen-dataclass rule in `CLAUDE.md`) |
-| `multiplier.py:576-672` | `simultaneous_bands(..., band_reference=DEFAULT_BAND_REFERENCE)`. Under `"normal"` the body is unchanged: one call of `_band_endpoints(items, critical, band_scale)` after `critical = multiplier_critical_value(...)` (`:653`). Under `"t"`, compute `nu_j` and `c_j`, then call `_band_endpoints([(name, estimate)], c_j, band_scale)` once per estimate and merge. The shipped default path stays the shipped code |
-| `multiplier.py:809-858` | `_band_endpoints`: **unchanged** |
-| `multiplier.py:861-948` | `median_bands`: the same keyword, mapping the median `c` with `nu_j` from `combined` |
-| `src/cleverly/inference/influence.py` (beside `minimum_reference_df`) | `kish_count(curve, *, rows=None, centered=True) -> float`, exported, with Fix-3's signature (Fix-3 plan 3.1); added by whichever row lands first. The docstring states the definition, the infinite case and the scale invariance. No floor: each caller applies its own |
-| `multiplier.py` | `BAND_DF_FLOOR = 5.0`; the band's df is `max(kish_count(d_j), BAND_DF_FLOOR)` on the centred column or the centred cluster sums |
-| `src/cleverly/estimators/tmle.py:1150-1152, 1217-1219, 2351-2370` | `band_reference` keyword and attribute; passed to `simultaneous_bands`; `band_support(..., options=(kind, scale, reference))` |
-| `tmle.py:2310-2337`; `LTMLE._bands` and every band site that filters on `supplies_inference` | after Fix-3's PR 2 (or in it, 7): an estimate with status `"sparse_influence_plugin"` and the df trigger stays in the band on `plugin_std_error`; one with the constant-cell trigger makes the band refused with status `"constant_arm_cell"` (2.5). Other withheld statuses keep the existing rule |
-| `docs/architecture-invariants.md`, row "a band" | the one exception to "a withheld estimate leaves the band", and why |
-| `src/cleverly/longitudinal/estimator.py:5879, 6333-6350`; `structural.py:1869-1885`; `study.py:2998`; `estimators/dose_response.py:675` | the same keyword through each existing band call |
-| `src/cleverly/_support.py:123, 127, 1062-1084, 1379-1420` | `BandOption` triple; `DEFAULT_BAND_OPTION = ("mammen", "logit", "normal")`; `band_options` entries become triples; `band_support` reads the triple |
-| `src/cleverly/_support_rows.py:5526-5650` | new `T_BAND_CELLS` (1.1 item 4); the rows it names cite `band-t-reference` and list the `t` triple only after their cells pass; `BAND_OPTION_DRAWS` (`:2608`) unchanged |
-| `src/cleverly/inference/influence.py:416, 615` | unchanged. The `t` band does **not** set `ParameterEstimate.reference_df`, so pointwise intervals, p-values and `has_t_reference` do not move |
-| `tests/studies/evidence/simultaneous.py:155, 268, 333, 367` | the row module reads the `t` band: statistic `u` (2.2), its own Kish copy (same curve, cluster sums, centring and floor), the per-replicate record `max_j (c_j/c - 1)`, the same refused-band sentinel, which also takes a fit with a constant-cell member (2.5, 5.2). Its local `kish_count` stays as the row's independent copy |
-| `tests/studies/evidence/property_verdicts.py:860-910` | the paired-gain rule, reused for the reference controls, with a magnitude floor and an upper-bound variant (5.2) |
-| `tests/unit/test_band_cell_mapping.py` | mirror checks for `T_BAND_CELLS` (4, test 9) |
+| `:194-215` | new `CONSTANT_ARM_BAND_REFUSAL = Refusal(RefusalReason.INFERENCE_GAP, <1.2 text>, alternative=...)` beside `T_REFERENCE_BAND_REFUSAL` and `KNOWN_REGIME_BAND_REFUSAL` (after Fix-3's PR 2) |
+| `:229-242` | `BandReference = Literal["normal", "t"]`, `DEFAULT_BAND_REFERENCE: BandReference = "normal"`, `BAND_DF_FLOOR: float = 5.0`, beside `DEFAULT_BAND_SCALE` (`:240`) |
+| `:266-305` | `SimultaneousBands` gains fields `reference: str = "normal"`, `reference_df: dict[str, float] = {}` (estimand to `nu_j`, `inf` for a zero curve, empty under `"normal"`) and `critical_values: dict[str, float] = {}` (estimand to `c_j`, empty under `"normal"`), each documented under `Parameters` (the frozen-dataclass rule in `CLAUDE.md`). `critical_value` keeps meaning `c` |
+| new | `t_critical_values(c, curves, cluster) -> tuple[FloatArray, FloatArray]`: per column `nu_j = max(kish_count(d_j), BAND_DF_FLOOR)` on the centred column or the centred cluster sums (as `:483-484` forms them), and `c_j = c` when `nu_j` is infinite, else `t.isf(norm.sf(c), nu_j)` |
+| new | `constant_arm_members(estimates) -> tuple[str, ...]`, public: the names whose `inference` is `"constant_arm_cell_plugin"` (after Fix-3's PR 2; always empty before) |
+| `:576-672` `simultaneous_bands` | new keyword `band_reference: BandReference = DEFAULT_BAND_REFERENCE`, checked by `_check_band_reference` beside `_check_band_scale` (`:740-743`). `ic`, `se` and `critical` as at `:650-662`. Under `"normal"`: `_band_endpoints(items, critical, band_scale)` as at `:663`, unchanged. Under `"t"`: `nus, cs = t_critical_values(critical, ic, cluster)`, then `_band_endpoints([(name, estimate)], cs[j], band_scale)` once per estimate, merged in order; the result carries `reference="t"`, `reference_df`, `critical_values` |
+| `:675-714` `_checked_items` | before the `refuse_inference` loop (`:689-690`), a non-empty `constant_arm_members(items)` raises `CONSTANT_ARM_BAND_REFUSAL`, so the band names the band status rather than the estimate's own refusal (after Fix-3's PR 2). Nothing else changes |
+| `:809-858` `_band_endpoints` | **unchanged**. The `t` path calls it once per estimate with that estimate's `c_j`, so the default path is the shipped code (test 8) |
+| `:861-948` `median_bands` | the same keyword; the band maps the median `c` with `nu_j` from `combined`'s curves; `_checked_items` refuses a constant-cell draw as above (`with_precedent_status`, `:920`, carries the status from any draw). Repeated `t` bands read experimental (`shape="repeated"`) |
+| module docstring, beside "Why no bootstrap-t" (`:66`) | a "Why a t reference is an option" paragraph (6) |
 
+**Shared df function and the sparse report**
+
+| file:line | change |
+| --- | --- |
+| `src/cleverly/inference/influence.py`, beside `minimum_reference_df` (`:648`) | `kish_count(curve, *, rows=None, centered=True) -> float`, exported from `cleverly.inference`, with Fix-3's signature; no floor. Added by whichever of Fix-2 and Fix-3 lands first |
+| `src/cleverly/inference/sparse.py:248-318` `influence_row` | `kish=n / kurtosis` (`:310`) becomes `kish_count(values)` on the cluster sums it already forms (`:290`); the value is the same up to rounding |
+| `influence.py:524, 615` | unchanged. The `t` band does **not** set `ParameterEstimate.reference_df`, so pointwise intervals, p-values and `has_t_reference` do not move |
+
+**Band call sites** (each gains `band_reference`, skips the band when `constant_arm_members` of the family is non-empty, before filtering members on `supplies_inference`, and passes `options=(kind, scale, reference)` and `shape` to `band_support`)
+
+| file:line | change |
+| --- | --- |
+| `src/cleverly/estimators/tmle.py:1150-1152`, `:1217-1219` | `band_reference: str = DEFAULT_BAND_REFERENCE` keyword and attribute beside `band_scale` |
+| `tmle.py:2311-2370` | the comment at `:2323-2326` states the exception; `banded` (`:2327-2329`) is unchanged; the gate (`:2330-2337`) adds `and not constant_arm_members(estimates)`, read on the whole family before the filter; the call at `:2350-2358` passes `band_reference`; `band_support` at `:2363-2369` gets the triple and `shape="clustered"` when `data.cluster` is set, `"weighted"` when the fit is weighted |
+| `src/cleverly/longitudinal/estimator.py:6275-6350` `LTMLE._bands` | the constant-cell skip before `:6309`; `band_reference` through `:6322-6341`; support at `:6344`, with `shape="repeated"` on the `median_bands` path. Fix-3's status is set by point-treatment builders only (Fix-3 1.2), so this skip is empty today and kept for a later builder |
+| `estimator.py:5866-5884` (bootstrap sup-t band) | the constant-cell skip; no `band_reference` (a bootstrap band has no multiplier critical value) |
+| `src/cleverly/longitudinal/structural.py:1847-1885` | the constant-cell skip before `:1863`; `band_reference` through `:1869` |
+| `src/cleverly/estimators/dose_response.py:687` | `band_reference` through the call |
+| `src/cleverly/study.py:2981-3009` | the constant-cell skip before `:2981`; `band_reference` through `:2987` and `:2998` |
+| `src/cleverly/estimators/_point_summary.py:1056-1083` `_band_settings` | prints the `CONSTANT_ARM_BAND_REFUSAL` text when `constant_arm_members(estimates)` is non-empty, ahead of the `withheld` message at `:1077` |
+| `docs/architecture-invariants.md`, row "a band" | the one exception to "a withheld estimate leaves the band", and why |
+
+**Support**
+
+| file:line | change |
+| --- | --- |
+| `src/cleverly/_support.py:123, 127` | `BandOption = tuple[str, str, str]`; `DEFAULT_BAND_OPTION = ("mammen", "logit", "normal")` |
+| `_support.py:1062-1086` | `band_options`, `band_option_shortfalls`, `band_option_draws` hold triples; their docstrings say so |
+| `_support.py:1379-1458` `band_support` | `options` is the triple; the message at `:1435-1442` names the reference; new keyword `shape` (1.1 item 4) adds an experimental reason for a `t` band of any shape but `"plain"` |
+| `src/cleverly/_support_rows.py:546-565` (T13, T14) | `kinds=_WALD | {"band"}` and `band_options` per 1.1 item 4, only after the cells pass |
+| `_support_rows.py` rows G08.in_sample, G08.cross_fitted, G23.cross_fitted, T01.binary, T18, T30 | the same, per 1.1 item 4 |
+| `_support_rows.py:5534-5680` | `_t_band` helper; `T_BAND_CELLS`; `BAND_CELLS` gains T14's `crossfit_strata__simultaneous_band`; `UNMAPPED_BAND_CELLS` gains `canonical-stratified-tmle`'s `strata__simultaneous_band` with its reason (T13 licenses only the `t` band, and the default cell is red); every existing `band_options` literal becomes a triple; `BAND_OPTION_DRAWS` (`:2619`) keys become triples |
+
+**Studies and tests**
+
+| file:line | change |
+| --- | --- |
+| `tests/studies/evidence/simultaneous.py:155, 268, 333, 367` | the row module reads the `t` band: statistic `u` (2.2, with the infinite branch), its own Kish copy (same curve, cluster sums, centring and floor; the local `kish_count` at `:333` stays as the independent copy), the per-replicate record `max_j (c_j/c - 1)`, and the refused-band sentinel (`:62-64`), which also takes a fit with a constant-cell member by the row module's own check (5.1) |
+| `tests/studies/evidence/property_verdicts.py:860-910` | the paired-gain rule, reused for the reference controls, with the magnitude clause and the nonzero witness, at the thresholds of 5.2's formulas |
+| `tests/unit/test_band_cell_mapping.py` | the checks of test 9 |
 ## 4. Tests
 
 Fast tier, `tests/unit/test_band_reference.py` (new) unless named otherwise:
@@ -427,35 +526,56 @@ Fast tier, `tests/unit/test_band_reference.py` (new) unless named otherwise:
    the two Kish counts differ by more than a factor of 2; the floor applied after the quantile
    (`max(c_j, t.isf(norm.sf(c), 5))`, which differs whenever Kish is below 5); the floor not
    applied.
-4. **Limit.** With every Kish above 1e11, `c_j == c` to 1e-9 and the `t` band equals the normal
-   band to 1e-9. (At Kish 1e7, `c_j - c` is about 6e-7.)
+4. **Limit.** Kish cannot exceed `n` (Cauchy-Schwarz), so the limit is tested in two parts. The
+   mapping: `t_critical_values` at `nu = 1e11` gives `c_j - c` below 1e-9, and at `nu = inf` it
+   returns `c` exactly through the explicit branch, without calling scipy. The band: Gaussian
+   curves at n = 1,000,000 (Kish about 333,000) give a `t` band whose half-widths exceed the
+   normal band's by a relative amount within 10% of `(c^2 + 1)/(4 nu_j)` (about 6.8e-6 at
+   `c = 2.83`), and never fall below it, so the test pins the limit, the sign and the order.
 5. **Identity of the row.** On fitted results, `joint_coverage_rows` for a `t` band satisfies
    `covered == (u <= c)`. A patched package that takes the df from the wrong column, from the
    uncentred curve, or without cluster sums on a clustered fit fails the row's assertion.
 6. **Refusals.** A `t`-reference estimate under either `band_reference` still raises
    `T_REFERENCE_BAND_REFUSAL`; an unknown `band_reference` raises the `ValueError`.
 7. **Support.** A fit with `band_reference="t"` on a row that does not list the triple reads
-   experimental; on a row that lists it, reads the row's support; clustered, weighted and repeated
-   `t` bands read experimental on every row; the default reads as today.
+   experimental; on a row that lists it, reads the row's support; with `shape` "clustered",
+   "weighted" or "repeated" it reads experimental on every row, with the reason naming the shape
+   (mutation control: dropping the `shape` check fails); the default reads as today. On a row that
+   lists only the `t` triple (for example T30 after licensing), the default band reads
+   experimental.
 8. **Unchanged default.** `tests/unit/test_band_defaults.py` gains `band_reference == "normal"`,
    and committed default-band rows replay bit for bit through `band_reference="normal"`, which
-   runs the shipped `_band_endpoints` body.
+   runs the shipped `simultaneous_bands` and `_band_endpoints` bodies. A mutation that passes
+   `c_j` under `"normal"` fails.
 9. **Mapping** (`tests/unit/test_band_cell_mapping.py`). Every row that lists the `t` triple has a
-   `T_BAND_CELLS` entry; every mapped cell is a positive `__t_band` row of `band-t-reference`
-   that passed; every positive `__t_band` cell of the study maps to a row or is listed with a
-   reason; mutation controls delete or redirect one entry and require a check to fail, as the
-   file does for `BAND_CELLS`.
+   `T_BAND_CELLS` entry, written in the `_t_band` form; every mapped cell is a positive
+   `__t_band` row of `band-t-reference` that passed **and whose paired controls passed every
+   clause** (5.2); every positive `__t_band` cell maps to a row or is listed in
+   `UNMAPPED_BAND_CELLS` with a reason; a `T_BAND_CELLS` cell counts as mapped in the existing
+   "mapped or named unmapped" check (`:108-112`). The existing "every band row has a cell" check
+   (`:94-95`) accepts a row whose `band` kind rests on `T_BAND_CELLS` alone. The check that the
+   committed verdicts move every row and the rows list the default (`:148-162`) becomes: a row in
+   `BAND_CELLS` lists the default triple, and a row only in `T_BAND_CELLS` lists the `t` triple
+   and not the default. `canonical-stratified-tmle`'s `strata__simultaneous_band` and
+   `crossfit_strata__simultaneous_band` are now cells of a study a band row cites; the first is
+   unmapped with a reason, the second maps to T14. Mutation controls: delete or redirect one
+   `T_BAND_CELLS` entry; mark one control clause failed; list the default triple on a row that is
+   only in `T_BAND_CELLS`. Each must fail a check.
 10. **k = 1.** One estimate: `c = 1.96` and the `t` band equals the `t_{nu}` interval, wider than
     the pointwise interval.
-11. **Band family under Fix-3's floor** (lands with whichever of Fix-2 and Fix-3's PR 2 is
-    second; 7). A stratified fit with one estimate below 5 moment df: the band covers the full
-    family, the floored member reads `nu = 5`, and under `band_reference="normal"` the band equals
-    the band at the base commit bit for bit. A fit with a constant arm cell: no band, status
-    `"constant_arm_cell"`, `summary()` prints the text of 1.2, a direct `simultaneous_bands()`
-    call raises it, and the joint row records the refused-band sentinel. A constant cell whose df
-    is below 5 still refuses (the trigger, not the df, decides). **Mutation controls:** dropping
-    the floored member, or keeping the constant-cell member, each fails. This replaces the second
-    fixture of Fix-3's test T10 ("builds the band over the other columns").
+11. **Constant-cell refusal** (lands with whichever of Fix-2's PR and Fix-3's PR 2 is second; 7).
+    A stratified fit with a constant arm cell in stratum 2 (all treated outcomes 1): no band,
+    `constant_arm_members` names the estimate and every contrast that inherits the status,
+    `summary()` prints the text of 1.2, a direct `simultaneous_bands()` or `median_bands()` call
+    raises `CONSTANT_ARM_BAND_REFUSAL`, and the joint row records the refused-band sentinel. The
+    same fit without the constant cell builds the band over the full family, equal at
+    `band_reference="normal"` to the base commit's band. **Mutation controls:** dropping the
+    constant-cell member and banding the rest, or keeping it on `plugin_std_error`, each fails.
+    This is the test Fix-3's rev 2 T6 and T10 cite.
+12. **Expansion gate on committed rows** (`tests/unit/test_band_t_reference_rows.py`, fast tier,
+    once the study's rows are committed). From each committed `__t_band` row it recomputes
+    `max_j (c_j/c - 1)` and asserts the 10% agreement with `(c^2 + 1)/(4 nu_j)` wherever
+    `nu_j >= 50`. Mutation control: a row with one `c_j` replaced by `c` fails.
 
 ## 5. Studies
 
@@ -477,32 +597,41 @@ Fast tier, `tests/unit/test_band_reference.py` (new) unless named otherwise:
 - **Declared on code before Fix-3's PR 2.** The declaration pins a cleverly-tmle commit that
   carries Fix-2's implementation and not Fix-3's PR 2, so every band in the run is over the full
   family. The row module applies 2.5 itself: it computes each band member's constant-cell
-  indicator with its own copy of the check (one observed outcome value in an arm and stratum the
-  estimate reads, over rows with positive weight) and gives such a replicate the refused-band
-  sentinel, not covered, whatever band the fit shows. The verdicts then hold for the code after
+  indicator with its own copy of Fix-3's check and gives such a replicate the refused-band
+  sentinel, not covered, whatever band the fit shows. The copy follows Fix-3's definition (rev 2,
+  1.2) shape by shape: on the point-treatment shapes with a discrete treatment (`strata`,
+  `crossfit_strata`, `ordinary_binary`, `point_msm`, `cde_z0`), an arm, within the estimate's
+  stratum where the shape has strata, whose observed outcomes over rows with positive weight take
+  one value; a contrast inherits from its inputs. On the longitudinal shapes
+  (`categorical_ltmle`, `categorical_ltmle_crossfit`, `six_regimens`) Fix-3 sets no status, and
+  the copy is empty. An estimate on or outside its bounds already gets the sentinel through
+  `refused_scale` (`simultaneous.py:295`). Once Fix-3's PR 1 adds `constant_outcome_cells`, the
+  design test asserts that the copy agrees with it on fixtures of each shape. The verdicts then hold for the code after
   Fix-3's PR 2 as long as that PR keeps the band family (7, D7).
 - **Pilot.** 800 replicates per positive cell on the salted stream `band-t-reference/pilot`. It
-  reads each cell's `t` band coverage, the paired gains, the refused share and seconds per fit.
-  **It may change only R and the declared gain controls** (the magnitude floor and the upper
-  bound, and which cells carry them, each kept at predicted pass probability at least 0.99). It
-  never changes the rule, the floor or the cells. Pilot draws never enter a verdict. The pilot
-  replaces the post hoc planning values, which were selected on the committed seeds.
+  reads each cell's `t` band coverage, the paired gains and their SDs, the refused and
+  constant-cell shares and seconds per fit. **Its role is mechanical:** R is the sizing rule's
+  output (5.3), and the magnitude threshold and which cells carry the nonzero witness are the
+  declared formulas of 5.2 evaluated on the pilot. Nothing else is chosen from it: not the rule,
+  the floor, the cells, or any threshold outside those formulas. Pilot draws never enter a
+  verdict. The pilot replaces the post hoc planning values, which were selected on the committed
+  seeds.
 
 ### 5.2 Cells
 
 All positive band cells read the joint rule: the 99% Clopper-Pearson interval inside
 `calibration_coverage` (0.92, 0.98) (`tests/studies/evidence/registry.py:59`). Every band row also
 records `max_j (c_j/c - 1)`, `min_j nu_j`, whether the floor bound, each coordinate's two-sided
-tail beyond `c_j`, whether some member's moment df `2K / (1 - K/m)` over its carrying rows is
-below 5 (Fix-3 would withhold it; it stays in the band), and whether some member reads a constant
-arm cell (the refused-band sentinel, 2.5).
+tail beyond `c_j`, each member's moment df `2K / (1 - K/m)` over its carrying rows (Fix-3's
+pointwise df), and whether some member reads a constant arm cell (the refused-band sentinel,
+2.5).
 
 | cell | n | role | what it shows | Kish of the lowest coordinate (median, committed fits) |
 | --- | ---: | --- | --- | --- |
 | `categorical_ltmle__t_band` | 2,000 | positive | a red default cell, SE-level driver | 64 |
 | `cde_z0__t_band` | 2,000 | positive | a red default cell, heavy `ey0`, oracle nuisances | 18.6 |
 | `strata__t_band` | 2,000 | positive | the heavy-tail driver, 24 bounded coordinates | 8.8 |
-| `strata_n1000__t_band` | 1,000 | positive, **held out** | the same law at half the size: stratum 2 holds about 200 rows, the floor binds more often, and the rule was not chosen on it. Its fits are also read at floors 2 and 10 (diagnostic arms) to show D4 | about 4.4 [derivation] |
+| `strata_n1000__t_band` | 1,000 | positive, **held out, at risk**; licenses no row | the same law at half the size: stratum 2 holds about 200 rows, and the rule was not chosen on it. Planning read below: 0.9345 predicted, pass probability 0.70 at R = 4,000 | 4.4 (planning draws) |
 | `categorical_ltmle_n8000__t_band`, `cde_z0_n8000__t_band`, `strata_n8000__t_band` | 8,000 | positive | the correction shrinks toward the normal band and does not over-cover as Kish grows | about 4 times the n = 2,000 values [derivation] |
 | `categorical_ltmle_crossfit__t_band` | 2,000 | positive | a cross-fitted shape that passed Wave 2 (0.9421): no push above 0.98 | read in the pilot |
 | `crossfit_strata__t_band` | 2,000 | positive | the cross-fitted strata shape that passed (0.9500) | read in the pilot |
@@ -512,17 +641,74 @@ arm cell (the refused-band sentinel, 2.5).
 | `<label>__normal_reference_control` | as its cell | control | the paired coverage gain of the `t` band over the normal band on the same fits, by cell group below | |
 | `<label>__pointwise_joint_control` | as its cell | control | the existing pointwise joint control (joint pointwise coverage below 0.95): the band's wider critical value does work | |
 
-The reference controls, by group:
+The reference controls, by group. Every clause of a cell's paired controls must pass for the
+cell to license a row (1.1 item 4, 5.5, test 9).
 
 | group | clause | why |
 | --- | --- | --- |
-| the three red shapes at n = 2,000 | the 99% lower limit of the mean paired gain is at least **0.003** (magnitude) and at least `SCALE_GAIN_FLOOR = 1e-4` (`simultaneous.py:60`, the nonzero witness of `property_verdicts.py:883-904`) | expected gains on the committed fits are 0.009 (categorical), 0.019 (cde) and 0.010 (strata); a `t` band with `nu = inf` gains exactly 0 and fails the witness; a band that widens too little fails the magnitude clause |
-| the held-out cell, the n = 8,000 cells and `six_regimens` | the nonzero witness only | the expected gain is smaller (about a quarter at n = 8,000 **[derivation]**); the pilot sets which of them carry it, at predicted power at least 0.99 |
-| `ordinary_binary`, `point_msm`, the two cross-fitted shapes | the 99% upper limit of the mean paired gain is at most **0.005** | the correction should be small where Kish is high; at `nu = 200`, `c_j/c - 1` is about 1.1% |
+| the three red shapes at n = 2,000 | the 99% lower limit of the mean paired gain is at least the **magnitude threshold** `m*` (formula below, at most 0.003) and at least `SCALE_GAIN_FLOOR = 1e-4` (`simultaneous.py:60`, the nonzero witness of `property_verdicts.py:883-904`) | expected gains on the committed fits are 0.009 (categorical), 0.019 (cde) and 0.010 (strata); a `t` band with `nu = inf` gains exactly 0 and fails the witness; a band that widens too little fails the magnitude clause |
+| the held-out cell, the n = 8,000 cells, `six_regimens`, and the two cross-fitted shapes (`categorical_ltmle_crossfit`, the `categorical_ltmle` law with lowest-coordinate Kish 64; `crossfit_strata`, the strata law with lowest Kish 8.8) | the nonzero witness, on the cells the formula below selects | the expected gain is smaller at n = 8,000 (about a quarter **[derivation]**); on the cross-fitted shapes it is about the n = 2,000 in-sample gain (0.009 to 0.010), which an upper bound of 0.005 would have failed by design (rev 2's error) |
+| `ordinary_binary`, `point_msm` (high Kish) | **no gain bound.** Over-coverage is guarded by the cell's own 0.98 ceiling | at `nu` 200 to 300, `k = 5` and `c` about 2.3, the predicted gain is 0.003 to 0.005, and at R = 4,000 the 99% upper limit sits about 0.002 above it, so a fixed bound of 0.005 could not pass reliably |
 
-Declared diagnostics, read by code and reported without a verdict: the per-replicate record
-`max_j (c_j/c - 1)` against `(c^2 + 1)/(4 nu_j)` (within 10% wherever that coordinate's `nu_j` is
-at least 50; a larger gap is an implementation defect, not a finite-sample reading); the ratio of
+**The held-out cell: n = 1,000, declared at risk** (review rev 2, major 3). `diag/heldout.py`
+fitted the strata law at n = 1,000 and n = 1,500, 2,000 planning draws each, on a stream disjoint
+from every study, after the rule and the floor were fixed; it could choose only the cell's n.
+A fit with a constant arm cell counts not covered (2.5).
+
+| reading (planning draws, R = 2,000) | n = 1,000 | n = 1,500 |
+| --- | ---: | ---: |
+| fits with a constant arm cell (any arm and stratum) | 1.95% | 0.15% |
+| median lowest-coordinate Kish; share below 5 | 4.4; 58% | 6.5; 28.5% |
+| normal (default) band | 0.9245 | 0.9450 |
+| `t` band, constant cells not covered (the gated reading) | **0.9345** | 0.9565 |
+| `t` band on fits with no constant cell | 0.953 (1,869 of 1,961) | 0.958 |
+| unpooled pass probability of the gated reading at R = 3,600 / 4,000 / 6,000 | 0.67 / **0.70** / 0.80 | 1.00 / 1.00 / 1.00 |
+| fits whose coverage differs between floors 2, 5 and 10 | 0 | 0 |
+
+The cell stays at **n = 1,000**. At n = 1,500 the default band already passes (0.945, pass
+probability 0.98), so the cell would no longer be an under-covering cell and could not show that
+the correction is needed or sufficient; it would pass whatever the rule. At n = 1,000 the
+default band is short (0.9245) and the `t` band on the fits it can band covers 0.953; the whole
+gap between that and the gated 0.9345 is the constant-cell refusal (all 39 such fits were missed
+anyway), which no band rule can repair. So the cell is declared **at risk**: about a one-in-three
+chance of a red verdict that would measure the law's empty-cell rate at n = 1,000, not the rule.
+It is therefore not in the sizing family (5.3) and licenses no row; T13 rests on `strata__t_band`
+and `strata_n8000__t_band`. Its declared reading: green, the rule holds out of sample; red with
+the shown-band reading (fits with no constant cell, reported) inside (0.92, 0.98), the shortfall is
+the refusal rate, reported to Eric with the measured constant-cell share against its exact
+probability; red with the shown-band reading also outside, a finding against the rule (D5).
+
+**The floor arms cannot move D4.** No planning fit at either n changes coverage between floors 2,
+5 and 10: the coordinates the floor touches are already covered, and the misses fall on
+coordinates with Kish 43 to 365 (10th to 90th percentile of the worst coordinate at n = 1,000).
+The floor-2 and floor-10 arms are still read and reported; D4 moves only if, on the held-out
+cell, floor 5 reads above 0.98 at its upper CP limit while floor 2 lies inside (0.92, 0.98) (to
+2), or floor 5 fails its lower limit while floor 10 passes (to 10). Neither is predicted, so D4
+rests on 2.4.
+
+**Control thresholds as formulas of pilot quantities**, declared before the pilot so its role is
+mechanical. For a cell with pilot mean paired gain `g_p` and per-replicate gain SD `s_p` (800
+replicates), at the declared R: `sigma_R = s_p / sqrt(R)` and `sigma_p = s_p / sqrt(800)`.
+
+- The magnitude threshold is `m* = min(0.003, g_p - 2.326 sigma_p - 4.902 sigma_R)`, the largest
+  value at most 0.003 that the clause passes with probability at least 0.99 if the true gain is
+  at its one-sided 99% lower pilot bound (`4.902 = 2.576 + 2.326`). If `m*` falls below
+  `SCALE_GAIN_FLOOR`, the cell carries the nonzero witness only, and the design review is told.
+- A cell in the second group carries the nonzero witness when
+  `g_p - 2.326 sigma_p - 2.576 sigma_R >= 2.326 sigma_R + SCALE_GAIN_FLOOR`, its predicted power
+  at least 0.99 on the same footing; otherwise it carries no gain clause.
+- These clauses enter the family-wise pass probability that sizes R (5.3).
+
+**A code-read gate, not a diagnostic:** the per-replicate record `max_j (c_j/c - 1)` against
+`(c^2 + 1)/(4 nu_j)`. It is deterministic given the fit, so it is asserted where it is computed:
+the row module raises if any coordinate with `nu_j >= 50` departs from the expansion by more than
+10% (`_checked`, `simultaneous.py:204`, gains this assertion beside its statistic identity), and
+the fast tier recomputes it from the committed rows of `band-t-reference` (test 12). A failure is
+an implementation defect, not a finite-sample reading.
+
+Declared diagnostics, read by code and reported without a verdict: the paired gain of each cell
+against its predicted gain, the replicate mean of `sum_j 2 phi(c)(c_j - c)` (a first-order union
+bound on the coverage a widening of `c_j - c` buys); the ratio of
 each shape's n = 8,000 gain to its n = 2,000 gain; the floor-2 and floor-10 arms of the held-out
 cell; the secondary df rules on every cell's fits, each read through the same per-coordinate
 mapping unless named otherwise: D3 (b) the model-assisted df; D3 (c) **Fix-3's df**,
@@ -530,8 +716,8 @@ mapping unless named otherwise: D3 (b) the model-assisted df; D3 (c) **Fix-3's d
 2.5), predicted at or below the 0.937 to 0.940 the all-rows version read post hoc; D3 (d) the
 **common df** `max(min_j Kish_j, 5)` for every coordinate, read both through the normal copula
 and as an exact multivariate t with one shared denominator (2.3; predicted to over-cover
-`strata`); the coverage each cell would read if a fit with a Fix-3-withheld member were counted
-not covered, and if it were dropped (2.5); each coordinate's tail beyond `c_j`.
+`strata`); each cell's coverage on the fits with no constant cell, beside the gated reading;
+each coordinate's tail beyond `c_j`.
 
 ### 5.3 Sizing
 
@@ -547,13 +733,18 @@ pass probability at least 0.95 (`rows/Fix-2/diag/sizing.py`, 40,000 planning dra
 | the same, deflated 0.005 | 3 cells | 5,600 (0.966) |
 | the same means from an 800-replicate pilot | 3 cells | 4,000 (0.961) |
 | deflated 0.003, from an 800-replicate pilot | 3 cells | 6,000 (0.957) |
-| the three at the post hoc means plus six cells guessed at 0.948 to 0.955, pilot 800 | 9 cells | 2,400 (0.956) [guess] |
+| the three at the post hoc means plus the eight other licensing cells guessed at 0.948 to 0.955, pilot 800 | 11 cells | 2,400 (0.965) [guess] |
 | the realised-moment Satterthwaite df instead (0.937 to 0.940) | 3 cells | 5,600 (0.956); pass at 2,400 only 0.54 |
 
 Rev 1 quoted 2,800, 4,000 and 5,200 for the first three rows. Those came from 20,000 planning
 draws and one seed, and the rule's pass probability at 2,800 sits within that noise of 0.95; the
-design review reruns the rule. The declared R is the rule's output on the pilot, over every
-positive band cell including the held-out one. The working budget is 4,000 a cell. If no R up to
+design review reruns the rule. The declared R is the rule's output on the pilot over the eleven
+licensing cells (the twelve positive cells less the held-out one, whose pass probability at the
+declared R is stated beside it, 5.2), **with every gated control clause in the family**: a
+draw passes only if every cell and every clause its formula assigns pass, the clause's gain drawn
+from the pilot's mean and SD. The cell-only rows above are lower bounds on R. At R = 4,000 a true
+gain of 0.009 with the fixed 0.003 clause of rev 2 passed only about 0.98 of the time, short of
+the 0.99 the formulas now guarantee by construction. The working budget is 4,000 a cell. If no R up to
 8,000 sizes the family, the shortfall goes to Eric before any main run; the margins are never
 widened.
 
@@ -569,13 +760,14 @@ pass it stops and reports.
 
 ### 5.5 Declared red-cell reading
 
-Policy `gated` for the option's support: a cell that passes licenses `("mammen", "logit", "t")`
-on the rows `T_BAND_CELLS` maps it to. A red positive cell keeps the option experimental on its
+Policy `gated` for the option's support: a cell that passes, with every clause of its paired
+controls, licenses `("mammen", "logit", "t")` on the rows `T_BAND_CELLS` maps it to. A cell whose
+own coverage passes but whose control clause fails licenses nothing. A red positive cell keeps the option experimental on its
 rows and is diagnosed as usual (D5). Neither outcome changes the default band. A failing
 nonzero witness or magnitude clause is a design or implementation failure: the cell cannot see
 the correction, or the correction does less than declared, and it is diagnosed before any
-reading. A failing upper bound on a green cell is a finding against the rule: the correction
-widens high-Kish bands more than it should.
+reading. A high-Kish cell whose upper CP limit passes 0.98 is a finding against the rule: the
+correction widens high-Kish bands more than it should.
 
 ### 5.6 What no cell covers
 
@@ -593,32 +785,42 @@ Fix-2 does not change pointwise intervals. On the same fits, the diagnosis read 
 | strata `ey[1][V=2]` (`v2_ey1`, the `strata-boundary-mean` cell) | 0.9208 | **0.9496** | 0.9696 |
 | cde `ey0` | 0.9138 | 0.9258 | **0.9488** |
 
-Fix-3's plan has since chosen the identity scale (the owner's decision Q1, which it does not
-reopen), the moment df `2K / (1 - K/m)`, and withholding below 5 df or for a constant arm cell.
-Its fresh draws agree with the reading above: Kish as a pointwise df over-covers (0.974), and so
-does logit with any t (0.973). This plan accepts that rule for pointwise intervals and does not
-propose Kish there. The rows share `kish_count` and nothing else (2.6). Each row's own registered
-study decides its own interval's calibration, so no `rule=` argument is needed. Fix-3's df is read
-on the band's fits as a diagnostic arm (D3 (c)), and Fix-3's study reads Kish on its fits
-(its `plugin_df_control`), so either owner can revisit the split on registered numbers.
+Fix-3's plan rev 2 (plans `f2f73f1`) has since settled the pointwise rule, and the reading above
+agrees with it. A bounded binary-outcome mean or difference takes the range-logit Wald interval
+with the normal reference, the same map as the default band (Fix-3 2.6), because on those targets
+logit alone calibrates and logit plus any t over-covers (0.966 to 0.974 there; 0.9696 here).
+Every other unclustered target takes a t at `max(2K / (1 - K/m), 5)`, and nothing is withheld on
+its df. This plan proposes no df for pointwise intervals. The rows share `kish_count` and the cap
+at 5 (2.6, D6). Each row's registered study decides its own interval's calibration, so no
+`rule=` argument is needed. Fix-3's df is read on the band's fits as a diagnostic arm (D3 (c)),
+and Fix-3's study reads Kish on its fits, so either owner can revisit the split on registered
+numbers.
 
-**The pointwise interval inside the band.** **[derivation]** Where Fix-3's df is at least 5, the
-`t` band's critical value for an estimate is at least its pointwise t quantile: the band's df
-`max(K, 5)` is at most Fix-3's df (which is at least `2K` and at least 5), and the band's tail
-`2(1 - Phi(c))` is below 0.05, so `c_j >= t_{0.975, nu_Fix-3}`. On a common scale the band's slice
-then contains the pointwise interval; the shipped band is on the logit or range-logit scale and
-the pointwise interval on the identity scale, so after back-transformation the containment is
-not exact. The default normal band can be
-narrower than a small-df pointwise t interval (Fix-3 plan 7 item 1: `t_5` is 2.57, a band of 11
-estimates uses about 2.7); the docs say so (6).
+**The pointwise interval inside the band, after Fix-3's PR 2.** **[derivation]** Both cases
+reduce to the band's critical value against the pointwise quantile on one scale, with the same
+centre and the same SE.
+
+| target | pointwise interval | default band (`"normal"`) | `t` band |
+| --- | --- | --- | --- |
+| bounded binary-outcome mean or difference, `band_scale="logit"` (the default) | range-logit, `z = 1.96` | range-logit, `c`: contains the pointwise interval exactly when `c >= 1.96` | range-logit, `c_j >= c`: contains it exactly when `c >= 1.96` |
+| unbounded (identity, log for a ratio, or a user transform) | its scale, `t_{0.975, max(nu, 5)}` with `nu = 2K / (1 - K/m)` | `c` can fall below the pointwise quantile where `nu` is small (`t_{0.975, 5} = 2.57` against `c` about 2.3 to 2.7 for 5 to 11 estimates): the band's slice can be narrower than the pointwise interval | `c_j = t.isf(norm.sf(c), max(K, 5))`, and `max(K, 5) <= max(nu, 5)` because `nu >= 2K`, so `c_j >= t_{0.975, max(nu, 5)}` whenever `c >= 1.96`: it contains the pointwise interval |
+| bounded, `band_scale="identity"` | range-logit | identity scale: not nested | not nested |
+
+`c >= 1.96` is not guaranteed for a multiplier quantile, but every band measured here met it with
+room: the smallest `c` over the committed red-cell fits is 2.25 (`cde_z0`, 5 estimates), 2.64
+(`categorical_ltmle`) and 2.78 (`strata`), and 2.74 on the n = 1,000 planning fits. The docs
+state the unbounded inversion under the default band and the containment under the `t` band (6).
+Rev 2's caveat that the two intervals sit on different scales no longer applies to bounded
+targets, since Fix-3's PR 2 moves their pointwise interval to the band's scale.
 
 ## 6. Docs
 
 - `docs/technical-reference/inference.md`, the simultaneous band section: the `t` reference, its
   definition, the floor, the k = 1 case, what is and is not claimed (joint coverage only), the
   experimental cases of 5.6, the evidence link; how the band treats an estimate Fix-3 withholds
-  (2.5), and that the default normal band's slice can be narrower than a small-df pointwise t
-  interval, while the `t` band's critical value cannot fall below the pointwise t quantile (5.7).
+  (2.5), and the containment table of 5.7: on unbounded targets the default band's slice can be
+  narrower than a small-df pointwise t interval, while the `t` band's contains it; on bounded
+  targets both bands contain the range-logit pointwise interval when `c >= 1.96`.
 - `docs/architecture-invariants.md`, row "a band": the one exception to the withheld-estimate
   rule (2.5).
 - `src/cleverly/inference/multiplier.py` module docstring: a "Why a t reference is an option"
@@ -633,10 +835,15 @@ estimates uses about 2.7); the docs say so (6).
 
 ## 7. Order of work and dependencies
 
-1. Plan review of rev 2, then remediation.
-2. D6 with Fix-3: `kish_count(curve, *, rows=None, centered=True)` in `influence.py`, no floor in
-   the function, added by whichever row lands first. D7 with Fix-3, before Fix-3's PR 2: the band
-   keeps its family (2.5).
+1. Plan review of rev 3, then remediation.
+2. D6 and D7 with Fix-3: **agreed, and settled in Fix-3's rev 2.** Fix-3 accepted D7 as written
+   at 22:10Z on 2026-11-12. Its plan rev 2 (plans `f2f73f1`, sections 1.2, 2.9, 7) then changed
+   shape: it withholds no estimate on its df, so D7's df-floored case is moot. Its one withheld
+   status, `"constant_arm_cell_plugin"`, refuses the band under `"constant_arm_cell"` with this
+   plan's text and test 11, carried by whichever of Fix-2's PR and Fix-3's PR 2 lands second. It
+   takes `kish_count` with no floor, added by whichever row lands first. Bounded pointwise
+   intervals move to the band's range-logit scale (5.7). Step 3 has no remaining precondition on
+   Fix-3's text.
 3. Implementation of sections 1 to 4 on the row's cleverly-tmle branch; implementation review.
 4. Study declaration and design test (pass probabilities, gain-control power, the floor), with the
    held-out cell declared; then the salted pilot, sizing, and the design review (`guide/studies.md`).
@@ -649,17 +856,15 @@ estimates uses about 2.7); the docs say so (6).
 
 Dependencies:
 
-- **Fix-3, the band family (both conditions hold; D7).** (i) This study is declared on a
-  cleverly-tmle commit before Fix-3's PR 2 merges, so its bands are over the full family by
-  construction, and the row module applies the constant-cell rule itself (5.1). (ii) Fix-3's PR 2
-  keeps the band family: it does not drop a `"sparse_influence_plugin"` estimate from any band; it
-  records which trigger fired; and it carries test 11 (or Fix-2's PR does, if it lands second),
-  so the default band of a fit with a df-floored member stays bit for bit what it was at the base
-  commit. This replaces Fix-3's open question 8.8 recommendation and the second fixture of its
-  T10. If Fix-3's PR 2 instead drops withheld estimates, (i) no longer covers the shipped code: the
-  `t` band cells and the committed default `strata__simultaneous_band` must be re-read on the
-  post-PR-2 code, with a dropped-member fit counted not covered, before any licence (predicted
-  0.936 post hoc on `strata`, 2.5).
+- **Fix-3, the band family (D7; settled).** (i) This study is declared on a cleverly-tmle commit
+  before Fix-3's PR 2 merges, as Fix-3's rev 2 section 7 records, and the row module applies the
+  constant-cell rule itself (5.1). (ii) Fix-3's PR 2 drops no estimate from a band: a
+  constant-cell estimate refuses it, and no other estimate is withheld. So the study's verdicts
+  hold for the code after Fix-3's PR 2. If that PR changed this, the `t` band cells and the
+  committed default `strata__simultaneous_band` would be re-read on the post-PR-2 code before any
+  licence.
+- **Fix-3, pointwise scale.** After Fix-3's PR 2 the pointwise interval of a bounded target is on
+  the band's own range-logit scale; 5.7 states what that does to containment.
 - **Fix-3, the shared function** (D6): whichever row lands first adds `kish_count`.
 - **Fix-4** (F28 and `reference_df`; this plan leaves both alone).
 
@@ -670,10 +875,10 @@ Dependencies:
 | D1 | Ship the `t` reference as an option first, or as the new default band? (decision card open; the plan proceeds on the option) | (a) option, licensed only where its cells pass; default later through a Wave-3 re-read if it holds. (b) default now, with the Wave-3 re-read in this row | **(a)**: the df rule was chosen on the red cells' own seeds, has no derivation, and would change every band in the library. An option keeps the default's evidence intact while the study tests the rule on fresh seeds |
 | D2 | Does the red-cell owner close when the option's study passes? | (a) close: the roadmap's closing text says "a small-sample interval correction with its own registered study passes"; the committed default cells stay published as the default band's reading, with the option named. (b) keep the owner until the default flips, because the red cells measure the default | **(b)**: the cells measure the default band, and a red default cell keeps an owner; the owner's text names the option as the available correction |
 | D3 | The df rule | (a) per-coordinate Kish count (Fay and Graubard's realised-term df, a Satterthwaite df shrunk 2 to 3 times) through the normal copula on t margins (Pallmann et al.'s copula). (b) the model-assisted normal-working df. (c) Fix-3's moment df `2K / (1 - K/m)`, per coordinate. (d) a common df `max(min_j Kish_j, 5)` for every coordinate (Pallmann et al.'s `nu_min`; Hothorn et al.'s one-df multivariate t) | **(a)** as the declared rule, with (b), (c) and (d) read on the same fits as diagnostic arms (5.2). **What the reading changed:** (a) now has a source for its construction (Pallmann §2.4) and a name and known bias for its df (Fay and Graubard App. B, conservative for one interval), but still no derivation for an influence curve; (c) is now Fix-3's exact function, so the band's arm and Fix-3's interval read one number; (d) is new, and on the committed fits it is closest to 0.95 on a family of alike coordinates (0.948 `categorical_ltmle`) but over-covers a heterogeneous one (0.988 to 0.991 `strata`, above the 0.98 ceiling), which rules it out as a library default. Kauermann and Carroll's display (8) removes tail depth as a sufficient explanation for preferring (a) over (c) (2.6) |
-| D4 | The floor | 5, 2, 10 | **5** (2.4); the held-out cell reads 2 and 10 as diagnostics. **What the reading changed:** nothing in the recommendation. Pallmann et al.'s copula held size, conservatively, down to residual df 2 on Gaussian data, so a floor of 2 is not ruled out by a source; but their df was known, ours is a noisy plug-in count, and the held-out cell's floor-2 arm is the test. Fix-3's floor (withhold below 5 moment df) is a different rule on a different df, and every estimate it withholds already sits on the band's floor (2.5) |
-| D5 | If the study fails (a positive cell red, or a green cell over its upper bound) | (a) the option stays experimental on the affected rows, and the owner rows stay; Eric then chooses (b) a re-declaration of the red cells at larger n, which the owner rows allow, or (c) a new row for a variance correction (bootstrap of the targeting step) aimed at the SE-level component | **(a)** at once; between (b) and (c), decide on the failing cell's diagnosis: (c) if its loss is the SE level, (b) if it is the tails |
-| D6 | What Fix-2 and Fix-3 share | (a) the function `kish_count(curve, *, rows=None, centered=True)`, with no floor; each row applies its own rule and floor (band `max(K, 5)`; pointwise `2K / (1 - K/m)`, withheld below 5). (b) one df value and one floor for both | **(a)**, as Fix-3's plan (2.8, 8.10) also recommends. Each rule calibrates its own interval on the evidence, and a band cannot withhold a member (2.6). If Eric prefers one rule, both studies already read the other's df on their own fits |
-| D7 | What the band does with an estimate Fix-3 withholds | (a) df trigger: the estimate stays in the band on its plug-in SE and the band's floor; constant-cell trigger: the fit's band is refused with status `"constant_arm_cell"`, counted not covered. (b) refuse the fit's band whenever any member is withheld, counted not covered. (c) the existing rule: the member leaves the band (Fix-3 plan 8.8) | **(a)**. (c) makes the family depend on the data, and the joint rows would have to accept a band over a different family; (b) costs `strata` about 0.007 of coverage at n = 2,000 post hoc, more at n = 1,000; under (a) the default band is unchanged on df-floored fits, and a constant-cell fit, which no band covers, is reported as refused rather than shown (2.5). (a) needs Fix-3's PR 2 to record the trigger and keep the family (7) |
+| D4 | The floor | 5, 2, 10 | **5** (2.4); the held-out cell reads 2 and 10 as diagnostics, with a declared rule for moving D4 (5.2). **What the reading changed:** nothing in the recommendation. Pallmann et al.'s copula held size, conservatively, down to residual df 2 on Gaussian data, so a floor of 2 is not ruled out by a source; but their df was known, ours is a noisy plug-in count. On planning draws at n = 1,000 and 1,500 no fit's coverage differs between floors 2, 5 and 10, so the study is not expected to discriminate, and D4 rests on 2.4. Fix-3's rev 2 caps its pointwise df at 5 too, without withholding |
+| D5 | If the study fails (a positive cell red, or a control clause failed) | (a) the option stays experimental on the affected rows, and the owner rows stay; Eric then chooses (b) a re-declaration of the red cells at larger n, which the owner rows allow, or (c) a new row for a variance correction (bootstrap of the targeting step) aimed at the SE-level component | **(a)** at once; between (b) and (c), decide on the failing cell's diagnosis: (c) if its loss is the SE level, (b) if it is the tails |
+| D6 | What Fix-2 and Fix-3 share | (a) the function `kish_count(curve, *, rows=None, centered=True)`, with no floor, and the cap at 5; each row applies its own df (band `max(K, 5)` on every coordinate; pointwise `max(2K / (1 - K/m), 5)` on unbounded targets and none on bounded ones). (b) one df value for both | **(a)**, settled with Fix-3 (its rev 2 2.9). Each rule calibrates its own interval on the evidence (2.6). If Eric prefers one rule, both studies already read the other's df on their own fits |
+| D7 | What the band does with a constant-cell estimate (Fix-3's only withheld status) | (a) the fit's band is refused with band status `"constant_arm_cell"`, counted not covered. (b) the existing rule: the member leaves the band | **(a)**, accepted by Fix-3 and written into its rev 2. (b) makes the family depend on the data, and the joint rows would have to accept a band over a different family. A constant-cell estimate cannot be covered by any band (2.5), so (a) reports a refusal where (b) or keeping it would show a band that misses. Rev 2's df-floored case no longer arises, because Fix-3 withholds nothing on its df |
 
 **What D1 (a) with D2 (b) means.** Fix-2 then ends with the option shipped and licensed where its
 cells pass, and with `categorical_ltmle__simultaneous_band`, `cde_z0__simultaneous_band` and
@@ -699,9 +904,9 @@ or through a re-declaration of the cells at a larger n, which the owner rows all
 - **Even post hoc, no cell reaches 0.95** (0.942 to 0.946). The rule targets the CP band
   (0.92, 0.98), not nominal coverage.
 - **No clustered, weighted or repeated fit** is measured (5.6).
-- **The band-family rule depends on Fix-3's PR 2** keeping the family (2.5, 7). The study's
-  verdicts describe code on which no estimate is withheld, plus the row module's own constant-cell
-  rule.
+- **The band-family rule assumes Fix-3's PR 2 as written in its rev 2** (2.5, 7): only a
+  constant-cell estimate is withheld, and it refuses the band. The study's verdicts describe code
+  before that PR plus the row module's own constant-cell rule.
 
 ## 10. The requested papers: what was read and what it changed
 
@@ -724,4 +929,5 @@ or through a re-declaration of the cells at a larger n, which the owner rows all
 | Q1 Should `band_reference="t"` also be offered on the `CurveBand` and `effect_curve` path (Rademacher, 1,000 draws)? | No: that path has its own evidence and no red cell; leave it for a later row |
 | Q2 Does the summary flag the floor? | Yes: the df column prints `5 (floor)` where the floor binds |
 | Q3 The n = 8,000 cells cost about half the budget. Keep them? | Yes: they are the only cells that show the correction shrinking on the same laws, and a correction that over-covers at larger n would otherwise go unseen |
-| Q4 Is the held-out cell the strata law at n = 1,000, or the multi-arm MAR DR-TMLE shape? | The strata law at n = 1,000: it is low-Kish by construction, exercises the floor, and reuses the strata fit. Its logit bands should rarely be refused, because the main-terms outcome regression pools the strata and keeps each stratum mean below 1 [guess]; the pilot reads the refused share |
+| Q4 Is the held-out cell the strata law at n = 1,000, at n = 1,500, or the multi-arm MAR DR-TMLE shape? | The strata law at n = 1,000, declared at risk (5.2): it is low-Kish by construction and its default band is short (0.9245 on planning draws), while at n = 1,500 the default band already passes. No planning fit had a refused logit band; 1.95% had a constant arm cell |
+| Q5 Should T14 license the default band, since it gains the `band` kind here and its default cell passed? | Yes, in the same PR (1.1 item 4): the evidence exists, and leaving the row's default band experimental while it licenses the `t` band would read the default as unmeasured when it is measured |

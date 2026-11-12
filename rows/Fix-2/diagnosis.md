@@ -11,6 +11,16 @@ predictive rule. Run them from a cleverly-tmle checkout with `PYTHONPATH` set to
 outputs are not kept. Compute used: about 1.4 CPU-h (refits of 7,200 replicates at 0.4 to 0.55 s each, a
 second df pass at 0.1 to 0.45 s each).
 
+**Where the plan supersedes this file.** Sections 1 to 4 (the decomposition and the screening)
+stand. Section 5's route was drafted before the plan and its reviews; where they differ, `plan.md`
+(rev 3) governs. In particular: the study is `band-t-reference`, not `small-sample-t-reference`;
+its paired controls are `__normal_reference_control`, not `__identity_reference_control`;
+pointwise intervals are Fix-3's, whose rev 2 puts bounded binary-outcome targets on the
+range-logit scale with no df and other targets on a t at `max(2K / (1 - K/m), 5)`, so this file's
+shared "logit plus t(Kish)" pointwise route is withdrawn;
+and `T_REFERENCE_BAND_REFUSAL` (F28) stays, because Fix-4 owns F28, so the band does not lift
+it.
+
 Paper facts come only from `rows/Fix-3/sources.md` (plans repo main, first-hand read 2026-11-12) and
 `band-finite-sample-sources.md`. Anything else is marked **unread**. **[derivation]** marks my own
 reasoning; **[guess]** marks a guess.
@@ -119,7 +129,7 @@ Each coordinate's band critical value is `c_j = F_{t,nu_j}^{-1}(1 − (1 − Phi
 | t reference, nu = Kish − 1 | 0.9429 | 0.9458 | 0.9437 |
 | t reference, nu = 2n/(kappa − 1) (realised-moment Satterthwaite) | 0.9371 | 0.9383 | 0.9400 |
 | t reference, nu model-assisted (normal working model, cell-mean `s_i^2`) | 0.9379 | 0.9342 | 0.9375 |
-| mean c_j / c at nu = Kish | 1.019 | 1.054 | (infinite on a few replicates with Kish near 1) |
+| mean c_j / c at nu = Kish | 1.019 | 1.054 | (very large on a few replicates with Kish near 1: Kish is at least 1, and at Kish 1 the unfloored `c_j / c` is about 48, a `t_1` quantile of 137 at c = 2.83; the floor of 5 bounds it at 1.75) |
 | the same t reference on the identity scale | 0.9367 | 0.9421 | 0.9404 |
 | uniform SE x 1.03 | 0.9467 | 0.9358 | 0.9471 |
 
