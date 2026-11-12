@@ -505,3 +505,16 @@ R-d. Applied:
   extension still reads it above about 0.12 SD, it is diagnosed before the declaration.
 - The paired `treatment_correct` n1500 cell is sized by the rule (at 0.156 SD, R = 800 passes only
   about half the time).
+
+## Rev 2.5: the ladder's planning values (2026-11-12)
+
+On the merged pilot (1,000 draws per group, 600 per ladder rung) every unit sizes except the
+ladder's outer rungs, which reach 0.894 at 8,000 when the slope rows are planned from the
+n = 8,000 rung alone. The rule exists to give a high pass probability when nothing is wrong, and
+for the ladder "nothing is wrong" is a second-order bias, under which the standardized bias halves
+from n = 2,000 to 8,000. So the n = 8,000 planning value of each slope row is the
+inverse-variance pool of the 8,000 rung's value and half the 2,000 rung's value (marginal 0.246,
+`v1` 0.145; correlation from the pilot rows). That is the hypothesis the acceptance tests, not a
+margin change, and the gate is unchanged. The outer rungs then size at 6,000 (predictive 0.962),
+about 57 CPU-hours. The 200-draw pilot rows that the extension overwrote are kept in
+`pilot/first200/` (gitignored `.gz`, local to the thread's container).
