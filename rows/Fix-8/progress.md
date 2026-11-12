@@ -1,0 +1,7 @@
+# Fix-8 progress
+
+One dated entry per step, newest last.
+
+- 2026-11-12: row claimed by cloud thread "Add studies for X76 options"; planning.
+- 2026-11-12: plan rev 1 written (rows/Fix-8/plan.md); review next.
+- 2026-11-12: plan review rev 1: amend then implement (4 blockers, 6 majors); remediation next.

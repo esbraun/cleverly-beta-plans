@@ -91,7 +91,7 @@ older references still resolve.
 | 49 | Fix-5 heavy inverse weights (`X40-sdr-heavy-ratios`, `mtp-pricing-calibration`) | claimed 2026-11-12; planning | cloud thread "Fix heavy inverse-weight intervals" | plan (`rows/Fix-5/plan.md`), then plan review |
 | 50 | Fix-6 DR-TMLE one-correct bias on the pooled construction | plan rev 2.1 reviewed (`rows/Fix-6/plan.md`): pooled cells stay standing records; four new records measure the foldwise default; support rows D12/D13 for the multi-arm and stratified defaults | cloud thread "Fix DR-TMLE single-nuisance bias" | implementation, then sizing pilot and design review |
 | 51 | Fix-7 study-design faults | waiting on each study's next regeneration; no standalone run | none | fold into the next regeneration of each study |
-| 52 | Fix-8 X76 parts (a) to (g), studies of shipped options | queued | none | plan |
+| 52 | Fix-8 X76 parts (a) to (g), studies of shipped options | claimed; planning | cloud thread "Add studies for X76 options" | plan (`rows/Fix-8/plan.md`) |
 
 ## Study queue
 
@@ -122,3 +122,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-12 20:10: Fix-3 claimed by cloud thread "Fix small-strata Wald intervals"; one joint reading request (Fix-2 and Fix-3) sent to the local research thread; `strata__simultaneous_band` stays with the band thread (Fix-2).
 - 2026-11-12 20:1x: Fix-5 claimed by cloud thread "Fix heavy inverse-weight intervals" (rjlmr8); planning.
 - 2026-11-12 21:0x: Fix-4 claimed by cloud thread "Fix clustered intervals"; plan rev 1 written (`rows/Fix-4/plan.md`), plan review next.
+- 2026-11-12 20:2x: Fix-8 claimed by cloud vd8dst (thread "Add studies for X76 options"); planning.
