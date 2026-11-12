@@ -226,3 +226,85 @@ One dated entry per step, newest last.
     The pilot had no failure, but the runner brief must check the scratch output for them.
   - **Validation.** Design test 56 passed (plus provenance 194 with it earlier); ruff check,
     ruff format --check, mypy (231 files) clean. Study not run.
+
+- **2026-11-12, plan section 7 step 6: conditional-projection fresh declaration.** Declared
+  commit **e958204** "Declare the conditional-projection rerun with the TMLE score assessment",
+  pushed on `claude/project-thread-guuuq5`; HEAD equals upstream, tree clean.
+  - **Pilot.** `assess_score_2k` (TMLE `assess_score`, no `compare=`) at 2,400 draws on
+    `se_ratio_pilot`, 0 failures. Summary written to scratch, its three rows spliced over lines
+    32-34 of `conditional_projection_pilot.csv`; `diff` shows only those three lines changed.
+    TMLE SE ratios 1.00854, 1.00609, 1.00494 (one-step 1.00829, 1.00585, 1.00456).
+  - **Design test.** Pooled family at R_GLM = 4,800: 0.9617 (was 0.962); row-by-row 0.7792
+    (was 0.779); spline common ratio 1.00168; family at calibration 0.9964. Test pins 0.9617,
+    0.7792 and the three ratios. R_GLM unchanged (pooled >= 0.95).
+  - **Budget.** 50.7 CPU-h by the module's model, 3.2 h wall at 16 cores. The TMLE assess fit
+    times 0.15 s single-thread here (declared 0.30; obs_4k times 0.19 against its declared
+    0.31), so the declared seconds stay.
+  - **Docstring.** `tests/canonical/conditional_projection/regenerate.py` names the change, its
+    reason (plan 2.4) and the re-read pilot rows; the red-cell reading is unchanged.
+  - **Smoke.** Verdict path at 2 replicates per group: 64 cells in 4 families, the three
+    `assess_score_2k` cells included, no failure records. Driver `--replicates 2` into scratch
+    wrote every artifact and stopped at the expected gate failure; run cache deleted.
+  - **Validation.** Design test plus provenance 171 passed; ruff check, ruff format --check,
+    mypy (231 files) clean. Study not run; no registry, descriptions or EXEMPT_STUDIES edit.
+  - **Still open.** Design review of this declaration (5.2 step 4) before queueing; the
+    TRACKER queue row only after every input-moving change has landed.
+
+- **2026-11-12, score-assessment run merged, registered and documented.** Pushed on
+  `claude/project-thread-guuuq5`; HEAD **2cc4bd8** equals upstream, tree clean.
+  - **Merge.** `6f59118` merges b05e00a (the declared run at 804cfea, base 804cfea). Every
+    manifest `sha256` and `study_module_sha256`, and every run.log hash, verifies on the merged
+    tree. All 49 cells and the primary pass; 0 failed replicates.
+  - **Register** (`41afebd`, Eric's typed OK 2026-11-12 03:07Z). `registered()`, descriptions
+    for the primary and all 49 cells, `EXEMPT_STUDIES["score-assessment"]`, T14 reading every
+    group's cells from properties.csv, and a design test pinning the described groups to the
+    study's. The support tables name only registered, passing groups (T14, 9 groups).
+  - **Reduced-span fits.** single_crr_4k 27/15,200 (coverage 1.000/0.963/1.000);
+    paired_crr_4k 49/15,200 (S 0.918 each; SB 0.898/0.939/0.959; paired 0.857);
+    paired_crr_dr_4k 155/2,000 (S 0.981/0.942/0.974; SB 0.981/0.968/0.974; paired 0.948);
+    every other group 0.
+  - **Docs** (`2cc4bd8`). New method-evidence/score-assessment.md with R1 and N1, toctree,
+    grid row (nine declared limits); conditional-effects.md "What this solves", "Remainders",
+    "External scores", "Weights, clusters and missing outcomes", "Refusals", "Status and
+    evidence"; index.md, evidence.md, natural-extension (au), user guide compare= example (with
+    an `age_score` prelude column), api/results-assessment.md, references.md, one roadmap
+    sentence. Conditional-projection evidence page untouched. No roadmap X97 section: the
+    roadmap holds open items only (`test_roadmap_layout.py`) and X97 has none.
+  - **Checks.** prose: no new gated finding, ledger unchanged after --update. Targeted tests
+    5,567 passed (support rows, registry, documentation api/links/prose/examples, roadmap,
+    score-assessment design and TMLE, provenance, conditional contrast), summary contract -k
+    score 181, method evidence -k "score or grid" 1,336, doc runtime -k conditional 7. ruff
+    and mypy (231 files) clean. `nox -s docs` fails only on 361 intersphinx references
+    (python, numpy, sklearn inventories blocked by the egress proxy); none from a page here.
+  - **Note.** `ScoreAssessment`'s docstring lists the span record without `reduced`; a fix
+    needs an effect_curves.py edit, held back under the no-input-change rule.
+
+- **2026-11-12, implementation review 2 fixed** (impl-review-2.md): commits 2e88be5 (code) and c449be6 (docs), HEAD c449be6 equals upstream.
+  - **B1.** score-assessment.md: the R1 paragraph now gives the run's 1.004/1.017/1.006 against
+    the oracle's 1.015/1.013/1.004 "within about 0.01" (two are above), and says the sizing
+    read the pilot so R_CAL prices the excess. The n = 4,000 rationale (page, Limitations row,
+    conditional-effects.md Status) now rests on the pilot's 1.047 (oracle term 1.026 plus the
+    R1 excess) predicting no R up to 50,000 passes (0.920 at the cap), and says no interval was
+    measured at 2,000.
+  - **M1.** `heterogeneity_test`'s clustered branch reads the Hotelling law with nu = J - 2:
+    T (nu - q + 1)/(nu q) against F(q, nu - q + 1), the t(nu) square at q = 1; refuses q > nu
+    (was q > nu + 1). `__str__` and docstrings updated. Tests: the F-reference test rewritten to
+    the Hotelling form; refusal at nu = 0 and 1 with q = 2; q = 1 equals the two-sided t(3)
+    p-value; size simulation at J = 5, q = 3 over 4,000 null normal-cluster-total draws: new
+    reference rejects 0.003 (conservative, nu = J - 2 keeps duality with the t(J - 2)
+    intervals; the exact J - 1 reading gives 0.059), the old F(q, J - 2) reading 0.187.
+    conditional-effects.md (table row, curve section, new Refusals row) and the user guide no
+    longer say chi-square alone.
+  - **M2.** Read econml 0.16.0's sdist (`validate/drtester.py`, `score/rscorer.py`).
+    `evaluate_blp` fits OLS of the DR pseudo-outcomes on one model's predictions and returns the
+    slope, its SE and p-value: classical OLS SE for a binary treatment, HC1 per arm for a
+    categorical one (the review's "HC1" holds only for the categorical case). `RScorer.score`
+    is a point R-square analogue. The comparator sentence is corrected in score-assessment.md
+    (intro and Limitations), validation-grid.md, index.md and evidence.md.
+  - **Minors.** "six calibration groups" in three places; bias ranges 0.09-0.13 (calibration
+    log-ratio rows), 0.08-0.10 (dr rows), 0.03-0.05 (difference scale), "consistent" for
+    "correct"; reduced-span section gives 42/49 (99% CP 0.685-0.957, one-sided p 0.011),
+    calls it consistent with under-coverage on a selected subset, and says the gated cells
+    include these fits (0.18%, 0.32%, 7.8%) with removal moving a coverage by at most 0.003.
+  - **Nits.** `assess_score(compare=5)` raises a `DataError` naming the value (test added);
+    the Refusals row reads "a sequence of two or more columns".
