@@ -203,3 +203,26 @@ One dated entry per step, newest last.
   - **Still open.** Registry, descriptions and `EXEMPT_STUDIES` edits need Eric's OK (unchanged
     list); short design review of the rev 2.2 changes before the runner brief; method-evidence
     page (now naming a0b8b3d, n = 4,000 on the log-ratio rows, reduced-span counts, N1).
+
+- **2026-11-12, design re-review (`design-review-2.md`, "queue as is") follow-ups.** Declared
+  commit is now **804cfea** "Redeclare the score-assessment study: price bias rows at the oracle
+  too", pushed; HEAD equals upstream, tree clean. It supersedes a0b8b3d.
+  - **Nit R2, adopted.** `priced_bias` = max(theory bias, oracle bias); `R_BIAS` = 2,000 (the
+    log-ratio DR rows 0.998 and 0.999; at 1,600 the oracle S row read 0.9895). Design test and
+    `regenerate.py` updated. Cost about 4.09 CPU-h, 1.02 h wall on 4 cores.
+  - **R1, recorded.** On the log-ratio risk-difference rows the pilot SE ratio exceeds the
+    oracle by about 0.024 at n = 2,000 and 0.021 at 4,000 (S single +0.028/+0.015, S paired
+    +0.015/+0.034, SB +0.028/+0.014; SEs about 0.015). The oracle's own excess over 1 halves
+    with n (S: 0.026 to 0.014); this gap does not, so it is not the best-constant term, perhaps
+    a fitted-nuisance effect (about 0.009 of it is the general pilot level of 1.009). The sizing
+    reads the pilot, so `R_CAL` prices it. Rev 2.2's "n = 4,000 roughly halves the predicted
+    SE-ratio excess" holds for the oracle only. A calibration red on these rows needs a point
+    above about 1.055, whose interval excludes the oracle's 1.013, so it reads as a defect
+    suspect; `regenerate.py`'s red-cell reading says so. The evidence page must state it.
+  - **Runner facts found.** `declared_run.publish_run` copies `ARTIFACT_NAMES`,
+    `comparison.csv`, `manifest.json`, `run.log` and comparator failure files, but not the
+    property failure files (`property-failures.csv`, `property-failure-accounting.csv`,
+    `property-failure-witnesses.parquet`) that the manifest hashes when a property fit fails.
+    The pilot had no failure, but the runner brief must check the scratch output for them.
+  - **Validation.** Design test 56 passed (plus provenance 194 with it earlier); ruff check,
+    ruff format --check, mypy (231 files) clean. Study not run.
