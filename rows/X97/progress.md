@@ -159,3 +159,47 @@ One dated entry per step, newest last.
     `_support_rows.EXEMPT_STUDIES` until the run lands. Also: design review (step 4), runner
     brief (step 5), method-evidence page (step 8), comparator absence artifact; the log-ratio
     risk-difference rows show standardized bias 0.13-0.20 at coverage 0.951-0.961 in the pilot.
+
+- 2026-11-12 03:07Z: Eric typed OK ("OK to register score assessment", thread message cmsg_01SGEzGjUnRawkmyRzYxJfL9DYsTxJgKVdJwcDr7qojEBb) for the three shared-file edits: register score-assessment in tests/studies/evidence/registry.py, add its descriptions to tests/studies/evidence/descriptions.py, add it to _support_rows.EXEMPT_STUDIES. Made at registration.
+
+- **2026-11-12, plan rev 2.2 applied (design-review remediation).** Declared commit **a0b8b3d**
+  "Redeclare the score-assessment study under plan rev 2.2", pushed; HEAD equals upstream,
+  tree clean. It supersedes 3c00484 as the declaration; its message and the `regenerate.py`
+  docstring list every change since 3c00484 (S1).
+  - **S2.** `_numerator_score_ratio` (scaled_var over every original numerator) joins the 1e-3
+    span bound in the retry's acceptance; span record `reduced`; reason code `reduced_span`
+    reads experimental. T18 added (witness draw meets scaled_var, ratio 1.5e-5; mutation that
+    keeps one direction from the declared wrong Q is refused by the score test alone and
+    accepted when it is skipped). The first 800 pilot draws of both log-ratio groups reproduce
+    the committed summaries to CSV rounding: no pilot fit changed. Reduced-span fits in the
+    2,400-draw pilots: 6 and 12 at n = 2,000; 4 and 3 at 4,000; all covered by the gates.
+  - **S3.** Every calibration group piloted at 2,400 draws (0 failures). paired_2k paired now
+    reads 1.019.
+  - **Oracle.** `tests/studies/score_assessment_oracle.py/.csv`, 40,000 draws per group, no
+    library estimator code. Log-ratio S rd SE ratio 1.023/1.026 at n = 2,000, 1.015/1.013 at
+    4,000; analytic bias inside every row's 99% interval (DR rows: theory 0.120/0.113 vs oracle
+    0.128/0.121).
+  - **B2 n rule.** At 2,000 the pooled pilot S ratio 1.047 +- 0.010 exceeds the oracle 1.026 by
+    0.021, inside the 99% interval 0.028, so no stop. With the log-ratio rd rows in their own
+    pool (mean 1.044) the family-wise pass at the 50,000 cap is 0.920 (rows 0.951), so the
+    calibration rule has no R: both groups moved to n = 4,000 (`single_crr_4k`,
+    `paired_crr_4k`; the 2k groups kept as `N_RULE_GROUPS` with their pilot and oracle rows).
+    At 4,000 the pilot (1.038 +- 0.011) agrees with the oracle (1.013), excess 0.024 < 0.030.
+    Interpretation, flagged: rev 2.2 says "no R gives each row at least 0.90"; each row reaches
+    0.90 near R = 30,000 but the family-wise 0.95 fails at every R up to the cap, so the rule's
+    R_CAL does not exist and staying was not an option.
+  - **Sizing.** R_CAL = 15,200 (family 0.952, each log-ratio rd row 0.978); R_BIAS = 1,600
+    (log-ratio DR rows 0.9954 and 0.9983 at their theory bias); R_POWER = 1,000 (power 0.904).
+    Cost about 4.1 CPU-h, 1.0 h wall on 4 cores (above rev 2.2's 2.3-3.8 estimate, under 8).
+  - **S4.** Narrow finite-sample route declared in `regenerate.py`.
+  - **Smoke.** 2 replicates per group through the verdict path (generate, stamp, summarize,
+    accounting, correction): 49 cells in 4 families; comparison carries `reduced_fits` and
+    `reduced_coverage`. Driver smoke `--replicates 2` wrote all artifacts outside the repo and
+    stopped at the expected gate failure; run cache deleted. Declared study not run.
+  - **Validation.** Score-assessment design and TMLE tests 112 passed, 7 skipped; importing
+    modules plus provenance and targeting-curves 679 passed; support-rows/serialization subset
+    460; summary contract subset 289; doctests; `ruff check .`, `ruff format --check .`, mypy
+    (231 files) clean.
+  - **Still open.** Registry, descriptions and `EXEMPT_STUDIES` edits need Eric's OK (unchanged
+    list); short design review of the rev 2.2 changes before the runner brief; method-evidence
+    page (now naming a0b8b3d, n = 4,000 on the log-ratio rows, reduced-span counts, N1).
