@@ -47,3 +47,23 @@ rule each primary row is judged by"), 4 and 5 (D2 context, standing-record argum
 acceptances in D2 and D4, dispositions), 6 (§2.2, §2.3), 7 and 8 (§3), 9 (§5 unit S primary),
 10 (§3 support rows, D6), 11 (§3 pairing, §5 where it runs). New open question Q5 on who rules the
 acceptance rewrites.
+
+## Second pass (rev 2)
+
+Ten of eleven fixes confirmed (performance.py:198 SE-ratio sanity 0.8-1.2; four-record split;
+fit reuse; stream continuation). New findings:
+
+- R1 (major, blocking). The X8 acceptance let the marginal or `v1` drop out as "below target" if its
+  realised half-width exceeded 0.25. Name both rows; a half-width above 0.25 reads `not resolved`.
+- R2 (major). Both verbatim texts stated unmeasured results: delete X8's "smaller bias of the same
+  sign"; make RM18's n = 1,500 clause conditional; n = 1,000 covers `treatment_correct` only.
+- R3 (minor). D13 cited the reporting ladder as evidence; keep it out, add a limit line.
+- R4 (minor). §4's mutation-control labels must match the §2.4 table.
+- R5 (minor). §6 should point the X8 row at the D4 verbatim text.
+
+Q5 ruling: the RM18 rewrite is sound and not gaming once R2 is applied; the X8 rewrite is sound once
+R1 is closed (the old clause cannot be met because foldwise does not cover the stratified fit).
+The design review checks the declaration carries both texts byte for byte.
+
+Remediation (rev 2.1): R1 to R5 applied. With R1 closed, the review's only blocker is resolved and
+the rest were wording fixes; implementation starts.

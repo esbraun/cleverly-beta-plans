@@ -1,7 +1,7 @@
 # Fix-6 plan: DR-TMLE bias when only one nuisance is correct
 
-Rev 2, 2026-11-12: rev 1.1 (the coordinator's scope addition: D6, unit M) remediated for the plan
-review in `plan-review.md` (findings 1-11). cleverly-tmle base `1136744` (main). Plans base `83d5664`.
+Rev 2.1, 2026-11-12: rev 1.1 (the coordinator's scope addition: D6, unit M) remediated for the plan
+review in `plan-review.md` (findings 1-11), then for its second pass (findings R1-R5). cleverly-tmle base `1136744` (main). Plans base `83d5664`.
 
 Owners: `RM18-one-sided-bias` (three cells) and `X8-drtmle-one-sided-bias` (four cells), fix
 order 5 in `docs/roadmap.md:51`. TRACKER row 50 asks for a planning call first: should these
@@ -67,9 +67,11 @@ reds record a documented limit of an option, not a defect of the estimator users
 The new `RM18-one-sided-bias` acceptance text, verbatim, to be written into the declaration and
 then into the roadmap's owner row: "Standing record of `reduced_crossfit=\"pooled\"`, the R
 `drtmle` `cvFolds` construction. Corrected on the default: the foldwise reduced regressions (X83)
-pass on the binary law at n = 1,000 and 3,000 (`drtmle-foldwise`) and at n = 1,500 on these
-cells' own draws (`drtmle-foldwise-n1500`), and on the multi-arm law at n = 2,000 on this cell's
-draws (`drtmle-foldwise`). The three cells keep their verdicts." The disposition moves the owner
+pass on the binary law for `treatment_correct` at n = 1,000 and for both regimes at n = 3,000
+(`drtmle-foldwise`), and on the multi-arm law at n = 2,000 on this cell's draws
+(`drtmle-foldwise`). The owner closes when both cells of `drtmle-foldwise-n1500`, the default on
+the binary cells' own draws at n = 1,500, pass; a red cell there is a defect suspect and the owner
+does not close. The three cells keep their verdicts." The disposition moves the owner
 from `FLAGGED_EXPERIMENTAL` to `LIMIT_OWNERS` (`tests/studies/evidence/support_dispositions.py:52-84`):
 `D01` and `D02` keep `supported with a stated limit`, the limit being the measured leak.
 
@@ -93,10 +95,11 @@ The roadmap's current `X8` acceptance ("a re-declared cell, with its law or size
 its run, passes, or ... `RM18-one-sided-bias` closes with a correction that also covers the
 stratified fit") is replaced, before any run (review finding 5), by this text, written verbatim
 into unit S's declaration and, after the run, into the roadmap: "The four cells fit
-`reduced_crossfit=\"pooled\"` and keep their verdicts. The default carries a smaller bias of
-the same sign. The owner closes as a finite-sample limit of the default when, in
+`reduced_crossfit=\"pooled\"` and keep their verdicts. The owner closes as a finite-sample limit of the default when, in
 `stratified-drtmle-foldwise-ladder`, the 99% slope interval of log |bias| on log n has its upper
-end below -1/2 for every row at the resolution target, the `both_wrong` control fails to contract,
+end below -1/2 for the marginal ATE and for `v1` (each read whatever its realised half-width; a
+half-width above 0.25 for either reads `not resolved`, and the owner does not close), the
+`both_wrong` control fails to contract,
 and no rung's SE-ratio or coverage row is a defect suspect under the finite-sample rule. Otherwise
 the red is a defect suspect and is diagnosed, and this owner does not close." `X8` stays in
 `FLAGGED_EXPERIMENTAL` until then, and moves to `LIMIT_OWNERS` only if that acceptance holds.
@@ -204,10 +207,10 @@ residual's shape. It is not shipped either.
 | --- | --- | --- | --- |
 | binary n = 1,500 | both cells pass | the default removes the RM18 bias at the red cells' own size | `RM18` closes as corrected (D2) |
 | binary n = 1,500 | a cell is red | the default carries the bias at 1,500 | defect suspect: diagnose (gated reading, §5) |
-| stratified ladder, rows at the resolution target (marginal, `v1`) | 99% slope interval upper end below -1/2 (an interval faster than -1 counts) | consistent with second order | with the control failing to contract and calibration rows clean: the `X8` acceptance above holds |
-| same rows | interval contains -1/2, upper end below 0 | contracting, rate not resolved | not shown: defect suspect, diagnose (paired arms on fresh seeds) before any owner text |
+| stratified ladder, marginal ATE and `v1` (always read) | 99% slope interval upper end below -1/2 (an interval faster than -1 counts), half-width at most 0.25 | consistent with second order | with the control failing to contract and calibration rows clean: the `X8` acceptance above holds |
+| same rows | half-width above 0.25, or interval contains -1/2 with upper end below 0 | contracting or unresolved, rate not resolved | not shown: defect suspect, diagnose (paired arms on fresh seeds) before any owner text |
 | same rows | upper end at or above 0 | not shown to contract | defect suspect, diagnose |
-| rows below the resolution target (`v0`, `v2`) | slope published at the width it reaches | not read | read on coverage and SE ratio only, by the finite-sample rule |
+| `v0`, `v2` | slope published at the width it reaches | not read | read on coverage and SE ratio only, by the finite-sample rule |
 | any rung, any row | SE-ratio or coverage row red outside the finite-sample rule | possible first-order term | defect suspect, diagnose |
 | stratified primary (gated) | a red calibration row inside the finite-sample rule | finite-sample | `reporting` with an owner: `ey[1][V=2]` to `X8-drtmle-small-stratum` (Fix-3's), any other to a new owner named in the declaration |
 
@@ -262,9 +265,10 @@ limit text.
   `reduced_crossfit="foldwise"` differs from the pooled refit by more than a named floor, and the
   pooled refit reproduces the committed RM18 estimate to `1e-10`. A study whose foldwise path were
   wired pooled fails both.
-- **Mutation control for the ladder rule**: on synthetic rows with bias exactly `c / n`, the slope
-  rule reads second-order; with `c / sqrt(n)` it reads first-order; with a constant it reads
-  non-contracting. A reading that inverted a branch fails.
+- **Mutation control for the ladder rule**: on synthetic rows with bias exactly `c / n`, the rule
+  reads `consistent with second order`; with `c / sqrt(n)`, `contracting or unresolved`; with a
+  constant, `not shown to contract`; with `c / n` but a half-width above 0.25 for `v1`,
+  `not resolved` (the escape-hatch control). A reading that inverted a branch fails.
 - The fast-tier red-cell ledger and support-disposition tests, updated for the owner text.
 
 ## 5. Studies
@@ -319,7 +323,9 @@ SE-ratio rows for `D13`, `r < 800` paired with that study's primary draws, budge
 above (planning 1,200 to 2,400, up to about 8 CPU-hours). The `ey[1][V=2]` row may read red as it does pooled; that cell's
 interval belongs to Fix-3 (`X8-drtmle-small-stratum`), and a red row here is read under the same
 finite-sample rule and named in `D13`'s limits. `D13`'s one-correct evidence: the X83 stratified
-`outcome_correct` cells (pass) and the ladder.
+`outcome_correct` cells (pass). The ladder is a `reporting` record and is not in `D13`'s evidence
+list; `D13` carries a limit line giving the default's stratified `treatment_correct` bias and
+pointing to the ladder's reading.
 
 **Unit S, ladder (`reporting` record `stratified-drtmle-foldwise-ladder`, with a control whose
 failure is a design failure).** Stratified paper law,
@@ -356,7 +362,7 @@ or is split over two cloud runners by rung. Both briefs carry "PRIORITY: fix stu
 
 - `docs/roadmap.md`: fix order 5 lists `X8-drtmle-one-sided-bias` only once D2 holds; the
   `RM18-one-sided-bias` owner row becomes the standing record of the pooled option with the D2
-  acceptance and the unit B numbers; the `X8` row reads the ladder (§2.4); the X8 paragraph at
+  acceptance and the unit B numbers; the `X8` row takes the D4 verbatim acceptance and the ladder's reading; the X8 paragraph at
   `:500` keeps "standing record".
 - `docs/technical-reference/method-evidence/canonical-dr-tmle.md`, `multi-arm-dr-tmle.md`,
   `stratified-dr-tmle.md`: one sentence each where the one-correct cells are discussed, saying
