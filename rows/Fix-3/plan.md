@@ -1,12 +1,13 @@
 # Fix-3 plan: Wald intervals in small strata and sparse arms
 
-Status: **rev 3**, 2026-11-12 (plan remediation). Code base cleverly-tmle `origin/main` = `1136744`;
+Status: **rev 4**, 2026-11-12 (plan remediation). Code base cleverly-tmle `origin/main` = `1136744`;
 every `file:line` is at that commit. Inputs: `TRACKER.md` row Fix-3 and "Fixes first";
 cleverly-tmle `docs/roadmap.md` "Red-cell owners" (lines 406-521); `rows/Fix-3/sources.md` (plans
 #563) and `rows/Fix-2/sources.md` (plans #568), both first-hand reads; the guide files
 `science.md`, `studies.md`, `process.md`, `decisions.md`; the reviews of rev 1
 (`rows/Fix-3/plan-review.md`, plans `0ae98d9`) and of rev 2 with the study design review
-(`rows/Fix-3/plan-review-2.md`, plans `16cb733`, check scripts in `rows/Fix-3/exploratory/review2/`);
+(`rows/Fix-3/plan-review-2.md`, plans `16cb733`, check scripts in `rows/Fix-3/exploratory/review2/`)
+and of rev 3 (`rows/Fix-3/plan-review-3.md`, plans `8ef4a79`, `rows/Fix-3/exploratory/review3/`);
 the Fix-2 plan rev 2 (plans branch `claude/project-thread-obrtl5-fix2`, commit `a023772`, sections
 1.2, 2.5, 2.6, 5.7, 7, D6, D7) and its diagnosis (`3b20ad9:rows/Fix-2/diagnosis.md`);
 `band-finite-sample-plan.md` rev 2.2.
@@ -21,67 +22,54 @@ noise, and is the SE independent of the error, on each diagnosis law), `inherit_
 laws: finite sums and quadrature, **no sampling and no fit**), `lev_smoke.py` (the leverage
 pair's design smoke, 400 fits per arm, on the boundary law; its readings are printed by
 `rev3_sizing.py`) and `rev3_sizing.py` (exact binomial sizing), each with a
-`.out` file.
+`.out` file. Rev 4 adds `tdensity.py` (density of the studentized statistic near 1.96 on the
+diagnosis laws) and `rev4_sizing.py` (rev 3's sizing with H2's empty design cells counted).
 
 **Held-out laws.** The three laws of section 5.2.2 were chosen and written into this revision
 before any simulation on them. No fit of any estimator has been run on them. Their truths,
 degrees of freedom and withheld shares come from `heldout_design.py`, which evaluates exact sums
 over each law. The study's first run is their first look.
 
-## Rev 3
+## Rev 4
 
-Rev 3 changes the reference rule for binary outcomes and the study's evidence design. Rev 2 put
-every unclustered target without `bounds` on a capped Satterthwaite t. The re-review showed that
-this t over-covers the logit working-model coefficient on which the normal interval is calibrated
-(finding A4), and that the four "fresh" laws were the laws rev 2 was chosen on (B2). A re-read of
-the diagnosis fits (`noise_vs_df.out`) separates the two cases. On binary-outcome arm means and
-logit coefficients the SE moves with the error (correlation of SE and signed error 0.27 to 0.93
-in absolute value), which is the dependence Kauermann-Carroll and Fay-Graubard assume away; on
-binary differences the correlation is weak and the normal reference rests on measurement (finding
-A3). On the continuous laws the dependence does not dominate, and there the t helps. So rev 3 keys the t on the outcome
-family: binary-outcome targets take the normal reference (on the range-logit scale when they have
-`bounds`), and continuous-outcome targets take the capped t. Three held-out laws, declared here,
-carry every falsifier.
+Rev 4 keeps rev 3's rule and study and repairs its justification and bookkeeping. The outcome-family
+split now rests on the coverage readings and the noise ratio, not on the SE-error correlation, and
+binary stratified DR-TMLE is named as an exception. The t becomes opt-in, so a missing family means
+today's interval. The audit records a bound where it cannot record per-row values. No held-out law
+was simulated; the only new script reads diagnosis fits. Rev 3's disposition of the review-2
+findings stands in git (`d0a54b2`).
 
 | finding | disposition | where it changed |
 | --- | --- | --- |
-| A1 MAJOR one status, two triggers | **adopted**: `"constant_arm_cell_plugin"` (constant cell only) and `"out_of_range_plugin"` (estimate on or outside its bounds in float arithmetic, `not low < psi < high`), each with its own record and text; the check runs before any interval is formed, so the range-logit map is never evaluated at or beyond a bound. Constant cell wins when both fire. Band: constant cell refuses the band (`"constant_arm_cell"`); out-of-range keeps today's band rule, and an identity band reads the member's `plugin_std_error`. Rates are reported per trigger. T18 split; T24 added | 1.1, 1.2, 2.9, 3.1, 4, 5.1, 6.1, 7 |
-| A2 MAJOR inheritance missing from the evidence | **adopted**: every contrast row recomputed under inheritance (`inherit_contrasts.out`); the inheritance's own evidence (contrast coverage at constant cells 0.79, 0.44, 0.81) stated in 1.2; withheld shares fed to the sizing | 1.2, 2.8, 5.4 |
-| A3 MAJOR coupling argument does not cover differences | **adopted**: 2.4 and 2.6 state that a binary difference takes the normal reference as an evidence-based choice, not as an instance of the coupling (its SE-error correlation is 0.25 and the moment df measures its variance noise, ratio 0.98 to 1.08). A held-out bounded difference with `psi = 0.452` and `nu` about 24 is gated, and the composition falsifier reads it in both directions | 2.4, 2.6, 5.2, 5.3 |
-| A4 MAJOR the t over-covers a working-model coefficient | **adopted, rule changed on merit**: the t is restricted to continuous-outcome targets. Binary-outcome targets of every kind keep the normal reference. The evidence: on the logit MSM coefficients the SE co-moves with the error (correlation 0.79, 0.27, 0.69) and the normal interval reads 0.953, 0.951, 0.949 where the t reads 0.970, 0.957, 0.953. The df falsifier is two-sided | 1.1, 2.4, 2.5, 2.8, 5.3 |
-| A5 MAJOR `rejected` under the new statuses | **adopted**: `_plugin_pvalue()` returns `nan` under both withheld statuses, so `rejected = 0`; T6 extended | 1.2, 3.1, 4, 5.6 |
-| A6 MAJOR audit neutral rule | **adopted**: the worst-case shift bounds the share of low-df fits by its 99% upper limit from the refits and evaluates the widening at the smallest df observed, capped at 5; refits rise to 100 where 20 would leave a verdict within the bound. Binary-outcome studies need no refits (no t) | 5.6, 5.7 |
-| A7 MAJOR neutral studies keep old-interval artifacts | **adopted**: each audited study commits `interval-audit.csv` with `covered_shipped` and `rejected_shipped` per committed row, and the fast tier recomputes shipped-interval verdicts from it | 5.6, 6.3 |
-| A8 MINOR omitted-variable sites | **adopted**: the df of a limit is computed from the combined curve the limit uses; on bounded targets the bounds keep identity normal, the page says so, and a test checks the zero-strength relation | 3.1, 3.3, 4 (T20), 6.1 |
-| A9 MINOR claim wording | **adopted**: "about 10% and 1%", with the out-of-range share beside it | 6.1 |
-| A10 NIT | **adopted**: `t/z - 1` is `1.21/nu` at 250 and `1.29/nu` at 20; `stream_seed` takes a `StudyRecord`; 0.621 | 1.1, 5.1, 5.4, 5.6 |
-| B1 BLOCKER `rare_ate` gated at 1.57% withheld | **adopted**: `rare_ate` is reported. Each cell's withheld share is computed from every arm its estimand reads, per trigger, and the family product is recomputed with it. R and the margins are unchanged | 5.2, 5.4 |
-| B2 BLOCKER fresh laws were the selection laws | **adopted**: the four laws are relabelled "diagnosis laws, fresh seeds". Three held-out laws are declared in 5.2.2 before any simulation on them, with exact truths, analytic df and exact withheld shares. They differ in mechanism (treatment rarity with heavy weights; a hurdle outcome with a point mass and gamma skew; a logit working-model coefficient on a new 36-point law). Every falsifier reads a held-out cell | 0, 2.8, 5.2, 5.3, 5.4 |
-| B3 MAJOR `logit_msm_v2_a` pass 0.621; F3-conservative routing | **adopted**: A4 is resolved on merit before the declaration, so the cell's rule is the normal reference (predicted 0.9533, pass 0.9998). The cell stays two-sided. An upper-leg red is a falsifier or a defect suspect, never an owner row; the over-coverage owner `F3-conservative` is withdrawn, since at R = 2,000 no upper-leg red has a 99% interval containing 0.95. The designed chance of a red row is stated (5.4) | 5.3, 5.4, 6.1, 8.3 |
-| B4 MAJOR leverage pair power uncomputed | **adopted, and the smoke removes the pair from the gate**: 400 fits per arm on the boundary law (`lev_smoke.py`, `rev3_sizing.out`) give an SE ratio of 0.940 cross-fitted (90% bootstrap 0.889 to 1.001) and 0.915 in sample, with coverage 0.935 and 0.928. The control's power is 0.03 and the positive cell's SE leg would pass with probability 0.045: the pair cannot discriminate, and its subject, an SE ratio, is outside Fix-3's scope (1.3). Both arms are reported, and the plan's claim about in-sample learners is restated from the smoke | 1.2, 5.2, 5.3, 5.4, 5.7 |
-| B5 MINOR `trigger_off_control` cannot discriminate | **adopted (drop)**: the control is removed; the witness carries the trigger's evidence, and the paired shown-only reading (0.848 off, 0.951 on) is reported. `rev2_sizing.py` is superseded by `rev3_sizing.py` | 5.2, 5.3 |
-| B6 MINOR cells where the correction does nothing | **adopted (report)**: a cell where every candidate interval reads within one Monte Carlo SE of the others (`composite_high`, `mar_multi_arm_ate`, `identity_msm_v2_a`) is reported, and its reading is compared with the existing owner's law and owner, not with the correction | 5.1, 5.2 |
+| A-1 MAJOR the SE-error correlation does not separate the families; binary DR-TMLE row missing | **adopted**: the claim is withdrawn. 2.4's table adds `corr(se^2, err^2)`, the binary DR-TMLE rows and lognormal 1.2, and the split rests on the coverage readings (the t over-covers or is beaten on every binary point-TMLE target and helps on every continuous one) and the noise ratio (about 1 against 2.6 to 48). Binary stratified DR-TMLE (noise ratio about 20) is a stated exception: on the range-logit scale its targets take, the t adds nothing (0.929 against 0.927 and 0.930), and its shortfall stays with `X8-drtmle-small-stratum`. The falsifiers are unchanged | Decision summary, 2.4, 2.5, 6.1 |
+| A-2 MAJOR a missing family defaults to the t; builder list incomplete | **adopted**: `effective_df` applies the t only when `outcome_family == "gaussian"`; a missing family keeps today's normal reference. 3.1 gives a decision for every `make_estimate(` and `ParameterEstimate(` site (longitudinal means, differences and regimen MSM coefficients, IPTW, A-TMLE, effect curves, structural, strata set it; dose-response, custom targets and sensitivity tilts stay `None`). T25 asserts the family per builder and scans for undecided sites; T2d now expects `z` for a family-less contrast | Decision summary, 1.1, 2.4, 3.1, 4 |
+| A-3 MAJOR per-row shipped verdicts impossible for neutral continuous studies | **adopted**: `interval-audit.csv` holds per-row values only for bounded and withheld rows; for continuous targets in a neutral study it holds `B`, the factor `c` and the refit df sample, and the fast tier asserts each committed verdict lies further than `B` from its margin. A study needing per-row values is moved | 5.6, 6.3 |
+| A-4 MINOR `g` assumes a normal statistic | **adopted**: `B` is inflated by `c = 1.5`, above the largest density ratio measured near 1.96 on the continuous diagnosis laws (1.18; 1.28 for the mass just beyond, `tdensity.out`), or by the refits' own ratio if larger | 5.6 |
+| A-5 NIT smoke docstring; vacuous upper-leg composition branch | **adopted**: `lev_smoke.py` says 400; the composition falsifier reads the lower leg only | 5.3 |
+| B-1 MINOR H2 empty treated cell | **adopted**: the learner refuses on an empty cell; the replicate is a failed fit counted as a miss in the lower leg and absent from the upper leg; both H2 cells are sized at a 0.0016 share, and the count is reported against its exact expectation (about 3). Family pass probability 0.958 to 0.952 | 5.2.2, 5.4 |
+| B-2 MINOR leverage rejection wording and reported-cell reading | **adopted**: HC2/HC3/CR2 are rejected for scope (they act on an SE ratio; no source gives a leverage factor for a TMLE curve), not "nothing to repair". A reported leverage cell whose SE-ratio interval excludes 1 or whose coverage leaves the band is a red row, diagnosed and proposed for an owner through the coordinator | Decision summary, 0, 5.2.1, 5.4 |
+| B-3 MINOR H3 shares L1's support, model and fit | **adopted**: 5.2.2 and the evidence page scope the binary-coefficient claim to a correct logit working model with discrete covariates under `fit_msm` | 5.2.2, 6.1 |
+| B-4 NIT composition upper leg | **adopted** with A-5 | 5.3 |
 
-Rev 3 supersedes rev 2's Decision summary, sections 1.1, 1.2, 2.4-2.6, 2.8, 3, 4 and 5 in full, and
-sections 0, 2.7, 2.9, 6, 7 and 8 in part. Sections 1.3 and 2.1-2.3 stand. Rev 2 stays in git
-history (`f2f73f1`).
+Rev 4 supersedes rev 3's section 2.4 and 5.6 in part and changes the sections listed. Sections not
+listed stand as rev 3 wrote them.
 
 ## Decision summary
 
 | question | decision |
 | --- | --- |
-| correction | **Rules by outcome family and kind of target, on the existing estimate and standard error.** (a) A binary-outcome mean or difference of means (an estimate with `bounds`, `src/cleverly/inference/influence.py:151-172`) takes the Wald interval on the range-logit scale (logit for a mean, `2 atanh` for a difference, `src/cleverly/inference/delta.py:157-191`) with the normal reference. (b) Every other binary-outcome target (working-model coefficients, ratios, user transforms) keeps today's normal reference on its scale. (c) Every unclustered continuous-outcome target takes a Student t reference at `max(nu, 5)`, with `nu = 2K / (1 - K/m)` the moment-matched df of the plug-in variance over the `m` rows that carry the curve and `K` its Kish count (2.5) |
+| correction | **Rules by outcome family and kind of target, on the existing estimate and standard error.** (a) A binary-outcome mean or difference of means (an estimate with `bounds`, `src/cleverly/inference/influence.py:151-172`) takes the Wald interval on the range-logit scale (logit for a mean, `2 atanh` for a difference, `src/cleverly/inference/delta.py:157-191`) with the normal reference. (b) Every other binary-outcome target (working-model coefficients, ratios, user transforms) keeps today's normal reference on its scale. (c) Every unclustered target whose builder marks the outcome continuous (`outcome_family == "gaussian"`, 1.1 item 3) takes a Student t reference at `max(nu, 5)`, with `nu = 2K / (1 - K/m)` the moment-matched df of the plug-in variance over the `m` rows that carry the curve and `K` its Kish count (2.5). (d) Any other target, including one with no recorded family, keeps today's normal reference. The split rests on coverage readings and the noise ratio (2.4) |
 | withheld | two cases, neither from a df. **Constant arm cell** (`"constant_arm_cell_plugin"`): a treatment arm the estimate reads holds a single observed outcome value in its stratum. **Out of range** (`"out_of_range_plugin"`): a bounded estimate lies on or outside its bounds in float arithmetic, where the range-logit interval is undefined. Contrasts inherit both |
-| rejected | identity scale plus t with a withholding floor (rev 1); the t on binary-outcome targets (over-covers 0.957 to 0.974 on logit coefficients and on the range-logit scale, 2.8); Kish as the pointwise df; leverage factors HC2/HC3/CR2; the targeted bootstrap as a default |
+| rejected | identity scale plus t with a withholding floor (rev 1); the t on binary-outcome targets (over-covers 0.957 to 0.974 on logit coefficients and on the range-logit scale, 2.8); Kish as the pointwise df; leverage factors HC2/HC3/CR2 (out of scope: they act on an SE ratio, and no source gives a leverage factor for a TMLE curve); the targeted bootstrap as a default |
 | default or gated | **default** for every unclustered estimate. Both parts are self-gating: the range-logit and identity intervals agree to first order as `n` grows, and `t_{max(nu,5)} / z - 1` is about `1.21/nu` to `1.29/nu`, vanishing as `nu` grows like `n` |
 | clustered estimates | unchanged: identity scale, today's cluster rule (`reference_df = J - 2` below 40 clusters). Fix-4 owns them |
 | band | studentization unchanged. A constant-cell member refuses the fit's band under Fix-2's `"constant_arm_cell"`; an out-of-range member keeps today's rule (the logit band refused or skipped, `src/cleverly/inference/multiplier.py:777-806`, `src/cleverly/estimators/tmle.py:2336`) and an identity band reads its `plugin_std_error` |
 | shared with Fix-2 | `kish_count(curve, *, rows=None, centered=True)` in `influence.py`, no floor, added by whichever row lands first. The pointwise rule reads `max(2K/(1 - K/m), 5)` on continuous-outcome targets; the band reads `max(K, 5)` |
 | claim | asymptotic validity unchanged. Finite-sample calibration only where the registered study measures it, conditional on an interval being shown where withholding occurs; a stated limit where it measures a failure |
-| what it does not fix | SE-ratio reds; stratified DR-TMLE `ey[1][V=2]` (SE ratio 0.94, pooled bias; 0.929 on the logit scale); a heavily skewed continuous outcome in a small stratum (0.863 normal, 0.888 corrected, SE ratio 0.85) **(exploratory)** |
-| study | `small-sample-wald`: 14 gated two-sided coverage cells at R = 2,000 (eight on owner and diagnosis laws, six on three held-out laws), two paired-gain clauses, a constant-cell witness, the non-H1 family cells, reported cells (the leverage pair among them). Family pass probability at perfect calibration with withholding included **0.958**; chance of no red row at the predicted readings **0.912**. About 19 CPU-hours, declared budget 45 (5.7) |
+| what it does not fix | SE-ratio reds; stratified DR-TMLE `ey[1][V=2]` (SE ratio 0.94, pooled bias; 0.929 on the logit scale, where the t adds nothing; a stated exception to the binary rule's reasoning, 2.4); a heavily skewed continuous outcome in a small stratum (0.863 normal, 0.888 corrected, SE ratio 0.85) **(exploratory)** |
+| study | `small-sample-wald`: 14 gated two-sided coverage cells at R = 2,000 (eight on owner and diagnosis laws, six on three held-out laws), two paired-gain clauses, a constant-cell witness, the non-H1 family cells, reported cells (the leverage pair among them). Family pass probability at perfect calibration with withholding included **0.952**; chance of no red row at the predicted readings **0.906**. About 19 CPU-hours, declared budget 45 (5.7) |
 | PRs | PR 1: `kish_count`, `satterthwaite_df`, `constant_outcome_cells`, the estimate's `small_sample_df` and `outcome_family`, float df in `delta.py`, row columns, the study. PR 2: the default flip, the two statuses, the band rule (with Fix-2), the sites of 3.3, the audit and the regeneration (5.6), the docs. Fix-3 closes at the PR 2 merge; owners close only by their own text (5.5) |
-| for Eric | E1 (already on a decision card): the range-logit pointwise interval becomes the default for every unclustered binary-outcome mean and difference. Recommended yes. Rev 3 changes the fallback if he declines (8.9) |
+| for Eric | E1 (already on a decision card): the range-logit pointwise interval becomes the default for every unclustered binary-outcome mean and difference. Recommended yes. Rev 3 changed the fallback if he declines (8.9) |
 
 ## 0. Sources read
 
@@ -98,7 +86,7 @@ given. **[derivation]** marks this plan's own reasoning.
 | Hall 1986, 1988 (*Ann. Statist.*), via `band-finite-sample-sources.md` §3, §3a as cited in Fix-2 §3 | one-sided coverage error of the studentized mean carries `-(3/2) gamma^2` | skewness enters the coverage error of a studentized mean; Kauermann-Carroll's display omits it |
 | Rothe 2017 (IZA DP 8758) | Fix-3 §3 Props 1-2, §4.1.2-4.1.3, §6.1 | coverage error of the normal interval driven by the thinnest cell's count |
 | Brown, Cai and DasGupta 2001 | Fix-3 §10 | Wald coverage worst near 0 or 1; the Wilson interval inverts a score test whose null variance is a function of `p` alone, the mean-variance coupling the scale rule addresses. A TMLE curve has no such variance function, so the Wilson interval has no direct analogue **[reader's derivation]** |
-| MacKinnon and White 1985; Long and Ervin (1999 draft) | Fix-3 §2-5; Fix-2 §5 | HC corrections repair least-squares leverage only; nothing to repair under cross-fitting |
+| MacKinnon and White 1985; Long and Ervin (1999 draft) | Fix-3 §2-5; Fix-2 §5 | HC corrections repair least-squares leverage; no source read gives a leverage factor for a TMLE curve. The forest smoke (5.2) shows an SE ratio below 1 with and without cross-fitting, so this plan does not claim there is nothing to repair; SE ratios are outside its scope |
 | Tran et al. 2023; Coyle 2017 ch. 1; van der Laan 2017 | Fix-3 §3-6, §1.1-1.5; Fix-2 §6 | the targeted bootstrap: evidence at n = 500 with correct parametric nuisances only; no df rule |
 | Benkeser et al. 2017 | Fix-3 §4-5 | DR-TMLE's reduced-dimension correction is a bias correction |
 | Chernozhukov, Chetverikov and Kato 2013, 2017; Pallmann, Ritz and Hothorn 2018 | Fix-3 §11; Fix-2 §2 | band theory, Fix-2's |
@@ -125,16 +113,18 @@ versions of Rothe, Imbens-Kolesar, Pustejovsky-Tipton and Long-Ervin.
    `_satterthwaite_df` (`src/cleverly/longitudinal/structural.py:1151-1189`, `count == 1`) calls
    it, a result-neutral refactor pinned at a relative tolerance of 1e-12.
 3. **The estimate's family and df.** `ParameterEstimate` gains a field
-   `outcome_family: Literal["binomial", "gaussian"] | None = None`, set by the builders that set
-   `bounds` today (`src/cleverly/estimators/tmle.py:6033`,
-   `src/cleverly/longitudinal/estimator.py:4136, 4161`) and by the MSM, DR-TMLE, composite and
-   multi-arm builders from the fit's resolved family (`src/cleverly/data/validate.py:474-495`). A
-   contrast or ratio keeps the family when all its inputs share it and takes `None` otherwise. It
-   also gains an `init=False, compare=False, repr=False` field `small_sample_df` set in a new
-   `__post_init__` from its own curve (`replace` recomputes it), and a property `effective_df`:
-   `reference_df` on a clustered estimate; `None` (normal) when `outcome_family == "binomial"`;
-   `max(small_sample_df, 5.0)` otherwise, including `None` family (an estimate a user builds by
-   hand). `__post_init__` sets no status.
+   `outcome_family: Literal["binomial", "gaussian"] | None = None`, also a keyword of
+   `make_estimate` (`src/cleverly/inference/influence.py:1349`). Builders that know the fit's
+   resolved family (`src/cleverly/data/validate.py:474-495`) pass it; the list, with the decision
+   for every estimate builder in the package, is in 3.1. A contrast or ratio keeps the family when
+   all its inputs share it and takes `None` otherwise. It also gains an `init=False,
+   compare=False, repr=False` field `small_sample_df` set in a new `__post_init__` from its own
+   curve (`replace` recomputes it), and a property `effective_df`: `reference_df` on a clustered
+   estimate; `max(small_sample_df, 5.0)` when `outcome_family == "gaussian"`; `None` (normal)
+   otherwise, for a binomial family and for a missing one alike. **The t is opt-in (finding
+   A-2):** an estimate whose builder does not say the outcome is continuous keeps today's normal
+   reference, so a builder missed in PR 2 cannot silently widen an interval. `__post_init__` sets
+   no status.
 4. **The range-logit interval (PR 2).** `_wald_interval` and `_plugin_wald_test`
    (`src/cleverly/inference/influence.py:814-889`): an unclustered estimate with `bounds`, no
    `transform` and scale level or difference builds its interval and test through
@@ -309,41 +299,62 @@ two reasons with different remedies.
    a t reference with matched df repairs it (Fay-Graubard App. A). For IC terms
    `var(sigma_hat^2)/sigma^4 = (kappa - 1)/m = 2/nu`.
 
-**What the diagnosis fits show (exploratory, `noise_vs_df.out`).** Two quantities per estimand
-over replicates: the ratio of the empirical relative variance of `se^2` to the mean of `2/nu`
-(does the moment df measure the noise), and the correlation of `se` with the signed error
-(coupling).
+**What the diagnosis fits show (exploratory, `noise_vs_df.out`).** Per estimand over replicates:
+the noise ratio (the empirical relative variance of `se^2` over the mean of `2/nu`, which is 1
+when the moment df measures the variance noise), two dependence measures (`corr(se^2, err^2)`,
+the quantity the sources' independence condition concerns, and the signed `corr(se, err)`), and
+the coverage of the normal interval and of the capped t on the identity or coefficient scale.
 
-| law, target | outcome | median df | noise ratio | corr(se, error) | normal | capped t |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| boundary `ey[1][V=2]` (identity scale) | binary | 18 | 0.88 | -0.92 | 0.925 | 0.948 |
-| boundary `ey[0][V=2]` | binary | 110 | 1.09 | -0.89 | 0.945 | 0.948 |
-| rare `ey[1][V=2]`, `ey[0][V=2]` | binary | 8, 18 | 0.93, 0.89 | 0.93, 0.91 | 0.891, 0.918 | 0.929, 0.941 |
-| boundary `ate[V=2]`, rare `ate[V=2]` | binary | 76, 25 | 1.08, 0.98 | -0.26, -0.25 | 0.952, 0.954 | 0.955, 0.964 |
-| logit MSM `msm[a]`, `msm[W]`, `msm[(intercept)]` `[V=2]` | binary | 29, 46, 78 | 1.60, 0.75, 1.05 | 0.79, 0.27, 0.69 | 0.953, 0.951, 0.949 | 0.970, 0.957, 0.953 |
-| identity MSM `msm[a]`, `msm[W]` `[V=2]` | continuous (Beta) | 175, 66 | 1.06, 1.16 | 0.02, 0.26 | 0.943, 0.949 | 0.944, 0.954 |
-| student t3 `ey[1]`, `ate` `[V=2]` | continuous | 20, 34 | 48, 39 | 0.24, 0.21 | 0.943, 0.937 | 0.954, 0.948 |
-| lognormal 0.6 `ey[1]`, `ate` `[V=2]` | continuous | 26, 37 | 2.8, 2.6 | 0.54, 0.39 | 0.934, 0.944 | 0.944, 0.948 |
+| law, target | outcome, estimator | median df | noise ratio | corr(se^2, err^2) | corr(se, err) | normal | capped t |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| boundary `ey[1][V=2]` | binary, TMLE | 18 | 0.88 | 0.10 | -0.92 | 0.925 | 0.948 |
+| boundary `ey[0][V=2]` | binary, TMLE | 110 | 1.09 | -0.02 | -0.89 | 0.945 | 0.948 |
+| rare `ey[1][V=2]`, `ey[0][V=2]` | binary, TMLE | 8, 18 | 0.93, 0.89 | 0.30, 0.11 | 0.93, 0.91 | 0.891, 0.918 | 0.929, 0.941 |
+| boundary `ate[V=2]`, rare `ate[V=2]` | binary, TMLE | 76, 25 | 1.08, 0.98 | 0.06, 0.13 | -0.26, -0.25 | 0.952, 0.954 | 0.955, 0.964 |
+| logit MSM `msm[a]`, `msm[W]`, `msm[(intercept)]` `[V=2]` | binary, TMLE MSM | 29, 46, 78 | 1.60, 0.75, 1.05 | 0.67, 0.17, 0.33 | 0.79, 0.27, 0.69 | 0.953, 0.951, 0.949 | 0.970, 0.957, 0.953 |
+| stratified DR-TMLE `ey[1]`, `ate` `[V=2]` | binary, DR-TMLE | 41, 73 | 21.7, 18.8 | 0.07, 0.07 | 0.01, 0.10 | 0.905, 0.930 | 0.917, 0.936 |
+| identity MSM `msm[a]`, `msm[W]` `[V=2]` | continuous (Beta), TMLE MSM | 175, 66 | 1.06, 1.16 | 0.02, 0.07 | 0.02, 0.26 | 0.943, 0.949 | 0.944, 0.954 |
+| student t3 `ey[1]`, `ate` `[V=2]` | continuous, TMLE | 20, 34 | 48, 39 | 0.88, 0.76 | 0.24, 0.21 | 0.943, 0.937 | 0.954, 0.948 |
+| lognormal 0.6 `ey[1]`, `ate` `[V=2]` | continuous, TMLE | 26, 37 | 2.8, 2.6 | 0.21, 0.17 | 0.54, 0.39 | 0.934, 0.944 | 0.944, 0.948 |
+| lognormal 1.2 `ey[1]`, `ate` `[V=2]` | continuous, TMLE | 10, 14 | 15.9, 19.4 | 0.78, 0.78 | 0.82, 0.35 | 0.863, 0.936 | 0.888, 0.954 |
 
-Readings. On binary outcomes the moment df measures the noise well (ratio 0.75 to 1.6), but the
-SE moves with the error. On the identity scale of an arm mean the sign is negative and strong
-(-0.89 to -0.92 near the upper bound; +0.91 to +0.93 near the lower one, where the error sign
-flips): mechanism 1, which the range-logit scale repairs (0.955, 0.957, 0.956, 2.8). On the logit
-MSM coefficients, already on a logit scale, the correlation is positive (0.27 to 0.79) and the
-normal interval is calibrated; the t over-covers by up to 0.017. On continuous outcomes the
-correlation is weaker for the targets where the t helps, and the noise exceeds what the moment df
-implies (ratio 2.6 to 48), so the t, if anything, under-corrects there.
+Readings (finding A-1). Neither dependence measure separates the outcome families: the signed
+correlation overlaps (0.27 to 0.79 on the logit coefficients, 0.39 to 0.82 on the lognormal laws),
+and `corr(se^2, err^2)` is largest on the t3 law, where the t helps most. Rev 3's claim that the
+correlation separates them is withdrawn. Two things do separate the laws measured:
 
-**The rule this supports.** Binary-outcome targets take the normal reference: a bounded mean on
-the range-logit scale (mechanism 1, repaired by the scale), a working-model coefficient or a ratio
-on its own scale (no change from today; the t over-covers the coefficients measured). A
-continuous-outcome target takes the capped t (mechanism 2). The rule is a design choice resting
-on this split and on exploratory evidence; no source read derives it for a TMLE curve. The study
-tests each part on a held-out law (5.2.2, 5.3).
+- **The coverage readings.** On every binary point-TMLE target the t either over-covers a
+  calibrated normal interval (logit coefficients, 0.953 to 0.970; rare `ate`, 0.954 to 0.964) or
+  is beaten by the range-logit scale with the normal reference (arm means, 0.955 to 0.957 against
+  0.929 to 0.948; 2.8). On every continuous target the t raises coverage toward 0.95 or leaves it
+  there (0.007 to 0.025).
+- **The noise ratio.** It is about 1 on binary point-TMLE laws (0.75 to 1.6) and 2.6 to 48 on the
+  continuous ones. Where it is about 1, the moment df measures the variance noise, and the normal
+  interval nonetheless reaches 0.95 on the targets whose scale is right, so that noise is not what
+  limits coverage there. Where it is large, the noise is heavier than any df from the curve says,
+  and the t is the only widening the rule has.
 
-**Differences (finding A3).** A binary difference is not an instance of mechanism 1: its
-correlation of SE and error is weak (-0.25, -0.26), and near 0 the `atanh` map is close to the
-identity. The normal reference for bounded differences is an evidence-based choice: range-logit
+The signed correlation still describes the arm means near a bound (-0.92 and +0.93): the
+mechanism-1 coupling that the range-logit scale is chosen for. It is not used for anything else.
+
+**Binary stratified DR-TMLE (finding A-1).** This binary target has a large noise ratio (21.7,
+18.8) and almost no correlation, which is the mechanism-2 pattern, and on the identity scale the
+t moves it from 0.905 to 0.917. The rule gives it the binary treatment: its targets are bounded, so
+they take the range-logit scale with the normal reference (0.929 and 0.929). On that scale the t
+adds nothing (0.927 and 0.930, `scale_compare.out`). The remaining shortfall is the SE ratio
+(0.937) and the pooled bias (0.11 SD), which neither a reference nor a scale moves. It is a stated
+exception, owned by `X8-drtmle-small-stratum` (5.5) and reported in the study.
+
+**The rule this supports.** Binary-outcome targets take the normal reference: a bounded mean or
+difference on the range-logit scale, a working-model coefficient or a ratio on its own scale (no
+change from today). A target whose builder marks the outcome continuous takes the capped t. Any
+other target, including one whose family is unknown, keeps today's normal reference (1.1 item 3,
+finding A-2). The rule rests on the coverage readings and the noise ratio of exploratory diagnosis
+fits; no source read derives it for a TMLE curve. The held-out falsifiers test the rule, not the
+mechanism (5.2.2, 5.3).
+
+**Differences (finding A3).** A binary difference is not an instance of mechanism 1: near 0 the
+`atanh` map is close to the identity, and its SE is not pushed toward 0 by a sparse arm. The normal reference for bounded differences is an evidence-based choice: range-logit
 normal reads 0.952 and 0.953 on the two diagnosis laws at n = 2,000, against 0.956 and 0.964 with
 the t (2.8). Kauermann and Carroll's display predicts a normal-interval deficit of about 0.006 at
 `nu = 25` under independence, which the rare law's 0.954 does not show. The alternative, the
@@ -365,14 +376,14 @@ This is the shipped `_satterthwaite_df` with one contrast (`structural.py:1177-1
 `2 / variance_rel_sd^2` of `src/cleverly/inference/sparse.py:1-41`. `nu = inf` when
 `kappa_hat <= 1`, and `nu >= 2m/(m - 1)`.
 
-**Where the t applies (finding A4).** Only to continuous-outcome targets. On the logit MSM
-coefficient the moment df is right about the noise (the shipped carrying-rows df reproduces 0.970,
-review `lmsm_refit.py`), but the noise is not independent of the error, so the t's widening is
-not needed. That is the condition under which both sources derive the t, and it fails there.
-Restricting the t is preferred to keeping it with a measured over-coverage limit. The over-coverage
-is systematic (three coefficients, 0.953 to 0.970), it is the same size as the over-coverage for
-which Kish is rejected below, and the restriction leaves every binary-outcome coefficient on
-today's interval. The two-sided df falsifier (5.3) can reject the rule in either direction.
+**Where the t applies (findings A4, A-1).** Only to targets whose builder marks the outcome
+continuous. On the logit MSM coefficient the moment df measures the noise (noise ratio 1.6, 0.75,
+1.05; the shipped carrying-rows df reproduces 0.970, review `lmsm_refit.py`), yet the normal
+interval is already calibrated, so the t's widening is not needed there. Restricting the t is
+preferred to keeping it with a measured over-coverage limit. The over-coverage is systematic (three
+coefficients, 0.953 to 0.970), it is the same size as the over-coverage for which Kish is rejected
+below, and the restriction leaves every binary-outcome coefficient on today's interval. The
+two-sided df falsifier (5.3) can reject the rule in either direction.
 
 **Why moment, not Kish.** `K` is the realised-term df of Fay and Graubard App. B, conservative in
 their simulations (size 0.034 against 0.055), and the "feasible" df Bell-McCaffrey and
@@ -493,14 +504,17 @@ critical value is at least 1.96.
 | `src/cleverly/inference/delta.py` | float `df` (`:214-380`) |
 | `src/cleverly/_inference_status.py` | `"constant_arm_cell_plugin"` and `"out_of_range_plugin"` in `InferenceStatus` (`:59-73`), their `StatusRecord`s, `PARAMETER_STATUSES` (`:712-715`), constants beside `CONSTANT_NODE_STATUS` (`:705`) |
 | `src/cleverly/estimators/tmle.py` | `_estimates_for` (`:5912`), `_stratum_estimates` (`:6048`): the constant-cell call, the out-of-range check and `outcome_family` at the bounds site (`:6033`). Band gate (`:2310-2337`): a constant-cell member refuses with Fix-2's band status; an out-of-range member keeps the existing skip, and the identity band reads its `plugin_std_error` (shared hunk with Fix-2) |
-| `src/cleverly/longitudinal/estimator.py` | `:4136`, `:4161`: `outcome_family` and the out-of-range check beside `bounds` |
-| DR-TMLE, composite, multi-arm MAR, MSM builders | the constant-cell call and `outcome_family`, located under T18a |
+| `src/cleverly/longitudinal/estimator.py` | `:4136`, `:4161` (means and differences): `outcome_family` and the out-of-range check beside `bounds`. `:4305` (regimen MSM coefficients): `outcome_family` from the fit |
+| DR-TMLE, composite, multi-arm MAR builders | the constant-cell call; `outcome_family` from the same bounds site they inherit (`tmle.py:6033`), located under T18a |
+| `src/cleverly/estimators/_strata.py:737`, `src/cleverly/longitudinal/structural.py:1798`, `src/cleverly/effect_curves.py:1579` | stratum embedding, structural MSM coefficient, effect-curve level: `outcome_family` from the fit (T25) |
+| `src/cleverly/estimators/iptw.py:1826`, `:1859`, `src/cleverly/estimators/atmle_result.py:888` | IPTW and A-TMLE estimates: `outcome_family` from `data.family` (T25) |
+| `src/cleverly/estimators/dose_response.py:829`, `src/cleverly/targets/base.py:680`, `:716`, `src/cleverly/sensitivity/_tilt_targeting.py:558` | **left `None`, so normal as today**: a dose-response estimate has a continuous treatment, outside the measured scope; a custom target's functional need not be an outcome mean; a sensitivity tilt is a sensitivity quantity. Each is named in T25 so a later change is deliberate |
 | `src/cleverly/inference/results.py` | contrast and ratio builders (`:198-270`, `:315-360`, `:795-897`): inherit either status; keep `outcome_family` when shared |
 | `src/cleverly/longitudinal/structural.py` | `_satterthwaite_df` `count == 1` calls `satterthwaite_df` (PR 1) |
 | `src/cleverly/inference/sparse.py` | module text and warning: a continuous-outcome interval uses the capped Satterthwaite t; the warning still flags skewness. Threshold `:66` unchanged |
 | `src/cleverly/inference/_summaries.py`, `src/cleverly/_summary/_estimates.py` (`:158`, `:219-222`), `src/cleverly/estimators/_point_summary.py` (`:951`, `:1064`) | `reference_text`, the `df` column (below 250), the scale footnote, the t note reading `effective_df` |
 | `src/cleverly/msm.py` (`:1700-1717`), `src/cleverly/effect_curves.py` (`:573-584`) | per-level capped df when unclustered and continuous |
-| `src/cleverly/sensitivity/omitted_variable.py` | `:2689`, `:2709`: the df of a limit is `satterthwaite_df` of the combined curve the limit uses (estimate's curve plus the bias term's), capped at 5, on continuous-outcome targets; normal on binary-outcome targets, where bounded targets keep the identity scale. `:2797`, `:3410`: the robustness values read the same reference (finding A8) |
+| `src/cleverly/sensitivity/omitted_variable.py` | `:2689`, `:2709`: the df of a limit is `satterthwaite_df` of the combined curve the limit uses (estimate's curve plus the bias term's), capped at 5, on targets with `outcome_family == "gaussian"`; normal on every other target, where bounded targets keep the identity scale. `:2797`, `:3410`: the robustness values read the same reference (finding A8) |
 | `tests/studies/evidence/simultaneous.py` | `kish_count` imported from the package |
 | `tests/studies/evidence/properties.py` | the row columns of 1.1 item 8 |
 
@@ -536,7 +550,7 @@ New file `tests/unit/test_small_sample_reference.py` unless stated.
 | T2 | **mutation: df set to infinity.** A gaussian-family fixture with `nu = 10.0`: `ci` half-width over `std_error` is `t_{0.975,10}`; patched `effective_df -> None` fails | the t dropped on continuous targets |
 | T2b | **mutation: scale set to identity.** A bounded fixture (`psi = 0.93`, `se = 0.02`, bounds `(0,1)`): `ci` equals the range-logit interval written out and is asymmetric about `psi`; patched to identity fails | the scale rule dropped |
 | T2c | **mutation: t stacked on the logit scale.** The same bounded fixture with a heavy curve (`nu = 8`): `ci` uses `z`; patched to `t_8` fails | the rejected logit + t composition shipped |
-| T2d | **mutation: t on a binary coefficient.** A binomial-family working-model coefficient fixture with `nu = 8`: `ci` uses `z`; patched `effective_df` ignoring the family fails. A gaussian-family twin with the same curve uses `t_8`; a family-less contrast of the two uses the t | the family rule dropped or inverted |
+| T2d | **mutation: t on a binary coefficient.** A binomial-family working-model coefficient fixture with `nu = 8`: `ci` uses `z`; patched `effective_df` ignoring the family fails. A gaussian-family twin with the same curve uses `t_8`; a family-less contrast of the two uses `z` (the t is opt-in) | the family rule dropped or inverted; the t applied to a missing family |
 | T3 | **mutation: Kish as the df.** `m/kappa` substituted fails T1 and T2 | the conservative df shipped |
 | T4 | **mutation: the cap removed.** A gaussian curve with `nu = 3`: quantile is `t_{0.975,5}`; uncapped `t_3` fails; nothing is withheld | the cap missing, or a floor that withholds |
 | T5 | **carrying rows (mask)**, as rev 1 T5, including the non-zero witness (10-row light stratum: 10, not 6.7) | the mask dropped |
@@ -561,6 +575,7 @@ New file `tests/unit/test_small_sample_reference.py` unless stated.
 | T21 | the joint heterogeneity test refuses when a selected coefficient carries either status | a withheld coefficient inside a joint test |
 | T22 | the point summary prints the df note and the scale footnote by the 1.1 item 7 rule | summary drift |
 | T23 | repeated draws: a status applies when one draw has its trigger; fold-level estimates take no status from their df | the repeat and fold rules |
+| T25 | **family registry (finding A-2).** For every builder of 3.1 that passes the family, a fit on a gaussian fixture gives `outcome_family == "gaussian"` and a fit on a binomial fixture `"binomial"`; for every builder left `None`, the estimate's `effective_df` is `None` on a gaussian fixture. A source scan asserts that every `make_estimate(` and `ParameterEstimate(` call site in `src/cleverly` is on one of the two lists | a builder that drops the family, or a new builder with no decision |
 | T24 | **the bound edge.** `Transform.range_logit` is never called with `psi` at or beyond a bound on any path of `_wald_interval`, `_plugin_wald_test` and `_null_inference_value` (a spy asserts it over a grid including `low`, `high`, `high - 1e-17`, `high + 0.02`); `ci` never returns `(nan, nan)` under a shown status; `psi = 0.999999999999` with `se = 0.1` gives `ci == (0.0, 1.0)` shown, endpoints equal to the bounds, covering every truth in the range | a silent NaN interval; the near-bound case mishandled |
 
 Mutation coverage: the mask (T5), the guards (T6, T18a, T18b, T24), the cap (T4), the t (T2), the
@@ -645,6 +660,16 @@ boundary cells and the diagnosis-law cells re-measure the rule on laws that chos
 showing them and counting them as misses give the same number. The witness carries the trigger's
 evidence.
 
+**How the reported leverage cells are read (review 3, B-2).** They are reported because neither
+arm can discriminate (control power 0.03, `rev3_sizing.out`) and their subject, an SE ratio, is
+outside what the correction changes; the decision rests on power and scope, not on the expected
+verdict. A reported cell is still a row: if either arm's SE-ratio 99% interval excludes 1 at
+R = 1,000, or its coverage interval leaves (0.92, 0.98), it is a red row under `guide/studies.md`
+("Red cells"). It is diagnosed with the decomposition (SE ratio, bias/SD, oracle-SD coverage) and
+proposed through the coordinator for an owner of flexible-learner SE ratios, since no current row
+owns them and Fix-3 changes no SE. The smoke's 0.940 (90% interval 0.889 to 1.001) makes that
+likely.
+
 #### 5.2.2 Held-out laws, declared before any simulation on them
 
 Each law has exact truths (finite sums over its support, or closed-form moments) and predicted df
@@ -680,10 +705,19 @@ Fit: stratified TMLE in sample, outcome learner a saturated cell-mean least-squa
 the indicators of the 18 `(A, W, V)` cells (correct), logistic treatment learner on `(W, V)`
 (correct). Family `"gaussian"`, so the capped t applies.
 
+**Empty design cells (review 3, B-1).** The smallest stratum-2 cell, `(A = 1, W = 0, V = 2)`,
+holds 6.5 rows on average and is empty with probability 0.00156; some stratum-2 cell is empty with
+probability 0.0016, about 3 fits at R = 2,000 (exact, review `design_checks.py`). The saturated
+learner then has no value for that cell. The declared handling: the learner refuses on an empty
+cell instead of falling back, the replicate is recorded as a failed fit with reason
+`empty_design_cell`, and it counts as a miss in the lower leg and is absent from the shown-only
+upper leg, like a withheld fit. Both H2 cells are sized with a withheld share of 0.0016, and the
+count is reported against its exact expectation. The law is not changed.
+
 | estimand | truth | `nu_pop` (lower end, 2.5) | withheld share | role |
 | --- | ---: | ---: | ---: | --- |
-| `ey[1][V=2]` | 3.651050 | 14.9 | 4e-16 | gated: the df rule, two-sided |
-| `ate[V=2]` | 1.595838 | 24.4 | 0 | gated: the df rule, two-sided |
+| `ey[1][V=2]` | 3.651050 | 14.9 | 0.0016 (empty design cell; constant cell 4e-16) | gated: the df rule, two-sided |
+| `ate[V=2]` | 1.595838 | 24.4 | 0.0016 (empty design cell) | gated: the df rule, two-sided |
 | `ey[0][V=2]` | 2.055211 | 13.5 | 0 | reported |
 
 **H3 `ho_logit_msm`: a binary-outcome working-model coefficient on a new law.** L1's support
@@ -695,6 +729,14 @@ sample, logistic learners, strata `V`). Truths are exact by
 inside each stratum, so they equal `Q`'s coefficients. `nu_pop` from the complex-step influence
 function; on L1 this method gave 29.7, 45.9 and 81.1 against fitted medians 29.2, 46.2 and 78.3.
 
+**What H3 tests (review 3, B-3).** H3 keeps L1's support, working model, link and fit function, and
+its working model is correct in every stratum. It tests whether the normal reference holds for a
+binary-outcome logit coefficient at new parameter values and a smaller df, within that model
+family. It does not test a misspecified working model, a continuous covariate or another
+estimator. The claim for binary coefficients is scoped to that, here and on the evidence page.
+Binary coefficients outside it keep today's interval under rule (b), so no claim of a change is
+made for them.
+
 | estimand | truth | `nu_pop` | withheld share | role |
 | --- | ---: | ---: | ---: | --- |
 | `msm[a][V=2]` | 0.9 | 33.6 | 1.1e-8 | gated: normal reference on a binary coefficient |
@@ -704,7 +746,7 @@ function; on L1 this method gave 29.7, 45.9 and 81.1 against fitted medians 29.2
 Held-out cells, R = 2,000 each, gated two-sided: `ho_sparse_treat_ey1`, `ho_sparse_treat_ate`,
 `ho_hurdle_ey1`, `ho_hurdle_ate`, `ho_logit_msm_a`, `ho_logit_msm_w`. They have no predicted
 reading other than the rule's claim; they are sized at perfect calibration with their exact
-withheld shares.
+withheld shares (H2's including its empty design cells).
 
 ### 5.3 Controls, falsifiers and what each targets
 
@@ -723,7 +765,7 @@ falsifier that fires stops PR 2 for the target class named, and the plan returns
   interval with the capped t passes both legs on the same fits, the scale rule is falsified:
   bounded means do not move to the range-logit scale.
 - **Composition (bounded means and differences, finding A3).** If `ho_sparse_treat_ey1` or
-  `ho_sparse_treat_ate` fails either leg while `logit_t_control` (range-logit with the capped t)
+  `ho_sparse_treat_ate` fails its lower leg while `logit_t_control` (range-logit with the capped t)
   passes both on the same fits, the no-t rule for that kind is falsified: it takes the capped t on
   the range-logit scale.
 - **df, two-sided (continuous targets, finding A4).** If `ho_hurdle_ey1` or `ho_hurdle_ate` fails
@@ -740,16 +782,16 @@ fire no falsifier: their laws chose the rule, so their readings are fixed to abo
 
 ### 5.4 Sizing, pass probabilities and the declared reading
 
-Exact binomial over the withheld share (`rev3_sizing.py`, `rev3_sizing.out`; the per-cell routine
+Exact binomial over the withheld share (`rev4_sizing.py`, `rev4_sizing.out`; the per-cell routine
 is the review's `fam.py`):
 
 | clause | pass probability at perfect calibration |
 | --- | ---: |
-| each of the 14 two-sided coverage cells at R = 2,000, at its withheld share (0 to 1.9e-4) | 0.9980 to 0.9982 |
-| the 14 cells together | 0.9745 |
+| each of the 14 two-sided coverage cells at R = 2,000, at its withheld share (0 to 0.0016) | 0.9952 to 0.9982 |
+| the 14 cells together | 0.9686 |
 | paired gain `boundary_mean`, `student_ey1` | 0.987, 0.9996 |
 | `nonh1_glm_g_cf` one-sided, two estimands | 0.9982 each |
-| **family product, withholding included** | **0.958** |
+| **family product, withholding included** | **0.952** |
 
 R = 2,000 is unchanged (finding B1); one cell at R = 1,600 passes with probability 0.98872, which
 would put the family below 0.95. `rare_ate`, at its inherited 1.54% withheld share, would pass
@@ -760,8 +802,10 @@ with probability 0.49 at perfect calibration, which is why it is reported.
 `identity_msm_v2_w` 0.954; `rare_ey0` 0.956; `student_ey1` 0.9535; `student_ate` 0.948;
 `lognormal06_ey1` 0.9435. The held-out cells and `boundary_mean_n8000` have no prediction and
 enter at perfect calibration; the law L cells at their committed readings (0.964, 0.968). The
-product at these readings is **0.912**, so the designed chance of at least one red row is about
-**0.09**, most of it from `lognormal06_ey1` (fail 0.057 at 0.9435) and `student_ate` (0.006). The control and witness powers
+product at these readings is **0.906**, so the designed chance of at least one red row is about
+**0.09**, most of it from `lognormal06_ey1` (fail 0.057 at 0.9435), the H2 empty cells and
+`student_ate` (0.006). `lognormal06_ey1` stays gated: reporting it because its exploratory reading
+sits near the margin would select cells on their expected outcome (review 3). The control and witness powers
 are listed in 5.3.
 
 **Declared red-cell reading.**
@@ -777,7 +821,7 @@ are listed in 5.3.
   99% interval excludes 0.95, so the guide's finite-sample owner condition ("consistent with
   0.95", `guide/studies.md`, Red cells) cannot hold; `F3-conservative` is withdrawn (8.3).
 - **Reported no-harm cells** are compared with the owner's law and owner, never with the
-  correction (B6).
+  correction (B6). **Reported leverage cells** are read as 5.2.1 states.
 - A red control or witness means the instrument cannot discriminate; it is reported and not
   re-declared. No replication is added after a verdict, no margin moves, no cell is dropped.
 
@@ -821,9 +865,14 @@ audit regenerates every committed replicate's data, without fitting, and runs
 continuous-outcome estimand, `R_a` refit replicates record the df. With `nu_(1)` the smallest df
 observed and `U` the 99% upper limit of the share of fits below it (`U = 1 - 0.005^(1/R_a)`: 0.233
 at 20, 0.100 at 50, 0.052 at 100), the worst-case coverage shift is
-`B = g(max(nu_(1), 5)) + U g(5)`, with `g(nu)` the coverage gain of `t_nu` over `z` for a normal
-statistic (`g(5) = 0.0398`, `g(30) = 0.0068`, `g(250) = 0.0011`; `rev3_sizing.out`), and the
-matching rejection shift. `R_a = 20` by default, raised to 100 for any estimand where `B` at 20
+`B = c [g(max(nu_(1), 5)) + U g(5)]`, with `g(nu)` the coverage gain of `t_nu` over `z` for a
+normal statistic (`g(5) = 0.0398`, `g(30) = 0.0089`, `g(250) = 0.0011`; `rev3_sizing.out`), and the
+matching rejection shift. The gain is about `2 f(1.96) (t_nu - z)`, with `f` the density of the
+studentized statistic, which on heavy or skewed laws can exceed the normal density (finding A-4).
+On the continuous diagnosis laws `f(1.96)` measured 0.96 to 1.18 times the normal density, and the
+mass just beyond 1.96 up to 1.28 times (`tdensity.py`, `tdensity.out`), so the audit takes
+`c = 1.5`, unless the refits' own studentized statistics give a larger ratio, in which case it
+uses that. `R_a = 20` by default, raised to 100 for any estimand where `B` at 20
 would reach the distance of a committed verdict from its margin. A study is **neutral** when no
 committed verdict lies within `B` of its margin and no recomputed bounded or withheld row flips a
 verdict. Otherwise it is **moved** and its Python phases are regenerated under the shipped default
@@ -832,12 +881,22 @@ their committed rows as records (8.2). A moved study holding another open row's 
 `X40-sdr-heavy-ratios`, `mtp-pricing-calibration`; Fix-6's unit S) is regenerated only after that
 row agrees through the coordinator.
 
-**Artifacts (finding A7).** Every audited study, neutral or moved, commits
-`tests/canonical/<study>/interval-audit.csv` with one line per committed row: `covered_shipped`,
-`rejected_shipped`, the withheld trigger, the df and the scale. The fast tier recomputes each
-study's shipped-interval verdicts from it beside the committed ones, and a study page shows the
-shipped verdict. A neutral study's committed `properties.csv` stays as the record of the identity
-normal interval.
+**Artifacts (findings A7, A-3).** Every audited study commits
+`tests/canonical/<study>/interval-audit.csv`. It holds two kinds of record, by what the audit can
+compute exactly:
+
+- **Per row, for bounded targets and for withheld rows:** `covered_shipped`, `rejected_shipped`,
+  the withheld trigger and the scale. These are exact functions of committed values and of the
+  regenerated data. The fast tier recomputes those shipped verdicts from them.
+- **Per estimand, for continuous-outcome targets in a neutral study:** the bound `B`, the factor
+  `c`, and the refit df sample (`R_a` values). A committed row holds no curve
+  (`REPLAYED = ("estimate", "std_error")`), so its shipped df and interval do not exist without a
+  refit. The fast tier asserts that every committed verdict of such an estimand lies further than
+  `B` from its margin. Nothing claims a per-row shipped verdict there.
+
+A study that needs per-row shipped values for a continuous target is moved and regenerated, and its
+new `properties.csv` is the shipped record. A neutral study's committed `properties.csv` stays as
+the record of the identity normal interval.
 
 ### 5.7 Budget
 
@@ -866,7 +925,7 @@ Wall time: cloud (4 cores) about 6 hours; local (16 cores) about 1.5 hours.
 | file | change |
 | --- | --- |
 | `docs/technical-reference/inference.md` | new section "Small-sample reference and scale" after "Influence-curve variance" (`:10`): the rules by outcome family, the cap, both withheld cases, the claim and its limits. The claim limit: "on the boundary law at n of 500 and 1,000, an interval is withheld in about 10% and 1% of samples, when the stratum's treated rows hold no non-event; the out-of-range share without such a cell is reported beside it; the coverage claim is conditional on an interval being shown". Also: the withholding decision reads the data and is itself random; the status rows (`:116`); "Few clusters" (`:324`); "Simultaneous bands" (`:456`), with the constant-cell refusal and the out-of-range member's identity band |
-| `docs/technical-reference/method-evidence/small-sample-wald-intervals.md` | new evidence page, values through `tests/studies/evidence/claims.py`; diagnosis laws labelled as such; held-out laws with their declaration commit |
+| `docs/technical-reference/method-evidence/small-sample-wald-intervals.md` | new evidence page, values through `tests/studies/evidence/claims.py`; diagnosis laws labelled as such; held-out laws with their declaration commit; the binary-coefficient claim scoped to what H3 tests (correct logit working model, discrete covariates, `fit_msm`); binary stratified DR-TMLE as a stated exception; reported leverage cells with their reading |
 | `docs/technical-reference/method-evidence/red-cells.md` | owner readings; "Who owns each red row" (`:51`) |
 | the six owner method-evidence pages | a line under each owner cell naming the new cell |
 | `docs/technical-reference/method-evidence/validation-grid.md`, `docs/technical-reference/index.md`, `docs/technical-reference/evidence.md`, `docs/technical-reference/scope-and-refusals.md` | the study row; the interval-type column ("Wald, range-logit", "Wald, normal" or "Wald, Satterthwaite t"); both statuses and their reopen route |
@@ -897,9 +956,10 @@ Each doc edit follows the documentation procedure (`python -m tests.prose`, judg
 ### 6.3 Support label
 
 The intervals keep the support kind `"wald"`. For continuous-outcome targets every registered row
-measured an interval no wider than the shipped one. Bounded and withheld rows are recomputed
-exactly into `interval-audit.csv`, which the fast tier reads, so no support verdict rests on an
-interval it did not measure (finding A7). Both withheld statuses give kind `"point"`
+measured an interval no wider than the shipped one, and a neutral study's verdicts are asserted to
+hold within the audit's bound `B`. Bounded and withheld rows are recomputed exactly into
+`interval-audit.csv`, which the fast tier reads. So no support verdict rests on an interval it did
+not measure or bound (findings A7, A-3). Both withheld statuses give kind `"point"`
 (`src/cleverly/_support.py:1290`). No support row is added; if a review adds one, it must avoid
 T52-T54, C12 and G55-G57.
 
@@ -927,7 +987,7 @@ T52-T54, C12 and G55-G57.
    beyond what the harness's own check needs, and any such fit is reported as such), a **design re-review of the
    held-out laws**, the declaration commit, runner brief, run, registration.
 6. **PR 2**: the default flip, both statuses and builders, the band rule (shared hunk with Fix-2),
-   the sites of 3.3; T2-T2d, T4, T6-T10, T12, T15, T17, T18a, T18b, T20-T24; the audit and
+   the sites of 3.3; T2-T2d, T4, T6-T10, T12, T15, T17, T18a, T18b, T20-T25; the audit and
    `interval-audit.csv`; docs, ledger, support files, notebooks; then the regeneration, last. PR 2
    does not flip a target class whose falsifier fired.
 7. Close Fix-3 after PR 2 merges.

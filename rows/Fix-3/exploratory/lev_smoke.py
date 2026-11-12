@@ -1,4 +1,4 @@
-"""Rev 3 (finding B4): design smoke of the leverage pair, 200 fits per arm, on the boundary law
+"""Rev 3 (finding B4): design smoke of the leverage pair, 400 fits per arm (the runs used R = 400), on the boundary law
 (tests.studies.stratified_law, a diagnosis law; not a held-out law).  Random-forest outcome
 learner (200 trees, min_samples_leaf=5), correct logistic treatment model, plain stratified
 TMLE; arm "cf" cross-fits with ten folds, arm "in" fits in sample.  Seeds 770000 + r, disjoint
