@@ -733,7 +733,9 @@ implementer re-runs them inside the design test (4.4) rather than trusting these
 ## 5. Studies
 
 All runs on the local 16-core queue after the Opus design review, headed "PRIORITY: fix study",
-thread variables set to 1. Each study keeps its `reporting` policy (declared before any run; Q8).
+thread variables set to 1. Each study keeps its declared policy (declared before any run; Q8): S1, S2 and S5
+`reporting`; S3 and S4 keep `gated` (`learned_rule_compositions.py:104`, `learned_rule_stacked.py:164`;
+corrected after the design review, finding 1).
 Budgets use each study's last recorded wall time scaled to 16 cores, plus margin, or a measured
 smoke where no wall time is recorded.
 
@@ -829,10 +831,13 @@ smoke where no wall time is recorded.
   reference to $t_{190}$. Nothing else moves; same seeds, same laws, same R. Learned-rule fits are
   outside the (f) refusal (1.4).
 - Expected verdicts: unchanged. Re-scoring the committed rows: compositions `clustered__declared`
-  coverage 0.9451 to 0.9461, its three controls rise by 0.002 to 0.003; stacked
+  coverage 0.9451 to 0.9461; its 200-cluster controls keep the normal critical value and do not
+  move (corrected after the design review, nit 6); stacked
   `clustered__fold_evaluated` 0.9433 to 0.9451. SE ratios do not move. Their clustered cells are
   `interval_calibration` and a diagnostic, with no rejection-gated cell (review), and the
   learned-rule band was already refused.
+- Policy: both studies keep `gated`, so a red verdict publishes the run and then stops with the
+  driver's error.
 - Declared reading: any verdict change is a defect suspect, because the only change is a
   quantile 0.64% wider.
 - Budgets: compositions 2,179 s on 4 cores (2.4 CPU-h), **3 CPU-h**; stacked 3,947 s on 4 cores
@@ -928,6 +933,6 @@ likely conflict).
 | Q5 | Fresh seeds and R = 4,000 for the covariate pair? | **Fresh seeds, R = 4,000**, justified in 5.1 from normal-theory Jensen plus a kurtosis allowance, not from the red cell's reading; the design test checks the law's own ratio |
 | Q6 | The `cv_targeting.fold_evaluated` diagnostic of a fold-targeted (`cv_evaluation=False`) clustered fit at unequal sizes keeps the equal average. Leave it? | **Leave it.** It takes $J-V$ under (d); cv-tmle.md says it keeps the equal average. The headline is the pooled value |
 | Q7 | Source read for the local research thread? | Zheng and van der Laan (2011), *Targeted Learning*, ch. 27 (published locator): confirm the $1/V$ definition with the validation-sample empirical marginal, and whether unequal fold sizes or ratio parameters are discussed. Not blocking: the plan's claims rest on section 2's derivations |
-| Q8 | After the fixes, should either clustered study become `gated`? | **No.** Keep `reporting`, as declared |
+| Q8 | After the fixes, should either clustered study become `gated`? | **No.** Keep `reporting`, as declared (S1, S2, S5; S3 and S4 were already `gated` and stay so) |
 | Q9 | Add a reported `d_star_reference` arm (cluster SE of $D^*$ without corrections) to the DR-TMLE cells? | **No.** It needs a private accessor to the correction terms; the diagnosis stays in this plan and the method-evidence narration |
 | Q10 (new) | The default estimand set of a binary-treatment fit includes `att` and `atc` (`targets/__init__.py:104-130`). With the per-estimand trigger, a default `TMLE(cv_evaluation=True)` fit with `id=` refuses on almost every clustered observational data set. Refuse, or drop `att`/`atc` from the default set? | **Refuse a default or explicit request, and drop from `estimands="all"`.** That follows the existing precedent (`tmle.py:1955-1968`), where `all` drops what cannot be fitted and an explicit request refuses. Silently shrinking the default report would hide the refusal. The message tells the user to request `("ate", "ey1", "ey0")` explicitly when the total masses are equal, or to use the stacked report |

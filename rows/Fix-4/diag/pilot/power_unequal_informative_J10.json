@@ -1,0 +1,30 @@
+{
+ "cell": "unequal_informative:10",
+ "draws": 400,
+ "outer": 400,
+ "pilot": {
+  "coverage": 0.93,
+  "coverage_ci_lower": 0.8905014250454389,
+  "bias_equivalent": true,
+  "standardized_bias": 0.1036872959116424,
+  "se_ratio": 0.9758436635292415,
+  "se_ratio_ci_upper": 1.0953710888593124,
+  "paired": 0.674842567821201,
+  "paired_ci_upper": 0.7022227714375733,
+  "max_se_over_emp_sd": 3.551672048237598
+ },
+ "pass_positive": 1.0,
+ "pass_clause1": 1.0,
+ "pass_clause2": 1.0,
+ "pass_control": 1.0,
+ "se_ratio_ci_upper_q": [
+  1.0122309025281042,
+  1.0297646942677776,
+  1.043424256881364
+ ],
+ "paired_ci_upper_q": [
+  0.6836230780167067,
+  0.6878823508015515,
+  0.6912403909256911
+ ]
+}

@@ -1,0 +1,18 @@
+equal10:20 50 positive 1.0 clause1 1.0 clause2 1.0
+equal10:20 100 positive 1.0 clause1 1.0 clause2 1.0
+equal10:20 150 positive 1.0 clause1 1.0 clause2 1.0
+equal10:20 200 positive 1.0 clause1 1.0 clause2 1.0
+equal10:20 250 positive 1.0 clause1 1.0 clause2 1.0
+equal10:20 300 positive 1.0 clause1 1.0 clause2 1.0
+equal10:20 350 positive 1.0 clause1 1.0 clause2 1.0
+equal10:20 400 positive 1.0 clause1 1.0 clause2 1.0
+{"cell": "equal10:20", "draws": 400, "outer": 400, "pilot": {"coverage": 0.955, "coverage_ci_lower": 0.9211849950465032, "bias_equivalent": true, "standardized_bias": -0.007370064236085084, "se_ratio": 1.0616747134172835, "se_ratio_ci_upper": 1.1788436495327939, "paired": 0.731758866125886, "paired_ci_upper": 0.7446332382348388, "max_se_over_emp_sd": 3.60120580358533}, "pass_positive": 1.0, "pass_clause1": 1.0, "pass_clause2": 1.0, "pass_control": 1.0, "se_ratio_ci_upper_q": [1.0961393993288544, 1.112779109800846, 1.1270930506412595], "paired_ci_upper_q": [0.7359458540390286, 0.7379863354820235, 0.7393325303297296]}
+unequal_informative:30 50 positive 1.0 clause1 1.0 clause2 1.0
+unequal_informative:30 100 positive 1.0 clause1 1.0 clause2 1.0
+unequal_informative:30 150 positive 1.0 clause1 1.0 clause2 1.0
+unequal_informative:30 200 positive 1.0 clause1 1.0 clause2 1.0
+unequal_informative:30 250 positive 1.0 clause1 1.0 clause2 1.0
+unequal_informative:30 300 positive 1.0 clause1 1.0 clause2 1.0
+unequal_informative:30 350 positive 1.0 clause1 1.0 clause2 1.0
+unequal_informative:30 400 positive 1.0 clause1 1.0 clause2 1.0
+{"cell": "unequal_informative:30", "draws": 400, "outer": 400, "pilot": {"coverage": 0.9525, "coverage_ci_lower": 0.9180421865021267, "bias_equivalent": true, "standardized_bias": 0.058514498537091536, "se_ratio": 0.994208343979549, "se_ratio_ci_upper": 1.101727633861626, "paired": 0.6111978412914494, "paired_ci_upper": 0.620280325707669, "max_se_over_emp_sd": 2.6084671425604125}, "pass_positive": 1.0, "pass_clause1": 1.0, "pass_clause2": 1.0, "pass_control": 1.0, "se_ratio_ci_upper_q": [1.0283675372864045, 1.044158780371392, 1.056417613464558], "paired_ci_upper_q": [0.614187612255332, 0.6154738291374025, 0.6164935619800653]}
