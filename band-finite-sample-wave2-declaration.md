@@ -197,3 +197,11 @@ Its driver reported one non-band published failure (`interval_calibration`,
 `ate__correctly_specified`), which the local runner saw in its log tail; it is not a band cell and
 enters the decision only as a listed `complete_rerun_changes` entry, if it changed. The
 longitudinal-repeated-sdr targeted run replayed within 1.1e-16.
+
+Deviation (12:40Z, 11-12): `canonical-ltmle-competing` cannot run `--smoke` at the run commit on any
+platform (the smoke's process pool cannot pickle the study's local `runner` closure; the main run
+uses joblib, which can). The commit stays fixed for the wave, so its runner skips the smoke and
+runs the main study at 91a56e7b. The thread ran the same smoke serially in its sandbox (identical
+fit code; the executor replaced by an in-process loop): 20 keys per cell, 0 failed, 0 refused,
+0 out-of-range levels, minimum Kish 366.2 (`all_reported`) and 393.8 (`curve_always`), estimate
+11.1 CPU-h. The smoke enters no reading.
