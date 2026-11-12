@@ -6,3 +6,4 @@ One dated entry per step, newest last.
 - 2026-11-12: plan rev 1 written (rows/Fix-8/plan.md); review next.
 - 2026-11-12: plan review rev 1: amend then implement (4 blockers, 6 majors); remediation next.
 - 2026-11-12: plan rev 2 (all 20 review findings adopted); re-review next; OQ1 (widened stopping-rule interval) to Eric.
+- 2026-11-12: plan re-review (rev 2): amend then implement, 0 blockers, 2 majors; rev 2.1 remediation running.
