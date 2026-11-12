@@ -91,7 +91,7 @@ older references still resolve.
 | 49 | Fix-5 heavy inverse weights (`X40-sdr-heavy-ratios`, `mtp-pricing-calibration`) | claimed 2026-11-12; planning | cloud thread "Fix heavy inverse-weight intervals" | plan (`rows/Fix-5/plan.md`), then plan review |
 | 50 | Fix-6 DR-TMLE one-correct bias on the pooled construction | plan rev 2.1 reviewed (`rows/Fix-6/plan.md`): pooled cells stay standing records; four new records measure the foldwise default; support rows D12/D13 for the multi-arm and stratified defaults | cloud thread "Fix DR-TMLE single-nuisance bias" | implementation, then sizing pilot and design review |
 | 51 | Fix-7 study-design faults | waiting on each study's next regeneration; no standalone run | none | fold into the next regeneration of each study |
-| 52 | Fix-8 X76 parts (a) to (g), studies of shipped options | claimed; planning | cloud thread "Add studies for X76 options" | plan (`rows/Fix-8/plan.md`) |
+| 52 | Fix-8 X76 parts (a) to (g), studies of shipped options | plan rev 2.1 reviewed: implement (`rows/Fix-8/plan.md`); OQ1 (widened stopping-rule interval) with Eric | cloud thread "Add studies for X76 options" | PR 0 plumbing, then parts A, D, B, F, E, C, G |
 
 ## Study queue
 
@@ -125,3 +125,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-12 20:2x: Fix-8 claimed by cloud vd8dst (thread "Add studies for X76 options"); planning.
 - 2026-11-12 21:47: Fix-2 claimed by the band thread ("Fix six-regimen simultaneous band coverage"); diagnosis of the three remaining red band cells (all 7,200 replicates refitted; no defect) and plan rev 1 written (`rows/Fix-2/`), plan review next.
 - 2026-11-12 21:5x: Fix-4 plan review (amend then implement: 1 blocker, 2 majors, 8 minors) all adopted in plan rev 2.
+- 2026-11-12 22:xx: Fix-8 plan rev 2.1 reviewed (implement); support-row ids T52-T54, C12, G55-G57 reserved; PR 0 implementation next.

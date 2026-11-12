@@ -1,0 +1,133 @@
+# Rev 2 pilot readings (2026-11-12, cleverly-tmle 1136744, n = 2,000, 4 vCPU, one BLAS thread)
+
+## necessity_arm_pilot.py <K> 400 1000 3 wrong  (law LN, EY1, one-step scaled_var x K)
+K=1.0 sig=3.0 q=wrong R=400 cov=0.9400 covw=0.9450 mean_b=-0.0551 mean_absb=0.0591 sd_b=0.0457 bias_se=0.0616 sd_err=1.0193 sd_psi/mean_se=1.0174 corr=0.012
+K=4.0 sig=3.0 q=wrong R=400 cov=0.9275 covw=0.9650 mean_b=-0.4570 mean_absb=0.4570 sd_b=0.0424 bias_se=0.4640 sd_err=1.0213 sd_psi/mean_se=1.0198 corr=-0.053
+K=6.0 sig=3.0 q=wrong R=400 cov=0.8950 covw=0.9650 mean_b=-0.7167 mean_absb=0.7167 sd_b=0.0445 bias_se=0.7240 sd_err=1.0165 sd_psi/mean_se=1.0151 corr=0.040
+K=8.0 sig=3.0 q=wrong R=400 cov=0.8425 covw=0.9650 mean_b=-0.9865 mean_absb=0.9865 sd_b=0.0402 bias_se=0.9940 sd_err=1.0152 sd_psi/mean_se=1.0142 corr=0.060
+
+## necessity_hazard_pilot.py <K> 120 {5000,6000} mechanism_correct  (law L4, wrong hazard; pooled R = 240)
+K 1.0 ate_ R 240 plain 0.9667 widened 0.9708 mean_b -0.085 sd_b 0.077 bias/se 0.102 sd_err 0.956
+K 1.0 risk R 240 plain 0.95 widened 0.9625 mean_b -0.058 sd_b 0.06 bias/se 0.093 sd_err 1.005
+K 8.0 ate_ R 240 plain 0.7583 widened 0.9792 mean_b -1.282 sd_b 0.212 bias/se 1.3 sd_err 0.91
+K 8.0 risk R 240 plain 0.85 widened 0.975 mean_b -0.85 sd_b 0.191 bias/se 0.886 sd_err 0.97
+
+## necessity_hazard_pilot.py 1 50 {8000..11000} primary  (law L4, study learners, K = 1)
+K=1.0 primary ate_ R=50 share_gt01=0.820 cov=0.9400 covw=0.9600 mean_b=-0.0048 sd_b=0.0370 bias_se=-0.0359 sd_err=0.9525 sdpsi/se=0.9556
+K=1.0 primary risk R=50 share_gt01=0.880 cov=0.9400 covw=0.9400 mean_b=0.0103 sd_b=0.0557 bias_se=0.0335 sd_err=1.0830 sdpsi/se=1.0833
+K=1.0 primary ate_ R=50 share_gt01=0.820 cov=0.9400 covw=0.9600 mean_b=0.0034 sd_b=0.0354 bias_se=-0.0876 sd_err=1.0805 sdpsi/se=1.0810
+K=1.0 primary risk R=50 share_gt01=0.820 cov=0.9600 covw=0.9600 mean_b=-0.0068 sd_b=0.0625 bias_se=0.1841 sd_err=1.0614 sdpsi/se=1.0612
+K=1.0 primary ate_ R=50 share_gt01=0.820 cov=0.9800 covw=0.9800 mean_b=0.0018 sd_b=0.0481 bias_se=0.0497 sd_err=0.8983 sdpsi/se=0.8952
+K=1.0 primary risk R=50 share_gt01=0.920 cov=0.9600 covw=0.9600 mean_b=-0.0173 sd_b=0.0655 bias_se=0.0771 sd_err=0.8590 sdpsi/se=0.8627
+K=1.0 primary ate_ R=50 share_gt01=0.880 cov=0.9600 covw=0.9600 mean_b=0.0039 sd_b=0.0470 bias_se=0.1522 sd_err=1.0541 sdpsi/se=1.0532
+K=1.0 primary risk R=50 share_gt01=0.840 cov=0.8400 covw=0.8400 mean_b=0.0106 sd_b=0.0599 bias_se=0.1935 sd_err=1.1541 sdpsi/se=1.1540
+
+## ratio_trim_pilot.py 200 {1000,2000} -3 -2.5 <bw> <q>  (law LE; R = 400)
+bw 0.3 q 0.99 truth 0.4325
+                    bias      sd      se    R  std_bias  se_ratio
+est   q     trim                                                 
+LTMLE right 0.00 -0.0011  0.0556  0.0511  400   -0.0203    0.9199
+            0.99 -0.0002  0.0502  0.0421  400   -0.0034    0.8391
+      wrong 0.00 -0.0011  0.0575  0.0540  400   -0.0187    0.9405
+            0.99  0.0103  0.0482  0.0436  400    0.2145    0.9044
+SDR   right 0.00 -0.0013  0.0558  0.0519  400   -0.0228    0.9304
+            0.99 -0.0002  0.0508  0.0424  400   -0.0048    0.8333
+      wrong 0.00 -0.0027  0.0610  0.0588  400   -0.0437    0.9649
+            0.99  0.0134  0.0480  0.0459  400    0.2796    0.9559
+bw 0.6 q 0.99 truth 0.5825
+                    bias      sd      se    R  std_bias  se_ratio
+est   q     trim                                                 
+LTMLE right 0.00  0.0011  0.0577  0.0522  400    0.0182    0.9046
+            0.99  0.0033  0.0530  0.0429  400    0.0621    0.8096
+      wrong 0.00  0.0022  0.0624  0.0594  400    0.0346    0.9513
+            0.99  0.0225  0.0529  0.0470  400    0.4250    0.8875
+SDR   right 0.00  0.0007  0.0581  0.0532  400    0.0125    0.9154
+            0.99  0.0030  0.0533  0.0432  400    0.0572    0.8101
+      wrong 0.00 -0.0009  0.0703  0.0701  400   -0.0126    0.9968
+            0.99  0.0279  0.0547  0.0527  400    0.5094    0.9644
+bw 0.6 q 0.95 truth 0.5825
+                    bias      sd      se    R  std_bias  se_ratio
+est   q     trim                                                 
+LTMLE right 0.00  0.0011  0.0577  0.0522  400    0.0182    0.9046
+            0.95  0.0043  0.0472  0.0259  400    0.0907    0.5475
+      wrong 0.00  0.0022  0.0624  0.0594  400    0.0346    0.9513
+            0.95  0.0715  0.0375  0.0272  400    1.9074    0.7250
+SDR   right 0.00  0.0007  0.0581  0.0532  400    0.0125    0.9154
+            0.95  0.0041  0.0481  0.0259  400    0.0848    0.5377
+      wrong 0.00 -0.0009  0.0703  0.0701  400   -0.0126    0.9968
+            0.95  0.0864  0.0355  0.0284  400    2.4321    0.7998
+
+## markov_order_pilot.py 200 {1000,2000} {LF1,LF2}  (R = 400)
+                bias      sd      se     cov    R  std_bias  se_ratio
+law k    est                                                         
+LF1 0    ate  0.0879  0.0617  0.0618  0.7275  400    1.4243    1.0009
+         ey_  0.0346  0.0469  0.0466  0.9025  400    0.7384    0.9934
+    1    ate -0.0012  0.0636  0.0645  0.9375  400   -0.0184    1.0147
+         ey_ -0.0028  0.0431  0.0431  0.9275  400   -0.0641    1.0004
+    2    ate -0.0011  0.0641  0.0641  0.9325  400   -0.0167    0.9996
+         ey_ -0.0029  0.0433  0.0428  0.9250  400   -0.0664    0.9889
+    full ate -0.0008  0.0645  0.0637  0.9375  400   -0.0131    0.9881
+         ey_ -0.0026  0.0431  0.0427  0.9250  400   -0.0600    0.9920
+LF2 0    ate -0.0017  0.0617  0.0587  0.9500  400   -0.0276    0.9523
+         ey_  0.0025  0.0403  0.0380  0.9300  400    0.0616    0.9435
+    1    ate -0.0007  0.0599  0.0560  0.9500  400   -0.0118    0.9352
+         ey_  0.0024  0.0379  0.0361  0.9325  400    0.0640    0.9524
+    2    ate -0.0009  0.0600  0.0557  0.9375  400   -0.0148    0.9280
+         ey_  0.0024  0.0382  0.0359  0.9325  400    0.0627    0.9387
+    full ate -0.0004  0.0602  0.0555  0.9325  400   -0.0074    0.9214
+         ey_  0.0026  0.0384  0.0357  0.9300  400    0.0675    0.9283
+
+## late_confounder_pilot.py 100 {1000..4000} 0.8 0.6  (law LC3; R = 400)
+truth 0.102948
+greedy patience None std_bias 0.422 sd 0.029 stop_share 0.0 W1_selected 1.0 bias_without_W1 -
+greedy patience 2 std_bias 0.437 sd 0.0288 stop_share 0.608 W1_selected 1.0 bias_without_W1 -
+ordered patience None std_bias 0.001 sd 0.0305 stop_share 0.0 W1_selected 0.995 bias_without_W1 0.1235
+ordered patience 2 std_bias 1.459 sd 0.0574 stop_share 0.74 W1_selected 0.26 bias_without_W1 0.1142
+greedy patience minus whole path: mean/sd(whole) 0.0125 identical share 0.9925
+
+## isotonic_binding_pilot.py 300 7000 <eps> <learners> <c2>  (two-node survival law, always-arm node-2 hazard eps, always-path node-2 retention c2)
+eps=0.02 lrn=cells c2=0.25 T1=0.3750 T2=0.3875 inc=0.0125 R=300 errs=0 bind=0.000 mean|move|/se=0.000 q90=0.000 max=0.000 sd1/se1=0.973 cov1=0.947
+eps=0.02 lrn=cells c2=0.75 T1=0.3750 T2=0.3875 inc=0.0125 R=300 errs=0 bind=0.000 mean|move|/se=0.000 q90=0.000 max=0.000 sd1/se1=0.985 cov1=0.950
+eps=0.02 lrn=glm c2=0.25 T1=0.3750 T2=0.3875 inc=0.0125 R=300 errs=0 bind=0.577 mean|move|/se=0.000 q90=0.000 max=0.001 sd1/se1=0.910 cov1=0.960
+eps=0.02 lrn=glm c2=0.75 T1=0.3750 T2=0.3875 inc=0.0125 R=300 errs=0 bind=0.190 mean|move|/se=0.000 q90=0.000 max=0.001 sd1/se1=0.921 cov1=0.960
+eps=0.05 lrn=cells c2=0.25 T1=0.3750 T2=0.4062 inc=0.0312 R=300 errs=0 bind=0.000 mean|move|/se=0.000 q90=0.000 max=0.000 sd1/se1=0.973 cov1=0.947
+eps=0.05 lrn=glm c2=0.25 T1=0.3750 T2=0.4062 inc=0.0312 R=300 errs=0 bind=0.250 mean|move|/se=0.000 q90=0.000 max=0.000 sd1/se1=0.910 cov1=0.960
+eps=0.0 lrn=cells c2=0.25 T1=0.3750 T2=0.3750 inc=0.0000 R=300 errs=0 bind=0.000 mean|move|/se=0.000 q90=0.000 max=0.000 sd1/se1=0.973 cov1=0.947
+eps=0.0 lrn=glm c2=0.25 T1=0.3750 T2=0.3750 inc=0.0000 R=300 errs=0 bind=0.953 mean|move|/se=0.000 q90=0.000 max=0.001 sd1/se1=0.910 cov1=0.960
+iso_0.02_glm_0.25_7000.csv 300 bind 0.577 max 7.10e-04 q99 4.72e-04 median 1.74e-04
+iso_0.02_glm_0.75_7000.csv 300 bind 0.19 max 5.66e-04 q99 5.28e-04 median 1.79e-04
+iso_0.05_glm_0.25_7000.csv 300 bind 0.25 max 4.71e-04 q99 4.34e-04 median 1.86e-04
+iso_0.0_glm_0.25_7000.csv 300 bind 0.953 max 7.10e-04 q99 5.06e-04 median 1.68e-04
+
+# Rev 2.1 readings (2026-11-12)
+
+## markov_order_pilot.py, rev 2 law LF1, n = 2,000 (550 draws x 4 seeds) and n = 8,000 (300 draws)
+LF1 n 2000 k 1 ate R 2200 cov 0.935 se_ratio 0.9593 std_bias 0.003 stud_skew -0.134 lower_tail 0.0364 se_cv 0.09
+LF1 n 2000 k 1 ey_ R 2200 cov 0.9191 se_ratio 0.9387 std_bias -0.008 stud_skew -0.318 lower_tail 0.0564 se_cv 0.126
+LF1 n 2000 k full ate R 2200 cov 0.9323 se_ratio 0.9421 std_bias 0.003 stud_skew -0.14 lower_tail 0.0382 se_cv 0.093
+LF1 n 2000 k full ey_ R 2200 cov 0.9191 se_ratio 0.9282 std_bias -0.004 stud_skew -0.342 lower_tail 0.0555 se_cv 0.128
+LF1 n 8000 k 1 ate R 300 cov 0.9533 se_ratio 1.0206 std_bias -0.035 stud_skew -0.189 lower_tail 0.0333 se_cv 0.044
+LF1 n 8000 k 1 ey_ R 300 cov 0.9533 se_ratio 1.018 std_bias -0.075 stud_skew -0.49 lower_tail 0.0333 se_cv 0.063
+LF1 n 8000 k full ate R 300 cov 0.9567 se_ratio 1.0209 std_bias -0.033 stud_skew -0.227 lower_tail 0.03 se_cv 0.045
+LF1 n 8000 k full ey_ R 300 cov 0.9533 se_ratio 1.0148 std_bias -0.073 stud_skew -0.498 lower_tail 0.0333 se_cv 0.065
+LF1b n 2000 k 0 ate R 1000 cov 0.71 se_ratio 0.9649 std_bias 1.361 stud_skew -0.102 lower_tail 0.001 se_cv 0.036
+LF1b n 2000 k 0 ey_ R 1000 cov 0.918 se_ratio 0.962 std_bias 0.461 stud_skew -0.328 lower_tail 0.017 se_cv 0.06
+LF1b n 2000 k 1 ate R 2100 cov 0.9481 se_ratio 0.9926 std_bias 0.026 stud_skew -0.152 lower_tail 0.03 se_cv 0.048
+LF1b n 2000 k 1 ey_ R 2100 cov 0.9557 se_ratio 1.0065 std_bias 0.022 stud_skew -0.216 lower_tail 0.031 se_cv 0.054
+LF1b n 2000 k 2 ate R 2100 cov 0.9471 se_ratio 0.99 std_bias 0.025 stud_skew -0.147 lower_tail 0.03 se_cv 0.048
+LF1b n 2000 k 2 ey_ R 2100 cov 0.9548 se_ratio 1.0032 std_bias 0.022 stud_skew -0.209 lower_tail 0.031 se_cv 0.054
+LF1b n 2000 k full ate R 1000 cov 0.942 se_ratio 0.9732 std_bias 0.058 stud_skew -0.126 lower_tail 0.031 se_cv 0.05
+LF1b n 2000 k full ey_ R 1000 cov 0.947 se_ratio 0.9729 std_bias 0.017 stud_skew -0.289 lower_tail 0.036 se_cv 0.055
+LF2b n 2000 k 0 ate R 400 cov 0.94 se_ratio 0.9293 std_bias 0.008 stud_skew -0.452 lower_tail 0.0375 se_cv 0.046
+LF2b n 2000 k 0 ey_ R 400 cov 0.9475 se_ratio 0.9704 std_bias 0.03 stud_skew -0.466 lower_tail 0.0375 se_cv 0.067
+
+## l4_preread.py 700 {500000,600000,700000} (survival law, study learners, one-step hazard walk)
+sample_size ate_ R 2100 plain 0.9448 widened 0.9457 se_ratio 0.978 share_abs_b_gt_0.01 0.254
+sample_size risk R 2100 plain 0.9443 widened 0.9457 se_ratio 0.997 share_abs_b_gt_0.01 0.46
+scaled_var ate_ R 2100 plain 0.9457 widened 0.949 se_ratio 0.978 share_abs_b_gt_0.01 0.822
+scaled_var risk R 2100 plain 0.9467 widened 0.9543 se_ratio 1.002 share_abs_b_gt_0.01 0.89
+
+## late_confounder_diagnosis.py
+select: greedy selected sets over 40 draws: W1 alone 7; W1+one instrument 13; W1+two 10; all four 10
+limit 400000 5: g_W1_only bias +0.03106 (+1.071 SD of 0.029); g_all +0.00363 (+0.125); g_W1_Z1 +0.02414 (+0.832)
+limit 400000 6: g_W1_only bias +0.03020 (+1.041); g_all +0.00282 (+0.097); g_W1_Z1 +0.02271 (+0.783)
