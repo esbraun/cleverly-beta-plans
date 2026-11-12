@@ -1016,3 +1016,22 @@ All four minors of `plan-review-3.md` are adopted; the implementer applies them 
    `serialize.dumps()`/`loads()`, pinned by a round-trip witness that calls `contrast()` after a load.
 4. Every doc page that quotes the option's coverage keeps the learned-ratio condition of section 3.3
    (an exact or known ratio, or a learned ratio with a consistent outcome model) next to the figure.
+
+## Amendment: composition with Fix-3 PR 2 (rev 3.2, 2026-11-12)
+
+Fix-3 PR 2 (`rows/Fix-3/plan.md` on its branch, Decision summary) changes the default unclustered
+interval: a bounded mean or difference of means goes to the range-logit scale with the normal
+reference, and a target marked `outcome_family == "gaussian"` takes a t reference at
+`max(nu, 5)`, `nu` from the curve's Kish count. Both Fix-5 laws have bounded outcomes (law B binary,
+law P on [0, 1] with a quasibinomial GLM), so their `ey` and `ate` rows move to range-logit; probe 1
+already measured logit/atanh Wald at most 0.937 on the committed tau5 draws.
+
+Rule under `variance="policy_weighted"`: the option keeps the scale and reference the default
+picks, and its half-width on that scale is `max(default half-width, z * SE_pw on that scale)`. On a
+range-logit or identity normal interval this equals the max variance of 3.3; on a gaussian t target
+it is `max(t_nu * SE_IC, z * SE_pw)`, so the IC-based df never applies to the policy-weighted
+variance, and the option's interval contains the default one in every sample (the coverage argument
+of 3.3 is unchanged). The test is a statistic built the same way. Whichever of Fix-3 PR 2 and the
+Fix-5 PR lands second implements the composition and adds a unit test of the composed half-width
+on a bounded target and on a gaussian target. Study rows record both SEs, so bounded rows are
+recomputable without a refit after either order.
