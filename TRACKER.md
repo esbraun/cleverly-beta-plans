@@ -85,7 +85,7 @@ older references still resolve.
 | ---: | --- | --- | --- | --- |
 | 40 | X91 survival targets on as many shipped estimators as possible | parts A (#580), B (#597), C (#586), D (#585, stall fix #626) and F (#618) merged; E refused (no EIF in any source); AdaptiveIPTW survival and SNFTM dropped (Eric 2026-11-07). Plan rev 2.3: `X91-plan.md` | cloud thread "Plan survival estimands row" | part G study pilot |
 | 43 | X94 PyTorch learners in the optional extra `cleverly[torch]`: MLP for any nuisance, a discrete-time cause-specific hazard network, the Deep LTMLE joint learner | reserved; Shirakawa et al. read (`X91-sources.md` 8.1) | none | plan, alongside X91 part G |
-| 46 | Fix-2 the other five `band-finite-sample` cells | queued | none | starts when the six-regimen thread reports; apply its correction first |
+| 46 | Fix-2 the other five `band-finite-sample` cells | claimed; diagnosis and plan rev 1 (`rows/Fix-2/diagnosis.md`, `rows/Fix-2/plan.md`). After Wave 2 three cells remain: `categorical_ltmle`, `cde_z0` (`default-simultaneous-bands`) and `strata` (`canonical-stratified-tmle`, shared with Fix-3). Route: opt-in per-coordinate t reference on the band (`band_reference="t"`, df = Kish count, floor 5) with its own study `band-t-reference`; decisions D1 to D4 for Eric | cloud thread "Fix six-regimen simultaneous band coverage" | plan review |
 | 47 | Fix-3 Wald intervals in small strata and sparse arms | claimed; joint source reading with Fix-2 requested (`rows/Fix-3/sources.md`) | cloud thread "Fix small-strata Wald intervals" | local research thread reads the small-sample corrections; then plan. The band thread carries `strata__simultaneous_band` |
 | 48 | Fix-4 X54 parts (d), (f), (g), owner `F28` | plan rev 2 (`rows/Fix-4/plan.md`), review findings adopted; Q1 refusal of `cv_evaluation=True` at unequal cluster masses with Eric | cloud thread "Fix clustered intervals" | rev 2 check, then implementation |
 | 49 | Fix-5 heavy inverse weights (`X40-sdr-heavy-ratios`, `mtp-pricing-calibration`) | claimed 2026-11-12; planning | cloud thread "Fix heavy inverse-weight intervals" | plan (`rows/Fix-5/plan.md`), then plan review |
@@ -123,4 +123,5 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-12 20:1x: Fix-5 claimed by cloud thread "Fix heavy inverse-weight intervals" (rjlmr8); planning.
 - 2026-11-12 21:0x: Fix-4 claimed by cloud thread "Fix clustered intervals"; plan rev 1 written (`rows/Fix-4/plan.md`), plan review next.
 - 2026-11-12 20:2x: Fix-8 claimed by cloud vd8dst (thread "Add studies for X76 options"); planning.
+- 2026-11-12 21:47: Fix-2 claimed by the band thread ("Fix six-regimen simultaneous band coverage"); diagnosis of the three remaining red band cells (all 7,200 replicates refitted; no defect) and plan rev 1 written (`rows/Fix-2/`), plan review next.
 - 2026-11-12 21:5x: Fix-4 plan review (amend then implement: 1 blocker, 2 majors, 8 minors) all adopted in plan rev 2.
