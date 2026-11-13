@@ -96,7 +96,7 @@ its run, passes, or ... `RM18-one-sided-bias` closes with a correction that also
 stratified fit") is replaced, before any run (review finding 5), by this text, written verbatim
 into unit S's declaration and, after the run, into the roadmap: "The four cells fit
 `reduced_crossfit=\"pooled\"` and keep their verdicts. The owner closes as a finite-sample limit of the default when, in
-`stratified-drtmle-foldwise-ladder`, the 99% slope interval of log |bias| on log n has its upper
+`stratified-drtmle-foldwise`, the 99% slope interval of log |bias| on log n has its upper
 end below -1/2 for the marginal ATE and for `v1` (each read whatever its realised half-width; a
 half-width above 0.25 for either reads `not resolved`, and the owner does not close), the
 `both_wrong` control fails to contract,
