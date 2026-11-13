@@ -458,6 +458,19 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### Fix-12 (closed 2026-11-13)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 59 | Fix-12 Markov window drops the held treatment: on a held design, `markov_order=` drops the node-1 treatment (its arm, rule or policy block) from every later node's outcome regression and censoring mechanism, although each identity node's arm is that treatment | plan rev 1.1 (`rows/Fix-12/plan.md`; plan and implementation reviews adopted); `window_arm_start` keeps the held arm, exact-law witnesses and two half-mutation controls; no study moves | cloud thread "Check Markov-window history drop in LTMLE" | cleverly-tmle #642 green, merge, `close-row Fix-12` |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 1c | Fix-12 Markov window drops the held treatment | a held design with `markov_order=` (labelled experimental, no support row). The window drops the node-1 treatment from later nodes' outcome regressions and censoring mechanisms. With every learner saturated on an exact law whose nuisances read the order-0 window, `SequentialIPW` misses every regimen by 1.1e-2 to 1.3e-2 under treatment-dependent censoring, `SequentialGComputation` misses a rule or a stochastic policy at node 1 by 7e-3 to 3.2e-2, and `LTMLE` and `SDR` miss them by about 1.3e-2; outcome-side double robustness fails at 1.5e-2 to 1.8e-2 without censoring. Found by X70 (b1) implementation review | the held treatment stays in every window, with exact-law witnesses of each estimator and a bit-for-bit check that non-held designs are unchanged | none; coordinate with X70, whose H32 refuses the hazard path's version |
+
+- 2026-11-13 20:5x: Fix-12 opened by the coordinator from X70 (b1) implementation review (`rows/X70/impl-review-b1.md` Re-review, plans 8b61775) and claimed by cloud thread "Check Markov-window history drop in LTMLE" (mcn8p3). Exact-law probes confirm the bias; ranked 1c, a confirmed defect.
+- 2026-11-13 21:57: Fix-12 merged as cleverly-tmle #642 (main 742e0762): `window_arm_start` keeps the held treatment in every Markov window; exact-law witnesses for LTMLE, SDR, SequentialGComputation and SequentialIPW; no study moves.
+
 ### Fix-11 (closed 2026-11-13)
 
 | order | row | status | owner | next step |
