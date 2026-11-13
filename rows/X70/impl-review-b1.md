@@ -266,3 +266,58 @@ covariate-term mutation, add its unmutated fit as an exact witness, and run the 
 measured. The "no continuation term" control's slow frozen walk at `T = 4` is a property of a walk
 with frozen directions, not a defect. `T = 3`, as the implementer chose, is fine, and the plan should
 say so.
+
+## Re-review (commits b8be299..8978098)
+
+**Verdict: merge-ready for (b1)'s scope.** The study (`hazard-time-varying`) and the G63 rows stay
+open, as planned. Targeted tests at 8978098: `test_hazard_time_varying.py`,
+`test_hazard_refusals.py` and `test_refusal_codes.py` give 178 passed (`-n 2`,
+`PYTHONPATH=/home/user/x70-b1/src`). The probe is
+`/tmp/claude-0/-home-user/b976697b-405d-51bb-8295-65273d3dc964/scratchpad/rr1.py`.
+
+**Finding 1 (H32): fixed.** `refuse_hazard_markov` runs inside `refuse_hazard_design` after H3, H2
+and H1, before any learner.
+- Check order. A multi-node design with a block and `markov_order` gets H2 first. On a held design,
+  H32 comes before H28 (`targeting="iterative"`), before the pooled trigger, and before H6 (an
+  `L1`-only design with `pseudo_learner=`), which matches the documented order "H3, H2, H1, H32".
+  The type is `CapabilityError` with code `api_redirection`. The message names the cause (the held
+  treatment and an `L1` block leave the window) and both alternatives.
+- The iterated-mean fit with `markov_order=0` still runs.
+- The witness `test_the_window_would_pool_the_node_hazards_over_the_arms` is real. With the refusal
+  patched off, the miss is 4.6e-3, above the 1e-3 bar, while the iterated-mean fit on the same data
+  is exact. The patch targets `hazard_backward.refuse_hazard_markov`, which `hazard.py` calls through
+  the module attribute, so the patch takes effect.
+- I agree that no shipped result moves. At base, a held design with no block refused `markov_order`
+  in the data layer. Any block hit H2, and a multi-node design hit H1. So `markov_order` never
+  reached a hazard fit.
+
+**Findings 2 and 3: fixed.** `covariate_case()` is a `Logistic()` hazard that reads `L_k`, a
+`DummyRegressor` continuation and the correct mechanism. `MISSED` is back to 1e-3. The κ-tail
+detection runs on `horizons=[t_max]`. The new test
+`test_a_misspecified_hazard_reading_the_covariate_is_exact` is the unmutated exact witness with a
+first-order covariate term.
+
+**Finding 4: fixed.** `_bound_stamps` keeps sub-node 0 only. `clipped_shares` returns sub-nodes
+counted from one, so its `sub == 1` filter is right, and `argwhere` counts from zero, so its
+`sub == 0` filter is right. Both map to node `k`. `warn_bound_excludes` warns once per fit, and a
+test pins the warning, the record fields and the summary line.
+
+**Finding 5: fixed.** The suite now has the continuous-dose `Shift` witness, the pooled
+iterated-mean `L1`-alone case, and a smoke test of clusters, `iterate="best"` and the bootstrap.
+
+**Finding 6: fixed.** The nuisance report has one `continuation` omission per regimen, node
+`1..t_max-1` and cause, which matches the nodes that have a continuation.
+
+**Finding 7: fixed.** `_UNTARGETED` is a `ContextVar`. The `untargeted()` context gives records with
+`algorithm="untargeted"` and a summary line that says so. After the block, a fit is targeted again
+(`one_step`, miss 1.2e-10). The fold passes' discarded records also carry "untargeted", which is
+harmless.
+
+**Nits: fixed.** These are the `RuntimeError` in place of the assert, the condition text, the
+constant-node comment, and the `initial_levels` docstring.
+
+Remaining (non-blocking):
+- The H32 message says "after node 1", which is exact only for nodes past `k + 2`. It reads
+  correctly in context.
+- The pre-existing iterated-mean policy-block drop under a window (finding 1, note) still deserves a
+  roadmap line. It is outside (b1).
