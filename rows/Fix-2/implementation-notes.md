@@ -1,4 +1,4 @@
-# Fix-2 implementation notes (plan rev 3.1, cf4f477)
+# Fix-2 implementation notes (plan rev 3.3, deef262; earlier notes written against rev 3.1, cf4f477)
 
 Branch `claude/project-thread-obrtl5` of cleverly-tmle, from origin/main 1702164b (b80a8749 to 2ae81881).
 
@@ -44,6 +44,19 @@ Branch `claude/project-thread-obrtl5` of cleverly-tmle, from origin/main 1702164
     clause `S7r` mirroring `S7s`; the shared `FAMILY_RULES` entry is unchanged.
 16. **Docs build:** `nox -s docs` would build a fresh venv; ran the same `sphinx-build -W
     --keep-going` in the project venv after installing the `docs` extra with uv.
+17. **A band shortfall binds the default band only (registration).** The plan licenses
+    `("mammen", "logit", "t")` on rows whose default band is red (`G08.in_sample`, `T30`,
+    `T13`), but a row-level `("<row>", "band")` entry in `SHORTFALLS` bound every band option,
+    and `test_support_dispositions.py` requires that shortfall. `band_support` in
+    `src/cleverly/_support.py` therefore drops the row's band shortfalls when the requested
+    triple is not `DEFAULT_BAND_OPTION` and the row lists it in `band_options`; the triple has
+    cells of its own (`T_BAND_CELLS`). An unlisted triple, and a listed `t` band of a clustered,
+    weighted or repeated shape, still read `experimental`. The rule is sound only while every
+    band shortfall is a default-band reading:
+    `tests/unit/test_band_cell_mapping.py::TestBandShortfallsReadTheDefaultBand` requires each
+    one to say "default band" and its row to name a default-band cell in `UNMAPPED_BAND_CELLS`
+    that carries it, with mutation controls; `tests/unit/test_band_reference.py` holds the
+    rule's own witness and mutation control. The plan did not anticipate this source change.
 
 ## Findings
 
