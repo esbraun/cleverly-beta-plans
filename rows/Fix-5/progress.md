@@ -290,3 +290,12 @@ One dated entry per step, newest last.
   power of the option floor controls at 0.60 is 0.998 or more. (2) `pricing_*_tau2` R = 3,600 as S1
   computes it, accepted. Commit `38eab09`, pushed; design test 33 passed, ruff and mypy
   clean. Products and the brief are unchanged (the factor gates no positive row and costs no fit).
+
+## 2026-11-13 17:00Z: A/B replay of the default path (parent thread)
+
+Per study, `replay --studies <slug> --replicates 20 --jobs 4`, threads 1; side A worktree at main 1702164,
+side B at 9f96c6b (later commits change tests only). `compare A_all B_all --rtol 0`: 131 of 132
+studies equal bit for bit, 0 errors. `adaptive-tmle-selective` differs on 40 entries, but it is
+nondeterministic on the base: two side-A runs differ on all 40 rows (median |d estimate| 2.0e-5,
+max 0.0072; A vs B median 2.9e-5). Not moved by Fix-5; reported to the coordinator as a defect
+outside the row (TRACKER rule).
