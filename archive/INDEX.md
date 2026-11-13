@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-11-13 | Fix-4 | X54 parts (d), (f), (g), owner `F28` | #632 | 979f23b |
 | 2026-11-12 | X97 | paired risk comparison of two external CATE scores, `assess_score(compare=)` (from the causaltune review) | #627 | 0cf9781 |
 | 2026-11-11 | Fix-1 | Codex leftovers: CDR-008 support record on transformed repeated contrasts; Q2 wording | #611 | 329f5d8 |
 | 2026-11-11 | X4-finite-sample | SDR `both_correct__n_2000` cell of `longitudinal-sdr` (fix with the SDR correction; n = 2,000 row stays red under `X39-below-tail-size`) | #617 | 329f5d8 |
