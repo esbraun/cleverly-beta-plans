@@ -15,3 +15,9 @@ One dated entry per step, newest last.
 - 2026-11-13: design-review fixes committed (cleverly-tmle `9ace1a3c`; 96 targeted tests pass;
   smoke of the displacement table and one ladder rung). Runner briefs `runner-brief-A.md` and
   `runner-brief-B.md` written at that commit; runners requested from the coordinator.
+- 2026-11-13: runs done (multi-arm 81627119, n1500 67dadd41, stratified 888f42e9). RM18 and X8
+  acceptances met; both owners move to LIMIT_OWNERS as standing records of the pooled option.
+  Stratified `ey[1][V=2]` red (coverage 0.907, SE ratio 0.882): defect suspect held by
+  `X8-drtmle-small-stratum` (Fix-3) through an owned named exception (Eric, 2026-11-13). Support
+  rows D12 (supported) and D13 (points supported, intervals experimental). Merged as
+  cleverly-tmle #643 (main 210fb8a6).
