@@ -1,9 +1,22 @@
 # X70 plan: hazard targeting beyond a held baseline treatment
 
-Rev 2.6, 2026-11-13. Code cited at cleverly-tmle `main` 9246a334. Planner: thread "Add hazard
+Rev 3.0, 2026-11-13. Code cited at cleverly-tmle `main` 9246a334. Planner: thread "Add hazard
 targeting beyond held baseline". Roadmap: `docs/roadmap.md` section "X70. Hazard targeting beyond
 a held baseline treatment" (lines 811-830); refusals H1, H2, H5, H7, H11 in
 `docs/technical-reference/scope-and-refusals.md` lines 591-620.
+
+## Rev 3.0 (the source reading, for parts (a) and (b))
+
+Recorded 2026-11-13 after the first-hand reading in `sources.md` (plans PR #588). Section 2.5 is
+still provisional; rev 3.1 writes it in full and opens its review.
+
+| finding | consequence |
+| --- | --- |
+| Stitelman et al. (2012) derive and simulate one binary baseline treatment only; the multi-node generalization sits in a technical report that was not read (`sources.md` §1(b)) | Stitelman is not the published source for part (a). Section 2.4's derivation stands on the factorization and the chain rule, and its published source becomes Rytgaard et al. (2022) |
+| Rytgaard et al. (2022) treat a decision at every treatment time with dynamic regimes; the canonical gradient (Theorem 1, display (19)) is $Z_0 - \Psi + \sum_x \int h^G_t h^x_t (dN^x - d\Lambda^x)$ plus the $L$ term, with $h^G_t = \prod_{s<t} dG^*_s/dG_s$; $g$ is never fluctuated (§5.2) | on a discrete grid with no $L_k$ and a treatment at every node, only the death intensities carry a term, and $h^G_k h^d_k$ is section 2.4's inner sum (weight $q_r/\overline{gc}$ times $\kappa$). Part (a)'s EIF is the discrete-time special case. Its remainder (display (13), Remark 1) is the double-robust product section 2.4 states, and Theorem 2 gives asymptotic linearity under $R_2 = o_P(n^{-1/2})$ and a Donsker condition. Rytgaard iterates targeting until $\lvert P_n D^* \rvert \le s_n$ (§7.3), as the shipped one-step walk does |
+| the roadmap's (a) wording, "a fluctuation of the treatment mechanism at each decision node", contradicts both sources: neither fluctuates $g$ | PR (a) rewrites that roadmap row: the hazards are fluctuated with the clever weight of the regimen along each path; the treatment and censoring factors enter the weight only |
+| Rytgaard's regimes are deterministic or known densities; an MTP or a density-ratio weight is not treated (`sources.md` §2, "Treatment at several times") | H15 (an MTP after the first node) stays refused, with no source to lift it |
+| (b): Stitelman fluctuates every discretized binary level of $L$ in one backward pass under a Markov restriction, with no theorem and coverage 0.898 in its high-informative-censoring case; Rytgaard avoids the covariate density, targeting $Z_{t,L(t)} = E[Z_t \mid \text{past without } L(t)]$ by a logistic submodel with the clever weight, beside the intensities, with Theorem 2 | rev 3.1 builds (b) on Rytgaard's form: per node, a logistic fluctuation of the regression of the next iterated outcome on the past with $L_k$ integrated out, beside the hazard fluctuation, iterated to $\lvert P_n D^* \rvert \le s_n$. That needs no model of $p(L_k \mid \text{past})$, so a continuous $L_k$ is not refused for want of a density. Stitelman's factor-by-factor form stays as the comparison in rev 3.1 |
 
 ## Rev 2.6 (study of part (c), `hazard-mtp`)
 
@@ -173,8 +186,8 @@ this plan uses those locators and says so. The two pending sources are not cited
 | Rosenblum & van der Laan (2010), *IJB* 6(2), DOI 10.2202/1557-4679.1238 (`references.md` 1863-1872) | (14) p. 10; (17) p. 11; pp. 12-13 | the MSM parameter as the maximiser of a weighted expected log-likelihood (a projection); its EIF; the clever covariate h·phi/g and the TMLE of the MSM coefficient |
 | Díaz Muñoz & van der Laan (2012), *Biometrics* 68(2), PMC4117410 (`references.md` 49-56) | Section 3, Result 1, (5); Section 4.3 | the EIF of the shifted mean at one decision; the TMLE variance is consistent only when the mechanism and outcome fits both are |
 | Díaz, Williams, Hoffman & Schenck (2023), *JASA* 118(542) (`references.md` 713-720) | Definition 1; Theorem 1; (3); Section 5.4 | the modified treatment policy, its identification (Theorem 1), the policy density of a piecewise map, the classifier density ratio. Not cited for the EIF |
-| Stitelman, De Gruttola & van der Laan (2012), *IJB* 8(1), DOI 10.1515/1557-4679.1334 | **pending** (local research thread) | (a) confirmation; (b) design |
-| Rytgaard, Gerds & van der Laan (2022), *Ann Statist* 50(5), DOI 10.1214/21-AOS2114 | **pending** | (b) design |
+| Stitelman, De Gruttola & van der Laan (2012), *IJB* 8(1), DOI 10.1515/1557-4679.1334 | read first-hand (`sources.md` §1): display (1), Appendix A displays (6)-(9), §3.1-3.3 | one binary baseline treatment only; every discretized level factor of $L$ fluctuated once, backward; the weight moved into the loss (§3.3); no theorem |
+| Rytgaard, Gerds & van der Laan (2022), *Ann Statist* 50(5), DOI 10.1214/21-AOS2114 | read first-hand (`sources.md` §2): Theorem 1, displays (12)-(13), (15)-(20), Theorem 2, §7.3; arXiv v1 App. C.2 | (a): treatment decisions at every node, clever weight $\prod dG^*/dG$ times the death clever covariate, double-robust remainder; (b): targets the iterated expectations $Z$, not the covariate density |
 
 Every new EIF below is built from these by standard steps (the chain rule, an indicator reduction,
 a fixed-dimension stack, the delta method), so no part needs a new limit theorem
