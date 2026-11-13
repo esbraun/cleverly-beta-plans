@@ -1,0 +1,12 @@
+        expected = default if wins == "default" else norm.ppf(0.975) * np.sqrt(policy)
+>       assert upper - center == pytest.approx(expected, rel=1e-12)
+E       assert 1.8593850969136845 == 1.959963984540054 ± 2.0e-12
+E         
+E         comparison failed
+E         Obtained: 1.8593850969136845
+E         Expected: 1.959963984540054 ± 2.0e-12
+
+tests/unit/test_policy_variance.py:407: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_policy_variance.py::test_the_half_width_is_the_larger_of_the_default_and_z_times_the_policy_error[1.0-1.1-5-default]
+FAILED tests/unit/test_policy_variance.py::test_the_half_width_is_the_larger_of_the_default_and_z_times_the_policy_error[1.0-0.9-None-default]
