@@ -152,3 +152,65 @@ fixed, since that fix will touch `src/`.
 - **Docs.** Rytgaard locators (Thm 1, display (19), display (13), Remark 1, Thm 2, §5.2) match
   `sources.md`. The roadmap (a) row is rewritten as Rev 3.0 requires, and the estimates are
   labelled `experimental`, which is tested. Exceptions: findings 1 to 3.
+
+## Re-review (3267be8..972b2aa)
+
+**Verdict: merge-ready after study.** Findings 1 to 5 are resolved. The three new points below are
+minor and need not block the merge.
+
+### What was verified
+
+- **Finding 1 (declared mechanisms).** `refuse_multinode_design` (`hazard.py`, H26) reads
+  `data.known_mechanisms` after preparation, so every declaration form meets the same check. It
+  runs inside `refuse_hazard_design` before `path_slots` and before any learner. I probed each
+  form with learners that raise if fitted
+  (`/tmp/claude-0/-home-user/b976697b-405d-51bb-8295-65273d3dc964/scratchpad/rev/forms.py`). Each
+  of the following raised H26 and no learner was reached:
+  - an `(n, T)` array, including one whose later columns are all NaN;
+  - an `(n, T, K)` array;
+  - a level-to-column mapping at `A2`, and a level-to-array mapping at `A3`;
+  - a censoring column at `C3`, and an `(n, T)` retention array;
+  - a container declared through `with_known_mechanisms`.
+
+  No path still reads a declared factor at the observed history. Declared node-1 treatment is the
+  only declared factor that survives the refusal, and it depends on $W$ alone, so
+  `declared[rows, u_1]` is correct at every slot. The tilt branch of `_enumerate_paths` reads only
+  `policy_at(1)`. `_observed_cumulative` is a diagnostic. The node-1 case is exact with the later
+  nodes and censoring estimated:
+  - 9e-12 for always and "stay";
+  - 1.8e-11 for both competing causes over always, never, rule and policy (my probes);
+  - within 1e-8 on both algorithms over `SETS[0]` (the new test).
+
+  The new mutation (later slot factors overwritten by `treatment_observed[rows, slot arm]`)
+  patches the real `fit_mechanism` seam and misses by more than 1e-3. The doc row "mechanism"
+  is now accurate.
+- **Finding 2 (H17 on static fits).** The cap is skipped at nodes where the regimen has a fixed
+  column. The static-only test reaches the learners with the bytes constant inflated, and its
+  control (a policy at one node) is refused with "at 1 node". The message's singular and plural
+  forms are handled.
+- **Finding 3.** The message and docs say GiB and "traced peak", and `PATH_PEAK_LIMIT` is 2 GiB.
+- **Finding 4.** Least squares over the eight `PEAKS` rows reproduces $a = 145$, $b = 132$ (and
+  $c \approx 0.7$ with a design column). The prediction-to-peak ratios are 1.13, 1.19, 1.16, 1.42,
+  1.17, 1.13, 1.16 and 1.20, all inside the test's [1.05, 2] band.
+- **Finding 5.** `x70a-gate-head2/meta.json` records head `972b2aa` with an empty
+  `diff_sha256`, so the head side ran on a clean tree. All 11 studies are equal (458 rows).
+- `test_hazard_multinode.py`, `test_hazard_refusals.py` and `test_longitudinal_mixed_node.py`:
+  167 passed.
+
+### New minor points
+
+R1. **Minor: the stated margin is wrong.** The `PATH_SLOT_BYTES` comment and the cap row of
+`longitudinal-tmle.md` say the prediction sits "10 to 17 per cent above every measured peak".
+The ratios are 13% to 42%: 1.19 and 1.20 at two fixtures, and 1.42 at the 44-column fixture,
+where the design floor adds. Write "13 to 42 per cent", or "at least 13 per cent".
+
+R2. **Minor: the cap depends on regimen order.** The check runs at a policy regimen's draw nodes
+with `total = len(paths) + len(current)`. Static regimens listed after the policy are not counted
+yet, and static regimens listed before it are. The same fit can therefore pass or meet H17
+depending on dict order. Check once, after enumeration, whenever any regimen draws.
+
+R3. **Minor: H26 does not say how to declare only node 1.** The message says "Only the treatment
+probabilities of the first node ... can be declared", and the survival guide says "pass them for
+the first time point only". But the `(n, T)` and `(n, T, K)` array forms cannot express that: an
+array with NaN later columns is still refused. Only the mapping form `{first column: {level:
+array or column}}` works. Name that form in the alternative and in the guide sentence.
