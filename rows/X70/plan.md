@@ -1,6 +1,6 @@
 # X70 plan: hazard targeting beyond a held baseline treatment
 
-Rev 3.0, 2026-11-13. Code cited at cleverly-tmle `main` 9246a334. Planner: thread "Add hazard
+Rev 3.0 (study note rev 2.7 below), 2026-11-13. Code cited at cleverly-tmle `main` 9246a334. Planner: thread "Add hazard
 targeting beyond held baseline". Roadmap: `docs/roadmap.md` section "X70. Hazard targeting beyond
 a held baseline treatment" (lines 811-830); refusals H1, H2, H5, H7, H11 in
 `docs/technical-reference/scope-and-refusals.md` lines 591-620.
@@ -17,6 +17,23 @@ still provisional; rev 3.1 writes it in full and opens its review.
 | the roadmap's (a) wording, "a fluctuation of the treatment mechanism at each decision node", contradicts both sources: neither fluctuates $g$ | PR (a) rewrites that roadmap row: the hazards are fluctuated with the clever weight of the regimen along each path; the treatment and censoring factors enter the weight only |
 | Rytgaard's regimes are deterministic or known densities; an MTP or a density-ratio weight is not treated (`sources.md` §2, "Treatment at several times") | H15 (an MTP after the first node) stays refused, with no source to lift it |
 | (b): Stitelman fluctuates every discretized binary level of $L$ in one backward pass under a Markov restriction, with no theorem and coverage 0.898 in its high-informative-censoring case; Rytgaard avoids the covariate density, targeting $Z_{t,L(t)} = E[Z_t \mid \text{past without } L(t)]$ by a logistic submodel with the clever weight, beside the intensities, with Theorem 2 | rev 3.1 builds (b) on Rytgaard's form: per node, a logistic fluctuation of the regression of the next iterated outcome on the past with $L_k$ integrated out, beside the hazard fluctuation, iterated to $\lvert P_n D^* \rvert \le s_n$. That needs no model of $p(L_k \mid \text{past})$, so a continuous $L_k$ is not refused for want of a density. Stitelman's factor-by-factor form stays as the comparison in rev 3.1 |
+
+## Rev 2.7 (wrong-learner sizing of part (c), `hazard-mtp`)
+
+Recorded 2026-11-13 after the 200-draw pilot, before any declared cell ran. Design re-review 2
+in `design-review-c.md` agreed to it with four conditions, all taken here.
+
+| finding | consequence |
+| --- | --- |
+| The 200-draw wrong-learner pilot reads targeted bias/SD 0.104 on `levels` and 0.099 on `gaussian_density` (the classifier routes -0.005 and -0.021, `vector` 0.022). Read at bias + 1/sqrt(200), neither arm passes at 1,200 replicates (pass 0.51 and 0.58 against 0.99) | the wrong-learner pilot goes to 800 draws per fit (`WRONG_LEARNER_DRAWS`), cleverly-tmle `claude/x70-part-c` 5e8e33f. The margin (0.25 SD), the 0.99 pass and the +1 SE stay |
+| On the `fits_differ_mechanism_correct` draws, the same levels wrong-learner fit on its own seeds, the t = 5 contrast reads bias/SD -0.027 for the hazard fit and -0.026 for the iterated-mean fit; the exact-sample limit equals the truth to 1e-7. Pooled, levels reads about 0.04 ± 0.05 | the levels reading pools those 200 draws with the 800 (1,000 in all). Undeclared scratch runs, including an oracle-mechanism run, are not pooled. The bias is read as a finite-sample effect of the wrong outcome regression, shared by both fits |
+| The density route's 0.099 has no exact-sample or iterated-mean check, and a binning bias falls only like $n^{-1/6}$ | a new pilot label, `wrong_learner_gaussian_density_n8000`, runs 400 draws at n = 8,000. Rule fixed before reading: the route is a defect suspect, and the declaration stops, when its bias/SD at n = 8,000 is at least the n = 2,000 reading and more than 2 SE from zero |
+| Sizing rule, fixed before the 800-draw reading | each wrong-learner positive arm (the route `mechanism_correct` arms and `levels_contrast__targeted`) takes max(1,200, the smallest multiple of 400 passing at 0.99 at the pilot's \|bias/SD\| + 1 SE), with no cap; a need above 4,000 stops the declaration for a diagnosis. `test_the_wrong_learner_arms_are_sized_by_the_pilot_rule` enforces it |
+| A rerun of a label replaces its rows | draws 0 to 199 are refit on the same seeds and reproduce to within 1e-9 (checked on two draws) |
+
+The calibration and primary counts are set from the committed calibration pilot as the design
+test asks: `CALIBRATION_REPLICATES = 4_400`, `PRIMARY_REPLICATES = 2_400`. Cost of the pilot
+extension: about 3 CPU-hours.
 
 ## Rev 2.6 (study of part (c), `hazard-mtp`)
 

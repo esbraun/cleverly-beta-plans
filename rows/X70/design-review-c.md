@@ -294,3 +294,59 @@ family is redesigned. The `ic_gap` label is committed.
 
 The two new minors (the warning filter and the seed-test assertion) can land with the
 declaration.
+
+## Re-review 2 (HEAD ac2032c): wrong-learner positive-arm sizing
+
+**Verdict: sound, with four conditions.** Extending the pilot is legitimate sizing before the
+declaration. It does not buy replications after a verdict, because no declared cell has run and
+the margin stays at 0.25 SD. Moving `CALIBRATION_REPLICATES` to 4,400 and `PRIMARY_REPLICATES` to
+2,400 from the pilot is what the design test asks for.
+
+**What the committed rows say.**
+- Bias/SD is read on the gated estimand, the contrast at t = 5. It is not read on the t = 1 risk,
+  where the hazard fit and the iterated-mean fit are almost the same estimator.
+- The two fits share the bias at t = 5 as well. On the `fits_differ_mechanism_correct` draws the
+  hazard fit reads -0.027 and the iterated-mean fit -0.026 (correlation 0.9999, SD ratio 0.999).
+  So the shared-bias argument holds on the gated cell and not only at t = 1.
+- Those 200 draws use the same configuration as `wrong_learner_levels`: the `levels` hazard fit,
+  `mechanism_correct`, n = 2,000. They read **-0.027**, against **+0.104** on the wrong-learner
+  stream. Each reading has an SE of about 0.07, and the two lie 1.9 SE apart on opposite sides of
+  zero.
+- The pooled levels reading is about 0.04 ± 0.05. That fits a small finite-sample bias, and the
+  exact sample already shows that the limit is the truth at 1e-7
+  (`test_every_positive_limit_is_the_truth`). The failure is mostly Monte Carlo noise in a
+  200-draw pilot that is read at bias + 1/√200.
+
+**Conditions (record them in rev 2.7 before running the extension):**
+1. **Pre-commit the rule.**
+   - The 800-draw reading is final: no further extension and no change of reading after it is
+     seen.
+   - Each arm's replicate count is `max(1,200, smallest multiple of 400 that passes at
+     |bias| + 1 SE)`, with no cap.
+   - The 1,200 floor keeps the arms that read near zero (the classifier routes, `vector`) at
+     their declared size.
+   - If any arm needs more than 4,000, stop and diagnose that arm before declaring.
+2. **Pool the levels reading with the `fits_differ_mechanism_correct` draws.** They are the same
+   hazard fit on a recorded pilot stream. Declare the pooling before reading the extension, which
+   gives 1,000 levels draws. Leave out the coordinator's fresh-seed scratch runs, including the
+   oracle-mechanism run: they are diagnostics, not pilot streams.
+3. **Add an n-scaling check for `gaussian_density`.** The truncated density route has no
+   exact-sample witness and no iterated-mean comparison. Its 0.099 could be the binning term,
+   whose bias/SD falls only like $n^{-1/6}$ under `oracle_bins`.
+   - Before the declaration, run a pilot label `wrong_learner_gaussian_density_8000`: 200 draws
+     at n = 8,000, about 0.5 core-hours.
+   - Read bias/SD against the n = 2,000 value. If it does not fall, that is a defect suspect for
+     the route cell, not a sizing question.
+   - Write the result into the red-cell reading of the `gaussian_density` `mechanism_correct`
+     cell.
+4. **Fix the resume claim.** `run()` replaces a label's rows, so `--labels wrong_learner_*` at 800
+   draws refits the first 200. The seeds depend only on (label, r), so those rows come out the
+   same. State that, or check that the first 200 rows match the committed ones bit for bit. The
+   cost is about 0.5 core-hours either way.
+
+**Wording for (c).** Say the bias is "shared by the iterated-mean fit on the same draws at the
+gated contrast (t = 5)", and cite the pooled reading with its SE. Do not cite the t = 1 figure.
+
+Larger n for these arms is not needed. The bias is about 0.05 SD and well inside the 0.25
+margin, and a bigger n changes the law the cells read. A one-sided reading at the 0.99 pass
+probability without the +1 SE would be looser than the declared rule, so keep the +1 SE.
