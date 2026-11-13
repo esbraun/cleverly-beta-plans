@@ -150,3 +150,45 @@ One dated entry per step, newest last.
   - m1: plan 5.8 reading kept (red witness = shortfall). Only the three calibration cells (and cleverly truth rows) go through `gating_findings`; a new design test requires each red witness to appear in a `G31.isotonic` shortfall sentence naming its family and share (3 places), with a synthetic control. Part C: plan 5.5 had no witness sentence; its design test (run, all green) reads a red stop-share witness as a defect suspect, so 5.5 text now says that. No gating code changed.
   - m2: README limit names the never regimen; gs2 clause says the unprojected interval under-covers there (SE ratio about 0.94). n1: identity is followers - residual + others at 1e-12, residual bound 1e-8 separately; with the residual term the decomposition holds for any covariate, so the indicator mutation now fails the residual bound (0.018). n2: both "never binds" conditions in longitudinal-tmle.md, point-survival-curve.md and the property docstring. n3: fast-tier refits of tolerance draws 1, 0, 9 (0, 0.095, 0.107 SE) assert the binding and material indicators; deviation recorded in README. n4: `reported_levels/stalled_fits` and `reported_large_move/stalled_fits` (via `law.fit_counted`), total in a `stalled_fits` column. n5: `binds()`/`moves_materially()` replace the float-equality switch; `SHARE_CELLS`/`SHARE_COLUMNS` and a design test keep placeholder columns off the evidence page.
   - Validation after rebase: ruff format/check tree and mypy (231) clean; design + witness + study_provenance 196 passed; test_method_evidence -k "isotonic or option or TestDeclaredRules or synthetic or differential" 426 passed, 81 skipped; property_differential -k isotonic_binding 71 passed; prose no finding, ledger unchanged. sphinx not rerun (text-only doc edits). Runner brief: rows/Fix-8/runner-brief-G.md.
+- 2026-11-13: Registration review (`review-registration.md`) fixed and pushed to `claude/project-thread-vd8dst` @ c9c8037 (rebased onto the isotonic results 0414c83). S1: the two option-stopping-ltmle ledger rows record the sha256 at 51c8758 in the ep-assessment form (the `result-neutral:` prefix stays, because `test_study_provenance.declared_gaps` requires it). S2: the same-draw comment now says that the L4 necessity pair shares draws for convenience, not need. The exception set is unchanged. S3: dead `conditions` pop deleted. The LE finite-sample note is on option-ratio-trim.md and longitudinal-tmle.md, citing le-diagnosis.md's numbers as an unregistered larger-n diagnosis. C12.greedy names patience 1 (LC1) and 2 (LC3). Two long doc lines rewrapped.
+  - Validation: ruff/mypy clean; study_provenance + option_* + support_rows + rule_widened 1213 passed; test_method_evidence -k option/share/reuse 549 passed, 81 skipped (rerun after rebase with isotonic, same); doc links/prose 4476 passed; tests.prose no new finding, ledger unchanged; sphinx-build -W clean.
+  - Follow-ups (not done; each needs an owner OK or a regeneration):
+    - Registry-wide seed-uniqueness test with an allowlist for the D/E SEED pair (review N1). This is a shared-test change and needs the owner's OK.
+    - Next regeneration of option-stopping-ltmle: give `residual_necessity` (and `necessity_reference`) its own `stream_seed` label, shrink its SAME_DRAW_FAMILIES exception to {interval_calibration, residual_witness}, and add `canonical_point_survival.py` and `point_survival_properties.py` to its `StudyRecord.modules` so the two ledger rows leave.
+    - Next regeneration of option-ratio-trim: fresh SEED/RESAMPLING_SEED, separate from option-treatment-adjustment.
+    - Optional: method-benchmarking.md:473 could say that the hash route also covers a newly found omission of an unchanged module.
+
+## 2026-11-13: Part G registered (isotonic-binding), X76 closed
+
+Pushed `42f7397` on `claude/project-thread-vd8dst` (base `c9c8037`; run commit `0414c83` at code
+`617ac8f`). Every gated cell green: `projected_t1` coverage 0.9419 (0.9312-0.9515), SE ratio
+0.9818, both controls fail; `binding_witness` 0.3539 (lower 0.3334); `material_move` 0.1933
+(lower 0.1767); disagree 0.0064, coverage difference +0.0008 (-0.0027 to +0.0040), max move
+0.5638 SE; gs2 reported: projected 0.9347 / SE ratio 0.9426, unprojected 0.9381 / 0.9498, max
+move 0.9944, difference -0.0033 (-0.0081 to +0.0021); stalled fits 3 and 2. No red witness, so
+no shortfall on `G31.isotonic`.
+
+- `G31.isotonic`: evidence `[point-survival-curve, isotonic-binding]`, cells `isotonic_t2` +
+  the three gated cells, limit `ISOTONIC_BINDING_LIMIT` (plan 3.8 text with rev 2.2.1/2.2.2
+  wording: never regimen named, "changed coverage by at most", gs2 clause with the unprojected
+  interval's under-coverage). Support case `_x76_isotonic_cases` (LG2 draw, seed 0).
+- Page `method-evidence/isotonic-binding.md` (anchor = slugified title); share rows render only
+  the share (document `_isotonic_measured`; family name `binding_witness` collides with X33's,
+  so it dispatches on the absence of `exceeds_share`; claims reads `WITNESS_SHARE` only where
+  declared). Grid, method-evidence index, technical index, evidence.md, point-survival-curve
+  paragraph + limitation row, longitudinal-tmle claim table, architecture-invariants
+  Reconsider line, user-guide/survival.md.
+- `declared_cells` now pass `DeclaredLaw` objects (per-cell truths, "share" estimand = 0);
+  `material_move` classified beside `binding_witness`, `reported_levels`/`reported_large_move`
+  diagnostic; SAME_DRAW_FAMILIES exception for the one-stream LG2 design. Removed from
+  UNCOMMITTED_MODULES / SYNTHETIC_MODULES; design test flipped to registered.
+- Clause bindings re-searched (6/6 bound) and moved under the slug, in sorted position.
+- Roadmap: X76 removed (section, fixes-table order 7, tier-table row) and added to
+  `roadmap-delivered.md` linking `c9c8037`.
+- Checks: ruff format/check clean, mypy clean; isotonic design+witness, study_provenance,
+  support_rows, test_option_* (1195 passed); test_method_evidence -k "option or isotonic or
+  share_their_samples or reuse_a_law" 646 passed; property_differential -k isotonic 71 passed;
+  documentation links/prose, red-cell ledger pass; sphinx -W clean; prose ledger 22 findings,
+  0 undecided. Pre-existing failure (also at c9c8037, unrelated):
+  `test_the_limitations_cell_counts_what_the_page_declares[canonical-ctmle-selector]` (grid row
+  says 10 limits, page declares 11).
