@@ -11,16 +11,26 @@ the cited source, not on the probe alone.
 
 | id | reviewer severity | verdict | triage severity | fix group | fixed by |
 | --- | --- | --- | --- | --- | --- |
-| CDR-001 | S1 | confirmed, and wider than reported (the tilted point estimate is an untargeted plug-in too) | S1 | A | open |
-| CDR-002 | S2 | confirmed | S3 | C | open |
-| CDR-003 | S2 | confirmed | S2 | D | open |
-| CDR-004 | S2 | confirmed | S3 | C | open |
-| CDR-005 | S2 | confirmed | S2 | B | open |
-| CDR-006 | S3 | confirmed | S3 | C | open |
-| CDR-007 | S3 | confirmed | S3 | C | open |
-| Q1 | question | not a defect; the docstring is false and the independence should be tested | S4 | C | open |
+| CDR-001 | S1 | confirmed, and wider than reported (the tilted point estimate is an untargeted plug-in too) | S1 | A | A1 cleverly-tmle #603 (merged 2026-11-10: off-MAR intervals withheld, false claim removed); A2 cleverly-tmle #610 (merged 2026-11-11: targeted tilt TMLE with its own influence curve, intervals licensed by the registered study missingness-tilt-inference; other configurations read descriptive) |
+| CDR-002 | S2 | confirmed | S3 | C | cleverly-tmle #605 |
+| CDR-003 | S2 | confirmed | S2 | D | cleverly-tmle #602 (merged 2026-11-10) |
+| CDR-004 | S2 | confirmed | S3 | C | cleverly-tmle #605 |
+| CDR-005 | S2 | confirmed | S2 | B | cleverly-tmle #607 |
+| CDR-006 | S3 | confirmed | S3 | C | cleverly-tmle #605 |
+| CDR-007 | S3 | confirmed | S3 | C | cleverly-tmle #605 |
+| Q1 | question | not a defect; the docstring is false and the independence should be tested | S4 | C | cleverly-tmle #605 |
+| CDR-008 | S4 | confirmed by reading `transform_estimate` on main 3fa0ff10: its `make_estimate` call omits `support=`, so the transformed estimate reads unclassified (added 2026-11-11; it came with the recheck and missed this table) | S4 | Fix-1 (PRIORITIES.md) | cleverly-tmle #611 (merged 2026-11-11) |
+| Q2 | question | a wording fault, not a defect: `how-to-read.md` states the replication monotonicity without its fixed-summary condition (added 2026-11-11) | S4 | Fix-1 (PRIORITIES.md) | cleverly-tmle #611 (merged 2026-11-11) |
 
 No finding was rejected.
+
+Every fix in this table shipped in cleverly 0.2.3 (tag `v0.2.3`, release commit dbe07b1c, 2026-11-11).
+
+#611 also fixed a defect its implementation review found next to CDR-008: a repeated fit whose
+draws differ in a parameter status (a constant node or a failed OAT arm stack in one draw) kept
+each draw's own support record when the status was restamped, so under a row whose point and
+Wald records differ the median refused the fit. Both precedent rules in
+`cleverly.inference.influence` now restamp the record with the status.
 
 ## Release 0.2.2
 
@@ -78,6 +88,14 @@ single-cause full cell is unaffected (one cause takes the whole event whatever i
 is why `tests/unit/test_hazard_full_cells.py` passes. Whether any registered competing-risk study
 draw contains a multi-cause full cell is not yet known; the fix group measures it.
 
+Fixed by cleverly-tmle #602 (merged 2026-11-10). Full cells and units with no event mass left
+take the largest cause at the upper clip (`softmax_logits`); the `_newton` fallback reads full
+cells over the causes; the upper clip shifts all of a unit's cause logits by one constant
+(`clip_logits`, agreed with the planning thread as an addition to plan step D1). One cause is
+unchanged bit for bit. A sampled shadow comparison of every hazard-model registered study (old
+and new state on every `from_hazards`, `moved` and `_newton` call) found no changed hazard, so no
+study was regenerated; the counts are in the PR body.
+
 ### CDR-004: `DoseResponseResult.estimate` matches by default `np.isclose`
 
 Confirmed. Default `rtol=1e-5` lets any two doses or bandwidths within a relative 1e-5 match, and
@@ -92,6 +110,18 @@ law has a converged stationary point whose loss (0.05336) exceeds that of an exp
 (0.04414). The module and `msm-projections.md` define the target as the global argmin, so the
 reported coefficient is not the declared estimand. Identity links are unaffected. The remedy
 changes how a linked projection is defined, so it went to Eric as a decision (see the plan).
+
+Fixed by cleverly-tmle #607 (merged 2026-11-11), on Eric's choice of the quasi-likelihood
+projection. A linked projection now minimises the link's cumulant loss
+$\sum_a h\{B(\eta) - \bar Q_a\eta\}$, which is strictly convex on a full-rank design
+(Rosenblum and van der Laan 2010, eq. 14; Petersen et al. 2014, eq. 5; read first-hand in
+`cdr-005-sources.md`). The clever covariate is $h\varphi/g$ under every link, so the
+fluctuation and projection alternation is gone, and separation reports non-convergence.
+`tests/unit/test_msm_quasi_likelihood.py` pins the reviewer's law. Three studies were
+regenerated. The cross-fitted longitudinal MSM study passes 41/41 and SDR passes 57/59; its two
+reds are unchanged and already owned. The stratified incremental MSM study passes 130/131:
+`logit_v1_a` turned green with no gate changed, and `logit_v2_a` stays red under
+`X8-logit-small-stratum`.
 
 ### CDR-006: missingness curve joins points in input order
 

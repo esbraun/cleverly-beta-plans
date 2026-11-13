@@ -1,3 +1,0 @@
-pi range: [0.076 0.924]
-n=4000 1/pi-weighted bias/SE=[ 0.01 -0.07  0.06] unit-weight bias/SE=[ 4.14 -1.63  0.16] T-learner bias/SE=[-0.34  5.69 -0.07]
-  unit-weight worst |bias|/SE=4.14: coverage of that term=0.015

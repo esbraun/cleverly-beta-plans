@@ -1,0 +1,12 @@
+law               estimand                   R  f(1.96)/phi    P(z<|T|<z+.3) / normal
+fresh_student     ey[1][V=2]              2000         1.04                      0.97
+fresh_student     ate[V=2]                2000         1.01                      1.28
+fresh_lognormal06 ey[1][V=2]              2000         1.13                      0.99
+fresh_lognormal06 ate[V=2]                2000         1.18                      0.96
+fresh_lognormal   ey[1][V=2]              3000         1.05                      1.18
+fresh_lognormal   ate[V=2]                3000         1.05                      1.07
+idmsm             msm[a][V=2]             2000         1.01                      1.09
+idmsm             msm[W][V=2]             2000         0.96                      0.90
+strat_in          ey[0][V=2]              3000         1.00                      0.89
+strat_in          ate[V=2]                3000         1.09                      1.08
+logitmsm          msm[a][V=2]             1500         1.03                      1.22

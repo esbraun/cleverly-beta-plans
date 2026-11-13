@@ -1,6 +1,0 @@
-truth n values [28000] replicates 0 399
-shared reps 400 max abs diff 0.05239214146479665
-extension rows 12800
-S1 26 rows, R 1200 lowest [(np.float64(0.9388), 800, 'S1:binary_k5', 'ate_regimen[coin vs coinlast]'), (np.float64(0.94), 800, 'S1:binary_k3', 'ey_regimen[switch]'), (np.float64(0.9412), 800, 'S1:binary_k3', 'ate_regimen[always vs never]')]
-S2 40 rows, R 2000 lowest [(np.float64(0.9325), 400, 'S2:categorical_k5_static', 'ate_regimen[high vs low]__bca'), (np.float64(0.935), 800, 'S2:categorical_k3', 'ey_regimen[low]'), (np.float64(0.935), 800, 'S2:categorical_k4', 'ate_regimen[mixlast vs low]')]
-S3 46 rows, R 1200 lowest [(np.float64(0.9375), 400, 'S3:sdr_categorical_k5', 'ate_regimen[mix vs mixlast]__bca'), (np.float64(0.9375), 400, 'S3:sdr_categorical_k5_static', 'ate_regimen[high vs low]__bca'), (np.float64(0.9375), 400, 'S3:sdr_categorical_k5_switch', 'ate_regimen[switch vs low]__bca')]

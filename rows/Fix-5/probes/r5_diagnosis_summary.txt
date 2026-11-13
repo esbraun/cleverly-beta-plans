@@ -1,0 +1,17 @@
+     tag    est       q     var  draws  se_ratio     lo     hi  coverage  cp_lo  cp_hi  std_bias
+0   tau2  ltmle  ate_re    wald   3000     1.005  0.976  1.036    0.9533  0.943  0.963    -0.024
+1   tau2  ltmle  ate_re  option   3000     1.017  0.986  1.049    0.9570  0.947  0.966    -0.024
+2   tau2  ltmle  ey_reg    wald   3000     1.016  0.984  1.046    0.9523  0.941  0.962    -0.020
+3   tau2  ltmle  ey_reg  option   3000     1.029  0.998  1.062    0.9547  0.944  0.964    -0.020
+4   tau2    sdr  ate_re    wald   3000     1.006  0.976  1.039    0.9533  0.943  0.963    -0.024
+5   tau2    sdr  ate_re  option   3000     1.018  0.986  1.051    0.9570  0.947  0.966    -0.024
+6   tau2    sdr  ey_reg    wald   3000     1.016  0.985  1.050    0.9527  0.942  0.962    -0.020
+7   tau2    sdr  ey_reg  option   3000     1.030  0.999  1.064    0.9553  0.945  0.964    -0.020
+8   tau3  ltmle  ate_re    wald   3000     0.980  0.950  1.015    0.9443  0.933  0.955    -0.012
+9   tau3  ltmle  ey_reg    wald   3000     0.979  0.948  1.011    0.9490  0.938  0.959    -0.009
+10  tau3    sdr  ate_re    wald   3000     0.981  0.951  1.015    0.9443  0.933  0.955    -0.011
+11  tau3    sdr  ey_reg    wald   3000     0.979  0.948  1.013    0.9473  0.936  0.957    -0.008
+tau2 max |psi_ltmle - psi_sdr| 0.0010387758512553358 SE ratio ltmle/sdr range 0.9935437589005305 1.0030054697626523
+tau3 max |psi_ltmle - psi_sdr| 0.0017329188835210063 SE ratio ltmle/sdr range 0.979264439348069 1.0063015149803942
+tau2 ltmle ate Wald SE ratio in 400-draw blocks [1.021 0.946 1.022 1.031 0.984 1.003 1.014]
+tau3 ltmle ate Wald SE ratio in 400-draw blocks [0.938 0.99  0.957 0.994 0.976 0.976 1.002]
