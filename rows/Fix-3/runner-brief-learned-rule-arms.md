@@ -107,3 +107,8 @@ To the Fix-3 thread via the coordinator:
 - the count of failed fits and the verdict lines at the end of the run log, copied verbatim.
 
 Do not interpret the results.
+
+## Expected state and stop conditions (added after the round-2 review)
+
+- At cb534e6, five tests in `tests/unit/test_red_cell_ledger.py` and the learned-rule-arms manifest test fail. That is expected: the result commit clears them. Do not try to fix them.
+- Expected result: `conservative_coverage/missing_quadratic__declared` reads coverage 0.9375 with lower limit 0.9173 and fails; every other cell passes; estimates and SEs equal the first run's bit for bit. If that cell passes, or any estimate or SE differs from the committed first-run `replicates.parquet` / `property-replicates.parquet`, stop before committing and report to the Fix-3 thread.
