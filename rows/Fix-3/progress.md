@@ -245,3 +245,9 @@ Commit `7048261`, pushed (review `impl-review-registration.md`).
   means was below 0.05. Checks: targeted suites, ruff, mypy, prose (ledger unchanged), sphinx -W,
   slow tier of the four tutorials, provenance; the doc-test batch had no failure through 98% and
   then hit the 1-hour background limit twice.
+
+## 2026-11-13 07:45 (thread): Fix-5 reply on PR 2 owner texts
+
+- X40-sdr-heavy-ratios text agreed as drafted.
+- mtp-pricing-calibration: agreed, with (1) Eric's 2026-11-12 decision that the owner closes via Fix-5's variance="policy_weighted" five-node cells; whichever PR merges second reconciles the closure sentence; (2) reword "The SE ratio is unchanged, so the reading stands" to "The SE ratio is unchanged; the logit interval offsets its coupling with the error on the level rows". Also fix the draft's "owner of fix 4" to Fix-5.
+- Do NOT regenerate mtp-pricing (about 88 CPU-hours) just to re-register a known result (Eric 2026-11-10): the logit verdicts of the bounded level rows are an exact function of committed estimate, SE and bounds, already recomputed in interval-audit.parquet. Fix-5's tests/unit/test_heavy_ratio_reading.py (branch claude/project-thread-rjlmr8) reads the committed mtp_pricing primary estimates; a same-seed regeneration must reproduce them to ~1e-15 if one is ever run.
