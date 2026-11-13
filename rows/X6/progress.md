@@ -28,3 +28,9 @@ One dated entry per step, newest last.
   through std_error, and its study must read the shipped (logit) interval and, after PR 3, MOVER
   differences.
 - 2026-11-13 22:21: release freeze on cleverly-tmle main for 0.2.5 (cut at 210fb8a); no cleverly-tmle merge until the coordinator lifts it. Plans PRs may merge.
+- 2026-11-13 22:30: plan rev 2 written (planner thread). B1 diagnosed on 1,040 + 600 fresh draws
+  (`exploratory/b1_*`): PV is exact at the true nuisances; its martingale term runs 4% to 11% low at
+  the fitted hazards in the sparse cells, under the true Cox model as under selection, and true
+  weights remove only a sixth. PV alone rejected; default candidate S (IC raised to max(IC, PV)
+  where `variance_rel_sd` > 0.125) by the paired rule at R = 14,400 per gated cell; fallback IC with
+  three floors. PR order C, A, B, D, F; E after X70 (b2).
