@@ -458,6 +458,20 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### Fix-10 (closed 2026-11-13)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 56 | Fix-10 Hazard step search reports false nonconvergence | diagnosis (`rows/Fix-10/diagnosis.md`) and plan rev 2.1 (`rows/Fix-10/plan.md`; review `plan-review.md`, amend then implement, all findings adopted): the step length becomes the root of the exact slope of the loss along the direction (brentq), at the point fit and the hazard walk; `walk_loss` split into helpers so X70 part (c) swaps its node weights. X70's 3.3e-5 two-cause case is slow real convergence cut by `max_iter=20`, not a stall. `option-stopping-point` gets a complete regeneration (its step-bound cell moves by about 1e-8) | cloud thread "Fix hazard step-search false nonconvergence" | re-review of rev 2.1, then implementation |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 1c | Fix-10 hazard step search reports false nonconvergence | `step_bound=` fits of the hazard walk (and the point fit if it shares the fault) report `converged=False` at the default `tol` while the estimate is right | no `step_bound=` walk stalls above the round-off floor; one-cause fits on the diagnosis law converge within the default `max_iter`; several-cause fits converge with a `max_iter` set from the measured rate (`GridLaw(causes=2)`: 24 to 101 iterations); nonzero witnesses pin the slope and the step | none. Coordinate shared hazard files with X70 and X91 |
+
+- 2026-11-13 15:2x: Fix-10 opened (Eric approved fix rows 14:54Z, via the coordinator) and claimed by cloud thread "Fix hazard step-search false nonconvergence" (sln0rg): the `step_bound=` search floor near 1.5e-8 leaves hazard fits `converged=False` at `tol=1e-10` (X70 plan rev 2.5). Ranked 1c: a wrong convergence report, not a wrong estimate.
+- 2026-11-13 16:0x: Fix-10 plan rev 2.1 after one review (1 blocker, 3 majors, all adopted); definition of done reworded (several-cause walks converge linearly and need a larger `max_iter`); X70's 3.3e-5 case read as slow convergence, not a stall.
+- 2026-11-13 19:5x: Fix-10 closed: cleverly-tmle #640 merged (main d25c4631, main CI green); option-stopping-point regenerated at 3f6ece6 (only the step-bound diagnostic cell moved, at most 1.8e-8).
+
 ### Fix-2 (closed 2026-11-13)
 
 | order | row | status | owner | next step |
