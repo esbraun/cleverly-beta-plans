@@ -1,0 +1,2 @@
+K=8.0 sig=3.0 q=wrong R=200 cov=0.8350 covw=0.9750 mean_b=-0.9868 mean_absb=0.9868 sd_b=0.0414 bias_se=0.9997 sd_err=0.9740 sd_psi/mean_se=0.9751 corr=-0.082
+exit 0

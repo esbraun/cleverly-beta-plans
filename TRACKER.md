@@ -85,13 +85,13 @@ older references still resolve.
 | ---: | --- | --- | --- | --- |
 | 40 | X91 survival targets on as many shipped estimators as possible | parts A (#580), B (#597), C (#586), D (#585, stall fix #626) and F (#618) merged; E refused (no EIF in any source); AdaptiveIPTW survival and SNFTM dropped (Eric 2026-11-07). Plan rev 2.3: `X91-plan.md` | cloud thread "Plan survival estimands row" | part G study pilot |
 | 43 | X94 PyTorch learners in the optional extra `cleverly[torch]`: MLP for any nuisance, a discrete-time cause-specific hazard network, the Deep LTMLE joint learner | reserved; Shirakawa et al. read (`X91-sources.md` 8.1) | none | plan, alongside X91 part G |
-| 46 | Fix-2 the other five `band-finite-sample` cells | queued | none | starts when the six-regimen thread reports; apply its correction first |
-| 47 | Fix-3 Wald intervals in small strata and sparse arms | claimed; joint source reading with Fix-2 requested (`rows/Fix-3/sources.md`) | cloud thread "Fix small-strata Wald intervals" | local research thread reads the small-sample corrections; then plan. The band thread carries `strata__simultaneous_band` |
-| 48 | Fix-4 X54 parts (d), (f), (g), owner `F28` | queued | none | plan |
-| 49 | Fix-5 heavy inverse weights (`X40-sdr-heavy-ratios`, `mtp-pricing-calibration`) | claimed 2026-11-12; planning | cloud thread "Fix heavy inverse-weight intervals" | plan (`rows/Fix-5/plan.md`), then plan review |
+| 46 | Fix-2 the other five `band-finite-sample` cells | claimed; diagnosis and plan rev 3.1 (`rows/Fix-2/diagnosis.md`, `rows/Fix-2/plan.md`), reconciled with Fix-3's plan rev 2 (shared `kish_count` and cap at 5; a constant-cell estimate refuses the band as `constant_arm_cell`; held-out strata cell at n = 1,000 declared at risk). After Wave 2 three cells remain: `categorical_ltmle`, `cde_z0` (`default-simultaneous-bands`) and `strata` (`canonical-stratified-tmle`, shared with Fix-3). Route: opt-in per-coordinate t reference on the band (`band_reference="t"`, df = Kish count, floor 5) with its own study `band-t-reference`; decisions D1 to D7 for Eric | cloud thread "Fix six-regimen simultaneous band coverage" | plan review of rev 3.1 |
+| 47 | Fix-3 Wald intervals in small strata and sparse arms | plan rev 4 final (`rows/Fix-3/plan.md`; reviews `plan-review.md`, `-2`, `-3`, implement and run confirmed). Range-logit Wald for bounded binary means and differences, t at max(nu, 5) for unclustered continuous-outcome targets, two withheld statuses; study `small-sample-wald` with three held-out laws. PR 1 (functions, study modules, declaration, run), PR 2 (default flip, audit, regeneration). Decision E1 (library-wide logit default) with Eric | cloud thread "Fix small-strata Wald intervals" | PR 1 implementation |
+| 48 | Fix-4 X54 parts (d), (f), (g), owner `F28` | implemented and reviewed on cleverly-tmle `claude/project-thread-91h5zs` (declaration 2d70b571); refusal of `cv_evaluation=True` at unequal cluster masses approved by Eric 2026-11-12; design review fixes applied | cloud thread "Fix clustered intervals" | queue item 57 (five regenerations), then register and PR |
+| 49 | Fix-5 heavy inverse weights (`X40-sdr-heavy-ratios`, `mtp-pricing-calibration`) | plan rev 3.1 reviewed (implement): `variance="policy_weighted"` option on `LTMLE`/`SDR` (max of IC and policy-weighted variance) plus study `mtp-policy-variance` | cloud thread "Fix heavy inverse-weight intervals" | implementation stages 1 to 4 (Eric chose 23:20Z: the pricing owner closes by the option) |
 | 50 | Fix-6 DR-TMLE one-correct bias on the pooled construction | plan rev 2.1 reviewed (`rows/Fix-6/plan.md`): pooled cells stay standing records; four new records measure the foldwise default; support rows D12/D13 for the multi-arm and stratified defaults | cloud thread "Fix DR-TMLE single-nuisance bias" | implementation, then sizing pilot and design review |
 | 51 | Fix-7 study-design faults | waiting on each study's next regeneration; no standalone run | none | fold into the next regeneration of each study |
-| 52 | Fix-8 X76 parts (a) to (g), studies of shipped options | queued | none | plan |
+| 52 | Fix-8 X76 parts (a) to (g), studies of shipped options | plan rev 2.1 reviewed: implement (`rows/Fix-8/plan.md`); OQ1 (widened stopping-rule interval) with Eric | cloud thread "Add studies for X76 options" | PR 0 plumbing, then parts A, D, B, F, E, C, G |
 
 ## Study queue
 
@@ -102,10 +102,11 @@ A finished item leaves this table in the PR that registers its result.
 | ---: | --- | --- | --- | --- | --- | --- |
 | 54 | band-finite-sample wave 2 / share L | `band-wave2/run-commit` (91a56e7b) | `band-finite-sample-wave2-runner-brief.md` on plans branch `claude/project-thread-obrtl5` | in the brief | `band-finite-sample-wave2-declaration.md` | running on the local thread |
 | 55 | X91 G / continuous-survival pilot (`--jobs 8`, about 7.5 h) | X91 thread branch | in the X91 thread's brief | 7.5 h × 8 cores | `X91-G-design.md` | queued after row 54 |
+| 57 | Fix-4 / five regenerations: S1 `clustered-unequal-cvtmle`, S3 `learned-rule-compositions`, S4 `learned-rule-stacked`, S5 `few-cluster-cross-fitted-ltmle`, S2 `clustered-few-cluster-tmle` (with R `ltmle`), one at a time. PRIORITY: fix study | `claude/project-thread-91h5zs` @ 2d70b571 | `rows/Fix-4/runner-brief.md` | about 25 CPU-h, 1.5 to 2 h wall on 16 cores | `rows/Fix-4/plan.md` rev 2 section 5; `rows/Fix-4/design-review.md` | queued after row 54 (fix priority, ahead of row 55) |
 
 ## IDs
 
-Next free: **X99**, **F41**, **Fix-9**, queue **57**, row order **54**. Take the next one and bump
+Next free: **X99**, **F42**, **Fix-9**, queue **58**, row order **54**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -121,3 +122,14 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-12 17:2x: X98 reserved (cloud guuuq5): roadmap item "Score assessment compositions" in cleverly-tmle #628, the roadmap id the X97 score-assessment refusals name (main CI fix after #627). Roadmap only, no row.
 - 2026-11-12 20:10: Fix-3 claimed by cloud thread "Fix small-strata Wald intervals"; one joint reading request (Fix-2 and Fix-3) sent to the local research thread; `strata__simultaneous_band` stays with the band thread (Fix-2).
 - 2026-11-12 20:1x: Fix-5 claimed by cloud thread "Fix heavy inverse-weight intervals" (rjlmr8); planning.
+- 2026-11-12 21:0x: Fix-4 claimed by cloud thread "Fix clustered intervals"; plan rev 1 written (`rows/Fix-4/plan.md`), plan review next.
+- 2026-11-12 20:2x: Fix-8 claimed by cloud vd8dst (thread "Add studies for X76 options"); planning.
+- 2026-11-12 21:47: Fix-2 claimed by the band thread ("Fix six-regimen simultaneous band coverage"); diagnosis of the three remaining red band cells (all 7,200 replicates refitted; no defect) and plan rev 1 written (`rows/Fix-2/`), plan review next.
+- 2026-11-12 22:08: Fix-2 plan rev 2: review findings addressed; reconciled with Fix-3's plan (one function, two rules; withheld estimates stay in the band or refuse it); `rows/Fix-2/sources.md` applied (common-df arm added as a diagnostic). Plan review of rev 2 next.
+- 2026-11-12 22:34: Fix-2 plan rev 3: rev 2 re-review addressed (3 majors, 13 minors); reconciled with Fix-3 plan rev 2 (no df withholding; constant-cell estimates refuse the band); held-out strata cell kept at n = 1,000, declared at risk (planning 0.9345, pass probability 0.70 at R = 4,000). Plan review of rev 3 next.
+- 2026-11-12 22:45: Fix-2 plan rev 3.1: rev 3 re-review addressed (2 majors, 4 minors); Fix-3's status split adopted (band refuses only on `constant_arm_cell_plugin`; `out_of_range_plugin` keeps today's band); declared R 5,200 with control clauses in the sizing; held-out cell a reporting row.
+- 2026-11-12 21:5x: Fix-4 plan review (amend then implement: 1 blocker, 2 majors, 8 minors) all adopted in plan rev 2.
+- 2026-11-12 22:xx: Fix-8 plan rev 2.1 reviewed (implement); support-row ids T52-T54, C12, G55-G57 reserved; PR 0 implementation next.
+- 2026-11-12 23:30: Fix-3 plan rev 4 final after three review rounds (study design review included); F41 reserved for intervals for a constant arm cell or an estimate on its bound (Fix-3 plan 8.1).
+- 2026-11-12 23:xx: Fix-4 implementation (d, f, g) reviewed and remediated; S2 pilot and design review (queue after fixes) done; declaration 2d70b571; queue item 57 filed.
+- 2026-11-12 23:14: Fix-5 plan rev 3.1 after three reviews (`rows/Fix-5/`): diagnosis is SE dispersion coupled with error below the tail size, not an estimator defect; fix is a `policy_weighted` variance option; sources `rows/Fix-5/sources.md` (#566).

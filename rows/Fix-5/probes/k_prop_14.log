@@ -1,0 +1,6 @@
+tau5 sdr property seed14 ey_regimen[natural_prices]: sd=0.4440 skew=-1.04 kappa=2.1 n_kappa=18 chunk-kappa range 2-2 max|d|/sd=2
+tau5 sdr property seed14 ey_regimen[price_up]: sd=1.3309 skew=-0.72 kappa=133.5 n_kappa=2120 chunk-kappa range 91-232 max|d|/sd=60
+tau5 sdr property seed14 ey_regimen[price_down]: sd=1.5002 skew=-30.09 kappa=1780.1 n_kappa=28466 chunk-kappa range 906-3216 max|d|/sd=119
+tau5 sdr property seed14 ate_regimen[price_up vs natural_prices]: sd=1.2208 skew=-0.11 kappa=171.7 n_kappa=2732 chunk-kappa range 113-307 max|d|/sd=65
+tau5 sdr property seed14 ate_regimen[price_down vs natural_prices]: sd=1.4874 skew=-29.68 kappa=1781.9 n_kappa=28495 chunk-kappa range 891-3240 max|d|/sd=120
+secs 125.0

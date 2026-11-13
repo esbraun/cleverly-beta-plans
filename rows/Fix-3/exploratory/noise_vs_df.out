@@ -1,0 +1,20 @@
+              law                                outcome                  name    R   med_nu  relvar_se2  mean_2_over_nu   ratio  corr_se2_err2  corr_se_err  cov_normal  cov_capped_t
+         logitmsm              binomial (logit MSM coef)           msm[a][V=2] 1500  29.2237      0.1351          0.0846  1.5962         0.6709       0.7905      0.9533        0.9700
+         logitmsm              binomial (logit MSM coef)           msm[W][V=2] 1500  46.1955      0.0345          0.0460  0.7512         0.1722       0.2731      0.9513        0.9573
+         logitmsm              binomial (logit MSM coef) msm[(intercept)][V=2] 1500  78.3029      0.0295          0.0280  1.0519         0.3277       0.6895      0.9493        0.9527
+            idmsm bounded continuous (identity MSM coef)           msm[a][V=2] 2000 174.5411      0.0138          0.0131  1.0593         0.0182       0.0216      0.9430        0.9440
+            idmsm bounded continuous (identity MSM coef)           msm[W][V=2] 2000  66.0609      0.0442          0.0382  1.1570         0.0712       0.2591      0.9490        0.9540
+         strat_in          binomial (arm mean, contrast)            ey[1][V=2] 3000  17.8588      0.1150          0.1305  0.8813         0.1007      -0.9161      0.9247        0.9477
+         strat_in          binomial (arm mean, contrast)            ey[0][V=2] 3000 109.9602      0.0205          0.0188  1.0863        -0.0209      -0.8909      0.9453        0.9477
+         strat_in          binomial (arm mean, contrast)              ate[V=2] 3000  76.2234      0.0298          0.0275  1.0808         0.0564      -0.2613      0.9517        0.9550
+       fresh_rare          binomial (arm mean, contrast)            ey[1][V=2] 3000   7.5794      0.3084          0.3325  0.9275         0.2993       0.9341      0.8913        0.9287
+       fresh_rare          binomial (arm mean, contrast)            ey[0][V=2] 3000  18.1294      0.1158          0.1297  0.8928         0.1061       0.9106      0.9180        0.9407
+       fresh_rare          binomial (arm mean, contrast)              ate[V=2] 3000  25.2570      0.0853          0.0872  0.9788         0.1336      -0.2504      0.9537        0.9637
+              sdr                       binomial DR-TMLE            ey[1][V=2] 1000  40.5835      1.5255          0.0703 21.6864         0.0656       0.0061      0.9050        0.9170
+              sdr                       binomial DR-TMLE              ate[V=2] 1000  72.6804      0.8190          0.0436 18.7938         0.0731       0.0997      0.9300        0.9360
+    fresh_student                          continuous t3            ey[1][V=2] 2000  20.0575      6.6753          0.1398 47.7624         0.8797       0.2388      0.9430        0.9535
+    fresh_student                          continuous t3              ate[V=2] 2000  34.2581      3.6218          0.0933 38.8269         0.7631       0.2059      0.9370        0.9480
+fresh_lognormal06               continuous lognormal 0.6            ey[1][V=2] 2000  26.4379      0.2904          0.1040  2.7912         0.2090       0.5435      0.9340        0.9435
+fresh_lognormal06               continuous lognormal 0.6              ate[V=2] 2000  37.2295      0.1991          0.0770  2.5866         0.1682       0.3943      0.9435        0.9480
+  fresh_lognormal               continuous lognormal 1.2            ey[1][V=2] 3000   9.5369      4.3006          0.2702 15.9156         0.7765       0.8156      0.8627        0.8880
+  fresh_lognormal               continuous lognormal 1.2              ate[V=2] 3000  13.9693      3.8421          0.1981 19.3980         0.7842       0.3547      0.9360        0.9543

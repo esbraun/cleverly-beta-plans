@@ -1,0 +1,18 @@
+unequal_informative:10 50 draws 44s
+unequal_informative:10 100 draws 88s
+unequal_informative:10 150 draws 127s
+unequal_informative:10 200 draws 172s
+unequal_informative:10 250 draws 214s
+unequal_informative:10 300 draws 257s
+unequal_informative:10 350 draws 306s
+unequal_informative:10 400 draws 348s
+unequal_informative:10 done: 1200 rows, 0 failures, 348s
+equal10:30 50 draws 36s
+equal10:30 100 draws 78s
+equal10:30 150 draws 117s
+equal10:30 200 draws 158s
+equal10:30 250 draws 193s
+equal10:30 300 draws 231s
+equal10:30 350 draws 269s
+equal10:30 400 draws 310s
+equal10:30 done: 1200 rows, 0 failures, 310s
