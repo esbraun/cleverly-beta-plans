@@ -1,9 +1,23 @@
 # X70 plan: hazard targeting beyond a held baseline treatment
 
-Rev 3.2 (part (b) amended after plan review 3 and split into (b1) and (b2); study note rev 2.7 below), 2026-11-13. Code cited at cleverly-tmle `main` 9246a334; sections 2.5, 3.4 and 4.4 cite branch `x70-part-c` b68143d (its tip 7c81ba6 adds study commits only). Planner: thread "Add hazard
+Rev 3.3 (4.4 detection cases after the (b1) implementation review; rev 3.2: part (b) amended after plan review 3 and split into (b1) and (b2); study note rev 2.7 below), 2026-11-13. Code cited at cleverly-tmle `main` 9246a334; sections 2.5, 3.4 and 4.4 cite branch `x70-part-c` b68143d (its tip 7c81ba6 adds study commits only). Planner: thread "Add hazard
 targeting beyond held baseline". Roadmap: `docs/roadmap.md` section "X70. Hazard targeting beyond
 a held baseline treatment" (lines 811-830); refusals H1, H2, H5, H7, H11 in
 `docs/technical-reference/scope-and-refusals.md` lines 591-620.
+
+## Rev 3.3 note ((b1) implementation review)
+
+Recorded 2026-11-13. The (b1) implementation review (`impl-review-b1.md`) returned "fix, then
+proceed". It changes 4.4 in one place. For every mutation of the covariate term, the detection
+case is now "hazard that reads $L_k$ but is misspecified, continuation without $L_k$, correct
+treatment mechanism". The rev 3.2 case (both learners without $L_k$) makes the covariate term
+exactly zero before targeting (measured 8e-17), so it cannot detect those mutations. The unmutated
+version of the new case is an exact test. The $\kappa$-tail mutation is detected with
+`horizons=[t_max]`, because targeting every horizon together hides it. With these cases the 1e-3
+detection bar holds. The review also found that `markov_order=` drops the held treatment from the
+node hazard design (blocking for (b1)), and that node-bound records were never filled in on the new path. It
+confirmed that the pooled-censoring narrowing moves no shipped result: the only designs it changes
+are those with a block at node 1 alone, which base refused.
 
 ## Rev 3.2 (plan review 3 of rev 3.1)
 
