@@ -25,6 +25,11 @@ Read first: `docs/technical-reference/method-evidence/small-sample-wald-interval
   held-out laws H1 to H3, the rule computed from public functions (`rule_interval`), the property
   rows, verdicts, falsifiers and the declared run script. It is declared at `34ed366` and its run
   is committed at `550f4ae`.
+- Post-run diagnosis (review M1): `tests/diagnostics/fix3_postrun/` (`run.py` and its committed
+  rows) refits each red cell's law on fresh seeds (`2**40 + offset + r`, disjoint from the run),
+  and `tests/unit/test_fix3_postrun_reading.py` rebuilds every number the page and the roadmap
+  quote from it: H3's curve against the exact EIF at n = 400,000 and its SE ratios at 2,000 and
+  8,000, H1's variance share 0.907, and H2's hand-built curve and leverage (0.934 to 0.966).
 - Registration (this PR's last commit): the study joins `registered()`, its primary and all 79
   property rows are described, and the evidence page, the validation-grid row and the method
   evidence toctree entry are added. `small-sample-wald` is exempt from support rows, because no
@@ -65,7 +70,11 @@ default read the rule for bounded means and `canonical-stratified-tmle` is regen
 ## What did not move
 
 No shipped interval, estimate or status changes, so no other registered study's result can move
-and none was regenerated. No result, margin, seed or cell of `small-sample-wald` changed after the
+and none was regenerated. Two paths outside the study change: the structural model check's
+one-split df now calls `satterthwaite_df`, pinned to the old formula at relative 1e-12
+(`test_small_sample_reference.py`, T11), and `delta.py` now refuses NaN and df below 1 in the Wald
+test and one-sided limit. The implementation review's base and head fits were bit-identical on
+36 estimates, so no study evaluates a changed result. No result, margin, seed or cell of `small-sample-wald` changed after the
 declaration. The registration commit regenerates only this study's page and the red-cell ledger
 (5 rows added, 211 to 216 across 42 studies).
 
