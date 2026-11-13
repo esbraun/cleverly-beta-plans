@@ -1,0 +1,5 @@
+{"law": "T", "n": 20000, "draw": 0, "dm_best_step": 0.00716, "dm_step_arg": "(220, 1.0)", "dm_best_v2": 0.00312, "dm_v2_arg": "(110, inf)", "rev2": 0.00401}
+{"law": "T", "n": 20000, "draw": 1, "dm_best_step": 0.00444, "dm_step_arg": "(220, 0.0)", "dm_best_v2": 0.00192, "dm_v2_arg": "(220, inf)", "rev2": 0.00196}
+{"law": "T", "n": 20000, "draw": 2, "dm_best_step": 0.00502, "dm_step_arg": "(220, 0.0)", "dm_best_v2": 0.00164, "dm_v2_arg": "(110, 10.0)", "rev2": 0.00184}
+{"law": "T", "n": 20000, "draw": 3, "dm_best_step": 0.00421, "dm_step_arg": "(220, 0.0)", "dm_best_v2": 0.00114, "dm_v2_arg": "(220, 10.0)", "rev2": 0.00119}
+{"law": "T", "n": 20000, "draw": 4, "dm_best_step": 0.00521, "dm_step_arg": "(220, 0.0)", "dm_best_v2": 0.00273, "dm_v2_arg": "(220, inf)", "rev2": 0.00281}
