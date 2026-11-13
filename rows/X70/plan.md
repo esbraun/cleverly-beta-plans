@@ -1,9 +1,27 @@
 # X70 plan: hazard targeting beyond a held baseline treatment
 
-Rev 2.5, 2026-11-13. Code cited at cleverly-tmle `main` 9246a334. Planner: thread "Add hazard
+Rev 2.6, 2026-11-13. Code cited at cleverly-tmle `main` 9246a334. Planner: thread "Add hazard
 targeting beyond held baseline". Roadmap: `docs/roadmap.md` section "X70. Hazard targeting beyond
 a held baseline treatment" (lines 811-830); refusals H1, H2, H5, H7, H11 in
 `docs/technical-reference/scope-and-refusals.md` lines 591-620.
+
+## Rev 2.6 (study of part (c), `hazard-mtp`)
+
+Recorded 2026-11-13 after the `hazard-mtp` declaration (local branch `x70-part-c`, ea1b5d9),
+its design review and re-review (`design-review-c.md`: fix then run, then run the pilots).
+
+| change from section 5 | why |
+| --- | --- |
+| law (i) is the study's own `levels` law (dose 0..5, scale 2.0, logistic hazard and dropout), not the shared `dose` scenario | the shared scenario's dropout is linear on the probability scale and its no-$W$ learner's plug-in bias is about 1 efficiency SE, below the 3 SE rule |
+| the density ratio route is gated on `truncated` (Gaussian dose truncated to [0, 5.5], `Shift(1, cap=5.5)`); the untruncated Gaussian law keeps a reported, ungated density row | the shipped density route bins the upper tail wider than the shift: its influence curve misses the exact EIF by 0.22 to 0.31 efficiency SDs at n = 2,000 and 0.26 at n = 20,000 (no root-n decay), against 0.02 to 0.05 at n = 20,000 on every gated route. Reported to the project for a separate fix of the shipped route |
+| law (iii) cross-fits on the classifier route only | shifted-dose cross-fitting does not depend on the ratio route |
+| law (iv), the arm × dose `JointPolicy`, runs at T = 1 and on the classifier route | the data container cannot hold a vector treatment over several visits; the density route's tail is the issue above |
+| `ic_gap` pilot label and design test: the gap SD(IC − EIF)/bound must at least halve from n = 2,000 to n = 20,000 on every gated route (0.30 and 0.10 are loose sanity bounds set after the scratch pilot) | an exact-law witness at the study's own laws that the reported curve is the EIF |
+| `mechanism_correct` cells for the cross-fitted and vector fits | the loss weights move the estimate only when the hazard is wrong |
+| fits-differ reading reported, no floor; floors kept as named constants | as part (d): the two fits differ by 0.1 to 4% of an efficiency SE on every law tried, and no iterated-mean curve decreases; owner decision pending |
+| convergence: each row records the final relative score; a non-converged fit with score above 1e-6 is a lost replicate under the 0.01 failure bound; a cell with more than 1% non-converged fits is a defect suspect | the shipped step search has a convergence-report floor near 1e-8 (rev 2.5), so the flag alone cannot tell a 1e-9 miss from a stall |
+
+Cost: about 15 core-hours for the calibration pilot and about 18 for the study.
 
 ## Rev 2.5 (implementation note, part (c))
 
