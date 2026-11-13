@@ -1,9 +1,15 @@
 # Fix-5 plan: heavy inverse weights (`X40-sdr-heavy-ratios`, `mtp-pricing-calibration`)
 
-Rev 3, 2026-11-12. Planner: Opus (cloud thread "Fix heavy inverse-weight intervals", rjlmr8).
-Code read at cleverly-tmle `1136744` (origin/main). Every `file:line` below is at that commit.
-Reviews: [plan-review.md](plan-review.md) (rev 1, replan) and
-[plan-review-2.md](plan-review-2.md) (rev 2, amend then implement: 2 blocker, 4 major, 4 minor).
+Rev 4, 2026-11-13: section 6 rewritten from the tail sizes computed in stages 2 to 4, and the
+numbers carried into sections 1, 2.6, 4.6, 7 and 8. The rev 3.1 to 3.3 amendments and Eric's
+decision at the end still apply. Rev 3, 2026-11-12. Planner: Opus (cloud thread "Fix heavy
+inverse-weight intervals", rjlmr8). Code read at cleverly-tmle `1136744` (origin/main). Every
+`file:line` below is at that commit, except that rev 4's tail sizes, per-fit times and study-module
+lines are at branch `claude/project-thread-rjlmr8` head `817d5d5`.
+Reviews: [plan-review.md](plan-review.md) (rev 1, replan),
+[plan-review-2.md](plan-review-2.md) (rev 2, amend then implement: 2 blocker, 4 major, 4 minor) and
+[plan-review-3.md](plan-review-3.md) (rev 3, implement). Implementation:
+[progress.md](progress.md), [impl-review.md](impl-review.md).
 
 Probe scripts and outputs are in `rows/Fix-5/probes/`. Rev 1 probes keep their names
 (`committed.py`, `varratio.py`, `kappa_b_quad*.py`, `kappa_p.py`, `k*.log`, `probe_ic_boot.py`,
@@ -18,6 +24,28 @@ the name `comvar`. The `.parquet` files are gitignored, so they live on the plan
 Section 4.7 commits a diagnostic that rebuilds every reading the docs cite. Probe compute: about
 3.7 CPU-hours for rev 2, 0.6 of it lost to oversubscribed threads, and about 1.1 for rev 3
 (section 2.7).
+
+## Changes from rev 3 (rev 4)
+
+Rev 4 probes start `r4_`. `r4_timing.py` (output `r4_timing.jsonl`) times the shipped code at
+`817d5d5` and imports that branch's modules. `r4_passprob.py` (output `r4_passprob.csv` and
+`.log`) resamples the committed `probe5_rows.csv.gz`. `r4_power.py` (output `r4_power.log`)
+computes the normal-theory and binomial figures. Compute: about 0.2 CPU-hours.
+
+| finding (implementation, `progress.md` 2026-11-13) | rev 4 |
+| --- | --- |
+| law P `tau5` `price_down` `n_kappa` 34,737 to 36,629, so the rev 1 range 43,600 to 118,000 is replaced | twins `pricing_ltmle_tau5_tail` at 72,800 and `pricing_sdr_tau5_tail` at 73,600. Each is the least multiple of 400 at or above twice the larger `n_kappa` of the two quantities it gates (`law_p_moments.csv`, 6.0) |
+| `tau5` `price_up` `n_kappa` 1,908 to 2,464, gated at 5,000 | the conditional `price_up` truth twins are dropped; the 72-row margin is stated (6.0, 7.2) |
+| `tau3` `price_down` 2 `n_kappa` up to 5,324 > 5,000 | **decided: twinned.** `pricing_{ltmle,sdr}_tau3_tail` at 5,600, Wald rows gated, option rows reporting, because `tau3` is a held-out screen configuration. The tutorial branch of 7.4 applies, and `G39.*.tau3` gain a first note (7.3) |
+| law B' `p5` contrast rows and the `p5`, `p5_sdr` calibration cells below the rule (`n_kappa` 3,120, `quadrature.csv`, `law_b_own_moments.csv`); 6.1 gave them no twin | **decided: twinned at 6,400** on the committed density route. The law-B `OracleRatio` cannot read the atom. `tail_coverage/atom_{ltmle,sdr}_tail` (R = 1,600) and `interval_calibration/p5{,_sdr}__twin` (R = 3,600). Notes on `G10.continuous` and `G24.mtp.in_sample` (6.0, 6.1, 7.3) |
+| `up_*_tau5` calibration twin at 4,000, not 5,600 | `up_oracle_tau5__twin` at 4,000. **Decided:** `up_learned_classifier_tau5` has only a lower bound, so its 4,000-row twin is reporting, with a lower-bound note on `G39.ltmle.tau5`. `up_learned_density_tau5` is a conservative red cell under its own owner and gets no twin (6.0) |
+| check 2 had no home | check 2 and a mutation control go in the study's design test; every twin size is derived there from the three CSVs (6.1, 8) |
+| replications and pass probabilities to recompute | **Option rows:** the SE-ratio clause's 0.93 floor fails a calibrated option (ratio 1.00) with probability 0.29 at R = 1,000, so R is set per row to P(non-red) ≥ 0.99: `tau5` 2,600 (also needed by the Wald control), `tau2` 4,400, `p4` calibration 2,800, `boundaries_*_p4` 1,000 (0.995 to 1.00 by resampling). **Wald control:** averaged over the 1,000 committed draws, R = 1,800 gave 0.900 on SDR `ey`; R = 2,600 gives 0.954 to 0.992. **Truth twins:** R 1,000 → 1,600 (floor 1,471; Jeffreys pass at 0.945 from 0.916 to 0.964). **Calibration twins:** R about 2,800 → 3,600 (0.995 per cell at a ratio of 0.99). The product at planning values is about 0.95 (6.3, 6.4) |
+| (consequence of the above) | **twin option rows become reporting**: gating them needs R of about 2,800 at 73,600 rows, the option's large-n validity follows from nesting, and the license comes from the user-n cells. The option runs on 400 replicates of the two large twins (6.4) |
+| budget from measured per-fit times | the implementer recorded none, so rev 4 timed the shipped code at `817d5d5` (one core): measured 47 CPU-hours plus a 25% margin, **about 59** (rev 3: 63) (6.5) |
+| where it runs | local 16-core queue: about 3 to 4 hours wall. A 4-core cloud runner needs 12 to 15 hours, so it is not faster (6.5) |
+| law-B probes 5 and 6 read the binned density at the policy dose (max SE ratio 1.105 against 1.10) | 2.6 records the committed reproduction. 6.3 and 6.4 cite 1.04 to 1.105, and the docs cite the reproduction |
+| 50-draw route pilot skipped | confirmed: no route-tolerance test is in rev 3 or 4; the route is pinned by 4.6's helper (4.6, 8) |
 
 ## Changes from rev 2
 
@@ -99,7 +127,8 @@ happens to hold, removes that dispersion (section 2.6, probe 5).
    option against the default Wald, which serves as the control: law P at two and five nodes
    (exact ratio; the learned ratio as reporting) and law B `p4` (calibration and primary rows).
    It adds the default-pseudo-learner reporting cell (M5), a variance-learner screen on held-out
-   configurations, and the tail-size twins as large-n checks of both variances (section 6).
+   configurations, and the tail-size twins: in-regime checks of the default Wald interval for every
+   below-rule cell, with the option reported beside them (section 6, rev 4).
 3. **The tail-size rule in `mtp-boundaries` and `mtp-pricing`** as bookkeeping. The rev 1 constants
    `BELOW_TAIL_SIZE`, `WALD_GATED_CELLS` and `TAIL_SIZE_NOT_COMPUTED` and the declared `n_kappa`
    computations stay, so the twins have sizes and a guard. No committed artifact or verdict moves.
@@ -353,6 +382,14 @@ Readings:
   predictions that can drive a variance negative, as the hybrid did on law B `SDR`. So the shipped
   `σ̂²_pw` is the measured diagonal form. Its limit `σ̃²` may differ from `σ²` either way, and the
   max takes care of a `σ̃²` below `σ²`.
+
+**Committed reproduction (rev 4).** `tests/diagnostics/fix5_heavy_ratios/probes.py` at
+cleverly-tmle `817d5d5` reproduces probes 1, 2, 4, 5 and 6 and the learner screen, pinned by
+`tests/unit/test_heavy_ratio_probes.py`. On law B the shipped density route reads the binned oracle
+density at the policy dose, where the planning probe read the exact ratio. So third decimals move:
+probe 5's law-B `CorrectOutcome` SE ratio under the max reads 1.04 to 1.105 (above, 1.04 to 1.10),
+the primary share 0.66 to 0.68 (0.66 to 0.67), and probe 6's `p2` coverage under the max with d5
+0.920 to 0.953 (0.913 to 0.953). The docs and section 6 cite the committed reproduction.
 
 **Verdict on each candidate.**
 
@@ -612,7 +649,11 @@ gets a docstring paragraph, and `canonical_mtp_pricing.py:61` gets its owner lin
 `tests/studies/mtp_boundaries_common.py`: `OracleRatio`, the law-B twin of
 `mtp_pricing_common.OracleRatio` (`:549-580`). The stacked column order is now read from the code:
 node 1 `[A1, W1, W2]`, node 2 `[A2, W1, W2, L2, A1]` (probe with a spy classifier). It serves only
-the twins at n = 104,400, where the density route needs 4,471 bins.
+the law-B twins at n = 104,400, where the density route needs 4,471 bins. The law-B' `p5` twins at
+6,400 keep the committed density route (6.0). The rev 1 tolerance test between the classifier and
+density routes, which a 50-draw pilot would have sized, is not part of rev 3 or rev 4. The route is
+fixed by this helper and pinned to the closed form at 1e-12, so the implementer skipped the pilot,
+and rev 4 confirms that.
 
 ### 4.7 Committed diagnostic
 
@@ -715,35 +756,107 @@ One new study, `mtp-policy-variance`: `gated`, Python only, no comparator. Fresh
 (`stream_seed(STUDY, ...)`). The paired cells read the committed source-study seeds only in the
 diagnostic (4.7), never in the study.
 
+### 6.0 Tail sizes and the twins they require (rev 4)
+
+Every tail size below is read from the committed files of
+`tests/diagnostics/fix5_heavy_ratios/` at cleverly-tmle `817d5d5`: `law_p_moments.csv` (law P,
+`n_kappa` at the upper end of the 99% chunk-bootstrap band of 10^8 draws), `quadrature.csv` (the
+law-B and law-B' efficient influence function, orders 40 and 80) and `law_b_own_moments.csv` (the
+fits' own curves on law B and B'). A cell's `n_kappa` is the larger of its quantity's efficient
+influence function, or for law P the property learners' `LTMLE` own curve that stands in for it,
+and its fit's own curve. This is the rule `tests/unit/test_mtp_tail_size.py` applies. A twin's n
+is the least multiple of 400 at or above `2 n_kappa` of each quantity it gates. A twin fit reads
+two quantities, so its n is the larger of their two gated sizes, and check 2 (6.1) tests every
+quantity against its own.
+
+| cell (source study) | n | `n_kappa` per quantity (source row) | gated size per quantity | class at 817d5d5 | rev 4 decision |
+| --- | ---: | --- | --- | --- | --- |
+| `pricing_ltmle_tau5`, `price_down` truth rows (`mtp-pricing`, red) | 5,000 | ey 36,123, ate 36,307 (primary `ltmle`; property 34,737, 34,881) | 72,400, 72,800 | below | twin `pricing_ltmle_tau5_tail` at **72,800** |
+| `pricing_sdr_tau5`, `price_down` (red) | 5,000 | ey 36,479, ate 36,629 (primary `sdr`) | 73,200, 73,600 | below | twin `pricing_sdr_tau5_tail` at **73,600** |
+| `pricing_{ltmle,sdr}_tau5`, `price_up` truth rows (pass) | 5,000 | ey 1,928, ate 2,464 (property `ltmle`) | 4,000, 5,200 | gated: 5,000 ≥ 2 × 2,464 = 4,928 | **no twin**. The rev 3 conditional row is dropped. The margin is 72 rows, at the upper band of `n_kappa` |
+| `pricing_ltmle_tau3`, `price_down` (pass: 0.936 to 0.947, SE ratio 0.954 to 0.982) | 5,000 | ey 2,641, ate 2,659 (primary `ltmle`) | 5,600, 5,600 | **below** (new) | twin `pricing_ltmle_tau3_tail` at **5,600**, now required |
+| `pricing_sdr_tau3`, `price_down` (pass: 0.932 to 0.949) | 5,000 | ey 2,647, ate 2,662 (primary `sdr`) | 5,600, 5,600 | **below** (new) | twin `pricing_sdr_tau3_tail` at **5,600**, now required |
+| `pricing_*_tau2`, every row | 5,000 | at most 689 | at most 1,600 | gated | none |
+| `interval_calibration/up_oracle_tau5` (pass: 0.938, SE ratio 0.988) | 2,000 | 1,928 (property `ltmle`, `ey[price_up]`, exact ratio) | **4,000** | below | twin at **4,000** (rev 3: planner 5,600) |
+| `interval_calibration/up_learned_classifier_tau5` (pass: 0.934, 0.965) | 2,000 | at least 1,928, a lower bound: the learned limit's own curve has no closed form | at least 4,000 | below on the lower bound | **reporting** twin at 4,000 (decision below) |
+| `interval_calibration/up_learned_density_tau5` (red, conservative; owner `mtp-pricing-learned-density`) | 2,000 | at least 1,928 | at least 4,000 | below on the lower bound | none: a conservative red cell under its own owner, out of scope (section 1) |
+| `boundaries_{ltmle,sdr}`, `p4` truth rows (pass) | 5,000 | ey 44,224, ate 52,158 (efficient influence function; primary own curves 40,678 to 48,328) | 88,800, 104,400 | below | coverage twins `p4_{ltmle,sdr}__primary` at **104,400** (unchanged) |
+| `interval_calibration/p4`, `p4_sdr` | 4,000 | ate 52,158 | 104,400 | below | calibration twins at **104,400** (unchanged) |
+| `atom_{ltmle,sdr}`, `ate_regimen[p5 vs natural]` (pass: 0.962, SE ratio 1.028) | 5,000 | 3,120 (efficient influence function; primary own 3,089 and 3,057) | **6,400** | **below** (new) | coverage twins `tail_coverage/atom_{ltmle,sdr}_tail` at **6,400**, new |
+| `atom_{ltmle,sdr}`, `ey_regimen[p5]` | 5,000 | 2,357 | 4,800 | gated: 5,000 ≥ 4,714 | none. The atom twins read it and report it |
+| `interval_calibration/p5` (pass: 0.937, SE ratio 0.975), `p5_sdr` (pass: 0.949, 0.988) | 2,000 | 3,120 | **6,400** | **below** (new) | calibration twins `interval_calibration/p5{,_sdr}__twin` at **6,400**, new |
+| `interval_calibration/p1` to `p3` | 2,000 | at most 265 | at most 800 | gated | none |
+| learned-ratio calibration cells at `tau2` and `tau3` (seven) | 2,000 | lower bounds 124 to 338 | | not computed | none: n is above twice the lower bound, and the rule cannot gate them (`TAIL_SIZE_NOT_COMPUTED`) |
+
+**Decision on each newly below-rule cell.**
+
+- **`tau3` `price_down` truth rows.** They are twinned at 5,600 with the Wald rows gated. These
+  rows hold the `supported` label that the sequential-pricing tutorial prints from `G39.ltmle.tau3`,
+  so they cannot keep a gated reading without an in-regime twin. The option rows of these fits are
+  **reporting**: three-node law P is a held-out screen configuration (6.2), so it gates no option
+  row. Section 7.4's tutorial branch now applies (7.3, 7.4).
+- **`p5` contrast truth rows and the `p5`, `p5_sdr` calibration cells.** These are passing cells on
+  `G10.continuous` (`atom_ltmle`, `p5`) and `G24.mtp.in_sample` (`atom_sdr`, `p5_sdr`). They are
+  twinned at 6,400 on the committed route: the density route with the oracle hazard and
+  `oracle_bins(6,400)`, through `canonical_mtp_boundaries.fit`. The law-B `OracleRatio` of 4.6
+  does not serve law B', because the classifier route does not read the atom's mass ratio
+  (`mtp_boundaries_common.py:744-761`). At 6,400 rows the density route costs 2.8 to 5.2 s a fit
+  (6.5), so no new helper is needed. The coverage twins' option rows are reporting. No `p5` option
+  row is gated anywhere in this study.
+- **`up_oracle_tau5`.** It is twinned at 4,000, not 5,600. Rev 1's planner value came from a
+  coarser Monte Carlo estimate of the tail size.
+- **`up_learned_classifier_tau5`.** Its tail size is known only as a lower bound, so no twin size
+  can be shown to be in regime. A twin at the bound's gated size would sit in
+  `TAIL_SIZE_NOT_COMPUTED` under the test's own rule. It runs as a **reporting** twin at 4,000 with
+  the oracle twin's R, which costs 0.5 CPU-hours. Its reading is published, and it gates nothing.
+  The committed cell's `G39.ltmle.tau5` citation gains the note "below the tail-size rule on a lower
+  bound of its tail size; the 4,000-row twin reads <reading> and is reporting".
+- **`price_up` `tau5` truth rows.** They are gated at the committed n, so no twin is needed.
+
 ### 6.1 Cells
 
 Every fit writes two rows per estimand: the default Wald (the **control** where marked) and the
 option (the **positive**). Truths come from `mtp_pricing_common.TRUTHS`
-(`mtp_pricing_common.py:340-363`) and the law-B quadrature `truth("p4", "B")` and `contrast("p4")`.
-"Gated option row" means bias, the coverage floor and the SE-ratio clause of 6.4.
+(`mtp_pricing_common.py:340-363`) and the law-B and law-B' quadrature (`truth`, `contrast`).
+"Gated option row" means bias, the coverage floor and the SE-ratio clause of 6.4. "Gated Wald twin"
+means bias, the coverage floor and the SE screen (0.1 to 10) for a truth or coverage twin, and the
+source study's calibration rule for a calibration twin. R values are planner values; the design
+test fixes each one from its pilot (6.4).
 
-| family / scenario | law, fit | n | R | role |
-| --- | --- | --- | ---: | --- |
-| `policy_variance/pricing_{ltmle,sdr}_tau5` | law P, plans `natural_prices`, `price_down`, primary learners, `PRIMARY_ALPHA` for LTMLE, `OracleRatio` | 5,000 | 1,800 | option rows gated; Wald rows are the **below-tail control** (6.3) |
-| `policy_variance/pricing_{ltmle,sdr}_tau2` | same, two nodes | 5,000 | 1,000 | option rows gated; Wald rows reported |
+| family / scenario | law, fit | n | R (planner) | role |
+| --- | --- | ---: | ---: | --- |
+| `policy_variance/pricing_{ltmle,sdr}_tau5` | law P, plans `natural_prices`, `price_down`, primary learners, `PRIMARY_ALPHA` for LTMLE, `OracleRatio` | 5,000 | 2,600 | option rows gated; Wald rows are the **below-tail control** (6.3) |
+| `policy_variance/pricing_{ltmle,sdr}_tau2` | same, two nodes | 5,000 | 4,400 | option rows gated; Wald rows reported |
 | `policy_variance/pricing_learned_{ltmle,sdr}_tau5` | law P, `QuadraticLogistic` on the classifier route (`SCREENED_CLASSIFIER`, `mtp_pricing_properties.py:206`), main-terms outcome learners | 5,000 | 1,000 | **reporting**: outside 3.3's condition (learned ratio, misspecified outcome model; M3) |
-| `interval_calibration/p4_{ltmle,sdr}__policy_variance` with `__shrunken_se_control`, `__inflated_se_control`, `__noise_control` | law B `p4`, `CorrectOutcome`, oracle hazard, density route, SDR first node `UnitRangePseudo` (`mtp_boundaries_properties.py:285-298`) | 4,000 | pooled rule, about 2,800 | gated calibration of the option on the keys `G10.continuous` and `G24.mtp.in_sample`; Wald SE ratio reported |
+| `interval_calibration/p4_{ltmle,sdr}__policy_variance` with `__shrunken_se_control`, `__inflated_se_control`, `__noise_control` | law B `p4`, `CorrectOutcome`, oracle hazard, density route, SDR first node `UnitRangePseudo` (`mtp_boundaries_properties.py:285-298`) | 4,000 | 2,800 | gated calibration of the option on the keys `G10.continuous` and `G24.mtp.in_sample`; Wald SE ratio reported |
 | `policy_variance/boundaries_{ltmle,sdr}_p4` | law B, plans `natural`, `p4`, primary learners, oracle hazard | 5,000 | 1,000 | option rows gated; Wald rows carry the declared M2 reading (6.4) |
-| `sdr_default_pseudo/p4_sdr__superlearner` | law B `p4`, `SDR`, `CorrectOutcome`, oracle hazard, pseudo learner `SuperLearner(task="regression", clip=None)` as `estimator.py:7378-7392` builds it | 4,000 | 600 | **reporting** (M5); both variances recorded; the Fix-9 trigger of 6.3 |
-| `tail_coverage/pricing_{ltmle,sdr}_tau5_tail` | law P, as the first row | `N_P` = least multiple of 400 ≥ `2 n_kappa,upper` (planner 43,600 to 118,000) | 1,000 | large-n check: Wald rows gated (coverage floor, SE screen); option rows gated |
-| `tail_coverage/p4_{ltmle,sdr}__primary` | law B, primary learners, law-B `OracleRatio` on the classifier route | `N_B` ≥ 104,400 | 1,600 | large-n check: Wald rows gated, option rows gated; cited for `G39.*.tau2` only |
-| `interval_calibration/p4_{ltmle,sdr}__twin` with controls | law B, `CorrectOutcome`, law-B `OracleRatio` | `N_B` | about 2,800 | large-n Wald calibration twin of `p4` and `p4_sdr` (Wald only) |
-| `interval_calibration/up_{oracle,learned_classifier}_tau5__twin` with controls | law P `price_up`, property learners | least multiple of 400 ≥ `2 n_kappa,upper` (planner 5,600) | about 6,400 | Wald twins of the passing below-rule cells |
-| `tail_coverage/price_up_tau5_*`, `price_down_tau3_*` | law P, primary learners | as computed | 1,000 | Wald only; **only if** 4.5 puts the committed rows below the rule |
+| `sdr_default_pseudo/p4_sdr__superlearner` | law B `p4`, `SDR`, `CorrectOutcome`, oracle hazard, pseudo learner `SuperLearner(task="regression", clip=None)` as `estimator.py:7378-7392` builds it | 4,000 | 600 | **reporting** (rev 2, M5); both variances recorded; the Fix-9 trigger of 6.3 |
+| `tail_coverage/pricing_ltmle_tau5_tail`, `pricing_sdr_tau5_tail` | law P, as the first row | 72,800 and 73,600 | 1,600 | gated Wald twins of the 8 red rows. The option is computed on the first 400 replicates and is **reporting** |
+| `tail_coverage/pricing_{ltmle,sdr}_tau3_tail` | law P, three nodes, `price_down`, primary learners, `OracleRatio` | 5,600 | 1,600 | gated Wald twins (new); option rows reporting |
+| `tail_coverage/atom_{ltmle,sdr}_tail` | law B', plans `natural`, `p5`, primary learners, density route, oracle hazard | 6,400 | 1,600 | gated Wald twins of `ate_regimen[p5 vs natural]` (new); `ey` rows and option rows reporting |
+| `tail_coverage/p4_{ltmle,sdr}__primary` | law B, primary learners, law-B `OracleRatio` on the classifier route | 104,400 | 1,600 | gated Wald twins of the four `p4` rows, cited for `G39.*.tau2` only. The option is computed on the first 400 replicates and is **reporting** |
+| `interval_calibration/p4_{ltmle,sdr}__twin` with `__shrunken_se_control`, `__noise_control` | law B, `CorrectOutcome`, law-B `OracleRatio`; SDR first node `UnitRangePseudo` | 104,400 | 3,600 | gated Wald calibration twins of `p4` and `p4_sdr` |
+| `interval_calibration/p5{,_sdr}__twin` with controls | law B', `CorrectOutcome`, density route, oracle hazard; SDR first node `UnitRangePseudo` | 6,400 | 3,600 | gated Wald calibration twins (new) |
+| `interval_calibration/up_oracle_tau5__twin` with controls | law P `price_up`, property learners, exact ratio | 4,000 | 3,600 | gated Wald calibration twin |
+| `interval_calibration/up_learned_classifier_tau5__twin` with controls | law P `price_up`, property learners, `SCREENED_CLASSIFIER[5]` | 4,000 | 3,600 | **reporting** (decision in 6.0) |
+
+**Check 2** (new test in the study's design test, beside check 1 of
+`tests/unit/test_mtp_tail_size.py`): every passing cell in a source study's `BELOW_TAIL_SIZE` with
+an exact tail size has a gated twin here. Each quantity the twin gates sits at or above the least
+multiple of 400 at or above twice that quantity's own `n_kappa`, read from the three CSVs. A
+mutation control lowers one twin's n by 400 and expects check 2 to fail. The red `tau5`
+`price_down` rows and the red `p4_sdr` cell are twinned too, although check 2 does not require it,
+because their owners' readings depend on it. A cell with only a lower bound is listed with its
+reporting twin and its reason.
 
 ### 6.2 The variance-learner screen (held-out configurations, declared before any run)
 
 The screen runs on the `diagnostic` stream, on configurations where the study gates no option row
-(M5). These are law P `price_down` at three nodes and `price_up` at five (n = 5,000, exact ratio,
-primary learners), and law B `p2` and `p3` (n = 4,000, `CorrectOutcome`, oracle hazard): 400 draws
-each, `LTMLE` and `SDR`, one fit per draw with both candidates. The gated laws (law P `price_down`
-at two and five nodes, law B `p4`) are held out. The conditional Wald-only `price_down_tau3` twin
-gates no option row.
+(review 2, M5). These are law P `price_down` at three nodes and `price_up` at five (n = 5,000,
+exact ratio, primary learners), and law B `p2` and `p3` (n = 4,000, `CorrectOutcome`, oracle
+hazard): 400 draws each, `LTMLE` and `SDR`, one fit per draw with each candidate. The gated laws
+(law P `price_down` at two and five nodes, law B `p4`) are held out. The `tau3` twins at 5,600
+gate only Wald rows, and their option rows report after the screen has chosen.
 
 Candidates: d3 (depth 3, 60 iterations, leaves ≥ 50) and d5 (depth 5, 200 iterations, leaves ≥ 20),
 both as in probe 5. The gap features are law P's own summaries and cannot be built for any law, so
@@ -756,18 +869,22 @@ Declared rule, using 6.4's reading rules on the screen's draws under the max:
 3. a tie within 0.01 goes to d3, which is cheaper.
 
 If both are dropped, the option does not ship, and the docs carry the screen's numbers. The preview
-(probe 6, 300 and 150 draws) gives a worst cell of 1.092 for d3 and 1.050 for d5, so d5 is chosen.
+(probe 6, 300 and 150 draws) gives a worst cell of 1.092 for d3 and 1.050 for d5, so d5 is
+expected. The committed reproduction (`probe6.csv`) agrees. `policy_variance.VARIANCE_LEARNER`
+already holds d5 at `817d5d5`. If the screen picks d3, the constant changes before any gated cell
+runs, and witness 6 is re-pinned to the d3 probe.
 
 ### 6.3 Controls and their target failure
 
 | control | target failure | rule and power |
 | --- | --- | --- |
-| Wald rows of `pricing_{ltmle,sdr}_tau5` (same fits as the option) | the below-tail-size shortfall the option exists for | the 99% Clopper-Pearson upper bound of coverage lies below 0.95, which needs at most 1,684 of 1,800 covered. Pass probability 0.9992, 0.9945 and 0.9815 at true coverage 0.916, 0.920 and 0.923 (`binom.cdf`). The design test recomputes it from a Jeffreys posterior over the pilot and raises R by 400 until it is at least 0.95 |
+| Wald rows of `pricing_{ltmle,sdr}_tau5` (same fits as the option) | the below-tail-size shortfall the option exists for | the 99% Clopper-Pearson upper bound of coverage lies below 0.95, which needs at most 2,440 of 2,600 covered. Averaged over a Jeffreys posterior from the 1,000 committed draws (coverage 0.916 to 0.923), the pass probability is 0.954 to 0.992 per row at R = 2,600. At rev 3's R = 1,800 the worst row (SDR `ey`, 0.923) read 0.900, so R rises to 2,600 (`r4_power.py`) |
 | `__shrunken_se_control` (option SE × 0.70) | an SE too small | the SE-ratio interval lies wholly below 0.93, so it reads red under 6.4 |
-| `__inflated_se_control` (option SE × 1.40), new; rides on the `p4` calibration cells and on `pricing_*_tau5`, sharing their fits | a clause that cannot see an interval too wide | the SE-ratio interval's lower end lies above 1.25, so it reads red under 6.4. At the probed 1.13 to 1.17 (law P, d5) and 1.04 to 1.10 (law B), × 1.40 gives 1.46 to 1.64, whose lower end at a half-width of 0.05 is far above 1.25 |
+| `__inflated_se_control` (option SE × 1.40); rides on the `p4` calibration cells and on `pricing_*_tau5`, sharing their fits | a clause that cannot see an interval too wide | the SE-ratio interval's lower end lies above 1.25, so it reads red under 6.4. At the probed 1.13 to 1.17 (law P, d5) and 1.04 to 1.105 (law B, committed reproduction), × 1.40 gives 1.46 to 1.64, whose lower end at a half-width of 0.05 is far above 1.25 |
 | `__noise_control` | an estimate noisier than its SE | the SE-ratio interval wholly below 0.93; noise SD from 2.2 |
-| a coverage-floor control on each gated coverage row (option SE × 0.70) | a coverage clause with no power | coverage's 99% upper bound below 0.90 |
-| `sdr_default_pseudo` (reporting; Fix-9 trigger, m8) | the unprojected default pseudo learner under heavy ratios | **Fix-9 is filed if either** the default Wald's coverage upper bound is below 0.95 (at most 554 of 600: probability 0.957 at probe 4's 0.904, 0.788 at 0.915) **or** its 99% SE-ratio interval lies wholly below 0.93 (half-width about 0.08 at R = 600, so a true ratio of 0.80 is detected with probability above 0.99). Declared before the run |
+| the calibration twins' `__shrunken_se_control` and `__noise_control` | as above, at the twin size | as above |
+| a coverage-floor control on each gated coverage row and each Wald twin (SE × 0.70) | a coverage clause with no power | coverage's 99% upper bound below 0.90; at a true 0.95 the controlled coverage is about 0.83 |
+| `sdr_default_pseudo` (reporting; Fix-9 trigger, rev 2 m8) | the unprojected default pseudo learner under heavy ratios | **Fix-9 is filed if either** the default Wald's coverage upper bound is below 0.95 (at most 554 of 600: probability 0.957 at probe 4's 0.904, 0.788 at 0.915) **or** its 99% SE-ratio interval lies wholly below 0.93 (half-width about 0.08 at R = 600, so a true ratio of 0.80 is detected with probability above 0.99). Declared before the run |
 
 ### 6.4 Replications, reading rules, pass probabilities
 
@@ -781,63 +898,121 @@ If both are dropped, the option does not ship, and the docs carry the screen's n
 | `conservative` | not red, `hi > 1.07`, coverage floor met | license with the stated limit "conservative: SE ratio <point> (<lo>, <hi>)" |
 | calibrated | `0.93 ≤ lo` and `hi ≤ 1.07`, coverage floor met | license with no limit |
 
-Half-widths measured on the probe draws under the max are 0.039 to 0.050 scaled to R = 1,800. At
-the probed points, law P `tau5` (d5, 1.13 to 1.17) reads conservative with probability above 0.99
-and red-too-wide with probability below 0.01. Law B (1.04 to 1.10) reads conservative or calibrated,
-and red with probability below 0.01. The design test computes each reading's probability from the
-pilots, as `replicates_from_pilot` does for the band.
+**Why R rises for the option rows (rev 4).** The clause's floor sits 0.07 below 1. At R = 1,000
+the 99% interval's half-width under near-normal errors is about 0.058, so an option with a true
+SE ratio of 1.00 reads red-too-narrow with probability 0.29. At 0.985 that probability is 0.53
+(`r4_power.py`). Each gated option row's R is therefore the least multiple of 400 at which
+P(non-red) is at least 0.99 at its planning ratio:
 
-- **Coverage floor.** 1,653 of 1,800, or 925 of 1,000 (99% Clopper-Pearson lower bound ≥ 0.90). At
-  the probed 0.982 to 0.986 (law P) and 0.95 to 0.98 (law B), the pass probability is 1.000. The
-  floor is not the tool for an undercovering option. A 0.93 floor at R = 1,800 passes only 0.82 of
-  the time at a true 0.95 (review 2, finding 2), so the SE-ratio clause's lower end does that job.
-- **Bias.** `|bias| / SD ≤ 0.25 - 2.576 / sqrt(R)` (the estimate is the default's).
-- **Twins.** As rev 1 6.3: 925 of 1,000; 1,835 of 2,000 or 1,380 of 1,500 at R = 1,600.
-- **Family-wise.** The design test states the joint probability that every gated clause reads
-  non-red, which must be at least 0.95.
-- **Declared M2 reading (m7).** On `boundaries_{ltmle,sdr}_p4` at R = 1,000, the default Wald's 99%
-  RMS-ratio interval is read. If it contains 1, the committed 0.93 to 0.94 is recorded as chance. If
-  it lies below 1, the shortfall is confirmed, and the `G10.continuous` and `G24.mtp.in_sample` Wald
-  notes quote the reading.
+| gated option rows | planning SE ratio (source) | R | P(each reading), per row |
+| --- | --- | ---: | --- |
+| `pricing_*_tau5` | 1.13 to 1.17 (probe 5, d5, 500 draws) | 2,600 (set by the control) | resampling the 500 draws (`r4_passprob.py`, at R = 1,800): conservative 1.00, red 0.00; floor and bias 1.00 |
+| `pricing_*_tau2` | not probed; the Wald rows read 0.968 to 0.978 at R = 1,000 and the option is at least the Wald SE, so planned at 0.985 | 4,400 | non-red 0.996 at 0.985, 0.960 at 0.975, 1.000 at 1.00 |
+| `p4_*__policy_variance` | 1.04 to 1.105 (probe 5, law B `CorrectOutcome`) | 2,800 | resampling the 800 draws: LTMLE conservative 0.68 to 0.74, calibrated 0.26 to 0.33; SDR conservative 1.00; red 0.00 |
+| `boundaries_*_p4` | 1.06 to 1.07 (probe 5, primary) | 1,000 | resampling the 300 draws: conservative 0.985 to 0.995, calibrated 0.005 to 0.015, red 0.00; with floor and bias 0.995 to 1.00 |
+
+**Twin option rows are reporting (rev 4).** Gating the option at the twin sizes would need R of
+about 2,800 at a true SE ratio of 1.00 (P(non-red) 0.996), and a fit with the option takes 15 to 17 s
+at 73,600 rows against 2 to 3 s for Wald alone (6.5). The twins check the Wald interval in regime, which
+check 2 needs. The option's validity at large n follows from nesting (3.3) and needs no twin. Its
+license comes from the user-n cells. The option's twin readings are published on 400 replicates
+(half-width of the SE-ratio interval about 0.09) as a large-n description, and they feed open
+question 3.
+
+**Wald twin clauses.**
+
+- **Truth and coverage twins (R = 1,600).** Pass needs at least 1,471 of 1,600 covered (99%
+  Clopper-Pearson lower bound ≥ 0.90), `|bias| / SD ≤ 0.25 - 2.576 / sqrt(1,600) = 0.186` and the
+  SE screen. At a true coverage of 0.945 the floor passes with probability 1.000, and at 0.93 with
+  0.954. Averaged over a Jeffreys posterior from a 400-draw pilot at 0.945, it passes with 0.964.
+  At rev 3's R = 1,000 those figures are 0.997, 0.755 and 0.916, so R rises to 1,600 for every truth
+  twin. That costs little except at 73,000 rows (6.5).
+- **Calibration twins (R = 3,600).** The source studies' rule needs the 99% bootstrap interval of
+  the SE ratio inside [0.93, 1.07]. Planned at an SE ratio of 0.99 (the committed below-rule cells
+  read 0.975 to 0.988 at their user n), it passes with 0.995 per cell at R = 3,600. At 0.985 the
+  figure is 0.985, and at 0.975 it is 0.910. R is fixed by `replicates_from_pilot`
+  (`tests/studies/mtp_study_tools.py:152-177`) from a 400-draw pilot at the twin size, as the source
+  studies size their calibration cells.
+- **Family-wise.** At the planning values, the product of the per-row pass probabilities is about
+  0.95. That is 0.99 or more for the `tau5`, `p4` calibration and `boundaries` option rows, 0.984
+  for the four `tau2` rows, 0.975 for the five gated calibration twins, and about 1.00 for the
+  fourteen gated truth and coverage twin rows. The design test recomputes it from the pilots,
+  predictive over each pilot's error as `per_arm_pass` does. It raises R by 400 on the weakest row,
+  or doubles that row's pilot, until the product is at least 0.95. Each control's power is at
+  least 0.95 on its own.
+- **Bias.** `|bias| / SD ≤ 0.25 - 2.576 / sqrt(R)` on every gated row (the option's estimate is the
+  default's).
+- **Declared M2 reading (rev 2, m7).** On `boundaries_{ltmle,sdr}_p4` at R = 1,000, the default
+  Wald's 99% RMS-ratio interval is read. If it contains 1, the committed 0.93 to 0.94 is recorded as
+  chance. If it lies below 1, the shortfall is confirmed, and the `G10.continuous` and
+  `G24.mtp.in_sample` Wald notes quote the reading.
 - **Declared red-cell reading** (module docstring, before any run). A red option row at the user n
   is a defect suspect for the option. Diagnose it with paired arms on fresh seeds, and never rerun to
-  change a verdict. That row's key gets no `wald_policy` license, and 4.4 lands only its BCa half. A
-  Wald control that covers at nominal means the study's premise is wrong: diagnose before
-  registering. The reporting cells' readings are stated before the run: `sdr_default_pseudo` Wald
-  0.90 to 0.95 (probe 4), and `pricing_learned_*` option 0.99 or more with SE ratio near 1.4
-  (probe 6).
+  change a verdict. That row's key gets no `wald_policy` license, and 4.4 lands only its BCa half.
+  A red Wald twin is a red cell in regime, and so a defect suspect for the default interval. The
+  cell it twins loses its gated reading (7.3), and its owner stays open. A Wald control that covers
+  at nominal means the study's premise is wrong: diagnose before registering. The reporting cells'
+  readings are stated before the run: `sdr_default_pseudo` Wald 0.90 to 0.95 (probe 4);
+  `pricing_learned_*` option 0.99 or more with SE ratio near 1.4 (probe 6); the twin option rows
+  `conservative` or calibrated, coverage at least the Wald rows'.
 
 ### 6.5 Budget and where it runs
 
-Per-fit seconds measured on one core (`b1_timing_large.py`, probe 5 and 6 outputs, `timing.py`).
-Law P `tau5` at 5,000: fit 0.21 s (LTMLE) and 0.20 s (SDR), option variance 2.1 s with d5 and 0.44 s
-with d3. The learned classifier fit takes 0.56 s. At 43,600: fit 1.1 s, variance 7.8 s. At 118,000:
-fit 2.7 s, variance 19.2 s. Law B at 4,000 to 5,000 on the density route: fit 1.9 to 2.2 s,
-variance 0.15 s (d3), about 0.7 s (d5). At 104,400 on the classifier route: fit 1.3 s, variance
-5.6 s. One screen draw with both learners: 1.5 s (law P, three nodes), 2.3 s (law P, five nodes),
-4.3 to 6.4 s (law B). The `SuperLearner` pseudo learner fit takes 25 to 40 s.
+**Per-fit seconds.** The implementer's notes record no per-fit times beyond one 1,000-row law-B fit
+(0.7 s idle, `progress.md`). Their probe reproduction took about 6 to 7 CPU-hours (`run.py`
+docstring). So rev 4 measured the shipped code at `817d5d5` on this planning VM: one core
+(`OMP_NUM_THREADS=1`), 4 vCPUs otherwise idle, one to three fits each including the draw. The
+script is `probes/r4_timing.py` and the output `probes/r4_timing.jsonl`; the script imports the
+branch's study modules.
+
+| fit | Wald only | with the option (d5) |
+| --- | ---: | ---: |
+| law P `tau5` at 5,000, LTMLE / SDR | 0.12 s / | 1.73 s / 2.07 s |
+| law P `tau5` learned classifier at 5,000, LTMLE | | 2.11 s |
+| law P `tau2` at 5,000, LTMLE / SDR | | 0.82 s / 0.60 s |
+| law P `tau3` at 5,600, LTMLE / SDR | 0.07 s / 0.07 s | 1.30 s (LTMLE) |
+| law P `tau5` at 73,600, LTMLE / SDR | 3.03 s / 2.01 s | 16.9 s / 14.8 s |
+| `up_oracle_tau5` / `up_learned_classifier_tau5` calibration fit at 4,000 | 0.21 s / 0.47 s | |
+| law B `p4` `CorrectOutcome` at 4,000, LTMLE / SDR | | 2.55 s / 2.02 s |
+| law B `p4` primary at 5,000, LTMLE / SDR | | 2.81 s / 2.68 s |
+| law B' atom primary at 6,400, LTMLE / SDR | 4.03 s (LTMLE) | 4.49 s / 5.19 s |
+| law B' `p5` / `p5_sdr` calibration fit at 6,400 | 2.82 s / 3.79 s | |
+| law B `p4` at 104,400, classifier route, primary, LTMLE / SDR | 0.87 s (LTMLE) | 6.53 s / 6.75 s |
+| law B `p4` at 104,400, classifier route, `CorrectOutcome`, LTMLE / SDR | 1.77 s / 1.50 s | |
+| `SDR` with the default `SuperLearner` pseudo learner at 4,000 | | 34.1 s |
 
 | part | CPU-hours |
 | --- | ---: |
-| declared `n_kappa` computations | 4 |
-| variance-learner screen, 400 draws × 4 configurations × 2 estimators | 3.2 |
-| 400-draw pilots of the gated cells | 3 |
-| `pricing_*_tau5`, R = 1,800, both estimators | 2.3 |
-| `pricing_*_tau2`, R = 1,000 | 0.6 |
-| `pricing_learned_*_tau5`, R = 1,000 (reporting) | 1.5 |
-| `p4` option calibration, about 2,800 each, with the three SE controls (no refits) | 4.5 |
-| `boundaries_*_p4`, R = 1,000 | 1.8 |
-| `sdr_default_pseudo`, R = 600 | 6 |
-| `pricing_*_tau5_tail` at up to 118,000, R = 1,000, both variances | 12 |
-| `p4` coverage twins at 104,400, R = 1,600, both variances | 6.1 |
-| `p4` Wald calibration twins at 104,400, about 2,800 each | 2 |
-| `price_up` calibration twins at about 5,600 (oracle 1, learned classifier 14) | 15 |
-| conditional `price_up` and `tau3` coverage twins | 1 |
-| total | about 63 |
+| declared `n_kappa` computations | 0 (done in stages 2 to 4) |
+| variance-learner screen, 400 draws × 4 configurations × 2 estimators, both candidates | 2.8 |
+| 400-draw pilots of every gated cell (Wald only on the twins) | 4.5 |
+| `pricing_*_tau5`, R = 2,600 | 2.7 |
+| `pricing_*_tau2`, R = 4,400 | 1.7 |
+| `pricing_learned_*_tau5`, R = 1,000 (reporting) | 1.2 |
+| `p4` option calibration, R = 2,800 each, with the three SE controls (no refits) | 3.6 |
+| `boundaries_*_p4`, R = 1,000 | 1.5 |
+| `sdr_default_pseudo`, R = 600 | 5.7 |
+| `pricing_*_tau5_tail` at 72,800 / 73,600, R = 1,600 (option on 400) | 5.2 |
+| `pricing_*_tau3_tail` at 5,600, R = 1,600, option on all | 1.2 |
+| `atom_*_tail` at 6,400, R = 1,600, option on all | 4.3 |
+| `p4` coverage twins at 104,400, R = 1,600 (option on 400) | 2.1 |
+| `p4` calibration twins at 104,400, R = 3,600 each | 3.3 |
+| `p5` calibration twins at 6,400, R = 3,600 each | 6.6 |
+| `up_oracle_tau5` and reporting `up_learned_classifier_tau5` twins at 4,000, R = 3,600 | 0.7 |
+| measured total | 47 |
+| margin for R raised by the design test, the smoke run and restarts (25%) | 12 |
+| total | **about 59** |
 
-The run goes on the local 16-core machine through the local Study queue, about 4 hours wall. A
-4-core cloud runner would need about 16 hours, which works but has little margin for restarts. The
-brief is headed "PRIORITY: fix study". Memory stays below 1 GB per worker at 118,000 rows.
+Rev 3's 63 rested on rev 2's per-fit times and on twin sizes up to 118,000. The shipped code is
+faster: the `tau5` option fit takes 1.7 to 2.1 s against the 2.3 s rev 2 measured for fit plus
+variance. And the largest twin is now 73,600 rows.
+
+**Where it runs.** The run goes on the **local 16-core machine through the local Study queue**:
+about 3 hours wall for the measured 47 CPU-hours at 16 jobs, or 4 hours with the margin. A 4-core
+cloud runner would need 12 to 15 hours, so the cloud is not faster. The per-core speed of the local
+machine against this VM is not measured, and the brief asks the runner to time the smoke run and
+report it. Memory stays below 1 GB per worker at 104,400 rows. The brief is headed "PRIORITY: fix
+study".
 
 ## 7. Docs and labels
 
@@ -846,8 +1021,9 @@ brief is headed "PRIORITY: fix study". Memory stays below 1 GB per worker at 118
 - Line 50: the fix row's text names the option and the study.
 - Lines 463-468, 533 and 535: the two owners' texts state the option's readings and the default
   Wald readings. They stay open until Eric decides on the criterion change of open question 6.
-- Lines 480-485 and 517 (`X39-below-tail-size`): add the tail-size classification and the twins'
-  readings as large-n checks. No row moves there in this plan.
+- Lines 480-485 and 517 (`X39-below-tail-size`): add the tail-size classification of 6.0, with
+  the `tau3` `price_down` rows and the `p5` contrast rows and calibration cells newly below the
+  rule, and the twins' readings as in-regime checks. No row moves there in this plan.
 
 ### 7.2 Technical reference and reader pages
 
@@ -866,7 +1042,14 @@ brief is headed "PRIORITY: fix study". Memory stays below 1 GB per worker at 118
   four `tau5` `price_down` primary rows stay experimental under the default variance; name the
   option and link the new page.
 - `docs/technical-reference/method-evidence/mtp-boundaries.md:218-221, 277-278`: the `p4` cells and
-  rows are below the tail size; link the new page.
+  rows, the `ate_regimen[p5 vs natural]` rows, and the `p5` and `p5_sdr` calibration cells are below
+  the tail size (n_kappa 52,158 and 3,120, `quadrature.csv`). Each sentence names its twin (104,400 or
+  6,400) and the twin's reading, and links the new page.
+- `docs/technical-reference/method-evidence/mtp-pricing.md`: the `tau3` `price_down` rows are below
+  the tail size (2 n_kappa up to 5,324, `law_p_moments.csv`); state the 5,600-row twins' readings. The
+  `tau5` `price_up` rows are gated at 5,000 by a margin of 72 rows; say so. `up_oracle_tau5` names
+  its 4,000-row twin, and `up_learned_classifier_tau5` names its reporting twin and why it cannot be
+  gated (6.0).
 - `docs/technical-reference/method-evidence/red-cells.md` (owner table, rows, and `:232-240`):
   regenerates from `red_cells.py`.
 - `docs/user-guide/longitudinal.md:374-395` (data-scientist reader): the warning paragraph and
@@ -897,6 +1080,9 @@ never chosen after the run.
 | `G24.mtp.in_sample` (SDR, two-node density) | `wald` | supported, `NO_SHORTFALL` (`support_dispositions.py:1656-1660`) | a **measured note** only: `p4_sdr` at n = 4,000 reads 0.936 below the tail size, plus the declared M2 reading of 6.4; the classifier twin is not cited (rev 2, M4) |
 | same | `wald_policy` | | supported from `p4_sdr__policy_variance` and `boundaries_sdr_p4`, the note naming `UnitRangePseudo` or `LinearRegression` first nodes and the limit if conservative. If `sdr_default_pseudo` triggers Fix-9, a `SHORTFALLS` entry for the unclipped `SuperLearner` pseudo learner is not possible on this key, which declares no learners (`_support.py:1108-1125`). That gap goes to Fix-9 |
 | `bootstrap_bca` on any G39 or G24 row | | not licensed | not licensed |
+| `G39.ltmle.tau3`, `G39.sdr.tau3` | `wald` (default) | supported | **supported while the `tau3_tail` twins pass** (rev 4). The `price_down` rows gain a first note naming the gated n, 5,600, as `_lh_note` does (`_support_rows.py:4613-4630`), and quoting the twin's reading. If a twin row is red, a `SHORTFALLS` entry names that quantity and the row's label for it is experimental |
+| `G10.continuous`, `G24.mtp.in_sample` | `wald` (default) | supported | unchanged label. The `p5` contrast and the `p5` (`G10`) and `p5_sdr` (`G24`) calibration cells gain the note "below the tail-size rule at the committed n (n_kappa 3,120); the 6,400-row twin reads <reading>". A red twin adds a `SHORTFALLS` entry for `ate_regimen[p5 vs natural]` on the key it belongs to |
+| `G39.ltmle.tau5` | `wald` (default), the `price_up` cells it cites | supported for `price_up` | the `up_oracle_tau5` citation names its 4,000-row twin. The `up_learned_classifier_tau5` citation gets the lower-bound note of 6.0 and quotes its reporting twin. A red `up_oracle_tau5` twin adds a `SHORTFALLS` entry for `ey_regimen[price_up]` |
 
 A row whose option cell reads red gets no `wald_policy` license; its kind stays experimental with
 a note quoting the red reading.
@@ -909,8 +1095,8 @@ trigger** (declared in 6.3): the default Wald's coverage upper bound below 0.95 
 SE-ratio interval wholly below 0.93. If it fires, file **Fix-9** "SDR default pseudo learner under
 heavy ratios" in TRACKER at the rank of "interval below level on an output labelled supported",
 above Fix-5's tier, quoting both readings. Its scope: the unclipped default and a projected default
-with its own registered pair. Keep the caveat. **`mtp-pricing-calibration`** changes only if Eric
-accepts the criterion change of open question 6. If an option cell reads red, both owners stay as
+with its own registered pair. Keep the caveat. **`mtp-pricing-calibration`** closes under Eric's decision of
+2026-11-12 (appended below) once the gated five-node `price_down` option cells read non-red. If an option cell reads red, both owners stay as
 they are, and the docs state the measured reading.
 
 ### 7.4 Procedure and the tutorial branch
@@ -918,13 +1104,14 @@ they are, and the docs state the measured reading.
 `python -m tests.prose`, judge each finding, `python -m tests.prose --update`, record `accepted:
 <reason>` in `tests/prose-report.md`; `nox -s docs` before hand-off. **Tutorial branch (m10):** the
 sequential-pricing tutorial (`docs/examples/sequential-pricing.ipynb`, output at about line 628)
-prints `supported` from `G39.ltmle.tau3` for `price_up` and `price_down`. If 4.5 puts the `tau3`
-`price_down` rows below the rule, `G39.ltmle.tau3` gains a `SHORTFALLS` entry for
-`ate_regimen[price_down vs natural_prices]` only if a twin at the gated size fails. The rule by
-itself only adds a first note naming the gated n, as `_lh_note` does (`_support_rows.py:4613-4630`).
-The label then stays supported, but the printed row changes, so the notebook is refit
+prints `supported` from `G39.ltmle.tau3` for `price_up` and `price_down`. **The branch applies
+(rev 4):** the `tau3` `price_down` rows are below the rule at 5,000 (2 n_kappa 5,282 to 5,324,
+`law_p_moments.csv`). `G39.ltmle.tau3` gains a `SHORTFALLS` entry for
+`ate_regimen[price_down vs natural_prices]` only if its 5,600-row twin fails. The rule by itself
+only adds a first note naming the gated n, as `_lh_note` does (`_support_rows.py:4613-4630`). The
+label then stays supported, but the printed row changes, so the notebook is refit
 (`pytest -q tests/unit/test_documentation_runtime.py -k sequential-pricing -m slow`) and the reader
-review runs on any changed prose. If the rows classify as gated, the tutorial does not change.
+review runs on any changed prose.
 
 ## 8. Order of work
 
@@ -935,9 +1122,12 @@ review runs on any changed prose. If the rows classify as gated, the tutorial do
 3. Law-B `OracleRatio`; the guard constants in the source studies (check that
    `git status -s tests/canonical/` is empty).
 4. `tests/diagnostics/fix5_heavy_ratios/` and its reading test.
-5. The study: module, properties, design test; the held-out learner screen (6.2) and its choice
-   recorded in the module docstring before any gated cell runs; pilots on the `diagnostic` stream; sizes and R fixed by the design test; declaration commit; design review
-   (step-prompts section 7); smoke with two replicates per group; local-queue brief.
+5. The study: module, properties, design test with check 2 and its mutation control (6.1); the
+   twin sizes of 6.0 derived in the design test from the three committed CSVs, never typed in; the
+   held-out learner screen (6.2) and its choice recorded in the module docstring before any gated
+   cell runs; 400-draw pilots on the `diagnostic` stream (no 50-draw route pilot, 4.6); sizes and R fixed by the design test; declaration commit; design review
+   (step-prompts section 7); smoke with two replicates per group, timed against 6.5's per-fit
+   seconds; local-queue brief.
 6. Run, read, register. Then, on the readings: the warning edit (4.4, either branch); support kind
    licenses and notes, with the text each row's gated reading names (7.3); `red_cells.py` text; docs; roadmap; the Fix-9 filing if the reporting cell
    calls for it. One PR, which merges once the gated cells read non-red.
@@ -952,9 +1142,10 @@ the estimand the variance is read for.
    and file Fix-9 only if it confirms a shortfall, per the TRACKER rule (Eric, 2026-11-11). Do not
    write "not SDR-specific" anywhere.
 2. **Study-wide twins for passing below-rule cells.** *Recommendation:* keep them, as rev 1 had and
-   the review agreed. They cost about 16 of the 63 CPU-hours (the `price_up` calibration twins and
-   the conditional coverage twins). Dropping them would leave the X39 rule applied to these studies
-   with no in-regime evidence for those quantities.
+   the review agreed. Rev 4 decides them cell by cell (6.0): the twins of passing below-rule cells
+   (`tau3` `price_down`, `p5`, `p5_sdr`, `up_oracle_tau5`, the `p4` rows) cost about 18 of the 47
+   measured CPU-hours. Dropping them would leave the X39 rule applied to these studies with no
+   in-regime evidence for those quantities, and check 2 would fail.
 3. **The option as the default later.** *Recommendation:* not in this row. The max makes the
    option valid wherever the default is, so the question is width, not validity. Its width still
    depends on the variance learner on heavy laws (SE ratio under the max 1.13 to 1.17 with d5 and
