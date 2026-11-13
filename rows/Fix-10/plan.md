@@ -1,6 +1,6 @@
 # Fix-10 plan: the step search reports false nonconvergence
 
-Rev 2.1, 2026-11-13. Base: cleverly-tmle `main` at `0ffb28e5`. Every `file:line` below is at that
+Rev 2.2, 2026-11-13. Base: cleverly-tmle `main` at `0ffb28e5`. Every `file:line` below is at that
 commit. Diagnosis: [diagnosis.md](diagnosis.md). Prototypes run for this plan are in this folder
 (section 0.3). Review of rev 1: [plan-review.md](plan-review.md).
 
@@ -19,6 +19,7 @@ commit. Diagnosis: [diagnosis.md](diagnosis.md). Prototypes run for this plan ar
 | m9. The OSP refit compared head with committed rows at `rtol=0` | Paired base and head refit in one environment, compared at `rtol=0`. Base against committed rows is a separate stack check at the replay tolerance (5.2) |
 | m10. The contraction gate had 1.6 times margin | One-cause: strict decrease plus a decades-per-iteration gate at 10 times margin. Two-cause: window maxima falling at least 6.5 times per 10 iterations against a measured 65 (4.4) |
 | nits 1-4 | updater 9 added (0.1); 3e-11 is absolute (0.3); the call is `collaborative.py:553` (3.2); the no-change exit compares `current.observed[mask]` (3.1) |
+| Rev 2.2, review 2 majors 1 and 2, minors 1 and 3, nits 1 and 2 | 5.2: clause 3 has per-column absolute limits (estimate 1e-6, SE 1e-9, residual 1e-5) and clause 4 is exact (the baseline rows with the regenerated cell swapped in, re-summarised, must give the regenerated `properties.csv` byte for byte; verdicts and counts exact). Clause 5 adds `dependency_lock_sha256` and the configuration. `check_osp_regeneration.py` is written, with its own controls (`controls` mode). The runner brief names the checker's path, pulls the plans repo, captures the background run's exit code, gives the polling command, states the expected wall time and a stop rule, and restores tracked files on relaunch. 4.3: the "`moved` forgets the `-inf` hold" mutant is equivalent too; it is replaced by "the slope's own moved state forgets the hold" while the loss keeps it, which fails check 1 (implementation) |
 | Rev 2.1, Q7 (row-owner decision) | `option-stopping-point` gets a complete regeneration with its own declared driver. Every row outside the step-bound cell must be byte-identical to the committed artifacts, and the step-bound cell may differ only at the 1e-8 scale with no flag flips. The targeted-regeneration tooling of rev 2 (5.2.1 to 5.2.4) is dropped, and 5.2 is now a runner-brief draft |
 
 ## Summary
@@ -610,8 +611,11 @@ Checks:
    - Bounded `G` without the scale (`events - hazards`): check 1 fails on state B.
    - Weights replaced by ones: check 1 fails.
    - The full cell's units left out of the sum: check 1 fails on state A.
-   - `moved` forgets the `-inf` hold (the empty cause's logit comes back at `low`): the other
-     causes' hazards in the empty cell's group change, and check 1 fails on state A.
+   - The slope's own moved state forgets the `-inf` hold (rebuilt with `clip_logits` and no
+     hold) while `line.loss` keeps it: the other causes' hazards in the empty cell's group
+     change in the slope only, and check 1 fails on state A (measured gap 3.0e-3). Rev 2.1's
+     "`moved` forgets the hold" was equivalent: both sides read the same mutated `moved`
+     (review 2 minor 1).
 
    No control drops the `-inf` mask in `_clip_tangent`. That mutant is equivalent: at an empty
    cell `shifted = -inf` already gives `tau = 0`, and `G = dN - h = 0` on counted units, so the
@@ -728,8 +732,11 @@ PRIORITY: fix study
 Study: option-stopping-point, complete declared regeneration (Fix-10).
 Branch: <row branch>   Commit: <COMMIT>  (pushed; HEAD must equal its upstream)
 Baseline (committed artifacts): 7833316a48167b5330bf8fa3718682f8b204a0a6
+Checker: /home/user/cleverly-beta-plans/rows/Fix-10/check_osp_regeneration.py at plans commit <PLANS>
 
 Setup
+  cd /home/user/cleverly-beta-plans && git fetch && git checkout <PLANS>   # holds the checker
+  test -f rows/Fix-10/check_osp_regeneration.py
   cd /home/user/cleverly-tmle
   git fetch && git checkout <row branch> && git reset --hard <COMMIT>   # only on a fresh clone
   git status -s                      # must print nothing
@@ -739,27 +746,33 @@ Setup
          VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
   OUT=$(mktemp -d /tmp/fix10-osp-XXXX)          # new, empty, outside the repository
 
-Run (the command of the committed run.log, with this machine's job count)
-  .venv/bin/python tests/canonical/option_stopping_point/regenerate.py --output $OUT --jobs $JOBS \
-      > $OUT.console 2>&1
-  echo "exit $?"
-  Run it in the background, and poll it in the foreground every few minutes with sleep-and-check.
+Run (the command of the committed run.log, with this machine's job count), in the background
+with its exit code captured:
+  ( .venv/bin/python tests/canonical/option_stopping_point/regenerate.py --output $OUT \
+        --jobs $JOBS > $OUT.console 2>&1; echo $? > $OUT.exit ) &
+Poll in the foreground until $OUT.exit exists (one command per poll):
+  sleep 240; tail -n 3 $OUT.console; cat $OUT.exit 2>/dev/null
   Do not end the turn mid-run: an idle cloud session is reclaimed and kills the job.
+  Expected wall time: about 20 minutes at 4 cores (the committed run took 1,168 s). If the run
+  has not finished after 2 hours, stop and report the console tail.
+  The run succeeded only if $OUT.exit holds 0.
 
 Checkpoints and relaunch
   The declared run keeps its scratch directory and its checkpoints, and prints both paths.
   Record them in the report. After a stop:
-    1. Move every untracked file under tests/canonical/option_stopping_point/ out of the tree.
-    2. Check that `git status -s` is empty.
-    3. Rerun the same command with a NEW empty --output (never --fresh).
-    4. Confirm that run.log says it reused the checkpoints.
+    1. git checkout -- tests/canonical/option_stopping_point   # undo a partial copy into the tree
+    2. Move every untracked file under tests/canonical/option_stopping_point/ out of the tree.
+    3. Check that `git status -s` is empty.
+    4. Rerun the same background command with a NEW empty --output (never --fresh).
+    5. Confirm that run.log says it reused the checkpoints.
 
 Acceptance (by code; exit status 0 required)
   PYTHONPATH=. .venv/bin/python /home/user/cleverly-beta-plans/rows/Fix-10/check_osp_regeneration.py \
-      --baseline 7833316a48167b5330bf8fa3718682f8b204a0a6 \
-      --study-dir tests/canonical/option_stopping_point > $OUT.check 2>&1; echo "exit $?"
+      check --baseline 7833316a48167b5330bf8fa3718682f8b204a0a6 \
+      --study-dir tests/canonical/option_stopping_point --commit <COMMIT> > $OUT.check 2>&1
+  echo "check exit $?"; cat $OUT.check
 
-Commit (only when the run exits 0 and the check exits 0), to <row branch>:
+Commit (only when $OUT.exit holds 0 and the check exits 0), to <row branch>:
   every file the declared run copied into tests/canonical/option_stopping_point/
   (property-replicates.parquet, properties.csv, replicates.parquet, summary.csv,
   performance-tests.csv, equivalence.csv, manifest.json, run.log, and any property-failure
@@ -767,37 +780,66 @@ Commit (only when the run exits 0 and the check exits 0), to <row branch>:
   `git status -s` must then be empty. Push it. If git push fails server-side ("commit_refs"),
   push the same files with the GitHub push_files tool.
   Change no code, threshold, seed, test or artifact by hand. Do not rerun to change a result.
-If the run or the check fails: commit nothing. Report the console tail, run.log and the check
-output to the row thread, and stop.
+If the run or the check fails: commit nothing, and run step 1 of the relaunch list so the tree is
+clean. Report the console tail, run.log and the check output to the row thread, and stop.
 Report: the exit codes, the scratch and checkpoint paths, wall time, and the check's summary lines.
 ```
 
 #### Acceptance check (`rows/Fix-10/check_osp_regeneration.py`, plans repo)
 
-The row thread writes this script before the brief and runs it on the smoke output's shape. It is
-not committed to cleverly-tmle. It reads each baseline artifact with `git show <baseline>:<path>`
-and the regenerated one from the study directory, and it exits 1 on any failed clause.
+The row thread wrote this script before the brief. It is not committed to cleverly-tmle. Run it
+from the cleverly-tmle root with `PYTHONPATH=.`. `check` reads each baseline artifact with
+`git show <baseline>:<path>` (or from a directory) and the regenerated one from the study
+directory, prints every clause, and exits 1 on any failed clause.
 
 1. `replicates.parquet`, `summary.csv`, `performance-tests.csv`, `equivalence.csv`:
    byte-identical files. Primary fits take no bound.
-2. `property-replicates.parquet`: the same row set and order, keyed by property, cell and
-   replicate. Every row outside `binary_ss_newton_step_bound__widened` must be equal in every
-   column, with floats compared bit for bit (`np.array_equal` on the raw float64, NaN equal to
-   NaN).
+2. `property-replicates.parquet`: the same columns, types, row set and order, keyed by property,
+   cell and replicate. Every row outside `binary_ss_newton_step_bound__widened` must be equal in
+   every column, with floats compared bit for bit (NaN equal to NaN).
 3. In the step-bound cell (16,400 rows):
-   - `covered`, `rejected`, `rule_met`, `failed_replicates`, `requested_replicates`, `n` and
-     `truth` exactly equal;
-   - `max |delta estimate| <= 1e-6`, `max |delta std_error| <= 1e-6` and
-     `max |delta residual| <= 1e-6`.
-   Print the three maxima. The 1,000-key prototype gave 1.3e-8 for the ATE estimate and 1.1e-11
-   for the SE. A delta above 1e-6 means a changed stop iteration: fail, and the row thread
-   diagnoses it.
-4. `properties.csv`: every line other than the step-bound row byte-identical. In that row the
-   `passed` and `property_passed` columns are equal, and every numeric column is within 1e-6
-   relative.
-5. `manifest.json`: `generated_with.subject` names `<COMMIT>`, a clean tree and the same stack as
-   the baseline. Print any stack difference (`run.log` lists them too). A stack difference makes
-   clauses 1 to 4 meaningless, so fail on one.
+   - `property`, `role`, `replicate`, `covered`, `rejected`, `rule_met`, `failed_replicates`,
+     `requested_replicates`, `n` and `truth` exactly equal;
+   - per row, `|delta estimate| <= 1e-6`, `|delta std_error| <= 1e-9` and
+     `|delta residual| <= 1e-5`, absolute. Each limit is about 10 times the paired maximum that
+     review 2 measured on 200 replicates (1.2e-8, 9.7e-12, 5.9e-7). `residual` is
+     `score / std_error` (`_option_stopping_cells.py:164`), and the exact step changes the
+     score left after the stop, so it moves about 50 times as much as the estimate.
+   It prints the three maxima. A delta above a limit means a changed stop iteration or a
+   changed fit: fail, and the row thread diagnoses it.
+4. `properties.csv`, exactly. The baseline replicate rows with the regenerated step-bound rows
+   swapped in, re-summarised by `summarize_properties` and written by `write_csv` (the recipe of
+   `tests/canonical/property_summary_identity.py`, which reproduces the committed bytes), must
+   equal the regenerated file byte for byte. Every line other than the step-bound row equals the
+   baseline line. In the step-bound row, `passed`, `property_passed`, `failed_replicates`,
+   `replicates`, `n`, `truth`, `coverage`, `rejection_rate` and `rule_met_share` are unchanged;
+   the moment and quantile columns follow exactly from the rows that clause 3 bounded, and the
+   check prints those that moved. No property-failure file may be present.
+5. `manifest.json`: `generated_with.subject` names `<COMMIT>` and a clean tree; the six versions
+   and `dependency_lock_sha256` (which covers pyarrow, the writer of the parquet bytes), the
+   schema version, study, slug and `configuration` equal the baseline's; and every `sha256`
+   entry is the hash of its file. A stack difference makes clauses 1 to 4 meaningless, so it
+   fails.
+
+**The checker's controls** (`controls --out <new dir> --swap 400 --jobs 4`, on copies of the
+committed artifacts; recorded in `rows/Fix-10/check_osp_controls.log`):
+
+| control | expected |
+| --- | --- |
+| committed artifacts against themselves | pass |
+| one byte of `summary.csv` changed | clause 1 fails |
+| one bit flipped in an estimate outside the cell | clause 2 fails |
+| one `covered` flipped in the cell | clause 3 fails |
+| 2e-6 added to one cell estimate | clause 3 fails |
+| one verdict flipped in `properties.csv` | clause 4 fails |
+| `numpy` version changed in the manifest | clause 5 fails |
+| the cell's first 400 replicates refitted at the row's head and swapped in, re-summarised, manifest restamped with the head commit | pass |
+
+The last control is the converse: a correct run must pass. It would have caught review 2's
+major 1. Run on 2026-11-13 at cleverly-tmle `21a85d9` against `7833316`: all eight controls
+behaved as expected (exit 0). The covered-flag and estimate mutants also fail clause 4, as they
+must. The swap moved 385 of 400 rows, with maxima 1.23e-8 (estimate), 9.7e-12 (SE) and 5.9e-7
+(residual); the step-bound row kept every verdict and count column.
 
 A failure of clause 1, 2 or 5 means the change is not confined to the bounded step, or the stack
 moved. Nothing is committed then, and the row thread diagnoses it before any rerun.
