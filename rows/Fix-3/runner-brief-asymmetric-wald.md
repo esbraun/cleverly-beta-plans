@@ -11,10 +11,8 @@ make any fix a post-look commit.
 
 ## Commit
 
-The declaration commit is `<DECLARATION_SHA>` (local sha `65f052eb` on `fix3-pr3`; the
-coordinator pushes it after PR 2 merges and replaces the placeholder). Every command below runs at
-that commit, not at a later one. If the coordinator has not replaced the placeholder, stop and
-report.
+The declaration commit is `65f052eb9e8812fde8bb4fb4d39c507bcaa5ac4e` on branch `claude/fix3-pr3` (pushed 2026-11-13). Every command below runs at
+that commit, not at a later one.
 
 ## Machine and keepalive
 
@@ -28,17 +26,17 @@ process), and never end your turn mid-run. After any restart, relaunch with the 
 
 ```bash
 cd /home/user/cleverly-tmle
-git fetch origin claude/project-thread-ehxpx0
-git checkout claude/project-thread-ehxpx0
-git reset --hard <DECLARATION_SHA>   # local only; the run guard needs HEAD == pushed upstream
+git fetch origin claude/fix3-pr3
+git checkout claude/fix3-pr3
+git reset --hard 65f052eb9e8812fde8bb4fb4d39c507bcaa5ac4e   # local only; the run guard needs HEAD == pushed upstream
 git status -s                         # must be empty
-git rev-parse HEAD origin/claude/project-thread-ehxpx0   # both <DECLARATION_SHA> (if origin moved on, see below)
+git rev-parse HEAD origin/claude/fix3-pr3   # both 65f052eb9e8812fde8bb4fb4d39c507bcaa5ac4e (if origin moved on, see below)
 uv venv --python 3.13 && uv pip install -e ".[dev,docs]"   # skip if .venv exists and imports work
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 ```
 
-If `origin/claude/project-thread-ehxpx0` is ahead of `<DECLARATION_SHA>`, check out a new local
-branch `fix3-run-aw` at `<DECLARATION_SHA>`, push it as `fix3-run-aw`
+If `origin/claude/fix3-pr3` is ahead of `65f052eb9e8812fde8bb4fb4d39c507bcaa5ac4e`, check out a new local
+branch `fix3-run-aw` at `65f052eb9e8812fde8bb4fb4d39c507bcaa5ac4e`, push it as `fix3-run-aw`
 (`git push -u origin fix3-run-aw`), and run from it so HEAD equals its pushed upstream.
 
 ## Step 1: the two smokes (non-held-out only; seconds to a few minutes)
@@ -137,7 +135,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 ```
 
 (plus the Claude-Session trailer your harness gives). Push to the branch you ran from
-(`claude/project-thread-ehxpx0`, or `fix3-run-aw`). If `git push` fails server-side
+(`claude/fix3-pr3`, or `fix3-run-aw`). If `git push` fails server-side
 ("commit_refs"), push the files with the GitHub `push_files` tool. Do not open a PR.
 
 ## Report
