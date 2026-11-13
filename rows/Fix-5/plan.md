@@ -1459,3 +1459,7 @@ declaration commit. On the probe numbers `c = 0.55` is expected (effective SE ra
 Open question 7 is settled: the five Wald calibration twins are sized at target (6.6), and
 `guide/studies.md` ("Calibration budgets across arms") gains the line on when the arm-pooled rule
 applies.
+
+## Decision (Eric, 2026-11-13 14:36Z)
+
+Eric gave his typed OK for the `BUILTIN_ALLOWED` entry in `tests/unit/test_refusal_codes.py` for the policy-weighted cluster guard (cleverly-tmle ef85ea9).
