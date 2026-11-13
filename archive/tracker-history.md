@@ -458,6 +458,36 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### Fix-10 (closed 2026-11-13)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 56 | Fix-10 Hazard step search reports false nonconvergence | diagnosis (`rows/Fix-10/diagnosis.md`) and plan rev 2.1 (`rows/Fix-10/plan.md`; review `plan-review.md`, amend then implement, all findings adopted): the step length becomes the root of the exact slope of the loss along the direction (brentq), at the point fit and the hazard walk; `walk_loss` split into helpers so X70 part (c) swaps its node weights. X70's 3.3e-5 two-cause case is slow real convergence cut by `max_iter=20`, not a stall. `option-stopping-point` gets a complete regeneration (its step-bound cell moves by about 1e-8) | cloud thread "Fix hazard step-search false nonconvergence" | re-review of rev 2.1, then implementation |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 1c | Fix-10 hazard step search reports false nonconvergence | `step_bound=` fits of the hazard walk (and the point fit if it shares the fault) report `converged=False` at the default `tol` while the estimate is right | no `step_bound=` walk stalls above the round-off floor; one-cause fits on the diagnosis law converge within the default `max_iter`; several-cause fits converge with a `max_iter` set from the measured rate (`GridLaw(causes=2)`: 24 to 101 iterations); nonzero witnesses pin the slope and the step | none. Coordinate shared hazard files with X70 and X91 |
+
+- 2026-11-13 15:2x: Fix-10 opened (Eric approved fix rows 14:54Z, via the coordinator) and claimed by cloud thread "Fix hazard step-search false nonconvergence" (sln0rg): the `step_bound=` search floor near 1.5e-8 leaves hazard fits `converged=False` at `tol=1e-10` (X70 plan rev 2.5). Ranked 1c: a wrong convergence report, not a wrong estimate.
+- 2026-11-13 16:0x: Fix-10 plan rev 2.1 after one review (1 blocker, 3 majors, all adopted); definition of done reworded (several-cause walks converge linearly and need a larger `max_iter`); X70's 3.3e-5 case read as slow convergence, not a stall.
+- 2026-11-13 19:5x: Fix-10 closed: cleverly-tmle #640 merged (main d25c4631, main CI green); option-stopping-point regenerated at 3f6ece6 (only the step-bound diagnostic cell moved, at most 1.8e-8).
+
+### Fix-2 (closed 2026-11-13)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 46 | Fix-2 the other five `band-finite-sample` cells | claimed; diagnosis and plan rev 3.1 (`rows/Fix-2/diagnosis.md`, `rows/Fix-2/plan.md`), reconciled with Fix-3's plan rev 2 (shared `kish_count` and cap at 5; a constant-cell estimate refuses the band as `constant_arm_cell`; held-out strata cell at n = 1,000 declared at risk). After Wave 2 three cells remain: `categorical_ltmle`, `cde_z0` (`default-simultaneous-bands`) and `strata` (`canonical-stratified-tmle`, shared with Fix-3). Route: opt-in per-coordinate t reference on the band (`band_reference="t"`, df = Kish count, floor 5) with its own study `band-t-reference`; decisions D1 to D7 for Eric | cloud thread "Fix six-regimen simultaneous band coverage" | plan review of rev 3.1 |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 2 | Fix-2 simultaneous bands below 0.95 | the other five `band-finite-sample` cells: `all_reported` of `canonical-ltmle-survival`; `categorical_ltmle`, `categorical_ltmle_crossfit` and `cde_z0` of `default-simultaneous-bands`; `clustered_regimens` of `clustered-cross-fitted-ltmle` | the owner's acceptance: a small-sample band correction with its own registered study, or re-declared cells, passes | the six-regimen thread. If it finds a defect or ships a correction, apply it here first |
+
+- 2026-11-12 21:47: Fix-2 claimed by the band thread ("Fix six-regimen simultaneous band coverage"); diagnosis of the three remaining red band cells (all 7,200 replicates refitted; no defect) and plan rev 1 written (`rows/Fix-2/`), plan review next.
+- 2026-11-12 22:08: Fix-2 plan rev 2: review findings addressed; reconciled with Fix-3's plan (one function, two rules; withheld estimates stay in the band or refuse it); `rows/Fix-2/sources.md` applied (common-df arm added as a diagnostic). Plan review of rev 2 next.
+- 2026-11-12 22:34: Fix-2 plan rev 3: rev 2 re-review addressed (3 majors, 13 minors); reconciled with Fix-3 plan rev 2 (no df withholding; constant-cell estimates refuse the band); held-out strata cell kept at n = 1,000, declared at risk (planning 0.9345, pass probability 0.70 at R = 4,000). Plan review of rev 3 next.
+- 2026-11-12 22:45: Fix-2 plan rev 3.1: rev 3 re-review addressed (2 majors, 4 minors); Fix-3's status split adopted (band refuses only on `constant_arm_cell_plugin`; `out_of_range_plugin` keeps today's band); declared R 5,200 with control clauses in the sizing; held-out cell a reporting row.
+- 2026-11-13 18:46: Fix-2 closed: opt-in `band_reference="t"` shipped in cleverly-tmle #634 with registered studies `band-t-reference` (gated, R = 5,600, all 11 t-band cells pass; red cells 0.946/0.954/0.954) and `band-t-reference-held-out` (reporting, 0.954). By owner decision the three red default-band cells stay owned until the default flips; their owner text names the option. Shared `kish_count` with Fix-3; Fix-3's `constant_outcome_cells` agreement test is in the band design test.
+
 ### Fix-8 (closed 2026-11-13)
 
 | order | row | status | owner | next step |

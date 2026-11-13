@@ -109,3 +109,4 @@ One dated entry per step, newest last.
     under `repeats` above 1. m5: the marginal docstring and the invariant say "0 when the draw has
     none" (kept the code: the default candidates already take 0 there).
 - 2026-11-13: implementation review (`impl-review.md`: merge after fixes; 1 blocker, 2 majors, 5 minors) remediated in cleverly-tmle f174a4d0; follow-up ef7603f7 draws a Generator's candidate seed only when a candidate needs one, so a Generator-seeded ensemble of seeded candidates leaves the generator where the fold draw left it (with a test). A/B replay of the other 139 studies running (base 0ffb28e vs branch, 20 replicates, --rtol 0).
+- 2026-11-13: done. cleverly-tmle #639 merged by Eric (main 45ef4eb; main CI green at d25c463, which contains it). A/B replay of the other 139 registered studies, base 0ffb28e vs branch ef7603f, 20 replicates, `compare --rtol 0`: every study equal.
