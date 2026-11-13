@@ -21,3 +21,9 @@ One dated entry per step, newest last.
   `SeedSequence((20261113, 6, r))`), files in `exploratory/`. The predictable-variation variance
   on the range-logit scale repairs the sparse-cell shortfall (treated cause 2 coverage 0.892 to
   0.954); max(IC, PV) widens gated rows 2% to 9% and is rejected. Plan rev 1 written (`plan.md`).
+- 2026-11-13 21:00: Fix-3 thread: PR 2 (#637, head 7cd04de1) already covers ContinuousSurvivalTMLE.
+  Risks take the range-logit interval automatically. Risk differences stay identity until Fix-3
+  PR 3 (correlated MOVER). The interval-audit screen covered continuous-time-survival (10/10
+  groups moved, largest coverage change 0.0079, no flips). For the plan: PR A's variance composes
+  through std_error, and its study must read the shipped (logit) interval and, after PR 3, MOVER
+  differences.
