@@ -1,9 +1,29 @@
 # X70 plan: hazard targeting beyond a held baseline treatment
 
-Rev 2, 2026-11-13. Code cited at cleverly-tmle `main` 9246a334. Planner: thread "Add hazard
+Rev 2.1, 2026-11-13. Code cited at cleverly-tmle `main` 9246a334. Planner: thread "Add hazard
 targeting beyond held baseline". Roadmap: `docs/roadmap.md` section "X70. Hazard targeting beyond
 a held baseline treatment" (lines 811-830); refusals H1, H2, H5, H7, H11 in
 `docs/technical-reference/scope-and-refusals.md` lines 591-620.
+
+## Rev 2.1
+
+Resolves `plan-review-2.md` (rev 2: amend then implement; 1 blocker, 5 majors, 5 minors, 3 nits).
+Every finding is adopted.
+
+| finding | resolution | sections |
+| --- | --- | --- |
+| 1 blocker: `--same-source` in the gate | dropped; the gate records both `meta.json` heads and needs exit status 0; any A/A control runs apart and is labelled | 3.0 |
+| 2 major: replay list and its rule | `eliminated-competing-events` added; the list is derived by grepping for `survival_model="hazard"`, `SurvivalCTMLE`, `SurvivalDRTMLE`, `Separable` and the hazard module's importers, and the grep is recorded in the PR; slugs space-separated | 3.0 |
+| 3 major: H5 alternative | the alternative names `iterated_mean` with `isotonic=False` first and the hazard walk where the design admits one; a test follows the alternative on an MTP regimen | 1.2, 4.1 |
+| 4 major: (d) wrong learner degenerate on $\beta_{aV}$ | the wrong learner keeps $W$ but misspecifies it (additive in $(k, a, W)$, no $a \times W$ term, on a law whose hazard has one); the design test requires a nonzero exact-law plug-in bias of $\beta_{aV}$ and positive pilot variance; the 4.1 sentence corrected | 4.1, 5 |
+| 5 major: no hold at a dose | held and full cells keyed (node, cause) at a continuous node and (node, categorical values, cause) at a mixed node, applied to every matching slot copy; test with a node that has no event of one cause | 2.3, 3.2, 4.2 |
+| 6 major: three reachable compositions | three refusals: H24 pooled hazards with an MTP regimen, H25 truncation replay of a fit with an MTP walk, H26 a tilt node after the first on a multi-node hazard fit | 1.2, 3.2, 3.3, 4.2, 4.3 |
+| 7 minor: H15 and H22 reachability | H15 and its test move to PR (a); check order H22, then H21, then H15, so the kind message wins | 1.2, 3.2, 3.3, 4.3 |
+| 8 minor: two (a) mutations | "copies updated apart" asserts divergence and a gap to the one-copy-per-prefix plug-in, not a miss; "shared mass" redefined as a regimen carrying mass on another regimen's duplicate slot, which must miss | 4.3 |
+| 9 minor: classifier route | weight agreement per ratio route and at a mixed node; one drop-ratio mutation plus a classifier fitted with the shift sign reversed | 4.2 |
+| 10 minor: cap measurement | traced peak over the whole hazard fit at `iterate="best"`; two-term prediction $a \cdot nTUJ + b \cdot nUp$; predictions deduplicated per prefix class | 2.4.3 |
+| 11 minor: "fits differ" check | committed pilot module read by the design test; floor of 0.10 on the non-monotone share for the cells without isotonic | 5 |
+| 12-14 nits | 2.4 wording on unmatched units; space-separated slugs; ω from the attached plans | 2.3, 2.4, 3.0 |
 
 ## Rev 2
 
@@ -108,16 +128,19 @@ the PR that delivers each.
 
 | id | trigger | type | message |
 | --- | --- | --- | --- |
-| H5 (narrowed, PR (d)) | `msm=` with `isotonic=True` | `CapabilityError`, `api_redirection` | "msm= with isotonic=True is not built. The isotonic projection moves the levels of one curve and leaves their influence curves as they were, and a working model fitted to projected levels has no influence curve this package derives." Alternative: "Fit msm= with survival_model='hazard' and targeting='one_step', which reports a monotone curve." |
+| H5 (narrowed, PR (d)) | `msm=` with `isotonic=True` | `CapabilityError`, `api_redirection` | "msm= with isotonic=True is not built. The isotonic projection moves the levels of one curve and leaves their influence curves as they were, and a working model fitted to projected levels has no influence curve this package derives." Alternative: "Fit msm= with isotonic=False (survival_model='iterated_mean'), or, where the design admits a hazard fit, with survival_model='hazard' and targeting='one_step', whose curves are monotone." |
 | H14 (new, (d)) | `msm=` with `survival_model="hazard"` and `targeting="iterative"` | `MethodConfigurationError`, `api_redirection` | "msm= with survival_model='hazard' needs targeting='one_step'. A working model's cells span the horizons, and the per-horizon algorithm restarts from the initial hazards at each horizon, so no one set of hazards solves the coefficient scores." Alternative: "Set targeting='one_step'." |
-| H15 (new, (c)) | a modified treatment policy at a node after the first, with `survival_model="hazard"` | `CapabilityError`, `api_redirection` | "regimen {label!r} holds a modified treatment policy at node {k}, after the first decision. The policy reads the treatment each unit would have received at that node under the earlier intervention, so the hazard plug-in would need the law of that natural treatment as a targeted factor." Alternative: "Use survival_model='iterated_mean', which supports a modified treatment policy at every node." |
+| H15 (new, (a); rev 2.1 moved it from (c), where H1 fires first) | a modified treatment policy at a node after the first, with `survival_model="hazard"` | `CapabilityError`, `api_redirection` | "regimen {label!r} holds a modified treatment policy at node {k}, after the first decision. The policy reads the treatment each unit would have received at that node under the earlier intervention, so the hazard plug-in would need the law of that natural treatment as a targeted factor." Alternative: "Use survival_model='iterated_mean', which supports a modified treatment policy at every node." |
 | H16 (new, (c)) | a tuned cap (`DoseQuantile`, `SupportBoundary`) with `survival_model="hazard"` | `CapabilityError`, `api_redirection` | "regimen {label!r} tunes its cap from the treatment law, and survival_model='hazard' does not build the tuner's term in the influence curve." Alternative: "Use survival_model='iterated_mean', which builds it." |
 | H17 (new, (a)) | enumerated paths over the cap (2.4.3) | `CapabilityError`, `api_redirection` | "regimen {label!r} draws its treatment from a known policy at {m} nodes, which gives {u} treatment paths with positive probability. The hazard fit holds the hazards of every path for every unit and cause, and {n} units, {T} nodes, {u} paths and {J} causes exceed the limit of {limit} values." Alternative: "Use survival_model='iterated_mean', which needs no path enumeration." |
 | H18 (extended, (a)) | separable regimens, `SurvivalCTMLE` or `hazard_pooling="pooled"` on a multi-node design | as the shipped refusal of each feature | each names the feature, that it is built for one baseline treatment, and the supported route. `refuse_pooled_designs` already refuses the pooled case (`src/cleverly/longitudinal/pooled_hazards.py:68-94`); the test adds the multi-node hazard trigger |
 | H19 (new, (c)) | `msm=` with a modified treatment policy regimen and `survival_model="hazard"` | `CapabilityError`, `api_redirection` | "msm= with survival_model='hazard' cannot take the modified treatment policy {label!r}. Each such policy is targeted by its own weighted walk, and a coefficient score sums cells of every regimen, so no one walk solves it." Alternative: "Fit msm= with survival_model='iterated_mean', which takes a modified treatment policy cell." |
 | H20 (new, (c)) | a separable regimen beside a modified treatment policy regimen | `CapabilityError`, `api_redirection` | "a Separable regimen and the modified treatment policy {label!r} cannot share one fit. A separable fit targets every regimen of the fit on the two hazard factors, and a modified treatment policy needs its own weighted walk." Alternative: "Fit the separable regimens and the modified treatment policy in two LTMLE calls." |
 | H21 (new, (a)) | a modified treatment policy at node 1 on a design with a treatment at several nodes | `CapabilityError`, `api_redirection` | "regimen {label!r} holds a modified treatment policy at the first of {T} decisions. survival_model='hazard' targets a modified treatment policy on one baseline treatment held over every node, and this design has a treatment at each node." Alternative: "Use survival_model='iterated_mean'." |
-| H22 (new, (a)) | a continuous or mixed treatment node after the first on a multi-node hazard fit | `CapabilityError`, `api_redirection` | "survival_model='hazard' on a design with a treatment at several nodes needs a categorical treatment at every node, and node {k} ({name!r}) {what}." Alternative: "Use survival_model='iterated_mean'." (A continuous later node can only hold a modified treatment policy, so H15 fires first unless node 1 is categorical; the test covers both orders.) |
+| H22 (new, (a)) | a continuous or mixed treatment node after the first on a multi-node hazard fit | `CapabilityError`, `api_redirection` | "survival_model='hazard' on a design with a treatment at several nodes needs a categorical treatment at every node, and node {k} ({name!r}) {what}." Alternative: "Use survival_model='iterated_mean'." Check order on a multi-node hazard fit: H22, then H21, then H15, so a continuous or mixed later node gets the kind message even though it can only hold a modified treatment policy. The test covers a continuous later node with a categorical node 1 and with an MTP at node 1. |
+| H24 (new, (c)) | `hazard_pooling="pooled"` with a modified treatment policy regimen and `survival_model="hazard"` | `CapabilityError`, `api_redirection` | "hazard_pooling='pooled' cannot take the modified treatment policy {label!r}. The pooled hazard fit predicts every regimen at its plan's treatment values and builds no design at a shifted dose." Alternative: "Set hazard_pooling='node', which predicts each shifted dose from its own design." Raised in `refuse_pooled_designs` with the regimens, before any learner |
+| H25 (new, (c)) | `truncation_curve()` (and every hazard replay) on a fit with a modified treatment policy walk | `CapabilityError`, `api_redirection` | "the truncation replay re-targets the retained initial hazards of one shared walk, and regimen {label!r} was targeted by its own weighted walk, whose slot hazards and loss weights the replay does not rebuild." Alternative: "Refit with each g_bounds= value, or replay a fit without a modified treatment policy." |
+| H26 (new, (a)) | a known-mechanism odds tilt at a node after the first on a multi-node hazard fit | `CapabilityError`, `api_redirection` | "regimen {label!r} tilts the declared treatment mechanism at node {k}. The hazard plug-in on a design with a treatment at several nodes needs that density at every counterfactual treatment history, and the declared mechanism gives it only at the observed history." Alternative: "Use survival_model='iterated_mean', which reads the tilt at the observed history." |
 | H23 (new, (a)) | `markov_order=` on a multi-node hazard fit | `CapabilityError`, `api_redirection` | "markov_order= restricts each node's hazard to the last nodes of the history, and survival_model='hazard' on a design with a treatment at several nodes builds its paths and their hazards on the whole treatment history. Its influence curve under that restriction is not derived here." Alternative: "Use survival_model='iterated_mean' with markov_order=, or drop markov_order=." |
 | H2 (until PR (b)) | unchanged | unchanged | unchanged |
 
@@ -274,7 +297,9 @@ as they do now.
 loss replaces the shipped one in its fallback (`solve_per_horizon`, `hazard.py:1372-1527`).
 
 **The weight.** $\omega_k = w \cdot$ `plan.cumulative_numerator(data)[:, k]` /
-`mechanism.cumulative(data, plan, g_bounds)[:, k]`, the iterated-mean convention for an MTP plan:
+`mechanism.cumulative(data, plan, g_bounds)[:, k]`, read from the plans after
+`attach_policy_numerators` (the numerator raises at an MTP node before), the iterated-mean
+convention for an MTP plan:
 at a categorical node the numerator is $g^d(A \mid W)$ and the bounded cumulative holds
 $g(A \mid W) G_k$; at a continuous node the numerator is the ratio $r$ and the treatment factor of
 the cumulative is one, so the bound acts on the retention (`sequential.py:1450-1468`, 2080-2106). The
@@ -285,10 +310,12 @@ weight of the iterated-mean fit of the same plan.
 
 **Held cells.** At a categorical node each slot value is a level, so the shipped `(T, L, J)` empty and
 full cells (`hazard.py:1053-1061`) map onto every unit's slot values: a slot whose value is level $a$
-at node $k$ takes the hold of cell $(k, a)$, and every copy of one $(k, a, W)$ shares it. A dose (a
-continuous node or a mixed node's dose component) has no followers set, so no cell is held there;
-the fit clips at the floor as it does for a within-stratum zero
-(`longitudinal-tmle.md:1236-1241`).
+at node $k$ takes the hold of cell $(k, a)$, and every copy of one $(k, a, W)$ shares it. At a
+continuous node the cell is (node, cause) over every follower at risk, with no dose in the key: when
+no follower has an event of cause $j$ at node $k$, every slot copy at that node is held at zero (and
+full cells likewise). At a mixed node the cell is (node, categorical component values, cause), applied
+to every slot whose categorical values match. Without these holds the clipped logit would leave a
+score the walk cannot solve (`longitudinal-tmle.md:1257-1259`, `test_m_a_clipped_cell_stalls_the_walk`).
 
 **Remainder.** A sum over nodes of products of the hazard error and the error of $r/G$, plus the
 product of the hazard error and the error of the law of $(A, W)$ under the plug-in at the shifted
@@ -353,8 +380,9 @@ $$\Delta\eta(i, k, s) = \sum_{u:\ \bar u_k = \bar s_k} \sum_r \gamma_r\, \frac{q
 where $\kappa_r(k, u)$ is evaluated on slot $u$'s own curve (its future differs from $s$'s). Copies of one
 prefix receive identical updates because the sum is the same set; a test asserts bit-equality of the
 copies after a walk. The score of target $r$ reads, at each node, the observed residual times the inner
-sum of the EIF. A unit whose observed prefix matches no slot has a zero covariate there and its hazard
-never moves; its loss term is constant along the walk.
+sum of the EIF. The direction is a function of the slot prefix and $W$, nonzero for every unit at every
+slot; what a unit whose observed prefix matches no slot lacks is a residual in the score, and its own
+unobserved-path hazard (not a slot) is never moved. Nothing zeroes the covariate by observed match.
 
 **2.4.1 Slot set and slot mass.** Every slot is a full treatment path for every unit, built from
 the regimen itself on every row, including rows that already had the event or were censored: the
@@ -380,10 +408,14 @@ enumerates one path per unit. The covariate history passed is `[W]`.
 
 **2.4.3 Cap.** A walk step holds the state (logits, hazards, survival, incidence), a candidate
 state, the direction and the per-regimen temporaries (`hazard.py:1259-1271`, 1812), each of
-$n \cdot T \cdot U \cdot J$ floats: about ten such arrays. The fit refuses (H17), before any learner,
-when the predicted peak exceeds 2 GB. The bytes per $nTUJ$ value are measured in the PR (a) smoke at a
-fixture near the limit (peak resident memory over the walk, by `tracemalloc`), and the constant and
-its measurement are recorded in the code comment and in a test that recomputes the prediction.
+$n \cdot T \cdot U \cdot J$ floats: about ten such arrays, one more state under `iterate="best"`, and the
+retained initial hazards. The slot prediction designs scale as $n \cdot U \cdot p$ per node; they are
+deduplicated per prefix class, since $\lambda(k \mid \bar a_k, W)$ depends on the prefix only. The
+fit refuses (H17), before any learner, when the predicted peak $a \cdot nTUJ + b \cdot nUp$ exceeds 2 GB.
+The constants $a$ and $b$ are fitted in the PR (a) smoke from the traced peak (`tracemalloc`, so
+"traced", not resident) over the whole hazard fit at `iterate="best"`, at two fixtures that vary
+$TJ$ and $p$ apart, and the constants and their measurement are recorded in the code comment and in a
+test that recomputes the prediction.
 Static and rule regimens do not reach it at practical $R$.
 
 **2.4.4 Mechanism along a slot.** `Mechanism.cumulative_with_unbounded` (`sequential.py:444-489`)
@@ -430,13 +462,17 @@ design or setting that is refused today.
 `SurvivalCTMLE` (`collaborative.py:82-93`), `SurvivalDRTMLE` (`drift.py:76`, 200-201, 1828) and the
 separable fits (`separable.py:84`) import the hazard internals this row changes. So each PR runs, on
 its head against `main`,
-`python -m tests.canonical.replay_committed replay --studies <list> ... compare BASE HEAD --rtol 0 --same-source`
-(the recipe of `tests/unit/test_hazard_block_pin.py:1-15`) over every registered study that runs
-hazard code: `canonical-ltmle-survival`, `canonical-ltmle-competing`, `survival-node-bounds`,
-`separable-effects`, `canonical-ctmle-selector`, `survival-ctmle`, `survival-dr-tmle`,
-`point-survival-hazard`, `point-survival-curve` and `point-survival-curve-crossfit` (the list is
-re-derived in each PR by grepping `tests/studies/` for the hazard module's importers). Any movement
-blocks the PR. PR (d) also extends `test_hazard_block_pin.py` with one pinned `SurvivalCTMLE` value and
+`python -m tests.canonical.replay_committed replay --studies <slug> <slug> ... compare BASE HEAD --rtol 0`
+(the recipe of `tests/unit/test_hazard_block_pin.py:1-15`, without `--same-source`, which would let
+an A/A run pass; the base side runs with `PYTHONPATH=<worktree>/src:<worktree>`) over every
+registered study that runs hazard code: `canonical-ltmle-survival`, `canonical-ltmle-competing`,
+`survival-node-bounds`, `separable-effects`, `canonical-ctmle-selector`, `survival-ctmle`,
+`survival-dr-tmle`, `eliminated-competing-events`, `point-survival-hazard`, `point-survival-curve` and
+`point-survival-curve-crossfit`. Each PR re-derives the list by grepping `tests/studies/` for
+`survival_model="hazard"`, `SurvivalCTMLE`, `SurvivalDRTMLE`, `Separable` and importers of
+`cleverly.longitudinal.hazard`, and records the grep. The gate records both `meta.json` heads (base
+`main`, head the PR) and needs exit status 0. Any movement blocks the PR. An A/A control, if run, is
+run apart and labelled. PR (d) also extends `test_hazard_block_pin.py` with one pinned `SurvivalCTMLE` value and
 one pinned `SurvivalDRTMLE` value.
 
 ### 3.1 PR (d)
@@ -481,12 +517,14 @@ one pinned `SurvivalDRTMLE` value.
   slots: at a categorical or continuous node, `history_design(1, treatment=slot values, ...)`; at a
   mixed node, the node-1 design with the observed component block replaced by
   `component_design(1, values=branch block)`. The observed slot reuses the observed design.
-- Held cells: at a categorical node the level cells are mapped onto each unit's slot values (2.3); a
-  dose holds none.
+- Held cells: at a categorical node the level cells are mapped onto each unit's slot values; at a
+  continuous node (node, cause) cells and at a mixed node (node, categorical values, cause) cells hold
+  every matching slot copy (2.3).
 - `target_regimens` splits the plans: MTP plans each run their own walk (or per-horizon solve) on
   their own inputs and state; the rest run the shipped shared walk. The returned dict is unchanged in
   shape.
-- `refuse_hazard_design` (`hazard.py:2225-2318`): H7 and H11 removed; H15 and H16 added.
+- `refuse_hazard_design` (`hazard.py:2225-2318`): H7 and H11 removed; H16 added. H24 in
+  `refuse_pooled_designs`; H25 in the replay entry (`_refit_bound`) before any targeting.
 - `_run_hazard` and `_hazard_block` (`estimator.py:3497-3611`, 5368-5481): the mechanism is evaluated
   at the MTP plan only; $\omega$ is built as 2.3 states. H19 and H20 are checked in
   `refuse_hazard_design` with the regimens, before any learner (today H7 keeps MTP plans away from
@@ -509,8 +547,8 @@ one pinned `SurvivalDRTMLE` value.
   `Plan.values`.
 - `hazard_inputs` builds held cells per (node, prefix value, cause) over the observed-prefix
   followers and applies each hold to every slot copy with that prefix (2.4.5).
-- `refuse_hazard_design`: H1 removed; H18, H21, H22 and H23 added; `refuse_pooled_designs`
-  unchanged; the H4 message edited.
+- `refuse_hazard_design`: H1 removed; H15, H18, H21, H22, H23 and H26 added (order H22, H21, H15);
+  `refuse_pooled_designs` unchanged; the H4 message edited.
 - `estimator.py:5593` (`levels = level_plans(prepared) if hazard else ()`) becomes the slot builder.
 - Support rows: `G` rows for static, rule and policy regimens on a three-node design, in sample and
   cross-fitted.
@@ -541,8 +579,9 @@ The shipped wrong-hazard witnesses use `abs=1e-8` at `tol=1e-10`
 
 - **Law-as-data witness.** Held binary $A$, binary $V = W_1$, $T = 4$, one cause; logit MSM
   $m = \operatorname{expit}(\beta_0 + \beta_1 a + \beta_2 t + \beta_3 aV)$, deliberately misspecified
-  (the true curve is not in the model). Correct mechanism, a wrong hazard learner (one logistic term
-  in $(k, a)$ with no $W$, so its plug-in $\beta_3$ is not zero by construction): the targeted
+  (the true curve is not in the model). Correct mechanism, a wrong hazard learner (additive logistic in
+  $(k, a, W)$ with no $a \times W$ term, on a law whose hazard has one; a learner with no $W$ would give
+  a plug-in $\beta_3$ of exactly zero under static regimens and uniform $h$): the targeted
   $\hat\beta$ equals the exact projection, computed by enumerating the law, within `1e-8`.
 - **Mutation: cell targets with a modifier.** The walk targets the cells instead of the coefficient
   scores. On the same law the coefficient score stays above `1e-4` and $\hat\beta_3$ misses the
@@ -559,7 +598,8 @@ The shipped wrong-hazard witnesses use `abs=1e-8` at `tol=1e-10`
   SE by more than 1%.
 - **Convergence plumbing.** A walk forced to stop short (`max_steps=1` through the private walk
   argument) makes `MSMRegimenFit.converged` false.
-- **Refusals.** H5 narrowed, H14.
+- **Refusals.** H5 narrowed, H14. The H5 test also follows its alternative: `msm=` with an MTP regimen
+  and `isotonic=False`, `survival_model='iterated_mean'`, fits.
 
 ### 4.2 (c)
 
@@ -581,15 +621,18 @@ The shipped wrong-hazard witnesses use `abs=1e-8` at `tol=1e-10`
 - **Continuous witness.** A Gaussian-location dose with a known density passed as a fixed density
   learner, additive shift $\delta$, a wrong hazard learner (no $W$ term): on $n = 20{,}000$ draws the
   targeted estimate lies within 4 SE of the quadrature truth and the weighted score is solved to
-  `tol`. For each ratio route (density and classifier) the drop-ratio mutation misses the truth by more
-  than 6 SE on the same draws.
+  `tol`. The drop-ratio mutation misses the truth by more than 6 SE on the same draws; a classifier
+  fitted with the shift sign reversed misses by more than 6 SE as well (the route-specific mutation).
 - **Weight agreement.** $\omega$ equals the iterated-mean fit's clever-covariate weight for the same
-  plan, categorical and continuous.
+  plan, at a categorical node, at a continuous node on each ratio route (density and classifier), and
+  at a mixed node. This ties the classifier ratio to the validated iterated-mean route.
+- **Held cells at a dose.** On the continuous law with a node that has no event of one cause, every
+  slot copy at that node is held, the walk converges, and the estimate is within 4 SE of the truth.
 - **Held cells.** A categorical MTP law with an empty level cell at one node: every slot copy of that
   level is held at zero; the copies stay bit-equal after the walk.
 - **Monotone curve.** Each MTP walk's curve is non-decreasing in floating point
   (`tests/unit/test_survival_monotone.py` pattern).
-- **Refusals.** H15, H16, H19, H20; the H7 and H11 tests turn into fit tests, and
+- **Refusals.** H16, H19, H20, H24, H25; the H7 and H11 tests turn into fit tests, and
   `tests/unit/test_longitudinal_mixed_node.py:466` changes with H11.
 
 ### 4.3 (a)
@@ -603,11 +646,13 @@ $q(1 \mid a_{k-1}, W)$ depending on the previous arm, and a one-hot policy "stay
   the enumerated truth within `1e-8`.
 - **Mutation: slots from `Plan.values`.** Building the slots from `Plan.values` (zero-filled off the
   risk set, collapsed policy) misses the truth by more than `1e-3` for always and for "stay".
-- **Mutation: copies updated apart.** Each slot updated by its own regimen's term only (no prefix
-  sum): copies of one prefix diverge (asserted) and the always and policy estimates miss by more than
-  `1e-3`.
-- **Mutation: shared slot mass.** A path shared by two regimens carries both regimens' mass in one
-  slot: the shared regimens' estimates miss by more than `1e-3`.
+- **Mutation: copies updated apart.** Each slot updated by its own term only (no prefix sum): copies
+  of one prefix diverge (asserted), and the reported estimate differs by more than `1e-6` from the
+  plug-in recomputed from one copy per prefix. No miss against the truth is asserted: path by path
+  the copies can each solve their own score.
+- **Mutation: double-counted slot mass.** Regimen $r$ carries nonzero $q$ on another regimen's
+  duplicate of a path it also owns, so that path's mass counts twice: $r$'s estimate misses by more
+  than `1e-3`.
 - **Mutation: node-1 weight only.** $\overline{gc}_k$ replaced by $g_1 c_1 \cdots c_k$: bias above
   `1e-3`. Control: a law whose later treatment copies the previous arm, so every dropped factor is one
   along the always and never paths; there the mutation agrees within `1e-8`.
@@ -620,7 +665,7 @@ $q(1 \mid a_{k-1}, W)$ depending on the previous arm, and a one-hot policy "stay
 - **MSM on multi-node regimens.** `msm=` over the four static paths of two nodes with a cumulative-dose
   term and a modifier: exact projection within `1e-8`; the cell-target mutation of 4.1 misses.
 - **Cap.** H17 fires before any learner at the predicted peak; the prediction test recomputes it.
-- **Refusals.** H18, H21, H22 (both orders), H23; H1's test turns into a fit test.
+- **Refusals.** H15, H18, H21, H22 (both orders), H23, H26; H1's test turns into a fit test.
 
 ## 5. Studies
 
@@ -635,8 +680,11 @@ the correct hazard learner is additive-logistic and not saturated, so targeting 
 
 **Wrong hazard learners**, one per part, each with its exact-law plug-in bias computed in the design
 test and required to be at least 3 efficiency SDs at the primary n, so targeting necessity and the
-both-wrong DR cell have something to show: (d) a logistic hazard in $(k, a)$ with no $W$ (the
-design test computes the bias of its plug-in $\beta$, coefficient by coefficient); (c) a logistic hazard in $(k, a)$
+both-wrong DR cell have something to show: (d) an additive logistic hazard in $(k, a, W_1)$ with no
+$a \times W_1$ and no $W_2$ term, on a law whose true hazard has both (the design test computes the
+bias of its plug-in $\beta$ coefficient by coefficient, and requires the plug-in $\beta_{aV}$ to have a
+nonzero exact-law limit and a positive variance over the pilot draws; a learner with no $W$ gives
+$\beta_{aV} = 0$ in every sample); (c) a logistic hazard in $(k, a)$
 with no $W$; (a) a logistic hazard in $(k, A_k)$ with no $A_{k-1}$ and no $W$. The intercept-only
 learner of `point_survival_hazard_properties.py:30-34`, whose plug-in contrast is zero in every
 sample, is not used.
@@ -645,9 +693,12 @@ sample, is not used.
 `reporting` cell that fits the same draws with `survival_model="iterated_mean"` (without isotonic in
 `hazard-msm`, where msm= with isotonic stays refused; with and without `isotonic=True` elsewhere) and
 records, at the primary n: the share of replicates whose iterated-mean curve decreases somewhere, and
-the SD of the paired difference between the two fits over the efficiency SD. The design test computes
-both on 200 pilot draws and requires the paired-difference ratio to be at least 0.05, so the cell
-measures a difference that exists; the declaration states the pilot values.
+the SD of the paired difference between the two fits over the efficiency SD. A pilot module
+(`tests/studies/<study>_pilot.py`) computes both on 200 draws and commits its output; the design test
+reads that artifact (`tests/unit/test_eliminated_competing_events_design.py:200-212` pattern). It
+requires the non-monotone share of the cells without isotonic to be at least 0.10, with its binomial
+interval at 200 draws stated, and the paired-difference ratio to be at least 0.05; the declaration
+states the pilot values.
 
 Replication counts below are provisional. Each design test computes the calibration pass
 probability from the SE-ratio rule (at least 0.90 per cell, arm-pooled family-wise 0.95, smallest
