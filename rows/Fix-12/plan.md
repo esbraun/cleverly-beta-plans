@@ -162,3 +162,23 @@ that review (the window drops `L1`) is unchanged by this fix and stays with X70'
    Recommend no: the restriction is node-indexed and identical on non-held designs; changing it
    for held designs only would make one declaration mean two things. The doc tells users to put
    such covariates in `baseline=`.
+
+## Rev 1.1 (2026-11-13): plan review dispositions
+
+Review: [plan-review.md](plan-review.md), verdict "amend then implement" (0 blocker, 1 major,
+2 minor, 2 nit). All adopted:
+
+- Major (existing mutation controls search `history_design` for the moved formula): both now
+  mutate `first = self.window_arm_start(time)` to `first = self.window_start(time)`, a
+  mechanism-only mutation as before (`test_option_markov_order_witness.py`,
+  `test_option_markov_order_design.py`). `mutant_bias_over_sd(EY_NEVER)` is `-0.7304720947352517`
+  on main and on the branch.
+- Minor (one mutation reverts both halves): split into two controls. The mechanism half
+  (mutated `history_design`) is witnessed by `SequentialIPW` missing every regimen; the outcome
+  half (patched `_outcome_arm_start`) by `SequentialGComputation` missing the rule and the
+  policy while the static plans stay exact.
+- Minor (run list): `nox -s docs` equivalent (`sphinx-build -W`) runs before the PR; the fast
+  suite runs in CI (project rule: no full suite in the cloud).
+- Nits: the `_outcome_arm_start` docstring and the `history_design` comment are updated;
+  `study.py:1191` ("the last k + 1 nodes only") stays true. The study page's limitations are
+  left as they are: held designs carry no support row, so the study makes no claim about them.
