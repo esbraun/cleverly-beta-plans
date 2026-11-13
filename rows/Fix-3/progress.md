@@ -266,3 +266,5 @@ Commit `7048261`, pushed (review `impl-review-registration.md`).
   SE-ratio interval is not in a committed artifact, so pages cite SE ratio 0.996 only.
 - mtp-pricing-calibration text per Fix-5; "not regenerated, as Fix-5 agreed".
 - Doc-test batch run in chunks (method_evidence split in five via `@file`).
+
+- 2026-11-13 17:49Z: Eric chose "Keep normal, decline the fallback" on 8.12: logit working-model coefficients keep the normal reference; the pre-declared capped-t fallback is declined. Their small-stratum SE shortfall stays with owner X8-logit-small-stratum.
