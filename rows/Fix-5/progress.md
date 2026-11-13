@@ -155,3 +155,11 @@ One dated entry per step, newest last.
     test_mtp_boundaries_design, test_study_provenance, test_policy_variance 308 passed;
     `git status -s tests/canonical/` empty.
   - Still open: stage 5 onward.
+- 2026-11-13: impl-review remediation (commits e29ddfc, 9f96c6b, 37f8494, 43e8061, 6501768 and
+  the refusal-scan allow-list commit, pushed). Majors 1, 2, 4 (restructure) and minors 1 to 5 fixed,
+  plus nits 1 and 2 as comments. Major 3: probes 1, 2, 4, 5, 6 and the screen were already pinned;
+  the cited linearized BCa span 0.908 to 0.923 is now pinned too. A/B replay: resumable driver
+  (scratchpad fix5-remed/ab_driver.sh, one `replay --studies <slug> --replicates 20 --jobs 4
+  --write` per study and side, threads 1; base worktree at 1702164, branch worktree at 9f96c6b).
+  At handback, 51 of 132 studies have run on both sides and `compare --rtol 0` finds them equal.
+  The rest of the run is still going, detached. Finish with assemble.py, then compare A_all B_all.
