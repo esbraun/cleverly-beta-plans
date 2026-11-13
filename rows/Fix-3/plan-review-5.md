@@ -218,3 +218,89 @@ Remediation. Say so in 9.5 and on the evidence page, and compare D1 with `rare` 
   At 0.14 to 0.27 s per owner fit and under 0.1 s per small fit, 56,000 fits cost about 1.5 to 2
   CPU-hours. The declared 12 holds.
 - **Paired gains:** sized; `c = 0` by nesting is correct for the hull against the capped t.
+
+## Rev 6 confirmation
+
+Read at `ebda1d6`: the plan's Rev 6 table (plan.md:50-56), 9.7's gated-cell rule and falsifiers
+(plan.md:1514-1566), the sizing table (plan.md:1596-1604), `exploratory/rev5/rev6_sizing.out` and
+`exploratory/rev5/width_predict.out`. No estimator was run on any held-out law. Nothing new was run
+here: every number below is quoted from those two outputs.
+
+**Verdicts.**
+
+- **Part A: implement.**
+- **Part B: run.** One nit (R6-1) can be folded in during implementation.
+
+| finding | rev 6 | status |
+| --- | --- | --- |
+| A1 MAJOR, heavy-side claim against the uncorrected `z_0` | claim reworded to what the tail clause tests: "no one-sided miss rate shown above 0.040 at 99% (passing observed rates up to 0.0483)". No per-tail rate is derived, with `z_0` named and the sixth moment stated (plan.md:120-121) | resolved |
+| A2 minor, `r` near 0 | adopted per the table | resolved |
+| A3 minor, stale 3.1 row and line numbers | adopted per the table | resolved |
+| A4 minor, 8.12 against the defect-suspect rule | 8.12 now goes to Eric as a decision, which is the right owner | resolved (pending Eric) |
+| A5 nit, MOVER monotonicity | adopted | resolved |
+| B1 MAJOR, harm falsifier cannot fire | replaced by the C3 width clause (below) | resolved |
+| B2 MAJOR, R rule, coverage-leg power, tail threshold | split reading (below); tail threshold 0.040; the trade is stated per failure pattern | resolved |
+| B3 minor, shared mechanism classes | adopted per the table | resolved |
+
+**Newly introduced items.**
+
+- **C3 width clause (threshold 1.08).** I trust the prediction for this use. On both diagnostic
+  laws the quadrature predictor errs high:
+  - H2: 1.084 and 1.051 predicted against 1.071 and 1.039 read.
+  - Lognormal 0.6: 1.367 and 1.292 predicted against 1.064 and 1.042 read (`width_predict.out`).
+
+  The lognormal failure comes from the predictor's inputs. Population moments 1 to 6 feed both
+  `sd(a_hat)` and the normal approximation to `a_hat`, and with a huge sixth moment (`nu_pop` 5.7)
+  both are poor. C3 is a Laplace law with every moment finite, `nu_pop` 20.8 and 28.4, and
+  `sd(a_hat)` only 0.0295 and 0.0233 at m = 300. It is therefore in H2's regime, not lognormal's.
+  An error in the high direction makes the C3 predictions (1.049 and 1.039) conservative upper
+  estimates.
+
+  The clause itself does not depend on the prediction. With the mean width ratio's SE about 0.0006
+  over 4,000 fits, it fires with probability 0 at the prediction and 0.5 at a true ratio of about
+  1.0785 (`rev6_sizing.out`). It is decided by the true mean ratio against 8.13's accepted cost
+  plus two points, as intended.
+
+  The plan already states that the predictor errs high and is not used on lognormal
+  (plan.md:1562-1565). No finding.
+
+- **Split reading.** Principled, and pre-declared without choosing after the fact. Replicates
+  within a cell are iid draws from per-replicate seeds. The subset is "the first 2,000 by
+  replicate index, fixed before the run" (plan.md:1516), so it cannot depend on the results.
+  Coverage is read on the guide's R, which keeps the guide's calibration and its power against a
+  two-sided shortfall (0.8208 for the symmetric pattern). The extra 2,000 serve only the one-sided
+  clauses, which need them (refuted pattern: tail fires 0.9689 at R = 4,000 against 0.8452 at
+  2,000). The guide's rule against buying replications targets added replications that rescue a
+  marginal coverage verdict, and the coverage verdict here never sees them.
+
+  The trade is disclosed: the coverage legs alone catch the half-repaired pattern with
+  probability at most 0.3084, and that pattern is left to the tail clause. No finding.
+
+- **Tail threshold 0.040.** Fixed before any corrected construction is read, halfway between 0.025
+  and the refuted 0.055. At R = 4,000 the largest passing count is 193 (0.0483). The clause fires
+  0.0042 at 0.040, 0.1517 at 0.045, 0.6783 at 0.050 and 0.9688 at 0.055 (`rev6_sizing.out`). The
+  claim's wording matches what is tested. No finding.
+
+- **Family pass and red chance.** At perfect calibration the family pass probability is at least
+  0.9720 against the guide's 0.95, with each cell's lower bound between 0.99524 and 0.99822. The
+  designed chance of no red row is at least 0.9032, so the red chance is at most 0.097. It is
+  stated and attributed to `ho_hurdle_ey1`, whose predicted pass probability is 0.92322 because
+  its predicted heavy tail sits just under 0.040.
+
+  This satisfies the guide's requirement to state the designed chance of a red row. A red on that
+  cell would be read under the stated red-cell rule, not relabelled. Witness powers are 0.99621
+  and 1.0. No finding.
+
+**R6-1 nit.** The width clause's "99% bootstrap upper bound" does not name its details:
+
+- the resampling unit (the 4,000 fits of the cell, with the paired widths resampled together);
+- B;
+- the seed;
+- the interval type (percentile).
+
+Fix them in 9.7 or in the study's analysis script before the run, so the bound is reproducible.
+This does not change the verdict, because at an SE of about 0.0006 any reasonable choice gives the
+same decision away from about 1.078.
+
+Thread decisions 8.11 and 8.13 are noted as settled. 8.12 is with Eric. None of them blocks
+implementation or the run.
