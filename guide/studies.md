@@ -82,7 +82,12 @@ registers its result and joins `archive/tracker-history.md`.
   R = 1,600 and 0.95 at R = 2,400. Size R so the pass probability under perfect calibration is at
   least 0.90, computed in the design test. Never copy R from a sibling study.
 - **Calibration budgets across arms.** Use the arm-pooled predictive rule: the smallest multiple
-  of 400 with a family-wise pass probability of at least 0.95.
+  of 400 with a family-wise pass probability of at least 0.95. It applies when the pilots are
+  large enough that the predictive SD of each arm's SE ratio is well inside the band. When pilots of
+  a few hundred draws leave that SD near half the band, the rule cannot size the family at any R;
+  then size each arm at target (pass probability at SE ratio 1 and nominal coverage, family product
+  at least 0.95), extend the pilot of any arm whose plug-in pass probability is below 0.90, and
+  diagnose a confirmed departure before the declaration (Eric, 2026-11-13; Fix-5 plan 6.6).
 - **Power cells.** Compute each power or rejection cell's exact-law power from the declared
   contrast, efficiency SD and n in the design test, and reach the declared floor before the
   declaration commit.
