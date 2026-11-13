@@ -171,3 +171,23 @@ clean, `HEAD` equal to upstream, RM18 R6 `refusals()` empty.
   `property-failure-accounting.csv`, `property-failure-witnesses.parquet`). H2's expected 3.1
   failed fits make them likely (P about 0.95). The driver writes them to `--output`, so either the
   runner copies them by hand or `publish_run` gains them (a shared harness change, not made).
+
+## 2026-11-13: registration (PR 1 merge-ready)
+
+Commit `5e11aac` on `claude/project-thread-ehxpx0`, pushed; registers the run of `550f4ae`.
+
+- `registered()` gains the study; descriptions for the primary, all 79 rows and the 8 families,
+  pinned to the study by a design test; `document.py` prints both legs and the paired gain;
+  `test_method_evidence` restates the per-row rules (two legs, non-H1, witness).
+- Page `small-sample-wald-intervals.md`, grid row, toctree entry. Only bounded means supported;
+  strata-boundary-mean cells keep their owner until PR 2 flips the default (stated on the page).
+- Owners: X8-logit-small-stratum + `ho_logit_msm_a/_w`; new `F3-difference-near-bound`
+  (`ho_sparse_treat_ate`) and `F3-skewed-continuous` (`ho_hurdle_ey1`, `lognormal06_ey1`), with
+  the requested acceptance text; Fixes row 2 lists them. Ledger 211 to 216 rows, 42 studies.
+- Support-row exemption for `small-sample-wald`.
+- Found: the summary read `withheld == ""`, but the committed Parquet stores null, so the fast
+  tier's recompute saw 0 shown fits. Normalized (`withheld_triggers`); recompute now equals the
+  committed summary, accounting and falsifiers. No result moved; module hashes are not gated.
+- Checks: targeted 1,568 passed; doc tests 4,353 passed; prose ledger unchanged; sphinx -W clean.
+- `origin/main` moved (#631, support keys, touches `_support_rows.py`); `git merge-tree` of
+  `550f4ae` with it is clean, not merged. PR body drafted in `pr1-body.md`.

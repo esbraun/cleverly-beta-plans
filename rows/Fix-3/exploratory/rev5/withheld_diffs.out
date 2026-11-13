@@ -1,0 +1,7 @@
+cell                             R withheld                    trigger counts  id-normal cov at withheld  cov elsewhere
+boundary_mean_n1000_ate       2000   0.0085             {'constant_cell': 17}              0.824 (14/17)         0.9455
+boundary_mean_n1000_ey1       2000   0.0085             {'constant_cell': 17}               0.000 (0/17)         0.9002
+boundary_mean_n500_ate        2000   0.0955            {'constant_cell': 191}            0.859 (164/191)         0.9635
+boundary_mean_n500_ey1        2000   0.0955            {'constant_cell': 191}              0.000 (0/191)         0.9442
+rare_ate                      2000   0.0185             {'constant_cell': 37}              0.838 (31/37)         0.9496
+rare_ey1                      2000   0.0185             {'constant_cell': 37}               0.000 (0/37)         0.9027
