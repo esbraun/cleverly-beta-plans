@@ -21,7 +21,7 @@ artifacts, and you never rerun a study to change its result. Report back to the 
 - Build the venv per the repo's `README.md` / `docs/development/contributing.md`
   (`uv venv --python 3.13 && uv pip install -e ".[dev,docs]"`), then check
   `.venv/bin/python -c "import cleverly; print(cleverly.__file__)"` points into this checkout's `src`.
-- Before every study: `export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1`.
+- Before every study: `export PYTHONPATH=. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1`.
 - Job count: `J=$(nproc --all)`.
 
 ## Keepalive (read this)
