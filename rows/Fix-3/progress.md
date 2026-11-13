@@ -96,10 +96,8 @@ H3's fit is `fit_msm`, the same function as `logit_msm`, which the smoke ran.
 
 ### Plan discrepancies found
 
-- Plan 5.4 says `rare_ate` "would pass with probability 0.49"; `rev3_sizing.out` and
-  `rev4_sizing.out` print 0.8440 (at w = 0.0157, coverage 0.9556), and the design test pins
-  0.8440. The exact share is 0.01558 (the script rounded it up to 0.0157). Either way it stays
-  reported; the plan's number should read 0.84.
+- ~~rare_ate 0.49 vs 0.8440~~ Withdrawn (review m6): the plan is right. 0.4933 is at perfect
+  calibration; 0.8440 is at the exploratory coverage 0.9556. The design test pins both.
 - Plan 5.2.2 gives H3's withheld share as 1.1e-8; `rev4_sizing.py` priced it at 0. Negligible;
   `DECLARED_WITHHELD` keeps the sizing's 0 and the test allows 1e-6.
 
@@ -109,3 +107,38 @@ H3's fit is `fit_msm`, the same function as `logit_msm`, which the smoke ran.
   (`registry.py` entry, the evidence page, `KNOWN_GAPS` if any). The run's cost was not timed
   beyond the smoke: 32 non-held-out fits took 27.7 s on 4 workers.
 - R4-1 and R4-2 (review 3) belong to PR 2.
+
+## 2026-11-13: PR 1 review remediation (impl-review-pr1.md)
+
+Commits `ea45469` (m1, n2) and `081d945` (M1-M3, m2-m6, n1, n3), pushed to
+`claude/project-thread-ehxpx0`.
+
+- M1: `leg_passes` reads `lower_leg_ci_lower` (withheld and failed as misses over all R) and
+  `shown_ci_upper`; the falsifiers, the controls and every diagnostic row read it. Gated rows
+  keep the complete case in `passed`, which the accounting turns into the worst case (D13).
+  Test: review's case (3 failed, 1,870 of 1,997) fires the df falsifier; the old read did not.
+- M2 (coordinator's decision): the primary's shared columns hold the rule's interval
+  (`std_error` = plug-in); a withheld one is published as `[psi, psi]`, a miss that passes the
+  harness's row rules (no shared harness change). The shipped interval goes to
+  `primary-shipped.csv` (`extra_artifacts`, replacing `primary-rule.csv`).
+- M3: synthetic-row tests of the legs, the accounting clauses (lower leg's worst case fails,
+  upper leg's one candidate), the falsifier truth table, a mutation control on `FALSIFIERS`
+  (swapped legs), the paired gain (b = 8 passes, 7 fails, c + 1 fails), the witness (8 vs 7
+  constant-cell fits) and control rows.
+- m1/n2: one check in `_normal_reference` refuses NaN and df < 1 for `reference_quantile`,
+  `one_sided_quantile`, `wald_ci`, `wald_statistic` and `two_sided_pvalue`.
+- m2: control rows' miss rates and other levels read the control's candidate; their gain is NaN.
+- m3: `paired_se_ratio_difference` with a bootstrap interval on shared replicates;
+  `regenerate.py` says the row thread files a red leverage row through the coordinator.
+- m4: `expected_failed` = `h2_empty_cell(n) * R` on H2 cells and controls.
+- m5: "SE-ratio 99% interval lies entirely below 1"; the guide's finite-sample route stated.
+- m6: note above corrected; 0.4933 pinned beside 0.8440.
+- n1: `kish` centred by `covariance_rule`. n3: `rule_columns` refuses a level or difference
+  target whose bounds disagree with the group's declared family (tested on an L1 fit).
+
+Validation: ruff format and check clean; mypy clean (231 files); design and reference tests
+62 + 46 passed; with provenance, runner parity, line endings, simultaneous cells and docs API
+1,707 passed; inference, few-cluster, cluster status, structural, band scale and sparse
+influence 334 passed; `STUDY.modules` equals the provenance walk. A 3-replicate smoke on five
+non-held-out groups (leverage included) ran the revised summary. No estimator was fitted on
+H1, H2 or H3.
