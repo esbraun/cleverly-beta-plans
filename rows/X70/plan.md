@@ -1,9 +1,35 @@
 # X70 plan: hazard targeting beyond a held baseline treatment
 
-Rev 2.3, 2026-11-13. Code cited at cleverly-tmle `main` 9246a334. Planner: thread "Add hazard
+Rev 2.4, 2026-11-13. Code cited at cleverly-tmle `main` 9246a334. Planner: thread "Add hazard
 targeting beyond held baseline". Roadmap: `docs/roadmap.md` section "X70. Hazard targeting beyond
 a held baseline treatment" (lines 811-830); refusals H1, H2, H5, H7, H11 in
 `docs/technical-reference/scope-and-refusals.md` lines 591-620.
+
+## Rev 2.4 (study laws of part (d))
+
+Recorded 2026-11-13. Rev 2.3's mechanism put $P(A = 1 \mid W)$ at 0.969 in the stratum
+$W_1 = 0, W_2 = 3$ (untreated 0.031; $W_2$ takes four values, which rev 2.3's scan missed), and the
+rework pilot read intercept coverage 0.870 with SE ratio 0.851. Scratch runs of 800 draws at
+n = 2,000, fitting both the hazard fit and the iterated-mean fit of the same working model on each
+draw:
+
+| law (treatment coefficients) | $P(A=1)$ range | hazard SE ratio | iterated-mean SE ratio | hazard coverage | per-draw hazard SE / iterated SE |
+| --- | --- | --- | --- | --- | --- |
+| declared before rev 2.3, (-1.7, 1.5, 0.95, -0.95) | 0.154 to 0.76 | 1.005 to 1.027 | 1.004 to 1.026 | 0.948 to 0.964 | 0.997 to 1.005 |
+| rev 2.3, (-2.85, 1.5, 2.1, -2.1) | 0.055 to 0.969 | 0.91 to 1.01 | 0.95 to 1.03 | 0.900 to 0.948 | 0.57 to 1.04 |
+| (-2.85, 1.5, 1.6, -1.6) | 0.055 to 0.876 | 0.94 to 1.03 | 0.95 to 1.03 | 0.930 to 0.956 | 0.89 to 1.05 |
+
+On the well-overlapped law the two fits report the same SE on every draw within 0.5%, and both
+calibrate, so there is no sign of an influence-curve defect. Where the two fits differ (paired ratio
+up to 0.07 on the last law, 400 draws), both fits' Wald SEs fall a few percent short for the arm
+coefficient, which a calibration gate at 4,000 replicates would read as a defect suspect, though
+the shortfall is shared with the iterated-mean fit.
+
+| change | sections |
+| --- | --- |
+| the gated families (calibration with its controls, double robustness, targeting necessity, root-n, power, simultaneous coverage) run on the law declared before rev 2.3, `treatment = (-1.7, 1.5, 0.95, -0.95)`, with its derived quantities from the first build | 5 |
+| a second law, `overlap`, the same hazards with `treatment = (-2.85, 1.5, 1.6, -1.6)`, carries the `iterated_mean_difference` reporting family at n = 2,000: the paired-difference ratio per coefficient (floor 0.05 on the largest, as rev 2.3), and for both fits the coverage and SE ratio side by side, and the unfloored decreasing share. Its pilot replaces `fits_differ` | 5 |
+| the declaration states that the gated law is one where the two fits agree, why (both efficient, $o_P(n^{-1/2})$ apart), and that the roadmap's "fits differ" requirement is met by the second law | 5 |
 
 ## Rev 2.3 (study law of part (d))
 
