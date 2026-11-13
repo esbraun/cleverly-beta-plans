@@ -458,6 +458,20 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### Fix-8 (closed 2026-11-13)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 52 | Fix-8 X76 parts (a) to (g), studies of shipped options | plan rev 2.1 reviewed: implement (`rows/Fix-8/plan.md`); OQ1 (widened stopping-rule interval) with Eric | cloud thread "Add studies for X76 options" | PR 0 plumbing, then parts A, D, B, F, E, C, G |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 8 | Fix-8 shipped options with no registered study | X76 parts (a) to (g): `stopping=`, `outcome_by_arm=`, `patience=`, `treatment_adjustment=`, `ratio_trim=`, `markov_order=`, a binding `isotonic=True`. These are the X69 evidence gaps; the fits read experimental today. Moved up from tier 3 | a registered study per part and a support row naming the option | none |
+
+- 2026-11-11 01:40: Fixes first (Eric 01:04Z): fix tier ahead of the 2026-11-05 order; Fix-1 to Fix-8 (rows 45 to 52); X54 (d, f, g) and X76 moved up from tier 3.
+- 2026-11-12 20:2x: Fix-8 claimed by cloud vd8dst (thread "Add studies for X76 options"); planning.
+- 2026-11-12 22:xx: Fix-8 plan rev 2.1 reviewed (implement); support-row ids T52-T54, C12, G55-G57 reserved; PR 0 implementation next.
+
 ### Fix-4 (closed 2026-11-13)
 
 | order | row | status | owner | next step |

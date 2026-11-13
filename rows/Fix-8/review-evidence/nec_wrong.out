@@ -1,6 +1,0 @@
-K=8.0 R=300 wrong=True
-        cov  covw  mean_b  mean_absb    bias      sd  corr_b_err
-est                                                             
-ate  0.9733   1.0 -1.4061     1.4061  1.3813  0.2794     -0.2090
-ey1  0.9067   1.0 -0.9769     0.9769  0.9764  0.7560     -0.0645
-exit 0
