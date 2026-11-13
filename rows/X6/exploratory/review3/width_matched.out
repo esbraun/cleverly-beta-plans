@@ -1,0 +1,6 @@
+ate_regimen[treated vs control, cause1 @ t=0.4 n 193 k 1.032 cov IC 0.933 S 0.948 IC*k 0.943
+ate_regimen[treated vs control, cause2 @ t=0.4 n 193 k 1.048 cov IC 0.933 S 0.953 IC*k 0.953
+cif_regimen[control, cause1 @ t=0.46]          n 193 k 1.040 cov IC 0.933 S 0.943 IC*k 0.948
+cif_regimen[control, cause2 @ t=0.46]          n 193 k 1.034 cov IC 0.959 S 0.959 IC*k 0.959
+cif_regimen[treated, cause1 @ t=0.46]          n 193 k 1.044 cov IC 0.948 S 0.969 IC*k 0.959
+cif_regimen[treated, cause2 @ t=0.46]          n 193 k 1.074 cov IC 0.891 S 0.917 IC*k 0.917
