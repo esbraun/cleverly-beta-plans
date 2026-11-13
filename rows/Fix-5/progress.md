@@ -248,3 +248,88 @@ One dated entry per step, newest last.
   the budget would grow with it. Needs a plan decision on the sizing model (predictive vs
   plug-in), the family-wise scope, pilot sizes, and how to treat the two LTMLE readings.
 - Draft runner brief: `rows/Fix-5/runner-brief.md`. Its budget is marked pending.
+
+## 2026-11-13 (evening): rev 5 applied, round 2 run, ready for the declaration commit
+
+- Commits (cleverly-tmle, pushed): `df0e736` round-2 pilot rows (`ROUND_TWO`, `pilot_draws`;
+  round 1's 18,800 rows byte-identical); `f599d24` the sizing rule S1 to S4 in
+  `mtp_policy_variance_properties.py` (`sizing_table`, `sized_replicates`, `round_two_sets`,
+  `at_target_product`, `plugin_product`, `chosen_twin_floor_factor`), the counts, the twins'
+  factor 0.65, the primary R 1,800, the rev 5 expected readings in the declaration docstring, and
+  the design test (33 passed).
+- **Round 2** (diagnostic stream, 2 jobs, 4.2 CPU-h): S3 on round 1 flags exactly the five plan
+  sets. Extended readings, all inside their passing regions, no departure confirmed:
+  `p4_twin` 0.985 / cov 0.945 (2,000); `p5_twin` 1.002 / 0.947; `p5_sdr_twin` 1.001 / 0.949;
+  `pricing_ltmle_tau2` option ate 0.997 / 0.946, ey 1.006 / 0.953; `pricing_ltmle_tau3_tail`
+  Wald ate cov 0.944 (ratio 0.997), ey cov 0.940 (0.996) on 3,000.
+- **Final counts**: `pricing_*_tau5` 6,000; `pricing_*_tau2` **3,600** (plan 4,000: with the
+  2,000-draw tau2 pilot the configuration's largest c falls below `C_FIT`, so c = 1.069 and
+  `R_target` = 3,600); `boundaries_*_p4` 3,600; `p4_*` 3,600; `p4_twin` 4,800; `p4_sdr_twin`
+  4,800; `p5_twin`, `p5_sdr_twin` 4,000; `up_oracle_tau5_twin` and its reporting sibling 4,000;
+  primary 1,800.
+- **Products**: at-target (gate) 0.979 at the declared counts, 0.973 at `R_target`; plug-in at
+  the pilot points 0.972; predictive 0.133 (descriptions). Weakest control 0.989 (twin floor
+  control, `pricing_ltmle_tau5_tail` ate, factor 0.65); 0.70 gives 0.873.
+- **Choice where the plan conflicts with itself**: rev 4.1's "largest factor with power" on the
+  option rows, recomputed at rev 5's higher counts, picks 0.60 (min power 0.957) instead of 0.55.
+  Kept 0.55 per rev 5 ("the option rows keep 0.55") and S4 (a declared factor changes only where it
+  lacks power). The design test now chooses the factor at the counts it was fixed at
+  (`FLOOR_FACTOR_COUNTS`: tau5 2,600, p4 2,800, boundaries 1,000) and checks 0.55 keeps power at
+  the declared counts. Needs a nod before the declaration commit.
+- **Smoke** at `f599d24` (clean worktree, 2 jobs, load ~6): primary 31 s, every artifact
+  written, then exit 1 on the coverage-floor control audit (expected at 2 replicates); properties
+  106 s, 188 rows, 94 cells, cells, roles and counts read by code with no problem.
+- **Budget**: 51 CPU-h measured (29.4 from pilot seconds, the rest idle timings), 64 with 25%
+  margin; brief updated (`runner-brief.md`), only the declaration commit hash is missing.
+- Verification: `ruff format` and `ruff check` over the tree clean; `mypy` clean (233 files);
+  `pytest tests/unit/test_mtp_policy_variance_design.py tests/unit/test_mtp_tail_size.py
+  tests/unit/test_study_provenance.py` 209 passed; `git status -s tests/canonical/` empty.
+- 2026-11-13 (later): coordinator decisions applied. (1) Option-row coverage-floor factor follows
+  rev 4.1's rule at the declared counts: **0.60** (lowest probe-5 power 0.957; 0.65 lacks power),
+  computed by the design test at `REPLICATES`; `FLOOR_FACTOR_COUNTS` removed. Pilot-based S4
+  power of the option floor controls at 0.60 is 0.998 or more. (2) `pricing_*_tau2` R = 3,600 as S1
+  computes it, accepted. Commit `38eab09`, pushed; design test 33 passed, ruff and mypy
+  clean. Products and the brief are unchanged (the factor gates no positive row and costs no fit).
+
+## 2026-11-13 17:00Z: A/B replay of the default path (parent thread)
+
+Per study, `replay --studies <slug> --replicates 20 --jobs 4`, threads 1; side A worktree at main 1702164,
+side B at 9f96c6b (later commits change tests only). `compare A_all B_all --rtol 0`: 131 of 132
+studies equal bit for bit, 0 errors. `adaptive-tmle-selective` differs on 40 entries, but it is
+nondeterministic on the base: two side-A runs differ on all 40 rows (median |d estimate| 2.0e-5,
+max 0.0072; A vs B median 2.9e-5). Not moved by Fix-5; reported to the coordinator as a defect
+outside the row (TRACKER rule).
+
+## 2026-11-13 (night): design-review fixes and the declaration commit
+
+- Declaration commit **`a1c62db0`** (cleverly-tmle, pushed; HEAD equals upstream). It applies
+  `design-review.md`:
+  - S1: `sdr_default_pseudo` R 600 → **1,200**, `trigger_replicates()` (least multiple of 400
+    detecting a true Wald coverage of 0.92 with 0.95; 800 gives 0.80), checked in the design test.
+  - S2: the docstring's red-cell reading states the guide's finite-sample route, the 3,000-draw
+    confirmation for truth twins and what a band twin's upper excursion means (validity kept,
+    stated limit "conservative in regime"); a `red_route` summary column reads the first two
+    conditions by code for each red calibration twin.
+  - S3: `regime_contrast(primary, properties)` (99% Newcombe interval, pinned to Newcombe 1998)
+    reads each `pricing_*_tau5_tail` row against the n = 5,000 Wald control. It needs both phases,
+    and the harness gives no hook that sees both, so the registration computes and publishes it
+    from the committed artifacts (declared). The design test exercises it on the pilot, with a
+    mutation control.
+  - S4: `q1_coverage` columns (lowest SE quartile, CP99) on option and Wald rows of
+    `pricing_*_tau5`, `boundaries_*_p4`, `p4_*`; the gated nominal clause on the four `tau5`
+    option rows (CP99 upper >= 0.95, `red: below nominal`, accounting clause
+    `coverage reaches nominal`). It holds with about 0.995 at the target at any R, so `R_target`
+    is read without it and the at-target product carries it: **0.960** (>= 0.95).
+  - N1, N3, N5 in the docstring; N2: the M2 RMS reading and the learned expectation are code-read
+    labels, and the "coverage at least the Wald rows'" expectation is dropped. N7: `EXTENDED`
+    extends `p4_sdr_twin` and `up_oracle_tau5_twin` to 2,000 draws (0.8 CPU-h): 0.994 / cov 0.947
+    and 0.976 / 0.941, so S2 sets `p4_sdr_twin` 4,800 → **4,000** and `up_oracle_tau5_twin` (with
+    its reporting sibling) 4,000 → **6,400**.
+- Products: at-target 0.960 (0.955 at `R_target`); plug-in 0.974 and predictive 0.285
+  (descriptions). Weakest control 0.989. Factors 0.60 (option) and 0.65 (twins) unchanged.
+- Smoke at `a1c62db0` (clean worktree, 2 jobs): primary 28 s, both expected gate blocks in order;
+  properties 101 s, 188 rows, summary read by code with no problem.
+- Budget: 57 CPU-h measured, 72 with margin, about 4.5 h wall at 16 jobs; stop at 9 h wall.
+  Brief updated (smoke expectations, hash, queue row 58 with `--jobs 16`, status `queued`).
+- Verification: ruff format/check over the tree and mypy clean; design test, tail-size and
+  provenance tests 214 passed; `git status -s tests/canonical/` empty.

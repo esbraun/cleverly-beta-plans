@@ -1,4 +1,4 @@
-# Fix-10 progress
+# X6 progress
 
 One dated entry per step, newest last.
 
