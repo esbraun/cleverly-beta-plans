@@ -6,6 +6,14 @@
 #     .venv/bin/python <this file> run <outdir> [jobs]     # per-draw rows -> <outdir>/draws.parquet
 #     .venv/bin/python <this file> summarize <outdir>       # tables printed to stdout
 #     .venv/bin/python <this file> eif                       # exact EIF variance, two ways
+#     .venv/bin/python <this file> run <outdir> [jobs] 1 draws_k1.parquet   # n = 2000 only
+#     .venv/bin/python <this file> weights <outdir>         # weight-tail tables
+#
+# The weight columns are the cumulative ratio 1 / prod(g c) of the always-treat followers (zero
+# elsewhere): estimated from the fit (max_w, q99_w, mean_w2) and from the true mechanisms
+# (true_*).  The first full run (2026-11-13) wrote the cumulative probability prod(g c) into the
+# estimated columns by mistake; its true_* columns are right, and draws_k1.parquet re-runs n = 2000
+# with the corrected columns (same seeds, so psi and se are identical).
 #
 # The law, learners and fit configuration are the study's own (tests/studies/_option_trim_law.py):
 # settings ltmle/sdr_in_sample_right_untrimmed and ltmle/sdr_in_sample_right_trim95.
@@ -47,12 +55,18 @@ def one(task):
     n = BASE_N * k
     frame = law.draw(n, seed_of(k, rep))
     true_cum = np.cumprod(law.true_ratios(frame), axis=1)[:, -1]
+    follow = (
+        (frame["A1"] == 1.0) & (frame["C1"] == 1.0) & (frame["A2"] == 1.0) & (frame["C2"] == 1.0)
+    ).to_numpy()
     rows = []
     for name in SETTINGS:
         result = law.fit(frame, name)
         est = result.estimates[law.ESTIMAND]
         fit = result.fits[law.REGIMEN]
-        cum = np.asarray(fit.cumulative, dtype=float)[:, -1]
+        # ``fit.cumulative`` is the bounded cumulative probability prod(g c) (of the trimmed
+        # ratio on a trimmed fit); the clever covariate at the last node is its reciprocal on
+        # the followers.
+        cum = np.where(follow, 1.0 / np.asarray(fit.cumulative, dtype=float)[:, -1], 0.0)
         trimmed = "trim" in name and "untrimmed" not in name
         se = float(est.plugin_std_error if trimmed else est.std_error)
         rows.append(
@@ -68,18 +82,20 @@ def one(task):
                 true_max_w=float(true_cum.max()),
                 true_q99_w=float(np.quantile(true_cum[true_cum > 0], 0.99)),
                 mean_w2=float(np.mean(cum**2)),
+                true_mean_w2=float(np.mean(true_cum**2)),
+                threshold=float(fit.trim_threshold) if fit.trim_threshold is not None else np.nan,
             )
         )
     return rows
 
 
-def run(outdir: str, jobs: int) -> None:
-    tasks = [(k, rep) for k, draws in PLAN.items() for rep in range(draws)]
+def run(outdir: str, jobs: int, ks: tuple[int, ...] = tuple(PLAN), name: str = "draws.parquet") -> None:
+    tasks = [(k, rep) for k, draws in PLAN.items() if k in ks for rep in range(draws)]
     # Big n first so the pool tail is short.
     tasks.sort(key=lambda t: -t[0])
     with Pool(jobs) as pool:
         out = pool.map(one, tasks, chunksize=4)
-    pd.DataFrame([r for rows in out for r in rows]).to_parquet(f"{outdir}/draws.parquet")
+    pd.DataFrame([r for rows in out for r in rows]).to_parquet(f"{outdir}/{name}")
 
 
 # --------------------------------------------------------------------------- exact EIF variance
@@ -201,10 +217,58 @@ def summarize(outdir: str) -> None:
     print(pd.DataFrame(rows).round(4).to_string(index=False))
 
 
+# ------------------------------------------------------------------------------ weight tail
+def weights(outdir: str) -> None:
+    """Coverage of the untrimmed fits by the draw's weight tail, and the trim's threshold."""
+    z = norm.ppf(0.975)
+    sd_eif = np.sqrt(eif_variance_analytic())
+    pd.set_option("display.width", 250)
+    d = pd.read_parquet(f"{outdir}/draws.parquet")
+    d = d[d.setting.str.contains("untrimmed")].copy()
+    d["err"] = d.psi - law.TRUTH
+    d["cov"] = d.err.abs() <= z * d.se
+    d["se_over_eif"] = d.se / (sd_eif / np.sqrt(d.n))
+    d["abs_z_oracle"] = d.err.abs() / (sd_eif / np.sqrt(d.n))
+    # The first full run has no true_mean_w2; its tail measure is the sample's largest true weight.
+    tail = "true_mean_w2" if "true_mean_w2" in d else "true_max_w"
+    print(f"untrimmed fits by within-n tercile of the sample's {tail}")
+    rows = []
+    for (setting, n), g in d.groupby(["setting", "n"]):
+        g = g.copy()
+        g["t"] = pd.qcut(g[tail].rank(method="first"), 3, labels=["low", "mid", "high"])
+        for t, h in g.groupby("t", observed=True):
+            rows.append(dict(est=setting.split("_")[0], n=n, tercile=t, coverage=h["cov"].mean(),
+                             se_over_eif=h.se_over_eif.mean(),
+                             rms_err_over_eif=np.sqrt((h.abs_z_oracle**2).mean()),
+                             max_w=h.true_max_w.median(), q99_w=h.true_q99_w.median()))
+    print(pd.DataFrame(rows).round(3).to_string(index=False))
+    print(f"\ncorrelation over draws of se / eif-se, and of |error|, with the sample's {tail}")
+    print(d.groupby(["setting", "n"]).apply(lambda g: pd.Series(dict(
+        se=np.corrcoef(g.se_over_eif, g[tail])[0, 1],
+        abs_err=np.corrcoef(g.err.abs(), g[tail])[0, 1]))).round(3).to_string())
+    try:
+        k1 = pd.read_parquet(f"{outdir}/draws_k1.parquet")
+    except FileNotFoundError:
+        return
+    print("\nn = 2000, estimated weights (corrected columns)")
+    print(k1.groupby("setting")[["max_w", "q99_w", "mean_w2", "true_max_w", "true_mean_w2",
+                                 "threshold"]].median().round(3).to_string())
+    u = k1[k1.setting.str.contains("untrimmed")].copy()
+    u["cov"] = (u.psi - law.TRUTH).abs() <= z * u.se
+    u["t"] = u.groupby("setting").max_w.transform(
+        lambda x: pd.qcut(x.rank(method="first"), 3, labels=False))
+    print(u.groupby(["setting", "t"]).agg(coverage=("cov", "mean"), max_w=("max_w", "median"),
+                                          se=("se", "mean")).round(4).to_string())
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "run":
-        run(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 4)
+        ks = tuple(int(k) for k in sys.argv[4].split(",")) if len(sys.argv) > 4 else tuple(PLAN)
+        name = sys.argv[5] if len(sys.argv) > 5 else "draws.parquet"
+        run(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 4, ks, name)
+    elif cmd == "weights":
+        weights(sys.argv[2])
     elif cmd == "summarize":
         summarize(sys.argv[2])
     elif cmd == "eif":
