@@ -6,6 +6,25 @@ unless it says otherwise. Pilot scripts are in `rows/Fix-8/pilots/`; the rev 2 r
 `rows/Fix-8/pilots/rev2-results.txt` (its last two sections hold the rev 2.1 and rev 2.2 readings). The review of
 rev 1 is `rows/Fix-8/plan-review.md`; the review of rev 2 is `rows/Fix-8/plan-review-2.md`.
 
+## Rev 2.2.2 (Part G implementation review, `review-partG.md`, folded in)
+
+- m1: 5.8's reading stands: a red witness is a shortfall of `G31.isotonic`, not a defect suspect.
+  The design test passes only the three calibration cells to `gating_findings` and checks that
+  each red witness appears in a `G31.isotonic` shortfall sentence with its measured share. Part C
+  (5.5) had no witness sentence, and its design test (already run, every gated cell green)
+  treats a red stop-share witness as a defect suspect; 5.5 now says so. No gating code changed.
+- n1: the section 4 Part G identity is checked as D = followers - residual + others at 1e-12,
+  with the node-1 score residual bounded at 1e-8 on its own; the follower-indicator mutation
+  fails the residual bound (with the residual term the decomposition holds for any covariate).
+- n3: the tolerance rule's "refits 300 draws" is met by the committed 300-draw table and three
+  fast-tier refits (draws 1, 0 and 9: no move, 0.095 SE and 0.107 SE, so the material indicator
+  is set on one refit). Recorded in the study README.
+- n4: both streams publish a reported `stalled_fits` count (logistic fits stopped at
+  `max_iter`). n5: a share cell's placeholder columns are kept off the evidence page by a design
+  test; the binding and material events are passed as explicit comparisons.
+- m2, n2: limit text (never regimen named; the gs2 clause says the unprojected interval
+  under-covers there, SE ratio about 0.94) and the two "never binds" conditions in the docs.
+
 ## Rev 2.2.1 (review of rev 2.2, folded in)
 
 - Major: `projected_t1` R is declared from the arm-pooled predictive rule on the pooled pre-read (expected 4,000 to 4,800, about 0.5 CPU-h more), not 2,400; the 5.0 pre-read trigger also covers the SE-ratio band, not only coverage. Supersedes the R in 5.8 and the 5.9 Part G row.
@@ -669,7 +688,7 @@ from the key makes a studied fit match the default row (`T01`, `G01`, ...), whic
 | D | `T54.*` match; the existing exact witnesses (`-1/75`, `-0.0138815`) stay; on the weighted exact law the perturbation learner reproduces the remainder P_0[(1 - g_0/g_bar)(Q* - Q_0)] at the targeted Q* under the default logistic fluctuation, and P_0[(1 - g_0/g_bar) delta_n k] under `fluctuation="linear"` (where `point-treatment-tmle.md:996-1001` says the delta form is exact), both at 1e-10 | the perturbed remainder exceeds 1e-3 | fitting g on the full set makes the remainder 0 and fails the witness |
 | E | `G56.*` match LTMLE and SDR trimmed fits with `LinearRegression` outcome learners; a trimmed fit with a gradient-boosting outcome learner matches no row; the weighted-quadrature limit of the trimmed wrong-Q fit equals P_0[(r_trim - r_0)(Q_0 - Q*_inf)] at 1e-8 | that limit exceeds 0.01 | the untrimmed wrong-Q fit's limit is 0 at 1e-8 (shows the term is the trim's); `G56` without `learners=`: the boosting fit matches and the test fails |
 | F | `G57` matches a `markov_order=1` and a `markov_order=2` fit (the flag key); on the weighted quadrature law of `_option_markov_law`, order 1 returns the closed-form truth at 1e-8 | order 0 misses it by > 1e-3 | a window one node short fails the order-1 exactness |
-| G | the two-horizon projection identity theta_tilde = theta_hat -/+ D^-/2 at 1e-15; the score identity D = P_n[H_1 dY] + P_n[(1 - H_1) dQ*] of 2.7, from the fit's node-1 clever covariates and targeted predictions, at 1e-8 on a fixed `LG2` sample and on a fixed `LG` sample fitted with cell means; on the `LG` sample the second term is 0 at 1e-12, D >= 0 and nothing moves; on the `LG2` sample the never horizon-1 interval is centred at the moved level with the unprojected SE | on the `LG2` sample the second term is negative and larger than the first (D < 0), and the never horizon-1 move is at least 0.1 SE at `LogisticRegression` tol 1e-10 and 1e-13, the two agreeing to 1e-6 relative | dropping the second term, or replacing H_1 by the follower indicator, fails the identity on `LG2`; an interval centred at the unprojected level fails the centring test; the existing M10 and M13 (`tests/unit/test_isotonic_projection.py`) stay |
+| G | the two-horizon projection identity theta_tilde = theta_hat -/+ D^-/2 at 1e-15; the score identity D = P_n[H_1 dY] + P_n[(1 - H_1) dQ*] of 2.7, from the fit's node-1 clever covariates and targeted predictions, at 1e-8 (rev 2.2.2: 1e-12 with the residual term, residual at 1e-8) on a fixed `LG2` sample and on a fixed `LG` sample fitted with cell means; on the `LG` sample the second term is 0 at 1e-12, D >= 0 and nothing moves; on the `LG2` sample the never horizon-1 interval is centred at the moved level with the unprojected SE | on the `LG2` sample the second term is negative and larger than the first (D < 0), and the never horizon-1 move is at least 0.1 SE at `LogisticRegression` tol 1e-10 and 1e-13, the two agreeing to 1e-6 relative | dropping the second term, or replacing H_1 by the follower indicator, fails the identity on `LG2`; an interval centred at the unprojected level fails the centring test; the existing M10 and M13 (`tests/unit/test_isotonic_projection.py`) stay |
 
 Each study adds `tests/unit/test_<study>_design.py`: the exact truths, the declared constants,
 the pass probabilities and powers of section 5, the exact-law limit of every positive and every
@@ -881,6 +900,12 @@ bias is also a pilot estimate, so the design test states its 99% interval and ta
 limit too. The limit is not sensitive to it: at p = 0.684 it is 1.20 SD at b = 3.0, 1.00 SD at
 b = 2.0 and 0.62 SD at b = 1.0, all above 0.45.
 
+Red cells (rev 2.2.2): 5.0's reading applies to every gated cell, and a red stop-share witness
+(`patience_witness`, `late_confounder_stop`) is read like a red bias positive, a defect or design
+suspect, through `gating_findings` in the design test. With the law, the learners and the CV
+fixed and pass probabilities near 1, a red witness means something changed. The run read every
+gated cell green.
+
 R = 1,600 (bias cells; primaries >= 1,000). Fits per replication: LC1 2 greedy (2.4 s), LC3 2
 ordered and 2 greedy (3 s), reported LC1 and LC2 cells 8 at about 0.7 s (5.6 s): about 11 s x
 1,600 = 4.9 CPU-h; times 2 = 9.8; **budget 10 CPU-h**, about 40 minutes.
@@ -985,11 +1010,13 @@ draws at `LogisticRegression` tol 1e-10 and asserts, per draw and level: the sam
 `binding_witness` and `material_move` indicators as at 1e-13, moves equal to 1e-4 relative, no
 move inside (1e-9, 1e-5) SE at either tolerance, and every logistic fit converged before
 `max_iter` (pilot: identical shares, largest relative difference 1.5e-7, smallest move 4.8e-4
-SE). If any assertion fails, the study is not declared and Part G takes the fallback of 2.7.
+SE). Rev 2.2.2: the 300 refits are committed as a table that the design test reads, and the
+fast tier refits three of its draws (1, 0, 9). If any assertion fails, the study is not declared and Part G takes the fallback of 2.7.
 
 Red cells: a red `projected_t1` follows 5.0's red-cell reading and otherwise becomes a shortfall
 of `G31.isotonic` (label experimental) with the measured number. A red witness becomes a shortfall
-and the limitation states the measured share. No re-run on a new law, more replicates or another
+and the limitation states the measured share (rev 2.2.2: the design test checks the shortfall
+sentence; only the calibration cells go through `gating_findings`). No re-run on a new law, more replicates or another
 threshold.
 
 R = 2,400 (one gated calibration cell: pass probability 0.977 under perfect calibration, 5.0);
