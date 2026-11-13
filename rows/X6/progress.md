@@ -34,3 +34,11 @@ One dated entry per step, newest last.
   weights remove only a sixth. PV alone rejected; default candidate S (IC raised to max(IC, PV)
   where `variance_rel_sd` > 0.125) by the paired rule at R = 14,400 per gated cell; fallback IC with
   three floors. PR order C, A, B, D, F; E after X70 (b2).
+- 2026-11-13 23:10: plan rev 3 written (planner thread) after review 2. Rev 2's paired rule cannot be
+  sized (six cells pass with at most 0.83 at R = 50,000 even with exact predictions,
+  `exploratory/rev3_sizing.out`); replaced by a per-row ship rule (harm: S nowhere demonstrably above
+  the band where IC is not; benefit: S demonstrably reduces coverage error at one row), 0.997 or more
+  for correct code at R = 3,600 per cell (the guide's at-target branch). Treated cause 2 settled from
+  1,637 draws: S 0.927 against IC 0.898, a reduction, not a repair. Floors from the default's rows,
+  per rule. N4: PR A stores the PV covariance and applies S to contrast/ratio/rmtl/rmst. V6 sharded by
+  memory; about 175 CPU-h with margin.
