@@ -251,3 +251,18 @@ Commit `7048261`, pushed (review `impl-review-registration.md`).
 - X40-sdr-heavy-ratios text agreed as drafted.
 - mtp-pricing-calibration: agreed, with (1) Eric's 2026-11-12 decision that the owner closes via Fix-5's variance="policy_weighted" five-node cells; whichever PR merges second reconciles the closure sentence; (2) reword "The SE ratio is unchanged, so the reading stands" to "The SE ratio is unchanged; the logit interval offsets its coupling with the error on the level rows". Also fix the draft's "owner of fix 4" to Fix-5.
 - Do NOT regenerate mtp-pricing (about 88 CPU-hours) just to re-register a known result (Eric 2026-11-10): the logit verdicts of the bounded level rows are an exact function of committed estimate, SE and bounds, already recomputed in interval-audit.parquet. Fix-5's tests/unit/test_heavy_ratio_reading.py (branch claude/project-thread-rjlmr8) reads the committed mtp_pricing primary estimates; a same-seed regeneration must reproduce them to ~1e-15 if one is ever run.
+
+## 2026-11-13: PR 2 follow-ups (coordinator items 1-4)
+
+- Merged PR 1 head `b55ca8f` (merge commit `476ee42`). Conflicts: roadmap Fixes table (kept
+  Fix-4's renumbering without "clustered intervals", with PR 2's row 1/2 contents), the F28 row
+  (removed, as Fix-4 did), scope-and-refusals (both rows). red-cells unchanged by the merge;
+  `document.py` rewrote 7 unrelated pages with 4th-decimal drift, restored.
+- learned-rule-arms: red under `reporting` (policy moved from gated), owner
+  `learned-rule-arms-coverage-draws`; the ledger reads shipped verdicts from a new committed
+  `interval-audit-properties.csv` (study's own `summarize_properties` of the shipped rows; fast
+  test recomputes it). T45 withdrawn: row removed, study in EXEMPT_STUDIES, cases removed, tests
+  and pages (roadmap X11, evidence, point-treatment-tmle, study page) updated. The diagnosis's
+  SE-ratio interval is not in a committed artifact, so pages cite SE ratio 0.996 only.
+- mtp-pricing-calibration text per Fix-5; "not regenerated, as Fix-5 agreed".
+- Doc-test batch run in chunks (method_evidence split in five via `@file`).
