@@ -525,3 +525,34 @@ Implementation review fixes are in cleverly-tmle e0dc4fc2 and b74aec08. The stud
   - The calibration pilot uses 2,000 draws, not the shared 8,000: a fit takes about 60 s and holds about 3.2 GB at 4,000.
 - **Memory.** Peak memory per fit at n = 4,000 is 3.2 GB, down from 6.7 GB in b74aec08. The pilot and the run take `--jobs` no more than RAM/3.5 GB.
 - **Smoke** (2 draws per cell, old layout): no refusals, every fit converged. The positivity cell had 15% of (unit, arm) pairs below the floor at $t_K$.
+
+## 16. Study as declared and run (2026-11-13)
+
+Section 15 changed after the pilot, by Eric's decisions on 2026-11-12. The declaration is
+`tests/canonical/continuous_survival/regenerate.py` (cleverly-tmle cc8a82fa, review fixes
+ae62688a).
+
+- **Walk fix before the pilot (38a742bf).** At n = 4,000 with the wrong hazard the walk stalled
+  at the survival floor. A trial step that takes a (unit, arm) pair below the floor now holds
+  that pair for that step only and retries; if only held pairs read low, the step halves. Cox
+  Newton steps that fail every halving are not taken, and the selector never picks a non-finite
+  loss. An initial fit whose survival reaches zero, or whose combined jump reaches one, is a
+  recordable `DataError`.
+- **Early time (Eric, 15:03Z).** t = 0.46 is reported, not gated (`early-time.csv`): the
+  influence-curve SE runs low there (pilot SE ratio down to 0.904 at 1,000, 0.947 at 4,000) while
+  the estimate is unbiased and efficient. Roadmap X6 (a) carries it.
+- **Size and scope (Eric, 23:19Z).** The record gates `both_cf_1k` only; the property cells run at
+  n = 1,000. `both_fs_1k`, `both_fs_4k`, `both_cf_4k` and `positivity_4k` are reported cells. At
+  4,000 the shared rules asked for about 800 core-hours.
+- **Sizes.** 7,600 primary, 3,200 calibration, 4,800 per robustness cell, from the 1,000-draw
+  pilot (aa19c6d6).
+- **Declared run (9cb653ba, 842b13f0; local, 10 h 57 min on 9 jobs).** 12/12 gated rows pass on
+  7,586 fits (14 `DataError`): |standardized bias| ≤ 0.036, coverage 0.923 to 0.949, SE ratio
+  0.978 to 1.013. 6/6 property cells pass: `mechanism_correct` 0.041 SD, `outcome_correct`
+  -0.038 (19 failed), `both_wrong` 0.822; calibration SE ratio 0.991, coverage 0.944. Early time:
+  treated cause 2 SE ratio 0.924, coverage 0.881. Reported: `positivity_4k` covers 0.37 to 0.97.
+- **Support.** No support key reads the continuous-time fit, so
+  `continuous_survival_support` in `cleverly/survival/result.py` labels an estimate supported
+  only when cross-fitted with the default libraries and settings, two causes, a risk or risk
+  difference, at a time by which 40% to 85% of the observed events have happened. The study is
+  listed in `EXEMPT_STUDIES` with that reason.

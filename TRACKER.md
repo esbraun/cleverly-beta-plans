@@ -53,7 +53,7 @@ order rows within a tier only.
 | ---: | ---: | --- | --- |
 | 5 | 2 | X91 survival targets across the estimators | in flight (row 40) |
 | 6 | 2 | X70 hazard targeting beyond a held baseline treatment | next feature row; published support |
-| 7 | 2 | X6 continuous-time survival and competing risks | `concrete` comparator runs local; RMST and bootstrap deferred here from X91 part G |
+| 7 | 2 | X6 continuous-time survival and competing risks | after X91 part G: the early-time SE finding, one-cause and >2-cause studies, result methods (curve, ratio, RMST), bootstrap, time-varying treatment, `concrete` comparator |
 | 8 | 3 | X54 few-cluster intervals | parts (d), (f), (g) delivered by Fix-4 (#632) |
 | 9 | 3 | X77 censored price policies | |
 | 10 | 3 | X35 efficient known-score ATT and ATC | |
@@ -75,7 +75,7 @@ older references still resolve.
 | work | thread | state |
 | --- | --- | --- |
 | band-finite-sample: six-regimen band (PR 1 merged #617) and the library default band flip (PR 2) | "Fix six-regimen simultaneous band coverage" | wave 2 reruns on cloud runners and the local queue; then decide and install the wave, then PR 2 |
-| X91 part G: continuous-time survival TMLE | "Plan survival estimands row" | implementation reviewed; local pilot queued; two decision cards open with Eric |
+| X91 part G: continuous-time survival TMLE | "Plan survival estimands row" | declared run passed every gate (cleverly-tmle 9cb653ba); registration and docs in progress |
 
 ## Open rows
 
