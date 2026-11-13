@@ -367,3 +367,69 @@ one study at a time, committing and pushing its artifacts before the next study 
 4. S5, 3 to 6 min: `python -m tests.canonical.few_cluster_crossfit_ltmle.regenerate --output <scratch>/s5 --jobs 16`
 5. S2 (Python and R in one run; needs Docker image `cleverly-ltmle-reference:1.3-0`), 40 to 50 min:
    `python -m tests.canonical.ltmle_few_cluster.regenerate --output <scratch>/s2 --jobs 16`
+
+## 2026-11-13, registration (reading, red-cell close-out, roadmap, generated pages)
+
+Branch `claude/project-thread-91h5zs`. origin/main had moved in files we touch (roadmap,
+inference.md, scope-and-refusals.md, `_support_rows.py`, `support_dispositions.py`); `git
+merge-tree` was clean, so it was merged first (`f73d383`) with no conflict.
+
+### Reading (from the committed properties.csv / performance-tests.csv)
+
+- S1 13/13 rows (10 verdict cells), 9/9 primary; S3 15/15, 3/3; S4 11/11, 3/3; S5 12/12, 5/5;
+  S2 78/78 (50 cells), 6/6 performance with R ltmle. Zero failed replicates anywhere.
+- F28 key cells all pass. S1 covariate positive (t30, R 4,000): coverage 0.9568 (0.9478 to
+  0.9646), SE ratio 1.019 (0.991 to 1.049); IID control SE-ratio upper 0.369. Normal arm on the
+  same fits: coverage 0.9473 (0.9375 to 0.9559), so t30 adds about 0.0095; on this stream the
+  normal arm would also clear the 0.92 floor (first run read 0.9325, lower 0.918).
+- S2 drtmle_crossfit: `t_reference` SE ratios 1.069 / 1.042 / 1.021 (equal J10/20/30) and
+  0.956 / 0.980 / 0.990 (unequal), upper endpoints at most 1.106, coverage 0.933 to 0.954. IID
+  controls: paired upper endpoints 0.774 / 0.738 / 0.731 / 0.693 (the four F28 cells), 0.627 and
+  0.612 for unequal J20/J30; positive-clause upper endpoints at most 1.106. All pass both clauses.
+
+### Changes
+
+- `red_cells.py`: F28 entry removed. `support_dispositions.py`: F28 FLAGGED_EXPERIMENTAL entry and
+  the T10.fold_evaluated disposition removed. `_support_rows.py`: the T10.fold_evaluated
+  shortfall and both "cell is red" limits removed (a 40-cluster fold-evaluated fit now reads
+  `supported`; `test_few_cluster_reference` updated). `test_support_dispositions` uses F27 as the
+  flagged owner in its synthetic cases.
+- `document.py`: the clustered_inference diagnostic branch crashed on the new normal arm (NaN
+  SE-ratio interval); it now prints the point SE ratio when no interval exists.
+- `test_clustered_unequal_study::test_the_committed_rescore` pinned the first run's re-score
+  (0.9325 / 0.9425) against the committed rows, which the regeneration replaced. It now checks
+  that the published t30 and normal-arm coverages are the positive's rows under each critical
+  value.
+- Generated: `python -m tests.studies.evidence.document` (only the five studies' pages kept;
+  seven unrelated pages showed 4th-digit library drift and were reverted) and
+  `python -m tests.studies.evidence.red_cells`. Validation grid S1 row 10/10, S2 row 50/50
+  (hand-edited, test-checked). Hand-quoted numbers updated: learned-rule-compositions (0.9465,
+  0.8977), learned-rule-stacked (0.9451, first run 0.9433), point-treatment-tmle.md (0.9465).
+- Roadmap: fixes row 3 deleted and renumbered; X54 tier 3; X54 intro says (d), (f), (g)
+  delivered; rows (d), (g) deleted; F28 owner row and paragraph deleted; "X54 is the work that
+  closes them" dropped in F28 and X54 (the "F28 stays the owner id" routing sentence kept); F28
+  section's part list now (a) to (c), (e), (h). `roadmap-delivered.md` row for (d) and (g),
+  linking `f73d383`. `hard-stop-review.md` F28 row and X54 list trimmed. Few-cluster page: "every
+  retained cell passes" and the regenerated DR-TMLE SE reading; unequal page: the covariate-pair
+  reading with the normal arm.
+- Post-regeneration test fixes (root causes, not thresholds): `test_method_evidence` judged the
+  new normal arm as a control and counted it as a third S7 role (both now skip the diagnostic
+  role); the two few-cluster pages gained the `margin:*failure*` rows their new manifests declare.
+
+### Commits (pushed to origin/claude/project-thread-91h5zs)
+
+- `f73d383` merge origin/main (clean)
+- `acbcf0c` renderer and tests read the normal-reference arm
+- `6c9c7ca` regenerated tables and readings
+- `285645d` close X54 (d), (g) and the F28 red cells
+
+### Validation
+
+- `ruff format` / `ruff check`: clean. `mypy`: no issues (231 files). `python -m tests.prose`:
+  no new finding; `--update` left the ledger unchanged (22, 0 undecided). `nox -s docs`: passed.
+- pytest `-n 2`: support/cluster/refusal/few-cluster set 1,072 passed (after the rescore fix);
+  `test_method_evidence -k "clustered-unequal or few-cluster or learned-rule-compositions or
+  learned-rule-stacked or grid or red"` 2,584 passed + 4 failed, the 4 fixed and re-run (188
+  passed on the two slugs); `test_documentation*.py -m "not slow"` + ledger + dispositions +
+  unequal study 4,950 passed. All 22 tests listed in stage A/remediation now pass.
+- PR body drafted at `rows/Fix-4/pr-body.md`. No PR opened.
