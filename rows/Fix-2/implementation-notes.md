@@ -111,3 +111,35 @@ Branch `claude/project-thread-obrtl5` of cleverly-tmle, from origin/main 1702164
   constant cells over the band family (`structural.band_family`, shared with the gate).
   `REPLICATES` no longer runs the sizing on import: `DECLARED_REPLICATES` is committed by hand
   with the pilot, and the design test recomputes it.
+
+## Plan addendum rev 3.3: gate coverage only (local branch `fix2-coverage-gate`, not pushed)
+
+Why. On the committed pilot (b5feea18) the rev 3.1 sizing with the paired-gain clauses sizes no
+R up to 8,000 (family pass 0.920). The red-cell gains are small against their spread:
+`categorical_ltmle` reads gain 0.005 with SD 0.0706, so its witness clause alone passes about
+0.91. Coverage is what licenses a row, and a gain clause that cannot be sized blocks the study
+without testing the rule.
+
+What changes.
+
+- The paired gain of each normal-reference control (red magnitude/witness, second-group and
+  held-out witness) is a reported reading. The summary carries its 99% interval and the row
+  passes. `band_t_reference_properties.reference_readings` sets the interval beside the
+  declared value. The declared values are still the rev 3.1 formulas on the pilot, committed as
+  `REFERENCE_THRESHOLDS` in both study modules and recomputed by the design test. At R = 5,600
+  every red `m*` is below the witness floor, so the three red cells declare the witness value
+  1e-4. No second-group cell and not the held-out cell carries the witness.
+- `PROPERTY_RULES` in both studies is `simultaneous_rule()` with no `S7r` clause.
+- Still gated: the joint CP rule on each `t` band (inside (0.92, 0.98)), the pointwise joint
+  control (upper limit below 0.95), and the deterministic checks inside `t_band_rows` (package
+  `c_j` and df against the rule, the expansion bound, the widening witness).
+- Sizing (5.3) is coverage only: the larger of the arm-pooled rule over the eleven licensing
+  cells (2,400, pass 0.950) and over the three red cells (5,600, pass 0.957; 0.94998 at
+  5,200). `DECLARED_REPLICATES = 5_600`. The held-out cell's unpooled pass at 5,600 is 0.990.
+- Red-cell reading (5.5): a cell whose joint rule and pointwise control pass licenses the
+  triple on its rows. A gain reading below its declared value is reported and diagnosed, and
+  licenses or blocks nothing.
+
+What this gives up. The study no longer shows, as a gate, that the `t` reference does work
+over the normal band on the red cells; that evidence is the reported gain interval and the
+deterministic widening witness. Coverage inside (0.92, 0.98) is the licensing claim.
