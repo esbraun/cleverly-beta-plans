@@ -1056,3 +1056,7 @@ the estimator, not a sampling effect. Witness 3 becomes two parts.
   meets it to 1e-8 (witness 1). The 1% floor sits far above the 1e-8 identity tolerance.
 - **3b, paired sample.** On one fixed 5,000-row law B sample, the shipped and mutated `σ̂²_pw` differ
   by more than 0.5% relative, with the sign that 3a gives.
+
+Rev 3.3a (2026-11-13): the exact-law move of `p1` under the mutation is +0.33% (the 1.5% quoted above
+was one sample), so 3a asserts more than 1% for `p4` (measured +2.7%) and more than 0.1% for `p1`.
+Both floors sit at least five orders above the 1e-8 identity tolerance of witness 1.

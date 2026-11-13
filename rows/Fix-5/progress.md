@@ -95,3 +95,14 @@ One dated entry per step, newest last.
   `claude/project-thread-rjlmr8`. Stage 1 done except witness 3; stage 2 done for law B's EIF,
   open for own curves and law P; stage 3 OracleRatio done, guard constants open; stage 4 done
   except the probe re-runs.
+- 2026-11-13: rev 3.3 witness 3 written (48f7258, pushed). 3a: exact-law `policy_residual`
+  defect (each node's residual against its regression at the policy dose) moves the p4 diagonal
+  form by +2.7% (3.1356 -> 3.2207): asserted > 1%. **p1 moves only +0.33% exactly, below the
+  plan's 1% floor; not asserted, not adjusted; needs a plan decision** (the 1.5% the plan quotes
+  was the sample move, not the exact one). 3b: on the fixed 5,000-row law-B sample (seed 1) the
+  same mutation of the shipped code moves p1 +1.4% and p4 +7.9%, natural unchanged: asserted
+  > 0.5% with 3a's sign (positive). Sign agrees for both plans.
+  Stopped there: the stage 2-4 leftovers (numpy own-curve refits for law P on 10^7 rows and
+  10^8 draws, law-B own curves by population normal equations, guard constants, probe 1/2/4/5/6
+  reproductions, the 50-draw route pilot) and stage 5 (study module, design test, learner
+  screen, pilots, timings, runner brief) were not started in this session.
