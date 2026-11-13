@@ -90,6 +90,7 @@ older references still resolve.
 | 50 | Fix-6 DR-TMLE one-correct bias on the pooled construction | plan rev 2.6 (`rows/Fix-6/plan.md`): pooled cells stay standing records; three gated records of the foldwise default declared and design-reviewed (`design-review.md`, fixes in cleverly-tmle `9ace1a3c`); support rows D12/D13 follow the runs | cloud thread "Fix DR-TMLE single-nuisance bias" | two cloud runners: `runner-brief-A.md` (multi-arm + n1500, about 8.5 CPU-hours) and `runner-brief-B.md` (stratified + ladder, about 63 CPU-hours) |
 | 51 | Fix-7 study-design faults | waiting on each study's next regeneration; no standalone run | none | fold into the next regeneration of each study |
 | 52 | Fix-8 X76 parts (a) to (g), studies of shipped options | plan rev 2.1 reviewed: implement (`rows/Fix-8/plan.md`); OQ1 (widened stopping-rule interval) with Eric | cloud thread "Add studies for X76 options" | PR 0 plumbing, then parts A, D, B, F, E, C, G |
+| 54 | X70 Hazard targeting beyond a held baseline treatment | claimed; reading of Stitelman, De Gruttola and van der Laan (2012) and Rytgaard, Gerds and van der Laan (2022) sent to the local research thread for parts (a) and (b) | cloud thread "Add hazard targeting beyond held baseline" | plan |
 
 ## Study queue
 
@@ -103,7 +104,7 @@ A finished item leaves this table in the PR that registers its result.
 
 ## IDs
 
-Next free: **X99**, **F42**, **Fix-9**, queue **58**, row order **54**. Take the next one and bump
+Next free: **X99**, **F42**, **Fix-9**, queue **58**, row order **55**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -127,3 +128,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-12 22:xx: Fix-8 plan rev 2.1 reviewed (implement); support-row ids T52-T54, C12, G55-G57 reserved; PR 0 implementation next.
 - 2026-11-12 23:30: Fix-3 plan rev 4 final after three review rounds (study design review included); F41 reserved for intervals for a constant arm cell or an estimate on its bound (Fix-3 plan 8.1).
 - 2026-11-12 23:14: Fix-5 plan rev 3.1 after three reviews (`rows/Fix-5/`): diagnosis is SE dispersion coupled with error below the tail size, not an estimator defect; fix is a `policy_weighted` variance option; sources `rows/Fix-5/sources.md` (#566).
+- 2026-11-13 05:4x: X70 claimed by cloud thread "Add hazard targeting beyond held baseline" (tkiwcw); planning; first-hand reading of Stitelman et al. (2012) and Rytgaard et al. (2022) requested from the local research thread.
