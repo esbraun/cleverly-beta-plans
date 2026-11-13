@@ -1,12 +1,13 @@
 # PRIORITY: fix study
 
-Runner brief: Fix-5, study `mtp-policy-variance` (DRAFT: not queued until the declaration commit
-below is filled in and pushed; the counts and budget are final at `f599d24`).
+Runner brief: Fix-5, study `mtp-policy-variance` (declaration commit `a1c62db0`, pushed).
+
+> On the local Windows checkout, read `.venv/bin/python` as `.venv/Scripts/python` throughout (Git Bash).
 
 ## What and where
 
 - Repository: `cleverly-tmle`. Branch: `claude/project-thread-rjlmr8`.
-- Commit: **`<DECLARATION-COMMIT>`**, the declaration commit. Run exactly this commit.
+- Commit: **`a1c62db0`** (full hash `a1c62db0601796d5c61b2c8ee14f77d075043f32`), the declaration commit. Run exactly this commit.
   The run guard refuses to start unless the tree is clean and `HEAD` equals its pushed upstream.
 - Study: `mtp-policy-variance`. Its publication policy is `gated`. It is Python only: no
   comparator, no container, no R phase.
@@ -51,7 +52,7 @@ worker; the largest fits are 104,400 rows.
 cd cleverly-tmle
 git fetch origin
 git checkout claude/project-thread-rjlmr8
-git reset --hard <DECLARATION-COMMIT>   # only if the local branch is behind; HEAD must equal origin
+git reset --hard a1c62db0   # only if the local branch is behind; HEAD must equal origin
 git status -s                           # must print nothing
 .venv/bin/python -c "import cleverly, sys; print(cleverly.__file__)"   # must be this tree's src/
 ```
@@ -66,15 +67,23 @@ time .venv/bin/python -c "from tests.studies import mtp_policy_variance_properti
     r = m.generate_property_rows(n_jobs=$(nproc --all), budget=2); print(len(r))"
 ```
 
-Report both wall times. This VM measured the smoke at `f599d24` at 31 s (primary) and 106 s
-(properties) with 2 jobs, under a load of about 6 on 4 vCPUs. The ratio of the two times
-calibrates this machine's per-core speed for the budget below.
+Report both wall times. This VM measured the smoke at `a1c62db0` at 28 s (primary)
+and 101 s (properties) with 2 jobs on 4 vCPUs. The ratio of the two times calibrates
+this machine's per-core speed for the budget below.
 
-The primary smoke exits with status 1 after it writes every artifact, printing
-`coverage-floor control gates failed` for the 14 gated twin rows. That is expected: a
-coverage-floor control cannot fail as required on 2 replicates. Any other error, or a missing
-artifact in `$SMOKE` (`replicates.parquet`, `summary.csv`, `coverage-controls.csv`,
-`manifest.json`), is a stop-and-report. The property smoke must print 188 (rows) and exit 0.
+Expected outcomes, in order:
+
+1. The primary smoke prints `--replicates 2 is not the declared 1800, so the property study is
+   skipped`, writes every artifact into `$SMOKE` (`replicates.parquet`, `summary.csv`,
+   `coverage-controls.csv`, `manifest.json`), then exits with status 1 and a
+   `RuntimeError` whose text holds two blocks, in this order:
+   `independent performance gates failed:` (the 14 gated twin rows: a coverage lower bound on
+   2 replicates cannot reach 0.90) and then `coverage-floor control gates failed:` (the 14
+   control rows: a control cannot fail as required on 2 replicates). Both are expected.
+2. The property smoke prints `188` and exits 0.
+
+That `RuntimeError` traceback is the expected one. Any other block, traceback or exit status, or a
+missing artifact, is a stop-and-report.
 
 ### 3. Declared run
 
@@ -126,8 +135,8 @@ while the run is going. If the machine restarted, resume from the checkpoints (n
 This VM measured the per-fit seconds in the committed pilot (`seconds` column of
 `tests/studies/mtp_policy_variance_pilot.csv.gz`, 400 to 3,000 draws per set), under contention.
 Rows marked "idle timing" were not piloted with the option and use the planner's idle timings.
-The replication counts are `REPLICATES` and `PRIMARY_REPLICATES` at the declaration commit,
-which the design test recomputes from the pilot.
+The replication counts are `REPLICATES` and `PRIMARY_REPLICATES` at `a1c62db0`, which the design
+test recomputes from the pilot.
 
 | part | R | s per fit | CPU-h |
 | --- | ---: | ---: | ---: |
@@ -136,15 +145,25 @@ which the design test recomputes from the pilot.
 | `policy_variance`, `boundaries_*_p4` | 3,600 | 2.7 | 5.4 |
 | `policy_variance`, `pricing_learned_*_tau5` (reporting; idle timing) | 1,000 | 2.1 | 1.2 |
 | `policy_calibration`, `p4_*` | 3,600 | 2.0 | 4.1 |
-| `interval_calibration`, `p4_twin`, `p4_sdr_twin` at 104,400 | 4,800 each | 1.6 | 4.3 |
+| `interval_calibration`, `p4_twin` / `p4_sdr_twin` at 104,400 | 4,800 / 4,000 | 1.6 | 3.9 |
 | `interval_calibration`, `p5_twin`, `p5_sdr_twin` at 6,400 | 4,000 each | 3.2 / 3.8 | 7.7 |
-| `interval_calibration`, `up_oracle_tau5_twin` | 4,000 | 0.2 | 0.2 |
-| `reporting_calibration`, `up_learned_classifier_tau5_twin` (idle timing) | 4,000 | 0.5 | 0.5 |
-| `sdr_default_pseudo` (idle timing) | 600 | 34.1 | 5.7 |
+| `interval_calibration`, `up_oracle_tau5_twin` | 6,400 | 0.2 | 0.3 |
+| `reporting_calibration`, `up_learned_classifier_tau5_twin` (idle timing) | 6,400 | 0.5 | 0.8 |
+| `sdr_default_pseudo` (idle timing) | 1,200 | 34.1 | 11.4 |
 | `tail_option`, large twins with the option (idle timing) | 400 | 6.5 to 16.9 | 5.0 |
 | primary twins (tau3 and atom with the option; idle timing for those) | 1,800 | 1.0 to 5.2 | 9.0 |
 
-Measured total: 51 CPU-hours. With a 25% margin: 64 CPU-hours. At 16 jobs that is about 3.2
-hours of wall time, 4 with the margin.
+Measured total: 57 CPU-hours. With a 25% margin: 72 CPU-hours. At 16 jobs that is about 3.6
+hours of wall time, 4.5 with the margin.
 
-Stop and report if the run passes twice the margin total, or if any worker exceeds 2 GB.
+**Stop rule.** Stop and report if the run is still going after **9 hours of wall time** (twice
+the margin), or if any worker exceeds 2 GB of memory.
+
+## Study queue row (drafted; the coordinator adds it to `TRACKER.md`)
+
+| # | row / study | branch @ commit | command | budget | reading | status |
+| ---: | --- | --- | --- | --- | --- | --- |
+| 58 | Fix-5 / `mtp-policy-variance` (PRIORITY: fix study) | `claude/project-thread-rjlmr8` @ `a1c62db0` | `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 .venv/bin/python tests/canonical/mtp_policy_variance/regenerate.py --output "$HOME/study-runs/mtp-policy-variance-<UTC stamp>" --jobs 16`, after the smoke of `rows/Fix-5/runner-brief.md` | 57 CPU-h measured, 72 with margin; about 4.5 h wall at 16 jobs; stop at 9 h | module docstring of `tests/studies/canonical_mtp_policy_variance.py` (red-cell reading) | `queued` |
+
+The status moves to `running <PID> <start>`, then `done <artifact commit>` or
+`failed <reason>`.

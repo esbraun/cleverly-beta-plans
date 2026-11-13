@@ -299,3 +299,37 @@ studies equal bit for bit, 0 errors. `adaptive-tmle-selective` differs on 40 ent
 nondeterministic on the base: two side-A runs differ on all 40 rows (median |d estimate| 2.0e-5,
 max 0.0072; A vs B median 2.9e-5). Not moved by Fix-5; reported to the coordinator as a defect
 outside the row (TRACKER rule).
+
+## 2026-11-13 (night): design-review fixes and the declaration commit
+
+- Declaration commit **`a1c62db0`** (cleverly-tmle, pushed; HEAD equals upstream). It applies
+  `design-review.md`:
+  - S1: `sdr_default_pseudo` R 600 → **1,200**, `trigger_replicates()` (least multiple of 400
+    detecting a true Wald coverage of 0.92 with 0.95; 800 gives 0.80), checked in the design test.
+  - S2: the docstring's red-cell reading states the guide's finite-sample route, the 3,000-draw
+    confirmation for truth twins and what a band twin's upper excursion means (validity kept,
+    stated limit "conservative in regime"); a `red_route` summary column reads the first two
+    conditions by code for each red calibration twin.
+  - S3: `regime_contrast(primary, properties)` (99% Newcombe interval, pinned to Newcombe 1998)
+    reads each `pricing_*_tau5_tail` row against the n = 5,000 Wald control. It needs both phases,
+    and the harness gives no hook that sees both, so the registration computes and publishes it
+    from the committed artifacts (declared). The design test exercises it on the pilot, with a
+    mutation control.
+  - S4: `q1_coverage` columns (lowest SE quartile, CP99) on option and Wald rows of
+    `pricing_*_tau5`, `boundaries_*_p4`, `p4_*`; the gated nominal clause on the four `tau5`
+    option rows (CP99 upper >= 0.95, `red: below nominal`, accounting clause
+    `coverage reaches nominal`). It holds with about 0.995 at the target at any R, so `R_target`
+    is read without it and the at-target product carries it: **0.960** (>= 0.95).
+  - N1, N3, N5 in the docstring; N2: the M2 RMS reading and the learned expectation are code-read
+    labels, and the "coverage at least the Wald rows'" expectation is dropped. N7: `EXTENDED`
+    extends `p4_sdr_twin` and `up_oracle_tau5_twin` to 2,000 draws (0.8 CPU-h): 0.994 / cov 0.947
+    and 0.976 / 0.941, so S2 sets `p4_sdr_twin` 4,800 → **4,000** and `up_oracle_tau5_twin` (with
+    its reporting sibling) 4,000 → **6,400**.
+- Products: at-target 0.960 (0.955 at `R_target`); plug-in 0.974 and predictive 0.285
+  (descriptions). Weakest control 0.989. Factors 0.60 (option) and 0.65 (twins) unchanged.
+- Smoke at `a1c62db0` (clean worktree, 2 jobs): primary 28 s, both expected gate blocks in order;
+  properties 101 s, 188 rows, summary read by code with no problem.
+- Budget: 57 CPU-h measured, 72 with margin, about 4.5 h wall at 16 jobs; stop at 9 h wall.
+  Brief updated (smoke expectations, hash, queue row 58 with `--jobs 16`, status `queued`).
+- Verification: ruff format/check over the tree and mypy clean; design test, tail-size and
+  provenance tests 214 passed; `git status -s tests/canonical/` empty.
