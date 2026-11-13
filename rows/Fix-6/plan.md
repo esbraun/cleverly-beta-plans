@@ -518,3 +518,27 @@ inverse-variance pool of the 8,000 rung's value and half the 2,000 rung's value 
 margin change, and the gate is unchanged. The outer rungs then size at 6,000 (predictive 0.962),
 about 57 CPU-hours. The 200-draw pilot rows that the extension overwrote are kept in
 `pilot/first200/` (gitignored `.gz`, local to the thread's container).
+
+## Rev 2.6: design-review rulings (2026-11-13)
+
+`design-review.md`: queue after fixes (1 blocker, 2 should-fix, 5 nits).
+
+- **B1. Ladder rung rows gate the SE ratio only; coverage is published.** A Wald interval around an
+  estimate with standardized bias `b` covers about `Phi(1.96 - b) + Phi(-1.96 - b)` (0.92 at
+  `b = 0.5`), so a rung's under-coverage is the bias the slope gate already reads, and gating it
+  again made the X8 acceptance fail about 89% of the time under the very second-order hypothesis it
+  tests. First-order terms show as SE miscalibration (§2.2), which the SE-ratio rows still gate.
+  Each rung's coverage is published beside the coverage its measured bias and SE ratio imply. The
+  X8 acceptance's clause "no rung's SE-ratio or coverage row is a defect suspect under the
+  finite-sample rule" becomes "no rung's SE-ratio row is red (each rung's coverage is published
+  beside the coverage its measured bias and SE ratio imply)", declared before any run.
+- **S1. `ey[1][V=2]`.** The declaration states its predictive pass at the ceiling (0.73) and the
+  realistic reading: the foldwise pilot's SE ratio is 0.905 (99% interval 0.854 to 0.956), so a red
+  row cannot meet the finite-sample rule. A red `ey[1][V=2]` is therefore a defect suspect whose
+  fix is Fix-3's small-sample correction for strata of about 400 rows; it is held by
+  `X8-drtmle-small-stratum` (Fix-3's owner) until Fix-3 re-reads it, and `D13` names it as a limit.
+- **S2. Owners named before the run.** A red calibration row of the three records other than
+  `ey[1][V=2]` that meets the finite-sample rule goes to a new owner `Fix6-finite-sample`; any
+  other red row, including a red rung SE-ratio row, is a defect suspect and is diagnosed.
+- **Nit 1.** Unit B's pooled-minus-foldwise displacement on the paired draws is computed and
+  published (not gated). The other nits change nothing.
