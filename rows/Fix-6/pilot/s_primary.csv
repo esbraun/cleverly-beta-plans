@@ -1,0 +1,11 @@
+group,n,estimand,replicates,standardized_bias,se_ratio,coverage,seconds_per_fit,seconds_per_fit_max,source
+s_primary,2000,ate,200,0.1861,1.0163,0.96,7.366005418265022,31.65898239500075,"Fix-6 sizing pilot, s_primary"
+s_primary,2000,ate[V=0],200,0.0998,1.081,0.97,7.366005418265022,31.65898239500075,"Fix-6 sizing pilot, s_primary"
+s_primary,2000,ate[V=1],200,0.105,0.9158,0.915,7.366005418265022,31.65898239500075,"Fix-6 sizing pilot, s_primary"
+s_primary,2000,ate[V=2],200,0.1393,0.9921,0.935,7.366005418265022,31.65898239500075,"Fix-6 sizing pilot, s_primary"
+s_primary,2000,ey[0][V=0],200,-0.0722,1.0129,0.95,7.366005418265022,31.65898239500075,"Fix-6 sizing pilot, s_primary"
+s_primary,2000,ey[0][V=1],200,-0.1128,0.9381,0.93,7.366005418265022,31.65898239500075,"Fix-6 sizing pilot, s_primary"
+s_primary,2000,ey[0][V=2],200,-0.0627,0.9512,0.94,7.366005418265022,31.65898239500075,"Fix-6 sizing pilot, s_primary"
+s_primary,2000,ey[1][V=0],200,0.0532,1.0346,0.975,7.366005418265022,31.65898239500075,"Fix-6 sizing pilot, s_primary"
+s_primary,2000,ey[1][V=1],200,0.0337,0.9094,0.93,7.366005418265022,31.65898239500075,"Fix-6 sizing pilot, s_primary"
+s_primary,2000,ey[1][V=2],200,0.1108,0.9204,0.905,7.366005418265022,31.65898239500075,"Fix-6 sizing pilot, s_primary"

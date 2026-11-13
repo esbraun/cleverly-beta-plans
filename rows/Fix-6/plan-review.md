@@ -67,3 +67,13 @@ The design review checks the declaration carries both texts byte for byte.
 
 Remediation (rev 2.1): R1 to R5 applied. With R1 closed, the review's only blocker is resolved and
 the rest were wording fixes; implementation starts.
+
+## Third pass (rev 2.2 and 2.3 rulings)
+
+R-a sound (size the paired treatment_correct cell properly: R = 800 passes about half the time at
+0.156 SD). R-b sound. R-c not acceptable: the sign clause bounds strata only one-sidedly, and
+dropping `v1` after the pilot showed its unfavourable slope (-0.75 raw) looks like gaming; `v1` is
+sizable at about 5,200 per outer rung under second-order planning (3,100 at the pilot's value).
+R-d must be restricted to coverage and SE-ratio rows, exclude every row an acceptance text reads,
+and name each row with a numeric threshold. The stratified both-correct marginal at 0.19 SD is a
+diagnosis item. Rev 2.2 consistent with the rule. Verdict: proceed after fixes. Remediation: rev 2.4.
