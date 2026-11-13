@@ -1042,3 +1042,17 @@ Open question Q6 is settled: `mtp-pricing-calibration` closes by the `variance="
 option once its gated five-node `price_down` cells read non-red under the SE-ratio clause; the default
 Wald rows stay published red as standing records. The roadmap owner text is rewritten to that
 criterion in the Fix-5 PR.
+
+## Amendment: witness 3 (rev 3.3, 2026-11-13)
+
+Implementation found that the mutation of witness 3 moves `σ̂²_pw` on one 5,000-row law B sample by
+about one Monte Carlo SD (p1 1.5% against 1.5%, p4 2 to 8% against 7%), so "more than 5 SE of its
+spread" cannot pass. The spread is the wrong yardstick: the mutation is a deterministic change of
+the estimator, not a sampling effect. Witness 3 becomes two parts.
+
+- **3a, exact law.** With the true `Q` and the exact ratio, the quadrature value of the mutated
+  recursion (residual from `Q_{t+1}` at `A^d_{t+1}`) differs from `Var D` of `law_b_moments` by more
+  than 1% for `p4` and for `p1` (the implementation measured 1.5% to 8%), while the shipped recursion
+  meets it to 1e-8 (witness 1). The 1% floor sits far above the 1e-8 identity tolerance.
+- **3b, paired sample.** On one fixed 5,000-row law B sample, the shipped and mutated `σ̂²_pw` differ
+  by more than 0.5% relative, with the sign that 3a gives.
