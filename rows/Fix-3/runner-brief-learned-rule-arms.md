@@ -5,7 +5,7 @@ artifacts, and never rerun to change a result. Report back to the Fix-3 thread (
 Wald intervals") through the coordinator when done or blocked.
 
 This is a declared rerun of `learned-rule-arms` under the package's logit interval of a bounded
-mean, with the policy `reporting`, declared at cleverly-tmle commit `0473cca`.
+mean, with the policy `reporting`, declared at cleverly-tmle commit `cb534e6`.
 
 ## Machine and keepalive
 
@@ -21,16 +21,16 @@ empty `--output`.
 cd /home/user/cleverly-tmle
 git fetch origin claude/project-thread-ehxpx0
 git checkout claude/project-thread-ehxpx0
-git reset --hard 0473cca          # local only; the run guard needs HEAD == pushed upstream
+git reset --hard cb534e6          # local only; the run guard needs HEAD == pushed upstream
 git status -s                      # must be empty
-git rev-parse HEAD origin/claude/project-thread-ehxpx0   # both 0473cca753bb... (if origin moved on, see below)
+git rev-parse HEAD origin/claude/project-thread-ehxpx0   # both cb534e66deae... (if origin moved on, see below)
 uv venv --python 3.13 && uv pip install -e ".[dev,docs]"   # skip if .venv exists and imports work
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 nproc --all                        # JOBS below is this number
 ```
 
-If `origin/claude/project-thread-ehxpx0` is ahead of 0473cca, check out a new local branch
-`fix3-arms-run` at 0473cca, push it (`git push -u origin fix3-arms-run`), and run from it so HEAD
+If `origin/claude/project-thread-ehxpx0` is ahead of cb534e6, check out a new local branch
+`fix3-arms-run` at cb534e6, push it (`git push -u origin fix3-arms-run`), and run from it so HEAD
 equals its pushed upstream.
 
 ## Run

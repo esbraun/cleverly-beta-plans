@@ -352,3 +352,61 @@ sample, when an arm has no events at all. **Fix:** write "in the data or in a su
   `red_cells.red_rows` flags only cells that pass on the identity interval and fail on the logit
   one. A cell that flips the other way, red to green, stays red under its old owner. That is
   consistent with `F3-normal-reference`, but the new reporting policy should state it.
+
+## Remediation
+
+The fixes are on cleverly-tmle `fix3-pr2`, pushed to `claude/project-thread-ehxpx0`. They start
+from `0473cca` and end at `cb534e6`.
+
+| finding | outcome | commit |
+| --- | --- | --- |
+| B1 | **Fixed.** The arm check now runs on every binomial estimate that records `reads`, or is a coefficient, whether or not it has `bounds`. `bounded_status` no longer returns early when `bounds` is `None`. A ratio or `paf` that reads an arm mean outside (0, 1) inherits `out_of_range_plugin`. Witness: on seed 3, `rr[V=2]` and `or[V=2]` are withheld. A mutation that drops the check on unbounded targets brings their intervals back | `37049c9` |
+| M1 | **Fixed by extending the check.** `_arms_read_by_code` derives the arms each estimate reads from the regime densities, the IPSI tilt factors, the policy ratios and moved masks, and the learned rule, all restricted to rows with positive weight that are observed. A natural course, meaning equal tilt factors or a policy that moves no row, reads no arm, because its curve is `Y - psi`. Working-model and projection coefficients read every arm when the treatment is discrete. There are witnesses for each axis, plus a mutation that removes the detector. **Learned-rule-arms fits:** the change can only add a status, and only when an arm cell is constant or a mean lies outside (0, 1). Estimates and SEs do not change. In `learned-rule-arms` the arm outcome means are 0.37 to 0.59, with at least 564 rows per arm at n = 2,000, so a constant cell has probability about 0. The committed fits cannot change | `37049c9`, `81ea598` |
+| M2 | **Fixed.** `tests/canonical/interval-audit-screen.csv` holds the screen of every registered study, recomputed from its committed rows, with a disposition for each: audited, rerun (`learned-rule-arms`), declared with a reason, or neutral. Fast tests check that the screen lists every registered study, that each row recomputes, and that every flip is audited or explained | `5949d1d`, plus the merge follow-up |
+| M3 | **Fixed.** A fast test builds `make_estimate(..., bounds=(0, 1))` for sampled audit records and for edge cases. It checks `ci`, the coverage and `wald_test` against `logit_interval` and `logit_rejects` | `5949d1d` |
+| M4 | **Fixed.** The scope page now reads "an arm mean of a point-treatment TMLE-family fit" | `a504c9b` |
+| M5 | **Fixed.** T13 states the shipped coverage first (0.950 and 0.9496), then the replaced identity reading as history | `a504c9b` |
+| m1 | **Fixed.** Mutations that drop `weights` or `observed` from the detector fail. DR-TMLE and composite fits have witnesses | `37049c9` |
+| m2 | **Fixed.** A custom target is registered through `cleverly.targets.register`, fitted, and shown to carry no family and no df | `37049c9` |
+| m3 | **Reworded rather than restricted.** The `out_of_range_plugin` reason now says the logit is undefined at a bound, and that an identity interval of a difference or a clustered estimate would reach past the range. A clustered level at 0 stays withheld, because its identity interval would reach below 0 | `37049c9` |
+| m4 | **Fixed.** `_range_scale` excludes any estimate with `reference_df`. There is a singleton-cluster t witness | `37049c9` |
+| m5 | **Fixed.** `_narrow_bands` uses `band_member`. A test checks that a narrowed band keeps an out-of-range member | `37049c9` |
+| m6 | **Fixed in part.** A fast test redraws replicate 829 and its neighbours without fitting and recovers the committed trigger. The package kinds stay a declared set (`STRATIFIED_PACKAGE_KINDS`), because the role metadata cannot separate the package's `both_wrong` from the hand-built `marginal_fluctuation` | `5949d1d` |
+| m7 | **Fixed.** The mtp-pricing and composite DR-TMLE pages each have an audit paragraph that links the parquet | `a504c9b` |
+| m8 | **Fixed.** The roadmap now reads "as the owner of fix 3 agreed" | `a504c9b` |
+| m9 | **Fixed.** The screen counts each study's pointwise joint controls in a `pointwise_joint_controls` column. These controls are not gated, and their reading moved | `5949d1d` |
+| n1 | **Documented, not changed.** The `ci` docstring states the float edge at a bound. Clipping would hide a real limit | `37049c9` |
+| n2 | **Fixed.** The band claim is stated for the logit band only | `a504c9b` |
+| n3 | **Fixed.** The golden copy carries `interval_scale`, and the accommodation is gone | `37049c9` |
+| n4 | **Fixed.** A new `references.md#intervals-for-a-proportion` section holds the Brown-Cai-DasGupta reference | `a504c9b` |
+| n5 | **Fixed.** `outside_bounds` is False for NaN, so a NaN estimate no longer takes `out_of_range_plugin` | `37049c9` |
+| n6 | **Fixed.** The text now reads "in the data or in a subgroup" | `a504c9b` |
+
+**Merge of main (Fix-8, #635).** The merge is `c475c89`. On a bounded mean, the remaining score
+enters the logit interval and the logit test as `|r_n| f'(psi)`, by the slope that carries the SE,
+as plan item 7.5 states. Every other target keeps `z SE + |r_n|`. The band already composed this
+way. The composed half-width test, the reworked `TestTheSmallSampleReference`, and the rest of the
+merge follow-up are in `cb534e6`:
+
+- `test_a_bounded_mean_adds_the_margin_on_the_logit_scale` checks `ci` against
+  `(z se + |r|) / (psi(1 - psi))` on the logit scale. It has a nonzero witness: the slope is at
+  least 4, and both the unscaled margin and the margin added on the level scale miss by more than
+  1e-9. The p-value reaches alpha at each end.
+- A mutation that adds the margin unscaled on the logit scale fails.
+- A clustered bounded mean keeps the level-scale margin.
+- The other helpers in `test_rule_widened_interval.py` now read the logit scale on bounded means.
+- The screen now models the margin. A stopping-rule study's widened property cell adds
+  `|residual| * se`, and its truth rows add the half-width beyond `z se` of the committed identity
+  interval. Witness cells, whose `covered` column reads a residual share, are skipped. A fast test
+  checks that the margin model reproduces every committed `covered` value on both stopping
+  studies, and that dropping the margin moves a group.
+- The eight studies main registered are screened. `option-stopping-point` moves by at most 0.0044
+  and `option-stopping-ltmle` by at most 0.0025, with no flip. The L4 `residual_necessity` pair
+  reads 0.9768 widened (99% lower limit 0.9716) and 0.8701 plain (upper limit 0.8805).
+  `option-patience` and `option-ratio-trim` flip only on cells that read no package interval,
+  and their reasons are recorded.
+- The two stopping-study pages, `point-treatment-tmle.md`, `evidence.md` and
+  `architecture-invariants.md` state the composition.
+
+**Not done.** `variance="policy_weighted"` (Fix-5) is not on main, so no composition note was
+written for it.
