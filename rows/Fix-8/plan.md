@@ -1,10 +1,31 @@
 # Fix-8 plan: registered studies of the shipped targeting and fitting options (X76)
 
-Rev 2.1, 2026-11-12 (review 2.1 minors folded into 5.0). Row: Fix-8 (TRACKER row 52), roadmap item X76
+Rev 2.2, 2026-11-13 (Part G replanned on law `LG2`; rev 2.1, 2026-11-12, folded review 2.1 minors into 5.0). Row: Fix-8 (TRACKER row 52), roadmap item X76
 (`docs/roadmap.md:1496-1516` at cleverly-tmle `1136744`). Every `file:line` below is at `1136744`
 unless it says otherwise. Pilot scripts are in `rows/Fix-8/pilots/`; the rev 2 readings are in
-`rows/Fix-8/pilots/rev2-results.txt` (its last section holds the rev 2.1 readings). The review of
+`rows/Fix-8/pilots/rev2-results.txt` (its last two sections hold the rev 2.1 and rev 2.2 readings). The review of
 rev 1 is `rows/Fix-8/plan-review.md`; the review of rev 2 is `rows/Fix-8/plan-review-2.md`.
+
+## Rev 2.2
+
+Part G only (2.7, 3.8, the section 4 Part G row, 5.8 and the section 6 Part G rows); nothing else
+changed. The Part G implementer stopped before coding with four findings (`progress.md`, Part G
+entry of 2026-11-13; `pilots/isotonic_tolerance_check.py`, `pilots/isotonic_structural_check.py`).
+All four are adopted. Part G's law changes (`LG` to `LG2`), so the plan needs another review of
+Part G. New readings: `pilots/isotonic_continuous_pilot.py`, `pilots/isotonic_point_survival_pilot.py`,
+section "Rev 2.2" of `pilots/rev2-results.txt`.
+
+| finding | decision | sections changed | rev 2.1 text superseded |
+| --- | --- | --- | --- |
+| 1 The `LG` binding is the lbfgs default tol 1e-4 (share 0.577, 7.1e-4 SE; 0.20 and 1.7e-8 SE at tol 1e-12; 0.03 and 4.5e-11 SE with an exact Newton fit) | adopted. `LG` is dropped. 2.7 now derives when a projection can bind from the node-1 score identity: saturated node regressions give D >= 0 exactly, so `LG` cannot bind once the score is solved. The study's logistic learners are pinned at tol 1e-13, and the design test refits pilot draws at tol 1e-10 and gates nothing that differs between the two | 2.7, 5.8 | 2.7 third bullet (extrapolation, targeting steps); 5.8 law `LG`, `move_bound` |
+| 2 Rev 2.1's mechanisms do not operate on `LG` | adopted. New law `LG2`: two nodes on `G31.isotonic`'s key, continuous W, logistic outcome learner and linear pseudo learner, so the two horizons' node-1 fits differ in class. It binds on 0.350 of 2,400 draws, moves the level by at least 0.1 SE on 0.182, by up to 0.65 SE, and the moves agree to 1.5e-7 between tol 1e-10 and 1e-13. With linear learners at both horizons it bound on 0 of 400 draws. Unlike `LG`, `LG2` gives a material move with an interval present, so Part G gates the projected interval's calibration, not only a binding share | 2.7, 3.8, 4, 5.8 | 3.8 cells and limit text; 4 row G; 5.8 cells, R |
+| 3 Horizon 2 of `always` withholds `std_error` on 0.597 of `LG` draws | adopted. Horizon-2 cells are reported only, with the share of draws that have an SE (on `LG2`: 0.961 for never, 0.822 for always), and coverage is read on those draws | 5.8 | none |
+| 4 The Phi(-sqrt(m)) explanation is the wrong mechanism | adopted. Part G rewrites the paragraph of `point-survival-curve.md:217-220` and the docstring of `point_survival_curve_properties.py:40-48` from the identity, and drops the 0.136 share there (its learner tolerance is unrecorded) | 6 | 6 point-survival-curve row |
+
+Outside the Part G sections, these lines are superseded and were left as written: item 3 of "What
+the row is" (a material move is now measured on `LG2`), the 1.1 row G (cells per 3.8), the 0
+row "Pilots, rev 2" (add the two rev 2.2 pilots), rev 2 finding 8's decision, and the 5.9
+`isotonic-binding` row (R 2,400, budget unchanged at 0.5 CPU-h).
 
 ## Rev 2.1
 
@@ -448,28 +469,62 @@ Two horizons: with D = theta_hat_2 - theta_hat_1 and D^- = max(0, -D), the proje
 theta_tilde_1 = theta_hat_1 - D^-/2 and theta_tilde_2 = theta_hat_2 + D^-/2. A move matters for
 the horizon-1 interval only when D^-/2 is a material fraction of se_1.
 
-Why no two-horizon iterated-mean law moves the level materially (explanation, with the pilot as
-the evidence):
+**When D can be negative (rev 2.2).** For horizon k, the level is theta_hat_k = P_n Q*_k1, the mean
+over all n rows of the targeted node-1 regression, and the node-1 fluctuation solves
+P_n[H_1 (Y~_k - Q*_k1)] = 0, with H_1 the node-1 clever covariate (zero off followers) and Y~_k
+the node-1 pseudo-outcome (`longitudinal/sequential.py:24-42`). Adding and subtracting P_n[H_1 Q*_k1]
+and differencing the horizons gives the identity
 
-- The horizon-2 pseudo-outcome exceeds the horizon-1 one by (1 - Y_1) Q*_2 >= 0 on every
-  follower, where Q*_2 is the node-2 event probability.
-- With saturated cell means in sample, every targeting step is zero and each level is the
-  empirical g-formula, a probability that cannot decrease in t. So D >= 0 exactly and the
-  projection never binds. Pilot: 0 of 1,200 fits bound, a flat truth included.
-- With a parametric node-1 regression that has an intercept, the follower mean of the fitted
-  difference equals the follower mean of a nonnegative difference. D falls below zero only
-  through extrapolation to non-followers and through the two horizons' targeting steps, and both
-  are small against se_1. Pilot: GLM learners bound on 19-95% of draws over four laws (node-2
-  hazard 0 to 0.05 on the always path, node-2 retention 0.25 or 0.75), and the largest move was
-  7.1e-4 SE (median 1.7e-4).
+D = P_n[H_1 dY] + P_n[(1 - H_1) dQ*],  dY = (1 - Y_1) Q*_22 >= 0,  dQ* = Q*_21 - Q*_11,
 
-So on every law tried (8 laws, two learner families, in sample) a binding projection is
-immaterial; flexible node-1 learners, which `G31.isotonic`'s key admits, were not tried. The review's suggestion of heavy censoring
-before node 2 was tried (retention 0.25 on the always path) and changes neither mechanism. Part G
-therefore measures how often the projection binds and how far it moves, and the limitation says
-"binds, with moves of at most X SE; no cell measures an interval after a material move". Designs
-with more horizons, cross-fitted node regressions or other learners may move the level further;
-they are out of scope (1.3).
+exact up to the two node-1 score residuals. The first term is nonnegative. So:
+
+- Saturated node regressions never bind. If g_1 is fitted by cell shares and dQ* is constant
+  within a cell, the clever covariate sums to the cell count in each cell, the second term is 0
+  and D >= 0 exactly, whatever the event count. Law `LG` (binary W; node regressions train on
+  followers only and a static arm adds no column, so main-terms logistic fits are saturated) is
+  such a design. Its pilot binding (rev 2.1: share 0.577, at most 7.1e-4 SE) came from lbfgs
+  stopping at its default tol 1e-4 with the node-1 score unsolved: at tol 1e-12 it read 0.20 and
+  1.7e-8 SE, and with an exact Newton fit 0.03 and 4.5e-11 SE, which is rounding (implementer's
+  check). Rev 2.1's "extrapolation to non-followers and the targeting steps" does not operate there.
+- Non-saturated fits can bind. The second term is P_n[(1 - H_1) f] with E[(1 - H_1) f] = 0 at the
+  true g, so it is noise of order n^(-1/2) scaled by the spread of dQ*. dQ* holds the true
+  node-2 increment and the gap between the two horizons' node-1 fits: horizon 1's is the outcome
+  learner's, horizon 2's the pseudo learner's (`estimator.py:3336-3339`). When their classes
+  differ the gap does not vanish with the increment, and the projection binds whenever the
+  increment is small against that noise. The binding share is about P(D < 0); Phi(-sqrt(m)), with
+  m the node-2 event count, is not the mechanism, since m enters only the first term.
+
+Pilots (logistic learners at tol 1e-13; each design was also refitted at tol 1e-10 on 300 or 400 of
+its draws, and the shares agreed exactly):
+
+| design | binding share | move (SE of the level) | on `G31.isotonic`'s key |
+| --- | --- | --- | --- |
+| `make_point_survival`, five horizons, W1 binary and W2 four-level, node-3 hazard x0.05, n = 400 | 0.36 | at most 0.014 | no (one baseline treatment over five nodes) |
+| same, n = 2,000, hazard x0.01 | 0.363 | at most 3.4e-3 | no |
+| `LG2` (5.8), never regimen, horizon 1, n = 2,000, 2,400 draws | 0.350 | mean 0.135 on moved draws; at least 0.1 on 0.182 of draws; max 0.65 | yes |
+| `LG2` with `LinearRegression` outcome and pseudo learners, 400 draws | 0 | none | yes |
+
+On 300 `LG2` draws the moves agree to 1.5e-7 relative between the two tolerances, no move falls
+between 1e-12 and 1e-6 SE, and the smallest is 4.8e-4 SE. On `LG2` the unprojected
+horizon-1 interval is calibrated (coverage 0.9421, SE ratio 0.968 on 2,400 draws), so the projected
+interval can be read there. Stronger confounding gave larger moves (mean 0.20 SE at gs = 2.0) but
+pushed the projected coverage under the 5.0 pre-read line (0.934 against 0.939 unprojected on 800
+draws; 0.917 against 0.928 on moved draws), or made the unprojected fit under-cover (0.89-0.92 at
+gs = 2.5). So `LG2` is the largest move tried with a calibrated base interval, and the gs = 2.0
+reading hints that larger moves may cost coverage.
+
+What this licenses. `LG2`'s truth is strictly increasing, with a horizon-2 increment of 0.0042, or
+0.22 se_1, for the never regimen. A binding share of 0.35 at n = 2,000 means Theorem 2's
+asymptotics have not taken hold. The study measures the projected interval in that finite-sample
+regime; it does not extend the claim to a flat truth. At moves of this size the projected and
+unprojected intervals disagree on 0.46% of draws, so a passing cell shows the projection does no
+harm at moves up to about 0.65 SE and cannot show more. Larger moves, flat stretches and other
+learner pairings stay untested, and the limitation says so (3.8).
+
+If the design test's tolerance check fails (5.8), Part G falls back to no study: `G31.isotonic`
+keeps `isotonic_t2` alone, its limitation states that no cell measures a binding projection, and
+the docs rows of section 6 still replace the Phi(-sqrt(m)) explanation with the identity.
 
 ### 2.8 Linear-remainder verdicts
 
@@ -573,14 +628,18 @@ to delete. Study files `canonical_option_ratio_trim.py`, `option_ratio_trim_prop
 ### 3.8 Part G: binding isotonic projection
 
 `G31.isotonic` (`_support_rows.py:3638-3646`): evidence `[curve, "isotonic-binding"]`, cells
-`["isotonic_t2", "binding_witness", "move_bound"]`, and a limit "On the isotonic-binding law the
-projection moves the horizon-1 level on {share} of draws, by at most {X} SE. No law tried (8
-laws, cell-mean and logistic GLM learners) moved it materially, and no cell measures an interval
-after a material move." with the measured numbers. A red binding cell becomes a
-shortfall instead (`SupportRow.shortfalls`, `_support.py:1034-1080`). Study files
-`canonical_isotonic_binding.py`, `isotonic_binding_properties.py`, `_isotonic_binding_law.py`
-(the two-node law of `tests/discrete_law_survival.py` with the always-path node-2 hazard and
-retention replaced, 5.8), `tests/canonical/isotonic_binding/`.
+`["isotonic_t2", "projected_t1", "binding_witness", "material_move"]`, and a limit with the
+measured numbers: "On the isotonic-binding law (two nodes, a continuous baseline covariate, a
+strictly increasing risk) the projection moved the horizon-1 level on {share} of draws, by at
+least 0.1 SE on {share_01} and by at most {max} SE, and the interval at the projected level read
+coverage {cov}. At these move sizes the projected and unprojected intervals disagreed on {disagree}
+of draws, so the cell shows that the projection costs no coverage at these sizes and cannot show a gain. The moves arise because the two
+horizons' node-1 regressions use different learner classes; a flat truth, larger moves and other
+learner pairings are untested." A red cell becomes a shortfall instead (`SupportRow.shortfalls`,
+`_support.py:1034-1080`). Study files `canonical_isotonic_binding.py`,
+`isotonic_binding_properties.py`, `_isotonic_binding_law.py` (law `LG2` of 5.8, with its quadrature
+truths), `tests/canonical/isotonic_binding/`. The study's logistic learner is one named class,
+`LogisticRegression(C=inf, max_iter=100000, tol=1e-13)`, defined once in `_isotonic_binding_law.py`.
 
 ## 4. Tests (fast tier)
 
@@ -604,7 +663,7 @@ from the key makes a studied fit match the default row (`T01`, `G01`, ...), whic
 | D | `T54.*` match; the existing exact witnesses (`-1/75`, `-0.0138815`) stay; on the weighted exact law the perturbation learner reproduces the remainder P_0[(1 - g_0/g_bar)(Q* - Q_0)] at the targeted Q* under the default logistic fluctuation, and P_0[(1 - g_0/g_bar) delta_n k] under `fluctuation="linear"` (where `point-treatment-tmle.md:996-1001` says the delta form is exact), both at 1e-10 | the perturbed remainder exceeds 1e-3 | fitting g on the full set makes the remainder 0 and fails the witness |
 | E | `G56.*` match LTMLE and SDR trimmed fits with `LinearRegression` outcome learners; a trimmed fit with a gradient-boosting outcome learner matches no row; the weighted-quadrature limit of the trimmed wrong-Q fit equals P_0[(r_trim - r_0)(Q_0 - Q*_inf)] at 1e-8 | that limit exceeds 0.01 | the untrimmed wrong-Q fit's limit is 0 at 1e-8 (shows the term is the trim's); `G56` without `learners=`: the boosting fit matches and the test fails |
 | F | `G57` matches a `markov_order=1` and a `markov_order=2` fit (the flag key); on the weighted quadrature law of `_option_markov_law`, order 1 returns the closed-form truth at 1e-8 | order 0 misses it by > 1e-3 | a window one node short fails the order-1 exactness |
-| G | the two-horizon projection identity theta_tilde = theta_hat -/+ D^-/2 at 1e-15; on a fixed binding sample of the 5.8 law the horizon-1 level moved and its interval is centred at the moved level with the unprojected SE; on the same sample with cell means, D >= 0 and no move | `isotonic_moves` non-empty and the horizon-1 move > 1e-12 | the existing M10 and M13 (`tests/unit/test_isotonic_projection.py`) stay; an interval centred at the unprojected level fails the centring test |
+| G | the two-horizon projection identity theta_tilde = theta_hat -/+ D^-/2 at 1e-15; the score identity D = P_n[H_1 dY] + P_n[(1 - H_1) dQ*] of 2.7, from the fit's node-1 clever covariates and targeted predictions, at 1e-8 on a fixed `LG2` sample and on a fixed `LG` sample fitted with cell means; on the `LG` sample the second term is 0 at 1e-12, D >= 0 and nothing moves; on the `LG2` sample the never horizon-1 interval is centred at the moved level with the unprojected SE | on the `LG2` sample the second term is negative and larger than the first (D < 0), and the never horizon-1 move is at least 0.1 SE at `LogisticRegression` tol 1e-10 and 1e-13, the two agreeing to 1e-6 relative | dropping the second term, or replacing H_1 by the follower indicator, fails the identity on `LG2`; an interval centred at the unprojected level fails the centring test; the existing M10 and M13 (`tests/unit/test_isotonic_projection.py`) stay |
 
 Each study adds `tests/unit/test_<study>_design.py`: the exact truths, the declared constants,
 the pass probabilities and powers of section 5, the exact-law limit of every positive and every
@@ -895,27 +954,45 @@ replication 6 at about 0.12 s: 0.6 CPU-h; **budget 1.5 CPU-h**.
 
 ### 5.8 Part G, `isotonic-binding` (n = 2,000)
 
-Law `LG`: the two-node survival law of `tests/discrete_law_survival.py`, with the always-path
-node-2 hazard (indices `[w, 1, l2, 1]`) set to 0.02 and the always-path node-2 retention set to
-0.25. Truths from `functional` on the modified cell probabilities (horizon 1 0.375, horizon 2
-0.3875). Fitted with `survival_model="iterated_mean"`, `isotonic=True`, in sample, unpenalized
-logistic outcome, treatment and censoring learners and a `LinearRegression` pseudo-outcome
-learner, so the key is `G31.isotonic`'s (which records no learners). The same draws are also fit
-with cell means.
+Law `LG2` (rev 2.2; `LG` is dropped, 2.7). W ~ N(0, 1); A_1 ~ Bern(expit(1.5 W));
+C_1 ~ Bern(expit(2.5 - 0.5 W)) with C = 1 observed; Y_1 ~ Bern(expit(-1.5 + 1.6 W - 0.5 A_1));
+L_2 ~ Bern(expit(-0.3 + 0.6 W + 0.4 A_1)); A_2 ~ Bern(expit(1.5 W + 0.8 L_2 + 0.5 A_1));
+C_2 ~ Bern(expit(2.0 - 0.5 W + 0.5 L_2)); Y_2 ~ Bern(0.01 expit(-0.5 + 1.2 W^2 - 0.4 A_2)); later
+columns are missing after censoring or an event. Truths by 120-node Gauss-Hermite quadrature,
+with p_1(W, a) = expit(-1.5 + 1.6 W - 0.5 a): theta_1(a) = E[p_1(W, a)] and
+theta_2(a) = theta_1(a) + E[(1 - p_1(W, a)) 0.01 expit(-0.5 + 1.2 W^2 - 0.4 a)]; never (0.26074,
+0.26493), always (0.19717, 0.20106), strictly increasing. Fitted with
+`LTMLE({"never": 0, "always": 1}, reference="never")`, `survival_model="iterated_mean"`,
+`isotonic=True`, in sample, `simultaneous=False`, `g_bounds=(1e-8, 1.0)`, the outcome, treatment
+and censoring learners the pinned logistic class of 3.8 and a `LinearRegression` pseudo learner.
+The fit lands on `G31.isotonic` (checked on a pilot fit, label `supported`).
 
 | family | cells | role |
 | --- | --- | --- |
-| `binding_witness` | horizon-1 level of the always regimen moved by more than 1e-12 | gated: share lower limit >= 0.3 (pilot 0.577) |
-| `move_bound` | abs(move)/se_1 on binding draws | gated, zero failures allowed: every binding draw moves the level by at most 0.01 SE (pilot maximum 7.1e-4). The limitation quotes the measured maximum |
-| reported | the projected and unprojected horizon-1 intervals on the same draws (coverage of each, share of draws where they disagree; pilot coverage 0.96, SD over mean SE 0.91, so the GLM fit's SE is conservative on this law and no calibration cell is declared); the cell-means fits (pilot: binding share 0, as 2.7 predicts); the horizon-2 level | diagnostic |
+| `interval_calibration` | `projected_t1`: never regimen, horizon 1, the interval at the projected level, coverage and SE ratio (empirical SD of the projected level over mean reported SE) | gated positive, the 5.0 calibration bands. Pre-read on 2,400 draws: coverage 0.9417 (99% 0.928-0.953), SE ratio 0.968 (99% 0.934-1.006) |
+| `binding_witness` | never horizon-1 level moved by more than 1e-6 SE | gated: share lower limit >= 0.25 (pilot 0.350, 99% 0.325-0.376) |
+| `material_move` | never horizon-1 level moved by at least 0.1 SE | gated: share lower limit >= 0.10 (pilot 0.182, 99% 0.162-0.203) |
+| reported | the unprojected never horizon-1 interval on the same draws and the share where the two disagree (pilot 0.9421; 0.46%); both intervals' coverage on moved draws; the move distribution (pilot mean 0.135 SE on moved draws, max 0.648); never horizon 2 projected and unprojected (pilot 0.9458 and 0.9419 on the 0.961 of draws with an SE); the always regimen (pilot binding 0.109, max move 0.091 SE; horizon 2 has an SE on 0.822 of draws, SE ratio 0.782 there); per level, the share of draws that withhold `std_error` (no follower event at node 2) | diagnostic. Horizon-2 coverage is read only on draws with an SE, which is a selection, so it is never gated |
 
-If the run's binding share reads below 0.3, the witness is red and becomes a shortfall of
-`G31.isotonic`; the limitation then states the measured share. No re-run on a new law, more
-replicates or another threshold. `G31.isotonic`'s calibration evidence stays the `isotonic_t2`
-cell.
+Tolerance rule (gate nothing that moves with the solver). The design test refits 300 pilot
+draws at `LogisticRegression` tol 1e-10 and asserts, per draw and level: the same
+`binding_witness` and `material_move` indicators as at 1e-13, moves equal to 1e-4 relative, no
+move inside (1e-9, 1e-5) SE at either tolerance, and every logistic fit converged before
+`max_iter` (pilot: identical shares, largest relative difference 1.5e-7, smallest move 4.8e-4
+SE). If any assertion fails, the study is not declared and Part G takes the fallback of 2.7.
 
-R = 1,600: witness pass probability at a true share of 0.5 is 1.0 to six places. Fits per
-replication 2 at about 0.1 s: **budget 0.5 CPU-h**.
+Red cells: a red `projected_t1` follows 5.0's red-cell reading and otherwise becomes a shortfall
+of `G31.isotonic` (label experimental) with the measured number. A red witness becomes a shortfall
+and the limitation states the measured share. No re-run on a new law, more replicates or another
+threshold.
+
+R = 2,400 (one gated calibration cell: pass probability 0.977 under perfect calibration, 5.0);
+the design test applies the arm-pooled predictive rule to the pre-read, which may raise R given
+the 0.968 SE ratio. By the normal approximation to the Clopper-Pearson limit, the witnesses pass
+with probability above 0.9999 at the pilot's lower 99% limits (0.325 and 0.162), 0.998 at a true
+binding share of 0.30 and 0.9997 at a true material share of 0.14; the design test computes them
+exactly. Fits per replication 1 at about 0.07 s (800 pilot fits took 55 s on one core): **budget
+0.5 CPU-h** with the tolerance refits.
 
 ### 5.9 Budget total
 
@@ -951,11 +1028,12 @@ Each part edits its own sections; the shared pages get per-part rows or paragrap
 | `docs/technical-reference/conditional-effects.md:532` | B | `outcome_by_arm=True` on projections: the condition moves into the key, label unchanged |
 | `docs/technical-reference/collaborative-tmle.md:161-200` (patience) | C | the greedy row as a heuristic with its measured cells; the pre-ordered verdict with the LC3 numbers |
 | `docs/technical-reference/method-evidence/selector-based-point-treatment-c-tmle.md` | C | a limitation row for `C01.greedy`: the LC3 greedy bias when both selected nuisances are wrong (0.42 SD), with the diagnosis of 2.3 |
-| `docs/technical-reference/longitudinal-tmle.md:1359-1393`, `:1672-1722`, `:1724+` | E, F, G | G: the claim table gains the binding study and the immaterial-move explanation; E: the point row, its learner restriction and limit; F: the row, the restriction and the tangent-space sentence |
-| `docs/technical-reference/method-evidence/point-survival-curve.md:210-221`, `:281` | G | the limitation row is reworded to "binds on the isotonic-binding law, with moves of at most X SE; no law tried (8 laws, cell-mean and logistic GLM learners) moved it materially, and no cell measures an interval after a material move", pointing to the study |
+| `docs/technical-reference/longitudinal-tmle.md:1359-1393`, `:1672-1722`, `:1724+` | E, F, G | G: the claim table gains the binding study's cells (`projected_t1`, the two witnesses) and the 2.7 score identity as the reason a projection binds: never on saturated node regressions, and on non-saturated ones when the horizons' node-1 fits differ and the increment is small; E: the point row, its learner restriction and limit; F: the row, the restriction and the tangent-space sentence |
+| `docs/technical-reference/method-evidence/point-survival-curve.md:210-221`, `:281` | G | the paragraph at `:217-220` is rewritten from the 2.7 identity: cell-mean (saturated) node regressions never bind, whatever the event count, and a projection binds when the two horizons' node-1 fits differ and the increment is small against that gap's noise. The Phi(-sqrt(m)) sentence and "there Theorem 2 does not apply" go. The limitation row (`:281`) becomes the 3.8 limit with the measured numbers, pointing to the isotonic-binding page |
+| `tests/studies/point_survival_curve_properties.py:40-48` (docstring) | G | the same correction as `point-survival-curve.md`; the 0.136 share at 1.3 expected events is dropped (its learner tolerance is unrecorded). Docstring only, so no result moves; Python module hashes are not gated |
 | `docs/technical-reference/method-evidence/learned-regimen-ltmle.md:107`, `:218` | A | "a stopping rule ... experimental" stays true; the reason becomes the key, as in the `G47` limit (`_support_rows.py:4978-4980`) |
 | `docs/architecture-invariants.md:57-58` | A | the option-defaults list: `stopping`, `step_bound` and `iterate` under a rule are keyed; the widening applies only when `stopping != "relative"`, so the default branch is unchanged |
-| `docs/architecture-invariants.md:664-676`, `:786-794` | E, F, G | trim and Markov paragraphs gain the row and its limit; G: the "Reconsider when" line cites the study |
+| `docs/architecture-invariants.md:664-676`, `:786-794` | E, F, G | trim and Markov paragraphs gain the row and its limit; G: the "Reconsider when" line cites the study and states that its moves come from a learner-class gap between horizons |
 | `docs/development/example-notebooks.md:364` | A-D | the four point options' status: name each row, and the configurations that stay experimental |
 | `docs/user-guide/methods-learners.md:479-486`, `longitudinal.md:911-940`, `survival.md:303-340`, `conditional-effects.md:36` | per option | the plain-language status of each option (lead with what the fit prints) |
 | `docs/roadmap.md:1496-1516`, `:53`, `:134` | each | each part strikes its row of the X76 table; the last part removes X76, its fixes-table row and the tier-table mention, and adds it to `docs/roadmap-delivered.md` |

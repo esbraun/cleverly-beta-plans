@@ -131,3 +131,34 @@ scaled_var risk R 2100 plain 0.9467 widened 0.9543 se_ratio 1.002 share_abs_b_gt
 select: greedy selected sets over 40 draws: W1 alone 7; W1+one instrument 13; W1+two 10; all four 10
 limit 400000 5: g_W1_only bias +0.03106 (+1.071 SD of 0.029); g_all +0.00363 (+0.125); g_W1_Z1 +0.02414 (+0.832)
 limit 400000 6: g_W1_only bias +0.03020 (+1.041); g_all +0.00282 (+0.097); g_W1_Z1 +0.02271 (+0.783)
+
+## Rev 2.2 (Part G replan, 2026-11-13). Every fit below solves the logistic learners at a stated tight tol
+## (LogisticRegression(C=inf, max_iter=100000, tol)); "move" is abs(projected - unprojected)/plugin SE.
+
+## isotonic_point_survival_pilot.py (make_point_survival, five horizons, regimens a1/a0, node-3 hazard scaled), tol 1e-10 vs 1e-13
+n400_s05  R 400: share with a move > 1e-6 SE 0.36; max move 1.44e-2 SE, q90 on moved 3.7e-3; max rel tol diff 1.3e-7; moved levels t=2 and t=3, t=3 never has an SE (no node-3 follower event)
+n2000_s05 R 400: share 0.01; max move 1.7e-3 SE
+n2000_s01 R 300: share 0.363; max move 3.4e-3 SE, q90 on moved 1.4e-3; max rel tol diff 3.1e-9
+(not on G31.isotonic's key: one baseline treatment held over five nodes, no isotonic row)
+
+## isotonic_continuous_pilot.py (two nodes, W ~ N(0,1), the G31.isotonic key; checked: support row G31.isotonic, "supported")
+# tol mode (binding share over all four levels; tol 1e-10 vs 1e-13), n 2000 unless stated
+b1 0.8 h2 0.01  gs 1.5 R 300: share 0.313 / 0.313; max move 0.238 SE, median on moved 0.032; max rel tol diff 1.4e-6
+b1 0.8 h2 0.002 gs 2.5 R 300: share 0.83 / 0.83; max 0.457, median 0.083; rel diff 2.4e-6
+b1 0.8 h2 0.002 gs 2.5 n 400 R 300: share 0.91 / 0.91; max 1.008, median 0.063; rel diff 1.1e-4
+b1 1.6 h2 0.01  gs 1.5 R 300 (law LG2): share 0.447 / 0.447; max 0.411, median 0.067; rel diff 1.5e-7; never@1 moved on 107 draws at both tols; no move in (1e-12, 1e-6) SE at either tol; smallest move 4.8e-4 SE
+# cov mode, tol 1e-13, R 800 each (horizon-1 unless stated): coverage proj/unproj, SD/mean SE, binding share, mean move on moved draws, max
+b1 0.8 h2 0.002 gs 2.5: never 0.895/0.894, 1.19, bind 0.641, mean 0.13, max 0.76; always 0.923/0.923, 1.13 (law under-covers without the projection: rejected)
+b1 0.8 h2 0.01  gs 1.5: never 0.945/0.943, 1.02, bind 0.265, mean 0.060, max 0.33; always 0.954, 0.98, bind 0.068
+b1 0.8 h2 0.01  gs 2.0: never 0.918/0.915, 1.11, bind 0.388 (under-covers: rejected)
+b1 1.6 h2 0.01  gs 2.0: never 0.934/0.939, 1.05, bind 0.451, mean 0.203, max 0.78; on moved draws 0.917/0.928; never@2 0.940/0.928 (larger moves, projected h1 a little lower; not chosen: under the 0.937 pre-read line)
+b1 1.6 h2 0.004 gs 1.5: never 0.948/0.948, 1.00, bind 0.438, mean 0.146, max 0.53; never@2 SE present on 0.716 only
+b1 1.6 h2 0.01  gs 1.5 (LG2): never 0.948/0.948, 1.00, bind 0.344, mean 0.127, max 0.48; never@2 SE present 0.955
+# LG2 pre-read, R 2,400 (seeds 10000-11199 and 20000-21199), tol 1e-13. Truths never (0.26074, 0.26493), always (0.19717, 0.20106)
+never@1: coverage proj 0.9417 (99% CP 0.928-0.953), unproj 0.9421, disagree on 0.46% of draws; SE ratio (mean SE/SD) 0.968 (99% 0.934-1.006); bias -0.038 SD
+never@1: binding share 0.350 (99% CP 0.325-0.376); share move >= 0.05 SE 0.264, >= 0.1 SE 0.182 (99% CP 0.162-0.203), >= 0.25 SE 0.056; mean move on moved draws 0.135 SE; max 0.648
+never@1 on moved draws: coverage proj 0.939/0.944 vs unproj 0.932/0.954 (preA/preB)
+never@2: SE present 0.961; coverage proj 0.9458, unproj 0.9419; SE ratio 0.997
+always@1: binding 0.109; max move 0.091 SE; coverage 0.9417; SE ratio 0.965
+always@2: SE present 0.822; coverage 0.9316; SE ratio 0.782 (on draws with an SE)
+# matched learner classes (LinearRegression outcome and pseudo learners), b1 1.6 h2 0.01 gs 1.5, R 400: binding share 0 on every level
