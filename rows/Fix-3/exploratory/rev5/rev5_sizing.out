@@ -1,0 +1,42 @@
+R = 4000; tail clause: 99% CP lower bound of each one-sided miss rate <= 0.0375; largest passing one-sided count at S = R: 182 (0.0455)
+
+per gated cell: pass at perfect calibration (0.95, 0.025, 0.025) | at the predicted reading
+  d1_ey1               w=1.12e-03  cal 1.00000  pred         n/a         -> 1.00000   held-out: shipped means rule (range-logit) near 0
+  d1_ate               w=1.12e-03  cal 1.00000  pred         n/a         -> 1.00000   held-out: MOVER, near-bound arm 80% of variance
+  d2_ey0               w=6.07e-05  cal 1.00000  pred         n/a         -> 1.00000   held-out: shipped means rule near 1
+  d2_ate               w=6.07e-05  cal 1.00000  pred         n/a         -> 1.00000   held-out: MOVER, near-bound arm 84% of variance
+  c1_ey1               w=0.00e+00  cal 1.00000  pred         n/a         -> 1.00000   held-out: skew-widened t, right skew
+  c1_ate               w=0.00e+00  cal 1.00000  pred         n/a         -> 1.00000   held-out: skew-widened t, right skew
+  c2_ey1               w=0.00e+00  cal 1.00000  pred         n/a         -> 1.00000   held-out: skew-widened t, left skew
+  c3_ey1               w=0.00e+00  cal 1.00000  pred         n/a         -> 1.00000   held-out: skew-widened t, symmetric control
+  c3_ate               w=0.00e+00  cal 1.00000  pred         n/a         -> 1.00000   held-out: skew-widened t, symmetric control
+  ho_sparse_treat_ate  w=1.90e-04  cal 1.00000  pred 0.9567/0.0317/0.0117 -> 1.00000   owner law (diagnosis): MOVER
+  ho_hurdle_ey1        w=1.60e-03  cal 1.00000  pred 0.9443/0.0390/0.0167 -> 0.98278   owner law (diagnosis): skew-widened t
+  lognormal06_ey1      w=0.00e+00  cal 1.00000  pred 0.9503/0.0377/0.0120 -> 0.99480   owner law (diagnosis): skew-widened t
+12 gated cells: product at calibration 1.0000; with owner cells at predicted readings 0.9777
+(legs only, no tail clause, at calibration: 1.0000)
+
+paired gains (owner closure): ho_sparse_treat_ate MOVER vs identity normal (b 48.3, c 21.3 per 1000): 0.99996
+  ho_hurdle_ey1 skew-widened vs moment t (b 19.0, c 0 by nesting): 1.00000
+  lognormal06_ey1 skew-widened vs moment t (b 13.3, c 0): 1.00000
+  smallest b-rate with power 0.99 when c = 0: 0.0040 per fit
+
+FAMILY pass probability, perfect calibration on every gated cell, gains at owner-law rates: 1.0000
+designed chance of no red row with owner cells at their predicted readings: 0.9776
+
+witness power (the mutation must fail its tail clause):
+  sign_flip_witness on ho_hurdle_ey1 (heavy tail 0.0581): 0.99973
+  mover_swap_witness on ho_sparse_treat_ate (heavy tail 0.1123): 1.00000
+
+false fire of a falsifier's tail clause at a true tail of:
+  0.025: P(fire) = 0.0000
+  0.030: P(fire) = 0.0000
+  0.035: P(fire) = 0.0002
+  0.040: P(fire) = 0.0368
+  0.045: P(fire) = 0.4200
+  0.050: P(fire) = 0.8992
+  0.058: P(fire) = 0.9997
+
+R sensitivity of the family at calibration (gated cells only):
+  R = 2000: 0.9721
+  R = 3000: 0.9997

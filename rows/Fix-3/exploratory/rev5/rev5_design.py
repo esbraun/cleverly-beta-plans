@@ -110,8 +110,8 @@ D1_N = 3000
 
 def d1_cells(v):
     w = np.arange(3.0)
-    g = expit(-1.0 + 0.3 * w - 0.6 * v)
-    q1 = expit(-0.9 - 1.6 + 0.35 * w - 0.2 * v)
+    g = expit(-1.4 + 0.3 * w - 0.6 * v)
+    q1 = expit(-0.9 - 1.3 + 0.35 * w - 0.2 * v)
     q0 = expit(-0.9 + 0.35 * w - 0.2 * v)
     return D1_PW[v], g, q1, q0
 
@@ -162,12 +162,12 @@ def d2():
 
 # ------------------------------------------------------------------------------- C1
 # Stratified, right-skewed gamma(2) errors, heteroscedastic by arm, W ~ Uniform(-1, 1).
-C1_PV = np.array([0.55, 0.33, 0.12]); C1_N = 2000; C1_S = {1: 1.6, 0: 1.0}
+C1_PV = np.array([0.55, 0.33, 0.12]); C1_N = 2500; C1_S = {1: 1.6, 0: 1.0}
 
 
 def c1():
     w, pw, v = GL_X, GL_W, 2
-    g = expit(-0.5 + 1.2 * w - 0.3 * v)
+    g = expit(-0.3 + 0.8 * w - 0.3 * v)
     q0 = 0.5 + 0.6 * w + 0.4 * v; q1 = q0 + 0.8
     m1 = tuple(np.full(w.shape, x) for x in gamma_moments(2.0, C1_S[1]))
     m0 = tuple(np.full(w.shape, x) for x in gamma_moments(2.0, C1_S[0]))
@@ -205,12 +205,12 @@ def c2():
 
 # ------------------------------------------------------------------------------- C3
 # Stratified, symmetric Laplace errors (the no-harm control), W ~ Uniform(-1, 1).
-C3_PV = np.array([0.60, 0.28, 0.12]); C3_N = 2000; C3_B = {1: 1.2, 0: 0.8}
+C3_PV = np.array([0.60, 0.28, 0.12]); C3_N = 2500; C3_B = {1: 1.2, 0: 0.8}
 
 
 def c3():
     w, pw, v = GL_X, GL_W, 2
-    g = expit(-0.6 + 1.0 * w - 0.3 * v)
+    g = expit(-0.3 + 0.8 * w - 0.3 * v)
     q0 = 1.0 + 0.5 * w + 0.3 * v; q1 = q0 + 0.7
     m1 = tuple(np.full(w.shape, x) for x in laplace_moments(C3_B[1]))
     m0 = tuple(np.full(w.shape, x) for x in laplace_moments(C3_B[0]))
@@ -221,7 +221,25 @@ def c3():
     return out
 
 
+def diagnosis_reference():
+    """The same quantities on laws already looked at (diagnosis laws), for scale only."""
+    w, pw, v = GH_X, GH_W, 2
+    g = expit(-0.2 + 0.6 * w - 0.3 * v)
+    m1 = np.exp(0.18)
+    raw = [np.exp(j * j * 0.36 / 2) for j in (1, 2, 3, 4)]
+    m2 = raw[1] - raw[0] ** 2; m3 = raw[2] - 3 * raw[0] * raw[1] + 2 * raw[0] ** 3
+    m4 = raw[3] - 4 * raw[0] * raw[2] + 6 * raw[0] ** 2 * raw[1] - 3 * raw[0] ** 4
+    mom = tuple(np.full(w.shape, x) for x in (m2, m3, m4))
+    q0 = 1.0 + 0.5 * w + 0.3 * v + m1; q1 = q0 + 1.0
+    report("diagnosis lognormal06", 2000, 0.1, {nm: moments_pt(pw, g, q1, q0, mom, mom, e)
+           for nm, e in (("ey[1][V=2]", "ey1"), ("ate[V=2]", "ate"))})
+    w = np.arange(4.0); pw = np.array([0.4, 0.3, 0.2, 0.1])
+    g = expit(-3.4 + 0.25 * w); q1 = expit(1.8 + 0.35 * w); q0 = expit(-0.6 + 0.35 * w)
+    report("diagnosis H1 (ho_sparse_treat)", 2000, 1.0, {nm: moments_pt(pw, g, q1, q0, binary_moments(q1), binary_moments(q0), e)
+           for nm, e in (("ey[1]", "ey1"), ("ate", "ate"))}, True)
+
+
 if __name__ == "__main__":
-    d1(); d2(); c1(); c2(); c3()
+    d1(); d2(); c1(); c2(); c3(); diagnosis_reference()
     print("\nReference (diagnosis laws, same formulas): the predicted one-sided excess of a symmetric"
           " interval is about phi(z)(2z^2+1) a_pop = 0.507 a_pop per tail [derivation]")
