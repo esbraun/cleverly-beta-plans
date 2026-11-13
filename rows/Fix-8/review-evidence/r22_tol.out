@@ -1,2 +1,0 @@
-rvtol n 2000 h2 0.01 gs 1.5 R 150 share(tol1e-13) 0.373 share(tol1e-10) 0.373 max move/SE 3.793e-01 median on moved 6.087e-02 max rel tol diff 1.03e-07 moved with se 0.862 {('always', 1): 19, ('always', 2): 19, ('never', 1): 39, ('never', 2): 39}
-exit 0
