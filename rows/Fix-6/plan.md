@@ -524,7 +524,7 @@ about 57 CPU-hours. The 200-draw pilot rows that the extension overwrote are kep
 `design-review.md`: queue after fixes (1 blocker, 2 should-fix, 5 nits).
 
 - **B1. Ladder rung rows gate the SE ratio only; coverage is published.** A Wald interval around an
-  estimate with standardized bias `b` covers about `Phi(1.96 - b) + Phi(-1.96 - b)` (0.92 at
+  estimate with standardized bias `b` covers about `Phi(1.96 - b) - Phi(-1.96 - b)` (0.92 at
   `b = 0.5`), so a rung's under-coverage is the bias the slope gate already reads, and gating it
   again made the X8 acceptance fail about 89% of the time under the very second-order hypothesis it
   tests. First-order terms show as SE miscalibration (§2.2), which the SE-ratio rows still gate.
