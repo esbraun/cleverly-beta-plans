@@ -198,3 +198,53 @@ One dated entry per step, newest last.
   Recommended: (a).
 - Wald control check reproduces the plan: Jeffreys over the 1,000 committed draws gives 0.954
   to 0.991 at R 2,600 (at most 2,440 covered).
+
+## 2026-11-13 (later): stage 5 resumed under rev 4.1, stopped on the sizing rule
+
+- Commits (cleverly-tmle, pushed):
+  - `058c8e2`: properties module, design test, and `tests/canonical/mtp_policy_variance/`;
+  - `6d3656d`: screen rows, d5;
+  - `7dac79b`: pilot rows.
+- **Coverage-floor factor (rev 4.1).** `COVERAGE_FLOOR_FACTOR = 0.55`, computed by the design test
+  from probe-5 (Jeffreys at declared R).
+  - At 0.55 the minimum power is 0.99998.
+  - At 0.60 the minimum is 0.90 (`pricing_ltmle_tau5` ate), so 0.60 fails.
+  - The calibration cells are read on the ate only, the one quantity they gate.
+- **Screen** (400 draws each, both candidates, 2 jobs, 3,093 s wall): all 16 cells of both
+  candidates are in [0.93, 1.25]. d5 max 1.106 (`lawP:price_up:5` SDR ate), d3 max 1.162
+  (`lawP:price_down:3`), so the choice is **d5**. `VARIANCE_LEARNER` is unchanged.
+- **Choices where the plan is silent:**
+  - option calibration is its own family `policy_calibration`, with the clause in place of the
+    band;
+  - the reporting twin `up_learned_classifier_tau5_twin` is in `reporting_calibration` with no
+    controls (it gates nothing);
+  - `tail_option` holds the large twins' option on 400 property draws;
+  - the sizing rule's predictive model:
+    - SE ratio ~ N(pilot, sd_P^2 + sd_R^2), with sd_P the pilot bootstrap SD;
+    - Jeffreys on coverage;
+    - bias ~ N(b_P, 1/P + 1/R);
+    - family-wise is the product over gated positives, and each control must be >= 0.95;
+  - the Wald control pools the 1,000 committed draws with the pilot.
+- **Smoke** (2 replicates, 2 jobs): the primary phase runs every twin and writes every artifact
+  in 36 s (the manifest step needed the pilot CSV, now committed). The property loop runs every
+  cell, including the SuperLearner one, in 140 s. Summary roles and counts were read by code.
+- **Budget at the planned R**, from pilot seconds (with idle rev-4 times for unpiloted fits): 39.1
+  CPU-h, 49 with the margin. The pilots took 18,800 rows, about 5 CPU-h.
+- **Stopped: the sizing rule cannot meet 0.95.** Family-wise at planned R is 6e-5; at R = 40,000
+  everywhere it is 0.03, so R alone cannot reach it. Per-row readings (pilot, 400 draws):
+  - **Calibration twins** (Wald): SE ratio 1.008 to 1.034, P 0.47 to 0.62 at 3,600, 0.74 to 0.87
+    at the cap. With pilot values taken as true it is 0.64 (`p5_twin`, 1.034) to 0.97. The twins
+    read slightly conservative, and the band's upper end binds.
+  - **`pricing_ltmle_tau2` option** (gated): SE ratio 0.929 (ate) and 0.966 (ey), coverage 0.9175,
+    so P 0.15 and 0.58. The Wald rows read 0.918 and 0.95; the option barely moves them.
+    Possibly a real red-narrow (the committed Wald rows read 0.968 to 0.978).
+  - **`pricing_ltmle_tau3_tail` Wald twin**: SE ratio 0.92 and 0.917, coverage 0.91, so P 0.27 and
+    0.23 (cap 0.65 and 0.59). A possible red Wald twin in regime. The SDR tau3 twin reads 0.98.
+  - **Rows that R can fix** (if the rest were fixed): the primary twins need R 24,800 under the
+    predictive rule; `boundaries_sdr_p4` (SE ratio 1.017, P 0.73) hits the cap. The
+    coverage-floor control on `pricing_ltmle_tau5_tail` ate reaches 0.856 at 1,600.
+
+  The plan allows doubling a row's pilot. It would need to grow several-fold on many rows, and
+  the budget would grow with it. Needs a plan decision on the sizing model (predictive vs
+  plug-in), the family-wise scope, pilot sizes, and how to treat the two LTMLE readings.
+- Draft runner brief: `rows/Fix-5/runner-brief.md`. Its budget is marked pending.
