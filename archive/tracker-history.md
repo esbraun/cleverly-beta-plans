@@ -458,6 +458,19 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### Fix-11 (closed 2026-11-13)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 57 | Fix-11 Seeded Super Learner candidates: `adaptive-tmle-selective` does not replay run to run | cause: an unseeded SAGA lasso candidate inside a seeded `SuperLearner` reads numpy's global RNG. Plan rev 2 (`rows/Fix-11/plan.md`; reviews `plan-review.md`, `impl-review.md`, all findings fixed): every `random_state` left `None` takes the fit's seed (`seed_unset`), in `SuperLearner`, `resolve_learner` and the direct-fit sites; the longitudinal replay audit follows. Eric 2026-11-13: no regeneration, run 2 stays with a README note. cleverly-tmle #639 open | cloud thread "Fix nondeterministic adaptive-TMLE study" | A/B replay of the other studies, green CI, merge |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 1d | Fix-11 seeded Super Learner candidates | `SuperLearner(random_state=s)` leaves a library candidate with `random_state=None` on numpy's global RNG, so a seeded fit is not a function of its data and seed. `adaptive-tmle-selective` (SAGA lasso candidate) differs on all 40 rows between two runs at one commit (median 2e-5, max 0.007 in the estimate); its committed artifacts cannot be replayed | a seeded ensemble and a seeded estimator are bit-identical under any global RNG state, with a deliberate-mutation witness; the A/B replay of every study shows only the intended change; the study's artifacts are regenerated or the owner keeps them by decision | none |
+
+- 2026-11-13 17:2x: Fix-11 opened (coordinator, from the Fix-5 thread's A/B replay) and claimed by cloud thread "Fix nondeterministic adaptive-TMLE study" (1tqhtc): `adaptive-tmle-selective` does not replay run to run; cause is an unseeded SAGA lasso candidate inside a seeded `SuperLearner`. Ranked 1d: a confirmed reproducibility defect, no wrong estimate.
+- 2026-11-13 21:xx: Fix-11 done: cleverly-tmle #639 merged (main 45ef4eb); every learner `random_state` left `None` takes the fit's seed; A/B replay of the other 139 studies equal at `--rtol 0`; `adaptive-tmle-selective` keeps run 2 (Eric).
+
 ### Fix-10 (closed 2026-11-13)
 
 | order | row | status | owner | next step |
