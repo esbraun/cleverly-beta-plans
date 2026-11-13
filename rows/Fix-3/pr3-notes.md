@@ -14,7 +14,7 @@ any fit on C3. Nothing below was chosen after looking at a C3 fit: none has been
 | statistic | the ratio of mean widths, `sum(skew-widened width) / sum(capped-t width)`, over the cell's shown fits (all 4,000 replicates that did not fail; a C3 fit has no withheld status) | the plan's wording in 9.6 ("ratio of mean widths over the 4,000 fits"), and the quantity 9.7 sized |
 | resampling unit | the fit (replicate); each draw resamples fits with replacement and keeps each fit's two widths together (paired) | the fits are iid; the two widths of one fit are dependent, so they are resampled as a pair, as the review asked |
 | B | 10,000 (the study's `Margins.bootstrap_replicates`) | the shared default; at an SE of about 0.0006 the Monte Carlo error of a 0.995 quantile at B = 10,000 is below 1e-4 |
-| seed | `stream_seed(STUDY, "width_ratio", cell)` under study 2's own `StudyRecord` (seed `2026111301`) | a named stream, disjoint from the property draws, reproducible from the record |
+| seed | `stream_seed(STUDY, "width_ratio", cell)` under study 2's own `StudyRecord` (entropy `RESAMPLING_SEED = 2026111302`, which `stream_seed` reads from `record.resampling_seed`; corrected per pr3-review m5) | a named stream, disjoint from the property draws, reproducible from the record |
 | interval type and bound | percentile; the bound is the 0.995 quantile of the bootstrap ratios, the upper end of the two-sided 99% percentile interval | the same 99% two-sided convention as every Clopper-Pearson bound of the study (the tail clause's "99% CP lower bound" is the 0.005 quantile), and the convention `rev6_sizing.py` used to size the clause (`1.08 - 2.576 se`) |
 | fires | on `c3_ey1` or `c3_ate`, the bound exceeds 1.08 | plan 9.6 |
 | a failed fit | absent from both sums (the bootstrap draws from the surviving fits) | a failed fit has no width; the falsifier reads no accounting, and C3's linear fits are not expected to fail |
@@ -113,7 +113,7 @@ changed, so `python -m tests.prose` was not needed).
 `identity_msm` (n = 2,000 except `boundary_1000`). Gated cells (12): `d1_ey1`, `d1_ate`, `d2_ey0`,
 `d2_ate`, `c1_ey1`, `c1_ate`, `c2_ey1`, `c3_ey1`, `c3_ate` (family `heldout_coverage`);
 `ho_sparse_treat_ate`, `ho_hurdle_ey1`, `lognormal06_ey1` (family `owner_coverage`, with paired
-gains). 16 reported cells, 40 control rows, 2 witness rows, `falsifiers.csv` (mover, skew, means,
+gains). 16 reported cells, 37 control rows (3 differences x 4, 2 means x 2, 7 continuous x 3; corrected per pr3-review m5), 2 witness rows, `falsifiers.csv` (mover, skew, means,
 mover against identity, harm (width)). Primary: `boundary_v2` `ate[V=2]` under MOVER, n = 2,000,
 R = 1,000.
 
@@ -146,17 +146,59 @@ NUMEXPR_NUM_THREADS=1 python tests/canonical/asymmetric_wald/regenerate.py \
   --output <empty dir outside the repo> --jobs <cores>
 ```
 
-Smoke, before the declaration commit, on non-held-out groups only:
+Smoke, before the declared run, on non-held-out groups only (runner brief step 1):
 
 ```text
-python -c "from tests.studies import asymmetric_wald as s, asymmetric_wald_properties as p; \
-p.generate_property_artifacts(n_jobs=4, budget=3, groups=s.SMOKE_GROUPS)"
-python tests/canonical/asymmetric_wald/regenerate.py --replicates 3 --output <scratch>
+python tests/canonical/asymmetric_wald/regenerate.py --replicates 3 --output <scratch> --jobs <cores>
+python -m tests.canonical.asymmetric_wald.smoke --output <scratch2> --jobs <cores>
 ```
 
-**Open before declaring.**
-1. The design re-review of the five laws (plan 7 item 7) and a review of this implementation.
-2. The primary choice (above) is ours; the plan names none.
-3. `declared_run.publish_run` still copies no property failure files (study 1's open item); H2's
-   expected failed fits (about 6 at R = 4,000) make them likely here too.
-4. The driver smoke needs to run once in an environment that permits it.
+**Open before declaring** (all closed by the remediation below).
+1. ~~The design re-review and the implementation review~~: `pr3-review.md`, GO after fixes.
+2. ~~The primary choice~~: the review accepts it (a diagnosis-law primary keeps the driver smoke
+   held-out-safe).
+3. ~~`publish_run` copies no property failure files~~: fixed (m1).
+4. The driver smoke still has not run here (refused again, also the post-fit smoke); it is step 1
+   of `runner-brief-asymmetric-wald.md`, and a failure there stops the run before any held-out fit.
+
+## Review remediation (`pr3-review.md`) and the declaration
+
+On local `fix3-pr3` (not pushed), after merging `origin/claude/project-thread-ehxpx0` at
+`e8d097a` (merge `51ebb139`):
+
+| commit | finding | change |
+| --- | --- | --- |
+| `921abb95` | m1 | `declared_run.OPTIONAL_FILES` = the comparator failure files plus `PROPERTY_FAILURE_FILES`; `publish_run` copies each one present and drops stale ones; `test_declared_run` covers both sets |
+| `13c475d7` | m2, n1, n2, n3, n5 | witness that a `second_moment` estimate's acceleration is uncentred, with the mutation `centered=True` rejected; each T27 mutant names the witnesses that must reject it (sign and no-widening: both; two-sided shift: the positive-acceleration witness only); margin is `m` in the display; "changes sign under a negative rescaling"; `cornish_fisher_factor` exported from `cleverly.inference` |
+| `4339be75` | m3, m4, m6 | `skew_t` vector rule equals `rule_columns` to 1e-12 on three fits each of `student` and `identity_msm` (acceleration nonzero on every row); falsifier tails at the worst case (below); covariate-law checks for every held-out sampler (`P(V)` at all strata, `W | V` frequencies for D1 and C2, mean and variance of `W` for C1, C3 (Uniform(-1, 1)) and D2 (N(0, 1)), 200,000 rows, seed 3, no estimate); regenerate.py names the width stream's entropy |
+| `f184e9f8` | M1 | `tests/canonical/asymmetric_wald/smoke.py`: the reviewer's post-fit smoke, committed. Drives `regenerate._property_artifacts` on `SMOKE_GROUPS`, budget 400, with `ho_hurdle` replicate 1 made to raise so the failure records, stamp, accounting and corrected summary run; exits 1 unless all files, the three failure files and the injected record are present. Refuses held-out groups and an output inside the study directory |
+| `65f052eb` | declaration | regenerate.py's declaration paragraph (12 gated, 16 reported, 37 controls, 2 witnesses, family 0.9720, red chance 0.097, held-out laws unfitted) |
+
+**m4 decision: the falsifiers read lost fits at the worst case.** `tails_fail` now adds every
+lost fit of the cell to each side's one-sided count and to the shown total, one side at a time,
+the same worst case as the gated rows' failure accounting; the falsifiers' lower leg already
+counted lost fits among the first 2,000 as misses. Reason: a falsifier exists to stop a class
+that does not work, so its error that matters is staying quiet when it should fire. Complete case
+would let a lost held-out fit (whose interval could have missed on either side) hide a tail
+failure, which is the anticonservative direction for this instrument; the worst case can only
+make a falsifier fire. Expected held-out failures are about 0 (D1's and D2's constant-cell
+probabilities 1.1e-3 and 6.1e-5 are withheld, not lost), so the choice almost surely moves
+nothing. Witness: `test_a_falsifier_counts_each_lost_fit_as_a_tail_miss` (192 below among 3,998
+shown passes complete case; with the two lost fits, 194 of 4,000, the skew falsifier fires; the
+same misses with nothing lost do not fire it). Stated in regenerate.py's red-cell reading.
+
+**n4 (deferred).** `implied_correlation` still clips silently; the identity is exact for every fit
+this study makes (review: `max|IC_ate - (IC_1 - IC_0)| = 0`), so recording the unclipped value is
+left to the plan 9.8 audit.
+
+**Checks** (4 workers, BLAS threads 1): `test_asymmetric_intervals.py` 36 passed,
+`test_asymmetric_wald_design.py` 96 passed; the targeted suite (those two, provenance,
+documentation API, serialization, inference, small-sample scale and design, declared run,
+property failures, registry, line endings, small-sample reference, structural model check, status
+registry) 2,512 passed; doctests of `delta.py` and `influence.py` 14 passed; `ruff check .` and
+`ruff format --check .` clean; `mypy src` clean (226 files) and the touched test modules clean.
+No estimator was fitted on D1, D2, C1, C2 or C3.
+
+**Runner.** `rows/Fix-3/runner-brief-asymmetric-wald.md`: step 1 the driver smoke and the
+post-fit smoke, step 2 the declared run at the declaration commit (local `65f052eb`; its pushed
+sha replaces `<DECLARATION_SHA>` after PR 2 merges).
