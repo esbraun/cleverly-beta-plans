@@ -208,3 +208,40 @@ Commit `7048261`, pushed (review `impl-review-registration.md`).
   bit-identical fits; body also names the diagnostic.
 - Nits fixed. Checks: 549 + 4,631 targeted passed; ruff, mypy, prose (ledger unchanged), sphinx -W
   clean.
+
+## 2026-11-13: PR 2 (local branch `fix3-pr2` from `7048261`, not pushed)
+
+- Core: range-logit means rule (unclustered, bounds (0,1), level, no transform), `interval_scale`
+  on estimates and WaldTest, both statuses (`constant_arm_cell_plugin`, `out_of_range_plugin`)
+  with builders in TMLE `_estimates_for` (cell rows per stratum, fold estimates via
+  `_carry_cell_status`) and longitudinal `_estimates`; contrasts and ratios inherit. No t ships;
+  coefficients, differences, ratios, continuous and clustered estimates unchanged (8.12 note:
+  if 8.12 went the other way it adds a t to coefficients in PR 3; PR 2 builds them unchanged).
+- Band rule ported from Fix-2 (`a11bcf6`, not on main): constant cell refuses the band, out of
+  range keeps today's band (`band_member`). Status constants come from `_inference_status` here,
+  local strings in Fix-2: a small merge conflict in `multiplier.py` when Fix-2 lands.
+- Tests: `tests/unit/test_small_sample_scale.py` (35), `tests/unit/test_interval_audit.py` (21),
+  registry/status/golden/Wald-test updates. A/B replay (T17) on canonical-stratified-tmle,
+  mtp-pricing, learned-rule-arms at 2 replicates: estimates and SEs equal to 1.3e-15.
+- Audit (`tests/studies/evidence/interval_audit.py`): Parquet `interval-audit.parquet` (the CSV
+  was 2 MB; the repo's row files are Parquet), keys + trigger + shipped verdicts, values joined
+  back from committed rows; fast tier recomputes. Audited: canonical-stratified-tmle (data scan:
+  one constant cell, necessity v2_ate rep 829, verdict-neutral), composite-missing-drtmle,
+  mtp-pricing, learned-rule-arms. Screen of all 133 studies: superset of bounded-mean rows
+  recomputed, verdict flips classified by hand.
+- Moved: mtp-pricing (two cleverly tau5 price_down level rows pass on logit: 0.933/0.935, CP
+  lower 0.9100/0.9123; Fix-5's owner rows, regenerate after Fix-5 agrees); learned-rule-arms
+  (conservative_coverage/missing_quadratic__declared 0.940 to 0.9375, CP lower 0.9201 to 0.9173
+  against floor 0.92: green turns red, needs an owner). Owner studies keep their rows (8.2).
+- Docs: inference.md section and rows, roadmap (F41, owners, F3-normal-reference, Fix-5 texts,
+  not-scheduled sentence), red-cells regenerated, support limits renamed, workflow and
+  results-assessment sentences, scope row, architecture invariants, OVB scale note, four
+  tutorials re-executed (treatment-rules prose 69.0% to 74.3%).
+- `git merge-tree` with origin/main (Fix-4 landed): conflicts only in roadmap.md, red-cells.md,
+  scope-and-refusals.md.
+- Screen finished (133 studies): no other moved study; the remaining flips were differences,
+  coefficients, clustered or hand-built controls. Constant-cell data scans ran for the two
+  stratified studies (stratified DR-TMLE: none); elsewhere the expected constant-cell count on
+  means was below 0.05. Checks: targeted suites, ruff, mypy, prose (ledger unchanged), sphinx -W,
+  slow tier of the four tutorials, provenance; the doc-test batch had no failure through 98% and
+  then hit the 1-hour background limit twice.
