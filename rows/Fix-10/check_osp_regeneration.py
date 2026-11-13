@@ -13,7 +13,8 @@ failed clause:
 2. ``property-replicates.parquet``: the same columns, types, keys and order.  Every row outside
    the step-bound cell equal in every column, floats bit for bit (NaN equal to NaN).
 3. The step-bound cell: keys, flags and counts exactly equal; ``|delta estimate| <= 1e-6``,
-   ``|delta std_error| <= 1e-9``, ``|delta residual| <= 1e-5`` (absolute, per row).  The
+   ``|delta std_error| <= 1e-9``, ``|delta residual| <= 1e-5`` (absolute, per row), and at
+   least half the cell's estimates moved (a run on the old step moves none).  The
    residual is ``score / std_error`` and moves about 50 times as much as the estimate.
 4. ``properties.csv``, exactly: the baseline replicate rows with the regenerated step-bound rows
    swapped in, re-summarised by the study's own code, give the regenerated file byte for byte.
@@ -23,10 +24,11 @@ failed clause:
    versions and ``dependency_lock_sha256``) and the configuration equal the baseline's, and
    its ``sha256`` entries are the files' hashes.
 
-``controls`` runs the check on copies of the committed artifacts: against themselves (pass),
-one targeted mutation per clause (each must fail in its clause), and the baseline with the
-step-bound cell's first ``--swap`` replicates refitted at the current code and re-summarised
-(pass).  It exits 1 if any control misbehaves.  This file lives in the plans repo and is not
+``controls`` first builds the converse case: the baseline with the step-bound cell's first
+``--swap`` replicates (default all 16,400) refitted at the current code and re-summarised, which
+must pass.  Each mutation is applied to a copy of that directory and must fail exactly the
+clauses listed for it.  The committed artifacts against themselves, and restamped with the head
+commit, must fail clause 3 alone (no estimate moved).  It exits 1 if any control misbehaves.  This file lives in the plans repo and is not
 committed to cleverly-tmle.
 """
 
@@ -68,6 +70,9 @@ EXACT_IN_CELL = (
     "rule_met",
 )
 LIMITS = {"estimate": 1e-6, "std_error": 1e-9, "residual": 1e-5}
+#: The least share of the cell's rows whose estimate must move.  The exact step moves about 96%
+#: of them (385 of the first 400); a run on the old step moves none.
+MOVED_SHARE = 0.5
 VERDICT_COLUMNS = (
     "property",
     "cell",
@@ -248,6 +253,14 @@ def clause_3(base: Source, new: Source, _: Any) -> list[str]:
         )
         if worst > limit:
             problems.append(f"max |delta {column}| = {worst:.3e} exceeds {limit:g}")
+        if column == "estimate" and len(delta):
+            share = float(np.mean(delta > 0))
+            print(f"  clause 3: {share:.1%} of the cell's estimates moved (floor {MOVED_SHARE:.0%})")
+            if share < MOVED_SHARE:
+                problems.append(
+                    f"only {share:.1%} of the cell's estimates moved; the exact step moves most "
+                    "of them, so the bounded step did not take effect"
+                )
     return problems
 
 
@@ -400,12 +413,6 @@ def flip_verdict(directory: Path) -> None:
     (directory / SUMMARY).write_bytes("".join(lines).encode("utf-8"))
 
 
-def change_numpy(directory: Path) -> None:
-    manifest = json.loads((directory / MANIFEST).read_text())
-    manifest["generated_with"]["subject"]["numpy"] = "0.0.0"
-    (directory / MANIFEST).write_text(json.dumps(manifest, indent=2) + "\n")
-
-
 def change_summary_byte(directory: Path) -> None:
     data = bytearray((directory / "summary.csv").read_bytes())
     position = data.rindex(b"0")
@@ -434,6 +441,15 @@ def refit_swap(base: Source, directory: Path, count: int, jobs: int) -> pd.DataF
     return rows
 
 
+def change_subject(key: str, value: Any) -> Callable[[Path], None]:
+    def edit(directory: Path) -> None:
+        manifest = json.loads((directory / MANIFEST).read_text())
+        manifest["generated_with"]["subject"][key] = value
+        (directory / MANIFEST).write_text(json.dumps(manifest, indent=2) + "\n")
+
+    return edit
+
+
 def controls(arguments: argparse.Namespace) -> int:
     repo = Path(arguments.repo)
     base = Source(arguments.baseline, repo)
@@ -446,50 +462,67 @@ def controls(arguments: argparse.Namespace) -> int:
         raise SystemExit(f"--out {out} exists; give a new directory")
     verdicts: list[tuple[str, bool]] = []
 
-    def run(label: str, directory: Path, expect_fail: int | None, run_commit: str) -> None:
-        print(f"\n=== control: {label} (expect {'clause ' + str(expect_fail) + ' to fail' if expect_fail else 'pass'})")
+    def run(label: str, directory: Path, expected: set[int], run_commit: str) -> None:
+        print(f"\n=== control: {label} (expect failed clauses {sorted(expected) or 'none'})")
         results = check(base, Source(str(directory), repo), run_commit)
         failed = {number for number, problems in results.items() if problems}
-        good = (not failed) if expect_fail is None else (expect_fail in failed)
+        good = failed == expected
         print(f"=== control {label}: failed clauses {sorted(failed) or 'none'} -> {'OK' if good else 'WRONG'}")
         verdicts.append((label, good))
 
-    run("committed against itself", copy_committed(base, out / "self"), None, commit)
+    swap = copy_committed(base, out / f"swap-{arguments.swap}")
+    rows = refit_swap(base, swap, arguments.swap, arguments.jobs)
+    (swap / SUMMARY).write_bytes(summary_bytes(rows))
+    restamp(swap, head)
+    run(f"first {arguments.swap} cell replicates refitted at {head[:12]}", swap, set(), head)
 
-    directory = copy_committed(base, out / "clause1-summary-byte")
-    change_summary_byte(directory)
-    restamp(directory)
-    run("one byte of summary.csv", directory, 1, commit)
-
-    directory = copy_committed(base, out / "clause2-bit-outside")
-    mutate_rows(directory, flip_bit_outside)
-    restamp(directory)
-    run("one bit of an estimate outside the cell", directory, 2, commit)
-
-    directory = copy_committed(base, out / "clause3-covered")
-    mutate_rows(directory, flip_covered)
-    restamp(directory)
-    run("one covered flag in the cell", directory, 3, commit)
-
-    directory = copy_committed(base, out / "clause3-estimate")
-    mutate_rows(directory, nudge_estimate)
-    restamp(directory)
-    run("2e-6 added to one cell estimate", directory, 3, commit)
-
-    directory = copy_committed(base, out / "clause4-verdict")
-    flip_verdict(directory)
-    restamp(directory)
-    run("one verdict of properties.csv", directory, 4, commit)
-
-    directory = copy_committed(base, out / "clause5-numpy")
-    change_numpy(directory)
-    run("numpy version in the manifest", directory, 5, commit)
-
-    directory = copy_committed(base, out / f"swap-{arguments.swap}")
-    rows = refit_swap(base, directory, arguments.swap, arguments.jobs)
-    (directory / SUMMARY).write_bytes(summary_bytes(rows))
+    run("committed against itself", copy_committed(base, out / "self"), {3}, commit)
+    directory = copy_committed(base, out / "restamped-baseline")
     restamp(directory, head)
-    run(f"first {arguments.swap} cell replicates refitted at {head[:12]}", directory, None, head)
+    run("committed artifacts restamped with the head commit", directory, {3}, head)
+
+    mutations: list[tuple[str, str, Callable[[Path], None], set[int]]] = [
+        ("clause1-summary-byte", "one byte of summary.csv", change_summary_byte, {1}),
+        (
+            "clause2-bit-outside",
+            "one bit of an estimate outside the cell",
+            lambda d: mutate_rows(d, flip_bit_outside),
+            {2},
+        ),
+        (
+            "clause3-covered",
+            "one covered flag in the cell",
+            lambda d: mutate_rows(d, flip_covered),
+            {3, 4},
+        ),
+        (
+            "clause3-estimate",
+            "2e-6 added to one cell estimate",
+            lambda d: mutate_rows(d, nudge_estimate),
+            {3, 4},
+        ),
+        ("clause4-verdict", "one verdict of properties.csv", flip_verdict, {4}),
+    ]
+    for name, label, edit, expected in mutations:
+        directory = out / name
+        shutil.copytree(swap, directory)
+        edit(directory)
+        restamp(directory)
+        run(label, directory, expected, head)
+    subject_edits: list[tuple[str, str, Callable[[Path], None]]] = [
+        ("clause5-numpy", "numpy version in the manifest", change_subject("numpy", "0.0.0")),
+        (
+            "clause5-dirty",
+            "cleverly_worktree_clean false in the manifest",
+            change_subject("cleverly_worktree_clean", False),
+        ),
+        ("clause5-commit", "the subject names another commit", change_subject("cleverly_commit", commit)),
+    ]
+    for name, label, edit in subject_edits:
+        directory = out / name
+        shutil.copytree(swap, directory)
+        edit(directory)
+        run(label, directory, {5}, head)
 
     print("\n=== controls")
     for label, good in verdicts:
@@ -508,7 +541,7 @@ def main(argv: list[str] | None = None) -> int:
     two = sub.add_parser("controls", help="run the checker's own controls")
     two.add_argument("--baseline", default="7833316a48167b5330bf8fa3718682f8b204a0a6")
     two.add_argument("--out", required=True, help="a new directory for the copies")
-    two.add_argument("--swap", type=int, default=400)
+    two.add_argument("--swap", type=int, default=16400)
     two.add_argument("--jobs", type=int, default=4)
     two.add_argument("--repo", default=".")
     arguments = parser.parse_args(argv)

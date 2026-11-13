@@ -19,7 +19,7 @@ commit. Diagnosis: [diagnosis.md](diagnosis.md). Prototypes run for this plan ar
 | m9. The OSP refit compared head with committed rows at `rtol=0` | Paired base and head refit in one environment, compared at `rtol=0`. Base against committed rows is a separate stack check at the replay tolerance (5.2) |
 | m10. The contraction gate had 1.6 times margin | One-cause: strict decrease plus a decades-per-iteration gate at 10 times margin. Two-cause: window maxima falling at least 6.5 times per 10 iterations against a measured 65 (4.4) |
 | nits 1-4 | updater 9 added (0.1); 3e-11 is absolute (0.3); the call is `collaborative.py:553` (3.2); the no-change exit compares `current.observed[mask]` (3.1) |
-| Rev 2.2, review 2 majors 1 and 2, minors 1 and 3, nits 1 and 2 | 5.2: clause 3 has per-column absolute limits (estimate 1e-6, SE 1e-9, residual 1e-5) and clause 4 is exact (the baseline rows with the regenerated cell swapped in, re-summarised, must give the regenerated `properties.csv` byte for byte; verdicts and counts exact). Clause 5 adds `dependency_lock_sha256` and the configuration. `check_osp_regeneration.py` is written, with its own controls (`controls` mode). The runner brief names the checker's path, pulls the plans repo, captures the background run's exit code, gives the polling command, states the expected wall time and a stop rule, and restores tracked files on relaunch. 4.3: the "`moved` forgets the `-inf` hold" mutant is equivalent too; it is replaced by "the slope's own moved state forgets the hold" while the loss keeps it, which fails check 1 (implementation) |
+| Rev 2.2, review 2 majors 1 and 2, minors 1 and 3, nits 1 and 2 | 5.2: clause 3 has per-column absolute limits (estimate 1e-6, SE 1e-9, residual 1e-5) and clause 4 is exact (the baseline rows with the regenerated cell swapped in, re-summarised, must give the regenerated `properties.csv` byte for byte; verdicts and counts exact). Clause 5 adds `dependency_lock_sha256` and the configuration. `check_osp_regeneration.py` is written, with its own controls (`controls` mode); after the implementation review, clause 3 also requires at least 50% of the cell's estimates to move, and the controls add the restamped baseline and clause 5's commit and clean-tree checks. The runner brief names the checker's path, pulls the plans repo, captures the background run's exit code, gives the polling command, states the expected wall time and a stop rule, and restores tracked files on relaunch. 4.3: the "`moved` forgets the `-inf` hold" mutant is equivalent too; it is replaced by "the slope's own moved state forgets the hold" while the loss keeps it, which fails check 1 (implementation) |
 | Rev 2.1, Q7 (row-owner decision) | `option-stopping-point` gets a complete regeneration with its own declared driver. Every row outside the step-bound cell must be byte-identical to the committed artifacts, and the step-bound cell may differ only at the 1e-8 scale with no flag flips. The targeted-regeneration tooling of rev 2 (5.2.1 to 5.2.4) is dropped, and 5.2 is now a runner-brief draft |
 
 ## Summary
@@ -677,7 +677,7 @@ Checks:
 - `tests/unit/test_hazard_block_pin.py` (hazard values pinned at 1e-9): the `walk_loss` refactor
   must not move them.
 - The fast suite `pytest -q -n auto --dist loadgroup`, and
-  `pytest -q tests/unit/test_documentation_runtime.py -k randomized_pilot -m slow` (the notebook
+  `pytest -q tests/unit/test_documentation_runtime.py -k randomized -m slow` (the test id is `randomized-pilot.ipynb`, so `-k randomized_pilot` selects nothing and exits 5) (the notebook
   fits `Targeting(step_bound=0.5, iterate="best", max_iter=1000)`).
 
 ## 5. Studies
@@ -805,8 +805,11 @@ directory, prints every clause, and exits 1 on any failed clause.
      review 2 measured on 200 replicates (1.2e-8, 9.7e-12, 5.9e-7). `residual` is
      `score / std_error` (`_option_stopping_cells.py:164`), and the exact step changes the
      score left after the stop, so it moves about 50 times as much as the estimate.
-   It prints the three maxima. A delta above a limit means a changed stop iteration or a
-   changed fit: fail, and the row thread diagnoses it.
+   - at least 50% of the cell's rows moved in `estimate`. The exact step moves about 96% of
+     them; a run whose bounded step never took effect moves none and would otherwise pass
+     (impl review minor 3).
+   It prints the three maxima and the moved share. A delta above a limit means a changed stop
+   iteration or a changed fit: fail, and the row thread diagnoses it.
 4. `properties.csv`, exactly. The baseline replicate rows with the regenerated step-bound rows
    swapped in, re-summarised by `summarize_properties` and written by `write_csv` (the recipe of
    `tests/canonical/property_summary_identity.py`, which reproduces the committed bytes), must
@@ -821,25 +824,31 @@ directory, prints every clause, and exits 1 on any failed clause.
    entry is the hash of its file. A stack difference makes clauses 1 to 4 meaningless, so it
    fails.
 
-**The checker's controls** (`controls --out <new dir> --swap 400 --jobs 4`, on copies of the
-committed artifacts; recorded in `rows/Fix-10/check_osp_controls.log`):
+**The checker's controls** (`controls --out <new dir> --jobs 4`; recorded in
+`rows/Fix-10/check_osp_controls.log`). The converse case comes first: the baseline with every
+step-bound replicate (16,400, `--swap` to change it) refitted at the row's head and swapped in,
+re-summarised, and the manifest restamped with the head commit. Each mutation is applied to a
+copy of that directory, so the expected set of failed clauses is exact:
 
-| control | expected |
+| control | expected failed clauses |
 | --- | --- |
-| committed artifacts against themselves | pass |
-| one byte of `summary.csv` changed | clause 1 fails |
-| one bit flipped in an estimate outside the cell | clause 2 fails |
-| one `covered` flipped in the cell | clause 3 fails |
-| 2e-6 added to one cell estimate | clause 3 fails |
-| one verdict flipped in `properties.csv` | clause 4 fails |
-| `numpy` version changed in the manifest | clause 5 fails |
-| the cell's first 400 replicates refitted at the row's head and swapped in, re-summarised, manifest restamped with the head commit | pass |
+| the whole cell refitted at head and swapped in (the converse) | none |
+| committed artifacts against themselves | 3 (no estimate moved) |
+| committed artifacts restamped with the head commit and a clean tree | 3 (no estimate moved) |
+| one byte of `summary.csv` changed | 1 |
+| one bit flipped in an estimate outside the cell | 2 |
+| one `covered` flipped in the cell | 3 and 4 |
+| 2e-6 added to one cell estimate | 3 and 4 |
+| one verdict flipped in `properties.csv` | 4 |
+| `numpy` version changed in the manifest | 5 |
+| `cleverly_worktree_clean` false in the manifest | 5 |
+| the subject names another commit | 5 |
 
-The last control is the converse: a correct run must pass. It would have caught review 2's
-major 1. Run on 2026-11-13 at cleverly-tmle `21a85d9` against `7833316`: all eight controls
-behaved as expected (exit 0). The covered-flag and estimate mutants also fail clause 4, as they
-must. The swap moved 385 of 400 rows, with maxima 1.23e-8 (estimate), 9.7e-12 (SE) and 5.9e-7
-(residual); the step-bound row kept every verdict and count column.
+Run on 2026-11-13 at cleverly-tmle `3f6ece6` against `7833316`: all eleven controls failed
+exactly the expected clauses (exit 0). The converse refit is the paired cell refit the
+regeneration will produce: 15,755 of 16,400 estimates (96.1%) moved, with maxima 1.80e-8
+(estimate), 1.7e-11 (SE) and 8.5e-7 (residual), and the step-bound row of `properties.csv` kept
+every verdict and count column.
 
 A failure of clause 1, 2 or 5 means the change is not confined to the bounded step, or the stack
 moved. Nothing is committed then, and the row thread diagnoses it before any rerun.
