@@ -11,8 +11,9 @@ make any fix a post-look commit.
 
 ## Commit
 
-The declaration commit is `65f052eb9e8812fde8bb4fb4d39c507bcaa5ac4e` on branch `claude/fix3-pr3` (pushed 2026-11-13). Every command below runs at
-that commit, not at a later one.
+The declaration commit is `cd4ac53c225ae8208efd9b8b1bb63a2f5d4a67d4` on branch `claude/fix3-pr3` (pushed 2026-11-13). It
+supersedes `65f052eb`, whose step 1 stopped (no held-out law fitted); no design number changed.
+Every command below runs at that commit, not at a later one.
 
 ## Machine and keepalive
 
@@ -28,24 +29,27 @@ process), and never end your turn mid-run. After any restart, relaunch with the 
 cd /home/user/cleverly-tmle
 git fetch origin claude/fix3-pr3
 git checkout claude/fix3-pr3
-git reset --hard 65f052eb9e8812fde8bb4fb4d39c507bcaa5ac4e   # local only; the run guard needs HEAD == pushed upstream
+git reset --hard cd4ac53c225ae8208efd9b8b1bb63a2f5d4a67d4   # local only; the run guard needs HEAD == pushed upstream
 git status -s                         # must be empty
-git rev-parse HEAD origin/claude/fix3-pr3   # both 65f052eb9e8812fde8bb4fb4d39c507bcaa5ac4e (if origin moved on, see below)
+git rev-parse HEAD origin/claude/fix3-pr3   # both cd4ac53c225ae8208efd9b8b1bb63a2f5d4a67d4 (if origin moved on, see below)
 uv venv --python 3.13 && uv pip install -e ".[dev,docs]"   # skip if .venv exists and imports work
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 ```
 
-If `origin/claude/fix3-pr3` is ahead of `65f052eb9e8812fde8bb4fb4d39c507bcaa5ac4e`, check out a new local
-branch `fix3-run-aw` at `65f052eb9e8812fde8bb4fb4d39c507bcaa5ac4e`, push it as `fix3-run-aw`
+If `origin/claude/fix3-pr3` is ahead of `cd4ac53c225ae8208efd9b8b1bb63a2f5d4a67d4`, check out a new local
+branch `fix3-run-aw` at `cd4ac53c225ae8208efd9b8b1bb63a2f5d4a67d4`, push it as `fix3-run-aw`
 (`git push -u origin fix3-run-aw`), and run from it so HEAD equals its pushed upstream.
 
 ## Step 1: the two smokes (non-held-out only; seconds to a few minutes)
 
+Run every command from the repository root with `python -u -m` (a script path fails with
+`ModuleNotFoundError: No module named 'tests'`).
+
 ```bash
-SMOKE=/tmp/fix3-aw-smoke-1     # new empty directories outside the repo
-SMOKE2=/tmp/fix3-aw-smoke2-1
-.venv/bin/python tests/canonical/asymmetric_wald/regenerate.py --replicates 3 --output $SMOKE --jobs $(nproc --all) > /tmp/fix3-aw-smoke-1.log 2>&1; echo "exit $?"
-.venv/bin/python -m tests.canonical.asymmetric_wald.smoke --output $SMOKE2 --jobs $(nproc --all) > /tmp/fix3-aw-smoke2-1.log 2>&1; echo "exit $?"
+SMOKE=/tmp/fix3-aw-smoke-2     # new empty directories outside the repo
+SMOKE2=/tmp/fix3-aw-smoke2-2
+.venv/bin/python -u -m tests.canonical.asymmetric_wald.regenerate --replicates 3 --output $SMOKE --jobs $(nproc --all) > /tmp/fix3-aw-smoke-2.log 2>&1; echo "exit $?"
+.venv/bin/python -u -m tests.canonical.asymmetric_wald.smoke --output $SMOKE2 --jobs $(nproc --all) > /tmp/fix3-aw-smoke2-2.log 2>&1; echo "exit $?"
 ```
 
 - The first is the driver smoke. With `--replicates 3` the driver fits only the primary scenario
@@ -67,7 +71,7 @@ empty). Smoke outputs are disposable; never commit them.
 git status -s   # must be empty
 OUT=/tmp/fix3-aw-out-1   # a new empty directory outside the repo; use -2, -3 ... on each relaunch
 mkdir -p $OUT
-nohup .venv/bin/python tests/canonical/asymmetric_wald/regenerate.py --output $OUT --jobs $(nproc --all) > /tmp/fix3-aw-run-1.log 2>&1 &
+nohup .venv/bin/python -u -m tests.canonical.asymmetric_wald.regenerate --output $OUT --jobs $(nproc --all) > /tmp/fix3-aw-run-1.log 2>&1 &
 echo $! > /tmp/fix3-aw.pid
 ```
 

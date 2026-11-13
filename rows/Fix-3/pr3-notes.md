@@ -173,6 +173,8 @@ On local `fix3-pr3` (not pushed), after merging `origin/claude/project-thread-eh
 | `4339be75` | m3, m4, m6 | `skew_t` vector rule equals `rule_columns` to 1e-12 on three fits each of `student` and `identity_msm` (acceleration nonzero on every row); falsifier tails at the worst case (below); covariate-law checks for every held-out sampler (`P(V)` at all strata, `W | V` frequencies for D1 and C2, mean and variance of `W` for C1, C3 (Uniform(-1, 1)) and D2 (N(0, 1)), 200,000 rows, seed 3, no estimate); regenerate.py names the width stream's entropy |
 | `f184e9f8` | M1 | `tests/canonical/asymmetric_wald/smoke.py`: the reviewer's post-fit smoke, committed. Drives `regenerate._property_artifacts` on `SMOKE_GROUPS`, budget 400, with `ho_hurdle` replicate 1 made to raise so the failure records, stamp, accounting and corrected summary run; exits 1 unless all files, the three failure files and the injected record are present. Refuses held-out groups and an output inside the study directory |
 | `65f052eb` | declaration | regenerate.py's declaration paragraph (12 gated, 16 reported, 37 controls, 2 witnesses, family 0.9720, red chance 0.097, held-out laws unfitted) |
+| `3f6ae5b7` | runner step 1 | the first runner's post-fit smoke stopped: the injected bare `RuntimeError` is not recordable (`cleverly.validation._failures.recordable` records `DataError`, `LongitudinalError`, `LinAlgError`, `FloatingPointError`, `ZeroDivisionError`, `OverflowError`, and plain `ValueError`/`RuntimeError` only when raised inside numpy, scipy, sklearn or statsmodels), so the harness correctly stopped. The smoke now raises `DataError`, the class H2's `CellMeans` raises on an empty design cell (study 1's committed `property-failures.csv` records six such `DataError`s on `ho_hurdle`); a design test pins that both are recordable and a bare `RuntimeError` is not. The covariate-law test is typed for mypy |
+| `cd4ac53c` | re-declaration | supersedes `65f052eb` before any look (only non-held-out smokes ran under it); no number, cell, clause, seed or threshold changed. Pushed as `origin/claude/fix3-pr3` |
 
 **m4 decision: the falsifiers read lost fits at the worst case.** `tails_fail` now adds every
 lost fit of the cell to each side's one-sided count and to the shown total, one side at a time,
@@ -200,5 +202,5 @@ registry) 2,512 passed; doctests of `delta.py` and `influence.py` 14 passed; `ru
 No estimator was fitted on D1, D2, C1, C2 or C3.
 
 **Runner.** `rows/Fix-3/runner-brief-asymmetric-wald.md`: step 1 the driver smoke and the
-post-fit smoke, step 2 the declared run at the declaration commit (local `65f052eb`; its pushed
-sha replaces `<DECLARATION_SHA>` after PR 2 merges).
+post-fit smoke, both run with `python -u -m` (a script path cannot import `tests`), step 2 the
+declared run at `cd4ac53c` on `claude/fix3-pr3`.
