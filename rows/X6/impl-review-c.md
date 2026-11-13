@@ -219,3 +219,66 @@ statistical reason. As shipped, the code and the plan disagree.
 **fix then ready**: B1 (a scale-free walk, with a two-unit test), M1 (a witness for $\tau > t_K$),
 M2 (the shared-test edit in `test_evalue_part_g.py`) and M3 (range-logit on $(0, \tau)$, or a plan
 amendment) before `continuous-survival-functionals` runs.
+
+## Re-review (head `03051857`, commits `d1eada38` and `03051857`)
+
+I reran my own checks on the fixed head. The tree is clean at `03051857`.
+
+| finding | fix | independent check | status |
+| --- | --- | --- | --- |
+| B1 | each restricted row is divided by $\tau$ (`engine.py`), and `build_estimates` multiplies psi and the curve by $\tau$ | `units.py` in years, days, hours, minutes and seconds: every fit converges in 2 steps, with largest standardized score / cutoff 0.322 in every unit. Risks agree to 1.1e-16 and RMTL / unit to 4e-17 (before the fix: 5e-3 in hours, no convergence in minutes or seconds). Mutation S1 (walk unscaled, report unchanged) fails the new `test_the_walk_does_not_depend_on_the_unit_of_time` | closed |
+| M1 | `test_a_restricted_mean_past_the_last_target_time_is_its_own_gateaux_derivative` | mutation M6 (grid stops at $t_K$) now fails it. `eif_check2.py`, my brute force read on the reported scale: every RMTL, the RMTL difference and the RMST difference agree to 2.2e-15 with $\tau > t_1$ between grid points | closed |
+| M2 | `test_evalue_part_g.py:230` also excludes `continuous_rr` | the test passes. The edit is needed and games nothing (reasons above) | closed |
+| M3 | RMTL and RMST levels take `Transform.range_logit(0, tau)` through `transform_estimate`, and differences keep identity with bounds $(-\tau, \tau)$ | intervals sit inside $(0, \tau)$. Mutation S2 (identity levels) fails `test_a_restricted_mean_takes_the_range_logit_interval_of_its_range` | closed, but see R1 |
+| m1, m2 | texts name the grid's end, and the user-guide sign is right | read | closed |
+| nit | skipped | | accepted |
+
+**The scaling keeps the stopping rule's meaning and the curves correct.** Scaling a target row by
+$1/\tau$ scales $P_n D_p$ and $\hat\sigma_p$ alike, so $|P_n D_p|/\hat\sigma_p$ and the cutoff are
+unchanged. The record's standardized scores agree across units to rtol 1e-6 in the new test, and
+are identical in `units.py`. The cutoff test is per target, so each RMTL is still solved to
+$1/(\sqrt n \log n)$ in its own standard deviation. The curve reported for every level, read with
+`_reported_curve` (`transform_estimate` stores it on the logit scale, the library's convention for
+a transformed estimate), equals the Gateaux derivative. `contrast()` maps input curves back through
+`_reported_curve` before the delta method. The reversed `rmtl/rmst(..., versus=)` now negates the
+stored identity-scale difference instead of subtracting two logit-scale curves, which is correct.
+`ratio()`, `curve()` and the band read only risks.
+
+The byte check against `9201b4df` on the cross-fitted fit without restricted horizons gives no
+numeric difference and no label difference.
+
+The first run's mutations still fail: M1, M2, M3 (rewritten for the new code), M7. The targeted
+tests pass: `test_continuous_survival*.py`, `test_evalue_part_g.py`, `test_estimator_contract.py`,
+`test_documentation_prose.py`, and `test_documentation_api.py` with its continuous examples, 330
+passed.
+
+### New finding
+
+**R1 (major). An RMTL or RMST level reports its standard error on the logit scale, while the risk
+beside it, with the same `interval_scale == "range_logit"`, reports its SE on the risk scale.** The
+risks reach range-logit through `_range_scale`, which keeps the curve on the natural scale.
+Restricted levels go through `transform_estimate`, which stores the curve times the logit slope, so
+`std_error` and the `std_err` column of `to_frame()` and `to_dict()` are logit-scale numbers. On the
+`eif_check2.py` fit, `rmst_regimen[1 @ t=1.23]` reads `std_err` 0.185, but its standard error in time
+units is 0.046. The risk next to it reads 0.0395 against a natural 0.0394, and the RMST difference
+below it is in time units. A reader of the table takes 0.185 as time units, four times too wide.
+`ParameterEstimate.std_error` documents "the inference scale", so the number follows its docstring.
+But two rows with the same `interval_scale` have SEs on different scales, and nothing in the result
+or the technical reference says so.
+
+This matters for evidence. Plan 5.4 gates an SE ratio ("Studies" preface, `se_ratio_sanity`). A
+study module that reads `std_error` for the RMTL and RMST rows would compare a logit SE with a
+sampling SD in time units, and the gate would fail, or pass, for the wrong reason.
+
+Fix before the study, preferably by giving the restricted levels the risks' mechanism: the natural
+curve, with the interval formed on range-logit of the estimate's own bounds. That could be an
+opt-in on `_range_scale` for these estimates, so Fix-3's scope for other bounded means stays
+untouched. Otherwise, document the SE scale in the technical reference and in `rmtl()`/`rmst()`,
+and have 5.4 read the natural-scale SE (the standard deviation of `_reported_curve` over
+$\sqrt n$). Either way, add a test that checks the reported SE of an RMST level against its natural
+curve.
+
+### Re-review verdict
+
+**fix then ready**: R1 only. B1, M1, M2 and M3 are closed, each with a test that fails under its
+mutation.
