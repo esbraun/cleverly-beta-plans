@@ -204,3 +204,93 @@ bounds of the Gaussian laws have no adaptive-quadrature check; extend `test:323-
   decision.
 - Findings 4 to 9 must be fixed before the declared run.
 - If the owner keeps the fits-differ requirement, the verdict becomes **redesign** for that part.
+
+## Re-review (5c215aa..c53cf1e)
+
+Reviewed 2026-11-13. The design test passes: 56 passed, 18 skipped because the
+calibration, wrong-learner and fits-differ pilots are missing, 16.8 s on 4 workers.
+`test_method_evidence -k "DeclaredRules or PropertyDifferential or verdict_writer"` passes (10),
+and so does `test_study_provenance` (139). The builder's log claims hold up:
+
+- The vectorized `efficiency_sd` and `truth` match the 5c215aa module to 3e-16 on every old law
+  and target. That is tighter than the 1e-6 claimed.
+- Three `ic_gap` rows recomputed from the committed code reproduce the committed `pilot.csv.gz`
+  to 6 digits.
+- Truncated-law fits on one core at n = 2,000 take 1.4 to 2.2 s, so the builder's total of about
+  34 core-hours stands.
+
+**1. The blocker is fixed, and honestly.**
+- *The learner does not bypass the code under test.* The truncated-normal learner
+  (`hazard_mtp_law.py`, `_truncated_fit`) only answers the binned-hazard queries, as the old
+  Gaussian learner did. The shipped code still does all the rest: it chooses the quantile bins,
+  turns them into a density (`density_at`), and computes the capped shift ratio (`_shift_ratio`,
+  including its held-unit term, which no earlier cell reached). A correctly specified learner is
+  the study's convention on every route, so this is fair.
+- *The weakness is disclosed.* The untruncated route stays as a reported row, the design test
+  asserts that it fails, and the evidence page states the limitation (`hazard-mtp.md:104,176`).
+- *Truths and bounds on `truncated` are independent and correct.* The test writes its own pieces
+  of the truncated density, the capped map and the ratio (`test:111-200`). It checks the truths by
+  adaptive quadrature that splits at the kink points (1e-10), and both the risk and contrast bounds
+  to 1e-8 (`test:368-411`). I checked the law's ratio $g(a-1)/g(a)\cdot 1\{a\ge 1\} + 1\{a>4.5\}$
+  and the hold above the cap against the package's `Shift(cap=)` semantics. They agree.
+- *Spot fits behave.* Two draws per configuration landed within 0.4 SE of the truth with a correct
+  hazard or a correct mechanism. The plug-in with the wrong hazard missed by 4.8 to 5.2 SE, which
+  matches the stated 4.79.
+
+**2. The `ic_gap` bounds are meaningful and read by code**
+(`TestTheInfluenceCurveGap`, `test:462-540`). The substantive rule is the fall:
+
+| route | gap at n = 2,000 (median) | gap at n = 20,000 | ratio |
+| --- | --- | --- | --- |
+| gated fits | 0.08 to 0.21 | — | 0.25 to 0.41 |
+| `untruncated_density` | 0.307 | 0.260 | 0.85 |
+
+The gated ratios are close to the root-n value of 0.32, and the rule requires at most 0.5. The
+untruncated witness fails it. The absolute bounds of 0.30 and 0.10 were evidently set after the
+scratch pilot: `levels` reads a maximum of 0.290 against 0.30, and the untruncated median of 0.307
+sits just above it. They are loose sanity bounds, so say so in the docstring. The n = 20,000
+reading rests on one draw, but its margins are 2.5 to 7 times the bound. The n = 40,000 SD/bound
+readings are 0.982 to 1.005.
+
+**3. Still open from the first review**
+- **Minor.** `regenerate.py` says the untruncated miss is "owned by its own row", but no roadmap
+  row exists. Plan rev 2.6 is also not written; it should hold the law deviations, the truncated
+  route and the fits-differ decision. Open the row and write the rev before the declaration
+  commit.
+- **Minor.** The allow-list edits still bundle part (d)'s rows in the working tree. Split
+  patches exist in the builder's scratchpad. This waits on the owner.
+- **New, minor.** `EXPECTED_WARNINGS` (`canonical_hazard_mtp.py`) drops `SparseInfluenceWarning`
+  for every fit, but the reason it gives applies only to the untruncated row. Uncount it only for
+  `untruncated_density`, so it shows up if a gated fit ever raises it.
+- **New, nit.** The seed test asserts that `hazard-msm` is unregistered (`test:1125`), so it will
+  fail on the day part (d) registers. Take the union of the slugs instead.
+
+Everything else is closed: the fits-differ reading is reported only, the cross-fitted and vector
+`mechanism_correct` cells exist, the randomizer has an exact witness, the held-cell limitation
+is stated, the red-cell route is narrowed, the hazard-msm seeds and the risk bounds are checked,
+and the cross-fit reason is reworded.
+
+**Non-converged fits.** Counting them is right. Turning each one into a failure would charge the
+known reporting floor near 1e-8 (plan rev 2.5) as a lost replicate. But the reading should
+declare a threshold, and a 0/1 flag cannot tell a 1e-9 miss from a walk that stalled at 1e-3.
+
+Fix:
+- Record each fit's final relative score beside `converged`.
+- Declare in `regenerate.py`: a fit that does not converge and has a final score above 1e-6 is a
+  recordable failure under the 0.01 bound.
+- Declare that a cell with more than 1% of its fits non-converged is a defect suspect, whatever
+  their scores.
+- Add `nonconverged_fits` to the evidence page's cell table.
+
+**4. Which pilots may run now.** All `calibration_<fit>` labels and all `wrong_learner_<fit>`
+labels; the laws, learners and seeds they read are final. The `fits_differ_*` labels are cheap
+(under 0.5 core-hours) and can run too. Rerun them if the owner keeps the requirement and the
+family is redesigned. The `ic_gap` label is committed.
+
+**Verdict: run the pilots now.** Before the declaration commit, three things are left:
+1. the non-converged threshold above;
+2. the roadmap row and plan rev 2.6;
+3. the owner's decisions on the fits-differ requirement and the allow-list split.
+
+The two new minors (the warning filter and the seed-test assertion) can land with the
+declaration.
