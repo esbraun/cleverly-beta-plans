@@ -72,3 +72,10 @@ One dated entry per step, newest last.
     `resolve_learner` seeding removed -> 4 tests fail (including the refusal-paths sibling and the
     A-TMLE test).
 - 2026-11-13 17:48Z: Eric decided: no regeneration and no check run; merge the fix once reviewed and green and keep run 2 with a README note (decision card closed on "Fix only, keep the current run"). Rule recorded in `guide/decisions.md`.
+- 2026-11-13: owner decision relayed by the coordinator: `adaptive-tmle-selective` is not
+  regenerated; run 2 stays ("we should wait for a more substantial change than seeding to rerun
+  studies"). The study's `CONFIGURATION` text change was reverted (the file equals 0ffb28e, still
+  "NNLS for the outcome", which run 2 ran). The README note now says the run predates candidate
+  seeding and #605's `cc_ls` default, records the decision, and that a replay at main reproduces
+  its rows only approximately (Fix-5 A/B: median 2e-5, max 0.007 in the estimate). Plan sections
+  5, 7.2-7.3 and Q1 are superseded by this; the A/B replay gate still applies to the other studies.
