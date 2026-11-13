@@ -27,3 +27,4 @@ One dated entry per step, newest last.
   groups moved, largest coverage change 0.0079, no flips). For the plan: PR A's variance composes
   through std_error, and its study must read the shipped (logit) interval and, after PR 3, MOVER
   differences.
+- 2026-11-13 22:21: release freeze on cleverly-tmle main for 0.2.5 (cut at 210fb8a); no cleverly-tmle merge until the coordinator lifts it. Plans PRs may merge.
