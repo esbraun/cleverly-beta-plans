@@ -1,10 +1,13 @@
 # Fix-3 plan: Wald intervals in small strata and sparse arms
 
-Status: **rev 5**, 2026-11-13 (after the first run). Code base: cleverly-tmle `origin/main` =
-`1136744` for every `file:line` of sections 1 to 8 (unchanged from rev 4); PR 1 on branch
-`claude/project-thread-ehxpx0` (`8a94b61`), the study `small-sample-wald` declared at `34ed366` and
-run at `550f4ae` (`tests/canonical/small_sample_wald/`). Inputs: `TRACKER.md` row Fix-3 and "Fixes
-first"; cleverly-tmle `docs/roadmap.md` "Red-cell owners" (lines 406-521); `rows/Fix-3/sources.md`
+Status: **rev 6**, 2026-11-13 (plan review 5). Code base: every `file:line` is at cleverly-tmle
+`7048261`, the head of PR 1's branch `claude/project-thread-ehxpx0` (cleverly-tmle #633, which also
+registered study 1), on which PR 2 builds. Rev 6 re-anchored the citations into the files PR 1 and
+the merges since `1136744` changed (`influence.py`, `delta.py`, `structural.py`, `dose_response.py`,
+`_support_rows.py`, `red_cells.py`, `docs/roadmap.md` lines 406-527); every other cited file is
+unchanged between `1136744` and `7048261` (`git diff --stat`). Study 1 `small-sample-wald` was
+declared at `34ed366` and run at `550f4ae` (`tests/canonical/small_sample_wald/`). Inputs: `TRACKER.md` row Fix-3 and "Fixes
+first"; cleverly-tmle `docs/roadmap.md` "Red-cell owners" (lines 406-527); `rows/Fix-3/sources.md`
 (plans #563), `rows/Fix-2/sources.md` (plans #568) and `rows/Fix-3/sources-2.md` (plans #578), all
 first-hand reads; the guide files `science.md`, `studies.md`, `process.md`, `decisions.md`; the
 reviews of rev 1 to rev 3 (`rows/Fix-3/plan-review.md`, `-2`, `-3`); `rows/Fix-3/progress.md` (PR 1)
@@ -32,6 +35,28 @@ a `.out` file.
 the run was their first look. They are now diagnosis laws. PR 3's laws D1, D2, C1, C2 and C3
 (9.5) are written into this revision before any simulation on them. No estimator has been fitted
 on them; their numbers come from `rev5_design.py` only.
+
+## Rev 6
+
+Rev 6 resolves plan review 5 (`rows/Fix-3/plan-review-5.md`, plans `5ddc756`: 0 blocker, 3 major,
+4 minor, 1 nit) and the registration's owner names. No estimator was fitted on D1, D2, C1, C2 or C3;
+the new scripts (`width_predict.py`, quadrature on C1 to C3 and on two diagnosis laws; `rev6_sizing.py`,
+exact binomial sums) sample nothing.
+
+| finding | disposition | where |
+| --- | --- | --- |
+| A1 MAJOR heavy side not `O(1/m)` while `z_0` is uncorrected; sixth moment unstated | **adopted**: 9.3 now says the construction removes the skew term and not the remainder's bias term of the same order, so the heavy-side error is `O(m^{-1/2})` in general and `O(1/m)` only if the remainder's mean is `o(1/n)`; a finite sixth moment is stated. No per-tail rate is derived; the per-tail claim rests on the tail clause alone | Decision summary, 9.3, 9.10 |
+| A2 MINOR `r` near 0 only on weakly prognostic `W` | **adopted** | 9.2 |
+| A3 MINOR stale 3.1 row; line numbers predate PR 1 | **adopted**: the row reads PR 2 for means and PR 3 for `effective_df`; every citation re-anchored to `7048261` (header) | header, 1.1, 2.4, 2.6, 3.1, 6.1 |
+| A4 MINOR 8.12 must cite the guide's defect-suspect rule and the decay diagnosis | **adopted** | 8.12 |
+| A5 NIT MOVER monotonicity | **adopted**: an argument that at most one partial derivative can be negative, a test defined without assuming monotonicity, and `r = 0.8` fixtures in T31 | 9.2, 9.9 |
+| B1 MAJOR the harm falsifier cannot fire | **adopted**: replaced by a width clause on C3 (99% bootstrap upper bound of the mean width ratio over the capped t above 1.08 fires), the threshold from the cost accepted in 8.13; predicted ratios 1.049 and 1.039 by quadrature, the predictor checked on H2 (1.084 and 1.051 against 1.071 and 1.039 read) | 9.6, 9.7 |
+| B2 MAJOR R = 4,000 departs from the guide's R rule; tail claim wording; the 1.5 multiplier | **adopted**: the coverage legs read the first 2,000 replicates (the guide's R; family at least 0.972), the tail clause, width clause, witnesses and gains all 4,000, with the departure, its reason and the trade stated per failure pattern; the tail claim is worded as what it tests; the threshold becomes 0.040, halfway between nominal and study 1's refuted 0.055, fixed without the corrected constructions' readings. Designed chance of no red row falls to at least 0.903 (`ho_hurdle_ey1`) | Decision summary, 9.3, 9.5, 9.7 |
+| B3 MINOR D1 and D2 share mechanism classes with `rare` and H1 | **adopted**: stated in 9.5 and for the evidence page | 9.5, 9.10 |
+| registration (#633, `7048261`) | the skew owner is registered as **`F3-skewed-continuous`**; `F3-difference-near-bound` as planned. The plan uses the registered names | 5.5, 6.2, 9.5 |
+
+Rev 6 changes only the sections listed; the Rev 5 section below stands as the record of the run and
+of Eric's decision.
 
 ## Rev 5
 
@@ -83,7 +108,7 @@ Rev 4's disposition table stands in git (`bf9ace4`).
 
 | question | decision |
 | --- | --- |
-| PR 2 correction | **Bounded binary means only.** An unclustered estimate with `bounds` and scale `"level"` (a binary-outcome mean, `src/cleverly/inference/influence.py:151-172`) takes the Wald interval on the logit scale with the normal reference (2.6). Every other estimate keeps today's interval: binary differences (identity, normal), binary coefficients, ratios and transforms (normal on their scale), continuous-outcome targets (normal) |
+| PR 2 correction | **Bounded binary means only.** An unclustered estimate with `bounds` and scale `"level"` (a binary-outcome mean, `src/cleverly/inference/influence.py:159-180`) takes the Wald interval on the logit scale with the normal reference (2.6). Every other estimate keeps today's interval: binary differences (identity, normal), binary coefficients, ratios and transforms (normal on their scale), continuous-outcome targets (normal) |
 | PR 2 withheld | two statuses, `"constant_arm_cell_plugin"` and `"out_of_range_plugin"` (1.2), set on bounded means; contrasts and differences inherit them from the means they read, even though a difference's interval stays identity normal (8.11) |
 | PR 3 differences | **correlated MOVER** on the arms' range-logit intervals, correlation from the arm curves (9.2). A difference without both arm estimates of one fit keeps the identity normal interval, labelled `interval_scale="identity"` |
 | PR 3 continuous | **skew-widened t** for every unclustered estimate with `outcome_family == "gaussian"`: `[psi - se max(t, t - a K), psi + se max(t, t + a K)]`, `t = t_{0.975, max(nu, 5)}`, `a` the curve's acceleration (DiCiccio-Efron (6.6)), `K = 2 z^2 + 1` (9.3). A missing family keeps the normal reference |
@@ -92,11 +117,11 @@ Rev 4's disposition table stands in git (`bf9ace4`).
 | default or gated | **default.** Both PR 3 constructions reduce to the PR 2 interval or the normal interval as `n` grows: MOVER to the Wald interval as both arm intervals become symmetric, the widening `|a| K se` to `O_p(n^-1/2) se` on a skewed law and `O_p(n^-1) se` on a symmetric one |
 | clustered estimates | unchanged (Fix-4) |
 | band | PR 2 as rev 4 (a constant-cell member refuses under Fix-2's `"constant_arm_cell"`; an out-of-range member keeps today's rule). PR 3 changes no band; bands share the skew problem and stay Fix-2's (7) |
-| claim | asymptotic validity unchanged. Finite-sample calibration where a registered study measures it, conditional on an interval being shown. PR 3 adds a per-tail claim: no one-sided miss rate shown to exceed 1.5 times nominal on the registered laws. The skew-widened interval is conservative on the light side by design |
+| claim | asymptotic validity unchanged. Finite-sample calibration where a registered study measures it, conditional on an interval being shown. PR 3 adds what its tail clause tests: on the registered laws, no one-sided miss rate shown above 0.040 at 99% (passing observed rates up to 0.0483 at 4,000 fits). No per-tail rate is derived: the construction removes the skew term but not the remainder's bias term `z_0` of the same order (9.3). The skew-widened interval is conservative on the light side by design and needs a finite sixth moment of the curve for its asymptotics |
 | what it does not fix | SE-ratio reds (`X8-*`, leverage); a heavily skewed outcome in a tiny stratum (lognormal 1.2: 0.918 widened, exploratory), which stays a stated limit under the new skew owner; the median-bias term of the studentized statistic (9.3) |
-| studies | study 1 `small-sample-wald` registers as run (`reporting`, red rows with owners). Study 2 `asymmetric-wald`: 12 gated cells at R = 4,000 (nine on five new held-out laws, three on owner laws) under the 5.1 legs and a tail clause; family pass probability at perfect calibration 1.0000 (0.972 at R = 2,000); designed chance of no red row 0.978; witness powers 0.9997 and 1.0; about 4 CPU-hours, declared budget 12 (9.7, 9.8) |
-| PRs | PR 1 (landed on its branch; study 1 declared and run). PR 2: means flip, both statuses with inheritance, band rule, audit of bounded means and withheld rows, docs, study 1 registration. PR 3: `curve_acceleration`, arm components on differences, MOVER, skew-widened t, inverted tests, study 2, audit, docs. Fix-3 closes at the PR 3 merge |
-| for Eric | 8.11 difference withholding ships in PR 2 (recommended yes); 8.12 decline the binary-coefficient falsifier's capped t (recommended); 8.13 accept the skew-widened interval's width cost on symmetric laws, about 4% to 6% (recommended) |
+| studies | study 1 `small-sample-wald` registered as run by PR 1 (#633; `reporting`, red rows with owners). Study 2 `asymmetric-wald`: 12 gated cells (nine on five new held-out laws, three on owner laws), 4,000 replicates each; the 5.1 coverage legs read the first 2,000 (the guide's R), the tail clause (threshold 0.040), the C3 width clause (threshold 1.08), the witnesses and the gains read all 4,000; family pass probability at perfect calibration at least 0.972; designed chance of no red row at least 0.903 (the risk is `ho_hurdle_ey1`); witness powers 0.996 and 1.0; about 4 CPU-hours, declared budget 12 (9.5, 9.7, 9.8) |
+| PRs | PR 1 (landed on its branch; study 1 declared and run). PR 2: means flip, both statuses with inheritance, band rule, audit of bounded means and withheld rows, docs (study 1 was registered by PR 1, #633). PR 3: `curve_acceleration`, arm components on differences, MOVER, skew-widened t, inverted tests, study 2, audit, docs. Fix-3 closes at the PR 3 merge |
+| decisions | 8.11 difference withholding ships in PR 2 and 8.13 the skew-widened interval's width cost on symmetric laws (about 4% to 6%) is accepted: both decided on merit by the row thread, endorsed by review 5. 8.12 (decline the binary-coefficient falsifier's declared capped t) departs from a declared consequence and goes to Eric (recommended: decline) |
 
 ## 0. Sources read
 
@@ -145,21 +170,21 @@ Pustejovsky-Tipton and Long-Ervin. Section 9 marks every step that a read source
 unclustered estimate with `bounds` and scale `"level"`. A bounded difference keeps today's identity
 normal interval until PR 3 (9.2). No estimate reads `effective_df` in PR 2, so no t ships there;
 PR 3 reads it for continuous-outcome targets (9.3). Item 7's `df` column and t note move to PR 3;
-PR 2 prints the `interval_scale` field and the range-logit footnote only. Item 9: study 1 registers
-as run in PR 2, and PR 2's audit is 5.6 as rev 5 reduces it.
+PR 2 prints the `interval_scale` field and the range-logit footnote only. Item 9: study 1 was
+registered as run by PR 1 (#633), and PR 2's audit is 5.6 as rev 5 reduces it.
 
 1. **Shared helper** `kish_count(curve, *, rows=None, centered=True) -> float` in
    `src/cleverly/inference/influence.py`: `(sum u^2)^2 / sum u^4` over the rows given (default
    all), centred when asked, `inf` for a zero curve, no floor. It moves the study helper
-   `tests/studies/evidence/simultaneous.py:333-339`. The signature is Fix-2's (rev 2 D6), and
+   `tests/studies/evidence/simultaneous.py:333-339` at `1136744` (PR 1 moved it into the package). The signature is Fix-2's (rev 2 D6), and
    whichever row lands first adds it.
 2. **The df** `satterthwaite_df(curve, *, rows=None, centered=True) -> float` beside it:
    `2K / (1 - K/m)` over the carrying rows (2.5). The model check's private
-   `_satterthwaite_df` (`src/cleverly/longitudinal/structural.py:1151-1189`, `count == 1`) calls
+   `_satterthwaite_df` (`src/cleverly/longitudinal/structural.py:1152-1190`, `count == 1`) calls
    it, a result-neutral refactor pinned at a relative tolerance of 1e-12.
 3. **The estimate's family and df.** `ParameterEstimate` gains a field
    `outcome_family: Literal["binomial", "gaussian"] | None = None`, also a keyword of
-   `make_estimate` (`src/cleverly/inference/influence.py:1349`). Builders that know the fit's
+   `make_estimate` (`src/cleverly/inference/influence.py:1584`). Builders that know the fit's
    resolved family (`src/cleverly/data/validate.py:474-495`) pass it; the list, with the decision
    for every estimate builder in the package, is in 3.1. A contrast or ratio keeps the family when
    all its inputs share it and takes `None` otherwise. It also gains an `init=False,
@@ -171,7 +196,7 @@ as run in PR 2, and PR 2's audit is 5.6 as rev 5 reduces it.
    reference, so a builder missed in PR 2 cannot silently widen an interval. `__post_init__` sets
    no status.
 4. **The range-logit interval (PR 2).** `_wald_interval` and `_plugin_wald_test`
-   (`src/cleverly/inference/influence.py:814-889`): an unclustered estimate with `bounds`, no
+   (`src/cleverly/inference/influence.py:1049-1124`): an unclustered estimate with `bounds`, no
    `transform` and scale level or difference builds its interval and test through
    `Transform.range_logit(*bounds)` with the normal reference. Every other unclustered estimate
    reads `effective_df`. The out-of-range check (1.2) runs first, so the map is never evaluated
@@ -181,7 +206,7 @@ as run in PR 2, and PR 2's audit is 5.6 as rev 5 reduces it.
    treatment, rows, *, weights=None, observed=None) -> frozenset` returns the arms whose observed
    outcomes over `rows`, among rows of positive weight, take one value.
 6. **Fractional df.** `reference_quantile`, `one_sided_quantile`, `wald_ci`, `wald_statistic`,
-   `two_sided_pvalue` (`src/cleverly/inference/delta.py:214-380`) take `df: float | None`, with
+   `two_sided_pvalue` (`src/cleverly/inference/delta.py:215-407`) take `df: float | None`, with
    `math.inf` as normal and `df < 1` refused as today.
 7. **Reporting.** `to_dict()` and frames gain `df` (`inf` for normal) and `interval_scale`
    (`"identity"`, `"log"`, `"range_logit"` or the transform's name). `summary()` prints a `df`
@@ -257,7 +282,7 @@ treatment calls `constant_outcome_cells` on the rows an estimate reads; the TMLE
 `_estimates_for` and `_stratum_estimates` (`src/cleverly/estimators/tmle.py:5912`, `:6048`), and
 the DR-TMLE, composite, multi-arm and MSM builders are located in PR 2 under T18a's per-family
 cases. The out-of-range check is made where `bounds` is attached. `stamp_inference` keeps a built
-status (`src/cleverly/inference/influence.py:559-565`). A contrast or ratio built from estimates
+status (`src/cleverly/inference/influence.py:567-573`). A contrast or ratio built from estimates
 (`src/cleverly/inference/results.py:198-270`, `:315-360`, `:795-897`) takes the status of any
 input that has one. Repeated cross-fitting and fold-level estimates (`tmle.py:6493-6503`) read
 the whole-sample rows.
@@ -356,7 +381,7 @@ two reasons with different remedies.
    `se / (p(1-p))`, which grows as `p_hat` nears the bound, so the dependence changes sign: large
    errors come with large SEs, and the normal interval is already widened where it needs to be.
    `parameter_bounds` keys the logit band on the same coupling
-   (`src/cleverly/inference/influence.py:165-168`).
+   (`src/cleverly/inference/influence.py:173-176`).
 2. **Noise of the variance estimate.** When the SE is approximately independent of the error,
    the coverage deficit is linear in `var(sigma_hat^2)/sigma^4` (Kauermann-Carroll Theorem 2), and
    a t reference with matched df repairs it (Fay-Graubard App. A). For IC terms
@@ -446,7 +471,7 @@ nu = 2 (sum u^2)^2 / sum (u^2 - mean(u^2))^2 = 2m / (kappa_hat - 1) = 2K / (1 - 
 kappa_hat = m sum u^4 / (sum u^2)^2,   K = (sum u^2)^2 / sum u^4 = m / kappa_hat.
 ```
 
-This is the shipped `_satterthwaite_df` with one contrast (`structural.py:1177-1188`) and
+This is the shipped `_satterthwaite_df` with one contrast (`structural.py:1178-1189`) and
 `2 / variance_rel_sd^2` of `src/cleverly/inference/sparse.py:1-41`. `nu = inf` when
 `kappa_hat <= 1`, and `nu >= 2m/(m - 1)`.
 
@@ -504,7 +529,7 @@ band (`src/cleverly/inference/multiplier.py:291`). The reference is normal: for 
 mechanism 1, for a difference by the evidence of 2.4 (finding A3). The interval lies inside
 `(a, b)`. The test of a null `h` maps `h` through `f`; a null on or outside the open range has
 p-value 0. An estimate on or outside its range is withheld (1.2). A continuous outcome has no
-`bounds`, even with declared outcome bounds (`influence.py:165-168`).
+`bounds`, even with declared outcome bounds (`influence.py:173-176`).
 
 ### 2.7 What is claimed
 
@@ -600,15 +625,15 @@ before PR 3 reads the family.
 
 | file | change |
 | --- | --- |
-| `src/cleverly/inference/influence.py` | `kish_count`, `satterthwaite_df`, `constant_outcome_cells` beside `minimum_reference_df` (`:648`), in `__all__` and `cleverly.inference`. `ParameterEstimate` (`:672-1192`): field `outcome_family`, field `small_sample_df` (init=False) and `__post_init__` computing it with `rows = curve != 0` (`None` when `n_clusters < n` or the variance is not positive and finite); properties `effective_df` and `interval_scale`. `_wald_interval` (`:814-834`), `_plugin_wald_test` (`:869-889`), `_null_inference_value` (`:836-867`): the out-of-range guard first, then the range-logit path for bounded unclustered estimates, `effective_df` otherwise (PR 2). Under either withheld status, `plugin_interval` returns `(nan, nan)` and `_plugin_pvalue()` returns `nan`. `to_dict()` (`:1088-1145`) and `WaldTest` (`:378-465`) carry `df` and the scale |
+| `src/cleverly/inference/influence.py` | `kish_count`, `satterthwaite_df`, `constant_outcome_cells` beside `minimum_reference_df` (`:656`), in `__all__` and `cleverly.inference`. `ParameterEstimate` (`:838-1427`): field `outcome_family`, field `small_sample_df` (init=False) and `__post_init__` computing it with `rows = curve != 0` (`None` when `n_clusters < n` or the variance is not positive and finite); properties `effective_df` and `interval_scale`. `_wald_interval` (`:1049-1069`), `_plugin_wald_test` (`:1104-1124`), `_null_inference_value` (`:1071-1102`): the out-of-range guard first, then the range-logit path for bounded unclustered **means** (PR 2); the `effective_df` reading for other unclustered estimates is PR 3 (rev 5 preamble; review 5, A3). Under either withheld status, `plugin_interval` returns `(nan, nan)` and `_plugin_pvalue()` returns `nan`. `to_dict()` (`:1323-1380`) and `WaldTest` (`:386-473`) carry `df` and the scale |
 | `src/cleverly/inference/delta.py` | float `df` (`:214-380`) |
 | `src/cleverly/_inference_status.py` | `"constant_arm_cell_plugin"` and `"out_of_range_plugin"` in `InferenceStatus` (`:59-73`), their `StatusRecord`s, `PARAMETER_STATUSES` (`:712-715`), constants beside `CONSTANT_NODE_STATUS` (`:705`) |
 | `src/cleverly/estimators/tmle.py` | `_estimates_for` (`:5912`), `_stratum_estimates` (`:6048`): the constant-cell call, the out-of-range check and `outcome_family` at the bounds site (`:6033`), stamped only on built-in targets (that loop also builds custom targets, which stay `None`; T25 checks a custom target on a continuous outcome has no df). Band gate (`:2310-2337`): a constant-cell member refuses with Fix-2's band status; an out-of-range member keeps the existing skip, and the identity band reads its `plugin_std_error` (shared hunk with Fix-2) |
 | `src/cleverly/longitudinal/estimator.py` | `:4136`, `:4161` (means and differences): `outcome_family` and the out-of-range check beside `bounds`. `:4305` (regimen MSM coefficients): `outcome_family` from the fit |
 | DR-TMLE, composite, multi-arm MAR builders | the constant-cell call; `outcome_family` from the same bounds site they inherit (`tmle.py:6033`), located under T18a |
-| `src/cleverly/estimators/_strata.py:737`, `src/cleverly/longitudinal/structural.py:1798`, `src/cleverly/effect_curves.py:1579` | stratum embedding, structural MSM coefficient, effect-curve level: `outcome_family` from the fit (T25) |
+| `src/cleverly/estimators/_strata.py:737`, `src/cleverly/longitudinal/structural.py:1799`, `src/cleverly/effect_curves.py:1579` | stratum embedding, structural MSM coefficient, effect-curve level: `outcome_family` from the fit (T25) |
 | `src/cleverly/estimators/iptw.py:1826`, `:1859`, `src/cleverly/estimators/atmle_result.py:888` | IPTW and A-TMLE estimates: `outcome_family` from `data.family` (T25) |
-| `src/cleverly/estimators/dose_response.py:829`, `src/cleverly/targets/base.py:680`, `:716`, `src/cleverly/sensitivity/_tilt_targeting.py:558` | **left `None`, so normal as today**: a dose-response estimate has a continuous treatment, outside the measured scope; a custom target's functional need not be an outcome mean; a sensitivity tilt is a sensitivity quantity. Each is named in T25 so a later change is deliberate |
+| `src/cleverly/estimators/dose_response.py:844`, `src/cleverly/targets/base.py:680`, `:716`, `src/cleverly/sensitivity/_tilt_targeting.py:558` | **left `None`, so normal as today**: a dose-response estimate has a continuous treatment, outside the measured scope; a custom target's functional need not be an outcome mean; a sensitivity tilt is a sensitivity quantity. Each is named in T25 so a later change is deliberate |
 | `src/cleverly/inference/results.py` | contrast and ratio builders (`:198-270`, `:315-360`, `:795-897`): inherit either status; keep `outcome_family` when shared |
 | `src/cleverly/longitudinal/structural.py` | `_satterthwaite_df` `count == 1` calls `satterthwaite_df` (PR 1) |
 | `src/cleverly/inference/sparse.py` | module text and warning: a continuous-outcome interval uses the capped Satterthwaite t; the warning still flags skewness. Threshold `:66` unchanged |
@@ -622,7 +647,7 @@ before PR 3 reads the family.
 
 `std_error`, `variance`, `influence_curve`, every point estimate; `multiplier_critical_value`,
 `T_REFERENCE_BAND_REFUSAL` (`src/cleverly/inference/multiplier.py:194-201`, `:691-692`) and
-`has_t_reference` (`influence.py:615-629`), which reads only `reference_df`, so the band gate is
+`has_t_reference` (`influence.py:623-637`), which reads only `reference_df`, so the band gate is
 untouched by `small_sample_df`; `ClusterReference`, `stamp_inference`, `minimum_reference_df`
 (still the cluster policy for derived estimates, `docs/architecture-invariants.md:244`), and
 `support_for` (`src/cleverly/_support.py:1290`). Every binary-outcome target without `bounds`
@@ -701,7 +726,7 @@ example gains `effective_df` and `interval_scale`.
 
 **Rev 5.** Sections 5.1 to 5.4 and 5.7 are the record of study 1 as declared at `34ed366` and run
 at `550f4ae`; the run's readings are in the Rev 5 table and `postrun-review.md`, and study 1
-registers as run under `reporting` with its red rows and owners (5.5). Its predicted readings
+was registered as run under `reporting` with its red rows and owners by PR 1 (#633, 5.5). Its predicted readings
 below are superseded by the run. Sections 5.5 and 5.6 are rewritten for rev 5. PR 3's study is
 section 9.5.
 
@@ -946,14 +971,14 @@ are listed in 5.3.
 
 ### 5.5 Owners
 
-**Rev 5**, from the run (`postrun-review.md`). Registered with study 1 in PR 2 unless stated.
+**Rev 5**, from the run (`postrun-review.md`). Rev 6: study 1, the two new owners and H3's readings under `X8-logit-small-stratum` were registered by PR 1 (cleverly-tmle #633, `7048261`), each new owner with acceptance text closing on a re-declared correction with its own registered study and new held-out laws. `strata-boundary-mean` closes at PR 2.
 
 | owner | red leg | disposition |
 | --- | --- | --- |
 | `strata-boundary-mean`, pointwise cells | `ey[1][V=2]` coverage (0.9208, 0.917) | **closes at PR 2**: `boundary_mean` 0.951 with its paired gain (lower bound 0.565), no means falsifier fired. The committed red rows move to standing-record owner `F3-normal-reference`. The band cell stays with Fix-2 |
 | `X8-logit-small-stratum` | SE ratio 0.901 | not closed (SE leg). **Gains H3's readings**: `ho_logit_msm_w` 0.8835 (SE ratio 0.889), `ho_logit_msm_a` 0.935, `ho_logit_msm_intercept` 0.904, all with oracle-SD coverage consistent with 0.95 |
 | **`F3-difference-near-bound`** (new) | `ho_sparse_treat_ate` 0.9285 (identity normal 0.930): a bounded difference with one arm near its bound carrying most of the variance | registered with study 1; **closes at PR 3** on `ho_sparse_treat_ate` passing with its paired gain over identity normal and no MOVER falsifier firing (9.6) |
-| **`F3-skewed-small-stratum`** (new) | `ho_hurdle_ey1` 0.9304, `lognormal06_ey1` 0.9335; absorbs `lognormal_ey1` (s = 1.2) 0.899, the plan's stated limit | registered with study 1; **closes at PR 3 for its first two cells** on each passing with its paired gain over the moment t and no skew falsifier firing. `lognormal_ey1` stays under it as a stated limit (0.918 exploratory under 9.3) |
+| **`F3-skewed-continuous`** (new) | `ho_hurdle_ey1` 0.9304, `lognormal06_ey1` 0.9335; absorbs `lognormal_ey1` (s = 1.2) 0.899, the plan's stated limit | registered with study 1; **closes at PR 3 for its first two cells** on each passing with its paired gain over the moment t and no skew falsifier firing. `lognormal_ey1` stays under it as a stated limit (0.918 exploratory under 9.3) |
 | `composite-high-arm` | coverage 0.9225 | **not closed**, as rev 4: df about 187, arm mean far from the bounds |
 | `F4-calibration-draws`, `X8-identity-small-stratum` | SE ratio or spread | not closed (SE leg) |
 | `X8-drtmle-small-stratum` | coverage 0.900; SE ratio | not closed; `drtmle_v2_ey1` read 0.9325 in the run (SE ratio 0.949, bias 0.086 SD). Stays in fix order beside Fix-6 |
@@ -1047,8 +1072,8 @@ targets moves to PR 3 (9.10).
 | `docs/architecture-invariants.md` | `:234` row "a band": the two withheld members' rules, with Fix-2; `:237-244` derived-estimate policy: contrasts' capped df and family come from their inputs, `minimum_reference_df` stays the cluster policy |
 | `docs/workflow.md:176-177` and `docs/user-guide/results-assessment.md` | the data-scientist text: "For a yes/no outcome, cleverly computes the interval of a group mean or a difference on a scale that keeps it inside the possible range. For an outcome measured on a continuous scale, when a few observations carry most of the uncertainty, it widens the interval with a t distribution; the df column says how much. When a treatment group in a subgroup shows only one outcome value, or an estimate sits exactly at 0% or 100%, it reports no interval." |
 | `docs/references.md` | Kauermann-Carroll (SFB version), Fay-Graubard App. A-B, Brown-Cai-DasGupta |
-| `tests/studies/evidence/red_cells.py:429-575` | owner `F3-normal-reference` |
-| `tests/studies/evidence/support_dispositions.py:56-82, 202-572`, `src/cleverly/_support_rows.py:1863, 2441-2552` | the owner readings quoted in support limits |
+| `tests/studies/evidence/red_cells.py:429-600` | owner `F3-normal-reference` |
+| `tests/studies/evidence/support_dispositions.py:56-82, 202-572`, `src/cleverly/_support_rows.py:1869, 2447-2560` | the owner readings quoted in support limits |
 | `tests/unit/test_composite_high_arm_reading.py`, `tests/unit/test_band_shortfall_reading.py` | the readings they pin |
 | doctests and notebooks | every summary of a binary-outcome mean or difference, and of a continuous-outcome estimate below 250 df, changes its endpoints. PR 2 updates them and runs `pytest -q tests/unit/test_documentation_runtime.py -m slow` |
 | every audited study page | the shipped-interval verdicts from `interval-audit.csv` (5.6) |
@@ -1061,10 +1086,11 @@ Each doc edit follows the documentation procedure (`python -m tests.prose`, judg
 Rev 5:
 
 - Fix table row 2 leaves at the PR 3 merge (no longer at PR 2).
+- Done in PR 1 (#633, `7048261`): `X8-logit-small-stratum` gained H3's readings; the two new owners
+  `F3-difference-near-bound` and `F3-skewed-continuous` were added in Fixes row 2 with their study 1
+  readings and acceptance text.
 - At PR 2: `strata-boundary-mean` keeps only the band cell, and `F3-normal-reference` takes its
-  committed pointwise reds; `X8-logit-small-stratum` gains H3's readings; the two new owners
-  `F3-difference-near-bound` and `F3-skewed-small-stratum` are added with their study 1 readings and
-  the text "routed to Fix-3 PR 3 (plan rev 5, section 9)"; `composite-high-arm`,
+  committed pointwise reds; the two new owners' text names Fix-3 PR 3 (plan section 9); `composite-high-arm`,
   `F4-calibration-draws`, `X8-logit-small-stratum`, `X8-identity-small-stratum` gain the clarifying
   sentence and move to the not-scheduled list; `X8-drtmle-small-stratum` stays in fix order.
 - At PR 3: the two new owners close as 5.5 states, or keep their red rows with the falsifier that
@@ -1086,7 +1112,8 @@ No support row is added; if a review adds one, it must avoid T52-T54, C12 and G5
 
 Rev 5. Items marked (done) are recorded in `progress.md` and `postrun-review.md`.
 
-1. (done) PR 1 on its branch; study 1 declared at `34ed366`, run at `550f4ae`; post-run review.
+1. (done) PR 1 on its branch (cleverly-tmle #633, head `7048261`); study 1 declared at `34ed366`,
+   run at `550f4ae`, post-run review, and registered by #633 with its red rows and owners.
 2. **Tell Fix-2** (coordinator, before PR 2): (a) PR 2 moves bounded means to the band's
    range-logit scale and no other pointwise interval; Fix-2's sentence that Fix-3's pointwise rule
    is "t at `max(nu, 5)` on continuous targets" is out of date until PR 3; (b) the constant-cell
@@ -1109,8 +1136,7 @@ Rev 5. Items marked (done) are recorded in `progress.md` and `postrun-review.md`
    MOVER half-width plus `|r_n|`. Fix-8's plan is told.
 6. **PR 2**: the means flip, both statuses with inheritance, builders and `outcome_family`
    stamping, the band rule (shared hunk with Fix-2), the sites of 3.3 as rev 5 assigns them; 4's
-   PR 2 tests; the audit of 5.6 and `interval-audit.csv`; study 1's registration with its red rows
-   and owners (5.5); docs (6.1 rev 5 note), ledger, support files, notebooks; then the
+   PR 2 tests; the audit of 5.6 and `interval-audit.csv`; docs (6.1 rev 5 note), ledger, support files, notebooks; then the
    regeneration, last.
 7. **PR 3 declaration**, before any fit on D1, D2, C1, C2 or C3: plan review of rev 5 including a
    **design re-review of the five laws**; the study modules with the laws exactly as 9.5; the design
@@ -1158,7 +1184,7 @@ for bounded binary **means** in PR 2. Differences wait for PR 3.
 `kish_count`, and the cap at 5 is shared. The run's composite (`postrun-review.md`) confirms Kish
 is not a calibrated pointwise df (0.9615 on the symmetric t3 law).
 
-**8.11 For Eric: difference withholding in PR 2.** *Recommendation: ship it in PR 2.* A difference
+**8.11 Difference withholding in PR 2.** *Decided (row thread, 2026-11-13; endorsed by review 5): ship it in PR 2.* A difference
 reading a constant-cell or out-of-range mean takes that status although its own interval stays
 identity normal until PR 3. On the run its identity interval covered 0.82 to 0.86 at those fits
 (209 of 245) because the SE omits the constant arm's variance (1.2), PR 3 cannot repair that, and
@@ -1171,10 +1197,16 @@ about 0.953 to 0.872 (shown-only 0.9635). This changes what PR 2 does to differe
 keep the normal reference.* The falsifier fired as declared (`ho_logit_msm_a` 0.935 against the
 capped t's 0.9425), but the post-run diagnosis shows both readings limited by the same O(1/n) SE
 leg (SE ratio 0.889 on `ho_logit_msm_w`, vanishing at four times the size), so the t's pass is a
-widening of an SE-ratio red, not a calibrated reference. H3's readings go to
-`X8-logit-small-stratum`. Declining a declared consequence is Eric's call (`guide/decisions.md`).
+widening of an SE-ratio red, not a calibrated reference. **By the guide's literal rule
+(`guide/studies.md`, "Red cells") `ho_logit_msm_w` is a defect suspect**, because the 99% interval of
+its SE ratio (0.889 [0.851, 0.930]) excludes 1. The finding of no defect is the post-run decay
+diagnosis: the shortfall of the SE ratio and of coverage both vanish when the stratum is four times
+larger, which is O(1/n) behaviour, and it matches the registered `X8-logit-small-stratum` reading on
+L1 (SE ratio 0.901 at about 400 stratum rows; `postrun-review.md`). On that basis H3's readings go to
+`X8-logit-small-stratum` (review 5, A4). Eric's decision covers both the routing over the guide's
+default reading and the declined consequence (`guide/decisions.md`).
 
-**8.13 For Eric: the skew-widened interval's cost.** *Recommendation: accept it.* PR 3's continuous
+**8.13 The skew-widened interval's cost.** *Decided (row thread, 2026-11-13; endorsed by review 5): accept it.* PR 3's continuous
 interval widens only the side its estimated skew points to and never narrows the other, so it is
 conservative on the light side by design (each light tail about 0.012 to 0.017 on the skewed
 diagnosis laws) and costs width on symmetric laws: 4% to 6% wider than the capped t on the t3 law
@@ -1226,8 +1258,10 @@ lower limit of `psi_1`. With correlated arms `var(d_hat) = s_1^2 + s_0^2 - 2c`, 
 limit-specific half-widths gives the display. When both arm intervals are symmetric
 (`l_j = psi_j - z s_j`), it equals the Wald interval `d +- z se(d)` exactly, for every `r`, since
 `c = r s_1 s_0`; T29 pins that identity. In a TMLE the arm curves of one stratum share only their
-`Q`-terms, so `r` is near 0 in practice (median 0.003 to 0.009 on the diagnosis laws, and dropping
-it moves an endpoint by at most 0.0036, `witness_inputs.out`). The term is kept because a
+`Q`-terms (the residual terms are disjoint in `A`), so `c = Cov(Q_1(W), Q_0(W))` over the stratum. That
+is near 0 **on the diagnosis laws, where `W` is weakly prognostic** (median `r` 0.003 to 0.009, and
+dropping it moves an endpoint by at most 0.0036, `witness_inputs.out`); it is large whenever `W` is
+strongly prognostic relative to the weighted residual variance (review 5, A2). The term is kept because a
 difference whose arms share rows through a common target (a contrast of two working-model levels,
 for example) can have `|r|` far from 0.
 
@@ -1247,6 +1281,14 @@ for example) can have `|r|` far from 0.
   misses 0.032 against 0.012 on H1 under MOVER, against 0.010 against 0.060 under identity normal.
   MOVER is therefore **not second-order correct**; it inherits the means rule's first-order skew
   handling, whose evidence is study 1's, and the tail clause (9.6) bounds what is claimed.
+- **Monotone in the level (review 5, A5) [derivation].** As the level rises, both arm half-widths
+  `h_1 = psi_1 - l_1` and `h_0 = u_0 - psi_0` grow. The square root's argument
+  `h_1^2 + h_0^2 - 2 r h_1 h_0` has partial derivatives `2(h_1 - r h_0)` and `2(h_0 - r h_1)`; both
+  negative would need `r^2 > 1`, so at most one is. With symmetric arms (`h_j` proportional to `z`) the
+  endpoint is `z` times a constant. A decrease would need one half-width to grow much faster than the
+  other while `r` is large, which the logit arms' near-proportional growth makes unlikely but which is
+  not excluded. So the test is defined without assuming monotonicity (9.9), and T31 includes
+  `r = 0.8` fixtures with unequal arms.
 
 **Scope.** A difference whose estimate carries both arm estimates of one fit (`components`, 9.9):
 TMLE point-treatment and stratum differences, longitudinal differences of means, stratified
@@ -1294,22 +1336,28 @@ for a coverage claim. Inverting the expansion gives the quantiles `q_p = z_p - a
 `a = gamma / (6 sqrt(m))`, which is DiCiccio and Efron's nonparametric acceleration computed on the
 curve, because for an influence-curve estimator their `U_i` are the curve's terms (sources-2,
 Verdict 3). For an estimator studentized by its own curve, `T` is the studentized mean of the curve
-terms up to the remainder of 2.3, so the same polynomial applies when the remainder is `O_p(1/m)`,
-as with correctly specified parametric nuisances; with flexible learners at slower rates no
-second-order statement is made. The remainder's mean also shifts `T` by `O(m^{-1/2})`: that is
-DiCiccio and Efron's bias term `z_0`, which this construction does not correct and which is a
-stated limit.
+terms up to the remainder of 2.3. **That remainder is not negligible at this order (review 5, A1).**
+A remainder of `O_p(1/m)` on the scale of `psi` is `O_p(m^{-1/2})` on the studentized scale, the same
+order as `a K`, and a TMLE's second-order remainder (a product of nuisance errors) has a nonzero mean
+of order `1/n` even with correctly specified parametric nuisances. That mean is DiCiccio and Efron's
+bias term `z_0`, which this construction does not correct. With flexible learners at slower rates the
+remainder can be larger still.
 
-**Second-order argument [derivation].** DiCiccio and Efron (§2, sources-2 §5) give `a = O(m^{-1/2})`
-with an estimate erring by `O(1/m)`, so the Cornish-Fisher endpoint on the heavy side is second-order
-correct: its one-sided miss is `alpha/2 + O(1/m)` (Hall 1988 (4.14), as cited). The light side keeps
-the capped-t endpoint, whose one-sided miss is `alpha/2 - c |gamma| m^{-1/2} + O(1/m)` for a positive
-`c`: conservative. So on a skewed law **each one-sided miss is at most `alpha/2 + O(1/m)`** and the
-two-sided coverage is at least nominal to that order, conservative by `O(|gamma| m^{-1/2})`. On every
-sample the interval contains both the capped-t and the Cornish-Fisher intervals, so its coverage is at
-least the larger of theirs. On a symmetric law `gamma = 0` and the estimate `a = O_p(1/m)`, so the
-widening is `O_p(1/m) se`, which vanishes at second order. If noise gives `a` the wrong sign, the
-interval widens the wrong side: the cost is width, never coverage.
+**What the construction removes, and what it does not [derivation].** It removes the curve-skewness
+term of the studentized statistic's expansion and leaves the `z_0` term, which is of the same order.
+So the heavy-side miss is `alpha/2 + O(m^{-1/2})` in general, with a smaller constant than the capped
+t's when the skew term dominates. It becomes `alpha/2 + O(1/m)` only when the remainder's mean is
+`o(n^{-1})` or `z_0` is corrected, and then only under the conditions for `a_hat - a = O_p(1/m)`
+(DiCiccio and Efron §2, sources-2 §5), which include a **finite sixth moment of the curve terms**,
+because the sampling variance of a sample skewness involves `mu_6`. The light side keeps the
+capped-t endpoint, which on a skewed law is conservative by `O(|gamma| m^{-1/2})`. On every sample
+the interval contains both the capped-t and the Cornish-Fisher intervals, so its coverage is at least
+the larger of theirs. On a symmetric law with a finite sixth moment `a_hat = O_p(1/m)` and the
+widening is `O_p(1/m) se`; with heavy weights its finite-sample size is the width cost that 9.6's
+width clause gates. If noise gives `a` the wrong sign, the interval widens the wrong side: the cost is
+width, never coverage. The diagnosis readings agree with an uncorrected first-order residue: after
+the correction the heavy tails are still 0.035 to 0.039 at `m` of 120 to 200 (table below). **No
+per-tail rate is therefore derived; the per-tail claim rests on the tail clause alone (9.5, 9.6).**
 
 **Why not a two-sided shift [derivation].** Hall: the two-sided error is `O(1/m)` with or without a
 second-order correction, so shifting the whole interval by `a K se` cannot raise two-sided coverage at
@@ -1319,9 +1367,10 @@ coverage: a random shift `delta` (in SE units) of a symmetric interval costs abo
 at 0 is `-2 z phi(z)`). On the t3 law, where `a` correlates with the error (0.51), the two-sided
 Cornish-Fisher shift reads 0.930 against the capped t's 0.954 (`candidates.out`).
 
-**What it claims and does not.** Per-tail: no one-sided miss rate above 1.5 times nominal on the
-registered laws (9.6). Two-sided: at least the capped t's coverage on every sample. Not claimed: the
-median-bias term; SE-ratio shortfalls (leverage, `X8-*`); the heaviest skew in the smallest strata
+**What it claims and does not.** Per-tail, what the tail clause tests: on the registered laws, no
+one-sided miss rate shown above 0.040 at 99% (at R = 4,000 a cell passes with observed rates up to
+0.0483; 9.5). Two-sided: at least the capped t's coverage on every sample. Not claimed: a per-tail
+rate of order `1/m`; the median-bias term `z_0`; laws without a finite sixth moment of the curve; SE-ratio shortfalls (leverage, `X8-*`); the heaviest skew in the smallest strata
 (lognormal 1.2 in a 200-row stratum stays a limit: 0.918, exploratory); bands.
 
 **Exploratory, diagnosis laws** (`shrink_grid.out`, `witness_inputs.out`; 3,000 fits each; "capped
@@ -1376,7 +1425,11 @@ share of the difference's variance; the exact withheld share (constant cell, eve
 treated events. Fit: stratified TMLE in sample, unpenalized logistic outcome model on `(A, W, V)`
 and treatment model on `(W, V)` (both correct), `g_bounds = (0.01, 0.99)`. It differs from H1 by
 the arm's direction (near 0, so the difference's skew is positive where H1's is negative) and by
-running through `_stratum_estimates`.
+running through `_stratum_estimates`. **It is a new law in a known mechanism class (review 5, B3):**
+a binary arm near 0 inside a stratum under stratified TMLE with correct logistic models is the
+mechanism of the `rare` diagnosis law, on which MOVER was read (0.9503). D1 tests new parameter
+values there (a sparse arm with 6.8 expected events and a near-bound share of 0.80), not a new
+mechanism.
 
 | estimand | truth | `nu_pop` | curve skew, `a_pop` | distance to bound | near-bound share | withheld | role |
 | --- | ---: | ---: | --- | ---: | ---: | ---: | --- |
@@ -1391,7 +1444,9 @@ running through `_stratum_estimates`.
 `Q(0, W) = expit(2.6 + 0.5 W)` (9.7 untreated non-events). Fit: plain TMLE in sample, logistic
 outcome model on `(A, W)` and treatment model on `W` (both correct), default `g_bounds`
 (`1 - g` falls below the default bound 0.0147 with probability 9.7e-5). It differs from H1 by the
-sparse arm (untreated), the continuous covariate and the opposite skew of the difference.
+sparse arm (untreated), the continuous covariate and the opposite skew of the difference, but it is
+H1's mechanism class (a sparse arm near 1, no strata), on which MOVER was read (0.9567): new
+parameter values, not a new mechanism (review 5, B3). The evidence page says so for D1 and D2.
 
 | estimand | truth | `nu_pop` | curve skew, `a_pop` | distance to bound | near-bound share | withheld | role |
 | --- | ---: | ---: | --- | ---: | ---: | ---: | --- |
@@ -1450,16 +1505,34 @@ same mechanisms at comparable size, in both directions.
 ±0.005 by 9.2 and 9.3's tables, so they fire no falsifier):
 
 - gated owner cells: `ho_sparse_treat_ate` (MOVER, `F3-difference-near-bound`), `ho_hurdle_ey1` and
-  `lognormal06_ey1` (skew-widened, `F3-skewed-small-stratum`), each with a paired gain (9.6). H2's
+  `lognormal06_ey1` (skew-widened, `F3-skewed-continuous`), each with a paired gain (9.6). H2's
   empty design cell keeps study 1's handling (5.2.2, a failed fit counted as a miss).
 - reported: `ho_hurdle_ate`, `ho_hurdle_ey0` (SE leg), `student_ey1`, `student_ate`,
   `lognormal_ey1` (limit), boundary `ate[V=2]` at n = 2,000 and 1,000, `rare_ate` (1.6% withheld),
   `identity_msm_v2_w` (a continuous coefficient, no-harm), and the reported cells of the new laws.
 
-**Rule of a gated cell.** 5.1's legs (99% Clopper-Pearson: the lower bound of withheld-as-miss
-coverage over all R at least 0.92, the upper bound of shown-only coverage at most 0.98), and the **tail clause**: for each
-side, the count of shown fits whose interval lies entirely below (above) the truth has a 99% CP
-lower bound of at most 0.0375, 1.5 times the nominal 0.025. R = 4,000 per cell. Reported beside every
+**Rule of a gated cell (rev 6, review 5 B2).** Each gated cell draws R = 4,000 replicates.
+
+- **Coverage legs on the first 2,000 replicates** (by replicate index, fixed before the run): 5.1's
+  legs, 99% Clopper-Pearson, the lower bound of withheld-as-miss coverage at least 0.92 and the upper
+  bound of shown-only coverage at most 0.98. 2,000 is the guide's R (`guide/studies.md`, Sizing: the
+  smallest multiple of 400 with family pass probability at least 0.95; 0.9721 here), so the coverage
+  gate keeps the guide's calibration and its power against a two-sided shortfall (0.821 at coverage
+  0.930, against 0.583 if the legs read 4,000).
+- **Tail clause on all 4,000:** for each side, the count of shown fits whose interval lies entirely
+  below (above) the truth has a 99% CP lower bound of at most **0.040**. It tests "no one-sided miss
+  rate shown above 0.040"; at 4,000 shown fits a cell passes with up to 193 one-sided misses
+  (0.0483). The threshold is fixed independently of the corrected constructions' readings: it is
+  halfway between the nominal 0.025 and the one-sided rate study 1 refuted (0.055 on H1, H2 and
+  lognormal 0.6).
+- **The departure from the guide's R rule** is confined to the tail clause, the width clause, the
+  witnesses and the paired gains, and its reason is power against the failure the run found, which
+  only the tail clause sees: at a true one-sided rate of 0.055 the clause fires with probability
+  0.969 on 4,000 against 0.735 on 2,000, and at 0.050 0.678 against 0.355 (`rev6_sizing.out`). The
+  split loses nothing to either single-R design on the three failure patterns of 9.7.
+- The full-4,000 coverage is reported beside the gated reading. No margin moves.
+
+Reported beside every
 cell: both tails, the SE ratio with its bootstrap interval, the mean width over the capped t's (or
 over identity normal for differences), oracle-SD coverage, median `a` and `nu`, the withheld rate
 against its exact probability, and every control on the same fits.
@@ -1470,7 +1543,8 @@ against its exact probability, and every control on the same fits.
 `capped_t_control` (rev 4's rule on continuous targets), `range_logit_control` (rev 4's rule on
 differences), `logit_t_control`, `cf_shift_control` (the two-sided Cornish-Fisher shift).
 
-**Declared falsifiers, before any run.** Each reads held-out cells only. A falsifier that fires
+**Declared falsifiers, before any run.** Each reads held-out cells only; "lower leg" means the
+legs on the first 2,000 replicates (9.5). A falsifier that fires
 stops PR 3 for the class named, adopts no control, leaves that owner's red rows open with the
 reading, and returns the plan to review.
 
@@ -1479,8 +1553,17 @@ reading, and returns the plan to review.
   and identity normal misses and `c` the reverse, the exact conditional 99.5% one-sided lower bound
   of `c/(b + c)` lies above 1/2.
 - **Skew (continuous).** `c1_ey1`, `c1_ate` or `c2_ey1` fails its lower leg or its tail clause.
-- **Harm (continuous).** `c3_ey1` or `c3_ate` fails its upper leg. Its mean width over the capped t
-  is reported; above 1.10 it is a stated limit on the evidence page.
+- **Harm (continuous), a width clause (rev 6, review 5 B1).** On `c3_ey1` or `c3_ate`, the 99%
+  bootstrap upper bound of the mean width ratio over the capped t (ratio of mean widths over the
+  4,000 fits) exceeds **1.08**. The hull contains the capped t on every sample, so harm on a symmetric
+  law can only be width, and the rev 5 upper-leg clause could not fire (0.001 at a true 0.965).
+  The threshold comes from 8.13's accepted cost (up to about 6%) plus two points, so the clause fires
+  on a cost clearly beyond what Eric accepts rather than on where inside 4% to 6% C3 lands. The
+  predicted ratios are 1.049 and 1.039 (`width_predict.py`: the true curve's moments 1 to 6 by
+  quadrature, a normal approximation to the law of `a_hat`; no sampling). The same predictor reads
+  1.084 and 1.051 on H2 against observed 1.071 and 1.039, so it errs high on a law with finite
+  moments; on lognormal 0.6, whose sixth moment is huge, it fails (1.37 against 1.06) and is not used
+  there. The upper leg stays a reported reading.
 - **Means (the PR 2 rule, already shipped).** `d1_ey1` or `d2_ey0` fails a leg or its tail clause:
   a red row on the shipped rule, read as a defect suspect under 5.4's red-cell reading, and the plan
   returns to review.
@@ -1503,25 +1586,39 @@ skew-widened against the capped t (`c = 0` by nesting, so the clause needs `b >=
 
 ### 9.7 Sizing and pass probabilities
 
-Exact multinomial over the withheld share (`rev5_sizing.py`, `rev5_sizing.out`):
+Rev 6 (`rev6_sizing.py`, `rev6_sizing.out`; rev 5's `rev5_sizing.out` is kept as the record of the
+single-R design). Legs on 2,000, tail clause on 4,000; a cell's pass probability is the product of
+the two, a lower bound because both events fall with the misses and the 2,000 are a subset of the
+4,000 [derivation].
 
 | clause | pass probability |
 | --- | ---: |
-| each of the 12 gated cells, legs and tail clause, at perfect calibration (0.95; tails 0.025 each) | 1.00000 |
-| `ho_hurdle_ey1` at its predicted reading (0.9443; 0.039/0.017) | 0.98278 |
-| `lognormal06_ey1` at its predicted reading (0.9503; 0.038/0.012) | 0.99480 |
-| `ho_sparse_treat_ate` at its predicted reading (0.9567; 0.032/0.012) | 1.00000 |
-| paired gain `ho_sparse_treat_ate` (b 48.3, c 21.3 per 1,000 fits) | 0.99996 |
-| paired gains `ho_hurdle_ey1`, `lognormal06_ey1` (b 19.0 and 13.3 per 1,000, `c = 0`) | 1.00000 each; power 0.99 needs a rate of 0.0040 |
-| **family product at perfect calibration** | **1.0000** (0.9721 at R = 2,000; 0.9997 at R = 3,000) |
-| **designed chance of no red row**, owner cells at their predicted readings | **0.9776** |
+| each of the 12 gated cells at perfect calibration (0.95; tails 0.025 each), at its withheld share | 0.99524 to 0.99822 |
+| `ho_hurdle_ey1` at its predicted reading (0.9443; 0.039/0.017) | 0.92322 |
+| `lognormal06_ey1` at its predicted reading (0.9503; 0.038/0.012) | 0.99824 |
+| `ho_sparse_treat_ate` at its predicted reading (0.9567; 0.032/0.012) | 0.99965 |
+| the three paired gains together (rates of `witness_inputs.out`) | 0.99996 |
+| width clause on `c3_ey1`, `c3_ate` at the predicted ratios (SE of the mean ratio 0.0006) | about 1; it fires with probability 0.5 at a true ratio of 1.0785 |
+| **family at perfect calibration** | **at least 0.9720** |
+| **designed chance of no red row**, owner cells at their predicted readings | **at least 0.9032** |
 
-The registry margin (0.92, 0.98) is generous at R = 4,000, so the coverage legs alone discriminate
-little; the tail clause and the falsifiers carry the test. The tail clause's firing probability at
-a true one-sided rate of 0.035 is 0.0002, at 0.040 0.037, at 0.045 0.42, at 0.050 0.90, and at
-study 1's refuted 0.058 0.9997. Witness powers: `sign_flip_witness` 0.99973, `mover_swap_witness`
-1.00000. The designed red risk sits in `ho_hurdle_ey1` (0.017, whose remaining heavy tail is partly
-H2's leverage SE leg) and `lognormal06_ey1` (0.005).
+The designed red risk is almost all `ho_hurdle_ey1` (0.077): its predicted 0.944 sits near the lower
+leg at 2,000, and part of its shortfall is H2's leverage SE leg (5.5). Reading the legs on 4,000
+would hide that risk (0.983 there) by weakening the leg, which is the trade this design declines.
+
+**The trade, per cell** (probability that the cell's clauses fire; split bounds are
+`max(legs, tails) <= P <= 1 - legs x tails`):
+
+| failure pattern (coverage; below/above) | all on 2,000 | all on 4,000 | split |
+| --- | ---: | ---: | ---: |
+| study 1's refuted one-sided (0.930; 0.055/0.015) | 0.845 | 0.969 | 0.969 to 0.994 |
+| half-repaired (0.940; 0.045/0.015) | 0.192 | 0.152 | 0.185 to 0.308 |
+| symmetric shortfall (0.930; 0.035/0.035) | 0.821 | 0.583 | 0.821 |
+
+The tail clause alone fires at a true one-sided rate of 0.040 with probability 0.004, at 0.045 0.15,
+at 0.050 0.68, at 0.055 0.97 and at 0.058 0.996. Witness powers: `sign_flip_witness` 0.99621,
+`mover_swap_witness` 1.00000. A half-repaired heavy tail (0.045) is caught only about one time in
+five by any design at these R; the plan states that as the clause's resolution, not as a claim.
 
 ### 9.8 Budget and PR 3's audit
 
@@ -1546,7 +1643,8 @@ neutral or moved as rev 4 states. Cost: under 2 CPU-hours for the exact recomput
 
 | file | change |
 | --- | --- |
-| `src/cleverly/inference/influence.py` | `curve_acceleration(curve, *, rows=None, centered=True) -> float` beside `kish_count`: DiCiccio-Efron (6.6) over the rows given, `0.0` for a zero curve. `ParameterEstimate`: an `init=False, compare=False, repr=False` field `acceleration` set in `__post_init__` over the carrying rows (`None` when clustered or the variance is not positive and finite); a field `components: tuple[ParameterEstimate, ParameterEstimate] \| None = None` (`compare=False, repr=False`) on a bounded difference of two bounded means of one fit. `_wald_interval`: unclustered `outcome_family == "gaussian"` takes 9.3; a bounded difference with `components` takes 9.2; otherwise PR 2. `_plugin_wald_test`, `_null_inference_value`: the p-value inverts the interval (bisection on `alpha` to 1e-12; both constructions' endpoints are monotone in `alpha`), the statistic is `Phi^-1(1 - p/2)` with the sign of `psi - h`. `interval_scale` gains `"mover"` and `"skew_t"` |
+| `src/cleverly/inference/influence.py` | `curve_acceleration(curve, *, rows=None, centered=True) -> float` beside `kish_count`: DiCiccio-Efron (6.6) over the rows given, `0.0` for a zero curve. `ParameterEstimate`: an `init=False, compare=False, repr=False` field `acceleration` set in `__post_init__` over the carrying rows (`None` when clustered or the variance is not positive and finite); a field `components: tuple[ParameterEstimate, ParameterEstimate] \| None = None` (`compare=False, repr=False`) on a bounded difference of two bounded means of one fit. `_wald_interval`: unclustered `outcome_family == "gaussian"` takes 9.3; a bounded difference with `components` takes 9.2; otherwise PR 2. `_plugin_wald_test`, `_null_inference_value`: the p-value inverts the interval (the smallest `alpha` at which the null lies inside the level-`alpha` interval, found on a grid in
+`alpha` refined by bisection to 1e-12), the statistic is `Phi^-1(1 - p/2)` with the sign of `psi - h`. `interval_scale` gains `"mover"` and `"skew_t"` |
 | `src/cleverly/estimators/tmle.py`, `src/cleverly/longitudinal/estimator.py`, DR-TMLE, composite and multi-arm builders, `src/cleverly/inference/results.py` | pass `components` where a bounded difference is built from two bounded means of the same fit |
 | `src/cleverly/inference/_summaries.py`, `src/cleverly/_summary/_estimates.py`, `src/cleverly/estimators/_point_summary.py` | `reference_text` prints `t, 17.5 df, skew-widened` or `MOVER (range-logit arms)`; the `df` column; the footnotes |
 | `src/cleverly/inference/sparse.py` | the warning text (8.7) |
@@ -1562,15 +1660,17 @@ Bands, clustered estimates, sensitivity limits and binary coefficients are untou
 | T28 | `a = 0` exactly: the interval equals the capped t; `nu = 3` reads `t_5` (the cap) | the symmetric limit, the cap |
 | T29 | **MOVER identity and correlation.** Arm intervals patched to symmetric give the Wald interval for `r` in {-0.5, 0, 0.5} to 1e-12; a fixture with `r = 0.4` and asymmetric arms matches the display written out, and dropping the `r` term fails; swapping each arm's sides fails | the composition, the correlation term, the pairing |
 | T30 | a difference whose arm is constant-cell inherits the status and never calls the range-logit map; a bounded difference without `components` shows identity normal with `interval_scale == "identity"` | the guard; the fallback silently relabelled |
-| T31 | duality on 200 fixtures per construction: the inverted p-value is below `alpha` exactly when the null lies outside the level-`alpha` interval, at `alpha` in {0.01, 0.05, 0.10, 0.32} | a test and interval that disagree |
+| T31 | duality on 200 fixtures per construction: the inverted p-value is below `alpha` exactly when the null lies outside the level-`alpha` interval, at `alpha` in {0.01, 0.05, 0.10, 0.32}, including MOVER fixtures with `r = 0.8` and arms of unequal SE and skew | a test and interval that disagree; a non-monotone MOVER endpoint |
 | T32 | opt-in: a binomial coefficient and a family-less contrast keep `z` and no widening; a clustered estimate keeps `reference_df` | the rule leaking past its scope |
 | T33 | summaries print the df column, `skew-widened` and `MOVER` notes by 8.6 | report drift |
 
 ### 9.10 Docs and claims for PR 3
 
 - `docs/technical-reference/inference.md`: the section added in PR 2 ("Small-sample scale") gains
-  the MOVER and skew-widened rules, their claims (per-tail bound on the registered laws; light-side
-  conservatism; the median-bias limit) and their scope.
+  the MOVER and skew-widened rules, their claims and their scope: the tail clause's claim worded as
+  what it tests (no one-sided miss rate shown above 0.040 on the registered laws); light-side
+  conservatism; the uncorrected median-bias term, so no per-tail rate is derived; the finite sixth
+  moment; D1 and D2 as new laws in known mechanism classes.
 - The new evidence page `asymmetric-wald-intervals.md`, values through
   `tests/studies/evidence/claims.py`; diagnosis and owner laws labelled as such; held-out laws with
   their declaration commit; the width cost on C3; the lognormal 1.2 limit.
