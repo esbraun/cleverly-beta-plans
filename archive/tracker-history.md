@@ -458,6 +458,39 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### Fix-8 (closed 2026-11-13)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 52 | Fix-8 X76 parts (a) to (g), studies of shipped options | plan rev 2.1 reviewed: implement (`rows/Fix-8/plan.md`); OQ1 (widened stopping-rule interval) with Eric | cloud thread "Add studies for X76 options" | PR 0 plumbing, then parts A, D, B, F, E, C, G |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 8 | Fix-8 shipped options with no registered study | X76 parts (a) to (g): `stopping=`, `outcome_by_arm=`, `patience=`, `treatment_adjustment=`, `ratio_trim=`, `markov_order=`, a binding `isotonic=True`. These are the X69 evidence gaps; the fits read experimental today. Moved up from tier 3 | a registered study per part and a support row naming the option | none |
+
+- 2026-11-11 01:40: Fixes first (Eric 01:04Z): fix tier ahead of the 2026-11-05 order; Fix-1 to Fix-8 (rows 45 to 52); X54 (d, f, g) and X76 moved up from tier 3.
+- 2026-11-12 20:2x: Fix-8 claimed by cloud vd8dst (thread "Add studies for X76 options"); planning.
+- 2026-11-12 22:xx: Fix-8 plan rev 2.1 reviewed (implement); support-row ids T52-T54, C12, G55-G57 reserved; PR 0 implementation next.
+
+### Fix-4 (closed 2026-11-13)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 48 | Fix-4 X54 parts (d), (f), (g), owner `F28` | implemented and reviewed on cleverly-tmle `claude/project-thread-91h5zs` (declaration 2d70b571); refusal of `cv_evaluation=True` at unequal cluster masses approved by Eric 2026-11-12; design review fixes applied | cloud thread "Fix clustered intervals" | queue item 57 (five regenerations), then register and PR |
+
+| # | row / study | branch @ commit | command | budget | reading | status |
+| ---: | --- | --- | --- | --- | --- | --- |
+| 57 | Fix-4 / five regenerations: S1 `clustered-unequal-cvtmle`, S3 `learned-rule-compositions`, S4 `learned-rule-stacked`, S5 `few-cluster-cross-fitted-ltmle`, S2 `clustered-few-cluster-tmle` (with R `ltmle`), one at a time. PRIORITY: fix study | `claude/project-thread-91h5zs` @ 2d70b571 | `rows/Fix-4/runner-brief.md` | about 25 CPU-h, 1.5 to 2 h wall on 16 cores | `rows/Fix-4/plan.md` rev 2 section 5; `rows/Fix-4/design-review.md` | queued after row 54 (fix priority, ahead of row 55) |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 4 | Fix-4 clustered intervals | X54 parts (d), (f) and (g), owner `F28`: the fold-evaluated degrees-of-freedom rule at 40 clusters or more, a fold-evaluated point at informative unequal sizes, a calibrated cross-fitted `DRTMLE` cluster variance or a redesigned IID control. Moved up from tier 3 | each part's registered study passes | none |
+
+- 2026-11-12 21:0x: Fix-4 claimed by cloud thread "Fix clustered intervals"; plan rev 1 written (`rows/Fix-4/plan.md`), plan review next.
+- 2026-11-12 21:5x: Fix-4 plan review (amend then implement: 1 blocker, 2 majors, 8 minors) all adopted in plan rev 2.
+- 2026-11-12 23:xx: Fix-4 implementation (d, f, g) reviewed and remediated; S2 pilot and design review (queue after fixes) done; declaration 2d70b571; queue item 57 filed.
+- 2026-11-13 05:2x: Fix-4 merged as cleverly-tmle #632 (main 9246a334): t(J - V) for fold-evaluated clustered fits, `cv_evaluation=True` refused at unequal cluster mass (Eric 2026-11-12), paired two-clause few-cluster IID control; five regenerations green (queue item 57 done f4e0c604); F28 owner row removed; X54 (d), (f), (g) delivered.
+
 ### X97 (closed 2026-11-12)
 
 | order | row | status | owner | next step |
