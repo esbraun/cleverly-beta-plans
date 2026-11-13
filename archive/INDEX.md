@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-11-13 | Fix-10 | Hazard step search reports false nonconvergence | #640 | 29057f8 |
 | 2026-11-13 | Fix-2 | the other five `band-finite-sample` cells | #617, #629, #630, #634 | 8b252ef |
 | 2026-11-13 | Fix-8 | X76 parts (a) to (g), studies of shipped options | #631, #635 | b851b77 |
 | 2026-11-13 | Fix-4 | X54 parts (d), (f), (g), owner `F28` | #632 | 979f23b |
