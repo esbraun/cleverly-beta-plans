@@ -1,9 +1,19 @@
 # X70 plan: hazard targeting beyond a held baseline treatment
 
-Rev 2.1, 2026-11-13. Code cited at cleverly-tmle `main` 9246a334. Planner: thread "Add hazard
+Rev 2.2, 2026-11-13. Code cited at cleverly-tmle `main` 9246a334. Planner: thread "Add hazard
 targeting beyond held baseline". Roadmap: `docs/roadmap.md` section "X70. Hazard targeting beyond
 a held baseline treatment" (lines 811-830); refusals H1, H2, H5, H7, H11 in
 `docs/technical-reference/scope-and-refusals.md` lines 591-620.
+
+## Rev 2.2 (implementation note, part (d))
+
+Recorded 2026-11-13 after the part (d) implementation and its review (`impl-review-d.md`: fix then
+merge; 1 blocker, 3 majors, 4 minors, 2 nits, all fixed in cleverly-tmle f233082).
+
+| deviation | why | where |
+| --- | --- | --- |
+| metric for coefficient targets is the full empirical covariance of the cell-centred curves, floored at $10^{-12}$ on its diagonal plus a $10^{-12}$ ridge, fixed at the initial fit; the cell walk keeps the diagonal | the coefficient scores of an intercept, a dose and a trend share most cells; the diagonal walk took 10,600 steps on the two-cause law against 21 with the full metric. A fixed metric changes only the direction: the walk stops on the relative score, which does not read the metric, and a positive definite norm is zero only at a zero score. `test_the_full_metric_changes_the_path_and_not_the_solution` reaches the same coefficients both ways | 2 (Metric), 3.1 |
+| exact witnesses replace the post-hoc mutations of $w$ and $M^{-1}$ | a post-hoc mutation of the returned curve exercises no code path; the review asked for witnesses that fail when the code mishandles $w$ or $h$ | 4.1 |
 
 ## Rev 2.1
 
