@@ -17,3 +17,7 @@ One dated entry per step, newest last.
      1/pi(0|L) dominating the early-time martingale term (propensity expit(X1 - X2 + X3)). The
      cross-fitted fit is worse than in sample (0.905 vs 0.940 SE ratio at 1k).
   Every early estimate is unbiased (rmse/SD 1.000). Oracle-SD coverage is 0.95 to 0.96.
+- 2026-11-13: exploratory runs for (a) (260 draws default fit, 160 draws in three variants; seeds
+  `SeedSequence((20261113, 6, r))`), files in `exploratory/`. The predictable-variation variance
+  on the range-logit scale repairs the sparse-cell shortfall (treated cause 2 coverage 0.892 to
+  0.954); max(IC, PV) widens gated rows 2% to 9% and is rejected. Plan rev 1 written (`plan.md`).
