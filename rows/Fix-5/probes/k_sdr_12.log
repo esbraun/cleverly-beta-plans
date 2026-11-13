@@ -1,0 +1,6 @@
+tau5 sdr primary seed12 ey_regimen[natural_prices]: sd=0.4440 skew=-1.04 kappa=2.1 n_kappa=18 chunk-kappa range 2-2 max|d|/sd=2
+tau5 sdr primary seed12 ey_regimen[price_up]: sd=1.3470 skew=-1.16 kappa=121.2 n_kappa=1923 chunk-kappa range 102-140 max|d|/sd=42
+tau5 sdr primary seed12 ey_regimen[price_down]: sd=1.4889 skew=-38.94 kappa=3643.7 n_kappa=58284 chunk-kappa range 1087-8483 max|d|/sd=190
+tau5 sdr primary seed12 ate_regimen[price_up vs natural_prices]: sd=1.2370 skew=-0.67 kappa=153.5 n_kappa=2440 chunk-kappa range 127-180 max|d|/sd=45
+tau5 sdr primary seed12 ate_regimen[price_down vs natural_prices]: sd=1.4772 skew=-38.65 kappa=3681.8 n_kappa=58893 chunk-kappa range 1068-8570 max|d|/sd=191
+secs 49.0

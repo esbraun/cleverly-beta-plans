@@ -1,0 +1,6 @@
+tau5 ltmle primary seed13 ey_regimen[natural_prices]: sd=0.4438 skew=-1.04 kappa=2.1 n_kappa=18 chunk-kappa range 2-2 max|d|/sd=2
+tau5 ltmle primary seed13 ey_regimen[price_up]: sd=1.3458 skew=-1.21 kappa=121.3 n_kappa=1925 chunk-kappa range 103-168 max|d|/sd=49
+tau5 ltmle primary seed13 ey_regimen[price_down]: sd=1.4285 skew=-26.57 kappa=1368.5 n_kappa=21881 chunk-kappa range 851-2113 max|d|/sd=104
+tau5 ltmle primary seed13 ate_regimen[price_up vs natural_prices]: sd=1.2360 skew=-0.74 kappa=153.6 n_kappa=2442 chunk-kappa range 130-217 max|d|/sd=53
+tau5 ltmle primary seed13 ate_regimen[price_down vs natural_prices]: sd=1.4159 skew=-26.05 kappa=1361.9 n_kappa=21775 chunk-kappa range 841-2108 max|d|/sd=104
+secs 49.3
