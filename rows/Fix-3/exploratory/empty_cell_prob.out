@@ -1,0 +1,5 @@
+boundary law n=500: P(constant arm-1 cell in V=2) = 0.1038
+boundary law n=1000: P(constant arm-1 cell in V=2) = 0.0108
+boundary law n=2000: P(constant arm-1 cell in V=2) = 0.0001
+boundary law n=8000: P(constant arm-1 cell in V=2) = 0.0000
+rare law n=2000: P(constant arm-1 cell in V=2) = 0.0154
