@@ -71,3 +71,4 @@ One dated entry per step, newest last.
     removed -> 6 seeding tests fail; audit inheritance removed -> 2 audit tests fail;
     `resolve_learner` seeding removed -> 4 tests fail (including the refusal-paths sibling and the
     A-TMLE test).
+- 2026-11-13 17:48Z: Eric decided: no regeneration and no check run; merge the fix once reviewed and green and keep run 2 with a README note (decision card closed on "Fix only, keep the current run"). Rule recorded in `guide/decisions.md`.

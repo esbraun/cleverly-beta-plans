@@ -283,6 +283,13 @@ row edits them today) and `architecture-invariants.md` (a new section of its own
 
 ## 8. Open questions
 
+**Decided 2026-11-13 (Eric, via the coordinator):** no regeneration and no paired check. "It's not
+worth it - let's merge the fix now and fully accept the changes. we should wait for a more
+substantial change than seeding to rerun studies." The code PR merges once reviewed and green;
+run 2 stays committed with the README note; the study's `CONFIGURATION` keeps describing run 2.
+Section 5's sizing check, design review and red-cell re-key do not run. Q1 and Q2 are closed by
+this; Q3 stands.
+
 - **Q1. Regenerate the selective study?** Recommended: yes. Its artifacts describe neither main's
   code (`cc_ls`) nor any reproducible run, and a regeneration under the fix makes them replayable
   bit for bit on one platform, and within the last-bit platform drift elsewhere (rev 2,
