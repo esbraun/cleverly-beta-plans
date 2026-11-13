@@ -142,3 +142,32 @@ Validation: ruff format and check clean; mypy clean (231 files); design and refe
 influence 334 passed; `STUDY.modules` equals the provenance walk. A 3-replicate smoke on five
 non-held-out groups (leverage included) ran the revised summary. No estimator was fitted on
 H1, H2 or H3.
+
+## 2026-11-13: confirmation X1, declaration
+
+Commits `be8163a` (X1 fix and hook stamp) and `34ed366` (**declaration commit**), pushed; tree
+clean, `HEAD` equal to upstream, RM18 R6 `refusals()` empty.
+
+- X1: the family check in `rule_columns` now reads outcome means and differences only
+  (`is_outcome_mean`, which skips `msm[...]`). Test: `fit_msm` on L1 data, with a mutation
+  control that applies the check to coefficients and sees the refusal.
+- Found during the smoke prep: `generate_property_artifacts` summarized unstamped rows for
+  `falsifiers.csv`, so any failed fit (H2 expects about 3) would have stopped the run in
+  `require_accounted`. The hook now stamps each cell's gap (`stamped`, `falsifier_table`), with a
+  test.
+- Smoke: every non-held-out group, 2 replicates each (logit_msm included), serial per group, then
+  all together on 4 workers (20.7 s), plus 4 primary replicates; no error, no failure. A driver
+  smoke (`--replicates 3 --output <scratch>`) wrote the primary artifacts, `primary-shipped.csv`
+  and the manifest. No estimator was fitted on H1, H2 or H3.
+- Per-fit cost (serial): drtmle_v2 12.7 s, mar_multi_arm 2.3 s, leverage 2.2 s, composite
+  0.74 s, nonh1_glm_g_cf 0.70 s, the rest under 0.1 s. Non-held-out total 9.9 core-hours; the
+  held-out groups and the primary add under 0.3. About 2.7 h on 4 cores, 45 min on 16, plus a few
+  minutes of summaries (the 2-replicate timings carry perhaps 30% error).
+- Run: `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+  NUMEXPR_NUM_THREADS=1 python tests/canonical/small_sample_wald/regenerate.py --output
+  <empty dir outside the repo> --jobs <cores>` from a checkout of `34ed366`.
+- Open, for a decision before the run: `declared_run.publish_run` copies the comparator failure
+  files but not the property failure files (`property-failures.csv`,
+  `property-failure-accounting.csv`, `property-failure-witnesses.parquet`). H2's expected 3.1
+  failed fits make them likely (P about 0.95). The driver writes them to `--output`, so either the
+  runner copies them by hand or `publish_run` gains them (a shared harness change, not made).

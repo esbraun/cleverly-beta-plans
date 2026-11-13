@@ -250,3 +250,60 @@ drop the note, and pin `two_leg_pass(0.95, withheld=0.0157) == 0.4933` in
   silently get the range-logit interval. A one-line assert (`bounds is None` iff
   `family == "gaussian"` for level and difference targets) would catch a misdeclared group at
   smoke.
+
+## Remediation confirmation (2026-11-13, commits `ea45469`, `081d945`)
+
+- **Part 1 verdict: fix.** One new blocker, X1, which the n3 fix introduced. Everything else is
+  resolved.
+- **Part 2 verdict: amend, then declare.** X1 stops the declared run at the first replicate of
+  `logit_msm` and of the held-out H3 group. After the X1 fix, the study is ready to declare.
+
+### X1 (blocker): the n3 family guard refuses every binary working-model coefficient
+
+`tests/studies/small_sample_wald.py:544-552`. An MSM coefficient from `fit_msm` has
+`scale == "level"` and `bounds is None` on a binomial outcome, so
+`(limits is None) != (family == "gaussian")` is True and `rule_columns` raises `ValueError`.
+That error comes from a `tests` module, so `recordable` is False and it is fatal: the run stops.
+
+**Failing state.** A 2-replicate smoke over every non-held-out group (a stream I named
+`guard_check`, separate from the study's) stops on the first `logit_msm` replicate with
+`msm[a][V=2]: a binomial group's level or difference target has no bounds; the group's family
+is misdeclared`. H3 (`ho_logit_msm`) uses the same `fit_msm` and the same binomial declaration,
+so it would stop the same way; I did not fit it. One fit of each of the other groups shows the
+guard does not fire there: boundary, rare, identity MSM, student and both lognormal laws,
+composite, MAR multi-arm, `drtmle_v2` (pooled and foldwise) and law L. Leverage was not checked
+by this script; it ran in the coordinator's smoke. The coordinator's smoke (five groups) left out
+`logit_msm`. `test_a_misdeclared_family_is_refused` checks a TMLE arm mean only.
+
+**Smallest fix.** Apply the guard only to the targets rule (a) can reach, which are outcome means
+and differences: skip `msm[...]` estimands, or key on the estimand kind instead of `scale`. Add
+the `fit_msm` L1 case (binomial, no bounds, accepted) to the test, and smoke the `logit_msm`
+group before declaring.
+
+### Findings resolved
+
+| finding | evidence |
+| --- | --- |
+| M1 | `_lower_fails` reads `lower_leg_ci_lower`. `_both_pass` and the diagnostic rows (leverage included) read `leg_passes`. Gated rows keep the complete case, which the accounting turns into the worst case (D13, unchanged and sound). Mutation control: reverting `_lower_fails` to `coverage_ci_lower` fails 9 new tests, including `test_the_falsifier_reads_the_declared_lower_leg`. The file was restored, sha256 verified, and the tree is clean. |
+| M2 | The shared columns hold the rule's interval, with `std_error` = plug-in. A withheld interval is published as `[psi, psi]` with `covered = 0`, and the shipped interval goes to `primary-shipped.csv`. See the next section for how `[psi, psi]` meets the harness checks. |
+| M3 | 14 new tests: legs, the accounting clauses, the falsifier truth table, a `FALSIFIERS` mutation, paired gain 8 against 7, the witness, control rows, the primary. All pass (104 with the reference file). |
+| m1, n2 | `_normal_reference` now refuses NaN and df < 1 for all five functions. A refused df in `_reported_pvalue` is caught as `ValueError` and reads `nan`. |
+| m2-m6, n1 | As listed in `progress.md`. I checked the code for each: `_reader` and the NaN gain on control rows; `paired_ratio_difference` (NaN below 3 shared replicates, as expected at budget 2); `expected_failed`; the "entirely below 1" wording and the guide's finite-sample route; 0.4933 pinned; `kish` centred by `covariance_rule`. |
+
+### What M2's `[psi, psi]` meets in the harness
+
+- **Row rules.** `[psi, psi]` meets every rule of `replication` and `schema.validate_replicates`:
+  finite values, positive `std_error`, `ci_lower <= ci_upper`, and `covered` equal to the
+  interval's coverage of the truth, which is 0 unless the truth equals psi exactly. A plug-in SE
+  of exactly 0 would be an `invalid_result` failure inside the primary's 1% bound.
+- **Performance summary.** `performance.summarize` reads the verdict from `covered` only; the
+  limits are carried but not judged. Its SE ratio reads `std_error`, so a withheld fit adds its
+  plug-in SE, about 1e-4, as the property rows do (D14). At the n = 2,000 rate of 1.2e-4 that is
+  about 0.1 fits in 1,000, which is negligible.
+- **Interval checks.** No harness or ledger code rebuilds `ci` from `std_error` and
+  `inference_scale` (searched `tests/studies/evidence`), so labelling the range-logit limits
+  `"identity"` is not checked anywhere.
+- **Ledger.** The primary `ey[1][V=2]` row now measures the rule (predicted 0.955), so the
+  near-certain unowned red is gone.
+- **Smoke.** A 3-replicate primary run gives ordered limits, and `extra_artifacts` writes
+  `primary-shipped.csv`.
