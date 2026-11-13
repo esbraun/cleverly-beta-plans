@@ -163,3 +163,38 @@ One dated entry per step, newest last.
   --write` per study and side, threads 1; base worktree at 1702164, branch worktree at 9f96c6b).
   At handback, 51 of 132 studies have run on both sides and `compare --rtol 0` finds them equal.
   The rest of the run is still going, detached. Finish with assemble.py, then compare A_all B_all.
+
+## 2026-11-13: stage 5 (study declaration), stopped on the coverage-floor control
+
+- Committed `8fcfa99` (cleverly-tmle, pushed): `tests/studies/canonical_mtp_policy_variance.py`,
+  the driver. Primary scenarios are the 8 coverage twins at R = 1,600, sized from the three CSVs
+  (72,800; 73,600; 5,600 x2; 6,400 x2; 104,400 x2). The tau3 and atom twins carry the option on
+  every replicate as reported `<twin>_policy` scenarios from the same fits. The Wald
+  coverage-floor control on the twins is the extra artifact `coverage-controls.csv`.
+- Choices where the plan is silent: the coverage twins are primary scenarios rather than a
+  `tail_coverage` property family, because the primary path already gates bias, the floor and the
+  0.1 to 10 SE screen per truth row. The p4 coverage twins are named `p4_{ltmle,sdr}_tail`. The
+  screen reads both candidates off one fit per draw by wrapping `estimator._policy_matrix`.
+  Check: on one draw of `lawP:price_down:3` and `lawB:p2`, the d3 SE equals a separate d3 fit to
+  5 digits, for both estimators.
+- Screen launched (2 jobs, `diagnostic` stream). Resumable parts are in
+  `scratchpad/fix5-stage5/parts`; the run writes `screen.csv.gz` there. It is not committed or
+  read yet.
+- **Stopped: the coverage-floor control (SE x 0.70, CP99 upper < 0.90) on the gated option rows
+  has no power on conservative rows.** Read from probe5_rows (Jeffreys predictive, P that the
+  control fails as required):
+  - `pricing_*_tau5` (d5, 500 draws, R 2,600): controlled coverage 0.908 to 0.912, P 0.035 to 0.062;
+  - `p4` option calibration (d3, 800 draws, R 2,800): LTMLE 0.997 to 0.999; SDR 0.50 (ate) and
+    0.875 (ey);
+  - `boundaries_*_p4` (300 draws, R 1,000): 0.41 to 0.79.
+
+  The plan requires at least 0.95 per control, and under `gated` a control that does not fail
+  raises. Options for a plan decision:
+  - (a) put the coverage-floor control on the Wald rows of the same fits. It tests the same
+    instrument (CP floor at that R), and the probes give a controlled coverage of 0.79 to 0.85;
+  - (b) scale the factor by the row's SE-ratio point;
+  - (c) a smaller factor on option rows.
+
+  Recommended: (a).
+- Wald control check reproduces the plan: Jeffreys over the 1,000 committed draws gives 0.954
+  to 0.991 at R 2,600 (at most 2,440 covered).

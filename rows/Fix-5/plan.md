@@ -1251,3 +1251,16 @@ the estimator, not a sampling effect. Witness 3 becomes two parts.
 Rev 3.3a (2026-11-13): the exact-law move of `p1` under the mutation is +0.33% (the 1.5% quoted above
 was one sample), so 3a asserts more than 1% for `p4` (measured +2.7%) and more than 0.1% for `p1`.
 Both floors sit at least five orders above the 1e-8 identity tolerance of witness 1.
+
+## Amendment: the coverage-floor control on option rows (rev 4.1, 2026-11-13)
+
+Stage 5 found that the 6.3 control (option SE x 0.70, the 99% upper coverage bound must fall below
+0.90) has power 0.035 to 0.062 on the `pricing_*_tau5` option rows and 0.41 to 0.88 on some law-B
+rows, because the option errs conservative (SE ratio 1.04 to 1.17), so x 0.70 still covers about
+0.91. The control exists to show that the coverage-floor clause can fail on the option's own rows,
+so it stays on those rows (moving it to the Wald rows would test the machinery, not these rows). Its
+factor becomes one declared constant `c`: the largest value in {0.70, 0.65, 0.60, 0.55, 0.50} whose
+control-failure probability is at least 0.95 on every gated option row, computed in the design test
+from the committed probe-5 draws (Jeffreys predictive at each row's declared R) and fixed before the
+declaration commit. On the probe numbers `c = 0.55` is expected (effective SE ratio about 0.57 to
+0.64, coverage about 0.74 to 0.80). If no value in the set reaches 0.95 on a row, stop and report.
