@@ -292,6 +292,35 @@ clause 5: FAIL
   - subject commit 51c8758a2bf9021ce223e19bb005106a07227011 is not 3f6ece666c99f1a3bc75e56d98705bdee173e0c4
 === control the subject names another commit: failed clauses [5] -> OK
 
+=== control: a study name the record does not declare (expect failed clauses [5])
+clause 1: PASS
+  clause 2: 902000 rows outside the cell compared, 16400 in it
+clause 2: PASS
+  clause 3: max |delta estimate| = 1.799e-08 (limit 1e-06), 15755 rows moved
+  clause 3: 96.1% of the cell's estimates moved (floor 50%)
+  clause 3: max |delta std_error| = 1.712e-11 (limit 1e-09), 15755 rows moved
+  clause 3: max |delta residual| = 8.464e-07 (limit 1e-05), 15755 rows moved
+clause 3: PASS
+  clause 4: step-bound row columns that moved: ['mean_estimate', 'bias', 'bias_se', 'bias_ci_lower', 'bias_ci_upper', 'bias_margin', 'standardized_bias', 'root_n_bias', 'empirical_se', 'mean_std_error', 'se_ratio', 'mean_abs_residual', 'median_abs_residual', 'q90_abs_residual']
+    mean_estimate: 0.18586178667967357 -> 0.18586178662223424
+    bias: -0.0003626998298539019 -> -0.000362699887293233
+    bias_se: 0.0001643226722432573 -> 0.00016432267310736393
+    bias_ci_lower: -0.0007860162548679866 -> -0.0007860163145333472
+    bias_ci_upper: 6.061659516023895e-05 -> 6.061653994697894e-05
+    bias_margin: 0.005260892427002674 -> 0.0052608924546675845
+    standardized_bias: -0.01723566081641577 -> -0.017235663455322514
+    root_n_bias: -0.016220429499618647 -> -0.016220432068383625
+    empirical_se: 0.021043569708010697 -> 0.021043569818670338
+    mean_std_error: 0.021098340995381264 -> 0.021098340994915987
+    se_ratio: 1.0026027564776578 -> 1.0026027511832643
+    mean_abs_residual: 0.004102703300246171 -> 0.004102707008546512
+    median_abs_residual: 0.0018854855088627333 -> 0.0018854345289898156
+    q90_abs_residual: 0.010912989739474235 -> 0.010912913493257749
+clause 4: PASS
+clause 5: FAIL
+  - manifest study 'Stopping rules on point TMLE (renamed)' is not the declared 'Stopping rules on point TMLE'
+=== control a study name the record does not declare: failed clauses [5] -> OK
+
 === controls
   OK    first 16400 cell replicates refitted at 3f6ece666c99
   OK    committed against itself
@@ -304,4 +333,4 @@ clause 5: FAIL
   OK    numpy version in the manifest
   OK    cleverly_worktree_clean false in the manifest
   OK    the subject names another commit
-exit 0
+  OK    a study name the record does not declare

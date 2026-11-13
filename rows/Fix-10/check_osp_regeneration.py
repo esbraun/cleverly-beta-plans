@@ -38,6 +38,7 @@ import argparse
 import hashlib
 import io
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -304,6 +305,18 @@ def clause_4(base: Source, new: Source, _: Any) -> list[str]:
     return problems
 
 
+def _declared_name(commit: str) -> str:
+    """``STUDY.name`` of the declared record at ``commit``, read from git, not imported."""
+    source = subprocess.run(
+        ["git", "show", f"{commit}:tests/studies/canonical_option_stopping_point.py"],
+        capture_output=True, text=True, check=True,
+    ).stdout
+    found = re.search(r'STUDY = StudyRecord\(\s*name="([^"]+)"', source)
+    if found is None:
+        raise ValueError("no StudyRecord name in the declared study module")
+    return found.group(1)
+
+
 def clause_5(base: Source, new: Source, commit: str) -> list[str]:
     old = json.loads(base.read(MANIFEST))
     manifest = json.loads(new.read(MANIFEST))
@@ -317,9 +330,15 @@ def clause_5(base: Source, new: Source, commit: str) -> list[str]:
     for key in STACK:
         if subject.get(key) != reference.get(key):
             problems.append(f"stack {key}: {reference.get(key)} -> {subject.get(key)}")
-    for key in ("schema_version", "study", "slug", "configuration"):
+    for key in ("schema_version", "slug", "configuration"):
         if manifest.get(key) != old.get(key):
             problems.append(f"manifest {key} differs from the baseline")
+    # The study's display name is read from the declared record at the run commit: main
+    # capitalised it after the baseline run (51c8758a "stopping rules ..." -> 0ffb28e5
+    # "Stopping rules ..."), a metadata change that moves no result.
+    declared = _declared_name(commit)
+    if manifest.get("study") != declared:
+        problems.append(f"manifest study {manifest.get('study')!r} is not the declared {declared!r}")
     for name in ARTIFACTS:
         digest = hashlib.sha256(new.read(name)).hexdigest()
         if manifest.get("sha256", {}).get(name) != digest:
@@ -369,6 +388,7 @@ def restamp(directory: Path, commit: str | None = None) -> None:
         manifest["sha256"][name] = hashlib.sha256((directory / name).read_bytes()).hexdigest()
     if commit is not None:
         manifest["generated_with"]["subject"]["cleverly_commit"] = commit
+        manifest["study"] = _declared_name(commit)
     (directory / MANIFEST).write_text(json.dumps(manifest, indent=2) + "\n")
 
 
@@ -518,6 +538,12 @@ def controls(arguments: argparse.Namespace) -> int:
         ),
         ("clause5-commit", "the subject names another commit", change_subject("cleverly_commit", commit)),
     ]
+    def change_study(directory: Path) -> None:
+        manifest = json.loads((directory / MANIFEST).read_text())
+        manifest["study"] = manifest["study"] + " (renamed)"
+        (directory / MANIFEST).write_text(json.dumps(manifest, indent=2) + "\n")
+
+    subject_edits.append(("clause5-study", "a study name the record does not declare", change_study))
     for name, label, edit in subject_edits:
         directory = out / name
         shutil.copytree(swap, directory)
