@@ -1,8 +1,25 @@
 # Fix-10 plan: the step search reports false nonconvergence
 
-Rev 1, 2026-11-13. Base: cleverly-tmle `main` at `0ffb28e5`. Every `file:line` below is at that
+Rev 2.1, 2026-11-13. Base: cleverly-tmle `main` at `0ffb28e5`. Every `file:line` below is at that
 commit. Diagnosis: [diagnosis.md](diagnosis.md). Prototypes run for this plan are in this folder
-(section 0.3).
+(section 0.3). Review of rev 1: [plan-review.md](plan-review.md).
+
+## Rev 2 changes
+
+| finding | fix |
+| --- | --- |
+| B1. The OSP step-bound cell is result-determining, and rev 1 filed it as a result-neutral edit | Row-owner decision: a targeted regeneration of `binary_ss_newton_step_bound__widened` under "Targeted regeneration record". Section 5.2 is now a declaration for design review: the cell, the keys, unchanged seeds, a paired base and head refit, acceptance, budget, commands, what the runner commits, and what forces a complete regeneration. The `provenance-revisions.md` row is gone. Q7 flags a fact the decision may want to weigh: the complete study run took 1,168 s wall |
+| M2. Two `test_x22_derivative_strategy.py` tests pin the floor | Added to 4.2 and reworked at `max_iter=50`. The declared walk stops at 25 iterations and the relative walk is still at 1.25e-6 (12,500 times `tol`) under both the old and the new step, so they still test the derivative strategy's rule and not the floor (measured) |
+| M3. The literal `walk_loss` split raises `RuntimeWarning` (`0 * -inf`) | `_walk_weights` returns `(counted, base)` with the weight unzeroed. `walk_loss`, the slope and `mass()` all compute `where(counted, base * x, 0)`, the shipped product and mask. X70's hook is `base = inputs.node_weights()`. Test 4.3 check 6 adds a full cell with a not-at-risk unit (3.2, 4.3) |
+| M4 / Q3. The acceptance cannot be met as written | The definition of done becomes the row owner's text (2.6), with every measured count including the reviewer's `GridLaw(causes=2)` numbers. The row owner updates TRACKER and tells Eric. The default `max_iter` and the direction do not change. A two-cause no-stall test with a window envelope is added (4.4) |
+| m5. The exit rewrite reaches `step_search=False` | The new exit applies under `step_search` only, and the fixed step keeps `max|step| <= tol`. Fixed-step bit-identity test added (3.1, 4.2) |
+| m6. The "`-inf` mask dropped" mutation is equivalent | Dropped, with the reason. Replaced by "`moved` forgets the `-inf` hold" (4.3) |
+| m7. The `rtol=1e-6` control does not fail the 1e-20 root | The `rtol` control now targets the 0.3 and 1e-9 roots (4.1) |
+| m8. The hazard call's descent check is not under test | A spy test that the hazard step passes `loss` and a positive `mass`, and a `mass=0.0` mutation against the 4.4 walk (4.4) |
+| m9. The OSP refit compared head with committed rows at `rtol=0` | Paired base and head refit in one environment, compared at `rtol=0`. Base against committed rows is a separate stack check at the replay tolerance (5.2) |
+| m10. The contraction gate had 1.6 times margin | One-cause: strict decrease plus a decades-per-iteration gate at 10 times margin. Two-cause: window maxima falling at least 6.5 times per 10 iterations against a measured 65 (4.4) |
+| nits 1-4 | updater 9 added (0.1); 3e-11 is absolute (0.3); the call is `collaborative.py:553` (3.2); the no-change exit compares `current.observed[mask]` (3.1) |
+| Rev 2.1, Q7 (row-owner decision) | `option-stopping-point` gets a complete regeneration with its own declared driver. Every row outside the step-bound cell must be byte-identical to the committed artifacts, and the step-bound cell may differ only at the 1e-8 scale with no flag flips. The targeted-regeneration tooling of rev 2 (5.2.1 to 5.2.4) is dropped, and 5.2 is now a runner-brief draft |
 
 ## Summary
 
@@ -28,7 +45,7 @@ both sites (section 0.3).
   `fit_submodel` under `constrain_step` calls `optim(method = "Brent")` on `[0, delta_epsilon]`
   (or uses `delta_epsilon` itself when `optim_delta_epsilon` is FALSE). `collapse_covariates` is
   `H %*% (ED / norm(ED, "2"))`.
-- `tests/canonical/option_fixtures/tmle3_updater.json`, `updaters[4]`, `[5]` and `[8]`
+- `tests/canonical/option_fixtures/tmle3_updater.json`, `updaters[4]`, `[5]`, `[8]` and `[9]`
   (`optim_delta_epsilon = TRUE`, `delta_epsilon = 0.01`): every recorded tmle3 step has length
   `0.009999991303221028`. That is 8.7e-9 short of the bound, so tmle3's own `optim` carries the
   same `sqrt(eps)` resolution. The exact step lands on `0.01` exactly, which is the minimiser
@@ -75,8 +92,11 @@ Measured on this machine (4 vCPU):
 | hazard, `PointLaw("survival", 2)` (n = 2,048), one cause, `step_bound=0.5`, `tol=1e-10` | horizon 1 converges by chance at 39 iterations; horizon 2 unconverged at 60 (2.7e-9) | horizons 1 and 2 converge in 6 and 12 iterations |
 | hazard, `survival_law()` (n = 32,768), one cause | horizons 1, 2 converge by chance at 34, 42; horizon 3 unconverged at 60 (8.6e-9) | 6, 12, 17 iterations |
 | hazard, `survival_law(causes=2)` | (not run) | horizons 1, 2, 3 converge in 38, 43, 78 iterations (linear rate, section 2.6) |
+| hazard, small law, two causes, horizon 2 | | 43 iterations; window-of-10 maxima fall 68, 846, 65, 91 times; median two-step ratio 0.42 |
+| hazard, X70 `GridLaw(causes=2)` at `953fe59` (reviewer, `max_iter=1000`) | | `{"one": 1}`: horizons 1, 2 in 24, 72; `{"zero", "one", "two"}`: 33, 101; every fit `failure=None`; two-step ratios 0.2 to 0.72 |
+| point, X22 derivative walk (`derivative_fit(step_bound=1.0)`) | relative unconverged at 100 (4.07e-9); declared rule stops at 25 | relative converges at 98; declared at 25; relative at iteration 50 is 1.25e-6 under both |
 | hazard, small law, `tol=1e-16` | | relative score falls to 2.6e-16 to 2.7e-16, then the step finds no descent and the walk stops |
-| hazard slope against central differences of `walk_loss` (h = 1e-6) | | agree to 3e-11 relative at three lengths, both laws, one and two causes; `g(0) = -||s||` to 1.5e-14 relative |
+| hazard slope against central differences of `walk_loss` (h = 1e-6) | | agree to 3e-11 absolute (5e-10 relative at worst) at three lengths, both laws, one and two causes; `g(0) = -||s||` to 1.5e-14 relative |
 | cost per step (hazard) | 37 to 38 loss evaluations | 16.5 to 20.5 slope evaluations (24 to 33 at the round-off floor); 0.52 s per iteration against 0.66 s on `survival_law()` |
 | cost per step (point) | 8 to 37 loss evaluations (median 32) | 8 to 13 slope evaluations |
 
@@ -99,8 +119,9 @@ Measured on this machine (4 vCPU):
    weights helper.
 5. The point walk's "step moves nothing" exit (`iterative.py:1105`) compares the step with `tol`, a
    relative-score quantity. With an exact length the step shrinks with the score, so that exit can
-   end a walk unconverged before the score reaches `tol`. It becomes a literal test: the length is
-   zero, or no observed prediction changed (section 3.1).
+   end a walk unconverged before the score reaches `tol`. Under `step_search` it becomes a literal
+   test: the length is zero, or no observed prediction on the fitted rows changed. The fixed step
+   keeps the shipped test (section 3.1).
 6. Tests (section 4), docs (section 6), and the study check and record (section 5).
 
 ### 1.2 Out of scope
@@ -287,10 +308,27 @@ Several causes give zig-zag steps: on `survival_law(causes=2)` (six targets), ho
 about 0.8 per iteration and needs 78 iterations at `tol = 1e-10`. At iteration 20 its relative score
 is about 1e-3, so the default `max_iter = 20` reports `converged=False` there, correctly.
 
-The row's definition of done in `TRACKER.md` ("fits on the X70 static arms converge at
-`tol=1e-10`") should therefore read: one-cause fits within the default `max_iter`; several-cause
-fits with a `max_iter` that the measured rate sets; and no walk that stalls above the round-off
-floor (section 8, Q3).
+**Definition of done (row-owner decision, rev 2).** The row owner updates TRACKER row 1c and tells
+Eric. It replaces "fits on the X70 static arms converge at `tol=1e-10`", which no two-cause fit
+meets at the default budget. Each clause is backed by measured counts and pinned by a test:
+
+1. No walk stalls above the round-off floor. Tests 4.2 (`test_the_walk_falls_to_the_round_off_floor`)
+   and 4.4 (both envelope tests).
+2. One-cause fits on the diagnosis law converge within the default `max_iter=20`:
+   - `survival_law()` (n = 32,768): horizons 1, 2, 3 in 6, 12, 17 iterations.
+   - The small law `PointLaw("survival", 2)`: 6 and 12 iterations.
+   - The six point fits of `TestRelativeReachability`: 5 to 8 iterations.
+   Test 4.4 (`test_a_searched_walk_reaches_tol_within_the_default_budget`) and 4.2.
+3. Several-cause fits converge with a `max_iter` set from the measured rate:
+   - `survival_law(causes=2)`: 38, 43, 78 iterations.
+   - The small law with two causes: 43 at horizon 2.
+   - X70's `GridLaw(causes=2)` at `953fe59` (reviewer's run, `max_iter=1000`): `{"one": 1}` in 24
+     and 72, and `{"zero", "one", "two"}` in 33 and 101, at horizons 1 and 2. Every fit has
+     `failure=None`, and the two-step ratios are 0.2 to 0.72.
+   Test 4.4 (`test_a_two_cause_walk_converges_linearly`).
+
+The consequence for X70: its `step_bound=` two-cause cases need `max_iter` of at least about 150,
+or a declared stopping rule. The default `max_iter` and the direction stay as they are.
 
 ### 2.7 Cost
 
@@ -374,51 +412,62 @@ iterations (17 against 60 or more at horizon 3).
   loss along `d`, found to machine precision; `delta` when the slope there is not positive; the
   loss is convex because weights are non-negative.
 - `_solve_fluctuation_bounded` (lines 999-1140): at lines 1076-1084 keep the length
-  (`step, length = _bounded_step(...)`), and keep the predictions before the step. At lines
-  1105-1106 replace `if not met and float(np.max(np.abs(step))) <= tol: break` with: break when
-  `not met` and (`length == 0.0`, or the step left every observed prediction unchanged,
-  `np.array_equal(current.observed, before)`). Update the docstring sentence at lines 1022-1023
-  ("when a step moves nothing") to say what "moves nothing" now tests.
+  (`step, length = _bounded_step(...)`), and keep `before = current.observed[mask]` from before
+  the step. At lines 1105-1106, under `step_search`, replace
+  `if not met and float(np.max(np.abs(step))) <= tol: break` with: break when `not met` and
+  (`length == 0.0`, or `np.array_equal(current.observed[mask], before)`). Only the fitted rows
+  enter the score. Under `step_search=False`, keep the shipped test unchanged, so fixed-step walks
+  stay bit identical (test in 4.2). Update the docstring sentence at lines 1022-1023 ("when a step
+  moves nothing") to say what each mode tests.
 
 ### 3.2 `src/cleverly/longitudinal/hazard.py`
 
 - Line 81: drop `minimize_scalar`. Line 102: import `_line_step` instead of `_STEP_SEARCH_XATOL`.
-- New `_walk_weights(inputs, *, last_node=None) -> FloatArray`, `(n, T)`: the weight of each unit's
-  term at each node, 0 where it is not counted. On `main`:
+- New `_walk_weights(inputs, *, last_node=None) -> tuple[BoolArray, FloatArray]`: the counted
+  mask and the unzeroed per-(unit, node) weight, both `(n, T)`. This is the per-node weight hook
+  X70 asked for. On `main`:
 
   ```python
   base = np.broadcast_to(inputs.weights[:, None], inputs.at_risk.shape)
   counted = inputs.at_risk & (base != 0.0)
   if last_node is not None:
       counted = counted & (np.arange(inputs.n_times) < last_node)[None, :]
-  return np.where(counted, base, 0.0)
+  return counted, base
   ```
 
-  X70 part (c) replaces the first line with `base = inputs.node_weights()`. It then deletes its
-  own `inputs.weighted` branch in `walk_loss`, and the slope reads its node weights with no
-  further edit (section 7).
+  The weight is not zeroed outside `counted` on purpose. A term can be `-inf` or `nan` there (a
+  not-at-risk unit at a full cell has `none = 1 - sum h` near 0), and `0 * -inf` raises
+  `RuntimeWarning`, which `pyproject.toml:122-124` turns into an error (review finding 3). Every
+  reader computes `np.where(counted, base * x, 0.0)`, which is the shipped product under the
+  shipped mask. X70 part (c) replaces the first line with `base = inputs.node_weights()` and keeps
+  `counted = at_risk & (base != 0)`. It then deletes its own `inputs.weighted` branch in
+  `walk_loss`, and the slope and `mass()` read its node weights with no further edit
+  (section 7).
 - New `_walk_terms(state, inputs) -> FloatArray`, `(n, T)`: the log-likelihood terms, lines
   1314-1325 moved unchanged.
 - `walk_loss` (lines 1291-1328) becomes
-  `weight = _walk_weights(inputs, last_node=last_node)` then
-  `-float(np.sum(np.where(weight != 0.0, weight * _walk_terms(state, inputs), 0.0)))`. This is bit
-  identical: `weight != 0` is exactly `counted`, the products are the same `w_i * term`, and the
-  sum runs over the same array in the same order. The docstring is unchanged.
+  `counted, base = _walk_weights(inputs, last_node=last_node)` then
+  `-float(np.sum(np.where(counted, base * _walk_terms(state, inputs), 0.0)))`. This is bit
+  identical and warning identical. The mask is the shipped `counted`. `base * terms` multiplies
+  the same `w_i` by the same terms on the same entries as `inputs.weights[:, None] * terms`
+  (broadcast or materialised, the elementwise products are equal). The sum runs over the same
+  array in the same order. The docstring is unchanged.
 - New `_clip_tangent(logits, move, bounds, bounded) -> FloatArray`: the right derivative of
   `clip_logits(logits + t move, bounds, bounded)` at `t = 0`, for `(n, T, ..., J)` arrays, by
   steps 1 to 5 of section 2.4. Its docstring states the one-sided convention and why.
   `proto_step_hazard.py:clip_tangent` is a working draft.
 - New frozen dataclass `_WalkLine` (private), built once per step from `state`, `move` and
-  `inputs`. It holds the observed-level logits and move, `_walk_weights(inputs)`, `total`, and
-  the bounded-node mask. Its methods:
+  `inputs`. It holds the observed-level logits and move, `counted` and `base` from
+  `_walk_weights(inputs)`, `total`, and the bounded-node mask. Its methods:
   - `loss(t)`: `walk_loss(state.moved(t * move, bounds), inputs) / total`, exactly the shipped
     closure (`hazard.py:1719-1720`).
   - `slope(t)`: section 2.4. `moved = state.moved(t * move, bounds)`;
     `z = eta_obs + t * m_obs` with `-inf` kept; `tau = _clip_tangent(z, m_obs, bounds, bounded)`;
     `G = events - moved.hazards[rows, :, levels]`; at bounded nodes
     `G = (events - l) / s - expit(moved.logits[rows, :, levels])`; then
-    `-sum(where(W != 0, W[..., None] * G * tau, 0)) / total`.
-  - `mass()`: `sum(abs(where(W != 0, W * _walk_terms(state, inputs), 0))) / total` at `t = 0`.
+    `-sum(where(counted[..., None], base[..., None] * G * tau, 0)) / total`.
+  - `mass()`: `sum(abs(where(counted, base * _walk_terms(state, inputs), 0))) / total` at
+    `t = 0`, the same form as the loss.
 - `_bounded_hazard_step` (lines 1690-1727): under `step_search` build the line and call
   `_line_step(line.slope, step_bound, loss=line.loss, mass=line.mass())`. Keep the `None` returns
   for a zero score and a zero length; a zero length now also covers `g(0+) >= 0`, so the walk in
@@ -429,12 +478,14 @@ iterations (17 against 60 or more at horizon 3).
   sentence and leave it unless a claim moved.
 
 `_bounded_hazard_step` is the only caller of the new helpers. `walk_loss` keeps its callers
-(`walk_curve`, `longitudinal/collaborative.py:92` and :521) at bit-identical values.
+(`walk_curve` at `hazard.py:1795` and 1824, and the collaborative selector at
+`longitudinal/collaborative.py:553`, imported at :92) at bit-identical values.
 
 ### 3.3 Interfaces that do not change
 
 The public API, `Targeting`, `TargetingSpec`, `HazardFit`, `Fluctuation`, the refusals, and the
-`step_search=False` path all stay as they are. `_line_step`, `_clip_tangent`, `_WalkLine`,
+`step_search=False` path all stay as they are. The fixed step keeps its exit test, and test 4.2
+holds it bit identical. `_line_step`, `_clip_tangent`, `_WalkLine`,
 `_walk_weights` and `_walk_terms` are private.
 
 ## 4. Tests
@@ -453,7 +504,9 @@ docstring. No gate uses `atol=0` near zero (guide/studies.md, "Design rules").
   brentq's raw root has `L(root) > L(0) + slack`. The fixture asserts that precondition first.
   `_line_step(..., loss=L)` returns `t` with `L(t) <= L(0) + slack` and `t > 0`.
 - Mutation controls (`tests/unit/_source_mutation.mutate` on `_line_step`):
-  - `rtol=1e-6`: fails the 1e-20 root.
+  - `rtol=1e-6`: fails the 0.3 root (relative error 1.15e-10) and the 1e-9 root (1.67e-9). It
+    does not fail the 1e-20 root, where brentq's last superlinear step lands within 1.5e-16 anyway
+    (review finding 7).
   - `xtol=1.4901161193847656e-08`: fails the 1e-9 and 1e-20 roots.
   - The descent loop removed: fails the non-unimodal fixture.
 
@@ -484,8 +537,22 @@ docstring. No gate uses `atol=0` near zero (guide/studies.md, "Design rules").
 | line 993 (`TestPlumbing`) | `approx(0.05, abs=1e-6)` | `abs=1e-15` |
 | `TestRelativeReachability` (762-843) | docstring and `test_the_search_reaches_the_tolerance_with_a_sufficient_iteration_budget` pin the floor: default walk unconverged with `1e-10 < relative < 1e-7`, recovery at `max_iter=1000` | becomes `test_the_search_reaches_the_tolerance_within_the_default_budget`: all six fits converge at default `max_iter`, `failure is None`, `n_iter <= 12` (measured 5 to 8), and the `max_iter=1000` fit equals the default fit bit for bit. New mutation control in the class: the bounded loss search makes at least one of the six fail (measured: all six). Docstring rewritten (no platform noise). `test_an_exhausted_walk_recovers_with_a_larger_iteration_budget` keeps its assertions |
 
+Two tests outside `test_step_bound.py` pin the floor (review finding 2):
+
+| test | today | after |
+| --- | --- | --- |
+| `tests/unit/test_x22_derivative_strategy.py::test_a_declared_rule_judges_the_derivative_score_and_stops_the_bounded_walk` (85-99) | `settings = {"step_bound": 1.0, "max_iter": 100}`. The declared walk meets `sample_size`, and the relative walk must raise "did not converge in 100 iterations". Under the old step it ends at the floor (4.07e-9). Under the exact step it converges at 98, so the raise is gone | `max_iter=50`. The declared walk stops at 25 iterations (measured, old and new) and passes the existing threshold assertions. The relative walk at the same budget must raise "did not converge in 50 iterations": it sits at 1.25e-6 after 50 iterations under the exact step and 1.21e-6 under the old one, 12,500 times `tol`. The test still says what it claims: the declared rule stops a bounded derivative walk that `relative` cannot finish in the same budget. Its docstring gains that contrast, the measured counts, and the note that the budget sits at twice the declared stop. The relative walk's slowness there is linear convergence (98 iterations exact), not the floor |
+| `::test_substituting_the_relative_rule_fails_the_bounded_walk_witness` (118-138) | expects the same raise at 100 after the mutation | the raise text becomes "did not converge in 50 iterations". The mutation (the derivative solve judged by `relative`) still makes the declared fit raise, because the relative walk cannot finish in 50 |
+
+`test_a_step_bound_that_stops_short_of_the_derivative_equation_is_refused` (`max_iter=20`) keeps its
+assertions (the walk is at 4.9e-4 at 20 under both steps).
+`docs/technical-reference/collaborative-tmle.md:291` stays true.
+
 `test_the_fixed_step_never_reaches_the_tolerance`, the fixed-step tests and the refusal and plumbing
-tests do not change.
+tests do not change. New `test_the_fixed_step_walk_is_unchanged`: for `delta` in {0.1, 0.3} on
+`setting()` and the reachability frames, `step_search=False` walks give the same `epsilon`,
+`trace`, `n_iter` and `failure` as a copy of the shipped `_solve_fluctuation_bounded` exit kept in
+the test, compared with `==`. This holds the fixed step bit identical (review finding 5).
 
 - New `test_the_walk_falls_to_the_round_off_floor`: `setting()`, `tol=1e-300`, `max_iter=40`. The
   walk ends by the zero-length rule before `max_iter`, and the smallest relative score in the trace
@@ -525,7 +592,8 @@ Checks:
    the clip pattern is the same at `t - e` and `t + e`: the top index, the `over` flag and the
    held flags, all from `_clip_tangent`'s inputs. Coordinates move affinely in `t`, so equal
    patterns at both ends mean the pattern is constant between them, and `L` is smooth there.
-   Gate `rtol=1e-8` (prototype agreement with a plain central difference: 3e-11).
+   Gate `rtol=1e-8` (prototype agreement with a plain central difference: 3e-11 absolute, 5e-10
+   relative at worst; Richardson tightens it).
 2. At `t = 0` (on the bound): `line.slope(0.0)` equals the forward Richardson difference
    `(4 D(e/2) - D(e)) / 3` with `D(e) = (L(e) - L(0)) / e`, at the same tolerance. This tests the
    right-sided convention.
@@ -542,28 +610,50 @@ Checks:
    - Bounded `G` without the scale (`events - hazards`): check 1 fails on state B.
    - Weights replaced by ones: check 1 fails.
    - The full cell's units left out of the sum: check 1 fails on state A.
-   - The `-inf` mask dropped: a `nan` slope fails.
+   - `moved` forgets the `-inf` hold (the empty cause's logit comes back at `low`): the other
+     causes' hazards in the empty cell's group change, and check 1 fails on state A.
+
+   No control drops the `-inf` mask in `_clip_tangent`. That mutant is equivalent: at an empty
+   cell `shifted = -inf` already gives `tau = 0`, and `G = dN - h = 0` on counted units, so the
+   term is identically zero (review finding 6). The test docstring says so.
 5. Tie to the score: on the small law (`PointLaw("survival", 2)`, `ArmOnly` learner, the fixture of
    `tests/unit/test_hazard_targeting_rules.py:48-65`), along the walk's first direction,
    `line.slope(0.0) == -||s||` at `rtol=1e-12` (measured 1.5e-14), and a coordinate held with an
    outward move is asserted absent. This is the sign and scale witness: a reversed or unscaled
    slope fails it.
-6. `walk_loss` bit identity: on states A and B and the small law, the refactored `walk_loss` equals
-   a copy of the shipped body (kept in the test) with `==`, for `last_node` in `None, 1, 2`.
+6. `walk_loss` bit identity: on states A and B, on a state C, and on the small law, the refactored
+   `walk_loss` equals a copy of the shipped body (kept in the test) with `==`, for `last_node` in
+   `None, 1, 2`. State C has a full cell and a unit that is not at risk there, so its term is
+   `-inf` outside the mask. The test runs under the repository's `error::RuntimeWarning`, so the
+   rev 1 split (`0 * -inf`) fails it (review finding 3). `line.mass()` and `line.slope(0.0)` on
+   state C must be finite and raise no warning.
 
 ### 4.4 The hazard walk converges (in `tests/unit/test_hazard_targeting_rules.py`, step_bound section)
 
 - New `test_a_searched_walk_reaches_tol_within_the_default_budget`: the small law with `ArmOnly`,
   `step_bound=0.5`, default `max_iter=20` and `tol=1e-10`. Every horizon is `converged`, with
-  `n_iter <= 15` (measured 6 and 12). From the first iterate below 1e-6 on, every iteration cuts the
-  relative score by at least 2 (measured smallest cut 2.9). The second assertion catches a floor
-  even when one lucky iterate lands under `tol`. Mutation control: `_bounded_hazard_step` with the
-  shipped bounded loss search (via `mutate`) fails it (measured: horizon 1 converged only at 39,
-  horizon 2 unconverged at 60, with rises in the trace).
+  `n_iter <= 15` (measured 6 and 12). From the first iterate below 1e-6 to the last, the trace
+  strictly decreases (measured smallest cut 2.9), and the mean rate is at least 0.08 decades per
+  iteration (measured 0.79 at horizon 2 and 1.65 at horizon 1, so the gate has 10 times margin;
+  review finding 10). The strict decrease catches the floor's wander even when one lucky iterate
+  lands under `tol`. Mutation control: `_bounded_hazard_step` with the shipped bounded loss search
+  (via `mutate`) fails it (measured: horizon 1 converged only at 39, horizon 2 unconverged at 60,
+  with rises in the trace).
+- New `test_the_hazard_step_checks_descent`: a spy on `_line_step` during that walk records that
+  `_bounded_hazard_step` passes a `loss` and a finite `mass > 0` on every step (review finding 8).
+  Mutation control: `mass=0.0` in the call. The accepted +1.1e-16 rises at the last steps then trip
+  the check and halve those steps, and the walk above must fail its count or rate gate. The
+  implementer confirms that it does. If it does not, the spy test alone carries the claim, and the
+  docstring says so.
 - New `test_a_two_cause_walk_converges_linearly`: `PointLaw("survival", 2, 2)`, horizon 2 through
   `solve_per_horizon` (the `_internals` helper of `tests/unit/test_hazard_survival_law.py:133-143`),
-  `max_iter=100`. It converges (measured 43 iterations, 3.7 s). It also exercises the shift in a
-  real walk and documents the linear rate of section 2.6.
+  `max_iter=100`. It converges (measured 43 iterations, 3.7 s). The no-stall envelope: split the
+  trace into windows of 10 iterations, and require each window's maximum to be at most one 6.5th
+  of the previous window's (measured cuts 68, 846, 65 and 91, so 10 times margin). The relative
+  score of a two-cause walk rises inside a zig-zag, so the gate reads window maxima and not single
+  steps. A walk at the floor (window maxima flat near 1e-8) fails it. Mutation control: the shipped
+  bounded loss search. This test pins clause 1 of the definition of done on a two-cause law
+  (section 2.6), exercises the shift in a real walk, and documents the linear rate.
 - `test_a_step_bound_changes_the_per_horizon_walk` (320-329): drop `max_iter=100` for the search
   case. Check that `record.n_iter != plain[horizon].n_iter` still holds. If the exact walk and the
   Newton walk take the same count at some horizon, compare the traces instead. That is a weaker
@@ -575,7 +665,7 @@ Checks:
 ### 4.5 Other suites to run
 
 - `tests/unit/test_option_fixtures.py` and `tests/unit/test_longitudinal_option_fixtures.py`: the
-  `tmle3` parity on the committed JSON (section 5.2).
+  `tmle3` parity on the committed JSON (section 5.4).
 - `tests/unit/test_longitudinal_node_bounds.py::test_the_x22_settings_reach_the_bounded_node`
   (`step_bound=5.0`).
 - `tests/unit/test_stopping_rule_engines.py`, `test_best_iterate.py`, `test_mtp_tuned_caps.py`,
@@ -616,40 +706,108 @@ Paired prototype on the first 1,000 replicates (`proto_osp_paired.py 1000`):
 - The step length moves by at most 3.0e-8. ATE `psi` moves by at most 1.3e-8, and its SE by at most
   1.1e-11.
 
-Required check (implementation stage, before the PR):
+The change is result-determining for this cell: a regeneration writes different bytes in
+`property-replicates.parquet`, whose hash is gated (`docs/development/method-benchmarking.md`
+"What makes a study stale"). So no `provenance-revisions.md` row is written. Row-owner decision
+(rev 2.1, Q7): a complete regeneration with the study's own declared driver
+(`tests/canonical/option_stopping_point/regenerate.py`, which calls `tests.canonical.declared_run`),
+plus a by-code check that only the step-bound cell moved. The committed run took 1,168 s wall at 4
+jobs on this same stack (`run.log`: Python 3.13.14, numpy 2.5.4, scipy 1.18.1, pandas 3.1.1,
+scikit-learn 1.9.1, joblib 1.6.0). Off the moved cell, a same-stack rerun must therefore write
+identical bytes.
 
-1. Refit every key of the binary stream, replicates 0 to 16,399, at head:
-   `option_stopping_point_properties.fit_keys` on `(("binary", r, CALIBRATION_N, REPLICATES),)`, in
-   a scratch driver with 4 processes. About 0.3 s per key, so about 1.5 CPU-hours.
-2. Compare with the committed `property-replicates.parquet` rows of the binary stream:
-   - Every cell other than `binary_ss_newton_step_bound__widened` equal at `rtol=0`. Those fits
-     never call the bounded walk, so any difference is a defect.
-   - In the step-bound cell, `covered`, `rejected`, `rule_met` and `failed_replicates` equal on
-     every replicate, and `estimate`, `std_error` and `residual` within `1e-7` absolute.
-3. Re-summarize with `summarize_properties` on the committed rows with the step-bound cell
-   replaced, and compare with the committed `properties.csv`. Every verdict and pass column must
-   be equal. Every numeric column of the step-bound row must be within `1e-7` relative, and every
-   other row equal.
-4. Run `python -m tests.canonical.replay_committed replay --studies option-stopping-point
-   --replicates 5`, exit status 0 (the primary phase is untouched).
+The study's declared reading (`regenerate.py:1-46`) stays as it is. The step-bound row is
+`diagnostic` and turns no cell red. A design review of this brief comes first (guide/studies.md
+step 2), and then a smoke (step 3):
+`python tests/canonical/option_stopping_point/regenerate.py --replicates 2 --output <new empty dir outside the repo>`.
 
-Result that forces a regeneration: any flag that differs, any `|delta| > 1e-6` (that means a
-changed stop iteration), any change outside the step-bound cell, or any verdict that differs in
-step 3. The response is then a targeted regeneration of the property phase's step-bound cell under
-`docs/development/method-benchmarking.md` "Targeted regeneration record", with a design review and
-a "PRIORITY: fix study" runner brief (guide/studies.md).
+#### Runner brief (draft)
 
-If the check passes, no study runs. Record it in `tests/canonical/provenance-revisions.md`, section
-"Study module edits after a run" (the manifest lists `src/cleverly/fluctuation/iterative.py` in
-`study_module_sha256`). Use one row: study `option-stopping-point`, source
-`src/cleverly/fluctuation/iterative.py`, the recorded hash from the manifest, the current hash,
-and a falsifiable judgement. For example: "the exact step moves only the
-`binary_ss_newton_step_bound` diagnostic cell: a refit of all 16,400 binary keys at <commit> leaves
-every other row equal at rtol 0 and every flag of that cell equal, moves its estimates by at most
-<x> and its SE by at most <y>, and a re-summary gives every verdict of `properties.csv` unchanged."
-State it as numbers that move below the published verdicts, not as "result-neutral": the bytes of a
-regeneration would differ in the eighth digit of that cell. The PR description repeats the
-numbers. Keep the driver script in `rows/Fix-10/` (plans repo).
+```text
+PRIORITY: fix study
+Study: option-stopping-point, complete declared regeneration (Fix-10).
+Branch: <row branch>   Commit: <COMMIT>  (pushed; HEAD must equal its upstream)
+Baseline (committed artifacts): 7833316a48167b5330bf8fa3718682f8b204a0a6
+
+Setup
+  cd /home/user/cleverly-tmle
+  git fetch && git checkout <row branch> && git reset --hard <COMMIT>   # only on a fresh clone
+  git status -s                      # must print nothing
+  git rev-parse HEAD @{u}            # both <COMMIT>
+  JOBS=$(nproc --all)
+  export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+         VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+  OUT=$(mktemp -d /tmp/fix10-osp-XXXX)          # new, empty, outside the repository
+
+Run (the command of the committed run.log, with this machine's job count)
+  .venv/bin/python tests/canonical/option_stopping_point/regenerate.py --output $OUT --jobs $JOBS \
+      > $OUT.console 2>&1
+  echo "exit $?"
+  Run it in the background, and poll it in the foreground every few minutes with sleep-and-check.
+  Do not end the turn mid-run: an idle cloud session is reclaimed and kills the job.
+
+Checkpoints and relaunch
+  The declared run keeps its scratch directory and its checkpoints, and prints both paths.
+  Record them in the report. After a stop:
+    1. Move every untracked file under tests/canonical/option_stopping_point/ out of the tree.
+    2. Check that `git status -s` is empty.
+    3. Rerun the same command with a NEW empty --output (never --fresh).
+    4. Confirm that run.log says it reused the checkpoints.
+
+Acceptance (by code; exit status 0 required)
+  PYTHONPATH=. .venv/bin/python /home/user/cleverly-beta-plans/rows/Fix-10/check_osp_regeneration.py \
+      --baseline 7833316a48167b5330bf8fa3718682f8b204a0a6 \
+      --study-dir tests/canonical/option_stopping_point > $OUT.check 2>&1; echo "exit $?"
+
+Commit (only when the run exits 0 and the check exits 0), to <row branch>:
+  every file the declared run copied into tests/canonical/option_stopping_point/
+  (property-replicates.parquet, properties.csv, replicates.parquet, summary.csv,
+  performance-tests.csv, equivalence.csv, manifest.json, run.log, and any property-failure
+  file it wrote), in one commit "Regenerate option-stopping-point at <COMMIT> (Fix-10)".
+  `git status -s` must then be empty. Push it. If git push fails server-side ("commit_refs"),
+  push the same files with the GitHub push_files tool.
+  Change no code, threshold, seed, test or artifact by hand. Do not rerun to change a result.
+If the run or the check fails: commit nothing. Report the console tail, run.log and the check
+output to the row thread, and stop.
+Report: the exit codes, the scratch and checkpoint paths, wall time, and the check's summary lines.
+```
+
+#### Acceptance check (`rows/Fix-10/check_osp_regeneration.py`, plans repo)
+
+The row thread writes this script before the brief and runs it on the smoke output's shape. It is
+not committed to cleverly-tmle. It reads each baseline artifact with `git show <baseline>:<path>`
+and the regenerated one from the study directory, and it exits 1 on any failed clause.
+
+1. `replicates.parquet`, `summary.csv`, `performance-tests.csv`, `equivalence.csv`:
+   byte-identical files. Primary fits take no bound.
+2. `property-replicates.parquet`: the same row set and order, keyed by property, cell and
+   replicate. Every row outside `binary_ss_newton_step_bound__widened` must be equal in every
+   column, with floats compared bit for bit (`np.array_equal` on the raw float64, NaN equal to
+   NaN).
+3. In the step-bound cell (16,400 rows):
+   - `covered`, `rejected`, `rule_met`, `failed_replicates`, `requested_replicates`, `n` and
+     `truth` exactly equal;
+   - `max |delta estimate| <= 1e-6`, `max |delta std_error| <= 1e-6` and
+     `max |delta residual| <= 1e-6`.
+   Print the three maxima. The 1,000-key prototype gave 1.3e-8 for the ATE estimate and 1.1e-11
+   for the SE. A delta above 1e-6 means a changed stop iteration: fail, and the row thread
+   diagnoses it.
+4. `properties.csv`: every line other than the step-bound row byte-identical. In that row the
+   `passed` and `property_passed` columns are equal, and every numeric column is within 1e-6
+   relative.
+5. `manifest.json`: `generated_with.subject` names `<COMMIT>`, a clean tree and the same stack as
+   the baseline. Print any stack difference (`run.log` lists them too). A stack difference makes
+   clauses 1 to 4 meaningless, so fail on one.
+
+A failure of clause 1, 2 or 5 means the change is not confined to the bounded step, or the stack
+moved. Nothing is committed then, and the row thread diagnoses it before any rerun.
+
+After the commit, the row thread:
+
+- runs `python -m tests.studies.evidence.document` and refreshes the OSP evidence page (section 6);
+- runs the fast suite (which recomputes the verdicts from the new artifacts);
+- runs `python -m tests.canonical.replay_committed replay --studies option-stopping-point --replicates 5`
+  (exit 0).
 
 ### 5.3 The hazard studies (bit identity of `walk_loss`)
 
@@ -692,7 +850,7 @@ Grep run for this plan: `xatol`, `sqrt(eps)`, `step_search`, `step_bound`, `line
 | --- | --- |
 | `docs/technical-reference/point-treatment-tmle.md:877` (step 3 of "The step bound") | the length is the root of the slope of the quasi-loss along `d`, found by Brent's root finder to machine precision; `delta` when the slope there is not positive |
 | same page, 881-885 | the reference walk is exact (bisection on the analytic slope) and compared at `1e-10`; the mutation list replaces `xatol=1e-3` with the bounded loss search and a loose root tolerance |
-| same page, 889-891 | keep "A step that moves nothing also ends the walk", now literal (zero length or no prediction changed) |
+| same page, 889-891 | keep "A step that moves nothing also ends the walk". Under the search it is now literal (zero length, or no fitted prediction changed). The fixed step keeps the shipped test |
 | same page, 893-916, "Is `relative` reachable under a step bound?" | rewrite from the new `TestRelativeReachability` measurement: the six fits reach `tol=1e-10` within the default `max_iter` (5 to 8 iterations); the search-off row stays; re-measure the LTMLE-node row and the declared-rule row or delete them; delete the platform-noise paragraph and the "32 solver cells" figures unless re-measured; add the linear rate and the several-target case (section 2.6) in two sentences. Reader: a statistician |
 | `docs/technical-reference/evidence.md:446` (`step_bound=` row) | `10^{-7}` to `10^{-10}`; mutation controls as above; add `tests/unit/test_hazard_step_slope.py` (slope against differences of the walk loss, with its controls) |
 | `docs/technical-reference/longitudinal-tmle.md:1176` | "takes the length that minimises the walk loss with h held fixed" gains "(the root of its slope, to machine precision)" |
@@ -702,9 +860,11 @@ Grep run for this plan: `xatol`, `sqrt(eps)`, `step_search`, `step_bound`, `line
 | `tests/unit/test_step_bound.py` | module and `TestRelativeReachability` docstrings |
 | `tests/unit/tutorial_semantics/randomized_pilot.py:140` | the comment "The iteration count near the tolerance depends on the platform" becomes a plain reason for printing no count, or is deleted |
 
+| `tests/unit/test_x22_derivative_strategy.py` | the docstring of the reworked witness (4.2) |
+| `docs/technical-reference/method-evidence/option-stopping-point.md` | after the regeneration of 5.2, run `python -m tests.studies.evidence.document` and take any measured value it rewrites (expected none at four decimals: coverage 0.9496, SE ratio 1.0026). Update any run commit or date the page states (lines 135 and 214 name `regenerate.py`) |
+
 Every other hit names the keyword only (refusal tables, scope pages, release notes 0.1.5 and 0.1.6),
-and those stay. `docs/technical-reference/method-evidence/option-stopping-point.md` changes only if
-the check of 5.2 moves a printed value.
+and those stay.
 
 Changelog: cleverly-tmle keeps no changelog file. The release PR drafts notes from
 `docs/development/release-notes-template.md` (`docs/development/releases.md:52-57`). The PR
@@ -717,25 +877,38 @@ writing").
 
 ## 7. Order of work and dependencies
 
-1. `_line_step` and the point fit (3.1), with tests 4.1 and 4.2.
-2. The hazard helpers. First the bit-identical `walk_loss` refactor with test 4.3 check 6 and the
-   replay of 5.3. Then `_clip_tangent`, `_WalkLine` and `_bounded_hazard_step`, with tests 4.3 and
-   4.4.
-3. Docs (section 6), the prose check, `nox -s docs`.
-4. Checks: the fast suite, the slow notebook test, 5.2 to 5.5, ruff over the whole tree, mypy.
-5. Implementation review, then one PR.
+0. The row owner updates TRACKER row 1c with the definition of done of 2.6 and tells Eric
+   (row-owner decision). Implementation does not wait on it.
+1. `_line_step` and the point fit (3.1), with tests 4.1 and 4.2, including the x22 rework.
+2. The hazard helpers. First the bit-identical `walk_loss` refactor (`(counted, base)` form) with
+   test 4.3 check 6 and the replay of 5.3. Then `_clip_tangent`, `_WalkLine` and
+   `_bounded_hazard_step`, with tests 4.3 and 4.4.
+3. Docs (section 6) except the OSP page, the prose check, `nox -s docs`.
+4. Checks: the fast suite, the slow notebook test, 5.3 to 5.5, ruff over the whole tree, mypy.
+5. Implementation review.
+6. Study (5.2), in the order of guide/studies.md:
+   - The acceptance script in `rows/Fix-10/`.
+   - Design review of the brief, and fix its findings.
+   - The smoke.
+   - The "PRIORITY: fix study" runner brief through the coordinator, filled with the pushed
+     commit.
+   - The run.
+   - The row thread reads the check, refreshes the OSP page, and registers.
+7. One PR, opened once the regenerated artifacts are committed (guide/process.md step 6). The
+   description carries the check's maxima and the user-visible line of section 6.
 
 **X70.** The coordinator expects Fix-10 to land before X70 part (c) (branch `claude/x70-part-c` at
 `953fe59`). Part (c) leaves `_bounded_hazard_step` unchanged (identical body on its branch), so it
 only has to:
 
-- In `_walk_weights`, replace the broadcast with `inputs.node_weights()`, and keep
-  `counted = at_risk & (weight != 0)`. Its `walk_loss` weighted branch disappears, because the
-  shared helper carries it.
+- In `_walk_weights`, replace the broadcast `base` with `inputs.node_weights()`, and keep
+  `counted = at_risk & (base != 0)` and the `(counted, base)` return. Its `walk_loss` weighted
+  branch disappears, because the shared helper carries it, and the slope and `mass()` pick up the
+  node weights.
 - Take the import line `_line_step` in place of `_STEP_SEARCH_XATOL`.
 - Remove `tol=1e-7` from `SETTINGS` in `tests/unit/test_hazard_mtp.py`, and check that its
-  `step_bound=` case converges at the default `tol` (two-cause cases may need a `max_iter` that
-  the rate sets, section 2.6).
+  `step_bound=` case converges at the default `tol`. Its two-cause cases need `max_iter` of at
+  least about 150, or a declared rule (2.6: 101 iterations measured on `GridLaw(causes=2)`).
 
 `total` stays `sum(inputs.weights)` on both branches, and the slope divides by the same `total` as
 the loss.
@@ -755,7 +928,18 @@ about 0.79 per iteration, still falling at the cap and far above the `sqrt(eps)`
 fit of the probe ended unconverged too: at 4e-9 to 9e-9 (the floor) for every horizon-1 fit and for
 `{"two": 2}`, and at 2e-8 to 3.4e-7 while still falling for `{"zero": 0}` at horizon 2 and for
 `{"zero": 0, "two": 2}`. On the old search it reads as (a), slow but real linear convergence cut
-by `max_iter`, not a stall. The classification below is confirmed on the Fix-10 code.
+by `max_iter`, not a stall.
+
+**Settled as (a) on the exact step** (review finding 4, the reviewer's run at `953fe59` with the
+plan's step patched in, `max_iter=1000`, `tol=1e-10`):
+
+- `{"one": 1}`: horizon 1 in 24 iterations, horizon 2 in 72.
+- `{"zero": 0, "one": 1, "two": 2}`: horizon 1 in 33, horizon 2 in 101.
+- Every fit has `failure=None`, no fit stops by `g(0+) >= 0`, and none plateaus.
+- The median two-step ratio is 0.2 to 0.72.
+
+The numbers enter the definition of done (2.6). The rule below stays as the way to read any later
+case.
 
 Classification, on the Fix-10 code or `proto_step_hazard.py` logic, with `max_iter=1000` and
 `tol=1e-10`, recording the trace and `HazardFit.failure`:
@@ -769,29 +953,32 @@ Classification, on the Fix-10 code or `proto_step_hazard.py` logic, with `max_it
 - (c) It plateaus above the floor while every step still descends: a real stall. Diagnose it, and
   open a fix row if the cause is a defect.
 
-Recommended expectation: (a). On `survival_law(causes=2)` the exact walk shows exactly this
-pattern, with a relative score near 1e-3 at iteration 20 and convergence at 78. A 3.3e-5 at the old
-`max_iter` fits it. This is an expectation, and it does not settle the case.
+On `survival_law(causes=2)` the exact walk shows the same pattern: a relative score near 1e-3 at
+iteration 20, and convergence at 78.
 
 **Q2. The descent check's fallback.** Halving or the old bounded search? *Recommended: halving*
 (section 2.5). It always ends with a descent step, adds no second optimiser, and leaves no
 `sqrt(eps)` constant.
 
-**Q3. The definition of done in `TRACKER.md` row 1c.** *Recommended:* one-cause fits converge within
-the default `max_iter`; several-cause fits converge with a `max_iter` set by the measured rate; no
-walk stalls above the round-off floor. The row thread edits the tracker row. The last clause is
-what Fix-10 can promise. A faster several-target direction would change `tmle3`'s method, so it
-belongs in a roadmap item if anyone wants it, and none is proposed.
+**Q3. The definition of done in `TRACKER.md` row 1c.** *Decided by the row owner (rev 2):* the text of
+2.6. The row owner updates TRACKER and tells Eric. The default `max_iter` and the `tmle3` direction
+do not change. A faster several-target direction would change `tmle3`'s method, so it would need its
+own roadmap item, and none is proposed.
 
 **Q4. Clipped or unclipped quasi-loss at the point site.** *Recommended: unclipped* (section 2.3).
 It is convex, its slope needs no log, the test reference already uses it, and it differs from the
 clipped one only past predictions of 1e-15.
 
-**Q5. A full refit of 16,400 keys or a sample.** *Recommended: the full refit* (about 1.5 CPU-hours).
-A sample bounds the typical movement but cannot exclude a changed stop iteration in an unsampled
-replicate. The full refit makes the no-rerun judgement exact.
+**Q5. A full refit of 16,400 keys or a sample.** *Settled (rev 2.1):* the complete regeneration
+refits every key, and the check of 5.2 compares all 16,400 step-bound rows.
 
 **Q6. Rewriting the "step moves nothing" exit (`iterative.py:1105`).** *Recommended: yes, in this
 row.* With an exact length the step shrinks with the score, so the old test would bring back a false
 nonconvergence when the curvature along `d` exceeds the score scale. Without the change the fix is
-incomplete.
+incomplete. *Settled (rev 2):* under `step_search` only. The fixed step keeps the shipped test
+(review finding 5).
+
+**Q7. Targeted or complete regeneration of `option-stopping-point`.** *Decided by the row owner
+(rev 2.1):* complete regeneration with the study's own declared driver, plus the byte-identity check
+of 5.2. The rev 2 targeted tooling is dropped. The reason: the complete run costs about 1.3
+CPU-hours on this stack, less than the paired targeted refit, and it needs no new generation mode.
