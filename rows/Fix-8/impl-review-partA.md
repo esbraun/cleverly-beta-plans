@@ -236,3 +236,92 @@ include the margin. Consider a `rule_widened` key, emitted only when true, as `r
   and end-of-study parameters; p-value inversion at five nulls; derived difference, log,
   ratio and `ratio_contrast` rr/or, plus in-sample strata; `sample_size` small-units test with
   |r|/se > 1; band identity and logit tests.
+
+## Re-review (remediation 23a4da2, d58cccd, 3f5f7df; snapshot 3f5f7df)
+
+**Verdict: queue both studies at 3f5f7df.** Every finding above is resolved. Two new nits, one
+minor and one wording point, can land after the run: neither touches what the studies compute.
+Counts: 0 blockers, 0 majors, 1 minor, 2 nits.
+
+Runs: `test_rule_widened_interval`, `test_stopping_rule_report`, both design tests,
+`test_stopping_rule_engines` and `test_stopping_rule_longitudinal` pass (440, 2 workers). The four
+mutations below were run on the snapshot and reverted; a diff against the pristine copy is
+clean.
+
+### The original findings
+
+| finding | status | evidence |
+| --- | --- | --- |
+| 1 consumers bypass the margin | resolved | effect-curve `predict` and band, MSM fitted means, `heterogeneity_test` and the OVB limits are widened, each with a witness (\|s\|/se > 1e-2) and a drop-the-margin mutation. Bootstrap is refused under a rule for TMLE and LTMLE (`check_rule_bootstrap` in `_validate_settings`). Note, `RESIDUAL_LINE`, user guide and technical pages say "each Wald interval and band" and name the refusal |
+| 2 NaN p-value | resolved | `np.maximum`; `TestAnUndefinedStatistic` covers value, null and margin, with a builtin-`max` mutation |
+| 3 vacuous default control | resolved | compares `ci` to the plain `wald_ci` exactly and asserts `residual_margin == 0`; the `abs(score)` mutation fails it |
+| 4 inheritance sites | resolved | exact tests and mutations for `median_estimates`, `_average_over_folds`, `stratum_mixture` and `_msm_estimates`. The MSM residual is at roundoff, so that test checks the flag only. This is acceptable: the flag is what a mutation removes |
+| 5 stratum floor | resolved | floor restricted to unstratified fits (`" | "` in the fluctuation names); docstrings and docs fixed. Mutation M-c (drop that clause) fails 2 report tests |
+| 6 wording | resolved | "costs little", `sample_size` caveat added, paragraph split |
+| nits 7, 8, 9, 11 | done | test renamed, `_option_support` text, budgets in the progress note, `to_dict` emits `rule_widened`/`residual_margin` when set |
+| nit 10 | left | `ratio_estimates` is public in `cleverly.inference` and tested; fine |
+
+### The new statistics
+
+- **Effect curve, band and MSM fitted means: right residual.** The curve at v is φ(v)'β̂, with
+  error φ'((P_n − P_0)D − s), so its residual is φ's. `residual_margin` takes
+  φ·mean(influence columns), and those means are exactly the coefficients' `score`. The MSM
+  margin is added on the link scale, where β and its curves live, before the inverse link. That
+  is the same as how a coefficient's own interval works. The band adds it to critical·se at
+  each grid point, which is valid jointly because the margin is deterministic given the data.
+  M-b (drop the band margin) fails; M-d (|φ|·|s| in place of |φ's|) fails.
+- **`heterogeneity_test`: valid and conservative, right reference.** Under the null β_0 = 0 for
+  the tested terms, β̂ = ε − s + o_P(n^-1/2). In the Σ̂^{-1} norm the triangle inequality gives
+  √T ≤ √T_ε + m with m = ‖s‖. The test rejects when (√T − m)_+^2 exceeds the reference
+  quantile. That implies T_ε exceeds it, so the rejection probability is at most the level
+  under the original chi-square or Hotelling law of T_ε. The reference is unchanged, which is
+  correct because it describes T_ε. `np.clip` keeps NaN.
+- **OVB limits: valid.** The bias term is a plug-in moment whose curve is centred, so only the
+  estimate's curve carries a residual. Adding |mean(curve)| to the one-sided half-width keeps
+  the one-sided level. On several draws, the largest draw's margin bounds the median point's
+  residual. Robustness values solve through `_limit`, so they inherit the margin.
+- **Bootstrap refusal: the right call.** Each refit stops with its own residual. The bootstrap
+  law then mixes the residual's variability with the estimator's, and no source read here
+  bounds it. CLAUDE.md asks for an explicit refusal over an unproven approximation, and the
+  refusal names the Wald alternative.
+- **Floor only for single-column unstratified fits: correct.** That is the only case where
+  `rule_bound_se` equals the a priori cap 1/min(log n_u, 10), up to ddof.
+
+### The `gating_findings` tests
+
+They bite. I fed synthetic committed tables to `tools.gating_findings` with
+`red_cells.frames` patched and the artefact made to exist (script
+`/tmp/claude-0/fix8-A-rereview/gate.py`). Results:
+
+- an all-green table returns `[]`;
+- a red calibration positive with SE-ratio interval (0.85, 0.90) returns "red outside the
+  finite-sample reading";
+- a finite-sample red positive with no owner returns "no owner row";
+- a red derived control and a red N positive each return "defect suspect";
+- a red `cleverly` truth row returns a finding;
+- a gating cell missing from the table returns a finding.
+
+The point test's 28 and the LTMLE test's 15 gating cells match the declarations.
+
+### The two studies are unchanged
+
+The remediation touches the study code only in docstrings, the README, the `regenerate.py`
+docstrings (the red-cell reading for truth rows and the L3 sentence) and the design tests. The
+source changes affect consumers the studies never call: no bootstrap, no `to_dict`,
+`score_check`, effect curve, MSM means or OVB in any `option_stopping` module (grep).
+`np.maximum` is bitwise equal to the builtin `max` for finite values. The cell readings
+(`replace(e, rule_widened=False).ci` and `ci`) go through code these commits did not change.
+
+### New findings
+
+R1. **(minor) The multi-term heterogeneity margin is unwitnessed.** The witness tests one term
+(`Linear(["W1"])`), where m = |s|/se, so mutation M-a passes all 10 consumer tests. M-a replaces
+s'Σ^{-1}s with Σ s_j²/Σ_jj, which ignores correlation. Add a two-term projection, such as
+`Linear(["W1", "W2"])` with correlated coefficients, and check m against s'Σ^{-1}s computed from
+`estimate_covariance`. Not study-relevant.
+
+R2. **(nit) Wording of the red reading.** `gating_findings` labels a red N *positive* "a red
+control or pair arm". A red W cell also fails the design test. The `regenerate.py` docstrings
+now say "No red control, W cell or N cell takes an owner row", which is consistent, but they
+should also say that such a red blocks registration until diagnosed. The W bullet still reads
+as if it were only a witness red.
