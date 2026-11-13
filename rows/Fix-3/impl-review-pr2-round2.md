@@ -287,3 +287,65 @@ not required.
 **PR 2 after the rerun: needs fixes.** It needs R2-M1 (fix or state the coefficient limit) and
 R2-M2 (a screen proxy that reads each verdict's own floor, with the `learned-rule-arms` mutation
 test), plus the post-run documentation and `RERUN` refresh. The minor findings are small.
+
+## Round-2 remediation
+
+Commit `ec9da54` on the local branch `fix3-pr2-r2` in `cleverly-tmle`, created from `cb534e6`
+and not pushed, so the `learned-rule-arms` result commit lands on
+`origin/claude/project-thread-ehxpx0` undisturbed. It touches nothing under
+`tests/canonical/learned_rule_arms/`. Rebase it onto the result commit before the registration
+commit. R2-m1 and R2-m4 wait for the rerun, as planned.
+
+| finding | outcome |
+| --- | --- |
+| R2-M1 | Fixed, with option 1 generalised. `_coefficients_on_constant_cells` (`tmle.py`) groups the rows of positive weight by what the model reads from them: the design and weight at every arm for an MSM, the basis for a projection. A cell is one arm at one pattern (a projection cell reads its two contrasted arms). When the model is saturated, with as many cells of positive weight as terms, the coefficients are the inverse cell design times the cell means on the link scale, so coefficient `j` reads cell `c` exactly when entry `(j, c)` of that inverse is nonzero. Such a coefficient takes `constant_arm_cell_plugin` when a cell it reads is constant. On the reviewer's witness (n = 800, binary `V`, every treated `V = 1` row has `Y = 1`) `msm[a:V]` is withheld and `msm[(intercept)]`, `msm[a]` and `msm[V]` keep their intervals; `cate_projection[V]` is withheld and its intercept is not. This is more precise than "withhold every coefficient", and it is the statistical reading: `msm[a]` is `ate[V=0]`, which does not read the treated `V = 1` cell. A model with more cells than terms pools them (a continuous modifier always does). It keeps the whole-rows check, and the limit is stated in the status reason, `inference.md`, `scope-and-refusals.md`, `architecture-invariants.md` and an F41 kept-claim row. Coefficients now record their own code as reads, and range inheritance is skipped for coefficients. Tests: the witness, a healthy control, a projection witness, a pooled model (`interaction=False`) that stays shown, and a mutation that drops the per-cell check and shows `msm[a:V]`. No registered study moves: the point MSM studies are pooled (3 terms over 6 cells) or have continuous outcomes, the projection studies have continuous modifiers, and a model with no modifier has one pattern, the whole-rows check |
+| R2-M2 | Fixed by judging each cell against its own verdict. A truth-row group flips on the coverage floor alone, which is all `performance.py` reads. A property cell whose exact interval crosses the floor, the band's lower end, or band membership is a crossing (new screen column `crossings`). The families with a crossing are then judged again by the study's own `summarize_properties`, with every moved group carrying the shipped `covered`, and a cell whose `passed` changes is a flip. The bootstrap ratio draws, which never read `covered`, are shared between the two runs. The whole screen costs about 330 CPU seconds. Mutation test: a frozen copy of the first run's `conservative_coverage` rows (`tests/unit/interval_audit_fixtures/`, 73 KB, from `8f13a9c`). Out of `RERUN` the screen flips `conservative_coverage/missing_quadratic__declared`, and the floor-only proxy as a mutation sees no crossing and no flip |
+| R2-m2 | Fixed. A `Rule` treats only above a cut that one treated row passes, and that row has weight 0 (or an unobserved outcome). The regime mean is shown. A mutation that sets `keep` to all `True` inside `_arms_read_by_code` withholds it. Both parametrisations pass |
+| R2-m3 | Fixed: the `_estimates_for` docstring says the check runs on every estimate with `bounds`, recorded reads, or a coefficient |
+| n1 | Done: `inference.md` says why any positive weight counts |
+| n2 | Done: the status reason says the natural course reads no arm, and it names the coefficient rule and its limit |
+| n3 | Not done: `learned_rule_arms_properties.py` is a module the rerun records at `cb534e6`. Leave it for the registration commit |
+
+**Screen dispositions (R2-M2).** No new moved verdict was found in any study.
+
+- **New flip.** One new flip appeared: `option-patience` `late_confounder_stop/lc3_ordered`. Its
+  `covered` is an exclusion indicator, not an interval, and the selector path withholds its
+  interval. Its reason was updated.
+- **Former flips that no longer move.** Twelve studies flagged before no longer flip, because
+  their cells' own verdicts do not move: `adaptive-iptw`, `canonical-ctmle-selector`,
+  `canonical-multi-arm-tmle`, `ctmle-derivative`, `ctmle-oat-per-arm`, `ep-assessment`,
+  `fold-targeted-cvtmle`, `longitudinal-msm`, `longitudinal-repeated-sdr`, `option-ratio-trim`,
+  `weighted-ltmle` and `weighted-ltmle-crossfit`. Their reasons were dropped, which the test
+  requires.
+- **Flips that remain.** Every remaining flip was already flagged and explained. These are the
+  differences of `canonical-multi-arm-ctmle-selector`, `canonical-multi-arm-drtmle` and
+  `ctmle-oat-per-arm-strata-missing` (the last reason was reworded to the marginal `ate`), the
+  MSM coefficient of `canonical-stratified-incremental-msm`, and the non-interval cells of
+  `score-assessment` and `targeting-curves`. The audited studies keep their audited flips.
+- **Crossings with no moved verdict.** About 45 studies have crossings whose verdict does not
+  move. Many are cells that read 0.92 or the band, for example `root_n_and_efficiency`,
+  `double_robustness`, `power` and `interval_calibration`.
+- **Check without the prefilter.** As an offline check, the screen ran with the crossing filter
+  replaced by `True`, so every moved family was judged again. It found the same flips, plus the
+  two share cells of `isotonic-binding` (`binding_witness`, `material_move`). Their `covered` is
+  an event with a placeholder SE and their floors are share floors, so they are not intervals.
+  The docstring of `_crosses` records this.
+
+**Checks.**
+
+- `ruff check .`: clean. `ruff format --check .`: clean.
+- `mypy src`: no issues in 226 files.
+- 511 passed: `test_small_sample_scale`, `test_small_sample_reference`,
+  `test_inference_status_registry`, `test_rule_widened_interval`, `test_msm`,
+  `test_effect_modification_exact`, `test_stratified_msm_exact`, `test_msm_submodel`,
+  `test_msm_projection_weights`, `test_continuous_msm`, `test_influence_gateaux_msm` and
+  `test_msm_quasi_likelihood`.
+- 4,685 passed: `test_interval_audit`, `test_documentation_prose` and
+  `test_documentation_links`.
+- Docs: `python -m tests.prose` has no new finding, and `--update` left the ledger unchanged.
+  `sphinx-build -W --keep-going` passes.
+- The tests ran on 2 workers with BLAS threads at 1, because the offline screen check held the
+  other cores.
+
+The full fast suite was not run. The 5 red-cell-ledger failures at `cb534e6` remain until the
+result commit.
