@@ -1453,3 +1453,9 @@ control-failure probability is at least 0.95 on every gated option row, computed
 from the committed probe-5 draws (Jeffreys predictive at each row's declared R) and fixed before the
 declaration commit. On the probe numbers `c = 0.55` is expected (effective SE ratio about 0.57 to
 0.64, coverage about 0.74 to 0.80). If no value in the set reaches 0.95 on a row, stop and report.
+
+## Decision (Eric, 2026-11-13 14:36Z)
+
+Open question 7 is settled: the five Wald calibration twins are sized at target (6.6), and
+`guide/studies.md` ("Calibration budgets across arms") gains the line on when the arm-pooled rule
+applies.
