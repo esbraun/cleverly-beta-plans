@@ -3,3 +3,17 @@
 One dated entry per step, newest last.
 
 - 2026-11-13: row opened.
+- 2026-11-13: scope check after X91 part G (#636): roadmap X6 parts (a) to (f) all remain open,
+  so the row stays open (plans #596 claimed it).
+- 2026-11-13: first look at (a), from `tests/studies/continuous_survival_pilot.csv.gz` (1,000
+  draws per cell) at cleverly-tmle d25c4631. At t = 0.46 two different shortfalls appear:
+  1. `cif[treated, cause2]` (truth 0.054, about 16 events per fit): rms(SE)/SD 0.984, so the
+     variance estimate is nearly unbiased, but cv(SE) 0.30 and corr(estimate, SE) 0.57; misses
+     are one-sided (low 0.096, high 0.025). A logit Wald interval lifts coverage 0.878 to 0.910
+     (cloglog 0.911) at 1k and 0.926 to 0.937 at 4k. A transformation fixes part, not all.
+  2. `cif[control, cause1]` (truth 0.134) and its risk difference: rms(SE)/SD 0.917 at 1k and
+     0.951 at 4k, cv(SE) 0.16: the variance estimate itself is biased low and closes slowly with
+     n; the logit scale barely helps (0.894 to 0.910). Candidate cause: heavy control-arm weights
+     1/pi(0|L) dominating the early-time martingale term (propensity expit(X1 - X2 + X3)). The
+     cross-fitted fit is worse than in sample (0.905 vs 0.940 SE ratio at 1k).
+  Every early estimate is unbiased (rmse/SD 1.000). Oracle-SD coverage is 0.95 to 0.96.
