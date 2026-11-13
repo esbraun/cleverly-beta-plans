@@ -1,9 +1,28 @@
 # X70 plan: hazard targeting beyond a held baseline treatment
 
-Rev 2.4, 2026-11-13. Code cited at cleverly-tmle `main` 9246a334. Planner: thread "Add hazard
+Rev 2.5, 2026-11-13. Code cited at cleverly-tmle `main` 9246a334. Planner: thread "Add hazard
 targeting beyond held baseline". Roadmap: `docs/roadmap.md` section "X70. Hazard targeting beyond
 a held baseline treatment" (lines 811-830); refusals H1, H2, H5, H7, H11 in
 `docs/technical-reference/scope-and-refusals.md` lines 591-620.
+
+## Rev 2.5 (implementation note, part (c))
+
+Recorded 2026-11-13 after the part (c) implementation (local branch `x70-part-c`, HEAD f83d20c)
+and its review (`impl-review-c.md`: fix then merge; 4 majors, 4 minors, 3 nits, all fixed; the
+reviewer matched the influence curve to the iterated-mean fit row by row to 2.7e-15). No-movement
+gate at f83d20c: 11 studies, 458 rows equal at rtol 0, exit 0.
+
+| deviation | why |
+| --- | --- |
+| a categorical node keeps the level state, with the policy's per-unit mixture in place of $q$, rather than slots | the same estimand and the same score; the shipped held cells apply unchanged; exact and influence-curve checks agree |
+| H20 is checked before the separable-companion check | otherwise the X91 companion check catches the design first and H20 is unreachable |
+| mixed nodes on one node only | a vector held over several nodes cannot be declared in the data container |
+| the exact grid law replaces the statistical continuous-dose witness | stronger; the density code still runs through `exact_bins` |
+| the empty- and full-cell mutation walks are capped at 1,500 steps | unheld, the walk does not converge; held, under 200 steps |
+| no support row | fits read `experimental`; a row comes with the study |
+| `hazard-msm` left out of the gate | unregistered at base and head, so not replayable |
+| the `step_bound=` case of the settings test uses `tol=1e-7` | the shipped step search resolves only to about 1.5e-8, so the relative score drifts between 1e-9 and 1e-8 above the default `tol=1e-10` while the estimate is right; the same on every static arm of the shared walk. Not changed here (outside part (c)); a candidate fix row |
+| the survival user guide gets a paragraph inside its hazard dropdown, not a new section | smallest true change |
 
 ## Rev 2.4 (study laws of part (d))
 
