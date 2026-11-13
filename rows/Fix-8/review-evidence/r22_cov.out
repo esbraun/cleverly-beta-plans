@@ -1,0 +1,6 @@
+rvcov truths {'never': (0.26074, 0.26493), 'always': (0.19717, 0.20106)}
+rvcov always 1 R 400 with se 1.0 bind 0.1 cov proj 0.945 cov unproj 0.945 sd(after)/mean se 1.029 bias/sd -0.026 move on bound draws mean 0.0264 q90 0.0466 max 0.1019 cov proj | bound 0.925 cov unproj | bound 0.925
+rvcov always 2 R 400 with se 0.838 bind 0.1 cov proj 0.9463 cov unproj 0.9463 sd(after)/mean se 1.106 bias/sd -0.006 move on bound draws mean 0.0115 q90 0.0198 max 0.1014 cov proj | bound 1.0 cov unproj | bound 1.0
+rvcov never 1 R 400 with se 1.0 bind 0.348 cov proj 0.9575 cov unproj 0.9575 sd(after)/mean se 0.958 bias/sd -0.093 move on bound draws mean 0.1333 q90 0.2903 max 0.5562 cov proj | bound 0.9496 cov unproj | bound 0.9496
+rvcov never 2 R 400 with se 0.958 bind 0.348 cov proj 0.9661 cov unproj 0.9582 sd(after)/mean se 0.971 bias/sd -0.013 move on bound draws mean 0.1228 q90 0.2717 max 0.5592 cov proj | bound 0.938 cov unproj | bound 0.9147
+exit 0

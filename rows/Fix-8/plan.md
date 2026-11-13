@@ -6,6 +6,12 @@ unless it says otherwise. Pilot scripts are in `rows/Fix-8/pilots/`; the rev 2 r
 `rows/Fix-8/pilots/rev2-results.txt` (its last two sections hold the rev 2.1 and rev 2.2 readings). The review of
 rev 1 is `rows/Fix-8/plan-review.md`; the review of rev 2 is `rows/Fix-8/plan-review-2.md`.
 
+## Rev 2.2.1 (review of rev 2.2, folded in)
+
+- Major: `projected_t1` R is declared from the arm-pooled predictive rule on the pooled pre-read (expected 4,000 to 4,800, about 0.5 CPU-h more), not 2,400; the 5.0 pre-read trigger also covers the SE-ratio band, not only coverage. Supersedes the R in 5.8 and the 5.9 Part G row.
+- Minor: the limit says the projection "changed coverage by at most {disagreement share}" instead of "costs no coverage".
+- Minor: a reported paired cell on the gs = 2.0 law (mean move about 0.20 SE, max about 0.78 SE) measures larger moves; the limit quotes its number instead of "larger moves untested".
+
 ## Rev 2.2
 
 Part G only (2.7, 3.8, the section 4 Part G row, 5.8 and the section 6 Part G rows); nothing else

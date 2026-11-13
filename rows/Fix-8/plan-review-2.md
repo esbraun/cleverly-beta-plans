@@ -178,3 +178,79 @@ probability 0.92, and the greedy limit (0.78-1.07 SD) is far outside this noise.
 declaration: the design test computes the correct-propensity limit by a weighted quadrature fit
 or about 20 replicated large-n draws. It declares `g_bounds` explicitly on LC3, and raises R by
 the 5.0 rule if that positive's limit exceeds 0.12 SD.
+
+## Rev 2.2 review (Part G only, plans commit 760487d)
+
+**Verdict: amend then implement.** Blockers 0, majors 1, minors 2. The fixes are numbers and
+wording; the design stands.
+
+### Checks with no finding
+
+**The identity.** For each horizon k the level is theta_k = P_n Q*_k1, and the node-1 fluctuation
+solves P_n[H_1 (Y~_k - Q*_k1)] = 0. So theta_k = P_n[H_1 Y~_k] + P_n[(1 - H_1) Q*_k1], up to the
+score residual. Differencing the horizons with Y~_1 = Y_1 and Y~_2 = Y_1 + (1 - Y_1) Q*_22 gives
+D = P_n[H_1 dY] + P_n[(1 - H_1) dQ*], where dY >= 0. This needs the same H_1 at both horizons.
+That holds: the node-1 treatment and censoring mechanisms are shared, and with
+`g_bounds=(1e-8, 1)` no truncation is active. With cell-share mechanisms, the sum of H_1 over a
+cell equals the cell count, so the second term is 0 when dQ* is constant within cells. The
+derivation is sound, and the section 4 test checks it at 1e-8 with a mutation control (H_1
+replaced by the follower indicator).
+
+**What drives the binding.** The binding is not a solver artefact. The solver tolerance is pinned
+at 1e-13, and the tolerance rule refuses to declare the study if any indicator or move differs at
+1e-10. The remaining cause is the declared one: different learner classes for the two horizons'
+node-1 fits. With linear learners at both horizons, 400 draws gave a binding share of 0. The
+3.8 limit names this cause, so the witness cannot pass for an undeclared reason.
+
+**The key.** LG2 has two binary treatment nodes, censoring, a survival outcome, no held
+treatment and in-sample fits, so it lands on `G31.isotonic`'s key (which records no learners).
+The plan checked this on a pilot fit.
+
+**My probe.** I ran `r22_iso.py`, the plan's pilot with only the output path changed, on fresh
+seeds:
+
+```text
+tol mode, R 150 (seed 90000): share 0.373 at both tol 1e-13 and 1e-10; max rel diff 1.03e-7; max move 0.38 SE
+cov mode, R 400 (seed 95000): never@1 bind 0.348, proj 0.9575 = unproj 0.9575, SD/mean SE 0.958, max move 0.556 SE
+```
+
+This agrees with the pilot (0.350, max 0.65 SE). The probe outputs are in
+/tmp/claude-0/fix8-review: `r22_tol.out`, `r22_cov.out`, `iso3_rvtol.csv`, `iso3cov_rvcov.csv`.
+
+### Findings
+
+**1. Major: `projected_t1` is declared at R = 2,400 although its own pre-read gives about an even
+chance of a red.** The pre-read SE ratio is 0.968 (99% interval 0.934 to 1.006), and
+`repeated_sizing.calibration_pass` at a true ratio of 0.968 gives:
+
+```text
+R 2400: 0.533   R 3200: 0.707   R 4000: 0.824   R 4800: 0.898   (at ratio 1.0: 0.977, 0.997, 1.0, 1.0)
+```
+
+The 5.0 pre-read rule triggers only on coverage, so this cell would be declared knowing it may
+well read red. My 400 fresh draws read SD/SE 0.958, which is a ratio of about 1.04, so the true
+ratio is probably near 1. A fit costs 0.07 s.
+
+Remedy:
+
+- Apply the guide's arm-pooled predictive rule to the pooled pre-read (2,400 plus fresh draws) now,
+  and declare the R it returns. That is probably 4,000 to 4,800, still about 0.5 CPU-h. Do not
+  leave it as "may raise R".
+- Extend the 5.0 pre-read trigger to the SE-ratio band: a cell whose predicted pass probability
+  is below 0.9 at the declared R is diagnosed before declaration.
+
+**2. Minor: the limit should state the coverage cost as a bound, not as "costs no coverage".** On
+2,400 draws, 0.46% of draws disagree, so the paired coverage difference is bounded by 0.46 points
+regardless of sampling. The calibration cell mostly re-measures the unprojected interval and
+cannot detect a harmful implementation, which is the unit test's job. Remedy: write "the
+projected and unprojected intervals disagreed on {disagree} of draws, so the projection changed
+coverage by at most that ({paired difference})", and keep the coverage on moved draws as a
+reported row (pilot halves: 0.939 and 0.944 projected, against 0.932 and 0.954 unprojected).
+
+**3. Minor: add a reported larger-move cell.** At gs = 2.0 (b1 1.6, h2 0.01) the mean move is
+0.20 SE and the max 0.78 SE. Its base interval sits under the pre-read line, so the cell cannot be
+gated. But the hint that larger moves cost coverage (on 800 draws, 0.934 projected against 0.939
+unprojected; 0.917 against 0.928 on moved draws, a difference of a few draws) is exactly what the
+limitation says is untested. Remedy: add a reported paired cell on the gs = 2.0 law at the same R
+(one fit per draw), reading projected minus unprojected coverage on all draws and on moved draws,
+with an exact paired interval. The limitation then quotes it instead of "untested".
