@@ -1,6 +1,6 @@
 # Fix-2 plan: a per-coordinate Student t reference for the simultaneous band
 
-Rev 3.1, 2026-11-12. Code read at cleverly-tmle `1702164b` (main, the merge of #630). Every
+Rev 3.2, 2026-11-13 (rev 3.1 2026-11-12). Code read at cleverly-tmle `1702164b` (main, the merge of #630). Every
 `file:line` below is at that commit; rev 2 read `11367449`, and the anchors that moved are
 re-read. The diagnosis this plan rests on is
 `rows/Fix-2/diagnosis.md` (same directory; scripts in `diag/`). Sources are only those read
@@ -8,6 +8,32 @@ first-hand in `rows/Fix-2/sources.md` (plans #568), `rows/Fix-3/sources.md` and
 `band-finite-sample-sources.md`; anything else is marked **unread**. Fix-3's plan is read at rev 2, plans
 branch `claude/project-thread-ehxpx0`, commit `f2f73f1`, `rows/Fix-3/plan.md`. **[derivation]** marks this plan's own reasoning, **[guess]** a guess, **[estimate]** a
 number not yet measured.
+
+## Rev 3.2 (implementation and design review, 2026-11-13)
+
+Implemented on cleverly-tmle branch `claude/project-thread-obrtl5` (b80a8749 to 2ae81881). The
+implementation's deviations are listed in `implementation-notes.md`, and the design review
+accepted each one. The review changed the declaration in three ways before the pilot:
+
+- **The held-out cell is its own study.** Under the gated policy, a red `strata_n1000__t_band`
+  would have stopped the declared run and failed the red-cell ledger: `REPORTING_ROWS` changes
+  only the text. The cell, its two controls and the floor-2 and floor-10 arms move to
+  `band-t-reference-held-out` (policy `reporting`, its own seeds and its own pilot stream
+  `band-t-reference-held-out/pilot`, run at `band-t-reference`'s R). The main study keeps the
+  eleven licensing cells, and its seeds and sizing family are unchanged. If the companion reads
+  red, it gets a Fix-2 owner entry when it is published.
+- **A deterministic widening witness.** At the planning gains the declared magnitude formula
+  gives `m*` < 0 on all three red cells (-0.0052, -0.0015, -0.0050), so they fall to the 1e-4
+  witness, and no second-group cell carries a witness. R = 5,200 is therefore driven by the power
+  of the witness, not by magnitude clauses (this corrects 5.3). The row module now asserts
+  `max_j(c_j/c - 1) > 0` from the package's own `c_j` on every replicate with a finite Kish
+  count, and checks the package's `c_j` against its own copy at a relative tolerance of 1e-12.
+  The clause formulas are unchanged.
+- **R is committed by hand.** After the pilot, `DECLARED_REPLICATES` gets
+  `declared_replicates(read_pilot())`, and the design test recomputes it.
+
+Eric chose D1 (a), option first, at 23:30Z on 2026-11-12, and D2 (b), keep the owner until the
+default flips, at 23:20Z.
 
 ## Rev 3.1
 
