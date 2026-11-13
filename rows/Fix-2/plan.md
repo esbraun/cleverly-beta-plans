@@ -1,6 +1,6 @@
 # Fix-2 plan: a per-coordinate Student t reference for the simultaneous band
 
-Rev 3.2, 2026-11-13 (rev 3.1 2026-11-12). Code read at cleverly-tmle `1702164b` (main, the merge of #630). Every
+Rev 3.3, 2026-11-13 (rev 3.1 2026-11-12). Code read at cleverly-tmle `1702164b` (main, the merge of #630). Every
 `file:line` below is at that commit; rev 2 read `11367449`, and the anchors that moved are
 re-read. The diagnosis this plan rests on is
 `rows/Fix-2/diagnosis.md` (same directory; scripts in `diag/`). Sources are only those read
@@ -8,6 +8,40 @@ first-hand in `rows/Fix-2/sources.md` (plans #568), `rows/Fix-3/sources.md` and
 `band-finite-sample-sources.md`; anything else is marked **unread**. Fix-3's plan is read at rev 2, plans
 branch `claude/project-thread-ehxpx0`, commit `f2f73f1`, `rows/Fix-3/plan.md`. **[derivation]** marks this plan's own reasoning, **[guess]** a guess, **[estimate]** a
 number not yet measured.
+
+## Rev 3.3 (gate coverage only, 2026-11-13)
+
+Eric chose "gate coverage only" at 03:28Z on 2026-11-13, after the pilot (b5feea18). Implemented in a11bcf62. The card said R 5,200; the coverage-only rule gives 5,600 (5,200 reaches 0.94998), and the thread said so before the choice.
+
+Why. On the committed pilot (b5feea18) the rev 3.1 sizing with the paired-gain clauses sizes no
+R up to 8,000 (family pass 0.920). The red-cell gains are small against their spread:
+`categorical_ltmle` reads gain 0.005 with SD 0.0706, so its witness clause alone passes about
+0.91. Coverage is what licenses a row, and a gain clause that cannot be sized blocks the study
+without testing the rule.
+
+What changes.
+
+- The paired gain of each normal-reference control (red magnitude/witness, second-group and
+  held-out witness) is a reported reading. The summary carries its 99% interval and the row
+  passes. `band_t_reference_properties.reference_readings` sets the interval beside the
+  declared value. The declared values are still the rev 3.1 formulas on the pilot, committed as
+  `REFERENCE_THRESHOLDS` in both study modules and recomputed by the design test. At R = 5,600
+  every red `m*` is below the witness floor, so the three red cells declare the witness value
+  1e-4. No second-group cell and not the held-out cell carries the witness.
+- `PROPERTY_RULES` in both studies is `simultaneous_rule()` with no `S7r` clause.
+- Still gated: the joint CP rule on each `t` band (inside (0.92, 0.98)), the pointwise joint
+  control (upper limit below 0.95), and the deterministic checks inside `t_band_rows` (package
+  `c_j` and df against the rule, the expansion bound, the widening witness).
+- Sizing (5.3) is coverage only: the larger of the arm-pooled rule over the eleven licensing
+  cells (2,400, pass 0.950) and over the three red cells (5,600, pass 0.957; 0.94998 at
+  5,200). `DECLARED_REPLICATES = 5_600`. The held-out cell's unpooled pass at 5,600 is 0.990.
+- Red-cell reading (5.5): a cell whose joint rule and pointwise control pass licenses the
+  triple on its rows. A gain reading below its declared value is reported and diagnosed, and
+  licenses or blocks nothing.
+
+What this gives up. The study no longer shows, as a gate, that the `t` reference does work
+over the normal band on the red cells; that evidence is the reported gain interval and the
+deterministic widening witness. Coverage inside (0.92, 0.98) is the licensing claim.
 
 ## Rev 3.2 (implementation and design review, 2026-11-13)
 
