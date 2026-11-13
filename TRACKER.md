@@ -51,9 +51,9 @@ order rows within a tier only.
 
 | rank | tier | item | note |
 | ---: | ---: | --- | --- |
-| 5 | 2 | X91 survival targets across the estimators | in flight (row 40) |
+| 5 | 2 | X91 survival targets across the estimators | parts A to G merged; only the R `lmtp` comparator runs are pending (row 40) |
 | 6 | 2 | X70 hazard targeting beyond a held baseline treatment | next feature row; published support |
-| 7 | 2 | X6 continuous-time survival and competing risks | after X91 part G: the early-time SE finding, one-cause and >2-cause studies, result methods (curve, ratio, RMST), bootstrap, time-varying treatment, `concrete` comparator |
+| 7 | 2 | X6 continuous-time survival and competing risks | row 58, what X91 part G (merged #636) left open: the early-time SE finding, one-cause and >2-cause studies, result methods (curve, ratio, RMST), bootstrap, time-varying treatment, `concrete` comparator |
 | 8 | 3 | X54 few-cluster intervals | parts (d), (f), (g) delivered by Fix-4 (#632) |
 | 9 | 3 | X77 censored price policies | |
 | 10 | 3 | X35 efficient known-score ATT and ATC | |
@@ -75,14 +75,13 @@ older references still resolve.
 | work | thread | state |
 | --- | --- | --- |
 | band-finite-sample: six-regimen band (PR 1 merged #617) and the library default band flip (PR 2) | "Fix six-regimen simultaneous band coverage" | wave 2 reruns on cloud runners and the local queue; then decide and install the wave, then PR 2 |
-| X91 part G: continuous-time survival TMLE | "Plan survival estimands row" | declared run passed every gate (cleverly-tmle 9cb653ba); registration and docs in progress |
 
 ## Open rows
 
 | order | row | status | owner | next step |
 | ---: | --- | --- | --- | --- |
-| 40 | X91 survival targets on as many shipped estimators as possible | parts A (#580), B (#597), C (#586), D (#585, stall fix #626) and F (#618) merged; E refused (no EIF in any source); AdaptiveIPTW survival and SNFTM dropped (Eric 2026-11-07). Plan rev 2.3: `X91-plan.md` | cloud thread "Plan survival estimands row" | part G study pilot |
-| 43 | X94 PyTorch learners in the optional extra `cleverly[torch]`: MLP for any nuisance, a discrete-time cause-specific hazard network, the Deep LTMLE joint learner | reserved; Shirakawa et al. read (`X91-sources.md` 8.1) | none | plan, alongside X91 part G |
+| 40 | X91 survival targets on as many shipped estimators as possible | parts A (#580), B (#597), C (#586), D (#585, stall fix #626), F (#618) and G (#636, plans #586) merged; E refused (no EIF in any source); AdaptiveIPTW survival and SNFTM dropped (Eric 2026-11-07). Plan rev 2.3: `X91-plan.md` | local queue | the R `lmtp` comparator runs of the part A eliminated-competing-events study; then `close-row X91` |
+| 43 | X94 PyTorch learners in the optional extra `cleverly[torch]`: MLP for any nuisance, a discrete-time cause-specific hazard network, the Deep LTMLE joint learner | reserved; Shirakawa et al. read (`X91-sources.md` 8.1) | none | plan |
 | 47 | Fix-3 Wald intervals in small strata and sparse arms | plan rev 4 final (`rows/Fix-3/plan.md`; reviews `plan-review.md`, `-2`, `-3`, implement and run confirmed). Range-logit Wald for bounded binary means and differences, t at max(nu, 5) for unclustered continuous-outcome targets, two withheld statuses; study `small-sample-wald` with three held-out laws. PR 1 (functions, study modules, declaration, run), PR 2 (default flip, audit, regeneration). Decision E1 (library-wide logit default) with Eric | cloud thread "Fix small-strata Wald intervals" | PR 1 implementation |
 | 49 | Fix-5 heavy inverse weights (`X40-sdr-heavy-ratios`, `mtp-pricing-calibration`) | implemented and reviewed on cleverly-tmle `claude/project-thread-rjlmr8`; study `mtp-policy-variance` declared at a1c62db0 after design review; A/B replay of the default path equal on 131 of 132 studies (the other nondeterministic on main, routed) | cloud thread "Fix heavy inverse-weight intervals" | queue item 58, then register and PR |
 | 50 | Fix-6 DR-TMLE one-correct bias on the pooled construction | plan rev 2.6 (`rows/Fix-6/plan.md`): pooled cells stay standing records; three gated records of the foldwise default declared and design-reviewed (`design-review.md`, fixes in cleverly-tmle `9ace1a3c`); support rows D12/D13 follow the runs | cloud thread "Fix DR-TMLE single-nuisance bias" | two cloud runners: `runner-brief-A.md` (multi-arm + n1500, about 8.5 CPU-hours) and `runner-brief-B.md` (stratified + ladder, about 63 CPU-hours) |
@@ -99,7 +98,6 @@ A finished item leaves this table in the PR that registers its result.
 | # | row / study | branch @ commit | command | budget | reading | status |
 | ---: | --- | --- | --- | --- | --- | --- |
 | 54 | band-finite-sample wave 2 / share L | `band-wave2/run-commit` (91a56e7b) | `band-finite-sample-wave2-runner-brief.md` on plans branch `claude/project-thread-obrtl5` | in the brief | `band-finite-sample-wave2-declaration.md` | running on the local thread |
-| 55 | X91 G / continuous-survival pilot (`--jobs 8`, about 7.5 h) | X91 thread branch | in the X91 thread's brief | 7.5 h × 8 cores | `X91-G-design.md` | queued after row 54 |
 | 58 | Fix-5 / `mtp-policy-variance` (PRIORITY: fix study) | `claude/project-thread-rjlmr8` @ `a1c62db0` | `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 .venv/bin/python tests/canonical/mtp_policy_variance/regenerate.py --output "$HOME/study-runs/mtp-policy-variance-<UTC stamp>" --jobs 16`, after the smoke of `rows/Fix-5/runner-brief.md` | 57 CPU-h measured, 72 with margin; about 4.5 h wall at 16 jobs; stop at 9 h | module docstring of `tests/studies/canonical_mtp_policy_variance.py` (red-cell reading) | `queued`; runs before row 55 (fix studies first) |
 
 ## IDs
@@ -114,6 +112,7 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-07 04:30: X91 claimed by cloud 9h4v0k; plan rev 2.1 merged via plans PR (two Opus medium reviews, all findings adopted). Sources `X91-sources.md` (#493).
 - 2026-11-07 05:0x: ID reservation (cloud 9h4v0k): X94 (PyTorch learners, optional extra `cleverly[torch]`). X91 plan rev 2.2 adds part G (continuous-time survival and competing-risks TMLE).
 - 2026-11-11 12:36: X91 part F merged as cleverly-tmle #618 (main f22208d8).
+- 2026-11-13 18:04: X91 part G merged as cleverly-tmle #636 (d4da13c0; main CI green at d25c4631). Row 40 stays open for the R `lmtp` comparator runs of part A.
 - 2026-11-11: plans repo reorganized (thread "Reorganize plans repo and roadmap"): `README.md` and `guide/` replace HANDOFF, AGENT-BRIEF, STEP-PROMPTS and PRIORITIES; finished rows moved to `archive/`.
 - 2026-11-12 16:0x: X91 part D stall fix merged as cleverly-tmle #626 (main 621294cf): iterative TMLE and full-Jacobian fallbacks, `cell_separated`; declared `separable-effects` rerun at 31f57eb (99.28% of cross-fitted fits converge); three near-tol `newton_stalled` fits investigated and recorded (Eric). Plans `X91-D-stall-*.md` (#543, #545, #552, #553).
 - 2026-11-12 17:2x: X98 reserved (cloud guuuq5): roadmap item "Score assessment compositions" in cleverly-tmle #628, the roadmap id the X97 score-assessment refusals name (main CI fix after #627). Roadmap only, no row.
