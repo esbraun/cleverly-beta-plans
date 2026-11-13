@@ -1,0 +1,54 @@
+alpha 0.05 floor (0.92, 0.98)
+cells in property-replicates: ['drop_w1__targeted', 'drop_w1__untargeted', 'missing_quadratic__declared', 'missing_quadratic__rule_margin', 'missing_quadratic__shrunken_coverage_control', 'three_arms__declared', 'three_arms__noise_control', 'three_arms__rule_margin', 'three_arms__shrunken_se_control']
+rows 1200 replicates unique 1200 range 0 1199 role <ArrowStringArray>
+['positive']
+Length: 1, dtype: str
+audit rows 1200 scale <ArrowStringArray>
+['range_logit']
+Length: 1, dtype: str trigger <ArrowStringArray>
+['']
+Length: 1, dtype: str
+estimate range 0.6725101962005727 0.7746446587923396 truth range 0.7143214468021812 0.7318818091600474
+committed covered == identity-normal by hand: True
+audit covered_shipped == logit by hand: True
+identity: covered 1128/1200 = 0.9400  99% CP (0.9201098363897594, 0.9562984416428186)
+logit: covered 1125/1200 = 0.9375  99% CP (0.9172828564710962, 0.9541477980122194)
+flips: logit gains 4 logit loses 7
+ replicate  estimate   truth  std_error   err/se  id  logit   lg_lo   lg_hi
+       253   0.69603 0.72570    0.01553 -1.90976   1      0 0.66476 0.72559
+       286   0.69621 0.72664    0.01556 -1.95542   1      0 0.66487 0.72582
+       325   0.75364 0.72444    0.01468  1.98931   0      1 0.72376 0.78127
+       334   0.75206 0.72204    0.01510  1.98822   0      1 0.72130 0.78046
+       564   0.69792 0.72862    0.01595 -1.92420   1      0 0.66576 0.72824
+       726   0.69488 0.72499    0.01566 -1.92281   1      0 0.66336 0.72468
+       755   0.75659 0.72703    0.01492  1.98141   0      1 0.72618 0.78463
+       786   0.69532 0.72608    0.01578 -1.95030   1      0 0.66355 0.72533
+       878   0.69468 0.72501    0.01559 -1.94575   1      0 0.66330 0.72435
+      1052   0.69692 0.72785    0.01586 -1.95021   1      0 0.66497 0.72707
+      1095   0.75893 0.72851    0.01497  2.03185   0      1 0.72839 0.78704
+identity misses: truth below interval 36 above 36
+logit misses:    truth below interval 32 above 43
+error/SE: mean -0.03608503715905923 sd 1.0082592537615298
+bias -0.0007466583593883683 bias/sd(err) -0.048373019685981206 sd(err) 0.01543543000282768 mean se 0.015372968949465502 se ratio (mean se / sd err) 0.9959533972587264
+logit interval midpoint shift (mean, in SE units): -0.06712595453767037
+logit lower-end distance / identity (mean): 1.033516381908493 upper: 0.965019251280429
+inputs: truth 0.7267 bias -0.000747 sd(err) 0.015435 mean SE 0.015373
+bias=observed  identity 0.94879 logit 0.94896 diff +0.00016
+bias=0         identity 0.94907 logit 0.94999 diff +0.00092
+bias=-2*obs    identity 0.94798 logit 0.94739 diff -0.00059
+per-row SE/truth: identity 0.94854 logit 0.94871 diff +0.00016
+P(logit only) 0.00406 -> 4.87 fits;  P(identity only) 0.00389 -> 4.67 fits
+P(net loss >= 3) under the model: 0.188325  P(net loss >= 1): 0.41074
+pass prob at true coverage 0.9515: 0.9695
+pass prob at true coverage 0.95: 0.9479
+pass prob at true coverage 0.945: 0.7965
+pass prob at true coverage 0.94: 0.5313
+pass prob at true coverage 0.9375: 0.3889
+smallest passing count 1128 0.94
+SE ratio 0.9959533972587264 99% bootstrap [0.94558594 1.05051542]
+oracle-SE coverage 0.9366666666666666 (0.9163423376513486, 0.9534290780760071)
+empirical-SD coverage 0.9391666666666667 (0.919166588838912, 0.9555824973045944)
+: identity 0.9467 logit 0.9475 gains 6 losses 5
+drop_w1__targeted: identity 0.9317 logit 0.9342 gains 3 losses 0
+missing_quadratic__declared: identity 0.9400 logit 0.9375 gains 4 losses 7
+three_arms__declared: identity 0.9425 logit 0.9419 gains 14 losses 16
