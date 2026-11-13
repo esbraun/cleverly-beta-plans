@@ -1,4 +1,0 @@
-group,n,estimand,replicates,standardized_bias,se_ratio,coverage,seconds_per_fit,seconds_per_fit_max,source
-b_outcome_correct,1500,ate,800,0.0022,0.9455,0.9325,1.996513431754995,12.190149234999808,"Fix-6 sizing pilot, b_outcome_correct"
-b_outcome_correct,1500,ey0,800,-0.0083,0.9456,0.9413,1.996513431754995,12.190149234999808,"Fix-6 sizing pilot, b_outcome_correct"
-b_outcome_correct,1500,ey1,800,-0.0052,0.9657,0.9325,1.996513431754995,12.190149234999808,"Fix-6 sizing pilot, b_outcome_correct"
