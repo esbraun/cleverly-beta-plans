@@ -96,7 +96,7 @@ its run, passes, or ... `RM18-one-sided-bias` closes with a correction that also
 stratified fit") is replaced, before any run (review finding 5), by this text, written verbatim
 into unit S's declaration and, after the run, into the roadmap: "The four cells fit
 `reduced_crossfit=\"pooled\"` and keep their verdicts. The owner closes as a finite-sample limit of the default when, in
-`stratified-drtmle-foldwise-ladder`, the 99% slope interval of log |bias| on log n has its upper
+`stratified-drtmle-foldwise`, the 99% slope interval of log |bias| on log n has its upper
 end below -1/2 for the marginal ATE and for `v1` (each read whatever its realised half-width; a
 half-width above 0.25 for either reads `not resolved`, and the owner does not close), the
 `both_wrong` control fails to contract,
@@ -403,3 +403,142 @@ intervals, unit S is the study it re-reads.
   0.0018) need work here?** Recommendation: no. It belongs to the pooled option, RM19's
   localization design read `no increment at the declared resolution` on the binary law, and D1
   keeps the reading published. It stays in the X8 standing record.
+
+## Rev 2.2: structure rulings after phase 1 (2026-11-12)
+
+Phase 1 (cleverly-tmle `bc902079`) found that every record needs a primary phase and that a gated
+record with no property cells sits off the validation grid (`GATED_OFF_GRID`, which may only
+shrink). The rulings, which supersede §5's record list where they differ:
+
+- **Three records, all gated.**
+  1. `drtmle-foldwise-n1500`: primary = binary paper law at n = 1,500, `outcome_correct` and
+     `treatment_correct`, foldwise, on the record's own fresh seeds (gated truth, coverage and
+     SE-ratio rows); property cells = the two paired cells on the RM18 draws (gated bias, with the
+     paired displacement published). Fresh draws and the red cells' own draws both measure the
+     default, so selection on the red cells' draws cannot carry the closure. The RM18 acceptance
+     clause reads "when the primary rows and both paired cells of `drtmle-foldwise-n1500` pass".
+  2. `multi-arm-drtmle-foldwise`: primary as unit M; property cell
+     `double_robustness/outcome_correct`, foldwise, paired on the draws of
+     `canonical-multi-arm-drtmle`'s `double_robustness/outcome_correct` cell. With the X83
+     `treatment_correct` cell, both one-correct branches of the multi-arm default are measured,
+     and `D12`'s "no foldwise multi-arm `outcome_correct` cell" limit is dropped.
+  3. `stratified-drtmle-foldwise`: primary as unit S primary; the ladder becomes its contraction
+     property cells (the `stratified-drtmle-foldwise-ladder` record is folded in). Rung rows are
+     judged on coverage and SE ratio only, as `canonical-drtmle`'s ladder rungs are
+     (`drtmle_properties.py:46-50`); each rung's bias is published, not gated. The rate rows of the
+     marginal ATE and `v1` are gated by the §2.4 rule, and the `both_wrong` control by its
+     failure to contract. So `D13` rests on a gated record that includes the one-correct ladder,
+     and its `treatment_correct` limit line states the measured level bias.
+- **The `ey[1][V=2]` primary row.** Its pooled coverage puts the stratified primary out of reach of
+  any budget (the sizing rule leaves it unsized at 8,000). Buying replications cannot make a row
+  pass whose truth fails the gate, so the budget is sized over the other rows, and `ey[1][V=2]` is
+  declared before the run as an expected finite-sample row: if it is red and meets the
+  finite-sample rule (SE-ratio interval containing 1, coverage consistent with the pooled reading,
+  no defect), it goes to `X8-drtmle-small-stratum` (Fix-3's owner) and `D13` names it as a limit;
+  otherwise it is a defect suspect.
+
+## Rev 2.3: sizing rulings after the pilot (2026-11-12)
+
+The 200-replication pilot (`pilot/`) left every unit unsized at the 8,000 ceiling under the
+arm-pooled predictive rule (pass at 8,000: n1500 primary 0.45, n1500 cells 0.82, multi-arm primary
+0.35, multi-arm cell 0.80, stratified primary 0.24, ladder 0.77). The causes are pilot
+uncertainty (about 0.07 SD on bias, 0.015 on coverage, 0.045 on the SE ratio), rows drawn as
+independent although one fit estimates them, and a design choice in rev 2.2. No margin moves.
+
+- **R-a. The n1500 primary is the `both_correct` regime.** Rev 2.2 made the primary a second,
+  fresh-draw copy of the `outcome_correct` and `treatment_correct` measurement, which doubled the
+  one claim's exposure to a row that sits near the margin by design (`treatment_correct` 0.156 SD
+  at n = 1,500, between X83's 0.156 at 1,000 and 0.072 at 3,000). The claim RM18 needs is the two
+  paired cells on the red cells' own draws. The primary is now `both_correct` at n = 1,500 on fresh
+  seeds (gated truth, coverage and SE-ratio rows), and the RM18 acceptance clause reads "when both
+  paired cells of `drtmle-foldwise-n1500` pass, with the record's primary rows passing".
+- **R-b. Planning values.** Each pilot group is extended to 1,000 replications (ladder rungs to
+  600) on replicate indices that continue the pilot streams, disjoint from every declared stream.
+  The rule draws the rows of one fit jointly, with the pilot's per-replication correlations of
+  error, coverage indicator and SE (as X83's rule did for bias), and one planning draw serves
+  every unit that reads the same configuration.
+- **R-c. The ladder's slope gate reads the marginal ATE only.** Rev 2's acceptance named the
+  marginal and `v1`. At the pilot's values `v1`'s slope cannot reach a half-width of 0.25 at any
+  budget up to 8,000, because a second-order bias that halves in SD units per fourfold n has a
+  log whose relative error grows (the multi-arm ladder needed 73,000 replications for the same
+  reason, `multi_arm_drtmle_properties.py:73-80`). The marginal is the `P(V = v)`-weighted sum of
+  the stratum biases, so when the stratum biases share a sign, a second-order marginal bias bounds
+  each stratum's bias by `B_marg / p_v` at the same rate, which is what a stratum slope would
+  show. The sign is checked, not assumed: at each outer rung, no stratum's 99% bias interval may
+  lie wholly on the other side of zero from the marginal's (a gated clause). Every stratum slope
+  is still published at the width it reaches, and every rung's stratum rows are read on coverage
+  and the SE ratio. The X8 acceptance text of D4 is replaced, before any run, by: "The four cells
+  fit `reduced_crossfit=\"pooled\"` and keep their verdicts. The owner closes as a finite-sample
+  limit of the default when, in `stratified-drtmle-foldwise`, the 99% slope interval of log |bias|
+  on log n for the marginal ATE has its upper end below -1/2 and a half-width at most 0.25 (a wider
+  interval reads `not resolved`, and the owner does not close), no stratum's bias interval at
+  either outer rung lies wholly on the other side of zero from the marginal's, the `both_wrong`
+  control fails to contract, and no rung's SE-ratio or coverage row is a defect suspect under the
+  finite-sample rule. Otherwise the red is a defect suspect and is diagnosed, and this owner does
+  not close."
+- **R-d. Rows whose planning value sits at or past a gate.** After R-b, a row whose planning
+  interval puts it at or beyond its gate is not sized against; it is declared before the run as an
+  expected finite-sample row with the `ey[1][V=2]` reading (finite-sample rule, else defect
+  suspect) and named in the support row's limits if red. Budgets are never raised past the point
+  where only such rows bind, and margins are never widened.
+
+## Rev 2.4: the review's ruling on rev 2.3 (2026-11-12)
+
+The review (`plan-review.md`, third pass) accepted R-a and R-b, and rejected R-c and an unbounded
+R-d. Applied:
+
+- **R-c withdrawn.** `v1` was dropped after the pilot showed it as the one stratum with an
+  unfavourable slope (about -0.75 raw, against -1.2 for the marginal), and the "unsizable" claim
+  was wrong: under second-order planning `v1` reaches a half-width of 0.25 at about 5,200
+  replications per outer rung, under the 8,000 ceiling (the multi-arm 73,000 was for biases of
+  0.02 to 0.06 SD, not comparable). The ladder gates the marginal and `v1` slopes as rev 2.1
+  declared, the X8 acceptance text of D4 (rev 2.1) stands unchanged, and the sign clause is not
+  added. The outer rungs are sized for both rows by the rule; planning cost about 45 CPU-hours for
+  them at the pilot's 14 to 16 s per fit.
+- **R-d bounded.** It applies only to coverage and SE-ratio rows, never to a bias row, and never to
+  a row an acceptance text reads (the two paired n1500 cells, the marginal and `v1` slopes, the
+  `both_wrong` control). Each such row is named in the declaration with its predictive pass at the
+  8,000 ceiling, and is set aside only when that pass is below 0.80, a threshold the design test
+  records.
+- **Diagnosis item.** The stratified `both_correct` primary's marginal ATE read 0.19 SD in the
+  200-draw pilot. In a both-correct fit the remainder is a product term, so if the 1,000-draw
+  extension still reads it above about 0.12 SD, it is diagnosed before the declaration.
+- The paired `treatment_correct` n1500 cell is sized by the rule (at 0.156 SD, R = 800 passes only
+  about half the time).
+
+## Rev 2.5: the ladder's planning values (2026-11-12)
+
+On the merged pilot (1,000 draws per group, 600 per ladder rung) every unit sizes except the
+ladder's outer rungs, which reach 0.894 at 8,000 when the slope rows are planned from the
+n = 8,000 rung alone. The rule exists to give a high pass probability when nothing is wrong, and
+for the ladder "nothing is wrong" is a second-order bias, under which the standardized bias halves
+from n = 2,000 to 8,000. So the n = 8,000 planning value of each slope row is the
+inverse-variance pool of the 8,000 rung's value and half the 2,000 rung's value (marginal 0.246,
+`v1` 0.145; correlation from the pilot rows). That is the hypothesis the acceptance tests, not a
+margin change, and the gate is unchanged. The outer rungs then size at 6,000 (predictive 0.962),
+about 57 CPU-hours. The 200-draw pilot rows that the extension overwrote are kept in
+`pilot/first200/` (gitignored `.gz`, local to the thread's container).
+
+## Rev 2.6: design-review rulings (2026-11-13)
+
+`design-review.md`: queue after fixes (1 blocker, 2 should-fix, 5 nits).
+
+- **B1. Ladder rung rows gate the SE ratio only; coverage is published.** A Wald interval around an
+  estimate with standardized bias `b` covers about `Phi(1.96 - b) - Phi(-1.96 - b)` (0.92 at
+  `b = 0.5`), so a rung's under-coverage is the bias the slope gate already reads, and gating it
+  again made the X8 acceptance fail about 89% of the time under the very second-order hypothesis it
+  tests. First-order terms show as SE miscalibration (§2.2), which the SE-ratio rows still gate.
+  Each rung's coverage is published beside the coverage its measured bias and SE ratio imply. The
+  X8 acceptance's clause "no rung's SE-ratio or coverage row is a defect suspect under the
+  finite-sample rule" becomes "no rung's SE-ratio row is red (each rung's coverage is published
+  beside the coverage its measured bias and SE ratio imply)", declared before any run.
+- **S1. `ey[1][V=2]`.** The declaration states its predictive pass at the ceiling (0.73) and the
+  realistic reading: the foldwise pilot's SE ratio is 0.905 (99% interval 0.854 to 0.956), so a red
+  row cannot meet the finite-sample rule. A red `ey[1][V=2]` is therefore a defect suspect whose
+  fix is Fix-3's small-sample correction for strata of about 400 rows; it is held by
+  `X8-drtmle-small-stratum` (Fix-3's owner) until Fix-3 re-reads it, and `D13` names it as a limit.
+- **S2. Owners named before the run.** A red calibration row of the three records other than
+  `ey[1][V=2]` that meets the finite-sample rule goes to a new owner `Fix6-finite-sample`; any
+  other red row, including a red rung SE-ratio row, is a defect suspect and is diagnosed.
+- **Nit 1.** Unit B's pooled-minus-foldwise displacement on the paired draws is computed and
+  published (not gated). The other nits change nothing.

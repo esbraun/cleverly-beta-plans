@@ -1,0 +1,5 @@
+group,n,estimand,replicates,standardized_bias,se_ratio,coverage,seconds_per_fit,seconds_per_fit_max,source
+ladder_tc_2000,2000,ate,400,0.5206,1.0173,0.92,10.838788975897433,32.4670932500012,"Fix-6 sizing pilot, ladder_tc_2000"
+ladder_tc_2000,2000,ate[V=0],400,0.3349,0.965,0.93,10.838788975897433,32.4670932500012,"Fix-6 sizing pilot, ladder_tc_2000"
+ladder_tc_2000,2000,ate[V=1],400,0.3207,1.0326,0.955,10.838788975897433,32.4670932500012,"Fix-6 sizing pilot, ladder_tc_2000"
+ladder_tc_2000,2000,ate[V=2],400,0.231,1.0088,0.9325,10.838788975897433,32.4670932500012,"Fix-6 sizing pilot, ladder_tc_2000"
