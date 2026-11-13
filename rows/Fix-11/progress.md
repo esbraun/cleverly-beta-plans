@@ -79,3 +79,32 @@ One dated entry per step, newest last.
   seeding and #605's `cc_ls` default, records the decision, and that a replay at main reproduces
   its rows only approximately (Fix-5 A/B: median 2e-5, max 0.007 in the estimate). Plan sections
   5, 7.2-7.3 and Q1 are superseded by this; the A/B replay gate still applies to the other studies.
+- 2026-11-13: implementation review remediated (cleverly-tmle f174a4d0).
+  - B1: README replay note now states both measurements for what they are: the Fix-5 spread
+    between two unseeded replays at 1702164 (median 2e-5, max 0.007), and the coordinator's
+    2-replicate replay at 0ffb28e vs the committed rows (max 0.0030); the full-size gap was not
+    measured.
+  - M1: the audit visits `seed_unset(member, ensemble random_state)` for each library member and
+    no longer passes an inherited seed through lists and dicts; the GridSearchCV grid case under
+    `SuperLearner(random_state=7)` is refused (test added).
+  - M2: `ep_fold_curve` seeds the declared learner with the fold seed (test: the recorded seeds
+    equal the split's inner seeds). The study helper `tests/studies/_learned_rule_law.py`
+    `outer_ep_curve` seeds `rule.learner` with the estimator's `random_state`. Result-neutral for
+    every registered study: grep finds one EP rule declaration in `tests/studies/`
+    (`_learned_rule_ep_law.py:76`), with no learner, so `seed_unset(None, ...)` is a no-op;
+    `outer_ep_curve` is only reached for EP rules. `datasets/treatment_rules.py:300`
+    (`learned_rule_truth`) recorded as a named exception in the audit and the invariant.
+  - m1: `seed_unset` wraps `set_params` errors in the named `MethodConfigurationError` (test with
+    a Pipeline step lacking `set_params`).
+  - m2 decision: a `Generator`-valued `SuperLearner.random_state` draws one integer from the
+    Generator after the fold draw and seeds the candidates with it. Reason: scikit-learn refuses a
+    Generator, so passing it silently dropped stochastic candidates; leaving them unseeded would
+    break the seeding rule; refusing would break a configuration that fitted at 0ffb28e and whose
+    folds already consume the Generator. Drawing after the folds keeps the fold draw identical,
+    and the fit is a function of the Generator's state. The audit still refuses such an ensemble
+    (its own seed is non-integer). Test added.
+  - m3: LTMLE, SDR, IPSI, SequentialGComputation, SequentialIPW `random_state` docstrings say
+    every learner `random_state` that is `None`, including a Super Learner's candidates, inherits it.
+  - m4: replay table rows say "at one draw", and the paragraph notes each draw passes its own seed
+    under `repeats` above 1. m5: the marginal docstring and the invariant say "0 when the draw has
+    none" (kept the code: the default candidates already take 0 there).
