@@ -9,3 +9,6 @@ One dated entry per step, newest last.
 - 2026-11-12: coordinator added the default multi-arm and stratified support rows to the row (D6).
   Plan review: implement after fixes; rev 2 and 2.1 remediate both passes (`plan-review.md`).
   Implementation next.
+- 2026-11-12/13: phase 1 implemented (cleverly-tmle `787f2506`, declaration; `5ccba0ba`). Pilot
+  200 then 1,000 draws (`pilot/`); plan rev 2.2 to 2.6 rulings (three gated records, sizing,
+  design review). Design review: queue after fixes; fixes in progress.
