@@ -775,7 +775,7 @@ fixes them. Nothing is copied from a sibling. CPU budgets are rough (to be timed
 | `hazard-multinode` (a) | the base law of 4.3 at three nodes, and a five-node variant for the enumerated policy | always vs never, the rule, the policy and "stay", at each horizon; an MSM cell over the static paths with a cumulative-dose term and a modifier | calibration 4,000 at n = 2,000; DR 1,200; ladder 800 | about 30 core-hours |
 | `hazard-time-varying` (b) | the `three_arm` scenario's binary Markov $L_k$ (`survival_point.py:14-16`), held $A$; and a two-node treatment variant | rev 3 | rev 3 | rev 3 |
 
-Controls and the failure each targets: the shrunken-SE control (SE × 0.8) must fail calibration; the
+Controls and the failure each targets: the shrunken-SE control (SE × 0.70 in `hazard-msm`) must fail calibration; the
 noise control must fail; in the DR family the both-wrong configuration must show bias above the
 declared margin (its power is computed); in targeting necessity the plug-in of a wrong hazard must
 miss by the computed plug-in bias above.
