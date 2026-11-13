@@ -24,3 +24,4 @@ One dated entry per step, newest last.
   check of moved studies could not see this one. The study's `CONFIGURATION` still says "NNLS
   for the outcome". The committed artifacts therefore describe neither main's code nor any
   reproducible run.
+- 2026-11-13: plan rev 1 reviewed (`plan-review.md`: amend then implement; 0 blockers, 3 majors, 5 minors, 2 nits). Plan rev 2 adopts all: longitudinal replay audit follows the new seeding rule, A-TMLE working basis seeded, direct-fit audit table and search rule, paired sizing check with a declared rule (`s6_pooled` binds), A/A at two job counts, green-cell case. Decision card to Eric on the regeneration route (recommended: code first, regeneration after).
