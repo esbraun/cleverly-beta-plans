@@ -89,6 +89,7 @@ older references still resolve.
 | 51 | Fix-7 study-design faults | waiting on each study's next regeneration; no standalone run | none | fold into the next regeneration of each study |
 | 54 | X70 Hazard targeting beyond a held baseline treatment | claimed; reading of Stitelman, De Gruttola and van der Laan (2012) and Rytgaard, Gerds and van der Laan (2022) sent to the local research thread for parts (a) and (b) | cloud thread "Add hazard targeting beyond held baseline" | plan |
 | 55 | Fix-9 MTP density-ratio tail weighting: the binned density route of the shift ratio (`HazardMTP` and the iterated-mean MTP path) mis-weights an unbounded dose's upper tail | claimed; defect found by X70 (`rows/X70/design-review-c.md` finding 1 on plans branch `claude/project-thread-tkiwcw`) | cloud thread "Fix MTP density-ratio tail weighting" | plan |
+| 58 | X6 Continuous-time survival and competing risks: what X91 part G left open (roadmap X6 (a) to (f)) | claimed | cloud thread "Add continuous-time survival and competing risks" | plan |
 
 ## Study queue
 
@@ -103,7 +104,7 @@ A finished item leaves this table in the PR that registers its result.
 
 ## IDs
 
-Next free: **X99**, **F42**, **Fix-12**, queue **59**, row order **58**. Take the next one and bump
+Next free: **X99**, **F42**, **Fix-12**, queue **59**, row order **59**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -123,3 +124,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-13 05:4x: X70 claimed by cloud thread "Add hazard targeting beyond held baseline" (tkiwcw); planning; first-hand reading of Stitelman et al. (2012) and Rytgaard et al. (2022) requested from the local research thread.
 - 2026-11-13 15:0x: Fix-9 opened (Eric's OK 14:54Z, via the coordinator) and claimed by cloud thread "Fix MTP density-ratio tail weighting" (3rxpsh): MTP density-ratio tail weighting found by X70 design review (c), finding 1. Ranked 1b, a confirmed defect ahead of the interval rows.
 - 2026-11-13 17:2x: Fix-5 study `mtp-policy-variance` declared at cleverly-tmle a1c62db0 (design review rows/Fix-5/design-review.md, fixes applied); queue item 58 filed ahead of row 55 (fix first); about 72 CPU-h with margin.
+- 2026-11-13 20:2x: X6 claimed by cloud thread "Add continuous-time survival and competing risks" (jceyf4) after X91 part G (#636); roadmap X6 parts (a) to (f) remain; planning.
