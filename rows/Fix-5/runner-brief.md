@@ -1,7 +1,7 @@
 # PRIORITY: fix study
 
 Runner brief: Fix-5, study `mtp-policy-variance` (DRAFT: not queued until the declaration commit
-below is filled in and pushed).
+below is filled in and pushed; the counts and budget are final at `f599d24`).
 
 ## What and where
 
@@ -13,7 +13,7 @@ below is filled in and pushed).
 - Driver: `tests/canonical/mtp_policy_variance/regenerate.py`, the declared run form of
   `tests/canonical/declared_run.py`.
 - Cells:
-  - the 8 coverage twins at R = 1,600 (pending) (primary phase);
+  - the 8 coverage twins at R = 1,800 (primary phase);
   - the property families `policy_variance`, `policy_calibration`, `interval_calibration`,
     `reporting_calibration`, `sdr_default_pseudo` and `tail_option`.
 
@@ -66,8 +66,15 @@ time .venv/bin/python -c "from tests.studies import mtp_policy_variance_properti
     r = m.generate_property_rows(n_jobs=$(nproc --all), budget=2); print(len(r))"
 ```
 
-Report both wall times. This VM measured the smoke at 36 s (primary) and 140 s (properties) with 2 jobs, under a load of about 6 on 4 vCPUs. The ratio
-of the two times calibrates this machine's per-core speed for the budget below.
+Report both wall times. This VM measured the smoke at `f599d24` at 31 s (primary) and 106 s
+(properties) with 2 jobs, under a load of about 6 on 4 vCPUs. The ratio of the two times
+calibrates this machine's per-core speed for the budget below.
+
+The primary smoke exits with status 1 after it writes every artifact, printing
+`coverage-floor control gates failed` for the 14 gated twin rows. That is expected: a
+coverage-floor control cannot fail as required on 2 replicates. Any other error, or a missing
+artifact in `$SMOKE` (`replicates.parquet`, `summary.csv`, `coverage-controls.csv`,
+`manifest.json`), is a stop-and-report. The property smoke must print 188 (rows) and exit 0.
 
 ### 3. Declared run
 
@@ -117,28 +124,27 @@ while the run is going. If the machine restarted, resume from the checkpoints (n
 ## Budget
 
 This VM measured the per-fit seconds in the committed pilot (`seconds` column of
-`tests/studies/mtp_policy_variance_pilot.csv.gz`), under contention.
-
-**Pending:** the replication counts below are the planned ones. The pilot sizing rule has not
-met its target (see `progress.md`, 2026-11-13), so the counts and this table change before the
-declaration commit.
+`tests/studies/mtp_policy_variance_pilot.csv.gz`, 400 to 3,000 draws per set), under contention.
+Rows marked "idle timing" were not piloted with the option and use the planner's idle timings.
+The replication counts are `REPLICATES` and `PRIMARY_REPLICATES` at the declaration commit,
+which the design test recomputes from the pilot.
 
 | part | R | s per fit | CPU-h |
 | --- | ---: | ---: | ---: |
-| `policy_variance`, `pricing_*_tau5` | 2,600 | 1.9 | 2.7 |
-| `policy_variance`, `pricing_*_tau2` | 4,400 | 0.7 | 1.7 |
-| `policy_variance`, `boundaries_*_p4` | 1,000 | 2.7 | 1.5 |
+| `policy_variance`, `pricing_*_tau5` | 6,000 | 1.9 | 6.3 |
+| `policy_variance`, `pricing_*_tau2` | 3,600 | 0.7 | 1.4 |
+| `policy_variance`, `boundaries_*_p4` | 3,600 | 2.7 | 5.4 |
 | `policy_variance`, `pricing_learned_*_tau5` (reporting; idle timing) | 1,000 | 2.1 | 1.2 |
-| `policy_calibration`, `p4_*` | 2,800 | 2.0 | 3.2 |
-| `interval_calibration`, `p4` twins at 104,400 | 3,600 | 1.6 | 3.3 |
-| `interval_calibration`, `p5` twins at 6,400 | 3,600 | 3.1 | 6.2 |
-| `interval_calibration`, `up_oracle_tau5` twin | 3,600 | 0.2 | 0.2 |
-| `reporting_calibration`, `up_learned_classifier_tau5` twin (idle timing) | 3,600 | 0.5 | 0.5 |
+| `policy_calibration`, `p4_*` | 3,600 | 2.0 | 4.1 |
+| `interval_calibration`, `p4_twin`, `p4_sdr_twin` at 104,400 | 4,800 each | 1.6 | 4.3 |
+| `interval_calibration`, `p5_twin`, `p5_sdr_twin` at 6,400 | 4,000 each | 3.2 / 3.8 | 7.7 |
+| `interval_calibration`, `up_oracle_tau5_twin` | 4,000 | 0.2 | 0.2 |
+| `reporting_calibration`, `up_learned_classifier_tau5_twin` (idle timing) | 4,000 | 0.5 | 0.5 |
 | `sdr_default_pseudo` (idle timing) | 600 | 34.1 | 5.7 |
 | `tail_option`, large twins with the option (idle timing) | 400 | 6.5 to 16.9 | 5.0 |
-| primary twins (tau3 and atom with the option; idle timing for those) | 1,600 | 1.0 to 5.2 | 8.0 |
+| primary twins (tau3 and atom with the option; idle timing for those) | 1,800 | 1.0 to 5.2 | 9.0 |
 
-Measured total at the planned counts: 39 CPU-hours. With a 25% margin: 49 CPU-hours. At 16 jobs
-that is about 3 hours of wall time.
+Measured total: 51 CPU-hours. With a 25% margin: 64 CPU-hours. At 16 jobs that is about 3.2
+hours of wall time, 4 with the margin.
 
 Stop and report if the run passes twice the margin total, or if any worker exceeds 2 GB.
