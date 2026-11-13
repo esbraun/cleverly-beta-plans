@@ -1,9 +1,30 @@
 # X70 plan: hazard targeting beyond a held baseline treatment
 
-Rev 3.0 (study note rev 2.7 below), 2026-11-13. Code cited at cleverly-tmle `main` 9246a334. Planner: thread "Add hazard
+Rev 3.1 (part (b) in full; study note rev 2.7 below), 2026-11-13. Code cited at cleverly-tmle `main` 9246a334; sections 2.5, 3.4 and 4.4 cite branch `x70-part-c` b68143d. Planner: thread "Add hazard
 targeting beyond held baseline". Roadmap: `docs/roadmap.md` section "X70. Hazard targeting beyond
 a held baseline treatment" (lines 811-830); refusals H1, H2, H5, H7, H11 in
 `docs/technical-reference/scope-and-refusals.md` lines 591-620.
+
+## Rev 3.1 (part (b) in full)
+
+Recorded 2026-11-13. Section 2.5 is written in full and opens its review, with 3.4, 4.4, the
+`hazard-time-varying` entry of section 5, the refusal rows H27 to H31 in 1.2, and open questions 6
+to 12. Built on the Rev 3.0 reading; nothing below claims more of either paper than `sources.md`.
+
+| decision | where |
+| --- | --- |
+| (b) follows Rytgaard et al. (2022): no model of $p(L_k \mid \text{past})$; at each node the event hazards and a regression that integrates the next covariates out are fluctuated with the clever weight of the regimen | 2.5 |
+| the EIF is the shipped iterated-mean EIF regrouped by an identity into a hazard term and a covariate term; its continuous-time published form is Rytgaard et al., Theorem 1, display (19). No new theory | 2.5.2 |
+| **[derivation]** the regression of the future is held as one hazard curve over the later nodes, fitted by a soft-label hazard loss, so the plug-in curve is monotone and the causes and survival sum to one; one scalar regression per horizon (Rytgaard's single end point read literally) is rejected, because it loses the curve | 2.5.3, 2.5.10 |
+| at each node the hazard and its continuation form one *node panel*, a `HazardInputs` in part (c)'s weighted form; the shipped `walk_curve` targets it unchanged | 2.5.4 |
+| one backward pass, one walk per node, each node after the later nodes are final: no outer iteration, each walk with the shipped loss, `tol` and scale; per-horizon targeting (H28) and declared stopping rules (H30) refused | 2.5.6 |
+| one pass per regimen; node hazards fitted once and shared as initial fits; `msm=` refused (H29) | 2.5.6 |
+| part (a)'s full-path slots are replaced on these designs by per-node slots at the observed histories; no path cap | 2.5.7 |
+| continuous $L_k$ is supported (no density); $L_1$ alone runs the shipped engine | 2.5.8 |
+| remainder: the iterated-mean product, split into hazard and continuation errors; linear-remainder verdict no | 2.5.9 |
+| in scope: held designs (static, rule, known policy, MTP at node 1) and multi-node categorical designs (static, rule, known policy); MTP or odds tilt on a multi-node design refused (H27), though its H15 reason does not hold on this route | 2.5.1, 2.5.9, 1.2 |
+| **for the person to decide**: build (b) (option A, recommended) or keep H2 and close X70 after (a) (option B). (b) adds no efficiency and no estimand; it adds a coherent curve with its own influence curve, the hazard structure, and learner fits linear in $T$ | 2.5.10, 8 |
+| study `hazard-time-varying`, support row G63; R `ltmle` and `lmtp` compute the same estimand by the iterated-mean algorithm and are usable but not run (the in-package iterated-mean cell carries the comparison) | 5 |
 
 ## Rev 3.0 (the source reading, for parts (a) and (b))
 
@@ -238,9 +259,14 @@ design, `src/cleverly/longitudinal/regimen.py:22-27`), and known stochastic poli
 observation weights, clusters, cross-fitting, the stopping rules and `iterate=` carry over (section
 2.4.5).
 
-**(b) Covariates after baseline** (closes H2). Provisional: discrete (finite-level) time-varying
-covariates, a model and a fluctuation of each covariate factor, on held and multi-node designs.
-Section 2.5 is an outline until the reading lands; rev 3 replaces it.
+**(b) Covariates after baseline** (closes H2; rev 3.1, subject to the decision of 2.5.10). Survival
+and competing-risk designs with covariates measured after baseline, discrete or continuous, with
+`targeting="one_step"`: held designs under a static arm, a rule, a known policy or a modified treatment
+policy at node 1, and designs with a categorical treatment at every node under static arms, rules and
+known policies at any node. No covariate density is fitted: each node's hazards and a regression of the
+future with the covariates integrated out are targeted in one backward pass (section 2.5). In sample
+and cross-fitted, with competing causes, weights, clusters, `g_bounds`, `node_bounds=`, `markov_order=`
+and `iterate=`.
 
 ### 1.2 What is refused, with the text
 
@@ -272,7 +298,14 @@ the PR that delivers each.
 | H25 (new, (c)) | `truncation_curve()` (and every hazard replay) on a fit with a modified treatment policy walk | `CapabilityError`, `api_redirection` | "the truncation replay re-targets the retained initial hazards of one shared walk, and regimen {label!r} was targeted by its own weighted walk, whose slot hazards and loss weights the replay does not rebuild." Alternative: "Refit with each g_bounds= value, or replay a fit without a modified treatment policy." |
 | H26 (new, (a)) | a known-mechanism odds tilt at a node after the first on a multi-node hazard fit | `CapabilityError`, `api_redirection` | "regimen {label!r} tilts the declared treatment mechanism at node {k}. The hazard plug-in on a design with a treatment at several nodes needs that density at every counterfactual treatment history, and the declared mechanism gives it only at the observed history." Alternative: "Use survival_model='iterated_mean', which reads the tilt at the observed history." |
 | H23 (new, (a)) | `markov_order=` on a multi-node hazard fit | `CapabilityError`, `api_redirection` | "markov_order= restricts each node's hazard to the last nodes of the history, and survival_model='hazard' on a design with a treatment at several nodes builds its paths and their hazards on the whole treatment history. Its influence curve under that restriction is not derived here." Alternative: "Use survival_model='iterated_mean' with markov_order=, or drop markov_order=." |
-| H2 (until PR (b)) | unchanged | unchanged | unchanged |
+| H27 (new, (b)) | on a hazard fit with covariates after baseline and a treatment at several nodes, a regimen with a modified treatment policy or an odds tilt at any node | `CapabilityError`, `api_redirection` | "regimen {label!r} holds {kind} at node {k}. survival_model='hazard' fits a design with a treatment at several nodes and covariates measured after baseline by a backward pass that takes a static arm, a known rule or a known policy density at each node. It does not build the hazard and continuation predictions at each unit's {slot} at that node, or their held cells." Alternative: "Use survival_model='iterated_mean', which fits this regimen." `{kind}` is "a modified treatment policy" or "an odds tilt of the treatment mechanism", and `{slot}` is "shifted treatment" or "tilted density" to match. On a multi-node design with covariates after baseline H27 replaces H21, H15 and H26, whose messages describe the path enumeration of (a). Check order there: H22, then H27 |
+| H28 (new, (b)) | `targeting="iterative"` with `survival_model="hazard"` on a design with covariates after baseline | `MethodConfigurationError`, `api_redirection` | "survival_model='hazard' with covariates measured after baseline ({names}) needs targeting='one_step'. The fit targets each node's hazards and the regression of its future once, after the later nodes are final, over every horizon and cause together. The per-horizon algorithm restarts from the initial fits at each horizon, and each restart would refit every regression of the future, whose outcome is built from the targeted later hazards." Alternative: "Set targeting='one_step', or use survival_model='iterated_mean'." |
+| H29 (new, (b)) | `msm=` with `survival_model="hazard"` on a design with covariates after baseline | `CapabilityError`, `api_redirection` | "msm= with survival_model='hazard' cannot take a design with covariates measured after baseline. Each regimen is targeted by its own backward pass, and a coefficient score sums cells of every regimen, so no one pass solves it." Alternative: "Fit msm= with survival_model='iterated_mean'." |
+| H30 (new, (b)) | a declared `stopping=` rule with `survival_model="hazard"` on a design with covariates after baseline | `MethodConfigurationError`, `api_redirection` | "stopping={rule!r} sets each target's threshold from the spread of its whole influence curve, and a hazard fit with covariates measured after baseline has that curve only after its backward pass, whose node walks each stop on their own score." Alternative: "Use stopping='relative' (the default)." |
+| H31 (new, (b)) | `truncation_curve()`, or any other hazard replay, on a fit with covariates after baseline | `CapabilityError`, `api_redirection` | "the replay re-targets retained initial hazards, and this fit's regressions of the future were fitted on outcomes built from targeted later hazards, which change with g_bounds, so a replay would refit learners." Alternative: "Refit with each g_bounds= value." Raised in the replay entry before any targeting |
+| H6 (narrowed, (b)) | `pseudo_learner=` with `survival_model="hazard"` on a design without covariates after baseline | `ValueError` (its shipped type) | "pseudo_learner= is not used with survival_model='hazard' on a design with baseline covariates only. Such a fit regresses the event indicator at each node and fits no pseudo-outcome. Pass the hazard learner as outcome_learner=". With covariates after baseline, `pseudo_learner` fits the regressions of the future. The check moves from construction to fit, because it reads the design |
+| H23 (narrowed, (b)) | `markov_order=` on a multi-node hazard fit without covariates after baseline | as the H23 row above | unchanged |
+| H2 (removed in PR (b)) | until PR (b), unchanged | unchanged | unchanged. Under option B of 2.5.10 it stays, re-typed `api_redirection` without a roadmap id |
 
 The H4 message (`hazard.py:2192-2200`) says "on a survival design with one baseline treatment"; PR
 (a) changes it to "on a survival design".
@@ -283,11 +316,15 @@ now fit. H5's `msm=` with hazard leg leaves in (d).
 
 ### 1.3 Out of scope
 
-- A modified treatment policy after the first node (H15): it needs the natural treatment density as
-  a Q factor, outside every part's source. `iterated_mean` covers it.
+- A modified treatment policy after the first node on a design without covariates after baseline
+  (H15): its path plug-in needs the natural treatment density as a Q factor, outside every part's
+  source. `iterated_mean` covers it.
 - Odds tilts: only `IPSI` fits them; unchanged.
 - Continuous time: X91 part G and X6.
 - The isotonic projection with `msm=` (H5): the hazard walk is the monotone route.
+- On a multi-node design with covariates after baseline, a modified treatment policy or an odds tilt
+  (H27). The backward pass of (b) removes the H15 obstacle (2.5.9); building it is a follow-up
+  (open question 7).
 
 ## 2. Theory
 
@@ -569,17 +606,341 @@ separable regimens and `SurvivalCTMLE` stay held-only (H18).
 weight $q/\overline{gc}$. Second order; consistent if either all hazards or all treatment and censoring
 factors are consistent. **Linear-remainder verdict: no.**
 
-### 2.5 Part (b): covariates after baseline (provisional, not for review)
+### 2.5 Part (b): covariates after baseline
 
-Expected shape, to be confirmed or replaced from the reading: discrete $L_k$ with finitely many
-levels, a multinomial model $p(L_k \mid \text{past})$ per node as a further Q factor with its own
-multinomial-logistic fluctuation, and slots that extend to joint $(L, A)$ paths, with rules and
-policies evaluated on each enumerated covariate prefix. The clever covariate of the $L_k$ factor is
-the weighted difference of the conditional future incidence across levels of $L_k$. The same prefix
-argument applies to both factors. A continuous $L_k$ would need a conditional density and a
-numerical integral inside the walk; whether to refuse it, and the cap on joint paths (or a Markov
-dynamic program under `markov_order=`), wait on the reading. Rev 3 writes this section in full and
-opens its review.
+Rev 3.1 builds (b) on the form of Rytgaard et al. (2022): no model of $p(L_k \mid \text{past})$; at each
+node the event hazards and a regression that integrates the next covariates out are fluctuated with
+the clever weight of the regimen. Two choices are this plan's own and are marked
+**[derivation]**: the regression of the future is held as a hazard curve over the later nodes
+(2.5.3), and each node is targeted once, backward, after the later nodes are final (2.5.6). The EIF
+is the shipped iterated-mean EIF regrouped by an identity (2.5.2), so no part of (b) needs new
+theory. Section 2.5.10 states what (b) adds over `survival_model="iterated_mean"` and the option of
+not building it.
+
+**2.5.1 Data, regimens and estimand.** The node order is that of `LongitudinalData`
+(`data.py:9-24`, survival form):
+
+$$W,\ L_1, A_1, C_1, Y_1,\ L_2, A_2, C_2, Y_2,\ \ldots,\ L_T, A_T, C_T, Y_T,$$
+
+with $Y_k \in \{0, 1, \ldots, J\}$ absorbing ($dN_l(k) = 1\{Y_k = l\}$). $H_k = (W, \bar L_k, \bar A_{k-1})$
+is the history just before $A_k$ on the rows uncensored through $k - 1$ and event-free through
+$k - 1$. $R_k$ keeps the meaning of section 2 (uncensored through $k$, event-free before $k$).
+"Covariates after baseline" means a nonempty `time_varying=` block at some node $k \ge 2$. $L_1$ is
+measured before $A_1$, so it is a baseline confounder on every design; a design whose only block
+is $L_1$ runs the shipped engine (2.5.8).
+
+The factors are the treatment mechanism $g_k(a \mid H_k)$, the retention $c_k(H_k, a)$, the
+cause-specific hazards
+
+$$\lambda_l(k \mid H_k, a) = P(Y_k = l \mid H_k, A_k = a, C_k = 1), \qquad R_k = 1,$$
+
+and the covariate laws $p(L_{k+1} \mid H_k, A_k, C_k = 1, Y_k = 0)$, which (b) never models.
+
+A regimen $r$ fixes at each node a density $q_{r,k}(a \mid H_k)$: one-hot for a static arm and for a
+rule $d_k(H_k)$ (a rule now reads $W$, $\bar L_k$ and $\bar A_{k-1}$, as on the iterated-mean path),
+or a known policy. On a held design every node after the first is an identity node
+($q_{r,k}(a \mid H_k) = 1\{a = A_1\}$, `longitudinal-tmle.md`, "One baseline treatment held over the
+nodes"), and node 1 may also hold a modified treatment policy with branches $b$, probabilities $p_b$
+and maps $d_b(A_1, H_1)$, as in 2.3. Write $\bar q_{r,k} = \prod_{s \le k} q_{r,s}(A_s \mid H_s)$ (the
+density ratio $r(A_1, H_1)$ in place of $q_{r,1}/g_1$ at an MTP node, as the iterated-mean
+cumulative numerator does) and $\overline{gc}_k = \prod_{s \le k} g_s(A_s \mid H_s)\,c_s(H_s, A_s)$.
+
+For a cause $j$ and horizon $t$, the parameter is $\psi_{r,j}(t) = E\,Q^r_{1,jt}(H_1)$ with the
+backward recursion, for $k \le t$,
+
+$$Q^r_{k,jt}(H_k) = \sum_a q_{r,k}(a \mid H_k)\Big[\lambda_j(k \mid H_k, a) + \Big(1 - \sum_l \lambda_l(k \mid H_k, a)\Big) M^r_{k,jt}(H_k, a)\Big],$$
+
+$$M^r_{k,jt}(H_k, a) = E\big[Q^r_{k+1,jt}(H_{k+1}) \bigm| H_k, A_k = a, C_k = 1, Y_k = 0\big]\ (k < t), \qquad M^r_{t,jt} = 0.$$
+
+At an MTP node 1 the sum over $a$ is $\sum_b p_b$ at $a = d_b(A_1, H_1)$. This is the shipped
+iterated-mean recursion (`sequential.py:72-90`) with its node regression split by the value of
+$Y_k$: $E[Z_k \mid H_k, A_k = a, C_k = 1] = \lambda_j + (1 - \sum_l \lambda_l) M_k$ for
+$Z_k = 1\{Y_k = j\} + 1\{Y_k = 0\} Q_{k+1}$, an identity of conditional expectations.
+
+**Identification.** That of the shipped iterated-mean survival fit on the same design: sequential
+randomization of $A_k$ given $H_k$, censoring at random given $(H_k, A_k)$, and positivity of the
+regimen ($q_{r,k}(a \mid H_k) > 0 \Rightarrow g_k(a \mid H_k)\,c_k(H_k, a) > 0$ along the regimen). On a
+held design it is Díaz et al. (2023), Theorem 1, with the identity policy at $k \ge 2$, as
+`longitudinal-tmle.md` already states; at an MTP node 1 add the policy positivity of 2.3. Splitting
+the regression adds no condition.
+
+**Composition with part (a).** On a design with a treatment at several nodes, the same recursion
+runs with a categorical $A_k$ at every node (H22 stays). Static arms, rules and known policies at any
+node are in scope. A modified treatment policy or an odds tilt at any node of such a design is
+refused (H27, 1.2); 2.5.9 says why it is a scope limit and not a theoretical one.
+
+**2.5.2 The EIF.** Let $h^r_k = \bar q_{r,k} / \overline{gc}_k$, the shipped iterated-mean clever
+covariate of the plan at node $k$ (`sequential.py:24-33`; with a policy node it is
+`plan.cumulative_numerator(data)[:, k - 1] / mechanism.cumulative(data, plan, g_bounds)[:, k - 1]`,
+`sequential.py:843`, and otherwise the following indicator over the cumulative). The shipped EIF is
+$D_{r,j,t} = \sum_{k \le t} h^r_k R_k (Z_k - \bar Q_k(H_k, A_k)) + Q^r_{1,jt}(H_1) - \psi_{r,j}(t)$
+(`sequential.py:35-40`, survival form :72-90). With $\bar Q_k = \lambda_j + (1 - \sum_l \lambda_l) M_k$,
+
+$$Z_k - \bar Q_k = \sum_l \big(dN_l(k) - \lambda_l(k)\big)\big(1\{l = j\} - M_k\big) + \Big(1 - \sum_l dN_l(k)\Big)\big(Q_{k+1}(H_{k+1}) - M_k\big),$$
+
+which is checked by expanding both sides. So
+
+$$D_{r,j,t} = \sum_{k \le t} h^r_k R_k \Big[\sum_l \kappa^l_{r,j,t}(k)\,\big(dN_l(k) - \lambda_l(k \mid H_k, A_k)\big) + \Big(1 - \sum_l dN_l(k)\Big)\big(Q^r_{k+1,jt}(H_{k+1}) - M^r_{k,jt}(H_k, A_k)\big)\Big] + Q^r_{1,jt}(H_1) - \psi_{r,j}(t),$$
+
+with $\kappa^l_{r,j,t}(k) = 1\{l = j\} - M^r_{k,jt}(H_k, A_k)$ and $Q_{t+1} := 0$. The first bracket is the
+hazard term; with no $L_k$, $M_k = (F_j(t) - F_j(k))/S(k)$ and it is the shipped hazard EIF
+(`hazard.py:21-35`). The second is the covariate term: the innovation of the next stage's iterated
+outcome given the past before $L_{k+1}$. Both carry the weight through node $k$, including
+$g_k$ and $c_k$, because $L_{k+1}$ follows $A_k$, $C_k$ and $Y_k$.
+
+The identity holds for any $(\lambda, M, g)$, so a fit that solves the regrouped scores solves the
+shipped EIF at the implied $\bar Q_k$, and its efficiency is the iterated-mean fit's.
+**[derivation]** On the grid, where the covariates and the treatment are measured at every node,
+$N^\ell$ and $N^a$ of Rytgaard et al. (2022) jump at every node with probability one, their
+intensity terms vanish, and the canonical gradient of their Theorem 1 in the targeting form of
+display (19) keeps $Z_0 - \Psi$, the term $h^G_t (Z_t - Z_{t,L(t)})$ at each covariate time and the death
+term $h^G_t h^d_t (dN^d - d\Lambda^d)$ with $h^d_t = 1 - E[Y \mid N^d(t) = 0, \mathcal F_{t-}]$. That is the
+display above at one cause, with $h^G_t = \prod_{s < t} dG^*_s / dG_s$ equal to $h^r_k$ at the covariate
+time $t = k + 1$. Several causes take the clever covariates of Rytgaard and van der Laan (2024),
+Section 3.1. The derivation above does not rest on this reading; the source confirms the form.
+
+**2.5.3 The continuation as a hazard curve [derivation].** Rytgaard et al. target one end point
+$\tau$. Fitting one scalar regression $M_{k,jt}$ per horizon and cause, as their form read literally
+would, gives each horizon its own nuisance, so the curve can decrease and the causes need not sum
+below one: exactly what the hazard path exists to avoid (`hazard.py:1-5`). Rev 3.1 rejects that
+form (2.5.10, option C) and holds the regression of the whole future as one hazard curve.
+
+Given $(H_k, A_k = a)$ among the survivors of node $k$, let $\mu^r_k(s, l \mid H_k, a)$, $s > k$, be the
+probability under the regimen from node $k + 1$ on, with no censoring, of an event of cause $l$ at
+node $s$. Then $M^r_{k,jt} = \sum_{k < s \le t} \mu^r_k(s, j)$ for every $(j, t)$ at once. Hold $\mu$ by its
+discrete hazards $\nu^r_k(s, l \mid H_k, a)$ over $s = k + 1, \ldots, t_{\max}$ ($t_{\max}$ the largest
+reported horizon), so $M^r_{k,jt}$ is the incidence $F^\nu_j(t)$ of that curve started at $k$ with
+$S^\nu(k) = 1$, computed by the `HazardState` algebra (`hazard.py:782-806`).
+
+The pseudo-outcome of unit $i$ is the sub-distribution of the event time that $Q^r_{k+1}(H^i_{k+1})$
+implies,
+
+$$p_i(s, l) = \sum_a q_{r,k+1}(a \mid H^i_{k+1})\, S_a(s - 1)\, \lambda_{a,l}(s), \qquad s = k + 1, \ldots, t_{\max},$$
+
+read from the targeted curve of node $k + 1$ at each slot $a$ (2.5.4). Each term is a product of
+non-negative numbers, and $Q^r_{k+1,jt} = \sum_{s \le t} p(s, j)$. With the soft at-risk
+$\rho_i(s) = 1 - \sum_{u < s, l} p_i(u, l)$, the soft-label hazard loss
+
+$$-\sum_i w_i \sum_s \Big[\sum_l p_i(s, l) \log \nu_l(s) + \Big(\rho_i(s) - \sum_l p_i(s, l)\Big) \log\Big(1 - \sum_l \nu_l(s)\Big)\Big]$$
+
+is linear in $p$, so its population minimizer at each $(H_k, a)$ is the hazard of the mean
+sub-distribution $E[p \mid H_k, a]$, which is $\nu^r_k$. With a point mass in place of $p$ it is the
+shipped hazard log-likelihood.
+
+The algebra that makes this a hazard fit: for a counting process with one event (or none) and any
+hazards $\nu$,
+
+$$\sum_s R_s \sum_l \kappa^{l,\nu}_{jt}(s)\,\big(dN_l(s) - \nu_l(s)\big) = 1\{T \le t, \text{cause } j\} - F^\nu_j(t), \quad \kappa^{l,\nu}_{jt}(s) = 1\{s \le t\}\Big[1\{l = j\} - \frac{F^\nu_j(t) - F^\nu_j(s)}{S^\nu(s)}\Big].$$
+
+It is the identity behind the shipped hazard clever covariate; expanding it at $t = 1$ and $t = 2$
+checks it, and a unit test checks it for random hazards. Both sides are linear in the law of
+$(T, \text{cause})$ and $\kappa$ does not depend on it, so with $R_s \to \rho(s)$ and
+$dN_l(s) \to p(s, l)$ it holds for any sub-distribution $p$. Hence the covariate term of 2.5.2 is the
+shipped hazard score of the $\nu$ curve on a *soft panel*.
+
+**2.5.4 The node panel.** At node $k$ put the node hazard and the continuation in one curve over
+the sub-nodes $\sigma = 0, 1, \ldots, t_{\max} - k$: sub-node 0 is $\lambda(k \mid H_k, a)$ and sub-node
+$\sigma \ge 1$ is $\nu^r_k(k + \sigma \mid H_k, a)$. At each slot this curve is the conditional
+sub-distribution of the event time from node $k$ on, and its incidence at horizon $t$ is
+$\bar Q^r_{k,jt}(H_k, a)$. The shipped $\kappa$ read on this curve gives both clever covariates: at
+sub-node 0, $1\{l = j\} - (F_j(t) - F_j(k))/S(k) = 1\{l = j\} - M^r_{k,jt}$; at sub-node $\sigma \ge 1$,
+the ratio of the combined curve reduces to the continuation's own $(F^\nu_j(t) - F^\nu_j(s))/S^\nu(s)$.
+By 2.5.3 the shipped score of the panel is the node-$k$ bracket of 2.5.2 times $h^r_k$, for every
+horizon and cause together.
+
+So the node panel is a `HazardInputs` in the weighted form of part (c) (`hazard.py:550-556`):
+
+| field | sub-node 0 (node $k$) | sub-node $\sigma \ge 1$ (node $s = k + \sigma$) |
+| --- | --- | --- |
+| `at_risk` | $R_k$ | $R_k (1 - \sum_l dN_l(k))\,\rho(s) > 0$ |
+| `events` | $dN_l(k)$ | $p(s, l) / \rho(s)$ |
+| `inverse` (observed slot read) | $h^r_k$ | $h^r_k\,\rho(s)$ |
+| `loss_weight` | $w\, h^r_k$ | $w\, h^r_k\, \rho(s)$ |
+| `q` | the slot mixture $q_{r,k}(\cdot \mid H_k)$ (branch probabilities at an MTP node), read by the plug-in only | same |
+| `observed` | the slot of the unit's observed $A_k$ | same |
+
+The covariate at every slot is $\kappa$ alone, computable from the state, so no mechanism is needed
+at a counterfactual slot. One loss weight serves both sub-node kinds because both terms carry the
+weight through node $k$.
+
+**2.5.5 The plug-in without a density: the backward pass.** For one regimen:
+
+1. At node $T' = t_{\max}$: the panel has sub-node 0 only.
+2. At node $k$, the continuation $\nu^r_k$ has been fitted (step 4 of node $k + 1$). Build the node
+   panel from the initial node hazards at the regimen's slots and $\nu^r_k$, and target it (2.5.6).
+3. For every unit at risk entering node $k$ in the regimen's prediction set (the iterated-mean rows,
+   `plan.masks(data).at_risk(k)`), compute $p(s, l)$ of the targeted panel mixed over the slots by
+   $q_{r,k}(\cdot \mid H^i_k)$, as in 2.5.3. Units censored at $C_k$ are included: their $H_k$ is observed.
+4. If $k \ge 2$, fit $\nu^r_{k-1}$ on the rows `following(k - 1)` that are event-free at $k - 1$
+   (`at_risk(k)`), with the soft loss of 2.5.3 and the pseudo-outcome of step 3, predicted at the
+   regimen's slots of node $k - 1$. Go to step 2 with $k - 1$.
+5. At node 1: $\hat\psi_{r,j}(t) = \sum_i w_i \sum_{s \le t} p_i(s, j) / \sum_i w_i$, one weighted mean per
+   column in one fixed order.
+
+No covariate law, no Monte Carlo draw and no enumeration of covariate paths enters: the empirical
+distribution of each $H_k$ integrates $L_k$ out, as on the iterated-mean path and in the backward
+recursion of Rytgaard et al. (arXiv v1, App. C.2, `sources.md` §2).
+
+**Coherent curve.** Every hazard sits in $[0, 1)$ with $\sum_l < 1$ (clipped softmax logits; the
+continuation learner's predictions clipped into $[0, 1]$ and combined by the sequential pseudo-hazards
+of `fit_hazards`). So each $p_i$ is a sub-distribution, each unit's $F_j(t)$ is a running sum of
+non-negative products, and the mean is reduced in one value-independent order. The shipped
+floating-point argument (`hazard.py:70-76`) then makes every $\hat\psi_{r,j}$ non-decreasing in $t$
+with no tolerance. Each unit's incidences sum to at most one, and the all-cause survival read from the
+same hazards is one minus that sum.
+
+**2.5.6 Targeting: one backward pass, one walk per node.** The scores of node $k$'s panel depend on
+the node-$k$ hazards, the later nodes and $g$ only: $\kappa$ reads the continuation, the pseudo-outcome
+reads node $k + 1$, and $h^r_k$ reads $g$ and $c$. No later score reads an earlier node. So targeting
+node $k$ after the later nodes are final, and never again, leaves every later score as it was, and
+after node 1 every term of $P_n D^*$ is solved. Step 2 of 2.5.5 runs the shipped universal walk
+(`walk_curve`, `hazard.py:2495`) on the node panel, over every horizon $t \ge k$ and every cause of
+the regimen, with the fixed diagonal metric of that panel's initial curve terms. Its loss is the
+weighted log-likelihood of the panel with the soft events fixed, so each step has the shipped loss
+and the shipped acceptance rule. That answers what a walk is when regressions are refit backward:
+nothing is refit after it is walked; each continuation is fitted once, on the targeted later nodes,
+then walked once.
+
+**Iteration.** Rytgaard et al. iterate update steps until $\lvert P_n D^* \rvert \le s_n$ (§7.3). The
+node-local pass needs no outer loop because each node's fluctuation is its own. `sources.md` does
+not record whether their fluctuation parameter is pooled over $t$, which would explain the iteration
+(open question 8). Stitelman et al. (2012) also use one backward pass with no outer loop
+(`sources.md` §1(e)).
+
+**Stopping and scale.** Each node walk stops on the shipped relative score
+(`relative_score`, `_score.py`), its score over the shipped scale computed on the panel, at the fit's
+`tol`, `step_size` and step cap. The regimen's record sums the node scores and node scales per
+target, so its relative score is at most the largest node's and at most `tol` when every node
+converged. `converged` is that conjunction; a node that stops short warns as the shipped walk does.
+`iterate=` applies to each node walk. A declared `stopping=` rule needs the standard deviation of the
+whole curve, which exists only after the pass, so it is refused (H30). The per-horizon algorithm would
+restart from the initial fits at each horizon and refit every continuation, so `targeting="iterative"`
+is refused (H28).
+
+**Regimens.** Each regimen runs its own pass, as each MTP regimen does in part (c): the loss weight
+$h^r_k$ differs by regimen, and so does every continuation. The node hazards are fitted once, on every
+row at risk with the current treatment in the design, and each regimen walks its own copy. A contrast
+takes two substitution estimators and their curves, as in 2.3. `msm=` is refused (H29): a coefficient
+score sums cells of every regimen, and no one pass solves it.
+
+**Cross-fitting.** As the shipped iterated-mean construction (`sequential.py:51-64`; Díaz et al.
+2023, Section 5.2, Steps 1-4): fold $f$ runs an untargeted backward pass on its training complement
+(node hazards out of fold, each continuation regressing fold $f$'s own untargeted pseudo-outcome), the
+held-out predictions are stitched, and one pooled pass then walks every node with the stitched
+initial fits as offsets and the pooled targeted pseudo-outcome as the soft events.
+
+**2.5.7 Slots and held cells.** Part (a)'s slots over full treatment paths do not apply on a design
+with covariates after baseline: the backward pass evaluates each node at the observed histories, so
+the slots of node $k$ for unit $i$ are the regimen's values of $A_k$ at $H^i_k$ (one slot for a static
+arm or a rule, every level with positive density at a policy node, the observed treatment at an
+identity node, the observed dose and the branch doses at an MTP node 1). No path is enumerated, so H17
+is never reached. The slot direction is a function of $(H_k, a)$ through the panel's own curve at that
+slot, so two units with the same $(H_k, a)$ move alike and the copies stay one law, as the prefix
+argument of 2.4 requires. A slot with $q_{r,k} = 0$ is neither read by the plug-in nor scored, so the
+panel carries the regimen's slots only.
+
+A held cell of a panel is (sub-node, slot key, cause): the slot key is the level of $A_k$ (the held
+$A_1$ at an identity node), and at an MTP node 1 the keys of 2.3. Its followers are the panel's rows at
+risk with positive loss weight at that key. When they carry no (soft) event of a cause, every slot
+copy of that cell is held at zero; when every follower's event fraction is one, the all-cause hazard is
+held at one. This is the iterated-mean rule for a node regression with a constant target on its fitted
+rows (`constant_target`, `sequential.py:2934`) in hazard form. A continuation cell is empty, for
+example, when a node hazard of that cause is held at zero for every unit. `constant_node_plugin`
+follows per regimen as in 2.4.5.
+
+**2.5.8 Continuous $L_k$, $L_1$ alone, and carried-over settings.**
+
+- *Continuous $L_k$* is not refused: no density is fitted. What it needs is a continuation learner and
+  a hazard learner that read a continuous column (any regression learner with sample weights for
+  `pseudo_learner`; any classifier for `outcome_learner`), and positivity of $g$ and $c$ given the
+  continuous history, which the shipped iterated-mean weight report (`RegimenFit.max_weight`, effective
+  sample size) measures from the same $h^r_k$. Exact-law witnesses need a finite $L$, so the continuous
+  case gets a statistical witness against a quadrature truth (4.4).
+- *$L_1$ alone*: a design whose only nonempty block is $L_1$ fits the shipped engine, whose designs
+  already read $[W, L_1, \ldots]$ (`history_design`, `data.py:3387-3394`), and equals the fit with $L_1$
+  declared as baseline (4.4).
+- *Learners*: `outcome_learner` fits the node hazards by the shipped sequential pseudo-hazards
+  (`fit_hazards`), with the node-$k$ design `history_design(k, treatment=..., include_current=True)`
+  predicted at each slot (part (a)'s per-slot prediction designs, slot = observed $\bar A_{k-1}$ and
+  level $a$; part (c)'s `slot_design` at an MTP node 1). `pseudo_learner` fits each continuation on
+  the iterated-mean node-$k$ design (`outcome_design(data, plan, k, ...)`, with the arm block at a
+  policy node and the dose at an MTP node), stacked over the later nodes with the later node's grid
+  time as a column, cause by cause as `fit_hazards` builds $\lambda_j = \rho_j(1 - \sum_{i<j}\lambda_i)$, by a
+  weighted regression of the fraction $p(s, j)/(\rho(s) - \sum_{l<j} p(s, l))$ with weight
+  $w(\rho(s) - \sum_{l<j} p(s, l))$, clipped into $[0, 1]$. One fit per node and cause, pooled over the
+  later nodes (open question 9). H6 narrows: `pseudo_learner=` is refused on a hazard fit only without
+  covariates after baseline.
+- *Carried over*: competing causes, observation weights, clusters, `g_bounds` (on the cumulative, as
+  the iterated-mean path), `alpha`, `node_bounds=` (on sub-node 0 only: they bound the data's
+  hazards, and a continuation hazard is not one), `markov_order=` (the node designs above apply the
+  iterated-mean windows; no path is built, so H23 narrows to designs without covariates after
+  baseline), cross-fitting, `iterate=`. Refused: H27-H31 (1.2). The shipped refusals of `Separable`
+  regimens, `SurvivalCTMLE`, `SurvivalDRTMLE` and `hazard_pooling="pooled"` on a design with
+  time-varying covariates (`estimator.py:4736-4745`, `collaborative.py:385`, `drift.py:1296`,
+  `pooled_hazards.py:91`) stay and are not reached through the hazard route; PR (b) adds a trigger test
+  for each.
+
+**2.5.9 Remainder and conditions.** The remainder is the iterated-mean one at the implied
+$\bar Q_k$. With $\tilde M_{k,jt} = E_0[\hat Q_{k+1,jt}(H_{k+1}) \mid H_k, A_k, C_k = 1, Y_k = 0]$, the true
+regression of the estimated next stage, a telescoping of the recursion gives
+
+$$\hat\psi - \psi_0 + P_0 D^*(\hat P) = \sum_{k \le t} E_0\Big[(\hat h^r_k - h^r_{0,k})\,R_k\Big\{\sum_l (\lambda_{0,l} - \hat\lambda_l)(k)\,\hat\kappa^l(k) + \Big(1 - \sum_l \lambda_{0,l}(k)\Big)(\tilde M_k - \hat M_k)\Big\}\Big],$$
+
+up to the empirical term $(P_n - P_0)\hat Q_1$: a product of the cumulative weight error with the
+hazard error and with the continuation error. It is zero when every treatment and censoring factor is
+right, or when every hazard and every continuation is right (each continuation relative to the
+regression of its own estimated pseudo-outcome). Rytgaard et al. (2022), display (13) and Remark 1, is
+its continuous-time form with the same double robustness. Asymptotic linearity follows from Theorem 2
+of that paper under $P_n D^* = o_P(n^{-1/2})$, $R_2 = o_P(n^{-1/2})$ and its Donsker condition, or
+cross-fitting; the paper states that its framework covers discrete time (`sources.md` §2,
+"Discrete-time remarks"). The variance estimate is consistent when both families are. Positivity:
+$\overline{gc}_k$ bounded away from zero along the regimen, `g_bounds` and `alpha` as now.
+**Linear-remainder verdict: no.** Each continuation regresses an estimated outcome on observed
+covariates, as every iterated-mean node does; no nuisance is fitted on an estimated index.
+
+The H15 reason does not hold here. On the backward pass the natural treatment at node $k$ is observed
+at each observed history, as on the iterated-mean path, so an MTP at a later node would need only the
+hazards and continuation at each unit's shifted dose, the held cells of those slots and the
+iterated-mean ratio in $h^r_k$, and its EIF would be the shipped iterated-mean MTP EIF regrouped. PR (b)
+does not build it (H27); open question 7.
+
+**2.5.10 What (b) adds over `survival_model="iterated_mean"`, and the option not to build it.**
+
+| property | iterated mean with $L_k$ (shipped) | hazard fit with $L_k$ (part (b)) |
+| --- | --- | --- |
+| estimand, identification, EIF, efficiency | the same | the same: the EIF is regrouped by an identity |
+| remainder | product of weight and node-regression errors | the same product, the node error split into hazard and continuation errors |
+| curve over horizons | no claim; `isotonic=True` projects each regimen's and cause's curve on its own and leaves every influence curve as it was, a convention valid only where the true curve is strictly increasing (`longitudinal-tmle.md`, "The isotonic projection") | non-decreasing in floating point for every regimen and cause, with the influence curve of the reported estimate |
+| causes | each cause its own recursion; nothing ties $\sum_j F_j$ to all-cause survival | one sub-distribution per unit: $\sum_j F_j \le 1$, and the all-cause survival from the same hazards is one minus it |
+| what is fitted, per regimen and cause, all horizons reported | $T(T+1)/2$ regressions of composite pseudo-outcomes | $T$ node hazard fits on observed events (shared by the regimens) and $T - 1$ continuation fits pooled over the later nodes, on about as many stacked rows as the iterated-mean regressions use |
+| node bounds | bounds on the regression of the node (`NodeBound`) | bounds on the cause-specific hazards (Benkeser et al. 2018), as on the held hazard fit |
+| finite-sample behaviour | no theory says which is better; the study's reporting cell measures the paired difference and the non-monotone share, as in (c) and (d) | |
+| cost to the package | shipped | a second targeting route (one module), a soft-label continuation fit, five refusals, one study |
+
+So (b) adds no efficiency and no estimand. It adds a coherent curve with an influence curve that
+belongs to it, the hazard structure (node hazards on real events, bounds on hazards), and linear rather
+than quadratic growth in learner fits with $T$. Whether that is worth a second route is the person's
+decision:
+
+- **A. Build (b) as above** (recommended): it is the only way the package can report a monotone,
+  coherent competing-risk curve under time-varying confounding with its own influence curve, and it
+  closes X70. Its theory is the shipped EIF; its novelty is engineering (the soft continuation, the node
+  panel), which 4.4 tests term by term.
+- **B. Do not build (b)**: H2 stays, with its alternative (`survival_model="iterated_mean"`, with
+  `isotonic=True` for a monotone curve), as an `api_redirection`; X70 closes after (a) with a delivered
+  note saying why. No estimand is lost.
+- **C. Rytgaard's form read literally (one scalar regression per horizon and cause)**: rejected. It
+  splits each iterated-mean regression in two and loses the curve, so it adds nothing over the shipped
+  path.
+
+**Stitelman's form, the comparison.** Stitelman et al. (2012) model every level factor of a
+discretized $L$ and fluctuate each one in one backward pass, under a Markov restriction that makes the
+sums small (`sources.md` §1(c)-(f)). Their plug-in is a full g-computation from one law, so it is
+coherent too. Rev 3.1 does not take it: it needs a density for each $L_k$ (a continuous $L_k$ must be
+discretized, which changes the estimand's adjustment set), its exact sums grow exponentially without
+the Markov restriction, it has no theorem, and its high-informative-censoring coverage was 0.898
+(`sources.md` §1(g)-(h)). The backward pass above gets the same coherence without a density, by
+holding each regression of the future as a hazard curve.
 
 ## 3. Code
 
@@ -685,7 +1046,72 @@ one pinned `SurvivalDRTMLE` value.
 
 ### 3.4 PR (b)
 
-Rev 3.
+- New module `src/cleverly/longitudinal/hazard_backward.py` (the hazard module is 3,372 lines):
+  - `NodePanel` (frozen dataclass): `node` (int, from one), `inputs` (`HazardInputs` in the weighted
+    form, sub-node axis of length $t_{\max} - k + 1$, slot axis $U_k$), `initial` (`HazardState`),
+    `horizons` (the reported $t \ge k$ as sub-node indices), `slot_q` (`(n, U_k)` the regimen's slot
+    mixture).
+  - `pseudo_distribution(state, slot_q, rows) -> FloatArray` `(n, S, J)`: $p(s, l)$ of 2.5.3 as
+    products $q\,S_a(s-1)\,\lambda_{a,l}(s)$ summed in slot order, zero off `rows`.
+  - `soft_panel(pseudo, alive) -> (rho, fractions)`: $\rho$ `(n, S)` and $p/\rho$ `(n, S, J)`, zero where
+    $\rho = 0$.
+  - `fit_continuation(data, plan, k, pseudo, *, learner, folds, cause_order, n_jobs, slots) -> FloatArray`
+    `(n, S, U_k, J)`: the stacked soft-label fit of 2.5.8 on `plan.masks(data).at_risk(k + 1)`,
+    designs from `outcome_design(data, plan, k, arm=..., dose=...)` with the later node's grid time
+    appended, cause by cause; a cell whose weighted fraction sum is zero or full fits no learner, as
+    `constant_target` does. Out of fold under cross-fitting, per 2.5.6.
+  - `node_panel(data, plan, k, node_hazards, continuation, pseudo, weight, *, alpha, node_bounds) ->
+    NodePanel`: the table of 2.5.4; held cells keyed (sub-node, slot key, cause) over rows with
+    positive loss weight (2.5.7), via `HazardInputs.cells`; a `HazardBounds` bounding sub-node 0 only.
+  - `backward_pass(data, plan, initial, weight, *, horizons, pseudo_learner, folds, tol, step_size,
+    max_steps, iterate, warn) -> BackwardFit`: 2.5.5 for one regimen; each node calls `walk_curve`
+    unchanged on its panel.
+  - `BackwardFit` (frozen dataclass): `levels` `(J, H)`, `curves` `(J, H, n)` (the sum over nodes of
+    `_score_terms` on each final panel, plus $\sum_{s \le t} p_1(s, j) - \hat\psi$, times $w$), `record`
+    (`HazardFit`), `nodes` (`tuple[HazardFit, ...]`, one per node walk).
+  - `target_time_varying(data, plans, initial, mechanism, *, ...) -> dict[(label, cause, horizon),
+    RegimenFit]`: one pass per regimen; the weight $w\,h^r_k$ from the plan's iterated-mean clever
+    covariate (`plan.cumulative_numerator(data)` and `mechanism.cumulative(data, plan, g_bounds)`,
+    or the following indicator on a plan without a policy node); positivity fields of `RegimenFit`
+    filled as on the iterated-mean path.
+  - The refusal constants and builders of H27 to H31.
+- `hazard.py`:
+  - `HazardFit` gains `nodes: tuple[HazardFit, ...] = ()`; the regimen record of a backward pass has
+    `score` and `score_scale` summed over nodes, `n_iter` the total accepted steps and `trace` the
+    relative score after each node walk.
+  - `HazardInputs.events` documented as fractions in $[0, 1]$. `walk_loss` (`xlogy` on the events,
+    `hazard.py:1866-1868`) and `_score_parts` are linear in them and read them unchanged. `_held_cells`
+    (`hazard.py:1574-1611`) is not: it marks a row "with event" when `events > 0` and a cell full when
+    no follower is event-free, and it takes followers by the `(n,)` observation weight. The panel uses
+    a variant: followers by the `(n, T)` loss weight, a cell empty when its followers' weighted event
+    fractions sum to zero, full when every follower's all-cause fraction is one. On binary events and
+    the observation weight it returns the shipped cells (a unit test checks both, and the shipped call
+    sites keep the shipped function). A unit test checks a fractional panel's score and loss against a
+    hand computation.
+  - `fit_hazards`: on a design with covariates after baseline, predicts each node at the regimen
+    slots from part (a)'s per-slot prediction designs (slot = observed $\bar A_{k-1}$ and level $a$),
+    and from `slot_design` at an MTP node 1.
+  - `refuse_hazard_design`: H2 removed; H27 (with the order H22, H27 on these designs); H23 and H6
+    narrowed; H28, H29 and H30 checked here with the settings, before any learner, because they read
+    the design.
+- `estimator.py`: `_run_hazard` and `_hazard_block` route a hazard fit with a nonempty
+  `time_varying_names[k]`, $k \ge 2$, to `target_time_varying` (the line
+  `levels = level_plans(prepared) if hazard ...`, `estimator.py:5720`, is not used there); the mechanism
+  is the iterated-mean `fit_mechanism` on the regimens' plans; `pseudo_learner` is passed; H31 in the
+  replay entry (`_refit_bound`). An internal flag runs the untargeted backward pass (walks skipped,
+  continuations on untargeted pseudo-outcomes) for the study's targeting-necessity family and one unit
+  test; `initial_levels` of the record holds it when the flag is set and the node-1 panel's initial
+  plug-in otherwise, and the docstring says which.
+- Memory: each panel is `(n, t_max - k + 1, U_k, J)`, and each stacked continuation design has
+  $n_k (t_{\max} - k)$ rows. No path is enumerated, so no cap; the PR smoke records the traced peak at
+  $T = 10$.
+- Support row G63: the hazard fit with covariates after baseline, held and multi-node, in sample and
+  cross-fitted, `experimental` until `hazard-time-varying` passes.
+- No-movement gate (3.0) over the list re-derived by the grep, adding `hazard-msm`, `hazard-mtp` and
+  `hazard-multinode` once registered. The held path without covariates after baseline and the
+  iterated-mean path keep their code; `test_hazard_block_pin.py` stays green.
+- Size estimate: about 900 lines for the module, 200 changed in `hazard.py` and `estimator.py`, 1,100
+  lines of tests and law code.
 
 ### 3.5 Support-row ids and shared files
 
@@ -797,6 +1223,78 @@ $q(1 \mid a_{k-1}, W)$ depending on the previous arm, and a one-hot policy "stay
 - **Cap.** H17 fires before any learner at the predicted peak; the prediction test recomputes it.
 - **Refusals.** H15, H18, H21, H22 (both orders), H23, H26; H1's test turns into a fit test.
 
+### 4.4 (b)
+
+New `tests/unit/test_hazard_time_varying.py` and a law module
+`tests/discrete_law_hazard_time_varying.py`, whose truths and exact EIFs are sums over the support
+(paths of $W$, $\bar L$, $\bar A$, $\bar C$, $\bar Y$) and share nothing with the estimator. Two base laws: (H)
+held binary $A$, $T = 4$, $W = (W_1, W_2)$ finite, binary $L_k$ ($k \ge 2$) from $(W_1, A, L_{k-1})$,
+dropout from $(A, W, L_k)$, hazard from $(k, A, W, L_k)$, one cause and a two-cause variant (the
+structure of `make_point_survival`, `survival_point.py:14-16`); (M) binary $A_k$ at three nodes from
+$(W, L_k, A_{k-1})$, binary $L_k$ from $(W, A_{k-1}, L_{k-1})$, dropout from $(W, A_k, L_k)$, hazard from
+$(k, W, A_k, L_k)$, with regimens always, never, the rule "treat when $L_k = 1$" and a known policy
+$q(1 \mid L_k) = 0.3 + 0.4 L_k$. Witnesses use `abs=1e-8` at `tol=1e-10`, as 4.1.
+
+- **Regrouping identity.** On a 200-row panel with random hazards, continuations and mechanism, the
+  regrouped $D$ of 2.5.2 equals the iterated-mean $D$ at $\bar Q_k = \lambda_j + (1 - \sum\lambda) M_k$ row by
+  row within `1e-12`.
+- **Soft-hazard identity.** For random sub-distributions and hazards, the panel score of 2.5.3 equals
+  $\sum_{s \le t} p(s, j) - F^\nu_j(t)$ within `1e-10` (the tail divides by $S^\nu$; a scratch check
+  of 200 random cases at two causes and five nodes agreed to about `2e-12`), at one and two causes.
+- **Law-as-data witnesses.** Correct mechanism, wrong hazard learner and wrong continuation learner
+  (both without $L_k$): every estimate equals the enumerated truth, every horizon, cause and regimen,
+  on (H) and (M), and on (H) with a "one level up" MTP at node 1 on a three-arm variant.
+- **Influence curve.** Saturated hazard and continuation learners on law-as-data: the walks do not move,
+  the curve equals the iterated-mean fit's curve row by row within `1e-10`, and its SD equals the exact
+  EIF SD within `1e-10`. Mutation: `BackwardFit` assembles the curve from sub-node 0 of each panel only
+  (no covariate term); its SD misses the exact EIF SD by more than 1%.
+- **Mutation: no continuation walk** (sub-nodes $\ge 1$ masked from the direction). Wrong continuation,
+  correct mechanism: misses by more than `1e-3`. Control: a continuation learner saturated in the node
+  design. The loss weight $h^r_k$ is a function of $(H_k, A_k)$, constant on each cell, so the covariate
+  score is exactly zero and the mutation agrees within `1e-8`.
+- **Mutation: no hazard walk** (sub-node 0 masked). Wrong hazard: misses by more than `1e-3`. Control:
+  a saturated hazard learner, by the same argument; agrees within `1e-8`.
+- **Mutation: weight without its own node's retention** (the covariate term at node $k$ weighted by
+  $h^r_k c_k$, as if $L_{k+1}$ preceded $C_k$): misses by more than `1e-3` on (M) with dropout. Control:
+  the same law without dropout, where every $c_k$ is one; agrees within `1e-8`.
+- **Mutation: stale pseudo-outcome** (the soft events of node $k$ built from node $k + 1$'s initial
+  curve, not its targeted one): misses by more than `1e-3` with a wrong hazard. Control: saturated
+  learners, where nothing moves; agrees within `1e-8`.
+- **Mutation: hard at-risk** ($\rho(s)$ replaced by one at every later sub-node): misses by more than
+  `1e-3`. Control: a law whose events happen at the last node only, where $\rho \equiv 1$; agrees within
+  `1e-8`.
+- **Mutation: continuation $\kappa$ without its tail** ($1\{l = j\}$ alone at sub-nodes $\ge 1$): misses by
+  more than `1e-3` at $t = 4$. Control: the reported horizon $t = 2$, where every continuation has one
+  sub-node and no tail; agrees within `1e-8`.
+- **Mutation: observed slot at a policy node** (the plug-in reads the observed level, not the policy
+  mixture): misses by more than `1e-3` for the policy. Control: a static regimen; agrees within `1e-8`.
+- **Coherent curve.** On a statistical draw of (H) with two causes and a flat stretch (one node's hazard
+  scaled near zero, as the shipped W1 witness, `longitudinal-tmle.md`, "Monotonicity"), each one-step
+  curve is non-decreasing in floating point and each unit's incidences plus the all-cause survival from
+  the same hazards sum to one within `1e-12`. On the same draw the iterated-mean curve without isotonic
+  decreases by more than `1e-6`, so the property is not vacuous (`test_survival_monotone.py` pattern;
+  the draw is fixed in the test).
+- **Weight agreement.** $w\,h^r_k$ equals the iterated-mean fit's clever-covariate weight of the same
+  plan at every node: static, rule, policy, and an MTP at node 1 on each ratio route.
+- **Held cells.** A law where cause 2 cannot occur after node 2: the continuation cells of cause 2 are
+  held at zero, the walks converge, and the estimates equal the truth.
+- **$L_1$ alone.** A design whose only block is $L_1$ gives the fit with $L_1$ declared baseline within
+  `1e-12` (bit equality expected; the column order is the same).
+- **Continuous $L_k$.** Law (M) with $L_k$ Gaussian AR(1) given $(W, A_{k-1}, L_{k-1})$, $T = 3$, truth by
+  nested Gauss-Hermite quadrature to `1e-10`, wrong hazard learner: on $n = 20{,}000$ draws the estimate
+  lies within 4 SE of the truth and every node score is at `tol`.
+- **Markov order.** On a variant of (M) whose nuisances read the order-0 window, `markov_order=0` with
+  the correct mechanism returns the truth within `1e-8`.
+- **Node bounds.** Bounds containing the true node hazards on law-as-data: the truth within `1e-8`;
+  the continuation sub-nodes stay unbounded (asserted on the panel).
+- **Cross-fitting.** Five folds on $n = 20{,}000$ draws of (M): within 4 SE of the truth, and the
+  pooled pass solves every node score to `tol`.
+- **Convergence plumbing.** A node walk forced to one step makes `converged` false and warns.
+- **Refusals.** H27 (an MTP and an odds tilt on (M); the order H22, H27), H28, H29, H30, H31, H6
+  narrowed, H23 narrowed; the shipped time-varying refusals of `Separable`, `SurvivalCTMLE`,
+  `SurvivalDRTMLE` and `hazard_pooling="pooled"` still fire with the hazard route open; H2's test turns
+  into a fit test.
+
 ## 5. Studies
 
 One registered study per part, gated (not `reporting`), declared before its first run, with the
@@ -840,7 +1338,34 @@ fixes them. Nothing is copied from a sibling. CPU budgets are rough (to be timed
 | `hazard-msm` (d) | held binary $A$, $W = (W_1, W_2)$ finite, $V = W_1$, $T = 5$, one cause; and a competing-risk variant at $T = 4$ | the coefficients of a logit MSM with an $a \times V$ term and a linear horizon trend; an identity-link cell | calibration 4,000 at n = 2,000; DR 1,200 per configuration; ladder 800 at 1,000/2,000/8,000 | about 15 core-hours |
 | `hazard-mtp` (c) | (i) the `dose` scenario of `point_survival_common` (dose on 0..5) with "one level up"; (ii) a finite-$W$ Gaussian-dose law, additive shift, both ratio routes; (iii) cross-fitted (ii); (iv) a binary arm × dose vector under a `JointPolicy` shifting the dose | the survival difference at the last node and the curve | calibration 4,000 per law at n = 2,000; DR 1,200; ladder 800 | about 35 core-hours |
 | `hazard-multinode` (a) | the base law of 4.3 at three nodes, and a five-node variant for the enumerated policy | always vs never, the rule, the policy and "stay", at each horizon; an MSM cell over the static paths with a cumulative-dose term and a modifier | calibration 4,000 at n = 2,000; DR 1,200; ladder 800 | about 30 core-hours |
-| `hazard-time-varying` (b) | the `three_arm` scenario's binary Markov $L_k$ (`survival_point.py:14-16`), held $A$; and a two-node treatment variant | rev 3 | rev 3 | rev 3 |
+| `hazard-time-varying` (b) | (i) held binary $A$ with binary Markov $L_k$, $T = 5$, one cause, and a two-cause variant at $T = 4$; (ii) law (M) of 4.4 at three nodes; (iii) cross-fitted (ii); (iv) a three-arm (i) with a "one level up" MTP at node 1 | always vs never at the last node and the curve; on (ii) the rule and the policy | calibration 4,000 per law at n = 2,000; DR 1,200; ladder 800 at 1,000/2,000/8,000 | about 40 core-hours |
+
+**`hazard-time-varying` (b).** Law (i) takes the structure of `make_point_survival`
+(`survival_point.py:9-20`: logistic hazard in $(k, A, W, L_k)$, binary $L_k$ from $(W_1, A, L_{k-1})$).
+Its dropout is linear on the probability scale, which rev 2.6 found unusable for (c); the design test
+checks each declared correct learner is correctly specified and each wrong learner meets the 3-SD rule,
+and if either fails the study uses its own law of the same structure. Correct learners: the hazard is
+logistic in $(k, A_k, W, L_k)$, not saturated; the continuation is the cell mean over
+$(W, A_k, L_k, s)$, which is the true conditional future on these Markov laws under regimens reading the
+current $L_k$ only. The weight $h^r_k$ varies within those cells through the earlier factors, so
+targeting moves the fit; the pilot reports the mean walk move. Wrong learners: hazard and continuation
+without $L_k$ (logistic in $(k, A_k, W)$ and cell means over $(W, A_k, s)$), with the exact-law plug-in
+bias computed by the design test, at least 3 efficiency SDs at the primary n. The DR family's "outcome
+wrong" arm makes both wrong, its "mechanism wrong" arm drops $L_k$ from $g$ and $c$. The targeting-necessity
+family reads the untargeted backward plug-in (3.4). Families as above; the `iterated_mean_difference`
+reporting cell fits the same draws with `survival_model="iterated_mean"` (isotonic off and on) and
+reports the paired-difference ratio and the non-monotone share with no floor (as rev 2.6); on the
+two-cause law it also reports, per fit, the largest $\sum_j F_j(t)$ minus one over the horizons. Law
+(iv)'s MTP cell is a calibration cell only.
+
+**Comparators for (b).** R `ltmle` (`survivalOutcome=TRUE` with `Lnodes`, static and dynamic regimes, as
+`tests/canonical/ltmle_survival/run_study.R` runs it) and `lmtp` (survival outcomes; static, dynamic and
+shift regimes) estimate the same estimand on the same data structure, by the iterated-mean algorithm.
+They are usable for the one-cause static and rule cells. They are not run: the in-package iterated-mean
+fit is the same algorithm and `canonical-ltmle-survival` already ties it to `ltmle`, so they would add
+transitive evidence only. No software for the hazard algorithm with covariates after baseline is known
+to this plan; whether Stitelman et al.'s technical report ships any is open question 8. The evidence is
+Python property evidence, which a missing comparator never blocks.
 
 Controls and the failure each targets: the shrunken-SE control (SE × 0.70 in `hazard-msm`) must fail calibration; the
 noise control must fail; in the DR family the both-wrong configuration must show bias above the
@@ -853,8 +1378,8 @@ of its SE ratio contains 1, its coverage is consistent with 0.95 and the diagnos
 
 No comparator. R `ltmle` fits iterated means, `survtmle` a baseline treatment only, `lmtp` iterated
 means; none fits these hazard targets, so the evidence is labelled Python property evidence with no
-comparator, which never blocks (`guide/science.md`, Theory and comparators). Rev 3 checks whether
-the Stitelman et al. (2012) software is a usable comparator for (a) and (b).
+comparator, which never blocks (`guide/science.md`, Theory and comparators). For (b), see the
+paragraph above: R `ltmle` and `lmtp` compute its estimand by the iterated-mean algorithm.
 
 Runs: cloud runner threads (each study is under 24 hours on 4 cores), unless the local queue is idle
 and faster. Fix-row studies keep priority.
@@ -885,6 +1410,13 @@ Per PR, in the same PR:
   `validation-grid.md` rows of each new study.
 - `tests/unit/test_hazard_refusals.py`'s module docstring, and
   `tests/unit/test_longitudinal_mixed_node.py:466` (H11's vector test) in PR (c).
+- PR (b): the roadmap's (b) row is rewritten before it leaves ("a fluctuation of the hazards and of a
+  regression that integrates each later covariate out", source Rytgaard et al. (2022)); the
+  `scope-and-refusals.md` paragraph on H2 (lines 628-630, at x70-part-c) is replaced; `longitudinal-tmle.md` gains
+  "Covariates after baseline on the hazard path" (the EIF, the node panel, the backward pass, the
+  remainder, the comparison table of 2.5.10) and its contract-table design row drops "no covariate is
+  measured after baseline"; H6's row and message change; `docs/user-guide/survival.md` gets one
+  section in plain words (what the fit adds over the iterated-mean fit, and when it is the same).
 - Prose procedure: `python -m tests.prose`, judge, `--update`, `accepted:` reasons;
   `nox -s docs` before each handoff.
 
@@ -895,7 +1427,14 @@ Per PR, in the same PR:
    `hazard-mtp`.
 3. PR (a): builds on (c); the generalized slot arrays. Study `hazard-multinode`, with its own MSM
    cell over multi-node regimens.
-4. PR (b): after the reading and rev 3; builds on (a).
+4. PR (b): after rev 3.1's review and the person's decision (2.5.10). It builds on (a)'s branch for
+   the multi-node refusal order (H22 first), the per-slot prediction designs of `fit_hazards` and the
+   multi-node routing in `estimator.py`; it uses none of (a)'s path slots. It needs (c) for `slot_design`
+   and the weighted `HazardInputs` form. The held-design half needs nothing from (a): if (a) has not
+   merged when (b) starts, (b) may split into (b1) held designs (narrows H2 to multi-node designs) and
+   (b2) multi-node designs (removes H2), each with its own cells of `hazard-time-varying` (open question
+   10). Study `hazard-time-varying`. Under option B, PR (b) is a docs-only PR that re-types H2 and closes
+   X70.
 
 Each PR: implementation, Opus-medium implementation review, remediation, study declaration and design
 review, smoke, runner brief, run, register, PR, green CI, admin merge. X91 part G touches different
@@ -911,3 +1450,26 @@ The rev 1 review answered each (`plan-review.md`, "Open questions"); the answers
    (2.4.1, 2.4.2).
 4. *Cap value.* Fixed in code from the measured peak, target 2 GB (2.4.3); not a keyword.
 5. *PR split.* One PR per part (accepted).
+
+Rev 3.1 adds these, for the person and the plan review:
+
+6. *Build (b)?* The person's decision (2.5.10): A, build it (recommended), or B, keep H2 with its
+   iterated-mean alternative and close X70 after (a). C is rejected.
+7. *A modified treatment policy or an odds tilt on a multi-node design with covariates after baseline
+   (H27).* The backward pass removes the H15 obstacle, and the EIF would be the shipped iterated-mean
+   MTP EIF regrouped. Recommendation: leave it out of PR (b) and open a follow-up row if wanted.
+8. *Locators for a first-hand reading* (none blocks; 2.5 rests on the shipped EIF): (i) Rytgaard et al.
+   (2022) §5.1, §7.3 and Supplement S3.2 (or arXiv v1 App. C.2): whether the fluctuation of
+   $Z_{t,L(t)}$ has one parameter pooled over $t$, and whether the §7.3 iteration is needed only for that
+   reason; (ii) Theorem 1 and display (19): the index of $h^G$ in the covariate term when a covariate
+   jump and a treatment decision share a time, to confirm the weight through node $k$ on the term of
+   $L_{k+1}$; (iii) the Stitelman, De Gruttola and van der Laan (2011) technical report: whether software
+   for the time-dependent TMLE exists, as a comparator of the coherent plug-in.
+9. *Continuation fits pooled over the later nodes* (one fit per node and cause, with the later node's
+   grid time as a column) or one fit per (node, later node), as the iterated-mean path fits one per
+   (node, horizon). Plan: pooled; the review may prefer the other.
+10. *Split PR (b) into (b1) held and (b2) multi-node* if (a) has not merged when (b) starts.
+11. *The fits-differ reading* of `hazard-time-varying`: reported with no floor, as rev 2.6; the owner
+    decision pending for (c) and (d) applies here too.
+12. *Declared stopping rules on (b)* (H30): a later row could split each threshold over the node walks
+    of a target; not needed for any acceptance item.
