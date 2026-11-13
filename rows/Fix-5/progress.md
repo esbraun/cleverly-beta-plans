@@ -106,3 +106,52 @@ One dated entry per step, newest last.
   10^8 draws, law-B own curves by population normal equations, guard constants, probe 1/2/4/5/6
   reproductions, the 50-draw route pilot) and stage 5 (study module, design test, learner
   screen, pilots, timings, runner brief) were not started in this session.
+- 2026-11-13: stage 2 to 4 leftovers, commits 6dc36b7, 74cb2e8, 26f1922, 52cfad8, d1a8ecf,
+  effa979, 6a479ad, 817d5d5 (pushed to `claude/project-thread-rjlmr8`).
+  - **Witness 3a, p1** asserted at the rev 3.3a floor: +0.327% > 0.1% (p4 +2.71% > 1%).
+  - **Own curves in numpy** (`tests/studies/mtp_pricing_own_curve.py`,
+    `mtp_boundaries_own_curve.py`), matched to cleverly's influence curves to 1e-8 (measured at most
+    7e-10, law P tau5 LTMLE primary; others 1e-11 to 1e-14). Least squares by chunked QR (normal
+    equations were too noisy for the spline GLM's stop rule). SDR's psi is mean(phi_1).
+  - **Law P** (`law_p_moments.csv`): 10^7-row fits, 10^8 draws in 100 checkpointed chunks, 99%
+    chunk-bootstrap band (10,000 resamples), n_kappa at the upper bound. tau5 price_down: kappa 2,045
+    to 2,148, n_kappa 34,737 to 36,629 (so `N_P` = 73,600); tau5 price_up ey 1,908 to 1,928, ate 2,434
+    to 2,464; tau3 price_down 2,600 to 2,662; tau3 revenue price_up 338; tau2 at most 689. At tau2 the
+    quadrature (orders 24, 40, agree to 1e-8) lies inside every MC band.
+  - **Law B own curves** (`law_b_own_moments.csv`), population normal equations on the quadrature
+    grid, orders 24 and 40 agree to 6e-12. Calibration learners meet the EIF (p4 52,158 / 44,224; p5
+    3,120 / 2,357); primary learners sit just below it (p4 ate 47,956 to 48,328).
+  - **Guard constants** in the four study modules; `test_mtp_tail_size.py` derives them from the CSVs
+    (check 1 plus three mutation controls). Below the rule: boundaries p4 truth rows and cells, **and
+    the p5 contrast truth rows (atom_ltmle, atom_sdr) and the p5, p5_sdr calibration cells**
+    (n_kappa 3,120 against n 5,000 / 2,000; rev 1 expected p4 only); pricing price_down at tau5 and
+    **tau3** (2·n_kappa 5,282 to 5,324 > 5,000); the three tau5 calibration cells (1,928 at n 2,000).
+    Gated: tau5 price_up truth rows (ate 2·2,464 = 4,928 ≤ 5,000, narrow), ey[p5] (4,714). Not computed:
+    the 7 learned-ratio calibration cells at tau2/3 (revenue and cross-fit included).
+    **Needs a plan decision for stage 5:** 6.1 lists no gated twin for the p5 contrast (least gated n
+    6,400) or the p5/p5_sdr cells, so check 2 would fail for them; the conditional `price_down_tau3`
+    twins are now required (least gated n 5,600); the `price_up_tau5` truth twins are not; the
+    `up_*_tau5` calibration twin is 4,000, not the planner 5,600.
+  - Decisions where the plan was silent: the property learners' LTMLE own curve (exact ratio) is the
+    law-P EIF proxy, and for the revenue cell the revenue fit's; law-B own curves use the exact ratio
+    (the limit of the binned oracle); only interval_calibration positives and primary truth rows are
+    Wald cells (necessity and DR positives read bias and displacement); keys `scenario/estimand`, one
+    key per lmtp/cleverly pair; tail sizes stay in CSVs read by the test, so the study modules gain no
+    import; the twins' check 2 is left to the new study. A learned-ratio cell whose EIF lower bound
+    already puts it below is classed below.
+  - **Probes** (`probes.py`, `run.py --probes ... --checkpoint DIR`, about 6 CPU-h), summaries
+    rebuilt and cited numbers pinned by `test_heavy_ratio_probes.py`. Probes 1, 2, 4, 5 (law P), 6
+    (law P) and the learner screen reproduce the plan's numbers. Differences: law B probe 5/6 read the
+    oracle binned density at the policy dose (the probe read the exact ratio), so third decimals move
+    (probe 5 law B correct max SE ratio 1.04 to 1.105, plan 1.04 to 1.10; primary share 0.66 to 0.68,
+    plan 0.66 to 0.67; probe 6 p2 max d5 coverage 0.920 to 0.953, plan 0.913 to 0.953). Screen
+    q1q_initial_d5 mean 2.355 rounds to 2.35 (plan 2.36). Probe 2's ey row reads 23 of 63 (its draws
+    were chosen on the contrast).
+  - **50-draw pilot not run**: the twin route is fixed by 4.6 and open question 4 (exact ratio on the
+    classifier route, law-B `OracleRatio`, pinned to the closed form at 1e-12); rev 3 dropped the rev 1
+    classifier-versus-density tolerance test the pilot would have sized.
+  - Verification: ruff format/check over the tree and mypy clean; test_mtp_tail_size + test_mtp_own_curve
+    47 passed; test_heavy_ratio_probes 20 passed; test_heavy_ratio_reading, test_mtp_pricing_design,
+    test_mtp_boundaries_design, test_study_provenance, test_policy_variance 308 passed;
+    `git status -s tests/canonical/` empty.
+  - Still open: stage 5 onward.
