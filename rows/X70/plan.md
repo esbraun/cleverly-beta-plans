@@ -1,9 +1,36 @@
 # X70 plan: hazard targeting beyond a held baseline treatment
 
-Rev 2.2, 2026-11-13. Code cited at cleverly-tmle `main` 9246a334. Planner: thread "Add hazard
+Rev 2.3, 2026-11-13. Code cited at cleverly-tmle `main` 9246a334. Planner: thread "Add hazard
 targeting beyond held baseline". Roadmap: `docs/roadmap.md` section "X70. Hazard targeting beyond
 a held baseline treatment" (lines 811-830); refusals H1, H2, H5, H7, H11 in
 `docs/technical-reference/scope-and-refusals.md` lines 591-620.
+
+## Rev 2.3 (study law of part (d))
+
+Recorded 2026-11-13 after the `hazard-msm` fits-differ pilot (200 draws, n = 2,000) failed both
+section 5 floors on the declared law (minimum $P(A = 1 \mid W)$ 0.15): the paired-difference ratio
+was 0.010 to 0.014 and no iterated-mean curve decreased (0 of 200, 99% interval [0, 0.026]).
+
+Why: with correctly specified parametric learners both fits are efficient, so their difference is
+$o_P(n^{-1/2})$; they separate in finite samples only where overlap is limited. Scratch pilots
+(200 draws each, n = 2,000, this law's hazard) by the minimum treatment probability:
+
+| min $P(A=1 \mid W)$ | paired-difference ratio by coefficient | coverage | SE / empirical SD |
+| --- | --- | --- | --- |
+| 0.154 (declared) | 0.012 to 0.017 | 0.925 to 0.94 | 0.93 to 0.97 |
+| 0.083 | 0.033 to 0.057 | 0.935 to 0.955 | 0.97 to 1.06 |
+| 0.066 | 0.039 to 0.082 | 0.945 to 0.955 | 0.99 to 1.03 |
+| 0.055 | 0.053 to 0.126 | 0.93 to 0.965 | 0.98 to 1.06 |
+| 0.047 (other strata 0.18) | 0.06 to 0.52 | 0.80 to 0.93 | 0.84 to 0.98 |
+
+The iterated-mean curve never decreased on any of these laws, nor at n = 150 or 400, nor with
+rare events (hazard about 1% per visit): with parametric learners it is monotone in practice.
+
+| change | sections |
+| --- | --- |
+| the mechanism of both study laws becomes `treatment = (-2.85, 1.5, 2.1, -2.1)` (minimum 0.055, in the stratum $W_1 = 0, W_2 = 0$); every derived quantity (wrong-learner and both-wrong biases, sizes, controls, power) is recomputed by the design test | 5 |
+| the paired-difference floor (0.05) is read on the largest coefficient ratio, each ratio reported: a coefficient whose information comes from well-overlapped strata ($\beta_{aV}$ reads the $W_1 = 1$ arm) need not separate the fits | 5 |
+| for `hazard-msm` the non-monotone share is reported with its interval and carries no floor; the floor stays for the studies of (a) to (c), whose design tests revisit it with their own pilots | 5 |
 
 ## Rev 2.2 (implementation note, part (d))
 
