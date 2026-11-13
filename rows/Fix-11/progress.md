@@ -25,3 +25,49 @@ One dated entry per step, newest last.
   for the outcome". The committed artifacts therefore describe neither main's code nor any
   reproducible run.
 - 2026-11-13: plan rev 1 reviewed (`plan-review.md`: amend then implement; 0 blockers, 3 majors, 5 minors, 2 nits). Plan rev 2 adopts all: longitudinal replay audit follows the new seeding rule, A-TMLE working basis seeded, direct-fit audit table and search rule, paired sizing check with a declared rule (`s6_pooled` binds), A/A at two job counts, green-cell case. Decision card to Eric on the regeneration route (recommended: code first, regeneration after).
+- 2026-11-13: code part implemented on cleverly-tmle `claude/project-thread-1tqhtc` (commits
+  8d83500, eb1ce85, f235e1c, a test commit for the audit sites, and the `_select` argument-order
+  fix; base 0ffb28e). `seed_unset(learner, seed)` in `learners/_fitting.py`; `SuperLearner.fit`
+  seeds candidates; `resolve_learner` seeds any learner; longitudinal replay audit reads inherited
+  seeds; `RANDOM_STATE_UNSEEDED` message rewritten; A-TMLE working basis seeded with the fit's
+  `random_state`; study `CONFIGURATION` text fixed (cc_ls, candidates seeded); docs per section 6;
+  study README "Replaying the committed run" note.
+  - **Direct-fit audit (search rule re-run at the branch).** `fit_learner(`, `clone_learner(`,
+    `clone(`, `.fit(` in `src/cleverly`. Covered upstream by `resolve_learner`:
+    `estimators/_nuisance.py:1340` (`fit_on_rows`, learners from `TMLE._resolve_learner`),
+    `learners/density.py:1027` and `learners/density_ratio.py:147` (treatment learners from
+    `TMLE._resolve_learner` via `_nuisance.py` `treatment_model`, from LTMLE's
+    `resolve_learner(..., random_state=learner_seed)` via `sequential.py`, and via
+    `policy.py`/`joint_density.py`, whose learner args come from the same two), `iptw.py:483`,
+    `atmle.py:1555`, `_rule_learners.py:427,445`, longitudinal replay clones. **Seeded here with the
+    seed in scope** (decision, below): `estimators/ep.py` final learner (`_curve_at`, the EP
+    estimator's `tmle_kwargs["random_state"]`), `longitudinal/gformula.py:817,876,904` (templates
+    seeded in `ParametricGFormula._gformula_settings` with the estimator's `random_state`, not the
+    simulation seed, which is a uint64 >> 2 and out of range for scikit-learn's `random_state`),
+    `sensitivity/marginal.py:621` (declared quantile factory output and pseudo-outcome learner,
+    seeded with the draw's `seed`). **Recorded exception:** `interventions/tuning.py:468` (no
+    seed in scope). Not user-supplied (internal lbfgs logistic or scaler fits):
+    `sensitivity/simulated_confounding*.py`, `validation/_point_generated.py`,
+    `validation/_longitudinal_plasmode.py`, `validation/refute.py:4433`, `longitudinal/drift.py`.
+    The two `ctmle.py` `resolve_learner` calls without a seed are validation only (result
+    discarded), so they are not fits and not exceptions.
+  - **Decisions.** (1) Audit sites with a seed in scope are seeded rather than recorded: the
+    invariant is that a seeded fit is a function of its data and seed, and each site had a seed
+    to hand; tests in `test_learner_seeding.py` record the seed each declared learner is fitted
+    with. (2) `seed_unset(learner, None)` returns the learner, so call sites need no guard. (3) The
+    replay audit carries the inherited seed itself (not an "integer" flag): a `None` under a
+    `SuperLearner` with a `RandomState` is reported `NON_INTEGER`, which is what the fit actually
+    gives it, rather than `UNSEEDED`. (4) `WorkingDictionary.fit(random_state=None)` defaults to no
+    seed so the existing engine tests that pass `basis=None` are unchanged; the only src caller
+    passes the fit's seed. `_select` takes `random_state` before `force_arm` so the existing
+    `force_arm` mutation control (which replaces the last positional argument) still targets it.
+    (5) Test 8 uses `RBFSampler(n_components=4)`, not 10: at 10 the A-TMLE working-model lasso
+    (`atmle._coordinate_descent`) runs for minutes on n = 300 (stack seen in `_optimality`); 4
+    moves the estimate under the mutation control. The slow lasso on collinear random features is
+    an unrelated performance observation, not filed. (6) The `Generator` case of test 3 was
+    dropped: scikit-learn rejects a `Generator` as `random_state`. (7) Ruff NPY002 is suppressed
+    per line in the new test, whose subject is the legacy global generator.
+  - **Mutation controls run** (file copied with sha256, restored, hash checked): ensemble seeding
+    removed -> 6 seeding tests fail; audit inheritance removed -> 2 audit tests fail;
+    `resolve_learner` seeding removed -> 4 tests fail (including the refusal-paths sibling and the
+    A-TMLE test).
