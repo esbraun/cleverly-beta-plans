@@ -182,3 +182,10 @@ Review: [plan-review.md](plan-review.md), verdict "amend then implement" (0 bloc
 - Nits: the `_outcome_arm_start` docstring and the `history_design` comment are updated;
   `study.py:1191` ("the last k + 1 nodes only") stays true. The study page's limitations are
   left as they are: held designs carry no support row, so the study makes no claim about them.
+
+## Implementation review dispositions (2026-11-13)
+
+Review: [impl-review.md](impl-review.md), verdict "merge after fixes" (0 blocker, 0 major,
+2 minor, 2 nit). All adopted in cleverly-tmle 5a0fa780: the evidence row and the technical
+reference name the four estimators, the three-node design and the two controls; the held
+mechanism pin runs at orders 0 and 1; the outcome-design test is renamed. PR: cleverly-tmle #642.
