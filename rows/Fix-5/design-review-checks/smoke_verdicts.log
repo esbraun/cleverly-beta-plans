@@ -1,0 +1,95 @@
+                 property                                              cell        role  replicates  passed  property_passed          reading follow_up_trigger
+0    interval_calibration                  p4_sdr_twin__correctly_specified    positive           3   False            False             None               NaN
+1    interval_calibration                        p4_sdr_twin__noise_control     control           3   False            False             None               NaN
+2    interval_calibration                  p4_sdr_twin__shrunken_se_control     control           3   False            False             None               NaN
+3    interval_calibration                      p4_twin__correctly_specified    positive           3   False            False             None               NaN
+4    interval_calibration                            p4_twin__noise_control     control           3   False            False             None               NaN
+5    interval_calibration                      p4_twin__shrunken_se_control     control           3   False            False             None               NaN
+6    interval_calibration                  p5_sdr_twin__correctly_specified    positive           3   False            False             None               NaN
+7    interval_calibration                        p5_sdr_twin__noise_control     control           3   False            False             None               NaN
+8    interval_calibration                  p5_sdr_twin__shrunken_se_control     control           3   False            False             None               NaN
+9    interval_calibration                      p5_twin__correctly_specified    positive           3   False            False             None               NaN
+10   interval_calibration                            p5_twin__noise_control     control           3   False            False             None               NaN
+11   interval_calibration                      p5_twin__shrunken_se_control     control           3   False            False             None               NaN
+12   interval_calibration          up_oracle_tau5_twin__correctly_specified    positive           3   False            False             None               NaN
+13   interval_calibration                up_oracle_tau5_twin__noise_control     control           3   False            False             None               NaN
+14   interval_calibration          up_oracle_tau5_twin__shrunken_se_control     control           3   False            False             None               NaN
+15     policy_calibration                  p4_ltmle__coverage_floor_control     control           3   False            False             None               NaN
+16     policy_calibration                     p4_ltmle__inflated_se_control     control           3    True             True             None               NaN
+17     policy_calibration                           p4_ltmle__noise_control     control           3   False            False             None               NaN
+18     policy_calibration                                  p4_ltmle__option    positive           3   False            False    red: too wide               NaN
+19     policy_calibration                     p4_ltmle__shrunken_se_control     control           3   False            False             None               NaN
+20     policy_calibration                                    p4_ltmle__wald  diagnostic           3    True             True             None               NaN
+21     policy_calibration                    p4_sdr__coverage_floor_control     control           3   False            False             None               NaN
+22     policy_calibration                       p4_sdr__inflated_se_control     control           3    True             True             None               NaN
+23     policy_calibration                             p4_sdr__noise_control     control           3   False            False             None               NaN
+24     policy_calibration                                    p4_sdr__option    positive           3   False            False    red: coverage               NaN
+25     policy_calibration                       p4_sdr__shrunken_se_control     control           3   False            False             None               NaN
+26     policy_calibration                                      p4_sdr__wald  diagnostic           3    True             True             None               NaN
+27        policy_variance  boundaries_ltmle_p4__ate__coverage_floor_control     control           3   False            False             None               NaN
+28        policy_variance                  boundaries_ltmle_p4__ate__option    positive           3   False            False  red: too narrow               NaN
+29        policy_variance                    boundaries_ltmle_p4__ate__wald  diagnostic           3    True             True             None               NaN
+30        policy_variance   boundaries_ltmle_p4__ey__coverage_floor_control     control           3   False            False             None               NaN
+31        policy_variance                   boundaries_ltmle_p4__ey__option    positive           3   False            False    red: coverage               NaN
+32        policy_variance                     boundaries_ltmle_p4__ey__wald  diagnostic           3    True             True             None               NaN
+33        policy_variance    boundaries_sdr_p4__ate__coverage_floor_control     control           3   False            False             None               NaN
+34        policy_variance                    boundaries_sdr_p4__ate__option    positive           3   False            False    red: coverage               NaN
+35        policy_variance                      boundaries_sdr_p4__ate__wald  diagnostic           3    True             True             None               NaN
+36        policy_variance     boundaries_sdr_p4__ey__coverage_floor_control     control           3   False            False             None               NaN
+37        policy_variance                     boundaries_sdr_p4__ey__option    positive           3   False            False    red: coverage               NaN
+38        policy_variance                       boundaries_sdr_p4__ey__wald  diagnostic           3    True             True             None               NaN
+39        policy_variance           pricing_learned_ltmle_tau5__ate__option  diagnostic           3    True             True             None               NaN
+40        policy_variance             pricing_learned_ltmle_tau5__ate__wald  diagnostic           3    True             True             None               NaN
+41        policy_variance            pricing_learned_ltmle_tau5__ey__option  diagnostic           3    True             True             None               NaN
+42        policy_variance              pricing_learned_ltmle_tau5__ey__wald  diagnostic           3    True             True             None               NaN
+43        policy_variance             pricing_learned_sdr_tau5__ate__option  diagnostic           3    True             True             None               NaN
+44        policy_variance               pricing_learned_sdr_tau5__ate__wald  diagnostic           3    True             True             None               NaN
+45        policy_variance              pricing_learned_sdr_tau5__ey__option  diagnostic           3    True             True             None               NaN
+46        policy_variance                pricing_learned_sdr_tau5__ey__wald  diagnostic           3    True             True             None               NaN
+47        policy_variance   pricing_ltmle_tau2__ate__coverage_floor_control     control           3   False            False             None               NaN
+48        policy_variance                   pricing_ltmle_tau2__ate__option    positive           3   False            False    red: coverage               NaN
+49        policy_variance                     pricing_ltmle_tau2__ate__wald  diagnostic           3    True             True             None               NaN
+50        policy_variance    pricing_ltmle_tau2__ey__coverage_floor_control     control           3   False            False             None               NaN
+51        policy_variance                    pricing_ltmle_tau2__ey__option    positive           3   False            False    red: coverage               NaN
+52        policy_variance                      pricing_ltmle_tau2__ey__wald  diagnostic           3    True             True             None               NaN
+53        policy_variance   pricing_ltmle_tau5__ate__coverage_floor_control     control           3   False            False             None               NaN
+54        policy_variance      pricing_ltmle_tau5__ate__inflated_se_control     control           3    True             True             None               NaN
+55        policy_variance                   pricing_ltmle_tau5__ate__option    positive           3   False            False    red: coverage               NaN
+56        policy_variance                     pricing_ltmle_tau5__ate__wald     control           3   False            False             None               NaN
+57        policy_variance    pricing_ltmle_tau5__ey__coverage_floor_control     control           3   False            False             None               NaN
+58        policy_variance       pricing_ltmle_tau5__ey__inflated_se_control     control           3    True             True             None               NaN
+59        policy_variance                    pricing_ltmle_tau5__ey__option    positive           3   False            False    red: coverage               NaN
+60        policy_variance                      pricing_ltmle_tau5__ey__wald     control           3   False            False             None               NaN
+61        policy_variance     pricing_sdr_tau2__ate__coverage_floor_control     control           3   False            False             None               NaN
+62        policy_variance                     pricing_sdr_tau2__ate__option    positive           3   False            False  red: too narrow               NaN
+63        policy_variance                       pricing_sdr_tau2__ate__wald  diagnostic           3    True             True             None               NaN
+64        policy_variance      pricing_sdr_tau2__ey__coverage_floor_control     control           3   False            False             None               NaN
+65        policy_variance                      pricing_sdr_tau2__ey__option    positive           3   False            False    red: coverage               NaN
+66        policy_variance                        pricing_sdr_tau2__ey__wald  diagnostic           3    True             True             None               NaN
+67        policy_variance     pricing_sdr_tau5__ate__coverage_floor_control     control           3   False            False             None               NaN
+68        policy_variance        pricing_sdr_tau5__ate__inflated_se_control     control           3    True             True             None               NaN
+69        policy_variance                     pricing_sdr_tau5__ate__option    positive           3   False            False    red: too wide               NaN
+70        policy_variance                       pricing_sdr_tau5__ate__wald     control           3   False            False             None               NaN
+71        policy_variance      pricing_sdr_tau5__ey__coverage_floor_control     control           3   False            False             None               NaN
+72        policy_variance         pricing_sdr_tau5__ey__inflated_se_control     control           3    True             True             None               NaN
+73        policy_variance                      pricing_sdr_tau5__ey__option    positive           3   False            False    red: too wide               NaN
+74        policy_variance                        pricing_sdr_tau5__ey__wald     control           3   False            False             None               NaN
+75  reporting_calibration             up_learned_classifier_tau5_twin__wald  diagnostic           3    True             True             None               NaN
+76     sdr_default_pseudo                      p4_sdr__superlearner__option  diagnostic           3    True             True             None               NaN
+77     sdr_default_pseudo                        p4_sdr__superlearner__wald  diagnostic           3    True             True             None             False
+78            tail_option                        p4_ltmle_tail__ate__option  diagnostic           3    True             True             None               NaN
+79            tail_option                          p4_ltmle_tail__ate__wald  diagnostic           3    True             True             None               NaN
+80            tail_option                         p4_ltmle_tail__ey__option  diagnostic           3    True             True             None               NaN
+81            tail_option                           p4_ltmle_tail__ey__wald  diagnostic           3    True             True             None               NaN
+82            tail_option                          p4_sdr_tail__ate__option  diagnostic           3    True             True             None               NaN
+83            tail_option                            p4_sdr_tail__ate__wald  diagnostic           3    True             True             None               NaN
+84            tail_option                           p4_sdr_tail__ey__option  diagnostic           3    True             True             None               NaN
+85            tail_option                             p4_sdr_tail__ey__wald  diagnostic           3    True             True             None               NaN
+86            tail_option              pricing_ltmle_tau5_tail__ate__option  diagnostic           3    True             True             None               NaN
+87            tail_option                pricing_ltmle_tau5_tail__ate__wald  diagnostic           3    True             True             None               NaN
+88            tail_option               pricing_ltmle_tau5_tail__ey__option  diagnostic           3    True             True             None               NaN
+89            tail_option                 pricing_ltmle_tau5_tail__ey__wald  diagnostic           3    True             True             None               NaN
+90            tail_option                pricing_sdr_tau5_tail__ate__option  diagnostic           3    True             True             None               NaN
+91            tail_option                  pricing_sdr_tau5_tail__ate__wald  diagnostic           3    True             True             None               NaN
+92            tail_option                 pricing_sdr_tau5_tail__ey__option  diagnostic           3    True             True             None               NaN
+93            tail_option                   pricing_sdr_tau5_tail__ey__wald  diagnostic           3    True             True             None               NaN
