@@ -16,13 +16,13 @@ own label's rows in `tests/canonical/hazard_multinode/pilot.csv.gz`.
 
 ## Steps
 
-1. Clone `esbraun/cleverly-tmle` and check out branch `claude/x70-part-a` at commit **8b05c2e**.
+1. Clone `esbraun/cleverly-tmle` and check out branch `claude/x70-part-a` at commit **fcc2751** (it changes only a design test after 8b05c2e, so the pilot rows are the same).
    Stop and report if HEAD differs.
 2. Set up the environment as `README.md` describes (uv, the `dev` extra). Then run:
    `export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1`
 3. Run a smoke test (about a minute). It must exit 0 and write rows with an empty `refusal`:
    `python -m tests.studies.hazard_multinode_pilot --jobs $(nproc --all) --labels calibration_four wrong_learner_node --draws 2 --output /tmp/hazard-multinode-smoke.csv.gz`
-4. Create branch `x70/hazard-multinode-pilot` from 8b05c2e. Run the labels one at a time, in
+4. Create branch `x70/hazard-multinode-pilot` from fcc2751. Run the labels one at a time, in
    this order. Each line gives the draws and approximate CPU-hours.
    - `calibration_base` (8,000 draws, about 3.3 h)
    - `calibration_four` (8,000 draws, about 4.5 h)
