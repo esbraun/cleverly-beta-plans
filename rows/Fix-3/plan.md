@@ -96,7 +96,7 @@ Rev 4's disposition table stands in git (`bf9ace4`).
 | what it does not fix | SE-ratio reds (`X8-*`, leverage); a heavily skewed outcome in a tiny stratum (lognormal 1.2: 0.918 widened, exploratory), which stays a stated limit under the new skew owner; the median-bias term of the studentized statistic (9.3) |
 | studies | study 1 `small-sample-wald` registers as run (`reporting`, red rows with owners). Study 2 `asymmetric-wald`: 12 gated cells at R = 4,000 (nine on five new held-out laws, three on owner laws) under the 5.1 legs and a tail clause; family pass probability at perfect calibration 1.0000 (0.972 at R = 2,000); designed chance of no red row 0.978; witness powers 0.9997 and 1.0; about 4 CPU-hours, declared budget 12 (9.7, 9.8) |
 | PRs | PR 1 (landed on its branch; study 1 declared and run). PR 2: means flip, both statuses with inheritance, band rule, audit of bounded means and withheld rows, docs, study 1 registration. PR 3: `curve_acceleration`, arm components on differences, MOVER, skew-widened t, inverted tests, study 2, audit, docs. Fix-3 closes at the PR 3 merge |
-| for Eric | 8.11 difference withholding ships in PR 2 (recommended yes); 8.12 decline the binary-coefficient falsifier's capped t (recommended); 8.13 accept the skew-widened interval's width cost on symmetric laws, about 3% to 6% (recommended) |
+| for Eric | 8.11 difference withholding ships in PR 2 (recommended yes); 8.12 decline the binary-coefficient falsifier's capped t (recommended); 8.13 accept the skew-widened interval's width cost on symmetric laws, about 4% to 6% (recommended) |
 
 ## 0. Sources read
 
@@ -306,7 +306,7 @@ studentizes that member by its `plugin_std_error`, as Fix-2 D7 does for a withhe
 stays in the band. Fix-2's PR or this row's PR 2, whichever lands second, carries the band change
 with Fix-2's test 11.
 
-**Not withheld.** No estimate is withheld on its df. Below 5 the t reference reads 5 df (2.5).
+**Not withheld.** No estimate is withheld on its df. Below 5 the t reference reads 5 df (2.5; PR 3).
 Clustered estimates keep today's interval. In-sample flexible learners are neither refused nor
 repaired. The design smoke of the forest pair (5.2) found the SE ratio short of 1 with and
 without cross-fitting (0.940 and 0.915, 400 fits each, exploratory), so cross-fitting alone is not
@@ -1027,6 +1027,15 @@ Wall time: cloud (4 cores) about 6 hours; local (16 cores) about 1.5 hours.
 
 ### 6.1 Pages and files that change
 
+**Rev 5.** PR 2 makes the rows below for bounded means, the two statuses (with inheritance by
+differences) and the band only: the `inference.md` section is titled "Small-sample scale" and
+carries the means rule, both withheld cases, the claim and the claim limit; the evidence page is
+study 1's (`small-sample-wald-intervals.md`) with its red rows and owners as registered; the
+workflow and results-assessment text is the first and last sentences of 9.10's text; the
+sensitivity row keeps only the zero-strength relation; `docs/references.md` gains
+Brown-Cai-DasGupta. Everything about the t, the df column, differences' intervals and continuous
+targets moves to PR 3 (9.10).
+
 | file | change |
 | --- | --- |
 | `docs/technical-reference/inference.md` | new section "Small-sample reference and scale" after "Influence-curve variance" (`:10`): the rules by outcome family, the cap, both withheld cases, the claim and its limits. The claim limit: "on the boundary law at n of 500 and 1,000, an interval is withheld in about 10% and 1% of samples, when the stratum's treated rows hold no non-event; the out-of-range share without such a cell is reported beside it; the coverage claim is conditional on an interval being shown". Also: the withholding decision reads the data and is itself random; the status rows (`:116`); "Few clusters" (`:324`); "Simultaneous bands" (`:456`), with the constant-cell refusal and the out-of-range member's identity band |
@@ -1049,53 +1058,70 @@ Each doc edit follows the documentation procedure (`python -m tests.prose`, judg
 
 ### 6.2 Roadmap and TRACKER
 
-- Fix table row 2 leaves at the PR 2 merge.
-- Owners as 5.5: `strata-boundary-mean` keeps only the band cell; `F3-normal-reference` takes its
-  committed pointwise reds; `composite-high-arm`, `F4-calibration-draws`, `X8-logit-small-stratum`,
-  `X8-identity-small-stratum` gain the clarifying sentence and move to the not-scheduled list;
-  `X8-drtmle-small-stratum` stays in fix order.
+Rev 5:
+
+- Fix table row 2 leaves at the PR 3 merge (no longer at PR 2).
+- At PR 2: `strata-boundary-mean` keeps only the band cell, and `F3-normal-reference` takes its
+  committed pointwise reds; `X8-logit-small-stratum` gains H3's readings; the two new owners
+  `F3-difference-near-bound` and `F3-skewed-small-stratum` are added with their study 1 readings and
+  the text "routed to Fix-3 PR 3 (plan rev 5, section 9)"; `composite-high-arm`,
+  `F4-calibration-draws`, `X8-logit-small-stratum`, `X8-identity-small-stratum` gain the clarifying
+  sentence and move to the not-scheduled list; `X8-drtmle-small-stratum` stays in fix order.
+- At PR 3: the two new owners close as 5.5 states, or keep their red rows with the falsifier that
+  fired named.
 - F41 "intervals for a constant arm cell or an estimate on its bound" gets its section (8.1).
-- TRACKER row Fix-3 gains: "closes at PR 2 on `small-sample-wald`; owners close only by their own
-  text".
+- TRACKER row Fix-3: "PR 2 flips bounded means (Eric, 2026-11-13); differences and skewed continuous
+  targets in PR 3 on study `asymmetric-wald`; closes at PR 3; owners close only by their own text".
 
 ### 6.3 Support label
 
-The intervals keep the support kind `"wald"`. For continuous-outcome targets every registered row
-measured an interval no wider than the shipped one, and a neutral study's verdicts are asserted to
-hold within the audit's bound `B`. Bounded and withheld rows are recomputed exactly into
-`interval-audit.csv`, which the fast tier reads. So no support verdict rests on an interval it did
-not measure or bound (findings A7, A-3). Both withheld statuses give kind `"point"`
-(`src/cleverly/_support.py:1290`). No support row is added; if a review adds one, it must avoid
-T52-T54, C12 and G55-G57.
+The intervals keep the support kind `"wald"`. PR 2: bounded-mean and withheld rows are recomputed
+exactly into `interval-audit.csv`, which the fast tier reads, and every other row's interval does
+not change, so no support verdict rests on an interval it did not measure. PR 3: differences are
+recomputed exactly where both arm rows are committed and refitted otherwise; continuous targets
+follow 9.8's bound. Both withheld statuses give kind `"point"` (`src/cleverly/_support.py:1290`).
+No support row is added; if a review adds one, it must avoid T52-T54, C12 and G55-G57.
 
 ## 7. Order of work and dependencies
 
-1. **Tell Fix-2** (coordinator, before either declaration): no estimate is withheld on its df;
-   the constant-cell status refuses the band under `"constant_arm_cell"` as D7 states; rev 3 adds
-   `"out_of_range_plugin"`, whose member keeps today's logit refusal or skip and enters an
-   identity band on its `plugin_std_error`; bounded pointwise intervals move to the band's
-   range-logit scale; Fix-2's 5.7 sentence on Fix-3's rule is out of date. Fix-2's study is
-   declared on a commit before Fix-3 PR 2.
-2. **Tell Fix-5 and Fix-6** (coordinator): PR 2 moves continuous-outcome laws with heavy weights
-   (Fix-5's cells) and stratified DR-TMLE bounded intervals (Fix-6's unit S); regeneration waits for
-   their agreement.
-3. **Fix-4**: clustered estimates are unchanged; T8 pins whatever `reference_df` returns.
-4. **Fix-8**: Fix-3 PR 1 and Fix-8 PR 0 in either order. The second of Fix-3 PR 2 and Fix-8 PR A
-   adds a unit test of the composed half-width: on a bounded target Fix-8's widening is applied on
-   the interval's scale, as `|r_n| f'(psi)`; on a continuous-outcome target the half-width is
-   `t SE + |r_n|`; on other binary targets `z SE + |r_n|`. Fix-8's plan is told.
-5. **PR 1**: `kish_count` (unless Fix-2 landed it), `satterthwaite_df`, `constant_outcome_cells`,
-   the estimate fields and properties, float df, the structural refactor, the row columns; T1, T3,
-   T5, T11, T13, T14, T16, T19; the study modules (held-out laws exactly as 5.2.2), the design
-   test (recomputing every number of `heldout_design.out` and `rev3_sizing.out` from the modules),
-   the declaration smoke (on owner and diagnosis laws only; a held-out law gets no smoke fit
-   beyond what the harness's own check needs, and any such fit is reported as such), a **design re-review of the
-   held-out laws**, the declaration commit, runner brief, run, registration.
-6. **PR 2**: the default flip, both statuses and builders, the band rule (shared hunk with Fix-2),
-   the sites of 3.3; T2-T2d, T4, T6-T10, T12, T15, T17, T18a, T18b, T20-T25; the audit and
-   `interval-audit.csv`; docs, ledger, support files, notebooks; then the regeneration, last. PR 2
-   does not flip a target class whose falsifier fired.
-7. Close Fix-3 after PR 2 merges.
+Rev 5. Items marked (done) are recorded in `progress.md` and `postrun-review.md`.
+
+1. (done) PR 1 on its branch; study 1 declared at `34ed366`, run at `550f4ae`; post-run review.
+2. **Tell Fix-2** (coordinator, before PR 2): (a) PR 2 moves bounded means to the band's
+   range-logit scale and no other pointwise interval; Fix-2's sentence that Fix-3's pointwise rule
+   is "t at `max(nu, 5)` on continuous targets" is out of date until PR 3; (b) the constant-cell
+   band refusal and the out-of-range member's identity band ship in whichever of Fix-2's PR and
+   Fix-3 PR 2 lands second, with Fix-2's test 11, as rev 4 agreed; (c) **the skew problem is
+   shared**: the run's one-sided misses on skewed continuous targets (about 0.05 against 0.01) are
+   a property of the studentized statistic, so a band studentized the same way inherits them per
+   member. PR 3 corrects pointwise intervals only. It adds `curve_acceleration` beside `kish_count`
+   for Fix-2 to read, and claims nothing for a simultaneous band, where widening each member's
+   heavy side has no derivation here. Fix-2's study measures its own band on skewed members.
+3. **Tell Fix-5 and Fix-6** (coordinator): PR 2 moves no continuous-outcome interval, so Fix-5's
+   heavy-ratio cells (`X40-sdr-heavy-ratios`, `mtp-pricing-calibration`) move only at PR 3. PR 2
+   moves Fix-6's unit S bounded means and withholds its differences at constant cells; PR 3 moves
+   its differences (MOVER). Each regeneration waits for that row's agreement.
+4. **Fix-4**: clustered estimates unchanged in both PRs; T8 pins `reference_df`.
+5. **Fix-8**: the second of Fix-8 PR A and the Fix-3 PR that changes a target's interval adds the
+   composed half-width test. PR 2: on a bounded mean Fix-8's widening is applied on the logit
+   scale, as `|r_n| f'(psi)`; every other target keeps `z SE + |r_n|`. PR 3: on a skew-widened
+   target each side is its own half-width plus `|r_n|`; on a MOVER difference each side is the
+   MOVER half-width plus `|r_n|`. Fix-8's plan is told.
+6. **PR 2**: the means flip, both statuses with inheritance, builders and `outcome_family`
+   stamping, the band rule (shared hunk with Fix-2), the sites of 3.3 as rev 5 assigns them; 4's
+   PR 2 tests; the audit of 5.6 and `interval-audit.csv`; study 1's registration with its red rows
+   and owners (5.5); docs (6.1 rev 5 note), ledger, support files, notebooks; then the
+   regeneration, last.
+7. **PR 3 declaration**, before any fit on D1, D2, C1, C2 or C3: plan review of rev 5 including a
+   **design re-review of the five laws**; the study modules with the laws exactly as 9.5; the design
+   test recomputing every number of `rev5_design.out` and `rev5_sizing.out` from the modules; the
+   declaration smoke on owner and diagnosis laws only (a held-out law gets no smoke fit beyond what
+   the harness's own check needs, and any such fit is reported); the declaration commit; runner
+   brief; run; post-run review; registration.
+8. **PR 3**: 9.9's code and tests, the flips that no falsifier blocks, 9.8's audit, docs (9.10),
+   then the regeneration, last. A class whose falsifier fired does not flip; its owner keeps its red
+   rows with the reading.
+9. Close Fix-3 after PR 3 merges.
 
 ## 8. Open questions, each with a recommended answer
 
@@ -1108,36 +1134,459 @@ or exact construction, and no source read gives one for a TMLE.
 with `interval-audit.csv` beside them. The committed red rows whose owner closes move to
 `F3-normal-reference`.
 
-**8.3 Over-coverage owner.** Withdrawn. An upper-leg red at R = 2,000 is never consistent with
-0.95, so under the guide it is a falsifier reading or a defect suspect (5.4).
+**8.3 Over-coverage owner.** Withdrawn. An upper-leg red is never consistent with 0.95, so under
+the guide it is a falsifier reading or a defect suspect (5.4, 9.6).
 
 **8.4 Acceptance texts.** Unchanged, plus the sentence of 5.5.
 
-**8.5 PRs.** Two.
+**8.5 PRs.** Three (rev 5): PR 1 done, PR 2 means, PR 3 differences and continuous targets.
 
-**8.6 The df column.** Printed when any effective df is below 250. The scale footnote is printed
-when any interval is on the range-logit scale.
+**8.6 The df column.** PR 3: printed when any effective df is below 250, with a footnote when an
+interval is skew-widened. The scale footnote ships in PR 2.
 
-**8.7 `SparseInfluenceWarning`.** Keep its threshold (`nu < 128`) and reword it: on a
-continuous-outcome target the interval carries the capped t; on any target the warning flags the
-skewness the reference does not correct.
+**8.7 `SparseInfluenceWarning`.** Keep its threshold (`nu < 128`). PR 3 rewords it: on a
+continuous-outcome target the interval carries the capped t and the skew widening; on a binary
+coefficient the warning flags noise that the normal reference does not widen for.
 
 **8.8 Band membership.** Settled with Fix-2 for the constant cell; the out-of-range rule is
-recorded with Fix-2 in step 7.1.
+recorded with Fix-2 in 7.2.
 
-**8.9 E1, for Eric (on a decision card): the range-logit pointwise interval as the default for
-binary-outcome means and differences.** *Recommendation: yes*, for the reasons of rev 2: it
-removes the coupling that drives the boundary reds, it calibrates the boundary law and the rare
-diagnosis law where the alternatives do not, it is the default band's scale, and it keeps
-intervals inside the range. It departs from the identity Wald interval of R `tmle3`, `tmle` and
-`drtmle`; equivalence artifacts compare estimates and SEs, which do not move. **Rev 3 changes the
-fallback if he declines:** bounded binary means and differences then take the identity interval
-with the capped t, the one place a t applies to a binary outcome, because on the identity scale
-the coupling is uncorrected and the t is the only widening available (0.948 on the boundary law,
-0.929 and 0.941 on the rare law, exploratory). Every other binary-outcome target stays normal.
-The scale and composition falsifiers are then reported, and `strata-boundary-mean` closes on that
-reading only with its paired gain.
+**8.9 E1.** Resolved by Eric on 2026-11-13: the range-logit pointwise interval becomes the default
+for bounded binary **means** in PR 2. Differences wait for PR 3.
 
 **8.10 Fix-2's `max(Kish, 5)` for pointwise intervals.** Settled: the shared function is
-`kish_count`, and the cap at 5 is shared. The df values differ (2.5, 2.9). The `kish_control` and
-the df falsifier test the choice on the held-out continuous law.
+`kish_count`, and the cap at 5 is shared. The run's composite (`postrun-review.md`) confirms Kish
+is not a calibrated pointwise df (0.9615 on the symmetric t3 law).
+
+**8.11 For Eric: difference withholding in PR 2.** *Recommendation: ship it in PR 2.* A difference
+reading a constant-cell or out-of-range mean takes that status although its own interval stays
+identity normal until PR 3. On the run its identity interval covered 0.82 to 0.86 at those fits
+(209 of 245) because the SE omits the constant arm's variance (1.2), PR 3 cannot repair that, and
+one rule then covers means, contrasts and the band refusal. The cost: on the boundary law at
+n = 500 the difference is withheld in 9.6% of samples, so its withheld-as-miss coverage falls from
+about 0.953 to 0.872 (shown-only 0.9635). This changes what PR 2 does to differences, which E1's
+"means only" decision did not mention, so it needs his yes.
+
+**8.12 For Eric: the binary-coefficient falsifier's consequence.** *Recommendation: decline it and
+keep the normal reference.* The falsifier fired as declared (`ho_logit_msm_a` 0.935 against the
+capped t's 0.9425), but the post-run diagnosis shows both readings limited by the same O(1/n) SE
+leg (SE ratio 0.889 on `ho_logit_msm_w`, vanishing at four times the size), so the t's pass is a
+widening of an SE-ratio red, not a calibrated reference. H3's readings go to
+`X8-logit-small-stratum`. Declining a declared consequence is Eric's call (`guide/decisions.md`).
+
+**8.13 For Eric: the skew-widened interval's cost.** *Recommendation: accept it.* PR 3's continuous
+interval widens only the side its estimated skew points to and never narrows the other, so it is
+conservative on the light side by design (each light tail about 0.012 to 0.017 on the skewed
+diagnosis laws) and costs width on symmetric laws: 4% to 6% wider than the capped t on the t3 law
+with unchanged coverage (`shrink_grid.out`). The alternatives either lose coverage on symmetric
+laws (a two-sided skew shift: 0.930 against 0.954) or leave the heavy tail one-sided (the capped t
+alone: 0.058). The width cost is stated on the evidence page and read on held-out law C3 (9.6).
+
+## 9. PR 3: bounded differences and skewed continuous targets
+
+### 9.1 What the run located
+
+Two mechanisms, each with a measured signature on held-out fits (`postrun-review.md`):
+
+- **Differences.** One arm near its bound carries about 90% of the difference's variance on H1
+  (`rev5_design.out` reference block: share 0.909, the arm 3.05 efficiency SEs from 1). That arm's
+  coupling (an estimate pushed toward the bound comes with a smaller SE) passes into the
+  difference: `corr(se, err) = -0.86`, misses 0.055 on one side against 0.014. The `atanh` map acts
+  only near ±1.
+- **Continuous targets.** Skewness of the studentized statistic: a right-skewed outcome gives a low
+  estimate with a low SE, and the misses sit on one side (about 0.055 against 0.012 to 0.015 on
+  H2 and on lognormal 0.6). Hall's result (sources-2, Verdict 2) says a symmetric reference cannot move that
+  mass between tails. A second, separate effect on H2 is the saturated learner's leverage, an SE leg
+  (5.5), which this PR does not touch.
+
+Both call for an **asymmetric** interval that moves the side where the misses are. The two
+constructions below are chosen on theory and the sources. The candidates' readings on diagnosis
+laws (9.4) were computed after the choice of family but are in-sample: they chose among variants,
+so they are not evidence that the choice generalises. Study 2's new laws carry that test.
+
+### 9.2 Differences: correlated MOVER on range-logit arm intervals
+
+**Definition.** For a bounded difference `d = psi_1 - psi_0` of two bounded means of the same fit,
+with each arm's 95% range-logit normal interval `(l_j, u_j)` (2.6, the PR 2 rule), arm SEs `s_j`
+and the correlation `r = c / (s_1 s_0)` of the two arm estimates, `c` the covariance of their
+curves under the estimate's covariance rule:
+
+```text
+L = d - sqrt( (psi_1 - l_1)^2 + (u_0 - psi_0)^2 - 2 r (psi_1 - l_1)(u_0 - psi_0) )
+U = d + sqrt( (u_1 - psi_1)^2 + (psi_0 - l_0)^2 - 2 r (u_1 - psi_1)(psi_0 - l_0) )
+```
+
+**Source and derivation.** With `r = 0` this is the MOVER interval of Tang (2021, §2.1, display
+(1); sources-2 §8) for independent groups, restated there from Howe (1974). Agresti and Caffo's
+tables (sources-2 §7) show the related Newcombe hybrid-score interval (MOVER with Wilson limits)
+near nominal for independent binomial arms. **[derivation]** The correlation term is ours; the
+correlated MOVER of Zou and Donner was not read. MOVER recovers, at each limit, the variance that
+the limit-specific arm half-widths imply: `(psi_1 - l_1)^2` stands in for `z^2 s_1^2` near the
+lower limit of `psi_1`. With correlated arms `var(d_hat) = s_1^2 + s_0^2 - 2c`, and substituting the
+limit-specific half-widths gives the display. When both arm intervals are symmetric
+(`l_j = psi_j - z s_j`), it equals the Wald interval `d +- z se(d)` exactly, for every `r`, since
+`c = r s_1 s_0`; T29 pins that identity. In a TMLE the arm curves of one stratum share only their
+`Q`-terms, so `r` is near 0 in practice (median 0.003 to 0.009 on the diagnosis laws, and dropping
+it moves an endpoint by at most 0.0036, `witness_inputs.out`). The term is kept because a
+difference whose arms share rows through a common target (a contrast of two working-model levels,
+for example) can have `|r|` far from 0.
+
+**Second-order behaviour [derivation].**
+
+- One arm dominant (variance share near 1): the interval tends to that arm's range-logit
+  interval, translated by the other arm's estimate. That is the shipped means class, supported by
+  study 1 (Rev 5 table). Both arms far from their bounds: both logit intervals become symmetric to
+  first order and MOVER becomes the Wald interval. So MOVER interpolates between two calibrated
+  limits and adds nothing where the difference is not near the coupling.
+- The logit interval of a mean `p` moves each endpoint away from the nearer bound by
+  `(1 - 2p) z^2 s^2 / (2 p (1 - p))`, which is `(z^2 / 2) gamma_B s`, with `gamma_B` the skewness of a
+  Bernoulli mean at its own SE. The Edgeworth correction of a studentized mean (9.3) shifts by
+  `((2 z^2 + 1) / 6) gamma s`. The coefficients are 1.92 and 1.45: the logit scale over-corrects a
+  binomial mean's skew by about 30%. MOVER carries that over-correction into the difference, which
+  predicts a reversed but smaller imbalance on the light side. The diagnosis reading matches:
+  misses 0.032 against 0.012 on H1 under MOVER, against 0.010 against 0.060 under identity normal.
+  MOVER is therefore **not second-order correct**; it inherits the means rule's first-order skew
+  handling, whose evidence is study 1's, and the tail clause (9.6) bounds what is claimed.
+
+**Scope.** A difference whose estimate carries both arm estimates of one fit (`components`, 9.9):
+TMLE point-treatment and stratum differences, longitudinal differences of means, stratified
+DR-TMLE, composite and multi-arm contrasts of two bounded means, and `results.py` contrasts built
+from two bounded means of one fit. Any other bounded difference keeps the identity normal interval
+with `interval_scale = "identity"`, so the report says which interval it is. That is the same
+estimand with today's interval, not an approximation to another estimand. Withheld statuses are
+PR 2's (1.2); MOVER never evaluates an arm interval at or beyond a bound, because such an arm is
+withheld and the difference inherits it.
+
+**Exploratory, diagnosis laws** (`candidates.out`, `witness_inputs.out`; 3,000 fits each, withheld
+fits counted as misses):
+
+| law, difference | identity normal | range-logit normal (rev 4) | logit-t | **MOVER** |
+| --- | --- | --- | --- | --- |
+| H1 `ate` | 0.9297 (0.010/0.060) | 0.9340 (0.013/0.053) | 0.9497 (0.012/0.038) | **0.9567 (0.032/0.012)** |
+| boundary n = 1,000 `ate[V=2]` | 0.9373 (0.021/0.030) | 0.9387 (0.021/0.028) | 0.9453 (0.017/0.025) | **0.9500 (0.027/0.010)** |
+| rare `ate[V=2]` (1.7% withheld) | 0.9287 (0.016/0.039) | 0.9287 (0.016/0.039) | 0.9413 (0.014/0.028) | **0.9503 (0.012/0.021)** |
+
+The pairs are (interval below the truth / above it).
+
+### 9.3 Continuous-outcome targets: the skew-widened t
+
+**Definition.** For an unclustered estimate with `outcome_family == "gaussian"`, let
+`t = t_{0.975, max(nu, 5)}` (2.5, PR 1's `effective_df`), `K = 2 z^2 + 1 = 8.683` with
+`z = 1.95996`, and `a` the curve's acceleration over its carrying rows, centred under the
+covariance rule:
+
+```text
+a = (1/6) sum u_i^3 / (sum u_i^2)^{3/2}        (DiCiccio-Efron (6.6), u_i the curve's terms)
+L = psi - se * max(t, t - a K),    U = psi + se * max(t, t + a K)
+```
+
+For `a > 0` the upper endpoint moves out by `a K se` and the lower one stays at the capped t; for
+`a < 0` the reverse. The interval is the convex hull of the capped-t interval and the
+Cornish-Fisher-corrected interval `[psi - se (t - a K), psi + se (t + a K)]`. At level `1 - alpha`,
+`z` and `t` are the `1 - alpha/2` quantiles and `K = 2 z^2 + 1` at that `z`.
+
+**Where the correction comes from [derivation].** The one-term Edgeworth expansion of a studentized
+mean of `m` terms with skewness `gamma` is `P(T <= x) = Phi(x) + m^{-1/2} gamma (2 x^2 + 1) phi(x)/6 +
+O(1/m)`. No source read here states the expansion (Hall 1992 was not read), so it enters as a
+standard result under the usual smoothness and moment conditions; the same polynomial `a(1 + 2t^2)` is
+the documented form of Chen's modified t (sources-2 §9, documentation only), cited for its form and not
+for a coverage claim. Inverting the expansion gives the quantiles `q_p = z_p - a (2 z_p^2 + 1)` with
+`a = gamma / (6 sqrt(m))`, which is DiCiccio and Efron's nonparametric acceleration computed on the
+curve, because for an influence-curve estimator their `U_i` are the curve's terms (sources-2,
+Verdict 3). For an estimator studentized by its own curve, `T` is the studentized mean of the curve
+terms up to the remainder of 2.3, so the same polynomial applies when the remainder is `O_p(1/m)`,
+as with correctly specified parametric nuisances; with flexible learners at slower rates no
+second-order statement is made. The remainder's mean also shifts `T` by `O(m^{-1/2})`: that is
+DiCiccio and Efron's bias term `z_0`, which this construction does not correct and which is a
+stated limit.
+
+**Second-order argument [derivation].** DiCiccio and Efron (§2, sources-2 §5) give `a = O(m^{-1/2})`
+with an estimate erring by `O(1/m)`, so the Cornish-Fisher endpoint on the heavy side is second-order
+correct: its one-sided miss is `alpha/2 + O(1/m)` (Hall 1988 (4.14), as cited). The light side keeps
+the capped-t endpoint, whose one-sided miss is `alpha/2 - c |gamma| m^{-1/2} + O(1/m)` for a positive
+`c`: conservative. So on a skewed law **each one-sided miss is at most `alpha/2 + O(1/m)`** and the
+two-sided coverage is at least nominal to that order, conservative by `O(|gamma| m^{-1/2})`. On every
+sample the interval contains both the capped-t and the Cornish-Fisher intervals, so its coverage is at
+least the larger of theirs. On a symmetric law `gamma = 0` and the estimate `a = O_p(1/m)`, so the
+widening is `O_p(1/m) se`, which vanishes at second order. If noise gives `a` the wrong sign, the
+interval widens the wrong side: the cost is width, never coverage.
+
+**Why not a two-sided shift [derivation].** Hall: the two-sided error is `O(1/m)` with or without a
+second-order correction, so shifting the whole interval by `a K se` cannot raise two-sided coverage at
+order `m^{-1/2}`. It moves misses from one tail to the other and, because `a` is noisy, loses
+coverage: a random shift `delta` (in SE units) of a symmetric interval costs about
+`z phi(z) E[delta^2] = 0.115 E[delta^2]` (the second derivative of `Phi(z - delta) - Phi(-z - delta)`
+at 0 is `-2 z phi(z)`). On the t3 law, where `a` correlates with the error (0.51), the two-sided
+Cornish-Fisher shift reads 0.930 against the capped t's 0.954 (`candidates.out`).
+
+**What it claims and does not.** Per-tail: no one-sided miss rate above 1.5 times nominal on the
+registered laws (9.6). Two-sided: at least the capped t's coverage on every sample. Not claimed: the
+median-bias term; SE-ratio shortfalls (leverage, `X8-*`); the heaviest skew in the smallest strata
+(lognormal 1.2 in a 200-row stratum stays a limit: 0.918, exploratory); bands.
+
+**Exploratory, diagnosis laws** (`shrink_grid.out`, `witness_inputs.out`; 3,000 fits each; "capped
+t" is rev 4's rule):
+
+| law, target | identity normal | capped t | **skew-widened** | width over capped t |
+| --- | --- | --- | --- | --- |
+| H2 `ey[1][V=2]` | 0.9126 (0.066/0.022) | 0.9253 (0.058/0.017) | **0.9443 (0.039/0.017)** | 1.071 |
+| H2 `ey[0][V=2]` | 0.9176 (0.067/0.015) | 0.9299 (0.058/0.012) | **0.9530 (0.035/0.012)** | 1.080 |
+| H2 `ate[V=2]` (SE leg) | 0.9236 (0.050/0.026) | 0.9339 (0.045/0.021) | **0.9386 (0.041/0.021)** | 1.039 |
+| lognormal 0.6 `ey[1][V=2]` | 0.9267 (0.058/0.015) | 0.9370 (0.051/0.012) | **0.9503 (0.038/0.012)** | 1.064 |
+| lognormal 1.2 `ey[1][V=2]` (limit) | 0.8580 (0.137/0.005) | 0.8840 (0.114/0.002) | **0.9183 (0.080/0.002)** | 1.147 |
+| t3 `ey[1][V=2]` (symmetric) | 0.9373 (0.035/0.028) | 0.9540 (0.027/0.019) | **0.9550 (0.027/0.018)** | 1.059 |
+| t3 `ate[V=2]` (symmetric) | 0.9413 (0.033/0.026) | 0.9490 (0.028/0.023) | **0.9493 (0.028/0.022)** | 1.047 |
+
+### 9.4 Candidates considered and why each was not chosen
+
+| candidate | source | reason (exploratory readings on diagnosis laws) |
+| --- | --- | --- |
+| logit-t for differences (rev 4's declared fallback) | rev 4 | symmetric widening on the `atanh` scale; misses stay one-sided on H1 (0.012 against 0.038); its study 1 pass is on the fits that fired the falsifier (selection). Kept as a reported control |
+| Cornish-Fisher two-sided shift on differences, per-fit `a` | 9.3 [derivation] | the noisy per-fit `a` lowers boundary and rare differences to 0.925 and 0.910 |
+| Cornish-Fisher two-sided shift on continuous targets, per-fit `a`, with `z` or `t` | 9.3 [derivation] | loses coverage on the t3 law (0.890 to 0.930 on `ey[1][V=2]`) |
+| the same with `a` shrunk by its delta-method variance, `a max(0, 1 - k var(a)/a^2)`, `k` = 1 to 8 | [derivation] | a trade, never both: `k = 8` restores the t3 law (0.949) but leaves H2's misses at 0.048 against 0.020 (`shrink_grid.out`) |
+| acceleration-only BCa closed form `psi + se z/(1 - a z)` | DiCiccio-Efron (2.3) with `z_0 = 0`, sources-2 Verdict 3 [derivation] | the same noise cost as the shift (0.928 on t3 `ey[1][V=2]`); no source validates it for a curve |
+| a pooled-shape acceleration (residual skewness pooled over strata) | [derivation] | over-corrects: lognormal 1.2 misses 0.04 against 0.18 (`candidates.out`, `pooled_accel.py`) |
+| Johnson- or Hall-type transformed t | Johnson 1978, Hall 1992 | **not read**; nothing may rest on them |
+| targeted bootstrap with BCa | Coyle 2017 Figure 1.6 | needs bootstrap draws of the whole fit; one study at `n = 100` (two-sided 0.94, against bootstrap-t's over-covering 0.97). A candidate for a future row, not a default |
+| Kish df, moment t alone | rev 4, study 1 | refuted or only wider (Rev 5 table) |
+
+### 9.5 Study 2 `asymmetric-wald`: held-out laws, declared before any simulation on them
+
+Slug `asymmetric-wald`, modules `tests/studies/asymmetric_wald.py`, `asymmetric_wald_laws.py` and
+`asymmetric_wald_properties.py`, artifacts `tests/canonical/asymmetric_wald/`, page
+`docs/technical-reference/method-evidence/asymmetric-wald-intervals.md`, `publication_policy=
+"reporting"`. No external comparator implements either construction for a TMLE curve; the study
+records a valid empty equivalence artifact and names its independent evidence: exact or closed-form
+truths, the 9.9 witnesses, the controls, falsifiers and mutation witnesses. Seeds:
+`stream_seed(record, "property_sample", <cell>, r)` under the new `StudyRecord`, disjoint from study
+1 and from every exploratory seed (`2**40 + ...`, `2**41 + ...`).
+
+Each law below differs from every diagnosis law in mechanism or direction. **No estimator has been
+fitted on any of them.** Every number comes from `rev5_design.py` (finite sums over the support or
+80-node Gauss-Legendre or Gauss-Hermite quadrature, closed-form conditional moments). Columns:
+`nu_pop = 2m/(kappa - 1)` over the `m` carrying rows (a lower end on continuous laws, 2.5); the
+curve's population skewness and acceleration `a_pop = gamma / (6 sqrt(m))`; the near-bound arm's
+share of the difference's variance; the exact withheld share (constant cell, every arm read).
+
+**D1 `d1_sparse_stratum`: a sparse treated arm near 0 inside a small stratum.** n = 3,000.
+`V` in {0, 1, 2} with probabilities (0.50, 0.30, 0.20); `W | V` in {0, 1, 2} with the rows of
+`stratified_law.P_W_GIVEN_V`; `A ~ Bernoulli(expit(-1.4 + 0.3 W - 0.6 V))`;
+`Y ~ Bernoulli(expit(-0.9 - 1.3 A + 0.35 W - 0.2 V))`. In stratum 2: 600 rows, 60.5 treated, 6.8
+treated events. Fit: stratified TMLE in sample, unpenalized logistic outcome model on `(A, W, V)`
+and treatment model on `(W, V)` (both correct), `g_bounds = (0.01, 0.99)`. It differs from H1 by
+the arm's direction (near 0, so the difference's skew is positive where H1's is negative) and by
+running through `_stratum_estimates`.
+
+| estimand | truth | `nu_pop` | curve skew, `a_pop` | distance to bound | near-bound share | withheld | role |
+| --- | ---: | ---: | --- | ---: | ---: | ---: | --- |
+| `ey[1][V=2]` | 0.107487 | 13.8 | +8.47, +0.058 | 2.71 SE | | 1.12e-3 | gated: PR 2's means rule near 0 |
+| `ate[V=2]` | -0.196184 | 21.4 | +6.01, +0.041 | 18.1 SE | 0.802 | 1.12e-3 | gated: MOVER |
+| `ey[0][V=2]` | 0.303670 | 1,301 | +0.90, +0.006 | 15.3 SE | | 1e-73 | reported |
+| `ate[V=0]` | -0.217196 | 292 | +2.14, +0.009 | 34.8 SE | 0.613 | 3e-21 | reported no-harm (MOVER and Wald agree to first order, B6) |
+
+**D2 `d2_sparse_control`: a sparse untreated arm near 1, no strata, continuous `W`.** n = 2,000.
+`W ~ N(0, 1)`; `A ~ Bernoulli(expit(2.9 + 0.35 W))` (109.8 untreated rows);
+`Y ~ Bernoulli(expit(0.6 + 2.0 (1 - A) + 0.5 W))`, so `Q(1, W) = expit(0.6 + 0.5 W)` and
+`Q(0, W) = expit(2.6 + 0.5 W)` (9.7 untreated non-events). Fit: plain TMLE in sample, logistic
+outcome model on `(A, W)` and treatment model on `W` (both correct), default `g_bounds`
+(`1 - g` falls below the default bound 0.0147 with probability 9.7e-5). It differs from H1 by the
+sparse arm (untreated), the continuous covariate and the opposite skew of the difference.
+
+| estimand | truth | `nu_pop` | curve skew, `a_pop` | distance to bound | near-bound share | withheld | role |
+| --- | ---: | ---: | --- | ---: | ---: | ---: | --- |
+| `ey[0]` | 0.923855 | 13.6 | -15.35, -0.057 | 3.08 SE | | 6.07e-5 | gated: PR 2's means rule near 1 |
+| `ate` | -0.285734 | 19.3 | +11.72, +0.044 | 26.4 SE | 0.837 | 6.07e-5 | gated: MOVER |
+| `ey[1]` | 0.638121 | 9,961 | -0.59, -0.002 | 32.8 SE | | 0 | reported |
+
+**C1 `c1_gamma`: right-skewed gamma errors, heteroscedastic by arm.** n = 2,500. `V` in {0, 1, 2}
+with probabilities (0.55, 0.33, 0.12); `W ~ Uniform(-1, 1)` independent of `V`;
+`A ~ Bernoulli(expit(-0.3 + 0.8 W - 0.3 V))`; `Y = 0.5 + 0.8 A + 0.6 W + 0.4 V + s_A (G - 2)`,
+`G ~ Gamma(shape 2, scale 1)`, `s_1 = 1.6`, `s_0 = 1.0` (error skewness 1.41, kurtosis 6). Truths
+closed form (`E[W] = 0`). Stratum 2: 300 rows, 89.4 treated. Fit: stratified TMLE in sample, linear
+outcome model on `(A, W, V)` (correct), logistic treatment model on `(W, V)` (correct),
+`g_bounds = (0.01, 0.99)`. It differs from the diagnosis laws by the error family, the arm-dependent
+scale and the bounded covariate.
+
+| estimand | truth | `nu_pop` (lower end) | curve skew, `a_pop` | role |
+| --- | ---: | ---: | --- | --- |
+| `ey[1][V=2]` | 2.1 | 21.2 | +2.93, +0.028 | gated: skew-widened t |
+| `ate[V=2]` | 0.8 | 27.4 | +2.37, +0.023 | gated: skew-widened t |
+| `ey[0][V=2]` | 1.3 | 73.9 | +1.71, +0.017 | reported |
+
+**C2 `c2_beta_left`: a left-skewed bounded continuous outcome, coarse covariate.** n = 2,000. `V`
+in {0, 1, 2} with probabilities (0.50, 0.35, 0.15); `W | V` in {0, 1, 2, 3} with rows (0.4, 0.3,
+0.2, 0.1), (0.25, 0.25, 0.25, 0.25), (0.1, 0.2, 0.3, 0.4); `A ~ Bernoulli(expit(-0.4 + 0.5 W -
+0.6 V))`; `Y ~ Beta(mu phi, (1 - mu) phi)`, `mu = 0.66 + 0.07 A + 0.045 W + 0.03 V` in [0.660,
+0.925], `phi = 5` (error skewness -0.69 to -2.26). The outcome is continuous in (0, 1), so its
+family resolves to `"gaussian"` and its estimates carry no bounds (`parameter_bounds`). Stratum 2:
+300 rows, 108.9 treated. Fit: stratified TMLE in sample, linear outcome model on `(A, W, V)` with
+`W` numeric (correct: the mean is linear), logistic treatment model on `(W, V)` (correct),
+`g_bounds = (0.01, 0.99)`. It differs by the sign of the skew, the bounded outcome and the discrete
+covariate.
+
+| estimand | truth | `nu_pop` (lower end) | curve skew, `a_pop` | role |
+| --- | ---: | ---: | --- | --- |
+| `ey[1][V=2]` | 0.88 | 21.0 | -3.29, -0.032 | gated: skew-widened t |
+| `ate[V=2]` | 0.07 | 56.8 | -1.05, -0.010 | reported: predicted excess per tail about 0.005, one Monte Carlo SE (B6) |
+| `ey[0][V=2]` | 0.81 | 120.2 | -1.37, -0.013 | reported |
+
+**C3 `c3_laplace`: the symmetric control.** As C1 with `Y = 1 + 0.7 A + 0.5 W + 0.3 V + e`,
+`e ~ Laplace(0, b_A)`, `b_1 = 1.2`, `b_0 = 0.8` (symmetric, kurtosis 6), `P(V) = (0.60, 0.28, 0.12)`,
+the same treatment model and n = 2,500. Its df matches C1's, so the two laws differ in skew only.
+The curve's small skew (`|a_pop| <= 0.0008`) comes from the weights alone.
+
+| estimand | truth | `nu_pop` (lower end) | curve skew, `a_pop` | role |
+| --- | ---: | ---: | --- | --- |
+| `ey[1][V=2]` | 2.3 | 20.8 | -0.09, -0.0008 | gated: no-harm on a symmetric law |
+| `ate[V=2]` | 0.7 | 28.4 | -0.00, -0.0000 | gated: no-harm |
+| `ey[0][V=2]` | 1.6 | 77.7 | +0.08, +0.0008 | reported |
+
+For scale, the same formulas give the diagnosis laws: H1 `ate` skew -11.1, `a_pop` -0.042,
+near-bound share 0.909; lognormal 0.6 `ey[1][V=2]` skew +4.2, `a_pop` +0.049. The new laws reach the
+same mechanisms at comparable size, in both directions.
+
+**Owner and reported cells on diagnosis laws** (fresh seeds; their readings are fixed to about
+±0.005 by 9.2 and 9.3's tables, so they fire no falsifier):
+
+- gated owner cells: `ho_sparse_treat_ate` (MOVER, `F3-difference-near-bound`), `ho_hurdle_ey1` and
+  `lognormal06_ey1` (skew-widened, `F3-skewed-small-stratum`), each with a paired gain (9.6). H2's
+  empty design cell keeps study 1's handling (5.2.2, a failed fit counted as a miss).
+- reported: `ho_hurdle_ate`, `ho_hurdle_ey0` (SE leg), `student_ey1`, `student_ate`,
+  `lognormal_ey1` (limit), boundary `ate[V=2]` at n = 2,000 and 1,000, `rare_ate` (1.6% withheld),
+  `identity_msm_v2_w` (a continuous coefficient, no-harm), and the reported cells of the new laws.
+
+**Rule of a gated cell.** 5.1's legs (99% Clopper-Pearson: the lower bound of withheld-as-miss
+coverage over all R at least 0.92, the upper bound of shown-only coverage at most 0.98), and the **tail clause**: for each
+side, the count of shown fits whose interval lies entirely below (above) the truth has a 99% CP
+lower bound of at most 0.0375, 1.5 times the nominal 0.025. R = 4,000 per cell. Reported beside every
+cell: both tails, the SE ratio with its bootstrap interval, the mean width over the capped t's (or
+over identity normal for differences), oracle-SD coverage, median `a` and `nu`, the withheld rate
+against its exact probability, and every control on the same fits.
+
+### 9.6 Controls, falsifiers and witnesses
+
+**Controls** (recomputed from rows, reported): `normal_reference_control` (identity normal),
+`capped_t_control` (rev 4's rule on continuous targets), `range_logit_control` (rev 4's rule on
+differences), `logit_t_control`, `cf_shift_control` (the two-sided Cornish-Fisher shift).
+
+**Declared falsifiers, before any run.** Each reads held-out cells only. A falsifier that fires
+stops PR 3 for the class named, adopts no control, leaves that owner's red rows open with the
+reading, and returns the plan to review.
+
+- **MOVER (differences).** `d1_ate` or `d2_ate` fails its lower leg or its tail clause.
+- **MOVER against today's interval.** On `d1_ate` and `d2_ate` pooled, with `b` the fits MOVER covers
+  and identity normal misses and `c` the reverse, the exact conditional 99.5% one-sided lower bound
+  of `c/(b + c)` lies above 1/2.
+- **Skew (continuous).** `c1_ey1`, `c1_ate` or `c2_ey1` fails its lower leg or its tail clause.
+- **Harm (continuous).** `c3_ey1` or `c3_ate` fails its upper leg. Its mean width over the capped t
+  is reported; above 1.10 it is a stated limit on the evidence page.
+- **Means (the PR 2 rule, already shipped).** `d1_ey1` or `d2_ey0` fails a leg or its tail clause:
+  a red row on the shipped rule, read as a defect suspect under 5.4's red-cell reading, and the plan
+  returns to review.
+
+**Deliberate-mutation witnesses** (each must fail; CLAUDE.md's nonzero-witness rule, since an
+exact-law check cannot see a sign or a pairing that vanishes at the truth):
+
+- `sign_flip_witness`: the skew-widened interval with `-a` on `ho_hurdle_ey1`'s fits must fail its
+  tail clause. On the diagnosis fits its heavy tail is 0.058 while its two-sided coverage stays at
+  0.934, so only the tail clause sees it.
+- `mover_swap_witness`: MOVER with each arm's sides swapped on `ho_sparse_treat_ate`'s fits must fail
+  its tail clause (heavy tail 0.112 on the diagnosis fits).
+
+A witness that passes means the instrument cannot discriminate; it is reported and nothing is
+re-declared.
+
+**Paired gains** (owner closure, exact conditional 99.5% one-sided lower bound of `b/(b + c)` above
+1/2): `ho_sparse_treat_ate`, MOVER against identity normal; `ho_hurdle_ey1` and `lognormal06_ey1`,
+skew-widened against the capped t (`c = 0` by nesting, so the clause needs `b >= 8`).
+
+### 9.7 Sizing and pass probabilities
+
+Exact multinomial over the withheld share (`rev5_sizing.py`, `rev5_sizing.out`):
+
+| clause | pass probability |
+| --- | ---: |
+| each of the 12 gated cells, legs and tail clause, at perfect calibration (0.95; tails 0.025 each) | 1.00000 |
+| `ho_hurdle_ey1` at its predicted reading (0.9443; 0.039/0.017) | 0.98278 |
+| `lognormal06_ey1` at its predicted reading (0.9503; 0.038/0.012) | 0.99480 |
+| `ho_sparse_treat_ate` at its predicted reading (0.9567; 0.032/0.012) | 1.00000 |
+| paired gain `ho_sparse_treat_ate` (b 48.3, c 21.3 per 1,000 fits) | 0.99996 |
+| paired gains `ho_hurdle_ey1`, `lognormal06_ey1` (b 19.0 and 13.3 per 1,000, `c = 0`) | 1.00000 each; power 0.99 needs a rate of 0.0040 |
+| **family product at perfect calibration** | **1.0000** (0.9721 at R = 2,000; 0.9997 at R = 3,000) |
+| **designed chance of no red row**, owner cells at their predicted readings | **0.9776** |
+
+The registry margin (0.92, 0.98) is generous at R = 4,000, so the coverage legs alone discriminate
+little; the tail clause and the falsifiers carry the test. The tail clause's firing probability at
+a true one-sided rate of 0.035 is 0.0002, at 0.040 0.037, at 0.045 0.42, at 0.050 0.90, and at
+study 1's refuted 0.058 0.9997. Witness powers: `sign_flip_witness` 0.99973, `mover_swap_witness`
+1.00000. The designed red risk sits in `ho_hurdle_ey1` (0.017, whose remaining heavy tail is partly
+H2's leverage SE leg) and `lognormal06_ey1` (0.005).
+
+### 9.8 Budget and PR 3's audit
+
+Fits on these laws are small parametric TMLEs: 0.01 to 0.02 s per fit on one core on the diagnosis
+laws (timed for this plan); the boundary and MSM owner fits cost about 0.14 and 0.27 s (study 1's
+budget). Study 2 fits 14 groups at R = 4,000 (five new laws, eight diagnosis groups, the identity
+MSM), about 56,000 fits: under 3 CPU-hours with analysis and bootstraps, about 4 in all. **Declared
+budget: 12 CPU-hours** (a cost tolerance).
+
+**PR 3's audit.** Differences: MOVER is a deterministic function of the two arm estimates and SEs
+and of the difference's SE (`c = (s_1^2 + s_0^2 - se^2)/2`, exact where the difference's curve is the
+difference of its arm curves, as for TMLE point-treatment and stratum estimates; the audit checks
+the identity on one refit per study), so every committed difference row whose replicate also records
+both arm rows is recomputed exactly; any other difference is refitted (`R_a` refits). Continuous
+targets: rev 4's audit of continuous refits (its 5.6, git `bf9ace4`), with the bound `B` extended by
+the widening: `B = c [g(max(nu_(1), 5)) + U g(5)] + c 2 phi(z) w_99`, where `w_99` is the 99% upper
+quantile of `|a| K` over the refits, the factor `c = 1.5` and `R_a` = 20 or 100 as rev 4. A study is
+neutral or moved as rev 4 states. Cost: under 2 CPU-hours for the exact recomputations, about 5 to
+30 for refits, and moved studies' regeneration stated by the audit file before any run.
+
+### 9.9 Code and tests
+
+| file | change |
+| --- | --- |
+| `src/cleverly/inference/influence.py` | `curve_acceleration(curve, *, rows=None, centered=True) -> float` beside `kish_count`: DiCiccio-Efron (6.6) over the rows given, `0.0` for a zero curve. `ParameterEstimate`: an `init=False, compare=False, repr=False` field `acceleration` set in `__post_init__` over the carrying rows (`None` when clustered or the variance is not positive and finite); a field `components: tuple[ParameterEstimate, ParameterEstimate] \| None = None` (`compare=False, repr=False`) on a bounded difference of two bounded means of one fit. `_wald_interval`: unclustered `outcome_family == "gaussian"` takes 9.3; a bounded difference with `components` takes 9.2; otherwise PR 2. `_plugin_wald_test`, `_null_inference_value`: the p-value inverts the interval (bisection on `alpha` to 1e-12; both constructions' endpoints are monotone in `alpha`), the statistic is `Phi^-1(1 - p/2)` with the sign of `psi - h`. `interval_scale` gains `"mover"` and `"skew_t"` |
+| `src/cleverly/estimators/tmle.py`, `src/cleverly/longitudinal/estimator.py`, DR-TMLE, composite and multi-arm builders, `src/cleverly/inference/results.py` | pass `components` where a bounded difference is built from two bounded means of the same fit |
+| `src/cleverly/inference/_summaries.py`, `src/cleverly/_summary/_estimates.py`, `src/cleverly/estimators/_point_summary.py` | `reference_text` prints `t, 17.5 df, skew-widened` or `MOVER (range-logit arms)`; the `df` column; the footnotes |
+| `src/cleverly/inference/sparse.py` | the warning text (8.7) |
+| `src/cleverly/msm.py`, `src/cleverly/effect_curves.py` | per-level df and acceleration from `phi' IC` on a gaussian fit |
+| `tests/studies/asymmetric_wald*.py`, `tests/canonical/asymmetric_wald/regenerate.py` | study 2 |
+
+Bands, clustered estimates, sensitivity limits and binary coefficients are untouched.
+
+| # | witness | catches |
+| --- | --- | --- |
+| T26 | `curve_acceleration` on `[3, -1, -1, -1]` written out (`a = 0.096225`); a symmetric curve gives 0; scale invariance; `a(-u) = -a(u)`; appended zero rows change nothing with `rows` | a wrong formula, centring or mask |
+| T27 | **mutation: sign, shift and widening.** A gaussian fixture with `a = 0.02`, `nu = 12`: `U = psi + se (t_12 + 0.02 K)` and `L = psi - se t_12`. Patched `-a` fails; patched two-sided shift (`L = psi - se (t - a K)`) fails; patched no-widening fails | each part of 9.3 |
+| T28 | `a = 0` exactly: the interval equals the capped t; `nu = 3` reads `t_5` (the cap) | the symmetric limit, the cap |
+| T29 | **MOVER identity and correlation.** Arm intervals patched to symmetric give the Wald interval for `r` in {-0.5, 0, 0.5} to 1e-12; a fixture with `r = 0.4` and asymmetric arms matches the display written out, and dropping the `r` term fails; swapping each arm's sides fails | the composition, the correlation term, the pairing |
+| T30 | a difference whose arm is constant-cell inherits the status and never calls the range-logit map; a bounded difference without `components` shows identity normal with `interval_scale == "identity"` | the guard; the fallback silently relabelled |
+| T31 | duality on 200 fixtures per construction: the inverted p-value is below `alpha` exactly when the null lies outside the level-`alpha` interval, at `alpha` in {0.01, 0.05, 0.10, 0.32} | a test and interval that disagree |
+| T32 | opt-in: a binomial coefficient and a family-less contrast keep `z` and no widening; a clustered estimate keeps `reference_df` | the rule leaking past its scope |
+| T33 | summaries print the df column, `skew-widened` and `MOVER` notes by 8.6 | report drift |
+
+### 9.10 Docs and claims for PR 3
+
+- `docs/technical-reference/inference.md`: the section added in PR 2 ("Small-sample scale") gains
+  the MOVER and skew-widened rules, their claims (per-tail bound on the registered laws; light-side
+  conservatism; the median-bias limit) and their scope.
+- The new evidence page `asymmetric-wald-intervals.md`, values through
+  `tests/studies/evidence/claims.py`; diagnosis and owner laws labelled as such; held-out laws with
+  their declaration commit; the width cost on C3; the lognormal 1.2 limit.
+- `red-cells.md`, the validation grid, `index.md`, `evidence.md`, `scope-and-refusals.md`: the
+  interval-type column ("Wald, range-logit", "MOVER, range-logit arms", "Wald, skew-widened t",
+  "Wald, normal"); the owners' closures.
+- `docs/workflow.md:176-177` and `docs/user-guide/results-assessment.md`, after PR 3: "For a yes/no
+  outcome, cleverly computes the interval of a group mean on a scale that keeps it inside the
+  possible range, and builds the interval of a difference from the two groups' intervals. For an
+  outcome measured on a continuous scale, when a few observations carry most of the uncertainty,
+  it widens the interval with a t distribution, and it widens it further on the side where a skewed
+  outcome makes misses more likely; the df column says how much. When a treatment group in a
+  subgroup shows only one outcome value, or a group mean sits exactly at 0% or 100%, it reports no
+  interval for that mean or for differences that use it." PR 2's text is the first and last
+  sentences only.
+- `docs/references.md`: DiCiccio and Efron 1996; Tang 2021; Agresti and Caffo 2000;
+  Kauermann-Carroll (SFB version); Fay-Graubard App. A-B; Brown-Cai-DasGupta.
+- Every doc edit follows the documentation procedure (`python -m tests.prose`, judge, `--update`,
+  `accepted:` reasons) and `nox -s docs`.
