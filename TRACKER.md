@@ -88,6 +88,7 @@ references still resolve.
 | 63 | X11 parts (j3), (k2), (f3): learned-rule TMLE value compositions (study estimand at an intermediate level; estimated observation weights; optimal-rule value with weights, strata, known regimes, in sample, intermediate). (b2) stays blocked | (j3), (k2), (f3) done: #654, #665 (rows T57); open only as the home of rows/X11/ for the remaining parts ((b2) blocked, (f4), (j4), (n2)) | unclaimed | claim a remaining X11 part, or close the row when X11 leaves the roadmap |
 | 69 | X101 Assessment of continuous-time survival fits: diagnostics, refutation and sensitivity facades for the X91 part G result, which has none (the free functions raise `AttributeError`) | plan rev 2 (`rows/X101/plan.md`, review `plan-review.md`) | cloud thread "Review refutation and sensitivity coverage" | PR 1 implementation |
 | 71 | X104 Assessment facades for fit results that have none: diagnostics, refutation and sensitivity rows for effect curves (CATE by EP and TMLE), the structural nested mean model, dose response and variable importance | claimed; found by Fix-15 PR 2 (the remaining `UNSWEPT` exemptions now owned here) | cloud thread "Review refutation and sensitivity coverage" | plan, after X101 |
+| 72 | X103 Covariate balance over time (plots and diagnostics) | reserved for its reading only: `rows/X103/sources.md` (Jackson 2016); no thread has claimed the row | none yet | claim, then plan |
 
 ## Study queue
 
@@ -101,7 +102,7 @@ A finished item leaves this table in the PR that registers its result.
 
 ## IDs
 
-Next free: **X106**, **F43**, **Fix-17**, queue **60**, row order **72**. Take the next one and bump
+Next free: **X106**, **F43**, **Fix-17**, queue **60**, row order **73**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
