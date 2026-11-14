@@ -48,7 +48,7 @@ edits (C4). Rev 2's disposition of the first review stands, and review 2 confirm
 | 2 | occupancy computed from the wrong sample when the edges come from elsewhere | adopted. `occupied=` travels with `edges=`; the two edge-passing callers compute it from the edge sample; W10 checks that an SDR `fit_rows` density and the out-of-fold density agree at the held-out rows on a grid with an isolated one-row bin | 2.4, 3.1, 3.4, 4.1 |
 | 3 | the booster's worst draws on the refined grid have no reading or diagnosis | adopted. Diagnosed on the cached fits: rev 2's gap rule isolated the sample maximum in a one-row bin beyond a gap, and the booster underestimated that bin by `e^5` to `e^6.4`; the correction does not amplify it. The fix is a relative gap test in the grid (2.5). On the same 60 draws of G it cuts the draws above 1.0 from 5 to 2 and above 3.0 from 1 to 0 (maximum 7.7 to 1.19, both read by rev 3; rev 2's design had a maximum of 9.1). The draws left are booster misfit in sparse covariate-by-bin cells, which the equal-mass grid shows too (2 above 1.0, maximum 1.29), so they get a declared reading, not a design change. The declared tail reading for PR 2: at 2,000 at most 10% of draws above a ratio error of 1.0 and none above 3.0; at 20,000 at most 10% above 0.5. Rev 3 meets it on 60 draws of G (2 above 1.0, none above 3.0), on C and S, and on T at the limit (2 of 20 above 1.0; Table 2b) | 1.2, 2.5, 5.1, 6 |
 | 4 | OQ1's numbers favour the density route | adopted. OQ1's columns now hold density routes chosen without the truth: boosting read by rev 3, and the default stacked density (measured at 2,000, one draw per law, 820 to 2,520 s per fit). The truth-selected column is labelled as such. The convergence claim is restated as measured with the oracle hazard and reported with learned hazards | 1.2, 8 |
-| 5 | the classifier's capped-shift stall belongs in this row | adopted. Diagnosed on T: the default stack has no feature at the cap or below the smallest assigned dose, so it keeps a bias in both regions. Two policy-step indicators beside the dose remove it (T at 2,000: 0.081 to 0.046; IC gap 0.085 to 0.055) at no cost on G, C and S. PR 4 ships it with witness W11 and reported study cells | 1.2, 3.6, 4.1, 5.1, 5.3, 7 |
+| 5 | the classifier's capped-shift stall belongs in this row | adopted. Diagnosed on T: the default stack has no feature at the cap or below the smallest assigned dose, so it keeps a bias in both regions. Two policy-step indicators beside the dose remove it (T at 2,000: 0.081 to 0.046; IC gap 0.085 to 0.055; at 20,000: 0.088 to 0.030, 4 and 5 draws) at no cost on G, C and S. With the steps T falls by 0.66 per decade, slower than G's 0.35, so no G rate is claimed on capped shifts. PR 4 ships it with witness W11 and reported study cells | 1.2, 3.6, 4.1, 5.1, 5.3, 7 |
 | 6 | W4b is vacuous at 2,000 | adopted. W4b runs at n = 20,000 only, where the rev 3 grid gives 6 to 7, 7 to 7 and 6 to 6 and the range-based mutation 5 to 2, 5 to 3, 4 to 2 | 4.1 |
 | 7 | the reading's speed is not a PR 1 gate; the "one call" claim conflicts with the code | adopted. The knots are memoised on the instance and dropped from the pickled state; the branch code keeps its two calls. W12 gates the speed at n = 20,000: the knots of one density in at most 3 s and an oracle point fit in at most 8 s, and a memo-free fit fails. The probe with the memo: 2.0 to 4.9 s per fit on law G (median 3.3, three processes sharing the machine), against 57 s without it and 0.17 s shipped | 3.1, 3.2, 4.1, 7 |
 | 8 | the "loose upper bound" is not an upper bound | adopted. It is called an illustration; the per-study re-timing under PR 1 is the budget | 5.3 |
@@ -296,7 +296,7 @@ fall of 0.32 from the 2,000 median of 0.40, at 858 and 862 s per fit (`hgb20k.js
 20,000 tail reading's 0.5. Two draws are indicative only; the study's 10 per law firm this up.
 
 **Table 3. The classifier route** (default stacked library, `ratio="classifier"`, cross-fitted):
-`||r_n - r0|| / SD(D0)` and the TMLE IC gap. Medians over 10 draws at 2,000 and 2 at 20,000,
+`||r_n - r0|| / SD(D0)` and the TMLE IC gap. Medians over 10 draws at 2,000 and 2 at 20,000 (4 on T),
 with ranges. Beside it are density routes chosen **without** the truth: boosting read by rev 3
 (Table 2a) and the default stacked density read by rev 3 (one draw). Rev 2's column "best density
 route" picked the best of three learners per law using the truth; it is kept, labelled so, for the
@@ -309,7 +309,7 @@ record only (review 2, finding 4).
 | C | 2,000 | 0.73 (0.46-1.95) | 0.57 (0.22-1.27) | 0.27 | 0.12 | 0.14 (pooled logistic) | 66 |
 | S | 2,000 | 0.12 (0.10-0.17) | 0.12 (0.10-0.22) | 0.19 | 0.14 | 0.11 (pooled logistic) | 69 |
 | G | 20,000 | 0.009 (0.008-0.010) | 0.012 (0.010-0.014) | 0.127 (2 draws) | not run | 0.14 (boosting, rev 2) | 610 |
-| T | 20,000 | 0.090 (0.085-0.094) | 0.094 (0.090-0.097) | 0.093 (rev 2, 2 draws) | not run | | 605 |
+| T | 20,000 | 0.088 (0.085-0.094) | 0.092 (0.082-0.097) | 0.093 (rev 2, 2 draws) | not run | | 591-646 |
 | C | 20,000 | 0.16 (0.14-0.18) | 0.16 (0.15-0.16) | 0.11 (rev 2, 2 draws) | not run | | 614 |
 | S | 20,000 | 0.059 (0.058-0.060) | 0.061 (0.060-0.062) | 0.073 (rev 2, 2 draws) | not run | | 609 |
 
@@ -321,10 +321,10 @@ indicators of 3.6 beside the dose: `1{a > u - delta}` (the cap holds) and `1{a <
 
 | variant (T, 10 draws at 2,000) | ratio error | IC gap | top: share of squared error | top: bias | bottom: bias | 20,000: ratio error |
 | --- | --- | --- | --- | --- | --- | --- |
-| default stack | 0.081 | 0.085 | 0.41 | -0.32 | +0.17 | ⟦T20def⟧ |
+| default stack | 0.081 | 0.085 | 0.41 | -0.32 | +0.17 | 0.088 (0.085-0.094, 4 draws) |
 | default stack + cap indicator only | 0.074 | 0.076 | 0.42 | +0.06 | +0.17 | |
 | default stack + `1{a > u - delta}`, `1{a < l + delta}` | 0.046 | 0.055 | 0.81 | +0.005 | +0.0003 | |
-| **default stack + the shipped steps** (`1{a > u - delta}`, `1{a < min(A) + delta}`) | **0.046** | **0.055** | 0.81 | +0.008 | +0.0002 | ⟦T20ind⟧ |
+| **default stack + the shipped steps** (`1{a > u - delta}`, `1{a < min(A) + delta}`) | **0.046** | **0.055** | 0.81 | +0.008 | +0.0002 | **0.030** (0.028-0.036, 5 draws) |
 | tree members only | 0.25 | 0.25 | 0.42 | +0.35 | +0.03 | |
 | tree members + steps | 0.26 | 0.27 | 0.47 | +0.47 | +0.004 | |
 | `LogisticRegression` | 0.080 | 0.084 | 0.47 | -0.40 | +0.21 | |
@@ -340,6 +340,13 @@ remove both biases. The cap indicator alone helps little (0.074), because the bo
 a tree-only stack is far worse (0.25). The fix costs nothing on the uncapped laws: with the steps
 G reads 0.0252 against 0.026, C 0.71 against 0.73, S 0.12 against 0.12 (10 draws each). PR 4
 ships it (3.6).
+
+At 20,000 the default stack stays stalled: 0.088 over 4 draws (rev 2's two in `probes/rev2/lrn.jsonl`,
+two new ones in `clf_T20k.jsonl`), slightly above its 0.081 at 2,000. With the steps T reads 0.030 over 5 draws
+(IC gap 0.032), a fall of 0.66 from 2,000. That is slower than the classifier's 0.35 on G. What is
+left sits in the top region, which carries 73 to 96% of the squared error with a positive bias of
+0.004 to 0.10. So the steps remove the stall, but the plan does not claim the classifier's G rate
+on a capped shift. These rest on 4 and 5 draws, and the study's 10 per cell firm them up (5.1).
 
 **Table 4. TMLE level with an oracle hazard** (exact bin probabilities fitted through the package,
 correct outcome regression, no cross-fitting). The IC gap `SD(IC - D0)/SD(D0)`: median over 40 draws
@@ -1103,8 +1110,8 @@ Reported cells, each with its declared reading:
   for telling users to declare a covariate-dependent support (6).
 - **The classifier route** on G, T, C and S at 2,000 (20 draws) and 20,000 (10 draws), the default
   stack with and without the policy steps of 3.6 (PR 4). Declared readings: on T with the steps the
-  median ratio error falls by at least a third from 2,000 to 20,000, and without them it does not
-  (the stall of Table 3b); on G, C and S at 2,000 the steps change the median by at most 10%. At
+  median ratio error at 20,000 is at most 0.8 times its 2,000 median, and without them it is at
+  least 0.9 times (the stall of Table 3b; the probe measured 0.66 and 1.09); on G, C and S at 2,000 the steps change the median by at most 10%. At
   20,000 the steps run on T and G only, which is what the budget below counts.
 
 **Pass probabilities, computed in the design test.** There are five gated calibration-type arms:
@@ -1155,7 +1162,8 @@ blocks the declaration.
 - logistic learners: under 1 s at 2,000 and 30 to 80 s at 20,000;
 - default stacked density: 822 to 2,521 s at 2,000 (one fit per law, `sl2k.jsonl`);
 - classifier: 65 to 70 s at 2,000 with the default stack and 90 to 110 s with the steps; at 20,000
-  about 610 s (rev 2) and 1,114 s with the steps (one fit, contended).
+  591 to 646 s with the default stack (4 fits) and 1,098 to 1,114 s with the steps (5 fits,
+  contended).
 
 | part | CPU-h |
 | --- | --- |
@@ -1323,7 +1331,7 @@ No step waits on a separate approval. Eric has pre-approved the shared-test and 
    | C (contaminated) | 0.73 | 0.71 | 0.27 | 0.12 | 0.14 |
 
    At 20,000 the classifier reads 0.009 on G against 0.127 for boosting read by rev 3 (2 draws); on T it
-   reads 0.090 with the default stack and ⟦T20ind⟧ with the steps.
+   reads 0.088 with the default stack (4 draws) and 0.030 with the steps (5 draws).
 
    **Would the corrected numbers have changed rev 2's recommendation? Yes.** Rev 2 recommended
    keeping `"density"` because the classifier stalls on capped shifts and loses under
