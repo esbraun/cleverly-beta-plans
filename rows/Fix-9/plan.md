@@ -1,6 +1,6 @@
 # Fix-9 plan: MTP density-ratio tail weighting
 
-Rev 3.4, 2026-11-14. Planner: Opus (cloud thread "Fix MTP density-ratio tail weighting", 3rxpsh).
+Rev 3.5, 2026-11-14. Planner: Opus (cloud thread "Fix MTP density-ratio tail weighting", 3rxpsh).
 Code read at cleverly-tmle `0ffb28e5` (origin/main); every `file:line` below is at that commit
 unless it names another ref. X70's hazard-MTP code was read with `git show` at
 `origin/claude/x70-part-c` (rev 1 at `92036ad`; the cited lines still match at `953fe59`).
@@ -9,7 +9,9 @@ is [plan-review.md](plan-review.md). Rev 2 is commit `f2091fa` and its review is
 [plan-review-2.md](plan-review-2.md). Rev 3 is commit `5754bba` and its review is
 [plan-review-3.md](plan-review-3.md). Rev 3.1 is commit `1712b1d` and its review is
 [plan-review-31.md](plan-review-31.md). Rev 3.2 is commit `e9e4250` and rev 3.3 is commit `5f3709a`;
-their review is [plan-review-33.md](plan-review-33.md). Review 3's origin/main diff (`1b3148dd`) touches no cited line.
+their review is [plan-review-33.md](plan-review-33.md). Rev 3.4 is commit `1a88708`. The study it
+planned is built at cleverly-tmle `b053ebca`, and its design review is
+[design-review.md](design-review.md), with probes in `probes/design-review/`. Review 3's origin/main diff (`1b3148dd`) touches no cited line.
 
 Probes. Rev 1's probes are in `rows/Fix-9/probes/`, rev 2's in `probes/rev2/`, and the reviews'
 scripts in `probes/review1/`, `probes/review2/` and `probes/review3/`. Rev 3's and rev 3.1's are in
@@ -23,7 +25,15 @@ dose-only steps as a mutation), `clusters2.py` (the cluster warning's eager cont
 default-route fits timed with step columns). Rev 3.4 adds `trim34.py` (a point policy fit's two truncation
 axes, and `ratio_trim` on a continuous-node `LTMLE`), `trim34e.py` (`ratio_trim` on `LTMLE` and `SDR`, both routes),
 `trim34f.py` (a candidate composition fix) and `bins_clf.py` (the classifier route ignores
-`density_bins`), each with its `.txt` output. Rev 3.1's
+`density_bins`), each with its `.txt` output. Rev 3.5's probes are in `probes/rev35/` and import
+cleverly from an extracted `b053ebca` tree: `m2diag.py` (the review's draw 11 decomposed),
+`opentail.py` (open against closed outer bins, exact masses), `gapratio.py` (ratios of empty run
+to local span per law), `m2patch.py` (the candidate grid, patched over `_refine`), `m2run.py` with
+`summ.py` (oracle-hazard gaps, shipped grid and candidate on the same draws), `m2edge.py`,
+`clus35.py` (the cluster warning under both grids), `fall.py` (fall clauses by resampling),
+`w4f.py` (witness W4f), `extend35.py` (the extension rule) and `passprob35.py` (count-clause and
+whole-study pass probabilities), each with its output. `out_pytest_thin3.txt` is the run of the
+reconstruction witnesses and the study design test with the candidate grid. Rev 3.1's
 and rev 3.2's runs import cleverly from an extracted `0ffb28e5` source tree. The
 rev 3 list:
 
@@ -50,6 +60,40 @@ Each probe sits next to its `.jsonl` output. They import cleverly from the `0ffb
 run from `/tmp/claude-0/fix9-plan/`, so their `sys.path` lines need editing to rerun. Rev 3 probe
 compute: about 25 CPU-hours on at most 3 processes, single-threaded BLAS, some of it rerun after
 two container restarts.
+
+## Rev 3.5: findings of the study design review and their disposition
+
+The study is built at cleverly-tmle `b053ebca`, and [design-review.md](design-review.md) reviewed its
+design (fix then run: 1 blocker, 7 major, 7 minor, 3 nit). Every finding is adopted, with the
+coordinator's decisions on findings 3, 4 and 6, and none is rejected. Finding 2 is a method defect.
+It is fixed in the grid (2.5), not in the study. The implementer applies the fixes. The pilots that
+do not read the density grid (`runner-brief-pilots-A.md`: the calibration pilots on the classifier,
+`LTMLE` and `SDR`, and the `classifier_*` labels) may run now with their cells and seeds unchanged.
+Every other pilot waits for the grid fix, and the booster-family labels also for finding 1.
+
+| id | finding (short) | disposition | sections changed |
+| --- | --- | --- | --- |
+| 1 (blocker) | the booster ceiling is recomputed from the draws it judges, so it cannot fire | adopted. The ceilings are frozen at the probe values, G 3, T 6, C 2, S 2, B 8 and U 4 of 20 draws (`tailpp.py`, which predates every pilot draw), as the module constant `BOOSTER_CEILINGS`, committed before any `boosting_*`, `stacked_*` or `learned_*` label runs. `reported_readings` compares each law's count of 2,000 draws above 1.0 with it. The `>= 0.5` assertion is dropped: the tail reading is reported, and its breaches route by the signature | 5.1, 7 |
+| 2 (major) | on G at 20,000 the grid can leave the sample maximum alone in a one-row end bin, which carries 99% of the IC gap (1 exceedance in 135 draws; clause pass about 0.74) | adopted as a method defect, fixed in the grid. Diagnosis on the review's draw 11: the relative gap test's factor 1 let an ordinary top spacing (1.013, longer than the span of the 20 rows below) cut a gap; the floor `min(TAIL_ROWS, m)` then closed a one-row bin; that bin is the open outer bin, whose probability holds the mass beyond the maximum. So `g(a)` read 3.81 times its truth and `g(a - 1)`, in the flat gap bin, 0.405 times: `r_n` 1.55 against 14.57. The own-secant end rule plays no part. Fix: a run with fewer than `TAIL_ROWS` observations beyond it becomes a gap only when longer than 3 times the local span (false isolation per exponential tail: 9.1% at factor 1, 0.20% at 3); other runs keep factor 1, so C's far gap stays. Over the review's 135 draws the exceedance goes (draw 11: 0.1206 to 0.0612; largest 0.0660) and one-row end bins fall from 13 to 0; over 300 fresh draws the largest gap falls from 0.0987 to 0.0826 and thin end bins from 26 to 1. T, B and U do not move; S improves (largest gap at 2,000 0.071 to 0.034). The reconstruction witnesses (58 tests) and the design test (30) pass with the fix. C's fall reads 0.411 (pass 1.000 at 80 and 30 draws). New witness W4f; a new 20,000 tail pilot of 3,000 draws per gated law, read by a Jeffreys beta-binomial | 1.2, 2.5, 3.1, 4.1, 5.1, 7 |
+| 3 (major) | S's IC has an infinite fourth moment, so the normal sizing overstates its pass (73 of 80) | adopted by moving the classifier arm on S to reported, cells, seeds and pilot unchanged. More draws do not work (the SD converges at about `R^-0.2`; 0.0125 would take about 530 CPU-h). No robust reading is standard for this rule, and one adopted for the failing arm alone would make the test easier. Classifier G and T carry the gated claim; the family is nine arms, 0.978 | 3.7, 5.1, 5.2 |
+| 4 (major) | the whole-study pass of 0.82 is too low (review estimate 0.56), and a non-calibration red has no route | adopted. The design test computes and states the whole-study figure from the pilot: **0.954** predictive at no tail exceedance (0.978 plug-in), from 0.978 (calibration) x 0.975 (`ic_gap`) x 1.0 (falls, 2,000 bounds) x 1.0 (clusters, from 3,000-draw dose pilots). Declared route: a red `ic_gap` or `cluster_warning` row is a defect suspect; a defect is fixed and rerun under a fresh declaration; with no defect the row stays red and reaches `reporting` only through a coordinator decision in `guide/decisions.md`. No margin, law, budget or cell changes. No count is raised: each non-calibration clause passes with at least 0.995, and a larger 20,000 count would lower the per-draw clause | 5.1 |
+| 5 (major) | the extension rule has no stop and an undersized reserve | adopted. Extend by 400 while the plug-in is below 0.90; stop when clear, at a confirmed departure (the pooled 99% SE-ratio interval excludes 1, or the 99% coverage interval excludes 0.95), or at 3 extensions. For a calibrated arm: 0.91 extensions expected, clear 0.897, departure 0.026, cap 0.076 (`extend35.py`). The reserve is the cap, 161.4 CPU-h | 5.1, 7 |
+| 6 (major) | the derived controls read the positive's draws, against `guide/studies.md:102` | adopted, as the coordinator decided (comply). Own cells and streams for density G, `G_classifier` and `LTMLE`, 1,000 draws each, read by both controls: 48.5 CPU-h. "Fails both clauses" corrected to the SE-ratio clause | 5.1 |
+| 7 (major) | no code reads the reported readings or the breach routing | adopted. `reported_readings(pilot_rows, property_rows)` computes every reported reading, the ceilings and the three-mark routing from mark columns the pilot writes; a fast test compares it with the committed `readings.json` | 5.1 |
+| 8 (major) | the declared run does not fit one runner | adopted. Eleven cloud parts of at most 54.3 CPU-h (13.6 h on 4 cores) and an assembly run of 2.8 CPU-h, which suits the local queue | 5.1, 7 |
+| 9 (minor) | line 1637: the shift on B and U is 1, not 1.2 | adopted | 5.1 |
+| 10 (minor) | the B and U truths sit about 2 MC SEs from quadrature; S's SD is 6.6% high | adopted. Quadrature truths and S's SD 2.376; the test asserts quadrature to 1e-5 | 1.2, 5.1 |
+| 11 (minor) | the DR control numbers are stale | adopted. As built: z +1.96 and +1.82, coverage 0.467 and 0.550; pre-fix z -1.60, coverage 0.620; the pre-fix test uses 100 draws | 5.1 |
+| 12 (minor) | nothing checks the noise control's power | adopted. `TestThePilot` reads each pilot's SD against 2.07 x `SD(D0)/sqrt(n)` | 5.1 |
+| 13 (minor) | the signature control does not use the booster's breaches | adopted. It fits the booster and asserts its draws breach | 5.1 |
+| 14 (minor) | the stacked pilots are slow, not hung | adopted. 1.8, 1.7, 7 and 14 CPU-h for G, T, C and S (24.5), 4 jobs, the library unchanged | 5.1 |
+| 15 (minor) | a red `GT__pooled` row has no route | adopted. Defect suspect, diagnosed on each warning draw's doses, under finding 4's route | 5.1 |
+| 16 (nit) | the seed test checks only `r < 50` | adopted. Full counts, three extensions per label and the new streams | 5.1 |
+| 17 (nit) | the `double_robustness` row name | adopted. Renamed `interval_calibration` (DR arms) | 5.1 |
+| 18 (nit) | the design test's 0.85 family floor is unstated | adopted. Stated with the other floors and the whole-study figure | 5.1 |
+
+Budgets at the smoke's times: the study costs 824.0 CPU-h (1,030 with margin), of which the declared
+run is 543.8 and the pilots and reserve 280.2; the whole PR costs about 1,350.8 (1,689 with margin).
 
 ## Rev 3.4: findings of review 3.3 and their disposition
 
@@ -234,7 +278,8 @@ Laws B and U declare `Support(0, u(W))`. Their ratio is
 `r0 = g(a - 1)/g(a) 1{a >= 1} + 1{a >= u - 1}` on `[0, u]`, the capped-shift form of 2.1 with a
 row-specific cap. Truth and efficiency SD (Monte Carlo, 4,000,000 draws): G 0.7621, 2.1803;
 T 0.8013, 2.1639; C 0.7108, 2.5763; S 0.6111, 2.5332 (`truth2.json`); B -0.4047, 2.9546;
-U -0.2683, 2.5725 (`truthb.json`).
+U -0.2683, 2.5725 (`truthb.json`). The built study uses the quadrature truths instead (5.1; design review, finding 10): G 0.762500,
+T 0.801801, C 0.710994, S 0.612500, B -0.407387 and U -0.270793, with S's efficiency SD 2.376.
 
 The candidates, all on the same fitted bin masses:
 
@@ -870,7 +915,7 @@ A declared support does not enter the hazard fit; it enters only the reading, th
 ### 2.5 The grid
 
 Inputs: dose values `a` (the rows the grid is read from), core count `K`, `TAIL_ROWS = 20`, width
-factor 1, gap factor 2, relative gap factor 1.
+factor 1, gap factor 2, relative gap factor 1, and 3 for a thin outer stretch (rev 3.5).
 
 1. Core: the current equal-mass edges `e_0 < ... < e_K` (quantiles, duplicates dropped, outer edges
    padded by 1e-9 of the span; `K` here is the count that survives).
@@ -882,14 +927,18 @@ factor 1, gap factor 2, relative gap factor 1.
    observations next to it on its inner side (the side nearer the sample median). The second test
    is new in rev 3. An empty run shorter than the local spacing of 20 observations is ordinary
    order-statistic spacing in a thinning tail, not a gap, and cutting there leaves a bin of one to
-   four rows beyond it.
+   four rows beyond it. Rev 3.5: when fewer than `TAIL_ROWS` observations lie beyond the run on its
+   outer side (to the end of the sample), the run must be longer than 3 times that span. Such a run
+   would otherwise close an end stretch thinner than the floor.
 5. Floor: each remaining maximal stretch of pieces inside the core bin holds some number `m` of
    observations. It is merged from its outer end (farther from the sample median) inward, closing a
    bin once it holds at least `min(TAIL_ROWS, m)` observations. A short remainder at the inner end
    joins the last closed bin.
 
 Reference implementation: `probes/rev3/grids4.py:gap_edges` with its defaults (`floor = 20`,
-`width_factor = 1`, `gap_factor = 2`, `rel_factor = 1`, `rel_rows = "floor"`).
+`width_factor = 1`, `gap_factor = 2`, `rel_factor = 1`, `rel_rows = "floor"`). Rev 3.5's factor is
+`probes/rev35/m2patch.py:_refine`, the shipped `_refine` (`density.py:357-415` at `b053ebca`) with
+only the factor changed.
 
 **Why the relative test (review 2, finding 3).** Rev 2's grid cut a gap wherever an empty run
 exceeded `2h`. In a Gaussian tail the spacing of the last few order statistics exceeds `2h` with
@@ -908,6 +957,58 @@ extreme main-tail doses merge into one flat two-row bin: 0.069 against 0.014 (`d
 
 The relative test does not touch the contamination gap. On C the far component sits about 20 units
 beyond the main tail, far longer than any local spacing, and every draw keeps its gap bin.
+
+**The thin-stretch factor (rev 3.5; design review, finding 2).** Factor 1 still isolates a sample
+maximum whose top spacing happens to exceed the span of the 20 rows below it. In an exponential tail
+the top spacings are independent exponentials with rates 1, 2, 3 and so on, so the top spacing
+exceeds `f` times the span of the next twenty with probability `prod_{k=2}^{21} k/(k+f)`: 9.1% at
+`f = 1`, 1.2% at `f = 2` and 0.20% at `f = 3`, per tail. The floor `min(TAIL_ROWS, m)` then closes a
+bin of one row. That bin is the outer bin, which is open: its probability also holds the mass beyond
+the sample maximum, about one row's worth (expected `1/(n+1)`), so reading it inside the bin inflates
+the density by about `1/m` in a bin of `m` rows, 5% at 20 rows and 100% or more at one row.
+
+On the review's draw 11 (law G at 20,000; maximum 7.901, next 6.887; gap bin [6.892, 7.775], end bin
+[7.775, 7.901]) the reading puts `g(a)` at the maximum at 3.81 times its truth, and `g(a - 1)`, in the
+flat gap bin, at 0.405 times. So `r_n` = 1.55 against `r0` = 14.57, and that row carries 99% of the
+squared gap of 0.1206 (`m2diag.py`). With exact masses, isolated maxima at 20,000 read `r_n/r0` of
+0.20 to 0.37 with the open outer bin and 0.63 to 1.17 with it closed, while the other draws read 0.67
+and 0.72 (`opentail.py`), so the open tail drives the error. The end rule plays no part: neither dose
+lies in a multi-bin segment. The defect is the relative test's factor on a thin outer stretch,
+acting through the floor and the open outer bin.
+
+The fix raises the factor to 3 only for a run with fewer than `TAIL_ROWS` observations beyond it.
+Every other run keeps factor 1. A factor 3 for every run was rejected: on C at 20,000 the far
+component often holds more than 20 rows, its gap-to-span ratio has a 1% quantile of 2.49 and a
+minimum of 1.46, and a global factor 3 drops the far gap in 5 of 300 draws (`gapratio.py`). Oracle
+hazard, correct Q, the `b053ebca` grid against the candidate on the same draws (`m2run.py`):
+
+| law, n, draws | largest gap | median gap | end bins under 20 rows | smallest `r_n/r0` at the maximum |
+| --- | --- | --- | --- | --- |
+| G, 20,000, 135 (the review's seed form) | 0.1206 to 0.0660 | 0.0188 to 0.0187 | 13 to 0 | 0.106 to 0.329 |
+| G, 20,000, 300 fresh | 0.0987 to 0.0826 | 0.0172 to 0.0172 | 26 to 1 | 0.062 to 0.378 |
+| G, 2,000, 300 | 0.197 to 0.197 | 0.0478 to 0.0478 | 14 to 0 | 0.209 to 0.265 |
+| C, 2,000, 520 | 0.226 to 0.226 | 0.0363 to 0.0364 | the far component is always thin | |
+| C, 20,000, 60 | 0.0329 to 0.0329 | 0.0145 to 0.0149 | 2 to 0 | 0.121 to 0.121 |
+| S, 2,000, 200 | 0.0712 to 0.0340 | 0.0169 to 0.0167 | 72 to 7 | 0.190 to 0.886 |
+| S, 20,000, 30 | 0.0088 to 0.0088 | 0.0049 to 0.0047 | 12 to 0 | 0.088 to 0.995 |
+| T, B and U, 20,000, 60 each | unchanged; no thin stretch | | 0 | |
+
+Over the review's 135 draws the one exceedance of 0.10 goes (draw 11 reads 0.0612, with a 26-row
+end bin), and no draw of the 435 at 20,000 on G exceeds 0.083. The cost is on C at 2,000, where the
+rule merges a main-tail maximum into the bin below the far gap in 24 of 520 draws. The median gap,
+which the 2,000 bound reads, does not move, but the 95th percentile rises from 0.083 to 0.091 and
+the draws above 0.10 from 15 to 18; no clause reads that tail. The cluster warning inherits the rule
+(`clus35.py`): on C at 20,000 it fires in 299 of 300 draws (300 before; a 17-row cluster at a ratio
+below 3 is lost), on G it falls from 2 of 1,000 at 2,000 and 2 of 300 at 20,000 to none, on T it
+stays at none, and on C at 2,000 it falls from 567 to 555 of 1,000.
+
+The isolations left are doses beyond 3 times the local span, such as S's extreme t5 draws (7 of 200
+at 2,000). They are still read flat in an open outer bin, and the 20,000 tail pilot of 5.1 measures
+what they cost. An open-tail reading of the outer bin, extrapolating the log-density slope past the
+maximum, was considered and not adopted: a one-bin segment has no slope of its own, and the grid
+fix removes the isolations that occur by chance. The reconstruction witnesses (58 tests) and the
+study design test (30 passed, 5 pilot tests skipped) pass with the candidate
+(`out_pytest_thin3.txt`); W4f is the new witness.
 
 Consequences, stated exactly. Core edges are never removed, so `B >= K`, and a core bin that is not
 split keeps its `n/K` rows whatever `n/K` is. Every non-gap bin created by a split holds at least
@@ -930,7 +1031,9 @@ and one at 20,000, below a one-row bin. An isolated extreme dose in its own one-
 flat as a one-bin segment, which protects every other row, and the price is paid at that row alone.
 S's largest dose is now read at 1.20 to 1.41 of its true ratio at 2,000 and 0.74 to 1.20 at 20,000
 (`witness5.jsonl`), where rev 2's grid read 0.09 to 0.17 because the empty bin below it carried
-little mass.
+little mass. With rev 3.5's thin-stretch factor S keeps a thin end bin in 7 of 200 draws at 2,000 (72 with
+factor 1) and in none of 30 at 20,000 (12), and the smallest oracle-hazard `r_n/r0` at its maximum
+rises from 0.19 to 0.89 at 2,000 and from 0.088 to 0.995 at 20,000.
 
 `density_bins` keeps meaning the core count. `oracle_density_bins.py:1-15` is restated:
 `K = 320 (n/2,000)^(2/3)` sets the core, and the tail refinement adds at most the pieces the floor
@@ -1028,6 +1131,11 @@ consistency only (2.2), which its docs and the reported DR cells of 5.1 say.
   current body becomes the private `_equal_mass_edges`. Reference implementation:
   `probes/rev3/grids4.py:gap_edges` with its defaults (`floor = TAIL_ROWS`, `width_factor = 1`,
   `gap_factor = 2`, `rel_factor = 1`, `rel_rows = "floor"`).
+  Rev 3.5 (design review, finding 2): in `_refine` the relative test's factor becomes a new
+  constant `_THIN_GAP_FACTOR = 3.0` for a run with fewer than `TAIL_ROWS` observations beyond it on
+  its outer side, and stays 1 otherwise (2.5; `probes/rev35/m2patch.py`). `isolated_dose_clusters`
+  calls `_refine`, so the cluster warning inherits it; its docstring example still returns the
+  6-row cluster at 8.0.
   A new public `bin_occupancy(values, edges)` returns the `(B,)` mask of bins that hold a value.
 - `ConditionalDensity` (283-457):
   - a new required field `occupied: BoolArray` of shape `(B,)`, validated in `__post_init__` and
@@ -1436,8 +1544,8 @@ mechanism and `to_atom` pieces on vector doses. Review 3's section "What a defau
   - W13, the resolution table (4.1);
   - W14, the cluster warning and its eager control (4.1).
 - **Studies.** The point default route gets gated calibration evidence: `mtp-density-tails` gains
-  gated classifier calibration cells on G, T and S at 2,000 and a gated warning cell with two
-  controls. Its classifier DR cells are reported at 2,000, because a learned ratio with a wrong `Q`
+  gated classifier calibration cells on G and T at 2,000 (S reported, 5.1) and a gated warning cell
+  with two controls. Its classifier DR cells are reported at 2,000, because a learned ratio with a wrong `Q`
   claims consistency, not calibration (2.2). The longitudinal default route gets gated
   calibration cells on `LTMLE` and `SDR` (gating `ate_regimen[up vs natural]`) and witness W11d. The controls and budget are in 5.1. No registered cell that 5.3 regenerates moves
   route: each one sets `ratio=`, passes `density_bins`, or uses a `bin_design` learner (5.3's audit).
@@ -1567,6 +1675,7 @@ the shipped grid and histogram as a study-local reference reading. It shares no 
 | W4c | Gap bins: on law C at 20,000 no non-gap bin spans the empty stretch between the main tail and the far component; on law G at 20,000, seeds 0-4 of `t_g4.py`, no bin holds fewer than 5 rows | C: one gap bin in every draw; G: smallest bin 20 rows in seeds 0-4 | gap rule removed (the probe's bin [6.7, 20.0]); the relative test removed (rev 2's rule leaves 9 bins of 1 to 4 rows in seeds 0-4) |
 | W4d | Explicit `edges=` used verbatim; whole-sample edges identical across folds | contract | |
 | W4e | The preflight and its advice read the refined `B` | | preflight on `n_bins` |
+| W4f | The thin-stretch factor (rev 3.5; design review, finding 2). (a) 20,000 Gaussian quantiles with the largest moved up so that the top empty run is `r` times the span of the 20 rows below it, and the mirror image at the bottom: at `r` = 1.5 and 2.5 the outer bin holds at least 20 rows; at `r` = 3.5 and 5 the moved dose is alone in its bin. (b) Law G at 20,000 on the seed of the review's draw 11 (`stream_seed(STUDY, "review_gappos", "G", 20000, 11)`), oracle hazard, correct Q: the top bin holds at least 20 rows and the IC gap is at most 0.08 | (a) 20 and 25 rows at `r` = 1.5 and 2.5; one row at 3.5 and 5; the same at the bottom (`w4f.txt`). (b) 26 rows, gap 0.0612 (`m2run.py`) | (i) factor 1 restored (the `b053ebca` rule): (a) one row at `r` = 1.5 and 2.5, (b) a one-row top bin and gap 0.1206. (ii) Thin stretches never cut: at `r` = 3.5 and 5 the moved dose joins a bin of 24 rows (`w4f.txt`) |
 | W5 | The vector collapse path on `discrete_law_vector_density`, with a multi-bin segment, equals the closed-form integral | exact | a point read at the bin centre times the overlap |
 | W6 | Remainder with wrong Q: law G, n = 8,000, fixed seed, oracle masses: `sqrt(n) E_n[(r_n - r0)(Q0 - Q_n)] / SD(D0)` within ±0.3 | mean 0.066, SD 0.028 over 8 draws (`drproxy5.jsonl`) | shipped: -2.1 (mean of 8 draws) |
 | W7 | `LTMLE` and `SDR` one-node MTPs read the same ratio array as the point fit; after the rebase onto #646, so does a one-node hazard-walk MTP's loss weight | identity | |
@@ -1634,20 +1743,41 @@ Fast suite, `ruff`, `mypy`, `nox -s docs`, the prose procedure for every doc cha
 Laws G, T, C, S, B and U come from `tests/mtp_density_tails_law.py`. Unless stated otherwise, cells
 use the oracle hazard at the default core count, the correct outcome regression, and no
 cross-fitting. On B and U the fit declares `Support(0, u(W))` and the policy is the row-capped
-shift of 1.2. Primaries run at n = 2,000, the study record's one n. The gap sizes and the DR size
+shift of 1 (`DELTA = 1.0`; design review, finding 9). Primaries run at n = 2,000, the study record's one n. The gap sizes and the DR size
 are property-only sizes, as X70's `ic_gap` cells are. Every family and every control has its own
-seed stream.
+seed stream. The truths are the design test's quadrature values (design review, finding 10): G 0.762500,
+T 0.801801, C 0.710994, S 0.612500, B -0.407387 and U -0.270793, and S's `EFFICIENCY_SD` is its
+quadrature value 2.376. The module's Monte Carlo values sat up to 2.2 Monte Carlo SEs away on B and
+U, and S's SD was 6.6% high through the infinite fourth moment below (`out_truth_quad.txt`,
+`truth_indep.py`). The truth test asserts the module values equal the quadrature to 1e-5, in place
+of its 5-MC-SE tolerance.
 
 | family | laws (gated) | n | R per law | rule | control, own seeds, and the clause it must fail |
 | --- | --- | --- | --- | --- | --- |
 | primary | G, T, C, S, B, U | 2,000 | 1,000 | reported | none |
-| `ic_gap` | G, T, C, B, U gated; S reported | 2,000 and 20,000 | 80 and 30 | median at 20,000 at most 0.6 x median at 2,000; median at 2,000 at most 0.10 (G, C), 0.05 (T), 0.04 (B, U); each 20,000 gap at most 0.10 (G, C), 0.04 (T), 0.03 (B, U) | (i) pre-fix reading (equal-mass grid, histogram, same masses and `Q*`, study-local). G: must fail the fall clause and the 2,000 bound. T: must fail the 2,000 bound only (its shipped fall is 0.45). C, B and U: must fail the 2,000 bound and the 20,000 clause. (ii) On B and U, the declared support ignored by the reading (floor only): must fail the 20,000 clause. (iii) On B and U, no row-wise break (rev 2's reading): must fail the 2,000 bound (probe medians `1.2e4` on U and 17 on B) |
-| `interval_calibration` | G, T, C gated; S, B, U reported | 2,000 | 3,200 | SE-ratio 99% bootstrap interval inside [0.93, 1.07]; coverage in [0.92, 0.98] | shrunken SE x 0.70, R = 1,000: fails both clauses |
-| `double_robustness` | G, T gated | 8,000 | 3,200 | as calibration, wrong Q (OLS on `[1, A, W1, W2]`), oracle density | (a) both wrong (density ignoring W1), R = 1,000: TMLE-limit bias 2.18 SE on G and 1.85 on T, coverage 0.41 and 0.54, must fail coverage. (b) wrong Q with the pre-fix reading (one-step, study-local), R = 1,000: remainder -2.1 SE on G, must fail coverage. On T the pre-fix remainder is -0.015 SE, so (b) runs on G only |
-| `interval_calibration`, classifier route | G, T, S gated | 2,000 | 3,200 | as calibration, on the default route PR 5 resolves (the classifier, default stack, cross-fitted, with the steps of 3.6) and the correct Q | shrunken SE x 0.70, R = 1,000, on G: fails both clauses |
-| `interval_calibration`, longitudinal default route | `LTMLE`, `SDR` gated | 2,000 | 3,200 | as calibration, on longitudinal-mtp's continuous law (`tau = 2`, its four plans, `TRUTH["mtp_continuous"]`), cross-fitted at 5 folds, the study's primary outcome learners, and the default route PR 5 resolves at a continuous node (the classifier, default stack, per-node steps). The gated estimand is `ate_regimen[up vs natural]`; the other six are reported | shrunken SE x 0.70, R = 1,000, on `LTMLE`, read on `ate_regimen[up vs natural]`: fails both clauses |
+| `ic_gap` | G, T, C, B, U gated; S reported | 2,000 and 20,000 | 80 and 30 | median at 20,000 at most 0.6 x median at 2,000; median at 2,000 at most 0.10 (G, C), 0.05 (T), 0.04 (B, U); each 20,000 gap at most 0.10 (G, C), 0.04 (T), 0.03 (B, U). The 20,000 clause's pass probability comes from the tail pilot (below) | (i) pre-fix reading (equal-mass grid, histogram, same masses and `Q*`, study-local). G: must fail the fall clause and the 2,000 bound. T: must fail the 2,000 bound only (its shipped fall is 0.45). C, B and U: must fail the 2,000 bound and the 20,000 clause. (ii) On B and U, the declared support ignored by the reading (floor only): must fail the 20,000 clause. (iii) On B and U, no row-wise break (rev 2's reading): must fail the 2,000 bound (probe medians `1.2e4` on U and 17 on B) |
+| `interval_calibration` | G, T, C gated; S, B, U reported | 2,000 | 3,200 | SE-ratio 99% bootstrap interval inside [0.93, 1.07]; coverage in [0.92, 0.98] | on G, own cell `control_density_G` (1,000 draws, own stream): the shrunken SE x 0.70 and the noise control each fail the SE-ratio clause |
+| `interval_calibration` (DR arms) | G, T gated | 8,000 | 3,200 | as calibration, wrong Q (OLS on `[1, A, W1, W2]`), oracle density | (a) both wrong (density ignoring W1), R = 1,000: as built, mean z +1.96 on G and +1.82 on T, coverage 0.467 and 0.550 (60 draws each), must fail coverage. (b) wrong Q with the pre-fix reading (one-step, study-local), R = 1,000: mean z -1.60 on G, coverage 0.620 (300 draws), must fail coverage (`dr_controls.py`). On T the pre-fix remainder is -0.015 SE, so (b) runs on G only |
+| `interval_calibration`, classifier route | G, T gated; S reported (below) | 2,000 | 3,200 | as calibration, on the default route PR 5 resolves (the classifier, default stack, cross-fitted, with the steps of 3.6) and the correct Q | on G, own cell `control_classifier_G` (1,000 draws, own stream): the shrunken SE x 0.70 and the noise control each fail the SE-ratio clause |
+| `interval_calibration`, longitudinal default route | `LTMLE`, `SDR` gated | 2,000 | 3,200 | as calibration, on longitudinal-mtp's continuous law (`tau = 2`, its four plans, `TRUTH["mtp_continuous"]`), cross-fitted at 5 folds, the study's primary outcome learners, and the default route PR 5 resolves at a continuous node (the classifier, default stack, per-node steps). The gated estimand is `ate_regimen[up vs natural]`; the other six are reported | on `LTMLE`, own cell `control_LTMLE` (1,000 draws, own stream), read on `ate_regimen[up vs natural]`: the shrunken SE x 0.70 and the noise control each fail the SE-ratio clause |
 | `cluster_warning` | C at 20,000; G and T at 2,000 and 20,000 | as `ic_gap` | the `ic_gap` draws | `isolated_dose_clusters(A, min_rows=3)` (3.7) finds a cluster in at least 26 of the 30 C draws, and in at most 6 of the 220 G and T draws | (i) the helper with its gap rule disabled (every bin read as occupied): must fail the C clause. (ii) An eager helper, rev 2's absolute gap test with `min_rows = 1`: must fail the G and T clause |
 | reported | | | | declared readings below | |
+
+**Controls on their own seeds** (design review, finding 6). As built, the shrunken-SE and noise
+controls on G, `G_classifier` and `LTMLE` were derived from the positive arm's rows
+(`calibration_controls`), against `guide/studies.md:102`. The coordinator decided to comply. Each of
+the three arms gets a control stream of 1,000 draws on its own seeds (`control_density_G`,
+`control_classifier_G`, `control_LTMLE`), fitted exactly as the positive. The shrunken control
+multiplies those fits' SEs by 0.70, and the noise control adds noise from its own `efficiency_noise`
+stream to their estimates; the two controls of an arm share the control fits, and neither reads a
+positive draw.
+
+The verdict reads the SE-ratio clause only (`property_verdicts.py:1284-1287`, `SE_CONTROL_SIDES`),
+so each control must fail that clause; rev 3.4's "fails both clauses" was wrong. The controls cost
+1,000 x (0.12 + 53.09 + 121.33) s, 48.5 CPU-h at the smoke's times. The noise control is detected
+only while the arm's empirical SD is below about 2.07 x `SD(D0)/sqrt(n)` (design review, finding 12),
+so `TestThePilot` reads each pilot's empirical SD against that bound for G, `G_classifier` and
+`LTMLE`.
 
 DR is not gated on C. With exact masses and the wrong Q, rev 3's remainder is 0.34, 0.70 and 0.48 SE at 2,000,
 8,000 and 32,000 (`drproxy5.jsonl`). The far component sits where OLS misses `Q0` by tens of units,
@@ -1667,6 +1797,22 @@ reads only the doses of the `ic_gap` draws, so it adds no fits. Its rates come f
 over 20 draws per law and size: the warning fired on C in 15 of 20 draws at 2,000 and in all 20 at
 20,000, and never on G or T. The C clause is read at 20,000 only, because at 2,000 the far
 component holds 1 to 6 rows and the 3-row minimum misses it in 5 of 20 draws.
+
+**Classifier calibration on S is reported** (design review, finding 3). On S, `A = c + 1.5 t_5` and
+`Q0` holds an `a^2` term, so the influence curve has tail index 2.5 and an infinite fourth moment.
+The at-target formula assumes the SE ratio has SD `1/sqrt(2R)`. On S an oracle one-step under
+perfect calibration has SD 0.0206 at R = 3,200 against 0.0125, and 73 of 80 simulated studies pass
+(`s_tails.py`). More draws do not repair this: the empirical SD of an estimate with infinite fourth
+moment converges at about `R^-0.2`, so SD 0.0125 would take about `(0.0206/0.0125)^5`, 12 times the
+draws, about 530 CPU-h.
+
+No robust reading is standard for this rule. A ratio of median-based or trimmed scales measures a
+different functional from the SD that the SE estimates, and adopting one for the one arm that fails
+the normal sizing would make that test easier to pass. So the arm is reported with its cells, seeds
+and pilot unchanged, and it reads the same SE ratio and coverage without a rule; a reading outside
+the band is diagnosed and reported. No normal-tailed law replaces it. Classifier G (unbounded) and T
+(bounded, capped) carry the gated claim, and S stays the heavy-tailed reported case, as it is for
+the density route's calibration and `ic_gap`.
 
 Reported cells, each with its declared reading:
 
@@ -1688,14 +1834,27 @@ Reported cells, each with its declared reading:
   5 draws above 1.0 carry the signature. Two guards come with the routing (review 3.1, finding 10).
   First, a ceiling: if the number of 2,000 draws above 1.0 exceeds the 0.95 predictive quantile of
   Table 5b's posterior for that law, the grid choice is reopened for that law, whatever the signature
-  says. The probe's ceilings, out of 20 draws, are G 3, T 6, C 2, S 2, B 8 and U 4 (`tailpp.py`), and
-  the design test recomputes them from the pilot. Second, a control: the design test runs the three
+  says. The ceilings are frozen at the probe's values, out of 20 draws: G 3, T 6, C 2, S 2, B 8 and
+  U 4 (`tailpp.py`, from probe counts that predate every pilot draw; design review, finding 1). They
+  are the module constant `BOOSTER_CEILINGS` in the pilot module, committed before any
+  `boosting_*`, `stacked_*` or `learned_*` label runs, and `reported_readings` (below) compares
+  each law's count of 2,000 draws above 1.0 with it, so the guard can fire. They apply to the
+  20-draw booster cells, `boosting_<law>_n2000` and the boosters of `learned_B` and `learned_U`;
+  the 5-draw stacked cells read the tail reading and the routing without a ceiling. The design test
+  no longer asserts a tail-reading pass probability of at least 0.5: the reading is reported, and a
+  breach-heavy pilot routes its breaches by the signature. Second, a control: the design test runs the three
   marks once on breaches made by a deliberately broken reading, occupancy taken from the wrong sample
   on the out-of-fold path. At least one mark must fail on those breaches, or the signature is not
-  declared.
+  declared. The control fits the booster, not the pooled logistic, and first asserts that each of its draws
+  breaches, with a ratio error above 1.0 (design review, finding 13).
 - **Default stacked density** (`treatment_learner=None`) at 2,000, 5 draws per law on G, T, C and
   S, rev 3 reading and histogram on the same fits. The tail reading of boosting at 2,000 applies,
   and a breach is routed the same way. 20,000 is not run: one fit at 2,000 costs 820 to 2,520 s.
+  The smoke's draws took 1,322 s on G and 1,257 s on T. The review's profile gives about 5,300 s on C
+  and 10,000 s on S, about 80% of it in `LogisticRegressionCV(saga, l1)` (`stacked_profile.py`).
+  The cells are budgeted at 1.8, 1.7, 7 and 14 CPU-h for 5 draws, 24.5 in all, and run with 4 jobs.
+  The library and the lasso settings stay, since the cells measure the default learner (design
+  review, finding 14).
 - **Logistic learners** (pooled and per-bin slope) at 2,000 and 20,000: reported without a rule.
   They are misspecified, and Table 2 shows the refined grid can raise their error.
 - **Laws B and U with learned hazards** (boosting and pooled logistic, 20 draws at 2,000), read
@@ -1724,6 +1883,19 @@ Reported cells, each with its declared reading:
   reported cells and their declared reading are replaced by the gated `interval_calibration` cells
   and their red-cell reading.
 
+**Every reported reading is read by code** (design review, finding 7).
+`reported_readings(pilot_rows, property_rows)` in `tests/studies/mtp_density_tails_pilot.py`
+computes each declared reading above from the committed rows. It covers the booster's median falls
+and tail reading per law, with the count against `BOOSTER_CEILINGS`, and the three-mark routing of
+every breach as a learner limitation or a defect suspect. It also covers the stacked tail reading,
+the B and U support readings, the classifier steps readings, the classifier DR bias, remainder and
+coverage readings, and the reported calibration rows (density S, B and U, classifier S, and the six
+reported longitudinal estimands). The pilot writes the three marks as columns of each breaching draw
+(`mark_exact`, `mark_top5`, `mark_logp`, computed from the fit before it is discarded), so the
+routing needs no cached fit. A fast test recomputes `reported_readings` from the committed
+`pilot.csv.gz` and `properties.csv` and compares it with the committed `readings.json`, which the
+evidence page cites.
+
 **Gated estimands** (review 3.3, finding 2). A point fit of this study reports one estimand, its
 law's policy mean, and each point arm gates it. A longitudinal fit reports seven: four
 `ey_regimen` and three `ate_regimen` (`trim34.txt`). Each longitudinal arm gates one,
@@ -1733,43 +1905,71 @@ same SE-ratio and coverage readings and no rule. A reported estimand outside the
 and reported, not a red row. Gating `scale at 2` as well would test a second map class, which the
 default-route claim does not need; the point arms already gate capped and uncapped shifts.
 
-**Pass probabilities, computed in the design test.** There are ten gated calibration-type arms:
-density calibration on G, T and C, density DR on G and T, classifier calibration on G, T and S, and
-the longitudinal default route on `LTMLE` and `SDR`. Each gates one estimand with two clauses, so
-the calibration family holds ten SE-ratio clauses and ten coverage clauses.
+**Pass probabilities, computed in the design test.** There are nine gated calibration-type arms:
+density calibration on G, T and C, density DR on G and T, classifier calibration on G and T, and
+the longitudinal default route on `LTMLE` and `SDR` (S's classifier arm is reported, above). Each
+gates one estimand with two clauses, so the calibration family holds nine SE-ratio clauses and nine
+coverage clauses.
 The pilots hold 400 draws per arm, which leaves the predictive SD of an arm's SE ratio near
 `1/sqrt(800) = 0.035`, half the 0.07 band. So the arm-pooled predictive rule cannot size the
 family, and the plan uses the fallback of `guide/studies.md` (Sizing; review 3.1, finding 12). Each
 arm is sized at target, where it passes with probability `2 Phi(0.07 sqrt(2R) - 2.576) - 1`, and
-the family product must be at least 0.95. At R = 2,800 an arm passes with 0.9922 and the ten with
-0.925. At R = 3,200 an arm's SE-ratio clause passes with 0.9975, and its coverage clause, at SD 0.0039
-inside a band of plus or minus 0.03, fails with probability below 1e-13. So the twenty clauses pass
-with 0.975, above 0.95, and every arm runs at 3,200. Had each longitudinal arm gated all seven
-estimands, the 22 SE-ratio clauses would pass with 0.946 at 3,200 and 0.983 at 3,600. If
+the family product must be at least 0.95. At R = 2,800 an arm passes with 0.9922 and the nine with
+0.932. At R = 3,200 an arm's SE-ratio clause passes with 0.9975, and its coverage clause, at SD 0.0039
+inside a band of plus or minus 0.03, fails with probability below 1e-13. So the eighteen clauses pass
+with 0.978, above 0.95, and every arm runs at 3,200. Had each longitudinal arm gated all seven
+estimands, the 21 SE-ratio clauses would pass with 0.949 at 3,200 and 0.984 at 3,600. If
 the longitudinal pilots are large enough for the arm-pooled predictive rule, the design test uses it
 instead; with 400-draw pilots they are not. The
-design test implements the fallback: it extends the pilot of any arm whose plug-in pass probability,
-at the pilot's SE ratio and coverage, is below 0.90, by 400 draws at a time, and diagnoses a
-confirmed departure before the declaration. The classifier arms are the likely ones to need an
+design test implements the fallback with the extension rule below. The classifier arms are the likely ones to need an
 extension, since their IC gap is 0.055 on T, and so are the longitudinal arms, whose classifier
 error no probe has measured. Coverage at R = 3,200 has SD 0.0039.
 
-The `cluster_warning` clauses are binomial in the draws. At the probe's rates (Jeffreys posterior,
-as Table 5b), at least 26 of 30 C draws warn with probability 0.977, and at most 6 of 220 G and T
-draws warn with 0.961. The disabled-gap control finds no cluster, so it fails the C clause with
+**The extension rule** (design review, finding 5). The design test applies it to each gated
+calibration-type arm. The plug-in pass probability at R = 3,200 is
+`Phi((1.07 - r) sqrt(2R) - 2.576) - Phi((0.93 - r) sqrt(2R) + 2.576)` at the pooled pilot's SE ratio
+`r`, times the coverage clause's, which is 1 to 1e-13 near 0.95. It reaches 0.90 only for `r` in
+[0.978, 1.022].
+
+1. Extend: while the plug-in is below 0.90, add 400 draws on the arm's pilot stream and pool them.
+2. Stop at the first of three outcomes. Clear: the plug-in reaches 0.90. Confirmed departure: the
+   pooled pilot's 99% bootstrap interval of the SE ratio excludes 1, or its 99% coverage interval
+   excludes 0.95. Cap: three extensions, 1,600 draws in all.
+3. A confirmed departure is a defect suspect, diagnosed before the declaration. An arm at the cap
+   without a departure is diagnosed the same way. If no defect is found it runs at 3,200, and its
+   plug-in pass probability, not the at-target 0.9975, enters the family and whole-study figures.
+
+For a calibrated arm the rule extends 0.91 times on average, at least once with probability 0.525,
+and up to the cap with 0.135. It ends clear with probability 0.897, at a departure with 0.026 and at
+the cap with 0.076. At a true SE ratio of 0.98 those are 0.743, 0.097 and 0.159, and at 0.96 they are
+0.416, 0.379 and 0.206 (`extend35.py`, 200,000 runs each). The 95% quantile of extensions is 3 in
+each case, so the reserve is the cap: 3 x 400 draws on classifier G and T, `LTMLE` and `SDR`, or
+3 x (5.9 + 6.5 + 13.4 + 28.0) = 161.4 CPU-h at the smoke's times, of which about 49 is the expected
+spend. The density arms' extensions cost seconds. `test_each_calibration_arm_passes_with_090_or_is_extended`
+implements the rule from the pooled pilot rows. `test_the_seeds_are_distinct` checks every stream at
+its full count, with three extensions per pilot label and the new control, tail and dose streams,
+in about 20 s (design review, nit 16).
+
+The `cluster_warning` clauses are binomial in the draws. At rev 3.2's probe rates (Jeffreys
+posterior, as Table 5b), at least 26 of 30 C draws warn with probability 0.977, and at most 6 of 220
+G and T draws warn with 0.961. Rev 3.5 reads them from dose pilots instead (below), which give
+0.99999 and 1.0. The disabled-gap control finds no cluster, so it fails the C clause with
 probability 1. The eager control warned on 21 of the 80 probe draws of G and T
 (`clusters2.json`), so it passes the G and T clause with probability 4e-9; the design test checks
 this from the pilot's doses.
 
 The controls fail with high probability. The shrunken-SE control fails with probability 1 to
-machine precision. The density DR controls read coverage of 0.41 and 0.54 (biases 2.18 and 1.85
-SE), and about 0.44 for the pre-fix remainder. Against 0.92 at R = 1,000 (coverage SD 0.016) the power is
-above 0.999. The design test computes each from the exact law, with the TMLE-limit bias.
+machine precision. As built, the density DR controls read coverage 0.467 and 0.550 (mean z +1.96 and
++1.82), and 0.620 for the pre-fix remainder (mean z -1.60; design review, finding 11). Any bias above
+0.85 SE gives power of at least 0.999 at R = 1,000 (`passprob.py`). The design test computes each
+from the exact law, with the TMLE-limit bias. Its pre-fix check bounds the bias by the lower 95%
+limit over 100 draws (20 before; each costs 0.02 s), which keeps clear of its 0.85 floor at a bias of
+1.3.
 
 For `ic_gap`, the pilot (80 and 30 draws per law on the `diagnostic` stream) fixes the pass
 probability of each clause, and the design test requires at least 0.90 per gated law. From the rev 3
 probe (`icgate4.py` on `ictm_r3n.jsonl` and `ictmb_n.jsonl`), the planned counts give, for the fall,
-the 2,000 bound and the 20,000 clause:
+the 2,000 bound and the 20,000 clause (the 20,000 column is superseded by the tail pilot below):
 
 - G: 1.0, 1.0 and 0.998;
 - T: 1.0, 1.0 and 0.982;
@@ -1779,25 +1979,56 @@ the 2,000 bound and the 20,000 clause:
 
 At a fall rule of 0.5 the fall clause would pass with 0.999 on G and 0.962 on C.
 
-The 20,000 clause uses a lognormal fitted to the probe's gaps, because a bootstrap cannot exceed the
-sample maximum. Those values treat the lognormal's parameters as known (plug-in). With their
-uncertainty included, by drawing the parameters from their posterior given the 20 probe gaps
-(review 3, finding 5), the 20,000 clause passes with 0.980 on G, 0.936 on T, 0.999 on C, 0.987 on B and 0.996 on U
-(`gate_pred.py`; plug-in 0.998, 0.982, 1.0, 0.999 and 0.9999). Each gated law
-stays at or above 0.90, so no count changes; the plug-in family product is 0.979 and the
-predictive one 0.900. The design test computes both from the pilot's 80 and 30 draws and gates on
-the predictive value. Each control fails its named clause with probability 1 to four decimals. On B the support-ignored control passes the fall clause with probability 0.75 and the 2,000 bound with 0.0001, and never passes the 20,000 clause, which is why that is its named clause. The rev 2 reading's 2,000 medians are `1.2e4` (U) and 17 (B); that control is not run at 20,000.
+**The 20,000 tail pilot** (design review, finding 2). The 20,000 clause reads the largest of 30
+gaps, so its pass probability rests on a rare-event rate, which neither 30 pilot draws nor a
+lognormal fitted to them can show. The review's draw 11 sat far beyond any lognormal fitted to the
+other draws. Rev 3.4's lognormal figures (0.980 on G, 0.936 on T, 0.999 on C, 0.987 on B and 0.996
+on U predictive; `gate_pred.py`) are withdrawn. A new pilot label per gated law,
+`ic_gap_tail_<law>_n20000`, fits 3,000 oracle-hazard draws at 20,000 on its own stream and counts the
+gaps above the law's bound.
+
+The design test gives the clause the Jeffreys beta-binomial probability of no exceedance in 30
+draws, from `k` of 3,000: 0.995 at `k = 0`, 0.985 at 1, 0.975 at 2 and 0.966 at 3 (`passprob35.py`).
+Each gated law must reach 0.90; below that, the law's tail is a defect suspect, diagnosed before the
+declaration. The pilots cost 3,000 x (2.25 + 1.31 + 1.27 + 2.27 + 2.58) s, 8.1 CPU-h. With the grid
+fix of 2.5 the probes read no exceedance: G 0 of 435 (largest 0.083), C 0 of 60 (0.033), T 0 of 60
+(0.025 against 0.04), B 0 of 60 (0.014 against 0.03) and U 0 of 60 (0.013 against 0.03; `m2run.py`).
+
+C's fall clause, re-read with the fix, is 0.411 over 520 draws at 2,000 and 60 at 20,000 (0.398 on
+the `b053ebca` grid). By resampling it passes with 1.000 at the declared 80 and 30 draws, and with
+0.997 at the review's 40 and 15, whose 0.528 was a small-sample reading (`fall.py`). G's fall is
+0.360 over 300 and 300 draws and passes with 1.000. The design test reads both from the pilot's 80
+and 30 draws, and the 2,000 bounds likewise.
+
+Each control fails its named clause with probability 1 to four decimals. On B the support-ignored control passes the fall clause with probability 0.75 and the 2,000 bound with 0.0001, and never passes the 20,000 clause, which is why that is its named clause. The rev 2 reading's 2,000 medians are `1.2e4` (U) and 17 (B); that control is not run at 20,000.
 The counts stay at 80 and 30 for the 20,000 bound and because the fits are cheap.
 
-**Every gated clause together** (review 3.3, finding 2). The calibration family passes with
-0.975, the `ic_gap` clauses with 0.900 predictive (0.979 plug-in), and the two `cluster_warning`
-clauses with 0.977 x 0.961 = 0.939. If they were independent, every gated clause would pass with
-about 0.82 predictive (0.90 plug-in). R sizes only the calibration family, which is at 0.975.
-More calibration draws cannot raise the other two families, and their thresholds are not loosened.
-Each of their clauses is held at its own floor of 0.90 (the `ic_gap` laws) or at its probe rate (the
-warning). So the study's designed chance of at least one red gated row under a correct method is
-about 0.18, and the red-cell reading above routes such a row. The design review is asked to confirm
-this reading.
+**Every gated clause together** (review 3.3, finding 2; design review, finding 4). The design test
+computes the whole-study designed pass from the pilot and states it in its output and in
+`regenerate.py`'s declaration. It is the product of the calibration family (at target, or at the
+plug-in for an arm that ended at the cap), each gated law's three `ic_gap` clauses and the two
+`cluster_warning` clauses. At the planned sizes, with no exceedance in the tail pilots, it is
+0.978 (nine arms) x 0.975 (five laws at 0.995) x 1.0 (falls and 2,000 bounds) x 1.0 (clusters) =
+**0.954** predictive, and 0.978 plug-in. One exceedance on each of two laws gives 0.935.
+
+The review's indicative 0.56 came from G's 20,000 tail (0.74), S's arm (0.91) and C's fall (0.917).
+The grid fix, the S decision and the larger samples remove all three. The declared floors are 0.90
+per gated `ic_gap` law and per calibration arm, 0.85 for the `ic_gap` family (the design test's
+`family >= 0.85`, now stated; design review, nit 18) and 0.90 for the whole study. A pilot that
+reads below a floor is diagnosed before the declaration: sizing may change, a threshold may not.
+
+No count is raised. After the fix every non-calibration clause passes with at least 0.995 at its
+declared count (the 20,000 clause at no tail exceedance). A larger 20,000 count would lower the
+per-draw clause, which reads the largest gap. The guide forbids buying replications after a red;
+sizing before the declaration is what it asks for (Sizing).
+
+**Dose pilots for the cluster clauses.** The cluster cells read doses only, so their pilots are
+cheap. `cluster_C_n20000`, `cluster_G_n2000`, `cluster_G_n20000`, `cluster_T_n2000` and
+`cluster_T_n20000` each draw 3,000 dose samples on their own stream and run
+`isolated_dose_clusters(A, min_rows=3)`, about 2 CPU-h in all. With the fix the probe reads C in 299
+of 300 draws at 20,000, and G and T in 0 of 2,600 (`clus35.py`). So the C clause passes with 0.99999
+and the G-and-T clause with 1.0 to six decimals (`passprob35.py`). The design test reads the
+disabled-gap and eager controls on the same doses.
 
 **Table 5b. Pass probabilities of the learned-hazard tail readings** (review 3, finding 2;
 `tailpp.py`). For a clause "at most `c` of `m` draws exceed `t`", the probe's `k` of `M` draws above
@@ -1823,8 +2054,18 @@ The family of these clauses passes with probability about 0.004 predictive, and 
 routes breaches by the misfit signature rather than reading every breach as a defect suspect. The
 design test recomputes the table from the study's own pilot draws.
 
-**Red-cell reading, declared before the run.** A red `ic_gap` row on G, T, C, B or U is a defect
-suspect: diagnose it with paired fits and the exact-mass harness before any rerun. A red
+**Red-cell reading, declared before the run.** A red `ic_gap` row on G, T, C, B or U, and a red
+`cluster_warning` row (`C_n_20000` or `GT__pooled`), is a defect suspect (design review, findings 4
+and 15). It is diagnosed before any rerun: the design test's chance of that red is stated, the red
+draws are re-read with the exact-mass harness, and paired fits on fresh seeds test the suspected
+cause. A red `GT__pooled` row is diagnosed on each warning draw's doses. A genuine defect is fixed,
+and the study reruns under a fresh declaration that records what changed. When the diagnosis finds
+no defect, the row stays red in the committed artifacts and is not rerun.
+
+The guide's finite-sample route to `reporting` with an owner exists for calibration rows only. Such
+a row reaches it only if the coordinator records in `guide/decisions.md` that the route extends to
+non-calibration rows (finding 4(c)); until then that law's grid row does not claim the clause. No
+margin, law, budget or cell changes to make a row pass. A
 calibration or DR row is a finite-sample red only when three things hold: its SE-ratio 99% interval
 contains 1, its coverage is consistent with 0.95, and the diagnosis finds no defect. It then goes
 to `reporting` with an owner row. A control that passes the clause it must fail is a design bug and
@@ -1855,58 +2096,67 @@ blocks the declaration.
   factor, 1.65 times (T, 10 fits each), applied to the measured times: 181.8 s for `LTMLE` and
   368.9 s for `SDR`. That is the larger reading, and the design test rebudgets from the pilot.
 
+Rev 3.5 rebudgets from the smoke of the built study (`study-cells.md`; one process per fit, 3
+processes on 4 vCPU, PR 4's real steps). Its per-fit times are below the plan's: classifier 53.09 s on
+G, 60.91 s on T and 49.98 s on S against 90.3, 107 and 79.4 s; `LTMLE` 121.33 s and `SDR` 244.49 s
+against the 1.65-times step-factor figures of 181.8 and 368.9 s. The design test still rebudgets from
+the pilot's times.
+
 | part | CPU-h |
 | --- | --- |
-| primaries, 6 laws x 1,000 | 1.7 |
-| calibration, 6 laws x 3,200, and 3 controls x 1,000 | 6.2 |
-| double robustness, 2 laws x 3,200 at 8,000, and 3 controls x 1,000 | 7.8 |
-| classifier calibration, 3,200 x (90.3 + 79.4 + 107) s, and the shrunken-SE control on G, 1,000 x 90.3 s | 271.0 |
-| classifier calibration pilots, 400 x (90.3 + 79.4 + 107) s, and one 400-draw extension per arm in reserve | 61.5 |
-| reported classifier DR at 2,000: 400 x (90.3 + 107) s, and the both-wrong contrast, 400 x 90.3 s | 32.0 |
-| longitudinal calibration: `LTMLE` 3,200 x 181.8 s (110.2 s x 1.65) | 161.6 |
-| longitudinal calibration: `SDR` 3,200 x 368.9 s (223.6 s x 1.65) | 327.9 |
-| longitudinal shrunken-SE control on `LTMLE`, 1,000 x 181.8 s | 50.5 |
-| longitudinal pilots, 400 x (181.8 + 368.9) s, and one 400-draw extension per arm in reserve | 122.4 |
-| `cluster_warning`, reads the `ic_gap` doses | 0 |
-| `ic_gap`, oracle, 6 laws x (80 + 30), and its controls | 0.8 |
-| reported boosting cells (2,000: 6 laws x 20 x (25 + 15) s; 20,000: 4 laws x 10 x (1,200 + 310) s) | 18.1 |
-| reported logistic cells | 1.0 |
-| reported stacked density cells (5 draws x (972 + 822 + 2,521 + 882) s) | 7.2 |
-| reported classifier cells (2,000: 4 laws x 20 x (68 + 100) s, and Gcap and Bp2, 2 x 20 x (80 + 105) s; 20,000: 4 laws x 10 x 610 s, and the steps on T and G, 2 x 10 x 1,100 s) | 18.7 |
-| reported learned cells on B and U | 0.3 |
-| calibration pilots, 3 arms x 400 x 1 s and 2 arms x 400 x 3 s | 1.0 |
-| total | 1,089.7 |
-| with a 25% margin | **1,362** |
+| primaries, density calibration and DR with their own controls, `ic_gap`, `cluster_warning` (smoke) | 2.8 |
+| own-seed controls: `control_density_G`, `control_classifier_G`, `control_LTMLE`, 1,000 draws each | 48.5 |
+| classifier calibration G and T, 3,200 x (53.09 + 60.91) s | 101.3 |
+| classifier calibration S, reported, 3,200 x 49.98 s | 44.4 |
+| reported classifier DR at 2,000: G, T and the both-wrong G, 400 draws each | 21.7 |
+| longitudinal `LTMLE`, 3,200 x 121.33 s | 107.8 |
+| longitudinal `SDR`, 3,200 x 244.49 s | 217.3 |
+| declared run | 543.8 |
+| pilot labels at the smoke's times, without `stacked_C` and `stacked_S` | 87.7 |
+| `stacked_C` and `stacked_S`, 5 draws each (the review's profile) | 21.0 |
+| 20,000 tail pilots, 5 laws x 3,000 draws | 8.1 |
+| cluster dose pilots, 5 x 3,000 dose samples | 2.0 |
+| extension reserve, the cap: 3 x 400 draws on classifier G and T, `LTMLE` and `SDR` | 161.4 |
+| pilots and reserve | 280.2 |
+| total | 824.0 |
+| with a 25% margin | **1,030** |
 
-Against rev 2's 73.6 with margin: the stacked density falls from a guessed 20 to a measured 7.2, and
-laws B and U, the classifier's step cells and the boosting cells on the new laws add about 14. Rev
-3.1 adds 2.1 for the Gcap and Bp2 classifier cells and 0.2 for the corrected pilot cost (review 3,
-nit 2), from rev 3's 59.2 (74.0 with margin). The misfit signature reads cached fits and costs
-seconds.
+Against rev 3.4's 1,089.7 (1,362 with margin), the declared run falls from 904.8 to 543.8 at the
+smoke's times, and the pilots and reserve rise from 184.9 to 280.2, mostly from the reserve at the
+cap. The reserve is held, not spent: the expected extension cost is about 49.
 
-The default flip (3.7) adds 1,026.9 CPU-h: the gated point classifier calibration with its control,
-pilots and reserve (332.5), the reported classifier DR cells at 2,000 (32.0), and the gated
-longitudinal calibration with its control, pilots and reserve (662.4). The move of every arm to
-R = 3,200 adds 1.3. Rev 3.2's 494.3 (618 with margin) rose to 828.9 (1,036 with margin) in rev 3.3,
-because the longitudinal cells are gated at 3,200 draws instead of reported at 400 (8, item 6).
-Rev 3.4 costs them at the step factor (review 3.3, finding 4), which adds 260.8 and gives 1,089.7
-(1,362 with margin). That is
-below rev 3.1's 1,060.5, whose DR arms at 8,000 (663.6) are gone (review 3.1, finding 1). The 8,000 classifier probe times (G 242 s without steps, T 429 s with them;
-`clf8k.jsonl`) are no longer used. The design test rebudgets from the pilot's times.
+**Runner split** (design review, finding 8). A part must finish inside one cloud runner's 24 h on
+its 4 cores (96 CPU-h), and is planned at 20 h (80 CPU-h) or less. `RUNNER_PARTS` gains the
+classifier, classifier DR and control streams beside the longitudinal ones, so each runs as a
+`--parts DIR --streams ... --replicates a:b` part whose checkpoints the declared run reuses. Draws
+checkpoint one by one and each replicate has its own seed, so a split changes no draw. At the smoke's
+times:
 
-**Runner split.** A part must finish inside one cloud runner's 24 h on its 4 cores (96 CPU-h), and
-is planned at 20 h (80 CPU-h) or less. Split by replicate range, the `SDR` cell's 327.9 CPU-h runs in
-five parts of 640 draws, each 65.6 CPU-h or 16.4 h on 4 cores. The `LTMLE` cell's 161.6 runs in three
-parts of about 1,067 draws, 53.9 CPU-h or 13.5 h each, and its control in one part of 12.6 h. Draws
-checkpoint one by one and each replicate has its own seed, so a split changes no draw. Five parts
-hold while one `SDR` fit costs at most 540 s (24 h). If the pilot's time with PR 4's steps makes a
-part longer than 20 h, the part count rises until each part is under 20 h. A cell can always be split
-further, so none needs the local queue. The other cells' parts are in section 7.
+| part | streams and replicates | CPU-h | hours on 4 cores |
+| --- | --- | --- | --- |
+| P1 | `classifier_G` 0:3200 | 47.2 | 11.8 |
+| P2 | `classifier_T` 0:3200 | 54.1 | 13.5 |
+| P3 | `classifier_S` 0:3200 | 44.4 | 11.1 |
+| P4 | `classifier_dr_G`, `classifier_dr_T`, `classifier_dr_G_both_wrong`, `control_density_G` and `control_classifier_G` | 36.4 | 9.1 |
+| P5 and P6 | `longitudinal_LTMLE` 0:1600 and 1600:3200 | 53.9 each | 13.5 |
+| P7 | `control_LTMLE` 0:1000 | 33.7 | 8.4 |
+| P8 to P11 | `longitudinal_SDR` in four ranges of 800 | 54.3 each | 13.6 |
+| assembly | the declared run: the parts' checkpoints, then the density, DR, `ic_gap` and `cluster_warning` cells | 2.8 | under 1 at 16 jobs |
+
+The longest part is an `SDR` part at 13.6 h, which leaves about 6 h for the smoke's two-draw timing
+to be low. If the pilot's times make a part longer than 20 h, it splits further by replicate range.
+The assembly run suits the local queue: it costs under 3 CPU-h, needs every part's checkpoints copied
+in, and must start from the committed declaration. The eleven heavy parts go to the cloud, because the
+local queue already carries the 365.5 CPU-h of R-reference regenerations on the critical path (7).
+Among the pilots, the cheap labels (density, DR, `ic_gap`, the tail and dose pilots, logistic and
+boosting at 2,000; about 11 CPU-h) suit the local queue or one cloud runner. `calibration_SDR` with
+its three extensions at the cap (112 CPU-h) runs as two cloud parts.
 
 ### 5.2 Validation grid and evidence
 
 New validation-grid rows cover the point-MTP density route on laws G, T, C, B and U, and the point
-classifier route as the default (calibration on G, T and S, and the cluster warning), and the
+classifier route as the default (calibration on G and T, and the cluster warning; S's calibration is a
+reported row), and the
 longitudinal default route (calibration on `LTMLE` and `SDR`). The classifier DR cells are reported
 rows, and the grid says so. A new evidence page, `docs/technical-reference/method-evidence/mtp-density-tails.md`, gives the laws, cells,
 controls and verdicts, the theorem coverage of 2.1, the conditional rate statement of 2.6, and the
@@ -2154,11 +2404,15 @@ PR 3 stay as labels for their scope. The order:
      now registered there, its cells join the route audit of 5.3 and the classifier-with-bins scan of
      3.7;
    - smoke each regenerated study's driver on cheap cells, two replicates per group, as the guide asks;
-   - run `mtp-density-tails`' pilots (brief B0, below): the density and `ic_gap` pilots, the
-     classifier pilots on G, T and S (400 draws each, 30.7 CPU-h), and the longitudinal pilots
-     (400 draws each, 20.2 CPU-h on `LTMLE` and 41.0 on `SDR`). In six cloud parts they take about
-     5 h. They exercise the reading, the steps and the default route at both levels, so a defect
-     they find is fixed before the final commit and costs no regeneration.
+   - run `mtp-density-tails`' pilots. The density-grid-free set, `calibration_classifier_{G,T,S}`,
+     `calibration_LTMLE`, `calibration_SDR` and the ten `classifier_*` labels, runs now at `b053ebca`
+     with its cells and seeds unchanged (`runner-brief-pilots-A.md`, 76.4 CPU-h at the smoke's
+     times), and any extension the rule of 5.1 calls for follows on the same streams (at most 161.4
+     CPU-h). The rest waits for the grid fix of 2.5 and, for the booster-family labels, for
+     `BOOSTER_CEILINGS` (brief B0, below): the density, DR, `ic_gap`, 20,000 tail and cluster dose
+     pilots, and the boosting, stacked, learned and logistic labels, about 42 CPU-h. They exercise
+     the reading, the steps and the default route at both levels, so a defect they find is fixed
+     before the final commit and costs no regeneration.
 5. **The one-draw identity check** of X77's `mtp-pricing-censored`, if it is registered, runs on
    the same code (5.3). Only a mismatch queues that study.
 6. **The final commit `C1`**: the stage code after the pilots read clean, pushed. Every regeneration
@@ -2168,7 +2422,7 @@ PR 3 stay as labels for their scope. The order:
    `tests/canonical/provenance-revisions.md` or reruns every study it can move. A main merge that
    moves a regenerated study's inputs reruns that study before the PR merges.
 7. **The runs, in parallel from `C1`.** Section 5.3's figures total 526.8 CPU-h (659 with margin),
-   and `mtp-density-tails`' declared run 904.8 (its 1,089.7 less the 184.9 of pilots and reserve):
+   and `mtp-density-tails`' declared run 543.8 (its 824.0 less the 280.2 of pilots and reserve):
    - **Local queue** (16 cores, one heavy job at a time): the studies whose `regenerate.py` starts
      an R reference container, since R package downloads are blocked in the cloud. These are
      `mtp-pricing` (148), `vector-mtp` (124), `mtp-boundaries` (70), `longitudinal-mtp` (6),
@@ -2180,19 +2434,20 @@ PR 3 stay as labels for their scope. The order:
    - **Cloud regenerations** (no R reference), one runner each from `C1`: `dose-response` (50,
      12.5 h), `hazard-mtp` (42.9, 10.7 h, when #646 has merged), `mtp-tuning` (26, 6.5 h), Fix-5's
      `mtp-policy-variance` cells (at most 28.4, 7.1 h, when registered) and the RM18 run (4, 1 h).
-   - **Cloud, `mtp-density-tails`' declared run**, on `C2` after its design review passes: about 18
-     parts of at most 20 h. These are the classifier calibration arms on G and T (two parts each),
-     on S (one) and its control (one); `LTMLE` in three parts and its control in one; `SDR` in five;
-     one part for the density cells (16.5 CPU-h); one for the reported boosting, logistic,
-     stacked-density and learned cells (26.6); and one for the reported classifier and classifier DR
-     cells (50.7). The longest part is an `SDR` part, 16.4 h.
+   - **Cloud, `mtp-density-tails`' declared run**, on `C2` after its design review passes: the
+     eleven parts P1 to P11 of 5.1 (Runner split), each at most 54.3 CPU-h. The longest is an `SDR`
+     part, 13.6 h. The assembly run that reads their checkpoints and fits the cheap cells (2.8 CPU-h)
+     is a local queue item after them.
 8. **Briefs**, each with the header "PRIORITY: fix study", its commit and `nproc --all` jobs:
-   - B0, at the stage code: `mtp-density-tails`' pilots in six parts, as item 4;
+   - B0, at the stage code with the grid fix and `BOOSTER_CEILINGS`: the grid-dependent pilots of
+     item 4, in two parts (the cheap labels, then `stacked_C` and `stacked_S` with 4 jobs). The
+     grid-free pilots are `runner-brief-pilots-A.md`'s two parts, already briefed at `b053ebca`;
    - Q1 to Q9, at `C1`: the local queue items of item 7, in that order;
    - B1 to B5, at `C1`: the cloud regenerations and the RM18 run of item 7;
-   - B6 to B23, at `C2`: `mtp-density-tails`' declared parts.
+   - B6 to B16, at `C2`: `mtp-density-tails`' parts P1 to P11, and Q10, the assembly run, once
+     their checkpoints are in.
    Q1 and B1 to B5 go out the hour `C1` is pushed. The design review of `mtp-density-tails` runs on
-   B0's pilots at the same time, so B6 to B23 follow it.
+   B0's pilots at the same time, so B6 to B16 follow it.
 9. **Which tests fail before the regenerations land.** Registered studies' verdicts are read from
    committed artifacts, so the moved studies of 5.3 do not fail the fast suite before their
    regeneration. Three tests compare live code with committed outputs, and the implementer runs the
@@ -2255,14 +2510,14 @@ No step waits on a separate approval. Eric has pre-approved the shared-test and 
 | --- | --- |
 | rebase, scans, smoke runs | about 0.25 day |
 | `mtp-density-tails` pilots (B0) and reading them, then `C1` | about 0.5 day |
-| in parallel: the local queue (23 h, 29 h with margin); the cloud regenerations (12.5 h); the design review (about 0.5 day) then the declared run (16.4 h with 18 runners free) | about 1.2 days |
+| in parallel: the local queue (23 h, 29 h with margin); the cloud regenerations (12.5 h); the design review (about 0.5 day) then the declared run (13.6 h with 11 runners free, then the assembly) | about 1.2 days |
 | reading the last study to land, its evidence page, then the PR | about 1 day |
 | total | **about 3 days** |
 
-With 18 runners free, the local queue and `mtp-density-tails` tie for the path. With 6 runners the
-declared run's 904.8 CPU-h takes about 40 h after the design review, and the total is about 4 days
-with `mtp-density-tails` on the path. A red cell adds its diagnosis to its own branch. The whole PR
-spends about 1,616.5 CPU-h, or 2,021 with margin (5.1 and 5.3).
+With 11 runners free, the local queue is the path. With 6 runners the declared run's eleven parts
+take two rounds, about 27 h after the design review, and the total is about 3.5 days with
+`mtp-density-tails` on the path. A red cell adds its diagnosis to its own branch. The whole PR
+spends about 1,350.8 CPU-h, or 1,689 with margin (5.1 and 5.3).
 
 ## 8. Open questions and decisions
 
@@ -2322,9 +2577,10 @@ spends about 1,616.5 CPU-h, or 2,021 with margin (5.1 and 5.3).
    without a decision card. The longitudinal default route is what users get, so it ships on gated
    evidence: `interval_calibration` cells on `LTMLE` and `SDR` at R = 3,200 with a shrunken-SE
    control, piloted with PR 4's steps and sized by the at-target fallback (5.1). Each arm gates
-   `ate_regimen[up vs natural]` (review 3.3, finding 2). They cost 662.4 CPU-h with pilots and
-   reserve, at the point stack's step factor of 1.65 on the measured 110.2 s and 223.6 s per fit
-   (review 3.3, finding 4), until the pilot re-times them. Learned
+   `ate_regimen[up vs natural]` (review 3.3, finding 2). At the smoke's times with PR 4's steps
+   (121.33 s and 244.49 s per fit) they cost 524.4 CPU-h with the own-seed `LTMLE` control, the
+   pilots and the reserve at the extension cap; rev 3.4 had costed 662.4 at the 1.65 step factor
+   (review 3.3, finding 4). Learned
    classifiers at a longitudinal node were already gated in mtp-pricing (pooled arms
    `crossfit_ltmle_learned_classifier_tau3` and `crossfit_sdr_learned_classifier_tau3`, pilot SE
    ratios 0.984 and 1.003; `mtp_pricing_properties.py:155-157`), but with the screened

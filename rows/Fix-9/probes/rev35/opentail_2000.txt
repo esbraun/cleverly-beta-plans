@@ -1,0 +1,2 @@
+2000 open median r_n/r0 at max 0.600; q10 0.466; min 0.282; non-isolated median 0.600; isolated [1.078 0.459 1.452 0.282]
+2000 closed median r_n/r0 at max 0.630; q10 0.476; min 0.359; non-isolated median 0.627; isolated [2.09  0.615 2.842 0.701]
