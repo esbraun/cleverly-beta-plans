@@ -62,3 +62,9 @@ One dated entry per step, newest last.
 - 2026-11-14 15:12: Eric chose V1, V4, V7 gated (6,000) and V2, V3 reported. Implementer: exempt reported cells from the failure bound (framework), merge main into x6-part-a, sweep kind for the variance option, extension brief for V1 and V4.
 - 2026-11-14 15:15: told Eric owners: heavy weights -> X6 (a2) (already scoped there with V6); 500-unit (1.2% DataError fits; coverage fine where fits succeed) has no owner yet, proposed X6 (a2) too, to be written into the roadmap entry with PR A unless Eric wants a Fix row.
 - 2026-11-14 15:15: Eric: both reported cells (heavy weights, 500 units incl. its DataError robustness) are owned by X6 (a2). Written into the roadmap's (a2) entry in PR A.
+
+## 2026-11-14 16:15Z: re-review 2 fixes; V1 failure bound refused
+
+- Design re-review 2 approved the split (V1, V4, V7 gated at 6,000; V2, V3 reported under (a2)) and the extension brief (a312cc4). Extension of V1 and V4 to 2,000 draws sent to the pilot runner at cleverly-tmle 9512940b.
+- Fixes on x6-part-a (local, unpushed until the runner's rows land): faf52d5b V3 no longer lowers MEASURED_N (stays 1,000; 500-unit fits experimental until (a2)); 7508b840 the pilot gate refuses when a gated cell's Jeffreys beta-binomial predicted chance of exceeding its failure bound at 6,000 is above 0.10; 8cf3de46 the reported-cell bound exemption is opt-in (`StudyRecord.reported_bounds_gate`, False only on this study).
+- Committed pilot: V1 8/1,000 failures gives 0.276 (refused); V4 and V7 0.0003. After the extension V1 passes only with at most 13 of 2,000. The DataError (initial survival at the floor before the last target time) is a defect suspect; a diagnosis of the guard is running before pilot-diagnosis.md.
