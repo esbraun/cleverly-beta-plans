@@ -33,7 +33,7 @@ Counts: **4 blockers, 7 should-fix, 4 nits.**
 | `mtreat_both_4k`, `mtreat_crr_4k`, `mtreat_dr_4k` | 4,000 | 0.48, 0.46, 0.42 | 0.7 |
 | `strata_4k`, `strata_crr_4k` | 4,000 | 0.65, 0.73 | 0.65, 0.7 |
 | `rep3_obs_4k`, `rep3_crr_4k` | 4,000 | 1.83, 1.90 | 1.4 |
-| `rep3_sl_2k` (ensemble, 5 folds, repeats 3) | 2,000 | 83 to 88 (4 fits) | 111 |
+| `rep3_sl_2k` (ensemble, 5 folds, repeats 3) | 2,000 | 80 to 88 (10 fits) | 111 |
 | `rep3_null_2k`, `rep3_power_4k` | 2,000 / 4,000 | 0.70, 1.5 | 0.6, 1.0 |
 | EP `S` (`nonexc`, fit + harness) | 16,000 | 3.4 | 5 (with pair) |
 | EP `S` (`optimal`) | 16,000 | 2.7 | 5 |
@@ -81,7 +81,7 @@ evaluation cell at the declared n. Seconds are measured.
 | `strata_crr_4k_*__strata_crr` | 9 | 1.000 | none | same | 0.73 |
 | `rep3_obs_4k_*__rep3` | 3 | 1.000 | `se_over_root_r_4k_*` (1.000) | 3,600 training rows | 1.83 |
 | `rep3_crr_4k_*__rep3_crr` | 3 | 1.000 | none | same | 1.90 |
-| `rep3_sl_2k_*__rep3_sl` | 3 | 1.000 at ratio 1; the median rule's displacement adds 0 to 0.4% to the SE here (S1) | none | 1,600 training rows | 85 |
+| `rep3_sl_2k_*__rep3_sl` | 3 | 1.000 at ratio 1; the median rule's displacement adds 0 to 0.6% to the SE here (S1) | none | 1,600 training rows | 85 |
 | `heterogeneity__rep3_sharp_null` (type I, R = 2,400) | 1 | 1.000 at size 0.05 | | 2,000 | 0.70 |
 | `heterogeneity__rep3_slope_0.10` (power, R = 1,000) | 1 | 1.000 at 0.933; 1.000 at 0.907 | | 4,000 | 1.5 |
 | primary `mtreat_4k` (1,000 reps) | 2 | ~1.000 at coverage 0.95 | | as above | 0.86 |
@@ -203,9 +203,9 @@ the cell worth running.
 ### Should-fix
 
 **S1. `rep3_sl_2k` does not see the split displacement it was added to see.** Declaration
-change: yes (the claim and possibly the cell). On four measured fits (`rep3sl.py`) the reported
-SE exceeds `se_without_displacement` by 0 to 0.36% (mean 1.0017, 1.0015 and 1.0011 by
-coefficient), the same as the GLM cell (`rep3_obs_4k`, under 0.1% in the smoke). A 0.3%
+change: yes (the claim and possibly the cell). On eight measured fits (`rep3sl.py`) the reported
+SE exceeds `se_without_displacement` by 0 to 0.62% (mean 1.0010, 1.0022 and 1.0014 by
+coefficient), the same as the GLM cell (`rep3_obs_4k`, under 0.1% in the smoke). A 0.2%
 difference is a tenth of the SE ratio's 99% half-width at R = 6,000 (~0.025). The cell is a valid
 calibration of repeats with an ensemble. But plan 5.1's "the cell where split displacement is
 material" and 8.7's cost argument (138 to 286 CPU-h, half the study) do not hold, and the
