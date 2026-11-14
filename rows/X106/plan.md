@@ -106,6 +106,11 @@ Each component is declared as one of:
     the message says so (R7). No guard refuses a fixture or registered cell that completes today
     under the existing checks; D3 therefore lands only with D2's tiling and counts only buffers
     that coexist after tiling.
+  - **One facade-level override, last.** Each guard first takes `max_memory_bytes=` on its own
+    estimator or producer; the `CausalStudy` facade guards at the default budget and its refusal
+    names the direct call. Once the B, C1, D3 and J2 guards exist, the last of those PRs adds one
+    shared facade-level `max_memory_bytes` that every guarded path honours and every other path
+    refuses explicitly (decided 2026-11-14 on C1's design review).
   - **Witnesses (M3)** for every preflight: at small n, predicted bytes are at least the
     `tracemalloc` peak of the guarded section and at most k times it (k declared per guard);
     refusal with the budget one byte below the prediction and completion one byte above; a
