@@ -1,0 +1,2 @@
+{"event": "operation_start", "case": "point_ctmle_oat"}
+{"case": "point_ctmle_oat", "n": 1000, "operation_s": 0.18281089499987502, "peak_rss_resource_mib": 198.640625, "metadata": {"seed": 20261114, "p": 4, "learner": "GLM binomial / sklearn logistic", "folds": 3, "targets": 1, "threads": 1, "ctmle_strategy": "oat", "mechanism_design": "outcome-adaptive per-arm predictions", "targeting": {"mean": {"n_iter": 1, "n_solver_calls": 1, "converged": true, "failure": null, "trace": [0.004665385121326617, 1.5590916740357962e-13]}}}, "estimate_names": ["ate"]}

@@ -1,0 +1,1 @@
+{"case": "point_iptw", "n": 1000, "operation_s": 0.42402786299999207, "peak_rss_resource_mib": 199.5859375, "metadata": {"seed": 20261114, "p": 4, "learner": "GLM binomial / sklearn logistic", "folds": 3, "targets": 1, "threads": 1}, "estimate_names": ["ate"]}

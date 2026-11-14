@@ -1,0 +1,105 @@
+Traceback (most recent call last):
+  File "/workspace/cleverly-beta-plans/external-review/scaling-assessment-2026-11-14/longitudinal/probe.py", line 37, in <module>
+    start=time.perf_counter();result=engine.fit(frame,outcome='Y',treatment=['A1','A2'],baseline=['W1','W2'],time_varying=[[],['L2']]);elapsed=time.perf_counter()-start
+                                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/cleverly-tmle/src/cleverly/_warnings.py", line 326, in wrapper
+    result = func(*args, **kwargs)
+  File "/workspace/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 6026, in fit
+    self._fit_draw(
+    ~~~~~~~~~~~~~~^
+        prepared,
+        ^^^^^^^^^
+    ...<21 lines>...
+        ),
+        ^^
+    )
+    ^
+  File "/workspace/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 6624, in _fit_draw
+    fits, msm_fits = _run_recursion(
+                     ~~~~~~~~~~~~~~^
+        prepared,
+        ^^^^^^^^^
+    ...<15 lines>...
+        gformula=self._gformula_settings(prepared),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 3593, in _run_recursion
+    return _run_sdr(
+        data,
+    ...<10 lines>...
+        n_jobs=n_jobs,
+    )
+  File "/workspace/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 4101, in _run_sdr
+    fitted = fit_cells_sdr(
+        data,
+    ...<9 lines>...
+        n_jobs=n_jobs,
+    )
+  File "/workspace/cleverly-tmle/src/cleverly/longitudinal/sdr.py", line 733, in fit_cells_sdr
+    outcomes = map_parallel(run_fold, jobs, n_jobs=n_jobs)
+  File "/workspace/cleverly-tmle/src/cleverly/utils/parallel.py", line 52, in map_parallel
+    run_recorded(func, *item) if isinstance(item, tuple) else run_recorded(func, item)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/workspace/cleverly-tmle/src/cleverly/_warnings.py", line 202, in run_recorded
+    value = func(*args)
+  File "/workspace/cleverly-tmle/src/cleverly/longitudinal/sdr.py", line 721, in run_fold
+    recursions = run(
+        own.mechanism,
+    ...<3 lines>...
+        carry,
+    )
+  File "/workspace/cleverly-tmle/src/cleverly/longitudinal/sdr.py", line 682, in run
+    _recursion(
+    ~~~~~~~~~~^
+        data,
+        ^^^^^
+    ...<11 lines>...
+        carry_plan=None if carry_plans is None else carry_plans.get(cell.label),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/cleverly-tmle/src/cleverly/longitudinal/sdr.py", line 305, in _recursion
+    regression = _fit_node_regression(
+        data,
+    ...<12 lines>...
+        carry_plan=carry_plan,
+    )
+  File "/workspace/cleverly-tmle/src/cleverly/longitudinal/sequential.py", line 3268, in _fit_node_regression
+    predictions, diagnostics = cross_fit_predictions(
+                               ~~~~~~~~~~~~~~~~~~~~~^
+        learner,
+        ^^^^^^^^
+    ...<12 lines>...
+        models=models,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/cleverly-tmle/src/cleverly/estimators/_nuisance.py", line 1064, in cross_fit_predictions
+    predictions, _, diagnostics = cross_fit_companion(
+                                  ~~~~~~~~~~~~~~~~~~~^
+        learner,
+        ^^^^^^^^
+    ...<16 lines>...
+        mean_one_weights=mean_one_weights,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/cleverly-tmle/src/cleverly/estimators/_nuisance.py", line 1235, in cross_fit_companion
+    model = fit(rows)
+  File "/workspace/cleverly-tmle/src/cleverly/estimators/_nuisance.py", line 1191, in fit
+    return fit_on_rows(learner, design, target, row_weights, rows, task, groups)
+  File "/workspace/cleverly-tmle/src/cleverly/estimators/_nuisance.py", line 1381, in fit_on_rows
+    return fit_learner(
+        learner,
+    ...<4 lines>...
+        warn_unweighted=False,
+    )
+  File "/workspace/cleverly-tmle/src/cleverly/learners/_fitting.py", line 263, in fit_learner
+    model.fit(x, y, **params)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/workspace/cleverly-tmle/src/cleverly/learners/glm.py", line 225, in fit
+    values = self._binomial_target(target)
+  File "/workspace/cleverly-tmle/src/cleverly/learners/glm.py", line 266, in _binomial_target
+    raise DataError("GLM: a binomial target must lie in [0, 1]")
+cleverly.exceptions.DataError: GLM: a binomial target must lie in [0, 1]

@@ -1,0 +1,1 @@
+{"case": "long_ipsi", "n": 1000, "operation_s": 0.14006021399995916, "peak_rss_resource_mib": 232.3984375, "metadata": {"seed": 20261114, "p": 2, "learner": "GLM binomial / sklearn logistic", "folds": 3, "targets": 3, "threads": 1, "times": 2, "regimens": 2, "simultaneous": false}, "estimate_names": ["ey_regimen[double]", "ey_regimen[half]", "ate_regimen[half vs double]"]}

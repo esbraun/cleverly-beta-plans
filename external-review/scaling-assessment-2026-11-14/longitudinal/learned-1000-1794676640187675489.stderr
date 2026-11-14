@@ -1,0 +1,42 @@
+Timeout (0:00:15)!
+Thread 0x00007f579c5ec780 (most recent call first):
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 1090 in source_to_code
+  File "<frozen importlib._bootstrap_external>", line 1160 in get_code
+  File "<frozen importlib._bootstrap_external>", line 1022 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/workspace/scaling-venv/lib/python3.13/site-packages/pandas/core/computation/ops.py", line 33 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 1026 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/workspace/scaling-venv/lib/python3.13/site-packages/pandas/core/computation/engines.py", line 17 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 1026 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/workspace/scaling-venv/lib/python3.13/site-packages/pandas/core/computation/eval.py", line 27 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 1026 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/workspace/scaling-venv/lib/python3.13/site-packages/pandas/core/computation/api.py", line 2 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 1026 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/workspace/scaling-venv/lib/python3.13/site-packages/pandas/__init__.py", line 117 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 1026 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/workspace/cleverly-beta-plans/external-review/scaling-assessment-2026-11-14/longitudinal/probe.py", line 4 in <module>
+/workspace/cleverly-beta-plans/external-review/scaling-assessment-2026-11-14/longitudinal/probe.py:82: SparseInfluenceWarning: 1 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[learned regimen] (Kish 21, relative SD 0.216, Edgeworth coverage loss 0.004). The Wald interval may under-cover. No validated interval exists for a cross-fitted fit in this regime: its full-refit bootstrap over-covers and is a diagnostic only (roadmap X20). Read the Wald interval with care, and see result.diagnostics.influence().
+  start=time.perf_counter();result=engine.fit(frame,**fitkwargs);elapsed=time.perf_counter()-start

@@ -1,0 +1,27 @@
+{
+  "python": "3.13.5",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "source_head": "619ce112172e11698c4774d752b4f627cad3ffda",
+  "deps": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.1",
+    "narwhals": "2.28.0",
+    "psutil": "7.2.2",
+    "pytest": "9.2.0"
+  },
+  "thread_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "mpl_backend": "Agg",
+  "seed": 721,
+  "plotting_api_figure_exports": 14,
+  "memory_cgroup_bytes": "17179869184",
+  "cpu_cgroup": "400000 100000"
+}

@@ -1,0 +1,2 @@
+{"case": "continuous_marginal", "n": 100000, "stage": "fixture", "seconds": 0.47203680800021175, "learner_fits": 1, "linear_learner_fits": 1, "cross_fit": false, "folds": 1, "covariates": 2, "split_repeats": 1, "targets": 5, "time_nodes": 1, "rss_peak_mib": 241.33203125}
+{"case": "continuous_marginal", "n": 100000, "stage": "continuous_marginal_default", "status": "started", "unix_time": 1794678734.8134208, "gamma": [1.0, 1.5, 2.0], "rss_peak_mib": 241.33203125}

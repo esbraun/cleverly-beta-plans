@@ -1,0 +1,4 @@
+{"case": "missingness", "n": 100000, "stage": "fixture", "seconds": 0.8479354749999857, "learner_fits": 15, "linear_learner_fits": 0, "cross_fit": true, "folds": 5, "covariates": 2, "split_repeats": 1, "targets": 7, "time_nodes": 1, "rss_peak_mib": 243.72265625}
+{"case": "missingness", "n": 100000, "stage": "missingness_tilt", "status": "started", "unix_time": 1794676969.0406353, "rss_peak_mib": 243.72265625}
+{"case": "missingness", "n": 100000, "stage": "missingness_tilt", "status": "ok", "seconds": 3.367759420999846, "learner_fits": 0, "linear_learner_fits": 0, "full_refits": 0, "result_type": "MissingnessTilt", "shape": null, "rss_peak_mib": 281.3515625}
+{"case": "missingness", "n": 100000, "stage": "tipping_gamma", "status": "started", "unix_time": 1794676972.4088693, "rss_peak_mib": 281.3515625}
