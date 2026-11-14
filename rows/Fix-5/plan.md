@@ -1463,3 +1463,9 @@ applies.
 ## Decision (Eric, 2026-11-13 14:36Z)
 
 Eric gave his typed OK for the `BUILTIN_ALLOWED` entry in `tests/unit/test_refusal_codes.py` for the policy-weighted cluster guard (cleverly-tmle ef85ea9).
+
+## Decision (Eric, 2026-11-14 00:11Z)
+
+On the decision card "Retire the SDR heavy-ratio red-cell owner (X40-sdr-heavy-ratios) now?",
+Eric chose **Retire it**: condition (c) of 7.3 is met, and the owner retires in the Fix-5 PR. The
+SDR caveat stays in the docs with the measured `sdr_default_pseudo` numbers.
