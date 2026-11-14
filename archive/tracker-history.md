@@ -458,6 +458,16 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### Fix-15 (closed 2026-11-14)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 68 | Fix-15 Assessment rows and bounds that disagree with the fit: marginal sensitivity limits on a normal quantile beside a t-reference fit; `marginal_bounds()` defaulting to the ATE of an ATT, ATC or ratio fit; `truncation_curve` rows of `SurvivalDRTMLE` and `SurvivalCTMLE` reading available where the call refuses; and the fit kinds the capability sweep lacks (the `UNSWEPT` map of Fix-14) | claimed; evidence `rows/Fix-15/coverage-review.md` | cloud thread "Review refutation and sensitivity coverage" | plan |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 1c | Fix-15 assessment rows and bounds that disagree with the fit | `marginal_sensitivity_bounds` builds its limits on a normal quantile and ignores the fit's t reference, so on a 12-cluster fit (t, 10 df) the Γ = 1 limits are ±1.24 beside the fit's ±1.41; with no estimand it bounds the ATE of an ATT, ATC or risk-ratio fit, past the deferral gate of the other operations; the `truncation_curve` rows of `SurvivalDRTMLE` and `SurvivalCTMLE` read available and the call refuses. The capability sweep lacks many fit kinds | each call agrees with its row, the fit's reference distribution and its estimand, with witnesses, and the sweep covers the kinds Fix-14's `UNSWEPT` names | none; X54 lowers the cluster floors this reads |
+
 ### Fix-16 (closed 2026-11-14)
 
 | order | row | status | owner | next step |
