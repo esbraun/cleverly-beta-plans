@@ -1,7 +1,7 @@
 # X54 plan: few-cluster intervals for TMLE and LTMLE (parts (a), (b), (c), (e), (h), (i))
 
-Rev 3.3, 2026-11-14 (remediates plan reviews 1 and 2, `rows/X54/plan-review.md` and
-`plan-review-2.md`, plus the PR B and PR C pilot decisions and the S-i redesign after its declared run; the changes are listed in section 9). Code read at cleverly-tmle `709e2207` (branch `claude/project-thread-49byk0`,
+Rev 3.4, 2026-11-14 (remediates plan reviews 1 and 2, `rows/X54/plan-review.md` and
+`plan-review-2.md`, plus the PR B and PR C pilot decisions, the S-i redesign after its declared run and the S-e design review `design-review-c.md`; the changes are listed in section 9). Code read at cleverly-tmle `709e2207` (branch `claude/project-thread-49byk0`,
 equal to `origin/main`). Every `file:line` below is at that commit. Probe scripts, their outputs
 and the sizing script are in `rows/X54/diag/` (section 2.7 gives the commands). Rev 2's sizing
 numbers come from `diag/sizing.py`'s rev 2 functions, output in `diag/sizing-output-rev2.txt`;
@@ -1209,8 +1209,17 @@ Rev 3.2 rewrites this section after the PR C pilot (2.4, items 1 to 4; sizing in
   Reported, not gated: the two-sided variance ratio, its 5%-trimmed version, the largest SE in SD
   units, the median SE over SD, $c_k$, and the other reference arms.
 - **Controls**:
-  - `deflated_control` (must fail, every cell): the positive variance times 0.7225; its variance
-    ratio's 99% upper end below 0.8649. Unchanged; power at least 0.987.
+  - **Deflated controls (rev 3.4)**: `deflated_control` and `known_deflated_control`, each
+    positive configuration's variance times 0.64 ($0.80^2$, an SE 20% too small, outside the
+    SE-ratio band). Must fail in every cell, and the form is rule-level: the control passes when
+    its rows **fail the positive rule** (any of the three gates). The rev 2 form (variance-ratio
+    upper end below 0.8649) had no power in 6 of 12 cells once the upper side went ungated,
+    because the estimated propensity's outlier tail lifts the ratio. The factor was sized from the
+    committed pilot columns, no refit: at $0.85^2$ the estimated `equal10` (2,12) control failed the
+    rule with probability 0.555 (the positive there is conservative, ratio 1.31 and coverage
+    0.955, so a 15% narrower interval still covers 0.927), and that probability falls with R; at
+    $0.82^2$ it is 0.9995, at $0.80^2$ 1.000. $0.80^2$ keeps margin against pilot noise (SD about
+    0.0065 at 1,600 draws). Plug-in power is at least 0.999 in every cell of both configurations.
   - **IID control, median form (rev 3.2)**: the median over shown draws of the paired ratio
     IID SE over cluster SE, with its 99% upper end below 0.95. An inert cluster aggregation makes
     the two SEs equal on every draw, so the ratio is exactly 1 and its median is 1; the median
@@ -1228,23 +1237,39 @@ Rev 3.2 rewrites this section after the PR C pilot (2.4, items 1 to 4; sizing in
     "between-fold spread" argument was wrong for this arm, which is the stacked variance of the
     same fit and adds no variance in expectation.
 - **Training-cluster floor, per configuration** (fixed before the run):
-  $T^*_c = \min\{T \in \{2, 4, 6, 8, 16, 24\}$ : every cell of configuration $c$ with at least
-  $T$ training clusters passes on both laws$\}$. The pilot predicts $T^* = 4$ for the estimated
+  $T^*_c = \min\{T \in \{2, 4, 6, 8, 16, 24\}$ : every positive cell of configuration $c$ with
+  at least $T$ training clusters passes on both laws$\}$ (`training_floor`). The route of each
+  configuration is code, `declared_route` in `few_cluster_fold_variance_properties.py`, tested
+  branch by branch (5.8). The pilot predicts $T^* = 4$ for the estimated
   propensity (both (2,4) cells fail: the `cluster_covariate` coverage band at 0.920, and
   `equal10` G1 at 7% withheld and lost) and $T^* = 6$ for the known propensity (`equal10` (2,8) at
   coverage 0.926). Validation folds of 2 clusters pass at 8 or more training clusters, so no
   validation-fold floor is set.
 - **Replications and family sizing**: R = 8,000 per cell. Plug-in family products from the
-  pilot (band, G1 and the variance-ratio clause): estimated configuration above $T = 4$, 0.970 at
-  R = 4,000 and 1.000 at 8,000; known configuration above $T = 6$, 0.850 at R = 4,000 and 0.997 at
-  8,000. The 8,000 ceiling of rev 2 is therefore the declared size for every cell. Per section
-  5's rule, these are plug-in figures.
+  pilot (band, G1 and the variance-ratio clause above the predicted floor, times every cell's
+  deflated and IID control, as 4.6 asks): estimated configuration above $T = 4$, 0.970 at
+  R = 4,000 and 1.000 at 8,000; known configuration above $T = 6$, 0.847 at R = 4,000 and 0.997 at
+  8,000. The 8,000 ceiling of rev 2 is therefore the declared size for every cell. The
+  Jeffreys-predictive figures (each cell's shown coverage integrated over its pilot posterior,
+  the variance ratio at plug-in) are 0.718 and 0.646; the weakest cells are known `equal10`
+  (5,20) at 0.87 and `cluster_covariate` (5,10) at 0.91 in both configurations, so a chance red at
+  16 or 24 training clusters is read against these figures. The rule gates the plug-in figure.
+- **Red-cell owner (rev 3.4)**: `X54-training-floor`, a row of the roadmap's Red-cell owners
+  table. It holds the coverage band and G1 of a positive cell below its configuration's floor.
+  A red variance-ratio lower end, a red at or above the floor, or a control that does not do its
+  job is not held. The predicted reds (both (2,4) cells in each configuration, known `equal10`
+  (2,8)) are mapped to it in code (`PREDICTED_RED_OWNERS`), and the design test asserts the id is
+  in `owner_ids()`. F28 is not an owner id, so section 5's F28 assignment does not apply to S-e.
+- **Known mechanism (rev 3.4)**: the known configuration declares the law's propensity through
+  `treatment_probabilities=`, the form `MINIMUM_FOLD_TRAINING_CLUSTERS["known"]` will key on. The
+  pilot supplied it as an oracle learner; a design-test witness shows the two give the same point,
+  SE and status.
 - **Failure bound 0.05** (deviation accepted): the pilot's largest lost share is 2.1%; at
   R = 8,000 a 5% bound is not reached with any practical probability, and lost fits are misses
   in G1 whatever the bound.
-- **Budget**: two fits per draw (estimated and known), about 0.25 s each on `equal10` and 0.5 s
-  on the covariate law; 12 cells by 8,000 draws is about 20 CPU-h, the pilot already run.
-  **Declared 20 CPU-h** (rev 2: 12), local or cloud.
+- **Budget**: two fits per draw (estimated and known), measured at 0.03 to 0.07 s per draw
+  together; 12 cells by 8,000 draws is about 1.5 CPU-h, and the run with its primary and
+  accounting 1.5 to 2 CPU-h. The ceiling stays **20 CPU-h** (rev 2: 12), local or cloud.
 
 ### 5.4 S-h: `few-cluster-adaptive-learners` (part (h))
 
@@ -1599,11 +1624,11 @@ ladder is measured.
 | S-a | DR-TMLE passes only with the known mechanism | as row 1 for `drtmle_cross_fitted_known_mechanism`; an estimated mechanism keeps 10 | inference.md states the H2 restriction with the audit link |
 | S-a, LTMLE in sample | $F < 20$ | `ltmle_in_sample` floor; `MINIMUM_LONGITUDINAL...` text replaced | longitudinal-tmle.md "Clusters" table and the "4 to 19" limit row; it names the learner behaviour the floor assumed (the study GLM keeps the separated last iterate) and quotes the package-GLM arm's lost share by count (M2) |
 | S-b | $F < 20$ / $F = 20$ | as S-a for `ltmle_cross_fitted` | longitudinal-tmle.md "Clusters" limit row "4 to 19 clusters", with the same learner sentence and package-GLM lost share (M2); few-cluster cross-fitted method-evidence page |
-| S-e | a must-fail control passes (the instrument cannot see a deflated or mis-centred variance) | the study cannot license a calibration verdict; nothing ships from it; a design-test failure, redesigned under a fresh declaration | none |
-| S-e | every cell of a configuration passes ($T^*_c = 2$) | no training floor for $c$; the fold-evaluated family's cluster floor comes from S-a | cv-tmle.md and inference.md: "the centred fold variance is calibrated from 2 training clusters at 2 to 6 clusters per validation fold (V = 2 and 5), equal sizes, {c} propensity"; X54 (e) row deleted |
-| S-e | configuration $c$ passes from $T^*_c > 2$ training clusters | `MINIMUM_FOLD_TRAINING_CLUSTERS[c] = T^*_c` (3.3): a fold-evaluated estimate whose smallest training complement has fewer positive-mass clusters takes `"few_cluster_plugin"`; validation folds keep only the preflight's 2 | inference.md and cv-tmle.md state the training floor per mechanism and why the limit is the training complement (2.4); F28 gains the measured limit; X54 (e) row deleted |
+| S-e | `unlicensed` (rev 3.4): in some cell a configuration's deflated control passes the positive rule, or the IID control sees no cluster effect | the instrument cannot see the failure it targets, so nothing ships from that configuration; a design-test failure, redesigned under a fresh declaration (plan 5.8's reading, restored; the declaration's cell-level reading of rev 3.2 is withdrawn) | none |
+| S-e | `calibrated`: every cell of a configuration passes ($T^*_c = 2$) | no training floor for $c$; the fold-evaluated family's cluster floor comes from S-a | cv-tmle.md and inference.md: "the centred fold variance is calibrated from 2 training clusters at 2 to 6 clusters per validation fold (V = 2 and 5), equal sizes, {c} propensity"; X54 (e) row deleted when both configurations have shipped |
+| S-e | `training floor`: configuration $c$ passes from $T^*_c > 2$ training clusters | `MINIMUM_FOLD_TRAINING_CLUSTERS[c] = T^*_c` (3.3): a fold-evaluated estimate whose smallest training complement has fewer positive-mass clusters takes `"few_cluster_plugin"`; validation folds keep only the preflight's 2. Each red positive cell below $T^*_c$ with a passing variance-ratio lower end is held by `X54-training-floor` | inference.md and cv-tmle.md state the training floor per mechanism and why the limit is the training complement (2.4); the owner closes when the floors ship |
 | S-e | the upper side of the variance ratio, the trimmed ratio or the largest SE shows outlier variance estimates (reported) | none; this is a reported limit, not a red cell (2.4 item 4) | cv-tmle.md states it: "with an estimated propensity on {T} training clusters, a few fits report very wide intervals (largest SE {x} SD)", with the trimmed ratio |
-| S-e | no cell of a configuration passes even at 24 training clusters, or the variance-ratio lower end fails with its interval excluding 1 at 16 and 24 | defect suspect: diagnose (the within-fold weight renormalisation in `_estimates_for`, `tmle.py:6119-6150`, per Fix-4; centering) before anything else; fix and redeclare | per the fix |
+| S-e | `defect suspect`: no training count from which every cell of a configuration passes, or a red variance-ratio lower end below the floor (no owner holds it) | diagnose (the within-fold weight renormalisation in `_estimates_for`, per Fix-4; centering) before anything else; fix and redeclare | per the fix |
 | S-h | every positive cell passes all five clauses of the caveat rule (G1 and G2, variance-ratio lower end, shown-coverage lower end, L1 non-inferiority, controls) | none | the T_REFERENCE_NOTE sentence (`_inference_status.py:123-126`) and the "parametric only" sentences (inference.md:474-475, longitudinal-tmle.md:2187-2188, the four method-evidence pages, natural-extension-verdicts.md:38, hard-stop-review.md:127) say "measured with the default learner library at 10, 20 and 40 clusters (few-cluster-adaptive-learners)" and keep Remark 3 as the source's caution; X54 (h) row deleted |
 | S-h | G1 and G2 pass but the variance-ratio, shown-coverage or non-inferiority clause fails at a count, or a must-fail control has no power there | `adaptive_nuisance` shortfall for that configuration at that count and below; the floor reading is unchanged | the pages state "measured: coverage lower end at least 0.90, but the SE is underestimated (or the study cannot see the failure) at {counts}" and keep Remark 3; F28 records the limit |
 | S-h | stacked passes and in-sample fails at a count (or vice versa) | `adaptive_nuisance` qualifier; the failing configuration's t-tier rows below the smallest passing count list it as a shortfall: experimental label, interval shown | the same pages state the configuration and counts; F28 table records the measured limit |
@@ -1622,7 +1647,7 @@ After the last part lands, X54 leaves `docs/roadmap.md` (6).
 | study | CPU-h (rev 1 → rev 2) | where | runs after |
 | --- | --- | --- | --- |
 | S-i `boundary-node-ltmle` | 6 → 6 | cloud | PR B code, review |
-| S-e `few-cluster-fold-variance` | 7 → 12 → 20 (rev 3.2: R = 8,000, two configurations) | cloud or local | PR A merged |
+| S-e `few-cluster-fold-variance` | 7 → 12 → 20 (rev 3.2: R = 8,000, two configurations; rev 3.4: measured 1.5 to 2, ceiling 20) | cloud or local | PR A merged |
 | S-b `few-cluster-floor-cross-fitted-ltmle` (with part (c) arms) | 22 → 22 (package-GLM arm added, jackknife only from 10, M2, M4) | local | PR A and PR B merged |
 | S-a `few-cluster-floor-tmle` (with part (c) arms) | 145 → 250 (second mechanism configuration and its jackknife, B4; package-GLM LTMLE arm, M2) | local | PR A and PR B merged |
 | regeneration of `clustered-few-cluster-tmle` and `few-cluster-cross-fitted-ltmle`, only if a default reference changes | 13 → 13 | local, last | S-a and S-b read |
@@ -1727,7 +1752,7 @@ wrong. The recommendation column states the adopted answer.
 | Q14 | The jackknife at 4 clusters refits on 3 clusters, and many refits may withhold. Should it be offered there at all? | **Let the study decide**, on the same 2,000 draws as (A) and (B) (M3) and under the fold rule of M4 |
 | Q15 (new) | S-a and S-b gate the study learner, which keeps a separated last iterate; the package GLM raises on those draws. Gate the package-GLM arm instead? | **No, report it** (M2's first remedy; review 2 agrees). On draws where both run the fits coincide (unique MLE), so a package-GLM user loses availability, not validity. **Condition adopted from review 2**: each LTMLE cell publishes the study learner's shown-only coverage separately on the draws where the package GLM raised and on those where it ran, with exact intervals, so a reader sees that the gated coverage is not carried by the separated draws. This is a reported column of S-a's in-sample LTMLE and of S-b (5.1, 5.2). The floor is a property of the interval, and the study learner is the better-behaved parametric fit; the docs name the learner behaviour and quote the package-GLM lost share, so a user of the package GLM sees what they lose. If Eric prefers the floor to cover the package GLM, the package-GLM arm becomes the gated positive with no other change to the design |
 
-## 9. Changes in rev 2, rev 3, rev 3.1, rev 3.2 and rev 3.3
+## 9. Changes in rev 2, rev 3, rev 3.1, rev 3.2, rev 3.3 and rev 3.4
 
 Each finding of plan review 1 and where rev 2 answers it. No finding is rejected. Numbers come
 from `diag/sizing.py`'s rev 2 functions (`diag/sizing-output-rev2.txt`).
@@ -1832,3 +1857,23 @@ fresh declaration. The sizing is in `diag/sizing-output-rev33.txt`.
 | everything else | Unchanged: cells, R, firing floors, G2, zero cells, failure bound, clause (i), the primary and its declared owner, and the F31 rare-event reading |
 
 Budget: S-i rerun about 3 CPU-h within its declared 6. Total about 591 CPU-h.
+
+### Rev 3.4: the S-e design review
+
+Each finding of `design-review-c.md` (verdict "fix then run") and where rev 3.4 and PR C answer
+it. No finding is rejected.
+
+| finding | fix |
+| --- | --- |
+| B1: the estimated floor rides on a deflated control with power 0.555 that R cannot repair | deflation $0.85^2 \to 0.80^2$, sized from the committed pilot columns with no refit; plug-in power at least 0.999 in every cell of both configurations; the design test multiplies every control into the family product and asserts at least 0.95, and its mutation at $0.85^2$ reads the coin flip; `DEFLATED_PREDICTED_PASS` removed (5.3) |
+| B2: the predicted reds have no owner the ledger accepts | roadmap owner `X54-training-floor` (row and paragraph, as PR B's `X54-supplement-width`); `PREDICTED_RED_OWNERS` maps the predicted reds to it; `declared_route` assigns it to below-floor reds whose variance-ratio lower end passes; the design test asserts the id is in `owner_ids()` (5.3, 5.8) |
+| M1: the pooled constant-fold plain TMLE has no sweep kind | `constant_fold` (stacked) and `cv_evaluation+constant_fold` (fold-evaluated, `ate`/`ey1`/`ey0`) in `KINDS` with the twelve rows as `must_run`; the plot matrix covers both |
+| M2: plan and declaration disagree; the licensing route is prose | this revision (5.3, 5.8, 5.9); `declared_route` maps a summary to `unlicensed`, `calibrated`, `training floor` or `defect suspect`, tested on constructed summaries with a mutation per branch. 5.8's reading is restored: a must-fail control that does not fail in any cell withholds the configuration |
+| M3: run on the code that merges | `origin/main` merged into PR C before the redeclaration; the design test, the sweep and plot tests for the new kinds and the targeted suites rerun; the pilot readings did not move |
+| m1: the learned-rule conjunct has no test | a learned-rule fit on the stranded draw must still refuse with the learned-rule remedy; removing the conjunct fails it |
+| m2: `methods-learners.md` states the old refusal | rewritten, with the link to the one-value section; prose procedure run |
+| m3: predictive figures not reported | 0.718 (estimated) and 0.646 (known), in the design test and the declaration (5.3) |
+| m4: the known configuration is an oracle learner | switched to `treatment_probabilities=`; a design-test witness shows the oracle form the pilot used gives the same point, SE and status (5.3) |
+| m5: stale figures | budget measured at 1.5 to 2 CPU-h with the 20 CPU-h ceiling kept; 0.847 at 4,000 (5.3, 5.9) |
+
+Budget: S-e measured 1.5 to 2 CPU-h within its 20 ceiling. Total unchanged, about 591 CPU-h.
