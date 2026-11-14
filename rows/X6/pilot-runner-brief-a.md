@@ -69,7 +69,10 @@ draw count.
    EOF
    ```
 
-3. **Extension (mechanical).** For each cell listed under "extension cells", extend it to 2,000
+3. Stop and report without extending if `halving` is `True` (V7's coefficient changes and V7's
+   pilot reruns under a new brief), if the witness is at most 0.2, if any failure share is above
+   0.01, or if `count` is above 7,200. In that case still commit and push the base pilot (step 5) before reporting.
+4. **Extension (mechanical).** Only when step 3 did not stop the run: For each cell listed under "extension cells", extend it to 2,000
    draws on the same stream, one cell at a time:
 
    ```bash
@@ -79,10 +82,7 @@ draw count.
 
    Then print `p.confirmed_departures(rows, count)` after re-reading `rows = p.read()`. A listed
    row needs a diagnosis, which is design work: do not write it, report it.
-4. Stop and report without extending if `halving` is `True` (V7's coefficient changes and V7's
-   pilot reruns under a new brief), if the witness is at most 0.2, if any failure share is above
-   0.01, or if `count` is above 7,200.
-5. Commit only `tests/studies/continuous_survival_variance_pilot.csv.gz`, message
+5. Check that `git status -s` lists only `tests/studies/continuous_survival_variance_pilot.csv.gz`, then commit only that file, message
    "Commit the continuous-survival-variance pilot (1,000 draws per cell at af25277d)" (name the
    extended cells and their 2,000 draws if any) with the session's trailer lines, and push to
    `claude/x6-part-a`. If `git push` fails server-side ("commit_refs"), push the file with the
@@ -90,8 +90,11 @@ draw count.
 6. Do not change code, seeds, thresholds, tests, `PRIMARY_REPLICATES`, `QUADRATIC` or `V7_GATED`.
    Do not rerun to change a result. Do not open a PR.
 7. Report to the X6 thread: the pushed commit, wall time, every printed reading (step 2 and the
-   confirmed departures of step 3), the median `seconds` per cell
+   confirmed departures of step 4), the median `seconds` per cell
    (`rows.groupby("label")["seconds"].median()`), and the output of
-   `.venv/bin/python -m pytest -q tests/unit/test_continuous_survival_variance_design.py`. That
-   test is expected to fail on the placeholder count and to print the count the rule gives. The
+   `.venv/bin/python -m pytest -q tests/unit/test_continuous_survival_variance_design.py`. Two of
+   its tests are expected to fail on the placeholder count,
+   `test_the_count_is_the_shared_rule_on_the_committed_pilot` and
+   `test_a_declared_run_waits_for_the_pilot`, and to print the count the rule gives; any other
+   failure is a stop-and-report. The
    X6 thread then sets `PRIMARY_REPLICATES` and restates the budget from these timings.

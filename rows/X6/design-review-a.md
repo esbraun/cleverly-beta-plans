@@ -229,3 +229,79 @@ cell. Write "reported; the plan's 0.908 is for the base cell".
 | 5 cells at 3,600 (cap 7,200), pilot 500 | **reject the 3,600** (F1); the cells and the pilot size are right |
 | seeds 2026611461/2 | accept |
 | budget about 47 CPU-h with margin | restate after F1, F2 and F12 (about 75 at 6,000) |
+
+## Re-review (2026-11-14, `x6-part-a` at `af25277d`)
+
+Scope: `git diff d5bd2ccb..af25277d` (the fix commit `af25277d` and the estimator commit
+`663218d3`), the coordinator's decisions, the new 1,000-draw pilot, and
+`rows/X6/pilot-runner-brief-a.md` (`ce82ce4`). The design test passes: 18 passed, 1 skipped
+(committed readings, not run yet). I ran one pilot fit each of V7 and V4 through `pilot._one`.
+The rows carry `quadratic` (0.3 and 0), no refusals, 6.3 s and 3.0 s. I also ran two sizing probes
+on `repeated_sizing` (scratchpad `size2.py`, `size3.py`). `663218d3` changes how switched
+estimates are carried through transforms and copies. It does not change the default interval,
+which `test_the_shipped_interval_is_the_estimates` still matches with the normal quantile, so the
+readings are unaffected.
+
+### Status of each finding
+
+| finding | status | evidence |
+| --- | --- | --- |
+| F1 sizing (blocker) | **closed** | `PRIMARY_REPLICATES` is `PENDING_REPLICATES` (0) until the pilot is committed. `pilot.primary_count` takes the larger of `primary_replicates` (60 gated rows; coverage from the shipped interval; one bias group per cell; both clauses at `PRIMARY_CLAUSE_SHARE`) and `at_target_count()` (3,600, asserted). `pilot_refusals` refuses a count other than the declared one, and stops above 7,200 without truncating, per the coordinator's decision. The design test recomputes the count from the committed pilot. A synthetic calibrated pilot gives 6,000 (asserted) |
+| F2 extension | **closed** | flagged on the first 1,000 draws, extended to `EXTENSION_REPLICATES` 2,000, re-read on all draws (`confirmed_departures`). Each row still below 0.90 must be named in a committed `pilot-diagnosis.md`. Residual nit: the check is a substring match, so a file that only mentions the row satisfies it. The X6 thread writes that file, so this is acceptable |
+| F3 V7 stale pilot, "reported" mechanism | **closed** | every pilot row records `quadratic`. Halving reads only rows at 0.3; the witness, failure share, count and plug-in check read only rows at the declared coefficient (a test covers the stale case). `V7_GATED` removes V7 from `CELLS`, so it leaves the fits, the gates, the ship rule and the floors. `pilot_refusals` refuses a `V7_GATED` that disagrees with the witness |
+| F4 red-cell reading | **closed** | `regenerate.py:51-79` states the guide's three conditions. Any other red row is a defect suspect, fixed and rerun under a fresh declaration, and never an owner row. A floor does not turn a red row green |
+| F5 S fails the ship rule | **closed** | it follows the coordinator's decision: the default and `MEASURED_DEFAULTS` revert to `"influence_curve"`, the S rows become reported, and the floors read the IC. `test_the_default_variance_is_the_ship_rules` ties both defaults to `ships(ship-rule.csv)` once it is committed. The merge condition is stated at `regenerate.py:10-15` |
+| F6 controls read by code | **closed** | the design test fails on a committed `ship-rule.csv` with any `instrument_ok` False (`instruments_ok`). `ic_sparse_calibration` and `s_shrunk_primary` are computed rows. The controls are still rows of `ship-rule.csv`, not `DERIVED_CELLS`. With the fast-tier assertion that is acceptable for transforms paired on the same fits |
+| F7 failure bound | **closed** | `failure_shares` reads the point share per record cell, and `pilot_refusals` refuses above 0.01 |
+| F8 shrunk-SE wording | **closed** | docs page `:87-88` names the calibration rule. The primary-rule reading (about 0.96 per row) is reported |
+| F9 paired coverage difference | **closed** | `gain_low` and `gain_high` are added. $k_{\mathrm{row}}$ is now recomputed on each resample inside `matched_*` |
+| F10 design-test coverage | **closed** | the family product (0.977) is asserted. All four floor values are checked against `MEASURED_REL_SD`, `MEASURED_REL_SD_EARLY`, `MEASURED_EVENT_SHARE[0]` and `MEASURED_N`. The point columns of the candidate readings are recomputed from `variance-rows.csv.gz` |
+| F11 halving false-fire rate | **closed** | stated in the pilot docstring at 1,000 draws (at most about 0.014 at a true 0.95) |
+| F12 budget | **closed** for the pilot | the brief prices the pilot at about 7.2 CPU-h and asks for the median `seconds` per cell. The declared run's budget is restated after the pilot |
+| F13 `s_pv115` text | **closed** | |
+
+### New deviation: 1,000 pilot draws per cell (plan: 500)
+
+**Accept.** My own probe agrees with the implementer's claim. Eight calibrated pilots at 500
+draws (60 rows at coverage 0.95, unbiased) gave counts of 6,400 to 33,600. At true coverage 0.94,
+one gave no budget up to 50,000. At 1,000 draws the count was 6,000 in 8 of 8, and at coverage
+0.945 it was 6,000 in 7 of 8 and 9,600 in the other. Clause (c) prices each row at the 80% lower
+bound of its pilot coverage, so at 500 the count is mostly pilot noise. The cost is about 3.6 more
+CPU-h. It also halves the false-fire rate of the halving rule and steadies the plug-in trigger.
+
+### Still open
+
+1. **(major risk, not a defect; decide before the pilot reports) The cap is likely to stop the
+   declaration.** The count is high whenever a few gated rows truly cover near 0.93.
+   - Six rows at 0.93 among 54 at 0.95: counts 7,200 to 36,000, one with no budget; 7 of 8 above
+     the cap.
+   - Three rows at 0.93: 4 of 8 above the cap.
+   - All 60 rows at 0.94: 7 of 8 above the cap.
+   - The plan's own S coverages at the base law's sparse gated rows are 0.930 to 0.944 (2.1.4),
+     and V1 to V3 are sparser.
+
+   Under the coordinator's decision a count above 7,200 "goes back to the plan". That is allowed:
+   a pilot is not a verdict. Fix: decide now what follows, so that the X6 thread does not decide
+   it after seeing the pilot. Options are a raised cap with its budget (at 12,000 per cell the
+   primary is about 92 CPU-h), or Eric's call on the gated family.
+2. **(minor) Brief, step order.** Step 4 ("stop and report without extending if ...") comes
+   after step 3 (extend), so a mechanical runner may extend first. Move it ahead of step 3.
+   Also say whether the base pilot is committed and pushed on a stop. It should be, because its
+   rows are the halving, witness and failure readings the re-design needs.
+3. **(minor) Brief, step 7.** Once a pilot is committed, two design tests fail on the placeholder
+   count, not one: `test_the_count_is_the_shared_rule_on_the_committed_pilot` and
+   `test_a_declared_run_waits_for_the_pilot`, whose refusal list is no longer empty. Name both as
+   expected, so the runner does not treat the second as a fault.
+4. **(nit) Brief, step 5.** Before committing, check that `git status -s` lists only
+   `tests/studies/continuous_survival_variance_pilot.csv.gz`.
+
+Otherwise the brief matches the code: commit `af25277d`, the pilot command and `--resume`
+behaviour, block checkpoints of 100, extension by `--cells <c> --draws 2000 --resume`, the
+readings it prints, the stop conditions, the thread variables and the keepalive. It makes no
+design call.
+
+### Final verdict
+
+**Approve with fixes.** The pilot may run at `af25277d` once open items 2 and 3 are made in the
+brief. Item 1 should be decided before the pilot reports, but it does not block starting the pilot.
+The declared run waits for the pilot-derived count, which the code and the design test enforce.
