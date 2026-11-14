@@ -89,7 +89,7 @@ older references still resolve.
 | 61 | P1 EP learner compositions: the compositions the shipped refusals name, and the EP rule interval with a declared sieve or learner | claimed; sources `rows/P1/sources.md` (first-hand read of arXiv:2402.01972v2, 2026-11-05, restored from archive 329f5d8) | cloud thread "Extend EP learner compositions" | plan |
 | 62 | X35 Efficient known-score ATT and ATC: the g-weighted plug-in at a declared mechanism, as an option on the known-mechanism ATT and ATC | claimed; Hahn (1998) Theorem 2 reading requested from the local research thread | cloud thread "Add efficient ATT with known propensity" | plan |
 | 63 | X11 parts (j3), (k2), (f3): learned-rule TMLE value compositions (study estimand at an intermediate level; estimated observation weights; optimal-rule value with weights, strata, known regimes, in sample, intermediate). (b2) stays blocked | claimed (Eric 2026-11-14 04:14Z) | cloud thread "Add learned-rule TMLE value compositions" | plan |
-| 64 | X77 Censored price policies | reserved for its reading only: `rows/X77/sources.md` (Díaz et al. locators); no thread has claimed the row | none yet | claim, then plan |
+| 64 | X77 Censored data for continuous price policies | plan rev 2 (`rows/X77/plan.md`, review `plan-review.md`: amend then implement, all findings adopted); sources `rows/X77/sources.md` | cloud thread "Add censoring to price-policy fits" | exact-law witnesses, law P-C, tail size, pilots |
 
 ## Study queue
 
@@ -127,3 +127,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-14 04:2x: P1 compositions opened (Eric's OK 04:14Z, via the coordinator) and claimed by cloud thread "Extend EP learner compositions" (p7j75p); first PR scoped to the natural-extension compositions.
 - 2026-11-14 04:3x: X35 claimed by cloud thread "Add efficient ATT with known propensity" (hutgbn), opened by Eric 04:14Z via the coordinator; Hahn (1998) first-hand reading requested.
 - 2026-11-14 04:2x: X11 (j3), (k2), (f3) opened (Eric 04:14Z, via the coordinator) and claimed by cloud thread "Add learned-rule TMLE value compositions" (n5dquw) as row 63; (b2) stays blocked.
+- 2026-11-14 04:3x: X77 claimed by cloud thread "Add censoring to price-policy fits" (hkp7cr), Eric's OK 04:14Z via the coordinator. Díaz et al. (2023) read first-hand on arXiv v4 (reachable from the cloud); JASA locators requested from the local research thread.
