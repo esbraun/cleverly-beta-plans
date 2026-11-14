@@ -25,7 +25,7 @@ def measured(stage, call):
     try: return call()
     finally:
         elapsed=time.perf_counter()-start; samples.append(proc.memory_info().rss); stop.set(); thread.join()
-        measurements[stage]={'seconds':elapsed,'sampled_peak_rss_bytes':max(samples),'ending_rss_bytes':samples[-1]}
+        measurements[stage]={'seconds':elapsed,'start_rss_bytes':samples[0],'sampled_peak_rss_bytes':max(samples),'incremental_peak_rss_bytes':max(samples)-samples[0],'ending_rss_bytes':samples[-1]}
         print(json.dumps({'event':'stage_end','stage':stage,**measurements[stage]}),flush=True)
 
 def imports():
@@ -37,6 +37,7 @@ def imports():
     import matplotlib.pyplot as plt
     from sklearn.linear_model import LogisticRegression,LinearRegression
     from cleverly import plotting
+    matplotlib.rcParams['svg.hashsalt']='x106f'
 measured('imports',imports)
 case=sys.argv[1]; n=int(sys.argv[2]); seed=721
 plot_kwargs=json.loads(sys.argv[3]) if len(sys.argv)>3 else {}
@@ -156,7 +157,7 @@ def fixture():
         return _study(n_replicates=100),{}
     raise ValueError(case)
 
-out={'arm':arm,'plot_kwargs':plot_kwargs,'case':case,'n':n,'seed':seed,'fixture_seed':({'learners':0,'confounding':1,'targeting':3,'zipper':5}.get(case,seed)),'pid':os.getpid(),'measurements':measurements}
+out={'export_settings':{'svg.hashsalt':'x106f','svg_metadata':{'Date':None},'pdf_metadata':{'CreationDate':None}},'arm':arm,'plot_kwargs':plot_kwargs,'case':case,'n':n,'seed':seed,'fixture_seed':({'learners':0,'confounding':1,'targeting':3,'zipper':5}.get(case,seed)),'pid':os.getpid(),'measurements':measurements}
 try:
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter('always')
@@ -170,7 +171,25 @@ try:
             out['producer_simultaneous_present']=source.simultaneous is not None
         function={'weights_no_simultaneous':'weights','overlap_longitudinal_no_simultaneous':'overlap','curve_longitudinal_no_simultaneous':'curve','forest_result':'forest','influence_clustered':'influence','balance_summary':'balance','calibration_report':'calibration','overlap_longitudinal':'overlap','curve_longitudinal':'curve','curve_effect':'curve','curve_effect_no_simultaneous':'curve','curve_effect_ep':'curve'}.get(case,case)
         function={'overlap_three_arm':'overlap','zipper_large':'zipper'}.get(case,'balance' if case.startswith('balance_p') else function)
+        rasterize=plot_kwargs.pop('_rasterize',False)
         fig=measured('construction',lambda:getattr(plotting,function)(source,**kwargs,**plot_kwargs))
+        # Revision R1 (small-data cells that were REVISE on cold-call noise): with
+        # PROBE_WARM_REPEATS=k, k further warm calls are timed after the cold one and their
+        # median is recorded as construction_warm; the cold stage stays as it was.
+        warm=int(os.environ.get('PROBE_WARM_REPEATS','0'))
+        if warm:
+            times=[]
+            for _ in range(warm):
+                plt.close(fig)
+                start=time.perf_counter(); fig=getattr(plotting,function)(source,**kwargs,**plot_kwargs); times.append(time.perf_counter()-start)
+            times.sort()
+            measurements['construction_warm']={'seconds':times[len(times)//2],'all_seconds':times,
+                'incremental_peak_rss_bytes':measurements['construction']['incremental_peak_rss_bytes']}
+        if rasterize:  # F1b, report only: rasterize the influence line in vector output
+            for ax in fig.axes:
+                for line in ax.lines:
+                    if line.get_gid()=='cleverly-influence-curve': line.set_rasterized(True)
+        out['rasterized']=bool(rasterize)
         measured('canvas_draw',fig.canvas.draw)
         counts={'axes':len(fig.axes),'lines':0,'line_vertices':0,'patches':0,'collection_offsets':0,'collection_segments':0}
         for ax in fig.axes:
@@ -183,7 +202,9 @@ try:
         out['figure']={'size_inches':fig.get_size_inches().tolist(),'dpi':float(fig.dpi),'path_simplify':bool(plt.rcParams['path.simplify']),'path_simplify_threshold':float(plt.rcParams['path.simplify_threshold']),'agg_path_chunksize':int(plt.rcParams['agg.path.chunksize'])}
         for extension in ('png','svg','pdf'):
             stream=io.BytesIO()
-            measured('save_'+extension,lambda:fig.savefig(stream,format=extension))
+            meta={'svg':{'Date':None},'pdf':{'CreationDate':None},'png':None}[extension]
+            measured('save_'+extension,lambda:fig.savefig(stream,format=extension,metadata=meta))
+            out[extension+'_sha256']=__import__('hashlib').sha256(stream.getvalue()).hexdigest()
             out[extension+'_bytes']=stream.tell()
         out['notes']=plotting.notes(fig)
         out['warnings']=list(dict.fromkeys(str(w.message) for w in caught))
