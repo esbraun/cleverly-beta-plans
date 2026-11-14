@@ -1,0 +1,13 @@
+harm clause, P(99% SE-ratio interval above 1.07) at true ratio r:
+  r 1.05: 0.000
+  r 1.07: 0.005
+  r 1.08: 0.037
+  r 1.09: 0.154
+  r 1.10: 0.397
+  r 1.11: 0.685
+  r 1.12: 0.887
+  r 1.14: 0.996
+blanket IC x 1.01: coverage 0.901, gain 0.0034, P(benefit clause passes at this row) 0.819
+blanket IC x 1.02: coverage 0.905, gain 0.0067, P(benefit clause passes at this row) 0.990
+blanket IC x 1.03: coverage 0.908, gain 0.0099, P(benefit clause passes at this row) 1.000
+blanket IC x 1.05: coverage 0.914, gain 0.0160, P(benefit clause passes at this row) 1.000

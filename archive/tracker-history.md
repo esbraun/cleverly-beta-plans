@@ -458,6 +458,29 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### Fix-6 (closed 2026-11-13)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 50 | Fix-6 DR-TMLE one-correct bias on the pooled construction | plan rev 2.6 (`rows/Fix-6/plan.md`): pooled cells stay standing records; three gated records of the foldwise default declared and design-reviewed (`design-review.md`, fixes in cleverly-tmle `9ace1a3c`); support rows D12/D13 follow the runs | cloud thread "Fix DR-TMLE single-nuisance bias" | two cloud runners: `runner-brief-A.md` (multi-arm + n1500, about 8.5 CPU-hours) and `runner-brief-B.md` (stratified + ladder, about 63 CPU-hours) |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 6 | Fix-6 DR-TMLE one-correct bias | `RM18-one-sided-bias`, `X8-drtmle-one-sided-bias`. The cells fit `reduced_crossfit="pooled"`, the R `drtmle` parity construction, while foldwise is the default since X83 | a planning call first: whether these cells should measure the shipped default. If not, they stay standing records. Also, found by Fix-6 and owned by Fix-6 (coordinator, 2026-11-12): the default cross-fitted multi-arm and stratified `DRTMLE` read `experimental` while `reduced_crossfit="pooled"` reads `supported`; closes when support rows for both defaults ship with the reading their registered truth and coverage rows earn | none |
+
+### Fix-12 (closed 2026-11-13)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 59 | Fix-12 Markov window drops the held treatment: on a held design, `markov_order=` drops the node-1 treatment (its arm, rule or policy block) from every later node's outcome regression and censoring mechanism, although each identity node's arm is that treatment | plan rev 1.1 (`rows/Fix-12/plan.md`; plan and implementation reviews adopted); `window_arm_start` keeps the held arm, exact-law witnesses and two half-mutation controls; no study moves | cloud thread "Check Markov-window history drop in LTMLE" | cleverly-tmle #642 green, merge, `close-row Fix-12` |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 1c | Fix-12 Markov window drops the held treatment | a held design with `markov_order=` (labelled experimental, no support row). The window drops the node-1 treatment from later nodes' outcome regressions and censoring mechanisms. With every learner saturated on an exact law whose nuisances read the order-0 window, `SequentialIPW` misses every regimen by 1.1e-2 to 1.3e-2 under treatment-dependent censoring, `SequentialGComputation` misses a rule or a stochastic policy at node 1 by 7e-3 to 3.2e-2, and `LTMLE` and `SDR` miss them by about 1.3e-2; outcome-side double robustness fails at 1.5e-2 to 1.8e-2 without censoring. Found by X70 (b1) implementation review | the held treatment stays in every window, with exact-law witnesses of each estimator and a bit-for-bit check that non-held designs are unchanged | none; coordinate with X70, whose H32 refuses the hazard path's version |
+
+- 2026-11-13 20:5x: Fix-12 opened by the coordinator from X70 (b1) implementation review (`rows/X70/impl-review-b1.md` Re-review, plans 8b61775) and claimed by cloud thread "Check Markov-window history drop in LTMLE" (mcn8p3). Exact-law probes confirm the bias; ranked 1c, a confirmed defect.
+- 2026-11-13 21:57: Fix-12 merged as cleverly-tmle #642 (main 742e0762): `window_arm_start` keeps the held treatment in every Markov window; exact-law witnesses for LTMLE, SDR, SequentialGComputation and SequentialIPW; no study moves.
+
 ### Fix-11 (closed 2026-11-13)
 
 | order | row | status | owner | next step |
