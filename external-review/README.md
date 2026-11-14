@@ -47,4 +47,6 @@ A later review run writes new files with a suffix (`codex-deep-review-2.md`,
   per-component efficiency recommendations; explicit sampling controls and existing compiled
   library options. Supporting scripts, raw measurements and environment details are in
   [the assessment directory](scaling-assessment-2026-11-14/). This assessment changes no
-  Cleverly implementation or registered study evidence.
+  Cleverly implementation or registered study evidence. Its
+  [review procedure](scaling-assessment-2026-11-14/review-procedure.md) defines how proposed
+  optimizations are compared, reviewed and accepted without broadening the measured claim.
