@@ -148,3 +148,22 @@ repeated projection summary with a test, or record the deviation in the plan and
 ### Nits
 1. User guide "Each group needs every basis column to vary inside it": the intercept does not vary.
    Say "needs the basis columns to be not redundant inside it".
+
+## Resolution (implementer, 2026-11-14)
+
+Branch `claude/project-thread-p7j75p`. Every finding fixed; none rejected. Each fix has a test that
+fails before it (BT6 by deleting the rank call at `tmle.py:4486`, file restored by hash).
+
+| finding | resolution |
+| --- | --- |
+| B1 BT6 passes with the rank check deleted | fixed, c0fad5a: BT6 spies `check_stratified_projection_rank` per replicate |
+| B2 RP7 passes on a `KeyError` | fixed, c0fad5a: `covariance()`, `effect_curve()`'s SE and band, and `heterogeneity_test()` refuse when a draw carries a withheld status; two RP7 tests (a stack-failure draw, a constant-arm-cell draw) |
+| B3 "every stratum fits its own nuisances" | fixed, c0fad5a: the sentence states the pooled fit with the stratum column |
+| M1 bootstrap paragraph drops its condition | fixed, c0fad5a: parametric-nuisance condition stated; Tang & Westling citation removed; the argument is the package's own (X55) |
+| M2 `se_without_displacement` not in the summary | fixed, c0fad5a: column "std. error without split spread" in the estimates table; test rp10 |
+| minor 1 `SCORE_STRATA_REFUSAL` untested | fixed, c0fad5a: `test_assess_score_with_strata` (X98, no learner call) |
+| minor 2 MT7 omits three refusals | fixed, c0fad5a: declared mechanism, `randomized=True` (through `DRTMLEMethod`), intermediate |
+| minor 3 bootstrap reason text | fixed, c0fad5a |
+| minor 4 band wording | fixed, c0fad5a |
+| minor 5 EP strata alternative | fixed, c0fad5a: the row now gives the refusal's alternative |
+| nit 1 "every basis column to vary" | fixed, c0fad5a |

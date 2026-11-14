@@ -1,4 +1,4 @@
-# P1 plan: EP learner compositions (rev 2.1)
+# P1 plan: EP learner compositions (rev 2.2)
 
 Row P1 of cleverly-tmle `docs/roadmap.md` ("P1. EP learner", lines 1823-1854 at `709e2207`).
 Parts (a) to (c) shipped under the archived plan (`git -C <plans> show 329f5d8:P1-plan.md`, rev
@@ -18,6 +18,38 @@ PR 1 holds the five natural-extension compositions; the composite route stays in
 the cross-fitted route keeps the X53 (c) refusal; the bootstrap is labelled by the shipped
 support-row rule; the exceptional-law under-coverage of the EP rule is missing theory unless a
 read source licenses an interval.
+
+## Rev 2.2 (post design review)
+
+Design review of PR 1 (`rows/P1/design-review.md`: 4 blockers, 7 should-fix, 4 nits). The code on
+branch `claude/project-thread-p7j75p` is now the declaration; where this plan's later sections
+disagree with the list below, the list and the code win. Each change, with what it supersedes:
+
+| change | study | supersedes |
+| --- | --- | --- |
+| `rep3_sl_2k` dropped (S1: at GLM nuisances the split displacement adds 0 to 0.62% to the SE over 8 fits, so the cell measured nothing it was added for); 11 arms, 42 gated rows | projection-compositions | the `rep3_sl_2k` group and its ensemble learner; 12 arms, 45 rows |
+| control cells renamed to the shared verdict's kinds: `<group>_<term>__shrunken_se_control` (was `boot_shrunk`), `__independent_splits_control` (was `se_over_root_r`) (B1) | projection-compositions | the old control suffixes |
+| streams: `property_sample`/`fold_partition` (run), `pilot_sample`/`pilot_fold_partition` (pilot), `smoke_sample`/`smoke_fold_partition` and `smoke_primary` (smoke); fold seeds `stream_seed(STUDY, <fold label>, group, r)`, distinct per group, replacing `random_state=replicate` (S2) | both | the shared fold seeds; the pilot on the first declared replicates |
+| pilot drivers `tests/studies/projection_compositions_pilot.py` (3,200 draws per gated group, error correlations within a group) and `tests/studies/learned_rule_ep_declared_pilot.py` (1,400 per gated cell, independent cells, R per arm) (S2) | both | "pilots on their own streams" with no entry point |
+| `se_ratio_without_displacement_ci_lower`/`_upper` published on positive rows; the `rep3_*` above-band reading reads that interval inside 0.93 to 1.07 (S5) | projection-compositions | the reading without an interval |
+| EP cells renamed `nonexc__S`, `misspec__S`, `optimal__S`, `nonexc__L`, `misspec__L`, `optimal__L`; controls `nonexc_S__shrunken_se_control` and `nonexc_L__validation_rule_control` (B2) | learned-rule-ep-declared | `S_shrunk`, `L_fold_leak` and the old cell names |
+| `optimal__L` diagnostic: 2,400 replicates, publishes coverage, SE ratio with its interval and `regret_mean`, no verdict; gated arms `__S` 3 and `__L` 2 (S4) | learned-rule-ep-declared | `optimal__L` gated on the value of `d0`; `__L` 3 |
+| `L` budget R = 7,200; `S` stays 4,800; the pilot rule may raise either (S3) | learned-rule-ep-declared | `L` at 4,800 |
+| primaries 2,000 replicates per cell: each passes its 0.90 floor at coverage 0.930 with probability at least 0.98, all four at least 0.90 (S6) | learned-rule-ep-declared | 1,000 primary replicates |
+| every `S` row carries a paired fit with the rule fixed at the `S` limit rule, same folds (`limit_estimate`, `limit_std_error`, `limit_truth`; reading `limit_se_ratio`) (B3) | learned-rule-ep-declared | the reading with no paired fit |
+| harness: the truth integrates the fit's own fold rules, recorded as the fit learns them; every 25th replicate and every pilot replicate refits each fold's rule and compares row and grid exactly (`harness_verified`); `oracle_se_ratio` and `regret` published (B4) | learned-rule-ep-declared | the refit of every fold's rule on every replicate |
+| `ep.final_stage` passes no `sample_weight` to a declared final learner when all weights are 1: equal fits (estimate, SE, fold rules, fold values) at n = 4,000 and 16,000, about half the time (B4); recorded result-neutral in `tests/canonical/provenance-revisions.md` | both, and shipped `ep-cate`, `learned-rule-ep` | none (code) |
+| red-cell readings, the 1.5x smoke cost gate, `SMOKE_TIMINGS` and `RUN_FILES` in code: `tests/canonical/<study>/regenerate.py`, the study modules (S7) | both | the plan-only readings and file list |
+| `StudyRecord.modules` adds `inference/influence.py`, `results.py`, `multiplier.py` (N4) | projection-compositions | the shorter list |
+
+New budgets, single-thread CPU-hours from measured seconds on this container (smokes on the
+smoke streams; N1): `projection-compositions` 58 for the run at R = 6,000 plus 25 for the pilot;
+`learned-rule-ep-declared` 206 for the run (S 4,800, L 7,200, `optimal__L` 2,400, control 500,
+primaries 2,000) plus 49 for the pilot. Measured seconds per replicate: projection insample 8.9,
+insample_crr 12.3, boot_stacked 35.8, mtreat 0.42 to 0.86, strata 0.65 and 0.73, rep3 0.70 to
+1.90; EP `S` 2.8 with its paired fit, `optimal__S` 2.3, `L` 38.5, `optimal__L` 34.0, control
+0.85, primaries 0.7 (`S`) and 12.5 (`L`). Both pilots precede the declaration commit, which
+writes any larger computed R.
 
 ## Rev 2.1
 

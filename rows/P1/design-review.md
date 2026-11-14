@@ -284,3 +284,28 @@ The EP calibration family and the arms' R need the pilots. I timed 1 to 3 fits p
 a distribution. The 16-core machine's per-core speed relative to this container is unknown, so
 the wall times assume equal speed. I did not recompute the EP `S` limit thresholds or regret
 (the design test does, and the accepted plan reviews read them).
+
+## Resolution (implementer, 2026-11-14)
+
+Branch `claude/project-thread-p7j75p`. Commits: 2dd2249 (EP final learner without unit weights),
+05698fa (projection-compositions), 01efafc (learned-rule-ep-declared). Declaration changes are
+listed in plan rev 2.2. Smokes ran on the `smoke` streams only, one injected recordable failure
+each, and their timings are committed.
+
+| finding | resolution |
+| --- | --- |
+| B1 projection summary raises; no driver path | fixed, 05698fa: control cells carry the shared kinds (`__shrunken_se_control`, `__independent_splits_control`); `boot_stacked` diagnostic; `tests/canonical/projection_compositions/regenerate.py` (declared run, property smoke through `_property_artifacts`, red-cell readings); shared `tests/canonical/property_smoke.py`; `calibration_verdicts` passes a diagnostic row with no verdict (witness fails with the skip removed) |
+| B2 EP study has no summary, accounting or entry point | fixed, 01efafc: `learned_rule_ep_declared_properties.py` (summary, `PROPERTY_RULES`, witness) and `tests/canonical/learned_rule_ep_declared/regenerate.py` with readings; smoke ran end to end |
+| B3 `S` cells lack the paired limit-rule fit | fixed, 01efafc: `paired_fit` on the same folds; `limit_*` columns and `limit_se_ratio` |
+| B4 `L` cost 3.5x | fixed, 01efafc + 2dd2249: the harness integrates the fit's recorded fold rules and refits every 25th and every pilot replicate exactly (perturbed-rule witness raises `HarnessMismatch`); unit weights dropped from the final learner (equal fits, about half the time). Learner, laws, n and gates unchanged. Measured `L` 38.5 s, `optimal__L` 34.0 s |
+| S1 `rep3_sl_2k` sees no displacement | fixed, 05698fa: cell dropped (0 to 0.62% over 8 fits measures nothing); 11 arms, 42 rows |
+| S2 no pilot driver; shared streams | fixed, 05698fa + 01efafc: `*_pilot.py` drivers on `pilot_sample`/`pilot_fold_partition`; smoke streams; fold seeds per group |
+| S3 `L` budget low | fixed, 01efafc: R = 7,200 |
+| S4 `optimal__L` gates an unclaimed limit | fixed, 01efafc: diagnostic, 2,400 replicates, `regret_mean` published |
+| S5 `se_without_displacement` reading has no interval | fixed, 05698fa: `se_ratio_without_displacement_ci_lower`/`_upper` |
+| S6 EP primaries 68% red | fixed, 01efafc: 2,000 per cell; each at least 0.98, all four at least 0.90 at coverage 0.930 |
+| S7 cost gate and file list not in code | fixed, 05698fa + 01efafc: `COST_GATE`, `SMOKE_TIMINGS`, `RUN_FILES`, `CONDITIONAL_RUN_FILES`, design tests |
+| N1 seconds and CPU-h are estimates | fixed, 05698fa + 01efafc: measured; projection 58 + 25 pilot CPU-h (295 included `rep3_sl_2k`), EP 206 + 49 pilot |
+| N2 `no_treatment_observation` on `W1` | rejected: the control exists to show the study sees the `pi_A` factor, and its intercept row already fails at −2.54 SD with power > 0.9999; a `W1` row adds no detection and only a declaration change |
+| N3 pipeline controls | no change: the pages claim no more than a reading-defect control |
+| N4 modules omit median-rule and band code | fixed, 05698fa |
