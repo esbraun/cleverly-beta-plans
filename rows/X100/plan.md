@@ -2,7 +2,7 @@
 
 Rev 2, 2026-11-14 (rev 1.1 plus the amendments in section 9, which supersede earlier sections where they differ), against cleverly-tmle main `709e2207` (plus X6 PR C branch
 `claude/project-thread-jceyf4` for part A). Owner: cloud thread "Review plots for new estimators".
-Builds on Fix-13 (`rows/Fix-13/plan.md`, PR cleverly-tmle #649), whose refusals name X100 and whose result-matrix test
+Builds on Fix-13 (closed; archived per `archive/INDEX.md`, PRs cleverly-tmle #649 and #650), whose refusals name X100 and whose result-matrix test
 (`tests/unit/test_plotting_result_matrix.py`) pins each cell; each X100 part flips its cells from
 "refuses X100" to "draws".
 
@@ -235,3 +235,12 @@ part A, B2, B6, C3.
 
 **Open questions answered.** (1) Balance over time: X103, after a source read. (2) Convergence
 plot: not built unless Eric asks. (3) No node cap.
+
+## 10. Implementation notes (PR 1 implementation review)
+
+- C2 and C5 default to the first regimen and name it in the notes; `node_weights` raises when a fit
+  holds several regimens, so this differs from "node_weights defaults" for the regimen only. B4 draws
+  every regimen up to three and asks for `regimen=` beyond that, because its population and
+  probabilities change with the regimen.
+- C2 and C5 filter by cause on a competing-risks hazard fit and name the cause in titles.
+- The `plots.ipynb` B4 figure (with its printed companion and restamp) moves to PR 2.
