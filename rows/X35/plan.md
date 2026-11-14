@@ -1,7 +1,22 @@
 # X35 plan: efficient known-score ATT and ATC
 
-Rev 2, 2026-11-14. Code cited at cleverly-tmle `709e2207` (main after #645). Row thread: cloud
+Rev 2.1, 2026-11-14. Code cited at cleverly-tmle `709e2207` (main after #645). Row thread: cloud
 "Add efficient ATT with known propensity". Roadmap: `docs/roadmap.md:741` (X35).
+
+## Rev 2.1
+
+Resolves `plan-review-2.md` (0 blocker, 2 major, 6 minor); all adopted. Theory and laws unchanged.
+
+| finding | change |
+| --- | --- |
+| R2-1 (major) generated-outcome refutations | carry: `held_weights` (`validation/_point_generated.py`) weights every held row by the declared $g_0(c\mid W)$ on a known-score fit, so the dummy and simulated outcomes' ATT/ATC truth is the functional the fit estimates; test `test_generated_outcome_truths_weight_by_the_declared_score`. Row added to 2.5 |
+| R2-2 (major) calibration controls | the four calibration cells take the shared `calibration_controls` / `DERIVED_CELLS` (deliberately invalid inference that must fail), as the registry's other calibration families do; the paired gate adds a zero-gain control cell: Law S with a constant effect ($\tau\equiv1$), where the exact SD ratio is 1, so the one-sided gate must not pass (99% upper bound >= 1) |
+| R2-3 placebo | carries (the code keeps a constant declared mechanism, `refute.py:4617-4650`); 2.5 row corrected; the stale docs Readers row (`point-treatment-tmle.md:1295`) is corrected in section 6 |
+| R2-4 six calibration cells | the arm-mean efficiency cells are also `interval_calibration` cells: six cells, family-wise pass 0.954 at R = 2,800; the declaration recomputes it, and a pilot of 400 draws per cell checks the SE ratios are in band before the run |
+| R2-5 IMPLEMENTATION_GAP | no reader refusal uses it: all use `INFERENCE_GAP` (no roadmap item needed) |
+| R2-6 CTMLE, DRTMLE | refuse a non-default `conditional_form` at construction (`known_score_engine_refusal`, `API_REDIRECTION`) |
+| R2-7 red-cell reading | adds the guide's finite-sample-red route; designed chance of a red cell 0.031 recorded in the declaration |
+| R2-8 stale refusal 4 references | removed from 3.2 and 6 |
 
 ## Rev 2
 
@@ -229,7 +244,8 @@ fires only when the reader would report an ATT/ATC row; other rows of the same r
 | simulated confounding | carry | each cell declares $g_s$ (shipped), so the option is valid; test: runs |
 | E-value | carry | reads the reported estimate and interval |
 | score check (`validation/score.py:935-1000`) | carry | the score columns are unchanged |
-| placebo refutation | refit with `"arm_mean"`, and the report says so | the permuted treatment's mechanism is estimated (shipped), so the option would hit refusal 1; the placebo null is centred under either form; test: runs and the note is present |
+| placebo refutation | carry | the placebo law keeps a declared constant mechanism (`refute.py:4617-4650`); test: runs |
+| `dummy_outcome`, `simulated_outcome` | carry, truth weighted by the declared score | `held_weights` (R2-1) |
 | `variable_importance` | refit with `"arm_mean"`, report says so | each candidate is a treatment with no declaration (shipped) |
 | MNAR tilt, plug-in and targeted (`sensitivity/missingness.py:983-991`, `_tilt_targeting.py:579`, `missingness.py:597`) | refuse ATT/ATC rows | arm-indicator arithmetic; test: refusal before any refit |
 | omitted-variable bound (`sensitivity/omitted_variable.py:1623-1652`, `2018-2024`) | refuse ATT/ATC rows | see above; test |
@@ -254,7 +270,7 @@ with `copy.copy(self)` carry it.
 ### 3.2 Refusals
 
 In the known-mechanism preflight (`tmle.py:2276-2283`, `_refuse_known_*` neighbourhood) and the
-estimand resolution: refusals 1, 2 and 4 of section 1, with refusal constants beside
+estimand resolution: refusals 1 and 2 of section 1, with refusal constants beside
 `KNOWN_CTMLE_REFUSAL`. `AdaptiveIPTW.__init__` (`src/cleverly/estimators/iptw.py:1009`) refuses a
 non-default value (or its signature omits the keyword; implementation picks whichever matches how
 it treats `outcome_by_arm`).
@@ -393,7 +409,8 @@ control that passes is a dead control and the study is re-designed, not re-run.
   mechanism section (1250-1265) states the shipped option, its curve, the variance gain and the
   wrong-$\bar Q$ caveat; the table row "ATT and ATC" (1212); the estimator options table (606-623)
   gains `conditional_form=` ("yes, a different plug-in in the known-mechanism model"); the
-  conditional-population section (73-81) links it; the refusals table gains refusals 1, 2, 4.
+  conditional-population section (73-81) links it; the refusals table gains refusals 1 and 2;
+  the Readers table gets the known-score column of 2.5 and its stale placebo row is corrected.
 - `docs/technical-reference/method-evidence/known-score-att.md` (new study page) and the
   implementation validation grid / `docs/technical-reference/index.md` and `evidence.md` rows.
 - `docs/references.md`: Chen, Hong and Tarozzi (2008), Imbens (2004) and Frolich (2002) added
