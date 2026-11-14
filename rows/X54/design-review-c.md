@@ -210,3 +210,58 @@ that say "declared known".
 The budget is declared at 20 CPU-h against a measured 1.5 (keep 20 as the ceiling, but state
 both). `PROPERTY_REPLICATES`' comment and the plan quote 0.850 at 4,000, where the computed value
 is 0.847. Fix: update the text.
+
+## Confirmation (redeclaration `e060c347`, on the main merge `567b5960`; plan rev 3.4 `d8de795`)
+
+Verdict: fix then run. One declarative item remains (c-M1). It touches no estimator, law, R or
+gate, and the implementer can close it without another review if it is done as written.
+
+Each finding is fixed in code and tests:
+
+| finding | checked |
+| --- | --- |
+| B1 | `DEFLATION = 0.80**2`. `derive_deflated` rebuilds both deflated arms from the committed positive columns. `test_the_deflated_controls_fail_the_rule_in_every_cell` asserts power at least 0.999 in all 12 cells of both configurations. The mutation at 0.85² reads a power between 0.4 and 0.7. `family_with_controls` multiplies every deflated and IID control into the plug-in family (1.000 estimated, 0.997 known) and asserts at least 0.95 |
+| B2 | Roadmap row and paragraph `X54-training-floor`. `RED_OWNER` and `PREDICTED_RED_OWNERS` are in the study module. The design test asserts the id is in `owner_ids()` and that every predicted red sits below its predicted floor. A predicted red's variance-ratio lower end passes with probability 0.998 to 1.000 (known `cluster_covariate__v2_j4` is the lowest at 0.9977), so the owned route is the expected one |
+| M1 | Kinds `constant_fold` and `cv_evaluation+constant_fold`, with the twelve rows as `must_run`. The sweep and the plot matrix pass on both (36 passed) |
+| M2 | Plan 5.3, 5.8, 5.9 and rev 3.4 are updated. `declared_route` returns `unlicensed`, `calibrated`, `training floor` or `defect suspect`, with a test per branch and cross-configuration mutations. Plan 5.8's strict reading is restored: a control that fails its job in any cell withholds the configuration |
+| M3 | `origin/main` is merged (merge-base equals `origin/main` at `619ce112`), and the pilot readings still reproduce in the design test |
+| m1 | `test_a_learned_rule_fit_keeps_the_refusal`. Removing `self.learned_rule is None` now fails it (checked on a mutated copy) |
+| m2 to m5 | The reader page is rewritten and the prose test passes. Predictive figures 0.718 and 0.646 are asserted. The known configuration uses `treatment_probabilities=`, with an oracle witness that also asserts `treatment_mechanism` is `known` against `estimated`. The figures are updated |
+
+Nothing new is broken. `test_few_cluster_fold_variance_design`, `test_fold_policy_rules`,
+`test_red_cell_ledger`, `test_documentation_prose`, `test_study_provenance`, `test_sweep_coverage`
+and the plot matrix give 668 passed. The new sweep and plot cells give 36 passed.
+
+### c-M1 (major). Declare the reading of a chance red at or above the predicted floor
+
+The predictive family figures are 0.718 (estimated) and 0.646 (known). So there is roughly a
+one-in-three chance (known) that a cell above the predicted floor reads red by chance. The weakest
+are known `equal10__v5_j20` (0.87) and `cluster_covariate__v5_j10` (0.91). R is already at the
+ceiling, and the plan gates on the plug-in figure by design (section 5), so neither R nor the gate
+should change. But two of the routes such a red takes are not declared correctly.
+
+1. **A chance red at 6, 8 or 16 training clusters.** It raises the floor (correct and
+   conservative under plan 5). Its cell is then held by `X54-training-floor`. But the owner's
+   reading says the cause is nuisances "fitted on 2 to 6 training clusters". At 8 or 16 that
+   publishes a mechanism the run did not show.
+2. **A chance red at 24.** It leaves no qualifying count, so `declared_route` says
+   `defect suspect`. Diagnosis comes first, which is right. Nothing says what ships if the
+   diagnosis finds no defect, and the red-cell rule forbids a rerun. The reading would then be
+   decided after the verdict.
+
+Fix, before the run, in code and in the roadmap row:
+
+- Give the owner a second reading for a red cell at or above its configuration's
+  `PREDICTED_FLOOR`, with a passing variance-ratio lower end. Call it `finite-sample (plug-in
+  sizing)`. Its row text cites the predictive figure and does not name the training-complement
+  mechanism. `declared_route` returns that reading per owned cell (for example `owners[name] =
+  (RED_OWNER, reading)`).
+- Name a non-monotone pattern (a red count above a passing count of the same configuration) as
+  that reading's signature, since the training-complement mechanism is monotone in the count.
+- Declare the no-defect outcome of a red at 24. The configuration ships no
+  `MINIMUM_FOLD_TRAINING_CLUSTERS` entry. Its estimates keep the existing cluster floor, from
+  S-a and `CLUSTER_INTERVAL_FLOORS`. The evidence page and F28 record "no certified training
+  count for {c}" with the cell's readings. The red cell is held by the same owner under the
+  finite-sample reading. Add it as a fifth `declared_route` outcome (for example
+  `no floor (finite-sample)`), reached only through a recorded diagnosis flag. Write a test and
+  a mutation for it, as for the other branches.
