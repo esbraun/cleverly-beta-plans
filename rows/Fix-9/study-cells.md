@@ -134,3 +134,31 @@ Notes:
 - The calibration pilots repeat the property fits; their per-fit seconds equal the property smoke's.
 - A pilot draw's seconds are summed over its distinct fits (shipped and pre-fix readings, steps on and off).
 - `git status` must show no `pilot-checkpoints/` from a `--draws` smoke: a smoke writes to `--output` outside the committed directory.
+
+## Declared-run cloud parts (rev 3.5, cleverly-tmle `e3c42ffa`)
+
+These run **only after the design re-review and the pilot reading** (sets A and B folded, the
+design test skipping nothing, the declaration commit made). Each is one runner, launched from
+the declaration commit as
+`python -m tests.studies.mtp_density_tails_properties --jobs 4 --parts DIR --part P<k>`
+(`RUNNER_PARTS` in the properties module). CPU-h at the smoke's per-fit times:
+
+| part | streams and replicates | CPU-h | hours on 4 cores |
+| --- | --- | --- | --- |
+| P1 | `classifier_G` 0:3200 | 47.2 | 11.8 |
+| P2 | `classifier_T` 0:3200 | 54.1 | 13.5 |
+| P3 | `classifier_S` 0:3200 (reported) | 44.4 | 11.1 |
+| P4 | `classifier_dr_G`, `classifier_dr_T`, `classifier_dr_G_both_wrong` (400 each), `control_density_G`, `control_classifier_G` (1,000 each) | 36.5 | 9.1 |
+| P5 | `longitudinal_LTMLE` 0:1600 | 53.9 | 13.5 |
+| P6 | `longitudinal_LTMLE` 1600:3200 | 53.9 | 13.5 |
+| P7 | `control_LTMLE` 0:1000 | 33.7 | 8.4 |
+| P8 | `longitudinal_SDR` 0:800 | 54.3 | 13.6 |
+| P9 | `longitudinal_SDR` 800:1600 | 54.3 | 13.6 |
+| P10 | `longitudinal_SDR` 1600:2400 | 54.3 | 13.6 |
+| P11 | `longitudinal_SDR` 2400:3200 | 54.3 | 13.6 |
+| assembly | `regenerate.py --output DIR --jobs 16` with every part's `DIR` copied into its scratch `checkpoints/`: density, DR, `ic_gap`, `cluster_warning` | 2.8 | local queue |
+
+Total 543.8 CPU-h. The three control streams are declared-run draws: they run only in P4 and P7,
+after the declaration, never as a pilot (pilots read no declared sample). The design test
+rebudgets every part from the pilot's seconds first; a part over 55 CPU-h splits further by
+replicate range.
