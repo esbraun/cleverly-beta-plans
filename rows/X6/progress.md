@@ -88,3 +88,8 @@ One dated entry per step, newest last.
 - V3 extension to 2,000 (f30799f2): 5 kept refusals (3 combined-jump DataError, 2 no treated cause-2 event by 0.46), predicted bound exceedance 0.00014.
 - pilot-diagnosis.md (95566eb8, fixed in 2221f6b3): six first-quartile departures, none a defect; at 6,000 the five under-width rows will read red with intervals excluding 1, routed now: not gates, share floor stays 0.40, (a2). Design re-review 3: approve with fixes, all applied; plan 5.2 amended (both continuous-time studies regenerate on either path).
 - Next: declared run at 2221f6b3 (about 40 CPU-h, 60 with margin, cloud).
+
+## 2026-11-14 19:55Z: owed to X106 C1 (memory guard)
+
+- After the declared run lands and before PR A merges: replace engine.py's sparse `floored = (indices, ratios)` with one dense float64 (2,n,M) array of min(1, product/floor) (16·n·M bytes, data-independent, bit-identical), and tell the C1 thread (cmsg_01SGEzGjUnRawkmyRzYxJfL9SaomNj6Tu4eeat8yb9BDjG). Result-neutral refactor: declare it in provenance-revisions.md if a manifest hashes engine.py.
+- Regenerations under S: if C1 has merged, cap jobs (C1 predicts ~3.3 GB per fit for the 4k cells: 3 jobs cloud, 9 local) or use tests.parallel.memory_capped_workers.
