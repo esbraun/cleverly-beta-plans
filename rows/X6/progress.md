@@ -42,3 +42,4 @@ One dated entry per step, newest last.
   1,637 draws: S 0.927 against IC 0.898, a reduction, not a repair. Floors from the default's rows,
   per rule. N4: PR A stores the PV covariance and applies S to contrast/ratio/rmtl/rmst. V6 sharded by
   memory; about 175 CPU-h with margin.
+- 2026-11-14: PR C implemented and reviewed (impl-review-c.md: fixed, re-reviewed); study continuous-survival-functionals declared at cleverly-tmle bd03c0eb after design review (design-review-c.md: D1 pilot sizing, D2, D5 fixed). Pilot brief pilot-runner-brief-c.md. Plan rev 4 (N5) in progress.
