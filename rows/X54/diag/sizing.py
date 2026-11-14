@@ -99,3 +99,142 @@ def control_power(paired=0.76, sd_unit=0.20, R=4000, ceiling=0.80):
 if __name__ == "__main__":
     family_floor_table()
     print("paired-ratio clause pass at 0.76 / 0.78, R=4000:", round(control_power(0.76), 3), round(control_power(0.78), 3))
+
+
+# ---------------------------------------------------------------------------------------------
+# Rev 2 additions (plan review 1: M3, M5, B3, m10, B1/m4).  Run: python sizing.py rev2
+# ---------------------------------------------------------------------------------------------
+
+
+def g1_pass(all_draw, R, floor=0.90):
+    """P(99% CP lower end of covered/R >= floor) at an all-draw (shown and covered) rate."""
+    k = np.arange(R + 1)
+    return float(stats.binom.pmf(k, R, all_draw)[cp_lower(k, R) >= floor].sum())
+
+
+def band_pass(cov, R, low=0.92, high=0.98):
+    """P(exact 99% coverage interval inside [low, high]) at true coverage cov over R shown fits."""
+    k = np.arange(R + 1)
+    ok = (cp_lower(k, R) >= low) & (cp_upper(k, R) <= high)
+    return float(stats.binom.pmf(k, R, cov)[ok].sum())
+
+
+def family_pass(cells):
+    """Probability that every cell passes, cells independent (disjoint draws per law and count)."""
+    return float(np.prod(cells))
+
+
+def variance_ratio_sim(k_df, kurt_se, R, kurt_psi=0.0, true_ratio=1.0, band=(0.93**2, 1.07**2),
+                       sims=1500, seed=1, one_sided=False):
+    """Returns (P(interval inside band) or P(lower end >= band[0]) if one_sided, P(upper end < band[0])).
+
+    psi has excess kurtosis kurt_psi (scaled Student t), se^2 has relative variance 2/k + kurt_se.
+    The log-ratio SE uses the sample kurtosis of psi, which rev 1 set to the normal value (m10).
+    The second probability is the must-fail power of a variance deflated to true_ratio.
+    """
+    rng = np.random.default_rng(seed)
+    k_eff = 1.0 / (1.0 / k_df + kurt_se / 2.0)
+    nu = None if kurt_psi <= 0 else 4.0 + 6.0 / kurt_psi
+    z = stats.norm.ppf(1 - TAIL)
+    inside = below = 0
+    for _ in range(sims):
+        if nu is None:
+            psi = rng.standard_normal(R)
+        else:
+            psi = rng.standard_t(nu, R) / np.sqrt(nu / (nu - 2.0))
+        s2 = true_ratio * rng.chisquare(k_eff, R) / k_eff
+        v = psi.var(ddof=1)
+        ratio = s2.mean() / v
+        ex = stats.kurtosis(psi)  # excess
+        se_log = np.sqrt(s2.var(ddof=1) / s2.mean() ** 2 / R + (2.0 + ex) / (R - 1))
+        lo, hi = ratio * np.exp(-z * se_log), ratio * np.exp(z * se_log)
+        inside += (lo >= band[0]) if one_sided else (band[0] <= lo and hi <= band[1])
+        below += hi < band[0]
+    return inside / sims, below / sims
+
+
+def paired_noninferiority(diff, discord, R, margin=-0.02):
+    """P(99% lower end of the paired coverage difference > margin); normal approximation.
+
+    diff = cov(default) - cov(glm); discord = share of draws covered by exactly one arm.
+    """
+    sd = np.sqrt(discord - diff**2)
+    se = sd / np.sqrt(R)
+    z = stats.norm.ppf(1 - TAIL)
+    return float(stats.norm.cdf((diff - margin - z * se) / se))
+
+
+def si_design(n, follow=(0.5, 0.5, 0.25), haz=(0.03, 0.03, 0.05, 0.07), treat_before=(1, 3, 4)):
+    """Rev 2 S-i feasibility (no W): exact flag probability of each node and node shares of the
+    Greenwood variance of the horizon-4 risk under one static regimen.
+
+    Followers at node t ~ Bin(n, p_t) with p_t = prod(follow before t) * S(t-1); a node is flagged
+    when none of its followers has the event: E[(1-h)^M] = (1 - p h)^n.
+    """
+    p_follow, surv, flags, var_terms = 1.0, 1.0, [], []
+    fi = iter(follow)
+    for t, h in enumerate(haz, start=1):
+        if t in treat_before:
+            p_follow *= next(fi)
+        p = p_follow * surv
+        flags.append((1 - p * h) ** n)
+        var_terms.append(h / ((1 - h) * n * p))
+        surv *= 1 - h
+    share = np.array(var_terms) / sum(var_terms)
+    return np.array(flags), share
+
+
+def rev2():
+    print("M5/M6: G1 pass by all-draw coverage (floor 0.90)")
+    for R in (4000, 4800, 6000):
+        print(f"  R={R}:", {c: round(g1_pass(c, R), 4) for c in (0.912, 0.915, 0.92, 0.925, 0.93, 0.935, 0.94)})
+    print("M5: family product of G1 over n cells, every cell at all-draw coverage c")
+    for c in (0.925, 0.93, 0.935, 0.94):
+        for R in (4000, 6000):
+            row = {n: round(family_pass([g1_pass(c, R)] * n), 3) for n in (8, 16, 22, 38)}
+            print(f"  c={c} R={R}:", row)
+    print("M3: part (c) at R=2000, band [0.92,0.98] and G1")
+    print("  band:", {c: round(band_pass(c, 2000), 3) for c in (0.94, 0.95, 0.96, 0.965, 0.97)})
+    print("  G1:  ", {c: round(g1_pass(c, 2000), 3) for c in (0.925, 0.93, 0.935, 0.94)})
+    print("B3: S-h variance ratio, one-sided lower end >= 0.8649, R=3000 (k = J-2)")
+    for k in (8, 18, 38):
+        for ku in (0.5, 2.0):
+            ok, _ = variance_ratio_sim(k, ku, 3000, kurt_psi=1.0, one_sided=True, sims=1000)
+            print(f"  k={k} kurt_se={ku} kurt_psi=1: {ok:.3f}")
+    print("  must-see: true variance ratio 0.90 (SE ratio 0.95, ~1-2 pt under-coverage) passes w.p.",
+          variance_ratio_sim(18, 0.5, 3000, kurt_psi=1.0, true_ratio=0.90, one_sided=True, sims=1000)[0])
+    print("  must-see: true variance ratio 0.80 passes w.p.",
+          variance_ratio_sim(18, 0.5, 3000, kurt_psi=1.0, true_ratio=0.80, one_sided=True, sims=1000)[0])
+    print("B3: paired non-inferiority vs glm_reference, margin -0.02, R=3000")
+    for d in (0.0, -0.005, -0.01, -0.03):
+        print(f"  diff={d}:", {q: round(paired_noninferiority(d, q, 3000), 3) for q in (0.03, 0.06, 0.10)})
+    print("m10: S-e variance-ratio band at k=2 with psi kurtosis; deflated control (ratio 0.7225) power")
+    for R in (4000, 6000, 8000):
+        for ku, kp in ((0.5, 0.0), (2.0, 0.0), (2.0, 1.0), (0.5, 1.0)):
+            ok, _ = variance_ratio_sim(2, ku, R, kurt_psi=kp, sims=1000)
+            _, fail = variance_ratio_sim(2, ku, R, kurt_psi=kp, true_ratio=0.7225, sims=1000, seed=2)
+            print(f"  R={R} k=2 kurt_se={ku} kurt_psi={kp}: pass {ok:.3f}  deflated-control fails {fail:.3f}")
+    for k in (5, 25):
+        ok, _ = variance_ratio_sim(k, 2.0, 4000, kurt_psi=1.0, sims=1000)
+        _, fail = variance_ratio_sim(k, 2.0, 4000, kurt_psi=1.0, true_ratio=0.7225, sims=1000, seed=2)
+        print(f"  R=4000 k={k} kurt_se=2 kurt_psi=1: pass {ok:.3f}  deflated-control fails {fail:.3f}")
+    print("B1/m4: S-i feasibility (follow 0.5, 0.5, 0.25 before nodes 1, 3, 4; hazards 0.03, 0.03, 0.05, 0.07)")
+    for n in (100, 200, 400, 800):
+        flags, share = si_design(n)
+        print(f"  n={n}: flag probability by node {np.round(flags, 3)}; node shares {np.round(share, 3)}")
+
+
+if __name__ == "__main__":
+    import sys
+    if "rev2" in sys.argv:
+        rev2()
+
+
+def rev2_sh_sizing():
+    """S-h: R needed for the variance-ratio lower end and the paired non-inferiority (B3)."""
+    print("B3 sizing: variance ratio one-sided (k=8, kurt_psi=1) and non-inferiority (diff 0)")
+    for R in (3000, 4000, 5000, 6000):
+        a = variance_ratio_sim(8, 2.0, R, kurt_psi=1.0, one_sided=True, sims=1000)[0]
+        b = variance_ratio_sim(8, 0.5, R, kurt_psi=1.0, one_sided=True, sims=1000)[0]
+        ni = {q: round(paired_noninferiority(0.0, q, R), 3) for q in (0.06, 0.10)}
+        print(f"  R={R}: var-ratio pass kurt_se=0.5 {b:.3f}, kurt_se=2 {a:.3f}; non-inferiority {ni}")
