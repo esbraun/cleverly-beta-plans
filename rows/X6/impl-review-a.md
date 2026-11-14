@@ -128,3 +128,76 @@ until the regeneration lands (finding 2), and minor items.
    the floor binds), so either keep `p1` and the censoring jumps and rebuild `product` after the
    walk, or store `floored` only on the binding cells (sparse indices). At minimum, record the cost
    in the comment.
+
+## Review 2 (stable conditional risk, pilot failure check, opt-in exemption)
+
+Scope: `9512940b..21b22f89` (faf52d5b, 7508b840, 8cf3de46, bc630ef4, 8abe30d4; the 0a1e753f merge
+only for its effect on tests). Ran the 368 tests of `test_continuous_survival*.py`,
+`test_point_only_scenarios.py`, `test_study_provenance.py` and the prose tests.
+
+**Algebra (item 1): correct.** `curves` gives $S(u_m)$ just after $u_m$ and $F_j$ increments
+$S(u_{s-1})d\Lambda_j(u_s)$, so $\sum_{m\ge k}\omega_m\{F_j(u_m)-F_j(u_k)\}=\sum_{s>k}W(u_s)S(u_{s-1})d\Lambda_j(u_s)$
+by the swap; `_after` is the strict reverse sum. I rederived the score independently: per $m$,
+$\sum_{k\le m}[e_k-(F_m-F_k)r_k]=\sum_{s\le m}[e_s-x_sR(u_s^-)]$, which is exactly
+`weighted[j] - before*dlam*ratio_before` cumulated (`_targeting.py:267-282`); mask and arm
+handling unchanged. `_direction` receives `current`, the jumps `evaluation` was computed at, on
+every walk step (`:502`); `_martingale_block` gets the targeted `dlam` with its evaluation. Point
+and restricted rows share the path (weights are just rows of $\omega$; combined walk weights may be
+negative, which the linear form handles). Every $1/S(u_k)$ is paired with $S(u_{s-1})\le S(u_k)$ in
+both places; `ratio` itself is at most $O(w/10^{-250})$, no overflow. The 1e-250 guard leaves ~58
+decades for $S\,d\Lambda\,W$ before subnormals; message accurate (`engine.py:658-665`).
+
+**Tests (item 2): genuine.** I restored the old `evaluate`, the old `_direction`, and separately
+replaced $S(u_{s-1})$ by $S(u_s)$ in `conditional_risk`: each fails
+`test_the_score_and_direction_hold_where_the_survival_is_tiny` (the index slip also fails the
+exact-rational test). Restoring the old `_martingale_block` moves the PV by 8e-17 on the steep
+problem, because $\rho=S(u^-)w$ suppresses the old error; no witness is possible or needed there.
+
+**Results (item 3): unchanged.** Refit V1 r3, r1509 and V4 r3, r1501: max differences 4e-16
+(estimate), 5e-17 (SE), 2e-15 (`variance_rel_sd`). Refused V1 r214, r276, V4 r585, V3 r44, r72,
+r250 now fit with finite SEs and errors at most 0.08. `WALK_SURVIVAL_FLOOR` now only stops the walk
+creating near-zero survival the initial fit lacked, and $\min(10^{-8},\min S_0)\ge10^{-250}$ keeps
+every accepted step inside the guard. Fine.
+
+**Pilot check and opt-in (item 4).** Jeffreys beta-binomial, `failures.allowed`,
+`GATED_CELLS` only, `at_law` on both counts: correct (V1 11/2,000 gives 0.025). I agree a
+diagnosis should not lift it: the bound fails the record whatever is written. The opt-in default is
+`True`; the two other records with reported scenarios keep gating and the new test pins that; no
+provenance effect (the study has not run).
+
+### Findings
+
+1. **major: the fast suite is red at head.** `test_continuous_survival_variance_design.py:330`
+   (`test_a_declared_run_waits_for_the_pilot`) fails: after the 0a1e753f extension the pilot
+   now owes four "stays below 0.90 on the extended pilot; commit its diagnosis" refusals (V1 one row,
+   V4 three). Commit `pilot-diagnosis.md`, or make the test accept the owed diagnoses, before handoff.
+2. **major: two registered studies are moved and not accounted for.** The committed
+   `tests/canonical/continuous_survival/failures.csv` (14, plus 25 property) and
+   `continuous_survival_functionals/failures.csv` (19, plus 6 property) are all the removed
+   "survival reaches zero" `DataError`, which the new code fits. The grid rows
+   (`validation-grid.md:130-131`, "14 fits failed", "20 fits failed") and those studies'
+   replicate sets now describe code that no longer exists. Name both in the PR's regeneration plan
+   (the X6 plan's 5.2 covers `continuous-time-survival` only) or regenerate.
+3. **minor: the refusal text is stale and points to the wrong remedy.**
+   `continuous_survival_variance_pilot.py:292-297` asserts the failures "come from DataError where the
+   initial hazard fit's survival reaches zero", a cause it does not check and that the fix removed,
+   and says the diagnosis "must diagnose it", which does not lift the check. Say "N fits raised
+   (classes ...); find and fix the cause and re-run the cell's pilot; a diagnosis does not lift this
+   check". The committed pilot rows also still carry the pre-fix `DataError`s; re-fit the 31 refused
+   draws so the gate and the roadmap's "fit since" claim (`roadmap.md:794`) read committed rows.
+4. **minor: the recorded-values pin is tighter than library rounding.**
+   `test_continuous_survival_functionals.py:297-311` holds psi to rel 1e-7 on a fit whose propensity
+   is sklearn `LogisticRegression` at default `tol=1e-4`; a solver change can move it past that. A
+   restored old formula or wrong sign moves these values by far more than 1e-4 only where survival is
+   tiny, which this fit never reaches, so the pin guards refactors, not the fix. Loosen to rel 1e-4
+   (SE 1e-3), or replace it by an inline comparison against the cancelling formula on a fit-scale
+   `Problem`.
+5. **minor: the method-evidence page still reads V3's 12/1,000 `DataError`s as current**
+   (`continuous-survival-variance.md:66-70`). Add that those draws now fit.
+
+Docs otherwise match code: the technical page's guard and floor text, the V3/size-floor wording,
+the heavy-weight wording; no refusal table under `docs/` lists the old message. Shared-test edits
+(`test_point_only_scenarios.py` helper and opt-in test, the `measured_n` assertion) are needed and
+do not loosen anything.
+
+**Verdict: approve with fixes** (1 and 2 before merge; 3 to 5 cheap).

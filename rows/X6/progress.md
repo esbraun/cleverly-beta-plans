@@ -75,3 +75,9 @@ One dated entry per step, newest last.
 - The clever covariate's quotient is a conditional risk in [0, sum of target weights] on the fitted product-limit model; the guard only protects a difference of cumulative sums that loses all digits. Not an estimator condition.
 - Fix chosen (option b): compute the quotient by a non-negative backward recursion, drop the floor refusal. Result-determining: the pilot reruns at the fixed code (V1 and V4 at 2,000 draws), and both merged studies regenerate under S in PR A anyway (they lose 14/7,600 and 19/14,800 fits to the same guard). Rejected: truncating hazards (ad hoc bias), earlier V1 targets (dodges a code defect), counterfactual-only floor (unguarded digits).
 - Check after the fix: V1 coverage of the treated-arm cause-2 rows, since the extrapolated counterfactual fits are badly wrong (805-type).
+
+## 2026-11-14 17:30Z: stable conditional risk merged into x6-part-a; pilot rerun brief
+
+- Extension (0a1e753f): V1 11/2,000 failures (predictive 0.025, passes), four confirmed departures at 6,000 (V1 treated cause 2 @0.52; V4 cause-1 difference, control cause 1, treated cause 2 @0.46), all first-quartile rows.
+- bc630ef4/8abe30d4: the clever covariate's quotient as Σ W S(u−) dΛ / S (no cancellation); SURVIVAL_FLOOR refusal removed, narrower DataError below 1e-250. Implementation review 2 approved with fixes (impl-review-a.md); minors fixed in 47a19d04. Review finding 2: both merged studies' recorded failures are this refusal, so both regenerate in PR A (plan 5.2 already regenerates continuous-time-survival; continuous-survival-functionals added).
+- Pilot rerun at 47a19d04 (brief a3): all cells from scratch, V1/V4 2,000, others 1,000. Then pilot-diagnosis.md for the departures, then the declaration.
