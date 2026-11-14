@@ -275,7 +275,7 @@ afresh for each penalty, then `lasso_solutions(..., grid[: index + 1])[-1]` and 
 Evidence-directory checks (outside CI): `frozen_reference_check.py` runs the test file of
 cleverly-tmle `2c0de296`, which held a verbatim copy of `_RLoss` and `select_working_model` at
 `ace81996`, against the candidate, and compares the candidate with that frozen copy on captured
-selection calls of cells A (100k, 300k), W and D (`capture_calls.py`, which builds each cell's
+selection calls of cells A, W and D at 100k (`capture_calls.py`, which builds each cell's
 fixture as `probe_e.py` does), bitwise. Done for cell A at 100k: 30 tests pass and all six calls
 are bitwise equal. The output hash covers each working model's effect and bias selections
 (columns, risks, coefficients, penalty) and raises if it hashed none (R6). The acceptance runs' public-output

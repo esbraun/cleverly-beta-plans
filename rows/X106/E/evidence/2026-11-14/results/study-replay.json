@@ -1,0 +1,5 @@
+{"run": "study_replay.py, baseline wt-base ace81996, candidate wt-cand b560dcbc, --jobs 4, threads 1, 2026-11-14 19:53-20:02Z",
+ "note": "the script's console log was lost when a plans-repo rebase replaced the log file mid-run; the per-arm pickles survived and were compared with the script's own comparison code",
+ "results": [
+  {"study": "adaptive_tmle_trial", "rows": 17, "columns": 32, "lost": [0, 0], "differing_columns": [], "excluded_timing_columns": ["fit_seconds", "truth_seconds", "cell_seconds"], "sentinels": {"baseline": false, "candidate": true}},
+  {"study": "adaptive_tmle_selective", "rows": 2, "columns": 32, "lost": [0, 0], "differing_columns": [], "excluded_timing_columns": ["fit_seconds", "truth_seconds", "cell_seconds"], "sentinels": {"baseline": false, "candidate": true}}]}

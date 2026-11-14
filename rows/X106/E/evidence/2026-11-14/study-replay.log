@@ -1,3 +1,0 @@
-adaptive_tmle_trial baseline 0 ['{"study": "adaptive_tmle_trial", "head": "ace8199645707126bdefa0cac817493bb903ad3c", "rows": 17, "failures": 0, "sentinel": false}'] 
-adaptive_tmle_trial candidate 0 ['{"study": "adaptive_tmle_trial", "head": "b560dcbc264679e30f8a89eff17071d44e2e28fc", "rows": 17, "failures": 0, "sentinel": true}'] 
-{"study": "adaptive_tmle_trial", "rows": 17, "columns": 32, "same_shape": true, "lost": [0, 0], "differing_columns": [], "excluded_timing_columns": ["fit_seconds", "truth_seconds", "cell_seconds"]}

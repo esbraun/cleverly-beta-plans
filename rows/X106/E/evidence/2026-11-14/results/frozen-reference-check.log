@@ -1,0 +1,22 @@
+..............................                                           [100%]
+30 passed in 8.24s
+candidate module: /home/user/wt-cand/src/cleverly/estimators/atmle.py
+/tmp/claude-0/-home-user/2d48e66f-95e4-5816-95e0-150dcb4ac7c7/scratchpad/e/calls-100000.pkl call 0 shape (66666, 31) bitwise True
+/tmp/claude-0/-home-user/2d48e66f-95e4-5816-95e0-150dcb4ac7c7/scratchpad/e/calls-100000.pkl call 1 shape (66666, 62) bitwise True
+/tmp/claude-0/-home-user/2d48e66f-95e4-5816-95e0-150dcb4ac7c7/scratchpad/e/calls-100000.pkl call 2 shape (66667, 31) bitwise True
+/tmp/claude-0/-home-user/2d48e66f-95e4-5816-95e0-150dcb4ac7c7/scratchpad/e/calls-100000.pkl call 3 shape (66667, 62) bitwise True
+/tmp/claude-0/-home-user/2d48e66f-95e4-5816-95e0-150dcb4ac7c7/scratchpad/e/calls-100000.pkl call 4 shape (66667, 31) bitwise True
+/tmp/claude-0/-home-user/2d48e66f-95e4-5816-95e0-150dcb4ac7c7/scratchpad/e/calls-100000.pkl call 5 shape (66667, 62) bitwise True
+/tmp/claude-0/-home-user/2d48e66f-95e4-5816-95e0-150dcb4ac7c7/scratchpad/e/calls-W-100000.pkl call 0 shape (66666, 77) bitwise True
+/tmp/claude-0/-home-user/2d48e66f-95e4-5816-95e0-150dcb4ac7c7/scratchpad/e/calls-W-100000.pkl call 1 shape (66666, 154) bitwise True
+/tmp/claude-0/-home-user/2d48e66f-95e4-5816-95e0-150dcb4ac7c7/scratchpad/e/calls-W-100000.pkl call 2 shape (66667, 77) bitwise True
+/tmp/claude-0/-home-user/2d48e66f-95e4-5816-95e0-150dcb4ac7c7/scratchpad/e/calls-W-100000.pkl call 3 shape (66667, 154) bitwise True
+/tmp/claude-0/-home-user/2d48e66f-95e4-5816-95e0-150dcb4ac7c7/scratchpad/e/calls-W-100000.pkl call 4 shape (66667, 77) bitwise True
+/tmp/claude-0/-home-user/2d48e66f-95e4-5816-95e0-150dcb4ac7c7/scratchpad/e/calls-W-100000.pkl call 5 shape (66667, 154) bitwise True
+/tmp/claude-0/-home-user/2d48e66f-95e4-5816-95e0-150dcb4ac7c7/scratchpad/e/calls-D-100000.pkl call 0 shape (66666, 41) bitwise True
+/tmp/claude-0/-home-user/2d48e66f-95e4-5816-95e0-150dcb4ac7c7/scratchpad/e/calls-D-100000.pkl call 1 shape (66666, 82) bitwise True
+/tmp/claude-0/-home-user/2d48e66f-95e4-5816-95e0-150dcb4ac7c7/scratchpad/e/calls-D-100000.pkl call 2 shape (66667, 41) bitwise True
+/tmp/claude-0/-home-user/2d48e66f-95e4-5816-95e0-150dcb4ac7c7/scratchpad/e/calls-D-100000.pkl call 3 shape (66667, 82) bitwise True
+/tmp/claude-0/-home-user/2d48e66f-95e4-5816-95e0-150dcb4ac7c7/scratchpad/e/calls-D-100000.pkl call 4 shape (66667, 41) bitwise True
+/tmp/claude-0/-home-user/2d48e66f-95e4-5816-95e0-150dcb4ac7c7/scratchpad/e/calls-D-100000.pkl call 5 shape (66667, 82) bitwise True
+FAILURES 0
