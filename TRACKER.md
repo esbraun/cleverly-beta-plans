@@ -27,6 +27,7 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | rank | row | what it covers | closes when | depends on |
 | ---: | --- | --- | --- | --- |
 | 1b | Fix-9 MTP density-ratio tail weighting | the binned density route of the MTP shift ratio. On a Gaussian dose law (A ~ N(c(W), 1.5²), shift A + 1) the upper quantile bins are wider than the shift, so the ratio reads about 1 where the truth is 5 to 8; the influence curve misses the exact EIF by 0.17 to 0.71 efficiency SDs at n = 2,000 and 0.11 to 0.29 at n = 20,000 (classifier route 0.02), and the two routes' estimates differ by 0.3 to 0.7 SE on the same draws. Shared by the iterated-mean MTP path | a corrected density ratio whose IC gap to the exact EIF falls at the root-n rate on unbounded and truncated dose laws, with its own registered study; X70's untruncated reported row turns gated or is re-read | none; coordinate with X70, which gates its density cells on a truncated dose law meanwhile |
+| 2 | Fix-13 plot crashes and misleading refusals | plots that raise AttributeError or refuse with a false reason on shipped result types (survival, adaptive, cross-fitted longitudinal). No wrong number is drawn | each plot draws the fit or refuses it with a true reason, with a test per result type | none |
 | 3 | Fix-3 Wald intervals in small strata and sparse arms | `strata-boundary-mean`, `X8-logit-small-stratum`, `X8-identity-small-stratum`, `X8-drtmle-small-stratum`, `composite-high-arm`, `F4-calibration-draws`. Each reads a shortfall in a stratum of about 400 rows or an arm with a small mechanism, shared with the R comparator where one ran | one small-sample interval correction, read first-hand (local research thread), with its own registered study over these cells | Fix-2 for the stratified band cells |
 | 7 | Fix-7 study-design faults | `F1-power-design` (power cell declared at n = 4,000; exact power 0.80 needs 7,460), the `RM18-ordinary-weighted` control law, the `RM18-boundary` `lmtp` SE convention, `X82-short-study-sanity` (200-replication sanity phases), `adaptive-iptw-composite-l3` | each is re-declared in the study's next regeneration. No standalone run | the next regeneration of each study |
 
@@ -90,6 +91,8 @@ references still resolve.
 | 62 | X35 Efficient known-score ATT and ATC: the g-weighted plug-in at a declared mechanism, as an option on the known-mechanism ATT and ATC | claimed; Hahn (1998) Theorem 2 reading requested from the local research thread | cloud thread "Add efficient ATT with known propensity" | plan |
 | 63 | X11 parts (j3), (k2), (f3): learned-rule TMLE value compositions (study estimand at an intermediate level; estimated observation weights; optimal-rule value with weights, strata, known regimes, in sample, intermediate). (b2) stays blocked | claimed (Eric 2026-11-14 04:14Z) | cloud thread "Add learned-rule TMLE value compositions" | plan |
 | 64 | X77 Censored data for continuous price policies | plan rev 2 (`rows/X77/plan.md`, review `plan-review.md`: amend then implement, all findings adopted); sources `rows/X77/sources.md` | cloud thread "Add censoring to price-policy fits" | exact-law witnesses, law P-C, tail size, pilots |
+| 65 | Fix-13 Plot crashes and misleading refusals: `influence`, `weights`, `repeats` and `balance` raise AttributeError on fits they should draw or refuse (`repeats` on a cross-fitted LTMLE with `repeats=2`); `learners` rejects every longitudinal, hazard and adaptive fit; `overlap` refuses with a false reason; the module plot table is malformed | claimed | cloud thread "Review plots for new estimators" | plan |
+| 66 | X100 Plots for survival, adaptive and longitudinal fits: `curve` for a continuous-time survival fit (after X6 PR C), `overlap` for a treatment given at baseline and per time point (X92's open request), `learners` for the survival CTMLE selection path and per-node learner choices | claimed | cloud thread "Review plots for new estimators" | plan; the `curve` part waits on X6 PR C |
 
 ## Study queue
 
@@ -102,7 +105,7 @@ A finished item leaves this table in the PR that registers its result.
 
 ## IDs
 
-Next free: **X100**, **F42**, **Fix-13**, queue **59**, row order **65**. Take the next one and bump
+Next free: **X101**, **F42**, **Fix-14**, queue **59**, row order **67**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -131,3 +134,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-14 04:3x: Eric removed the roadmap items that only extend non-TMLE estimators: X71, X72, X73, X74, F35, F36 (thread "Pick next roadmap rows to open"; cleverly-tmle roadmap PR). Their refusals redirect to LTMLE, SDR or IPSI.
 - 2026-11-14 05:2x: X99 reserved (Eric): history-dependent treatment effects by targeted estimation, the TMLE counterpart of what `StructuralNestedMean` reports; roadmap item in cleverly-tmle #647; source audit first.
 - 2026-11-14 06:xx: P1 plan rev 2.1 final after three reviews; F42 reserved (cloud p7j75p): "EP learner theory", the theory-blocked EP claims (EP curve interval, CV sieve size, greedy final learner) and the repeated-row reporting owner, moved there in P1 PR 4.
+- 2026-11-14 05:5x: Fix-13 (plot crashes and misleading refusals) and X100 (plots for survival, adaptive and longitudinal fits) opened and claimed by cloud thread "Review plots for new estimators" (oeq4qj) from Eric's 05:22Z ask to review plots against merged and in-flight rows; ranked list posted in the thread.
