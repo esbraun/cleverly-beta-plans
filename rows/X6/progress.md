@@ -93,3 +93,4 @@ One dated entry per step, newest last.
 
 - After the declared run lands and before PR A merges: replace engine.py's sparse `floored = (indices, ratios)` with one dense float64 (2,n,M) array of min(1, product/floor) (16·n·M bytes, data-independent, bit-identical), and tell the C1 thread (cmsg_01SGEzGjUnRawkmyRzYxJfL9SaomNj6Tu4eeat8yb9BDjG). Result-neutral refactor: declare it in provenance-revisions.md if a manifest hashes engine.py.
 - Regenerations under S: if C1 has merged, cap jobs (C1 predicts ~3.3 GB per fit for the 4k cells: 3 jobs cloud, 9 local) or use tests.parallel.memory_capped_workers.
+- C1's exact numbers (20:35Z, rows/X106/C1/acceptance.md in plans): continuous-time-survival 1k cells ~0.2 GB per fit; 4k cells (both_fs_4k, both_cf_4k, positivity_4k) ~2.9 GB, ~3.1 GB with S's dense ratio array. If C1 has merged: at most 3 jobs on the cloud class, 8 locally; check jobs × (peak + 0.3 GB) ≤ available memory.
