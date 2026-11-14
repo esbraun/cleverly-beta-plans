@@ -178,3 +178,12 @@ One dated entry per step, newest last.
     prose 22 findings, 0 undecided (ledger unchanged); `nox -s docs` succeeded.
   - Not run: full `test_method_evidence.py`, full capability row sweep, full property
     differential (CI job).
+- 2026-11-14: coordinator follow-up, cleverly-tmle `72f96f9e`: support-key qualifier
+  `tilted_mechanism` (point: `estimates_declared_tilt`; longitudinal: `tilts_node_declarations`);
+  `T55` and `G62` require it. Before registration ordinary weighted cross-fitted TMLE/LTMLE fits
+  read experimental (nearest T02.binary / G04); after registration they read T55/G62; with the
+  qualifier they read experimental again, and the study's fits keep T55/G62. Checks: support
+  rows/key, known-weight tests, design, provenance, sweep coverage, plot matrix, documentation
+  API, check summaries 1491 passed; summary contract -k qualifier/known/weight 98 passed;
+  method evidence -k slug 60 passed; capability sweep known_sample 22 passed; prose 0 undecided;
+  docs build passed.
