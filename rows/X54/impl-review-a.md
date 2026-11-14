@@ -431,3 +431,100 @@ Some context:
 **Follow-up.** Extend `refuse_untrainable_leave_two_out` with the package Super Learner rule of two
 rows in each class held by the pair complement. It should name the pair and
 `reduced_crossfit="pooled"`.
+
+---
+
+## Bootstrap check: does the QuasiBinomialGLM separation change move a registered study?
+
+**Conclusion: (a) No study can move.** No registered study refits the GLM inside a loop that drops
+raising fits and has ever had such a fit raise. Neither regeneration nor a provenance-revisions
+line is needed.
+
+I checked a scratch worktree of `origin/claude/project-thread-49byk0` at 46af5337, with `cleverly`
+imported from that worktree's `src`. A second worktree of `origin/main` at 80895cf8 served as the
+baseline.
+
+### Which loops drop a fit that raises
+
+- **The package refit bootstrap is the only one.** It is `_run_draws`, in
+  `src/cleverly/inference/bootstrap.py:855-890`, which catches `except Exception` and counts the
+  replicate in `n_failed`.
+- **Nothing else swallows a GLM fit.** The other `except Exception` blocks in `src/cleverly/` are in
+  `longitudinal/regimen.py:522,553`, `longitudinal/estimator.py:1491,5732`, `serialize`, and the
+  `ctmle`/`drtmle`/`iptw` learner-inspection helpers. Each of them either re-raises or wraps a
+  clone, a policy or a preflight. The Super Learner's candidate loop (`super_learner.py:516`) does
+  swallow, but no study puts `QuasiBinomialGLM` in a library: of the studies that import both
+  classes, `canonical_mtp_policy_variance.py:320,346` passes the GLM directly and uses the default
+  library.
+- **The study replication framework drops nothing silently.** It writes failure records with the
+  exception text. My first review scanned all 313 committed parquet files and every
+  `property-failures.csv` and found no IRLS or two-class text.
+- **The `failure_probe` in `longitudinal_sdr_properties.py:1416` and the `pilot.py` excepts are not
+  registered output.** The probe is a pilot, and the pilot excepts guard git, file system and
+  table refusals.
+
+### Which registered studies refit the GLM in that bootstrap
+
+I listed every study module that imports `fractional_glm` and also uses `n_bootstrap`.
+
+- **The bootstrapped scenarios (single-fold, no MSM, `B_GATE = 199`, BCa):**
+  - `long-horizon-ltmle`: binary_k3, binary_k4, binary_k5.
+  - `long-horizon-sdr`: 11 scenarios, from sdr_binary_k3 to sdr_policy_k5_taper.
+  - `long-horizon-categorical-ltmle`: 9 scenarios, from categorical_k3 to categorical_k5_mix.
+- **Excluded:**
+  - `full-refit-bootstrap` fits cell-mean learners, not the GLM.
+  - `known-mechanism` does not use the GLM.
+  - `canonical_known_node_mechanisms` uses the GLM but runs no bootstrap.
+
+### What the committed artifacts say
+
+- **They cannot answer the question directly.** `long_horizon_primary.rows` computes `n_failed`
+  (line 278), but the primary loop drops that column. `replicates.parquet` keeps 14 columns and no
+  `n_failed`.
+- **The `truth_boot` pilots that keep `n_failed` are not committed.**
+
+So I reproduced the replicates instead.
+
+### Reproduction at PR A's head
+
+**Method.**
+
+- I wrapped `QuasiBinomialGLM.fit` in-process. The bootstrap refits run in-process, so the wrapper
+  saw every one of them.
+- For every fit that took PR A's new branch ("steps: complete separation"), I refitted with the
+  `origin/main` learner. The baseline was `git show 709e2207:tests/studies/fractional_glm.py`. I
+  counted the refits that raised there.
+- I compared each reproduced replicate's rows with the committed cleverly rows (same scenario,
+  replicate and n).
+
+**Results.** Each run took 3 to 144 s.
+
+| scope | replicates | GLM fits | took the separation branch | raised on main | `n_failed` |
+| --- | --- | --- | --- | --- | --- |
+| ltmle binary_k3 (n = 4,000) | 0-39 | 2,400 each | 0 | 0 | 0 |
+| sdr sdr_binary_k3 (n = 4,000) | 0-39 | 1,000 each | 0 | 0 | 0 |
+| ltmle binary_k4 (n = 16,000) | 0-2 | 3,200 each | 0 | 0 | 0 |
+| categorical_k3 (n = 28,000) | 0-1 | 3,600 each | 0 | 0 | 0 |
+| every other bootstrapped scenario of the three studies (18 scenarios) | 0 | 400 to 6,000 each | 0 | 0 | 0 |
+
+That is about 1.0e5 bootstrap GLM fits and 6.9e3 bootstrap refits.
+
+Against the committed rows:
+
+- Estimates, standard errors, every contrast row and every BCa row match to at most 3.3e-16 in
+  every case. For example, `ltmle/binary_k5 r=0: max|diff| excl. Wald-mean CI=9.71e-17`.
+- The BCa limits and the bootstrap SD read the whole set of bootstrap replicates, so a dropped or
+  restored refit would show there. None did.
+
+### Observation unrelated to PR A
+
+The Wald **mean** rows' `ci_lower` and `ci_upper` differ from the committed rows by up to 0.0114
+(binary_k3 r=0: 3.49e-04 and 5.10e-04).
+
+- The cause is the scale. Current code builds a logit-scale interval for the bounded mean
+  (`expit(logit(p) ± 1.96·se/(p(1−p)))` reproduces the gap exactly), while the committed rows hold
+  the identity-scale interval.
+- The same numbers come out of `origin/main` 80895cf8. This is drift on main, not caused by PR A.
+- The fast tier recomputes verdicts from the committed artifacts, so nothing fails. The coordinator
+  may still want a main-side item to say whether this is a declared result-neutral change or a
+  pending regeneration.
