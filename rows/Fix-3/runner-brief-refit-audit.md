@@ -178,13 +178,13 @@ outputs and cache. Run batch A, then batch B. The refits stage skips a study who
 `refits.csv` exists, so a relaunch resumes.
 
 ```bash
-LARGE="option-outcome-by-arm longitudinal-repeated-crossfit refuter-calibration-point weighted-ltmle canonical-ltmle-competing longitudinal-incremental-dropout option-markov-order ctmle-derivative sequential-baselines weighted-ltmle-crossfit vector-mtp canonical-ltmle-survival"
+LARGE="missingness-tilt-inference option-outcome-by-arm longitudinal-repeated-crossfit refuter-calibration-point weighted-ltmle canonical-ltmle-competing longitudinal-incremental-dropout option-markov-order ctmle-derivative sequential-baselines weighted-ltmle-crossfit vector-mtp canonical-ltmle-survival"
 SMALL=$(python3 -c "import sys; l=set(sys.argv[1].split()); print(' '.join(s for s in open('/tmp/fix3-refit-targets.txt').read().split() if s not in l))" "$LARGE")
-# batch A: every study but the twelve largest (projected about 46 CPU-hours)
+# batch A: every study but the twelve largest and missingness-tilt-inference (step 4 redoes it) (projected about 46 CPU-hours)
 nohup .venv/bin/python -u -m tests.studies.evidence.asymmetric_refit refits $SMALL --jobs $JOBS --cache $CACHE > /tmp/fix3-refit-refits-A1.log 2>&1 &
 echo $! > /tmp/fix3-refit.pid
-# batch B, after A exits: the twelve largest (projected about 86 CPU-hours)
-nohup .venv/bin/python -u -m tests.studies.evidence.asymmetric_refit refits $LARGE --jobs $JOBS --cache $CACHE > /tmp/fix3-refit-refits-B1.log 2>&1 &
+# batch B, after A exits: the twelve largest (missingness-tilt-inference is skipped: see below) (projected about 86 CPU-hours)
+nohup .venv/bin/python -u -m tests.studies.evidence.asymmetric_refit refits ${LARGE#missingness-tilt-inference } --jobs $JOBS --cache $CACHE > /tmp/fix3-refit-refits-B1.log 2>&1 &
 echo $! > /tmp/fix3-refit.pid
 ```
 
@@ -260,24 +260,28 @@ git push origin --delete fix3-refit-audit # the run branch is no longer needed
 If `git push` fails server-side ("commit_refs"), push the same files with the GitHub
 `push_files` tool to `claude/fix3-pr3`. Do not open a PR. Never commit the cache or the logs.
 
-## Step 4 (added 2026-11-14): two studies main registered since the run started
+## Step 4 (revised 2026-11-14): three studies on a later commit
 
-Do this only after step 3's commit is pushed, and only when Fix-3 asks for it. Main registered
-`hazard-mtp` and `mtp-policy-variance` after `a4a8a15c`; the screen at `62778737` (the PR 3 branch
-with main merged) lists both as waiting on refit records. Run the scope and refit stages for
-those two studies only, on that commit, into the same output directory:
+Do this only after step 3's commit is pushed. Main registered `hazard-mtp` and
+`mtp-policy-variance` after `a4a8a15c`, and `f3d75ef8` changes the interval the missingness tilt
+forms off gamma = 0, which `missingness-tilt-inference` measures (its step 1 scope output is
+stale, so it is redone with `--force`). Run the scope and refit stages for those three studies
+only, on `f3d75ef8` (the PR 3 branch with main merged), into the same output directory:
 
 ```bash
 cd ~/cleverly-tmle
 git fetch origin claude/fix3-pr3
-git checkout --detach 62778737
-.venv/bin/python -u -m tests.studies.evidence.asymmetric_refit scope hazard-mtp mtp-policy-variance --jobs $JOBS --cache $CACHE > /tmp/fix3-refit-scope-new.log 2>&1
-.venv/bin/python -u -m tests.studies.evidence.asymmetric_refit refits hazard-mtp mtp-policy-variance --jobs $JOBS --cache $CACHE > /tmp/fix3-refit-refits-new.log 2>&1
+git checkout --detach f3d75ef8
+S3="hazard-mtp mtp-policy-variance missingness-tilt-inference"
+.venv/bin/python -u -m tests.studies.evidence.asymmetric_refit scope $S3 --force --jobs $JOBS --cache $CACHE > /tmp/fix3-refit-scope-new.log 2>&1
+.venv/bin/python -u -m tests.studies.evidence.asymmetric_refit refits $S3 --force --jobs $JOBS --cache $CACHE > /tmp/fix3-refit-refits-new.log 2>&1
 ```
 
-The stop conditions are those of steps 1 and 2. Copy the two studies' output folders, report
-their `capture.json` scope and refits entries and the CPU time, and hand the folders to Fix-3
-(commit them on a branch `fix3-refit-audit-2` from `62778737` and push it). Do not edit the
+If the cache keys on the code, the `--cache` reuse is safe; if a study reports a replay
+mismatch, that is expected for `missingness-tilt-inference` (its committed off-zero intervals
+are identity-scale) and is judged by the screen. The stop conditions are those of steps 1 and 2.
+Commit the three studies' output folders on a branch `fix3-refit-audit-2` from `f3d75ef8`, push
+it, and report their `capture.json` scope and refits entries and the CPU time. Do not edit the
 screen.
 
 ## Report
