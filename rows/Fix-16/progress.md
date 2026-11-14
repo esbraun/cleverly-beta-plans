@@ -152,3 +152,29 @@ One dated entry per step, newest last.
   - Validation: design test 51 passed; smoke gate passed (2 draws); study provenance, declared
     run, property loops, study drivers, declared rules, property differential and runner parity
     tests passed; the bindings search bound 9 of 9 clauses.
+
+- 2026-11-14: run registered. cleverly-tmle `4e062801` (merge of origin/main) and `323c1298`
+  (registration) on `claude/project-thread-jl10mo`, pushed.
+  - Merge: kept both sides of the sweep's benchmark-refusal set and the plot matrix. After X100
+    part 1 the LTMLE-shaped families (`ltmle_known_sample`, and main's own `hazard_msm`,
+    `hazard_mtp`, which failed on main) draw overlap and calibration, refuse balance under X103
+    and learners with the no-nuisance message, as `ltmle_repeats` does.
+  - Registered: record in `registered()`; evidence page `method-evidence/known-mechanism-sample-weights.md`
+    (generated accuracy/properties tables, measured values, six limits); grid row; support rows
+    `T55` (point, fixed weights, stacked) and `G62` (LTMLE, bounded continuous, complete,
+    cross-fitted) with cases; descriptions; families bias-gated in `document.py` and
+    `test_method_evidence.py`; `SAME_DRAW_FAMILIES` entry for the declared paired design;
+    clause bindings by slug (search on committed rows, 9 of 9); interval-audit screen row
+    (neutral); evidence.md rows, technical-reference index, point and longitudinal Weights
+    sections and data-design cite the study. No comparator (stated).
+  - Provenance: record docstring and merged `longitudinal/estimator.py` declared result-neutral
+    (LW fits bitwise equal at `26b53828` and the merged tree). `regenerate.py` inserts the repo
+    root on `sys.path` (not hashed; siblings also need PYTHONPATH, unchanged).
+  - Validation: ruff format/check clean; mypy clean (244 files); design test, provenance,
+    support rows, interval audit 923 passed; known-weight tests, sweep coverage, plot matrix,
+    X100 plots, continuous-survival assessment, declared run, runner parity 828 passed;
+    documentation API + sweep known-sample kinds 308 passed; `test_method_evidence.py -k slug`
+    60 passed and its 31 global tests passed; property differential for the slug 74 passed;
+    prose 22 findings, 0 undecided (ledger unchanged); `nox -s docs` succeeded.
+  - Not run: full `test_method_evidence.py`, full capability row sweep, full property
+    differential (CI job).
