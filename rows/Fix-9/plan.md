@@ -289,8 +289,11 @@ The other laws on the rev 3 design (Table 2a): T 10/20, 2/20 and 0; C 2/20, 0 an
   them (5.1) rather than a design change. T meets it at the limit in the probe (2 of 20 above 1.0).
 
 At 20,000 rev 2 had one bad early draw (draw 1: 0.34 with the draft reading, 0.59 with the plain
-polygon (b); the rev 2 reading (a2) read 0.34). The rev 3 design reads ⟦hgb20k⟧ over ⟦hgb20kN⟧
-draws on G (`hgb20k.jsonl`).
+polygon (b); the rev 2 reading (a2) read 0.34). On G the rev 3 design reads 0.116 and 0.138
+on draws 0 and 1 (median 0.127; rev 2's design 0.14 [0.17] on two draws, row (a2) of Table 2), a
+fall of 0.32 from the 2,000 median of 0.40, at 858 and 862 s per fit (`hgb20k.jsonl`;
+`reread3_20k.jsonl` adds the second-secant end rule, 0.113 and 0.144). Both draws are under the
+20,000 tail reading's 0.5. Two draws are indicative only; the study's 10 per law firm this up.
 
 **Table 3. The classifier route** (default stacked library, `ratio="classifier"`, cross-fitted):
 `||r_n - r0|| / SD(D0)` and the TMLE IC gap. Medians over 10 draws at 2,000 and 2 at 20,000,
@@ -305,7 +308,7 @@ record only (review 2, finding 4).
 | T | 2,000 | 0.081 (0.069-0.103) | 0.084 (0.078-0.107) | 0.46 | 0.21 | 0.15 (per-bin logistic) | 68 |
 | C | 2,000 | 0.73 (0.46-1.95) | 0.57 (0.22-1.27) | 0.27 | 0.12 | 0.14 (pooled logistic) | 66 |
 | S | 2,000 | 0.12 (0.10-0.17) | 0.12 (0.10-0.22) | 0.19 | 0.14 | 0.11 (pooled logistic) | 69 |
-| G | 20,000 | 0.009 (0.008-0.010) | 0.012 (0.010-0.014) | ⟦hgb20k⟧ | not run | 0.14 (boosting, rev 2) | 610 |
+| G | 20,000 | 0.009 (0.008-0.010) | 0.012 (0.010-0.014) | 0.127 (2 draws) | not run | 0.14 (boosting, rev 2) | 610 |
 | T | 20,000 | 0.090 (0.085-0.094) | 0.094 (0.090-0.097) | 0.093 (rev 2, 2 draws) | not run | | 605 |
 | C | 20,000 | 0.16 (0.14-0.18) | 0.16 (0.15-0.16) | 0.11 (rev 2, 2 draws) | not run | | 614 |
 | S | 20,000 | 0.059 (0.058-0.060) | 0.061 (0.060-0.062) | 0.073 (rev 2, 2 draws) | not run | | 609 |
@@ -1146,8 +1149,8 @@ blocks the declaration.
 - oracle hazard: 0.1 to 0.15 s at 2,000 and 1.0 to 8.6 s at 20,000 (law medians 1.2 to 4.9, three
   processes sharing the machine); budgeted at 1 s at 2,000, 3 s at 8,000 and 5 s at 20,000 with the
   IC computations;
-- boosting: 16 to 31 s at 2,000 on the rev 3 grid (law means, contended), and 858 s for one fit at
-  20,000 on G, against 690 to 1,600 s on rev 2's grid and 310 s on the equal-mass grid; budgeted at
+- boosting: 16 to 31 s at 2,000 on the rev 3 grid (law means, contended), and 858 and 862 s for two
+  fits at 20,000 on G, against 690 to 1,600 s on rev 2's grid and 310 s on the equal-mass grid; budgeted at
   25 s and 1,200 s;
 - logistic learners: under 1 s at 2,000 and 30 to 80 s at 20,000;
 - default stacked density: 822 to 2,521 s at 2,000 (one fit per law, `sl2k.jsonl`);
@@ -1319,7 +1322,7 @@ No step waits on a separate approval. Eric has pre-approved the shared-test and 
    | S (t5) | 0.12 | 0.12 | 0.19 | 0.14 | 0.11 |
    | C (contaminated) | 0.73 | 0.71 | 0.27 | 0.12 | 0.14 |
 
-   At 20,000 the classifier reads 0.009 on G against ⟦hgb20k⟧ for boosting on the rev 3 grid; on T it
+   At 20,000 the classifier reads 0.009 on G against 0.127 for boosting read by rev 3 (2 draws); on T it
    reads 0.090 with the default stack and ⟦T20ind⟧ with the steps.
 
    **Would the corrected numbers have changed rev 2's recommendation? Yes.** Rev 2 recommended
