@@ -124,3 +124,31 @@ One dated entry per step, newest last.
     weight; `∝ g0 w(A,W)` for an analysis weight). A fresh persona round remains open if the
     maintainer wants it.
   - Validation: ruff format/check clean; mypy clean (240 files); 932 passed (both known-weight files, three g-formula files, adaptive IPTW API/refusals, causal study, known treatment mechanism, refusal paths, capability row predicates); 693 passed (sweep coverage, plot matrix, documentation API and runtime, longitudinal refutation); prose 0 undecided (ledger unchanged); `nox -s docs` succeeded.
+
+- 2026-11-14: design-review fixes, every finding adopted (M1 to M3, m1 to m7, n1 to n4).
+  Redeclaration commit cleverly-tmle `26b53828` on `claude/project-thread-jl10mo`, pushed; the
+  runner brief's RUN_COMMIT is now `26b53828`.
+  - Cells: 26, all gated. New: `sample_misspecified` gated on its bias at all four labels (the
+    direct witness of the tilt, calibration published ungated); `target_reading_control/lw_n4000`
+    and `sample_misspecified/lw_n4000` with an intercept-only node-one regression;
+    `tilt_misspecified/sw_n4000` (W2-only tilt, correct Q) and its `both_misspecified/sw_n4000`
+    control. Exact control limits: SW -0.033047, LW +0.455021 (closed form, MC-checked), both
+    wrong -0.034797; pilot -0.0329 to -0.0331, +0.4549, -0.0346.
+  - LW: five-fold cross-fit with `q_bounds=(-25, 25)` (P(|Y| > 25) < 1e-30, guarded in the
+    design test). The `"target"` LTMLE refused a declared cumulative product below 0.01 on a rare
+    pilot draw, so LW `g_bounds` moved to (1e-4, 1.0); smallest products over 3.2 x 10^7 rows are
+    about 0.007 declared and 0.0009 tilted, so the bound never binds (tested).
+  - Pilot: LW block rerun (8,000 draws, 3 fits) and the two SW tilt fits on the sw_4000 draws.
+    LW gated cell: SE ratio 0.998, coverage 0.9496, bias -0.010 SD, spread 0.748.
+  - Sizing on the log-scale SE half (m2): R = 4,000 stays the rule's value; family pass 0.956
+    predictive, 0.988 plug-in; SW n = 1,000 calibration binds (0.970 predictive). Budget 0.65
+    CPU-h of fits, about 30 to 45 min wall at 4 jobs.
+  - Brief: keepalive by `timeout 240 tail -n 5 -f`, `EXIT=` status line written by the job, logs
+    and scratch under `~`, checkpoint path and the lost-checkpoint relaunch, own-session
+    trailers, report filtered to gated rows.
+  - Open for the guide's owner (review m4): `guide/studies.md` "Design rules" asks distinct
+    seeds for check and control cells, while `docs/development/method-benchmarking.md` 409-411
+    asks shared seeds for paired controls; this study keeps shared draws per size.
+  - Validation: design test 51 passed; smoke gate passed (2 draws); study provenance, declared
+    run, property loops, study drivers, declared rules, property differential and runner parity
+    tests passed; the bindings search bound 9 of 9 clauses.
