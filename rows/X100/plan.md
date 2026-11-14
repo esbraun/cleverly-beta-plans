@@ -1,8 +1,8 @@
 # X100 plan: plots for survival, adaptive and longitudinal fits
 
-Rev 1, 2026-11-14, against cleverly-tmle main `709e2207` (plus X6 PR C branch
+Rev 2, 2026-11-14 (rev 1.1 plus the amendments in section 9, which supersede earlier sections where they differ), against cleverly-tmle main `709e2207` (plus X6 PR C branch
 `claude/project-thread-jceyf4` for part A). Owner: cloud thread "Review plots for new estimators".
-Builds on Fix-13 (`rows/Fix-13/plan.md`), whose refusals name X100 and whose result-matrix test
+Builds on Fix-13 (`rows/Fix-13/plan.md`, PR cleverly-tmle #649), whose refusals name X100 and whose result-matrix test
 (`tests/unit/test_plotting_result_matrix.py`) pins each cell; each X100 part flips its cells from
 "refuses X100" to "draws".
 
@@ -51,10 +51,10 @@ or holds after a storage-only change (B2), so no study.
   (`Mechanism.treatment[0]`, `longitudinal/sequential.py:314`), per arm, with the fit's `g_bounds`, in
   the point-overlap layout. For CTMLE, the selected model's probabilities at the diagnostic horizon,
   labelled as such.
-- **B2 continuous-time survival**: the engine stores the out-of-fold treatment probability per row
-  (today `ContinuousSurvivalRecord.propensity` holds only the selection, `survival/engine.py:95`). Add
-  `ContinuousSurvivalRecord.treatment_probability: FloatArray`. Storage only; a test pins that the
-  estimates are bit-identical before and after.
+- **B2 continuous-time survival**: reads `ContinuousSurvivalRecord.treatment_probability` (n,)
+  and `censoring_survival` (n, n_target_times), which X6 adds in its assessment PR
+  (`claude/x6-assess`, storage only, bit-identical estimates tested there). Today the record holds
+  only the selection (`survival/engine.py:95`). B2 waits on that PR.
 - **B3 adaptive TMLE**: two panels: the treatment probability on trial rows, and the trial-membership
   probability $\pi(W) = P(S = 1 \mid W)$ (`Nuisances.pibar`, `estimators/atmle.py:729`) for trial
   versus external rows, with the floor the summary uses (`external_source_min`, `SOURCE_FLOOR`).
@@ -65,6 +65,10 @@ or holds after a storage-only change (B2), so no study.
   Applies to every `LongitudinalResult` with treatment nodes; IPSI and MTP fits, whose treatment
   "probability" is a density ratio, refuse with a true reason (the `weights()` plot draws their
   weights).
+- **B5 structural nested mean fits**: per node, as B4, from the fit's treatment models.
+- **B6 continuous-time survival `weights()`**: each row's inverse of treatment probability times
+  censoring survival at each target time (the weights of `survival/_targeting.py:50`), drawn as the
+  longitudinal `weights()` plot draws per node, from the B2 arrays.
 - Censoring overlap for B1 and B2 (`censoring=True`): each row's estimated probability of remaining
   uncensored up to the last target time; stored for B2 alongside the treatment probability.
 
@@ -78,7 +82,8 @@ or holds after a storage-only change (B2), so no study.
   nodes on the x axis, the stacked learner weights of each node's Super Learner, and a second row of
   panels with each candidate's cross-validated risk. A node fitted by a single learner draws one bar
   labelled with that learner.
-- **C3 continuous-time survival**: the Cox and propensity library selections (`HazardSelection`,
+- **C3 continuous-time survival**: from `result.record` (the fit keeps no nuisance report, so
+  `calibration()` keeps its Fix-13 invalid-declaration refusal), the Cox and propensity library selections (`HazardSelection`,
   `PropensitySelection`: names, losses, chosen): one panel per hazard (each cause, censoring) and the
   propensity, a bar of each candidate's cross-validated loss with the chosen one marked. A discrete
   selector has no weights, and the figure says "chosen", not "weight".
@@ -161,3 +166,72 @@ None.
 2. Targeting-convergence plot. Recommendation: offer to Eric; build only if he wants it.
 3. B4 default node cap of 12. Recommendation: keep; longer panels are unreadable and `nodes=` covers
    them.
+
+## 9. Rev 2: plan-review amendments (`plan-review.md`, all findings adopted)
+
+**Scope (finding 1).** Add **C5**: `calibration()` per node and role for a `LongitudinalResult`,
+from `LongitudinalNuisanceRow.model.calibration`, one small multiple per node, reusing the point
+calibration drawing. Adaptive TMLE `learners()` and `calibration()` refuse with
+`INVALID_DECLARATION` (its nuisance report keeps learner names only, `atmle_result.py:574-600`);
+C4 is dropped. Covariate balance over time (longitudinal and continuous-time fits) moves to a new
+roadmap item **X103 Covariate balance over time** (a first-hand source read, Jackson 2016,
+Epidemiology 27(6), comes first). PR 1 repoints those five `balance` refusals to X103. X100 leaves
+the roadmap only when no refusal names it.
+
+**B1 (findings 4, 7).** Draw the node-1 column of `Mechanism.treatment_observed[0]` (out of fold,
+unbounded, independent of the declared regimens). No `g_bounds` on the g axis: `g_bounds` bounds the
+cumulative product g·G (`sequential.py:490-498`). With `censoring=True` a second panel draws the
+unbounded cumulative product of the chosen horizon with the `g_bounds` limit, where the bound is
+real. CTMLE: one panel per arm, P(A=a | W) from that arm's selected candidate, titled as the
+selection at the last horizon, with a note that other horizons' selections are not drawn. A fit
+with `repeats > 1` shows the first draw, with a note. Mutation control: drawing `cumulative[:, 0]`
+on a fixture with censoring at node 1 and a row below `g_bounds[0]` fails.
+
+**B2 and B6 (finding 5).** Storage spec sent to the X6 thread for its assessment PR (or PR C): `p1`
+(n,), `retention_before` at each target index for both arms, shape (2, n, K) (S_c(t_k-) given each
+arm), and the resolved floor 5/(sqrt(n) log n); bit-identical estimates tested there. If X6 does not
+add it before PR 2, PR 2 owns it. B6 draws 1/(pi S_c(t_k-)), each row's largest unbounded weight up
+to t_k, for the received arm by default (counterfactual arm on request, labelled), with the floor as
+the limit line.
+
+**B3 (finding 2).** Store on `AdaptiveTMLEFit` the out-of-fold raw `g` and raw `pibar` per row
+(assembled at `atmle.py:1840-1854`) and the clip pair; test bit-identical estimates. Draw raw
+`pibar` for external against trial rows with `SOURCE_FLOOR` as the floor line (the array
+`external_source_min` and the `PositivityWarning` read); the clip pair as a separate limit; a note
+that targeting moves the membership model after these initial values.
+
+**B4 (finding 3).** Population is `at_risk` at node t (regimen-consistent observed history before
+A_t, `sequential.py:716-720`), not `trained_on`. Mirror followers at t against those who deviated,
+as the point layout does. The censoring panel draws P(C_t = 0 | .) over the followers at t. No
+`g_bounds` on per-node panels (note points to `weights()` for the cumulative product). Test against
+`mechanism.treatment`; mutation control drawing `trained_on` fails on a fixture where some rows
+deviate at node 2 with small g. No node cap (open question 3 answered: `weights()` has none).
+
+**B5 (finding 2).** Store the per-node treatment probabilities of a structural nested mean fit
+(with the bit-identity test) and draw them with the summary's `positivity_margin` from 0 and 1,
+no `g_bounds` (the model is a g-estimation centring, not an inverse weight). A dose node refuses
+(its `extreme_share` is nan).
+
+**C1, C2, C3 (findings 6, 8, 9).** New fixtures: a survival CTMLE fit with a strong confounder so
+`selected > 0` and the arms differ (asserted first); mutation marking `argmin(train_risk)` fails. An
+LTMLE fit with a two-member `SuperLearner` on one role. C2 refuses a single-learner fit as the point
+path does (`ValueError`), takes `regimen=`, `horizon=`, `cause=` with `node_weights`'s defaults,
+the first draw, and notes weights averaged over folds. C3 subtitles "first fold's selection" when
+cross-fitted and omits the propensity panel when it is `None`.
+
+**Part A (finding 15).** Band as bracket marks at target times, as `targeting()` draws its grid
+band, with a thin guide line between targets labelled as a guide, or none; whichever is chosen,
+`notes()` says values between target times are not estimated. `truth=` as markers at target times.
+
+**Docs and notebook (findings 11-14).** New fences run under each page's existing PRELUDES entry
+(`survival.md` reuses `exact_risks`); only a new page needs an entry. `plots.ipynb` gains two small
+fits (explicit learners) with printed companions beside each figure, `tutorial_semantics/plots.py`
+checks, and a restamp via `scripts/execute_notebook.py`. Add `docs/user-guide/results-assessment.md`
+to the page list. The notebook rule is cited by heading in `docs/development/example-notebooks.md`.
+
+**PR order.** PR 1 (now): B1, B3 with storage, B4, B5 with storage, C1, C2, C5, adaptive refusals,
+balance repoint to X103, matrix cells flipped in the same PR. PR 2 (after X6 PR C and the storage):
+part A, B2, B6, C3.
+
+**Open questions answered.** (1) Balance over time: X103, after a source read. (2) Convergence
+plot: not built unless Eric asks. (3) No node cap.
