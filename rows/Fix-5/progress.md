@@ -333,3 +333,19 @@ outside the row (TRACKER rule).
   Brief updated (smoke expectations, hash, queue row 58 with `--jobs 16`, status `queued`).
 - Verification: ruff format/check over the tree and mypy clean; design test, tail-size and
   provenance tests 214 passed; `git status -s tests/canonical/` empty.
+
+## 2026-11-14: registration and stage 6
+
+- Eric 00:11Z: retire `X40-sdr-heavy-ratios` (plan Decision). Release freeze lifted 01:01Z.
+- The stage-6 helper stopped at a usage limit after merging main with the Fix-3 composition
+  (b74a04b6); the thread finished stage 6 itself. Commits 852289f4 (registration: page, grid row,
+  screen row neutral, regime-contrast test), 8dd26397 (`wald_policy` licences on G39.*.tau2/tau5,
+  G10.continuous, G24.mtp.in_sample; tail notes), 4be3087f (warning advice), 540ab16b (docs,
+  roadmap owners closed as standing records), then the hook and provenance declarations.
+- Implementation review `impl-review-stage6.md`: APPROVE WITH FIXES (0 must, 7 should, 11 nits),
+  all applied except N10 (no screen sentence for `G39.ltmle.tau3_revenue`; its option reads
+  experimental with the generic reason, which is correct).
+- Plan 7.4 tutorial refit not needed: the notebook prints `support.reason`, which does not
+  include limits, and `tests/unit/tutorial_semantics/sequential_pricing.py` pins that reason.
+- Design-conflict control for the advice: covered by the percentile-bootstrap control (a setting
+  conflict) and by the shared conflict helpers the refusals use.
