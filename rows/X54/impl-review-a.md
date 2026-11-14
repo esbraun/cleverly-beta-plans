@@ -1,0 +1,332 @@
+# X54 PR A implementation review
+
+**Verdict: fix then merge.**
+
+Counts: 1 blocker, 3 major, 6 minor, 4 nit.
+
+Reviewed: `git diff origin/main...HEAD` on `claude/project-thread-49byk0` (ad2ff87, 925ad6b, e54d0a0,
+e7c1031) against plan rev 3 sections 3.1, 4.1 and section 9 (M1, N1). Accepted deviations (pooled
+fold path unreachable, leave-two-out folds unreported, LP separation test, in-sample per-arm
+extension) are taken as given. Scratch scripts were in `/tmp/claude-0/x54-review-a/` (deleted).
+The baseline runs used a worktree of `origin/main` at `709e2207`.
+
+Gate run on the branch:
+
+```
+$ pytest -q -n 4 tests/unit/test_constant_target_in_fold.py tests/unit/test_fractional_glm.py
+46 passed in 4.98s
+$ pytest -q -n 4 tests/unit/test_*nuisance*.py tests/unit/test_outcome_by_arm.py tests/unit/test_drtmle_crossfit.py ...
+338 passed, 13 warnings in 23.03s
+$ pytest -q -n 4 tests/unit/test_documentation_prose.py   -> 25 passed
+$ pytest -q -n 4 tests/unit/test_documentation_links.py   -> 4667 passed
+```
+
+---
+
+## Blocker
+
+### B1. Some new fits get a 95% interval from `marginal_bounds` even though the estimate's own interval is withheld
+
+Eric's requirement (progress.md, 05:40) says every fit that used to raise and now runs must either
+work with each sensitivity call or refuse it with a stated reason. The new in-sample per-arm fit
+breaks that. So does a cross-fitted per-arm fit whose whole-sample arm is constant (each fold takes
+the rule). Both used to raise sklearn's two-class error and now run. Their `ate` takes
+`constant_arm_cell_plugin`, but `result.sensitivity.marginal_bounds()` still prints a
+"95% interval for the range" for it. At gamma = 1 that interval is simply a confidence interval for
+`ate`. The only warning says no validation study licenses the interval. The constant arm is not
+mentioned.
+
+```
+# in-sample TMLE(outcome_by_arm=True, LogisticRegression), arm 1 all Y = 0, n = 180
+ate status: constant_arm_cell_plugin, std_err NaN
+marginal_bounds summary:
+gamma      lower      upper   95% interval for the range
+1        -0.5332    -0.5332           [-0.6367, -0.4297]
+2        -0.6493    -0.4084           [-0.7292, -0.3252]
+Warnings: [1] No validation study licenses the interval for the range for this kind of fit ...
+```
+
+The same call on `origin/main` with the pooled regression (`outcome_by_arm=False`) gives the same
+kind of interval (`[-0.6369, -0.4296]` at gamma = 1). The defect is therefore older than this PR.
+PR A widens its reach, and Eric's gate covers exactly that. The other sensitivity rows handle the
+same fit correctly:
+
+- `evalue` refuses with the constant-cell reason.
+- `omitted_confounding` labels its range "plug-in range (diagnostic)".
+- `robustness_value` reports a "plug-in limit (diagnostic)".
+- `plotting.influence` refuses with the constant-cell reason.
+
+**Remediation.** In `cleverly.sensitivity.marginal` (`marginal_sensitivity_bounds`,
+`src/cleverly/sensitivity/marginal.py:1093`), have an estimand whose status withholds its interval
+(`not supplies_inference(status)`) withhold the "interval for the range" columns too. That covers
+`constant_arm_cell_plugin`. Do it the way `omitted_confounding` does: a plug-in column labelled as a
+diagnostic, or a refusal citing the status text. Add a witness on the in-sample per-arm
+constant-arm fit, plus a mutation control that drops the status check and sees the interval come
+back. If this belongs to Fix-13 instead, it has to land before PR A merges, as the gate requires.
+
+## Major
+
+### M-1. With the default package `SuperLearner`, the rule never fires: the preflight refuses the exact case the rule now handles
+
+A cross-fitted `TMLE(outcome_by_arm=True)` whose outcome learner is a package `SuperLearner` is
+refused before any learner runs. That includes the default learner (`outcome_learner=None`). The
+refusal hits every fold whose arm complement has **0** rows of one outcome class:
+
+```
+# same fixed split as TestPerArmOutcome, outcome_learner left at the default
+DataError cross-fitted TMLE cannot fit the outcome learner because repeat 0, fold 0's training
+complement holds 0 respondent(s) in arm 1 with outcome 1. The outcome learner is a package
+SuperLearner with a classification task, and its inner stratified split needs at least two rows in
+each class of its target in each training complement. ...
+```
+
+The check is `_super_learner_complement_shortfall` (`src/cleverly/estimators/tmle.py:3649-3688`,
+`if count < 2` at :3686, raised at :3508). With 0 rows of a class, the complement holds one value,
+so `ConstantFit` takes the fold and no Super Learner runs (`_nuisance.py:1137-1149`). The stated
+reason is therefore false for count 0. It stays true for count 1.
+
+The new technical-reference table (`point-treatment-tmle.md:1040`) says without qualification that
+"that arm's regression in the fold is the value". The preflight table at
+`point-treatment-tmle.md:441-455` lists the outcome, response and treatment role targets but not the
+per-arm one.
+
+**Remediation.** Pick one:
+
+- (a) Preferred. In `_super_learner_complement_shortfall`, skip a class with count 0 for the outcome
+  role whenever the rule applies: binary classification target, no `classes`, cross-fitted or
+  per-arm. Keep the count-1 refusal. Add a test on the default learner and a mutation control that
+  restores `count < 2`.
+- (b) Document that a package `SuperLearner` is refused first. Add that to the new table and to the
+  preflight table's role list.
+
+Also check the DR-TMLE leave-two-out Super Learner preflight for the same 0-count case.
+
+### M-2. The per-arm leave-two-out branch of the rule has no witness, and a deletion mutation survives
+
+`fit_inner_designs` passes `constant_folds=constant` on two paths: the pooled call
+(`_nuisance.py:2969`) and the `_fit_outcome_by_arm` call (`:2953`, used by
+`DRTMLE(outcome_by_arm=True, reduced_crossfit="foldwise")`). The tests only reach the pooled call.
+Deleting the argument at :2953 passes every relevant suite:
+
+```
+$ (worktree with `constant_folds=constant,` removed at :2953)
+$ pytest -q -n 4 tests/unit/test_constant_target_in_fold.py tests/unit/test_drtmle_crossfit.py tests/unit/test_outcome_by_arm.py
+157 passed in 14.27s
+```
+
+The path is reachable. Fixed split, 4 folds, arm-1 rows outside folds {0, 1} all `Y = 1`:
+
+```
+branch : OK ate=0.2032  pair{0,1} arm-1 inner at fold-1 rows: [1.]
+mutated: raise ValueError This solver needs samples of at least 2 classes in the data, but the data contains only one class: np.int64(1)
+```
+
+This is the CLAUDE.md "Scientific changes" rule: a new guard needs a witness that fails when the
+guard is wrong. **Remediation.** Add `TestLeaveTwoOutOutcome` cases with `outcome_by_arm=True`:
+assert that the pair's arm slab equals the value, and add the `_without_constant_folds` mutation.
+
+### M-3. Eric's gate: none of the new fit behaviours is in the capability sweep
+
+progress.md (05:40) says new fit kinds join the capability sweep `KINDS`
+(`tests/unit/_capability_sweep_support.py:996`). This PR adds three fit behaviours that used to
+raise:
+
+1. a cross-fitted per-arm fit with a constant training fold;
+2. an in-sample (or all-folds) per-arm fit with a constant arm;
+3. a DR-TMLE foldwise fit with a constant leave-two-out complement.
+
+`KINDS` has no constant-arm, constant-fold or `outcome_by_arm` kind:
+
+```
+$ grep -n "outcome_by_arm\|constant_arm" tests/unit/_capability_sweep_support.py
+(no match for either kind; the one hit, line 225, is a weights docstring)
+```
+
+My manual sweep ran every plot, `validate`, refute and sensitivity call on fits (1), (2) and (3).
+Most rows either run or refuse with a reason. The exceptions are B1, m-4 and m-5. Nothing gates
+any of this.
+
+**Remediation.** Add kinds for (1) and (2), and for (3) if the DRTMLE rows are swept, each with its
+row snapshot. Kind (2) should snapshot: `evalue` refused with the constant-cell reason, the plug-in
+bound rows, the B1 fix, and the score-equations row (m-4). Add them to the plot matrix once Fix-13
+lands.
+
+## Minor
+
+### m-1. The claim that no registered study moves is right, but part of its reasoning is wrong, and the grep is not recorded
+
+The plan's argument (3.1) and the docstring of `tests/studies/fractional_glm.py` say "only a draw
+that raised today can change". That is false. Learners that tolerate a one-class target used to
+run on a constant fold and returned something other than the exact value:
+
+```
+# origin/main, 50 rows, y = 0, predict_mean(..., "classification").max()
+HGB 2.2204460492503083e-15   RF 0.0   Dummy 0.0   QBGLM 1.012781505310998e-12   SL 0.0   SL-notask 0.0
+```
+
+`HistGradientBoosting` is used in `drtmle_foldwise`, `ep_cate` and `conditional_projection`, and
+`QuasiBinomialGLM` in many manifests. On those learners a constant fold now moves by at most about
+1e-12 before bounding. TMLE targeting erases that, because `shrink_probabilities` maps both values
+to `1 - alpha` = 0.0005. The DR-TMLE inner slabs and the nuisance report read the predictions
+unbounded, so the change there is at rounding level. The conclusion holds. The failure-record scan
+supports it:
+
+```
+$ scan of all 313 committed .parquet files for /at least 2 classes|IRLS did not converge|only one class|did not converge/i
+313 parquet files scanned   (no hits)
+$ property-failures.csv messages (5 studies): empty_design_cell, truncation_active, GLM singular, survival reaches zero
+(no two-class or IRLS text)
+```
+
+Plan 3.1 asked for the grep result in `rows/X54/progress.md`. It is only in the commit message
+(progress.md has 7 lines and no PR A entry).
+
+**Remediation.** Restate the argument: "a draw changes only where the learner raised, or returned
+a value within 1e-12 of the constant, which the targeting bound erases". Record the scan in
+progress.md.
+
+### m-2. The targeting-bound assertion is tautological
+
+`test_constant_target_in_fold.py:127-128` calls `shrink_probabilities` itself and asserts its
+output. It never checks that the targeting step started from that value, which is what plan 4.1 n1
+asks for. **Remediation.** Assert on what the fit stored: the targeted predictions on the fold-1
+arm-1 rows are finite and strictly inside (0, 1), and the fluctuation's offset equals
+`logit(1 - alpha)` there. Then a targeting path that skipped the bound would fail the test.
+
+### m-3. The outcome log loss of a model with constant folds is set by the report's clip constant
+
+`_binary_report` clips at 1e-12 (`src/cleverly/validation/nuisance.py:1236`). Each held-out event
+on a fold predicting exactly 0 therefore costs log(1e12), about 27.6. On the cross-fitted example
+the outcome log loss is 2.9055, against 0.69 for the treatment model, and the summary still says
+"The models show no problem these metrics can detect". **Remediation.** Add a note to the
+fold-omission line that the log loss of a constant fold depends on the clip, or compute it on the
+targeting-bounded predictions.
+
+### m-4. `validate()` marks score equations failed on a constant-arm fit without naming the cause
+
+In-sample per-arm, constant arm 1:
+
+```
+fit warning: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 20 iteration(s) ... epsilon ran away
+score_equations | failed | 10 score row(s); worst abs(score) / threshold = 1.76e+05
+  ey1 influence curve ratio 1.763210e+05 passed False; rr 1.07e+05; or 5.94e+04
+```
+
+A logistic fluctuation has no finite maximum-likelihood epsilon when every arm-1 residual has the
+same sign. The pooled path on `origin/main` gives the same row, so this is older than PR A, but PR A
+now reaches it through the per-arm fit. The estimates involved already withhold their intervals.
+**Remediation.** Have the score check report rows whose estimate is `constant_arm_cell_plugin` as
+withheld with the status text, not as failed. This could go with B1 or Fix-13.
+
+### m-5. Two plots fail with `AttributeError` on every point fit, new or old
+
+```
+plotting.weights(point TMLEResult)          -> AttributeError: 'RepeatFit' object has no attribute 'fits'
+plotting.targeting(TruncationCurve)         -> AttributeError: 'DataFrame' object has no attribute 'score'
+```
+
+Both reproduce on an ordinary in-sample fit with a non-constant outcome, so they are not caused by
+PR A. They still break Eric's "refuse with a stated reason" rule. **Remediation.** Route them to
+Fix-13 (plot matrix) as typed refusals. No change in PR A.
+
+### m-6. The new section's link points to a section that does not state the refusal
+
+The table row at `point-treatment-tmle.md:1039` says the complement refusal is stated "as
+[weights, strata, and clusters](#weights-strata-and-clusters) states". That section (from :502) has
+no both-classes row. The rule is in "The preflight" table (:441-455), under the stacked CV-TMLE
+heading. **Remediation.** Link to the heading that holds the preflight table, and update that
+table's role list as in M-1.
+
+## Nit
+
+- **n-1. Section framing and wording.** The heading "A fold with one outcome value" and its lead
+  sentence say "cross-fitted", but the table also covers the in-sample per-arm arm. "A penalized one
+  returns a value short of it" is loose: sklearn's default penalized `LogisticRegression` refuses
+  the target, and HGB returns 2.2e-15. The last paragraph has one overlong source line.
+- **n-2. LP tolerance.** HiGHS reports a separable design with margin 1e-9
+  (`x in [-1,-1e-9] U [1e-9,1]`) as not separated (`tiny-margin LP: False`). The fit then falls to
+  the deviance rule. That is a numerical limit, but the docstring says the program "decides".
+  Mention the solver tolerance.
+- **n-3. Mechanism guard.** The guard keeps the rule off mechanisms only through
+  `classes is not None` (`_nuisance.py:1134-1135`). The binary recording and missingness mechanisms
+  (`:2485`, `:2511`, classification, no `classes`) would accept `constant_folds` without a word.
+  No path passes it today. A comment or an assertion would keep it that way.
+- **n-4. Stale wording.**
+  - The test module docstring cites a longitudinal heading "A fold with one target value". The
+    heading is "A node with no event" (`longitudinal-tmle.md:1037`).
+  - `tests/canonical/weighted_lmtp_ltmle/README.md:15-16` says the n = 200 probe stops on
+    `quasibinomial IRLS did not converge` because the rows separate. If that separation is
+    complete, the learner now keeps the last iterate. Rerun the probe or reword.
+
+---
+
+## Checks that pass (no finding)
+
+**1. The constant-target rule.**
+
+- One is the MLE of P(Y = value) on a one-valued binary training set. `ConstantFit` predicts it
+  (`_nuisance.py:1281`).
+- Targeting maps exact 0 to `1 - alpha` = 0.0005 before taking logits (`shrink_probabilities`). A
+  binary outcome refuses `q_bounds`.
+- No inf or nan appeared anywhere I looked. Cross-fitted per-arm with a constant fold gave
+  `ate` -0.371032 with a finite SE. I also checked `one_step`, `targeting_scheme="fold"`,
+  clusters, weights, linear fluctuation and `n_bootstrap=20`. Each ran with finite psi and SE
+  (one_step and bootstrap: ate -0.3730, se 0.0682). The fold scheme warns `separation_suspected`
+  on 2 of 3 folds, which comes from my synthetic law.
+- The statuses match the pre-existing pooled path exactly. In-sample per-arm and pooled both give
+  `ate`, `att`, `atc`, `ey1`, `rr` and `or` as `constant_arm_cell_plugin`, with `ey0` showing its
+  interval, and psi values agreeing to within 1e-4 (`ate` -0.532686 per-arm against -0.532695 pooled). The same holds with missing outcomes plus clusters, weights,
+  `par` and `paf`. `par` and `paf` keep their interval under the documented "natural course reads
+  none" policy.
+- Missing treatment with `treatment_delta` gives the same statuses on both paths.
+- A constant fold changes no status, as documented.
+- No path returns a different estimand. One older issue remains: with a constant arm, the `rr` and
+  `or` point estimates (0.000938, 0.000438) are artifacts of `alpha`. They are withheld but still
+  printed.
+
+**2. M1: the treatment mechanism never takes the rule.**
+
+- Mutation A passes `constant_folds=constant` to the inner mechanism call at `:2914`. Two tests
+  fail: `test_past_the_preflight_the_mechanism_fold_still_raises` and
+  `test_the_pair_predicts_its_one_value`.
+- Mutation B does A and also removes the guard. Two tests fail: `test_past_the_preflight...` and
+  `test_the_rule_on_the_mechanism...`, with "shape mismatch ... (40,) ... (40,2)".
+- The pins are real.
+
+**3. LP separation.**
+
+- The formulation is right. A strict separator scaled to margin 1 gives
+  `s_i x_i'b >= 1`. The intercept column is included (`design = column_stack([1, X])`). Only
+  positive-weight rows count, and a fractional target returns False.
+- In 90 random separated designs (n in {40, 320, 2000}, covariate scale in {1e-3, 1, 1e3}) the LP
+  returned True every time, and the last step lowered the deviance every time. All 90 took the
+  separation branch with finite coefficients.
+- A quasi-complete design gives `LP: False` and keeps the old deviance rule (it warns as
+  quasi-complete). An overlapping design gives `LP: False`.
+- Fits that converged are untouched, because only the exhausted-loop branch changed
+  (`test_a_converging_fit_takes_the_same_iterates`).
+- The LP runs only when the loop is exhausted. Cost: 1.2 ms at n = 40, 7.1 ms at n = 2,000 and
+  72 ms at n = 20,000.
+
+**4. Witnesses and mutation controls.**
+
+- Present and failing correctly for: the fold rule (per-arm, in-sample, leave-two-out pooled), the
+  mechanism guard, the deviance clause, zero-weight rows, fractional targets, and the 12 N1 draws.
+- The exception is M-2.
+
+**5. Registered studies.** Sound in substance (m-1).
+
+**6. Docs.**
+
+- `python -m tests.prose` leaves no unjudged findings, and `test_documentation_prose.py` passes.
+- Links pass. Paragraphs are 5 sentences or fewer.
+- The docstrings follow numpydoc (`fold_omission : str or None`).
+- Accuracy problems are listed in M-1, m-6 and n-1.
+
+**7. Eric's requirement.** I ran every plot, refute, validate and sensitivity call on fits (1),
+(2) and the DRTMLE fit (3):
+
+- Fit (1): every call runs or refuses with a reason, apart from the old m-5 plots.
+- Fit (2): B1 and m-4.
+- Fit (3): score passed, `corrections` passed, the omitted-variable rows refused with a reason,
+  `evalue` completed, and all four plots ran.
