@@ -7,3 +7,6 @@ One dated entry per step, newest last.
 - 2026-11-14 05:3x: PR 1 implementation review (impl-review-pr1.md), all findings fixed; capability-sweep kinds learned_rule+estimated_weights and learned_rule+level added.
 - 2026-11-14 08:1x: PR 1 merged, cleverly-tmle #654 (main cfe5678c).
 - 2026-11-14 06:0x: PR 2 (f3) implemented (impl-notes-pr2.md); review (impl-review-pr2.md): 0 blockers, 2 major, 5 minor, all fixed; six optimal-value sweep kinds. M1 general defect filed as Fix-16.
+- 2026-11-14 10:0x: PR 2 declared run passed every gate (local queue, 31 min); registered (rows renumbered to T57 at merge: T55 X35, T56 Fix-16).
+- 2026-11-14 11:2x: PR 3 (bound, simulated confounding) implemented, reviewed (impl-review-pr3.md), fixed; combined with PR 2 as #665.
+- 2026-11-14 15:08Z: #665 merged (main fe2f8a59). (f3) delivered; new part (f4) for the replay beside known regimes or with strata. Row 63 closed.
