@@ -55,18 +55,17 @@ order rows within a tier only.
 | 8 | 3 | X54 few-cluster intervals | parts (d), (f), (g) delivered by Fix-4 (#632) |
 | 9 | 3 | X77 censored price policies | |
 | 10 | 3 | X35 efficient known-score ATT and ATC | |
-| 12 | 3 | X71 repeated outcomes for the sequential baselines | |
-| 13 | 3 | X73 pooled g-formula | |
 | 14 | 3 | X11 remaining parts | |
 | 15 | 3 | X81, X80, X75 | |
 | 16 | 4 | R1 nested Riesz engine | R2 targets follow one by one |
 | 17 | 5 | X5 mediation | on R1 where it helps |
 | 18 | 5 | X2 replicate-weight designs | |
 | 19 | 5 | X7 two-phase sampling | |
-| 20 | 6 | on demand: X10, X50 to X53, X55, X57, X60 to X66, X72, X74, X78, X82 remaining parts, X85, X87, X95 | start when a user or a higher row needs one |
+| 20 | 6 | on demand: X10, X50 to X53, X55, X57, X60 to X66, X78, X82 remaining parts, X85, X87, X95 | start when a user or a higher row needs one |
 
-Ranks 1 to 4c (P1, X90, X92, X93) and 11 (X76, now Fix-8) are done or moved; the numbers stay so
-older references still resolve.
+Ranks 1 to 4c (P1, X90, X92, X93) and 11 (X76, now Fix-8) are done or moved, and ranks 12 and 13
+(X71, X73) were removed with the other non-TMLE items (Eric, 2026-11-14); the numbers stay so older
+references still resolve.
 
 ## In flight
 
@@ -118,3 +117,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-13 20:2x: X6 claimed by cloud thread "Add continuous-time survival and competing risks" (jceyf4) after X91 part G (#636); roadmap X6 parts (a) to (f) remain; planning.
 - 2026-11-13 20:5x: X70 part (d) merged (cleverly-tmle #638, main cad94194). Parts (c), (a), (b1) on their own branches; (b) split into (b1)/(b2) after plan review 3 (Eric chose to build (b)).
 - 2026-11-14 01:xx: X6 plan rev 5 after four reviews (sources plans #600); PR C implemented, reviewed and its study declared at cleverly-tmle bd03c0eb; pilot runner requested.
+- 2026-11-14 04:3x: Eric removed the roadmap items that only extend non-TMLE estimators: X71, X72, X73, X74, F35, F36 (thread "Pick next roadmap rows to open"; cleverly-tmle roadmap PR). Their refusals redirect to LTMLE, SDR or IPSI.
