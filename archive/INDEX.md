@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-11-14 | X100 | Plots for survival, adaptive and longitudinal fits: `curve` for a continuous-time survival fit (after X6 PR C), `overlap` for a treatment given at baseline and per time point (X92's open request), `learners`/`calibration` per node and the survival CTMLE selection path, continuous-survival `weights`, longitudinal `balance` (source read first) | #655, #663, #674 | cbd0204 |
 | 2026-11-14 | Fix-15 | Assessment rows and bounds that disagree with the fit: marginal sensitivity limits on a normal quantile beside a t-reference fit; `marginal_bounds()` defaulting to the ATE of an ATT, ATC or ratio fit; `truncation_curve` rows of `SurvivalDRTMLE` and `SurvivalCTMLE` reading available where the call refuses; and the fit kinds the capability sweep lacks (the `UNSWEPT` map of Fix-14) | #656, #666, #668 | aa7fd40 |
 | 2026-11-14 | Fix-16 | Weighted TMLE with a known treatment mechanism: with `treatment_probabilities=` and observation weights that depend on treatment or outcome, the clever covariate uses the design g0 instead of the weighted target's mechanism g_w = g0·E[w | #662 | 2bae095 |
 | 2026-11-14 | X77 | Censored data for continuous-treatment modified policies | #667 | 55e7503 |
