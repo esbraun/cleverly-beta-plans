@@ -458,6 +458,16 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### Fix-16 (closed 2026-11-14)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 70 | Fix-16 Weighted TMLE with a known treatment mechanism: with `treatment_probabilities=` and observation weights that depend on treatment or outcome, the clever covariate uses the design g0 instead of the weighted target's mechanism g_w = g0·E[w|A,W]/E[w|W], so a misspecified outcome model leaves bias that does not shrink with n (X11 PR 2 review probe: +0.006 at n = 20,000, SE 0.0053). Covariate-only weights are unaffected. Audit LTMLE, SDR and DR-TMLE with known mechanisms and weights | claimed | cloud thread "Fix weighted TMLE with known propensity" | exact-law witness, plan |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 1d | Fix-16 weighted TMLE with a known treatment mechanism | a known `treatment_probabilities=` beside observation weights that depend on treatment or outcome: the clever covariate is built from the design mechanism, not the weighted target's, so double robustness is lost (bias +0.006 at n = 20,000, SE 0.0053, X11 PR 2 review) | the clever covariate targets the weighted estimand's mechanism, or the composition is refused with its reason; exact-law witness and a registered study if the fix moves results; the same audit over LTMLE, SDR and DR-TMLE | none; X11 docs point at the fix |
+
 ### X77 (closed 2026-11-14)
 
 | order | row | status | owner | next step |
