@@ -1,0 +1,1 @@
+{"case": "conditional", "n": 100000, "operation_s": 5.031511990000126, "peak_rss_resource_mib": 253.6953125, "metadata": {"seed": 20261114, "p": 4, "learner": "GLM binomial / sklearn logistic", "folds": 3, "targets": 2, "threads": 1}, "estimate_names": ["cate_projection[(intercept)]", "cate_projection[W1]"]}

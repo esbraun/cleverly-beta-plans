@@ -1,0 +1,3 @@
+{"case": "simulated", "n": 1000000, "stage": "fixture", "seconds": 4.94704528200009, "learner_fits": 10, "linear_learner_fits": 0, "cross_fit": true, "folds": 5, "covariates": 2, "split_repeats": 1, "targets": 1, "time_nodes": 1, "rss_peak_mib": 545.296875}
+{"case": "simulated", "n": 1000000, "stage": "simulated", "status": "started", "unix_time": 1794678867.4481626, "grid_cells": 4, "rss_peak_mib": 545.296875}
+{"case": "simulated", "n": 1000000, "stage": "simulated", "status": "ok", "seconds": 14.335217757999999, "learner_fits": 30, "linear_learner_fits": 0, "full_refits": 3, "result_type": "SimulatedConfoundingResult", "shape": null, "grid_cells": 4, "rss_peak_mib": 783.55859375}

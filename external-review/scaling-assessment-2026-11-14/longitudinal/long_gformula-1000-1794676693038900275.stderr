@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/workspace/cleverly-beta-plans/external-review/scaling-assessment-2026-11-14/longitudinal/probe.py", line 45, in <module>
+    start=time.perf_counter();result=engine.fit(frame,outcome='Y',treatment=['A1','A2'],baseline=['W1','W2'],time_varying=[[],['L2']]);elapsed=time.perf_counter()-start
+                                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/cleverly-tmle/src/cleverly/_warnings.py", line 326, in wrapper
+    result = func(*args, **kwargs)
+  File "/workspace/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 5930, in fit
+    self._refuse_design(prepared, plans)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/workspace/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 9674, in _refuse_design
+    raise CapabilityError(
+    ...<5 lines>...
+    )
+cleverly.exceptions.CapabilityError: treatment_learner=GLM(family='binomial') names a family, and the fit chooses the family of each model from its response: binomial for a binary one, multinomial for a categorical one, Gaussian for a normal one. Pass treatment_learner=GLM() with the default family.

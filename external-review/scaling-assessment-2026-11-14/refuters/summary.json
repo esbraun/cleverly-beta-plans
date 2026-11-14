@@ -1,0 +1,2052 @@
+{
+  "source_commit": "619ce112172e11698c4774d752b4f627cad3ffda",
+  "attempts": [
+    {
+      "case": "diagnostics",
+      "n": 2000,
+      "tag": "-smoke-overlap",
+      "status": "finished",
+      "returncode": 1,
+      "wall_seconds": 5.843586742000014,
+      "timeout_seconds": 10,
+      "address_space_limit_gib": 5,
+      "concurrency": "-smoke-overlap"
+    },
+    {
+      "case": "diagnostics",
+      "n": 2000,
+      "tag": "-smoke2-overlap",
+      "status": "finished",
+      "returncode": 0,
+      "wall_seconds": 9.653232177999996,
+      "timeout_seconds": 10,
+      "address_space_limit_gib": 5,
+      "concurrency": "-smoke2-overlap"
+    },
+    {
+      "case": "refute_small",
+      "n": 2000,
+      "tag": "-smoke-overlap",
+      "status": "timeout",
+      "returncode": -9,
+      "wall_seconds": 10.017862101999981,
+      "timeout_seconds": 10,
+      "address_space_limit_gib": 5,
+      "concurrency": "-smoke-overlap"
+    },
+    {
+      "case": "diagnostics",
+      "n": 100000,
+      "tag": "",
+      "status": "finished",
+      "returncode": 0,
+      "wall_seconds": 12.962207436999961,
+      "timeout_seconds": 90,
+      "address_space_limit_gib": 5,
+      "concurrency": "global heavy token; single family process"
+    },
+    {
+      "case": "diagnostics",
+      "n": 300000,
+      "tag": "",
+      "status": "finished",
+      "returncode": 0,
+      "wall_seconds": 19.17190381299997,
+      "timeout_seconds": 90,
+      "address_space_limit_gib": 5,
+      "concurrency": "global heavy token; single family process"
+    },
+    {
+      "case": "diagnostics",
+      "n": 1000000,
+      "tag": "",
+      "status": "finished",
+      "returncode": 0,
+      "wall_seconds": 42.49652787699995,
+      "timeout_seconds": 90,
+      "address_space_limit_gib": 5,
+      "concurrency": "global heavy token; single family process"
+    },
+    {
+      "case": "controls",
+      "n": 2000,
+      "tag": "",
+      "status": "finished",
+      "returncode": 0,
+      "wall_seconds": 7.446622287999844,
+      "end_unix_time": 1794676775.1303775,
+      "timeout_seconds": 60,
+      "address_space_limit_gib": 5,
+      "concurrency": "global heavy token; single family process"
+    },
+    {
+      "case": "bootstrap",
+      "n": 2000,
+      "tag": "",
+      "status": "finished",
+      "returncode": 0,
+      "wall_seconds": 5.638446608999857,
+      "end_unix_time": 1794676780.8075452,
+      "timeout_seconds": 60,
+      "address_space_limit_gib": 5,
+      "concurrency": "global heavy token; single family process"
+    },
+    {
+      "case": "measurement",
+      "n": 2000,
+      "tag": "",
+      "status": "finished",
+      "returncode": 0,
+      "wall_seconds": 11.712241768000013,
+      "end_unix_time": 1794676792.5719194,
+      "timeout_seconds": 60,
+      "address_space_limit_gib": 5,
+      "concurrency": "global heavy token; single family process"
+    },
+    {
+      "case": "continuous_generated_all",
+      "n": 2000,
+      "tag": "",
+      "status": "finished",
+      "returncode": 0,
+      "wall_seconds": 5.582058180000104,
+      "end_unix_time": 1794676798.1936092,
+      "timeout_seconds": 60,
+      "address_space_limit_gib": 5,
+      "concurrency": "global heavy token; single family process"
+    },
+    {
+      "case": "future",
+      "n": 2000,
+      "tag": "",
+      "status": "finished",
+      "returncode": 0,
+      "wall_seconds": 5.6367028040001514,
+      "end_unix_time": 1794676803.86961,
+      "timeout_seconds": 60,
+      "address_space_limit_gib": 5,
+      "concurrency": "global heavy token; single family process"
+    },
+    {
+      "case": "refute_small",
+      "n": 100000,
+      "tag": "",
+      "status": "finished",
+      "returncode": 0,
+      "wall_seconds": 8.692388341999958,
+      "end_unix_time": 1794676812.5983918,
+      "timeout_seconds": 90,
+      "address_space_limit_gib": 5,
+      "concurrency": "global heavy token; single family process"
+    },
+    {
+      "case": "refute_default",
+      "n": 100000,
+      "tag": "",
+      "status": "finished",
+      "returncode": 0,
+      "wall_seconds": 33.852208238,
+      "end_unix_time": 1794676846.49002,
+      "timeout_seconds": 90,
+      "address_space_limit_gib": 5,
+      "concurrency": "global heavy token; single family process"
+    },
+    {
+      "case": "refute_small",
+      "n": 300000,
+      "tag": "",
+      "status": "finished",
+      "returncode": 0,
+      "wall_seconds": 19.541218285000014,
+      "end_unix_time": 1794676866.079258,
+      "timeout_seconds": 90,
+      "address_space_limit_gib": 5,
+      "concurrency": "global heavy token; single family process"
+    },
+    {
+      "case": "refute_small",
+      "n": 1000000,
+      "tag": "",
+      "status": "finished",
+      "returncode": 0,
+      "wall_seconds": 44.20140344099991,
+      "end_unix_time": 1794676910.3196588,
+      "timeout_seconds": 90,
+      "address_space_limit_gib": 5,
+      "concurrency": "global heavy token; single family process"
+    },
+    {
+      "case": "targeting_masks",
+      "n": 10000,
+      "tag": "",
+      "status": "finished",
+      "returncode": 0,
+      "wall_seconds": 6.441467200000034,
+      "end_unix_time": 1794676948.2666738,
+      "timeout_seconds": 20,
+      "address_space_limit_gib": 5,
+      "concurrency": "global heavy token; single family process"
+    },
+    {
+      "case": "continuous_marginal",
+      "n": 10000,
+      "tag": "",
+      "status": "finished",
+      "returncode": 0,
+      "wall_seconds": 14.652898541000013,
+      "end_unix_time": 1794676962.968795,
+      "timeout_seconds": 45,
+      "address_space_limit_gib": 5,
+      "concurrency": "global heavy token; single family process"
+    },
+    {
+      "case": "missingness",
+      "n": 100000,
+      "tag": "",
+      "status": "timeout",
+      "returncode": -9,
+      "wall_seconds": 60.01585486599993,
+      "end_unix_time": 1794677023.037696,
+      "timeout_seconds": 60,
+      "address_space_limit_gib": 5,
+      "concurrency": "global heavy token; single family process",
+      "timed_out_stage": "tipping_gamma",
+      "stage_elapsed_before_termination_seconds": 50.61614990234375
+    },
+    {
+      "case": "continuous_marginal",
+      "n": 100000,
+      "tag": "",
+      "status": "timeout",
+      "returncode": -9,
+      "wall_seconds": 90.01457434400027,
+      "end_unix_time": 1794678817.0899715,
+      "timeout_seconds": 90,
+      "address_space_limit_gib": 5,
+      "concurrency": "global heavy token; single family process",
+      "child_peak_rss_mib": 322.1796875,
+      "timed_out_stage": "continuous_marginal_default",
+      "stage_elapsed_before_termination_seconds": 82.26481652259827
+    },
+    {
+      "case": "facade",
+      "n": 1000000,
+      "tag": "",
+      "status": "finished",
+      "returncode": 0,
+      "wall_seconds": 21.304957037999884,
+      "end_unix_time": 1794678838.4407322,
+      "timeout_seconds": 45,
+      "address_space_limit_gib": 5,
+      "concurrency": "global heavy token; single family process",
+      "child_peak_rss_mib": 764.265625
+    },
+    {
+      "case": "benchmark",
+      "n": 1000000,
+      "tag": "",
+      "status": "finished",
+      "returncode": 0,
+      "wall_seconds": 17.891592292999576,
+      "end_unix_time": 1794678856.3937747,
+      "timeout_seconds": 45,
+      "address_space_limit_gib": 5,
+      "concurrency": "global heavy token; single family process",
+      "child_peak_rss_mib": 930.6640625
+    },
+    {
+      "case": "simulated",
+      "n": 1000000,
+      "tag": "",
+      "status": "finished",
+      "returncode": 0,
+      "wall_seconds": 25.645623531000183,
+      "end_unix_time": 1794678882.10251,
+      "timeout_seconds": 45,
+      "address_space_limit_gib": 5,
+      "concurrency": "global heavy token; single family process",
+      "child_peak_rss_mib": 783.55859375
+    },
+    {
+      "case": "bootstrap_default",
+      "n": 2000,
+      "tag": "",
+      "status": "finished",
+      "returncode": 0,
+      "wall_seconds": 18.295776903999922,
+      "end_unix_time": 1794678900.5077803,
+      "timeout_seconds": 45,
+      "address_space_limit_gib": 5,
+      "concurrency": "global heavy token; single family process",
+      "child_peak_rss_mib": 196.8984375
+    },
+    {
+      "case": "continuous_generated_default",
+      "n": 2000,
+      "tag": "",
+      "status": "finished",
+      "returncode": 0,
+      "wall_seconds": 21.488750136999897,
+      "end_unix_time": 1794678922.0695992,
+      "timeout_seconds": 60,
+      "address_space_limit_gib": 5,
+      "concurrency": "global heavy token; single family process",
+      "child_peak_rss_mib": 199.59375
+    }
+  ],
+  "operation_and_fixture_records": [
+    {
+      "case": "benchmark",
+      "n": 1000000,
+      "stage": "fixture",
+      "seconds": 5.601755383999716,
+      "learner_fits": 10,
+      "linear_learner_fits": 0,
+      "cross_fit": true,
+      "folds": 5,
+      "covariates": 2,
+      "split_repeats": 1,
+      "targets": 7,
+      "time_nodes": 1,
+      "rss_peak_mib": 675.6328125,
+      "raw_file": "benchmark-1000000.jsonl"
+    },
+    {
+      "case": "benchmark",
+      "n": 1000000,
+      "stage": "benchmark",
+      "status": "ok",
+      "seconds": 6.30454861599992,
+      "learner_fits": 10,
+      "linear_learner_fits": 0,
+      "full_refits": 1,
+      "result_type": "BenchmarkResult",
+      "shape": null,
+      "rss_peak_mib": 930.6640625,
+      "raw_file": "benchmark-1000000.jsonl"
+    },
+    {
+      "case": "bootstrap",
+      "n": 2000,
+      "stage": "fixture",
+      "seconds": 0.13773801699994692,
+      "learner_fits": 10,
+      "linear_learner_fits": 0,
+      "cross_fit": true,
+      "folds": 5,
+      "covariates": 2,
+      "split_repeats": 1,
+      "targets": 7,
+      "time_nodes": 1,
+      "rss_peak_mib": 196.97265625,
+      "raw_file": "bootstrap-2000.jsonl"
+    },
+    {
+      "case": "bootstrap",
+      "n": 2000,
+      "stage": "bootstrap_stability",
+      "status": "ok",
+      "seconds": 0.4077379509999446,
+      "learner_fits": 100,
+      "linear_learner_fits": 0,
+      "full_refits": 10,
+      "result_type": "RefutationResult",
+      "shape": null,
+      "replicates": 10,
+      "completed_test_draws": {
+        "bootstrap_stability": 10
+      },
+      "failed_test_draws": {
+        "bootstrap_stability": 0
+      },
+      "reading_rungs": {
+        "bootstrap_stability": "L0"
+      },
+      "rss_peak_mib": 196.97265625,
+      "raw_file": "bootstrap-2000.jsonl"
+    },
+    {
+      "case": "bootstrap_default",
+      "n": 2000,
+      "stage": "fixture",
+      "seconds": 0.36549195599991435,
+      "learner_fits": 10,
+      "linear_learner_fits": 0,
+      "cross_fit": true,
+      "folds": 5,
+      "covariates": 2,
+      "split_repeats": 1,
+      "targets": 7,
+      "time_nodes": 1,
+      "rss_peak_mib": 196.54296875,
+      "raw_file": "bootstrap_default-2000.jsonl"
+    },
+    {
+      "case": "bootstrap_default",
+      "n": 2000,
+      "stage": "bootstrap_stability",
+      "status": "ok",
+      "seconds": 5.0020831500000895,
+      "learner_fits": 1000,
+      "linear_learner_fits": 0,
+      "full_refits": 100,
+      "result_type": "RefutationResult",
+      "shape": null,
+      "replicates": 100,
+      "repeat_budget_source": "default",
+      "completed_test_draws": {
+        "bootstrap_stability": 100
+      },
+      "failed_test_draws": {
+        "bootstrap_stability": 0
+      },
+      "reading_rungs": {
+        "bootstrap_stability": "L0"
+      },
+      "test_verdicts": {
+        "bootstrap_stability": null
+      },
+      "rss_peak_mib": 196.54296875,
+      "raw_file": "bootstrap_default-2000.jsonl"
+    },
+    {
+      "case": "bootstrap_default",
+      "n": 2000,
+      "stage": "bootstrap_measurement_error",
+      "status": "ok",
+      "seconds": 5.2348703009997735,
+      "learner_fits": 1000,
+      "linear_learner_fits": 0,
+      "full_refits": 100,
+      "result_type": "RefutationResult",
+      "shape": null,
+      "replicates": 100,
+      "repeat_budget_source": "default",
+      "completed_test_draws": {
+        "bootstrap_measurement_error": 100
+      },
+      "failed_test_draws": {
+        "bootstrap_measurement_error": 0
+      },
+      "reading_rungs": {
+        "bootstrap_measurement_error": "L0"
+      },
+      "test_verdicts": {
+        "bootstrap_measurement_error": null
+      },
+      "rss_peak_mib": 196.66796875,
+      "raw_file": "bootstrap_default-2000.jsonl"
+    },
+    {
+      "case": "continuous_generated_all",
+      "n": 2000,
+      "stage": "fixture",
+      "seconds": 0.11679771599983724,
+      "learner_fits": 1,
+      "linear_learner_fits": 1,
+      "cross_fit": false,
+      "folds": 1,
+      "covariates": 2,
+      "split_repeats": 1,
+      "targets": 1,
+      "time_nodes": 1,
+      "rss_peak_mib": 197.94921875,
+      "raw_file": "continuous_generated_all-2000.jsonl"
+    },
+    {
+      "case": "continuous_generated_all",
+      "n": 2000,
+      "stage": "dummy_outcome",
+      "status": "ok",
+      "seconds": 0.09612204099994415,
+      "learner_fits": 10,
+      "linear_learner_fits": 10,
+      "full_refits": 10,
+      "result_type": "RefutationResult",
+      "shape": null,
+      "replicates": 10,
+      "completed_test_draws": {
+        "dummy_outcome": 10
+      },
+      "failed_test_draws": {
+        "dummy_outcome": 0
+      },
+      "reading_rungs": {
+        "dummy_outcome": "L1"
+      },
+      "rss_peak_mib": 198.11328125,
+      "raw_file": "continuous_generated_all-2000.jsonl"
+    },
+    {
+      "case": "continuous_generated_all",
+      "n": 2000,
+      "stage": "simulated_outcome",
+      "status": "ok",
+      "seconds": 0.10465801300006206,
+      "learner_fits": 10,
+      "linear_learner_fits": 10,
+      "full_refits": 10,
+      "result_type": "RefutationResult",
+      "shape": null,
+      "replicates": 10,
+      "completed_test_draws": {
+        "simulated_outcome": 10
+      },
+      "failed_test_draws": {
+        "simulated_outcome": 0
+      },
+      "reading_rungs": {
+        "simulated_outcome": "L1"
+      },
+      "rss_peak_mib": 198.25,
+      "raw_file": "continuous_generated_all-2000.jsonl"
+    },
+    {
+      "case": "continuous_generated_all",
+      "n": 2000,
+      "stage": "plasmode",
+      "status": "ok",
+      "seconds": 0.10547893199986902,
+      "learner_fits": 10,
+      "linear_learner_fits": 10,
+      "full_refits": 10,
+      "result_type": "RefutationResult",
+      "shape": null,
+      "replicates": 10,
+      "completed_test_draws": {
+        "plasmode": 10
+      },
+      "failed_test_draws": {
+        "plasmode": 0
+      },
+      "reading_rungs": {
+        "plasmode": "L1"
+      },
+      "rss_peak_mib": 198.25,
+      "raw_file": "continuous_generated_all-2000.jsonl"
+    },
+    {
+      "case": "continuous_generated_default",
+      "n": 2000,
+      "stage": "fixture",
+      "seconds": 0.1426326739997421,
+      "learner_fits": 1,
+      "linear_learner_fits": 1,
+      "cross_fit": false,
+      "folds": 1,
+      "covariates": 2,
+      "split_repeats": 1,
+      "targets": 1,
+      "time_nodes": 1,
+      "rss_peak_mib": 198.8984375,
+      "raw_file": "continuous_generated_default-2000.jsonl"
+    },
+    {
+      "case": "continuous_generated_default",
+      "n": 2000,
+      "stage": "dummy_outcome",
+      "status": "ok",
+      "seconds": 3.9892677110001387,
+      "learner_fits": 400,
+      "linear_learner_fits": 400,
+      "full_refits": 400,
+      "result_type": "RefutationResult",
+      "shape": null,
+      "replicates": 400,
+      "repeat_budget_source": "default",
+      "completed_test_draws": {
+        "dummy_outcome": 400
+      },
+      "failed_test_draws": {
+        "dummy_outcome": 0
+      },
+      "reading_rungs": {
+        "dummy_outcome": "L2"
+      },
+      "test_verdicts": {
+        "dummy_outcome": true
+      },
+      "rss_peak_mib": 199.19921875,
+      "raw_file": "continuous_generated_default-2000.jsonl"
+    },
+    {
+      "case": "continuous_generated_default",
+      "n": 2000,
+      "stage": "simulated_outcome",
+      "status": "ok",
+      "seconds": 4.43960104100006,
+      "learner_fits": 400,
+      "linear_learner_fits": 400,
+      "full_refits": 400,
+      "result_type": "RefutationResult",
+      "shape": null,
+      "replicates": 400,
+      "repeat_budget_source": "default",
+      "completed_test_draws": {
+        "simulated_outcome": 400
+      },
+      "failed_test_draws": {
+        "simulated_outcome": 0
+      },
+      "reading_rungs": {
+        "simulated_outcome": "L2"
+      },
+      "test_verdicts": {
+        "simulated_outcome": true
+      },
+      "rss_peak_mib": 199.32421875,
+      "raw_file": "continuous_generated_default-2000.jsonl"
+    },
+    {
+      "case": "continuous_generated_default",
+      "n": 2000,
+      "stage": "plasmode",
+      "status": "ok",
+      "seconds": 5.059447737000028,
+      "learner_fits": 400,
+      "linear_learner_fits": 400,
+      "full_refits": 400,
+      "result_type": "RefutationResult",
+      "shape": null,
+      "replicates": 400,
+      "repeat_budget_source": "default",
+      "completed_test_draws": {
+        "plasmode": 400
+      },
+      "failed_test_draws": {
+        "plasmode": 0
+      },
+      "reading_rungs": {
+        "plasmode": "L2"
+      },
+      "test_verdicts": {
+        "plasmode": true
+      },
+      "rss_peak_mib": 199.32421875,
+      "raw_file": "continuous_generated_default-2000.jsonl"
+    },
+    {
+      "case": "continuous_marginal",
+      "n": 10000,
+      "stage": "fixture",
+      "seconds": 0.1387913240000671,
+      "learner_fits": 1,
+      "linear_learner_fits": 1,
+      "cross_fit": false,
+      "folds": 1,
+      "covariates": 2,
+      "split_repeats": 1,
+      "targets": 5,
+      "time_nodes": 1,
+      "rss_peak_mib": 198.72265625,
+      "raw_file": "continuous_marginal-10000.jsonl"
+    },
+    {
+      "case": "continuous_marginal",
+      "n": 10000,
+      "stage": "continuous_marginal_default",
+      "status": "ok",
+      "seconds": 9.37561652699992,
+      "learner_fits": 0,
+      "linear_learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "MarginalSensitivityBounds",
+      "shape": null,
+      "gamma": [
+        1.0,
+        1.5,
+        2.0
+      ],
+      "rss_peak_mib": 206.33203125,
+      "raw_file": "continuous_marginal-10000.jsonl"
+    },
+    {
+      "case": "continuous_marginal",
+      "n": 100000,
+      "stage": "fixture",
+      "seconds": 0.47203680800021175,
+      "learner_fits": 1,
+      "linear_learner_fits": 1,
+      "cross_fit": false,
+      "folds": 1,
+      "covariates": 2,
+      "split_repeats": 1,
+      "targets": 5,
+      "time_nodes": 1,
+      "rss_peak_mib": 241.33203125,
+      "raw_file": "continuous_marginal-100000.jsonl"
+    },
+    {
+      "case": "controls",
+      "n": 2000,
+      "stage": "fixture",
+      "seconds": 0.14809674899993297,
+      "learner_fits": 10,
+      "linear_learner_fits": 0,
+      "cross_fit": true,
+      "folds": 5,
+      "covariates": 2,
+      "split_repeats": 1,
+      "targets": 7,
+      "time_nodes": 1,
+      "rss_peak_mib": 197.03515625,
+      "raw_file": "controls-2000.jsonl"
+    },
+    {
+      "case": "controls",
+      "n": 2000,
+      "stage": "negative_control_outcome",
+      "status": "ok",
+      "seconds": 0.04843643799995334,
+      "learner_fits": 10,
+      "linear_learner_fits": 0,
+      "full_refits": 1,
+      "result_type": "RefutationResult",
+      "shape": null,
+      "completed_test_draws": {
+        "negative_control_outcome": 1
+      },
+      "failed_test_draws": {
+        "negative_control_outcome": 0
+      },
+      "reading_rungs": {
+        "negative_control_outcome": "L0"
+      },
+      "rss_peak_mib": 197.16015625,
+      "raw_file": "controls-2000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 100000,
+      "stage": "fixture",
+      "seconds": 0.6829342869999664,
+      "learner_fits": 10,
+      "cross_fit": true,
+      "folds": 5,
+      "rss_peak_mib": 244.9765625,
+      "raw_file": "diagnostics-100000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 100000,
+      "stage": "score",
+      "status": "ok",
+      "seconds": 0.003399067000032119,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "ScoreCheck",
+      "shape": null,
+      "rss_peak_mib": 244.9765625,
+      "raw_file": "diagnostics-100000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 100000,
+      "stage": "nuisance",
+      "status": "ok",
+      "seconds": 0.3439136439999402,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "NuisanceDiagnostics",
+      "shape": null,
+      "rss_peak_mib": 249.83203125,
+      "raw_file": "diagnostics-100000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 100000,
+      "stage": "positivity",
+      "status": "ok",
+      "seconds": 0.06901446400001987,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "PositivityReport",
+      "shape": null,
+      "rss_peak_mib": 249.83203125,
+      "raw_file": "diagnostics-100000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 100000,
+      "stage": "balance",
+      "status": "ok",
+      "seconds": 0.02584725399992749,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "CovariateBalance",
+      "shape": null,
+      "rss_peak_mib": 249.83203125,
+      "raw_file": "diagnostics-100000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 100000,
+      "stage": "evalue",
+      "status": "ok",
+      "seconds": 0.00048825099997884536,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "EValue",
+      "shape": null,
+      "rss_peak_mib": 249.83203125,
+      "raw_file": "diagnostics-100000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 100000,
+      "stage": "elements",
+      "status": "ok",
+      "seconds": 0.006552784999939831,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "SensitivityElements",
+      "shape": null,
+      "rss_peak_mib": 249.83203125,
+      "raw_file": "diagnostics-100000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 100000,
+      "stage": "omitted_bounds",
+      "status": "ok",
+      "seconds": 0.009769146000053297,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "SensitivityBounds",
+      "shape": null,
+      "rss_peak_mib": 249.83203125,
+      "raw_file": "diagnostics-100000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 100000,
+      "stage": "robustness",
+      "status": "ok",
+      "seconds": 0.01344803800009231,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "RobustnessValue",
+      "shape": null,
+      "rss_peak_mib": 249.83203125,
+      "raw_file": "diagnostics-100000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 100000,
+      "stage": "contour",
+      "status": "ok",
+      "seconds": 0.00791924600002858,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "SensitivityContour",
+      "shape": null,
+      "rss_peak_mib": 251.23828125,
+      "raw_file": "diagnostics-100000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 100000,
+      "stage": "marginal_binary",
+      "status": "ok",
+      "seconds": 0.04535611699998299,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "MarginalSensitivityBounds",
+      "shape": null,
+      "rss_peak_mib": 264.23828125,
+      "raw_file": "diagnostics-100000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 100000,
+      "stage": "truncation",
+      "status": "ok",
+      "seconds": 1.5489773550000336,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "DataFrame",
+      "shape": [
+        56,
+        15
+      ],
+      "rss_peak_mib": 291.3984375,
+      "raw_file": "diagnostics-100000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 100000,
+      "stage": "validate",
+      "status": "ok",
+      "seconds": 0.46134293199997956,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "ValidationReport",
+      "shape": null,
+      "rss_peak_mib": 291.3984375,
+      "raw_file": "diagnostics-100000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 100000,
+      "stage": "assess",
+      "status": "ok",
+      "seconds": 0.04104913300000135,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "AssessmentReport",
+      "shape": null,
+      "rss_peak_mib": 291.3984375,
+      "raw_file": "diagnostics-100000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 100000,
+      "stage": "assess_cached",
+      "status": "ok",
+      "seconds": 5.9138999972674355e-05,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "AssessmentReport",
+      "shape": null,
+      "rss_peak_mib": 291.3984375,
+      "raw_file": "diagnostics-100000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 1000000,
+      "stage": "fixture",
+      "seconds": 8.063651175000018,
+      "learner_fits": 10,
+      "cross_fit": true,
+      "folds": 5,
+      "rss_peak_mib": 675.41796875,
+      "raw_file": "diagnostics-1000000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 1000000,
+      "stage": "score",
+      "status": "ok",
+      "seconds": 0.008880467000039971,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "ScoreCheck",
+      "shape": null,
+      "rss_peak_mib": 675.41796875,
+      "raw_file": "diagnostics-1000000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 1000000,
+      "stage": "nuisance",
+      "status": "ok",
+      "seconds": 5.986251766999999,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "NuisanceDiagnostics",
+      "shape": null,
+      "rss_peak_mib": 744.2734375,
+      "raw_file": "diagnostics-1000000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 1000000,
+      "stage": "positivity",
+      "status": "ok",
+      "seconds": 1.4457710010000255,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "PositivityReport",
+      "shape": null,
+      "rss_peak_mib": 744.2734375,
+      "raw_file": "diagnostics-1000000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 1000000,
+      "stage": "balance",
+      "status": "ok",
+      "seconds": 0.31786360400008107,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "CovariateBalance",
+      "shape": null,
+      "rss_peak_mib": 744.2734375,
+      "raw_file": "diagnostics-1000000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 1000000,
+      "stage": "evalue",
+      "status": "ok",
+      "seconds": 0.0011255660000415446,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "EValue",
+      "shape": null,
+      "rss_peak_mib": 744.2734375,
+      "raw_file": "diagnostics-1000000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 1000000,
+      "stage": "elements",
+      "status": "ok",
+      "seconds": 0.10895857700006673,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "SensitivityElements",
+      "shape": null,
+      "rss_peak_mib": 744.2734375,
+      "raw_file": "diagnostics-1000000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 1000000,
+      "stage": "omitted_bounds",
+      "status": "ok",
+      "seconds": 0.16888533600001665,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "SensitivityBounds",
+      "shape": null,
+      "rss_peak_mib": 744.2734375,
+      "raw_file": "diagnostics-1000000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 1000000,
+      "stage": "robustness",
+      "status": "ok",
+      "seconds": 0.12329954899996665,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "RobustnessValue",
+      "shape": null,
+      "rss_peak_mib": 744.2734375,
+      "raw_file": "diagnostics-1000000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 1000000,
+      "stage": "contour",
+      "status": "ok",
+      "seconds": 0.13724509500002569,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "SensitivityContour",
+      "shape": null,
+      "rss_peak_mib": 744.2734375,
+      "raw_file": "diagnostics-1000000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 1000000,
+      "stage": "marginal_binary",
+      "status": "ok",
+      "seconds": 0.7439270680000618,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "MarginalSensitivityBounds",
+      "shape": null,
+      "rss_peak_mib": 866.39453125,
+      "raw_file": "diagnostics-1000000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 1000000,
+      "stage": "truncation",
+      "status": "ok",
+      "seconds": 12.876077123999949,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "DataFrame",
+      "shape": [
+        56,
+        15
+      ],
+      "rss_peak_mib": 980.7890625,
+      "raw_file": "diagnostics-1000000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 1000000,
+      "stage": "validate",
+      "status": "ok",
+      "seconds": 5.313776593000057,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "ValidationReport",
+      "shape": null,
+      "rss_peak_mib": 980.7890625,
+      "raw_file": "diagnostics-1000000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 1000000,
+      "stage": "assess",
+      "status": "ok",
+      "seconds": 0.557152487000053,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "AssessmentReport",
+      "shape": null,
+      "rss_peak_mib": 980.7890625,
+      "raw_file": "diagnostics-1000000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 1000000,
+      "stage": "assess_cached",
+      "status": "ok",
+      "seconds": 0.00010532199996760028,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "AssessmentReport",
+      "shape": null,
+      "rss_peak_mib": 980.7890625,
+      "raw_file": "diagnostics-1000000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 2000,
+      "stage": "fixture",
+      "seconds": 0.21354875299999776,
+      "learner_fits": 10,
+      "cross_fit": true,
+      "folds": 5,
+      "rss_peak_mib": 197.484375,
+      "raw_file": "diagnostics-2000-smoke2-overlap.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 2000,
+      "stage": "score",
+      "status": "ok",
+      "seconds": 0.00046863299996857677,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "ScoreCheck",
+      "shape": null,
+      "rss_peak_mib": 197.484375,
+      "raw_file": "diagnostics-2000-smoke2-overlap.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 2000,
+      "stage": "nuisance",
+      "status": "ok",
+      "seconds": 0.0150642629999993,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "NuisanceDiagnostics",
+      "shape": null,
+      "rss_peak_mib": 197.484375,
+      "raw_file": "diagnostics-2000-smoke2-overlap.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 2000,
+      "stage": "positivity",
+      "status": "ok",
+      "seconds": 0.004448325999987901,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "PositivityReport",
+      "shape": null,
+      "rss_peak_mib": 197.484375,
+      "raw_file": "diagnostics-2000-smoke2-overlap.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 2000,
+      "stage": "balance",
+      "status": "ok",
+      "seconds": 0.0017866349999735576,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "CovariateBalance",
+      "shape": null,
+      "rss_peak_mib": 197.484375,
+      "raw_file": "diagnostics-2000-smoke2-overlap.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 2000,
+      "stage": "evalue",
+      "status": "ok",
+      "seconds": 0.0009254180000084489,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "EValue",
+      "shape": null,
+      "rss_peak_mib": 197.6484375,
+      "raw_file": "diagnostics-2000-smoke2-overlap.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 2000,
+      "stage": "elements",
+      "status": "ok",
+      "seconds": 0.000523853999993662,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "SensitivityElements",
+      "shape": null,
+      "rss_peak_mib": 197.6484375,
+      "raw_file": "diagnostics-2000-smoke2-overlap.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 2000,
+      "stage": "omitted_bounds",
+      "status": "ok",
+      "seconds": 0.0024107039999989865,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "SensitivityBounds",
+      "shape": null,
+      "rss_peak_mib": 197.6484375,
+      "raw_file": "diagnostics-2000-smoke2-overlap.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 2000,
+      "stage": "robustness",
+      "status": "ok",
+      "seconds": 0.0009561730000200441,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "RobustnessValue",
+      "shape": null,
+      "rss_peak_mib": 197.6484375,
+      "raw_file": "diagnostics-2000-smoke2-overlap.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 2000,
+      "stage": "contour",
+      "status": "ok",
+      "seconds": 0.0020882200000187368,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "SensitivityContour",
+      "shape": null,
+      "rss_peak_mib": 197.6484375,
+      "raw_file": "diagnostics-2000-smoke2-overlap.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 2000,
+      "stage": "marginal_binary",
+      "status": "ok",
+      "seconds": 0.003940881999994872,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "MarginalSensitivityBounds",
+      "shape": null,
+      "rss_peak_mib": 197.6484375,
+      "raw_file": "diagnostics-2000-smoke2-overlap.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 2000,
+      "stage": "truncation",
+      "status": "ok",
+      "seconds": 0.7263026420000074,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "DataFrame",
+      "shape": [
+        56,
+        15
+      ],
+      "rss_peak_mib": 227.6171875,
+      "raw_file": "diagnostics-2000-smoke2-overlap.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 2000,
+      "stage": "validate",
+      "status": "ok",
+      "seconds": 0.028268338999964726,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "ValidationReport",
+      "shape": null,
+      "rss_peak_mib": 227.6171875,
+      "raw_file": "diagnostics-2000-smoke2-overlap.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 2000,
+      "stage": "assess",
+      "status": "ok",
+      "seconds": 0.01403225100000327,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "AssessmentReport",
+      "shape": null,
+      "rss_peak_mib": 227.6171875,
+      "raw_file": "diagnostics-2000-smoke2-overlap.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 2000,
+      "stage": "assess_cached",
+      "status": "ok",
+      "seconds": 8.78110000144261e-05,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "AssessmentReport",
+      "shape": null,
+      "rss_peak_mib": 227.6171875,
+      "raw_file": "diagnostics-2000-smoke2-overlap.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 300000,
+      "stage": "fixture",
+      "seconds": 2.4742144680000138,
+      "learner_fits": 10,
+      "cross_fit": true,
+      "folds": 5,
+      "rss_peak_mib": 336.1796875,
+      "raw_file": "diagnostics-300000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 300000,
+      "stage": "score",
+      "status": "ok",
+      "seconds": 0.005014095999968049,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "ScoreCheck",
+      "shape": null,
+      "rss_peak_mib": 336.1796875,
+      "raw_file": "diagnostics-300000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 300000,
+      "stage": "nuisance",
+      "status": "ok",
+      "seconds": 2.165607336999983,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "NuisanceDiagnostics",
+      "shape": null,
+      "rss_peak_mib": 350.1796875,
+      "raw_file": "diagnostics-300000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 300000,
+      "stage": "positivity",
+      "status": "ok",
+      "seconds": 0.21726797600001646,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "PositivityReport",
+      "shape": null,
+      "rss_peak_mib": 350.1796875,
+      "raw_file": "diagnostics-300000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 300000,
+      "stage": "balance",
+      "status": "ok",
+      "seconds": 0.09769492299994909,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "CovariateBalance",
+      "shape": null,
+      "rss_peak_mib": 350.1796875,
+      "raw_file": "diagnostics-300000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 300000,
+      "stage": "evalue",
+      "status": "ok",
+      "seconds": 0.001116567000053692,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "EValue",
+      "shape": null,
+      "rss_peak_mib": 350.1796875,
+      "raw_file": "diagnostics-300000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 300000,
+      "stage": "elements",
+      "status": "ok",
+      "seconds": 0.023246590000098877,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "SensitivityElements",
+      "shape": null,
+      "rss_peak_mib": 350.1796875,
+      "raw_file": "diagnostics-300000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 300000,
+      "stage": "omitted_bounds",
+      "status": "ok",
+      "seconds": 0.029149351000000934,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "SensitivityBounds",
+      "shape": null,
+      "rss_peak_mib": 350.1796875,
+      "raw_file": "diagnostics-300000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 300000,
+      "stage": "robustness",
+      "status": "ok",
+      "seconds": 0.050809638000032464,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "RobustnessValue",
+      "shape": null,
+      "rss_peak_mib": 350.1796875,
+      "raw_file": "diagnostics-300000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 300000,
+      "stage": "contour",
+      "status": "ok",
+      "seconds": 0.04028071599998384,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "SensitivityContour",
+      "shape": null,
+      "rss_peak_mib": 354.66015625,
+      "raw_file": "diagnostics-300000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 300000,
+      "stage": "marginal_binary",
+      "status": "ok",
+      "seconds": 0.2879746610000211,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "MarginalSensitivityBounds",
+      "shape": null,
+      "rss_peak_mib": 395.78515625,
+      "raw_file": "diagnostics-300000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 300000,
+      "stage": "truncation",
+      "status": "ok",
+      "seconds": 4.781675230000019,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "DataFrame",
+      "shape": [
+        56,
+        15
+      ],
+      "rss_peak_mib": 457.26953125,
+      "raw_file": "diagnostics-300000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 300000,
+      "stage": "validate",
+      "status": "ok",
+      "seconds": 2.1710310050000317,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "ValidationReport",
+      "shape": null,
+      "rss_peak_mib": 457.26953125,
+      "raw_file": "diagnostics-300000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 300000,
+      "stage": "assess",
+      "status": "ok",
+      "seconds": 0.21507629899997482,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "AssessmentReport",
+      "shape": null,
+      "rss_peak_mib": 457.26953125,
+      "raw_file": "diagnostics-300000.jsonl"
+    },
+    {
+      "case": "diagnostics",
+      "n": 300000,
+      "stage": "assess_cached",
+      "status": "ok",
+      "seconds": 9.543199996642215e-05,
+      "learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "AssessmentReport",
+      "shape": null,
+      "rss_peak_mib": 457.26953125,
+      "raw_file": "diagnostics-300000.jsonl"
+    },
+    {
+      "case": "facade",
+      "n": 1000000,
+      "stage": "fixture",
+      "seconds": 8.351551181000104,
+      "learner_fits": 10,
+      "linear_learner_fits": 0,
+      "cross_fit": true,
+      "folds": 5,
+      "covariates": 2,
+      "split_repeats": 1,
+      "targets": 7,
+      "time_nodes": 1,
+      "rss_peak_mib": 679.984375,
+      "raw_file": "facade-1000000.jsonl"
+    },
+    {
+      "case": "facade",
+      "n": 1000000,
+      "stage": "assess_cold",
+      "status": "ok",
+      "seconds": 6.981550287000118,
+      "learner_fits": 0,
+      "linear_learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "AssessmentReport",
+      "shape": null,
+      "rss_peak_mib": 764.265625,
+      "raw_file": "facade-1000000.jsonl"
+    },
+    {
+      "case": "facade",
+      "n": 1000000,
+      "stage": "assess_cached",
+      "status": "ok",
+      "seconds": 7.813699994585477e-05,
+      "learner_fits": 0,
+      "linear_learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "AssessmentReport",
+      "shape": null,
+      "rss_peak_mib": 764.265625,
+      "raw_file": "facade-1000000.jsonl"
+    },
+    {
+      "case": "future",
+      "n": 2000,
+      "stage": "fixture",
+      "seconds": 0.14334080300000096,
+      "learner_fits": 8,
+      "linear_learner_fits": 4,
+      "cross_fit": true,
+      "folds": 2,
+      "covariates": 2,
+      "split_repeats": 1,
+      "targets": 3,
+      "time_nodes": 2,
+      "rss_peak_mib": 199.18359375,
+      "raw_file": "future-2000.jsonl"
+    },
+    {
+      "case": "future",
+      "n": 2000,
+      "stage": "future_treatment",
+      "status": "ok",
+      "seconds": 0.2145714279999993,
+      "learner_fits": 2,
+      "linear_learner_fits": 2,
+      "full_refits": 0,
+      "result_type": "RefutationResult",
+      "shape": null,
+      "additional_full_estimator_fits": 1,
+      "fit_note": "future-treatment creates one point TMLE via .fit rather than .refit",
+      "completed_test_draws": {
+        "future_treatment": 1
+      },
+      "failed_test_draws": {
+        "future_treatment": 0
+      },
+      "reading_rungs": {
+        "future_treatment": "L0"
+      },
+      "rss_peak_mib": 205.01171875,
+      "raw_file": "future-2000.jsonl"
+    },
+    {
+      "case": "future",
+      "n": 2000,
+      "stage": "longitudinal_default_tests",
+      "status": "ok",
+      "seconds": 0.24578794300009577,
+      "learner_fits": 48,
+      "linear_learner_fits": 24,
+      "full_refits": 6,
+      "result_type": "RefutationResult",
+      "shape": null,
+      "replicates": 2,
+      "completed_test_draws": {
+        "placebo": 2,
+        "random_common_cause": 2,
+        "subset": 2
+      },
+      "failed_test_draws": {
+        "placebo": 0,
+        "random_common_cause": 0,
+        "subset": 0
+      },
+      "reading_rungs": {
+        "placebo": "L0",
+        "random_common_cause": "L0",
+        "subset": "L0"
+      },
+      "rss_peak_mib": 205.01171875,
+      "raw_file": "future-2000.jsonl"
+    },
+    {
+      "case": "measurement",
+      "n": 2000,
+      "stage": "fixture",
+      "seconds": 0.13616811899987624,
+      "learner_fits": 10,
+      "linear_learner_fits": 0,
+      "cross_fit": true,
+      "folds": 5,
+      "covariates": 2,
+      "split_repeats": 1,
+      "targets": 7,
+      "time_nodes": 1,
+      "rss_peak_mib": 197.390625,
+      "raw_file": "measurement-2000.jsonl"
+    },
+    {
+      "case": "measurement",
+      "n": 2000,
+      "stage": "bootstrap_measurement_error",
+      "status": "ok",
+      "seconds": 1.664967942999965,
+      "learner_fits": 400,
+      "linear_learner_fits": 0,
+      "full_refits": 40,
+      "result_type": "RefutationResult",
+      "shape": null,
+      "replicates": 40,
+      "completed_test_draws": {
+        "bootstrap_measurement_error": 40
+      },
+      "failed_test_draws": {
+        "bootstrap_measurement_error": 0
+      },
+      "reading_rungs": {
+        "bootstrap_measurement_error": "L0"
+      },
+      "rss_peak_mib": 197.515625,
+      "raw_file": "measurement-2000.jsonl"
+    },
+    {
+      "case": "missingness",
+      "n": 100000,
+      "stage": "fixture",
+      "seconds": 0.8479354749999857,
+      "learner_fits": 15,
+      "linear_learner_fits": 0,
+      "cross_fit": true,
+      "folds": 5,
+      "covariates": 2,
+      "split_repeats": 1,
+      "targets": 7,
+      "time_nodes": 1,
+      "rss_peak_mib": 243.72265625,
+      "raw_file": "missingness-100000.jsonl"
+    },
+    {
+      "case": "missingness",
+      "n": 100000,
+      "stage": "missingness_tilt",
+      "status": "ok",
+      "seconds": 3.367759420999846,
+      "learner_fits": 0,
+      "linear_learner_fits": 0,
+      "full_refits": 0,
+      "result_type": "MissingnessTilt",
+      "shape": null,
+      "rss_peak_mib": 281.3515625,
+      "raw_file": "missingness-100000.jsonl"
+    },
+    {
+      "case": "refute_default",
+      "n": 100000,
+      "stage": "fixture",
+      "seconds": 0.6959791849999419,
+      "learner_fits": 10,
+      "linear_learner_fits": 0,
+      "cross_fit": true,
+      "folds": 5,
+      "covariates": 2,
+      "split_repeats": 1,
+      "targets": 7,
+      "time_nodes": 1,
+      "rss_peak_mib": 243.23046875,
+      "raw_file": "refute_default-100000.jsonl"
+    },
+    {
+      "case": "refute_default",
+      "n": 100000,
+      "stage": "default",
+      "status": "ok",
+      "seconds": 28.067642651000142,
+      "learner_fits": 600,
+      "linear_learner_fits": 0,
+      "full_refits": 60,
+      "result_type": "RefutationResult",
+      "shape": null,
+      "replicates": 20,
+      "tests": [
+        "placebo",
+        "random_common_cause",
+        "subset"
+      ],
+      "completed_test_draws": {
+        "placebo": 20,
+        "random_common_cause": 20,
+        "subset": 20
+      },
+      "failed_test_draws": {
+        "placebo": 0,
+        "random_common_cause": 0,
+        "subset": 0
+      },
+      "reading_rungs": {
+        "placebo": "L0",
+        "random_common_cause": "L0",
+        "subset": "L0"
+      },
+      "rss_peak_mib": 267.9765625,
+      "raw_file": "refute_default-100000.jsonl"
+    },
+    {
+      "case": "refute_small",
+      "n": 100000,
+      "stage": "fixture",
+      "seconds": 0.7996402559999751,
+      "learner_fits": 10,
+      "linear_learner_fits": 0,
+      "cross_fit": true,
+      "folds": 5,
+      "covariates": 2,
+      "split_repeats": 1,
+      "targets": 7,
+      "time_nodes": 1,
+      "rss_peak_mib": 244.9375,
+      "raw_file": "refute_small-100000.jsonl"
+    },
+    {
+      "case": "refute_small",
+      "n": 100000,
+      "stage": "placebo",
+      "status": "ok",
+      "seconds": 0.9475863339998796,
+      "learner_fits": 20,
+      "linear_learner_fits": 0,
+      "full_refits": 2,
+      "result_type": "RefutationResult",
+      "shape": null,
+      "replicates": 2,
+      "completed_test_draws": {
+        "placebo": 2
+      },
+      "failed_test_draws": {
+        "placebo": 0
+      },
+      "reading_rungs": {
+        "placebo": "L0"
+      },
+      "rss_peak_mib": 267.92578125,
+      "raw_file": "refute_small-100000.jsonl"
+    },
+    {
+      "case": "refute_small",
+      "n": 100000,
+      "stage": "random_common_cause",
+      "status": "ok",
+      "seconds": 0.8893842200000108,
+      "learner_fits": 20,
+      "linear_learner_fits": 0,
+      "full_refits": 2,
+      "result_type": "RefutationResult",
+      "shape": null,
+      "replicates": 2,
+      "completed_test_draws": {
+        "random_common_cause": 2
+      },
+      "failed_test_draws": {
+        "random_common_cause": 0
+      },
+      "reading_rungs": {
+        "random_common_cause": "L0"
+      },
+      "rss_peak_mib": 269.2265625,
+      "raw_file": "refute_small-100000.jsonl"
+    },
+    {
+      "case": "refute_small",
+      "n": 100000,
+      "stage": "subset",
+      "status": "ok",
+      "seconds": 0.6072746469999402,
+      "learner_fits": 20,
+      "linear_learner_fits": 0,
+      "full_refits": 2,
+      "result_type": "RefutationResult",
+      "shape": null,
+      "replicates": 2,
+      "completed_test_draws": {
+        "subset": 2
+      },
+      "failed_test_draws": {
+        "subset": 0
+      },
+      "reading_rungs": {
+        "subset": "L0"
+      },
+      "rss_peak_mib": 269.2265625,
+      "raw_file": "refute_small-100000.jsonl"
+    },
+    {
+      "case": "refute_small",
+      "n": 1000000,
+      "stage": "fixture",
+      "seconds": 5.250947065999981,
+      "learner_fits": 10,
+      "linear_learner_fits": 0,
+      "cross_fit": true,
+      "folds": 5,
+      "covariates": 2,
+      "split_repeats": 1,
+      "targets": 7,
+      "time_nodes": 1,
+      "rss_peak_mib": 674.875,
+      "raw_file": "refute_small-1000000.jsonl"
+    },
+    {
+      "case": "refute_small",
+      "n": 1000000,
+      "stage": "placebo",
+      "status": "ok",
+      "seconds": 9.063795010000149,
+      "learner_fits": 20,
+      "linear_learner_fits": 0,
+      "full_refits": 2,
+      "result_type": "RefutationResult",
+      "shape": null,
+      "replicates": 2,
+      "completed_test_draws": {
+        "placebo": 2
+      },
+      "failed_test_draws": {
+        "placebo": 0
+      },
+      "reading_rungs": {
+        "placebo": "L0"
+      },
+      "rss_peak_mib": 899.21875,
+      "raw_file": "refute_small-1000000.jsonl"
+    },
+    {
+      "case": "refute_small",
+      "n": 1000000,
+      "stage": "random_common_cause",
+      "status": "ok",
+      "seconds": 10.78104581599996,
+      "learner_fits": 20,
+      "linear_learner_fits": 0,
+      "full_refits": 2,
+      "result_type": "RefutationResult",
+      "shape": null,
+      "replicates": 2,
+      "completed_test_draws": {
+        "random_common_cause": 2
+      },
+      "failed_test_draws": {
+        "random_common_cause": 0
+      },
+      "reading_rungs": {
+        "random_common_cause": "L0"
+      },
+      "rss_peak_mib": 920.453125,
+      "raw_file": "refute_small-1000000.jsonl"
+    },
+    {
+      "case": "refute_small",
+      "n": 1000000,
+      "stage": "subset",
+      "status": "ok",
+      "seconds": 13.840343792999874,
+      "learner_fits": 20,
+      "linear_learner_fits": 0,
+      "full_refits": 2,
+      "result_type": "RefutationResult",
+      "shape": null,
+      "replicates": 2,
+      "completed_test_draws": {
+        "subset": 2
+      },
+      "failed_test_draws": {
+        "subset": 0
+      },
+      "reading_rungs": {
+        "subset": "L0"
+      },
+      "rss_peak_mib": 920.453125,
+      "raw_file": "refute_small-1000000.jsonl"
+    },
+    {
+      "case": "refute_small",
+      "n": 300000,
+      "stage": "fixture",
+      "seconds": 5.941278988000022,
+      "learner_fits": 10,
+      "linear_learner_fits": 0,
+      "cross_fit": true,
+      "folds": 5,
+      "covariates": 2,
+      "split_repeats": 1,
+      "targets": 7,
+      "time_nodes": 1,
+      "rss_peak_mib": 336.7109375,
+      "raw_file": "refute_small-300000.jsonl"
+    },
+    {
+      "case": "refute_small",
+      "n": 300000,
+      "stage": "placebo",
+      "status": "ok",
+      "seconds": 3.8274025240000356,
+      "learner_fits": 20,
+      "linear_learner_fits": 0,
+      "full_refits": 2,
+      "result_type": "RefutationResult",
+      "shape": null,
+      "replicates": 2,
+      "completed_test_draws": {
+        "placebo": 2
+      },
+      "failed_test_draws": {
+        "placebo": 0
+      },
+      "reading_rungs": {
+        "placebo": "L0"
+      },
+      "rss_peak_mib": 403.0859375,
+      "raw_file": "refute_small-300000.jsonl"
+    },
+    {
+      "case": "refute_small",
+      "n": 300000,
+      "stage": "random_common_cause",
+      "status": "ok",
+      "seconds": 2.7563872020000417,
+      "learner_fits": 20,
+      "linear_learner_fits": 0,
+      "full_refits": 2,
+      "result_type": "RefutationResult",
+      "shape": null,
+      "replicates": 2,
+      "completed_test_draws": {
+        "random_common_cause": 2
+      },
+      "failed_test_draws": {
+        "random_common_cause": 0
+      },
+      "reading_rungs": {
+        "random_common_cause": "L0"
+      },
+      "rss_peak_mib": 406.27734375,
+      "raw_file": "refute_small-300000.jsonl"
+    },
+    {
+      "case": "refute_small",
+      "n": 300000,
+      "stage": "subset",
+      "status": "ok",
+      "seconds": 1.8528374049999456,
+      "learner_fits": 20,
+      "linear_learner_fits": 0,
+      "full_refits": 2,
+      "result_type": "RefutationResult",
+      "shape": null,
+      "replicates": 2,
+      "completed_test_draws": {
+        "subset": 2
+      },
+      "failed_test_draws": {
+        "subset": 0
+      },
+      "reading_rungs": {
+        "subset": "L0"
+      },
+      "rss_peak_mib": 406.27734375,
+      "raw_file": "refute_small-300000.jsonl"
+    },
+    {
+      "case": "simulated",
+      "n": 1000000,
+      "stage": "fixture",
+      "seconds": 4.94704528200009,
+      "learner_fits": 10,
+      "linear_learner_fits": 0,
+      "cross_fit": true,
+      "folds": 5,
+      "covariates": 2,
+      "split_repeats": 1,
+      "targets": 1,
+      "time_nodes": 1,
+      "rss_peak_mib": 545.296875,
+      "raw_file": "simulated-1000000.jsonl"
+    },
+    {
+      "case": "simulated",
+      "n": 1000000,
+      "stage": "simulated",
+      "status": "ok",
+      "seconds": 14.335217757999999,
+      "learner_fits": 30,
+      "linear_learner_fits": 0,
+      "full_refits": 3,
+      "result_type": "SimulatedConfoundingResult",
+      "shape": null,
+      "grid_cells": 4,
+      "rss_peak_mib": 783.55859375,
+      "raw_file": "simulated-1000000.jsonl"
+    },
+    {
+      "case": "targeting_masks",
+      "n": 10000,
+      "stage": "default_mask_primitive",
+      "seconds": 0.5812299359999997,
+      "units": 10000,
+      "draws": 2000,
+      "mask_shape": [
+        2000,
+        10000
+      ],
+      "mask_nbytes": 160000000,
+      "inverse_nbytes": 80000,
+      "exact_half_sample_counts": true,
+      "minimum_simultaneous_array_bytes": 480000000,
+      "rss_peak_mib": 647.82421875,
+      "raw_file": "targeting_masks-10000.jsonl"
+    }
+  ]
+}

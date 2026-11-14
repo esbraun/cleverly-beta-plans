@@ -1,0 +1,101 @@
+         1925677 function calls (1924106 primitive calls) in 16.317 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1991 to 50 due to restriction <50>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        3    0.000    0.000   16.317    5.439 probe.py:88(checkpoint)
+        1    0.000    0.000   16.190   16.190 probe.py:93(<lambda>)
+      2/1    0.000    0.000   16.190   16.190 _warnings.py:323(wrapper)
+        1    0.000    0.000   16.190   16.190 study.py:6405(estimate)
+        1    0.000    0.000   16.174   16.174 study.py:6643(_estimate_point)
+        1    0.000    0.000   16.173   16.173 tmle.py:1647(fit)
+        1    0.000    0.000   16.173   16.173 tmle.py:2433(_fit_single)
+        1    0.000    0.000   10.154   10.154 multiplier.py:679(simultaneous_bands)
+        1    0.001    0.001   10.153   10.153 multiplier.py:532(multiplier_critical_value)
+        1    0.893    0.893   10.149   10.149 multiplier.py:604(_two_point_statistics)
+      250    9.235    0.037    9.247    0.037 multiplier.py:480(_fill_multipliers)
+        1    0.000    0.000    5.803    5.803 tmle.py:2728(_targeted_draw)
+        1    0.000    0.000    5.803    5.803 tmle.py:5100(_retarget_detailed)
+        1    0.000    0.000    5.728    5.728 tmle.py:6253(_estimates_for)
+        1    0.020    0.020    5.707    5.707 tmle.py:6492(_modifier_cells)
+        1    0.124    0.124    5.685    5.685 tmle.py:7056(_coefficients_on_constant_cells)
+   100000    4.145    0.000    5.397    0.000 tmle.py:7117(constant)
+   100014    0.130    0.000    1.375    0.000 _arraysetops_impl.py:145(unique)
+   100014    0.786    0.000    1.175    0.000 _arraysetops_impl.py:350(_unique1d)
+    43/10    0.000    0.000    0.159    0.016 <frozen importlib._bootstrap>:1349(_find_and_load)
+     42/9    0.000    0.000    0.159    0.018 <frozen importlib._bootstrap>:1304(_find_and_load_unlocked)
+    42/11    0.000    0.000    0.157    0.014 <frozen importlib._bootstrap>:911(_load_unlocked)
+    42/11    0.000    0.000    0.157    0.014 <frozen importlib._bootstrap_external>:1020(exec_module)
+   115/25    0.000    0.000    0.155    0.006 <frozen importlib._bootstrap>:480(_call_with_frames_removed)
+        1    0.000    0.000    0.114    0.114 tmle.py:4822(_nuisances)
+        1    0.000    0.000    0.114    0.114 tmle.py:4533(_fit_nuisances)
+       42    0.001    0.000    0.110    0.003 <frozen importlib._bootstrap_external>:1093(get_code)
+        1    0.000    0.000    0.108    0.108 _nuisance.py:2156(fit_nuisances)
+       44    0.102    0.002    0.102    0.002 {built-in method builtins.compile}
+       24    0.000    0.000    0.102    0.004 <frozen importlib._bootstrap_external>:1085(source_to_code)
+        2    0.000    0.000    0.102    0.051 _nuisance.py:1091(cross_fit_companion)
+        1    0.099    0.099    0.099    0.099 {method 'argsort' of 'numpy.ndarray' objects}
+        1    0.000    0.000    0.097    0.097 probe.py:92(<lambda>)
+    52/11    0.005    0.000    0.096    0.009 {built-in method builtins.exec}
+        1    0.000    0.000    0.095    0.095 study.py:5170(__init__)
+        1    0.000    0.000    0.095    0.095 study.py:710(prepare)
+        1    0.000    0.000    0.095    0.095 _warnings.py:289(wrapper)
+        1    0.000    0.000    0.095    0.095 causal_data.py:352(from_frame)
+   100013    0.036    0.000    0.090    0.000 core.py:6897(is_masked)
+        2    0.000    0.000    0.089    0.044 _nuisance.py:1183(fit)
+        2    0.005    0.002    0.089    0.044 _nuisance.py:1358(fit_on_rows)
+        2    0.000    0.000    0.083    0.042 _fitting.py:220(fit_learner)
+        2    0.000    0.000    0.078    0.039 base.py:1381(wrapper)
+        2    0.000    0.000    0.078    0.039 _logistic.py:1332(fit)
+        1    0.000    0.000    0.062    0.062 _support.py:1798(classify_point_fit)
+        2    0.000    0.000    0.062    0.031 translate.py:169(from_native)
+        1    0.000    0.000    0.062    0.062 frames.py:86(is_dataframe)
+        2    0.000    0.000    0.061    0.031 translate.py:270(_from_native_impl)
+        1    0.000    0.000    0.061    0.061 _support.py:1474(classify)
+        1    0.000    0.000    0.061    0.061 _support.py:1264(classify_key)
+
+
+         1925677 function calls (1924106 primitive calls) in 16.317 seconds
+
+   Ordered by: internal time
+   List reduced from 1991 to 35 due to restriction <35>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      250    9.235    0.037    9.247    0.037 multiplier.py:480(_fill_multipliers)
+   100000    4.145    0.000    5.397    0.000 tmle.py:7117(constant)
+        1    0.893    0.893   10.149   10.149 multiplier.py:604(_two_point_statistics)
+   100014    0.786    0.000    1.175    0.000 _arraysetops_impl.py:350(_unique1d)
+   100014    0.130    0.000    1.375    0.000 _arraysetops_impl.py:145(unique)
+        1    0.124    0.124    5.685    5.685 tmle.py:7056(_coefficients_on_constant_cells)
+       44    0.102    0.002    0.102    0.002 {built-in method builtins.compile}
+        1    0.099    0.099    0.099    0.099 {method 'argsort' of 'numpy.ndarray' objects}
+   100015    0.060    0.000    0.060    0.000 {method 'flatten' of 'numpy.ndarray' objects}
+   100026    0.048    0.000    0.048    0.000 {built-in method numpy.empty}
+   207256    0.041    0.000    0.041    0.000 {method 'append' of 'list' objects}
+   100014    0.039    0.000    0.054    0.000 _arraysetops_impl.py:131(_unpack_tuple)
+   100013    0.037    0.000    0.053    0.000 core.py:1419(getmask)
+   100013    0.036    0.000    0.090    0.000 core.py:6897(is_masked)
+       13    0.032    0.002    0.032    0.002 loss.py:224(loss_gradient)
+202806/202662    0.032    0.000    0.032    0.000 {built-in method builtins.len}
+   100013    0.032    0.000    0.032    0.000 {built-in method numpy._core._multiarray_umath._unique_hash}
+   100013    0.028    0.000    0.028    0.000 {method 'sort' of 'numpy.ndarray' objects}
+      739    0.028    0.000    0.028    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+   200170    0.027    0.000    0.027    0.000 {built-in method numpy.asanyarray}
+126677/126367    0.022    0.000    0.039    0.000 {built-in method builtins.getattr}
+        1    0.020    0.020    5.707    5.707 tmle.py:6492(_modifier_cells)
+   100014    0.017    0.000    0.017    0.000 _arraysetops_impl.py:139(_unique_dispatcher)
+        1    0.015    0.015    0.023    0.023 submodel.py:795(msm_submodel)
+       21    0.012    0.001    0.012    0.001 {method 'update' of '_blake2.blake2b' objects}
+        4    0.010    0.003    0.011    0.003 _score.py:165(quasi_loglik)
+       15    0.010    0.001    0.010    0.001 _shape_base_impl.py:607(column_stack)
+        5    0.009    0.002    0.009    0.002 _linalg.py:374(solve)
+        4    0.009    0.002    0.009    0.002 shape_base.py:293(hstack)
+        3    0.007    0.002    0.007    0.002 {built-in method numpy._core._multiarray_umath.c_einsum}
+        1    0.006    0.006    0.007    0.007 validate.py:575(check_covariates)
+        1    0.006    0.006    0.006    0.006 {method 'cumsum' of 'numpy.ndarray' objects}
+       13    0.006    0.000    0.007    0.001 _linear_loss.py:186(weight_intercept_raw)
+     1496    0.006    0.000    0.010    0.000 _support.py:378(axes)
+    52/11    0.005    0.000    0.096    0.009 {built-in method builtins.exec}
+
+

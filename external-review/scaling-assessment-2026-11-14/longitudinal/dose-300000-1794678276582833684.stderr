@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/workspace/cleverly-beta-plans/external-review/scaling-assessment-2026-11-14/longitudinal/probe.py", line 95, in <module>
+    start=time.perf_counter();result=engine.fit(frame,outcome='Y',treatment='A',covariates=['W1','W2','W3','W4']);elapsed=time.perf_counter()-start
+                                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/cleverly-tmle/src/cleverly/estimators/dose_response.py", line 631, in fit
+    return self._fit_prepared(engine, prepared)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/workspace/cleverly-tmle/src/cleverly/estimators/dose_response.py", line 648, in _fit_prepared
+    self._preflight_memory(data, nodes.size)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/workspace/cleverly-tmle/src/cleverly/estimators/dose_response.py", line 740, in _preflight_memory
+    raise DataError(
+    ...<3 lines>...
+    )
+cleverly.exceptions.DataError: the quadrature nodes need about 38.3 GB (2448 nodes at 300000 rows); declare fewer pairs or fewer nodes_per_piece, or fewer density bins

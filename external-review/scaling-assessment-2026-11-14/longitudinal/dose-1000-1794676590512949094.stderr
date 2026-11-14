@@ -1,0 +1,2 @@
+/workspace/cleverly-beta-plans/external-review/scaling-assessment-2026-11-14/longitudinal/probe.py:90: DataWarning: 1 pair(s) have a Kish effective size below 50; their intervals are labelled low_dose_support_plugin
+  start=time.perf_counter();result=engine.fit(frame,outcome='Y',treatment='A',covariates=['W1','W2','W3','W4']);elapsed=time.perf_counter()-start
