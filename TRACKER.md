@@ -86,6 +86,7 @@ older references still resolve.
 | 55 | Fix-9 MTP density-ratio tail weighting: the binned density route of the shift ratio (`HazardMTP` and the iterated-mean MTP path) mis-weights an unbounded dose's upper tail | claimed; defect found by X70 (`rows/X70/design-review-c.md` finding 1 on plans branch `claude/project-thread-tkiwcw`) | cloud thread "Fix MTP density-ratio tail weighting" | plan |
 | 58 | X6 Continuous-time survival and competing risks: what X91 part G left open (roadmap X6 (a) to (f)) | plan rev 5 (`rows/X6/plan.md`; four reviews). PR C (curve, contrast, ratio, restricted means targeted through `restricted_horizons=`, E-value) implemented and reviewed on cleverly-tmle `claude/project-thread-jceyf4` @ bd03c0eb; study `continuous-survival-functionals` declared and design-reviewed, pilot runner started. Part (a) default (S or IC) is Eric's call on a decision card | cloud thread "Add continuous-time survival and competing risks" | PR C pilot, set replicates, full run; then PR A on Eric's answer |
 | 60 | X54 Few-cluster intervals for TMLE and LTMLE: remaining parts (a), (b), (c), (e), (h), (i) (Fix-4 delivered (d), (f), (g)) | claimed; Fang et al. reading requested from the local research thread for part (c) | cloud thread "Add few-cluster intervals for TMLE" | plan |
+| 61 | X35 Efficient TMLE ATT and ATC with a known propensity score | reserved for its reading only: `rows/X35/sources.md` (Hahn 1998 not obtainable; bounds read at second hand); no thread has claimed the row | none yet | claim, then plan |
 
 ## Study queue
 
@@ -98,7 +99,7 @@ A finished item leaves this table in the PR that registers its result.
 
 ## IDs
 
-Next free: **X99**, **F42**, **Fix-13**, queue **59**, row order **61**. Take the next one and bump
+Next free: **X99**, **F42**, **Fix-13**, queue **59**, row order **62**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
