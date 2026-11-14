@@ -1,5 +1,12 @@
 # X106 part C1 comparison plan: continuous-time survival memory guard
 
+Rev 2.2, 2026-11-14: the 1k wall-time nonregression is REVISE by section 6's own rule (two
+pilots of 5 pairs, log-ratio SD 0.177 beside a review process and 0.097 alone, each needing more
+than 30 pairs). Both pilots are kept in `evidence/2026-11-14/`. The claim is replaced, after those
+pilots and before any further run, by a direct measure of the work the change adds: the
+in-process time of the check (`check_cost.py`, 2,000 calls) against the 0.05 s absolute floor of
+the same limit. The incremental-RSS limit keeps its paired form. See [acceptance.md](acceptance.md).
+
 Rev 2.1, 2026-11-14 (cloud thread "Guard continuous-survival memory use"). Rev 2.1 adds the
 re-review's minors R1 to R4 (design-review.md, "Re-review of rev 2": READY). Rev 2 adopts every
 finding of [design review 1](design-review.md) (REVISE: 4 majors, 6 minors, 3 nits); finding ids

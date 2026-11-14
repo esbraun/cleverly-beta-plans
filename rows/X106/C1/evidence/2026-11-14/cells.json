@@ -1,0 +1,67 @@
+{
+ "env": {
+  "python": "3.13.14",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "sklearn": "1.9.1",
+  "nproc": 4,
+  "available_memory": 13990481920
+ },
+ "cells": [
+  {
+   "cell": "both_cf_1k",
+   "n": 1000,
+   "J": 2,
+   "Q": 3,
+   "M_max_of_5": 749,
+   "peak_bytes": 186943888,
+   "phase": "walk",
+   "jobs_cloud": 28,
+   "jobs_local_34GB": 69
+  },
+  {
+   "cell": "both_fs_1k",
+   "n": 1000,
+   "J": 2,
+   "Q": 3,
+   "M_max_of_5": 749,
+   "peak_bytes": 186943888,
+   "phase": "walk",
+   "jobs_cloud": 28,
+   "jobs_local_34GB": 69
+  },
+  {
+   "cell": "both_fs_4k / both_cf_4k",
+   "n": 4000,
+   "J": 2,
+   "Q": 3,
+   "M_max_of_5": 2986,
+   "peak_bytes": 2909542576,
+   "phase": "walk",
+   "jobs_cloud": 4,
+   "jobs_local_34GB": 10
+  },
+  {
+   "cell": "positivity_4k",
+   "n": 4000,
+   "J": 2,
+   "Q": 3,
+   "M_max_of_5": 2979,
+   "peak_bytes": 2902738408,
+   "phase": "walk",
+   "jobs_cloud": 4,
+   "jobs_local_34GB": 10
+  },
+  {
+   "cell": "robustness (dependent censoring)",
+   "n": 1000,
+   "J": 2,
+   "Q": 3,
+   "M_max_of_5": 793,
+   "peak_bytes": 197636944,
+   "phase": "walk",
+   "jobs_cloud": 28,
+   "jobs_local_34GB": 68
+  }
+ ]
+}
