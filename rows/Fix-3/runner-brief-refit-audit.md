@@ -286,6 +286,126 @@ Commit the three studies' output folders on a branch `fix3-refit-audit-2` from `
 it, and report their `capture.json` scope and refits entries and the CPU time. Do not edit the
 screen.
 
+## Step 5: settle the moved studies (added 2026-11-14)
+
+The screen lists 22 studies `moved`, but only because a verdict *may* move inside the R_a bound,
+which is conservative. This step settles each one exactly: the new `settle` stage refits *every*
+replicate of each group the study's `bound_flips` names, and the screen then judges those
+verdicts on the refitted intervals instead of the bound. It also redoes the scope and refit
+stages of the four studies that read `refits` with `missing:<k>` (a driver bug, fixed in this
+commit, skipped the primary loop of studies whose keys fit two scenarios on one draw). Same
+machine, cache and environment as before; keep `~/fix3-refit-cache`.
+
+```bash
+cd ~/cleverly-tmle
+git status -s                             # must be empty (step 3's results are committed)
+git fetch origin claude/fix3-pr3
+git merge-base --is-ancestor fix3-refit-audit 80af177dc131c5f3757cb7aeaba09ce70b95621b && echo ancestor-ok   # must print ancestor-ok
+git checkout -B fix3-refit-audit 80af177dc131c5f3757cb7aeaba09ce70b95621b
+git push -u origin fix3-refit-audit       # the run guard needs HEAD == its pushed upstream; never force
+git rev-parse HEAD @{u}                   # both 80af177dc131c5f3757cb7aeaba09ce70b95621b
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export JOBS=$(nproc --all) CACHE=$HOME/fix3-refit-cache
+```
+
+If `git status -s` shows anything, or the ancestor check prints nothing while a local
+`fix3-refit-audit` exists (step 4 left you on a detached HEAD or on `fix3-refit-audit-2`; that is
+fine, the check reads the branch): STOP and report. If the local branch no longer exists, skip
+the check.
+
+**5a: the four `missing:<k>` studies (projected under 1.5 CPU-hours).** `--force` rewrites their
+scope and refit records; the property keys come back from `$CACHE`, so only the primary keys are
+new.
+
+```bash
+S4="cde-tmle learned-rule-intermediate point-treatment-survival point-treatment-survival-policies"
+.venv/bin/python -u -m tests.studies.evidence.asymmetric_refit scope $S4 --force --jobs $JOBS --cache $CACHE > /tmp/fix3-refit-scope-s4.log 2>&1
+.venv/bin/python -u -m tests.studies.evidence.asymmetric_refit project $S4 > /tmp/fix3-refit-project-s4.log 2>&1; tail -n 1 /tmp/fix3-refit-project-s4.log
+.venv/bin/python -u -m tests.studies.evidence.asymmetric_refit refits $S4 --force --jobs $JOBS --cache $CACHE > /tmp/fix3-refit-refits-s4.log 2>&1
+```
+
+The stop conditions are those of steps 1 and 2. If the projection line exceeds 5 CPU-hours: STOP
+and report it.
+
+**5b: the projection (seconds to minutes; fits nothing).**
+
+```bash
+.venv/bin/python -u -m tests.studies.evidence.asymmetric_refit targets --settle > /tmp/fix3-settle-targets.txt
+wc -l /tmp/fix3-settle-targets.txt        # must print 22
+.venv/bin/python -u -m tests.studies.evidence.asymmetric_refit project --settle > /tmp/fix3-settle-project.log 2>&1; tail -n 1 /tmp/fix3-settle-project.log
+```
+
+The last line should read about 463 CPU-hours (from the refits stage's seconds per key). Any other
+target count, or a projection above 600: STOP and report the log.
+
+**5c: settle, in two batches.** The settle stage skips a study whose `settle.csv` exists and its
+checkpoints sit in `$CACHE/<study>/settle`, so a relaunch (same command, a new log name) resumes.
+
+```bash
+LARGE="canonical-ltmle-survival canonical-ltmle-survival-crossfit longitudinal-sdr sequential-baselines canonical-stratified-drtmle"
+SMALL=$(python3 -c "import sys; l=set(sys.argv[1].split()); print(' '.join(s for s in open('/tmp/fix3-settle-targets.txt').read().split() if s not in l))" "$LARGE")
+# batch A: the 17 cheaper studies (projected about 109 CPU-hours, about 7 hours wall at 16 jobs)
+nohup .venv/bin/python -u -m tests.studies.evidence.asymmetric_refit settle $SMALL --jobs $JOBS --cache $CACHE > /tmp/fix3-settle-A1.log 2>&1 &
+echo $! > /tmp/fix3-refit.pid
+# batch B, after A exits: the five expensive studies (projected about 355 CPU-hours, about 22 hours wall)
+nohup .venv/bin/python -u -m tests.studies.evidence.asymmetric_refit settle $LARGE --jobs $JOBS --cache $CACHE > /tmp/fix3-settle-B1.log 2>&1 &
+echo $! > /tmp/fix3-refit.pid
+```
+
+Cost limits: stop batch A (`kill $(cat /tmp/fix3-refit.pid)`) if it passes 270 CPU-hours (wall
+hours x JOBS), and batch B if it passes 890; report either. After batch A, send a short report
+(wall time, CPU-hours, the check below on its studies) and go straight on to batch B without
+waiting. **Pause rule:** if another Fix study needs the machine, let the study in progress finish
+(its JSON line appears in the log), then stop the run and report; it resumes from the next study.
+
+Stop-and-report conditions, read from the `settle` entry of each `capture.json` and from
+`/tmp/fix3-settle-*.log`: a `CRASH`, `failed_keys > 0`, or a target study with no `settle.csv`.
+Replay mismatches are not a stop; the screen judges them.
+
+```bash
+.venv/bin/python - <<'EOF'
+import json, pathlib
+root = pathlib.Path("tests/canonical/asymmetric-refit")
+for slug in pathlib.Path("/tmp/fix3-settle-targets.txt").read_text().split():
+    path = root / slug / "capture.json"
+    s = json.loads(path.read_text()).get("settle") if path.exists() else None
+    if s is None:
+        print(f"{slug}: no settle entry"); continue
+    flag = "FAILED" if s["failed_keys"] or not s["rows"] else "ok"
+    print(f"{flag} {slug}: keys {s['keys_fitted']} rows {s['rows']} mismatch {s['replay_mismatch']} "
+          f"cpu-h {s['seconds_fit'] * s['jobs'] / 3600:.1f}")
+EOF
+grep -c CRASH /tmp/fix3-settle-*.log
+```
+
+**5d: the screen, the test and the commit.** Recompute only the 26 studies' rows; every other row
+must stay byte-identical.
+
+```bash
+.venv/bin/python -u -m tests.studies.evidence.asymmetric_audit $(cat /tmp/fix3-settle-targets.txt) $S4 --jobs $JOBS > /tmp/fix3-settle-screen.log 2>&1; echo "exit $?"
+git diff --numstat tests/canonical/asymmetric-audit-screen.csv   # at most 26 changed lines
+.venv/bin/python -m pytest -q -p no:cacheprovider -n 4 tests/unit/test_asymmetric_audit.py > /tmp/fix3-settle-test.log 2>&1; tail -n 15 /tmp/fix3-settle-test.log
+.venv/bin/python - <<'EOF'
+import pandas as pd
+s = pd.read_csv("tests/canonical/asymmetric-audit-screen.csv", keep_default_na=False)
+print(s["disposition"].value_counts().to_string())
+print(s.loc[s["disposition"].isin(["refits", "moved"]), ["study", "disposition", "scope", "bound_flips", "reason"]].to_string())
+EOF
+git add tests/canonical/asymmetric-refit/*/settle.csv tests/canonical/asymmetric-refit/*/capture.json tests/canonical/asymmetric-refit/*/scope.csv tests/canonical/asymmetric-refit/*/refits.csv tests/canonical/asymmetric-audit-screen.csv
+git status -s                             # nothing else may be modified or untracked
+git commit -m "Settle the PR 3 moved studies by a full refit of their flagged groups"
+git push origin fix3-refit-audit          # a fast-forward; never force
+```
+
+Only the four 5a studies change `scope.csv` and `refits.csv`. Use the trailers of the earlier
+commit. A study still `moved` with a `@settled` flip, or a failing
+`test_no_study_awaits_its_refits`, is a result, not a run failure: commit and report it as is. A
+5a study that now reads `moved` is reported, not settled in this run.
+
+Report: the commit SHA; wall time and CPU-hours of 5a and of each batch; 5b's projection line;
+the check table above; the disposition counts and the `refits`/`moved` table, verbatim; the last
+15 lines of the test log. Do not interpret the results.
+
 ## Report
 
 To the Fix-3 thread via the coordinator:
