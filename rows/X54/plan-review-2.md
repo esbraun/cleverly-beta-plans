@@ -150,3 +150,29 @@ therefore loses availability, through an error, not interval validity. One condi
 study learner's shown-only coverage separately on the draws where the package GLM raised and on
 those where it ran. A reader can then see that the gated coverage is not carried by the separated
 draws, which package-GLM users never get an interval for. With N1 fixed, that split is meaningful.
+
+## Review 3 (confirmation of rev 3)
+
+**Verdict: implement.** No new blockers or majors. N1, N2, N3, the five minors and the Q15
+condition are fixed correctly (rev 3 section 9, "Rev 3: plan review 2"; text checked at
+`plan.md:72`, `:173`, `:749-750`, `:1202`, `:1354`).
+
+- **N1 fixtures.** All 12 seeds in `diag/separation-seeds.txt` raise at `709e2207`. On each, the
+  target is binary on the positive-weight rows, and the largest |y − fitted| at the iteration cap
+  is between 1.9e-8 and 7.5e-7, so the new 1e-6 rule keeps all 12
+  (`PYTHONPATH=. python /tmp/claude-0/x54-review/n1_check.py`; for example
+  `9204121 [(True, 7.51e-07)]`, `9204163 [(True, 2.86e-07)]`). The largest is within a factor of
+  1.3 of the tolerance. A tolerance of 1e-4 would leave more room, and a fractional target still
+  cannot meet it (optional, not a finding).
+- **N2 sizing.** Hand check of the per-cell clause at a margin of −0.03, R = 2,000, 6% discordant
+  draws, true difference 0: SE = √(0.06/2000) = 0.0055. A pass needs an observed difference above
+  −0.03 + 2.576 × 0.0055 = −0.0159, which is z = −2.90, so the pass probability is 0.998. That
+  matches `sizing-output-rev3.txt` (0.9981; family of 36, 0.998³⁶ = 0.935). The pooled clause
+  (−0.01) passes a true difference of −0.005 with probability 1.000 and rejects a true difference
+  of −0.01 with probability 0.995.
+- **N3.** `shown_coverage_lower` (0.92) passes a true 0.95 with probability 1.000 and 0.94 with
+  0.992 at R = 4,000. Outlier SEs cannot carry it.
+- **Minors.** m1: the R5 trigger reads the drawn split. m2: only the no-fold-refit control is
+  declared, with its target stated. m3: the L1 wording is fixed. m4: the predictive figures are
+  reported beside the plug-in one. m5: draws with several flagged nodes are a separate group, and
+  the width numbers are quoted.
