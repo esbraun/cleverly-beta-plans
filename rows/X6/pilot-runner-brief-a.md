@@ -10,7 +10,7 @@ variance): 1,000 draws in each of five cells. It sets the primary replicate coun
 coefficient rule, V7's witness, each cell's failure share and the first-quartile plug-in check.
 The declared study runs later from a new brief.
 
-- Repo: esbraun/cleverly-tmle, branch `claude/x6-part-a`, commit `af25277d`.
+- Repo: esbraun/cleverly-tmle, branch `claude/x6-part-a`, commit `e6d5a70d`.
 - Never push to `claude/project-thread-jceyf4` (another runner is using it).
 - Budget: about 7.2 CPU-hours for the 5,000 base fits (per replicate across the five cells about
   26 s on one core: V1 8.1 s, V2 5.8 s, V3 3.0 s, V4 3.3 s, V7 5.9 s), so about 2 hours on 4 cores.
@@ -23,7 +23,7 @@ The declared study runs later from a new brief.
 cd /home/user/cleverly-tmle
 git fetch origin claude/x6-part-a
 git checkout -B x6-part-a origin/claude/x6-part-a
-test "$(git rev-parse --short=8 HEAD)" = af25277d
+test "$(git rev-parse --short=8 HEAD)" = e6d5a70d
 git status -s   # must be empty
 uv venv --python 3.13 && uv pip install -e ".[dev,docs]"   # skip if .venv exists and imports cleverly from this tree
 ```
@@ -71,7 +71,7 @@ draw count.
 
 3. Stop and report without extending if `halving` is `True` (V7's coefficient changes and V7's
    pilot reruns under a new brief), if the witness is at most 0.2, if any failure share is above
-   0.01, or if `count` is above 7,200. In that case still commit and push the base pilot (step 5) before reporting.
+   0.01, or if `count` is above 7,200 (including `ValueError: no budget up to 50,000 replications meets the primary rule` from `primary_count`; then print the other readings without `count`). In that case still commit and push the base pilot (step 5) before reporting.
 4. **Extension (mechanical).** Only when step 3 did not stop the run: For each cell listed under "extension cells", extend it to 2,000
    draws on the same stream, one cell at a time:
 
@@ -83,7 +83,7 @@ draw count.
    Then print `p.confirmed_departures(rows, count)` after re-reading `rows = p.read()`. A listed
    row needs a diagnosis, which is design work: do not write it, report it.
 5. Check that `git status -s` lists only `tests/studies/continuous_survival_variance_pilot.csv.gz`, then commit only that file, message
-   "Commit the continuous-survival-variance pilot (1,000 draws per cell at af25277d)" (name the
+   "Commit the continuous-survival-variance pilot (1,000 draws per cell at e6d5a70d)" (name the
    extended cells and their 2,000 draws if any) with the session's trailer lines, and push to
    `claude/x6-part-a`. If `git push` fails server-side ("commit_refs"), push the file with the
    GitHub `push_files` tool.
