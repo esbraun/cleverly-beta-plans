@@ -3,3 +3,51 @@
 One dated entry per step, newest last.
 
 - 2026-11-13: row opened.
+- 2026-11-13: scope check after X91 part G (#636): roadmap X6 parts (a) to (f) all remain open,
+  so the row stays open (plans #596 claimed it).
+- 2026-11-13: first look at (a), from `tests/studies/continuous_survival_pilot.csv.gz` (1,000
+  draws per cell) at cleverly-tmle d25c4631. At t = 0.46 two different shortfalls appear:
+  1. `cif[treated, cause2]` (truth 0.054, about 16 events per fit): rms(SE)/SD 0.984, so the
+     variance estimate is nearly unbiased, but cv(SE) 0.30 and corr(estimate, SE) 0.57; misses
+     are one-sided (low 0.096, high 0.025). A logit Wald interval lifts coverage 0.878 to 0.910
+     (cloglog 0.911) at 1k and 0.926 to 0.937 at 4k. A transformation fixes part, not all.
+  2. `cif[control, cause1]` (truth 0.134) and its risk difference: rms(SE)/SD 0.917 at 1k and
+     0.951 at 4k, cv(SE) 0.16: the variance estimate itself is biased low and closes slowly with
+     n; the logit scale barely helps (0.894 to 0.910). Candidate cause: heavy control-arm weights
+     1/pi(0|L) dominating the early-time martingale term (propensity expit(X1 - X2 + X3)). The
+     cross-fitted fit is worse than in sample (0.905 vs 0.940 SE ratio at 1k).
+  Every early estimate is unbiased (rmse/SD 1.000). Oracle-SD coverage is 0.95 to 0.96.
+- 2026-11-13: exploratory runs for (a) (260 draws default fit, 160 draws in three variants; seeds
+  `SeedSequence((20261113, 6, r))`), files in `exploratory/`. The predictable-variation variance
+  on the range-logit scale repairs the sparse-cell shortfall (treated cause 2 coverage 0.892 to
+  0.954); max(IC, PV) widens gated rows 2% to 9% and is rejected. Plan rev 1 written (`plan.md`).
+- 2026-11-13 21:00: Fix-3 thread: PR 2 (#637, head 7cd04de1) already covers ContinuousSurvivalTMLE.
+  Risks take the range-logit interval automatically. Risk differences stay identity until Fix-3
+  PR 3 (correlated MOVER). The interval-audit screen covered continuous-time-survival (10/10
+  groups moved, largest coverage change 0.0079, no flips). For the plan: PR A's variance composes
+  through std_error, and its study must read the shipped (logit) interval and, after PR 3, MOVER
+  differences.
+- 2026-11-13 22:21: release freeze on cleverly-tmle main for 0.2.5 (cut at 210fb8a); no cleverly-tmle merge until the coordinator lifts it. Plans PRs may merge.
+- 2026-11-13 22:30: plan rev 2 written (planner thread). B1 diagnosed on 1,040 + 600 fresh draws
+  (`exploratory/b1_*`): PV is exact at the true nuisances; its martingale term runs 4% to 11% low at
+  the fitted hazards in the sparse cells, under the true Cox model as under selection, and true
+  weights remove only a sixth. PV alone rejected; default candidate S (IC raised to max(IC, PV)
+  where `variance_rel_sd` > 0.125) by the paired rule at R = 14,400 per gated cell; fallback IC with
+  three floors. PR order C, A, B, D, F; E after X70 (b2).
+- 2026-11-13 23:10: plan rev 3 written (planner thread) after review 2. Rev 2's paired rule cannot be
+  sized (six cells pass with at most 0.83 at R = 50,000 even with exact predictions,
+  `exploratory/rev3_sizing.out`); replaced by a per-row ship rule (harm: S nowhere demonstrably above
+  the band where IC is not; benefit: S demonstrably reduces coverage error at one row), 0.997 or more
+  for correct code at R = 3,600 per cell (the guide's at-target branch). Treated cause 2 settled from
+  1,637 draws: S 0.927 against IC 0.898, a reduction, not a repair. Floors from the default's rows,
+  per rule. N4: PR A stores the PV covariance and applies S to contrast/ratio/rmtl/rmst. V6 sharded by
+  memory; about 175 CPU-h with margin.
+- 2026-11-14: PR C implemented and reviewed (impl-review-c.md: fixed, re-reviewed); study continuous-survival-functionals declared at cleverly-tmle bd03c0eb after design review (design-review-c.md: D1 pilot sizing, D2, D5 fixed). Pilot brief pilot-runner-brief-c.md. Plan rev 4 (N5) in progress.
+- 2026-11-14 00:30: plan rev 4 written (planner thread) after review 3 (N5). The 1,637 B1 fits,
+  regenerated with per-draw IC and PV (`exploratory/r4_draws.py`, `r4_read.out`), show that S beats a
+  width-matched IC by at most 0.010 of coverage at any first-quartile target (treated cause 2: S
+  0.927, IC x 1.081 0.917, IC 0.898). PV beats its control by 0.020, but its level is biased low and
+  it loses S >= IC. A skewness shift gains nothing. Decision: the default stays the IC; part (a1)
+  ships the diagnosis and the floors; the correction stays open as X6 (a2), with (d)'s BCa reading
+  as its next evidence.
+- 2026-11-14: rev 5 (review 4). 8.1 states S versus IC with the supported-row numbers (lowest-covering rows lifted 0.7 to 1.4 points at 2.6 to 4.7% width; others +0.000 to 0.003). Both paths written so either answer is implementable: if S, rev 3's PV covariance, S on contrasts, T-a7 to T-a14, the regeneration and the ship rule at R = 3,600 (about 90 CPU-h); if IC, rev 4's private diagonal and floors at R = 1,200 (about 25 CPU-h). Floors label risks and RDs only; V6 moved to (a2); stale S text in 3.3 and 2.1.6 removed; Hall citation dropped; the (a2) roadmap entry cites committed readings. Awaiting Eric's S-or-IC decision.
