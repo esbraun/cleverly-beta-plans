@@ -170,6 +170,31 @@ Stop-and-report conditions are those of step 1, read from the `refits` entry of 
 with no `refits.csv`. Replay mismatches are not a stop. The driver now exits 1 only on a crash
 or a failed key.
 
+## Step 2, split (added 2026-11-14 after the projection stop)
+
+The projection read 132 CPU-hours (the 4x worst case is 528), over the 80 limit. Fix-3 accepts
+the cost and splits step 2 into two batches on the same commit `3c7d6474`, with the same scope
+outputs and cache. Run batch A, then batch B. The refits stage skips a study whose
+`refits.csv` exists, so a relaunch resumes.
+
+```bash
+LARGE="option-outcome-by-arm longitudinal-repeated-crossfit refuter-calibration-point weighted-ltmle canonical-ltmle-competing longitudinal-incremental-dropout option-markov-order ctmle-derivative sequential-baselines weighted-ltmle-crossfit vector-mtp canonical-ltmle-survival"
+SMALL=$(python3 -c "import sys; l=set(sys.argv[1].split()); print(' '.join(s for s in open('/tmp/fix3-refit-targets.txt').read().split() if s not in l))" "$LARGE")
+# batch A: every study but the twelve largest (projected about 46 CPU-hours)
+nohup .venv/bin/python -u -m tests.studies.evidence.asymmetric_refit refits $SMALL --jobs $JOBS --cache $CACHE > /tmp/fix3-refit-refits-A1.log 2>&1 &
+echo $! > /tmp/fix3-refit.pid
+# batch B, after A exits: the twelve largest (projected about 86 CPU-hours)
+nohup .venv/bin/python -u -m tests.studies.evidence.asymmetric_refit refits $LARGE --jobs $JOBS --cache $CACHE > /tmp/fix3-refit-refits-B1.log 2>&1 &
+echo $! > /tmp/fix3-refit.pid
+```
+
+If `/tmp/fix3-refit-targets.txt` is gone, rerun step 0 to rebuild it. Cost limits replace the
+80-hour rule: stop batch A if it passes 200 CPU-hours (wall hours x JOBS), and batch B if it
+passes 350; report either. After batch A, send a short report (wall time, CPU-hours, the step 1
+style check on its `refits` entries) and go straight on to batch B without waiting. If another
+Fix study needs the machine, finish the study in progress, stop, and report; the run resumes.
+Then do step 3 over all studies.
+
 ## Step 3: the screen and the test
 
 ```bash
