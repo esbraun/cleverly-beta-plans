@@ -3,7 +3,7 @@
 Rev 2.1, 2026-11-14 (cloud thread "Guard continuous-survival memory use"). Rev 2.1 adds the
 re-review's minors R1 to R4 (design-review.md, "Re-review of rev 2": READY). Rev 2 adopts every
 finding of [design review 1](design-review.md) (REVISE: 4 majors, 6 minors, 3 nits); finding ids
-(DR1 to DR13) are cited where each change lands. Rev 1 is in this file's git history. Mode **G** (guard) under
+(DR1 to DR13) are cited where each change lands. Rev 1 was not committed; the design review quotes what it changed. Mode **G** (guard) under
 [X106 plan](../plan.md) rev 3 section 2.1, part C1 (section 3.3). Fields follow the
 [review procedure](../../../external-review/scaling-assessment-2026-11-14/review-procedure.md),
 "Review the plan before implementation". An Opus medium design review
