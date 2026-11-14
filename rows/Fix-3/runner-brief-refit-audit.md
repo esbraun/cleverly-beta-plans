@@ -235,6 +235,26 @@ git push origin --delete fix3-refit-audit # the run branch is no longer needed
 If `git push` fails server-side ("commit_refs"), push the same files with the GitHub
 `push_files` tool to `claude/fix3-pr3`. Do not open a PR. Never commit the cache or the logs.
 
+## Step 4 (added 2026-11-14): two studies main registered since the run started
+
+Do this only after step 3's commit is pushed, and only when Fix-3 asks for it. Main registered
+`hazard-mtp` and `mtp-policy-variance` after `a4a8a15c`; the screen at `62778737` (the PR 3 branch
+with main merged) lists both as waiting on refit records. Run the scope and refit stages for
+those two studies only, on that commit, into the same output directory:
+
+```bash
+cd ~/cleverly-tmle
+git fetch origin claude/fix3-pr3
+git checkout --detach 62778737
+.venv/bin/python -u -m tests.studies.evidence.asymmetric_refit scope hazard-mtp mtp-policy-variance --jobs $JOBS --cache $CACHE > /tmp/fix3-refit-scope-new.log 2>&1
+.venv/bin/python -u -m tests.studies.evidence.asymmetric_refit refits hazard-mtp mtp-policy-variance --jobs $JOBS --cache $CACHE > /tmp/fix3-refit-refits-new.log 2>&1
+```
+
+The stop conditions are those of steps 1 and 2. Copy the two studies' output folders, report
+their `capture.json` scope and refits entries and the CPU time, and hand the folders to Fix-3
+(commit them on a branch `fix3-refit-audit-2` from `62778737` and push it). Do not edit the
+screen.
+
 ## Report
 
 To the Fix-3 thread via the coordinator:
