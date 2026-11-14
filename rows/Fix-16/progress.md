@@ -104,3 +104,23 @@ One dated entry per step, newest last.
     node; evidence.md row waits for the study; full test_capability_row_sweep (all kinds x
     mutations, > 25 min) and test_summary_contract not run here; variable_importance takes no
     declaration, so the reading never reaches it.
+- 2026-11-14: impl-review fixes (B1, M1, m1 to m5, n1), cleverly-tmle `b4ddef4` on
+  `claude/project-thread-jl10mo`, pushed.
+
+  | finding | status | change | evidence |
+  | --- | --- | --- | --- |
+  | B1 | fixed | `data-design.md`: non-response weights (1 / chance of answering) moved to the `"target"` paragraph as loss before the weights undo it; `"sample"` example is now an analysis weight on arm and covariates applied to the randomized rows (`analysis_weighted`, column `analysis_weight`, added to the doc-runtime prelude). Grep of `src/` and `docs/` found no other page or docstring that used a non-response example for `"sample"` (study.py, causal_data.py, known_mechanism.py docstrings already say randomization before sampling for `"target"`) | `test_documentation_runtime.py -k data-design`; prose 0 undecided; mechanical reader report PASS (1645/2000 words) |
+  | M1 | fixed | new `test_w10_the_g_formula_draw_score_with_a_declaration_is_the_composed_law_s_score` (binary, binary with odds tilt, three levels; central finite difference of the composed log-likelihood vs `draw_score(offset=log g0)`) and `test_w10_a_g_formula_sample_fit_with_glm_matches_the_target_fit_on_the_tilted_law` (`GLM()` at node 1, declaration constant; `"sample"` psi equals a `"target"` fit declaring `P_w(A1 \| L0)` to 1e-8, differs from the raw declaration; spy asserts the offset reaches `draw_score`) | mutations (sha256 restored): offset branch removed -> 3 fail; `- shift[:, 0]` removed -> 2 fail; caller passes `offset=None` -> 1 fail |
+  | m1 | fixed | `Mechanism.tilt_effective_n` (by node column) filled by `_categorical_node` and `_retention_factor` from the Kish ESS of v on `fit_at` | `test_w10_each_tilted_node_records_the_effective_sample_size_of_its_weights` (A1, C1, A2 by hand; C2 0/1 absent; target empty) |
+  | m2 | fixed | spies on `_nuisance.fit_on_rows`: point cross-fitted 5 folds with `LogisticRegression(C=0.1)`, longitudinal 2 folds x 3 tilted nodes | `test_w9_the_tilt_weights_have_mean_one_in_each_training_fold`, `test_w10_each_tilt_classifier_trains_on_weights_of_mean_one`; mutation flag off -> both fail |
+  | m3 | fixed | longitudinal-tmle.md: "A treatment or retention factor reads the classifier at each plan's history and the declaration at the observed row" | matches `_composed(declared, values)` |
+  | m4 | fixed | `IdentifiedEffect.available_methods`: `_estimated_declaration()` (CausalData, declared, not `divides_by_declaration`) makes `adaptive_iptw` -> `KNOWN_SAMPLE_ADAPTIVE_IPTW_REFUSAL`, `drtmle` -> `KNOWN_SAMPLE_DRTMLE_GUARD_REFUSAL` (point only). Decision: `DRTMLEMethod(guard=())` is then refused by the study too; it is the TMLE fit (W11), which `method="tmle"` gives | `test_w11_available_methods_reports_the_sample_refusals_of_a_study` (treatment and covariate weights; target keeps both) |
+  | m5 | fixed | data-design.md and point-treatment-tmle.md: under `"sample"`, a weight reading Y undoes randomization in the weighted rows (no causal reading without a further argument); a weight on (A, W) keeps it (factorisation shown in the reference) | review |
+  | n1 | fixed | refute.py placebo detail: when the Markov placebo law is `"sample"` (tilted retention), says the refit estimates each node's weight-tilted mechanism from the kernel | `test_w12_the_placebo_report_names_the_refit_s_reading` (both cases) |
+
+  - Reader review: mechanical report PASS. Fresh persona and accuracy reviewer subagents were not
+    available in this session (no agent tool); the section was self-checked against the persona
+    card and the claims against the code (`P_w(A|W) ∝ g0 π / π = g0` for a correct non-response
+    weight; `∝ g0 w(A,W)` for an analysis weight). A fresh persona round remains open if the
+    maintainer wants it.
+  - Validation: ruff format/check clean; mypy clean (240 files); 932 passed (both known-weight files, three g-formula files, adaptive IPTW API/refusals, causal study, known treatment mechanism, refusal paths, capability row predicates); 693 passed (sweep coverage, plot matrix, documentation API and runtime, longitudinal refutation); prose 0 undecided (ledger unchanged); `nox -s docs` succeeded.
