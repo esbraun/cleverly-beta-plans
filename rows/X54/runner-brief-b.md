@@ -11,18 +11,18 @@ rerun the study to change a result. Report every result, green or red, to the ro
 ## Checkout
 
 - Repo `esbraun/cleverly-tmle`, branch `claude/x54-part-b`, declaration commit
-  `03e751400e87e1e997e0d19b388960c8d60c9b5b`. Check out that commit on the branch (HEAD must equal
+  `91cb39ae0469937a54aef7cf9cd8031faccb349d`. Check out that commit on the branch (HEAD must equal
   the pushed upstream). Build a venv: `uv venv --python 3.13 && uv pip install -e ".[dev]"`, and
   check that `cleverly.__file__` points into the checkout.
 - `git status -s` must be empty before the run.
 
 ## Environment and command
 
-Run `nproc --all` and use its value for `--jobs`. From the repo root:
+The first run (03e75140) stopped on an IRLS error and wrote nothing; it is superseded. Run `nproc --all` and use its value for `--jobs`. From the repo root:
 
 ```text
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
-  .venv/bin/python tests/canonical/boundary_node_ltmle/regenerate.py --output /tmp/x54-si-out --jobs <nproc>
+    .venv/bin/python -m tests.canonical.boundary_node_ltmle.regenerate --output /tmp/x54-si-out --jobs <nproc>
 ```
 
 `/tmp/x54-si-out` must not exist or be empty. Declared runs accept only `--output`, `--jobs` and
