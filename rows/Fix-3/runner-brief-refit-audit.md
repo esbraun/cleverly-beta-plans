@@ -273,12 +273,14 @@ cd ~/cleverly-tmle
 git fetch origin claude/fix3-pr3
 git checkout --detach f3d75ef8
 S3="hazard-mtp mtp-policy-variance missingness-tilt-inference"
+rm -rf "$CACHE/missingness-tilt-inference"   # its checkpoints hold values from the old code
 .venv/bin/python -u -m tests.studies.evidence.asymmetric_refit scope $S3 --force --jobs $JOBS --cache $CACHE > /tmp/fix3-refit-scope-new.log 2>&1
 .venv/bin/python -u -m tests.studies.evidence.asymmetric_refit refits $S3 --force --jobs $JOBS --cache $CACHE > /tmp/fix3-refit-refits-new.log 2>&1
 ```
 
-If the cache keys on the code, the `--cache` reuse is safe; if a study reports a replay
-mismatch, that is expected for `missingness-tilt-inference` (its committed off-zero intervals
+The cache checkpoints hold fitted values per study and stage, so the line above deletes the
+stale ones of `missingness-tilt-inference`; keep every other study's cache. A replay mismatch is
+expected for `missingness-tilt-inference` (its committed off-zero intervals
 are identity-scale) and is judged by the screen. The stop conditions are those of steps 1 and 2.
 Commit the three studies' output folders on a branch `fix3-refit-audit-2` from `f3d75ef8`, push
 it, and report their `capture.json` scope and refits entries and the CPU time. Do not edit the
