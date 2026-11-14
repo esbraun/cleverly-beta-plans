@@ -96,6 +96,7 @@ references still resolve.
 | 68 | Fix-15 Assessment rows and bounds that disagree with the fit: marginal sensitivity limits on a normal quantile beside a t-reference fit; `marginal_bounds()` defaulting to the ATE of an ATT, ATC or ratio fit; `truncation_curve` rows of `SurvivalDRTMLE` and `SurvivalCTMLE` reading available where the call refuses; and the fit kinds the capability sweep lacks (the `UNSWEPT` map of Fix-14) | claimed; evidence `rows/Fix-15/coverage-review.md` | cloud thread "Review refutation and sensitivity coverage" | plan |
 | 69 | X101 Assessment of continuous-time survival fits: diagnostics, refutation and sensitivity facades for the X91 part G result, which has none (the free functions raise `AttributeError`) | claimed; evidence `rows/Fix-15/coverage-review.md` item 1 | cloud thread "Review refutation and sensitivity coverage" | plan, after Fix-15's plan |
 | 70 | Fix-16 Weighted TMLE with a known treatment mechanism: with `treatment_probabilities=` and observation weights that depend on treatment or outcome, the clever covariate uses the design g0 instead of the weighted target's mechanism g_w = g0·E[w|A,W]/E[w|W], so a misspecified outcome model leaves bias that does not shrink with n (X11 PR 2 review probe: +0.006 at n = 20,000, SE 0.0053). Covariate-only weights are unaffected. Audit LTMLE, SDR and DR-TMLE with known mechanisms and weights | claimed | cloud thread "Fix weighted TMLE with known propensity" | exact-law witness, plan |
+| 71 | X104 Assessment facades for fit results that have none: diagnostics, refutation and sensitivity rows for effect curves (CATE by EP and TMLE), the structural nested mean model, dose response and variable importance | claimed; found by Fix-15 PR 2 (the remaining `UNSWEPT` exemptions now owned here) | cloud thread "Review refutation and sensitivity coverage" | plan, after X101 |
 
 ## Study queue
 
@@ -109,7 +110,7 @@ A finished item leaves this table in the PR that registers its result.
 
 ## IDs
 
-Next free: **X104**, **F43**, **Fix-17**, queue **60**, row order **71**. Take the next one and bump
+Next free: **X106**, **F43**, **Fix-17**, queue **60**, row order **72**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -147,3 +148,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-14 06:3x: X103 reserved (cloud oeq4qj): covariate balance over time for longitudinal and continuous-time fits, split from X100 at its plan review; roadmap item in X100 PR 1; Jackson (2016) first-hand read first. Fix-13 merged as cleverly-tmle #649 (80895cf8, merged by Eric); follow-up #650.
 - 2026-11-14 08:1x: X11 PR 1 (j3, k2) merged as cleverly-tmle #654 (main cfe5678c); PR 2 (f3) implementation reviewed (no blockers), fixes applied; the known-g weighting defect went to Fix-16.
 - 2026-11-14 10:3x: P1 PR 1 implemented and reviewed (impl review merge after fixes, re-review merge; design review queue after fixes, review 2 queue after pilots); projection-compositions pilot queued locally (queue 59); F42 re-applied to the IDs line after a concurrent merge reset it.
+- 2026-11-14 09:0x: X104 opened (cloud abqnh4): assessment facades for effect curves, the structural nested mean model, dose response and variable importance, which Fix-15 PR 2's sweep cannot ask; their `UNSWEPT` exemptions now name X104. Fix-15 PR 1 is cleverly-tmle #656 (CI); PR 2 adds 26 sweep kinds and fixes two row/call mismatches (projection E-value with an explicit estimand, learned-regimen truncation and refute rows).
