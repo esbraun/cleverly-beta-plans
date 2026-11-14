@@ -244,3 +244,17 @@ plot: not built unless Eric asks. (3) No node cap.
   probabilities change with the regimen.
 - C2 and C5 filter by cause on a competing-risks hazard fit and name the cause in titles.
 - The `plots.ipynb` B4 figure (with its printed companion and restamp) moves to PR 2.
+
+## 11. PR 2 implementation notes (PR 2 implementation review, all accepted)
+
+- Part A (`curve()`) splits off into PR 3, after X6 PR C merges. PR 2 carries B2, B6 and C3 on the
+  X6 storage merged in cleverly-tmle #657 (`p1`, `retention_before`, `weight_floor`, `arm`).
+- B2 `censoring=True` draws pi(a|L) S_c(t_k-|a,L) with the `weight_floor` line, not retention
+  alone: the engine floors the product (`1/max(pi S_c(u-), floor)`), never pi alone, so the
+  treatment panel has no floor line.
+- B6 draws one panel of 1/(pi S_c(t_k-)) per target time. It has no effective-n panel, because
+  the result keeps no follow-up times.
+- C3 draws the cross-validated losses as labelled dots on an axis that does not start at zero,
+  because the summed losses differ only in the fourth significant figure.
+- The `plots.ipynb` figures (the B4 figure from PR 1, plus continuous-time survival) move to PR 3
+  with part A, since re-stamping the notebook refits every estimator.
