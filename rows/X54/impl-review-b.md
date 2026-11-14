@@ -243,3 +243,74 @@ the plot matrix, event-free node and sweep files filtered to boundary, node, mat
 - **New minor.** `QuasiBinomialGLM.numerical_separation` is reviewed in design confirmation B1:
   it changes behaviour only where the learner raised. The design review's PR A observation
   (long-horizon bootstrap rows) also applies here.
+
+## Registration review
+
+Reviewed `claude/x54-part-b` at c2a6eeee (rerun start 6c94eeab, artifacts 8169c609,
+registration f314903e and c2a6eeee) against the Confirmation and Redeclaration reviews.
+
+**Verdict: open the PR.** 0 blocker, 0 major, 2 minor, 2 nit.
+
+### Checks with no finding
+
+- **Registry.** `BOUNDARY_NODE_LTMLE` is in `registered()`. The new design tests pin the
+  manifest seed to `SEED` and the run commit away from the first declaration
+  (`test_registered_from_the_rerun_of_this_declaration`). No finding.
+- **Rerun numbers.** `properties.csv` at 8169c609: all 25 gated rows pass. Control firing
+  2,039; McNemar gained 347, lost 0, exact 99% lower end 0.165; clause (ii') oracle_node gained
+  346, lost 0, lower end 0.149 (margin 0.05). In `performance-tests.csv`, `always` (SE ratio
+  1.261, coverage 0.927) and the contrast (1.171) are red on the SE-ratio leg only, and `never`
+  passes (coverage 0.941). Matches the pilot predictions in the Confirmation. No finding.
+- **red_cells ledger and owner legs.** `X54-supplement-width` claims exactly the two
+  `interior_n200` truth rows. `unowned_primary_failures` checks each red leg against the
+  declared reading, so a bias or coverage failure on those rows is still a defect suspect.
+  The roadmap owner row carries the registered numbers and states the SE-leg-only scope.
+  Removing `X54-rare-event-coverage` from the roadmap is right: the leg it covered passed.
+  No finding.
+- **Clause bindings.** `node variance matters` is bound to `shift/3` (a one-sided paired gain
+  on firing draws), which is the declared form of clause (ii'). The S7 to S2 relabel follows,
+  because it is now a paired-difference reading, not a coverage level. The comment says why.
+  Bias, `se_low`, `positive_diffuse` and the zero-cell `coverage/0.925` are unchanged.
+  `property_differential.py` reads the study by slug and no longer as a synthetic module.
+  No finding.
+- **Seed-uniqueness test.** Skipping `record.slug != study.STUDY.slug` is a correct fix, not a
+  gamed test. After registration the study's own record is in the registry, so its seed would
+  otherwise collide with itself. The test still requires the seed to differ from every other
+  registered study and from the first-run and pilot seeds, which is the property the test
+  exists for. No finding.
+- **Roadmap and delivery.** X54 (i) is gone from the open table. The X54 section says "(d), (f),
+  (g) and (i) are delivered". `roadmap-delivered.md` links 8169c609. F31 is narrowed to the
+  rare-event local regime and fits outside the supplement's reach. No finding here (see finding 2).
+- **Evidence page and grid row.** The evidence page reports the gates, the firing coverage
+  against nominal (plug-in 0.830, upper end 0.851) and the width cost. The validation-grid row
+  and the `TestPublishedVerdicts` row-by-row check recompute the committed verdicts. No finding.
+- **m4 (pre-PR pins).** Closed by 03e75140: the off-event identity test pins psi, SE and CI of
+  two fixtures to values recorded at 709e2207.
+- **Targeted tests.** `test_boundary_node_study_design`, `test_red_cell_ledger`,
+  `test_study_provenance`, `test_documentation_prose`, `test_evidence_framework` (390
+  passed); `test_method_evidence -k "boundary or Published or property or grid or claims or
+  ledger"`: 104 passed, 29 skipped (each skip is a cell kind the study does not declare). The wider `-k` selection hit a 590 s timeout on the shared machine and was not rerun.
+
+### Findings
+
+1. **Minor: the `width_ratio_to_oracle` fix is not tracked.** The code still takes a plain
+   `np.median` (`tests/studies/boundary_node_properties.py:494`), so the n = 100 `always` and
+   contrast readings are NaN. Publishing the committed column with a note is correct: the
+   column is ungated and hashed, and editing the code now would change a result without a run.
+   But the fix "lands with the next rerun" only in the canonical README and the evidence page,
+   with no roadmap item or code comment, so nothing ensures it lands. The evidence page's "The
+   fixed formula is ..." also reads as if the code already had it.
+   *Remediation:* add a one-line comment at line 494 naming the NaN-aware formula to adopt at
+   the next declared run, or a roadmap line under X54. Reword the page to "the corrected
+   formula, which the next declared run will use, is ...".
+2. **Minor: stale priority line in the roadmap.** `docs/roadmap.md:72` still lists "X54 parts
+   (a) to (c), (e), (h) and (i)" among the open gaps.
+   *Remediation:* drop "(i)".
+3. **Nit: misplaced comment in `red_cells.py` CLAIMS.** The `X54-supplement-width` entry was
+   inserted between the `X41-negative-control` comment and its entry, so that comment now sits
+   above the wrong key. *Remediation:* move the X54 entry above the X41 comment.
+4. **Nit: declared but unused owner.** `PRIMARY_RED_READINGS["risk[never]"]` still names
+   `X54-rare-event-coverage`, and the owner assertion is relaxed to the width owner. This is
+   deliberate and documented (the test docstring, the canonical README, `regenerate.py`), and a
+   future red would fail the ledger's owner check, so it is safe. *Remediation (optional):*
+   none needed. If kept, the docstring already states why.
